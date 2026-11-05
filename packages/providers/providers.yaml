@@ -6204,6 +6204,7 @@ bigcommerce:
             example: hpj4hvw2bb
             description: The store hash of your BigCommerce account.
             pattern: '^[a-zA-Z0-9]+$'
+            doc_section: '#step-1-finding-your-store-hash'
         accountUuid:
             type: string
             title: ''
