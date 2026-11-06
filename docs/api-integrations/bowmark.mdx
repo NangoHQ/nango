@@ -1,0 +1,94 @@
+---
+title: 'Bowmark'
+sidebarTitle: 'Bowmark'
+description: 'Integrate your application with the Bowmark web functions API'
+---
+
+## 🚀 Quickstart
+
+Connect to Bowmark with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to [Integrations](https://app.nango.dev/dev/integrations) -> _Configure New Integration_ -> _Bowmark_.
+    </Step>
+    <Step id="authorize-bowmark" title="Authorize Bowmark">
+    Go to [Connections](https://app.nango.dev/dev/connections) -> _Add Test Connection_ -> _Authorize_, then enter your API Key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-bowmark-api" title="Call the Bowmark API">
+    Let's make your first request to the Bowmark API (find the functions for a site). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), [integration ID](https://app.nango.dev/dev/integrations), and [connection ID](https://app.nango.dev/dev/connections):
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/v1/library?query=youtube%20transcript" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.post({
+            endpoint: '/v1/run',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>',
+            data: { script: "return await bowmark.search.news({ query: 'nango' })" }
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+
+    </Tabs>
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the [Logs](https://app.nango.dev/dev/logs) tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-nango" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+
+        To obtain your own credentials, follow the setup guide linked below.
+    </Step>
+</Steps>
+
+## 📚 Bowmark integration guides
+
+Nango-maintained guides for common use cases.
+
+- [How do I link my account?](/api-integrations/bowmark/connect)
+  Find your Bowmark API key and connect it to Nango
+
+Official docs: [Bowmark](https://bowmark.ai/docs)
+
+## API gotchas
+
+-   Bowmark is two calls. `GET /v1/library?query=<site or task>` returns the typed functions
+    for that site, with their signatures. `POST /v1/run` takes `{ "script": "..." }`, a short
+    JavaScript body that calls those functions (`bowmark.<capability>.<fn>(...)`) and returns
+    the result as JSON.
+-   Look up a function before calling it. Several functions take a plain string rather than an
+    object, and the library response is the source of truth for each signature.
+-   A run can come back with `status: "partial"` and still carry a usable answer (for example,
+    one source in a multi-site search timed out). Read `warnings` before treating it as a failure.
+-   Usage is metered per run. New accounts start with a free $10 of usage.
+
+## 🧩 Pre-built syncs & actions for Bowmark
+
+Explore Nango-provided actions in your dashboard. [Extend and customize them](/implementation-guides/platform/functions/customize-template) to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/bowmark/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---
