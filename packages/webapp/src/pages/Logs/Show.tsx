@@ -56,10 +56,14 @@ export const LogsShow: React.FC = () => {
     useEffect(() => {
         const onKeyDown = (event: KeyboardEvent) => {
             const rowId = focusedRowId(event.target);
-            const enterId = rowId ?? (event.target === document.body ? cursorId : null);
-            if (event.key === 'Enter' && !operationId && enterId) {
+            if (event.key === 'Enter' && rowId) {
                 event.preventDefault();
-                onSelectOperation(true, enterId);
+                onSelectOperation(rowId !== operationId, rowId);
+                return;
+            }
+            if (event.key === 'Enter' && !operationId && cursorId && event.target === document.body) {
+                event.preventDefault();
+                onSelectOperation(true, cursorId);
                 return;
             }
             const direction = navigationDirection(event);
