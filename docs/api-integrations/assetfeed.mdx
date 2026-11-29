@@ -84,3 +84,4 @@ import PreBuiltUseCases from "/snippets/generated/assetfeed/PreBuiltUseCases.mdx
 - `GET /api/v1/models/models` is public, so it does not check an API key. Nango does not run a verification request for this provider, and an invalid key shows up as a `401` on the first call.
 - A `402` means the account is out of credits, and a `429` means the rate limit was reached. Free accounts get 100 credits a month. See [pricing](https://assetfeed.com/pricing).
 - The classifier endpoint is limited to 20 requests per minute.
+- AI content detector checks made with an API key are not saved. Embeddings, reranker and OCR requests are covered by the [inference data policy](https://assetfeed.com/inference-data-policy): requests paid for with free-plan credits may be stored for up to 24 months and used to train AssetFeed models.
