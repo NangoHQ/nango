@@ -5440,6 +5440,7 @@ azure-devops-oauth:
             title: Organization URL
             description: The URL of your Azure DevOps organization
             example: dev.azure.com/myorg or myorg.visualstudio.com
+            pattern: '^(dev\.azure\.com/[A-Za-z0-9][A-Za-z0-9_-]*|[A-Za-z0-9][A-Za-z0-9_-]*\.visualstudio\.com)$'
             doc_section: '#step-1-finding-your-organization-url'
             prefix: https://
 
