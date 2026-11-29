@@ -1440,6 +1440,101 @@ azure-blob-storage:
     - openid
     - profile
 
+# source: https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/oauth#available-scopes
+# source: https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration (scopes_supported)
+azure-devops-oauth:
+    - 499b84ac-1321-427f-aa17-267ca6975798/.default
+    - 499b84ac-1321-427f-aa17-267ca6975798/user_impersonation
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.advsec
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.advsec_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.advsec_write
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.agentpools
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.agentpools_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.analytics
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.auditlog
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.auditstreams_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.build
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.build_execute
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.code
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.code_full
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.code_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.code_status
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.code_write
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.connected_server
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.dashboards
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.dashboards_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.entitlements
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.environment_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.extension
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.extension_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.extension.data
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.extension.data_write
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.gallery
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.gallery_acquire
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.gallery_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.gallery_publish
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.githubconnections
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.githubconnections_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.graph
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.graph_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.hooks
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.hooks_interact
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.hooks_write
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.identity
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.identity_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.machinegroup_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.memberentitlementmanagement
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.memberentitlementmanagement_write
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.notification
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.notification_diagnostics
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.notification_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.notification_write
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.packaging
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.packaging_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.packaging_write
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.pipelineresources_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.pipelineresources_use
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.profile
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.profile_write
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.project
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.project_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.project_write
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.release
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.release_execute
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.release_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.securefiles_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.securefiles_read
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.securefiles_write
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.security_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.serviceendpoint
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.serviceendpoint_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.serviceendpoint_query
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.settings
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.settings_write
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.symbols
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.symbols_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.symbols_write
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.taskgroups_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.taskgroups_read
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.taskgroups_write
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.test
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.test_write
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.threads_full
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.tokenadministration
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.tokens
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.variablegroups_manage
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.variablegroups_read
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.variablegroups_write
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.wiki
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.wiki_write
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.work
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.work_full
+    - 499b84ac-1321-427f-aa17-267ca6975798/vso.work_write
+    - email
+    - offline_access
+    - openid
+    - profile
+
 # source: providers.yaml (no official scopes page or discovery endpoint found)
 bamboohr: []
 
