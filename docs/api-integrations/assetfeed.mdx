@@ -1,0 +1,86 @@
+---
+title: 'AssetFeed'
+sidebarTitle: 'AssetFeed'
+description: 'Integrate your application with the AssetFeed API'
+---
+
+## 🚀 Quickstart
+
+Connect to AssetFeed with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _AssetFeed_.
+    </Step>
+    <Step id="authorize-assetfeed" title="Authorize AssetFeed">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your API key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-assetfeed-api" title="Call the AssetFeed API">
+    Let's make your first request to the AssetFeed API to create an embedding. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl -X POST "https://api.nango.dev/proxy/api/v1/models/embeddings" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>" \
+              -H "Content-Type: application/json" \
+              -d '{"model": "assetfeed/assetfeed-embed-v1", "input": "Bitcoin ETF inflows"}'
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.post({
+            endpoint: '/api/v1/models/embeddings',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>',
+            data: { model: 'assetfeed/assetfeed-embed-v1', input: 'Bitcoin ETF inflows' }
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 AssetFeed integration guides
+
+- [How do I link my account?](/api-integrations/assetfeed/connect)  
+Create an API key to connect your AssetFeed account.
+
+Official docs: [AssetFeed models and API](https://assetfeed.com/models)
+
+## 🧩 Pre-built syncs & tools for AssetFeed
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/assetfeed/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- Every endpoint is under `https://api.assetfeed.com` and takes the API key as `Authorization: Bearer <key>`.
+- API pages: [embeddings](https://assetfeed.com/models/embeddings/api), [reranker](https://assetfeed.com/models/reranker/api), [OCR](https://assetfeed.com/models/ocr/api), [classifier](https://assetfeed.com/models/classifier/api) and [AI content detector](https://assetfeed.com/ai-content-detector/api). The [models overview](https://assetfeed.com/models) lets you try each model in the browser.
+- `GET /api/v1/models/models` is public, so it does not check an API key. Nango does not run a verification request for this provider, and an invalid key shows up as a `401` on the first call.
+- A `402` means the account is out of credits, and a `429` means the rate limit was reached. Free accounts get 100 credits a month. See [pricing](https://assetfeed.com/pricing).
+- The classifier endpoint is limited to 20 requests per minute.
