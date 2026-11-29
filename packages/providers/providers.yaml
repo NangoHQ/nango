@@ -1470,6 +1470,30 @@ agentql:
             example: Xk3p**********************************************9aQz
             doc_section: '#step-1-create-an-api-key'
 
+agentsverify:
+    display_name: AgentsVerify
+    categories:
+        - marketing
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.agentsverify.dev
+        headers:
+            x-api-key: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/credits
+    docs: https://nango.dev/docs/api-integrations/agentsverify
+    docs_connect: https://nango.dev/docs/api-integrations/agentsverify/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your AgentsVerify API key.
+            example: av_live_2KgH*****************
+            pattern: '^av_live_[A-Za-z0-9_-]+$'
+            doc_section: '#step-1-finding-your-api-key'
+
 agiloft:
     display_name: Agiloft
     categories:
