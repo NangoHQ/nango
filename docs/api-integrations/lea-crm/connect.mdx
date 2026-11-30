@@ -1,0 +1,41 @@
+---
+title: Lea CRM - How do I link my account?
+sidebarTitle: Lea CRM
+---
+
+## Overview
+
+To authenticate with [Lea CRM](https://www.leacrm.com/), you will need:
+1. **API token** – A token created in Lea CRM under **Settings → Integrations → API tokens**. It starts with `crm_`.
+
+This guide walks you through creating the token and entering it in the Connect UI.
+
+### Prerequisites
+
+- A Lea CRM account on the Pro or Business plan, or a Lea CRM sandbox. The API is not available on the other plans.
+- An owner or admin role in that account, which is required to create API tokens.
+
+### Instructions
+
+#### Step 1: Create an API token
+
+1. In Lea CRM, open **Settings** and go to **Integrations**.
+2. Open the **API tokens** section and click **New token**.
+3. Enter a name for the token, such as `Nango`, and choose its scopes. The `read` scope is enough to read data. Choose `write` to also create and update records.
+4. Click **Create token** and copy the token right away, as it will not be shown again.
+
+You can revoke the token from the same section at any time.
+
+#### Step 2: Enter the token in the Connect UI
+
+Once you have your **API token**:
+
+1. Open the form where you need to authenticate with Lea CRM.
+2. Enter your **API token** in the API token field.
+3. Submit the form, and you should be successfully authenticated.
+
+You are now connected to Lea CRM.
+
+### Limits
+
+Lea CRM allows 120 requests per minute per token, plus a daily quota per token that depends on the plan. Requests over a limit get a `429` response with a `Retry-After` header. See the [Lea CRM API documentation](https://app.leacrm.com/docs/api) for the current limits.
