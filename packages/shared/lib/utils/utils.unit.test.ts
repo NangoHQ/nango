@@ -615,6 +615,8 @@ describe('makeUrl', () => {
     it('keeps a path in a value that is the whole host', () => {
         const result = utils.makeUrl('https://${connectionConfig.domain}/Login', { domain: 'my-server.com:50000/b1s/v1' });
         expect(result.href).toBe('https://my-server.com:50000/b1s/v1/Login');
+        const acumatica = utils.makeUrl('https://${connectionConfig.instanceUrl}/identity/connect/token', { instanceUrl: 'mycompany.acumatica.com/Instance1' });
+        expect(acumatica.href).toBe('https://mycompany.acumatica.com/Instance1/identity/connect/token');
     });
 
     it('still encodes a whole-host value that tries to start a query, fragment or userinfo', () => {
