@@ -198,7 +198,7 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
         const visibleTop = scrollParent.querySelector('header')?.getBoundingClientRect().bottom ?? viewRect.top;
         const overflow = rowRect.bottom - viewRect.bottom;
         if (overflow > 0) {
-            scrollParent.scrollTop += Math.min(overflow, rowRect.top - visibleTop);
+            scrollParent.scrollTop += Math.max(0, Math.min(overflow, rowRect.top - visibleTop));
         }
     }, [openId, totalSize, scrollParent]);
 
