@@ -1,12 +1,15 @@
 import tracer from 'dd-trace';
 
+import { logger } from '../../../../utils.js';
 import { insertMetricsBatch } from '../../../clickhouse/metrics.js';
 import { requestBody } from '../../../middleware/installation-token.middleware.js';
+import { recordManagedVersion } from '../../../services/installation.service.js';
 import { sendUploadError } from '../../../uploads/errors.js';
 import { readUpload } from '../../../uploads/reader.js';
 
 import type { InstallationMetricRow } from '../../../clickhouse/metrics.js';
 import type { InstallationLocals } from '../../../middleware/installation-token.middleware.js';
+import type { RegistryDb } from '../../../services/db.js';
 import type { UploadApiErrorCode } from '../../../uploads/errors.js';
 import type { ClickHouseClient } from '@clickhouse/client';
 import type { ApiError, Endpoint } from '@nangohq/types';
@@ -19,7 +22,7 @@ const method = 'POST';
 type PostUploads = Endpoint<{
     Method: typeof method;
     Path: typeof path;
-    Body: { installationId: string; rows: InstallationMetricRow[] };
+    Body: { installationId: string; managedVersion: string | null; rows: InstallationMetricRow[] };
     Error: ApiError<UploadApiErrorCode>;
     Success: { rows: number };
 }>;
@@ -39,10 +42,10 @@ const validate = (req: EndpointRequest, res: EndpointResponse<PostUploads, Insta
         .catch(next);
 };
 
-const handler = (clickhouse: ClickHouseClient) => {
+const handler = ({ db, clickhouse }: { db: RegistryDb; clickhouse: ClickHouseClient }) => {
     return async (_req: EndpointRequest, res: EndpointResponse<PostUploads, InstallationLocals>): Promise<void> => {
         const installationId = res.locals.installation.uuid;
-        const { installationId: named, rows } = res.locals.parsedBody;
+        const { installationId: named, managedVersion, rows } = res.locals.parsedBody;
         tracer.scope().active()?.addTags({ 'nango.installationId': installationId, 'nango.upload.rows': rows.length });
         if (named !== installationId) {
             sendUploadError(res, 'installation_mismatch', 'the header names another installation than the token', { installationId });
@@ -55,10 +58,17 @@ const handler = (clickhouse: ClickHouseClient) => {
             return;
         }
 
+        if (managedVersion) {
+            const recorded = await recordManagedVersion(db, { id: res.locals.installation.id, managedVersion });
+            if (recorded.isErr()) {
+                logger.warning(`Failed to record the managed version of installation ${installationId}`, recorded.error);
+            }
+        }
+
         res.status(200).json({ rows: rows.length });
     };
 };
 
-export const routeHandler = (clickhouse: ClickHouseClient): RouteHandler<PostUploads, InstallationLocals> => {
-    return { ...route, validate, handler: handler(clickhouse) };
+export const routeHandler = (deps: { db: RegistryDb; clickhouse: ClickHouseClient }): RouteHandler<PostUploads, InstallationLocals> => {
+    return { ...route, validate, handler: handler(deps) };
 };
