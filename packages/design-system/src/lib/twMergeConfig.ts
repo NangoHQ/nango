@@ -12,7 +12,7 @@
  * - `text-ds-*`     → font-size       (not colour — avoids conflict with `text-*`)
  * - `font-ds-*`     → font-weight     (not font-family — avoids conflict with `font-sans`)
  * - `border-ds-*`, `border-{side}-ds-*` → border-width
- * - `rounded-ds-*`  → border-radius
+ * - `rounded-ds-*`, `rounded-{side}-ds-*` → border-radius
  * - `leading-ds-*`  → line-height
  * - `tracking-ds-*` → letter-spacing
  * - `shadow-focus-outline-*`, `shadow-container-*` → box-shadow
@@ -21,6 +21,7 @@
  * across tailwind-merge majors and adds no dependency for consumers.
  */
 const BORDER_WIDTHS = ['0', '1', '2', 'hairline'];
+const RADII = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', 'full'];
 
 export const dsTwMergeConfig = {
     extend: {
@@ -36,7 +37,13 @@ export const dsTwMergeConfig = {
             'border-w-r': [{ 'border-r-ds': BORDER_WIDTHS }],
             'border-w-b': [{ 'border-b-ds': BORDER_WIDTHS }],
             'border-w-l': [{ 'border-l-ds': BORDER_WIDTHS }],
-            rounded: [{ 'rounded-ds': ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', 'full'] }],
+            rounded: [{ 'rounded-ds': RADII }],
+            'rounded-s': [{ 'rounded-s-ds': RADII }],
+            'rounded-e': [{ 'rounded-e-ds': RADII }],
+            'rounded-t': [{ 'rounded-t-ds': RADII }],
+            'rounded-r': [{ 'rounded-r-ds': RADII }],
+            'rounded-b': [{ 'rounded-b-ds': RADII }],
+            'rounded-l': [{ 'rounded-l-ds': RADII }],
             leading: [{ 'leading-ds': ['tight', 'snug', 'normal', 'relaxed'] }],
             tracking: [{ 'tracking-ds': ['tight', 'normal', 'wide'] }],
             shadow: [
