@@ -619,8 +619,8 @@ describe('makeUrl', () => {
         expect(acumatica.href).toBe('https://mycompany.acumatica.com/Instance1/identity/connect/token');
     });
 
-    it('still encodes a whole-host value that tries to start a query, fragment or userinfo', () => {
-        for (const domain of ['my-server.com?x=', 'my-server.com#x', 'a@my-server.com']) {
+    it('still encodes a whole-host value that starts with a slash or tries to start a query, fragment or userinfo', () => {
+        for (const domain of ['my-server.com?x=', 'my-server.com#x', 'a@my-server.com', '//evil.example', '/evil.example']) {
             expect(() => utils.makeUrl('https://${connectionConfig.domain}/Login', { domain })).toThrow('Invalid URL after interpolation');
         }
     });

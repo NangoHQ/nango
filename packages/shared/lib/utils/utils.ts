@@ -677,7 +677,8 @@ export function makeUrl(template: string, config: Record<string, any>, skipEncod
     if (!skipEncodeKeys.includes('base_url')) {
         encodedParams = encodeUrlParameters(config);
         for (const key of getWholeHostKeys(cleanTemplate)) {
-            if (key in config) {
+            // A leading slash is never part of a host, so leave it encoded and let the URL fail.
+            if (key in config && !String(config[key]).startsWith('/')) {
                 encodedParams[key] = (encodedParams[key] as string).replace(/%2F/gi, '/');
             }
         }
