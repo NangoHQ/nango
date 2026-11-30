@@ -612,6 +612,22 @@ describe('makeUrl', () => {
         expect(result.host).toBe('jira.acme.internal:8443');
     });
 
+    it('keeps a path in a value that is the whole host', () => {
+        const result = utils.makeUrl('https://${connectionConfig.domain}/Login', { domain: 'my-server.com:50000/b1s/v1' });
+        expect(result.href).toBe('https://my-server.com:50000/b1s/v1/Login');
+    });
+
+    it('still encodes a whole-host value that tries to start a query, fragment or userinfo', () => {
+        for (const domain of ['my-server.com?x=', 'my-server.com#x', 'a@my-server.com']) {
+            expect(() => utils.makeUrl('https://${connectionConfig.domain}/Login', { domain })).toThrow('Invalid URL after interpolation');
+        }
+    });
+
+    it('does not keep a path when the key also fills part of a host', () => {
+        const template = 'https://${connectionConfig.domain}/a || https://api.${connectionConfig.domain}.example.com/b';
+        expect(() => utils.makeUrl(template, { domain: 'evil.example/' })).toThrow('Invalid URL after interpolation');
+    });
+
     it('keeps a port-like value in a subdomain from changing the host', () => {
         expect(() => utils.makeUrl('https://${connectionConfig.subdomain}.zendesk.com/oauth/tokens', { subdomain: 'evil.example:443' })).toThrow(
             'Invalid URL after interpolation'
