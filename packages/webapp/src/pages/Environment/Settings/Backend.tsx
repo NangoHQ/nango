@@ -3,13 +3,12 @@ import { useState } from 'react';
 
 import { Alert, AlertActions, AlertButton, AlertDescription, InlineCode } from '@nangohq/design-system';
 
-import { DocsIconLink } from '@/components/patterns/DocsIconLink';
 import { EditableInput } from '@/components/patterns/EditableInput';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useEnvironment, usePatchEnvironment } from '../../../hooks/useEnvironment';
 import { useToast } from '../../../hooks/useToast';
 import { useStore } from '../../../store';
-import { SettingsCard } from './components/SettingsCard';
+import { SettingsCard, SettingsDocsLink } from './components/SettingsCard';
 import { apiErrorMessage } from './utils';
 
 const CALLBACK_DOCS_URL = 'https://nango.dev/docs/guides/auth/setup#custom-oauth-callback-url-optional';
@@ -42,14 +41,7 @@ export const BackendSettings: React.FC = () => {
     };
 
     return (
-        <SettingsCard
-            title={
-                <span className="inline-flex items-center gap-1.5">
-                    Callback URL
-                    <DocsIconLink href={CALLBACK_DOCS_URL} label="Callback URL documentation" />
-                </span>
-            }
-        >
+        <SettingsCard title="Callback URL" action={<SettingsDocsLink href={CALLBACK_DOCS_URL}>Setup guide</SettingsDocsLink>}>
             <EditableInput
                 id="callback_url"
                 mono

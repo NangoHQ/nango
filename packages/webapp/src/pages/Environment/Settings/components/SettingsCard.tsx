@@ -1,5 +1,9 @@
+import { ArrowUpRight } from 'lucide-react';
+
 import { Button, Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from '@nangohq/design-system';
 
+import { ButtonLink } from '@/components/ui/ButtonLink';
+import { Skeleton } from '@/components/ui/Skeleton';
 import { cn } from '@/utils/utils';
 
 import type { CardProps } from '@nangohq/design-system';
@@ -68,12 +72,48 @@ export const SettingsCard: React.FC<SettingsCardProps> = ({
             )}
             {!showSaveFooter && footer && (
                 <CardFooter>
-                    <div className="flex w-full items-center justify-between gap-3">{footer}</div>
+                    <div className="flex w-full items-center justify-between gap-2">{footer}</div>
                 </CardFooter>
             )}
         </Card>
     );
 };
+
+export const SettingsDocsLink: React.FC<{ href: string; children: ReactNode }> = ({ href, children }) => (
+    <Button variant="ghost" size="sm" asChild>
+        <a href={href} target="_blank" rel="noopener noreferrer">
+            {children}
+            <ArrowUpRight />
+        </a>
+    </Button>
+);
+
+export const GrowthFooter: React.FC<{ children: ReactNode }> = ({ children }) => (
+    <>
+        <span className="type-text-regular-sm text-text-secondary">{children}</span>
+        <ButtonLink to="/team/billing#plans" variant="outline" size="sm">
+            Get the Growth add-on
+        </ButtonLink>
+    </>
+);
+
+export const SettingsCardSkeleton: React.FC = () => (
+    <Card aria-busy="true" aria-label="Loading">
+        <CardHeader>
+            <Skeleton className="h-3.5 w-30" />
+        </CardHeader>
+        <CardContent>
+            <div className="flex flex-col gap-5">
+                {[0, 1, 2].map((row) => (
+                    <div key={row} className="grid grid-cols-1 items-center gap-x-8 gap-y-2 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)]">
+                        <Skeleton className="h-3 w-28" />
+                        <Skeleton className="h-8 w-full" />
+                    </div>
+                ))}
+            </div>
+        </CardContent>
+    </Card>
+);
 
 interface SettingsRowProps {
     label: ReactNode;

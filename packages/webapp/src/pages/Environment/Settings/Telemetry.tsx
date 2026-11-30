@@ -1,10 +1,8 @@
-import { ArrowUpRight, Lock } from 'lucide-react';
 import { useState } from 'react';
 
-import { Badge, Button, Field, FieldError, Input } from '@nangohq/design-system';
+import { Badge, Field, FieldError, Input } from '@nangohq/design-system';
 
 import { KeyValueInput } from '@/components/patterns/KeyValueInput';
-import { ButtonLink } from '@/components/ui/ButtonLink';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useCurrentPlan } from '@/hooks/usePlan';
 import { validateUrl } from '@/pages/Integrations/utils';
@@ -13,7 +11,7 @@ import { useEnvironment, usePatchEnvironment } from '../../../hooks/useEnvironme
 import { useToast } from '../../../hooks/useToast';
 import { useStore } from '../../../store';
 import { RowErrors, rowErrorsFromApi } from './components/RowErrors';
-import { SettingsCard, SettingsRow } from './components/SettingsCard';
+import { GrowthFooter, SettingsCard, SettingsDocsLink, SettingsRow } from './components/SettingsCard';
 import { apiErrorMessage, sameRecord } from './utils';
 
 import type { RowError } from './components/RowErrors';
@@ -67,14 +65,8 @@ export const Telemetry: React.FC = () => {
                     {savedEndpoint && <Badge variant="success">Exporting</Badge>}
                 </span>
             }
-            action={
-                <Button variant="ghost" size="sm" asChild>
-                    <a href={SETUP_GUIDE_URL} target="_blank" rel="noopener noreferrer">
-                        Setup guide
-                        <ArrowUpRight />
-                    </a>
-                </Button>
-            }
+            action={<SettingsDocsLink href={SETUP_GUIDE_URL}>Setup guide</SettingsDocsLink>}
+            footer={!hasOtel && <GrowthFooter>OTel export needs the Growth add-on.</GrowthFooter>}
             dirty={endpointChanged || headersChanged}
             invalid={!!endpointError}
             saving={isPending}
@@ -110,20 +102,12 @@ export const Telemetry: React.FC = () => {
                     placeholderValue="value"
                     disabled={!canEdit}
                     isSecret
+                    mono
+                    columnLabels={['Header', 'Value']}
+                    addLabel="Add header"
                 />
                 <RowErrors errors={errors} />
             </SettingsRow>
-            {!hasOtel && (
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-muted pt-5">
-                    <span className="inline-flex items-center gap-2 type-text-regular-sm text-text-secondary">
-                        <Lock className="size-4" />
-                        OTel export needs the Growth add-on.
-                    </span>
-                    <ButtonLink to="/team/billing#plans" variant="outline">
-                        Get the Growth add-on
-                    </ButtonLink>
-                </div>
-            )}
         </SettingsCard>
     );
 };

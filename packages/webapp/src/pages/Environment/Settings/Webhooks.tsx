@@ -1,9 +1,8 @@
-import { RefreshCw, TriangleAlert } from 'lucide-react';
+import { RotateCw, TriangleAlert } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import { Alert, AlertDescription, AlertTitle, Badge, Button, Field, FieldError, Input, SecretInput } from '@nangohq/design-system';
 
-import { DocsIconLink } from '@/components/patterns/DocsIconLink.js';
 import { PERMISSION_DENIED_REASON, PermissionGate } from '@/components/patterns/PermissionGate.js';
 import { InfoTooltip } from '@/components/ui/InfoTooltip.js';
 import { Switch } from '@/components/ui/Switch.js';
@@ -13,7 +12,7 @@ import { useToast } from '@/hooks/useToast.js';
 import { validateUrl } from '@/pages/Integrations/utils.js';
 import { useStore } from '@/store';
 import { useEnvironment, usePatchWebhook, usePostRotateWebhookSigningKey } from '../../../hooks/useEnvironment.js';
-import { SettingsCard, SettingsRow } from './components/SettingsCard.js';
+import { SettingsCard, SettingsDocsLink, SettingsRow } from './components/SettingsCard.js';
 import { apiErrorMessage } from './utils.js';
 
 import type { ApiWebhooks } from '@nangohq/types';
@@ -91,12 +90,8 @@ const EndpointsCard: React.FC<{ env: string; settings: ApiWebhooks; canEdit: boo
 
     return (
         <SettingsCard
-            title={
-                <span className="inline-flex items-center gap-1.5">
-                    Endpoints
-                    <DocsIconLink href="https://nango.dev/docs/guides/platform/webhooks-from-nango" label="Webhooks documentation" />
-                </span>
-            }
+            title="Endpoints"
+            action={<SettingsDocsLink href="https://nango.dev/docs/guides/platform/webhooks-from-nango">Webhook guide</SettingsDocsLink>}
             dirty={dirty}
             invalid={!!primaryError || !!secondaryError}
             saving={isPending}
@@ -160,7 +155,7 @@ const SigningKeyCard: React.FC<{ env: string; signingKey: string; canReveal: boo
                 'A new key replaces the current one. For up to 5 minutes, webhooks are signed with either the old or the new key, so keep accepting both until then.',
             confirmButtonText: 'Rotate key',
             confirmVariant: 'danger',
-            icon: <RefreshCw />,
+            icon: <RotateCw />,
             onConfirm: async () => {
                 try {
                     await rotateSigningKeyAsync();
@@ -174,26 +169,22 @@ const SigningKeyCard: React.FC<{ env: string; signingKey: string; canReveal: boo
 
     return (
         <SettingsCard
-            title={
-                <span className="inline-flex items-center gap-1.5">
-                    Signing key
-                    <DocsIconLink
-                        href="https://nango.dev/docs/guides/platform/webhooks-from-nango#verifying-webhooks-from-nango"
-                        label="Verifying webhooks documentation"
-                    />
-                </span>
-            }
+            title="Signing key"
             action={
-                canRotate && (
-                    <Button variant="ghost" size="sm" onClick={() => void onRotate()}>
-                        <RefreshCw />
-                        Rotate key
-                    </Button>
-                )
+                <div className="flex items-center gap-1">
+                    <SettingsDocsLink href="https://nango.dev/docs/guides/platform/webhooks-from-nango#verifying-webhooks-from-nango">
+                        Verification guide
+                    </SettingsDocsLink>
+                    {canRotate && (
+                        <Button variant="ghost" size="sm" onClick={() => void onRotate()}>
+                            <RotateCw />
+                            Rotate key
+                        </Button>
+                    )}
+                </div>
             }
         >
             {DialogComponent}
-            <p className="type-text-regular-sm text-text-secondary">Verify that webhook payloads come from Nango.</p>
             <SecretInput value={signingKey} canReveal={canReveal} disabledReason={PERMISSION_DENIED_REASON} aria-label="Signing key" />
             {bothKeysValidUntil && (
                 <Alert variant="warning">

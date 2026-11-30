@@ -2,14 +2,13 @@ import { useState } from 'react';
 
 import { InlineCode } from '@nangohq/design-system';
 
-import { DocsIconLink } from '@/components/patterns/DocsIconLink';
 import { KeyValueInput } from '@/components/patterns/KeyValueInput';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useEnvironment, usePostVariables } from '../../../hooks/useEnvironment';
 import { useToast } from '../../../hooks/useToast';
 import { useStore } from '../../../store';
 import { RowErrors, rowErrorsFromApi } from './components/RowErrors';
-import { SettingsCard } from './components/SettingsCard';
+import { SettingsCard, SettingsDocsLink } from './components/SettingsCard';
 import { sameRecord } from './utils';
 
 import type { RowError } from './components/RowErrors';
@@ -54,15 +53,8 @@ export const Functions: React.FC = () => {
 
     return (
         <SettingsCard
-            title={
-                <span className="inline-flex items-center gap-1.5">
-                    Environment variables
-                    <DocsIconLink
-                        href="https://nango.dev/docs/reference/functions/functions-sdk#environment-variables"
-                        label="Environment variables documentation"
-                    />
-                </span>
-            }
+            title="Environment variables"
+            action={<SettingsDocsLink href="https://nango.dev/docs/reference/functions/functions-sdk#environment-variables">SDK reference</SettingsDocsLink>}
             dirty={dirty}
             saving={isPending}
             canEdit={canEdit}
@@ -80,8 +72,8 @@ export const Functions: React.FC = () => {
                 key={resetKey}
                 initialValues={vars}
                 onChange={setVars}
-                placeholderKey="MY_VARIABLE"
-                placeholderValue="value"
+                placeholderKey="API_KEY"
+                placeholderValue="Value"
                 disabled={!canEdit}
                 isSecret
                 mono

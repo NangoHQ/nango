@@ -5,7 +5,6 @@ import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 
 import { Alert, AlertDescription, AlertTitle } from '@nangohq/design-system';
 
-import { Skeleton } from '@/components/ui/Skeleton';
 import { usePermissions } from '@/hooks/usePermissions';
 import { SecondaryNav, SecondaryNavGroupLabel, SecondaryNavItem } from '@/layout/SecondaryNav';
 import { cn } from '@/utils/utils';
@@ -15,6 +14,7 @@ import DashboardLayout from '../../../layout/DashboardLayout';
 import { useStore } from '../../../store';
 import { ApiKeys } from './ApiKeys';
 import { BackendSettings } from './Backend';
+import { SettingsCardSkeleton } from './components/SettingsCard';
 import { ConnectUISettings } from './ConnectUISettings';
 import { DeprecatedSettings } from './Deprecated';
 import { Functions } from './Functions';
@@ -144,7 +144,7 @@ export const EnvironmentSettings: React.FC = () => {
             );
         }
         if (!environmentAndAccount || !team || !activeSection) {
-            return <Skeleton className="h-[280px] w-full" />;
+            return <SettingsCardSkeleton />;
         }
         return <div key={env}>{activeSection.render(subPath)}</div>;
     };

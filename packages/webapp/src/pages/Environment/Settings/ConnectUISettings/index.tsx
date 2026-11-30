@@ -1,13 +1,11 @@
 import { useForm } from '@tanstack/react-form';
-import { CircleAlert, Lock, Monitor, Moon, Sun } from 'lucide-react';
+import { CircleAlert, Monitor, Moon, Sun } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 import { Alert, AlertDescription, AlertTitle, FieldError, SegmentedControl, SegmentedControlItem } from '@nangohq/design-system';
 
-import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { ColorInput } from '@/components/ui/ColorInput';
-import { Skeleton } from '@/components/ui/Skeleton';
 import { Switch } from '@/components/ui/Switch';
 import { useConnectUISettings, useUpdateConnectUISettings } from '@/hooks/useConnectUISettings';
 import { usePermissions } from '@/hooks/usePermissions';
@@ -15,7 +13,7 @@ import { useCurrentPlan } from '@/hooks/usePlan';
 import { useToast } from '@/hooks/useToast';
 import { useStore } from '@/store';
 import { globalEnv } from '@/utils/env';
-import { SettingsCard } from '../components/SettingsCard';
+import { GrowthFooter, SettingsCard, SettingsCardSkeleton } from '../components/SettingsCard';
 import { ConnectUIPreview } from './components/ConnectUIPreview';
 
 import type { ConnectUIPreviewRef } from './components/ConnectUIPreview';
@@ -24,7 +22,7 @@ import type { ReactNode } from 'react';
 
 type PreviewTheme = 'light' | 'dark';
 
-const GROWTH_ADDON_NOTE = 'Available with the Growth add-on.';
+const GrowthNote: React.FC = () => <span className="type-text-regular-xs text-text-secondary">Available with the Growth add-on.</span>;
 
 const OS_DARK_QUERY = '(prefers-color-scheme: dark)';
 
@@ -67,7 +65,7 @@ export const ConnectUISettings = () => {
         );
     }
     if (!connectUISettings) {
-        return <Skeleton className="h-[280px] w-full" />;
+        return <SettingsCardSkeleton />;
     }
     return <ConnectUISettingsForm saved={connectUISettings.data} />;
 };
@@ -160,6 +158,7 @@ const ConnectUISettingsForm: React.FC<{ saved: ConnectUISettingsValues }> = ({ s
                         invalid={!canSubmit}
                         saving={isPending}
                         canEdit={canManageConnectUI}
+                        footer={(!canCustomizeTheme || !canDisableWatermark) && <GrowthFooter>Some appearance options need the Growth add-on.</GrowthFooter>}
                         onSave={() => form.handleSubmit()}
                         onDiscard={() => {
                             form.reset();
@@ -195,11 +194,7 @@ const ConnectUISettingsForm: React.FC<{ saved: ConnectUISettingsValues }> = ({ s
                             )}
                         </form.Field>
 
-                        <StackedRow
-                            label="Brand color"
-                            description={canCustomizeTheme ? 'Buttons and links.' : GROWTH_ADDON_NOTE}
-                            htmlFor="theme.light.primary"
-                        >
+                        <StackedRow label="Brand color" description="Buttons and links." htmlFor="theme.light.primary">
                             <form.Field name="theme.light.primary">
                                 {(field) => (
                                     <div className="flex flex-col gap-2">
@@ -255,11 +250,12 @@ const ConnectUISettingsForm: React.FC<{ saved: ConnectUISettingsValues }> = ({ s
                                     )}
                                 </form.Field>
                             )}
+                            {!canCustomizeTheme && <GrowthNote />}
                         </StackedRow>
 
                         <form.Field name="showWatermark">
                             {(field) => (
-                                <StackedRow label="Nango branding" description={canDisableWatermark ? '“Secured by Nango” footer.' : GROWTH_ADDON_NOTE}>
+                                <StackedRow label="Nango branding" description="“Secured by Nango” footer.">
                                     <label className="flex w-fit cursor-pointer items-center gap-2 type-text-regular-sm text-text-default">
                                         <Switch
                                             id={field.name}
@@ -270,21 +266,10 @@ const ConnectUISettingsForm: React.FC<{ saved: ConnectUISettingsValues }> = ({ s
                                         />
                                         Show footer badge
                                     </label>
+                                    {!canDisableWatermark && <GrowthNote />}
                                 </StackedRow>
                             )}
                         </form.Field>
-
-                        {(!canCustomizeTheme || !canDisableWatermark) && (
-                            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-muted pt-5">
-                                <span className="inline-flex items-center gap-2 type-text-regular-sm text-text-secondary">
-                                    <Lock className="size-4" />
-                                    Some appearance options need the Growth add-on.
-                                </span>
-                                <ButtonLink to="/team/billing#plans" variant="outline">
-                                    Get the Growth add-on
-                                </ButtonLink>
-                            </div>
-                        )}
                     </SettingsCard>
                 )}
             </form.Subscribe>

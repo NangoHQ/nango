@@ -16,7 +16,6 @@ import {
 } from '@nangohq/design-system';
 
 import { ConditionalTooltip } from '@/components/patterns/ConditionalTooltip';
-import { DocsIconLink } from '@/components/patterns/DocsIconLink';
 import { PermissionGate } from '@/components/patterns/PermissionGate';
 import { Switch } from '@/components/ui/Switch';
 import { useConfirmDialog } from '@/hooks/useConfirmDialog';
@@ -154,18 +153,7 @@ export const General: React.FC = () => {
                     </InputGroup>
                 </SettingsRow>
 
-                <SettingsRow
-                    label={
-                        <span className="inline-flex items-center gap-1.5">
-                            Production
-                            <DocsIconLink
-                                href="https://nango.dev/docs/guides/platform/environments#production-environments"
-                                label="Production environments documentation"
-                            />
-                        </span>
-                    }
-                    description="Limits what non-admin roles can see and change."
-                >
+                <SettingsRow label="Production" description="Limits what non-admin roles can see and change.">
                     <div className="flex items-center gap-2 md:pt-1.5">
                         <ConditionalTooltip
                             condition={isProdEnv}
