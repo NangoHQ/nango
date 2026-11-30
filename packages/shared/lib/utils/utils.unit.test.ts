@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { envs } from '../env.js';
 import * as utils from './utils.js';
 
 import type { Provider } from '@nangohq/types';
@@ -642,6 +643,33 @@ describe('makeUrl', () => {
         expect(utils.makeUrl(template, { extension: 'eu', 'accounts-server': 'https://accounts.zoho.com' }).href).toBe(
             'https://accounts.zoho.eu/oauth/v2/token'
         );
+    });
+
+    describe('NANGO_URL_INTERPOLATION', () => {
+        afterEach(() => {
+            envs.NANGO_URL_INTERPOLATION = 'strict';
+        });
+
+        it('is strict by default', () => {
+            expect(envs.NANGO_URL_INTERPOLATION).toBe('strict');
+            expect(() => utils.makeUrl('https://${connectionConfig.subdomain}.zendesk.com/oauth/tokens', { subdomain: 'acme.zendesk.com/' })).toThrow(
+                'Invalid URL after interpolation'
+            );
+        });
+
+        it('decodes and retries an invalid URL under legacy', () => {
+            envs.NANGO_URL_INTERPOLATION = 'legacy';
+            expect(utils.makeUrl('https://${connectionConfig.subdomain}.zendesk.com/oauth/tokens', { subdomain: 'acme.zendesk.com/' }).href).toBe(
+                'https://acme.zendesk.com/.zendesk.com/oauth/tokens'
+            );
+        });
+
+        it('builds a valid URL the same way under both', () => {
+            envs.NANGO_URL_INTERPOLATION = 'legacy';
+            expect(utils.makeUrl('https://${connectionConfig.domain}/Login', { domain: 'my-server.com:50000/b1s/v1' }).href).toBe(
+                'https://my-server.com:50000/b1s/v1/Login'
+            );
+        });
     });
 
     it('should strip credentials. prefix and interpolate with merged config', () => {

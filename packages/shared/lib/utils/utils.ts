@@ -6,9 +6,13 @@ import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc.js';
 import get from 'lodash-es/get.js';
 
-import { isEnterprise, localhostUrl } from '@nangohq/utils';
+import { getLogger, isEnterprise, localhostUrl } from '@nangohq/utils';
+
+import { envs } from '../env.js';
 
 import type { DBConnection, NangoProps, Provider } from '@nangohq/types';
+
+const urlLogger = getLogger('UrlInterpolation');
 
 export enum NodeEnv {
     Dev = 'development',
@@ -694,11 +698,26 @@ export function makeUrl(template: string, config: Record<string, any>, skipEncod
         throw new Error(`Failed to interpolate URL template: ${template}. Missing config parameters.`);
     }
 
-    // Never decode and retry: decoding undoes the encoding above and lets a value rewrite the URL's host.
     try {
         return new URL(interpolatedUrl);
     } catch {
+        // Decoding undoes the encoding above and lets a value rewrite the URL's host, so it only happens under NANGO_URL_INTERPOLATION=legacy.
+        const decodedUrl = parseDecodedUrl(interpolatedUrl);
+        if (decodedUrl) {
+            if (envs.NANGO_URL_INTERPOLATION === 'legacy') {
+                return decodedUrl;
+            }
+            urlLogger.warning('URL template produced an invalid URL that NANGO_URL_INTERPOLATION=legacy would accept', { template });
+        }
         throw new Error(`Invalid URL after interpolation: ${interpolatedUrl}. Template: ${template}`);
+    }
+}
+
+function parseDecodedUrl(url: string): URL | null {
+    try {
+        return new URL(decodeURIComponent(url));
+    } catch {
+        return null;
     }
 }
 
