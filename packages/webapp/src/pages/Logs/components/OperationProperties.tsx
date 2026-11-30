@@ -46,7 +46,7 @@ interface PropertyProps {
 // Don't wrap the row in the link: its buttons would sit inside an anchor. The link's ::after covers the row instead.
 const Property: React.FC<PropertyProps> = ({ label, children, to, copy, filter }) => (
     <>
-        <dt className="type-text-regular-sm text-text-secondary">{label}</dt>
+        <dt className="type-text-regular-xs text-text-secondary">{label}</dt>
         <dd
             className={cn(
                 'group/row relative -mx-2 flex min-h-7 min-w-0 items-center gap-2 rounded-ds-xs px-2 type-text-regular-sm text-text-default',
