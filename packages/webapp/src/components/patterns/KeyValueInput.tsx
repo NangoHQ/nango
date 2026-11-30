@@ -43,7 +43,7 @@ export const KeyValueInput: React.FC<KeyValueInputProps> = ({
 
     const buildPairsFromValues = (values: Record<string, string>): KeyValuePair[] => {
         const mapped = Object.entries(values).map(([key, value]) => ({ id: generateId(), key, value }));
-        if (autoRow || (addLabel && !disabled && mapped.length === 0)) {
+        if (autoRow || (addLabel && mapped.length === 0)) {
             return [...mapped, emptyPair()];
         }
         return mapped;
@@ -208,12 +208,14 @@ export const KeyValueInput: React.FC<KeyValueInputProps> = ({
                                         aria-label={columnLabels?.[1] ?? placeholderValue}
                                         type={revealed ? 'text' : 'password'}
                                     />
-                                    <InputGroupAddon align="inline-end">
-                                        <InputGroupButton label="Show value" aria-pressed={revealed} onClick={() => toggleSecretVisibility(pair.id)}>
-                                            {revealed ? <EyeOffIcon /> : <EyeIcon />}
-                                        </InputGroupButton>
-                                        <CopyButton value={pair.value} label={pair.key ? `Copy ${pair.key}` : 'Copy value'} disabled={pair.value === ''} />
-                                    </InputGroupAddon>
+                                    {pair.value !== '' && (
+                                        <InputGroupAddon align="inline-end">
+                                            <InputGroupButton label="Show value" aria-pressed={revealed} onClick={() => toggleSecretVisibility(pair.id)}>
+                                                {revealed ? <EyeOffIcon /> : <EyeIcon />}
+                                            </InputGroupButton>
+                                            <CopyButton value={pair.value} label={pair.key ? `Copy ${pair.key}` : 'Copy value'} />
+                                        </InputGroupAddon>
+                                    )}
                                 </InputGroup>
                             ) : (
                                 <Input
@@ -227,7 +229,7 @@ export const KeyValueInput: React.FC<KeyValueInputProps> = ({
                                 />
                             )}
                         </div>
-                        <div className={cn('shrink-0', disabled || (autoRow && isEmpty) ? 'invisible' : '')}>
+                        <div className={cn('shrink-0', disabled || (isEmpty && (autoRow || pairs.length === 1)) ? 'invisible' : '')}>
                             <IconButton type="button" variant="ghost" size="sm" label="Remove entry" onClick={() => !disabled && onRemove(i)}>
                                 <Trash2 />
                             </IconButton>
@@ -235,9 +237,9 @@ export const KeyValueInput: React.FC<KeyValueInputProps> = ({
                     </div>
                 );
             })}
-            {addLabel && !disabled && (
+            {addLabel && (
                 <div>
-                    <Button type="button" variant="ghost" size="sm" onClick={() => setPairs((prev) => [...prev, emptyPair()])}>
+                    <Button type="button" variant="ghost" size="sm" disabled={disabled} onClick={() => setPairs((prev) => [...prev, emptyPair()])}>
                         <Plus />
                         {addLabel}
                     </Button>
