@@ -246,8 +246,8 @@ export const ShowOperation: React.FC<{ operationId: string; actions: (options: P
                 </PanelHeader>
                 <EmptyState
                     icon={<Clock />}
-                    title="This operation was deleted"
-                    description="It's older than 15 days, so it no longer appears in Logs. Newer operations are still in the list."
+                    title="This operation isn't available"
+                    description="Operations are deleted after 15 days. If this link is newer, it may be from another environment."
                     actions={
                         <>
                             <Button variant="outline" size="sm" onClick={onClose}>
