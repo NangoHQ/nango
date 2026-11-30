@@ -10,7 +10,7 @@ import { cn, millisecondsToRuntime } from '@/utils/utils';
 import type { StatusIndicatorProps } from '@nangohq/design-system';
 import type { LogLevel, MessageRow } from '@nangohq/types';
 
-export const LOG_GRID = 'grid grid-cols-[96px_64px_minmax(0,1fr)_56px] items-center gap-2 px-3';
+export const LOG_GRID = 'grid grid-cols-[92px_64px_minmax(0,1fr)_54px] items-center gap-2 px-3';
 
 const levels: Record<LogLevel, { label: string; tone: StatusIndicatorProps['tone'] }> = {
     error: { label: 'Error', tone: 'danger' },
@@ -97,7 +97,7 @@ const HttpSummary: React.FC<{ message: MessageRow }> = ({ message }) => {
     const code = message.response?.code;
     const [head, lastSegment, query] = splitUrl(message.request?.url ?? '');
     return (
-        <span className="flex min-w-0 gap-[1ch] whitespace-nowrap type-code-regular-xs text-text-secondary" data-ph-mask>
+        <span className="flex min-w-0 gap-[1ch] whitespace-nowrap type-code-regular-sm text-text-secondary" data-ph-mask>
             <span className="text-text-strong">{message.request?.method}</span>
             {code !== undefined && <StatusCode code={code} />}
             <span className="sr-only">{`${head}${lastSegment}${query}`}</span>
@@ -135,13 +135,13 @@ export const LogRow: React.FC<{
 
     const cells = (
         <>
-            <span className="flex h-5 items-center type-code-regular-xs text-text-secondary">{format(new Date(message.createdAt), 'HH:mm:ss.SSS')}</span>
+            <span className="flex h-5 items-center type-code-regular-xs text-text-muted">{format(new Date(message.createdAt), 'HH:mm:ss.SSS')}</span>
             <Level level={message.level} />
             {open ? (
-                <span className={cn('min-w-0 select-text pl-5.5 -indent-5.5', isHttp ? 'type-code-regular-xs' : 'type-text-regular-sm', 'leading-5')}>
+                <span className={cn('min-w-0 select-text pl-5.5 -indent-5.5', isHttp ? 'type-code-regular-sm' : 'type-text-regular-sm', 'leading-5')}>
                     {icon}
                     {isHttp && message.request ? (
-                        <span className="break-all type-code-regular-xs leading-5 text-text-secondary" data-ph-mask>
+                        <span className="break-all type-code-regular-sm leading-5 text-text-secondary" data-ph-mask>
                             <span className="text-text-strong">{message.request.method}</span>{' '}
                             {message.response?.code !== undefined && (
                                 <>
