@@ -5,7 +5,7 @@ import type { SearchOperationsData } from '@nangohq/types';
 // Rounded up from Geist Mono 12px and Geist 13px: rounding down truncates values that fit.
 const MONO_CHAR_WIDTH = 7.6;
 const SANS_CHAR_WIDTH = 7.2;
-const LOGO_WIDTH = 16 + 8;
+const LOGO_WIDTH = 20 + 6;
 // Must match the design-system TableCell padding.
 const CELL_PADDING = 20;
 const EDGE_PADDING = 10;
