@@ -5313,7 +5313,7 @@ components:
                     format: date-time
                 browser_binding_token:
                     type: string
-                    description: Value for the `nango_connect_session_binding` cookie, which binds the session to the browser that receives it. Only enforced on self-hosted instances that enable connect session browser binding.
+                    description: Value for the `nango_connect_session_binding` cookie. Returned only by `POST /connect/sessions` and `POST /connect/sessions/reconnect`, and absent when the instance has no signing key. Set it as an HttpOnly cookie on the Nango host so the session is bound to that browser. Only enforced on self-hosted instances that enable connect session browser binding.
 
         AllAuthCredentials:
             anyOf:

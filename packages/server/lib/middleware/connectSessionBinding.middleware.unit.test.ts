@@ -9,8 +9,9 @@ import type { RequestLocals } from '../utils/express.js';
 import type { ConnectSession, DBTeam } from '@nangohq/types';
 import type { NextFunction, Request, Response } from 'express';
 
+const mockEnvs = vi.hoisted(() => ({ NANGO_CONNECT_SESSION_BINDING_SECRET: 'test-secret' as string | undefined }));
 vi.mock('../env.js', () => ({
-    envs: { NANGO_CONNECT_SESSION_BINDING_SECRET: 'test-secret' },
+    envs: mockEnvs,
     dek: { get: () => '' }
 }));
 
@@ -58,6 +59,25 @@ function flag(enabled: boolean) {
 describe('connectSessionBrowserBinding', () => {
     afterEach(() => {
         vi.restoreAllMocks();
+        mockEnvs.NANGO_CONNECT_SESSION_BINDING_SECRET = 'test-secret';
+    });
+
+    it('fails closed with 500 when the flag is on and no signing key is available', async () => {
+        flag(true);
+        mockEnvs.NANGO_CONNECT_SESSION_BINDING_SECRET = undefined;
+        const cookies = { [CONNECT_SESSION_BINDING_COOKIE]: computeBindingToken({ key, sessionId: 42 }) };
+        const { next, status, code } = await run({ locals: { authType: 'connectSession', account, connectSession }, cookies });
+        expect(next).not.toHaveBeenCalled();
+        expect(status).toHaveBeenCalledWith(500);
+        expect(code).toBe('connect_session_browser_binding_unavailable');
+    });
+
+    it('lets the request through when the flag is off and no signing key is available', async () => {
+        flag(false);
+        mockEnvs.NANGO_CONNECT_SESSION_BINDING_SECRET = undefined;
+        const { next, status } = await run({ locals: { authType: 'connectSession', account, connectSession } });
+        expect(next).toHaveBeenCalled();
+        expect(status).not.toHaveBeenCalled();
     });
 
     it('passes through requests that are not connect-session authenticated', async () => {

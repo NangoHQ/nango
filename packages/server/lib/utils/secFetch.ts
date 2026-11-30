@@ -1,6 +1,6 @@
 // Sec-Fetch-* are forbidden headers for browsers (they set them, JS can't), but a non-browser caller can
-// send arbitrary values. Validate against the spec-defined sets before tagging so untrusted input can't blow
-// up metric cardinality, while still preserving the values we actually discriminate on (navigate/cors/...).
+// send arbitrary values. Only tag the values we discriminate on (navigate/cors/document/...) so untrusted
+// input can't blow up metric cardinality. Anything else is tagged `other`.
 export const SEC_FETCH_MODE_VALUES = new Set(['navigate', 'cors', 'no-cors', 'same-origin', 'websocket']);
 export const SEC_FETCH_DEST_VALUES = new Set(['document', 'empty', 'iframe', 'frame', 'nested-document']);
 export const SEC_FETCH_SITE_VALUES = new Set(['cross-site', 'same-origin', 'same-site', 'none']);

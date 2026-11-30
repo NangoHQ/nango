@@ -7690,7 +7690,8 @@ By default a connect session token is a bearer credential: any browser that open
 ```bash
 NANGO_FLAG_PROVIDER=env
 NANGO_FEATURE_FLAG_CONNECT_SESSION_BROWSER_BINDING=true
-# Optional. Defaults to a key derived from NANGO_ENCRYPTION_KEY.
+# Optional when NANGO_ENCRYPTION_KEY is set, the key is derived from it. Required otherwise,
+# or every connect session flow fails while the flag is on. At least 32 characters.
 NANGO_CONNECT_SESSION_BINDING_SECRET=<random-secret>
 ```
 
@@ -7710,7 +7711,7 @@ NANGO_CONNECT_SESSION_BINDING_COOKIE_DOMAIN=example.com
 
 If the two hosts share no parent domain, connections started from the dashboard fail while the flag is on. Create them from your application instead.
 
-With the flag on, a session can only be used from the browser that received the cookie. Connect links you share by email or chat, and connect links created by agents over MCP, stop working.
+With the flag on, a session can only be used from the browser that received the cookie. A browser holds one binding at a time, so creating a new session replaces the binding of an older one in the same browser. Connect links you share by email or chat, and connect links created by agents over MCP, stop working.
 
 The flag also enforces the OAuth state cookie check for flows started from a connect session, so the provider approval page cannot be handed to another browser either.
 
