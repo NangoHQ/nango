@@ -28,7 +28,7 @@ const connectSession = { id: 42 } as ConnectSession;
 const key = resolveBindingKey({ secret: 'test-secret', dek: '' })!;
 
 async function run({ locals, cookies }: { locals: Partial<RequestLocals>; cookies?: Record<string, string> | undefined }) {
-    const req = { cookies } as unknown as Request;
+    const req = { cookies, get: () => undefined } as unknown as Request;
     const res = {
         locals,
         status: vi.fn().mockReturnThis(),
@@ -65,6 +65,23 @@ describe('connectSessionBrowserBinding', () => {
         const { next, status } = await run({ locals: { authType: 'connectSession', account, connectSession } });
         expect(next).toHaveBeenCalled();
         expect(status).not.toHaveBeenCalled();
+    });
+
+    it('passes through when the flag is off and the cookie belongs to another session', async () => {
+        flag(false);
+        const cookies = { [CONNECT_SESSION_BINDING_COOKIE]: computeBindingToken({ key, sessionId: 43 }) };
+        const { next, status } = await run({ locals: { authType: 'connectSession', account, connectSession }, cookies });
+        expect(next).toHaveBeenCalled();
+        expect(status).not.toHaveBeenCalled();
+    });
+
+    it('does not read the flag when the cookie matches', async () => {
+        const isEnabled = vi.fn();
+        vi.spyOn(featureFlags, 'getFlags').mockReturnValue({ isConnectSessionBrowserBindingEnabled: isEnabled } as unknown as featureFlags.Flags);
+        const cookies = { [CONNECT_SESSION_BINDING_COOKIE]: computeBindingToken({ key, sessionId: 42 }) };
+        const { next } = await run({ locals: { authType: 'connectSession', account, connectSession }, cookies });
+        expect(next).toHaveBeenCalled();
+        expect(isEnabled).not.toHaveBeenCalled();
     });
 
     it('rejects with 401 when the flag is on and the cookie is missing', async () => {

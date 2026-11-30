@@ -1,6 +1,5 @@
 import * as z from 'zod';
 
-import { getFlags } from '@nangohq/feature-flags';
 import { EndUserMapper } from '@nangohq/shared';
 import { getLogger, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
@@ -140,7 +139,7 @@ export async function generateSession(
         return;
     }
 
-    const browserBindingToken = await buildBrowserBindingToken({ accountUuid: account.uuid, sessionId: result.value.sessionId });
+    const browserBindingToken = buildBrowserBindingToken(result.value.sessionId);
     // The dashboard calls us from the browser that will open the flow, so we can bind it ourselves.
     if (browserBindingToken && setBindingCookie) {
         res.cookie(CONNECT_SESSION_BINDING_COOKIE, browserBindingToken, {
@@ -177,20 +176,13 @@ export function toIntegrationsConfigDefaults(
 }
 
 /**
- * Token the customer's backend must set as a cookie on the Nango host in the end user's browser.
- * Only issued when the `connect-session-browser-binding` flag is on for the account.
+ * Token the customer's backend sets as a cookie on the Nango host in the end user's browser.
+ * Always issued so binding can be measured before `connect-session-browser-binding` enforces it.
+ * Null only when the instance has no key to sign with.
  */
-export async function buildBrowserBindingToken({ accountUuid, sessionId }: { accountUuid: string; sessionId: number }): Promise<string | null> {
-    const enabled = await getFlags().isConnectSessionBrowserBindingEnabled(accountUuid);
-    if (!enabled) {
-        return null;
-    }
+export function buildBrowserBindingToken(sessionId: number): string | null {
     const key = resolveBindingKey({ secret: envs.NANGO_CONNECT_SESSION_BINDING_SECRET, dek: dek.get() });
-    if (!key) {
-        logger.error('connect-session-browser-binding is enabled but no signing key is configured; browser_binding_token not issued');
-        return null;
-    }
-    return computeBindingToken({ key, sessionId });
+    return key ? computeBindingToken({ key, sessionId }) : null;
 }
 
 export function createConnectSessionErrorToHttp(error: connectSessionService.CreateConnectSessionError): Reply {

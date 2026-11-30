@@ -62,7 +62,7 @@ export const postConnectSessionsReconnect = asyncWrapperWithEnvironment<PostPubl
         return;
     }
 
-    const browserBindingToken = await buildBrowserBindingToken({ accountUuid: account.uuid, sessionId: result.value.sessionId });
+    const browserBindingToken = buildBrowserBindingToken(result.value.sessionId);
 
     res.status(201).send({
         data: {

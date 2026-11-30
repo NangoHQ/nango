@@ -4,6 +4,7 @@ import { getLogger, metrics } from '@nangohq/utils';
 
 import { dek, envs } from '../env.js';
 import { CONNECT_SESSION_BINDING_COOKIE, resolveBindingKey, verifyBindingToken } from '../utils/connectSessionBinding.js';
+import { normalizeHeaderTag, SEC_FETCH_SITE_VALUES } from '../utils/secFetch.js';
 
 import type { RequestLocals } from '../utils/express.js';
 import type { NextFunction, Request, Response } from 'express';
@@ -11,10 +12,9 @@ import type { NextFunction, Request, Response } from 'express';
 const logger = getLogger('ConnectSessionBindingMiddleware');
 
 /**
- * Enforce that a connect-session authenticated browser request comes from the browser the
- * session was issued to. Must run after a connect session auth middleware and after
- * `cookieParser()`. No-op for other auth types and when the flag is off, so default behaviour
- * is unchanged.
+ * Check that a connect-session authenticated browser request comes from the browser the session
+ * was issued to. Always measured, only enforced when `connect-session-browser-binding` is on.
+ * Must run after a connect session auth middleware and after `cookieParser()`.
  */
 export async function connectSessionBrowserBinding(req: Request, res: Response<any, Partial<RequestLocals>>, next: NextFunction) {
     const { authType, account, connectSession } = res.locals;
@@ -23,31 +23,35 @@ export async function connectSessionBrowserBinding(req: Request, res: Response<a
         return;
     }
 
-    const enabled = await getFlags().isConnectSessionBrowserBindingEnabled(account.uuid);
-    if (!enabled) {
+    const key = resolveBindingKey({ secret: envs.NANGO_CONNECT_SESSION_BINDING_SECRET, dek: dek.get() });
+    const received = (req.cookies as Record<string, string> | undefined)?.[CONNECT_SESSION_BINDING_COOKIE];
+    const result = !key ? 'unavailable' : !received ? 'missing' : verifyBindingToken({ key, sessionId: connectSession.id, received }) ? 'ok' : 'mismatch';
+
+    if (result === 'ok') {
+        metrics.increment(metrics.Types.AUTH_CONNECT_SESSION_BROWSER_BINDING, 1, { account_id: account.id, result });
         next();
         return;
     }
 
-    const key = resolveBindingKey({ secret: envs.NANGO_CONNECT_SESSION_BINDING_SECRET, dek: dek.get() });
-    if (!key) {
-        // Fail closed: the flag asks for binding but the instance cannot sign tokens.
+    const enforced = await getFlags().isConnectSessionBrowserBindingEnabled(account.uuid);
+    // `cross-site` = a popup opened from the customer's app, `none` = a link pasted or opened outside any page.
+    metrics.increment(metrics.Types.AUTH_CONNECT_SESSION_BROWSER_BINDING, 1, {
+        account_id: account.id,
+        result,
+        enforced: String(enforced),
+        sec_fetch_site: normalizeHeaderTag(req.get('sec-fetch-site'), SEC_FETCH_SITE_VALUES)
+    });
+
+    if (!enforced) {
+        next();
+        return;
+    }
+
+    if (result === 'unavailable') {
         logger.error('connect-session-browser-binding is enabled but no signing key is configured');
-        metrics.increment(metrics.Types.AUTH_CONNECT_SESSION_BROWSER_BINDING, 1, { account_id: account.id, result: 'unavailable' });
         errorManager.errRes(res, 'connect_session_browser_binding_unavailable');
         return;
     }
 
-    const received = (req.cookies as Record<string, string> | undefined)?.[CONNECT_SESSION_BINDING_COOKIE];
-    const ok = verifyBindingToken({ key, sessionId: connectSession.id, received });
-    metrics.increment(metrics.Types.AUTH_CONNECT_SESSION_BROWSER_BINDING, 1, {
-        account_id: account.id,
-        result: ok ? 'ok' : received ? 'mismatch' : 'missing'
-    });
-    if (!ok) {
-        errorManager.errRes(res, 'connect_session_browser_mismatch');
-        return;
-    }
-
-    next();
+    errorManager.errRes(res, 'connect_session_browser_mismatch');
 }
