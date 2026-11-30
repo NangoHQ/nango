@@ -436,6 +436,18 @@ describe(`POST ${route}`, () => {
             expect(await userService.getUserByEmail(email)).toBeNull();
         });
 
+        it('should fail without signing up when WorkOS cannot load the organization', async () => {
+            const organizationId = `org_${nanoid()}`;
+            const email = `${nanoid()}@acme.example.com`;
+            workosMocks.get.mockRejectedValue(new Error('WorkOS unavailable'));
+            workosMocks.authenticateWithCode.mockResolvedValue({ user: { email, firstName: 'Sso', lastName: 'User' }, organizationId });
+
+            const callbackRes = await fetch(`${api.url}/api/v1/login/callback?code=oauth_code_123`, { redirect: 'manual' });
+
+            expect(callbackRes.status).toBe(500);
+            expect(await userService.getUserByEmail(email)).toBeNull();
+        });
+
         it('should join the account whose UUID is the WorkOS organization external ID', async () => {
             const organizationId = `org_${nanoid()}`;
             const linked = await seeders.createAccount();

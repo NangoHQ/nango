@@ -2,7 +2,7 @@ import * as z from 'zod';
 
 import db from '@nangohq/database';
 import { acceptInvitation, accountService, expirePreviousInvitations, getInvitation, userService, validateInvitation } from '@nangohq/shared';
-import { basePublicUrl, flagHasUsage, nanoid, report } from '@nangohq/utils';
+import { basePublicUrl, Err, flagHasUsage, nanoid, Ok, report } from '@nangohq/utils';
 
 import { envs } from '../../../../env.js';
 import { parseAnalyticsSessionId } from '../../../../middleware/productTracking.middleware.js';
@@ -14,7 +14,7 @@ import { signupAdvertisingFromRequest } from '../../../../utils/signupAdvertisin
 import { loginOrStartPendingMfa } from '../mfa/login.js';
 import { isOAuthConsentReturnTo, safeReturnTo } from '../returnTo.js';
 
-import type { DBInvitation, DBTeam, SignupAcquisition } from '@nangohq/types';
+import type { DBInvitation, DBTeam, Result, SignupAcquisition } from '@nangohq/types';
 import type { User, WorkOS } from '@workos-inc/node';
 import type { Request, Response } from 'express';
 
@@ -212,8 +212,13 @@ export async function finalizeManagedAuthentication({
             // The organization's WorkOS external ID, set by Nango in the WorkOS dashboard to the account UUID,
             // decides which account SSO users join.
             const linkedAccount = await getAccountLinkedToOrganization(workos, organizationId);
-            if (!linkedAccount) {
-                report(new Error('sso_organization_not_linked'), { organizationId });
+            if (linkedAccount.isErr()) {
+                report(linkedAccount.error, { organizationId });
+                if (linkedAccount.error.reason === 'workos_request_failed') {
+                    res.status(500).send({ error: { code: 'server_error', message: 'Failed to load SSO organization' } });
+                    return;
+                }
+
                 clearManagedAuthEmailVerification(req);
                 req.audit = { ...req.audit, managedSignup: false };
 
@@ -223,7 +228,7 @@ export async function finalizeManagedAuthentication({
                 return;
             }
 
-            account = linkedAccount;
+            account = linkedAccount.value;
             isNewTeam = false;
             await expirePreviousInvitations({ accountId: account.id, email: authorizedUser.email, trx: db.knex });
         } else {
@@ -319,16 +324,42 @@ export async function finalizeManagedAuthentication({
 
 const workosOrganizationSchema = z.object({ external_id: z.string().uuid().nullish() });
 
+type OrganizationLinkFailure = 'workos_request_failed' | 'invalid_organization_payload' | 'external_id_missing' | 'account_not_found';
+
+class OrganizationLinkError extends Error {
+    constructor(
+        public readonly reason: OrganizationLinkFailure,
+        options?: { cause?: unknown }
+    ) {
+        super(`sso_organization_not_linked: ${reason}`, options);
+        this.name = 'OrganizationLinkError';
+    }
+}
+
 /**
  * WorkOS SDK 6.x drops `external_id` from organizations, so read the raw API response.
  */
-async function getAccountLinkedToOrganization(workos: Pick<WorkOS, 'get'>, organizationId: string): Promise<DBTeam | null> {
-    const { data } = await workos.get<unknown>(`/organizations/${encodeURIComponent(organizationId)}`);
-    const parsed = workosOrganizationSchema.safeParse(data);
-    if (!parsed.success || !parsed.data.external_id) {
-        return null;
+async function getAccountLinkedToOrganization(workos: Pick<WorkOS, 'get'>, organizationId: string): Promise<Result<DBTeam, OrganizationLinkError>> {
+    let data: unknown;
+    try {
+        ({ data } = await workos.get<unknown>(`/organizations/${encodeURIComponent(organizationId)}`));
+    } catch (err) {
+        return Err(new OrganizationLinkError('workos_request_failed', { cause: err }));
     }
-    return await accountService.getAccountByUUID(parsed.data.external_id);
+
+    const parsed = workosOrganizationSchema.safeParse(data);
+    if (!parsed.success) {
+        return Err(new OrganizationLinkError('invalid_organization_payload', { cause: parsed.error }));
+    }
+    if (!parsed.data.external_id) {
+        return Err(new OrganizationLinkError('external_id_missing'));
+    }
+
+    const account = await accountService.getAccountByUUID(parsed.data.external_id);
+    if (!account) {
+        return Err(new OrganizationLinkError('account_not_found'));
+    }
+    return Ok(account);
 }
 
 function respondWithSuccess(res: Response, url: string, responseMode: 'json' | 'redirect') {
