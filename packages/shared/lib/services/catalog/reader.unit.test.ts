@@ -283,7 +283,7 @@ describe('CatalogReader', () => {
         expect(reader.getAction('gitlab', 'create-issue')?.name).toBe('create-issue');
     });
 
-    it('builds a provider from the source on each call, and indexes UUIDs once', () => {
+    it('builds a provider once per source entry, and indexes UUIDs once', () => {
         let entry = integration({ functions: [nativeFunction()] });
         const source: CatalogSource = { getEntry: () => entry, listProvidersWithFunctions: () => ['github'] };
         const listProvidersWithFunctions = vi.spyOn(source, 'listProvidersWithFunctions');
@@ -296,6 +296,9 @@ describe('CatalogReader', () => {
         expect(reader.getFunctionByUuid(uuid)).toStrictEqual(entries[1]);
         expect(reader.getFunctionByUuid(uuid)).toStrictEqual(entries[1]);
         expect(listProvidersWithFunctions).toHaveBeenCalledTimes(1);
+        expect(reader.listEntries('github')[1]).toBe(entries[1]);
+        // A new list each time, so a caller changing one can't change the next
+        expect(reader.listEntries('github')).not.toBe(entries);
 
         // What the catalog store returns after evicting a provider and reading its file again
         entry = integration({ functions: [nativeFunction({ description: 'Changed' })] });
