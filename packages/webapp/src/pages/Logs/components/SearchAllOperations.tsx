@@ -322,13 +322,16 @@ export const SearchAllOperations: React.FC<Props> = ({
                 </div>
             )}
             {flatData.length > 0 && hasNextPage && !manualLoadMore && isFetchingNextPage && (
-                <div className="flex items-center justify-center gap-2 p-4 type-text-regular-xs text-text-secondary" role="status">
+                <div className="flex items-center gap-2 px-5 py-3 type-text-regular-xs text-text-muted" role="status">
                     <LoaderCircle aria-hidden className="size-3.5 animate-spin text-icon-secondary" />
                     Loading older operations…
                 </div>
             )}
+            {flatData.length > 0 && hasNextPage && !manualLoadMore && !isFetchingNextPage && (
+                <div className="px-5 py-3 type-text-regular-xs text-text-muted">Older operations load as you scroll.</div>
+            )}
             {flatData.length > 0 && !hasNextPage && (
-                <div className="p-4 text-center type-text-regular-xs text-text-muted">No older operations in this time range</div>
+                <div className="px-5 py-3 type-text-regular-xs text-text-muted">No older operations in this time range.</div>
             )}
 
             {!isLoading && flatData.length <= 0 && (
