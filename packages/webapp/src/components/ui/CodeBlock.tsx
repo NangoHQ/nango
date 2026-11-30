@@ -120,7 +120,7 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
         }
         for (const line of codeRef.current.querySelectorAll<HTMLElement>('.codeblock-line')) {
             const leading = line.textContent?.match(/^[ \t]*/)?.[0] ?? '';
-            const indent = [...leading].reduce((width, char) => width + (char === '\t' ? 8 : 1), 0);
+            const indent = [...leading].reduce((width, char) => (char === '\t' ? width + 8 - (width % 8) : width + 1), 0);
             const hang = wrapLines ? `${indent + 2}ch` : '';
             line.style.paddingLeft = hang;
             line.style.textIndent = hang && `-${hang}`;
