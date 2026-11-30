@@ -30,13 +30,13 @@ export interface CatalogProviderCandidate {
     displayName: string;
 }
 
-const SearchRank = {
-    exactSlug: 0,
-    exactDisplayName: 1,
-    slugPrefix: 2,
-    displayNamePrefix: 3,
-    substring: 4
-} as const;
+const rankedMatchers: ((query: string, slug: string, displayName: string) => boolean)[] = [
+    (query, slug) => slug === query,
+    (query, _slug, displayName) => displayName === query,
+    (query, slug) => slug.startsWith(query),
+    (query, _slug, displayName) => displayName.startsWith(query),
+    (query, slug, displayName) => slug.includes(query) || displayName.includes(query)
+];
 
 export function normalizeSearch(value: string): string {
     return value
@@ -49,22 +49,8 @@ function getSearchRank(normalizedQuery: string, candidate: CatalogProviderCandid
     const slug = normalizeSearch(candidate.name);
     const displayName = normalizeSearch(candidate.displayName);
 
-    if (slug === normalizedQuery) {
-        return SearchRank.exactSlug;
-    }
-    if (displayName === normalizedQuery) {
-        return SearchRank.exactDisplayName;
-    }
-    if (slug.startsWith(normalizedQuery)) {
-        return SearchRank.slugPrefix;
-    }
-    if (displayName.startsWith(normalizedQuery)) {
-        return SearchRank.displayNamePrefix;
-    }
-    if (slug.includes(normalizedQuery) || displayName.includes(normalizedQuery)) {
-        return SearchRank.substring;
-    }
-    return null;
+    const rank = rankedMatchers.findIndex((matches) => matches(normalizedQuery, slug, displayName));
+    return rank === -1 ? null : rank;
 }
 
 export function rankProviders<T extends CatalogProviderCandidate>(candidates: T[], search: string | undefined): T[] {

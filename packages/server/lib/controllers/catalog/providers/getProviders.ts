@@ -16,7 +16,7 @@ const validationQuery = z
             .trim()
             .min(1)
             .max(255)
-            .refine((search) => normalizeSearch(search).length > 0, { message: 'search must contain at least one Latin letter (a-z) or digit' })
+            .refine((search) => normalizeSearch(search).length > 0, { message: 'search must contain at least one letter (A-Z) or digit' })
             .optional(),
         ...paginationQueryFields
     })

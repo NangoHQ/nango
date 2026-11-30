@@ -112,11 +112,4 @@ describe(`GET ${route}`, () => {
         expect(res.res.status).toBe(400);
         expect(res.json.error.code).toBe('invalid_query_params');
     });
-
-    it('returns a JSON 404 for unknown catalog paths', async () => {
-        const res = await fetch(`${api.url}/catalog/unknown`);
-
-        expect(res.status).toBe(404);
-        expect(await res.json()).toStrictEqual({ error: { code: 'not_found', message: 'Not found' } });
-    });
 });

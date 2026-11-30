@@ -292,9 +292,6 @@ publicAPI.route('/webhook/:environmentUuid/:providerConfigKey').post(webhookIngr
 publicAPI.use('/catalog', jsonContentTypeMiddleware);
 publicAPI.route('/catalog/providers').get(rateLimiterMiddleware, getPublicCatalogProviders);
 publicAPI.route('/catalog/providers/:provider').get(rateLimiterMiddleware, getPublicCatalogProvider);
-publicAPI.use('/catalog', (_req, res) => {
-    res.status(404).json({ error: { code: 'not_found', message: 'Not found' } });
-});
 
 publicAPI.use('/providers', jsonContentTypeMiddleware);
 publicAPI.route('/providers').get(connectSessionOrEnvAuth, withEnvironmentTarget, acceptLanguageMiddleware, getPublicProviders);
