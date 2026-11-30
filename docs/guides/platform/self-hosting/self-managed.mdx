@@ -474,16 +474,21 @@ NANGO_CONNECT_SESSION_BINDING_SECRET=<random-secret>
 `POST /connect/sessions` and `POST /connect/sessions/reconnect` return a `browser_binding_token`. Your backend must set it as a cookie on the Nango host in the end user's browser before the frontend opens the flow, for example:
 
 ```
-Set-Cookie: nango_connect_session_binding=<browser_binding_token>; Domain=<nango-host>; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=1800
+Set-Cookie: nango_connect_session_binding=<browser_binding_token>; Domain=example.com; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=1800
 ```
 
-With the flag on, `GET /oauth/connect/:providerConfigKey` rejects the session with `401 connect_session_browser_mismatch` unless the cookie matches. `SameSite=Lax` is required: the authorization popup is a top-level navigation from your application's origin, which `SameSite=Strict` cookies are not sent on. The frontend SDK and Connect UI need no changes. Sessions created from the Nango dashboard set the cookie themselves.
-
-With the flag off, the cookie is checked but never enforced, and every check is counted in the `nango.server.auth.connect_session.browser_binding` metric. Set the cookie first, confirm `result:ok` in the metric, then turn the flag on.
+`Domain` must be the parent domain your application and Nango share. For example, use `example.com` when your application runs on `app.example.com` and Nango on `nango.example.com`. Browsers drop a cookie whose `Domain` is a different host than the one setting it.
 
 With the flag on, a session can only be used from the browser that received the cookie. Connect links you share by email or chat, and connect links created by agents over MCP, stop working.
 
-The `env` flag provider applies the flag to every account. To exclude specific accounts, serve the flag from Unleash and target on `accountUuid`.
+The flag also enforces the OAuth state cookie check for flows started from a connect session, so the provider approval page cannot be handed to another browser either.
+
+Limits:
+
+- OAuth 1 and plugin install flows don't use the OAuth state cookie, so their provider approval page can still be completed in another browser
+- `/api-auth/*`, `/auth/*` and `/oauth2/auth/*` (API key, basic, client credentials and other non-redirect flows) are not bound
+
+The `env` flag provider applies the flag to every account.
 
 ### Server URL, callback URL, and custom domains
 

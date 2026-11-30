@@ -1342,7 +1342,11 @@ class OAuthController {
                     });
                 } else {
                     // Flag off (default) => keep current behaviour (measure only); on => reject below.
-                    const enforced = await getFlags().isOAuthStateCookieEnforced(account.uuid);
+                    // Connect session browser binding implies it: without it, a bound browser could start the flow and
+                    // hand the provider approval URL to someone else.
+                    const enforced =
+                        (await getFlags().isOAuthStateCookieEnforced(account.uuid)) ||
+                        (Boolean(session.connectSessionId) && (await getFlags().isConnectSessionBrowserBindingEnabled(account.uuid)));
                     // How the callback reached us: `navigate`/`document` = a real top-level browser redirect (so a
                     // missing cookie points to an iframe/3p-cookie/expiry issue), `cors`/`empty` = a fetch/XHR
                     // forward, and absent = a non-browser server-side call. The rest corroborate that classification.
