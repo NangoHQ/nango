@@ -460,6 +460,29 @@ With the flag on, a callback forwarded from your backend or sent by a `fetch` re
 
 The check covers OAuth 2 based flows, including MCP OAuth. It does not apply to App, OAuth 1, or plugin install flows.
 
+#### Connect session browser binding
+
+By default a connect session token is a bearer credential: any browser that opens a URL containing it can complete the authorization flow, and the resulting connection is attributed to the `end_user` / `tags` of whoever created the session. When your application and Nango are served from the same site, you can bind each session to the browser it was issued to with the `connect-session-browser-binding` flag:
+
+```bash
+NANGO_FLAG_PROVIDER=env
+NANGO_FEATURE_FLAG_CONNECT_SESSION_BROWSER_BINDING=true
+# Optional. Defaults to a key derived from NANGO_ENCRYPTION_KEY.
+NANGO_CONNECT_SESSION_BINDING_SECRET=<random-secret>
+```
+
+With the flag on, `POST /connect/sessions` and `POST /connect/sessions/reconnect` return an extra `browser_binding_token`. Your backend must set it as a cookie on the Nango host in the end user's browser before the frontend opens the flow, for example:
+
+```
+Set-Cookie: nango_connect_session_binding=<browser_binding_token>; Domain=<nango-host>; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=1800
+```
+
+`GET /oauth/connect/:providerConfigKey` then rejects the session with `401 connect_session_browser_mismatch` unless the cookie matches. `SameSite=Lax` is required: the authorization popup is a top-level navigation from your application's origin, which `SameSite=Strict` cookies are not sent on. The frontend SDK and Connect UI need no changes. Sessions created from the Nango dashboard set the cookie themselves.
+
+With the flag on, a session can only be used from the browser that received the cookie. Connect links you share by email or chat, and connect links created by agents over MCP, stop working.
+
+The `env` flag provider applies the flag to every account. To exclude specific accounts, serve the flag from Unleash and target on `accountUuid`.
+
 ### Server URL, callback URL, and custom domains
 
 Add server environment variables for the instance URL and port in the `.env` file or directly in your hosting provider:

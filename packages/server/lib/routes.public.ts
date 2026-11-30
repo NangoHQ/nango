@@ -141,6 +141,7 @@ import {
 } from './middleware/audit/index.js';
 import { catalogCodeRateLimit } from './middleware/catalogCodeRateLimit.middleware.js';
 import { cliMaxVersion, cliMinVersion } from './middleware/cliVersionCheck.js';
+import { connectSessionBrowserBinding } from './middleware/connectSessionBinding.middleware.js';
 import { egressMeterMiddleware } from './middleware/egress-meter.middleware.js';
 import { apiAuth, envAuth } from './middleware/env-auth.js';
 import { withEnvironmentTarget } from './middleware/environment-target.middleware.js';
@@ -263,7 +264,11 @@ publicAPI.route('/oauth/client-metadata/:environmentUuid/:providerConfigKey').ge
 publicAPI.route('/app-auth/connect').get(auditConnectionCreated, appAuthController.connect.bind(appAuthController));
 
 publicAPI.use('/oauth', jsonContentTypeMiddleware);
-publicAPI.route('/oauth/connect/:providerConfigKey').get(connectSessionOrPublicAuth, oauthController.oauthRequest.bind(oauthController));
+// Top-level browser navigation: the browser-binding cookie is always sent here, so this is where a
+// connect session is checked against the browser it was issued to (flag `connect-session-browser-binding`).
+publicAPI
+    .route('/oauth/connect/:providerConfigKey')
+    .get(cookieParser(), connectSessionOrPublicAuth, connectSessionBrowserBinding, oauthController.oauthRequest.bind(oauthController));
 publicAPI
     .route('/oauth2/auth/:providerConfigKey')
     .post(connectSessionOrPublicAuth, auditConnectionCreated, oauthController.oauth2RequestCC.bind(oauthController));

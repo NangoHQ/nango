@@ -7,7 +7,7 @@ import { connectionIdSchema, providerConfigKeySchema } from '../../helpers/valid
 import * as connectSessionService from '../../services/connectSession.service.js';
 import { asyncWrapperWithEnvironment } from '../../utils/asyncWrapper.js';
 import { mapDeprecatedConnectionConfigWebhookUrl } from './mapDeprecatedConnectionConfigWebhookUrl.js';
-import { createConnectSessionErrorToHttp, bodySchema as originalBodySchema, toIntegrationsConfigDefaults } from './postSessions.js';
+import { buildBrowserBindingToken, createConnectSessionErrorToHttp, bodySchema as originalBodySchema, toIntegrationsConfigDefaults } from './postSessions.js';
 
 import type { PostPublicConnectSessionsReconnect } from '@nangohq/types';
 
@@ -62,11 +62,14 @@ export const postConnectSessionsReconnect = asyncWrapperWithEnvironment<PostPubl
         return;
     }
 
+    const browserBindingToken = await buildBrowserBindingToken({ accountUuid: account.uuid, sessionId: result.value.sessionId });
+
     res.status(201).send({
         data: {
             token: result.value.token,
             connect_link: result.value.connectLink,
-            expires_at: result.value.expiresAt.toISOString()
+            expires_at: result.value.expiresAt.toISOString(),
+            ...(browserBindingToken ? { browser_binding_token: browserBindingToken } : {})
         }
     });
 });

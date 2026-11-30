@@ -70,6 +70,13 @@ export type PostConnectSessions = ApiEndpoint<{
             token: string;
             connect_link: string;
             expires_at: string;
+            /**
+             * Only present when the `connect-session-browser-binding` flag is enabled.
+             * Your backend must set it as an HttpOnly cookie named `nango_connect_session_binding`
+             * on the Nango host in the end user's browser; Nango then refuses to start an
+             * authorization flow for this session from any other browser.
+             */
+            browser_binding_token?: string;
         };
     };
 }>;
@@ -93,6 +100,8 @@ export type PostPublicConnectSessionsReconnect = ApiEndpoint<{
             token: string;
             connect_link: string;
             expires_at: string;
+            /** See {@link PostConnectSessions}. */
+            browser_binding_token?: string;
         };
     };
 }>;

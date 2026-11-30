@@ -32,7 +32,12 @@ const CONNECTIONS: AgentSessionResolvedConnections = {
 
 const SLACK_CREATED_IN_SESSION = { integrationId: 'slack', provider: 'slack', connectionId: 'slack-new', internalConnectionId: 12, configId: 22 };
 
-const CONNECT_SESSION = { token: 'nango_connect_session_abc', connectLink: 'https://connect.nango.dev/abc', expiresAt: new Date('2026-09-22T10:00:00.000Z') };
+const CONNECT_SESSION = {
+    sessionId: 1,
+    token: 'nango_connect_session_abc',
+    connectLink: 'https://connect.nango.dev/abc',
+    expiresAt: new Date('2026-09-22T10:00:00.000Z')
+};
 
 function context(createConnection: AgentSessionCreateConnectionConfig = { enabled: true, tags: {} }): AgentSessionMcpContext {
     const session: AgentSession = {
