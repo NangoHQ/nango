@@ -241,6 +241,7 @@ export const ShowOperation: React.FC<{ operationId: string; actions: (options: P
                     <span className="truncate type-code-regular-sm text-text-secondary">{operationId}</span>
                 </PanelHeader>
                 <EmptyState
+                    className="px-8 pt-12 pb-30"
                     icon={<Clock />}
                     title="This operation isn't available"
                     description="Operations are deleted after 15 days. If this link is newer, it may be from another environment."
@@ -262,11 +263,12 @@ export const ShowOperation: React.FC<{ operationId: string; actions: (options: P
             <>
                 <PanelHeader actions={actions({ navigation: true, copyLink: false })}>{listed && <OperationHeading operation={listed} />}</PanelHeader>
                 <EmptyState
+                    className="px-8 pt-12 pb-30"
                     icon={<CircleAlert />}
                     title="Couldn't load this operation"
                     description="Its details, payload and logs didn't load. Try again in a moment."
                     detail={
-                        <div className="flex items-center gap-1 type-code-regular-xs text-text-secondary">
+                        <div className="flex items-center gap-1 type-code-regular-sm text-text-muted">
                             {operationId}
                             <CopyButton value={operationId} size="xs" label="Copy operation ID" tooltip="Copy" />
                         </div>
