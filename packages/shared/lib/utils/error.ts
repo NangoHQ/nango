@@ -261,6 +261,11 @@ export class NangoError extends NangoInternalError {
                 this.message = `Token URL is missing or invalid.`;
                 break;
 
+            case 'provider_host_not_allowed':
+                this.status = 400;
+                this.message = `The URL host is not allowed for this provider.`;
+                break;
+
             case 'provider_config_creation_failure':
                 this.status = 500;
                 this.message = `Failed to create the Provider Configuration. Please try again.`;
@@ -728,6 +733,16 @@ export class NangoError extends NangoInternalError {
                 this.message = `An internal error occurred during the script execution`;
                 break;
 
+            case 'invalid_inline_source':
+                this.status = 400;
+                this.message = 'The inline code is not a valid function body';
+                break;
+
+            case 'agent_session_result_not_found':
+                this.status = 404;
+                this.message = 'The stored agent session result was not found';
+                break;
+
             case 'wsse_token_generation_error':
                 this.status = 500;
                 this.message = `An error occurred while generating an WSSE token`;
@@ -826,6 +841,11 @@ export class NangoError extends NangoInternalError {
             case 'function_runtime_other':
                 this.status = 500;
                 this.message = 'An unknown error occurred with the function runtime';
+                break;
+
+            case 'function_runtime_event_age_exceeded':
+                this.status = 500;
+                this.message = 'The function was not started because it waited too long to run';
                 break;
 
             case 'execution_timeout':
