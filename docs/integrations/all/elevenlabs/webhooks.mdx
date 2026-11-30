@@ -12,7 +12,7 @@ description: 'Learn how to receive real-time ElevenLabs conversation events in y
 
 ElevenLabs payloads don't say which workspace they come from. So each connection needs its own webhook in ElevenLabs and its own `webhookSecret` in Nango. Deliveries without a valid signature are rejected.
 
-Retries are off by default in ElevenLabs. If you turn them on, the last retry comes about 40 minutes after the first attempt, and ElevenLabs doesn't say whether a retry is signed again. A retry that keeps the first attempt's signature is rejected, as ElevenLabs' own SDK would reject it.
+Retries are off by default in ElevenLabs. If you turn them on, the last retry comes about 40 minutes after the first attempt, and ElevenLabs doesn't say whether a retry is signed again. A retry that keeps the first attempt's signature is accepted only while it arrives within 30 minutes of that signature, so later retries are rejected, as ElevenLabs' own SDK would reject them.
 
 ## Setup
 
