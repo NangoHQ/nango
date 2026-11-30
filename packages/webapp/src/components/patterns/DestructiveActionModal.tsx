@@ -121,7 +121,6 @@ export const DestructiveActionModal: React.FC<DestructiveActionModalProps> = ({
                 <AlertDialogFooter>
                     <AlertDialogCancel disabled={isSubmitting}>{cancelButtonText}</AlertDialogCancel>
                     <Button type="submit" form={formId} variant="danger" size="sm" loading={isSubmitting} disabled={!isConfirmed}>
-
                         {confirmButtonText}
                     </Button>
                 </AlertDialogFooter>
