@@ -3,7 +3,6 @@ import { useState } from 'react';
 
 import { Badge, Button } from '@nangohq/design-system';
 
-import { SlackIcon } from '@/assets/SlackIcon';
 import { PermissionGate } from '@/components/patterns/PermissionGate';
 import { useConfirmDialog } from '@/hooks/useConfirmDialog';
 import { useEnvironment, usePatchEnvironment } from '@/hooks/useEnvironment';
@@ -70,18 +69,14 @@ export const SlackAlertsSettings: React.FC = () => {
     if (!isConnected) {
         return (
             <SettingsCard title="Slack">
-                <div className="flex flex-wrap items-center gap-4">
-                    <span className="flex size-10 items-center justify-center rounded-ds-sm bg-surface-panel-inset">
-                        <SlackIcon className="size-5" />
-                    </span>
-                    <div className="flex min-w-50 flex-1 flex-col">
-                        <span className="type-text-medium-sm text-text-strong">Not connected</span>
-                        <span className="type-text-regular-sm text-text-secondary">Get failed connections and syncs in a Slack channel.</span>
-                    </div>
+                <div className="flex flex-col items-start gap-3">
+                    <p className="type-text-regular-sm text-text-secondary">
+                        Post an alert to a Slack channel when a sync, action or webhook fails in this environment.
+                    </p>
                     <PermissionGate condition={canEditEnvironment}>
                         {(allowed) => (
-                            <Button variant="primary" disabled={!allowed} loading={busy} onClick={() => void slackConnect()}>
-                                Connect to Slack
+                            <Button variant="primary" size="sm" disabled={!allowed} loading={busy} onClick={() => void slackConnect()}>
+                                Connect
                             </Button>
                         )}
                     </PermissionGate>
