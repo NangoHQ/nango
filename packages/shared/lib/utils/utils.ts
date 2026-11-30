@@ -648,8 +648,42 @@ function getLeadingUrlKeys(template: string): Set<string> {
     return keys;
 }
 
+/**
+ * Encodes a value that fills the whole host (`https://${connectionConfig.domain}/token`). The caller already picks
+ * the entire host there, so a path (`my-server.com:50000/b1s/v1`) and a leading scheme are let through. Everything
+ * that could start a query, fragment or userinfo is still encoded.
+ */
+function encodeWholeHostValue(value: unknown): string {
+    const withoutScheme = String(value)
+        .replace(/^https?:\/\//i, '')
+        .replace(/\/+$/, '');
+    return encodeURIComponent(withoutScheme).replace(/%3A/gi, ':').replace(/%2F/gi, '/');
+}
+
+/**
+ * Points every placeholder that fills the whole host at its own key, so its value can be encoded with
+ * `encodeWholeHostValue`. Partial hosts (`${subdomain}.zendesk.com`) keep the strict encoding.
+ */
+function splitWholeHostPlaceholders(template: string, config: Record<string, any>): { template: string; params: Record<string, string> } {
+    const params: Record<string, string> = {};
+    let index = 0;
+    const rewritten = template.replace(/:\/\/\$\{([^{}]+)\}(?=\/|\s*\|\||\s*$)/g, (match, key: string) => {
+        const value = (config[key] as unknown) ?? get(config, key);
+        if (typeof value !== 'string' && typeof value !== 'number') {
+            return match;
+        }
+        if (value === '') {
+            return match;
+        }
+        const placeholder = `nangoWholeHost${index++}`;
+        params[placeholder] = encodeWholeHostValue(value);
+        return `://\${${placeholder}}`;
+    });
+    return { template: rewritten, params };
+}
+
 export function makeUrl(template: string, config: Record<string, any>, skipEncodeKeys: string[] = []): URL {
-    const cleanTemplate = template.replace(/connectionConfig\./g, '').replace(/credentials\./g, '');
+    let cleanTemplate = template.replace(/connectionConfig\./g, '').replace(/credentials\./g, '');
     let encodedParams: Record<string, unknown> = config;
     if (!skipEncodeKeys.includes('base_url')) {
         encodedParams = encodeUrlParameters(config);
@@ -658,6 +692,9 @@ export function makeUrl(template: string, config: Record<string, any>, skipEncod
                 encodedParams[key] = config[key] as unknown;
             }
         }
+        const wholeHost = splitWholeHostPlaceholders(cleanTemplate, config);
+        cleanTemplate = wholeHost.template;
+        encodedParams = { ...encodedParams, ...wholeHost.params };
     }
     const interpolatedUrl = interpolateStringFromObject(cleanTemplate, removeEmptyValues(encodedParams));
 
@@ -670,6 +707,32 @@ export function makeUrl(template: string, config: Record<string, any>, skipEncod
         return new URL(interpolatedUrl);
     } catch {
         throw new Error(`Invalid URL after interpolation: ${interpolatedUrl}. Template: ${template}`);
+    }
+}
+
+/**
+ * `makeUrl` as it was before the host hardening, decode-and-retry included. Only for integrations on the customer's
+ * own OAuth app with `NANGO_OAUTH_HOST_CHECK` set to `log` or `off` (see `makeOAuthUrl`).
+ */
+export function makeLegacyUrl(template: string, config: Record<string, any>, skipEncodeKeys: string[] = []): URL {
+    const cleanTemplate = template.replace(/connectionConfig\./g, '').replace(/credentials\./g, '');
+    const encodedParams = skipEncodeKeys.includes('base_url')
+        ? config
+        : Object.fromEntries(Object.entries(config).map(([key, value]) => [key, encodeURIComponent(String(value))]));
+    const interpolatedUrl = interpolateStringFromObject(cleanTemplate, removeEmptyValues(encodedParams));
+
+    if (interpolatedUrl.includes('${')) {
+        throw new Error(`Failed to interpolate URL template: ${template}. Missing config parameters.`);
+    }
+
+    try {
+        return new URL(interpolatedUrl);
+    } catch {
+        try {
+            return new URL(decodeURIComponent(interpolatedUrl));
+        } catch {
+            throw new Error(`Invalid URL after interpolation: ${interpolatedUrl}. Template: ${template}`);
+        }
     }
 }
 

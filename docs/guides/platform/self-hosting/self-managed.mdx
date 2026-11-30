@@ -666,13 +666,15 @@ Denylist matching is hostname-based and applies to redirect hops as well as the 
 
 Some providers build their OAuth authorization, token and refresh URLs from connection config values, such as a Salesforce `hostname` or a Zendesk `subdomain`. Nango checks these values against the provider's schema when a connection is created. For providers with a known set of domains (Salesforce, Typeform, Smartsheet, Intercom, Zendesk, Pipedrive, Zoho), it also checks that the OAuth URLs, and the URLs the provider returns (`instance_url`, `api_domain`), stay on those domains.
 
+Nango also encodes connection config values more strictly when it builds OAuth and token URLs, so a value can't move part of a URL into its host.
+
 `NANGO_OAUTH_HOST_CHECK` sets how strictly these checks apply. Restart the **server** after changing it.
 
 | Value | Behavior |
 | - | - |
 | `enforce` (default) | Reject OAuth flows, token refreshes and connection config values that fail the checks |
-| `log` | Allow them, and log a warning for each one that would be rejected |
-| `off` | Skip the checks |
+| `log` | Allow them, build URLs the pre-hardening way, and log a warning for each value or URL that would be rejected or built differently |
+| `off` | Skip the checks and build URLs the pre-hardening way |
 
 If you connect to one of these providers on a custom domain, set `NANGO_OAUTH_HOST_CHECK=log` when you upgrade, look for `OAuth host check failed` warnings in the server logs, then switch back to `enforce`.
 

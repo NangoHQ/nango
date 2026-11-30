@@ -8,9 +8,9 @@ import { axiosInstance, getLogger, stringifyError } from '@nangohq/utils';
 
 import { signJWT } from '../auth/jwt.js';
 import { assertSafeOAuthUrl, getOAuthAxiosRequestConfig } from '../services/proxy/outbound-policy.js';
-import { assertOAuthUrlAllowed } from '../utils/connectionConfigValidation.js';
+import { assertOAuthUrlAllowed, makeOAuthUrl } from '../utils/connectionConfigValidation.js';
 import { NangoError } from '../utils/error.js';
-import { formatPem, getGlobalOAuthCallbackUrl, isTokenExpired, makeUrl, parseTokenExpirationDate } from '../utils/utils.js';
+import { formatPem, getGlobalOAuthCallbackUrl, isTokenExpired, parseTokenExpirationDate } from '../utils/utils.js';
 
 import type { Config as ProviderConfig } from '../models/index.js';
 import type {
@@ -251,8 +251,9 @@ class ProviderClient {
         }
 
         const credentials = connection.credentials;
-        const interpolatedTokenUrl = makeUrl(provider.token_url as string, connection.connection_config);
-        const interpolatedRefreshUrl = provider.refresh_url ? makeUrl(provider.refresh_url, connection.connection_config) : null;
+        const urlOptions = { integration: config, connectionId: connection.connection_id };
+        const interpolatedTokenUrl = makeOAuthUrl(provider.token_url as string, connection.connection_config, urlOptions);
+        const interpolatedRefreshUrl = provider.refresh_url ? makeOAuthUrl(provider.refresh_url, connection.connection_config, urlOptions) : null;
         assertOAuthUrlAllowed(provider, config, interpolatedTokenUrl, { connectionId: connection.connection_id });
         if (interpolatedRefreshUrl) {
             assertOAuthUrlAllowed(provider, config, interpolatedRefreshUrl, { connectionId: connection.connection_id });

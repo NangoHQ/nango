@@ -35,7 +35,7 @@ import {
     interpolateObjectValues,
     interpolateStringFromObject,
     LogActionEnum,
-    makeUrl,
+    makeOAuthUrl,
     oauth2Client,
     providerClientManager,
     syncEndUserToConnection,
@@ -1863,7 +1863,11 @@ class OAuthController {
             });
 
             const tokenUrl = typeof provider.token_url === 'string' ? provider.token_url : (provider.token_url?.['OAUTH2'] as string);
-            const interpolatedTokenUrl = makeUrl(tokenUrl, connectionConfig, provider.token_url_skip_encode);
+            const interpolatedTokenUrl = makeOAuthUrl(tokenUrl, connectionConfig, {
+                integration: config,
+                skipEncodeKeys: provider.token_url_skip_encode,
+                connectionId
+            });
             assertOAuthUrlAllowed(provider, config, interpolatedTokenUrl, { connectionId });
             await assertSafeOAuthUrl(interpolatedTokenUrl.href);
             if (providerClientManager.shouldUseProviderClient(session.provider)) {

@@ -10,6 +10,7 @@ import {
     getOAuthHostCheckMode,
     getOAuthUrlHostKeys,
     isProviderUrlAllowed,
+    makeOAuthUrl,
     usesNangoManagedCredentials,
     validateCallerConnectionConfig,
     validateConnectionConfigValue
@@ -232,9 +233,48 @@ describe('NANGO_OAUTH_HOST_CHECK', () => {
         expect(() => getSimpleOAuth2ClientConfig(providerConfig, mustGetProvider('canvas-lms'), { hostname: 'canvas.instructure.com' })).toThrow();
     });
 
-    it('off: still cannot break out of a subdomain template', () => {
+    it('off: still cannot break out of a subdomain template on Nango-managed credentials', () => {
         envs.NANGO_OAUTH_HOST_CHECK = 'off';
-        expect(() => getSimpleOAuth2ClientConfig(customerProviderConfig, mustGetProvider('zendesk'), { subdomain: 'evil.example/' })).toThrow();
+        expect(() => getSimpleOAuth2ClientConfig(providerConfig, mustGetProvider('zendesk'), { subdomain: 'evil.example/' })).toThrow();
+    });
+});
+
+describe('makeOAuthUrl', () => {
+    const template = 'https://${connectionConfig.subdomain}.zendesk.com/oauth/tokens';
+
+    afterEach(() => {
+        envs.NANGO_OAUTH_HOST_CHECK = 'enforce';
+    });
+
+    it('enforce: builds the URL with makeUrl', () => {
+        expect(makeOAuthUrl(template, { subdomain: 'acme' }, { integration: customerProviderConfig }).href).toBe('https://acme.zendesk.com/oauth/tokens');
+        expect(() => makeOAuthUrl(template, { subdomain: 'acme/' }, { integration: customerProviderConfig })).toThrow('Invalid URL after interpolation');
+    });
+
+    it.each(['log', 'off'] as const)('%s: builds the URL the pre-hardening way for a customer-managed integration', (mode) => {
+        envs.NANGO_OAUTH_HOST_CHECK = mode;
+        expect(makeOAuthUrl(template, { subdomain: 'acme/' }, { integration: customerProviderConfig }).href).toBe('https://acme/.zendesk.com/oauth/tokens');
+    });
+
+    it.each(['log', 'off'] as const)('%s: still uses makeUrl on Nango-managed credentials', (mode) => {
+        envs.NANGO_OAUTH_HOST_CHECK = mode;
+        expect(() => makeOAuthUrl(template, { subdomain: 'acme/' }, { integration: providerConfig })).toThrow('Invalid URL after interpolation');
+    });
+});
+
+describe('token refresh', () => {
+    it('does not build the authorization URL', () => {
+        const config = getSimpleOAuth2ClientConfig(
+            customerProviderConfig,
+            mustGetProvider('amazon-selling-partner'),
+            { domain: 'sellercentral.amazon.com?' },
+            {
+                withAuthorizeUrl: false
+            }
+        );
+        const auth = config.auth as { authorizeHost?: string; tokenHost: string };
+        expect(auth.authorizeHost).toBeUndefined();
+        expect(auth.tokenHost).toBe('https://api.amazon.com');
     });
 });
 

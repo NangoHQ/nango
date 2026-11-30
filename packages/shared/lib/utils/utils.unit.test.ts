@@ -612,6 +612,39 @@ describe('makeUrl', () => {
         expect(result.host).toBe('jira.acme.internal:8443');
     });
 
+    it.each([
+        ['https://${connectionConfig.domain}/Login', { domain: 'my-server.com:50000/b1s/v1' }, 'https://my-server.com:50000/b1s/v1/Login'],
+        [
+            'https://${connectionConfig.instanceUrl}/identity/connect/token',
+            { instanceUrl: 'mycompany.acumatica.com/Instance1' },
+            'https://mycompany.acumatica.com/Instance1/identity/connect/token'
+        ],
+        [
+            'https://${connectionConfig.domain}/apps/authorize/consent',
+            { domain: 'https://sellercentral.amazon.com' },
+            'https://sellercentral.amazon.com/apps/authorize/consent'
+        ],
+        ['https://${connectionConfig.domain}/Login', { domain: 'my-server.com/' }, 'https://my-server.com/Login']
+    ])('lets a path or scheme through in a value that fills the whole host: %s %j', (template, config, expected) => {
+        expect(utils.makeUrl(template, config).href).toBe(expected);
+    });
+
+    it('still encodes a query, fragment or userinfo in a value that fills the whole host', () => {
+        const template = 'https://${connectionConfig.domain}/Login';
+        expect(utils.makeUrl(template, { domain: 'good.example/?.evil.example' }).host).toBe('good.example');
+        expect(utils.makeUrl(template, { domain: 'good.example/#.evil.example' }).host).toBe('good.example');
+        expect(utils.makeUrl(template, { domain: 'good.example/@evil.example' }).host).toBe('good.example');
+        expect(() => utils.makeUrl(template, { domain: 'user@evil.example' })).toThrow('Invalid URL after interpolation');
+        expect(() => utils.makeUrl(template, { domain: 'good.example\\evil.example' })).toThrow('Invalid URL after interpolation');
+    });
+
+    it('keeps the strict encoding where a value is only part of the host', () => {
+        expect(() => utils.makeUrl('https://${connectionConfig.subdomain}.zendesk.com/oauth/tokens', { subdomain: 'evil.example/' })).toThrow(
+            'Invalid URL after interpolation'
+        );
+        expect(() => utils.makeUrl('https://api.${connectionConfig.domain}/2.0/token', { domain: 'evil.example/' })).toThrow('Invalid URL after interpolation');
+    });
+
     it('keeps a port-like value in a subdomain from changing the host', () => {
         expect(() => utils.makeUrl('https://${connectionConfig.subdomain}.zendesk.com/oauth/tokens', { subdomain: 'evil.example:443' })).toThrow(
             'Invalid URL after interpolation'

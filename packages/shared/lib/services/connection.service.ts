@@ -18,6 +18,7 @@ import * as signatureClient from '../auth/signature.js';
 import { refreshMcpGenericCredentials } from '../clients/mcpGeneric.client.js';
 import { getFreshOAuth2Credentials } from '../clients/oauth2.client.js';
 import providerClient from '../clients/provider.client.js';
+import { makeOAuthUrl } from '../utils/connectionConfigValidation.js';
 import { getEncryptionManager } from '../utils/encryption.manager.js';
 import { ConnectionCreationCappedError, NangoError } from '../utils/error.js';
 import { loggedFetch } from '../utils/http.js';
@@ -30,7 +31,6 @@ import {
     interpolateObject,
     interpolateObjectValues,
     interpolateString,
-    makeUrl,
     parseTokenExpirationDate,
     stripCredential,
     stripStepResponse
@@ -1943,7 +1943,7 @@ export class ConnectionService {
         if (!tokenUrl?.trim()) {
             return { success: false, error: new NangoError('missing_token_url'), response: null };
         }
-        const url = makeUrl(tokenUrl, connectionConfig);
+        const url = makeOAuthUrl(tokenUrl, connectionConfig, { integration: {} });
 
         try {
             await assertSafeOAuthUrl(url.href);
@@ -2170,7 +2170,7 @@ export class ConnectionService {
             return { success: false, error: new NangoError('missing_token_url'), response: null };
         }
 
-        const url = makeUrl(tokenUrl, { ...connectionConfig, ...dynamicCredentials }).toString();
+        const url = makeOAuthUrl(tokenUrl, { ...connectionConfig, ...dynamicCredentials }, { integration: { unique_key: providerConfig } }).toString();
 
         const bodyFormat = provider.body_format || 'json';
 

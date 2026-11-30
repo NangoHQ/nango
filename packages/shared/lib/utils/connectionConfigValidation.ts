@@ -4,6 +4,7 @@ import { getLogger } from '@nangohq/utils';
 
 import { envs } from '../env.js';
 import { NangoError } from './error.js';
+import { makeLegacyUrl, makeUrl } from './utils.js';
 
 import type { Provider, SimplifiedJSONSchema } from '@nangohq/types';
 
@@ -194,6 +195,45 @@ function logNotEnforced(integration: OAuthHostCheckIntegration, check: string, d
         environmentId: integration.environment_id,
         ...details
     });
+}
+
+/**
+ * Builds an OAuth or token URL from a template. Under `NANGO_OAUTH_HOST_CHECK=log` or `off`, integrations on the
+ * customer's own OAuth app get the URL built the pre-hardening way, and `log` reports every URL the current
+ * `makeUrl` would build differently or reject. Nango-managed credentials always get `makeUrl`.
+ */
+export function makeOAuthUrl(
+    template: string,
+    config: Record<string, any>,
+    {
+        integration,
+        skipEncodeKeys,
+        connectionId
+    }: { integration: OAuthHostCheckIntegration; skipEncodeKeys?: string[] | undefined; connectionId?: string | undefined }
+): URL {
+    const mode = getOAuthHostCheckMode(integration);
+    if (mode === 'enforce') {
+        return makeUrl(template, config, skipEncodeKeys);
+    }
+
+    const legacyUrl = makeLegacyUrl(template, config, skipEncodeKeys);
+    if (mode === 'log') {
+        let currentHref: string | null = null;
+        try {
+            currentHref = makeUrl(template, config, skipEncodeKeys).href;
+        } catch {
+            // Logged below as a URL the current makeUrl rejects.
+        }
+        if (currentHref !== legacyUrl.href) {
+            logNotEnforced(integration, 'URL interpolation', {
+                template,
+                legacyHost: legacyUrl.host,
+                currentHost: currentHref ? urlHost(currentHref) : 'rejected',
+                connectionId
+            });
+        }
+    }
+    return legacyUrl;
 }
 
 function hostMatches(hostname: string, allowed: string): boolean {

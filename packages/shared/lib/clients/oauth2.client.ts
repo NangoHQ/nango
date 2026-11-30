@@ -6,10 +6,10 @@ import { redactHeaders } from '@nangohq/utils';
 import { LogActionEnum } from '../models/Telemetry.js';
 import connectionsManager from '../services/connection.service.js';
 import { assertSafeOAuthUrl, getOAuthSafeHttpAgents } from '../services/proxy/outbound-policy.js';
-import { assertOAuthUrlAllowed } from '../utils/connectionConfigValidation.js';
+import { assertOAuthUrlAllowed, makeOAuthUrl } from '../utils/connectionConfigValidation.js';
 import { NangoError } from '../utils/error.js';
 import errorManager, { ErrorSourceEnum } from '../utils/error.manager.js';
-import { interpolateObjectValues, makeUrl } from '../utils/utils.js';
+import { interpolateObjectValues } from '../utils/utils.js';
 
 import type { ServiceResponse } from '../models/Generic.js';
 import type { Config as ProviderConfig } from '../models/index.js';
@@ -40,14 +40,15 @@ const tokenHostOverrides = new Map([['accounts.zoho.ca', 'accounts.zohocloud.ca'
 export function getSimpleOAuth2ClientConfig(
     providerConfig: ProviderConfig,
     provider: Provider,
-    connectionConfig: Record<string, string>
+    connectionConfig: Record<string, string>,
+    { withAuthorizeUrl = true }: { withAuthorizeUrl?: boolean } = {}
 ): Merge<ModuleOptions, { http: WreckHttpOptions }> {
     const templateTokenUrl = typeof provider.token_url === 'string' ? provider.token_url : (provider.token_url!['OAUTH2'] as string);
 
     let tokenUrl: URL;
     let isPlaceholderTokenUrl = false;
     try {
-        tokenUrl = makeUrl(templateTokenUrl, connectionConfig, provider.token_url_skip_encode);
+        tokenUrl = makeOAuthUrl(templateTokenUrl, connectionConfig, { integration: providerConfig, skipEncodeKeys: provider.token_url_skip_encode });
     } catch {
         // fallback to placeholder URL if interpolation fails
         // this can happen when token_url is not yet available (e.g., waiting for redirect_uri_metadata)
@@ -74,8 +75,11 @@ export function getSimpleOAuth2ClientConfig(
         tokenPath: tokenUrl.pathname
     };
 
-    if (provider.authorization_url) {
-        const authorizeUrl = makeUrl(provider.authorization_url, connectionConfig, provider.authorization_url_skip_encode);
+    if (withAuthorizeUrl && provider.authorization_url) {
+        const authorizeUrl = makeOAuthUrl(provider.authorization_url, connectionConfig, {
+            integration: providerConfig,
+            skipEncodeKeys: provider.authorization_url_skip_encode
+        });
         assertOAuthUrlAllowed(provider, providerConfig, authorizeUrl);
         authSection.authorizeHost = authorizeUrl.origin;
         authSection.authorizePath = authorizeUrl.pathname;
@@ -128,7 +132,7 @@ export async function getFreshOAuth2Credentials({
     } else if (credentials.config_override?.client_id && provider.auth_mode === 'OAUTH2' && provider.token_request_auth_method === 'none') {
         config = { ...config, oauth_client_id: credentials.config_override.client_id };
     }
-    const simpleOAuth2ClientConfig = getSimpleOAuth2ClientConfig(config, provider, connection.connection_config);
+    const simpleOAuth2ClientConfig = getSimpleOAuth2ClientConfig(config, provider, connection.connection_config, { withAuthorizeUrl: false });
     if (provider.token_request_auth_method === 'basic') {
         const headers = {
             ...simpleOAuth2ClientConfig.http?.headers,
