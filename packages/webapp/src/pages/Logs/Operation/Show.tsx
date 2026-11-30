@@ -1,12 +1,13 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { format } from 'date-fns';
-import { Check, Copy, Maximize2, Minimize2 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowUpRight, Check, CircleAlert, Clock, Copy, Maximize2, Minimize2, RotateCcw } from 'lucide-react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { useInterval } from 'react-use';
 
-import { Alert, AlertDescription, Button, COPY_BUTTON_RESET_MS, copyText } from '@nangohq/design-system';
+import { Button, COPY_BUTTON_RESET_MS, CopyButton, copyText, LinkButton } from '@nangohq/design-system';
 
 import { CodeBlock, COLLAPSED_MAX_LENGTH } from '@/components/ui/CodeBlock';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { usePageVisible } from '@/hooks/usePageVisible';
 import { useGetOperation } from '../../../hooks/useLogs';
@@ -15,9 +16,10 @@ import { APIError } from '../../../utils/api';
 import { getRunTime } from '../../../utils/utils';
 import { OperationProperties } from '../components/OperationProperties';
 import { OperationStatus } from '../components/OperationStatus';
+import { LOG_RETENTION_DOCS_URL } from '../constants';
 import { operationTypeLabel } from '../format';
 import { Elapsed } from '../OperationCells';
-import { syncOperationIntoLists } from '../operationSync';
+import { findListedOperation, syncOperationIntoLists } from '../operationSync';
 import { Logs } from './components/Logs';
 
 import type { ApiError, OperationRow } from '@nangohq/types';
@@ -142,7 +144,19 @@ const Payload: React.FC<{ payload: Record<string, unknown> | null }> = ({ payloa
     );
 };
 
-export const ShowOperation: React.FC<{ operationId: string; actions: React.ReactNode }> = ({ operationId, actions }) => {
+const PROPERTY_SKELETON_WIDTHS = ['45%', '60%', '35%', '55%', '40%'];
+const LOG_SKELETON_WIDTHS = ['90%', '75%', '85%', '60%'];
+
+export interface PanelActionsOptions {
+    navigation: boolean;
+    copyLink: boolean;
+}
+
+export const ShowOperation: React.FC<{ operationId: string; actions: (options: PanelActionsOptions) => React.ReactNode; onClose: () => void }> = ({
+    operationId,
+    actions,
+    onClose
+}) => {
     const env = useStore((state) => state.env);
     const { operation, loading, error, trigger } = useGetOperation(env, { operationId });
     const errorCode = error instanceof APIError ? (error.json as ApiError<string> | undefined)?.error?.code : undefined;
@@ -193,52 +207,93 @@ export const ShowOperation: React.FC<{ operationId: string; actions: React.React
 
     if (loading) {
         return (
-            <>
-                <PanelHeader actions={actions}>
-                    <Skeleton className="w-[80px]" />
-                    <Skeleton className="w-[220px]" />
-                    <Skeleton className="w-[180px]" />
+            <div aria-busy="true">
+                <PanelHeader actions={actions({ navigation: true, copyLink: true })}>
+                    <Skeleton className="w-16" />
+                    <Skeleton className="h-5 w-56" />
+                    <Skeleton className="w-44" />
                 </PanelHeader>
-                <div className="flex flex-col gap-3 px-6 py-5">
-                    <Skeleton className="w-[250px]" />
-                    <Skeleton className="w-[250px]" />
-                    <Skeleton className="w-[250px]" />
+                <div className="flex flex-col gap-6 px-6 py-5">
+                    <div className="grid grid-cols-[110px_minmax(0,1fr)] items-center gap-y-3">
+                        {PROPERTY_SKELETON_WIDTHS.map((width, i) => (
+                            <Fragment key={i}>
+                                <Skeleton className="w-16" />
+                                <Skeleton style={{ width }} />
+                            </Fragment>
+                        ))}
+                    </div>
+                    <section className="flex flex-col gap-2">
+                        <h3 className="flex min-h-7 items-center type-label-md text-text-strong">Payload</h3>
+                        <Skeleton className="h-32 w-full rounded-md" />
+                    </section>
+                    <section className="flex flex-col gap-2">
+                        <h3 className="flex min-h-7 items-center type-label-md text-text-strong">Logs</h3>
+                        {LOG_SKELETON_WIDTHS.map((width, i) => (
+                            <Skeleton key={i} style={{ width }} />
+                        ))}
+                    </section>
                 </div>
-            </>
+            </div>
         );
     }
 
     if (isNotFound) {
         return (
             <>
-                <PanelHeader actions={actions}>
-                    <h2 className="type-heading-sm text-text-strong">Operation not found</h2>
+                <PanelHeader actions={actions({ navigation: false, copyLink: false })}>
+                    <h2 className="type-text-medium-md text-text-strong">Operation not found</h2>
+                    <span className="truncate type-code-regular-sm text-text-secondary">{operationId}</span>
                 </PanelHeader>
-                <p className="px-6 py-5 type-text-regular-sm text-text-muted">
-                    This operation doesn&apos;t exist or has expired. Logs are automatically cleared after the retention period.
-                </p>
+                <EmptyState
+                    icon={<Clock />}
+                    title="This operation's logs were deleted"
+                    description="It's older than your log retention period, so it no longer appears in Logs. Newer operations are still in the list."
+                    actions={
+                        <>
+                            <Button variant="outline" size="sm" onClick={onClose}>
+                                Close
+                            </Button>
+                            <LinkButton asChild tone="accent" size="sm" rightIcon={<ArrowUpRight />}>
+                                <a href={LOG_RETENTION_DOCS_URL} target="_blank" rel="noreferrer">
+                                    About log retention
+                                </a>
+                            </LinkButton>
+                        </>
+                    }
+                />
             </>
         );
     }
 
-    if (error || !operation) {
+    if (!operation) {
+        const listed = findListedOperation(queryClient, env, operationId);
         return (
             <>
-                <PanelHeader actions={actions}>
-                    <h2 className="type-heading-sm text-text-strong">Operation details</h2>
-                </PanelHeader>
-                <div className="px-6 py-5">
-                    <Alert variant="danger">
-                        <AlertDescription>An error occurred</AlertDescription>
-                    </Alert>
-                </div>
+                <PanelHeader actions={actions({ navigation: true, copyLink: false })}>{listed && <OperationHeading operation={listed} />}</PanelHeader>
+                <EmptyState
+                    icon={<CircleAlert />}
+                    title="Couldn't load this operation"
+                    description="Its details, payload and logs didn't load. Try again in a moment."
+                    detail={
+                        <div className="flex items-center gap-1 type-code-regular-xs text-text-secondary">
+                            {operationId}
+                            <CopyButton value={operationId} size="xs" label="Copy operation ID" tooltip="Copy" />
+                        </div>
+                    }
+                    actions={
+                        <Button variant="outline" size="sm" onClick={trigger}>
+                            <RotateCcw />
+                            Try again
+                        </Button>
+                    }
+                />
             </>
         );
     }
 
     return (
         <>
-            <PanelHeader actions={actions}>
+            <PanelHeader actions={actions({ navigation: true, copyLink: true })}>
                 <OperationHeading operation={operation} />
             </PanelHeader>
             <div className="flex flex-col gap-6 px-6 py-5">

@@ -7,6 +7,8 @@ import { CopyButton, DockedPanel } from '@nangohq/design-system';
 import { TooltipIconButton } from '@/components/patterns/TooltipIconButton';
 import { ShowOperation } from '../Operation/Show';
 
+import type { PanelActionsOptions } from '../Operation/Show';
+
 const PREVIOUS_LABEL = 'Previous operation (↑ or K)';
 const NEXT_LABEL = 'Next operation (↓ or J)';
 
@@ -44,15 +46,19 @@ export const OperationPanel: React.FC<{ operationId: string; onClose: () => void
         }
     };
 
-    const actions = (
+    const actions = ({ navigation, copyLink }: PanelActionsOptions) => (
         <>
-            <TooltipIconButton variant="ghost" size="sm" label={PREVIOUS_LABEL} onClick={press(PREVIOUS_LABEL, onPrevious)} disabled={!onPrevious}>
-                <ChevronUp className="size-4" />
-            </TooltipIconButton>
-            <TooltipIconButton variant="ghost" size="sm" label={NEXT_LABEL} onClick={press(NEXT_LABEL, onNext)} disabled={!onNext}>
-                <ChevronDown className="size-4" />
-            </TooltipIconButton>
-            <CopyButton value={link} size="sm" icon="link" label="Copy link" />
+            {navigation && (
+                <>
+                    <TooltipIconButton variant="ghost" size="sm" label={PREVIOUS_LABEL} onClick={press(PREVIOUS_LABEL, onPrevious)} disabled={!onPrevious}>
+                        <ChevronUp className="size-4" />
+                    </TooltipIconButton>
+                    <TooltipIconButton variant="ghost" size="sm" label={NEXT_LABEL} onClick={press(NEXT_LABEL, onNext)} disabled={!onNext}>
+                        <ChevronDown className="size-4" />
+                    </TooltipIconButton>
+                </>
+            )}
+            {copyLink && <CopyButton value={link} size="sm" icon="link" label="Copy link" />}
             <TooltipIconButton variant="ghost" size="sm" label="Close (Esc)" onClick={onClose}>
                 <X />
             </TooltipIconButton>
@@ -62,7 +68,7 @@ export const OperationPanel: React.FC<{ operationId: string; onClose: () => void
     return (
         <DockedPanel aria-label="Operation details" resizeLabel="Resize operation panel" storageKey="nango:logs:operation-panel-width" onKeyDown={onKeyDown}>
             <div ref={contentRef} tabIndex={-1} className="isolate h-full min-h-0 overflow-y-auto select-text outline-none">
-                <ShowOperation key={operationId} operationId={operationId} actions={actions} />
+                <ShowOperation key={operationId} operationId={operationId} actions={actions} onClose={onClose} />
             </div>
         </DockedPanel>
     );
