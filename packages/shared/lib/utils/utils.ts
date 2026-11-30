@@ -648,11 +648,40 @@ function getLeadingUrlKeys(template: string): Set<string> {
     return keys;
 }
 
+/**
+ * Keys whose every placeholder is the URL's whole host (`https://${connectionConfig.domain}/Login`).
+ * The value already decides the host there, so it may also carry a path (`my-server.com:50000/b1s/v1`).
+ */
+function getWholeHostKeys(template: string): Set<string> {
+    const keys = new Set<string>();
+    const partial = new Set<string>();
+    for (const match of template.matchAll(/\$\{([^{}]+)\}/g)) {
+        const key = match[1];
+        if (!key) {
+            continue;
+        }
+        const before = template.slice(0, match.index);
+        const after = template.slice(match.index + match[0].length);
+        if (before.endsWith('://') && /^(?:[/?#\s]|\|\||$)/.test(after)) {
+            keys.add(key);
+        } else {
+            partial.add(key);
+        }
+    }
+    return new Set([...keys].filter((key) => !partial.has(key)));
+}
+
 export function makeUrl(template: string, config: Record<string, any>, skipEncodeKeys: string[] = []): URL {
     const cleanTemplate = template.replace(/connectionConfig\./g, '').replace(/credentials\./g, '');
     let encodedParams: Record<string, unknown> = config;
     if (!skipEncodeKeys.includes('base_url')) {
         encodedParams = encodeUrlParameters(config);
+        for (const key of getWholeHostKeys(cleanTemplate)) {
+            // A leading slash is never part of a host, so leave it encoded and let the URL fail.
+            if (key in config && !String(config[key]).startsWith('/')) {
+                encodedParams[key] = (encodedParams[key] as string).replace(/%2F/gi, '/');
+            }
+        }
         for (const key of getLeadingUrlKeys(cleanTemplate)) {
             if (key in config) {
                 encodedParams[key] = config[key] as unknown;
