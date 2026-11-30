@@ -1490,6 +1490,7 @@
               "api-integrations/livetennisapi",
               "api-integrations/llmwhisperer",
               "api-integrations/lob",
+              "api-integrations/logbrew",
               "api-integrations/logo-dev",
               "api-integrations/lokalise",
               "api-integrations/looker",
