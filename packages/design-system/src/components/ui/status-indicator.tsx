@@ -12,8 +12,8 @@ export const statusIndicatorVariants = cva('inline-flex w-fit shrink-0 items-cen
             muted: 'text-text-muted',
             success: '',
             info: '',
-            warning: 'text-text-warning',
-            danger: 'text-text-danger'
+            warning: 'font-ds-medium text-text-warning',
+            danger: 'font-ds-medium text-text-danger'
         },
         size: {
             sm: 'gap-1.25',
