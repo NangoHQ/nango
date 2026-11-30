@@ -33,7 +33,8 @@ const { mockEnvs } = vi.hoisted(() => ({
         NANGO_INTERNAL_AUTH_JOBS_PRIVATE_KEY: undefined as string | undefined,
         NANGO_INTERNAL_AUTH_JOBS_KEY_ID: undefined as string | undefined,
         NANGO_INTERNAL_AUTH_JOBS_PUBLIC_KEYS: undefined as { kid: string; publicKey: string }[] | undefined,
-        NANGO_INTERNAL_AUTH_OMIT_SECRET_KEY: false
+        NANGO_INTERNAL_AUTH_OMIT_SECRET_KEY: false,
+        LAMBDA_EXECUTION_TIMEOUT_SECS: 900
     }
 }));
 
@@ -92,7 +93,7 @@ describe('mintTaskAuthToken', () => {
         expect(payload.exp).toBeLessThan(issuedAt + INTERNAL_SERVICE_TOKEN_DEFAULT_EXPIRES_SECS + 5);
     });
 
-    it('uses killAfterMs plus a buffer when lifecycle is set', () => {
+    it('lasts for the Lambda timeout plus the dispatch buffer when lifecycle is set', () => {
         mockEnvs.NANGO_INTERNAL_AUTH_SIGNING_KEY = 'sign';
         const issuedAt = Math.floor(Date.now() / 1000);
         const token = mintTaskAuthToken('task-1', { lifecycle: { killAfterMs: 5_000, interruptAfterMs: 1_000 } });
@@ -100,20 +101,9 @@ describe('mintTaskAuthToken', () => {
             throw new Error('expected a token');
         }
         const payload = JSON.parse(Buffer.from(token.split('.')[1] ?? '', 'base64url').toString('utf8')) as { exp: number };
-        expect(payload.exp).toBeGreaterThanOrEqual(issuedAt + 5 + 5 * 60);
-        expect(payload.exp).toBeLessThan(issuedAt + 5 + 5 * 60 + 5);
-    });
-
-    it('keeps five minutes of dispatch buffer when killAfterMs is 0', () => {
-        mockEnvs.NANGO_INTERNAL_AUTH_SIGNING_KEY = 'sign';
-        const issuedAt = Math.floor(Date.now() / 1000);
-        const token = mintTaskAuthToken('task-1', { lifecycle: { killAfterMs: 0, interruptAfterMs: 0 } });
-        if (!token) {
-            throw new Error('expected a token');
-        }
-        const payload = JSON.parse(Buffer.from(token.split('.')[1] ?? '', 'base64url').toString('utf8')) as { exp: number };
-        expect(payload.exp).toBeGreaterThanOrEqual(issuedAt + 5 * 60);
-        expect(payload.exp).toBeLessThan(issuedAt + 5 * 60 + 5);
+        const ttl = mockEnvs.LAMBDA_EXECUTION_TIMEOUT_SECS + 5 * 60;
+        expect(payload.exp).toBeGreaterThanOrEqual(issuedAt + ttl);
+        expect(payload.exp).toBeLessThan(issuedAt + ttl + 5);
     });
 });
 

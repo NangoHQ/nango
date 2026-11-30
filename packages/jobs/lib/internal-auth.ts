@@ -28,11 +28,13 @@ import type { NangoProps } from '@nangohq/types';
 export const TASK_TOKEN_DISPATCH_BUFFER_SECS = 5 * 60;
 
 function taskExpiresInSecs(nangoProps?: Pick<NangoProps, 'lifecycle'>): number {
-    const killAfterMs = nangoProps?.lifecycle?.killAfterMs;
-    if (killAfterMs === undefined) {
+    // Lifecycle is only set for Lambda. killAfterMs is earlier than the function timeout so the
+    // runner can still call the API while it shuts down, and a call already in flight can run
+    // until AWS stops the process. The token has to last until that timeout, plus the queue wait.
+    if (nangoProps?.lifecycle === undefined) {
         return INTERNAL_SERVICE_TOKEN_DEFAULT_EXPIRES_SECS;
     }
-    return Math.ceil(killAfterMs / 1000) + TASK_TOKEN_DISPATCH_BUFFER_SECS;
+    return envs.LAMBDA_EXECUTION_TIMEOUT_SECS + TASK_TOKEN_DISPATCH_BUFFER_SECS;
 }
 
 function jobsSigner() {
