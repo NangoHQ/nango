@@ -16,6 +16,7 @@ import { getFlags } from '@nangohq/feature-flags';
 import { defaultOperationExpiration, endUserToMeta, logContextGetter } from '@nangohq/logs';
 import {
     accountService,
+    assertOAuthUrlAllowed,
     assertSafeOAuthUrl,
     configService,
     ConnectionCreationCappedError,
@@ -24,6 +25,7 @@ import {
     errorManager,
     ErrorSourceEnum,
     extractValueByPath,
+    findDisallowedProviderMetadata,
     genericMcpClient,
     getConnectionConfig,
     getConnectionMetadata,
@@ -36,7 +38,8 @@ import {
     makeUrl,
     oauth2Client,
     providerClientManager,
-    syncEndUserToConnection
+    syncEndUserToConnection,
+    validateCallerConnectionConfig
 } from '@nangohq/shared';
 import { basePublicUrl, errorToObject, metrics, stringifyError } from '@nangohq/utils';
 
@@ -148,7 +151,7 @@ class OAuthController {
                       );
 
             const callbackUrl = await environmentService.getOauthCallbackUrl(environmentId);
-            const connectionConfig = req.query['params'] != null ? getConnectionConfig(req.query['params']) : {};
+            let connectionConfig = req.query['params'] != null ? getConnectionConfig(req.query['params']) : {};
             let authorizationParams = req.query['authorization_params'] != null ? getAdditionalAuthorizationParams(req.query['authorization_params']) : {};
             const overrideCredentials = req.query['credentials'] != null ? getAdditionalAuthorizationParams(req.query['credentials']) : {};
 
@@ -210,6 +213,21 @@ class OAuthController {
 
             if (!(await isIntegrationAllowed({ config, res, logCtx }))) {
                 return;
+            }
+
+            // Caller params can reach the OAuth2 authorization and token URL hosts, where the client secret is sent.
+            // Hold those fields to the provider's schema.
+            if (provider.auth_mode === 'OAUTH2') {
+                const callerConfig = validateCallerConnectionConfig(provider, config, connectionConfig);
+                if (callerConfig.errors.length > 0) {
+                    const error = WSErrBuilder.InvalidConnectionConfigValues(callerConfig.errors);
+                    void logCtx.error(error.message, { errors: callerConfig.errors });
+                    await logCtx.failed();
+
+                    await publisher.notifyErr(res, wsClientId, providerConfigKey, connectionId, error);
+                    return;
+                }
+                connectionConfig = callerConfig.connectionConfig;
             }
 
             if (isConnectSession) {
@@ -1797,6 +1815,19 @@ class OAuthController {
             ...session.connectionConfig
         };
 
+        // Callback query params are attacker-controlled; a URL among them must point at the provider.
+        const disallowedCallbackMetadata = findDisallowedProviderMetadata(provider, config, { ...callbackMetadata, ...webhookMetadata }, { connectionId });
+        if (disallowedCallbackMetadata.length > 0) {
+            const error = WSErrBuilder.ProviderHostNotAllowed(disallowedCallbackMetadata);
+            void logCtx.error(error.message);
+            await logCtx.failed();
+
+            if (res) {
+                await publisher.notifyErr(res, channel, providerConfigKey, connectionId, error);
+            }
+            return;
+        }
+
         const simpleOAuthClient = new simpleOauth2.AuthorizationCode(oauth2Client.getSimpleOAuth2ClientConfig(config, provider, connectionConfig));
         let additionalTokenParams: Record<string, string | undefined> = {};
         if (provider.token_params !== undefined) {
@@ -1833,6 +1864,7 @@ class OAuthController {
 
             const tokenUrl = typeof provider.token_url === 'string' ? provider.token_url : (provider.token_url?.['OAUTH2'] as string);
             const interpolatedTokenUrl = makeUrl(tokenUrl, connectionConfig, provider.token_url_skip_encode);
+            assertOAuthUrlAllowed(provider, config, interpolatedTokenUrl, { connectionId });
             await assertSafeOAuthUrl(interpolatedTokenUrl.href);
             if (providerClientManager.shouldUseProviderClient(session.provider)) {
                 rawCredentials = await providerClientManager.getToken(
@@ -1862,6 +1894,17 @@ class OAuthController {
             void logCtx.info('Token response received', { provider: session.provider, providerConfigKey, connectionId });
 
             const tokenMetadata = getConnectionMetadata(rawCredentials, provider, 'token_response_metadata');
+            const disallowedTokenMetadata = findDisallowedProviderMetadata(provider, config, tokenMetadata, { connectionId });
+            if (disallowedTokenMetadata.length > 0) {
+                const error = WSErrBuilder.ProviderHostNotAllowed(disallowedTokenMetadata);
+                void logCtx.error(error.message);
+                await logCtx.failed();
+
+                if (res) {
+                    await publisher.notifyErr(res, channel, providerConfigKey, connectionId, error);
+                }
+                return;
+            }
 
             let parsedRawCredentials: OAuth2Credentials;
 

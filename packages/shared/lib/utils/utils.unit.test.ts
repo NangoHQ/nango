@@ -599,6 +599,33 @@ describe('makeUrl', () => {
         expect(() => utils.makeUrl(template, config)).toThrow('Invalid URL after interpolation');
     });
 
+    it('does not decode a value to rewrite the host', () => {
+        const template = 'https://api.${connectionConfig.region}.intercom.io/auth/eagle/token';
+        expect(() => utils.makeUrl(template, { region: 'evil.example/' })).toThrow('Invalid URL after interpolation');
+        expect(() => utils.makeUrl(template, { region: 'evil.example?' })).toThrow('Invalid URL after interpolation');
+        expect(() => utils.makeUrl(template, { region: 'evil.example#' })).toThrow('Invalid URL after interpolation');
+        expect(() => utils.makeUrl(template, { region: 'a@evil.example' })).toThrow('Invalid URL after interpolation');
+    });
+
+    it('keeps a port in a host value', () => {
+        const result = utils.makeUrl('https://${connectionConfig.hostname}/oauth/token', { hostname: 'jira.acme.internal:8443' });
+        expect(result.host).toBe('jira.acme.internal:8443');
+    });
+
+    it('keeps a port-like value in a subdomain from changing the host', () => {
+        expect(() => utils.makeUrl('https://${connectionConfig.subdomain}.zendesk.com/oauth/tokens', { subdomain: 'evil.example:443' })).toThrow(
+            'Invalid URL after interpolation'
+        );
+    });
+
+    it('inserts a value that starts the URL as a whole URL', () => {
+        const template = 'https://accounts.zoho.${connectionConfig.extension}/oauth/v2/token || ${connectionConfig.accounts-server}/oauth/v2/token';
+        expect(utils.makeUrl(template, { 'accounts-server': 'https://accounts.zoho.eu' }).href).toBe('https://accounts.zoho.eu/oauth/v2/token');
+        expect(utils.makeUrl(template, { extension: 'eu', 'accounts-server': 'https://accounts.zoho.com' }).href).toBe(
+            'https://accounts.zoho.eu/oauth/v2/token'
+        );
+    });
+
     it('should strip credentials. prefix and interpolate with merged config', () => {
         const template = 'https://api.example.com/auth?user=${credentials.username}';
         const config = { username: 'alice' };

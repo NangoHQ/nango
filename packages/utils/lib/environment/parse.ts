@@ -323,6 +323,8 @@ const ENVS_SHAPE = z.object({
     SERVER_EGRESS_TELEMETRY_FLUSH_INTERVAL_MS: z.coerce.number().int().nonnegative().default(60_000),
     SERVER_EGRESS_TELEMETRY_MAX_QUEUE_SIZE: z.coerce.number().int().positive().default(100_000),
     NANGO_PROXY_BASE_URL_OVERRIDE_ENABLED: z.stringbool().optional().default(true),
+    // OAuth URL host checks on integrations with the customer's own OAuth app. Nango-managed credentials always enforce.
+    NANGO_OAUTH_HOST_CHECK: z.enum(['enforce', 'log', 'off']).optional().default('enforce'),
     NANGO_PROXY_BASE_URL_OVERRIDE_DENYLIST: z
         .string()
         .optional()
