@@ -110,8 +110,7 @@ paths:
     /catalog/providers/{provider}/functions:
         get:
             summary: List a catalog provider's functions
-            description: Returns the prebuilt functions Nango offers for a provider. Doesn't require an API key.
-            security: []
+            description: Returns the prebuilt functions Nango offers for a provider. Requires a valid API key (no specific scope).
             parameters:
                 - name: provider
                   in: path
@@ -179,13 +178,16 @@ paths:
                                                 type: integer
                 '400':
                     $ref: '#/components/responses/BadRequest'
+                '401':
+                    $ref: '#/components/responses/Unauthorized'
+                '403':
+                    $ref: '#/components/responses/Forbidden'
                 '404':
                     $ref: '#/components/responses/NotFound'
     /catalog/providers/{provider}/functions/{name}:
         get:
             summary: Get a catalog function
-            description: Returns one prebuilt function with its input and output schemas. Doesn't require an API key.
-            security: []
+            description: Returns one prebuilt function with its input and output schemas. Requires a valid API key (no specific scope).
             parameters:
                 - name: provider
                   in: path
@@ -220,6 +222,10 @@ paths:
                                         $ref: '#/components/schemas/CatalogFunctionDetail'
                 '400':
                     $ref: '#/components/responses/BadRequest'
+                '401':
+                    $ref: '#/components/responses/Unauthorized'
+                '403':
+                    $ref: '#/components/responses/Forbidden'
                 '404':
                     $ref: '#/components/responses/NotFound'
     /providers:

@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { catalogStore } from '@nangohq/shared';
+import { catalogStore, seeders } from '@nangohq/shared';
 
 import providerService, { isCatalogToolTemplate } from '../../../../../services/provider.service.js';
-import { isError, isSuccess, runServer } from '../../../../../utils/tests.js';
+import { isError, isSuccess, runServer, shouldBeProtected } from '../../../../../utils/tests.js';
 
 const route = '/catalog/providers/:provider/functions/:name';
 let api: Awaited<ReturnType<typeof runServer>>;
@@ -24,13 +24,21 @@ describe(`GET ${route}`, () => {
         api.server.close();
     });
 
+    it('requires an API key', async () => {
+        const res = await api.fetch(route, { method: 'GET', params: { provider: 'google-calendar', name: 'add-attendee' }, query: {} });
+
+        shouldBeProtected(res);
+    });
+
     it('returns a legacy action as a tool with its schemas, matching the list item', async () => {
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
         const list = await api.fetch('/catalog/providers/:provider/functions', {
             method: 'GET',
+            token: apiKey.secret,
             params: { provider: 'google-calendar' },
             query: { search: 'add-attendee' }
         });
-        const res = await api.fetch(route, { method: 'GET', params: { provider: 'google-calendar', name: 'add-attendee' }, query: {} });
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'google-calendar', name: 'add-attendee' }, query: {} });
 
         isSuccess(list.json);
         isSuccess(res.json);
@@ -44,12 +52,19 @@ describe(`GET ${route}`, () => {
     });
 
     it('returns a sync with its models and schedule, matching the list item', async () => {
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
         const list = await api.fetch('/catalog/providers/:provider/functions', {
             method: 'GET',
+            token: apiKey.secret,
             params: { provider: 'google-calendar' },
             query: { type: 'sync', search: 'calendar-events' }
         });
-        const res = await api.fetch(route, { method: 'GET', params: { provider: 'google-calendar', name: 'calendar-events' }, query: { type: 'sync' } });
+        const res = await api.fetch(route, {
+            method: 'GET',
+            token: apiKey.secret,
+            params: { provider: 'google-calendar', name: 'calendar-events' },
+            query: { type: 'sync' }
+        });
 
         isSuccess(list.json);
         isSuccess(res.json);
@@ -65,15 +80,21 @@ describe(`GET ${route}`, () => {
     });
 
     it('returns a tool with its resolved input and output schemas', async () => {
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
         const provider = findProviderWithCatalogTool();
-        const list = await api.fetch('/catalog/providers/:provider/functions', { method: 'GET', params: { provider }, query: { type: 'tool', limit: 100 } });
+        const list = await api.fetch('/catalog/providers/:provider/functions', {
+            method: 'GET',
+            token: apiKey.secret,
+            params: { provider },
+            query: { type: 'tool', limit: 100 }
+        });
         isSuccess(list.json);
         const tool = list.json.data.find(({ type }) => type === 'tool');
         if (!tool) {
             throw new Error(`Expected a ${provider} catalog tool`);
         }
 
-        const res = await api.fetch(route, { method: 'GET', params: { provider, name: tool.name }, query: {} });
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider, name: tool.name }, query: {} });
 
         isSuccess(res.json);
         expect(res.json.data).toStrictEqual({
@@ -87,7 +108,8 @@ describe(`GET ${route}`, () => {
         ['provider', { provider: 'not-a-provider', name: 'add-attendee' }],
         ['function', { provider: 'google-calendar', name: 'not-a-function' }]
     ])('returns 404 for an unknown %s', async (_label, params) => {
-        const res = await api.fetch(route, { method: 'GET', params, query: {} });
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params, query: {} });
 
         isError(res.json);
         expect(res.res.status).toBe(404);
@@ -95,14 +117,26 @@ describe(`GET ${route}`, () => {
     });
 
     it('returns 404 when the type filter excludes the function', async () => {
-        const res = await api.fetch(route, { method: 'GET', params: { provider: 'google-calendar', name: 'add-attendee' }, query: { type: 'sync' } });
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
+        const res = await api.fetch(route, {
+            method: 'GET',
+            token: apiKey.secret,
+            params: { provider: 'google-calendar', name: 'add-attendee' },
+            query: { type: 'sync' }
+        });
 
         isError(res.json);
         expect(res.res.status).toBe(404);
     });
 
     it('rejects unknown query params', async () => {
-        const res = await api.fetch(route, { method: 'GET', params: { provider: 'google-calendar', name: 'add-attendee' }, query: { foo: 'bar' } as never });
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
+        const res = await api.fetch(route, {
+            method: 'GET',
+            token: apiKey.secret,
+            params: { provider: 'google-calendar', name: 'add-attendee' },
+            query: { foo: 'bar' } as never
+        });
 
         isError(res.json);
         expect(res.res.status).toBe(400);
