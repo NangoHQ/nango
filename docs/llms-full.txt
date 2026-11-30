@@ -7702,6 +7702,14 @@ Set-Cookie: nango_connect_session_binding=<browser_binding_token>; Domain=exampl
 
 `Domain` must be the parent domain your application and Nango share. For example, use `example.com` when your application runs on `app.example.com` and Nango on `nango.example.com`. Browsers drop a cookie whose `Domain` is a different host than the one setting it.
 
+Sessions created from the Nango dashboard set the cookie themselves. If the dashboard and the public API are on different hosts (see `NANGO_DASHBOARD_API_URL` below), also set their shared parent domain:
+
+```bash
+NANGO_CONNECT_SESSION_BINDING_COOKIE_DOMAIN=example.com
+```
+
+If the two hosts share no parent domain, connections started from the dashboard fail while the flag is on. Create them from your application instead.
+
 With the flag on, a session can only be used from the browser that received the cookie. Connect links you share by email or chat, and connect links created by agents over MCP, stop working.
 
 The flag also enforces the OAuth state cookie check for flows started from a connect session, so the provider approval page cannot be handed to another browser either.

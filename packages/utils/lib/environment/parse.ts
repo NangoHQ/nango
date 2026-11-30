@@ -1184,6 +1184,8 @@ const ENVS_SHAPE = z.object({
     // Secret used to derive connect session browser-binding tokens (flag `connect-session-browser-binding`).
     // Falls back to a key derived from the data encryption key when unset.
     NANGO_CONNECT_SESSION_BINDING_SECRET: z.string().optional(),
+    // Domain for the binding cookie the dashboard sets, when the dashboard and public API are on different hosts.
+    NANGO_CONNECT_SESSION_BINDING_COOKIE_DOMAIN: z.string().optional(),
 
     // Feature Flags
     NANGO_FLAG_PROVIDER: z.enum(['noop', 'unleash', 'env']).optional().default('noop'),

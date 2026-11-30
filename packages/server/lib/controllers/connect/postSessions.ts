@@ -146,7 +146,8 @@ export async function generateSession(
             maxAge: connectSessionService.CONNECT_SESSION_TTL_MS,
             secure: res.req.secure,
             httpOnly: true,
-            sameSite: 'lax'
+            sameSite: 'lax',
+            ...(envs.NANGO_CONNECT_SESSION_BINDING_COOKIE_DOMAIN ? { domain: envs.NANGO_CONNECT_SESSION_BINDING_COOKIE_DOMAIN } : {})
         });
     }
 
