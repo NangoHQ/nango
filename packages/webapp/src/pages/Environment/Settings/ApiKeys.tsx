@@ -24,6 +24,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/Table';
 import { usePermissions } from '@/hooks/usePermissions';
 import { APIError } from '@/utils/api';
+import { formatRelativeTime } from '@/utils/dates';
 import { useApiKeys, useCreateApiKey, useDeleteApiKey, useUpdateApiKey } from '../../../hooks/useApiKeys';
 import { useEnvironment } from '../../../hooks/useEnvironment';
 import { useToast } from '../../../hooks/useToast';
@@ -42,26 +43,6 @@ import {
 
 import type { ApiKeyListItem } from '../../../hooks/useApiKeys';
 import type { ScopeGroup } from './scope-logic';
-
-function formatRelativeTime(dateStr: string | null): string {
-    if (!dateStr) return 'Never';
-    const now = Date.now();
-    const then = new Date(dateStr).getTime();
-    const diffMs = now - then;
-    const seconds = Math.floor(diffMs / 1000);
-    const minutes = Math.floor(seconds / 60);
-    const hours = Math.floor(minutes / 60);
-    const days = Math.floor(hours / 24);
-    const weeks = Math.floor(days / 7);
-    const months = Math.floor(days / 30);
-
-    if (seconds < 60) return 'Just now';
-    if (minutes < 60) return `${minutes}m ago`;
-    if (hours < 24) return `${hours}h ago`;
-    if (days < 7) return `${days}d ago`;
-    if (days < 30) return `${weeks}w ago`;
-    return `${months}mo ago`;
-}
 
 function formatFullDate(dateStr: string | null): string {
     if (!dateStr) return 'Never';
@@ -399,7 +380,7 @@ const KeyConfig: React.FC<KeyConfigProps> = ({ apiKey, env, onBack, canReadSecre
                     <div className="relative">
                         <Input value={apiKey.uuid} disabled className="font-mono bg-surface-canvas text-text-muted pr-10" />
                         <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center">
-                            <CopyButton size="2xs" value={apiKey.uuid} />
+                            <CopyButton size="sm" value={apiKey.uuid} />
                         </div>
                     </div>
 
@@ -412,16 +393,10 @@ const KeyConfig: React.FC<KeyConfigProps> = ({ apiKey, env, onBack, canReadSecre
                         />
                         {canReadSecret && (
                             <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                                <IconButton
-                                    label="Toggle visibility"
-                                    variant="ghost"
-                                    size="2xs"
-                                    onClick={() => setSecretRevealed((r) => !r)}
-                                    className="text-text-muted hover:text-text-strong h-7 w-7"
-                                >
-                                    {secretRevealed ? <EyeOff strokeWidth={1} size={16} /> : <Eye strokeWidth={1} size={16} />}
+                                <IconButton label="Toggle visibility" variant="ghost" size="sm" onClick={() => setSecretRevealed((r) => !r)}>
+                                    {secretRevealed ? <EyeOff /> : <Eye />}
                                 </IconButton>
-                                <CopyButton size="2xs" value={apiKey.secret} />
+                                <CopyButton size="sm" value={apiKey.secret} />
                             </div>
                         )}
                     </div>
@@ -446,7 +421,7 @@ const KeyConfig: React.FC<KeyConfigProps> = ({ apiKey, env, onBack, canReadSecre
 
 // ── Delete button with self-managed open state ─────────────────────
 
-const DeleteApiKeyButton: React.FC<{ displayName: string; onDelete: () => void }> = ({ displayName, onDelete }) => {
+const DeleteApiKeyButton: React.FC<{ displayName: string; onDelete: () => Promise<void> }> = ({ displayName, onDelete }) => {
     const [open, setOpen] = useState(false);
 
     return (
@@ -462,11 +437,11 @@ const DeleteApiKeyButton: React.FC<{ displayName: string; onDelete: () => void }
             confirmationKeyword={displayName}
             confirmButtonText="Delete API Key"
             trigger={
-                <IconButton label="Delete API key" variant="danger-ghost" size="2xs">
-                    <Trash2 className="size-3.5" />
+                <IconButton label="Delete API key" variant="danger-ghost" size="sm">
+                    <Trash2 />
                 </IconButton>
             }
-            onConfirm={onDelete}
+            onConfirm={() => onDelete().then(() => setOpen(false))}
             open={open}
             onOpenChange={setOpen}
         />
@@ -490,16 +465,10 @@ const ManagedSecretKeyView: React.FC<{ secretKey: string; env: string }> = ({ se
                     <div className="relative">
                         <Input value={revealed ? secretKey : masked} disabled className="font-mono bg-surface-canvas text-text-muted pr-20" />
                         <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                            <IconButton
-                                label="Toggle visibility"
-                                variant="ghost"
-                                size="2xs"
-                                onClick={() => setRevealed((r) => !r)}
-                                className="text-text-muted hover:text-text-strong h-7 w-7"
-                            >
-                                {revealed ? <EyeOff strokeWidth={1} size={16} /> : <Eye strokeWidth={1} size={16} />}
+                            <IconButton label="Toggle visibility" variant="ghost" size="sm" onClick={() => setRevealed((r) => !r)}>
+                                {revealed ? <EyeOff /> : <Eye />}
                             </IconButton>
-                            <CopyButton size="2xs" value={secretKey} />
+                            <CopyButton size="sm" value={secretKey} />
                         </div>
                     </div>
                 </div>
@@ -538,6 +507,7 @@ export const ApiKeys: React.FC = () => {
             } else {
                 toast({ title: 'Failed to delete API key', variant: 'error' });
             }
+            throw err;
         }
     };
 
@@ -595,19 +565,19 @@ export const ApiKeys: React.FC = () => {
                                 {canMakeActions && (
                                     <TableCell>
                                         <div className="flex items-center gap-1">
-                                            {canReadSecret && <CopyButton size="2xs" value={key.secret} />}
+                                            {canReadSecret && <CopyButton size="sm" value={key.secret} />}
                                             {canManageKeys && (
                                                 <IconButton
                                                     label="Edit"
                                                     variant="ghost"
-                                                    size="2xs"
+                                                    size="sm"
                                                     onClick={() => setSelectedKeyId(key.id)}
                                                     className="text-text-muted hover:text-text-strong"
                                                 >
-                                                    <Pencil className="size-3.5" />
+                                                    <Pencil />
                                                 </IconButton>
                                             )}
-                                            {canManageKeys && <DeleteApiKeyButton displayName={key.display_name} onDelete={() => void handleDelete(key.id)} />}
+                                            {canManageKeys && <DeleteApiKeyButton displayName={key.display_name} onDelete={() => handleDelete(key.id)} />}
                                         </div>
                                     </TableCell>
                                 )}

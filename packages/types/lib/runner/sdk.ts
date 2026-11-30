@@ -15,6 +15,7 @@ export type ScriptType = 'function' | 'sync' | 'action' | 'webhook' | 'on-event'
 
 export interface NangoProps {
     scriptType: ScriptType;
+    execMode?: 'module' | 'transform' | undefined;
     host?: string;
     secretKey?: string | undefined;
     /** Present when jobs minted a task capability token for this run. */
@@ -54,6 +55,7 @@ export interface NangoProps {
         | undefined;
     isCLI?: boolean | undefined;
     integrationConfig?: IntegrationConfigForProxy;
+    agentSessionResult?: { sessionId: string; recordId: string };
 
     axios?: {
         request?: AxiosInterceptorManager<AxiosRequestConfig>;

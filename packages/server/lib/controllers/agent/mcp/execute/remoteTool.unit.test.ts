@@ -4,9 +4,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Err, Ok } from '@nangohq/utils';
 
+import { buildSessionTools } from '../../../../services/agentSessionToolCatalog.service/index.js';
 import { ProxyServiceError } from '../../../../services/proxy.service.js';
 import { PublicMcpError } from '../../../mcp/utils.js';
-import { buildSessionTools } from '../sessionServer.js';
 import { RemoteToolResult } from '../sessionTool.js';
 
 import type { ProxyServiceRequest, ProxyServiceResponse } from '../../../../services/proxy.service.js';
@@ -285,7 +285,7 @@ describe('executeSessionTool on an MCP server tool', () => {
             result: Err(new ProxyServiceError({ code: 'connection_not_found', message: 'Connection not found', status: 404 }))
         });
 
-        expect(codeOf(await execute())).toBe('integration_not_connected');
+        expect(codeOf(await execute())).toBe('connection_deleted');
     });
 
     it('rejects an input that is not an object before calling the server', async () => {

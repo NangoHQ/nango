@@ -27,11 +27,12 @@ import type { NangoProps } from '@nangohq/types';
  */
 export const TASK_TOKEN_DISPATCH_BUFFER_SECS = 5 * 60;
 
-function taskExpiresInSecs(nangoProps?: Pick<NangoProps, 'lifecycle'>): number {
-    // Lifecycle is only set for Lambda. killAfterMs is earlier than the function timeout so the
-    // runner can still call the API while it shuts down, and a call already in flight can run
-    // until AWS stops the process. The token has to last until that timeout, plus the queue wait.
-    if (nangoProps?.lifecycle === undefined) {
+function taskExpiresInSecs(nangoProps?: Pick<NangoProps, 'lifecycle' | 'execMode'>): number {
+    // An inline function's kill deadline only bounds its code, so its token keeps the default
+    // lifetime to survive a queued dispatch. A Lambda lifecycle token lasts until the function
+    // timeout: killAfterMs is earlier so the runner can still call the API while it shuts down,
+    // and a call already in flight can run until AWS stops the process.
+    if (nangoProps?.execMode === 'transform' || nangoProps?.lifecycle === undefined) {
         return INTERNAL_SERVICE_TOKEN_DEFAULT_EXPIRES_SECS;
     }
     return envs.LAMBDA_EXECUTION_TIMEOUT_SECS + TASK_TOKEN_DISPATCH_BUFFER_SECS;
@@ -45,7 +46,7 @@ function jobsSigner() {
  * Mint the legacy HMAC task token for putTask/heartbeat. Returns null when the signing key is unset.
  * `runnerAuth` mints the Ed25519 capability token when the jobs key is configured, and only calls this otherwise.
  */
-export function mintTaskAuthToken(taskId: string, nangoProps: Pick<NangoProps, 'lifecycle'>): string | null {
+export function mintTaskAuthToken(taskId: string, nangoProps: Pick<NangoProps, 'lifecycle' | 'execMode'>): string | null {
     return createInternalServiceToken({ taskId, expiresInSecs: taskExpiresInSecs(nangoProps) }, envs.NANGO_INTERNAL_AUTH_SIGNING_KEY);
 }
 
@@ -88,7 +89,7 @@ export async function runnerAuth(taskId: string, props: NangoProps): Promise<{ n
  * Uses the jobs Ed25519 key when configured, otherwise the legacy derived-Ed25519 dispatch token.
  */
 export async function mintRunnerDispatchToken(
-    args: { taskId: string; nangoProps?: Pick<NangoProps, 'lifecycle'> } | { nodeId: string }
+    args: { taskId: string; nangoProps?: Pick<NangoProps, 'lifecycle' | 'execMode'> } | { nodeId: string }
 ): Promise<string | null> {
     const signer = jobsSigner();
     if (signer) {

@@ -161,16 +161,11 @@ const DeleteAccountApiKeyButton: React.FC<{
             confirmationKeyword={apiKey.display_name}
             confirmButtonText="Delete Account API key"
             trigger={
-                <IconButton label={`Delete Account API key ${apiKey.display_name}`} variant="danger-ghost" size="2xs" disabled={disabled}>
-                    <Trash2 size={14} />
+                <IconButton label={`Delete Account API key ${apiKey.display_name}`} variant="danger-ghost" size="sm" disabled={disabled}>
+                    <Trash2 />
                 </IconButton>
             }
-            onConfirm={() => {
-                void onDelete(apiKey)
-                    .then(() => setOpen(false))
-                    // Error already toasted in handleDelete; swallowed so the modal stays open without an unhandled rejection.
-                    .catch(() => undefined);
-            }}
+            onConfirm={() => onDelete(apiKey).then(() => setOpen(false))}
             open={open}
             onOpenChange={setOpen}
         />
@@ -302,7 +297,7 @@ export const AccountApiKeysShow: React.FC = () => {
                                         <div className="flex items-center gap-1">
                                             <CopyButton
                                                 value={apiKey.secret}
-                                                size="2xs"
+                                                size="sm"
                                                 onCopy={() => track('auth:copy_button_click', { copied_item: 'api_key_secret' })}
                                             />
                                             <DeleteAccountApiKeyButton apiKey={apiKey} disabled={isDeleting || !canDeleteAccountKeys} onDelete={handleDelete} />

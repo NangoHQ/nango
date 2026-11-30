@@ -9,10 +9,16 @@
             "path": "../clickhouse-migrations"
         },
         {
+            "path": "../hosted-telemetry"
+        },
+        {
             "path": "../license"
         },
         {
             "path": "../migrations"
+        },
+        {
+            "path": "../shared"
         },
         {
             "path": "../types"

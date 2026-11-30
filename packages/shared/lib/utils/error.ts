@@ -367,6 +367,14 @@ export class NangoError extends NangoInternalError {
                 }
                 break;
 
+            case 'deputy_token_request_error':
+                this.status = 400;
+                this.message = `The Deputy API returned an error when requesting or refreshing the access token. Please try again later.`;
+                if (this.payload) {
+                    this.message += ` Error: ${typeof this.payload === 'string' ? this.payload : JSON.stringify(this.payload)}`;
+                }
+                break;
+
             case 'attio_mcp_token_request_error':
                 this.status = 400;
                 this.message = `The Attio MCP API returned an error when trying to request an access token. Please try again later.`;
@@ -718,6 +726,16 @@ export class NangoError extends NangoInternalError {
             case 'script_internal_error':
                 this.status = 500;
                 this.message = `An internal error occurred during the script execution`;
+                break;
+
+            case 'invalid_inline_source':
+                this.status = 400;
+                this.message = 'The inline code is not a valid function body';
+                break;
+
+            case 'agent_session_result_not_found':
+                this.status = 404;
+                this.message = 'The stored agent session result was not found';
                 break;
 
             case 'wsse_token_generation_error':

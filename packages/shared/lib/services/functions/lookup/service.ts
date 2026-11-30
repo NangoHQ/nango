@@ -1,12 +1,63 @@
+import db from '@nangohq/database';
 import { Err, Ok } from '@nangohq/utils';
 
+import { getCatalogFunctionByUuid } from '../../catalog/actions.js';
+import { isCatalogFunctionUuid } from '../../catalog/uuid.js';
 import configService from '../../config.service.js';
+import * as inlineFunctionService from '../inline/service.js';
+import { isInlineFunctionUuid } from '../inline/uuid.js';
+import * as functionConfigService from '../models/functions.js';
 import { toListedNangoFunction } from './mappers.js';
 import * as functionsModel from './models/functions.js';
+import * as legacyModel from './models/legacy.js';
+import * as templatesModel from './models/templates.js';
 
-import type { FunctionRow } from './models/functions.js';
-import type { FunctionListType, ListedNangoActionFunction, ListedNangoFunction, NangoFunctionTemplate } from '@nangohq/types';
+import type { CatalogFunctionDefinition } from '../../catalog/reader.js';
+import type { FunctionRow } from './models/listing.js';
+import type {
+    DBFunctionConfigVersion,
+    FunctionLimits,
+    FunctionListType,
+    IntegrationConfig,
+    ListedNangoActionFunction,
+    ListedNangoFunction,
+    NangoFunctionTemplate
+} from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
+import type { JSONSchema7 } from 'json-schema';
+
+export type ResolvedFunction = {
+    uuid: string;
+    name: string;
+    enabled: boolean;
+} & (
+    | { kind: 'deployed'; integration: Pick<IntegrationConfig, 'unique_key' | 'provider'> & { id: number }; definition: DBFunctionConfigVersion }
+    | { kind: 'catalog'; definition: CatalogFunctionDefinition }
+);
+
+export const INLINE_FUNCTION_NAME = 'inline';
+
+// What the invoke path reads from a definition. Inline code takes no input and runs on demand.
+export interface InlineFunctionDefinition {
+    uuid: string;
+    version: string;
+    trigger: { kind: 'http' };
+    input_schema_ref: null;
+    json_schema: JSONSchema7;
+    limits: FunctionLimits;
+}
+
+export interface ResolvedInlineFunction {
+    kind: 'inline';
+    uuid: string;
+    name: typeof INLINE_FUNCTION_NAME;
+    enabled: true;
+    code: string;
+    description: string | null;
+    definition: InlineFunctionDefinition;
+    agentSessionId: string;
+    resultRecordId: string;
+}
 
 export type ListFunctionsErrorCode = 'integration_not_found' | 'list_failed';
 
@@ -31,7 +82,7 @@ export async function listTemplates({
     templates: NangoFunctionTemplate[];
 }): Promise<Result<NangoFunctionTemplate[]>> {
     try {
-        const availability = await functionsModel.findActiveFunctionAvailability({ environmentId, providerConfigKey });
+        const availability = await templatesModel.findActiveFunctionAvailability({ environmentId, providerConfigKey });
         const hiddenByTool = new Set(availability.toolNames);
         const deployedByKey = new Map(availability.deployed.map((row) => [`${row.type}:${row.name}`, row]));
         return Ok(
@@ -125,7 +176,7 @@ export async function listActions({
             );
         }
 
-        const rows = await functionsModel.findActiveActions({ environmentId, providerConfigKey });
+        const rows = await legacyModel.findActiveActions({ environmentId, providerConfigKey });
         const mapped = mapListingRows(rows);
         if (mapped.isErr()) {
             return Err(mapped.error);
@@ -169,6 +220,61 @@ export async function getFunction({
         return Ok(fn.value);
     } catch (err) {
         return Err(new Error('failed_to_get_function', { cause: err }));
+    }
+}
+
+export async function resolveFunctionByUuid({
+    environmentId,
+    functionUuid
+}: {
+    environmentId: number;
+    functionUuid: string;
+}): Promise<Result<ResolvedFunction | ResolvedInlineFunction | undefined>> {
+    try {
+        const uuid = functionUuid.toLowerCase();
+        if (isInlineFunctionUuid(uuid)) {
+            const inlineFunction = await inlineFunctionService.get(db.knex, { environmentId, uuid });
+            if (inlineFunction.isErr()) {
+                return Err(new Error('failed_to_get_function_by_uuid', { cause: inlineFunction.error }));
+            }
+            if (!inlineFunction.value) {
+                return Ok(undefined);
+            }
+            const { code, description, agentSessionId, resultRecordId } = inlineFunction.value;
+            return Ok({
+                kind: 'inline',
+                uuid,
+                name: INLINE_FUNCTION_NAME,
+                enabled: true,
+                code,
+                description,
+                definition: { uuid, version: '0.0.0', trigger: { kind: 'http' }, input_schema_ref: null, json_schema: {}, limits: {} },
+                agentSessionId,
+                resultRecordId
+            });
+        }
+        if (isCatalogFunctionUuid(uuid)) {
+            const definition = getCatalogFunctionByUuid(uuid);
+            return Ok(definition ? { kind: 'catalog', uuid: definition.uuid, name: definition.name, enabled: true, definition } : undefined);
+        }
+        const functions = await functionConfigService.search(db.knex, { environmentId, filter: { uuid: functionUuid } });
+        if (functions.isErr()) {
+            return Err(new Error('failed_to_get_function_by_uuid', { cause: functions.error }));
+        }
+        const fn = functions.value[0];
+        if (functions.value.length !== 1 || !fn) {
+            return Ok(undefined);
+        }
+        return Ok({
+            kind: 'deployed',
+            uuid: fn.config.uuid,
+            name: fn.config.name,
+            enabled: fn.config.enabled,
+            integration: fn.integration,
+            definition: fn.currentVersion
+        });
+    } catch (err) {
+        return Err(new Error('failed_to_get_function_by_uuid', { cause: err }));
     }
 }
 

@@ -4,6 +4,7 @@ import type { LambdaRequestType } from '@nangohq/types';
 
 const nangoPropsBase = z.object({
     scriptType: z.enum(['function', 'sync', 'action', 'webhook', 'on-event']),
+    execMode: z.enum(['module', 'transform']).optional(),
     host: z.string().optional(),
     secretKey: z.string().min(1).optional(),
     taskAuthToken: z.string().min(1).optional(),
@@ -82,6 +83,7 @@ const nangoPropsBase = z.object({
         .nullable(),
     heartbeatTimeoutSecs: z.number().optional(),
     isCLI: z.boolean().optional(),
+    agentSessionResult: z.object({ sessionId: z.uuid(), recordId: z.uuid() }).optional(),
     lifecycle: z
         .object({
             killAfterMs: z.number(),
