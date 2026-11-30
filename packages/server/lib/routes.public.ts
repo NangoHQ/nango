@@ -268,7 +268,7 @@ publicAPI.use('/oauth', jsonContentTypeMiddleware);
 // connect session is checked against the browser it was issued to (flag `connect-session-browser-binding`).
 publicAPI
     .route('/oauth/connect/:providerConfigKey')
-    .get(cookieParser(), connectSessionOrPublicAuth, connectSessionBrowserBinding, oauthController.oauthRequest.bind(oauthController));
+    .get(connectSessionOrPublicAuth, connectSessionBrowserBinding, oauthController.oauthRequest.bind(oauthController));
 publicAPI
     .route('/oauth2/auth/:providerConfigKey')
     .post(connectSessionOrPublicAuth, auditConnectionCreated, oauthController.oauth2RequestCC.bind(oauthController));

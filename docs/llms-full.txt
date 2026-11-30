@@ -7708,7 +7708,7 @@ The flag also enforces the OAuth state cookie check for flows started from a con
 
 Limits:
 
-- OAuth 1 and plugin install flows don't use the OAuth state cookie, so their provider approval page can still be completed in another browser
+- App, OAuth 1 and plugin install flows don't use the OAuth state cookie, so their provider approval page can still be completed in another browser
 - `/api-auth/*`, `/auth/*` and `/oauth2/auth/*` (API key, basic, client credentials and other non-redirect flows) are not bound
 
 The `env` flag provider applies the flag to every account.

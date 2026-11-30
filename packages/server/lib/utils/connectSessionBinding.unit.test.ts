@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { computeBindingToken, resolveBindingKey, verifyBindingToken } from './connectSessionBinding.js';
+import { computeBindingToken, CONNECT_SESSION_BINDING_COOKIE, readBindingCookies, resolveBindingKey, verifyBindingToken } from './connectSessionBinding.js';
 
 describe('resolveBindingKey', () => {
     it('returns null when neither a dedicated secret nor a DEK is configured', () => {
@@ -45,5 +45,18 @@ describe('computeBindingToken / verifyBindingToken', () => {
         expect(verifyBindingToken({ key, sessionId: 42, received: token.slice(0, -1) + (token.endsWith('A') ? 'B' : 'A') })).toBe(false);
         expect(verifyBindingToken({ key, sessionId: 42, received: '' })).toBe(false);
         expect(verifyBindingToken({ key, sessionId: 42, received: undefined })).toBe(false);
+    });
+});
+
+describe('readBindingCookies', () => {
+    it('returns every value sent under the binding cookie name, and nothing else', () => {
+        const header = `a=1; ${CONNECT_SESSION_BINDING_COOKIE}=first; ${CONNECT_SESSION_BINDING_COOKIE}_other=x;${CONNECT_SESSION_BINDING_COOKIE}=second`;
+        expect(readBindingCookies(header)).toStrictEqual(['first', 'second']);
+    });
+
+    it('returns an empty list without a header or a binding cookie', () => {
+        expect(readBindingCookies(undefined)).toStrictEqual([]);
+        expect(readBindingCookies('a=1; b=2')).toStrictEqual([]);
+        expect(readBindingCookies(`${CONNECT_SESSION_BINDING_COOKIE}=`)).toStrictEqual([]);
     });
 });

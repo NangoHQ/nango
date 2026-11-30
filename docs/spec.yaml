@@ -5311,6 +5311,9 @@ components:
                     type: string
                     description: When the token expires
                     format: date-time
+                browser_binding_token:
+                    type: string
+                    description: Value for the `nango_connect_session_binding` cookie, which binds the session to the browser that receives it. Only enforced on self-hosted instances that enable connect session browser binding.
 
         AllAuthCredentials:
             anyOf:

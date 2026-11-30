@@ -39,3 +39,26 @@ export function verifyBindingToken({ key, sessionId, received }: { key: Buffer; 
     }
     return stringTimingSafeEqual(received, computeBindingToken({ key, sessionId }));
 }
+
+/**
+ * Every binding cookie value in a raw `Cookie` header. A browser can send several with the same
+ * name, for example a host-only one set by the dashboard and a parent-domain one set by the
+ * customer, and `cookie-parser` keeps only the first.
+ */
+export function readBindingCookies(cookieHeader: string | undefined): string[] {
+    if (!cookieHeader) {
+        return [];
+    }
+    const values: string[] = [];
+    for (const pair of cookieHeader.split(';')) {
+        const separator = pair.indexOf('=');
+        if (separator === -1 || pair.slice(0, separator).trim() !== CONNECT_SESSION_BINDING_COOKIE) {
+            continue;
+        }
+        const value = pair.slice(separator + 1).trim();
+        if (value) {
+            values.push(value);
+        }
+    }
+    return values;
+}

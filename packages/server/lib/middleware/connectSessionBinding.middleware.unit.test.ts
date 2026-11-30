@@ -27,8 +27,15 @@ const account = { id: 1, uuid: '00000000-0000-4000-8000-000000000000' } as DBTea
 const connectSession = { id: 42 } as ConnectSession;
 const key = resolveBindingKey({ secret: 'test-secret', dek: '' })!;
 
-async function run({ locals, cookies }: { locals: Partial<RequestLocals>; cookies?: Record<string, string> | undefined }) {
-    const req = { cookies, get: () => undefined } as unknown as Request;
+async function run({ locals, cookies, cookieHeader }: { locals: Partial<RequestLocals>; cookies?: Record<string, string>; cookieHeader?: string }) {
+    const cookie =
+        cookieHeader ??
+        (cookies
+            ? Object.entries(cookies)
+                  .map(([name, value]) => `${name}=${value}`)
+                  .join('; ')
+            : undefined);
+    const req = { headers: { cookie }, get: () => undefined } as unknown as Request;
     const res = {
         locals,
         status: vi.fn().mockReturnThis(),
@@ -99,6 +106,18 @@ describe('connectSessionBrowserBinding', () => {
         expect(next).not.toHaveBeenCalled();
         expect(status).toHaveBeenCalledWith(401);
         expect(code).toBe('connect_session_browser_mismatch');
+    });
+
+    it('passes when one of several cookies with the binding name matches', async () => {
+        flag(true);
+        const other = computeBindingToken({ key, sessionId: 43 });
+        const match = computeBindingToken({ key, sessionId: 42 });
+        const { next, status } = await run({
+            locals: { authType: 'connectSession', account, connectSession },
+            cookieHeader: `session=abc; ${CONNECT_SESSION_BINDING_COOKIE}=${other}; ${CONNECT_SESSION_BINDING_COOKIE}=${match}`
+        });
+        expect(next).toHaveBeenCalled();
+        expect(status).not.toHaveBeenCalled();
     });
 
     it('passes through when the cookie matches the session', async () => {
