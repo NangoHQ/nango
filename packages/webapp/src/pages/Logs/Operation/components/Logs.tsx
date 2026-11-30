@@ -302,7 +302,12 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
                                 className={cn('absolute left-0 top-0 w-full', item.index < messages.length - 1 && 'border-b border-border-muted')}
                                 style={{ transform: `translateY(${item.start - rowVirtualizer.options.scrollMargin}px)` }}
                             >
-                                <LogRow message={message} open={openId === message.id} onToggle={() => onToggle(message.id)} />
+                                <LogRow
+                                    message={message}
+                                    functionName={operation.syncConfigName}
+                                    open={openId === message.id}
+                                    onToggle={() => onToggle(message.id)}
+                                />
                             </div>
                         );
                     })}

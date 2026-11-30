@@ -1,6 +1,6 @@
 import { format } from 'date-fns';
 import { Globe, MessageSquare } from 'lucide-react';
-import { useLayoutEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 
 import { StatusIndicator, Tooltip, TooltipContent, TooltipTrigger } from '@nangohq/design-system';
 
@@ -52,23 +52,6 @@ function messagePayload(message: MessageRow): Record<string, unknown> | null {
     return pl;
 }
 
-// A callback ref, because the measured span only exists while the row is closed.
-function useIsTruncated(): [(node: HTMLElement | null) => void, boolean] {
-    const [node, setNode] = useState<HTMLElement | null>(null);
-    const [truncated, setTruncated] = useState(false);
-    useLayoutEffect(() => {
-        if (!node) {
-            return;
-        }
-        const check = () => setTruncated(node.scrollWidth > node.clientWidth);
-        check();
-        const observer = new ResizeObserver(check);
-        observer.observe(node);
-        return () => observer.disconnect();
-    }, [node]);
-    return [setNode, truncated];
-}
-
 function formatDuration(ms: number): string {
     if (ms < 1000) {
         return `${Math.round(ms)}ms`;
@@ -112,15 +95,14 @@ const HttpSummary: React.FC<{ message: MessageRow }> = ({ message }) => {
 
 export const LogRow: React.FC<{
     message: MessageRow;
+    functionName: string | undefined;
     open: boolean;
     onToggle: () => void;
-}> = ({ message, open, onToggle }) => {
+}> = ({ message, functionName, open, onToggle }) => {
     const isHttp = message.type === 'http' && Boolean(message.request);
     const payload = useMemo(() => messagePayload(message), [message]);
     const json = useMemo(() => (payload ? JSON.stringify(payload, null, 2) : ''), [payload]);
-    const [summaryRef, truncated] = useIsTruncated();
-    const showFullMessage = !isHttp && truncated;
-    const expandable = Boolean(payload) || showFullMessage || open;
+    const source = message.source === 'internal' ? 'Nango' : (functionName ?? 'Function');
 
     const icon = (
         <Tooltip>
@@ -162,7 +144,7 @@ export const LogRow: React.FC<{
                     {isHttp ? (
                         <HttpSummary message={message} />
                     ) : (
-                        <span ref={summaryRef} className="truncate type-text-regular-sm text-text-default" data-ph-mask>
+                        <span className="truncate type-text-regular-sm text-text-default" data-ph-mask>
                             {message.message}
                         </span>
                     )}
@@ -176,39 +158,39 @@ export const LogRow: React.FC<{
 
     return (
         <div>
-            {expandable ? (
-                // A div, because browsers don't let users select text inside a <button>.
-                <div
-                    role="button"
-                    tabIndex={0}
-                    aria-expanded={open}
-                    onClick={(event) => {
-                        const selection = window.getSelection();
-                        if (selection && !selection.isCollapsed && event.currentTarget.contains(selection.anchorNode)) {
-                            return;
-                        }
+            {/* A div, because browsers don't let users select text inside a <button>. */}
+            <div
+                role="button"
+                tabIndex={0}
+                aria-expanded={open}
+                onClick={(event) => {
+                    const selection = window.getSelection();
+                    if (selection && !selection.isCollapsed && event.currentTarget.contains(selection.anchorNode)) {
+                        return;
+                    }
+                    onToggle();
+                }}
+                onKeyDown={(event) => {
+                    if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
+                        event.preventDefault();
                         onToggle();
-                    }}
-                    onKeyDown={(event) => {
-                        if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
-                            event.preventDefault();
-                            onToggle();
-                        }
-                    }}
-                    className={cn(
-                        LOG_GRID,
-                        'focus-default min-h-8 w-full cursor-pointer text-left outline-none hover:bg-state-hover',
-                        open && 'items-start bg-state-selected py-1.5 hover:bg-state-selected'
-                    )}
-                >
-                    {cells}
-                </div>
-            ) : (
-                <div className={cn(LOG_GRID, 'min-h-8')}>{cells}</div>
-            )}
-            {open && payload && (
-                <div className="px-3 pb-3 pt-1">
-                    <CodeBlock bare language="json" code={json} wrapLines constrainHeight={false} collapsedLines={40} data-ph-mask />
+                    }
+                }}
+                className={cn(
+                    LOG_GRID,
+                    'focus-default min-h-8 w-full cursor-pointer text-left outline-none hover:bg-state-hover',
+                    open && 'items-start bg-state-selected py-1.5 hover:bg-state-selected'
+                )}
+            >
+                {cells}
+            </div>
+            {open && (
+                <div className="flex flex-col gap-2 px-3 pb-3 pt-2.5">
+                    <div className="flex items-center gap-2 type-text-regular-xs">
+                        <span className="text-text-secondary">Source</span>
+                        <span className="text-text-default">{source}</span>
+                    </div>
+                    {payload && <CodeBlock bare language="json" code={json} wrapLines constrainHeight={false} collapsedLines={40} data-ph-mask />}
                 </div>
             )}
         </div>
