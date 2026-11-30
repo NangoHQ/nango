@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { catalogFunctionToApi } from './catalog.js';
+import { catalogFunctionDetailToApi, catalogFunctionToApi } from './catalog.js';
 
 import type { CatalogFunction } from '../services/catalog.service.js';
 import type { CatalogFunctionDefinition } from '@nangohq/shared';
@@ -57,5 +57,33 @@ describe('catalogFunctionToApi meta', () => {
 
     it('returns empty tags for a tool without tags', () => {
         expect(catalogFunctionToApi(catalogTool(undefined)).meta).toStrictEqual({ tags: {} });
+    });
+});
+
+describe('catalogFunctionDetailToApi', () => {
+    const jsonSchema = {
+        definitions: {
+            CreateEventInput: { type: 'object', properties: { title: { type: 'string' } } },
+            CreateEventOutput: { type: 'object', properties: { id: { type: 'string' } } }
+        }
+    } as const;
+
+    it('returns a legacy action as a tool with its input and output schemas', () => {
+        const detail = catalogFunctionDetailToApi(legacyFunction({ input: 'CreateEventInput', returns: ['CreateEventOutput'], json_schema: jsonSchema }));
+
+        expect(detail).toStrictEqual({
+            name: 'create-event',
+            type: 'tool',
+            description: null,
+            meta: { tags: {} },
+            input_json_schema: { definitions: { CreateEventInput: jsonSchema.definitions.CreateEventInput }, $ref: '#/definitions/CreateEventInput' },
+            output_json_schema: { definitions: { CreateEventOutput: jsonSchema.definitions.CreateEventOutput }, $ref: '#/definitions/CreateEventOutput' }
+        });
+    });
+
+    it('leaves out the schemas a legacy action has no single model for', () => {
+        const detail = catalogFunctionDetailToApi(legacyFunction({ returns: ['CreateEventInput', 'CreateEventOutput'], json_schema: jsonSchema }));
+
+        expect(detail).toMatchObject({ type: 'tool', input_json_schema: null, output_json_schema: null });
     });
 });

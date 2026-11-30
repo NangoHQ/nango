@@ -34,7 +34,7 @@ describe(`GET ${route}`, () => {
         expect(names).toStrictEqual([...names].sort((a, b) => a.localeCompare(b)));
         expect(res.json.data.find(({ name }) => name === 'add-attendee')).toStrictEqual({
             name: 'add-attendee',
-            type: 'action',
+            type: 'tool',
             description: expect.any(String),
             meta: { tags: {}, required_scopes: { all: expect.arrayContaining([expect.any(String)]) } }
         });
@@ -50,7 +50,7 @@ describe(`GET ${route}`, () => {
         isSuccess(syncs.json);
         expect(tools.json.pagination.total).toBe(provider.json.data.function_counts.tool);
         expect(syncs.json.pagination.total).toBe(provider.json.data.function_counts.sync);
-        expect(tools.json.data.every(({ type }) => type === 'action' || type === 'tool')).toBe(true);
+        expect(tools.json.data.every(({ type }) => type === 'tool')).toBe(true);
         expect(syncs.json.data.every(({ type }) => type === 'sync')).toBe(true);
     });
 

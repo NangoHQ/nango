@@ -1,5 +1,5 @@
 import { functionLookupService } from '@nangohq/shared';
-import { basePublicUrl, resolveSchemaRef } from '@nangohq/utils';
+import { basePublicUrl, resolveSchemaRef, SCHEMA_REF_PREFIX } from '@nangohq/utils';
 
 import { getInstantSetup } from '../services/instantSetup.js';
 
@@ -10,7 +10,6 @@ import type {
     ApiCatalogFunctionMeta,
     ApiCatalogProvider,
     ApiCatalogProviderSetup,
-    NangoSyncConfig,
     Provider
 } from '@nangohq/types';
 
@@ -55,18 +54,14 @@ function toFunctionMeta(fn: CatalogFunction): ApiCatalogFunctionMeta {
 export function catalogFunctionToApi(fn: CatalogFunction): ApiCatalogFunction {
     return {
         name: fn.name,
-        type: fn.type,
+        type: fn.type === 'sync' ? 'sync' : 'tool',
         description: fn.description,
         meta: toFunctionMeta(fn)
     };
 }
 
-function legacyFunctionModels(template: NangoSyncConfig) {
-    return {
-        input: template.input ?? null,
-        returns: template.returns,
-        json_schema: template.json_schema
-    };
+function toSchemaRef(model: string | undefined): string | null {
+    return model ? `${SCHEMA_REF_PREFIX}${model}` : null;
 }
 
 export function catalogFunctionDetailToApi(fn: CatalogFunction): ApiCatalogFunctionDetail {
@@ -79,13 +74,22 @@ export function catalogFunctionDetailToApi(fn: CatalogFunction): ApiCatalogFunct
                 input_json_schema: resolveSchemaRef(fn.template.json_schema, fn.template.input_schema_ref),
                 output_json_schema: resolveSchemaRef(fn.template.json_schema, fn.template.output_schema_ref)
             };
-        case 'action':
-            return { ...base, type: 'action', ...legacyFunctionModels(fn.template) };
+        case 'action': {
+            const { input, returns, json_schema } = fn.template;
+            return {
+                ...base,
+                type: 'tool',
+                input_json_schema: resolveSchemaRef(json_schema, toSchemaRef(input)),
+                output_json_schema: resolveSchemaRef(json_schema, toSchemaRef(returns.length === 1 ? returns[0] : undefined))
+            };
+        }
         case 'sync':
             return {
                 ...base,
                 type: 'sync',
-                ...legacyFunctionModels(fn.template),
+                input: fn.template.input ?? null,
+                returns: fn.template.returns,
+                json_schema: fn.template.json_schema,
                 runs: fn.template.runs ?? null,
                 auto_start: fn.template.auto_start ?? false,
                 track_deletes: fn.template.track_deletes ?? false

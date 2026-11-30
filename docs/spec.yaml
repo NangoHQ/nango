@@ -125,7 +125,7 @@ paths:
                   schema:
                       type: string
                       enum: [sync, tool]
-                  description: Filter by function type. `tool` also returns deprecated actions, which you call as tools.
+                  description: Filter by function type.
                 - name: search
                   in: query
                   required: false
@@ -205,7 +205,7 @@ paths:
                   schema:
                       type: string
                       enum: [sync, tool]
-                  description: Filter by function type. `tool` also matches deprecated actions. When omitted and several functions share the name, tools are returned first, then actions, then syncs.
+                  description: Filter by function type. When omitted and a tool and a sync share the name, the tool is returned.
             responses:
                 '200':
                     description: Successfully returned the function
@@ -4737,7 +4737,7 @@ components:
                     properties:
                         tool:
                             type: integer
-                            description: Prebuilt tools, including deprecated actions
+                            description: Prebuilt tools
                         sync:
                             type: integer
                             description: Prebuilt sync functions
@@ -4804,11 +4804,10 @@ components:
                     type: string
                 type:
                     type: string
-                    enum: [action, sync, tool]
+                    enum: [sync, tool]
                     description: >
-                        The function type. Tools and actions are available on an integration as soon as you create it;
-                        call actions as tools. Syncs run only after you deploy them with `POST /functions/deployments`
-                        (`type: template`). `action` is deprecated.
+                        The function type. Tools are available on an integration as soon as you create it. Syncs run
+                        only after you deploy them with `POST /functions/deployments` (`type: template`).
                 description:
                     type: [string, 'null']
                 meta:
@@ -4834,30 +4833,6 @@ components:
                             output_json_schema:
                                 type: [object, 'null']
                                 description: Output JSON Schema with its referenced definitions, or null when absent.
-                - allOf:
-                      - $ref: '#/components/schemas/CatalogFunction'
-                      - type: object
-                        deprecated: true
-                        required:
-                            - type
-                            - input
-                            - returns
-                            - json_schema
-                        properties:
-                            type:
-                                type: string
-                                enum: [action]
-                            input:
-                                type: [string, 'null']
-                                description: The input model name
-                            returns:
-                                type: array
-                                items:
-                                    type: string
-                                description: The output model names
-                            json_schema:
-                                type: [object, 'null']
-                                description: JSON Schema for the models
                 - allOf:
                       - $ref: '#/components/schemas/CatalogFunction'
                       - type: object

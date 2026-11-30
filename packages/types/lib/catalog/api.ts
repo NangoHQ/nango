@@ -40,8 +40,7 @@ export type GetPublicCatalogProvider = ApiEndpoint<{
     };
 }>;
 
-export type ApiCatalogFunctionType = 'action' | 'sync' | 'tool';
-export type ApiCatalogFunctionTypeFilter = 'sync' | 'tool';
+export type ApiCatalogFunctionType = 'sync' | 'tool';
 
 export type ApiCatalogFunctionMeta = ListedNangoToolFunction['meta'];
 
@@ -50,13 +49,6 @@ export interface ApiCatalogFunction {
     type: ApiCatalogFunctionType;
     description: string | null;
     meta: ApiCatalogFunctionMeta;
-}
-
-export interface ApiCatalogActionFunction extends ApiCatalogFunction {
-    type: 'action';
-    input: string | null;
-    returns: string[];
-    json_schema: JSONSchema7 | null;
 }
 
 export interface ApiCatalogSyncFunction extends ApiCatalogFunction {
@@ -75,14 +67,14 @@ export interface ApiCatalogToolFunction extends ApiCatalogFunction {
     output_json_schema: JSONSchema7 | null;
 }
 
-export type ApiCatalogFunctionDetail = ApiCatalogActionFunction | ApiCatalogSyncFunction | ApiCatalogToolFunction;
+export type ApiCatalogFunctionDetail = ApiCatalogSyncFunction | ApiCatalogToolFunction;
 
 export type GetPublicCatalogFunctions = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
     Method: 'GET';
     Path: '/catalog/providers/:provider/functions';
     Params: { provider: string };
-    Querystring: { type?: ApiCatalogFunctionTypeFilter; search?: string; page?: number; limit?: number };
+    Querystring: { type?: ApiCatalogFunctionType; search?: string; page?: number; limit?: number };
     Success: {
         data: ApiCatalogFunction[];
         pagination: { total: number; page: number; limit: number };
@@ -94,7 +86,7 @@ export type GetPublicCatalogFunction = ApiEndpoint<{
     Method: 'GET';
     Path: '/catalog/providers/:provider/functions/:name';
     Params: { provider: string; name: string };
-    Querystring: { type?: ApiCatalogFunctionTypeFilter };
+    Querystring: { type?: ApiCatalogFunctionType };
     Success: {
         data: ApiCatalogFunctionDetail;
     };

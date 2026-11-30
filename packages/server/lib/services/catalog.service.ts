@@ -5,7 +5,7 @@ import providerService, { isCatalogToolTemplate } from './provider.service.js';
 
 import type { ProviderTemplateConfig } from './provider.service.js';
 import type { CatalogFunctionDefinition } from '@nangohq/shared';
-import type { ApiCatalogFunctionTypeFilter, ApiProviderFunctionCounts, NangoSyncConfig, Provider } from '@nangohq/types';
+import type { ApiCatalogFunctionType, ApiProviderFunctionCounts, NangoSyncConfig, Provider } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 
 export type CatalogServiceErrorCode =
@@ -101,7 +101,7 @@ function toCatalogFunction(template: ProviderTemplateConfig): CatalogFunction | 
     return { name: template.name, type, description: template.description ?? null, template };
 }
 
-function matchesTypeFilter(fn: CatalogFunction, type: ApiCatalogFunctionTypeFilter | undefined): boolean {
+function matchesTypeFilter(fn: CatalogFunction, type: ApiCatalogFunctionType | undefined): boolean {
     switch (type) {
         case undefined:
             return true;
@@ -189,7 +189,7 @@ export class CatalogService {
         limit
     }: {
         provider: string;
-        type: ApiCatalogFunctionTypeFilter | undefined;
+        type: ApiCatalogFunctionType | undefined;
         search: string | undefined;
         page: number;
         limit: number;
@@ -214,7 +214,7 @@ export class CatalogService {
     }: {
         provider: string;
         name: string;
-        type: ApiCatalogFunctionTypeFilter | undefined;
+        type: ApiCatalogFunctionType | undefined;
     }): Result<CatalogFunction, CatalogServiceError> {
         const functions = this.loadFunctions(provider);
         if (functions.isErr()) {

@@ -10934,7 +10934,7 @@ Source: https://nango.dev/docs/reference/backend/http-api/catalog/list-functions
   "data": [
     {
       "name": "add-attendee",
-      "type": "action",
+      "type": "tool",
       "description": "Fetch an event, append an attendee, and patch the attendee list",
       "meta": {
         "required_scopes": { "all": ["https://www.googleapis.com/auth/calendar.events"] },

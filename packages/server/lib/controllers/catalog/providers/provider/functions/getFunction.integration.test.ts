@@ -24,7 +24,7 @@ describe(`GET ${route}`, () => {
         api.server.close();
     });
 
-    it('returns an action with its models, matching the list item', async () => {
+    it('returns a legacy action as a tool with its schemas, matching the list item', async () => {
         const list = await api.fetch('/catalog/providers/:provider/functions', {
             method: 'GET',
             params: { provider: 'google-calendar' },
@@ -37,9 +37,9 @@ describe(`GET ${route}`, () => {
         expect(res.res.status).toBe(200);
         expect(res.json.data).toStrictEqual({
             ...list.json.data.find(({ name }) => name === 'add-attendee'),
-            input: expect.any(String),
-            returns: expect.any(Array),
-            json_schema: expect.any(Object)
+            type: 'tool',
+            input_json_schema: expect.objectContaining({ $ref: expect.any(String), definitions: expect.any(Object) }),
+            output_json_schema: expect.objectContaining({ $ref: expect.any(String), definitions: expect.any(Object) })
         });
     });
 
