@@ -23,6 +23,14 @@ vi.mock('./deleteConnectionData.js', () => ({
     deleteConnectionData: (...args: unknown[]) => deleteConnectionData(...args)
 }));
 
+const unscheduleEnvironment = vi.fn((..._args: unknown[]) => {
+    steps.push('unscheduleEnvironment');
+    return Promise.resolve();
+});
+vi.mock('./unscheduleEnvironment.js', () => ({
+    unscheduleEnvironment: (...args: unknown[]) => unscheduleEnvironment(...args)
+}));
+
 const hardDelete = vi.fn((..._args: unknown[]) => {
     steps.push('environmentService.hardDelete');
     return Promise.resolve(1);
@@ -108,6 +116,7 @@ describe('deleteEnvironmentData', () => {
         connectionsReturned = false;
         deleteProviderConfigData.mockClear();
         deleteConnectionData.mockClear();
+        unscheduleEnvironment.mockClear();
         hardDelete.mockClear();
         from.mockClear();
     });
@@ -124,6 +133,7 @@ describe('deleteEnvironmentData', () => {
         await deleteEnvironmentData(environment, opts);
 
         expect(steps).toEqual([
+            'unscheduleEnvironment',
             'delete:_nango_oauth_sessions',
             'delete:connect_sessions',
             'select:_nango_configs',
@@ -136,6 +146,7 @@ describe('deleteEnvironmentData', () => {
             'delete:_nango_environment_variables',
             'environmentService.hardDelete'
         ]);
+        expect(unscheduleEnvironment).toHaveBeenCalledWith(42, opts);
         expect(deleteConnectionData).toHaveBeenCalledWith({ id: 99, environment_id: 42, config_id: null }, opts);
         expect(hardDelete).toHaveBeenCalledWith(42);
     });

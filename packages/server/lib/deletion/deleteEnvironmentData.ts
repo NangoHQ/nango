@@ -4,6 +4,7 @@ import { environmentService } from '@nangohq/shared';
 import { assertWithinDeadline, batchDelete } from './batchDelete.js';
 import { deleteConnectionData } from './deleteConnectionData.js';
 import { deleteProviderConfigData } from './deleteProviderConfigData.js';
+import { unscheduleEnvironment } from './unscheduleEnvironment.js';
 
 import type { DBConnectSession } from '../services/connectSession.service.js';
 import type { BatchDeleteSharedOptions } from './batchDelete.js';
@@ -21,6 +22,8 @@ import type {
 export async function deleteEnvironmentData(environment: DBEnvironment, opts: BatchDeleteSharedOptions) {
     const { logger } = opts;
     logger.info('Deleting environment...', { environmentId: environment.id, environmentName: environment.name });
+
+    await unscheduleEnvironment(environment.id, opts);
 
     // Delete OAuth sessions before connect_sessions (unindexed ON DELETE SET NULL FK on connect_session_id),
     // and delete connect_sessions before connections (connect_sessions.connection_id has NO ACTION FK).
