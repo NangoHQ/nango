@@ -1,6 +1,7 @@
 import { parseAsArrayOf, parseAsBoolean, parseAsString, parseAsStringEnum, parseAsStringLiteral, parseAsTimestamp, useQueryState } from 'nuqs';
 import { useMemo } from 'react';
 
+import { useSearchQueryState } from '@/hooks/useSearchQueryState';
 import { last24hPreset } from '../../utils/logs';
 import { statusValues, typesList } from './constants';
 
@@ -65,4 +66,25 @@ export function useLogsFilters() {
         period,
         setPeriod
     };
+}
+
+export function useLogsFilterReset() {
+    const [search, setSearch] = useSearchQueryState();
+    const filters = useLogsFilters();
+
+    const anyFilter =
+        Boolean(search) ||
+        [filters.states, filters.types, filters.integrations, filters.connections, filters.syncs, filters.agentSessions].some((value) => value.length > 0);
+
+    const clearAll = () => {
+        setSearch('');
+        void filters.setStates([]);
+        void filters.setTypes([]);
+        void filters.setIntegrations([]);
+        void filters.setConnections([]);
+        void filters.setSyncs([]);
+        void filters.setAgentSessions([]);
+    };
+
+    return { anyFilter, clearAll };
 }

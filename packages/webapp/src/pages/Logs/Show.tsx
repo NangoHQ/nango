@@ -10,10 +10,23 @@ import { useStore } from '../../store';
 import { track } from '../../utils/analytics';
 import { globalEnv } from '../../utils/env';
 import { formatQuantity } from '../../utils/utils';
+import { McpBanner } from './components/McpBanner';
 import { OperationPanel } from './components/OperationPanel';
 import { OperationsToolbar } from './components/OperationsToolbar';
 import { SearchAllOperations } from './components/SearchAllOperations';
 import { navigationDirection, neighbourId } from './operationNavigation';
+
+import type { LogsListState } from './listState';
+
+function toolbarCount(state: LogsListState, total: number): string | null {
+    if (state === 'loading') {
+        return 'Loading…';
+    }
+    if (state !== 'rows') {
+        return null;
+    }
+    return `${formatQuantity(total)} ${total === 1 ? 'operation' : 'operations'} found`;
+}
 
 function focusedRowId(target: EventTarget | null): string | null {
     return target instanceof HTMLElement ? (target.closest<HTMLElement>('tr[data-operation-id]')?.dataset['operationId'] ?? null) : null;
@@ -35,6 +48,7 @@ export const LogsShow: React.FC = () => {
     );
 
     const [total, setTotal] = useState(0);
+    const [listState, setListState] = useState<LogsListState>('loading');
     const [lastOperationId, setLastOperationId] = useState<string | null>(null);
     useEffect(() => {
         if (operationId) {
@@ -112,8 +126,13 @@ export const LogsShow: React.FC = () => {
             </Helmet>
 
             <div key={env} className="flex h-full min-h-0 flex-col gap-3 pt-5">
+                {listState !== 'empty' && (
+                    <div className="px-5">
+                        <McpBanner />
+                    </div>
+                )}
                 <div className="px-5">
-                    <OperationsToolbar count={`${formatQuantity(total)} ${total === 1 ? 'operation' : 'operations'} found`} />
+                    <OperationsToolbar count={toolbarCount(listState, total)} />
                 </div>
                 <DockedPanelLayout>
                     <DockedPanelMain>
@@ -123,6 +142,7 @@ export const LogsShow: React.FC = () => {
                             tabStopOperationId={cursorId}
                             onLoadedIdsChange={setLoadedIds}
                             onTotalChange={setTotal}
+                            onStateChange={setListState}
                             panelOpen={Boolean(operationId)}
                         />
                     </DockedPanelMain>
