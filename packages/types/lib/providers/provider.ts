@@ -81,7 +81,6 @@ export interface BaseProvider {
     token_params?: Record<string, string>;
     authorization_url_replacements?: Record<string, string>;
     redirect_uri_metadata?: string[];
-    allowed_hosts?: string[]; // hosts (and subdomains) the OAuth authorization, token and refresh URLs may use
     token_response_metadata?: string[];
     webhook_response_metadata?: string[];
     authorization_code_param_in_webhook?: string;

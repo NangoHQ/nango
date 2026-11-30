@@ -261,11 +261,6 @@ export class NangoError extends NangoInternalError {
                 this.message = `Token URL is missing or invalid.`;
                 break;
 
-            case 'provider_host_not_allowed':
-                this.status = 400;
-                this.message = `The URL host is not allowed for this provider.`;
-                break;
-
             case 'provider_config_creation_failure':
                 this.status = 500;
                 this.message = `Failed to create the Provider Configuration. Please try again.`;

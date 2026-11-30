@@ -3,12 +3,10 @@ import { createHash, createHmac, createSign, randomUUID, X509Certificate } from 
 import braintree from 'braintree';
 import qs from 'qs';
 
-import { getProvider } from '@nangohq/providers';
 import { axiosInstance, getLogger, stringifyError } from '@nangohq/utils';
 
 import { signJWT } from '../auth/jwt.js';
 import { assertSafeOAuthUrl, getOAuthAxiosRequestConfig } from '../services/proxy/outbound-policy.js';
-import { assertOAuthUrlAllowed } from '../utils/connectionConfigValidation.js';
 import { NangoError } from '../utils/error.js';
 import { formatPem, getGlobalOAuthCallbackUrl, isTokenExpired, makeUrl, parseTokenExpirationDate } from '../utils/utils.js';
 
@@ -253,10 +251,6 @@ class ProviderClient {
         const credentials = connection.credentials;
         const interpolatedTokenUrl = makeUrl(provider.token_url as string, connection.connection_config);
         const interpolatedRefreshUrl = provider.refresh_url ? makeUrl(provider.refresh_url, connection.connection_config) : null;
-        assertOAuthUrlAllowed(provider, config, interpolatedTokenUrl, { connectionId: connection.connection_id });
-        if (interpolatedRefreshUrl) {
-            assertOAuthUrlAllowed(provider, config, interpolatedRefreshUrl, { connectionId: connection.connection_id });
-        }
 
         try {
             await assertSafeOAuthUrl(interpolatedTokenUrl.href);
@@ -501,7 +495,7 @@ class ProviderClient {
             case 'salesforce-sandbox':
             case 'salesforce-experience-cloud':
             case 'salesforce-jwt':
-                return this.introspectedSalesforceTokenExpired(config, connection, accessToken, clientId, clientSecret, connectionConfig);
+                return this.introspectedSalesforceTokenExpired(accessToken, clientId, clientSecret, connectionConfig);
             default:
                 throw new NangoError('unknown_provider_client');
         }
@@ -1965,8 +1959,6 @@ class ProviderClient {
     }
 
     private async introspectedSalesforceTokenExpired(
-        config: ProviderConfig,
-        connection: DBConnectionDecrypted,
         accessToken: string,
         clientId: string,
         clientSecret: string,
@@ -1977,13 +1969,6 @@ class ProviderClient {
         }
 
         const url = `${connectionConfig['instance_url']}/services/oauth2/introspect`;
-
-        // The client secret is sent here, and instance_url can be set on import or through connect session defaults.
-        const provider = getProvider(config.provider);
-        if (!provider) {
-            throw new NangoError('unknown_provider_template');
-        }
-        assertOAuthUrlAllowed(provider, config, url, { connectionId: connection.connection_id });
 
         const headers = {
             'Content-Type': 'application/x-www-form-urlencoded',

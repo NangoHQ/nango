@@ -662,20 +662,6 @@ NANGO_PROXY_BASE_URL_OVERRIDE_DENYLIST='["169.254.169.254","metadata.google.inte
 
 Denylist matching is hostname-based and applies to redirect hops as well as the initial override target.
 
-#### OAuth URL host checks
-
-Some providers build their OAuth authorization, token and refresh URLs from connection config values, such as a Salesforce `hostname` or a Zendesk `subdomain`. Nango checks these values against the provider's schema when a connection is created. For providers with a known set of domains (Salesforce, Typeform, Smartsheet, Intercom, Zendesk, Pipedrive, Zoho), it also checks that the OAuth URLs, and the URLs the provider returns (`instance_url`, `api_domain`), stay on those domains.
-
-`NANGO_OAUTH_HOST_CHECK` sets how strictly these checks apply. Restart the **server** after changing it.
-
-| Value | Behavior |
-| - | - |
-| `enforce` (default) | Reject OAuth flows, token refreshes and connection config values that fail the checks |
-| `log` | Allow them, and log a warning for each one that would be rejected |
-| `off` | Skip the checks |
-
-If you connect to one of these providers on a custom domain, set `NANGO_OAUTH_HOST_CHECK=log` when you upgrade, look for `OAuth host check failed` warnings in the server logs, then switch back to `enforce`.
-
 #### Outbound URL policy (DNS rebinding, private IPs, redirects)
 
 Beyond the hostname denylist, Nango routes every outbound connection on the **proxy**, **customer webhook delivery**, and **`uncontrolledFetch`** paths through DNS-pinning agents that re-validate the *resolved* IP address — closing DNS-rebinding and redirect-to-internal-address SSRF holes. The behavior is controlled by `NANGO_OUTBOUND_URL_POLICY`, a JSON object (applied on top of the denylist). It propagates automatically to runners.

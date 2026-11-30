@@ -625,51 +625,23 @@ export function getConnectionMetadata(
     return combinedArr.length > 0 ? (Object.fromEntries(combinedArr) as Record<string, any>) : {};
 }
 
-/**
- * Encodes a value for interpolation into a URL template. Everything that could end the host or start a path,
- * query, fragment or userinfo is encoded. ':' is kept so a value can still carry a port (`host:8443`).
- */
-function encodeUrlParameters(params: Record<string, unknown>): Record<string, string> {
-    return Object.fromEntries(Object.entries(params).map(([key, value]) => [key, encodeURIComponent(String(value)).replace(/%3A/gi, ':')]));
-}
-
-/**
- * Keys whose placeholder starts a URL alternative (`${connectionConfig.accounts-server}/oauth/v2/token`).
- * Their value is a whole URL by design, so it is inserted as is; the provider's `allowed_hosts` restricts it.
- */
-function getLeadingUrlKeys(template: string): Set<string> {
-    const keys = new Set<string>();
-    for (const segment of template.split('||')) {
-        const match = segment.trim().match(/^\$\{([^{}]+)\}/);
-        if (match?.[1]) {
-            keys.add(match[1]);
-        }
-    }
-    return keys;
-}
-
 export function makeUrl(template: string, config: Record<string, any>, skipEncodeKeys: string[] = []): URL {
     const cleanTemplate = template.replace(/connectionConfig\./g, '').replace(/credentials\./g, '');
-    let encodedParams: Record<string, unknown> = config;
-    if (!skipEncodeKeys.includes('base_url')) {
-        encodedParams = encodeUrlParameters(config);
-        for (const key of getLeadingUrlKeys(cleanTemplate)) {
-            if (key in config) {
-                encodedParams[key] = config[key] as unknown;
-            }
-        }
-    }
+    const encodedParams = skipEncodeKeys.includes('base_url') ? config : encodeParameters(config);
     const interpolatedUrl = interpolateStringFromObject(cleanTemplate, removeEmptyValues(encodedParams));
 
     if (interpolatedUrl.includes('${')) {
         throw new Error(`Failed to interpolate URL template: ${template}. Missing config parameters.`);
     }
 
-    // Never decode and retry: decoding undoes the encoding above and lets a value rewrite the URL's host.
     try {
         return new URL(interpolatedUrl);
     } catch {
-        throw new Error(`Invalid URL after interpolation: ${interpolatedUrl}. Template: ${template}`);
+        try {
+            return new URL(decodeURIComponent(interpolatedUrl));
+        } catch {
+            throw new Error(`Invalid URL after interpolation: ${interpolatedUrl}. Template: ${template}`);
+        }
     }
 }
 

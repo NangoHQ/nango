@@ -3,8 +3,6 @@ import http from 'node:http';
 
 import { describe, expect, it, vi } from 'vitest';
 
-import { axiosInstance } from '@nangohq/utils';
-
 import providerClient from './provider.client.js';
 
 import type { Config as ProviderConfig } from '../models/index.js';
@@ -312,42 +310,6 @@ describe('microsoft-admin-cert client_credentials', () => {
                 ''
             )
         ).rejects.toThrow('The integration needs both the private key and the certificate');
-    });
-});
-
-describe('salesforce token introspection', () => {
-    const salesforceConfig = { ...config, unique_key: 'salesforce', provider: 'salesforce', shared_credentials_id: 1 } as unknown as ProviderConfig;
-
-    function salesforceConnection(instanceUrl: string): DBConnectionDecrypted {
-        return {
-            connection_id: 'conn-1',
-            connection_config: { instance_url: instanceUrl },
-            credentials: { type: 'OAUTH2', access_token: 'access-token', raw: {} }
-        } as unknown as DBConnectionDecrypted;
-    }
-
-    it('does not send the client secret to an instance_url outside the Salesforce domains', async () => {
-        const post = vi.spyOn(axiosInstance, 'post');
-        try {
-            await expect(providerClient.introspectedTokenExpired(salesforceConfig, salesforceConnection('https://evil.example'))).rejects.toMatchObject({
-                type: 'provider_host_not_allowed'
-            });
-            expect(post).not.toHaveBeenCalled();
-        } finally {
-            post.mockRestore();
-        }
-    });
-
-    it('introspects on a Salesforce instance_url', async () => {
-        const post = vi.spyOn(axiosInstance, 'post').mockResolvedValue({ status: 200, data: { active: true, exp: Math.floor(Date.now() / 1000) + 3600 } });
-        try {
-            await expect(providerClient.introspectedTokenExpired(salesforceConfig, salesforceConnection('https://acme.my.salesforce.com'))).resolves.toBe(
-                false
-            );
-            expect(post).toHaveBeenCalledWith('https://acme.my.salesforce.com/services/oauth2/introspect', expect.anything(), expect.anything());
-        } finally {
-            post.mockRestore();
-        }
     });
 });
 

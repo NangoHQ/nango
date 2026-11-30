@@ -23667,9 +23667,6 @@ intercom:
     auth_mode: OAUTH2
     authorization_url: https://app.${connectionConfig.region}.intercom.com/oauth || https://app.intercom.com/oauth
     token_url: https://api.${connectionConfig.region}.intercom.io/auth/eagle/token || https://api.intercom.io/auth/eagle/token
-    allowed_hosts:
-        - intercom.com
-        - intercom.io
     proxy:
         base_url: https://api.${connectionConfig.region}.intercom.io || https://api.intercom.io
         retry:
@@ -32609,8 +32606,6 @@ pipedrive:
     auth_mode: OAUTH2
     authorization_url: https://oauth.pipedrive.com/oauth/authorize
     token_url: https://oauth.pipedrive.com/oauth/token
-    allowed_hosts:
-        - pipedrive.com
     authorization_url_skip_empty: true
     token_request_auth_method: basic
     disable_pkce: true
@@ -35755,11 +35750,6 @@ salesforce:
     auth_mode: OAUTH2
     authorization_url: https://${connectionConfig.hostname}/services/oauth2/authorize || https://login.salesforce.com/services/oauth2/authorize
     token_url: https://${connectionConfig.hostname}/services/oauth2/token || https://login.salesforce.com/services/oauth2/token
-    allowed_hosts:
-        - salesforce.com
-        - force.com
-        - salesforce-setup.com
-        - salesforce-sites.com
     authorization_params:
         prompt: consent
     default_scopes:
@@ -35895,11 +35885,6 @@ salesforce-sandbox:
     auth_mode: OAUTH2
     authorization_url: https://${connectionConfig.hostname}/services/oauth2/authorize || https://test.salesforce.com/services/oauth2/authorize
     token_url: https://${connectionConfig.hostname}/services/oauth2/token || https://test.salesforce.com/services/oauth2/token
-    allowed_hosts:
-        - salesforce.com
-        - force.com
-        - salesforce-setup.com
-        - salesforce-sites.com
     default_scopes:
         - offline_access
     token_response_metadata:
@@ -38450,11 +38435,6 @@ smartsheet:
     auth_mode: OAUTH2
     authorization_url: https://${connectionConfig.app_host}/b/authorize || https://app.smartsheet.com/b/authorize
     token_url: https://api.${connectionConfig.domain}/2.0/token
-    allowed_hosts:
-        - smartsheet.com
-        - smartsheet.eu
-        - smartsheet.au
-        - smartsheetgov.com
     authorization_params:
         response_type: code
     token_params:
@@ -41985,9 +41965,6 @@ typeform:
     auth_mode: OAUTH2
     authorization_url: https://${connectionConfig.authHost}/oauth/authorize || https://api.typeform.com/oauth/authorize
     token_url: https://${connectionConfig.authHost}/oauth/token || https://api.typeform.com/oauth/token
-    allowed_hosts:
-        - typeform.com
-        - typeform.eu
     disable_pkce: true
     default_scopes:
         - offline
@@ -44703,8 +44680,6 @@ zendesk:
     auth_mode: OAUTH2
     authorization_url: https://${connectionConfig.subdomain}.zendesk.com/oauth/authorizations/new
     token_url: https://${connectionConfig.subdomain}.zendesk.com/oauth/tokens
-    allowed_hosts:
-        - zendesk.com
     token_params:
         grant_type: authorization_code
         expires_in: '1800'
@@ -44944,28 +44919,6 @@ zoho:
     auth_mode: OAUTH2
     authorization_url: https://accounts.zoho.${connectionConfig.extension}/oauth/v2/auth || https://accounts.zoho.com/oauth/v2/auth
     token_url: https://accounts.zoho.${connectionConfig.extension}/oauth/v2/token || ${connectionConfig.accounts-server}/oauth/v2/token
-    allowed_hosts:
-        - zoho.com
-        - zoho.eu
-        - zoho.in
-        - zoho.com.au
-        - zoho.com.cn
-        - zoho.jp
-        - zoho.uk
-        - zoho.sa
-        - zoho.ae
-        - zoho.ca
-        - zohocloud.ca
-        - zohoapis.com
-        - zohoapis.eu
-        - zohoapis.in
-        - zohoapis.com.au
-        - zohoapis.com.cn
-        - zohoapis.jp
-        - zohoapis.uk
-        - zohoapis.sa
-        - zohoapis.ae
-        - zohoapis.ca
     authorization_params:
         prompt: consent
         access_type: offline
@@ -44995,9 +44948,6 @@ zoho:
                 - com.cn
                 - jp
                 - uk
-                - ca
-                - sa
-                - ae
             optional: true
         accounts-server:
             type: string
@@ -45025,9 +44975,6 @@ zoho-books:
                 - com.cn
                 - jp
                 - uk
-                - ca
-                - sa
-                - ae
             optional: true
 
 zoho-crm:
@@ -45051,9 +44998,6 @@ zoho-crm:
                 - com.cn
                 - jp
                 - uk
-                - ca
-                - sa
-                - ae
             optional: true
 
 zoho-calendar:
@@ -45077,9 +45021,6 @@ zoho-calendar:
                 - com.au
                 - com.cn
                 - jp
-                - ca
-                - sa
-                - ae
             optional: true
 
 zoho-desk:
@@ -45104,9 +45045,6 @@ zoho-desk:
                 - com.au
                 - com.cn
                 - jp
-                - ca
-                - sa
-                - ae
             optional: true
 
 zoho-inventory:
@@ -45129,9 +45067,6 @@ zoho-inventory:
                 - com.cn
                 - jp
                 - uk
-                - ca
-                - sa
-                - ae
             optional: true
 
 zoho-invoice:
@@ -45154,9 +45089,6 @@ zoho-invoice:
                 - com.cn
                 - jp
                 - uk
-                - ca
-                - sa
-                - ae
             optional: true
 
 zoho-mail:
@@ -45182,9 +45114,6 @@ zoho-mail:
                 - com.cn
                 - jp
                 - uk
-                - ca
-                - sa
-                - ae
             optional: true
 
 zoho-bigin:
@@ -45207,9 +45136,6 @@ zoho-bigin:
                 - com.cn
                 - jp
                 - uk
-                - ca
-                - sa
-                - ae
             optional: true
 
 zoho-people:
@@ -45233,9 +45159,6 @@ zoho-people:
                 - com.au
                 - com.cn
                 - jp
-                - ca
-                - sa
-                - ae
             optional: true
 
 zoho-recruit:
@@ -45260,9 +45183,6 @@ zoho-recruit:
                 - com.cn
                 - jp
                 - uk
-                - ca
-                - sa
-                - ae
 
 zoom:
     display_name: Zoom

@@ -484,13 +484,6 @@
                         "type": "string"
                     }
                 },
-                "allowed_hosts": {
-                    "type": "array",
-                    "items": {
-                        "type": "string",
-                        "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$"
-                    }
-                },
                 "refresh_url": {
                     "type": "string"
                 },
