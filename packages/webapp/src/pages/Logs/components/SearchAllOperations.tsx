@@ -412,7 +412,7 @@ const ListStateMessage: React.FC<{ state: 'empty' | 'noResults' | 'error'; onRet
                 <EmptyState
                     icon={<List />}
                     title="No operations"
-                    description="Operations show up here when a connection syncs, runs an action, receives a webhook or uses the proxy. Logs are kept for 15 days."
+                    description="Each sync run, action, webhook and proxy call shows up here as an operation, with its logs. Operations are kept for 15 days."
                     actions={
                         <Button asChild variant="outline" size="sm">
                             <a href={LOGS_DOCS_URL} target="_blank" rel="noreferrer">

@@ -26,12 +26,12 @@ export const McpBanner: React.FC = () => {
             }}
         >
             <Bot />
-            <AlertTitle>Let your agent read these logs.</AlertTitle>
+            <AlertTitle>Let your agent read Nango logs.</AlertTitle>
             <AlertDescription>Add the management MCP to your coding agent.</AlertDescription>
             <AlertActions>
                 <AlertButton asChild rightIcon={<ArrowUpRight />}>
                     <a href={MANAGEMENT_MCP_SETUP_URL} target="_blank" rel="noreferrer" onClick={() => track('logs:mcp_link_click', {})}>
-                        Install management MCP
+                        Add management MCP
                     </a>
                 </AlertButton>
             </AlertActions>

@@ -18,7 +18,7 @@ export const Empty: Story = {
     args: {
         icon: <List />,
         title: 'No operations',
-        description: 'Operations show up here when a connection syncs, runs an action, receives a webhook or uses the proxy. Logs are kept for 15 days.',
+        description: 'Each sync run, action, webhook and proxy call shows up here as an operation, with its logs. Operations are kept for 15 days.',
         actions: (
             <Button asChild variant="outline" size="sm">
                 <a href="https://nango.dev/docs" target="_blank" rel="noreferrer">
