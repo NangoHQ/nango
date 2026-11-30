@@ -1,3 +1,91 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-accounts` | Make accounts for a configured patient available with balances, unused funds, business-unit information, and guarantor references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-allergy-intolerances` | Make visible patient allergy intolerance records available as a dataset, including allergen codes, clinical status, and reactions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-appointments` | Make practice appointment records available with scheduling, participant, status, reason, note, and referral information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-charges` | Make practice charge records available with patient and encounter references, financial transaction state, monetary amounts, and billed detail lines. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conditions` | Make patient conditions available for one selected Condition-based clipboard section. The default dataset is the Problem List; other supported sections can be selected explicitly. | [Sync](/guides/syncs/sync-functions) |
+| `sync-coverages` | Make practice insurance coverage records available with beneficiary, payer, plan, priority, and policy-period information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-diagnostic-reports` | Make visible diagnostic reports available with result statuses, clinical codes, order links, and available report-document references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-documents` | Make a selected patient's document references and content metadata available, including attachments, visit notes and CCDAs when returned. Content URLs are not a replicated copy of document bytes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-encounters` | Make the connected practice's encounter records available with visit lifecycle, patient, clinical references, and encounter periods. | [Sync](/guides/syncs/sync-functions) |
+| `sync-family-member-histories` | Make visible family member histories available with chart-owner patient references, relative relationships, clinical conditions and notes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inbound-charges` | Make the practice's inbound charge transactions available for reconciliation, including sending-system identifiers, available processing state, costs, and detail lines. | [Sync](/guides/syncs/sync-functions) |
+| `sync-insurance-plans` | Make the practice's supported insurance-plan directory available with owning payer and policy-type codes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-locations` | Make the practice's location directory available with facility names, status, postal addresses, and business identifiers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-medication-statements` | Make recorded medication statements available with patient links, medication codes, status, effective periods, dosages and clinical context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organizations` | Make the practice's payer organizations and referring institutions available as a directory dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-patients` | Make practice patient demographics available with names, business identifiers, contact methods, postal addresses, and available referral-source identifiers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-practitioners` | Make the practice's standard staff/practitioners and referring practitioners available with names, identifiers, contacts, and specialty codes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-procedures` | Make a selected patient's Past Surgical History or Ocular Surgical History procedure records available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-service-requests` | Make visible electronic orders available with clinical service details, requisition and patient links, performers and supporting document references. Membership follows ModMed's vendor-specific or all-orders provisioning. | [Sync](/guides/syncs/sync-functions) |
+| `sync-slots` | Make slot availability for a configured appointment type, optionally restricted to a practitioner and location, available as records. Refreshes the next five days. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make EMA tasks and read-only PM recalls available as normalized Task records, retaining task kind, lifecycle, assignments, notes, and recall terminology. | [Sync](/guides/syncs/sync-functions) |
+| `sync-value-sets` | Make the connected firm's terminology ValueSets available as records containing publication metadata, explicit concept codes, and non-enumerated selection rules. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-appointment` | Mark an appointment cancelled, optionally recording the practice's cancellation reason, without deleting its identity or history. | [Tool](/guides/tools/customize-tools) |
+| `create-allergy-intolerance` | Submit a new patient allergy intolerance for practice reconciliation. Receipt does not mean the allergy has been accepted into the chart. | [Tool](/guides/tools/customize-tools) |
+| `create-appointment` | Create an appointment for a patient, practitioner, location, type, and available time, with optional visit, note, and referral details. | [Tool](/guides/tools/customize-tools) |
+| `create-charge` | Submit one externally identified charge transaction with one or more procedure lines into a configured ModMed PM practice, using its fee schedule or explicit USD costs. | [Tool](/guides/tools/customize-tools) |
+| `create-condition` | Submit a patient condition to the Problem List or another supported Condition-based clipboard section for practice reconciliation. | [Tool](/guides/tools/customize-tools) |
+| `create-coverage` | Submit new insurance coverage for a patient to an MMPM practice for manual reconciliation. Submission does not establish accepted or active insurance. | [Tool](/guides/tools/customize-tools) |
+| `create-medication-statement` | Submit a recorded medication for practice reconciliation, with an RxNorm medication and optional effective period and dosage. This is not a prescription. | [Tool](/guides/tools/customize-tools) |
+| `create-patient` | Create a new patient demographic record in the connected practice. This does not match, merge, or update an existing patient. | [Tool](/guides/tools/customize-tools) |
+| `create-procedure` | Submit a completed procedure to a patient's Past Surgical History or Ocular Surgical History clipboard section for practice reconciliation. | [Tool](/guides/tools/customize-tools) |
+| `create-referring-practitioner` | Create a referring provider in the practice's practitioner directory. This does not create an internal staff user or assign a provider to a patient. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create an EMA task with a firm-valid task name, reason, facility, priority, and assignees. PM recalls cannot be created. | [Tool](/guides/tools/customize-tools) |
+| `create-transcription` | Submit transcribed text and optional transcriptionist instructions for clinical reconciliation. ModMed adds it to an eligible visit's Additional Visit Notes workflow or creates a new chart note; it does not finalize the clinical note. | [Tool](/guides/tools/customize-tools) |
+| `get-allergy-intolerance` | Get one patient's allergy intolerance record by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-appointment` | Get a known appointment, including participants, scheduling details, notes, and available referral information. | [Tool](/guides/tools/customize-tools) |
+| `get-charge` | Get a specific posted charge with patient, transaction, costs, and detail-line information. | [Tool](/guides/tools/customize-tools) |
+| `get-condition` | Get a condition from a patient's Problem List or another Condition-based clipboard section. | [Tool](/guides/tools/customize-tools) |
+| `get-coverage` | Get one patient's insurance coverage by its coverage resource ID. | [Tool](/guides/tools/customize-tools) |
+| `get-coverage-reconciliation` | Check whether a submitted insurance coverage is pending manual reconciliation or its review has completed. Completed review does not mean accepted insurance. | [Tool](/guides/tools/customize-tools) |
+| `get-diagnostic-report` | Get diagnostic result details and available report-document references by diagnostic report ID. | [Tool](/guides/tools/customize-tools) |
+| `get-document` | Get a document reference by document ID, or locate a patient's CCDA or an encounter's visit-note PDF using their natural identifiers. Returns available content URLs and metadata, not downloaded bytes. | [Tool](/guides/tools/customize-tools) |
+| `get-encounter` | Get one encounter and its patient, participant, location, diagnosis, and period references. | [Tool](/guides/tools/customize-tools) |
+| `get-family-member-history` | Get one family member history record, including relationship and recorded family conditions. | [Tool](/guides/tools/customize-tools) |
+| `get-inbound-charge` | Get a specific inbound charge transaction and its available submission, processing, and billed-line details. | [Tool](/guides/tools/customize-tools) |
+| `get-insurance-plan` | Get one insurance-plan directory record by its resource ID. | [Tool](/guides/tools/customize-tools) |
+| `get-location` | Get one practice facility's directory information and postal address. | [Tool](/guides/tools/customize-tools) |
+| `get-medication-statement` | Get a patient's recorded medication statement, including medication, status, dosage and available clinical context. This does not prescribe medication. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Get a payer organization or referring institution by its opaque organization ID. | [Tool](/guides/tools/customize-tools) |
+| `get-patient` | Get one patient's demographic record, contacts, addresses, identifiers, and available referral information. | [Tool](/guides/tools/customize-tools) |
+| `get-practitioner` | Get one practice staff member, provider, or referring practitioner by resource ID. | [Tool](/guides/tools/customize-tools) |
+| `get-procedure` | Get a Past Surgical History or Ocular Surgical History procedure record. | [Tool](/guides/tools/customize-tools) |
+| `get-related-person` | Get a patient's related person, including relationship, names, contact details, and available demographic information. | [Tool](/guides/tools/customize-tools) |
+| `get-server-capabilities` | Inspect the connected server's FHIR capability statement, including available resource interactions, search parameters, formats, and supported profiles when reported. | [Tool](/guides/tools/customize-tools) |
+| `get-service-request` | Get one electronic order's clinical details and references to supporting documents. Visibility follows the integration's ModMed provisioning. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Retrieve an EMA task or a read-only PM recall by its task identifier. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List a patient's accounts, outstanding balances, unused funds, business units, and guarantor references. | [Tool](/guides/tools/customize-tools) |
+| `list-allergy-intolerances` | List allergy intolerance records visible to the connection, optionally for one patient. | [Tool](/guides/tools/customize-tools) |
+| `list-appointments` | List one page of practice appointments, optionally filtered by patient, practitioner, location, status, appointment type, or dates. | [Tool](/guides/tools/customize-tools) |
+| `list-charges` | List one page of practice ChargeItems, optionally restricted to a patient, encounter, or provider-defined charge type. | [Tool](/guides/tools/customize-tools) |
+| `list-conditions` | List a page of conditions, optionally restricted to a patient and modification date, in one selected clipboard section. | [Tool](/guides/tools/customize-tools) |
+| `list-coverages` | List one page of insurance coverages for the practice, optionally restricted to a patient, insurance priority, or update date. | [Tool](/guides/tools/customize-tools) |
+| `list-diagnostic-reports` | List one page of diagnostic reports with optional patient, encounter, requisition, type, and modification-date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-documents` | List one page of a patient's document references, including attachments, visit notes, CCDAs and requisition-linked documents, with available provider filters. | [Tool](/guides/tools/customize-tools) |
+| `list-encounters` | List one page of encounters for the connected practice, optionally filtered by patient, appointment, encounter date, status, or update date. | [Tool](/guides/tools/customize-tools) |
+| `list-family-member-histories` | List a page of family member history records, optionally restricted to one patient. | [Tool](/guides/tools/customize-tools) |
+| `list-inbound-charges` | List the practice's externally submitted inbound charge transactions and their available processing details. | [Tool](/guides/tools/customize-tools) |
+| `list-insurance-plans` | List one page of insurance plans supported by the connected practice, optionally restricted to a payer, status, or update date. | [Tool](/guides/tools/customize-tools) |
+| `list-locations` | List one page of practice locations, optionally filtered by name, address, status, or update date. | [Tool](/guides/tools/customize-tools) |
+| `list-medication-statements` | List one page of recorded medication statements, optionally for a patient. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List one page of payer organizations or referring institutions, with optional name, identifier, activity, and update-date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-patients` | List one page of patients or find matching patients using demographic, contact, identifier, referral, and update-date criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-practitioners` | List one page of practice staff/practitioners or referring practitioners, optionally matching names, contacts, identifiers, activity, or update date. | [Tool](/guides/tools/customize-tools) |
+| `list-procedures` | List one patient's Past Surgical History or Ocular Surgical History procedures in one page. | [Tool](/guides/tools/customize-tools) |
+| `list-service-requests` | List one page of visible electronic orders with patient, encounter, requester, requisition, category, status and date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-task-names` | List the current firm's valid task-name prefix codes and labels for creating EMA tasks. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List one page of EMA tasks or PM recalls with patient, assignee, lifecycle, reference, and date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-value-sets` | List one response page of the current firm's terminology ValueSets, retaining concept codes, labels, code-system identities, and any published selection rules. | [Tool](/guides/tools/customize-tools) |
+| `search-slots` | Find appointment availability for a firm-specific appointment type, optionally narrowed by practitioner, location, and an instant or inclusive time range. | [Tool](/guides/tools/customize-tools) |
+| `update-allergy-intolerance` | Submit changes to an existing allergy intolerance's clinical status, occurrence dates, or reactions for practice reconciliation. | [Tool](/guides/tools/customize-tools) |
+| `update-appointment` | Partially modify an appointment's time, status, visit reason, notes, reportable reasons, or new-patient flag while preserving unspecified data. | [Tool](/guides/tools/customize-tools) |
+| `update-condition` | Submit partial changes to a condition's status, category, or abatement for practice reconciliation, without changing its patient, diagnosis, or clipboard section. | [Tool](/guides/tools/customize-tools) |
+| `update-coverage` | Submit changes to selected fields of an existing coverage in an MMPM practice. Practice reconciliation may still be required. | [Tool](/guides/tools/customize-tools) |
+| `update-medication-statement` | Submit changes to an existing medication statement's status or effective end time for practice reconciliation. | [Tool](/guides/tools/customize-tools) |
+| `update-patient` | Modify selected demographic fields of an existing patient while preserving unspecified fields in the submitted resource. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Change an EMA task's priority, assignees, attachments, notes, or optional encounter, requester, and lab-order references while preserving immutable fields. PM recalls and task lifecycle status cannot be changed. | [Tool](/guides/tools/customize-tools) |
+| `upload-document-from-staged-url` | Submit a document already uploaded to ModMed's staging S3 URL into EMA, optionally associated with a patient, a practice document category, Results Log, or the Patient Reported Outcomes module. | [Tool](/guides/tools/customize-tools) |

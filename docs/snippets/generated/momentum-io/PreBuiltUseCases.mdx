@@ -1,3 +1,15 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-meetings` | Make external, non-cancelled meetings with recorded calls available as records, including available transcripts, participants and Salesforce associations. This does not represent all scheduled meetings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-signal-definitions` | Make configured AI signal definitions available as records with name, context source, enabled state and creation instant. | [Sync](/guides/syncs/sync-functions) |
+| `sync-signal-prompts` | Make configured AI signal prompts available as records with name, context source, enabled status and creation instant. | [Sync](/guides/syncs/sync-functions) |
+| `import-meeting` | Import an existing meeting from an external source, optionally including a transcript and requesting processing. | [Tool](/guides/tools/customize-tools) |
+| `list-meetings` | List one page of external, non-cancelled meetings with recorded calls in a time window, including available transcripts and optional temporary download links. | [Tool](/guides/tools/customize-tools) |
+| `list-signal-definition-executions` | List one page of meeting-triggered signal definition executions in a time window, optionally including follow-up prompt outputs. | [Tool](/guides/tools/customize-tools) |
+| `list-signal-definitions` | List configured AI signal definitions with enabled state, context source and creation instant. | [Tool](/guides/tools/customize-tools) |
+| `list-signal-prompt-executions` | List one page of prompt executions in a time window, preserving meeting/email context and optional custom-instruction outputs. | [Tool](/guides/tools/customize-tools) |
+| `list-signal-prompts` | List configured AI signal prompts with enabled state, context source and creation instant. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of organization users with profile, role, AI license and Salesforce/Google Calendar authentication status. | [Tool](/guides/tools/customize-tools) |
+| `remap-meeting` | Associate an existing meeting with new Salesforce records and optionally request a call summary and AI signals. Returns request acceptance rather than completed remapping. | [Tool](/guides/tools/customize-tools) |
