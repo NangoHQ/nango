@@ -64,7 +64,7 @@ function buildRows(options: FilterMenuOption[], expanded: Set<string>, query: st
     const rows: Row[] = [];
     for (const option of options) {
         const children = option.children ?? [];
-        const childMatches = query ? children.filter((child) => matches(child, query)) : children;
+        const childMatches = query && !matches(option, query) ? children.filter((child) => matches(child, query)) : children;
         if (query && !matches(option, query) && childMatches.length === 0) {
             continue;
         }
@@ -147,6 +147,9 @@ export const FilterMenu: React.FC<FilterMenuProps> = ({
     const values = useMemo(() => rows.map((row) => row.option.value), [rows]);
     const labels = useMemo(() => new Map(rows.map((row) => [row.option.value, row.option.label])), [rows]);
     const maxed = max !== undefined && selected.length >= max;
+    // `checkState` can tick a row that isn't in `selected`. Base UI's value must match, or the row reads as unselected.
+    const checkedRows = options.flatMap((o) => [o, ...(o.children ?? [])]).filter((o) => checkState(o.value) === 'checked');
+    const value = [...new Set([...selected, ...checkedRows.map((o) => o.value)])];
 
     const handleOpenChange = (next: boolean) => {
         if (next) {
@@ -175,9 +178,9 @@ export const FilterMenu: React.FC<FilterMenuProps> = ({
             multiple
             items={values}
             filter={null}
-            value={selected}
+            value={value}
             onValueChange={(next: string[]) => {
-                const toggled = next.find((value) => !selected.includes(value)) ?? selected.find((value) => !next.includes(value));
+                const toggled = next.find((v) => !value.includes(v)) ?? value.find((v) => !next.includes(v));
                 if (toggled) {
                     onToggle(toggled);
                 }
