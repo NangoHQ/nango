@@ -31,7 +31,7 @@ import { useEnvironment } from '../../../hooks/useEnvironment';
 import { useToast } from '../../../hooks/useToast';
 import { useStore } from '../../../store';
 import { countSelectedScopes, ScopesPicker } from './components/ScopesPicker';
-import { SettingsCard, SettingsRow } from './components/SettingsCard';
+import { SettingsCard, SettingsCardSkeleton, SettingsRow } from './components/SettingsCard';
 import { renameLegacyScopes } from './scope-logic';
 import { apiErrorMessage, secretKeyEnvVar, settingsPath } from './utils';
 
@@ -43,6 +43,14 @@ function formatFullDate(dateStr: string | null): string {
     if (!dateStr) return 'Never';
     return new Date(dateStr).toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 }
+
+function formatShortDate(dateStr: string): string {
+    return new Date(dateStr).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+}
+
+const ListHead: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+    <TableHead className="h-8 type-label-xs font-normal uppercase text-text-muted">{children}</TableHead>
+);
 
 function isFullAccess(scopes: string[]): boolean {
     return scopes.includes(FULL_ACCESS);
@@ -386,7 +394,7 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
             return <CreatedKeyPage apiKey={createdKey} env={env} onDone={backToList} />;
         }
         if (isLoading) {
-            return <Skeleton className="h-[200px] w-full" />;
+            return <SettingsCardSkeleton />;
         }
         const apiKey = apiKeys.find((k) => String(k.id) === subPath);
         if (!apiKey) {
@@ -438,16 +446,16 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
             {createButton && <div className="flex justify-end">{createButton}</div>}
             <div className="rounded bg-surface-panel">
                 <Table>
-                    <TableHeader>
+                    <TableHeader className="bg-surface-panel">
                         <TableRow>
-                            <TableHead>Name</TableHead>
-                            <TableHead>API key</TableHead>
-                            <TableHead>Access</TableHead>
-                            <TableHead>Created</TableHead>
-                            <TableHead>Last used</TableHead>
-                            <TableHead>
+                            <ListHead>Name</ListHead>
+                            <ListHead>API key</ListHead>
+                            <ListHead>Access</ListHead>
+                            <ListHead>Created</ListHead>
+                            <ListHead>Last used</ListHead>
+                            <ListHead>
                                 <span className="sr-only">Open</span>
-                            </TableHead>
+                            </ListHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -474,7 +482,11 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
                                             …{key.secret.slice(-4)}
                                             {canReadSecret && (
                                                 // Copying must not also open the key.
-                                                <span onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+                                                <span
+                                                    className="opacity-0 group-focus-within:opacity-100 group-hover:opacity-100"
+                                                    onClick={(e) => e.stopPropagation()}
+                                                    onKeyDown={(e) => e.stopPropagation()}
+                                                >
                                                     <CopyButton value={key.secret} aria-label={`Copy API key for ${key.display_name}`} />
                                                 </span>
                                             )}
@@ -484,7 +496,9 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
                                         <span className="type-text-regular-sm text-text-secondary">{accessLabel(renameLegacyScopes(key.scopes))}</span>
                                     </TableCell>
                                     <TableCell>
-                                        <span className="type-code-regular-xs text-text-secondary">{formatFullDate(key.created_at)}</span>
+                                        <span className="type-code-regular-xs text-text-secondary" title={formatFullDate(key.created_at)}>
+                                            {formatShortDate(key.created_at)}
+                                        </span>
                                     </TableCell>
                                     <TableCell>
                                         <span className="type-text-regular-sm text-text-secondary" title={formatFullDate(key.last_used_at)}>
@@ -492,7 +506,7 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
                                         </span>
                                     </TableCell>
                                     <TableCell className="w-8">
-                                        <ArrowRight className="size-3.5 text-icon-muted group-hover:text-icon-default" />
+                                        <ArrowRight className="size-3.5 text-icon-default opacity-0 group-focus-visible:opacity-100 group-hover:opacity-100" />
                                     </TableCell>
                                 </TableRow>
                             );
