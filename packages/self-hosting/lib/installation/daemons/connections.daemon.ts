@@ -1,5 +1,6 @@
 import tracer from 'dd-trace';
 
+import { isDbConfigured } from '@nangohq/database';
 import { hostedTelemetry } from '@nangohq/hosted-telemetry';
 import { cancellableDaemon, flags, getLogger } from '@nangohq/utils';
 
@@ -12,6 +13,10 @@ const TICK_INTERVAL_MS = 60 * 60 * 1000;
 export function connectionsDaemon(): { abort: () => Promise<void> } | undefined {
     if (!flags.hasHostedTelemetryConnections) {
         logger.info('Skipping (FLAG_HOSTED_TELEMETRY_CONNECTIONS_ENABLED is false)');
+        return;
+    }
+    if (!isDbConfigured()) {
+        logger.warning('Skipping (the main database is not configured)');
         return;
     }
 

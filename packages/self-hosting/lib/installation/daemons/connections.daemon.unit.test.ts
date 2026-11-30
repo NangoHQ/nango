@@ -9,10 +9,14 @@ import type { ConnectionCounts } from '../connections.js';
 import type { Result } from '@nangohq/utils';
 
 const none = { active: 0, total: 0 };
+const database = vi.hoisted(() => ({ current: true }));
 const counts = vi.hoisted(() => ({ current: undefined as unknown as Result<{ production: ConnectionCounts; other: ConnectionCounts }> }));
 
 vi.mock('@nangohq/hosted-telemetry', () => ({
     hostedTelemetry: { gauge: vi.fn() }
+}));
+vi.mock('@nangohq/database', () => ({
+    isDbConfigured: () => database.current
 }));
 vi.mock('../connections.js', () => ({
     countActiveAndTotalConnections: () => Promise.resolve(counts.current)
@@ -23,6 +27,7 @@ const total = 'nango.hosted_metric.connections';
 
 beforeEach(() => {
     flags.hasHostedTelemetryConnections = true;
+    database.current = true;
     counts.current = Ok({ production: none, other: none });
 });
 
@@ -33,6 +38,13 @@ afterEach(() => {
 describe('connectionsDaemon', () => {
     it('does not start when the flag is off', () => {
         flags.hasHostedTelemetryConnections = false;
+
+        expect(connectionsDaemon()).toBeUndefined();
+        expect(hostedTelemetry.gauge).not.toHaveBeenCalled();
+    });
+
+    it('does not start when the main database is not configured', () => {
+        database.current = false;
 
         expect(connectionsDaemon()).toBeUndefined();
         expect(hostedTelemetry.gauge).not.toHaveBeenCalled();
