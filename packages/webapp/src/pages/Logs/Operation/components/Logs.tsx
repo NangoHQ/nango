@@ -1,11 +1,12 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { ArrowDown, ArrowUp, Search, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, CircleAlert, RotateCcw, Search, X } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDebounce, useInterval } from 'react-use';
 
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, LinkButton, SegmentedControl, SegmentedControlItem } from '@nangohq/design-system';
+import { Button, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, SegmentedControl, SegmentedControlItem } from '@nangohq/design-system';
 
+import { EmptyState } from '@/components/ui/EmptyState';
 import { InfoTooltip } from '@/components/ui/InfoTooltip';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useInfiniteScroll } from '@/hooks/useInfiniteScroll';
@@ -326,12 +327,18 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
                     </div>
                 )}
                 {!isFetching && isError && messages.length === 0 && (
-                    <div className="flex items-center gap-2 px-3 py-2 type-text-regular-sm text-text-muted">
-                        Couldn&apos;t load the logs.
-                        <LinkButton tone="accent" size="sm" onClick={() => void refetch()}>
-                            Try again
-                        </LinkButton>
-                    </div>
+                    <EmptyState
+                        className="py-10"
+                        icon={<CircleAlert />}
+                        title="Couldn't load the logs"
+                        description="Something went wrong while loading them. Try again in a moment."
+                        actions={
+                            <Button variant="outline" size="sm" onClick={() => void refetch()}>
+                                <RotateCcw />
+                                Try again
+                            </Button>
+                        }
+                    />
                 )}
                 {!isFetching && !isError && messages.length === 0 && (
                     <p className="px-3 py-2 type-text-regular-sm text-text-muted">{filtered ? 'No logs match' : 'No logs'}</p>
