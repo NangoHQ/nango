@@ -211,14 +211,6 @@ class ProviderClient {
                 return this.createWalmartToken(tokenUrl, code, config.oauth_client_id, config.oauth_client_secret, callBackUrl, sellerId);
             }
             case 'slack':
-                return this.createSlackToken(
-                    tokenUrl,
-                    code,
-                    config.oauth_client_id,
-                    config.oauth_client_secret,
-                    callBackUrl,
-                    provider.alternate_access_token_response_path
-                );
             case 'slack-mcp':
                 return this.createSlackToken(
                     tokenUrl,
@@ -227,7 +219,7 @@ class ProviderClient {
                     config.oauth_client_secret,
                     callBackUrl,
                     provider.alternate_access_token_response_path,
-                    codeVerifier
+                    provider.disable_pkce ? undefined : codeVerifier
                 );
             case 'revolut-business':
                 return this.createRevolutToken(tokenUrl, code, config.oauth_client_id, config.oauth_client_secret, callBackUrl);
