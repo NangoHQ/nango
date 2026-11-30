@@ -133,7 +133,7 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 255
-                  description: Matches the function name and description, ignoring case, accents, spaces, and punctuation. A search with no Latin letters (a-z) or digits returns 400.
+                  description: Matches the function name and description, ignoring case, accents, spaces, and punctuation. A search with no letters (A-Z) or digits returns 400.
                 - name: page
                   in: query
                   required: false
