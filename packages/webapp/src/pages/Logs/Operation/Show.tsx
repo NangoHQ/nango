@@ -152,11 +152,7 @@ export interface PanelActionsOptions {
     copyLink: boolean;
 }
 
-export const ShowOperation: React.FC<{ operationId: string; actions: (options: PanelActionsOptions) => React.ReactNode; onClose: () => void }> = ({
-    operationId,
-    actions,
-    onClose
-}) => {
+export const ShowOperation: React.FC<{ operationId: string; actions: (options: PanelActionsOptions) => React.ReactNode }> = ({ operationId, actions }) => {
     const env = useStore((state) => state.env);
     const { operation, loading, error, trigger } = useGetOperation(env, { operationId });
     const errorCode = error instanceof APIError ? (error.json as ApiError<string> | undefined)?.error?.code : undefined;
@@ -249,16 +245,11 @@ export const ShowOperation: React.FC<{ operationId: string; actions: (options: P
                     title="This operation isn't available"
                     description="Operations are deleted after 15 days. If this link is newer, it may be from another environment."
                     actions={
-                        <>
-                            <Button variant="outline" size="sm" onClick={onClose}>
-                                Close
-                            </Button>
-                            <LinkButton asChild tone="accent" size="sm" rightIcon={<ArrowUpRight />}>
-                                <a href={LOG_RETENTION_DOCS_URL} target="_blank" rel="noreferrer">
-                                    About log retention
-                                </a>
-                            </LinkButton>
-                        </>
+                        <LinkButton asChild tone="accent" size="sm" rightIcon={<ArrowUpRight />}>
+                            <a href={LOG_RETENTION_DOCS_URL} target="_blank" rel="noreferrer">
+                                About log retention
+                            </a>
+                        </LinkButton>
                     }
                 />
             </>
