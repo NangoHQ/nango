@@ -1,8 +1,9 @@
 import tracer from 'dd-trace';
 
 import { hostedTelemetry } from '@nangohq/hosted-telemetry';
-import { connectionService } from '@nangohq/shared';
 import { cancellableDaemon, flags, getLogger } from '@nangohq/utils';
+
+import { countActiveAndTotalConnections } from '../connections.js';
 
 const logger = getLogger('daemon.connections');
 
@@ -24,10 +25,10 @@ export function connectionsDaemon(): { abort: () => Promise<void> } | undefined 
     });
 }
 
-/** Nango bills on the last value it received in the month, which is why this runs hourly rather than once at the end. */
+/** Nango bills on the highest value it received in the month, which is why this runs hourly rather than once at the end. */
 export async function recordConnections(now = new Date()): Promise<void> {
     await tracer.trace('nango.self_hosting.daemon.connections', async (span) => {
-        const counts = await connectionService.countActiveAndTotalConnections(now);
+        const counts = await countActiveAndTotalConnections(now);
         for (const { isProduction, active, total } of counts) {
             const scope = isProduction ? 'production' : 'other';
             hostedTelemetry.gauge('nango.hosted_metric.active_connections', active, { is_production: isProduction });

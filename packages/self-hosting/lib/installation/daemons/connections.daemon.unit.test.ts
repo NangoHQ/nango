@@ -10,8 +10,8 @@ const counts = vi.hoisted(() => ({ current: [] as { isProduction: boolean; activ
 vi.mock('@nangohq/hosted-telemetry', () => ({
     hostedTelemetry: { gauge: vi.fn() }
 }));
-vi.mock('@nangohq/shared', () => ({
-    connectionService: { countActiveAndTotalConnections: () => Promise.resolve(counts.current) }
+vi.mock('../connections.js', () => ({
+    countActiveAndTotalConnections: () => Promise.resolve(counts.current)
 }));
 
 const active = 'nango.hosted_metric.active_connections';
