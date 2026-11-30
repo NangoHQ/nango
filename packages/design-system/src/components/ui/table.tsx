@@ -158,7 +158,8 @@ const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(({ clas
                     'group-focus-visible/row:first:shadow-[inset_2px_0_0_var(--color-text-strong)] group-data-selected/row:first:shadow-[inset_2px_0_0_var(--color-text-strong)]',
                 !grid && variant === 'default' && 'h-9',
                 !grid && variant === 'bordered' && 'h-8 border-b border-border-muted group-last/row:border-b-0',
-                fullWidth && 'col-span-full block whitespace-normal',
+                fullWidth && 'whitespace-normal',
+                fullWidth && grid && 'col-span-full block',
                 className
             )}
             {...props}
