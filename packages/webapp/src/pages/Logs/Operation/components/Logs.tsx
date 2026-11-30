@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUp, Search, X } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDebounce, useInterval } from 'react-use';
 
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, SegmentedControl, SegmentedControlItem } from '@nangohq/design-system';
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, LinkButton, SegmentedControl, SegmentedControlItem } from '@nangohq/design-system';
 
 import { InfoTooltip } from '@/components/ui/InfoTooltip';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -72,7 +72,7 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
 
     useDebounce(() => setDebouncedSearch(search), 250, [search]);
 
-    const { data, isLoading, isFetching, isFetchingNextPage, fetchNextPage, fetchPreviousPage } = useInfiniteQuery<
+    const { data, isLoading, isError, isFetching, isFetchingNextPage, fetchNextPage, fetchPreviousPage, refetch } = useInfiniteQuery<
         SearchMessages['Success'],
         SearchMessages['Errors'],
         { pages: SearchMessages['Success'][] },
@@ -325,7 +325,15 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
                         <span />
                     </div>
                 )}
-                {!isFetching && messages.length === 0 && (
+                {!isFetching && isError && messages.length === 0 && (
+                    <div className="flex items-center gap-2 px-3 py-2 type-text-regular-sm text-text-muted">
+                        Couldn&apos;t load the logs.
+                        <LinkButton tone="accent" size="sm" onClick={() => void refetch()}>
+                            Try again
+                        </LinkButton>
+                    </div>
+                )}
+                {!isFetching && !isError && messages.length === 0 && (
                     <p className="px-3 py-2 type-text-regular-sm text-text-muted">{filtered ? 'No logs match' : 'No logs'}</p>
                 )}
             </div>
