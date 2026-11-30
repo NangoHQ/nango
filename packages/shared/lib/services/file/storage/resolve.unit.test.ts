@@ -210,4 +210,39 @@ describe(resolveTemplatesObjectStoreConfig, () => {
         } as Parameters<typeof resolveTemplatesObjectStoreConfig>[0]);
         expect(config).not.toHaveProperty('credentials');
     });
+
+    it('resolves a GCS templates bucket', () => {
+        expect(resolveTemplatesObjectStoreConfig({ GCS_TEMPLATES_BUCKET_NAME: 'templates' })).toEqual({ provider: 'gcs', bucket: 'templates' });
+    });
+
+    it('resolves an Azure templates container, without the integrations account key', () => {
+        const config = resolveTemplatesObjectStoreConfig({
+            AZURE_TEMPLATES_ACCOUNT_NAME: 'account',
+            AZURE_TEMPLATES_CONTAINER_NAME: 'templates',
+            AZURE_INTEGRATIONS_ACCOUNT_KEY: 'key'
+        } as Parameters<typeof resolveTemplatesObjectStoreConfig>[0]);
+        expect(config).toEqual({ provider: 'azure', accountName: 'account', containerName: 'templates' });
+    });
+
+    it('needs both the Azure account and container', () => {
+        expect(() => resolveTemplatesObjectStoreConfig({ AZURE_TEMPLATES_ACCOUNT_NAME: 'account' })).toThrow(
+            'AZURE_TEMPLATES_ACCOUNT_NAME and AZURE_TEMPLATES_CONTAINER_NAME must both be set'
+        );
+        expect(() => resolveTemplatesObjectStoreConfig({ AZURE_TEMPLATES_CONTAINER_NAME: 'templates' })).toThrow(
+            'AZURE_TEMPLATES_ACCOUNT_NAME and AZURE_TEMPLATES_CONTAINER_NAME must both be set'
+        );
+    });
+
+    it('accepts only one templates store', () => {
+        expect(() => resolveTemplatesObjectStoreConfig({ AWS_TEMPLATES_BUCKET_NAME: 'templates', GCS_TEMPLATES_BUCKET_NAME: 'templates' })).toThrow(
+            'S3, GCS, and Azure templates storage are mutually exclusive: set only one'
+        );
+        expect(() =>
+            resolveTemplatesObjectStoreConfig({
+                GCS_TEMPLATES_BUCKET_NAME: 'templates',
+                AZURE_TEMPLATES_ACCOUNT_NAME: 'account',
+                AZURE_TEMPLATES_CONTAINER_NAME: 'templates'
+            })
+        ).toThrow('S3, GCS, and Azure templates storage are mutually exclusive: set only one');
+    });
 });

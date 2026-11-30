@@ -40,8 +40,8 @@ class RemoteFileService {
     }
 
     /**
-     * Integration templates (`templates-zero/`) come from their own bucket when AWS_TEMPLATES_BUCKET_NAME is set,
-     * otherwise from the integrations bucket, as before.
+     * Integration templates (`templates-zero/`) come from their own bucket when one is set (AWS_TEMPLATES_*,
+     * GCS_TEMPLATES_* or AZURE_TEMPLATES_*), otherwise from the integrations bucket, as before.
      */
     private getTemplatesStore(): ObjectStore {
         if (!this.templatesStore) {

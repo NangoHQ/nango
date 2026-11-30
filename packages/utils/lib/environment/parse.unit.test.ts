@@ -87,6 +87,12 @@ describe('parse', () => {
         expect(() => parseEnvs(ENVS, { AWS_TEMPLATES_REGION: '' })).toThrowError(/AWS_TEMPLATES_REGION/);
         expect(() => parseEnvs(ENVS, { AWS_TEMPLATES_BUCKET_NAME: '  ' })).toThrowError(/AWS_TEMPLATES_BUCKET_NAME/);
         expect(parseEnvs(ENVS, { AWS_TEMPLATES_BUCKET_NAME: ' templates ' }).AWS_TEMPLATES_BUCKET_NAME).toBe('templates');
+        expect(
+            parseEnvs(ENVS, { GCS_TEMPLATES_BUCKET_NAME: 'templates', AZURE_TEMPLATES_ACCOUNT_NAME: 'account', AZURE_TEMPLATES_CONTAINER_NAME: 'templates' })
+        ).toMatchObject({ GCS_TEMPLATES_BUCKET_NAME: 'templates', AZURE_TEMPLATES_ACCOUNT_NAME: 'account', AZURE_TEMPLATES_CONTAINER_NAME: 'templates' });
+        for (const name of ['GCS_TEMPLATES_BUCKET_NAME', 'AZURE_TEMPLATES_ACCOUNT_NAME', 'AZURE_TEMPLATES_CONTAINER_NAME']) {
+            expect(() => parseEnvs(ENVS, { [name]: ' ' })).toThrowError(new RegExp(name));
+        }
     });
 
     it('rejects NANGO_INTERNAL_AUTH_REQUIRED=1', () => {

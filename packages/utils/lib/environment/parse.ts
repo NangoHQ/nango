@@ -681,9 +681,13 @@ const ENVS_SHAPE = z.object({
     AWS_INTEGRATIONS_REGION: z.string().optional(),
     AWS_INTEGRATIONS_BUCKET_NAME: z.string().optional(),
 
-    // Optional separate S3 bucket for integration templates (templates-zero/). Unset: templates are read from the integrations bucket.
+    // Optional separate bucket or container for integration templates (templates-zero/), on S3, GCS or Azure (set one).
+    // Unset: templates are read from the integrations bucket.
     AWS_TEMPLATES_BUCKET_NAME: z.string().trim().min(1).optional(),
     AWS_TEMPLATES_REGION: z.string().trim().min(1).optional(),
+    GCS_TEMPLATES_BUCKET_NAME: z.string().trim().min(1).optional(),
+    AZURE_TEMPLATES_ACCOUNT_NAME: z.string().trim().min(1).optional(),
+    AZURE_TEMPLATES_CONTAINER_NAME: z.string().trim().min(1).optional(),
 
     // Catalog (packages/shared/catalog.json): how many providers' definitions stay in memory, by count and by total
     // size of their (pretty-printed) files. Parsed, a provider takes ~0.8x its file size, so 150 MiB ≈ 115 MiB of heap.

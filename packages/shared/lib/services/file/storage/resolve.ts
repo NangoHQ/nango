@@ -40,10 +40,15 @@ export type ObjectStoreConfig = S3ObjectStoreConfig | GcsObjectStoreConfig | Azu
 export type TemplatesObjectStoreEnvs = {
     AWS_TEMPLATES_BUCKET_NAME?: string | undefined;
     AWS_TEMPLATES_REGION?: string | undefined;
+    GCS_TEMPLATES_BUCKET_NAME?: string | undefined;
+    AZURE_TEMPLATES_ACCOUNT_NAME?: string | undefined;
+    AZURE_TEMPLATES_CONTAINER_NAME?: string | undefined;
 };
 
 const EXCLUSIVE_ERROR = 'S3, GCS, and Azure integration storage are mutually exclusive: set only one';
 const AZURE_PAIR_ERROR = 'AZURE_INTEGRATIONS_ACCOUNT_NAME and AZURE_INTEGRATIONS_CONTAINER_NAME must both be set';
+const TEMPLATES_EXCLUSIVE_ERROR = 'S3, GCS, and Azure templates storage are mutually exclusive: set only one';
+const AZURE_TEMPLATES_PAIR_ERROR = 'AZURE_TEMPLATES_ACCOUNT_NAME and AZURE_TEMPLATES_CONTAINER_NAME must both be set';
 
 export function isS3Configured(envs: ObjectStoreEnvs): boolean {
     return Boolean((envs.AWS_INTEGRATIONS_REGION && envs.AWS_INTEGRATIONS_BUCKET_NAME) || (envs.AWS_REGION && envs.AWS_BUCKET_NAME));
@@ -82,15 +87,31 @@ function s3Config(envs: ObjectStoreEnvs): S3ObjectStoreConfig {
 }
 
 /**
- * A separate S3 bucket for integration templates (`templates-zero/`), or `null` to read them from the
- * integrations bucket as before. No credentials are set, so the SDK's default chain applies: the
- * AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY env vars if present, otherwise e.g. EKS Pod Identity.
+ * A separate bucket (S3 or GCS) or Azure container for integration templates (`templates-zero/`), or `null` to
+ * read them from the integrations bucket as before. No credentials are set: S3 uses the SDK's default chain (the
+ * AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY env vars if present, otherwise e.g. EKS Pod Identity), GCS and Azure
+ * the workload's own identity.
  */
-export function resolveTemplatesObjectStoreConfig(envs: TemplatesObjectStoreEnvs): S3ObjectStoreConfig | null {
-    if (!envs.AWS_TEMPLATES_BUCKET_NAME) {
-        return null;
+export function resolveTemplatesObjectStoreConfig(envs: TemplatesObjectStoreEnvs): ObjectStoreConfig | null {
+    const azureAccount = envs.AZURE_TEMPLATES_ACCOUNT_NAME;
+    const azureContainer = envs.AZURE_TEMPLATES_CONTAINER_NAME;
+    if (Boolean(azureAccount) !== Boolean(azureContainer)) {
+        throw new Error(AZURE_TEMPLATES_PAIR_ERROR);
     }
-    return { provider: 's3', bucket: envs.AWS_TEMPLATES_BUCKET_NAME, region: envs.AWS_TEMPLATES_REGION || DEFAULT_S3_REGION };
+    if ([envs.AWS_TEMPLATES_BUCKET_NAME, envs.GCS_TEMPLATES_BUCKET_NAME, azureAccount].filter(Boolean).length > 1) {
+        throw new Error(TEMPLATES_EXCLUSIVE_ERROR);
+    }
+
+    if (envs.AWS_TEMPLATES_BUCKET_NAME) {
+        return { provider: 's3', bucket: envs.AWS_TEMPLATES_BUCKET_NAME, region: envs.AWS_TEMPLATES_REGION || DEFAULT_S3_REGION };
+    }
+    if (envs.GCS_TEMPLATES_BUCKET_NAME) {
+        return { provider: 'gcs', bucket: envs.GCS_TEMPLATES_BUCKET_NAME };
+    }
+    if (azureAccount && azureContainer) {
+        return { provider: 'azure', accountName: azureAccount, containerName: azureContainer };
+    }
+    return null;
 }
 
 /**
