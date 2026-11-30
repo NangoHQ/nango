@@ -23,6 +23,12 @@ describe('groupState', () => {
         expect(groupState(['sync:run'], sync)).toBe('partial');
         expect(groupState(['proxy'], sync)).toBe('none');
     });
+
+    it('reads every subtype as the whole type', () => {
+        const all = sync.children!.map((child) => child.value);
+        expect(groupState(all, sync)).toBe('all');
+        expect(toggleGroup(['proxy', ...all], sync)).toEqual(['proxy']);
+    });
 });
 
 describe('toggleGroup', () => {

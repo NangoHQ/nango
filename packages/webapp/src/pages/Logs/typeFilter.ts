@@ -3,10 +3,11 @@ import type { LogsType, TypeOption } from './constants';
 export type GroupState = 'none' | 'partial' | 'all';
 
 export function groupState(selected: LogsType[], group: TypeOption): GroupState {
-    if (selected.includes(group.value)) {
+    const children = group.children ?? [];
+    if (selected.includes(group.value) || (children.length > 0 && children.every((child) => selected.includes(child.value)))) {
         return 'all';
     }
-    if (group.children?.some((child) => selected.includes(child.value))) {
+    if (children.some((child) => selected.includes(child.value))) {
         return 'partial';
     }
     return 'none';
@@ -15,7 +16,7 @@ export function groupState(selected: LogsType[], group: TypeOption): GroupState 
 export function toggleGroup(selected: LogsType[], group: TypeOption): LogsType[] {
     const childValues = new Set(group.children?.map((child) => child.value));
     const rest = selected.filter((value) => value !== group.value && !childValues.has(value));
-    return selected.includes(group.value) ? rest : [...rest, group.value];
+    return groupState(selected, group) === 'all' ? rest : [...rest, group.value];
 }
 
 export function toggleSubtype(selected: LogsType[], group: TypeOption, subtype: LogsType): LogsType[] {
