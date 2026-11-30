@@ -29,12 +29,20 @@ export function connectionsDaemon(): { abort: () => Promise<void> } | undefined 
 export async function recordConnections(now = new Date()): Promise<void> {
     await tracer.trace('nango.self_hosting.daemon.connections', async (span) => {
         const counts = await countActiveAndTotalConnections(now);
-        for (const { isProduction, active, total } of counts) {
-            const scope = isProduction ? 'production' : 'other';
-            hostedTelemetry.gauge('nango.hosted_metric.active_connections', active, { is_production: isProduction });
-            hostedTelemetry.gauge('nango.hosted_metric.connections', total, { is_production: isProduction });
+        if (counts.isErr()) {
+            span?.setTag('error', counts.error);
+            logger.error('Could not count the connections', counts.error);
+            return;
+        }
+        const record = (scope: 'production' | 'other') => {
+            const { active, total } = counts.value[scope];
+            const attributes = { is_production: scope === 'production' };
+            hostedTelemetry.gauge('nango.hosted_metric.active_connections', active, attributes);
+            hostedTelemetry.gauge('nango.hosted_metric.connections', total, attributes);
             span?.addTags({ [`${scope}.active`]: active, [`${scope}.total`]: total });
             logger.info(`Recorded ${active} active of ${total} connections in ${scope} environments this month`);
-        }
+        };
+        record('production');
+        record('other');
     });
 }

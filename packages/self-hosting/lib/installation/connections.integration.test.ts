@@ -17,7 +17,7 @@ describe('countActiveAndTotalConnections', () => {
     });
 
     it('counts the connections that ran a function in the month, soft-deleted ones included, and the live total, per production flag', async () => {
-        const [productionBefore, otherBefore] = await countActiveAndTotalConnections(now);
+        const { production: productionBefore, other: otherBefore } = (await countActiveAndTotalConnections(now)).unwrap();
         const [account] = await db.knex.from('_nango_accounts').insert({ name: 'count-connections' }).returning<{ id: number }[]>('id');
         const environment = async (name: string, isProduction: boolean): Promise<number> => {
             const [row] = await db.knex
@@ -47,9 +47,9 @@ describe('countActiveAndTotalConnections', () => {
         await ran(prod, 'never-ran', null);
         await ran(dev, 'dev-ran-this-month', thisMonth);
 
-        expect(await countActiveAndTotalConnections(now)).toStrictEqual([
-            { isProduction: true, active: 3, total: productionBefore.total + 5 },
-            { isProduction: false, active: 1, total: otherBefore.total + 1 }
-        ]);
+        expect((await countActiveAndTotalConnections(now)).unwrap()).toStrictEqual({
+            production: { active: 3, total: productionBefore.total + 5 },
+            other: { active: 1, total: otherBefore.total + 1 }
+        });
     });
 });
