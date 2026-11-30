@@ -52,4 +52,12 @@ describe('usePageVisible', () => {
         expect(container.textContent).toBe('visible');
         expect(onReturn).toHaveBeenCalledTimes(1);
     });
+
+    it('ignores a change event while the tab stays visible', () => {
+        const onReturn = vi.fn();
+        act(() => root.render(<Probe onReturn={onReturn} />));
+
+        setVisibility('visible');
+        expect(onReturn).not.toHaveBeenCalled();
+    });
 });

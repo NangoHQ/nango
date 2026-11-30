@@ -9,12 +9,14 @@ export function usePageVisible(onReturn?: () => void): boolean {
     onReturnRef.current = onReturn;
 
     useEffect(() => {
+        let wasVisible = isVisible();
         const onChange = () => {
             const next = isVisible();
             setVisible(next);
-            if (next) {
+            if (next && !wasVisible) {
                 onReturnRef.current?.();
             }
+            wasVisible = next;
         };
         document.addEventListener('visibilitychange', onChange);
         setVisible(isVisible());
