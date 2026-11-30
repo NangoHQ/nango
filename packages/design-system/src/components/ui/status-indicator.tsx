@@ -26,23 +26,23 @@ export const statusIndicatorVariants = cva('inline-flex w-fit shrink-0 items-cen
     }
 });
 
-// Keep the colour on `text-*`, not `bg-*`: the ripple ring draws with currentColor.
-const dotVariants = cva('shrink-0 rounded-full bg-current', {
+// Keep the colour in `--status-dot`. A halo mixed from currentColor can't interpolate, so it blinks instead of pulsing.
+const dotVariants = cva('shrink-0 rounded-full bg-(--status-dot)', {
     variants: {
         tone: {
-            neutral: 'text-border-strong',
-            muted: 'text-border-default',
-            success: 'text-icon-success',
-            info: 'text-icon-info',
-            warning: 'text-icon-warning',
-            danger: 'text-icon-danger'
+            neutral: '[--status-dot:var(--color-border-strong)]',
+            muted: '[--status-dot:var(--color-border-default)]',
+            success: '[--status-dot:var(--color-icon-success)]',
+            info: '[--status-dot:var(--color-icon-info)]',
+            warning: '[--status-dot:var(--color-icon-warning)]',
+            danger: '[--status-dot:var(--color-icon-danger)]'
         },
         size: {
             sm: 'size-1.5',
             md: 'size-1.75'
         },
         pulse: {
-            true: "relative after:absolute after:inset-0 after:rounded-full after:border-[1.5px] after:border-current after:opacity-0 after:content-[''] motion-safe:after:animate-status-ripple",
+            true: 'motion-safe:animate-status-halo',
             false: ''
         }
     },
