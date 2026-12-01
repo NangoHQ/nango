@@ -151,7 +151,11 @@ export const FilterMenu: React.FC<FilterMenuProps> = ({
     const checkedRows = options.flatMap((o) => [o, ...(o.children ?? [])]).filter((o) => checkState(o.value) === 'checked');
     const value = [...new Set([...selected, ...checkedRows.map((o) => o.value)])];
 
-    const handleOpenChange = (next: boolean) => {
+    const handleOpenChange = (next: boolean, details?: { reason: string; event: Event }) => {
+        // Base UI counts a press on the anchor row as outside, so clicking the row would close and reopen the pane.
+        if (!next && details?.reason === 'outside-press' && details.event.target instanceof Node && anchor?.current?.contains(details.event.target)) {
+            return;
+        }
         if (next) {
             setExpanded(new Set(options.filter((option) => checkState(option.value) === 'indeterminate').map((option) => option.value)));
         } else {
