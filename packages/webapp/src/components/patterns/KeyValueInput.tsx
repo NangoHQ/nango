@@ -229,7 +229,7 @@ export const KeyValueInput: React.FC<KeyValueInputProps> = ({
                                 />
                             )}
                         </div>
-                        <div className={cn('shrink-0', disabled || (isEmpty && (autoRow || pairs.length === 1)) ? 'invisible' : '')}>
+                        <div className={cn('shrink-0', disabled || (isEmpty && autoRow) ? 'invisible' : '')}>
                             <IconButton type="button" variant="ghost" size="sm" label="Remove entry" onClick={() => !disabled && onRemove(i)}>
                                 <Trash2 />
                             </IconButton>
