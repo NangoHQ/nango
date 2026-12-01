@@ -39,7 +39,7 @@ describe('computeLogsGridTemplate', () => {
                 now
             })
         );
-        expect(template[3]).toBe(`${Math.ceil('Agent session tool search'.length * 7.2) + 20}px`);
+        expect(template[3]).toBe(`${Math.ceil('Agent session tool search'.length * 7.6) + 20}px`);
     });
 
     it('fits Type to its content while the panel is open, so Function gets the spare width', () => {
