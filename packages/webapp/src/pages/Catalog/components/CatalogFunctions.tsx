@@ -52,16 +52,14 @@ export const CatalogFunctions: React.FC<CatalogFunctionsProps> = ({ templates, p
     const labels = TAB_LABELS[activeTab.type];
 
     return (
-        <div className="flex flex-col gap-3">
-            <FunctionTypeTabs
-                tabs={tabs.map((tab) => ({ value: tab.type, label: TAB_LABELS[tab.type].plural, count: tab.items.length }))}
-                value={activeTab.type}
-                onChange={(type) => {
-                    void setType(type);
-                    void setSelectedName(null);
-                }}
-            />
-
+        <FunctionTypeTabs
+            tabs={tabs.map((tab) => ({ value: tab.type, label: TAB_LABELS[tab.type].plural, count: tab.items.length }))}
+            value={activeTab.type}
+            onChange={(type) => {
+                void setType(type);
+                void setSelectedName(null);
+            }}
+        >
             <SearchField value={search} placeholder={`Search ${labels.plural.toLowerCase()}`} onChange={setSearch} />
 
             <SlidingPanelLayout
@@ -90,7 +88,7 @@ export const CatalogFunctions: React.FC<CatalogFunctionsProps> = ({ templates, p
                     ))}
                 </FunctionList>
             </SlidingPanelLayout>
-        </div>
+        </FunctionTypeTabs>
     );
 };
 
