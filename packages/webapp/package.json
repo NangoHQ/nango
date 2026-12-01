@@ -84,7 +84,7 @@
         "radix-ui": "1.4.3",
         "react": "18.3.1",
         "react-colorful": "5.7.0",
-        "react-day-picker": "8.10.1",
+        "react-day-picker": "9.14.0",
         "react-dom": "18.3.1",
         "react-helmet": "6.1.0",
         "react-hook-form": "7.63.0",
