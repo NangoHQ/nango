@@ -110,7 +110,7 @@ paths:
     /catalog/providers/{provider}/functions:
         get:
             summary: List a catalog provider's functions
-            description: Returns the prebuilt functions Nango offers for a provider. Requires a valid API key (no specific scope).
+            description: Returns the prebuilt functions Nango offers for a provider. Requires an environment API key.
             parameters:
                 - name: provider
                   in: path
@@ -187,7 +187,7 @@ paths:
     /catalog/providers/{provider}/functions/{name}:
         get:
             summary: Get a catalog function
-            description: Returns one prebuilt function with its input and output schemas. Requires a valid API key (no specific scope).
+            description: Returns one prebuilt function with its input and output schemas. Requires an environment API key.
             parameters:
                 - name: provider
                   in: path
