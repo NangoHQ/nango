@@ -19,14 +19,7 @@ import type {
 
 type ToolCallMeasurement = Pick<
     AnalyticsEventProperties<'agents:tool_call_complete'>,
-    | 'result_size_bytes'
-    | 'result_token_estimate'
-    | 'call_duration_ms'
-    | 'result_id'
-    | 'is_result_stored'
-    | 'is_result_truncated'
-    | 'full_result_size_bytes'
-    | 'saved_bytes'
+    'result_size_bytes' | 'result_token_estimate' | 'call_duration_ms' | 'result_id' | 'is_result_stored' | 'is_result_truncated' | 'full_result_size_bytes'
 >;
 
 type MeasuredSend = (measurement: ToolCallMeasurement) => void;
@@ -82,6 +75,8 @@ interface ToolCallParams extends Outcome {
     intent?: string | undefined;
     /** The stored result a nango_query_result call ran its code over. */
     queriedResultId?: string | undefined;
+    /** The queried result's sizes as its id carries them, so a query's event reads without a join back to the call that stored it. */
+    queriedResultSizes?: { fullSizeBytes: number; returnedSizeBytes: number } | undefined;
     codeLength?: number | undefined;
     runDurationMs?: number | undefined;
 }
@@ -177,11 +172,10 @@ export async function measureAgentSessionToolCall(call: () => Promise<CallToolRe
         return result;
     } finally {
         const callDurationMs = Date.now() - startedAt;
-        const size = result ? resultSize(result) : {};
         const measurement: ToolCallMeasurement = {
-            ...size,
+            ...(result ? resultSize(result) : {}),
             call_duration_ms: callDurationMs,
-            ...(pending.storedResult ? storedResultProperties(pending.storedResult, size.result_size_bytes) : {})
+            ...(pending.storedResult ? storedResultProperties(pending.storedResult) : {})
         };
         for (const send of pending.sends) {
             send(measurement);
@@ -211,6 +205,7 @@ export function trackAgentSessionToolCall({
     goal,
     intent,
     queriedResultId,
+    queriedResultSizes,
     codeLength,
     runDurationMs,
     ...outcome
@@ -234,6 +229,12 @@ export function trackAgentSessionToolCall({
                 ...(goal ? { goal } : {}),
                 ...(intent ? { intent } : {}),
                 ...(queriedResultId ? { queried_result_id: queriedResultId } : {}),
+                ...(queriedResultSizes
+                    ? {
+                          queried_result_full_size_bytes: queriedResultSizes.fullSizeBytes,
+                          queried_result_returned_size_bytes: queriedResultSizes.returnedSizeBytes
+                      }
+                    : {}),
                 ...(codeLength === undefined ? {} : { code_length: codeLength }),
                 ...(runDurationMs === undefined ? {} : { run_duration_ms: runDurationMs })
             }
@@ -416,16 +417,15 @@ function resultSize({ content, structuredContent }: CallToolResult): Pick<ToolCa
     return { result_size_bytes: bytes, result_token_estimate: Math.ceil(bytes / BYTES_PER_TOKEN) };
 }
 
-/** What the agent was spared reading is the full result less what it received, never below zero since the envelope adds a little. */
-function storedResultProperties(
-    { resultId, isTruncated, fullSizeBytes }: StoredResultMeasurement,
-    receivedBytes: number | undefined
-): Pick<ToolCallMeasurement, 'result_id' | 'is_result_stored' | 'is_result_truncated' | 'full_result_size_bytes' | 'saved_bytes'> {
+function storedResultProperties({
+    resultId,
+    isTruncated,
+    fullSizeBytes
+}: StoredResultMeasurement): Pick<ToolCallMeasurement, 'result_id' | 'is_result_stored' | 'is_result_truncated' | 'full_result_size_bytes'> {
     return {
         ...(resultId ? { result_id: resultId } : {}),
         is_result_stored: resultId !== undefined,
         is_result_truncated: isTruncated,
-        full_result_size_bytes: fullSizeBytes,
-        ...(receivedBytes === undefined ? {} : { saved_bytes: Math.max(0, fullSizeBytes - receivedBytes) })
+        full_result_size_bytes: fullSizeBytes
     };
 }

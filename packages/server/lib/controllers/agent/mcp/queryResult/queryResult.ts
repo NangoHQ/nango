@@ -29,6 +29,7 @@ export const queryResultTool = makeAgentSessionMcpTool({
         trackAgentSessionToolCall({ metaTool: 'nango_query_result', session, errorCode: 'invalid_input', invalidArguments: invalidArgumentsOf(error) });
     },
     async handler({ args, account, environment, plan, session }) {
+        const queried = decodeResultId(args.result_id);
         const track = (properties: { integrationId?: string; logOperationId?: string | undefined; errorCode?: string | undefined; runDurationMs?: number }) => {
             trackAgentSessionToolCall({
                 metaTool: 'nango_query_result',
@@ -36,6 +37,7 @@ export const queryResultTool = makeAgentSessionMcpTool({
                 goal: args.goal,
                 intent: args.intent,
                 queriedResultId: args.result_id,
+                queriedResultSizes: queried?.sizes,
                 codeLength: args.code.length,
                 ...properties
             });
@@ -54,9 +56,8 @@ export const queryResultTool = makeAgentSessionMcpTool({
             );
         }
 
-        const ref = decodeResultId(args.result_id);
-        const connection = ref ? await resolveSessionConnection({ session, integrationId: ref.integrationId }) : null;
-        if (!ref || !connection) {
+        const connection = queried ? await resolveSessionConnection({ session, integrationId: queried.integrationId }) : null;
+        if (!queried || !connection) {
             track({ errorCode: 'result_not_found' });
             return Err(resultNotFoundError());
         }
@@ -72,7 +73,7 @@ export const queryResultTool = makeAgentSessionMcpTool({
                 environmentId: environment.id,
                 agentSessionId: session.id,
                 code: args.code,
-                resultRecordId: ref.recordId
+                resultRecordId: queried.recordId
             });
             if (created.isErr()) {
                 span.setTag('nango.error', created.error);
