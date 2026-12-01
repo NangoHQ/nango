@@ -124,6 +124,7 @@ export function liveDisplayPeriod(isLive: boolean, stored: Period): Period {
         return stored;
     }
     const slid = slidePeriod(stored);
-    // Rolling presets (5m to 24h) match the slid window; start-of-day ones (3d to 14d) keep their start and match an open end.
-    return matchPresetFromPeriod(slid, logsPresets) ? slid : { from: stored.from };
+    // Start-of-day presets (3d to 14d) only match on their original start. Anything else shows the window the query uses.
+    const openEnded = { from: stored.from };
+    return !matchPresetFromPeriod(slid, logsPresets) && matchPresetFromPeriod(openEnded, logsPresets) ? openEnded : slid;
 }

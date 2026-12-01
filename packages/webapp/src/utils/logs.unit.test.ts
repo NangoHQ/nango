@@ -24,6 +24,12 @@ describe('liveDisplayPeriod', () => {
         expect(labelAfter('2026-11-27T10:00:00Z', '2026-11-27T10:30:00Z', 'last3d')).toBe('last3d');
     });
 
+    it('slides a custom range to end now, keeping its length', () => {
+        vi.useFakeTimers({ now: new Date('2026-11-30T10:00:00Z') });
+        const stored = { from: new Date('2026-11-20T10:00:00Z'), to: new Date('2026-11-21T10:00:00Z') };
+        expect(liveDisplayPeriod(true, stored)).toEqual({ from: new Date('2026-11-29T10:00:00Z'), to: new Date('2026-11-30T10:00:00Z') });
+    });
+
     it('returns the stored window when paused', () => {
         const stored = { from: new Date('2026-11-26T10:00:00Z'), to: new Date('2026-11-27T10:00:00Z') };
         expect(liveDisplayPeriod(false, stored)).toBe(stored);
