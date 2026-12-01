@@ -38,7 +38,14 @@ const agentSession = {
 const toolCallResult = {
     result_size_bytes: z.number().optional(),
     result_token_estimate: z.number().optional(),
-    call_duration_ms: z.number().optional()
+    call_duration_ms: z.number().optional(),
+    // Set when the session stores results for nango_query_result. A later nango_query_result call carries it as queried_result_id.
+    result_id: z.string().optional(),
+    is_result_stored: z.boolean().optional(),
+    is_result_truncated: z.boolean().optional(),
+    full_result_size_bytes: z.number().optional(),
+    // full_result_size_bytes less result_size_bytes, so the bytes kept out of the agent's context add up without a formula.
+    saved_bytes: z.number().optional()
 };
 
 const toolList = z.object({ tools: z.array(z.string()) });
@@ -697,7 +704,7 @@ export const analyticsEventCatalogue = defineCatalogue({
     'agents:tool_call_complete': {
         surface: 'server',
         insight:
-            'Which tools do agents call most, which fail most often and whether a failing function is ours or one the customer wrote, which return large results or run slowly, and what the agent was trying to get done with each call',
+            'Which tools do agents call most, which fail most often and whether a failing function is ours or one the customer wrote, which return large results or run slowly, what the agent was trying to get done with each call, and how often agents query the results that were too large to return',
         fires: 'When a tool call in an agent session returns',
         properties: z.object({
             ...agentSession,
@@ -715,7 +722,11 @@ export const analyticsEventCatalogue = defineCatalogue({
             function_version: z.string().optional(),
             invalid_arguments: z.string().optional(),
             goal: z.string().optional(),
-            intent: z.string().optional()
+            intent: z.string().optional(),
+            // nango_query_result only. The code itself is never sent.
+            queried_result_id: z.string().optional(),
+            code_length: z.number().optional(),
+            run_duration_ms: z.number().optional()
         })
     },
     'agents:proxy_request_complete': {

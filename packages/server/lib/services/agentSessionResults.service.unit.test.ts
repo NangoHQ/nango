@@ -16,7 +16,9 @@ const mocks = vi.hoisted(() => ({
     getAgentSession: vi.fn(),
     setTag: vi.fn(),
     warn: vi.fn(),
+    info: vi.fn(),
     getLog: vi.fn(),
+    measure: vi.fn(),
     publish: vi.fn()
 }));
 
@@ -26,6 +28,8 @@ vi.mock('@nangohq/shared', async (importOriginal) => ({
     ...(await importOriginal<typeof sharedModule>()),
     pubsub: { publisher: { publish: mocks.publish } }
 }));
+
+vi.mock('./agentSessionAnalytics.service.js', () => ({ measureAgentSessionStoredResult: mocks.measure }));
 
 vi.mock('@nangohq/logs', () => ({
     logContextGetter: { get: mocks.getLog }
@@ -38,7 +42,7 @@ vi.mock('dd-trace', () => {
             return span;
         }
     };
-    return { default: { trace: (_name: string, fn: (s: typeof span) => unknown) => fn(span) } };
+    return { default: { trace: (_name: string, fn: (s: typeof span) => unknown) => fn(span), dogstatsd: { increment: vi.fn(), distribution: vi.fn() } } };
 });
 
 vi.mock('./agentSession.service.js', () => ({ getAgentSession: mocks.getAgentSession }));
@@ -94,8 +98,48 @@ beforeEach(() => {
     mocks.deleteRecords.mockReset();
     mocks.getAgentSession.mockReset().mockResolvedValue(Ok(SESSION));
     mocks.warn.mockReset().mockResolvedValue(true);
-    mocks.getLog.mockReset().mockReturnValue({ warn: mocks.warn });
+    mocks.info.mockReset().mockResolvedValue(true);
+    mocks.getLog.mockReset().mockReturnValue({ warn: mocks.warn, info: mocks.info });
+    mocks.measure.mockReset();
     mocks.publish.mockReset().mockResolvedValue(Ok(undefined));
+});
+
+describe('storeResult measurement', () => {
+    it('measures a small result as stored in full', async () => {
+        const result = await resultFor(SMALL);
+
+        expect(mocks.measure).toHaveBeenCalledWith({
+            resultId: result?.['result_id'],
+            isTruncated: false,
+            fullSizeBytes: Buffer.byteLength(JSON.stringify(SMALL))
+        });
+        expect(mocks.info).not.toHaveBeenCalled();
+    });
+
+    it('measures a large result as truncated and logs what the agent was spared', async () => {
+        const result = await resultFor(LARGE);
+        const fullSizeBytes = Buffer.byteLength(JSON.stringify(LARGE));
+
+        expect(mocks.measure).toHaveBeenCalledWith({ resultId: result?.['result_id'], isTruncated: true, fullSizeBytes });
+        expect(mocks.info).toHaveBeenCalledWith(expect.stringMatching(/^Stored the full .+ result and returned .+ to the agent$/), {
+            bytes: fullSizeBytes,
+            returnedBytes: Buffer.byteLength(JSON.stringify(result))
+        });
+    });
+
+    it('measures a large result that failed to store as returned in full, with no id', async () => {
+        mocks.upsert.mockResolvedValue(Err(new Error('db down')));
+
+        await resultFor(LARGE);
+
+        expect(mocks.measure).toHaveBeenCalledWith({ isTruncated: false, fullSizeBytes: Buffer.byteLength(JSON.stringify(LARGE)) });
+    });
+
+    it('measures a result over the stored limit with no id', async () => {
+        await resultFor(HUGE);
+
+        expect(mocks.measure).toHaveBeenCalledWith({ isTruncated: false, fullSizeBytes: Buffer.byteLength(JSON.stringify(HUGE)) });
+    });
 });
 
 describe('toolResultForAgent', () => {

@@ -7,10 +7,11 @@ import db from '@nangohq/database';
 import { logContextGetter } from '@nangohq/logs';
 import { records, format as recordsFormatter } from '@nangohq/records';
 import { agentSessionResultModel, pubsub } from '@nangohq/shared';
-import { Err, Ok, report, useLambdaKeepWarm } from '@nangohq/utils';
+import { Err, metrics, Ok, report, useLambdaKeepWarm } from '@nangohq/utils';
 
 import { envs } from '../env.js';
 import { getAgentSession } from './agentSession.service.js';
+import { measureAgentSessionStoredResult } from './agentSessionAnalytics.service.js';
 import { describeResult } from './agentSessionResultShape.js';
 
 import type { AgentSession, AgentSessionResolvedConnection, DBPlan, MessageMeta } from '@nangohq/types';
@@ -93,7 +94,10 @@ export async function toolResultForAgent(params: ResultToStore): Promise<ToolRes
 export async function storeResult(params: ResultToStore): Promise<StoredResult> {
     const { data } = params;
     const bytes = Buffer.byteLength(JSON.stringify(data ?? null), 'utf8');
+    metrics.distribution(metrics.Types.AGENT_SESSION_RESULT_SIZE_BYTES, bytes);
     if (bytes > envs.AGENT_SESSION_RESULT_STORED_MAX_BYTES) {
+        metrics.increment(metrics.Types.AGENT_SESSION_RESULTS_STORED, 1, { outcome: 'over_limit' });
+        measureAgentSessionStoredResult({ isTruncated: false, fullSizeBytes: bytes });
         return { kind: 'over_stored_limit' };
     }
 
@@ -101,19 +105,28 @@ export async function storeResult(params: ResultToStore): Promise<StoredResult> 
     const resultId = encodeResultId({ integrationId: params.connection.integrationId, recordId });
 
     if (bytes <= envs.AGENT_SESSION_RESULT_INLINE_MAX_BYTES) {
-        void tracedStore({ ...params, recordId, bytes });
+        void tracedStore({ ...params, recordId, bytes, isTruncated: false });
+        measureAgentSessionStoredResult({ resultId, isTruncated: false, fullSizeBytes: bytes });
         return { kind: 'stored', result: { result_id: resultId, truncated: false, data } };
     }
 
-    const stored = await tracedStore({ ...params, recordId, bytes });
+    const stored = await tracedStore({ ...params, recordId, bytes, isTruncated: true });
     if (stored.isErr()) {
+        measureAgentSessionStoredResult({ isTruncated: false, fullSizeBytes: bytes });
         return { kind: 'stored', result: { truncated: false, data } };
     }
 
     void warmQueryLambda(params);
 
     const { shape, sample } = describeResult(data);
-    return { kind: 'stored', result: { result_id: resultId, truncated: true, bytes, shape, sample, hint: STORED_RESULT_HINT } };
+    const result: TruncatedToolResult = { result_id: resultId, truncated: true, bytes, shape, sample, hint: STORED_RESULT_HINT };
+    const returnedBytes = Buffer.byteLength(JSON.stringify(result), 'utf8');
+    infoOnToolRun(params, `Stored the full ${formatBytes(bytes)} result and returned ${formatBytes(returnedBytes)} to the agent`, {
+        bytes,
+        returnedBytes
+    });
+    measureAgentSessionStoredResult({ resultId, isTruncated: true, fullSizeBytes: bytes });
+    return { kind: 'stored', result };
 }
 
 /**
@@ -201,11 +214,14 @@ async function warmQueryLambda({ plan, session, environmentId }: ResultToStore):
 }
 
 /** Never rejects: a failure is tagged on the span and reported on the tool run's log operation. */
-async function tracedStore(params: ResultToStore & { recordId: string; bytes: number }): Promise<Result<void>> {
-    const { session, toolName, bytes } = params;
+async function tracedStore(params: ResultToStore & { recordId: string; bytes: number; isTruncated: boolean }): Promise<Result<void>> {
+    const { session, toolName, bytes, isTruncated } = params;
     return await tracer.trace<Promise<Result<void>>>('server.agentSession.storeResult', async (span: Span) => {
         span.setTag('nango.agentSessionId', session.id).setTag('nango.actionName', toolName).setTag('nango.resultBytes', bytes);
         const result = await insertResult(params).catch((err: unknown): Result<void> => Err(err));
+        metrics.increment(metrics.Types.AGENT_SESSION_RESULTS_STORED, 1, {
+            outcome: result.isErr() ? 'failed' : isTruncated ? 'truncated' : 'inline'
+        });
         if (result.isErr()) {
             span.setTag('error', result.error);
             warnOnToolRun(params, 'Could not store the result, so nango_query_result cannot read it', { error: result.error });
@@ -286,15 +302,23 @@ async function insertResult({
     return Ok(undefined);
 }
 
+function warnOnToolRun(params: ResultToStore, message: string, meta: MessageMeta): void {
+    logOnToolRun(params, 'warn', message, meta);
+}
+
+function infoOnToolRun(params: ResultToStore, message: string, meta: MessageMeta): void {
+    logOnToolRun(params, 'info', message, meta);
+}
+
 /** Best effort, and never throws: a result can be stored in the background, where nothing awaits it. */
-function warnOnToolRun({ logOperationId, session }: ResultToStore, message: string, meta: MessageMeta): void {
+function logOnToolRun({ logOperationId, session }: ResultToStore, level: 'info' | 'warn', message: string, meta: MessageMeta): void {
     if (!logOperationId) {
         return;
     }
     try {
         logContextGetter
             .get({ id: logOperationId, accountId: session.accountId })
-            .warn(message, meta)
+            [level](message, meta)
             .catch(() => undefined);
     } catch {
         // the tool run already returned its result
@@ -303,4 +327,8 @@ function warnOnToolRun({ logOperationId, session }: ResultToStore, message: stri
 
 export function formatMegabytes(bytes: number): string {
     return `${Number((bytes / (1024 * 1024)).toFixed(2))} MB`;
+}
+
+function formatBytes(bytes: number): string {
+    return bytes < 1024 * 1024 ? `${Number((bytes / 1024).toFixed(1))} KB` : formatMegabytes(bytes);
 }

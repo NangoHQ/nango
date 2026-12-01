@@ -4,6 +4,7 @@ import { productTracking, withProductTrackingContext } from '@nangohq/shared';
 
 import { PLAYGROUND_USER_TAG_KEY } from './agentPlayground/tags.js';
 import {
+    measureAgentSessionStoredResult,
     measureAgentSessionToolCall,
     trackAgentSessionCreated,
     trackAgentSessionProxyRequest,
@@ -631,6 +632,56 @@ describe('measureAgentSessionToolCall', () => {
         expect(event).toBe('agents:proxy_request_complete');
         expect(properties).toMatchObject({ result_size_bytes: 2, result_token_estimate: 1 });
         expect(properties).toHaveProperty('call_duration_ms');
+    });
+
+    it('sends what was stored and how many bytes the agent was spared', async () => {
+        await measured({ content: [{ type: 'text', text: 'a'.repeat(100) }] }, () => {
+            measureAgentSessionStoredResult({ resultId: 'result-1', isTruncated: true, fullSizeBytes: 5_000 });
+            trackAgentSessionToolCall({ metaTool: 'nango_execute', session, integrationId: 'notion', toolName: 'read_doc' });
+        });
+
+        expect(onlyEvent().properties).toMatchObject({
+            result_id: 'result-1',
+            is_result_stored: true,
+            is_result_truncated: true,
+            full_result_size_bytes: 5_000,
+            result_size_bytes: 100,
+            saved_bytes: 4_900
+        });
+    });
+
+    it('never reports negative savings for a result returned in full inside its envelope', async () => {
+        await measured({ content: [{ type: 'text', text: 'a'.repeat(120) }] }, () => {
+            measureAgentSessionStoredResult({ isTruncated: false, fullSizeBytes: 100 });
+            trackAgentSessionProxyRequest({ session, integrationId: 'notion', method: 'GET', status: 200 });
+        });
+
+        const { properties } = onlyEvent();
+        expect(properties).toMatchObject({ is_result_stored: false, is_result_truncated: false, full_result_size_bytes: 100, saved_bytes: 0 });
+        expect(properties).not.toHaveProperty('result_id');
+    });
+
+    it('sends what a nango_query_result call ran over, without its code', async () => {
+        await measured({ content: [{ type: 'text', text: '{}' }] }, () =>
+            trackAgentSessionToolCall({
+                metaTool: 'nango_query_result',
+                session,
+                integrationId: 'notion',
+                queriedResultId: 'result-1',
+                codeLength: 42,
+                runDurationMs: 300
+            })
+        );
+
+        expect(onlyEvent().properties).toMatchObject({ queried_result_id: 'result-1', code_length: 42, run_duration_ms: 300 });
+    });
+
+    it('leaves the stored result properties off a call that stored nothing', async () => {
+        await measured({ content: [{ type: 'text', text: '{}' }] }, () =>
+            trackAgentSessionToolCall({ session, integrationId: 'notion', toolName: 'read_doc' })
+        );
+
+        expect(onlyEvent().properties).not.toHaveProperty('is_result_stored');
     });
 
     it('still sends the duration when the call throws', async () => {
