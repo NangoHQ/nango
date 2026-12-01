@@ -16,10 +16,10 @@ describe('expandLogsTypes', () => {
 
 describe('getLogsUrl', () => {
     it('links a day as a fixed range', () => {
-        const day = new Date(2026, 10, 14, 15, 0);
+        const day = new Date(2026, 10, 14, 10, 23, 45);
         const url = getLogsUrl({ env: 'dev', day });
-        expect(url).toContain(`from=${new Date(2026, 10, 14, 0, 0).getTime()}`);
-        expect(url).toContain(`to=${new Date(2026, 10, 14, 23, 59).getTime()}`);
+        expect(url).toContain(`from=${new Date(2026, 10, 14).getTime()}`);
+        expect(url).toContain(`to=${new Date(2026, 10, 15).getTime()}`);
         expect(url).not.toContain('live=');
     });
 

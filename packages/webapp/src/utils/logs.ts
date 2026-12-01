@@ -1,4 +1,4 @@
-import { startOfDay, subDays, subHours, subMinutes } from 'date-fns';
+import { addDays, startOfDay, subDays, subHours, subMinutes } from 'date-fns';
 
 import { days, hours, minutes } from './timeRange';
 
@@ -31,12 +31,9 @@ export function getLogsUrl(options: LogsUrlOptions): string {
     const usp = new URLSearchParams();
 
     if (options.day) {
-        const from = new Date(options.day);
-        from.setHours(0, 0);
-        const to = new Date(options.day);
-        to.setHours(23, 59);
+        const from = startOfDay(options.day);
         usp.set('from', String(from.getTime()));
-        usp.set('to', String(to.getTime()));
+        usp.set('to', String(addDays(from, 1).getTime()));
     } else if (!options.live) {
         usp.set('live', 'false');
     }
