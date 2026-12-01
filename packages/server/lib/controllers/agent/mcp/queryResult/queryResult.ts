@@ -29,8 +29,16 @@ export const queryResultTool = makeAgentSessionMcpTool({
         trackAgentSessionToolCall({ metaTool: 'nango_query_result', session, errorCode: 'invalid_input', invalidArguments: invalidArgumentsOf(error) });
     },
     async handler({ args, account, environment, plan, session }) {
-        const track = (properties: { integrationId?: string; logOperationId?: string | undefined; errorCode?: string | undefined }) => {
-            trackAgentSessionToolCall({ metaTool: 'nango_query_result', session, goal: args.goal, intent: args.intent, ...properties });
+        const track = (properties: { integrationId?: string; logOperationId?: string | undefined; errorCode?: string | undefined; runDurationMs?: number }) => {
+            trackAgentSessionToolCall({
+                metaTool: 'nango_query_result',
+                session,
+                goal: args.goal,
+                intent: args.intent,
+                queriedResultId: args.result_id,
+                codeLength: args.code.length,
+                ...properties
+            });
         };
 
         const maxLength = inlineFunctionService.maxInlineFunctionCodeLength;
@@ -75,7 +83,7 @@ export const queryResultTool = makeAgentSessionMcpTool({
 
             const logCtx = await logContextGetter.create(
                 {
-                    operation: { type: 'tool', action: 'call' },
+                    operation: { type: 'agent_session', action: 'query_result' },
                     expiresAt: new Date(Date.now() + RUN_TIMEOUT_MS).toISOString(),
                     actor: { kind: 'session', id: session.id }
                 },
@@ -90,6 +98,7 @@ export const queryResultTool = makeAgentSessionMcpTool({
             );
             logCtx.attachSpan(new OtlpSpan(logCtx.operation));
 
+            const runStartedAt = Date.now();
             const run = await getOrchestrator().invokeFunction({
                 environment,
                 connection: {
@@ -106,12 +115,14 @@ export const queryResultTool = makeAgentSessionMcpTool({
                 logCtx
             });
 
+            const runDurationMs = Date.now() - runStartedAt;
+
             if (run.isErr()) {
                 span.setTag('nango.error', run.error);
                 void logCtx.error(run.error.message, { error: run.error });
                 void logCtx.failed();
                 const error = queryRunErrorToMcp(run.error);
-                track({ integrationId, logOperationId: logCtx.id, errorCode: error instanceof PublicMcpError ? error.code : 'internal_error' });
+                track({ integrationId, logOperationId: logCtx.id, runDurationMs, errorCode: error instanceof PublicMcpError ? error.code : 'internal_error' });
                 return Err(error);
             }
             const output = 'data' in run.value ? run.value.data : null;
@@ -132,12 +143,12 @@ export const queryResultTool = makeAgentSessionMcpTool({
                 const outputBytes = Buffer.byteLength(JSON.stringify(output ?? null), 'utf8');
                 void logCtx.error(`The code returned ${outputBytes} bytes, over the ${limit} that can be stored`);
                 void logCtx.failed();
-                track({ integrationId, logOperationId: logCtx.id, errorCode: 'output_too_large' });
+                track({ integrationId, logOperationId: logCtx.id, runDurationMs, errorCode: 'output_too_large' });
                 return Err(outputTooLargeError(limit));
             }
 
             void logCtx.success();
-            track({ integrationId, logOperationId: logCtx.id });
+            track({ integrationId, logOperationId: logCtx.id, runDurationMs });
             return Ok(stored.result);
         });
     }
