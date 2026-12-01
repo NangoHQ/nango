@@ -49,8 +49,10 @@ function formatShortDate(dateStr: string): string {
 }
 
 const ListHead: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-    <TableHead className="h-8 type-label-xs font-normal uppercase text-text-muted">{children}</TableHead>
+    <TableHead className="h-7 px-3 type-label-xs font-normal uppercase text-text-muted">{children}</TableHead>
 );
+
+const ListCell: React.FC<{ children: React.ReactNode }> = ({ children }) => <TableCell className="px-3">{children}</TableCell>;
 
 function isFullAccess(scopes: string[]): boolean {
     return scopes.includes(FULL_ACCESS);
@@ -446,8 +448,8 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
             {createButton && <div className="flex justify-end">{createButton}</div>}
             <div className="rounded bg-surface-panel">
                 <Table>
-                    <TableHeader className="bg-surface-panel">
-                        <TableRow>
+                    <TableHeader>
+                        <TableRow className="h-7">
                             <ListHead>Name</ListHead>
                             <ListHead>API key</ListHead>
                             <ListHead>Access</ListHead>
@@ -474,10 +476,10 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
                                         }
                                     }}
                                 >
-                                    <TableCell>
-                                        <span className="type-text-medium-sm text-text-default">{key.display_name}</span>
-                                    </TableCell>
-                                    <TableCell>
+                                    <ListCell>
+                                        <span className="type-text-regular-xs text-text-default">{key.display_name}</span>
+                                    </ListCell>
+                                    <ListCell>
                                         <span className="inline-flex items-center gap-1 type-code-regular-xs text-text-secondary">
                                             …{key.secret.slice(-4)}
                                             {canReadSecret && (
@@ -491,21 +493,21 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
                                                 </span>
                                             )}
                                         </span>
-                                    </TableCell>
-                                    <TableCell>
-                                        <span className="type-text-regular-sm text-text-secondary">{accessLabel(renameLegacyScopes(key.scopes))}</span>
-                                    </TableCell>
-                                    <TableCell>
+                                    </ListCell>
+                                    <ListCell>
+                                        <span className="type-text-regular-xs text-text-secondary">{accessLabel(renameLegacyScopes(key.scopes))}</span>
+                                    </ListCell>
+                                    <ListCell>
                                         <span className="type-code-regular-xs text-text-secondary" title={formatFullDate(key.created_at)}>
                                             {formatShortDate(key.created_at)}
                                         </span>
-                                    </TableCell>
-                                    <TableCell>
-                                        <span className="type-text-regular-sm text-text-secondary" title={formatFullDate(key.last_used_at)}>
+                                    </ListCell>
+                                    <ListCell>
+                                        <span className="type-text-regular-xs text-text-secondary" title={formatFullDate(key.last_used_at)}>
                                             {formatRelativeTime(key.last_used_at)}
                                         </span>
-                                    </TableCell>
-                                    <TableCell className="w-8">
+                                    </ListCell>
+                                    <TableCell className="w-8 px-3">
                                         <ArrowRight className="size-3.5 text-icon-default opacity-0 group-focus-visible:opacity-100 group-hover:opacity-100" />
                                     </TableCell>
                                 </TableRow>
