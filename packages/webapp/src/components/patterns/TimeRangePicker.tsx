@@ -1,12 +1,12 @@
-import { addDays, addMonths, endOfDay, format, isSameDay, startOfDay, startOfMonth } from 'date-fns';
+import { addDays, addMonths, endOfDay, format, startOfDay, startOfMonth } from 'date-fns';
 import { Calendar as CalendarIcon, Check, Clock, Info } from 'lucide-react';
 import { useRef, useState } from 'react';
 
-import { Button, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, Tooltip, TooltipContent, TooltipTrigger } from '@nangohq/design-system';
+import { Badge, Button, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, Tooltip, TooltipContent, TooltipTrigger } from '@nangohq/design-system';
 
 import { Calendar } from '@/components/ui/Calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/Popover';
-import { days, fullTimestamp, resolveTimeRange, retentionStart, timeRangeLabel, utcOffsetLabel } from '@/utils/timeRange';
+import { days, fullTimestamp, resolveTimeRange, retentionStart, shortDurationLabel, timeRangeLabel, utcOffsetLabel } from '@/utils/timeRange';
 import { cn } from '@/utils/utils';
 
 import type { TimeRange, TimeRangePreset } from '@/utils/timeRange';
@@ -29,8 +29,11 @@ interface Draft {
 // The time input can't hold 24:00, so 23:59 on the To field stands for the end of that day.
 const END_OF_DAY = '23:59';
 
-function draftFrom(range: TimeRange): Draft {
+function draftFrom(range: TimeRange, earliest: Date): Draft {
     const { from, to } = resolveTimeRange(range);
+    if (to <= earliest) {
+        return { days: undefined, fromTime: '00:00', toTime: END_OF_DAY };
+    }
     if (to > from && to.getTime() === startOfDay(to).getTime()) {
         const lastDay = new Date(to.getTime() - 1);
         return { days: { from, to: lastDay }, fromTime: format(from, 'HH:mm'), toTime: END_OF_DAY };
@@ -49,7 +52,7 @@ function withTime(day: Date, time: string): Date {
     return date;
 }
 
-function applyDraft(draft: Draft, earliest: Date, now: Date): Extract<TimeRange, { kind: 'fixed' }> | { error: string } {
+function applyDraft(draft: Draft, earliest: Date, now: Date, expiredError: string): Extract<TimeRange, { kind: 'fixed' }> | { error: string } {
     const fromDay = draft.days?.from;
     const toDay = draft.days?.to ?? fromDay;
     if (!fromDay || !toDay || !draft.fromTime || !draft.toTime) {
@@ -57,6 +60,9 @@ function applyDraft(draft: Draft, earliest: Date, now: Date): Extract<TimeRange,
     }
     const from = withTime(fromDay, draft.fromTime);
     const to = endWithTime(toDay, draft.toTime);
+    if (to <= earliest) {
+        return { error: expiredError };
+    }
     const range = { kind: 'fixed' as const, from: from < earliest ? earliest : from, to: to > now ? now : to };
     if (range.from >= range.to) {
         return { error: 'The end must be after the start' };
@@ -66,7 +72,7 @@ function applyDraft(draft: Draft, earliest: Date, now: Date): Extract<TimeRange,
 
 export const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChange, presets, retentionDays, noun }) => {
     const [open, setOpen] = useState(false);
-    const [draft, setDraft] = useState<Draft>(() => draftFrom(value));
+    const [draft, setDraft] = useState<Draft>(() => draftFrom(value, retentionStart(retentionDays)));
     const [openedWith, setOpenedWith] = useState<Draft>(draft);
     const [error, setError] = useState<string | null>(null);
     const [month, setMonth] = useState<Date>(() => new Date());
@@ -82,7 +88,7 @@ export const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChang
     const onOpenChange = (next: boolean) => {
         setOpen(next);
         if (next) {
-            const initial = draftFrom(value);
+            const initial = draftFrom(value, earliest);
             setDraft(initial);
             setOpenedWith(initial);
             setMonth(addMonths(resolved.to, -1));
@@ -101,7 +107,7 @@ export const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChang
             setOpen(false);
             return;
         }
-        const result = applyDraft(draft, earliest, new Date());
+        const result = applyDraft(draft, earliest, new Date(), `${noun} older than ${retentionDays} days are deleted. Pick a later range.`);
         if ('error' in result) {
             setError(result.error);
             return;
@@ -114,9 +120,6 @@ export const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChang
         setError(null);
         setDraft({ days, fromTime: '00:00', toTime: END_OF_DAY });
     };
-
-    const retentionNote = `${noun} are kept for ${retentionDays} days`;
-    const fromIsEarliestDay = draft.days?.from ? isSameDay(draft.days.from, earliest) : false;
 
     return (
         <Popover open={open} onOpenChange={onOpenChange}>
@@ -140,7 +143,7 @@ export const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChang
             <PopoverContent align="end" className="w-auto rounded-ds-sm border-ds-1 border-border-default bg-surface-overlay p-0 shadow-md">
                 <form onSubmit={onApply}>
                     <div className="flex">
-                        <ul className="flex w-40 shrink-0 flex-col gap-0.5 border-r border-border-muted p-1" aria-label="Presets">
+                        <ul className="flex w-48 shrink-0 flex-col gap-0.5 border-r border-border-muted p-1" aria-label="Presets">
                             {availablePresets.map((preset) => {
                                 const selected = value.kind === 'relative' && value.ms === preset.ms;
                                 return (
@@ -149,10 +152,13 @@ export const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChang
                                             type="button"
                                             onClick={() => pickPreset(preset)}
                                             className={cn(
-                                                'flex h-7 w-full items-center gap-2 rounded-ds-xs px-2 text-left type-text-regular-sm text-text-default outline-none hover:bg-state-hover hover:text-text-strong focus-visible:bg-state-hover',
-                                                selected && 'text-text-strong'
+                                                'flex h-7 w-full items-center gap-2 rounded-ds-xs px-2 text-left text-text-default outline-none hover:bg-state-hover hover:text-text-strong focus-visible:bg-state-hover',
+                                                selected ? 'type-text-medium-sm text-text-strong' : 'type-text-regular-sm'
                                             )}
                                         >
+                                            <span className="flex w-8 shrink-0">
+                                                <Badge variant="secondary">{shortDurationLabel(preset.ms)}</Badge>
+                                            </span>
                                             <span className="grow">{preset.label}</span>
                                             {selected && <Check className="size-3.5 text-icon-default" />}
                                         </button>
@@ -193,8 +199,7 @@ export const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChang
                     <div className="flex items-center gap-2 border-t border-border-muted px-3 py-2">
                         <Info className={cn('size-3.5 shrink-0', error ? 'text-icon-danger' : 'text-icon-secondary')} />
                         <p className={cn('grow type-text-regular-xs', error ? 'text-text-danger' : 'text-text-muted')}>
-                            {error ??
-                                `${fromIsEarliestDay ? `${retentionNote}, so earlier times are cut off` : retentionNote} · times in ${utcOffsetLabel(now)}`}
+                            {error ?? `${noun} are kept for ${retentionDays} days · times in ${utcOffsetLabel(now)}`}
                         </p>
                         <Button type="button" variant="ghost" size="sm" onClick={() => setOpen(false)}>
                             Cancel

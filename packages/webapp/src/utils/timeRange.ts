@@ -25,6 +25,16 @@ export function formatDuration(ms: number): string {
     return `${Math.max(1, Math.round(ms / MINUTE))}m`;
 }
 
+export function shortDurationLabel(ms: number): string {
+    if (ms % DAY === 0) {
+        return `${ms / DAY}d`;
+    }
+    if (ms % HOUR === 0) {
+        return `${ms / HOUR}h`;
+    }
+    return `${Math.round(ms / MINUTE)}m`;
+}
+
 const units: Record<string, number> = { m: MINUTE, h: HOUR, d: DAY };
 
 export function parseDuration(value: string): number | null {
