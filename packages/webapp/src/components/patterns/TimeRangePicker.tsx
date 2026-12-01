@@ -52,6 +52,15 @@ function withTime(day: Date, time: string): Date {
     return date;
 }
 
+function isSameDraft(a: Draft, b: Draft): boolean {
+    return (
+        a.fromTime === b.fromTime &&
+        a.toTime === b.toTime &&
+        a.days?.from?.getTime() === b.days?.from?.getTime() &&
+        a.days?.to?.getTime() === b.days?.to?.getTime()
+    );
+}
+
 interface DraftError {
     message: string;
     field: 'from' | 'to' | null;
@@ -112,7 +121,7 @@ export const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChang
 
     const onApply = (e: React.FormEvent) => {
         e.preventDefault();
-        if (draft === openedWith) {
+        if (isSameDraft(draft, openedWith)) {
             setOpen(false);
             return;
         }
@@ -148,9 +157,7 @@ export const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChang
                 </TooltipTrigger>
                 {!open && (
                     <TooltipContent>
-                        <span className="tabular-nums">
-                            {fullTimestamp(resolved.from)} → {fullTimestamp(resolved.to)} ({utcOffsetLabel(now)})
-                        </span>
+                        <RangeTimestamps value={value} />
                     </TooltipContent>
                 )}
             </Tooltip>
@@ -234,6 +241,16 @@ export const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChang
                 </form>
             </PopoverContent>
         </Popover>
+    );
+};
+
+const RangeTimestamps: React.FC<{ value: TimeRange }> = ({ value }) => {
+    const now = new Date();
+    const { from, to } = resolveTimeRange(value, now);
+    return (
+        <span className="tabular-nums">
+            {fullTimestamp(from)} → {fullTimestamp(to)} ({utcOffsetLabel(now)})
+        </span>
     );
 };
 
