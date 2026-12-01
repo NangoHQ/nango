@@ -10,6 +10,10 @@ export type CalendarProps = ComponentProps<typeof DayPicker>;
 const navButton =
     'absolute top-0 flex size-7 items-center justify-center rounded-ds-xs text-icon-secondary not-aria-disabled:hover:bg-state-hover not-aria-disabled:hover:text-icon-default aria-disabled:cursor-default aria-disabled:opacity-40';
 
+function Chevron({ orientation }: { orientation?: 'up' | 'down' | 'left' | 'right' }) {
+    return orientation === 'left' ? <ChevronLeft className="size-4" /> : <ChevronRight className="size-4" />;
+}
+
 export function Calendar({ className, classNames, showOutsideDays = false, ...props }: CalendarProps) {
     return (
         <DayPicker
@@ -40,9 +44,7 @@ export function Calendar({ className, classNames, showOutsideDays = false, ...pr
                 hidden: 'invisible',
                 ...classNames
             }}
-            components={{
-                Chevron: ({ orientation }) => (orientation === 'left' ? <ChevronLeft className="size-4" /> : <ChevronRight className="size-4" />)
-            }}
+            components={{ Chevron }}
             {...props}
         />
     );
