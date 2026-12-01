@@ -31,7 +31,6 @@ export interface ActionExecution {
     /** Created once the action is known to exist, so callers can enrich the operation afterwards. */
     logCtx: LogContextOrigin | undefined;
     functionSource?: FunctionSource | undefined;
-    /** The deployed action's version, or the catalog template's when the action runs from the catalog. */
     functionVersion?: string | undefined;
     result: Result<ActionExecutionSuccess, ActionExecutionError>;
 }

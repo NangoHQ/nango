@@ -52,7 +52,6 @@ interface ToolCallParams extends Outcome {
     /** Set when the tool ran on the integration's MCP server rather than as a deployed action. */
     mcpTool?: boolean | undefined;
     functionSource?: FunctionSource | undefined;
-    /** Set once the function is resolved, so a failure before that carries none. */
     functionVersion?: string | undefined;
     /** Each as `argument: reason`, when the call was rejected as invalid input. */
     invalidArguments?: string[] | undefined;
@@ -259,7 +258,6 @@ export function trackAgentSessionToolSearch({ session, query, queryCount, goal, 
     );
 }
 
-/** Read from the session, so every call site gets it without resolving a connection. Unset for an integration the session does not have. */
 function providerProperty(session: AgentSession, integrationId: string): { provider?: string } {
     const integration = Object.hasOwn(session.compiledToolset, integrationId) ? session.compiledToolset[integrationId] : undefined;
     return integration ? { provider: integration.provider } : {};
