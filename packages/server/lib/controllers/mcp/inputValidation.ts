@@ -13,7 +13,7 @@ const ajv = new Ajv({ strict: false, allErrors: false, formats: { e164: /^\+[1-9
 // @ts-expect-error ajv-formats CommonJS default export is callable at runtime but mis-typed under NodeNext
 addFormats(ajv);
 // A schema that fails to compile is remembered so it is not compiled again on every call.
-const validators = new Map<string, ValidateFunction | 'invalid'>();
+const validators = new Map<string, ValidateFunction | Error>();
 const MAX_VALIDATORS = 1000;
 const TYPE_MISMATCH_KEYWORDS = new Set(['type', 'anyOf', 'oneOf']);
 
@@ -46,7 +46,6 @@ export function validateMcpActionInput(action: Exclude<ResolvedLegacyAction, { k
                 ? `catalog:${action.tool.sourceLocation}:${action.tool.version}`
                 : `deployed:${action.config.id}:${action.config.version}`;
         let validate = validators.get(key);
-        let compileError: unknown;
         if (validate) {
             validators.delete(key);
         } else {
@@ -63,8 +62,7 @@ export function validateMcpActionInput(action: Exclude<ResolvedLegacyAction, { k
             try {
                 validate = ajv.compile(inputSchema);
             } catch (err) {
-                validate = 'invalid';
-                compileError = err;
+                validate = err instanceof Error ? err : new Error(String(err));
             } finally {
                 ajv.removeSchema(inputSchema);
             }
@@ -74,8 +72,8 @@ export function validateMcpActionInput(action: Exclude<ResolvedLegacyAction, { k
             const oldest = validators.keys().next().value;
             if (oldest !== undefined) validators.delete(oldest);
         }
-        if (validate === 'invalid') {
-            return Err(new McpInputValidationError('invalid_schema', 'Failed to validate the action input schema', { cause: compileError }));
+        if (validate instanceof Error) {
+            return Err(new McpInputValidationError('invalid_schema', 'Failed to validate the action input schema', { cause: validate }));
         }
 
         // A string the schema accepts as a string type passes, even when it

@@ -107,12 +107,13 @@ describe('validateMcpActionInput', () => {
         if (result.isErr()) expect(result.error.code).toBe('invalid_schema');
     });
 
-    it('compiles a broken schema only once', () => {
+    it('compiles a broken schema only once and keeps the reason', () => {
         const compile = vi.spyOn(Ajv.prototype, 'compile');
         const action = deployed({ definitions: {} });
         for (let i = 0; i < 3; i++) {
             const result = validateMcpActionInput(action, '{}');
             expect(result.isErr() && result.error.code).toBe('invalid_schema');
+            expect(result.isErr() && result.error.cause).toBeInstanceOf(Error);
         }
         expect(compile).toHaveBeenCalledTimes(1);
         compile.mockRestore();
