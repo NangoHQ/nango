@@ -1,40 +1,6 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
-import { matchPresetFromPeriod } from './dates.js';
-import { expandLogsTypes, getLogsUrl, liveDisplayPeriod, logsPresets } from './logs.js';
-
-describe('liveDisplayPeriod', () => {
-    afterEach(() => {
-        vi.useRealTimers();
-    });
-
-    const labelAfter = (pickedAt: string, now: string, preset: string) => {
-        vi.useFakeTimers({ now: new Date(pickedAt) });
-        const picked = logsPresets.find((p) => p.name === preset)!.toPeriod()!;
-        const stored = { from: picked.from, to: picked.to ?? new Date() };
-        vi.setSystemTime(new Date(now));
-        return matchPresetFromPeriod(liveDisplayPeriod(true, stored), logsPresets)?.name;
-    };
-
-    it('keeps a rolling preset after time passes', () => {
-        expect(labelAfter('2026-11-27T10:00:00Z', '2026-11-27T10:30:00Z', 'last24h')).toBe('last24h');
-    });
-
-    it('keeps a start-of-day preset after time passes', () => {
-        expect(labelAfter('2026-11-27T10:00:00Z', '2026-11-27T10:30:00Z', 'last3d')).toBe('last3d');
-    });
-
-    it('slides a custom range to end now, keeping its length', () => {
-        vi.useFakeTimers({ now: new Date('2026-11-30T10:00:00Z') });
-        const stored = { from: new Date('2026-11-20T10:00:00Z'), to: new Date('2026-11-22T10:00:00Z') };
-        expect(liveDisplayPeriod(true, stored)).toEqual({ from: new Date('2026-11-28T10:00:00Z'), to: new Date('2026-11-30T10:00:00Z') });
-    });
-
-    it('returns the stored window when paused', () => {
-        const stored = { from: new Date('2026-11-26T10:00:00Z'), to: new Date('2026-11-27T10:00:00Z') };
-        expect(liveDisplayPeriod(false, stored)).toBe(stored);
-    });
-});
+import { expandLogsTypes, getLogsUrl } from './logs.js';
 
 describe('expandLogsTypes', () => {
     it.each(['tool', 'tool:call'] as const)('includes legacy actions when filtering by %s', (type) => {
@@ -49,6 +15,19 @@ describe('expandLogsTypes', () => {
 });
 
 describe('getLogsUrl', () => {
+    it('links a day as a fixed range', () => {
+        const day = new Date(2026, 10, 14, 15, 0);
+        const url = getLogsUrl({ env: 'dev', day });
+        expect(url).toContain(`from=${new Date(2026, 10, 14, 0, 0).getTime()}`);
+        expect(url).toContain(`to=${new Date(2026, 10, 14, 23, 59).getTime()}`);
+        expect(url).not.toContain('live=');
+    });
+
+    it('marks a link without a day as paused unless live', () => {
+        expect(getLogsUrl({ env: 'dev' })).toContain('live=false');
+        expect(getLogsUrl({ env: 'dev', live: true })).not.toContain('live=');
+    });
+
     it('omits undefined and null filter values', () => {
         const url = getLogsUrl({ env: 'dev', connections: undefined, types: null as any });
         expect(url).not.toContain('connections=');
@@ -96,15 +75,5 @@ describe('getLogsUrl', () => {
     it('uses the correct env in the path', () => {
         const url = getLogsUrl({ env: 'staging' });
         expect(url).toMatch(/^\/staging\/logs\?/);
-    });
-
-    it('sets live=false by default', () => {
-        const url = getLogsUrl({ env: 'dev' });
-        expect(url).toContain('live=false');
-    });
-
-    it('sets live=true when requested', () => {
-        const url = getLogsUrl({ env: 'dev', live: true });
-        expect(url).toContain('live=true');
     });
 });

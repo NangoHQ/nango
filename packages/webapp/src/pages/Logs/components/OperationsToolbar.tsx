@@ -3,25 +3,28 @@ import { useEffect, useRef, useState } from 'react';
 
 import { Button, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupKbd, LinkButton, StatusIndicator } from '@nangohq/design-system';
 
-import { PeriodSelector } from '@/components/patterns/PeriodSelector';
+import { TimeRangePicker } from '@/components/patterns/TimeRangePicker';
 import { FilterMenu } from '@/components/ui/FilterMenu';
 import { FilterTrigger } from '@/components/ui/FilterTrigger';
 import { useSearchQueryState } from '@/hooks/useSearchQueryState';
+import { globalEnv } from '@/utils/env';
+import { freeze, roundDuration } from '@/utils/timeRange';
 import { usePrefetchSearchFilters } from '../../../hooks/useLogs';
 import { useStore } from '../../../store';
 import { track } from '../../../utils/analytics';
-import { last24hPreset, liveDisplayPeriod, logsPresets, slidePeriod } from '../../../utils/logs';
+import { logsTimeRangePresets } from '../../../utils/logs';
 import { statusOptions, typesOptions } from '../constants';
 import { useLogsFilterReset, useLogsFilters } from '../filters';
 import { groupState, toggleGroup, toggleSubtype, typeLabel } from '../typeFilter';
+import { CopyRangeLink } from './CopyRangeLink';
 import { MoreFilters } from './MoreFilters';
 import { OperationStatus } from './OperationStatus';
 import { RemoteFilterMenu, toggled } from './RemoteFilterMenu';
 
-import type { Period } from '../../../utils/dates';
 import type { LogsState, LogsType } from '../constants';
 import type { MoreFilter } from './MoreFilters';
 import type { FilterCheckState, FilterMenuOption } from '@/components/ui/FilterMenu';
+import type { TimeRange } from '@/utils/timeRange';
 import type { AnalyticsEventProperties } from '@nangohq/types';
 
 type LogsFilter = AnalyticsEventProperties<'logs:filter_update'>['filter'];
@@ -149,21 +152,14 @@ export const OperationsToolbar: React.FC<{ count: React.ReactNode }> = ({ count 
 
     const { anyFilter, clearAll } = useLogsFilterReset();
 
-    const onPeriodChange = (period: Period | null, live: boolean) => {
+    const onRangeChange = (range: TimeRange) => {
         track('logs:filter_update', { filter: 'period' });
-        void filters.setPeriod(period ? [period.from, period.to ?? new Date()] : []);
-        void filters.setLive(live);
+        void filters.setRange(range);
     };
 
-    const displayedPeriod = liveDisplayPeriod(filters.isLive, { from: filters.period[0], to: filters.period[1] });
-
     const toggleLive = () => {
-        track('logs:filter_update', { filter: 'period' });
-        if (filters.isLive) {
-            const frozen = slidePeriod({ from: filters.period[0], to: filters.period[1] });
-            void filters.setPeriod([frozen.from, frozen.to ?? new Date()]);
-        }
-        void filters.setLive(!filters.isLive);
+        const { range } = filters;
+        onRangeChange(range.kind === 'relative' ? freeze(range) : { kind: 'relative', ms: roundDuration(range.to.getTime() - range.from.getTime()) });
     };
 
     return (
@@ -213,16 +209,14 @@ export const OperationsToolbar: React.FC<{ count: React.ReactNode }> = ({ count 
                 {...facetProps('integration')}
             />
             <MoreFilters filters={moreFilters} />
-            <div>
-                <PeriodSelector
-                    density="compact"
-                    isLive={false}
-                    period={displayedPeriod}
-                    onChange={onPeriodChange}
-                    presets={logsPresets}
-                    defaultPreset={last24hPreset}
-                />
-            </div>
+            <TimeRangePicker
+                value={filters.range}
+                onChange={onRangeChange}
+                presets={logsTimeRangePresets}
+                retentionDays={globalEnv.logsRetentionDays}
+                noun="Logs"
+            />
+            <CopyRangeLink range={filters.range} presets={logsTimeRangePresets} />
             {anyFilter && (
                 <div className="px-1">
                     <LinkButton tone="accent" size="sm" onClick={clearAll}>

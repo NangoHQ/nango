@@ -1,10 +1,11 @@
 import { ChevronDown, ChevronUp, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
 
 import { CopyButton, DockedPanel } from '@nangohq/design-system';
 
 import { TooltipIconButton } from '@/components/patterns/TooltipIconButton';
+import { freeze } from '@/utils/timeRange';
+import { linkWithTimeRange, useLogsTimeRange } from '../filters';
 import { ShowOperation } from '../Operation/Show';
 
 import type { PanelActionsOptions } from '../Operation/Show';
@@ -18,8 +19,8 @@ export const OperationPanel: React.FC<{ operationId: string; onClose: () => void
     onPrevious,
     onNext
 }) => {
-    const location = useLocation();
-    const link = `${window.location.origin}${location.pathname}${location.search}`;
+    const { range } = useLogsTimeRange();
+    const link = linkWithTimeRange(freeze(range));
     const contentRef = useRef<HTMLDivElement>(null);
     const pressedLabel = useRef<string | null>(null);
 
