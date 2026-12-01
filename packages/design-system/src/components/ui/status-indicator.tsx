@@ -57,12 +57,26 @@ export interface StatusIndicatorProps extends React.ComponentProps<'span'>, Vari
     pulse?: boolean;
 }
 
-const StatusIndicator = React.forwardRef<HTMLSpanElement, StatusIndicatorProps>(({ className, tone, size, pulse = false, children, ...props }, ref) => (
-    <span ref={ref} data-slot="status-indicator" className={cn(statusIndicatorVariants({ tone, size }), className)} {...props}>
-        <span aria-hidden className={dotVariants({ tone, size, pulse })} />
-        {children}
-    </span>
-));
+const StatusIndicator = React.forwardRef<HTMLSpanElement, StatusIndicatorProps>(({ className, tone, size, pulse = false, children, ...props }, ref) => {
+    const dotRef = React.useRef<HTMLSpanElement>(null);
+
+    // A dot's animation starts when it mounts. Starting it at 0 on the document timeline keeps later dots in step.
+    React.useLayoutEffect(() => {
+        if (!pulse) {
+            return;
+        }
+        for (const animation of dotRef.current?.getAnimations?.() ?? []) {
+            animation.startTime = 0;
+        }
+    }, [pulse]);
+
+    return (
+        <span ref={ref} data-slot="status-indicator" className={cn(statusIndicatorVariants({ tone, size }), className)} {...props}>
+            <span ref={dotRef} aria-hidden className={dotVariants({ tone, size, pulse })} />
+            {children}
+        </span>
+    );
+});
 StatusIndicator.displayName = 'StatusIndicator';
 
 export { StatusIndicator };
