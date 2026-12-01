@@ -18,7 +18,7 @@ import {
 } from '@nangohq/shared';
 import { getLogger, metrics, report } from '@nangohq/utils';
 
-import { batchDelete } from '../deletion/batchDelete.js';
+import { batchDelete, DeletionBudgetExceeded } from '../deletion/batchDelete.js';
 import { deleteConnectionData } from '../deletion/deleteConnectionData.js';
 import { deleteEnvironmentData } from '../deletion/deleteEnvironmentData.js';
 import { deleteFunctionConfigData } from '../deletion/deleteFunctionConfigData.js';
@@ -262,6 +262,12 @@ export async function exec(): Promise<void> {
                 return environments.length;
             }
         });
+    } catch (err) {
+        if (err instanceof DeletionBudgetExceeded) {
+            logger.info('Time budget reached, resuming on next run');
+            return;
+        }
+        throw err;
     } finally {
         if (lock) {
             try {
