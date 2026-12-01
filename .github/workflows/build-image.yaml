@@ -163,3 +163,100 @@ jobs:
               if: steps.merge.outcome == 'success' && github.event_name != 'pull_request'
               run: |
                   ./scripts/build_docker_self_hosted.sh "$SHA" true linux/amd64,linux/arm64
+
+    docker_check_job:
+        needs: [should-run, build-image]
+        if: ${{ !cancelled() }}
+        runs-on: ubuntu-latest
+        env:
+            CAN_RUN: ${{ needs.should-run.outputs.should_skip != 'true' && needs.should-run.outputs.can_push == 'true' }}
+            SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        steps:
+            - name: Check build
+              run: |
+                  if [[ "${{ needs.build-image.result }}" != 'success' ]]; then
+                    echo "build-image did not succeed"
+                    exit 1
+                  fi
+                  if [[ "$CAN_RUN" != 'true' ]]; then
+                    echo "Skipping: no nangohq/nango:$SHA image to check for this run"
+                  fi
+
+            - name: Check out
+              if: env.CAN_RUN == 'true'
+              uses: actions/checkout@v4
+
+            - name: Set up Docker Buildx
+              if: env.CAN_RUN == 'true'
+              uses: docker/setup-buildx-action@v3
+
+            - name: Expose GitHub Runtime
+              if: env.CAN_RUN == 'true'
+              uses: crazy-max/ghaction-github-runtime@v2
+
+            - name: Build the self-hosted image
+              if: env.CAN_RUN == 'true'
+              run: ./scripts/build_docker_self_hosted.sh "$SHA" false linux/amd64
+
+            - name: Start the docker-compose stack
+              if: env.CAN_RUN == 'true'
+              run: |
+                  docker compose up -d nango-db
+                  # Over TCP: during initdb Postgres answers on its socket only, so a socket check passes too early.
+                  for _ in $(seq 1 30); do
+                    docker exec nango-db pg_isready -h 127.0.0.1 -U nango && break
+                    sleep 1
+                  done
+                  docker compose up -d
+
+            - name: Sleep
+              if: env.CAN_RUN == 'true'
+              uses: jakejarvis/wait-action@master
+              with:
+                  time: '30s'
+
+            - name: Verify containers
+              if: env.CAN_RUN == 'true'
+              shell: bash
+              run: |
+                  for CONTAINER_NAME in nango-server nango-db; do
+                    RUNNING=$(docker ps -q -f status=running -f name=^/${CONTAINER_NAME}$)
+                    RESTARTS=$(docker inspect -f '{{.RestartCount}}' "$CONTAINER_NAME" 2>/dev/null || echo missing)
+                    if [ ! "${RUNNING}" ] || [ "${RESTARTS}" != "0" ]; then
+                      echo "${CONTAINER_NAME} is not running cleanly (restarts: ${RESTARTS})"
+                      docker compose logs --no-color
+                      exit 1
+                    fi
+                  done
+
+    # The merge queue's own push to master skips the build, so this promotes the image the queue built for the same commit.
+    publish-hosted:
+        needs: [should-run, build-image, docker_check_job]
+        if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/master' && needs.build-image.result == 'success' && needs.docker_check_job.result == 'success' }}
+        runs-on: ubuntu-latest
+        concurrency:
+            group: publish-hosted
+        steps:
+            - name: Check out
+              uses: actions/checkout@v4
+
+            - name: Log in to Docker Hub
+              uses: docker/login-action@v3
+              with:
+                  username: '${{ secrets.DOCKER_USERNAME }}'
+                  password: '${{ secrets.DOCKER_PASSWORD }}'
+
+            - name: Point :hosted at this commit
+              env:
+                  SHA: ${{ github.sha }}
+              run: |
+                  MASTER=$(git ls-remote origin refs/heads/master | cut -f1)
+                  if [[ "$MASTER" != "$SHA" ]]; then
+                    echo "Skipping: master moved on to $MASTER, its own run publishes"
+                    exit 0
+                  fi
+                  VERSION=$(node -p "require('./package.json').version")
+                  docker buildx imagetools create \
+                    -t nangohq/nango-server:hosted \
+                    -t "nangohq/nango-server:hosted-$VERSION" \
+                    "nangohq/nango-server:hosted-$SHA"
