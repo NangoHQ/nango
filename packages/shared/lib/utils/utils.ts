@@ -653,6 +653,20 @@ function getLeadingUrlKeys(template: string): Set<string> {
 }
 
 /**
+ * Encodes a value that fills a URL's whole host, keeping the slashes of a path after the host.
+ * A scheme (`https://sellercentral.amazon.com`) and trailing slashes are dropped, since the template supplies both.
+ * A value that starts with `/` or contains `//` isn't a host and path, so it stays fully encoded and the URL fails.
+ */
+function encodeWholeHostValue(value: string): string {
+    const hostAndPath = value.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+    const encoded = encodeUrlParameters({ value: hostAndPath })['value'] as string;
+    if (hostAndPath.startsWith('/') || hostAndPath.includes('//')) {
+        return encoded;
+    }
+    return encoded.replace(/%2F/gi, '/');
+}
+
+/**
  * Keys whose every placeholder is the URL's whole host (`https://${connectionConfig.domain}/Login`).
  * The value already decides the host there, so it may also carry a path (`my-server.com:50000/b1s/v1`).
  */
@@ -681,9 +695,8 @@ export function makeUrl(template: string, config: Record<string, any>, skipEncod
     if (!skipEncodeKeys.includes('base_url')) {
         encodedParams = encodeUrlParameters(config);
         for (const key of getWholeHostKeys(cleanTemplate)) {
-            // A leading slash is never part of a host, so leave it encoded and let the URL fail.
-            if (key in config && !String(config[key]).startsWith('/')) {
-                encodedParams[key] = (encodedParams[key] as string).replace(/%2F/gi, '/');
+            if (key in config) {
+                encodedParams[key] = encodeWholeHostValue(String(config[key]));
             }
         }
         for (const key of getLeadingUrlKeys(cleanTemplate)) {
