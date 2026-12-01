@@ -503,6 +503,18 @@ export const analyticsEventCatalogue = defineCatalogue({
         fires: 'When someone opens an operation from the logs list',
         properties: none
     },
+    'logs:mcp_link_click': {
+        surface: 'app',
+        insight: 'How many accounts follow the Logs banner to set up the management MCP',
+        fires: 'When someone clicks Install management MCP in the Logs banner',
+        properties: none
+    },
+    'logs:mcp_dismiss_button_click': {
+        surface: 'app',
+        insight: 'How many accounts hide the management MCP banner on Logs without following it',
+        fires: 'When someone dismisses the management MCP banner on Logs',
+        properties: none
+    },
 
     'auth:account_create': {
         surface: 'server',

@@ -11,6 +11,7 @@ import { cn } from '@/utils/utils';
 import type { Period, PeriodPreset } from '@/utils/dates';
 
 const dateTimeFormat = 'LLL dd, yyyy, HH:mm:ss';
+const compactDateTimeFormat = 'LLL d, HH:mm';
 
 export interface PeriodSelectorProps {
     period: Period | null;
@@ -18,10 +19,11 @@ export interface PeriodSelectorProps {
     onChange: (date: Period | null, live: boolean) => void;
     presets: PeriodPreset[];
     defaultPreset?: PeriodPreset;
-    customPeriodExample?: Period;
+    density?: 'default' | 'compact';
 }
 
-export const PeriodSelector = ({ period, isLive, onChange, presets, defaultPreset: _defaultPreset, customPeriodExample }: PeriodSelectorProps) => {
+export const PeriodSelector = ({ period, isLive, onChange, presets, defaultPreset: _defaultPreset, density = 'default' }: PeriodSelectorProps) => {
+    const compact = density === 'compact';
     const [open, setOpen] = useState(false);
 
     const [selectedPreset, setSelectedPreset] = useState<PeriodPreset | null>(null);
@@ -30,10 +32,8 @@ export const PeriodSelector = ({ period, isLive, onChange, presets, defaultPrese
     const [rangeInputErrorMessage, setRangeInputErrorMessage] = useState('');
 
     const customPeriodInputExample = useMemo(() => {
-        const from = customPeriodExample?.from ?? subDays(new Date(), 1);
-        const to = customPeriodExample?.to ?? new Date();
-        return `${format(from, dateTimeFormat)} - ${format(to, dateTimeFormat)}`;
-    }, [customPeriodExample]);
+        return `${format(subDays(new Date(), 1), dateTimeFormat)} - ${format(new Date(), dateTimeFormat)}`;
+    }, []);
 
     useEffect(() => {
         const preset = matchPresetFromPeriod(period, presets);
@@ -74,10 +74,11 @@ export const PeriodSelector = ({ period, isLive, onChange, presets, defaultPrese
             return selectedPreset.label;
         }
         if (period) {
-            return `${format(period.from, dateTimeFormat)} - ${format(period.to ?? new Date(), dateTimeFormat)}`;
+            const pattern = compact ? compactDateTimeFormat : dateTimeFormat;
+            return `${format(period.from, pattern)} - ${format(period.to ?? new Date(), pattern)}`;
         }
         return 'No period selected';
-    }, [period, selectedPreset]);
+    }, [period, selectedPreset, compact]);
 
     return (
         <Popover
@@ -96,8 +97,8 @@ export const PeriodSelector = ({ period, isLive, onChange, presets, defaultPrese
             }}
         >
             <PopoverTrigger asChild>
-                <Button variant="outline" size="md" className="grow truncate tabular-nums">
-                    <Calendar size={18} />
+                <Button variant={compact ? 'outline-filled' : 'outline'} size={compact ? 'sm' : 'md'} className="grow truncate tabular-nums">
+                    <Calendar size={compact ? 14 : 18} />
                     {buttonDisplay} {isLive && '(live)'}
                 </Button>
             </PopoverTrigger>

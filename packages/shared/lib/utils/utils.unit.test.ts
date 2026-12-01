@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { envs } from '../env.js';
 import * as utils from './utils.js';
 
 import type { Provider } from '@nangohq/types';
@@ -612,6 +613,40 @@ describe('makeUrl', () => {
         expect(result.host).toBe('jira.acme.internal:8443');
     });
 
+    it('keeps a path in a value that is the whole host', () => {
+        const result = utils.makeUrl('https://${connectionConfig.domain}/Login', { domain: 'my-server.com:50000/b1s/v1' });
+        expect(result.href).toBe('https://my-server.com:50000/b1s/v1/Login');
+        const acumatica = utils.makeUrl('https://${connectionConfig.instanceUrl}/identity/connect/token', { instanceUrl: 'mycompany.acumatica.com/Instance1' });
+        expect(acumatica.href).toBe('https://mycompany.acumatica.com/Instance1/identity/connect/token');
+    });
+
+    it('still encodes a whole-host value that starts with a slash or tries to start a query, fragment or userinfo', () => {
+        for (const domain of ['my-server.com?x=', 'my-server.com#x', 'a@my-server.com', '//evil.example', '/evil.example']) {
+            expect(() => utils.makeUrl('https://${connectionConfig.domain}/Login', { domain })).toThrow('Invalid URL after interpolation');
+        }
+    });
+
+    it('rejects a whole-host value with an empty path segment', () => {
+        const template = 'https://${connectionConfig.hostname}/services/oauth2/token || https://login.salesforce.com/services/oauth2/token';
+        for (const hostname of ['acme.my.salesforce.com//other.example', 'acme.my.salesforce.com/a//other.example']) {
+            expect(() => utils.makeUrl(template, { hostname })).toThrow('Invalid URL after interpolation');
+        }
+    });
+
+    it('drops a scheme and trailing slashes from a whole-host value', () => {
+        const template = 'https://${connectionConfig.domain}/apps/authorize/consent';
+        expect(utils.makeUrl(template, { domain: 'https://sellercentral.amazon.com' }).href).toBe('https://sellercentral.amazon.com/apps/authorize/consent');
+        expect(utils.makeUrl(template, { domain: 'HTTP://sellercentral.amazon.com/' }).href).toBe('https://sellercentral.amazon.com/apps/authorize/consent');
+        expect(utils.makeUrl('https://${connectionConfig.domain}/Login', { domain: 'my-server.com:50000/b1s/v1/' }).href).toBe(
+            'https://my-server.com:50000/b1s/v1/Login'
+        );
+    });
+
+    it('does not keep a path when the key also fills part of a host', () => {
+        const template = 'https://${connectionConfig.domain}/a || https://api.${connectionConfig.domain}.example.com/b';
+        expect(() => utils.makeUrl(template, { domain: 'evil.example/' })).toThrow('Invalid URL after interpolation');
+    });
+
     it('keeps a port-like value in a subdomain from changing the host', () => {
         expect(() => utils.makeUrl('https://${connectionConfig.subdomain}.zendesk.com/oauth/tokens', { subdomain: 'evil.example:443' })).toThrow(
             'Invalid URL after interpolation'
@@ -624,6 +659,33 @@ describe('makeUrl', () => {
         expect(utils.makeUrl(template, { extension: 'eu', 'accounts-server': 'https://accounts.zoho.com' }).href).toBe(
             'https://accounts.zoho.eu/oauth/v2/token'
         );
+    });
+
+    describe('NANGO_URL_INTERPOLATION', () => {
+        afterEach(() => {
+            envs.NANGO_URL_INTERPOLATION = 'strict';
+        });
+
+        it('is strict by default', () => {
+            expect(envs.NANGO_URL_INTERPOLATION).toBe('strict');
+            expect(() => utils.makeUrl('https://${connectionConfig.subdomain}.zendesk.com/oauth/tokens', { subdomain: 'acme.zendesk.com/' })).toThrow(
+                'Invalid URL after interpolation'
+            );
+        });
+
+        it('decodes and retries an invalid URL under legacy', () => {
+            envs.NANGO_URL_INTERPOLATION = 'legacy';
+            expect(utils.makeUrl('https://${connectionConfig.subdomain}.zendesk.com/oauth/tokens', { subdomain: 'acme.zendesk.com/' }).href).toBe(
+                'https://acme.zendesk.com/.zendesk.com/oauth/tokens'
+            );
+        });
+
+        it('builds a valid URL the same way under both', () => {
+            envs.NANGO_URL_INTERPOLATION = 'legacy';
+            expect(utils.makeUrl('https://${connectionConfig.domain}/Login', { domain: 'my-server.com:50000/b1s/v1' }).href).toBe(
+                'https://my-server.com:50000/b1s/v1/Login'
+            );
+        });
     });
 
     it('should strip credentials. prefix and interpolate with merged config', () => {
