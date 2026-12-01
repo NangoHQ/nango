@@ -17,7 +17,11 @@ export const CopyRangeLink: React.FC<{ range: TimeRange; presets: TimeRangePrese
     }
 
     const copy = async (link: string) => {
-        await copyText(link);
+        try {
+            await copyText(link);
+        } catch {
+            return;
+        }
         toast({ title: 'Link copied', variant: 'success' });
     };
 
