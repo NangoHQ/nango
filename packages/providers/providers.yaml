@@ -11144,6 +11144,92 @@ creatomate:
             pattern: '^[A-Za-z0-9]{20,}$'
             doc_section: '#step-1-copy-your-project-api-key'
 
+crossly:
+    display_name: Crossly
+    categories:
+        - e-commerce
+    auth_mode: OAUTH2
+    authorization_url: https://crossly.net/atlas/oauth2/authorize
+    token_url: https://crossly.net/atlas/oauth2/token
+    token_request_auth_method: basic
+    default_scopes:
+        - openid
+        - offline_access
+    scope_separator: ' '
+    authorization_params:
+        response_type: code
+        resource: https://crossly.net/api/v1
+    token_params:
+        grant_type: authorization_code
+        resource: https://crossly.net/api/v1
+    refresh_params:
+        grant_type: refresh_token
+        resource: https://crossly.net/api/v1
+    proxy:
+        base_url: https://crossly.net/api
+    docs: https://nango.dev/docs/api-integrations/crossly
+    setup_guide_url: https://nango.dev/docs/api-integrations/crossly/how-to-register-your-own-crossly-oauth-app
+
+crossly-mcp:
+    display_name: Crossly (MCP)
+    categories:
+        - e-commerce
+        - mcp
+    auth_mode: MCP_OAUTH2
+    client_registration: dynamic
+    authorization_url: https://crossly.net/atlas/oauth2/authorize
+    token_url: https://crossly.net/atlas/oauth2/token
+    registration_url: https://crossly.net/atlas/oauth2/register
+    default_scopes:
+        - openid
+        - offline_access
+    scope_separator: ' '
+    authorization_params:
+        response_type: code
+        resource: https://crossly.net/mcp
+    registration_params:
+        response_types:
+            - code
+        grant_types:
+            - authorization_code
+            - refresh_token
+    token_params:
+        grant_type: authorization_code
+        resource: https://crossly.net/mcp
+    refresh_params:
+        grant_type: refresh_token
+        resource: https://crossly.net/mcp
+    mcp_endpoint: /mcp
+    proxy:
+        base_url: https://crossly.net
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/crossly-mcp
+
+crossly-pat:
+    display_name: Crossly (Personal Access Token)
+    categories:
+        - e-commerce
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://crossly.net/api
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/me
+    docs: https://nango.dev/docs/api-integrations/crossly-pat
+    docs_connect: https://nango.dev/docs/api-integrations/crossly-pat/connect
+    credentials:
+        apiKey:
+            type: string
+            title: Personal Access Token
+            description: Your Crossly personal access token
+            pattern: '^crossly_pat_(live|test)_[A-Za-z0-9_]+$'
+            example: crossly_pat_live_1a2b3c4d_****************************
+            doc_section: '#step-1-create-a-personal-access-token'
+
 crowdstrike:
     display_name: CrowdStrike
     categories:

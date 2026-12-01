@@ -15965,6 +15965,9 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `crisp` | Crisp | BASIC | [docs](https://nango.dev/docs/integrations/all/crisp.md) | [connect](https://nango.dev/docs/integrations/all/crisp/connect.md) |  | communication, support |
 | `crisp-plugin-install` | Crisp (Plugin Install) | INSTALL_PLUGIN | [docs](https://nango.dev/docs/api-integrations/crisp-plugin-install.md) |  | [setup](https://nango.dev/docs/api-integrations/crisp-plugin-install/how-to-register-your-own-crisp-plugin.md) | communication, support |
 | `cronly` | Cronly | API_KEY | [docs](https://nango.dev/docs/api-integrations/cronly.md) | [connect](https://nango.dev/docs/api-integrations/cronly/connect.md) |  | dev-tools |
+| `crossly` | Crossly | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/crossly.md) |  | [setup](https://nango.dev/docs/api-integrations/crossly/how-to-register-your-own-crossly-oauth-app.md) | e-commerce |
+| `crossly-mcp` | Crossly (MCP) | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/crossly-mcp.md) |  |  | e-commerce, mcp |
+| `crossly-pat` | Crossly (Personal Access Token) | API_KEY | [docs](https://nango.dev/docs/api-integrations/crossly-pat.md) | [connect](https://nango.dev/docs/api-integrations/crossly-pat/connect.md) |  | e-commerce |
 | `crowdstrike` | CrowdStrike | OAUTH2_CC | [docs](https://nango.dev/docs/integrations/all/crowdstrike.md) | [connect](https://nango.dev/docs/integrations/all/crowdstrike/connect.md) |  | dev-tools |
 | `crowterminal` | CrowTerminal | API_KEY | [docs](https://nango.dev/docs/api-integrations/crowterminal.md) | [connect](https://nango.dev/docs/api-integrations/crowterminal/connect.md) |  | analytics, social |
 | `crunchbase` | Crunchbase | API_KEY | [docs](https://nango.dev/docs/api-integrations/crunchbase.md) | [connect](https://nango.dev/docs/api-integrations/crunchbase/connect.md) |  | crm |
