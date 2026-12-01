@@ -17,7 +17,7 @@ import { expandLogsTypes, slidePeriod } from '../../../utils/logs';
 import { computeLogsGridTemplate } from '../column-sizing';
 import { defaultLimit, refreshInterval } from '../constants';
 import { useLogsFilters } from '../filters';
-import { ConnectionCell, DurationCell, FunctionCell, IntegrationCell, StatusCell, TimestampCell, TypeCell } from '../operationCells';
+import { ConnectionCell, DurationCell, FunctionCell, IntegrationCell, StatusCell, TimestampCell, TypeCell } from '../OperationCells';
 import { operationsListKey } from '../operationSync';
 
 import type { GetOperation, SearchOperations, SearchOperationsData } from '@nangohq/types';

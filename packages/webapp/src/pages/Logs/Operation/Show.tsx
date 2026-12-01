@@ -16,7 +16,7 @@ import { getRunTime } from '../../../utils/utils';
 import { OperationProperties } from '../components/OperationProperties';
 import { OperationStatus } from '../components/OperationStatus';
 import { operationTypeLabel } from '../format';
-import { Elapsed } from '../operationCells';
+import { Elapsed } from '../OperationCells';
 import { syncOperationIntoLists } from '../operationSync';
 import { Logs } from './components/Logs';
 
