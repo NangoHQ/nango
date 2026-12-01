@@ -12,7 +12,7 @@ import { useStore } from '../../../store';
 import { track } from '../../../utils/analytics';
 import { last24hPreset, liveDisplayPeriod, logsPresets, slidePeriod } from '../../../utils/logs';
 import { statusOptions, typesOptions } from '../constants';
-import { useLogsFilters } from '../filters';
+import { useLogsFilterReset, useLogsFilters } from '../filters';
 import { groupState, toggleGroup, toggleSubtype, typeLabel } from '../typeFilter';
 import { MoreFilters } from './MoreFilters';
 import { OperationStatus } from './OperationStatus';
@@ -89,7 +89,7 @@ const LogsSearch: React.FC = () => {
 };
 
 export const OperationsToolbar: React.FC<{ count: React.ReactNode }> = ({ count }) => {
-    const [search, setSearch] = useSearchQueryState();
+    const [search] = useSearchQueryState();
     const filters = useLogsFilters();
     const prefetch = usePrefetchSearchFilters(useStore((state) => state.env));
     const [openFacet, setOpenFacet] = useState<FacetKey | null>(null);
@@ -147,19 +147,7 @@ export const OperationsToolbar: React.FC<{ count: React.ReactNode }> = ({ count 
         }
     ];
 
-    const anyFilter =
-        Boolean(search) ||
-        [filters.states, filters.types, filters.integrations, filters.connections, filters.syncs, filters.agentSessions].some((value) => value.length > 0);
-
-    const clearAll = () => {
-        setSearch('');
-        void filters.setStates([]);
-        void filters.setTypes([]);
-        void filters.setIntegrations([]);
-        void filters.setConnections([]);
-        void filters.setSyncs([]);
-        void filters.setAgentSessions([]);
-    };
+    const { anyFilter, clearAll } = useLogsFilterReset();
 
     const onPeriodChange = (period: Period | null, live: boolean) => {
         track('logs:filter_update', { filter: 'period' });

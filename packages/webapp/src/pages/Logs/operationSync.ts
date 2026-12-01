@@ -28,6 +28,16 @@ function withStatus(data: OperationsPages, operation: OperationRow): OperationsP
     return changed ? { ...data, pages } : null;
 }
 
+export function findListedOperation(queryClient: QueryClient, env: string, operationId: string): OperationRow | undefined {
+    for (const [, data] of queryClient.getQueriesData<OperationsPages>({ queryKey: operationsListKey(env) })) {
+        const row = data?.pages.flatMap((page) => page.data).find((operation) => operation.id === operationId);
+        if (row) {
+            return row;
+        }
+    }
+    return undefined;
+}
+
 export function syncOperationIntoLists(queryClient: QueryClient, env: string, operation: OperationRow) {
     for (const [key, data] of queryClient.getQueriesData<OperationsPages>({ queryKey: operationsListKey(env) })) {
         if (!data) {

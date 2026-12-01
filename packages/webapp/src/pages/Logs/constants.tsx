@@ -3,6 +3,11 @@ import type { SearchOperationsState, SearchOperationsType } from '@nangohq/types
 export const defaultLimit = 25;
 export const refreshInterval = 2_500;
 
+export const LOGS_DOCS_URL = 'https://nango.dev/docs/guides/platform/observability';
+export const LOG_RETENTION_DOCS_URL = 'https://nango.dev/docs/guides/platform/limits#log-retention';
+export const MANAGEMENT_MCP_SETUP_URL = 'https://nango.dev/docs/getting-started/coding-agent-setup#management-mcp-server';
+export const STATUS_PAGE_URL = 'https://status.nango.dev';
+
 export type LogsState = Exclude<SearchOperationsState, 'all'>;
 export type LogsType = Exclude<SearchOperationsType, 'all'>;
 

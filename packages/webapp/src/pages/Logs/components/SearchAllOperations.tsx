@@ -1,11 +1,12 @@
-import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
+import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { LoaderCircle } from 'lucide-react';
+import { ArrowUpRight, CircleAlert, List, LoaderCircle, RotateCcw, SearchX } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDebounce, useInterval, useMount } from 'react-use';
 
-import { Button, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@nangohq/design-system';
+import { Button, LinkButton, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@nangohq/design-system';
 
+import { EmptyState } from '@/components/ui/EmptyState';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { usePageVisible } from '@/hooks/usePageVisible';
 import { useSearchQueryState } from '@/hooks/useSearchQueryState';
@@ -15,11 +16,13 @@ import { track } from '../../../utils/analytics';
 import { APIError, apiFetch } from '../../../utils/api';
 import { expandLogsTypes, slidePeriod } from '../../../utils/logs';
 import { computeLogsGridTemplate } from '../column-sizing';
-import { defaultLimit, refreshInterval } from '../constants';
-import { useLogsFilters } from '../filters';
+import { defaultLimit, LOGS_DOCS_URL, refreshInterval, STATUS_PAGE_URL } from '../constants';
+import { useLogsFilterReset, useLogsFilters } from '../filters';
+import { logsListState } from '../listState';
 import { ConnectionCell, DurationCell, FunctionCell, IntegrationCell, StatusCell, TimestampCell, TypeCell } from '../OperationCells';
 import { operationsListKey } from '../operationSync';
 
+import type { LogsListState } from '../listState';
 import type { GetOperation, SearchOperations, SearchOperationsData } from '@nangohq/types';
 
 interface Props {
@@ -28,6 +31,7 @@ interface Props {
     tabStopOperationId?: string | null;
     onLoadedIdsChange?: (ids: string[]) => void;
     onTotalChange?: (total: number) => void;
+    onStateChange?: (state: LogsListState) => void;
     panelOpen: boolean;
 }
 
@@ -63,6 +67,7 @@ export const SearchAllOperations: React.FC<Props> = ({
     tabStopOperationId,
     onLoadedIdsChange,
     onTotalChange,
+    onStateChange,
     panelOpen
 }) => {
     const env = useStore((state) => state.env);
@@ -104,7 +109,7 @@ export const SearchAllOperations: React.FC<Props> = ({
         () => [...operationsListKey(env), states, types, integrations, connections, syncs, agentSessions, period, debouncedSearch],
         [env, states, types, integrations, connections, syncs, agentSessions, period, debouncedSearch]
     );
-    const { data, isLoading, isFetching, isFetchingNextPage, isPlaceholderData, hasNextPage, fetchNextPage, refetch } = useInfiniteQuery<
+    const { data, isLoading, isError, isFetching, isFetchingNextPage, isPlaceholderData, hasNextPage, fetchNextPage, refetch } = useInfiniteQuery<
         SearchOperations['Success'],
         SearchOperations['Errors'],
         { pages: SearchOperations['Success'][] },
@@ -206,6 +211,37 @@ export const SearchAllOperations: React.FC<Props> = ({
         onTotalChange?.(totalOperations);
     }, [totalOperations, onTotalChange]);
 
+    // Without the placeholder check, changing filters on an empty list keeps the old message until the fetch ends.
+    const pending = isLoading || (isPlaceholderData && flatData.length === 0);
+    const listEmpty = !pending && !isError && flatData.length === 0;
+    const { data: hasAnyOperation, isError: probeFailed } = useQuery({
+        queryKey: [env, 'logs:operations:any'],
+        enabled: listEmpty,
+        staleTime: 30_000,
+        queryFn: async ({ signal }) => {
+            const res = await apiFetch(`/api/v1/logs/operations?env=${env}`, {
+                method: 'POST',
+                body: JSON.stringify({ limit: 1 } satisfies SearchOperations['Body']),
+                signal
+            });
+            if (res.status !== 200) {
+                throw new APIError({ res, json: (await res.json()) as Record<string, unknown> });
+            }
+            return ((await res.json()) as SearchOperations['Success']).data.length > 0;
+        }
+    });
+
+    const listState = logsListState({
+        rowCount: flatData.length,
+        isLoading: pending,
+        isError,
+        // Without `probeFailed`, a failed probe leaves the skeleton up for good.
+        hasAnyOperation: probeFailed || hasAnyOperation
+    });
+    useEffect(() => {
+        onStateChange?.(listState);
+    }, [listState, onStateChange]);
+
     const flashIds = useArrivedIds(flatData, JSON.stringify(queryKey), !data || isPlaceholderData);
 
     // The panel polls on its own interval. When the list sees the open operation change first, refresh the panel now.
@@ -276,46 +312,52 @@ export const SearchAllOperations: React.FC<Props> = ({
         }
     }, [data, hasNextPage]);
 
+    const showMessage = listState === 'empty' || listState === 'noResults' || listState === 'error';
+
+    // The container stays mounted in every state: the scroll handler on it is what turns Live polling on.
     return (
         <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto" ref={tableContainerRef} onScroll={(e) => fetchMoreOnBottomReached(e.currentTarget)}>
-            <Table columns={gridTemplate}>
-                <TableHeader>
-                    <TableRow>
-                        {visibleColumns.map((column) => (
-                            <TableHead key={column.id} align={column.align}>
-                                {column.header}
-                            </TableHead>
-                        ))}
-                    </TableRow>
-                </TableHeader>
+            {showMessage && <ListStateMessage state={listState} onRetry={() => void refetch()} />}
+            {!showMessage && (
+                <Table columns={gridTemplate}>
+                    <TableHeader>
+                        <TableRow>
+                            {visibleColumns.map((column) => (
+                                <TableHead key={column.id} align={column.align}>
+                                    {column.header}
+                                </TableHead>
+                            ))}
+                        </TableRow>
+                    </TableHeader>
 
-                {isLoading && (
-                    <TableBody>
-                        {Array.from({ length: 8 }, (_, i) => (
-                            <TableRow key={i}>
-                                {visibleColumns.map((column) => (
-                                    <TableCell key={column.id}>
-                                        <Skeleton className="w-3/4" />
-                                    </TableCell>
-                                ))}
-                            </TableRow>
-                        ))}
-                    </TableBody>
-                )}
+                    {listState === 'loading' && (
+                        <TableBody>
+                            {Array.from({ length: SKELETON_ROWS }, (_, row) => (
+                                <TableRow key={row}>
+                                    {visibleColumns.map((column) => (
+                                        <TableCell key={column.id}>
+                                            <Skeleton className="max-w-full" style={{ width: skeletonWidth(column.id, row) }} />
+                                        </TableCell>
+                                    ))}
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    )}
 
-                {flatData.length > 0 && (
-                    <OperationsBody
-                        operations={flatData}
-                        columns={visibleColumns}
-                        context={{ now, panelOpen }}
-                        flashIds={flashIds}
-                        tableContainerRef={tableContainerRef}
-                        onSelectOperation={onSelectOperation}
-                        selectedOperationId={selectedOperationId}
-                        tabStopOperationId={tabStopOperationId}
-                    />
-                )}
-            </Table>
+                    {flatData.length > 0 && (
+                        <OperationsBody
+                            operations={flatData}
+                            columns={visibleColumns}
+                            context={{ now, panelOpen }}
+                            flashIds={flashIds}
+                            tableContainerRef={tableContainerRef}
+                            onSelectOperation={onSelectOperation}
+                            selectedOperationId={selectedOperationId}
+                            tabStopOperationId={tabStopOperationId}
+                        />
+                    )}
+                </Table>
+            )}
 
             {flatData.length > 0 && hasNextPage && manualLoadMore && (
                 <div className="flex justify-center p-4">
@@ -336,15 +378,88 @@ export const SearchAllOperations: React.FC<Props> = ({
             {flatData.length > 0 && !hasNextPage && (
                 <div className="px-5 py-3 type-text-regular-xs text-text-muted">No older operations in this time range.</div>
             )}
-
-            {!isLoading && flatData.length <= 0 && (
-                <div className="flex flex-col items-center gap-2 p-10 py-20 text-center">
-                    <div className="type-text-regular-sm text-text-strong">No logs found</div>
-                    <div className="type-text-regular-sm text-text-muted">Note that logs older than 15 days are automatically cleared.</div>
-                </div>
-            )}
         </div>
     );
+};
+
+const SKELETON_ROWS = 16;
+
+function skeletonWidth(columnId: string, row: number): number {
+    switch (columnId) {
+        case 'createdAt':
+            return 60;
+        case 'duration':
+            return 36;
+        case 'state':
+            return 58;
+        case 'type':
+            return 44;
+        case 'integration':
+            return 90 + ((row * 13) % 50);
+        case 'function':
+            return 70 + ((row * 29) % 60);
+        default:
+            return 150 + ((row * 17) % 80);
+    }
+}
+
+const ListStateMessage: React.FC<{ state: 'empty' | 'noResults' | 'error'; onRetry: () => void }> = ({ state, onRetry }) => {
+    const { anyFilter, clearAll } = useLogsFilterReset();
+
+    switch (state) {
+        case 'empty':
+            return (
+                <EmptyState
+                    icon={<List />}
+                    title="No operations"
+                    description="Each sync run, action, webhook and proxy call shows up here as an operation, with its logs. Operations are kept for 15 days."
+                    actions={
+                        <Button asChild variant="outline" size="sm">
+                            <a href={LOGS_DOCS_URL} target="_blank" rel="noreferrer">
+                                Read the docs
+                                <ArrowUpRight />
+                            </a>
+                        </Button>
+                    }
+                />
+            );
+        case 'noResults':
+            return (
+                <EmptyState
+                    icon={<SearchX />}
+                    title="No operations found"
+                    description="Try changing your filters or the time range."
+                    actions={
+                        anyFilter && (
+                            <LinkButton tone="accent" size="sm" onClick={clearAll}>
+                                Clear filters
+                            </LinkButton>
+                        )
+                    }
+                />
+            );
+        case 'error':
+            return (
+                <EmptyState
+                    icon={<CircleAlert />}
+                    title="Couldn't load logs"
+                    description="Something went wrong while loading operations. Try again in a moment."
+                    actions={
+                        <>
+                            <Button variant="outline" size="sm" onClick={onRetry}>
+                                <RotateCcw />
+                                Try again
+                            </Button>
+                            <LinkButton asChild tone="accent" size="sm" rightIcon={<ArrowUpRight />}>
+                                <a href={STATUS_PAGE_URL} target="_blank" rel="noreferrer">
+                                    Status page
+                                </a>
+                            </LinkButton>
+                        </>
+                    }
+                />
+            );
+    }
 };
 
 function useArrivedIds(operations: SearchOperationsData[], resetKey: string, pending: boolean): Set<string> {
