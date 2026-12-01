@@ -1,6 +1,15 @@
 import { billing, getStripe } from '@nangohq/billing';
 import db from '@nangohq/database';
-import { canHaveGrowthAddon, getPlanDefinition, handlePlanChanged, productTracking, setGrowthAddon, updatePlanByTeam } from '@nangohq/shared';
+import {
+    canHaveGrowthAddon,
+    conversionAdvertising,
+    getPlanDefinition,
+    handlePlanChanged,
+    isUpgradeFromFree,
+    productTracking,
+    setGrowthAddon,
+    updatePlanByTeam
+} from '@nangohq/shared';
 import { Err, getLogger, Ok, report } from '@nangohq/utils';
 
 import { clearSpendAlertOnPlanChange } from './spendAlertNotification.service.js';
@@ -209,6 +218,8 @@ export async function applyPendingPlanChange({
 /** Billing Bot alerts on `plan_submit` and on scheduled non-downgrade updates. Pass `isScheduled: true` for a change applied right after its request and it alerts twice. */
 export function trackPlanUpdate({ team, planChange, isScheduled }: { team: DBTeam; planChange: AppliedPlanChange; isScheduled: boolean }): void {
     const { previousPlan, updatedPlan, isDowngrade } = planChange;
+    // The first move off the free plan is a paid conversion: it carries the signup ad click for ad-platform destinations.
+    const upgradeFromFree = isUpgradeFromFree({ previousPlan: previousPlan.name, plan: updatedPlan.name, isDowngrade });
     productTracking.track({
         name: 'billing:plan_update',
         team,
@@ -219,7 +230,9 @@ export function trackPlanUpdate({ team, planChange, isScheduled }: { team: DBTea
             previous_has_growth_addon: previousPlan.has_growth_features,
             has_growth_addon: updatedPlan.has_growth_features,
             is_downgrade: isDowngrade,
-            is_scheduled: isScheduled
+            is_scheduled: isScheduled,
+            is_upgrade_from_free: upgradeFromFree,
+            ...(upgradeFromFree ? conversionAdvertising(team.signup_advertising) : undefined)
         }
     });
 }

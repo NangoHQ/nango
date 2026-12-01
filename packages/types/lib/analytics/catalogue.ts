@@ -41,6 +41,15 @@ const toolCallResult = {
     call_duration_ms: z.number().optional()
 };
 
+/** Consented ad click context (see SignupAdvertising). Only ever sent on conversion events, never as a group property. */
+const advertising = {
+    advertising_consent_method: z.enum(['explicit', 'implied']).optional(),
+    advertising_consent_timestamp: z.string().optional(),
+    advertising_oppref_click_timestamp: z.string().optional(),
+    advertising_fbc: z.string().optional(),
+    advertising_oppref: z.string().optional()
+};
+
 const toolList = z.object({ tools: z.array(z.string()) });
 const integrationPolicy = z.union([z.literal('*'), z.object({ allow: z.union([z.literal('*'), toolList]).optional(), deny: toolList.optional() })]);
 const toolset = z.union([z.literal('*'), z.record(z.string(), integrationPolicy)]);
@@ -162,7 +171,8 @@ export const analyticsEventCatalogue = defineCatalogue({
     },
     'billing:plan_update': {
         surface: 'server',
-        insight: 'How many accounts upgrade and downgrade each month, counted when the change takes effect',
+        insight:
+            'How many accounts upgrade and downgrade each month, counted when the change takes effect. The first move off the free plan carries the permitted advertising_* fields for ad-platform conversion destinations.',
         fires: "After an account's plan changes in our database",
         properties: z.object({
             previous_plan: z.string(),
@@ -170,7 +180,9 @@ export const analyticsEventCatalogue = defineCatalogue({
             previous_has_growth_addon: z.boolean(),
             has_growth_addon: z.boolean(),
             is_downgrade: z.boolean(),
-            is_scheduled: z.boolean()
+            is_scheduled: z.boolean(),
+            is_upgrade_from_free: z.boolean().optional(),
+            ...advertising
         })
     },
 
@@ -408,14 +420,17 @@ export const analyticsEventCatalogue = defineCatalogue({
     },
     'integrations:integration_create': {
         surface: 'server',
-        insight: "How many accounts create integrations each week, from where, and whether they use Nango's developer app or fill in their own credentials",
+        insight:
+            "How many accounts create integrations each week, from where, and whether they use Nango's developer app or fill in their own credentials. An account's first integration carries the permitted advertising_* fields for ad-platform conversion destinations.",
         fires: 'After an integration is created from the dashboard, the API, the management MCP or an Agent Playground starter',
         properties: z.object({
             provider: z.string(),
             is_playground: z.boolean(),
             source: z.enum(['dashboard', 'api', 'mcp', 'playground']),
             is_shared_credentials: z.boolean(),
-            has_missing_fields: z.boolean()
+            has_missing_fields: z.boolean(),
+            is_first_integration: z.boolean().optional(),
+            ...advertising
         })
     },
     'integrations:filter_update': {
@@ -528,11 +543,7 @@ export const analyticsEventCatalogue = defineCatalogue({
             acquisition_utm_term: z.string().optional(),
             acquisition_referring_domain: z.string().optional(),
             acquisition_landing_path: z.string().optional(),
-            advertising_consent_method: z.enum(['explicit', 'implied']).optional(),
-            advertising_consent_timestamp: z.string().optional(),
-            advertising_oppref_click_timestamp: z.string().optional(),
-            advertising_fbc: z.string().optional(),
-            advertising_oppref: z.string().optional()
+            ...advertising
         })
     },
     'auth:user_create': {
