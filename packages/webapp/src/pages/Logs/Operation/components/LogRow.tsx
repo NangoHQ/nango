@@ -5,7 +5,8 @@ import { useMemo } from 'react';
 import { StatusIndicator, Tooltip, TooltipContent, TooltipTrigger } from '@nangohq/design-system';
 
 import { CodeBlock } from '@/components/ui/CodeBlock';
-import { cn, millisecondsToRuntime } from '@/utils/utils';
+import { cn } from '@/utils/utils';
+import { formatDuration } from '../../format';
 
 import type { StatusIndicatorProps } from '@nangohq/design-system';
 import type { LogLevel, MessageRow } from '@nangohq/types';
@@ -50,16 +51,6 @@ function messagePayload(message: MessageRow): Record<string, unknown> | null {
             message.error.payload === undefined ? { message: message.error.message } : { message: message.error.message, payload: message.error.payload };
     }
     return pl;
-}
-
-function formatDuration(ms: number): string {
-    if (ms < 1000) {
-        return `${Math.round(ms)}ms`;
-    }
-    if (ms < 60_000) {
-        return `${(Math.floor(ms / 100) / 10).toFixed(1)}s`;
-    }
-    return millisecondsToRuntime(ms - (ms % 1000));
 }
 
 function splitUrl(url: string): [head: string, lastSegment: string, query: string] {

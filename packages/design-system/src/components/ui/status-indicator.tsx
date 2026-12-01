@@ -26,22 +26,23 @@ export const statusIndicatorVariants = cva('inline-flex w-fit shrink-0 items-cen
     }
 });
 
-const dotVariants = cva('shrink-0 rounded-full', {
+// Keep the colour in `--status-dot`. A halo mixed from currentColor can't interpolate, so it blinks instead of pulsing.
+const dotVariants = cva('shrink-0 rounded-full bg-(--status-dot)', {
     variants: {
         tone: {
-            neutral: 'bg-border-strong',
-            muted: 'bg-border-default',
-            success: 'bg-icon-success',
-            info: 'bg-icon-info',
-            warning: 'bg-icon-warning',
-            danger: 'bg-icon-danger'
+            neutral: '[--status-dot:var(--color-border-strong)]',
+            muted: '[--status-dot:var(--color-border-default)]',
+            success: '[--status-dot:var(--color-icon-success)]',
+            info: '[--status-dot:var(--color-icon-info)]',
+            warning: '[--status-dot:var(--color-icon-warning)]',
+            danger: '[--status-dot:var(--color-icon-danger)]'
         },
         size: {
             sm: 'size-1.5',
             md: 'size-1.75'
         },
         pulse: {
-            true: 'motion-safe:animate-pulse',
+            true: 'motion-safe:animate-status-halo',
             false: ''
         }
     },
@@ -56,12 +57,26 @@ export interface StatusIndicatorProps extends React.ComponentProps<'span'>, Vari
     pulse?: boolean;
 }
 
-const StatusIndicator = React.forwardRef<HTMLSpanElement, StatusIndicatorProps>(({ className, tone, size, pulse = false, children, ...props }, ref) => (
-    <span ref={ref} data-slot="status-indicator" className={cn(statusIndicatorVariants({ tone, size }), className)} {...props}>
-        <span aria-hidden className={dotVariants({ tone, size, pulse })} />
-        {children}
-    </span>
-));
+const StatusIndicator = React.forwardRef<HTMLSpanElement, StatusIndicatorProps>(({ className, tone, size, pulse = false, children, ...props }, ref) => {
+    const dotRef = React.useRef<HTMLSpanElement>(null);
+
+    // A dot's animation starts when it mounts. Starting it at 0 on the document timeline keeps later dots in step.
+    React.useLayoutEffect(() => {
+        if (!pulse) {
+            return;
+        }
+        for (const animation of dotRef.current?.getAnimations?.() ?? []) {
+            animation.startTime = 0;
+        }
+    }, [pulse]);
+
+    return (
+        <span ref={ref} data-slot="status-indicator" className={cn(statusIndicatorVariants({ tone, size }), className)} {...props}>
+            <span ref={dotRef} aria-hidden className={dotVariants({ tone, size, pulse })} />
+            {children}
+        </span>
+    );
+});
 StatusIndicator.displayName = 'StatusIndicator';
 
 export { StatusIndicator };
