@@ -43190,7 +43190,9 @@ visions-awards:
     categories:
         - erp
     auth_mode: TWO_STEP
-    token_url: https://webservices.visionsawards.com/proofs/api/auth/token
+    allowed_hosts:
+        - visionsawards.com
+    token_url: https://webservices.visionsawards.com/${connectionConfig.environment}/api/auth/token || https://webservices.visionsawards.com/proofs/api/auth/token
     token_headers:
         content-type: application/json
     token_params:
@@ -43201,7 +43203,7 @@ visions-awards:
         token_expiration: expires_in
         token_expiration_strategy: expireIn
     proxy:
-        base_url: https://webservices.visionsawards.com/proofs
+        base_url: https://webservices.visionsawards.com/${connectionConfig.environment} || https://webservices.visionsawards.com/proofs
     docs: https://nango.dev/docs/api-integrations/visions-awards
     docs_connect: https://nango.dev/docs/api-integrations/visions-awards/connect
     credentials:
@@ -43218,6 +43220,16 @@ visions-awards:
             example: k4tz**********************q8wm
             secret: true
             doc_section: '#step-1-get-your-api-client-credentials'
+    connection_config:
+        environment:
+            type: string
+            title: Environment
+            description: Select proofs for production or sandbox for your V-Suite sandbox.
+            enum:
+                - proofs
+                - sandbox
+            order: 1
+            doc_section: '#step-2-choose-your-environment'
 
 vwo:
     display_name: Wingify (VWO)
