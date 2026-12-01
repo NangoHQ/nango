@@ -15,7 +15,7 @@ export function useStickyHeight<T extends HTMLElement>(name: StickyHeightVar) {
         const publish = () => parent.style.setProperty(name, `${el.offsetHeight}px`);
         publish();
         const observer = new ResizeObserver(publish);
-        observer.observe(el);
+        observer.observe(el, { box: 'border-box' });
         return () => {
             observer.disconnect();
             parent.style.removeProperty(name);

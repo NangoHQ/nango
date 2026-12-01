@@ -115,7 +115,7 @@ export const LogRow: React.FC<{
             return;
         }
         const observer = new ResizeObserver(() => setTall(row.offsetHeight > MAX_STICKY_ROW_HEIGHT));
-        observer.observe(row);
+        observer.observe(row, { box: 'border-box' });
         return () => observer.disconnect();
     }, [open]);
 
