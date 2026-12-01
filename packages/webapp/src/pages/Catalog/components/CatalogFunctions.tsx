@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { LinkButton } from '@nangohq/design-system';
 
 import { SearchField } from '@/components/patterns/SearchField';
+import { EmptyCard } from '@/components/ui/EmptyCard';
 import { FunctionList, FunctionListNoMatches, FunctionListRow } from '@/features/Functions/FunctionList';
 import { FunctionTypeTabs } from '@/features/Functions/FunctionTypeTabs';
 import { SlidingPanelLayout } from '@/features/Functions/SlidingPanelLayout';
@@ -93,10 +94,10 @@ export const CatalogFunctions: React.FC<CatalogFunctionsProps> = ({ templates, p
 };
 
 const EmptyStateCard: React.FC<{ icon: React.ReactNode; children: React.ReactNode }> = ({ icon, children }) => (
-    <div className="flex flex-col items-center gap-2 rounded-ds-md border-ds-hairline border-border-default bg-surface-panel px-6 py-12 text-center">
-        <span className="mb-1 flex size-10 items-center justify-center rounded-ds-md border border-border-default bg-surface-canvas">{icon}</span>
+    <EmptyCard className="gap-2 text-center">
+        <span className="mb-1.5 flex size-10 items-center justify-center rounded-ds-md border border-border-default bg-surface-canvas">{icon}</span>
         {children}
-    </div>
+    </EmptyCard>
 );
 
 const NoFunctionsState: React.FC<{ displayName: string }> = ({ displayName }) => (
@@ -105,7 +106,7 @@ const NoFunctionsState: React.FC<{ displayName: string }> = ({ displayName }) =>
         <span className="type-text-regular-xs text-text-secondary">
             You can build your own, or call {displayName}&apos;s API directly through the Nango proxy.
         </span>
-        <div className="flex items-center gap-4 pt-1">
+        <div className="flex items-center gap-4 pt-2.5">
             <LinkButton asChild size="lg">
                 <a href={FUNCTIONS_GUIDE_URL} target="_blank" rel="noreferrer">
                     Build your own <ArrowUpRight />
@@ -126,7 +127,7 @@ const McpToolsState: React.FC = () => (
         <span className="max-w-md type-text-regular-xs text-text-secondary">
             Nango automatically makes all tools of this MCP server available. You can use it with Agent sessions, or any other Nango feature.
         </span>
-        <div className="flex items-center gap-4 pt-1">
+        <div className="flex items-center gap-4 pt-2.5">
             <LinkButton asChild size="lg">
                 <a href={MCP_TOOLS_GUIDE_URL} target="_blank" rel="noreferrer">
                     Docs <ArrowUpRight />
