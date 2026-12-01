@@ -1,5 +1,7 @@
 import { addMilliseconds, startOfDay, subDays, subHours, subMinutes } from 'date-fns';
 
+import { matchPresetFromPeriod } from './dates';
+
 import type { Period, PeriodPreset } from './dates';
 import type { SearchOperations, SearchOperationsType, SearchPeriod } from '@nangohq/types';
 
@@ -116,3 +118,13 @@ export const logsPresets: PeriodPreset[] = [
     },
     last14dPreset
 ] as const;
+
+export function liveDisplayPeriod(isLive: boolean, stored: Period): Period {
+    if (!isLive) {
+        return stored;
+    }
+    const slid = slidePeriod(stored);
+    // Start-of-day presets (3d to 14d) only match on their original start. Anything else shows the window the query uses.
+    const openEnded = { from: stored.from };
+    return !matchPresetFromPeriod(slid, logsPresets) && matchPresetFromPeriod(openEnded, logsPresets) ? openEnded : slid;
+}
