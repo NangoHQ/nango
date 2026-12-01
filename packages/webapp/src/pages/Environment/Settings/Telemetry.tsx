@@ -93,7 +93,7 @@ export const Telemetry: React.FC = () => {
                     {endpointError && <FieldError>{endpointError}</FieldError>}
                 </Field>
             </SettingsRow>
-            <SettingsRow label="Headers" description="Optional">
+            <SettingsRow label="Headers" description="Optional" layout="stacked">
                 <KeyValueInput
                     key={resetKey}
                     initialValues={headers}

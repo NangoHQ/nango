@@ -143,10 +143,23 @@ interface SettingsRowProps {
     label: ReactNode;
     description?: ReactNode;
     htmlFor?: string;
+    layout?: 'inline' | 'stacked';
     children: ReactNode;
 }
 
-export const SettingsRow: React.FC<SettingsRowProps> = ({ label, description, htmlFor, children }) => {
+export const SettingsRow: React.FC<SettingsRowProps> = ({ label, description, htmlFor, layout = 'inline', children }) => {
+    if (layout === 'stacked') {
+        const stackedLabel = <span className="type-text-medium-sm text-text-default">{label}</span>;
+        return (
+            <div className="flex flex-col gap-1.5">
+                <div className="flex items-baseline gap-1">
+                    {htmlFor ? <label htmlFor={htmlFor}>{stackedLabel}</label> : stackedLabel}
+                    {description && <span className="type-text-regular-xs text-text-secondary">{description}</span>}
+                </div>
+                <div className="flex min-w-0 flex-col gap-2">{children}</div>
+            </div>
+        );
+    }
     const labelNode = <span className="block type-text-medium-sm text-text-default">{label}</span>;
     return (
         <div className="grid grid-cols-1 gap-x-8 gap-y-2 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)] items-start">
