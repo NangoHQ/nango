@@ -122,7 +122,8 @@ export function trackIntegrationSetup(
         plan: ctx.plan,
         eventProperties: isUsableOutcome(outcome) ? { ...base, is_success: true } : { ...base, is_success: false, error_code: outcome }
     });
-    if (outcome === 'created') {
+    // Tracking off (no PostHog key: tests, self-hosted): no event, so no first-integration lookup either.
+    if (outcome === 'created' && productTracking.client) {
         // Same first-integration claim as the dashboard, API and MCP paths, so the backfill and runtime count alike.
         void firstIntegrationProperties(ctx.environment.id).then((first) => {
             productTracking.track({

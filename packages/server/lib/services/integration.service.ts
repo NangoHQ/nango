@@ -38,6 +38,10 @@ export function trackIntegrationCreate(
     source: Exclude<AnalyticsEventProperties<'integrations:integration_create'>['source'], 'playground'>,
     environment?: Pick<DBEnvironment, 'is_production'>
 ): void {
+    // Tracking off (no PostHog key: tests, self-hosted): no event, so no first-integration lookup either.
+    if (!productTracking.client) {
+        return;
+    }
     void firstIntegrationProperties(integration.environment_id).then((first) => {
         productTracking.track({
             name: 'integrations:integration_create',

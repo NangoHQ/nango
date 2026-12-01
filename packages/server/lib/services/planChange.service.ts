@@ -217,6 +217,10 @@ export async function applyPendingPlanChange({
 /** Billing Bot alerts on `plan_submit` and on scheduled non-downgrade updates. Pass `isScheduled: true` for a change applied right after its request and it alerts twice. */
 export function trackPlanUpdate({ team, planChange, isScheduled }: { team: DBTeam; planChange: AppliedPlanChange; isScheduled: boolean }): void {
     const { previousPlan, updatedPlan, isDowngrade } = planChange;
+    // Tracking off (no PostHog key: tests, self-hosted): no event, so no first-paid-plan claim either.
+    if (!productTracking.client) {
+        return;
+    }
     // Fire and forget: the account's first paid plan is a conversion, claimed once on the account so it is sent once,
     // and it carries the signup ad click for ad-platform destinations. The request's tracking context carries over.
     void firstPaidPlanProperties(team.id, updatedPlan.name).then((firstPaid) => {
