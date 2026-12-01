@@ -340,7 +340,7 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
                         }
                     />
                 )}
-                {!isFetching && !isError && messages.length === 0 && (
+                {!isLoading && !isError && messages.length === 0 && (
                     <p className="px-3 py-2 type-text-regular-sm text-text-muted">{filtered ? 'No logs match' : 'No logs'}</p>
                 )}
             </div>
