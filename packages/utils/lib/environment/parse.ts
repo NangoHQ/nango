@@ -325,6 +325,8 @@ const ENVS_SHAPE = z.object({
     NANGO_PROXY_BASE_URL_OVERRIDE_ENABLED: z.stringbool().optional().default(true),
     // OAuth URL host checks on integrations with the customer's own OAuth app. Nango-managed credentials always enforce.
     NANGO_OAUTH_HOST_CHECK: z.enum(['enforce', 'log', 'off']).optional().default('enforce'),
+    // How config values are put into provider URL templates. "legacy" brings back the decode-and-retry for an invalid URL; emergency use only.
+    NANGO_URL_INTERPOLATION: z.enum(['strict', 'legacy']).optional().default('strict'),
     NANGO_PROXY_BASE_URL_OVERRIDE_DENYLIST: z
         .string()
         .optional()

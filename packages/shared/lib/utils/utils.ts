@@ -6,9 +6,13 @@ import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc.js';
 import get from 'lodash-es/get.js';
 
-import { isEnterprise, localhostUrl } from '@nangohq/utils';
+import { getLogger, isEnterprise, localhostUrl } from '@nangohq/utils';
+
+import { envs } from '../env.js';
 
 import type { DBConnection, NangoProps, Provider } from '@nangohq/types';
+
+const urlLogger = getLogger('UrlInterpolation');
 
 export enum NodeEnv {
     Dev = 'development',
@@ -648,11 +652,53 @@ function getLeadingUrlKeys(template: string): Set<string> {
     return keys;
 }
 
+/**
+ * Encodes a value that fills a URL's whole host, keeping the slashes of a path after the host.
+ * A scheme (`https://sellercentral.amazon.com`) and trailing slashes are dropped, since the template supplies both.
+ * A value that starts with `/` or contains `//` isn't a host and path, so it stays fully encoded and the URL fails.
+ */
+function encodeWholeHostValue(value: string): string {
+    const hostAndPath = value.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+    const encoded = encodeUrlParameters({ value: hostAndPath })['value'] as string;
+    if (hostAndPath.startsWith('/') || hostAndPath.includes('//')) {
+        return encoded;
+    }
+    return encoded.replace(/%2F/gi, '/');
+}
+
+/**
+ * Keys whose every placeholder is the URL's whole host (`https://${connectionConfig.domain}/Login`).
+ * The value already decides the host there, so it may also carry a path (`my-server.com:50000/b1s/v1`).
+ */
+function getWholeHostKeys(template: string): Set<string> {
+    const keys = new Set<string>();
+    const partial = new Set<string>();
+    for (const match of template.matchAll(/\$\{([^{}]+)\}/g)) {
+        const key = match[1];
+        if (!key) {
+            continue;
+        }
+        const before = template.slice(0, match.index);
+        const after = template.slice(match.index + match[0].length);
+        if (before.endsWith('://') && /^(?:[/?#\s]|\|\||$)/.test(after)) {
+            keys.add(key);
+        } else {
+            partial.add(key);
+        }
+    }
+    return new Set([...keys].filter((key) => !partial.has(key)));
+}
+
 export function makeUrl(template: string, config: Record<string, any>, skipEncodeKeys: string[] = []): URL {
     const cleanTemplate = template.replace(/connectionConfig\./g, '').replace(/credentials\./g, '');
     let encodedParams: Record<string, unknown> = config;
     if (!skipEncodeKeys.includes('base_url')) {
         encodedParams = encodeUrlParameters(config);
+        for (const key of getWholeHostKeys(cleanTemplate)) {
+            if (key in config) {
+                encodedParams[key] = encodeWholeHostValue(String(config[key]));
+            }
+        }
         for (const key of getLeadingUrlKeys(cleanTemplate)) {
             if (key in config) {
                 encodedParams[key] = config[key] as unknown;
@@ -665,11 +711,26 @@ export function makeUrl(template: string, config: Record<string, any>, skipEncod
         throw new Error(`Failed to interpolate URL template: ${template}. Missing config parameters.`);
     }
 
-    // Never decode and retry: decoding undoes the encoding above and lets a value rewrite the URL's host.
     try {
         return new URL(interpolatedUrl);
     } catch {
+        // Decoding undoes the encoding above and lets a value rewrite the URL's host, so it only happens under NANGO_URL_INTERPOLATION=legacy.
+        const decodedUrl = parseDecodedUrl(interpolatedUrl);
+        if (decodedUrl) {
+            if (envs.NANGO_URL_INTERPOLATION === 'legacy') {
+                return decodedUrl;
+            }
+            urlLogger.warning('URL template produced an invalid URL that NANGO_URL_INTERPOLATION=legacy would accept', { template });
+        }
         throw new Error(`Invalid URL after interpolation: ${interpolatedUrl}. Template: ${template}`);
+    }
+}
+
+function parseDecodedUrl(url: string): URL | null {
+    try {
+        return new URL(decodeURIComponent(url));
+    } catch {
+        return null;
     }
 }
 
