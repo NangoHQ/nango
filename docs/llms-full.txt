@@ -16951,6 +16951,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `tally` | Tally | API_KEY | [docs](https://nango.dev/docs/api-integrations/tally.md) | [connect](https://nango.dev/docs/api-integrations/tally/connect.md) |  | productivity |
 | `tanium` | Tanium | API_KEY | [docs](https://nango.dev/docs/api-integrations/tanium.md) | [connect](https://nango.dev/docs/api-integrations/tanium/connect.md) |  | dev-tools |
 | `tapclicks` | TapClicks | OAUTH2_CC | [docs](https://nango.dev/docs/integrations/all/tapclicks.md) | [connect](https://nango.dev/docs/integrations/all/tapclicks/connect.md) |  | marketing, analytics |
+| `taplio` | Taplio | API_KEY | [docs](https://nango.dev/docs/api-integrations/taplio.md) | [connect](https://nango.dev/docs/api-integrations/taplio/connect.md) |  | marketing, social |
 | `tavily` | Tavily | API_KEY | [docs](https://nango.dev/docs/api-integrations/tavily.md) | [connect](https://nango.dev/docs/api-integrations/tavily/connect.md) |  | search, dev-tools |
 | `td-synnex` | TD SYNNEX | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/td-synnex.md) | [connect](https://nango.dev/docs/api-integrations/td-synnex/connect.md) |  | e-commerce, erp |
 | `td-synnex-streamone-ion` | TD SYNNEX StreamOne Ion | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/td-synnex-streamone-ion.md) | [connect](https://nango.dev/docs/api-integrations/td-synnex-streamone-ion/connect.md) |  | e-commerce |
