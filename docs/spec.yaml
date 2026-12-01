@@ -4849,7 +4849,6 @@ components:
                             - json_schema
                             - runs
                             - auto_start
-                            - track_deletes
                         properties:
                             type:
                                 type: string
@@ -4869,8 +4868,6 @@ components:
                                 type: [string, 'null']
                                 description: Schedule expression, e.g. `every day`.
                             auto_start:
-                                type: boolean
-                            track_deletes:
                                 type: boolean
 
         ProviderTemplateFunction:

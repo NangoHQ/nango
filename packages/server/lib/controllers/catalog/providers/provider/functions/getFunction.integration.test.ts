@@ -74,8 +74,7 @@ describe(`GET ${route}`, () => {
             returns: expect.any(Array),
             json_schema: expect.any(Object),
             runs: expect.any(String),
-            auto_start: expect.any(Boolean),
-            track_deletes: expect.any(Boolean)
+            auto_start: expect.any(Boolean)
         });
     });
 

@@ -58,7 +58,6 @@ export interface ApiCatalogSyncFunction extends ApiCatalogFunction {
     json_schema: JSONSchema7 | null;
     runs: string | null;
     auto_start: boolean;
-    track_deletes: boolean;
 }
 
 export interface ApiCatalogToolFunction extends ApiCatalogFunction {

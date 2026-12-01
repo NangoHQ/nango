@@ -91,8 +91,7 @@ export function catalogFunctionDetailToApi(fn: CatalogFunction): ApiCatalogFunct
                 returns: fn.template.returns,
                 json_schema: fn.template.json_schema,
                 runs: fn.template.runs ?? null,
-                auto_start: fn.template.auto_start ?? false,
-                track_deletes: fn.template.track_deletes ?? false
+                auto_start: fn.template.auto_start ?? false
             };
     }
 }
