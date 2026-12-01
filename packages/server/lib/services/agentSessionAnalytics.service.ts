@@ -52,6 +52,8 @@ interface ToolCallParams extends Outcome {
     /** Set when the tool ran on the integration's MCP server rather than as a deployed action. */
     mcpTool?: boolean | undefined;
     functionSource?: FunctionSource | undefined;
+    /** Set once the function is resolved, so a failure before that carries none. */
+    functionVersion?: string | undefined;
     /** Each as `argument: reason`, when the call was rejected as invalid input. */
     invalidArguments?: string[] | undefined;
     goal?: string | undefined;
@@ -165,6 +167,7 @@ export function trackAgentSessionToolCall({
     underlyingErrorCode,
     mcpTool,
     functionSource,
+    functionVersion,
     invalidArguments,
     goal,
     intent,
@@ -180,10 +183,11 @@ export function trackAgentSessionToolCall({
                 ...(toolName ? { tool_name: toolName } : {}),
                 ...(metaTool ? { meta_tool: metaTool } : {}),
                 ...(pinned === undefined ? {} : { is_pinned: pinned }),
-                ...(integrationId ? { integration_id: integrationId } : {}),
+                ...(integrationId ? { integration_id: integrationId, ...providerProperty(session, integrationId) } : {}),
                 ...(underlyingErrorCode ? { underlying_error_code: underlyingErrorCode } : {}),
                 ...(mcpTool ? { is_mcp_tool: true } : {}),
                 ...(functionSource ? { function_source: functionSource === 'catalog' ? 'catalog' : 'custom' } : {}),
+                ...(functionVersion ? { function_version: functionVersion } : {}),
                 ...invalidArgumentsProperty(invalidArguments),
                 ...(goal ? { goal } : {}),
                 ...(intent ? { intent } : {})
@@ -253,6 +257,12 @@ export function trackAgentSessionToolSearch({ session, query, queryCount, goal, 
             }
         })
     );
+}
+
+/** Read from the session, so every call site gets it without resolving a connection. Unset for an integration the session does not have. */
+function providerProperty(session: AgentSession, integrationId: string): { provider?: string } {
+    const integration = Object.hasOwn(session.compiledToolset, integrationId) ? session.compiledToolset[integrationId] : undefined;
+    return integration ? { provider: integration.provider } : {};
 }
 
 function invalidArgumentsProperty(invalidArguments: string[] | undefined): { invalid_arguments?: string } {
