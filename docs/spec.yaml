@@ -17,7 +17,7 @@ paths:
     /catalog/providers:
         get:
             summary: Search the catalog providers
-            description: Returns the APIs Nango supports, with what an agent needs to pick one and set it up. Requires a valid API key (no specific scope).
+            description: Returns the APIs Nango supports, with what an agent needs to pick one and set it up. Requires an environment API key.
             parameters:
                 - name: search
                   in: query
@@ -79,7 +79,7 @@ paths:
     /catalog/providers/{provider}:
         get:
             summary: Get a catalog provider
-            description: Returns one provider from the catalog by its slug. Requires a valid API key (no specific scope).
+            description: Returns one provider from the catalog by its slug. Requires an environment API key.
             parameters:
                 - name: provider
                   in: path
