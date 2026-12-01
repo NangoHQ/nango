@@ -19,7 +19,7 @@ import type {
 
 type ToolCallMeasurement = Pick<
     AnalyticsEventProperties<'agents:tool_call_complete'>,
-    'result_size_bytes' | 'result_token_estimate' | 'call_duration_ms' | 'result_id' | 'is_result_stored' | 'is_result_truncated' | 'full_result_size_bytes'
+    'result_size_bytes' | 'result_token_estimate' | 'call_duration_ms' | 'result_id' | 'is_result_truncated' | 'full_result_size_bytes'
 >;
 
 type MeasuredSend = (measurement: ToolCallMeasurement) => void;
@@ -413,10 +413,9 @@ function storedResultProperties({
     resultId,
     isTruncated,
     fullSizeBytes
-}: StoredResultMeasurement): Pick<ToolCallMeasurement, 'result_id' | 'is_result_stored' | 'is_result_truncated' | 'full_result_size_bytes'> {
+}: StoredResultMeasurement): Pick<ToolCallMeasurement, 'result_id' | 'is_result_truncated' | 'full_result_size_bytes'> {
     return {
         ...(resultId ? { result_id: resultId } : {}),
-        is_result_stored: resultId !== undefined,
         is_result_truncated: isTruncated,
         full_result_size_bytes: fullSizeBytes
     };
