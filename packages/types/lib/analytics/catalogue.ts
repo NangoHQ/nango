@@ -38,7 +38,11 @@ const agentSession = {
 const toolCallResult = {
     result_size_bytes: z.number().optional(),
     result_token_estimate: z.number().optional(),
-    call_duration_ms: z.number().optional(),
+    call_duration_ms: z.number().optional()
+};
+
+/** Only calls that can return a stored result carry these, so tool search does not. */
+const storedResult = {
     // Set when the agent got an id for the result. A later nango_query_result call carries it as queried_result_id. A small result is
     // written after the call returns, so its id does not confirm the write. nango.agentSession.results.stored counts failed writes.
     result_id: z.string().optional(),
@@ -708,6 +712,7 @@ export const analyticsEventCatalogue = defineCatalogue({
             ...agentSession,
             ...outcome,
             ...toolCallResult,
+            ...storedResult,
             tool_name: z.string().optional(),
             meta_tool: stringOf<AgentSessionMetaTool>().optional(),
             is_pinned: z.boolean().optional(),
@@ -739,6 +744,7 @@ export const analyticsEventCatalogue = defineCatalogue({
             meta_tool: z.literal('nango_proxy'),
             ...outcome,
             ...toolCallResult,
+            ...storedResult,
             integration_id: z.string().optional(),
             http_method: stringOf<HTTP_METHOD>().optional(),
             endpoint: z.string().optional(),

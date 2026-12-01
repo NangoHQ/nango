@@ -238,24 +238,29 @@ async function tracedStore(params: ResultToStore & { recordId: string; bytes: nu
     const { session, toolName, bytes, isTruncated } = params;
     return await tracer.trace<Promise<Result<void>>>('server.agentSession.storeResult', async (span: Span) => {
         span.setTag('nango.agentSessionId', session.id).setTag('nango.actionName', toolName).setTag('nango.resultBytes', bytes);
+        const count = (outcome: 'failed' | 'session_ended' | 'truncated' | 'inline') => {
+            metrics.increment(metrics.Types.AGENT_SESSION_RESULTS_STORED, 1, { outcome });
+        };
+
         const result = await insertResult(params).catch((err: unknown): Result<void> => Err(err));
-        metrics.increment(metrics.Types.AGENT_SESSION_RESULTS_STORED, 1, {
-            outcome: result.isErr() ? 'failed' : isTruncated ? 'truncated' : 'inline'
-        });
         if (result.isErr()) {
+            count('failed');
             span.setTag('error', result.error);
             warnOnToolRun(params, 'Could not store the result, so nango_query_result cannot read it', { error: result.error });
             return result;
         }
 
         const ended = await deleteIfSessionEnded(params);
+        if (ended.isOk() && ended.value) {
+            count('session_ended');
+            span.setTag('nango.sessionEnded', true);
+            return Err(new Error('agent_session_ended'));
+        }
+
+        count(isTruncated ? 'truncated' : 'inline');
         if (ended.isErr()) {
             span.setTag('error', ended.error);
             return Err(ended.error);
-        }
-        if (ended.value) {
-            span.setTag('nango.sessionEnded', true);
-            return Err(new Error('agent_session_ended'));
         }
         return result;
     });
