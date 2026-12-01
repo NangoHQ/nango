@@ -258,11 +258,11 @@ const TimeInput: React.FC<TimeFieldProps> = ({ label, time, onTimeChange, errorI
         if (!input) {
             return;
         }
-        input.focus();
         try {
             input.showPicker();
         } catch {
             // Safari and Firefox have no picker for time inputs; focusing lets the user type.
+            input.focus();
         }
     };
 
