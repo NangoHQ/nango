@@ -172,7 +172,7 @@ export const analyticsEventCatalogue = defineCatalogue({
     'billing:plan_update': {
         surface: 'server',
         insight:
-            'How many accounts upgrade and downgrade each month, counted when the change takes effect. The first move off the free plan carries the permitted advertising_* fields for ad-platform conversion destinations.',
+            "How many accounts upgrade and downgrade each month, counted when the change takes effect. An account's first paid plan carries the permitted advertising_* fields for ad-platform conversion destinations.",
         fires: "After an account's plan changes in our database",
         properties: z.object({
             previous_plan: z.string(),
@@ -181,7 +181,7 @@ export const analyticsEventCatalogue = defineCatalogue({
             has_growth_addon: z.boolean(),
             is_downgrade: z.boolean(),
             is_scheduled: z.boolean(),
-            is_upgrade_from_free: z.boolean().optional(),
+            is_first_paid_plan: z.boolean().optional(),
             ...advertising
         })
     },

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { conversionAdvertising, isUpgradeFromFree } from './conversionAdvertising.js';
+import { conversionAdvertising, isPaidPlan } from './conversionAdvertising.js';
 
 const day = 24 * 60 * 60 * 1000;
 const now = Date.UTC(2026, 11, 1);
@@ -61,14 +61,11 @@ describe('conversionAdvertising', () => {
     });
 });
 
-describe('isUpgradeFromFree', () => {
-    it('counts the first move to a paid plan', () => {
-        expect(isUpgradeFromFree({ previousPlan: 'free', plan: 'pay-as-you-go', isDowngrade: false })).toBe(true);
-    });
-
-    it('ignores paid-to-paid changes and downgrades', () => {
-        expect(isUpgradeFromFree({ previousPlan: 'pay-as-you-go', plan: 'enterprise', isDowngrade: false })).toBe(false);
-        expect(isUpgradeFromFree({ previousPlan: 'pay-as-you-go', plan: 'free', isDowngrade: true })).toBe(false);
-        expect(isUpgradeFromFree({ previousPlan: 'free', plan: 'free-uncapped', isDowngrade: false })).toBe(false);
+describe('isPaidPlan', () => {
+    it('treats both free tiers as free and everything else as paid', () => {
+        expect(isPaidPlan('free')).toBe(false);
+        expect(isPaidPlan('free-uncapped')).toBe(false);
+        expect(isPaidPlan('pay-as-you-go')).toBe(true);
+        expect(isPaidPlan('enterprise')).toBe(true);
     });
 });

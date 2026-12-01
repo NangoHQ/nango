@@ -35,35 +35,62 @@ export function conversionAdvertising(stored: SignupAdvertising | null | undefin
     return result.advertising_fbc || result.advertising_oppref ? result : undefined;
 }
 
-/** Plans that cost nothing. Moving from one of these to any other plan is the account's first paid conversion. */
+/** Plans that cost nothing. Landing on any other plan is a paid plan. */
 const FREE_PLANS = new Set(['free', 'free-uncapped']);
 
-export function isUpgradeFromFree({ previousPlan, plan, isDowngrade }: { previousPlan: string; plan: string; isDowngrade: boolean }): boolean {
-    return !isDowngrade && FREE_PLANS.has(previousPlan) && !FREE_PLANS.has(plan);
+export function isPaidPlan(plan: string): boolean {
+    return !FREE_PLANS.has(plan);
+}
+
+type ConversionColumn = 'first_paid_plan_at' | 'first_integration_at';
+
+/**
+ * Marks the conversion as done on the account in one statement, so only the first caller wins, even when two happen
+ * at once or the account later goes back to free and pays again. Returns the stored signup ad click when this call
+ * claimed it, `false` when the account had already converted.
+ */
+async function claimFirstConversion(accountId: number, column: ConversionColumn): Promise<SignupAdvertising | null | false> {
+    const rows = await db
+        .knex<{ id: number; signup_advertising: SignupAdvertising | null }>('_nango_accounts')
+        .where({ id: accountId })
+        .whereNull(column)
+        .update({ [column]: db.knex.fn.now() })
+        .returning(['signup_advertising']);
+    const row = rows[0];
+    return row ? row.signup_advertising : false;
 }
 
 /**
- * Whether the integration just created in this environment is the account's first one ever (across every environment,
- * deleted integrations included), with the signup ad click when it is. Reads the primary so the new row is counted.
+ * For a plan change: `is_first_paid_plan` is true only the first time the account lands on a paid plan (from `free` or
+ * `free-uncapped`, whichever way the change is classified), with the signup ad click when it's still fresh.
+ * Never throws: tracking must not fail the plan change.
+ */
+export async function firstPaidPlanProperties(accountId: number, plan: string): Promise<{ is_first_paid_plan: boolean } & Partial<SignupAdvertising>> {
+    if (!isPaidPlan(plan)) {
+        return { is_first_paid_plan: false };
+    }
+    try {
+        const claimed = await claimFirstConversion(accountId, 'first_paid_plan_at');
+        return claimed === false ? { is_first_paid_plan: false } : { is_first_paid_plan: true, ...conversionAdvertising(claimed) };
+    } catch (err) {
+        report(err);
+        return { is_first_paid_plan: false };
+    }
+}
+
+/**
+ * For a new integration: `is_first_integration` is true only for the account's first integration, claimed atomically
+ * so concurrent creations can't both (or neither) count, with the signup ad click when it's still fresh.
  * Never throws: tracking must not fail integration creation.
  */
 export async function firstIntegrationProperties(environmentId: number): Promise<{ is_first_integration?: boolean } & Partial<SignupAdvertising>> {
     try {
-        const row = await db.knex
-            .select<{
-                signup_advertising: SignupAdvertising | null;
-                integration_count: number;
-            }>('a.signup_advertising', db.knex.raw('(SELECT COUNT(*) FROM _nango_configs c JOIN _nango_environments e2 ON e2.id = c.environment_id WHERE e2.account_id = a.id)::int AS integration_count'))
-            .from('_nango_environments as e')
-            .join('_nango_accounts as a', 'a.id', 'e.account_id')
-            .where('e.id', environmentId)
-            .first();
-        if (!row) {
+        const env = await db.knex.select<{ account_id: number }>('account_id').from('_nango_environments').where({ id: environmentId }).first();
+        if (!env) {
             return {};
         }
-
-        const isFirst = row.integration_count === 1;
-        return { is_first_integration: isFirst, ...(isFirst ? conversionAdvertising(row.signup_advertising) : undefined) };
+        const claimed = await claimFirstConversion(env.account_id, 'first_integration_at');
+        return claimed === false ? { is_first_integration: false } : { is_first_integration: true, ...conversionAdvertising(claimed) };
     } catch (err) {
         report(err);
         return {};
