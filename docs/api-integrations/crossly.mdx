@@ -1,0 +1,92 @@
+---
+title: 'Crossly'
+sidebarTitle: 'Crossly'
+description: 'Integrate your application with the Crossly API'
+---
+
+## 🚀 Quickstart
+
+Connect to Crossly with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _Crossly_.
+
+    <Note>
+      Crossly has no Nango-managed OAuth app. Register your own by following the [setup guide](/api-integrations/crossly/how-to-register-your-own-crossly-oauth-app) and enter its client ID, client secret and scopes when you create the integration.
+    </Note>
+
+    </Step>
+    <Step id="authorize-crossly" title="Authorize Crossly">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then sign in to Crossly and approve the requested permissions. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-crossly-api" title="Call the Crossly API">
+    Let's make your first request to the Crossly API to get the connected seller. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/v1/me" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/v1/me',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Crossly integration guides
+
+- [How to register your own Crossly OAuth app](/api-integrations/crossly/how-to-register-your-own-crossly-oauth-app)
+Register an OAuth app in Crossly and get its client ID and secret.
+
+Official docs: [Crossly API](https://crossly.net/docs) · [Developer apps API](https://crossly.net/docs/ref-developer-apps) · [OpenAPI spec](https://crossly.net/openapi/seller.json)
+
+## 🧩 Pre-built syncs & actions for Crossly
+
+Enable them in your dashboard. Extend and customize to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/crossly/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- The proxy base URL is `https://crossly.net/api`, so endpoint paths start with `/v1/` (for example `/v1/listings`, `/v1/orders`, `/v1/analytics/summary`).
+- Crossposting is asynchronous: `POST /v1/listings` and `POST /v1/listings/bulk-crosspost` queue one job per marketplace. Read the listing's platform rows, or subscribe to the `listing.published` and `listing.publish_failed` webhooks, to learn the outcome.
+- Money fields use the units their names say: `...Cents` fields are integer cents, other price fields are dollars.
+- List endpoints are paginated with `page` and `limit` (max 100), and many accept `updatedSince` for incremental syncs.
+- A request a token's scopes don't cover returns `403` with code `insufficient_scope`.
+- Access tokens are short-lived JWTs; Nango refreshes them with the refresh token, which Crossly only issues when `offline_access` is requested (Nango requests it by default).
+- Crossly requires PKCE (S256) on every authorization request, which Nango sends.
+
+---
