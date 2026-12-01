@@ -7683,6 +7683,45 @@ With the flag on, a callback forwarded from your backend or sent by a `fetch` re
 
 The check covers OAuth 2 based flows, including MCP OAuth. It does not apply to App, OAuth 1, or plugin install flows.
 
+#### Connect session browser binding
+
+By default a connect session token is a bearer credential: any browser that opens a URL containing it can complete the authorization flow, and the resulting connection is attributed to the `end_user` / `tags` of whoever created the session. When your application and Nango are served from the same site, you can bind each session to the browser it was issued to with the `connect-session-browser-binding` flag:
+
+```bash
+NANGO_FLAG_PROVIDER=env
+NANGO_FEATURE_FLAG_CONNECT_SESSION_BROWSER_BINDING=true
+# Optional when NANGO_ENCRYPTION_KEY is set, the key is derived from it. Required otherwise,
+# or every connect session flow fails while the flag is on. At least 32 characters.
+NANGO_CONNECT_SESSION_BINDING_SECRET=<random-secret>
+```
+
+`POST /connect/sessions` and `POST /connect/sessions/reconnect` return a `browser_binding_token`. Your backend must set it as a cookie on the Nango host in the end user's browser before the frontend opens the flow, for example:
+
+```
+Set-Cookie: nango_connect_session_binding=<browser_binding_token>; Domain=example.com; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=1800
+```
+
+`Domain` must be the parent domain your application and Nango share. For example, use `example.com` when your application runs on `app.example.com` and Nango on `nango.example.com`. Browsers drop a cookie whose `Domain` is a different host than the one setting it.
+
+Sessions created from the Nango dashboard set the cookie themselves. If the dashboard and the public API are on different hosts (see `NANGO_DASHBOARD_API_URL` below), also set their shared parent domain:
+
+```bash
+NANGO_CONNECT_SESSION_BINDING_COOKIE_DOMAIN=example.com
+```
+
+If the two hosts share no parent domain, connections started from the dashboard fail while the flag is on. Create them from your application instead.
+
+With the flag on, a session can only be used from the browser that received the cookie. A browser holds one binding at a time, so creating a new session replaces the binding of an older one in the same browser. Connect links you share by email or chat, and connect links created by agents over MCP, stop working.
+
+The flag also enforces the OAuth state cookie check for flows started from a connect session, so the provider approval page cannot be handed to another browser either.
+
+Limits:
+
+- App, OAuth 1 and plugin install flows don't use the OAuth state cookie, so their provider approval page can still be completed in another browser
+- `/api-auth/*`, `/auth/*` and `/oauth2/auth/*` (API key, basic, client credentials and other non-redirect flows) are not bound
+
+The `env` flag provider applies the flag to every account.
+
 ### Server URL, callback URL, and custom domains
 
 Add server environment variables for the instance URL and port in the `.env` file or directly in your hosting provider:

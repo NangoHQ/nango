@@ -48,5 +48,5 @@ export const postInternalConnectSessions = asyncWrapperWithEnvironment<PostInter
         tags: endUserTags
     } satisfies PostConnectSessions['Body'];
 
-    await generateSession(res, emulatedBody, res.locals.plan, body.is_preview);
+    await generateSession(res, emulatedBody, res.locals.plan, body.is_preview, { setBindingCookie: true });
 });
