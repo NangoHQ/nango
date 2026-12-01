@@ -39,9 +39,9 @@ const toolCallResult = {
     result_size_bytes: z.number().optional(),
     result_token_estimate: z.number().optional(),
     call_duration_ms: z.number().optional(),
-    // Set when the session stores results for nango_query_result. A later nango_query_result call carries it as queried_result_id.
+    // Set when the agent got an id for the result. A later nango_query_result call carries it as queried_result_id. A small result is
+    // written after the call returns, so its id does not confirm the write. nango.agentSession.results.stored counts failed writes.
     result_id: z.string().optional(),
-    is_result_stored: z.boolean().optional(),
     is_result_truncated: z.boolean().optional(),
     full_result_size_bytes: z.number().optional()
 };

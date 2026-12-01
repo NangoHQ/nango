@@ -642,7 +642,6 @@ describe('measureAgentSessionToolCall', () => {
 
         expect(onlyEvent().properties).toMatchObject({
             result_id: 'result-1',
-            is_result_stored: true,
             is_result_truncated: true,
             full_result_size_bytes: 5_000,
             result_size_bytes: 100
@@ -656,7 +655,7 @@ describe('measureAgentSessionToolCall', () => {
         });
 
         const { properties } = onlyEvent();
-        expect(properties).toMatchObject({ is_result_stored: false, is_result_truncated: false, full_result_size_bytes: 100 });
+        expect(properties).toMatchObject({ is_result_truncated: false, full_result_size_bytes: 100 });
         expect(properties).not.toHaveProperty('result_id');
     });
 
@@ -687,7 +686,7 @@ describe('measureAgentSessionToolCall', () => {
             trackAgentSessionToolCall({ session, integrationId: 'notion', toolName: 'read_doc' })
         );
 
-        expect(onlyEvent().properties).not.toHaveProperty('is_result_stored');
+        expect(onlyEvent().properties).not.toHaveProperty('full_result_size_bytes');
     });
 
     it('still sends the duration when the call throws', async () => {
