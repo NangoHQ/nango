@@ -71,9 +71,7 @@ Register an OAuth app in Crossly and get its client ID and secret.
 
 Official docs: [Crossly API](https://crossly.net/docs) · [Developer apps API](https://crossly.net/docs/ref-developer-apps) · [OpenAPI spec](https://crossly.net/openapi/seller.json)
 
-## 🧩 Pre-built syncs & actions for Crossly
-
-Enable them in your dashboard. Extend and customize to fit your needs.
+## 🧩 Pre-built syncs & tools for Crossly
 
 import PreBuiltUseCases from "/snippets/generated/crossly/PreBuiltUseCases.mdx"
 
@@ -88,5 +86,6 @@ import PreBuiltUseCases from "/snippets/generated/crossly/PreBuiltUseCases.mdx"
 - A request a token's scopes don't cover returns `403` with code `insufficient_scope`.
 - Access tokens are short-lived JWTs; Nango refreshes them with the refresh token, which Crossly only issues when `offline_access` is requested (Nango requests it by default).
 - Crossly requires PKCE (S256) on every authorization request, which Nango sends.
+- Nango sends `resource=https://crossly.net/api/v1` (RFC 8707) on the authorize, token and refresh requests, so access tokens carry `aud` = `https://crossly.net/api/v1`, which the API requires.
 
 ---

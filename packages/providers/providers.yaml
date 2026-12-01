@@ -11158,10 +11158,13 @@ crossly:
     scope_separator: ' '
     authorization_params:
         response_type: code
+        resource: https://crossly.net/api/v1
     token_params:
         grant_type: authorization_code
+        resource: https://crossly.net/api/v1
     refresh_params:
         grant_type: refresh_token
+        resource: https://crossly.net/api/v1
     proxy:
         base_url: https://crossly.net/api
     docs: https://nango.dev/docs/api-integrations/crossly
@@ -11183,6 +11186,7 @@ crossly-mcp:
     scope_separator: ' '
     authorization_params:
         response_type: code
+        resource: https://crossly.net/mcp
     registration_params:
         response_types:
             - code
@@ -11191,8 +11195,10 @@ crossly-mcp:
             - refresh_token
     token_params:
         grant_type: authorization_code
+        resource: https://crossly.net/mcp
     refresh_params:
         grant_type: refresh_token
+        resource: https://crossly.net/mcp
     mcp_endpoint: /mcp
     proxy:
         base_url: https://crossly.net

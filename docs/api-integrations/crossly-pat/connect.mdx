@@ -20,7 +20,7 @@ This guide will show you how to get it.
 1. Sign in to [Crossly](https://crossly.net/login).
 2. Go to **Settings** -> **API & developers** -> **Personal Access Tokens** and select **New token** (or open [crossly.net/settings/api/tokens/new](https://crossly.net/settings/api/tokens/new)).
 3. Enter a name, choose an expiry, and select only the scopes the app needs (for example `listings:read`, `inventory:read`, `orders:read`).
-4. Create the token and copy it. It starts with `crossly_pat_live_` and is shown only once.
+4. Create the token and copy it. It is shown only once. Tokens for live stores start with `crossly_pat_live_`; sandbox tokens start with `crossly_pat_test_` and don't work against live stores (this integration calls `https://crossly.net`).
 
 ### Step 2: Enter your token in the Connect UI
 
