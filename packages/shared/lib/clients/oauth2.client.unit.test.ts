@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import { logContextGetter } from '@nangohq/logs';
 
+import { envs } from '../env.js';
 import { assertSafeOAuthUrl, getOAuthSafeHttpAgents } from '../services/proxy/outbound-policy.js';
 import { getFreshOAuth2Credentials, getSimpleOAuth2ClientConfig } from './oauth2.client.js';
 
@@ -117,6 +118,51 @@ describe('getSimpleOAuth2ClientConfig', () => {
         expect(cfg.client.secret).toBe('');
         const authorizeUrl = new AuthorizationCode(cfg).authorizeURL({ redirect_uri: 'https://cb', state: 's' });
         expect(authorizeUrl).not.toContain('MIIEvQIBADAN');
+    });
+
+    // simple-oauth2 joins host and path with `new URL(path, host)`, which can't round-trip a path starting with `//`.
+    describe('protocol-relative paths', () => {
+        const salesforce = makeProvider({
+            token_url: 'https://${connectionConfig.hostname}/services/oauth2/token || https://login.salesforce.com/services/oauth2/token',
+            authorization_url: 'https://${connectionConfig.hostname}/services/oauth2/authorize || https://login.salesforce.com/services/oauth2/authorize'
+        });
+
+        afterEach(() => {
+            envs.NANGO_URL_INTERPOLATION = 'strict';
+        });
+
+        it('rejects a whole-host value with an empty path segment', () => {
+            expect(() => getSimpleOAuth2ClientConfig(makeConfig(), salesforce, { hostname: 'acme.my.salesforce.com//other.example' })).toThrow(
+                'Invalid URL after interpolation'
+            );
+        });
+
+        it('rejects it under NANGO_URL_INTERPOLATION=legacy too', () => {
+            envs.NANGO_URL_INTERPOLATION = 'legacy';
+            expect(() => getSimpleOAuth2ClientConfig(makeConfig(), salesforce, { hostname: 'acme.my.salesforce.com//other.example' })).toThrow(
+                expect.objectContaining({ type: 'provider_host_not_allowed' })
+            );
+        });
+
+        it('rejects a whole URL value whose path starts with //', () => {
+            const zoho = makeProvider({
+                token_url: 'https://accounts.zoho.${connectionConfig.extension}/oauth/v2/token || ${connectionConfig.accounts-server}/oauth/v2/token'
+            });
+            expect(() => getSimpleOAuth2ClientConfig(makeConfig(), zoho, { 'accounts-server': 'https://accounts.zoho.eu//other.example' })).toThrow(
+                expect.objectContaining({ type: 'provider_host_not_allowed' })
+            );
+        });
+
+        it('builds the authorize URL from a whole-host value that carries a scheme', () => {
+            const amazon = makeProvider({
+                token_url: 'https://api.amazon.com/auth/o2/token',
+                authorization_url: 'https://${connectionConfig.domain}/apps/authorize/consent'
+            });
+            const cfg = getSimpleOAuth2ClientConfig(makeConfig(), amazon, { domain: 'https://sellercentral.amazon.com' });
+            const authorizeUrl = new AuthorizationCode(cfg).authorizeURL({ redirect_uri: 'https://cb', state: 's' });
+            expect(new URL(authorizeUrl).host).toBe('sellercentral.amazon.com');
+            expect(new URL(authorizeUrl).pathname).toBe('/apps/authorize/consent');
+        });
     });
 
     describe('zoho token host', () => {
