@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { catalogStore } from '@nangohq/shared';
 
@@ -15,6 +15,10 @@ function providerWithSyncsAndActions() {
 }
 
 describe('Flow service tests', () => {
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
     it('should get a provider templates as standard config', () => {
         const templates = providerWithSyncsAndActions();
 
@@ -34,6 +38,23 @@ describe('Flow service tests', () => {
         const templates = providerWithSyncsAndActions();
 
         expect(flowService.getProviderTemplates(templates.providerConfigKey)).toStrictEqual(templates);
+    });
+
+    it('should convert a provider once until the store reads it again', () => {
+        const { providerConfigKey } = providerWithSyncsAndActions();
+        const entry = catalogStore.getEntry(providerConfigKey);
+        if (!entry) {
+            throw new Error('expected a catalog entry');
+        }
+        const getEntry = vi.spyOn(catalogStore, 'getEntry').mockReturnValue(entry);
+
+        const first = flowService.getProviderTemplates(providerConfigKey);
+        const second = flowService.getProviderTemplates(providerConfigKey);
+        expect(second?.syncs[0]).toBe(first?.syncs[0]);
+        expect(second?.syncs).not.toBe(first?.syncs);
+
+        getEntry.mockReturnValue({ ...entry });
+        expect(flowService.getProviderTemplates(providerConfigKey)?.syncs[0]).not.toBe(first?.syncs[0]);
     });
 
     it('should get flow by integration and name', () => {

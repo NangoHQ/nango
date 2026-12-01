@@ -51,11 +51,12 @@ export interface CatalogSource {
 
 export class CatalogReader {
     private providersByUuid: Map<string, string> | undefined;
+    private readonly catalogs = new WeakMap<FlowZeroJson, ProviderCatalog>();
 
     constructor(private readonly source: CatalogSource) {}
 
     public listEntries(provider: string): CatalogEntry[] {
-        return this.load(provider).entries;
+        return [...this.load(provider).entries];
     }
 
     public getEntry(provider: string, name: string): CatalogEntry | undefined {
@@ -94,7 +95,7 @@ export class CatalogReader {
     }
 
     public listActions(provider: string): CatalogAction[] {
-        return this.load(provider).actions;
+        return [...this.load(provider).actions];
     }
 
     public getAction(provider: string, name: string): CatalogAction | undefined {
@@ -108,6 +109,16 @@ export class CatalogReader {
             return { entries: [], actions: [], byName: new Map(), byUuid: new Map() };
         }
 
+        const cached = this.catalogs.get(integration);
+        if (cached) {
+            return cached;
+        }
+        const catalog = this.build(provider, integration);
+        this.catalogs.set(integration, catalog);
+        return catalog;
+    }
+
+    private build(provider: string, integration: FlowZeroJson): ProviderCatalog {
         const folder = integration.symLinkTargetName ?? provider;
         const actions = loadActions(integration, folder);
         const functions: CatalogFunctionDefinition[] = (integration.functions ?? []).map((item) => ({
