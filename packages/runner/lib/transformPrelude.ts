@@ -191,7 +191,7 @@ export const transformPrelude = `(() => {
         throw new TypeError('The input must be an ArrayBuffer or a typed array');
     }
 
-    const UTF8_LABELS = ['utf-8', 'utf8', 'unicode-1-1-utf-8'];
+    const UTF8_LABELS = ['unicode-1-1-utf-8', 'unicode11utf8', 'unicode20utf8', 'utf-8', 'utf8', 'x-unicode20utf8'];
 
     class TextEncoder {
         get encoding() {

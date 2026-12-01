@@ -168,6 +168,17 @@ describe('exec in transform mode', () => {
             });
         });
 
+        it('accepts every UTF-8 label and rejects other encodings', async () => {
+            const res = await run(`
+                const labels = ['unicode-1-1-utf-8', 'unicode11utf8', 'unicode20utf8', 'UTF-8', ' utf8 ', 'x-unicode20utf8'];
+                let latin1;
+                try { new TextDecoder('latin1'); } catch (error) { latin1 = error.name; }
+                return { encodings: labels.map((label) => new TextDecoder(label).encoding), latin1 };
+            `);
+
+            expect(res.unwrap().output).toEqual({ encodings: Array(6).fill('utf-8'), latin1: 'RangeError' });
+        });
+
         it('reads cursors and repeated keys out of a query string', async () => {
             const res = await run(
                 `const params = new URLSearchParams(result.next.split('?')[1]);
