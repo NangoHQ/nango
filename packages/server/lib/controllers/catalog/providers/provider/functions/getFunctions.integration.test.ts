@@ -76,7 +76,7 @@ describe(`GET ${route}`, () => {
 
     it('matches the provider function counts for each type filter', async () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
-        const provider = await api.fetch('/catalog/providers/:provider', { method: 'GET', params: { provider: 'google-calendar' } });
+        const provider = await api.fetch('/catalog/providers/:provider', { method: 'GET', token: apiKey.secret, params: { provider: 'google-calendar' } });
         const tools = await api.fetch(route, {
             method: 'GET',
             token: apiKey.secret,
@@ -102,7 +102,7 @@ describe(`GET ${route}`, () => {
     it('returns catalog tools for type=tool, matching the provider tool count', async () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
         const provider = findProviderWithCatalogTool();
-        const catalogProvider = await api.fetch('/catalog/providers/:provider', { method: 'GET', params: { provider } });
+        const catalogProvider = await api.fetch('/catalog/providers/:provider', { method: 'GET', token: apiKey.secret, params: { provider } });
         const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider }, query: { type: 'tool', limit: 100 } });
 
         isSuccess(catalogProvider.json);
