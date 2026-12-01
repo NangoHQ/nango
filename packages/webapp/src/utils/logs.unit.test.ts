@@ -26,8 +26,8 @@ describe('liveDisplayPeriod', () => {
 
     it('slides a custom range to end now, keeping its length', () => {
         vi.useFakeTimers({ now: new Date('2026-11-30T10:00:00Z') });
-        const stored = { from: new Date('2026-11-20T10:00:00Z'), to: new Date('2026-11-21T10:00:00Z') };
-        expect(liveDisplayPeriod(true, stored)).toEqual({ from: new Date('2026-11-29T10:00:00Z'), to: new Date('2026-11-30T10:00:00Z') });
+        const stored = { from: new Date('2026-11-20T10:00:00Z'), to: new Date('2026-11-22T10:00:00Z') };
+        expect(liveDisplayPeriod(true, stored)).toEqual({ from: new Date('2026-11-28T10:00:00Z'), to: new Date('2026-11-30T10:00:00Z') });
     });
 
     it('returns the stored window when paused', () => {
