@@ -8,8 +8,10 @@ const FREE_PLAN_CODES = ['free', 'free-uncapped', 'startup-deal'];
  * Marks accounts that already converted before conversion tracking shipped, so they never send a "first" conversion.
  * Idempotent: only fills markers that are still empty.
  *
- * - first_paid_plan_at: the account is on a paid plan now, or it is back on `free` after paying. `orb_subscribed_at` is
- *   set on the first move off `free` and never cleared, so a free account that has it once paid.
+ * - first_paid_plan_at: the account is on a paid plan now, or it is back on `free` after paying. A free account counts as
+ *   having paid only with both `orb_subscribed_at` (set on any first move off `free`, never cleared) and a
+ *   `stripe_customer_id` (created when a card is added, which every self-serve paid upgrade requires, never cleared).
+ *   `orb_subscribed_at` alone is also set by free -> startup-deal, which is a free plan, so it isn't enough.
  * - first_integration_at: the account has ever created an integration, in any environment, deleted ones and Agent
  *   Playground ones included, the same rule the runtime uses.
  *
@@ -23,7 +25,10 @@ async function backfillConversionMarkers(knex) {
           AND EXISTS (
               SELECT 1 FROM plans p
               WHERE p.account_id = a.id
-                AND (p.name <> ALL(?::text[]) OR (p.name = 'free' AND p.orb_subscribed_at IS NOT NULL))
+                AND (
+                    p.name <> ALL(?::text[])
+                    OR (p.name = 'free' AND p.orb_subscribed_at IS NOT NULL AND p.stripe_customer_id IS NOT NULL)
+                )
           )
         `,
         [FREE_PLAN_CODES]

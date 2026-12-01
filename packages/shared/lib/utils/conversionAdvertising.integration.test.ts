@@ -6,6 +6,7 @@ import db, { multipleMigrations } from '@nangohq/database';
 
 import { createConfigSeed } from '../seeders/config.seeder.js';
 import { seedAccountEnvAndUser } from '../seeders/global.seeder.js';
+import { handlePlanChanged } from '../services/plans/plans.js';
 import { firstIntegrationProperties, firstPaidPlanProperties } from './conversionAdvertising.js';
 
 import type { Knex } from '@nangohq/database';
@@ -86,8 +87,10 @@ describe('backfillConversionMarkers', () => {
         expect((await markers(account.id)).first_paid_plan_at).not.toBeNull();
     });
 
-    it('marks accounts back on free that paid before', async () => {
-        const { account } = await seedAccountEnvAndUser({ plan: { name: 'free', orb_subscribed_at: new Date('2026-01-01') } });
+    it('marks accounts back on free that paid before (card on file and a past move off free)', async () => {
+        const { account } = await seedAccountEnvAndUser({
+            plan: { name: 'free', orb_subscribed_at: new Date('2026-01-01'), stripe_customer_id: 'cus_test_paid_before' }
+        });
         await backfillConversionMarkers(db.knex);
         expect((await markers(account.id)).first_paid_plan_at).not.toBeNull();
     });
@@ -100,6 +103,25 @@ describe('backfillConversionMarkers', () => {
         for (const account of accounts) {
             expect((await markers(account.id)).first_paid_plan_at).toBeNull();
         }
+    });
+
+    it('does not mark free -> startup-deal -> free as paid, so the first real paid upgrade still counts', async () => {
+        const { account } = await seedAccountEnvAndUser();
+        // The real plan-change path: free -> startup-deal sets orb_subscribed_at even though startup-deal is free.
+        (await handlePlanChanged(db.knex, account, { newPlanCode: 'startup-deal', orbSubscriptionId: 'sub_test_startup' })).unwrap();
+        (await handlePlanChanged(db.knex, account, { newPlanCode: 'free', orbSubscriptionId: 'sub_test_startup' })).unwrap();
+        const plan = await db
+            .knex<{ account_id: number; name: string; orb_subscribed_at: Date | null }>('plans')
+            .select('name', 'orb_subscribed_at')
+            .where({ account_id: account.id })
+            .first();
+        expect(plan).toMatchObject({ name: 'free' });
+        expect(plan?.orb_subscribed_at).not.toBeNull();
+
+        await backfillConversionMarkers(db.knex);
+        expect((await markers(account.id)).first_paid_plan_at).toBeNull();
+
+        expect((await firstPaidPlanProperties(account.id, 'pay-as-you-go')).is_first_paid_plan).toBe(true);
     });
 
     it('marks accounts with any integration, Agent Playground ones included, like the runtime claim', async () => {
