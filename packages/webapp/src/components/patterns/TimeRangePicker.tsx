@@ -54,23 +54,26 @@ function withTime(day: Date, time: string): Date {
 
 interface DraftError {
     message: string;
-    onEnd: boolean;
+    field: 'from' | 'to' | null;
 }
 
 function applyDraft(draft: Draft, earliest: Date, now: Date, expiredError: string): Extract<TimeRange, { kind: 'fixed' }> | { error: DraftError } {
     const fromDay = draft.days?.from;
     const toDay = draft.days?.to ?? fromDay;
     if (!fromDay || !toDay || !draft.fromTime || !draft.toTime) {
-        return { error: { message: 'Pick a start and end', onEnd: false } };
+        return { error: { message: 'Pick a start and end', field: null } };
     }
     const from = withTime(fromDay, draft.fromTime);
     const to = endWithTime(toDay, draft.toTime);
     if (to <= earliest) {
-        return { error: { message: expiredError, onEnd: true } };
+        return { error: { message: expiredError, field: 'to' } };
+    }
+    if (from >= now) {
+        return { error: { message: 'The start must be in the past', field: 'from' } };
     }
     const range = { kind: 'fixed' as const, from: from < earliest ? earliest : from, to: to > now ? now : to };
     if (range.from >= range.to) {
-        return { error: { message: 'The end must be after the start', onEnd: true } };
+        return { error: { message: 'The end must be after the start', field: 'to' } };
     }
     return range;
 }
@@ -198,13 +201,14 @@ export const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChang
                                         day={draft.days?.from}
                                         time={draft.fromTime}
                                         onTimeChange={(fromTime) => editDraft({ fromTime })}
+                                        errorId={error?.field === 'from' ? errorId : undefined}
                                     />
                                     <DateTimeRow
                                         label="To"
                                         day={draft.days?.to ?? draft.days?.from}
                                         time={draft.toTime}
                                         onTimeChange={(toTime) => editDraft({ toTime })}
-                                        errorId={error?.onEnd ? errorId : undefined}
+                                        errorId={error?.field === 'to' ? errorId : undefined}
                                     />
                                 </div>
                                 {error && (
