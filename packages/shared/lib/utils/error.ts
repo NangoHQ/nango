@@ -750,6 +750,16 @@ export class NangoError extends NangoInternalError {
                 this.message = 'The inline code is not a valid function body';
                 break;
 
+            case 'inline_function_timeout':
+                this.status = 400;
+                this.message = 'The inline code ran longer than allowed';
+                break;
+
+            case 'inline_function_unsettled':
+                this.status = 400;
+                this.message = 'The inline code awaited something that never settles';
+                break;
+
             case 'agent_session_result_not_found':
                 this.status = 404;
                 this.message = 'The stored agent session result was not found';
