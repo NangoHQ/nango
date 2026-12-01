@@ -121,6 +121,11 @@ export const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChang
         setDraft({ days, fromTime: '00:00', toTime: END_OF_DAY });
     };
 
+    const editDraft = (times: Partial<Pick<Draft, 'fromTime' | 'toTime'>>) => {
+        setError(null);
+        setDraft((prev) => ({ ...prev, ...times }));
+    };
+
     return (
         <Popover open={open} onOpenChange={onOpenChange}>
             <Tooltip>
@@ -181,17 +186,12 @@ export const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChang
                                 disabled={[{ before: startOfDay(earliest) }, { after: endOfDay(now) }]}
                             />
                             <div className="flex w-full items-center justify-between gap-6">
-                                <DateTimeRow
-                                    label="From"
-                                    day={draft.days?.from}
-                                    time={draft.fromTime}
-                                    onTimeChange={(fromTime) => setDraft((prev) => ({ ...prev, fromTime }))}
-                                />
+                                <DateTimeRow label="From" day={draft.days?.from} time={draft.fromTime} onTimeChange={(fromTime) => editDraft({ fromTime })} />
                                 <DateTimeRow
                                     label="To"
                                     day={draft.days?.to ?? draft.days?.from}
                                     time={draft.toTime}
-                                    onTimeChange={(toTime) => setDraft((prev) => ({ ...prev, toTime }))}
+                                    onTimeChange={(toTime) => editDraft({ toTime })}
                                 />
                             </div>
                         </div>
