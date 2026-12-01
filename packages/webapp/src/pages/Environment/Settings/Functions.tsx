@@ -1,7 +1,5 @@
 import { useState } from 'react';
 
-import { InlineCode } from '@nangohq/design-system';
-
 import { KeyValueInput } from '@/components/patterns/KeyValueInput';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useEnvironment, usePostVariables } from '../../../hooks/useEnvironment';
@@ -65,9 +63,7 @@ export const Functions: React.FC = () => {
                 setResetKey((k) => k + 1);
             }}
         >
-            <p className="type-text-regular-sm text-text-secondary">
-                Values your functions read at runtime with <InlineCode>nango.getEnvironmentVariables()</InlineCode>.
-            </p>
+            <p className="type-text-regular-sm text-text-secondary">Available to your functions at runtime. Values are encrypted and hidden once saved.</p>
             <KeyValueInput
                 key={resetKey}
                 initialValues={vars}
