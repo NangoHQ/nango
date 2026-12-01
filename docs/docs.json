@@ -537,6 +537,15 @@
                         ]
                       },
                       {
+                        "group": "Catalog",
+                        "pages": [
+                          "reference/backend/http-api/catalog/list-providers",
+                          "reference/backend/http-api/catalog/get-provider",
+                          "reference/backend/http-api/catalog/list-functions",
+                          "reference/backend/http-api/catalog/get-function"
+                        ]
+                      },
+                      {
                         "group": "Providers",
                         "pages": [
                           "reference/backend/http-api/providers/list",
