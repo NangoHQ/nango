@@ -15,6 +15,8 @@ const logger = getLogger('cron.lambdaKeepWarm');
 
 const cronMinutes = envs.CRON_LAMBDA_KEEP_WARM_EVERY_MINUTES;
 
+let inFlight: { done: Promise<void>; controller: AbortController } | undefined;
+
 export function lambdaKeepWarmCron(): void {
     if (!useLambdaKeepWarm) {
         logger.info('Lambda keep-warm cron skipped - lambda keep-warm not enabled');
@@ -26,24 +28,75 @@ export function lambdaKeepWarmCron(): void {
     }
 
     cron.schedule(`*/${cronMinutes} * * * *`, () => {
-        (async () => {
-            const start = Date.now();
-            try {
-                await exec();
-            } catch (err) {
-                report(new Error('cron_failed_lambda_keep_warm', { cause: err }));
-            } finally {
-                metrics.duration(metrics.Types.CRON_LAMBDA_KEEP_WARM, Date.now() - start);
-                logger.info('✅ done');
-            }
-        })().catch((err: unknown) => {
-            logger.error('Failed to execute lambdaKeepWarm cron job');
-            report(new Error('cron_failed_lambda_keep_warm', { cause: err }));
-        });
+        void startRun();
     });
 }
 
-export async function exec(): Promise<void> {
+/**
+ * Runs exec() and tracks it as the in-flight run so shutdown can drain it.
+ * Exported for tests; production runs go through the cron schedule.
+ */
+export function startRun(): Promise<void> {
+    const controller = new AbortController();
+    const done = (async () => {
+        const start = Date.now();
+        try {
+            await exec({ signal: controller.signal });
+        } catch (err) {
+            report(new Error('cron_failed_lambda_keep_warm', { cause: err }));
+        } finally {
+            metrics.duration(metrics.Types.CRON_LAMBDA_KEEP_WARM, Date.now() - start);
+            logger.info('✅ done');
+        }
+    })().catch((err: unknown) => {
+        logger.error('Failed to execute lambdaKeepWarm cron job');
+        report(new Error('cron_failed_lambda_keep_warm', { cause: err }));
+    });
+
+    const run = { done, controller };
+    inFlight = run;
+    void done.finally(() => {
+        if (inFlight === run) {
+            inFlight = undefined;
+        }
+    });
+    return done;
+}
+
+/**
+ * Called during shutdown, before the pubsub transport is disconnected.
+ * Waits up to `timeoutMs` for an in-flight run to finish, then aborts it so it stops publishing.
+ */
+export async function drainLambdaKeepWarm(timeoutMs: number): Promise<void> {
+    const run = inFlight;
+    if (!run) {
+        return;
+    }
+
+    logger.info('Waiting for in-flight run to finish', { timeoutMs });
+    if (await settlesWithin(run.done, timeoutMs)) {
+        return;
+    }
+
+    logger.warning('In-flight run did not finish in time, aborting', { timeoutMs });
+    run.controller.abort();
+    // The loop stops after its current publish; don't let a hung publish block shutdown.
+    await settlesWithin(run.done, 1000);
+}
+
+async function settlesWithin(promise: Promise<void>, ms: number): Promise<boolean> {
+    let timer: NodeJS.Timeout | undefined;
+    const timeout = new Promise<false>((resolve) => {
+        timer = setTimeout(() => resolve(false), ms);
+    });
+    try {
+        return await Promise.race([promise.then(() => true as const), timeout]);
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+export async function exec({ signal }: { signal?: AbortSignal } = {}): Promise<void> {
     const locking = await getLocking();
 
     await tracer.trace<Promise<void>>('nango.server.cron.lambdaKeepWarm', async (span) => {
@@ -92,7 +145,12 @@ export async function exec(): Promise<void> {
                     });
                 });
 
-            for (const row of rows) {
+            for (const [i, row] of rows.entries()) {
+                if (signal?.aborted) {
+                    logger.warning('Aborted, skipping remaining environments', { published: i, skipped: rows.length - i });
+                    span.setTag('aborted', true);
+                    break;
+                }
                 const res = await pubsub.publisher.publish({
                     subject: 'lambda_keep_warm',
                     type: 'lambda_keep_warm.invoke',
