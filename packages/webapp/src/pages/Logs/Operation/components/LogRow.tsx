@@ -1,6 +1,6 @@
 import { format } from 'date-fns';
 import { Globe, MessageSquare } from 'lucide-react';
-import { useMemo } from 'react';
+import { Fragment, useMemo } from 'react';
 
 import { StatusIndicator, Tooltip, TooltipContent, TooltipTrigger } from '@nangohq/design-system';
 
@@ -65,6 +65,15 @@ function splitUrl(url: string): [head: string, lastSegment: string, query: strin
     return [path.slice(0, lastSlash), path.slice(lastSlash), query];
 }
 
+function breakableUrl(url: string): React.ReactNode {
+    return url.split(/(?<=[/.?&=-])/).map((part, index) => (
+        <Fragment key={index}>
+            {index > 0 && <wbr />}
+            {part}
+        </Fragment>
+    ));
+}
+
 const StatusCode: React.FC<{ code: number }> = ({ code }) => <span className={code >= 400 ? 'text-text-danger' : 'text-text-success'}>{code}</span>;
 
 const HttpSummary: React.FC<{ message: MessageRow }> = ({ message }) => {
@@ -114,14 +123,14 @@ export const LogRow: React.FC<{
                 <span className={cn('min-w-0 select-text pl-5.5 -indent-5.5', isHttp ? 'type-code-regular-sm' : 'type-text-regular-sm', 'leading-5')}>
                     {icon}
                     {isHttp && message.request ? (
-                        <span className="break-all type-code-regular-sm leading-5 text-text-secondary" data-ph-mask>
+                        <span className="break-words type-code-regular-sm leading-5 text-text-secondary" data-ph-mask>
                             <span className="text-text-strong">{message.request.method}</span>{' '}
                             {message.response?.code !== undefined && (
                                 <>
                                     <StatusCode code={message.response.code} />{' '}
                                 </>
                             )}
-                            {message.request.url}
+                            {breakableUrl(message.request.url)}
                         </span>
                     ) : (
                         <span className="whitespace-pre-wrap break-words type-text-regular-sm leading-5 text-text-default" data-ph-mask>
