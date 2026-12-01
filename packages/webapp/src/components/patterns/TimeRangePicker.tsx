@@ -1,6 +1,6 @@
 import { addDays, addMonths, endOfDay, format, startOfDay, startOfMonth } from 'date-fns';
 import { Calendar as CalendarIcon, Check, Clock, Info } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 
 import { Badge, Button, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, Tooltip, TooltipContent, TooltipTrigger } from '@nangohq/design-system';
 
@@ -52,20 +52,25 @@ function withTime(day: Date, time: string): Date {
     return date;
 }
 
-function applyDraft(draft: Draft, earliest: Date, now: Date, expiredError: string): Extract<TimeRange, { kind: 'fixed' }> | { error: string } {
+interface DraftError {
+    message: string;
+    onEnd: boolean;
+}
+
+function applyDraft(draft: Draft, earliest: Date, now: Date, expiredError: string): Extract<TimeRange, { kind: 'fixed' }> | { error: DraftError } {
     const fromDay = draft.days?.from;
     const toDay = draft.days?.to ?? fromDay;
     if (!fromDay || !toDay || !draft.fromTime || !draft.toTime) {
-        return { error: 'Pick a start and end' };
+        return { error: { message: 'Pick a start and end', onEnd: false } };
     }
     const from = withTime(fromDay, draft.fromTime);
     const to = endWithTime(toDay, draft.toTime);
     if (to <= earliest) {
-        return { error: expiredError };
+        return { error: { message: expiredError, onEnd: true } };
     }
     const range = { kind: 'fixed' as const, from: from < earliest ? earliest : from, to: to > now ? now : to };
     if (range.from >= range.to) {
-        return { error: 'The end must be after the start' };
+        return { error: { message: 'The end must be after the start', onEnd: true } };
     }
     return range;
 }
@@ -74,7 +79,8 @@ export const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChang
     const [open, setOpen] = useState(false);
     const [draft, setDraft] = useState<Draft>(() => draftFrom(value, retentionStart(retentionDays)));
     const [openedWith, setOpenedWith] = useState<Draft>(draft);
-    const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState<DraftError | null>(null);
+    const errorId = useId();
     const [month, setMonth] = useState<Date>(() => new Date());
 
     const now = new Date();
@@ -185,21 +191,34 @@ export const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChang
                                 endMonth={now}
                                 disabled={[{ before: startOfDay(earliest) }, { after: endOfDay(now) }]}
                             />
-                            <div className="flex w-full items-center justify-between gap-6">
-                                <DateTimeRow label="From" day={draft.days?.from} time={draft.fromTime} onTimeChange={(fromTime) => editDraft({ fromTime })} />
-                                <DateTimeRow
-                                    label="To"
-                                    day={draft.days?.to ?? draft.days?.from}
-                                    time={draft.toTime}
-                                    onTimeChange={(toTime) => editDraft({ toTime })}
-                                />
+                            <div className="flex w-full flex-col gap-1.5">
+                                <div className="flex items-center justify-between gap-6">
+                                    <DateTimeRow
+                                        label="From"
+                                        day={draft.days?.from}
+                                        time={draft.fromTime}
+                                        onTimeChange={(fromTime) => editDraft({ fromTime })}
+                                    />
+                                    <DateTimeRow
+                                        label="To"
+                                        day={draft.days?.to ?? draft.days?.from}
+                                        time={draft.toTime}
+                                        onTimeChange={(toTime) => editDraft({ toTime })}
+                                        errorId={error?.onEnd ? errorId : undefined}
+                                    />
+                                </div>
+                                {error && (
+                                    <p id={errorId} role="alert" className="type-text-regular-xs text-text-danger">
+                                        {error.message}
+                                    </p>
+                                )}
                             </div>
                         </div>
                     </div>
                     <div className="flex items-center gap-2 border-t border-border-muted px-3 py-2">
-                        <Info className={cn('size-3.5 shrink-0', error ? 'text-icon-danger' : 'text-icon-secondary')} />
-                        <p className={cn('grow type-text-regular-xs', error ? 'text-text-danger' : 'text-text-muted')}>
-                            {error ?? `${noun} are kept for ${retentionDays} days · times in ${utcOffsetLabel(now)}`}
+                        <Info className="size-3.5 shrink-0 text-icon-secondary" />
+                        <p className="grow type-text-regular-xs text-text-muted">
+                            {noun} are kept for {retentionDays} days · times in {utcOffsetLabel(now)}
                         </p>
                         <Button type="button" variant="ghost" size="sm" onClick={() => setOpen(false)}>
                             Cancel
@@ -214,22 +233,24 @@ export const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChang
     );
 };
 
-const DateTimeRow: React.FC<{ label: string; day: Date | undefined; time: string; onTimeChange: (value: string) => void }> = ({
-    label,
-    day,
-    time,
-    onTimeChange
-}) => (
+interface TimeFieldProps {
+    label: string;
+    time: string;
+    onTimeChange: (value: string) => void;
+    errorId?: string | undefined;
+}
+
+const DateTimeRow: React.FC<TimeFieldProps & { day: Date | undefined }> = ({ day, ...field }) => (
     <div className="flex items-center gap-2">
-        <span className="type-text-regular-sm text-text-secondary">{label}</span>
+        <span className="type-text-regular-sm text-text-secondary">{field.label}</span>
         <span className={cn('type-text-regular-sm tabular-nums', day ? 'text-text-strong' : 'text-text-muted')}>
             {day ? format(day, 'MMM d, yyyy') : 'Pick a day'}
         </span>
-        <TimeInput label={label} time={time} onTimeChange={onTimeChange} />
+        <TimeInput {...field} />
     </div>
 );
 
-const TimeInput: React.FC<{ label: string; time: string; onTimeChange: (value: string) => void }> = ({ label, time, onTimeChange }) => {
+const TimeInput: React.FC<TimeFieldProps> = ({ label, time, onTimeChange, errorId }) => {
     const ref = useRef<HTMLInputElement>(null);
 
     const openPicker = () => {
@@ -248,7 +269,15 @@ const TimeInput: React.FC<{ label: string; time: string; onTimeChange: (value: s
     return (
         <div className="w-fit [&_input::-webkit-calendar-picker-indicator]:hidden">
             <InputGroup size="sm">
-                <InputGroupInput ref={ref} type="time" value={time} onChange={(e) => onTimeChange(e.target.value)} aria-label={`${label} time`} />
+                <InputGroupInput
+                    ref={ref}
+                    type="time"
+                    value={time}
+                    onChange={(e) => onTimeChange(e.target.value)}
+                    aria-label={`${label} time`}
+                    aria-invalid={errorId ? true : undefined}
+                    aria-describedby={errorId}
+                />
                 <InputGroupAddon align="inline-end">
                     <InputGroupButton label={`Pick ${label.toLowerCase()} time`} onClick={openPicker}>
                         <Clock />
