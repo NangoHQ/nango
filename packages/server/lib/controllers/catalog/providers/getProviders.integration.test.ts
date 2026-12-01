@@ -1,10 +1,10 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import db from '@nangohq/database';
-import { seeders } from '@nangohq/shared';
+import { customerKeyService, seeders } from '@nangohq/shared';
 
 import providerService from '../../../services/provider.service.js';
-import { isError, isSuccess, runServer } from '../../../utils/tests.js';
+import { isError, isSuccess, runServer, shouldBeProtected } from '../../../utils/tests.js';
 
 const route = '/catalog/providers';
 let api: Awaited<ReturnType<typeof runServer>>;
@@ -17,8 +17,41 @@ describe(`GET ${route}`, () => {
         api.server.close();
     });
 
-    it('lists providers without authentication, sorted by slug', async () => {
+    it('requires an API key', async () => {
         const res = await api.fetch(route, { method: 'GET', query: {} });
+
+        shouldBeProtected(res);
+    });
+
+    it('accepts a key without a specific scope', async () => {
+        const seed = await seeders.seedAccountEnvAndUser();
+        await db
+            .knex('customer_keys')
+            .where('id', seed.apiKey.id)
+            .update({ scopes: ['environment:connections:read'] });
+
+        const res = await api.fetch(route, { method: 'GET', token: seed.apiKey.secret, query: {} });
+
+        expect(res.res.status).toBe(200);
+        isSuccess(res.json);
+    });
+
+    it('denies an account-only key without an environment binding', async () => {
+        const { account } = await seeders.seedAccountEnvAndUser();
+        const accountKey = (
+            await customerKeyService.createAccountApiKey(db.knex, { accountId: account.id, displayName: 'Account only', scopes: ['account:*'] })
+        ).unwrap();
+
+        const res = await api.fetch(route, { method: 'GET', token: accountKey.secret, query: {} });
+
+        expect(res.res.status).toBe(403);
+        isError(res.json);
+        expect(res.json.error.code).toBe('forbidden');
+    });
+
+    it('lists providers sorted by slug', async () => {
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, query: {} });
 
         isSuccess(res.json);
         expect(res.res.status).toBe(200);
@@ -30,14 +63,16 @@ describe(`GET ${route}`, () => {
     });
 
     it('finds a provider by its display name', async () => {
-        const res = await api.fetch(route, { method: 'GET', query: { search: 'addepar oauth' } });
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, query: { search: 'addepar oauth' } });
 
         isSuccess(res.json);
         expect(res.json.data[0]?.name).toBe('addepar');
     });
 
     it('returns the catalog fields for each provider', async () => {
-        const res = await api.fetch(route, { method: 'GET', query: { search: 'google-calendar', limit: 1 } });
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, query: { search: 'google-calendar', limit: 1 } });
 
         isSuccess(res.json);
         const counts = providerService.countTemplatesByProvider();
@@ -61,13 +96,14 @@ describe(`GET ${route}`, () => {
     });
 
     it('reports a Nango-managed app with its scopes when shared credentials exist, and required setup otherwise', async () => {
-        const before = await api.fetch(route, { method: 'GET', query: { search: 'asana', limit: 1 } });
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
+        const before = await api.fetch(route, { method: 'GET', token: apiKey.secret, query: { search: 'asana', limit: 1 } });
         isSuccess(before.json);
         expect(before.json.data[0]).toMatchObject({ name: 'asana', setup: { type: 'required' } });
 
         const sharedCredentials = await seeders.createSharedCredentialsSeed('asana');
         try {
-            const after = await api.fetch(route, { method: 'GET', query: { search: 'asana', limit: 1 } });
+            const after = await api.fetch(route, { method: 'GET', token: apiKey.secret, query: { search: 'asana', limit: 1 } });
             isSuccess(after.json);
             expect(after.json.data[0]).toStrictEqual(expect.objectContaining({ name: 'asana', setup: { type: 'nango-managed-app', scopes: ['test'] } }));
         } finally {
@@ -76,16 +112,18 @@ describe(`GET ${route}`, () => {
     });
 
     it('reports no setup for an API key provider', async () => {
-        const res = await api.fetch(route, { method: 'GET', query: { search: 'posthog', limit: 1 } });
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, query: { search: 'posthog', limit: 1 } });
 
         isSuccess(res.json);
         expect(res.json.data[0]).toMatchObject({ name: 'posthog', setup: { type: 'none' } });
     });
 
     it('paginates', async () => {
-        const firstFour = await api.fetch(route, { method: 'GET', query: { limit: 4, page: 0 } });
-        const first = await api.fetch(route, { method: 'GET', query: { limit: 2, page: 0 } });
-        const second = await api.fetch(route, { method: 'GET', query: { limit: 2, page: 1 } });
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
+        const firstFour = await api.fetch(route, { method: 'GET', token: apiKey.secret, query: { limit: 4, page: 0 } });
+        const first = await api.fetch(route, { method: 'GET', token: apiKey.secret, query: { limit: 2, page: 0 } });
+        const second = await api.fetch(route, { method: 'GET', token: apiKey.secret, query: { limit: 2, page: 1 } });
 
         isSuccess(firstFour.json);
         isSuccess(first.json);
@@ -95,7 +133,8 @@ describe(`GET ${route}`, () => {
     });
 
     it('returns an empty page when nothing matches', async () => {
-        const res = await api.fetch(route, { method: 'GET', query: { search: 'zzzznotaprovider' } });
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, query: { search: 'zzzznotaprovider' } });
 
         isSuccess(res.json);
         expect(res.json).toStrictEqual({ data: [], pagination: { total: 0, page: 0, limit: 20 } });
@@ -106,7 +145,8 @@ describe(`GET ${route}`, () => {
         ['a limit above 100', { limit: 101 }],
         ['an unknown query param', { foo: 'bar' } as Record<string, string>]
     ])('rejects %s', async (_label, query) => {
-        const res = await api.fetch(route, { method: 'GET', query });
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, query });
 
         isError(res.json);
         expect(res.res.status).toBe(400);

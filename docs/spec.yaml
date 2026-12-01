@@ -17,8 +17,7 @@ paths:
     /catalog/providers:
         get:
             summary: Search the catalog providers
-            description: Returns the APIs Nango supports, with what an agent needs to pick one and set it up. Doesn't require an API key.
-            security: []
+            description: Returns the APIs Nango supports, with what an agent needs to pick one and set it up. Requires a valid API key (no specific scope).
             parameters:
                 - name: search
                   in: query
@@ -73,11 +72,14 @@ paths:
                                                 type: integer
                 '400':
                     $ref: '#/components/responses/BadRequest'
+                '401':
+                    $ref: '#/components/responses/Unauthorized'
+                '403':
+                    $ref: '#/components/responses/Forbidden'
     /catalog/providers/{provider}:
         get:
             summary: Get a catalog provider
-            description: Returns one provider from the catalog by its slug. Doesn't require an API key.
-            security: []
+            description: Returns one provider from the catalog by its slug. Requires a valid API key (no specific scope).
             parameters:
                 - name: provider
                   in: path
@@ -99,6 +101,10 @@ paths:
                                         $ref: '#/components/schemas/CatalogProvider'
                 '400':
                     $ref: '#/components/responses/BadRequest'
+                '401':
+                    $ref: '#/components/responses/Unauthorized'
+                '403':
+                    $ref: '#/components/responses/Forbidden'
                 '404':
                     $ref: '#/components/responses/NotFound'
     /providers:

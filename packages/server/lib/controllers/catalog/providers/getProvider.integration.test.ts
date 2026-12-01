@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { isError, isSuccess, runServer } from '../../../utils/tests.js';
+import { seeders } from '@nangohq/shared';
+
+import { isError, isSuccess, runServer, shouldBeProtected } from '../../../utils/tests.js';
 
 const route = '/catalog/providers/:provider';
 let api: Awaited<ReturnType<typeof runServer>>;
@@ -13,9 +15,16 @@ describe(`GET ${route}`, () => {
         api.server.close();
     });
 
-    it('returns the same object as the list, without authentication', async () => {
-        const list = await api.fetch('/catalog/providers', { method: 'GET', query: { search: 'posthog', limit: 1 } });
+    it('requires an API key', async () => {
         const res = await api.fetch(route, { method: 'GET', params: { provider: 'posthog' } });
+
+        shouldBeProtected(res);
+    });
+
+    it('returns the same object as the list', async () => {
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
+        const list = await api.fetch('/catalog/providers', { method: 'GET', token: apiKey.secret, query: { search: 'posthog', limit: 1 } });
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'posthog' } });
 
         isSuccess(list.json);
         isSuccess(res.json);
@@ -31,7 +40,8 @@ describe(`GET ${route}`, () => {
     });
 
     it.each(['not-a-provider', 'constructor', '__proto__'])('returns 404 for the unknown provider %s', async (provider) => {
-        const res = await api.fetch(route, { method: 'GET', params: { provider } });
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider } });
 
         isError(res.json);
         expect(res.res.status).toBe(404);
@@ -39,7 +49,8 @@ describe(`GET ${route}`, () => {
     });
 
     it('rejects query params', async () => {
-        const res = await api.fetch(route, { method: 'GET', params: { provider: 'posthog' }, query: { foo: 'bar' } as never });
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'posthog' }, query: { foo: 'bar' } as never });
 
         isError(res.json);
         expect(res.res.status).toBe(400);
