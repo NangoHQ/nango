@@ -2,11 +2,11 @@ import * as z from 'zod';
 
 import { report, zodErrorToHTTP } from '@nangohq/utils';
 
-import { catalogFunctionDetailToApi } from '../../../../../formatters/catalog.js';
-import { providerNameSchema, scriptNameSchema } from '../../../../../helpers/validation.js';
-import catalogService from '../../../../../services/catalog.service.js';
-import { asyncWrapper } from '../../../../../utils/asyncWrapper.js';
-import { catalogFunctionTypeFilterSchema } from '../../../validation.js';
+import { catalogFunctionDetailToApi } from '../../../../formatters/catalog.js';
+import { providerNameSchema, scriptNameSchema } from '../../../../helpers/validation.js';
+import catalogService from '../../../../services/catalog.service.js';
+import { asyncWrapper } from '../../../../utils/asyncWrapper.js';
+import { catalogFunctionTypeFilterSchema } from '../../validation.js';
 
 import type { GetPublicCatalogFunction } from '@nangohq/types';
 

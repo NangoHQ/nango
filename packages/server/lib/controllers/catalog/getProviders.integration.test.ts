@@ -3,10 +3,10 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import db from '@nangohq/database';
 import { customerKeyService, seeders } from '@nangohq/shared';
 
-import providerService from '../../../services/provider.service.js';
-import { isError, isSuccess, runServer, shouldBeProtected } from '../../../utils/tests.js';
+import providerService from '../../services/provider.service.js';
+import { isError, isSuccess, runServer, shouldBeProtected } from '../../utils/tests.js';
 
-const route = '/catalog/providers';
+const route = '/catalog';
 let api: Awaited<ReturnType<typeof runServer>>;
 
 describe(`GET ${route}`, () => {

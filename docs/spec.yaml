@@ -14,7 +14,7 @@ servers:
 security:
     - bearerAuth: []
 paths:
-    /catalog/providers:
+    /catalog:
         get:
             summary: Search the catalog providers
             description: Returns the APIs Nango supports, with what an agent needs to pick one and set it up. Requires an environment API key.
@@ -76,7 +76,7 @@ paths:
                     $ref: '#/components/responses/Unauthorized'
                 '403':
                     $ref: '#/components/responses/Forbidden'
-    /catalog/providers/{provider}:
+    /catalog/{provider}:
         get:
             summary: Get a catalog provider
             description: Returns one provider from the catalog by its slug. Requires an environment API key.
@@ -107,7 +107,7 @@ paths:
                     $ref: '#/components/responses/Forbidden'
                 '404':
                     $ref: '#/components/responses/NotFound'
-    /catalog/providers/{provider}/functions:
+    /catalog/{provider}/functions:
         get:
             summary: List a catalog provider's functions
             description: Returns the prebuilt functions Nango offers for a provider. Requires an environment API key.
@@ -184,7 +184,7 @@ paths:
                     $ref: '#/components/responses/Forbidden'
                 '404':
                     $ref: '#/components/responses/NotFound'
-    /catalog/providers/{provider}/functions/{name}:
+    /catalog/{provider}/functions/{name}:
         get:
             summary: Get a catalog function
             description: Returns one prebuilt function with its input and output schemas. Requires an environment API key.
