@@ -634,13 +634,15 @@ describe('measureAgentSessionToolCall', () => {
             })
         );
 
-        expect(onlyEvent().properties).toMatchObject({
+        const { properties } = onlyEvent();
+        expect(properties).toMatchObject({
             queried_result_id: 'result-1',
             queried_result_full_size_bytes: 5_000,
             queried_result_returned_size_bytes: 400,
             code_length: 42,
             run_duration_ms: 300
         });
+        expect(properties).not.toHaveProperty('code');
     });
 
     it('leaves the stored result properties off a call that stored nothing', async () => {

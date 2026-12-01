@@ -156,7 +156,14 @@ describe('toolResultForAgent', () => {
                 records: [expect.objectContaining({ tool: 'list_emails', data: SMALL })]
             })
         );
-        expect(decodeResultId(result?.['result_id'] as string)).toMatchObject({ integrationId: 'gmail', recordId: storedRecordId() });
+        expect(decodeResultId(result?.['result_id'] as string)).toEqual({
+            integrationId: 'gmail',
+            recordId: storedRecordId(),
+            sizes: {
+                fullSizeBytes: Buffer.byteLength(JSON.stringify(SMALL)),
+                returnedSizeBytes: Buffer.byteLength(JSON.stringify({ truncated: false, data: SMALL }))
+            }
+        });
     });
 
     it.each([
