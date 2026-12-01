@@ -1,6 +1,7 @@
 import { createRequire } from 'node:module';
 
-import { describe, expect, it } from 'vitest';
+import { Ajv } from 'ajv';
+import { describe, expect, it, vi } from 'vitest';
 
 import { getCatalogTool } from '@nangohq/shared';
 
@@ -104,6 +105,17 @@ describe('validateMcpActionInput', () => {
         const result = validateMcpActionInput(deployed({ definitions: {} }), '{}');
         expect(result.isErr()).toBe(true);
         if (result.isErr()) expect(result.error.code).toBe('invalid_schema');
+    });
+
+    it('compiles a broken schema only once', () => {
+        const compile = vi.spyOn(Ajv.prototype, 'compile');
+        const action = deployed({ definitions: {} });
+        for (let i = 0; i < 3; i++) {
+            const result = validateMcpActionInput(action, '{}');
+            expect(result.isErr() && result.error.code).toBe('invalid_schema');
+        }
+        expect(compile).toHaveBeenCalledTimes(1);
+        compile.mockRestore();
     });
 
     it('rejects encoded input for the actual Calendar create-event catalog schema', () => {
