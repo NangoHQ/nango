@@ -14,8 +14,8 @@ import DashboardLayout from '../../../layout/DashboardLayout';
 import { useStore } from '../../../store';
 import { ApiKeys } from './ApiKeys';
 import { BackendSettings } from './Backend';
-import { SettingsCardSkeleton } from './components/SettingsCard';
-import { ConnectUISettings } from './ConnectUISettings';
+import { SettingsSkeleton } from './components/SettingsCard';
+import { CONNECT_UI_SKELETON, ConnectUISettings } from './ConnectUISettings';
 import { DeprecatedSettings } from './Deprecated';
 import { Functions } from './Functions';
 import { General } from './General';
@@ -24,12 +24,14 @@ import { Telemetry } from './Telemetry';
 import { settingsPath } from './utils';
 import { Webhooks } from './Webhooks';
 
+import type { SkeletonRow } from './components/SettingsCard';
 import type { ReactNode } from 'react';
 
 interface Section {
     value: string;
     label: string;
     render: (subPath: string | undefined) => ReactNode;
+    skeleton: SkeletonRow[][];
     legacyOnly?: boolean;
     wide?: boolean;
 }
@@ -38,30 +40,41 @@ const SECTION_GROUPS: { label: string; sections: Section[] }[] = [
     {
         label: 'Environment',
         sections: [
-            { value: 'general', label: 'General', render: () => <General /> },
-            { value: 'api-keys', label: 'API keys', render: (subPath) => <ApiKeys subPath={subPath} />, wide: true }
+            { value: 'general', label: 'General', render: () => <General />, skeleton: [['input', 'input', 'switch'], ['button']] },
+            {
+                value: 'api-keys',
+                label: 'API keys',
+                render: (subPath) => <ApiKeys subPath={subPath} />,
+                wide: true,
+                skeleton: [['field', 'field', 'field']]
+            }
         ]
     },
     {
         label: 'Auth',
         sections: [
-            { value: 'auth-callback', label: 'Auth callback', render: () => <BackendSettings /> },
-            { value: 'connect-ui', label: 'Connect UI', render: () => <ConnectUISettings />, wide: true }
+            { value: 'auth-callback', label: 'Auth callback', render: () => <BackendSettings />, skeleton: [['field']] },
+            { value: 'connect-ui', label: 'Connect UI', render: () => <ConnectUISettings />, wide: true, skeleton: [CONNECT_UI_SKELETON] }
         ]
     },
     {
         label: 'Notifications',
         sections: [
-            { value: 'webhooks', label: 'Webhooks', render: () => <Webhooks /> },
-            { value: 'slack-alerts', label: 'Slack alerts', render: () => <SlackAlertsSettings /> }
+            {
+                value: 'webhooks',
+                label: 'Webhooks',
+                render: () => <Webhooks />,
+                skeleton: [['input', 'input'], ['field'], ['switch', 'switch', 'switch']]
+            },
+            { value: 'slack-alerts', label: 'Slack alerts', render: () => <SlackAlertsSettings />, skeleton: [['field']] }
         ]
     },
     {
         label: 'Advanced',
         sections: [
-            { value: 'functions', label: 'Functions', render: () => <Functions /> },
-            { value: 'otel-export', label: 'OTel export', render: () => <Telemetry /> },
-            { value: 'legacy-auth', label: 'Legacy auth', render: () => <DeprecatedSettings />, legacyOnly: true }
+            { value: 'functions', label: 'Functions', render: () => <Functions />, skeleton: [['field', 'field']] },
+            { value: 'otel-export', label: 'OTel export', render: () => <Telemetry />, skeleton: [['input', 'field', 'field']] },
+            { value: 'legacy-auth', label: 'Legacy auth', render: () => <DeprecatedSettings />, legacyOnly: true, skeleton: [['input', 'switch', 'input']] }
         ]
     }
 ];
@@ -144,7 +157,7 @@ export const EnvironmentSettings: React.FC = () => {
             );
         }
         if (!environmentAndAccount || !team || !activeSection) {
-            return <SettingsCardSkeleton />;
+            return <SettingsSkeleton cards={activeSection?.skeleton} />;
         }
         return <div key={env}>{activeSection.render(subPath)}</div>;
     };

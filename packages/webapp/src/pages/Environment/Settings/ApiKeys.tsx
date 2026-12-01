@@ -394,7 +394,7 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
             return <CreatedKeyPage apiKey={createdKey} env={env} onDone={backToList} />;
         }
         if (isLoading) {
-            return <SettingsCardSkeleton />;
+            return <SettingsCardSkeleton rows={['input', 'input', 'input', 'input']} />;
         }
         const apiKey = apiKeys.find((k) => String(k.id) === subPath);
         if (!apiKey) {

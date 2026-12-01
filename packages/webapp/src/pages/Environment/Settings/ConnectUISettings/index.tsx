@@ -16,6 +16,7 @@ import { globalEnv } from '@/utils/env';
 import { GrowthFooter, SettingsCard, SettingsCardSkeleton } from '../components/SettingsCard';
 import { ConnectUIPreview } from './components/ConnectUIPreview';
 
+import type { SkeletonRow } from '../components/SettingsCard';
 import type { ConnectUIPreviewRef } from './components/ConnectUIPreview';
 import type { ConnectUISettings as ConnectUISettingsValues, Theme } from '@nangohq/types';
 import type { ReactNode } from 'react';
@@ -38,6 +39,8 @@ const THEME_DESCRIPTIONS: Record<Theme, string> = {
     light: 'Always light, whatever the user’s OS.',
     dark: 'Always dark, whatever the user’s OS.'
 };
+
+export const CONNECT_UI_SKELETON: SkeletonRow[] = ['field', 'field', 'field'];
 
 const StackedRow: React.FC<{ label: string; description: string; htmlFor?: string; children: ReactNode }> = ({ label, description, htmlFor, children }) => (
     <div className="flex flex-col gap-2">
@@ -65,7 +68,7 @@ export const ConnectUISettings = () => {
         );
     }
     if (!connectUISettings) {
-        return <SettingsCardSkeleton />;
+        return <SettingsCardSkeleton rows={CONNECT_UI_SKELETON} />;
     }
     return <ConnectUISettingsForm saved={connectUISettings.data} />;
 };

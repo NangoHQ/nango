@@ -97,22 +97,46 @@ export const GrowthFooter: React.FC<{ children: ReactNode }> = ({ children }) =>
     </>
 );
 
-export const SettingsCardSkeleton: React.FC = () => (
-    <Card aria-busy="true" aria-label="Loading">
+export type SkeletonRow = 'input' | 'switch' | 'button' | 'field';
+
+const SkeletonRowShape: React.FC<{ row: SkeletonRow }> = ({ row }) => {
+    if (row === 'field') {
+        return <Skeleton className="h-8 w-full" />;
+    }
+    return (
+        <div className="grid grid-cols-1 items-center gap-x-8 gap-y-2 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)]">
+            <div className="flex flex-col gap-1.5">
+                <Skeleton className="h-3 w-28" />
+                {row === 'switch' && <Skeleton className="h-2.5 w-40" />}
+            </div>
+            {row === 'input' && <Skeleton className="h-8 w-full" />}
+            {row === 'switch' && <Skeleton className="h-4.5 w-8" />}
+            {row === 'button' && <Skeleton className="h-8 w-20" />}
+        </div>
+    );
+};
+
+export const SettingsCardSkeleton: React.FC<{ rows?: SkeletonRow[] }> = ({ rows = ['input', 'input', 'input'] }) => (
+    <Card role="status" aria-busy="true" aria-label="Loading">
         <CardHeader>
             <Skeleton className="h-3.5 w-30" />
         </CardHeader>
         <CardContent>
             <div className="flex flex-col gap-5">
-                {[0, 1, 2].map((row) => (
-                    <div key={row} className="grid grid-cols-1 items-center gap-x-8 gap-y-2 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)]">
-                        <Skeleton className="h-3 w-28" />
-                        <Skeleton className="h-8 w-full" />
-                    </div>
+                {rows.map((row, i) => (
+                    <SkeletonRowShape key={i} row={row} />
                 ))}
             </div>
         </CardContent>
     </Card>
+);
+
+export const SettingsSkeleton: React.FC<{ cards?: SkeletonRow[][] }> = ({ cards = [['input', 'input', 'input']] }) => (
+    <div className="flex flex-col gap-5">
+        {cards.map((rows, i) => (
+            <SettingsCardSkeleton key={i} rows={rows} />
+        ))}
+    </div>
 );
 
 interface SettingsRowProps {
