@@ -72,7 +72,7 @@ export const SettingsCard: React.FC<SettingsCardProps> = ({
             )}
             {!showSaveFooter && footer && (
                 <CardFooter>
-                    <div className="flex w-full items-center justify-between gap-2">{footer}</div>
+                    <div className="flex w-full flex-wrap items-center justify-between gap-2">{footer}</div>
                 </CardFooter>
             )}
         </Card>
