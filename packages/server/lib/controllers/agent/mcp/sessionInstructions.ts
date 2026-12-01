@@ -60,7 +60,7 @@ ${howToRun}
                 : ''
         }
 - Call nango_query_result with a result_id and JavaScript that reads the stored result from \`result\` and returns only what the task needs, such as the matching items or a count. It works on any result_id, but read \`data\` directly when it already has what you need.
-- The code is the body of an async function with only the language built-ins. It cannot call APIs or tools.
+- The code is the body of an async function with only the language built-ins and helpers for base64, UTF-8 and query strings. It cannot call APIs or tools.
 - If the stored result is gone, call the tool that returned it again.`);
     }
 

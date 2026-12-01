@@ -3,6 +3,8 @@ import * as vm from 'node:vm';
 import { SDKError } from '@nangohq/runner-sdk';
 import { metrics } from '@nangohq/utils';
 
+import { transformPrelude } from './transformPrelude.js';
+
 import type { CreateAnyResponse } from '@nangohq/runner-sdk';
 
 export class InvalidTransformError extends SDKError {
@@ -38,6 +40,8 @@ const driver = `(run) => (input) => {
 
 const call = new vm.Script('invoke(input)');
 
+const prelude = new vm.Script(transformPrelude, { filename: 'nango-query-helpers.js' });
+
 interface TransformState {
     done: boolean;
     failed?: boolean;
@@ -68,6 +72,7 @@ export function compileTransform({
     }
 
     const context = vm.createContext(Object.create(null) as object, { codeGeneration: { strings: false, wasm: false }, microtaskMode: 'afterEvaluate' });
+    prelude.runInContext(context);
     const run = script.runInContext(context) as unknown;
     const invoke = (vm.runInContext(driver, context) as (run: unknown) => (input: string) => TransformState)(run);
 
