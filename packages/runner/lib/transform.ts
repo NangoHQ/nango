@@ -13,6 +13,10 @@ export class TransformTimeoutError extends SDKError {
     code = 'inline_function_timeout';
 }
 
+export class UnsettledTransformError extends SDKError {
+    code = 'inline_function_unsettled';
+}
+
 const defaultTimeoutMs = 10_000;
 
 const AsyncFunction = vm.runInNewContext('(async function () {}).constructor') as new (...args: string[]) => unknown;
@@ -88,7 +92,7 @@ export function compileTransform({
         }
         if (!state.done) {
             recordDuration(startedAt, 'unsettled');
-            throw new InvalidTransformError({ message: 'The code awaited something that never settles' });
+            throw new UnsettledTransformError({ message: 'The code awaited something that never settles' });
         }
         recordDuration(startedAt, state.failed ? 'error' : 'success');
         if (state.failed) {
