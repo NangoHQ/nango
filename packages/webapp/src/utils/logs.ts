@@ -31,7 +31,7 @@ export function getLogsUrl(options: LogsUrlOptions): string {
     const usp = new URLSearchParams();
 
     if (options.day) {
-        const from = startOfDay(options.day);
+        const from = startOfDay(new Date(options.day));
         usp.set('from', String(from.getTime()));
         usp.set('to', String(addDays(from, 1).getTime()));
     } else if (!options.live) {

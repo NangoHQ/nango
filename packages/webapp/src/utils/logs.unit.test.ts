@@ -23,6 +23,12 @@ describe('getLogsUrl', () => {
         expect(url).not.toContain('live=');
     });
 
+    it('accepts a day serialized as a string', () => {
+        const day = new Date(2026, 10, 14, 10, 23, 45);
+        const url = getLogsUrl({ env: 'dev', day: day.toISOString() as unknown as Date });
+        expect(url).toContain(`from=${new Date(2026, 10, 14).getTime()}`);
+    });
+
     it('marks a link without a day as paused unless live', () => {
         expect(getLogsUrl({ env: 'dev' })).toContain('live=false');
         expect(getLogsUrl({ env: 'dev', live: true })).not.toContain('live=');
