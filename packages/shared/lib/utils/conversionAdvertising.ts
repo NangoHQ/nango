@@ -1,6 +1,8 @@
 import db from '@nangohq/database';
 import { report } from '@nangohq/utils';
 
+import { plansList } from '../services/plans/definitions.js';
+
 import type { SignupAdvertising } from '@nangohq/types';
 
 /** Meta drops click ids older than 90 days, so an older click no longer attributes a conversion. */
@@ -35,11 +37,11 @@ export function conversionAdvertising(stored: SignupAdvertising | null | undefin
     return result.advertising_fbc || result.advertising_oppref ? result : undefined;
 }
 
-/** Plans that cost nothing. Landing on any other plan is a paid plan. */
-const FREE_PLANS = new Set(['free', 'free-uncapped']);
+/** Plans that cost nothing (basePrice 0): free, free-uncapped, startup-deal. Landing on any other plan is a paid plan. */
+export const FREE_PLAN_CODES: readonly string[] = plansList.filter((plan) => plan.basePrice === 0).map((plan) => plan.code);
 
 export function isPaidPlan(plan: string): boolean {
-    return !FREE_PLANS.has(plan);
+    return !FREE_PLAN_CODES.includes(plan);
 }
 
 type ConversionColumn = 'first_paid_plan_at' | 'first_integration_at';
@@ -61,8 +63,8 @@ async function claimFirstConversion(accountId: number, column: ConversionColumn)
 }
 
 /**
- * For a plan change: `is_first_paid_plan` is true only the first time the account lands on a paid plan (from `free` or
- * `free-uncapped`, whichever way the change is classified), with the signup ad click when it's still fresh.
+ * For a plan change: `is_first_paid_plan` is true only the first time the account lands on a paid plan (from any free
+ * plan, whichever way the change is classified), with the signup ad click when it's still fresh.
  * Never throws: tracking must not fail the plan change.
  */
 export async function firstPaidPlanProperties(accountId: number, plan: string): Promise<{ is_first_paid_plan: boolean } & Partial<SignupAdvertising>> {
@@ -79,8 +81,8 @@ export async function firstPaidPlanProperties(accountId: number, plan: string): 
 }
 
 /**
- * For a new integration: `is_first_integration` is true only for the account's first integration, claimed atomically
- * so concurrent creations can't both (or neither) count, with the signup ad click when it's still fresh.
+ * For a new integration: `is_first_integration` is true only for the account's first integration, from any source
+ * (dashboard, API, MCP or Agent Playground), claimed atomically so concurrent creations can't both (or neither) count, with the signup ad click when it's still fresh.
  * Never throws: tracking must not fail integration creation.
  */
 export async function firstIntegrationProperties(environmentId: number): Promise<{ is_first_integration?: boolean } & Partial<SignupAdvertising>> {

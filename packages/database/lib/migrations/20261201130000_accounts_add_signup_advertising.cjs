@@ -1,5 +1,7 @@
 exports.config = { transaction: false };
 
+const { backfillConversionMarkers } = require('../migration-helpers/backfillConversionMarkers.cjs');
+
 const table = '_nango_accounts';
 
 /**
@@ -17,16 +19,7 @@ exports.up = async function (knex) {
             ADD COLUMN IF NOT EXISTS first_paid_plan_at TIMESTAMP WITH TIME ZONE,
             ADD COLUMN IF NOT EXISTS first_integration_at TIMESTAMP WITH TIME ZONE
     `);
-    await knex.raw(`
-        UPDATE ${table} a SET first_paid_plan_at = NOW()
-        WHERE first_paid_plan_at IS NULL
-          AND EXISTS (SELECT 1 FROM plans p WHERE p.account_id = a.id AND p.name NOT IN ('free', 'free-uncapped'))
-    `);
-    await knex.raw(`
-        UPDATE ${table} a SET first_integration_at = NOW()
-        WHERE first_integration_at IS NULL
-          AND EXISTS (SELECT 1 FROM _nango_configs c JOIN _nango_environments e ON e.id = c.environment_id WHERE e.account_id = a.id)
-    `);
+    await backfillConversionMarkers(knex);
 };
 
 exports.down = async function () {};

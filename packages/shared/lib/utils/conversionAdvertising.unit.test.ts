@@ -1,6 +1,12 @@
+import { createRequire } from 'node:module';
+
 import { describe, expect, it } from 'vitest';
 
-import { conversionAdvertising, isPaidPlan } from './conversionAdvertising.js';
+import { conversionAdvertising, FREE_PLAN_CODES, isPaidPlan } from './conversionAdvertising.js';
+
+const require = createRequire(import.meta.url);
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const backfill = require('../../../database/lib/migration-helpers/backfillConversionMarkers.cjs') as { FREE_PLAN_CODES: string[] };
 
 const day = 24 * 60 * 60 * 1000;
 const now = Date.UTC(2026, 11, 1);
@@ -62,10 +68,15 @@ describe('conversionAdvertising', () => {
 });
 
 describe('isPaidPlan', () => {
-    it('treats both free tiers as free and everything else as paid', () => {
+    it('treats every $0 plan as free and everything else as paid', () => {
         expect(isPaidPlan('free')).toBe(false);
         expect(isPaidPlan('free-uncapped')).toBe(false);
+        expect(isPaidPlan('startup-deal')).toBe(false);
         expect(isPaidPlan('pay-as-you-go')).toBe(true);
         expect(isPaidPlan('enterprise')).toBe(true);
+    });
+
+    it('uses the same free plans as the migration backfill', () => {
+        expect([...backfill.FREE_PLAN_CODES].sort()).toStrictEqual([...FREE_PLAN_CODES].sort());
     });
 });
