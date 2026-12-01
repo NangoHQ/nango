@@ -15,6 +15,7 @@ import { useStore } from '@/store';
 import { APIError, apiFetch } from '@/utils/api';
 import { findScrollParent } from '@/utils/scroll';
 import { cn, formatQuantity } from '@/utils/utils';
+import { useStickyHeight } from '../../useStickyHeight';
 import { LOG_GRID, LogRow } from './LogRow';
 
 import type { LogLevel, MessageRow, OperationRow, SearchMessages } from '@nangohq/types';
@@ -68,6 +69,8 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
     const [search, setSearch] = useState<string | undefined>();
     const [debouncedSearch, setDebouncedSearch] = useState<string | undefined>();
     const [level, setLevel] = useState<LevelFilter>('all');
+    const toolbarRef = useStickyHeight<HTMLDivElement>('--logs-toolbar-height');
+    const columnsRef = useStickyHeight<HTMLDivElement>('--logs-columns-height');
     const [order, setOrder] = useState<Order>('asc');
     const [openId, setOpenId] = useState<string | null>(null);
 
@@ -199,8 +202,8 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
         }
         const rowRect = row.getBoundingClientRect();
         const viewRect = scrollParent.getBoundingClientRect();
-        // The panel's sticky header covers the top of the scroll area.
-        const visibleTop = scrollParent.querySelector('header')?.getBoundingClientRect().bottom ?? viewRect.top;
+        // The panel header, the toolbar and the column header above the list stick over the top of the scroll area.
+        const visibleTop = listRef.current?.previousElementSibling?.getBoundingClientRect().bottom ?? viewRect.top;
         const overflow = rowRect.bottom - viewRect.bottom;
         if (overflow > 0) {
             scrollParent.scrollTop += Math.max(0, Math.min(overflow, rowRect.top - visibleTop));
@@ -228,7 +231,7 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
                 )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div ref={toolbarRef} className="sticky top-[var(--panel-header-height,0px)] z-10 -my-2 flex flex-wrap items-center gap-2 bg-surface-panel py-2">
                 <div className="min-w-48 flex-1">
                     <InputGroup>
                         <InputGroupAddon>
@@ -273,8 +276,11 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
                 </SegmentedControl>
             </div>
 
-            <div className="overflow-hidden rounded border border-border-muted">
-                <div className={`${LOG_GRID} min-h-7 border-b border-border-muted bg-surface-panel-muted type-text-regular-xs text-text-secondary`}>
+            <div className="overflow-clip rounded border border-border-muted">
+                <div
+                    ref={columnsRef}
+                    className={`${LOG_GRID} sticky top-[calc(var(--panel-header-height,0px)+var(--logs-toolbar-height,0px))] z-10 min-h-7 border-b border-border-muted bg-surface-panel-muted type-text-regular-xs text-text-secondary`}
+                >
                     <button
                         type="button"
                         className="focus-default -mx-1 flex w-fit cursor-pointer items-center gap-1 rounded-ds-xs px-1 outline-none hover:text-text-strong"

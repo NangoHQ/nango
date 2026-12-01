@@ -1,6 +1,6 @@
 import { format } from 'date-fns';
 import { Globe, MessageSquare } from 'lucide-react';
-import { Fragment, useMemo } from 'react';
+import { Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { StatusIndicator, Tooltip, TooltipContent, TooltipTrigger } from '@nangohq/design-system';
 
@@ -10,6 +10,9 @@ import { formatDuration } from '../../format';
 
 import type { StatusIndicatorProps } from '@nangohq/design-system';
 import type { LogLevel, MessageRow } from '@nangohq/types';
+
+// Taller open lines don't stick, or they'd cover their own payload.
+const MAX_STICKY_ROW_HEIGHT = 120;
 
 export const LOG_GRID = 'grid grid-cols-[92px_64px_minmax(0,1fr)_54px] items-center gap-2 px-3';
 
@@ -103,6 +106,18 @@ export const LogRow: React.FC<{
     const payload = useMemo(() => messagePayload(message), [message]);
     const json = useMemo(() => (payload ? JSON.stringify(payload, null, 2) : ''), [payload]);
     const source = message.source === 'internal' ? 'Nango' : (functionName ?? 'Function');
+    const rowRef = useRef<HTMLDivElement>(null);
+    const [tall, setTall] = useState(false);
+
+    useLayoutEffect(() => {
+        const row = rowRef.current;
+        if (!open || !row) {
+            return;
+        }
+        const observer = new ResizeObserver(() => setTall(row.offsetHeight > MAX_STICKY_ROW_HEIGHT));
+        observer.observe(row);
+        return () => observer.disconnect();
+    }, [open]);
 
     const icon = (
         <Tooltip>
@@ -160,6 +175,7 @@ export const LogRow: React.FC<{
         <div>
             {/* A div, because browsers don't let users select text inside a <button>. */}
             <div
+                ref={rowRef}
                 role="button"
                 tabIndex={0}
                 aria-expanded={open}
@@ -179,7 +195,8 @@ export const LogRow: React.FC<{
                 className={cn(
                     LOG_GRID,
                     'focus-default min-h-8 w-full cursor-pointer text-left outline-none hover:bg-state-hover',
-                    open && 'items-start bg-state-selected py-1.5 hover:bg-state-selected'
+                    open && 'items-start bg-state-selected py-1.5 hover:bg-state-selected',
+                    open && !tall && 'sticky top-[calc(var(--panel-header-height,0px)+var(--logs-toolbar-height,0px)+var(--logs-columns-height,0px))] z-[5]'
                 )}
             >
                 {cells}

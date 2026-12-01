@@ -20,18 +20,22 @@ import { LOG_RETENTION_DOCS_URL } from '../constants';
 import { operationTypeLabel } from '../format';
 import { Elapsed } from '../OperationCells';
 import { findListedOperation, syncOperationIntoLists } from '../operationSync';
+import { useStickyHeight } from '../useStickyHeight';
 import { Logs } from './components/Logs';
 
 import type { ApiError, OperationRow } from '@nangohq/types';
 
 const PAYLOAD_COLLAPSED_LINES = 9;
 
-const PanelHeader: React.FC<{ actions: React.ReactNode; children?: React.ReactNode }> = ({ actions, children }) => (
-    <header className="sticky top-0 z-20 flex items-start gap-3 border-b border-border-muted bg-surface-panel py-3.5 pr-4 pl-5">
-        <div className="flex min-w-0 flex-1 flex-col gap-1">{children}</div>
-        <div className="flex shrink-0 items-center gap-0.5">{actions}</div>
-    </header>
-);
+const PanelHeader: React.FC<{ actions: React.ReactNode; children?: React.ReactNode }> = ({ actions, children }) => {
+    const ref = useStickyHeight<HTMLElement>('--panel-header-height');
+    return (
+        <header ref={ref} className="sticky top-0 z-20 flex items-start gap-3 border-b border-border-muted bg-surface-panel py-3.5 pr-4 pl-5">
+            <div className="flex min-w-0 flex-1 flex-col gap-1">{children}</div>
+            <div className="flex shrink-0 items-center gap-0.5">{actions}</div>
+        </header>
+    );
+};
 
 const OperationHeading: React.FC<{ operation: OperationRow }> = ({ operation }) => {
     const { type, action } = operationTypeLabel(operation);
