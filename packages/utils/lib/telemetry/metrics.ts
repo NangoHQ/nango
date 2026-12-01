@@ -163,6 +163,9 @@ export enum Types {
 
     AGENT_PLAYGROUND_MODEL_ERROR = 'nango.agentPlayground.modelError',
 
+    AGENT_SESSION_RESULTS_STORED = 'nango.agentSession.results.stored',
+    AGENT_SESSION_RESULT_SIZE_BYTES = 'nango.agentSession.results.size_bytes',
+
     BILLING_USAGE_CACHE = 'nango.billing.usage.cache',
     BILLING_USAGE_ORB_MS = 'nango.billing.usage.orb.ms',
     BILLING_USAGE_ORB_ERRORS = 'nango.billing.usage.orb.errors',

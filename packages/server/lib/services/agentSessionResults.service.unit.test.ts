@@ -14,8 +14,12 @@ const mocks = vi.hoisted(() => ({
     getAgentSession: vi.fn(),
     setTag: vi.fn(),
     warn: vi.fn(),
-    getLog: vi.fn()
+    info: vi.fn(),
+    getLog: vi.fn(),
+    measure: vi.fn()
 }));
+
+vi.mock('./agentSessionAnalytics.service.js', () => ({ measureAgentSessionStoredResult: mocks.measure }));
 
 vi.mock('@nangohq/logs', () => ({
     logContextGetter: { get: mocks.getLog }
@@ -28,7 +32,7 @@ vi.mock('dd-trace', () => {
             return span;
         }
     };
-    return { default: { trace: (_name: string, fn: (s: typeof span) => unknown) => fn(span) } };
+    return { default: { trace: (_name: string, fn: (s: typeof span) => unknown) => fn(span), dogstatsd: { increment: vi.fn(), distribution: vi.fn() } } };
 });
 
 vi.mock('./agentSession.service.js', () => ({ getAgentSession: mocks.getAgentSession }));
@@ -84,7 +88,48 @@ beforeEach(() => {
     mocks.deleteRecords.mockReset();
     mocks.getAgentSession.mockReset().mockResolvedValue(Ok(SESSION));
     mocks.warn.mockReset().mockResolvedValue(true);
-    mocks.getLog.mockReset().mockReturnValue({ warn: mocks.warn });
+    mocks.info.mockReset().mockResolvedValue(true);
+    mocks.getLog.mockReset().mockReturnValue({ warn: mocks.warn, info: mocks.info });
+    mocks.measure.mockReset();
+});
+
+describe('storeResult measurement', () => {
+    it('measures a small result as stored in full', async () => {
+        const result = await resultFor(SMALL);
+
+        expect(mocks.measure).toHaveBeenCalledWith({
+            resultId: result?.['result_id'],
+            isTruncated: false,
+            fullSizeBytes: Buffer.byteLength(JSON.stringify(SMALL))
+        });
+        expect(mocks.info).not.toHaveBeenCalled();
+    });
+
+    it('measures a large result as truncated and logs what the agent got in its place', async () => {
+        const result = await resultFor(LARGE);
+        const { result_id: _, ...envelope } = result!;
+        const fullSizeBytes = Buffer.byteLength(JSON.stringify(LARGE));
+
+        expect(mocks.measure).toHaveBeenCalledWith({ resultId: result?.['result_id'], isTruncated: true, fullSizeBytes });
+        expect(mocks.info).toHaveBeenCalledWith(expect.stringMatching(/^Stored the full .+ result and returned .+ to the agent$/), {
+            bytes: fullSizeBytes,
+            returnedBytes: Buffer.byteLength(JSON.stringify(envelope))
+        });
+    });
+
+    it('measures a large result that failed to store as returned in full, with no id', async () => {
+        mocks.upsert.mockResolvedValue(Err(new Error('db down')));
+
+        await resultFor(LARGE);
+
+        expect(mocks.measure).toHaveBeenCalledWith({ isTruncated: false, fullSizeBytes: Buffer.byteLength(JSON.stringify(LARGE)) });
+    });
+
+    it('measures a result over the stored limit with no id', async () => {
+        await resultFor(HUGE);
+
+        expect(mocks.measure).toHaveBeenCalledWith({ isTruncated: false, fullSizeBytes: Buffer.byteLength(JSON.stringify(HUGE)) });
+    });
 });
 
 describe('toolResultForAgent', () => {
@@ -111,7 +156,14 @@ describe('toolResultForAgent', () => {
                 records: [expect.objectContaining({ tool: 'list_emails', data: SMALL })]
             })
         );
-        expect(decodeResultId(result?.['result_id'] as string)).toEqual({ integrationId: 'gmail', recordId: storedRecordId() });
+        expect(decodeResultId(result?.['result_id'] as string)).toEqual({
+            integrationId: 'gmail',
+            recordId: storedRecordId(),
+            sizes: {
+                fullSizeBytes: Buffer.byteLength(JSON.stringify(SMALL)),
+                returnedSizeBytes: Buffer.byteLength(JSON.stringify({ truncated: false, data: SMALL }))
+            }
+        });
     });
 
     it.each([
@@ -143,7 +195,7 @@ describe('toolResultForAgent', () => {
         const result = await resultFor(LARGE);
 
         expect(mocks.upsert).toHaveBeenCalledWith(expect.objectContaining({ model: MODEL, records: [expect.objectContaining({ data: LARGE })] }));
-        expect(decodeResultId(result?.['result_id'] as string)).toEqual({ integrationId: 'gmail', recordId: storedRecordId() });
+        expect(decodeResultId(result?.['result_id'] as string)).toMatchObject({ integrationId: 'gmail', recordId: storedRecordId() });
         expect(result).toMatchObject({
             truncated: true,
             bytes: Buffer.byteLength(JSON.stringify(LARGE)),
@@ -295,9 +347,25 @@ describe('formatMegabytes', () => {
 
 describe('result ids', () => {
     it('round trip', () => {
+        const ref = { integrationId: 'gmail', recordId: '6f1c2b0e-0000-4000-8000-000000000001', sizes: { fullSizeBytes: 5_000, returnedSizeBytes: 400 } };
+
+        expect(decodeResultId(encodeResultId(ref))).toEqual(ref);
+    });
+
+    it('still decode an id issued before it carried sizes', () => {
         const ref = { integrationId: 'gmail', recordId: '6f1c2b0e-0000-4000-8000-000000000001' };
 
         expect(decodeResultId(encodeResultId(ref))).toEqual(ref);
+    });
+
+    it('carry the full size and what the agent got in its place', async () => {
+        const result = await resultFor(LARGE);
+        const { result_id: _, ...envelope } = result!;
+
+        expect(decodeResultId(result?.['result_id'] as string)?.sizes).toEqual({
+            fullSizeBytes: Buffer.byteLength(JSON.stringify(LARGE)),
+            returnedSizeBytes: Buffer.byteLength(JSON.stringify(envelope))
+        });
     });
 
     it.each([
@@ -305,7 +373,8 @@ describe('result ids', () => {
         'not-base64!',
         Buffer.from('{"a":1}').toString('base64url'),
         Buffer.from('["only-one"]').toString('base64url'),
-        Buffer.from('["gmail","not-a-uuid"]').toString('base64url')
+        Buffer.from('["gmail","not-a-uuid"]').toString('base64url'),
+        Buffer.from('["gmail","6f1c2b0e-0000-4000-8000-000000000001",-1,2]').toString('base64url')
     ])('reject %j', (resultId) => {
         expect(decodeResultId(resultId)).toBeNull();
     });
