@@ -684,10 +684,12 @@ export const analyticsEventCatalogue = defineCatalogue({
             meta_tool: stringOf<AgentSessionMetaTool>().optional(),
             is_pinned: z.boolean().optional(),
             integration_id: z.string().optional(),
+            provider: z.string().optional(),
             underlying_error_code: z.string().optional(),
             is_mcp_tool: z.boolean().optional(),
             // Catalog is a function Nango ships, custom is one the customer wrote. Unset for MCP tools and calls that failed before the tool resolved.
             function_source: z.enum(['catalog', 'custom']).optional(),
+            function_version: z.string().optional(),
             invalid_arguments: z.string().optional(),
             goal: z.string().optional(),
             intent: z.string().optional()

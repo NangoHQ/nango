@@ -174,7 +174,7 @@ export async function executeSessionTool({
         }
 
         if (tool.kind === 'function') {
-            const functionSource = tool.source;
+            const { source: functionSource, version: functionVersion } = tool;
 
             const { logCtx, result } = await invokeFunction({
                 operation: { type: 'tool', action: 'call' },
@@ -196,17 +196,18 @@ export async function executeSessionTool({
                 track({
                     logOperationId: logCtx?.id,
                     functionSource,
+                    functionVersion,
                     errorCode: result.error.code,
                     underlyingErrorCode: result.error.cause instanceof NangoError ? result.error.cause.type : undefined
                 });
                 return Err(functionInvokeErrorToMcp({ error: result.error, integrationId, toolName }));
             }
 
-            track({ logOperationId: logCtx?.id, functionSource });
+            track({ logOperationId: logCtx?.id, functionSource, functionVersion });
             return Ok(await resultForAgent('data' in result.value ? result.value.data : null, logCtx?.id));
         }
 
-        const { logCtx, functionSource, result } = await executeAction({
+        const { logCtx, functionSource, functionVersion, result } = await executeAction({
             account,
             environment,
             connectionId: connection.connectionId,
@@ -222,11 +223,17 @@ export async function executeSessionTool({
 
         if (result.isErr()) {
             span.setTag('nango.error', result.error);
-            track({ logOperationId: logCtx?.id, functionSource, errorCode: result.error.code, underlyingErrorCode: result.error.nangoError?.type });
+            track({
+                logOperationId: logCtx?.id,
+                functionSource,
+                functionVersion,
+                errorCode: result.error.code,
+                underlyingErrorCode: result.error.nangoError?.type
+            });
             return Err(actionExecutionErrorToMcp({ error: result.error, integrationId, toolName }));
         }
 
-        track({ logOperationId: logCtx?.id, functionSource });
+        track({ logOperationId: logCtx?.id, functionSource, functionVersion });
         return Ok(await resultForAgent('data' in result.value ? result.value.data : null, logCtx?.id));
     });
 }
@@ -242,6 +249,7 @@ interface ToolCallOutcome {
     underlyingErrorCode?: string | undefined;
     mcpTool?: boolean | undefined;
     functionSource?: FunctionSource | undefined;
+    functionVersion?: string | undefined;
     invalidArguments?: string[] | undefined;
 }
 
