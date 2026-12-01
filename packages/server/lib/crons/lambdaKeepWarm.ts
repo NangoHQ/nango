@@ -15,7 +15,8 @@ const logger = getLogger('cron.lambdaKeepWarm');
 
 const cronMinutes = envs.CRON_LAMBDA_KEEP_WARM_EVERY_MINUTES;
 
-let inFlight: { done: Promise<void>; controller: AbortController } | undefined;
+// A run can outlast the cron interval, so more than one can be active at once on this pod.
+const inFlight = new Set<{ done: Promise<void>; controller: AbortController }>();
 
 export function lambdaKeepWarmCron(): void {
     if (!useLambdaKeepWarm) {
@@ -33,7 +34,7 @@ export function lambdaKeepWarmCron(): void {
 }
 
 /**
- * Runs exec() and tracks it as the in-flight run so shutdown can drain it.
+ * Runs exec() and tracks it as an in-flight run so shutdown can drain it.
  * Exported for tests; production runs go through the cron schedule.
  */
 export function startRun(): Promise<void> {
@@ -54,34 +55,31 @@ export function startRun(): Promise<void> {
     });
 
     const run = { done, controller };
-    inFlight = run;
-    void done.finally(() => {
-        if (inFlight === run) {
-            inFlight = undefined;
-        }
-    });
+    inFlight.add(run);
+    void done.finally(() => inFlight.delete(run));
     return done;
 }
 
 /**
  * Called during shutdown, before the pubsub transport is disconnected.
- * Waits up to `timeoutMs` for an in-flight run to finish, then aborts it so it stops publishing.
+ * Waits up to `timeoutMs` for in-flight runs to finish, then aborts any still running so they stop publishing.
  */
 export async function drainLambdaKeepWarm(timeoutMs: number): Promise<void> {
-    const run = inFlight;
-    if (!run) {
+    const runs = [...inFlight];
+    if (runs.length === 0) {
+        return;
+    }
+    const allDone = Promise.all(runs.map((run) => run.done)).then(() => undefined);
+
+    logger.info('Waiting for in-flight runs to finish', { runs: runs.length, timeoutMs });
+    if (await settlesWithin(allDone, timeoutMs)) {
         return;
     }
 
-    logger.info('Waiting for in-flight run to finish', { timeoutMs });
-    if (await settlesWithin(run.done, timeoutMs)) {
-        return;
-    }
-
-    logger.warning('In-flight run did not finish in time, aborting', { timeoutMs });
-    run.controller.abort();
-    // The loop stops after its current publish; don't let a hung publish block shutdown.
-    await settlesWithin(run.done, 1000);
+    logger.warning('In-flight runs did not finish in time, aborting', { runs: runs.length, timeoutMs });
+    runs.forEach((run) => run.controller.abort());
+    // Each loop stops after its current publish; don't let a hung publish block shutdown.
+    await settlesWithin(allDone, 1000);
 }
 
 async function settlesWithin(promise: Promise<void>, ms: number): Promise<boolean> {

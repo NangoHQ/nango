@@ -203,6 +203,29 @@ describe('lambdaKeepWarm cron exec', () => {
             expect(callsAtAbort).toBeLessThan(3);
         });
 
+        it('still drains a long run after an overlapping run on the same pod finishes', async () => {
+            await seedEnv({ plan: { name: 'pay-as-you-go' } });
+            await seedEnv({ plan: { name: 'pay-as-you-go' } });
+            await seedEnv({ plan: { name: 'pay-as-you-go' } });
+            const publish = vi.spyOn(pubsub.publisher, 'publish').mockImplementation(async () => {
+                await new Promise((resolve) => setTimeout(resolve, 50));
+                return Ok(undefined);
+            });
+
+            const long = startRun();
+            await vi.waitFor(() => expect(publish).toHaveBeenCalled());
+            // The next tick can't take the lock, so it returns while the first run is still publishing.
+            await startRun();
+
+            await drainLambdaKeepWarm(10);
+            await long;
+
+            const callsAtAbort = publish.mock.calls.length;
+            await new Promise((resolve) => setTimeout(resolve, 200));
+            expect(publish.mock.calls.length).toBe(callsAtAbort);
+            expect(callsAtAbort).toBeLessThan(3);
+        });
+
         it('returns immediately when nothing is running', async () => {
             const start = Date.now();
             await drainLambdaKeepWarm(10_000);
