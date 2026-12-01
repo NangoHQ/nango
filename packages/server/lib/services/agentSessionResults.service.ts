@@ -28,6 +28,14 @@ const STORED_RESULT_HINT =
 export interface StoredResultRef {
     integrationId: string;
     recordId: string;
+    /** Carried in the id so a nango_query_result call can report them without reading the result. Absent from ids issued before they were added. */
+    sizes?: StoredResultSizes;
+}
+
+export interface StoredResultSizes {
+    fullSizeBytes: number;
+    /** The envelope the agent got in place of the result, less its id, which cannot count itself. */
+    returnedSizeBytes: number;
 }
 
 export interface FullToolResult {
@@ -101,14 +109,21 @@ export async function storeResult(params: ResultToStore): Promise<StoredResult> 
         return { kind: 'over_stored_limit' };
     }
 
+    const { integrationId } = params.connection;
     const recordId = randomUUID();
-    const resultId = encodeResultId({ integrationId: params.connection.integrationId, recordId });
 
     if (bytes <= envs.AGENT_SESSION_RESULT_INLINE_MAX_BYTES) {
+        const envelope = { truncated: false as const, data };
+        const resultId = encodeResultId({ integrationId, recordId, sizes: { fullSizeBytes: bytes, returnedSizeBytes: byteLength(envelope) } });
         void tracedStore({ ...params, recordId, bytes, isTruncated: false });
         measureAgentSessionStoredResult({ resultId, isTruncated: false, fullSizeBytes: bytes });
-        return { kind: 'stored', result: { result_id: resultId, truncated: false, data } };
+        return { kind: 'stored', result: { result_id: resultId, ...envelope } };
     }
+
+    const { shape, sample } = describeResult(data);
+    const envelope = { truncated: true as const, bytes, shape, sample, hint: STORED_RESULT_HINT };
+    const returnedSizeBytes = byteLength(envelope);
+    const resultId = encodeResultId({ integrationId, recordId, sizes: { fullSizeBytes: bytes, returnedSizeBytes } });
 
     const stored = await tracedStore({ ...params, recordId, bytes, isTruncated: true });
     if (stored.isErr()) {
@@ -116,15 +131,12 @@ export async function storeResult(params: ResultToStore): Promise<StoredResult> 
         return { kind: 'stored', result: { truncated: false, data } };
     }
 
-    const { shape, sample } = describeResult(data);
-    const result: TruncatedToolResult = { result_id: resultId, truncated: true, bytes, shape, sample, hint: STORED_RESULT_HINT };
-    const returnedBytes = Buffer.byteLength(JSON.stringify(result), 'utf8');
-    infoOnToolRun(params, `Stored the full ${formatBytes(bytes)} result and returned ${formatBytes(returnedBytes)} to the agent`, {
+    infoOnToolRun(params, `Stored the full ${formatBytes(bytes)} result and returned ${formatBytes(returnedSizeBytes)} to the agent`, {
         bytes,
-        returnedBytes
+        returnedBytes: returnedSizeBytes
     });
     measureAgentSessionStoredResult({ resultId, isTruncated: true, fullSizeBytes: bytes });
-    return { kind: 'stored', result };
+    return { kind: 'stored', result: { result_id: resultId, ...envelope } };
 }
 
 /**
@@ -174,16 +186,24 @@ export async function deleteSessionResults(
 }
 
 /** Opaque to the agent. The connection is resolved through the calling session, so an id from another session finds nothing. */
-export function encodeResultId(ref: StoredResultRef): string {
-    return Buffer.from(JSON.stringify([ref.integrationId, ref.recordId]), 'utf8').toString('base64url');
+export function encodeResultId({ integrationId, recordId, sizes }: StoredResultRef): string {
+    const parts = sizes ? [integrationId, recordId, sizes.fullSizeBytes, sizes.returnedSizeBytes] : [integrationId, recordId];
+    return Buffer.from(JSON.stringify(parts), 'utf8').toString('base64url');
 }
+
+const resultIdSchema = z.union([z.tuple([z.string(), z.uuid()]), z.tuple([z.string(), z.uuid(), z.int().nonnegative(), z.int().nonnegative()])]);
 
 export function decodeResultId(resultId: string): StoredResultRef | null {
     try {
         const parsed = JSON.parse(Buffer.from(resultId, 'base64url').toString('utf8')) as unknown;
-        const ref = z.tuple([z.string(), z.uuid()]).safeParse(parsed);
+        const ref = resultIdSchema.safeParse(parsed);
         if (ref.success) {
-            return { integrationId: ref.data[0], recordId: ref.data[1] };
+            const [integrationId, recordId, fullSizeBytes, returnedSizeBytes] = ref.data;
+            return {
+                integrationId,
+                recordId,
+                ...(fullSizeBytes === undefined || returnedSizeBytes === undefined ? {} : { sizes: { fullSizeBytes, returnedSizeBytes } })
+            };
         }
     } catch {
         // not an id we issued
@@ -305,6 +325,10 @@ function logOnToolRun({ logOperationId, session }: ResultToStore, level: 'info' 
 
 export function formatMegabytes(bytes: number): string {
     return `${Number((bytes / (1024 * 1024)).toFixed(2))} MB`;
+}
+
+function byteLength(value: unknown): number {
+    return Buffer.byteLength(JSON.stringify(value), 'utf8');
 }
 
 function formatBytes(bytes: number): string {

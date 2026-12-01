@@ -43,9 +43,7 @@ const toolCallResult = {
     result_id: z.string().optional(),
     is_result_stored: z.boolean().optional(),
     is_result_truncated: z.boolean().optional(),
-    full_result_size_bytes: z.number().optional(),
-    // full_result_size_bytes less result_size_bytes, so the bytes kept out of the agent's context add up without a formula.
-    saved_bytes: z.number().optional()
+    full_result_size_bytes: z.number().optional()
 };
 
 const toolList = z.object({ tools: z.array(z.string()) });
@@ -700,6 +698,9 @@ export const analyticsEventCatalogue = defineCatalogue({
             intent: z.string().optional(),
             // nango_query_result only. The code itself is never sent.
             queried_result_id: z.string().optional(),
+            // The queried result's full size and what its call returned in its place, so a query's saving reads off its own event.
+            queried_result_full_size_bytes: z.number().optional(),
+            queried_result_returned_size_bytes: z.number().optional(),
             code_length: z.number().optional(),
             run_duration_ms: z.number().optional()
         })
