@@ -12,8 +12,6 @@ type AuditTrailEntitlement = 'has_audit_trail_control_plane' | 'has_audit_trail_
 type EntitlementPlan = Partial<Pick<DBPlan, AuditTrailEntitlement>> | null | undefined;
 
 async function isEntitled(loadPlan: () => EntitlementPlan | Promise<EntitlementPlan>, entitlement: AuditTrailEntitlement): Promise<boolean> {
-    // No plans layer, so no entitlement to read — the deployment opt-in is the only way in (local dev
-    // sets it, self-hosted does not).
     if (!flagHasPlan) {
         return flags.hasPaidFeaturesWithoutPlan && flags.hasAuditTrail && auditBackend.configured;
     }
