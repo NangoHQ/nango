@@ -4437,8 +4437,9 @@ components:
                         $ref: '#/components/schemas/StdError'
         ProxyError:
             description: |
-                An error from Nango, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). An internal error is a 500 with an empty body.
-                Errors from the external API are passed through with the external API's status and body.
+                An error from Nango or from the external API.
+                Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). Nango's internal errors are a 500 with an empty body.
+                Errors from the external API keep the external API's status and body.
             content:
                 application/json:
                     schema:
