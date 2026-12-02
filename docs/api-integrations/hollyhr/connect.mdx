@@ -1,0 +1,36 @@
+---
+title: 'HollyHR - How do I link my account?'
+sidebarTitle: 'HollyHR'
+---
+
+## Overview
+
+To authenticate with HollyHR, you need:
+
+1. **API Key** - a key that grants Nango access to the HollyHR API for one HollyHR organisation.
+
+This guide will show you how to create this key.
+
+### Prerequisites
+
+- A HollyHR account with the System Admin role.
+
+### Step 1: Create an API key
+
+1. Sign in to HollyHR as a System Admin.
+2. Go to **Settings** > **Developers** > **API keys**.
+3. Give the key a clear name, such as the name of your app.
+4. Select only the scopes your integration needs. For example, `people:read` lets it list people.
+5. Create the key and copy it straight away. HollyHR shows the full key only once.
+
+Live keys start with `hhr_live_`. If you are testing against the hosted HollyHR sandbox, use a sandbox key, which starts with `hhr_test_`.
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with HollyHR.
+2. Enter your **API Key**.
+3. Submit the form, and you should be successfully authenticated.
+
+You are now connected to HollyHR.
+
+To stop the connection, revoke the key in HollyHR under **Settings** > **Developers** > **API keys**. See [HollyHR's authentication guide](https://developers.hollyhr.com/authentication) for scopes and key rotation.

@@ -16514,6 +16514,8 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `holded` | Holded | API_KEY | [docs](https://nango.dev/docs/integrations/all/holded.md) |  |  | accounting, crm, invoicing |
 | `holded-v2` | Holded (v2) | API_KEY | [docs](https://nango.dev/docs/api-integrations/holded-v2.md) | [connect](https://nango.dev/docs/api-integrations/holded-v2/connect.md) |  | accounting, crm, invoicing |
 | `holiday-api` | Holiday API | API_KEY | [docs](https://nango.dev/docs/api-integrations/holiday-api.md) | [connect](https://nango.dev/docs/api-integrations/holiday-api/connect.md) |  | other |
+| `hollyhr` | HollyHR | API_KEY | [docs](https://nango.dev/docs/api-integrations/hollyhr.md) | [connect](https://nango.dev/docs/api-integrations/hollyhr/connect.md) |  | hr |
+| `hollyhr-mcp` | HollyHR (MCP) | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/hollyhr-mcp.md) |  |  | hr, mcp |
 | `homeworks` | Homeworks | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/homeworks.md) |  | [setup](https://nango.dev/docs/api-integrations/homeworks/how-to-register-your-own-homeworks-oauth-app.md) | crm |
 | `honeybadger` | Honeybadger | BASIC | [docs](https://nango.dev/docs/api-integrations/honeybadger.md) | [connect](https://nango.dev/docs/api-integrations/honeybadger/connect.md) |  | dev-tools |
 | `honeyhive` | HoneyHive | API_KEY | [docs](https://nango.dev/docs/api-integrations/honeyhive.md) | [connect](https://nango.dev/docs/api-integrations/honeyhive/connect.md) |  | analytics, dev-tools |
