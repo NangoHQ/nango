@@ -25,7 +25,7 @@ const route: WebhookHandler<ZohoCrmWebhookPayload> = async (nango, _headers, bod
     // TODO: NAN-6927 move off metadata
     const secret = connection?.metadata?.['webhookSecret'];
     const token = body?.token;
-    if (typeof secret !== 'string' || secret.length < MIN_SECRET_LENGTH || typeof token !== 'string' || !token || !safeCompare(secret, token)) {
+    if (typeof secret !== 'string' || secret.length < MIN_SECRET_LENGTH || typeof token !== 'string' || !safeCompare(secret, token)) {
         return Err(new NangoError('webhook_invalid_signature'));
     }
 
@@ -35,7 +35,8 @@ const route: WebhookHandler<ZohoCrmWebhookPayload> = async (nango, _headers, bod
         payload,
         ...(payload.module && payload.operation && { webhookTypeValue: `${payload.module}.${payload.operation}` }),
         connectionIdentifierValue: nangoConnectionId,
-        propName: 'connectionId'
+        propName: 'connectionId',
+        redactRequestBodyFields: ['token']
     });
 
     return Ok({

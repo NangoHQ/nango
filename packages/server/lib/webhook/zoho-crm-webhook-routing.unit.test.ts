@@ -91,7 +91,8 @@ describe('Zoho CRM webhook routing', () => {
             payload,
             webhookTypeValue: 'Leads.insert',
             connectionIdentifierValue: CONNECTION_ID,
-            propName: 'connectionId'
+            propName: 'connectionId',
+            redactRequestBodyFields: ['token']
         });
     });
 
@@ -113,7 +114,8 @@ describe('Zoho CRM webhook routing', () => {
         expect(execute).toHaveBeenCalledWith({
             payload: getBody({}, ['module', 'operation', 'token']),
             connectionIdentifierValue: CONNECTION_ID,
-            propName: 'connectionId'
+            propName: 'connectionId',
+            redactRequestBodyFields: ['token']
         });
     });
 
@@ -124,6 +126,7 @@ describe('Zoho CRM webhook routing', () => {
 
         expect(result.unwrap()).not.toHaveProperty('toForward.token');
         expect(execute.mock.calls[0]?.[0].payload).not.toHaveProperty('token');
+        expect(execute.mock.calls[0]?.[0].redactRequestBodyFields).toEqual(['token']);
     });
 
     it('rejects a notify_url without nangoConnectionId', async () => {
