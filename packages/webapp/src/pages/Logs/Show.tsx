@@ -127,7 +127,7 @@ export const LogsShow: React.FC = () => {
 
             <div key={env} className="flex h-full min-h-0 flex-col gap-3 pt-5">
                 {listState !== 'empty' && (
-                    <div className="px-5">
+                    <div className="px-5 empty:hidden">
                         <McpBanner />
                     </div>
                 )}
