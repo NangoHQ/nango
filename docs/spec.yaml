@@ -4438,7 +4438,7 @@ components:
         ProxyError:
             description: |
                 An error from Nango or from the external API.
-                Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). Nango's internal errors are a 500 with an empty body.
+                Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). If Nango fails unexpectedly, it returns a 500 with an empty body.
                 Errors from the external API keep the external API's status and body.
             content:
                 application/json:
@@ -4455,7 +4455,7 @@ components:
                             - $ref: '#/components/schemas/StdError'
                             - $ref: '#/components/schemas/ActionError'
         ActionAborted:
-            description: The action function was aborted
+            description: The action was cancelled before it finished
             content:
                 application/json:
                     schema:
@@ -4514,7 +4514,7 @@ components:
                         message:
                             type: string
                         payload:
-                            description: 'The payload passed to `ActionError`. A non-object payload is wrapped as `{ "message": <payload> }`.'
+                            description: Details about the error, such as the data the action threw.
                         additional_properties:
                             description: Extra details about the error, when available.
 

@@ -19,9 +19,6 @@ export type ActionFailureCode =
     | 'function_runtime_event_age_exceeded'
     | `unhandled_${string}`;
 
-/**
- * `payload` is the object passed to `ActionError`; a non-object payload is wrapped as `{ message }`.
- */
 export type ActionFailureError = ApiError<ActionFailureCode, undefined, unknown> & {
     error: { additional_properties?: unknown };
 };
@@ -33,7 +30,7 @@ export interface ActionUpstreamResponse {
 }
 
 /**
- * An HTTP call made by the action function failed. `upstream` is the provider's response.
+ * An HTTP call made by the action function failed. `upstream` is the external API's response.
  */
 export type ActionHttpError = ApiError<'script_http_error', undefined, unknown> & {
     error: { upstream?: ActionUpstreamResponse };
@@ -72,7 +69,7 @@ export type GetAsyncActionResult = ApiEndpoint<{
 }>;
 
 /**
- * `Success` is `any`, which makes `Reply` `any` too. Use `PostPublicTriggerAction['Errors']` to type error responses.
+ * Use `PostPublicTriggerAction['Errors']` to type error responses.
  */
 export type PostPublicTriggerAction = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };

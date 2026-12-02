@@ -2,8 +2,8 @@ import type { ApiEndpoint, ApiError } from '../api.js';
 import type { ProxyErrorCode } from './api.js';
 
 /**
- * Errors from the provider are passed through with the provider's status and body, and are not typed here.
- * `Success` is `any`, which makes `Reply` `any` too. Use `AllPublicProxy['Errors']` to type Nango's error responses.
+ * Use `AllPublicProxy['Errors']` to type Nango's error responses.
+ * Errors from the external API keep the external API's status and body, and are not typed here.
  */
 export type AllPublicProxy = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
