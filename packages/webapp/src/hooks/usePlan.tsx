@@ -82,9 +82,11 @@ export function useCurrentPlan(env: string) {
     );
 }
 
+export const SELF_HOSTED_UPGRADE_URL = 'https://nango.dev/contact';
+
 export function planHasRbac(plan?: ApiPlan | null): boolean {
     if (!globalEnv.features.plan || !plan) {
-        return true;
+        return !globalEnv.isHosted;
     }
     return plan.has_rbac;
 }

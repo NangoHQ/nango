@@ -4,6 +4,8 @@ import { Button, Card, CardAction, CardContent, CardFooter, CardHeader, CardTitl
 
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { SELF_HOSTED_UPGRADE_URL } from '@/hooks/usePlan';
+import { globalEnv } from '@/utils/env';
 import { cn } from '@/utils/utils';
 
 import type { CardProps } from '@nangohq/design-system';
@@ -88,12 +90,21 @@ export const SettingsDocsLink: React.FC<{ href: string; children: ReactNode }> =
     </Button>
 );
 
-export const GrowthFooter: React.FC<{ children: ReactNode }> = ({ children }) => (
+export const UpgradeFooter: React.FC<{ children: ReactNode }> = ({ children }) => (
     <>
         <span className="type-text-regular-sm text-text-secondary">{children}</span>
-        <ButtonLink to="/team/billing#plans" variant="outline" size="sm">
-            Get the Growth add-on
-        </ButtonLink>
+        {globalEnv.isHosted ? (
+            <Button variant="outline" size="sm" asChild>
+                <a href={SELF_HOSTED_UPGRADE_URL} target="_blank" rel="noopener noreferrer">
+                    Contact us
+                    <ArrowUpRight />
+                </a>
+            </Button>
+        ) : (
+            <ButtonLink to="/team/billing#plans" variant="outline" size="sm">
+                Get the Growth add-on
+            </ButtonLink>
+        )}
     </>
 );
 
