@@ -31,20 +31,26 @@ type BillableConnectionsColumns = Pick<
     'billable_connections_tag' | 'billable_connections_skip_tag' | 'billable_connections_skip_values'
 >;
 
+// The rules of a connection tag, copied from `connectionTagsSchema` in @nangohq/shared, which this package cannot import.
+const TAG_KEY = /^[a-z][a-z0-9_\-./]{0,63}$/;
+const TAG_VALUE_MAX_LENGTH = 255;
+
 /** Tag keys are stored in lowercase, as Nango stores them on a connection. */
 function billableConnectionsColumns(billableConnections: LicenseBillableConnections | null): Result<BillableConnectionsColumns> {
     if (!billableConnections) {
         return Ok({ billable_connections_tag: null, billable_connections_skip_tag: null, billable_connections_skip_values: [] });
     }
-    const { tag, skip } = billableConnections;
-    if (!tag || (skip && (!skip.tag || skip.values.length === 0 || skip.values.includes('')))) {
-        return Err(new Error('billable connections need a tag key, and a skip needs a tag key and at least one tag value'));
+    const tag = billableConnections.tag.toLowerCase();
+    const skipTag = billableConnections.skip?.tag.toLowerCase() ?? null;
+    const skipValues = billableConnections.skip?.values ?? [];
+    const skipIsValid =
+        skipTag === null || (TAG_KEY.test(skipTag) && skipValues.length > 0 && skipValues.every((v) => v.length > 0 && v.length <= TAG_VALUE_MAX_LENGTH));
+    if (!TAG_KEY.test(tag) || !skipIsValid) {
+        return Err(
+            new Error('billable connections need a tag key, and a skip needs a tag key and at least one tag value, each as a connection tag accepts it')
+        );
     }
-    return Ok({
-        billable_connections_tag: tag.toLowerCase(),
-        billable_connections_skip_tag: skip?.tag.toLowerCase() ?? null,
-        billable_connections_skip_values: skip?.values ?? []
-    });
+    return Ok({ billable_connections_tag: tag, billable_connections_skip_tag: skipTag, billable_connections_skip_values: skipValues });
 }
 
 export function billableConnectionsOf(installation: BillableConnectionsColumns): LicenseBillableConnections | null {

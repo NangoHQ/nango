@@ -84,10 +84,14 @@ const ALERTS = ['off', 'slack', 'oncall'] as const;
 
 function billableConnections(): LicenseBillableConnections | null | undefined {
     const { 'billable-connections-tag': tag, 'billable-connections-skip-tag': skipTag, 'billable-connections-skip-value': skipValues } = values;
+    const given = tag !== undefined || skipTag !== undefined || skipValues !== undefined;
     if (values['billable-connections'] === false) {
+        if (given) {
+            throw new Error('--no-billable-connections cannot go with the other --billable-connections options');
+        }
         return null;
     }
-    if (tag === undefined && skipTag === undefined && skipValues === undefined) {
+    if (!given) {
         return undefined;
     }
     const hasSkip = skipTag !== undefined || skipValues !== undefined;
