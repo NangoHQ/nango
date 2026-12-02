@@ -81,7 +81,7 @@ When an account, an instance or a role can't use a feature, show it and explain 
 - **Its page stays in the sidebar.** Opening it shows a `NoticePanel` with the reason and the next step: contact us, a setup guide, or the role message.
 - **Shortcuts into it are hidden.** Buttons and tiles on other pages that lead into the feature render nothing while it's blocked, so the same message isn't repeated everywhere.
 - **Actions inside a page the user can see are disabled with a tooltip.** Use `PermissionGate` (`components/patterns/PermissionGate.tsx`).
-- **The server sends the reason** in `/meta`, as a status rather than a boolean. The webapp doesn't work out whether a block is a plan, a contract or missing setup.
+- **The server sends the account or instance reason** in `/meta`, as a status rather than a boolean. The webapp doesn't work out whether a block is a plan, a contract or missing setup. Role access still comes from `usePermissions`.
 - **The API still rejects the request.** The UI state never replaces the server check.
 
 ## Product analytics (PostHog)
