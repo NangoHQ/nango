@@ -176,18 +176,17 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
         }
     }, [lineCount, order, isLive, scrollParent]);
 
-    const revealId = useRef<string | null>(null);
-    // By default the virtualizer shifts the scroll by a resized row's growth, which would push the line just opened out of view.
+    const toggledId = useRef<string | null>(null);
+    // By default the virtualizer shifts the scroll by a resized row's change in height, which would move the line just toggled out of view.
     rowVirtualizer.shouldAdjustScrollPositionOnItemSizeChange = (item, _delta, instance) =>
-        item.key !== revealId.current && item.start < (instance.scrollOffset ?? 0);
+        item.key !== toggledId.current && item.start < (instance.scrollOffset ?? 0);
     const onToggle = useCallback(
         (id: string) => {
-            const next = openId === id ? null : id;
-            revealId.current = next;
-            setOpenId(next);
+            toggledId.current = id;
+            setOpenId(openId === id ? null : id);
             window.setTimeout(() => {
-                if (revealId.current === next) {
-                    revealId.current = null;
+                if (toggledId.current === id) {
+                    toggledId.current = null;
                 }
             }, 500);
         },
@@ -196,7 +195,7 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
     const totalSize = rowVirtualizer.getTotalSize();
     // Reruns on totalSize: the panel can't scroll to the line's end until the virtualizer measures it.
     useLayoutEffect(() => {
-        const row = revealId.current ? listRef.current?.querySelector(`[data-log-id="${CSS.escape(revealId.current)}"]`) : null;
+        const row = toggledId.current ? listRef.current?.querySelector(`[data-log-id="${CSS.escape(toggledId.current)}"]`) : null;
         if (!row || !scrollParent) {
             return;
         }
@@ -204,6 +203,12 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
         const viewRect = scrollParent.getBoundingClientRect();
         // The panel header, the toolbar and the column header above the list stick over the top of the scroll area.
         const visibleTop = listRef.current?.previousElementSibling?.getBoundingClientRect().bottom ?? viewRect.top;
+        if (openId !== toggledId.current) {
+            if (rowRect.top < visibleTop) {
+                scrollParent.scrollTop -= visibleTop - rowRect.top;
+            }
+            return;
+        }
         const overflow = rowRect.bottom - viewRect.bottom;
         if (overflow > 0) {
             scrollParent.scrollTop += Math.max(0, Math.min(overflow, rowRect.top - visibleTop));
@@ -310,8 +315,9 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
                                 data-index={item.index}
                                 data-log-id={message.id}
                                 ref={rowVirtualizer.measureElement}
-                                className={cn('absolute left-0 top-0 w-full', item.index < messages.length - 1 && 'border-b border-border-muted')}
-                                style={{ transform: `translateY(${item.start - rowVirtualizer.options.scrollMargin}px)` }}
+                                className={cn('absolute left-0 w-full', item.index < messages.length - 1 && 'border-b border-border-muted')}
+                                // Not a transform: the open line's sticky header would be placed as if every row sat at the top.
+                                style={{ top: item.start - rowVirtualizer.options.scrollMargin }}
                             >
                                 <LogRow
                                     message={message}
