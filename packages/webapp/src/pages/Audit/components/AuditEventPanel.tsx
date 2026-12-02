@@ -19,7 +19,7 @@ const NEXT_LABEL = 'Next event (↓ or J)';
 const Property: React.FC<{ label: string; children: React.ReactNode; copy?: string }> = ({ label, children, copy }) => (
     <>
         <dt className="type-text-regular-xs text-text-secondary">{label}</dt>
-        <dd className="group/row -mx-2 flex min-h-7 min-w-0 items-center gap-2 rounded-ds-xs px-2 type-text-regular-sm text-text-default">
+        <dd data-ph-mask className="group/row -mx-2 flex min-h-7 min-w-0 items-center gap-2 rounded-ds-xs px-2 type-text-regular-sm text-text-default">
             <div className="min-w-0 flex-1 break-all">{children}</div>
             {copy && (
                 <div className="flex shrink-0 transition-opacity duration-100 pointer-fine:opacity-0 pointer-fine:group-hover/row:opacity-100 pointer-fine:group-has-[:focus-visible]/row:opacity-100">
