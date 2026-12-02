@@ -4,7 +4,7 @@ import { productTracking, userService } from '@nangohq/shared';
 import { requireEmptyQuery, roles, zodErrorToHTTP } from '@nangohq/utils';
 
 import { asyncWrapper } from '../../../../utils/asyncWrapper.js';
-import { hasRbac } from '../../../../utils/rbac.js';
+import { environmentIdsMessage, hasRbac, resolveEnvironmentIds } from '../../../../utils/rbac.js';
 
 import type { PatchTeamUser } from '@nangohq/types';
 
@@ -16,7 +16,8 @@ const paramValidation = z
 
 const bodyValidation = z
     .object({
-        role: z.enum(roles)
+        role: z.enum(roles),
+        environment_ids: z.array(z.number().int().positive()).max(100).nullable().optional()
     })
     .strict();
 
@@ -67,7 +68,15 @@ export const patchTeamUser = asyncWrapper<PatchTeamUser>(async (req, res) => {
         return;
     }
 
-    const updated = await userService.update({ id: user.id, role: body.role });
+    // Omitted keeps the current list, unless the new role can't hold one.
+    const requestedEnvironmentIds = body.environment_ids === undefined ? (body.role === 'administrator' ? null : user.environment_ids) : body.environment_ids;
+    const environmentIdsRes = await resolveEnvironmentIds({ accountId: account.id, role: body.role, environmentIds: requestedEnvironmentIds });
+    if (!environmentIdsRes.ok) {
+        res.status(400).send({ error: { code: environmentIdsRes.error, message: environmentIdsMessage[environmentIdsRes.error] } });
+        return;
+    }
+
+    const updated = await userService.update({ id: user.id, role: body.role, environment_ids: environmentIdsRes.environmentIds });
     if (!updated) {
         res.status(500).send({ error: { code: 'server_error', message: 'Failed to update user role' } });
         return;

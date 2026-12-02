@@ -23,7 +23,8 @@ export const enterpriseAdminInvite: DBInvitation = {
     accepted: true,
     created_at: UNIX_EPOCH,
     updated_at: UNIX_EPOCH,
-    role: 'administrator'
+    role: 'administrator',
+    environment_ids: null
 };
 
 export function isEnterpriseAdminInvitation(invitation: DBInvitation) {
@@ -55,6 +56,7 @@ export async function inviteEmail({
     accountId,
     invitedByUserId,
     role,
+    environmentIds = null,
     trx
 }: {
     email: string;
@@ -62,6 +64,7 @@ export async function inviteEmail({
     accountId: number;
     invitedByUserId: number;
     role: DBInvitation['role'];
+    environmentIds?: DBInvitation['environment_ids'];
     trx: Knex;
 }) {
     const token = uuid.v4();
@@ -76,7 +79,8 @@ export async function inviteEmail({
             invited_by: invitedByUserId,
             token,
             expires_at,
-            role
+            role,
+            environment_ids: environmentIds
         })
         .returning('*');
 

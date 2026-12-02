@@ -9,7 +9,8 @@ export type PostInvite = ApiEndpoint<{
     Method: 'POST';
     Path: '/api/v1/invite';
     Querystring: { env: string };
-    Body: { emails: string[]; role?: Role };
+    Body: { emails: string[]; role?: Role; environment_ids?: number[] | undefined };
+    Error: ApiError<'environment_ids_not_allowed_for_administrator' | 'unknown_environment'>;
     Success: {
         data: { invited: string[] };
     };

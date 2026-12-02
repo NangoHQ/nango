@@ -78,6 +78,7 @@ describe(`GET ${route}`, () => {
                         name: user.name,
                         uuid: user.uuid,
                         role: 'administrator',
+                        environmentIds: null,
                         mfaEnabled: false
                     }
                 ]

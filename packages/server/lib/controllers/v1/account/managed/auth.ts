@@ -272,7 +272,8 @@ export async function finalizeManagedAuthentication({
             account_id: account.id,
             email_verified: true,
             account_discovery_pending,
-            role: invitation ? invitation.role : envs.DEFAULT_USER_ROLE
+            role: invitation ? invitation.role : envs.DEFAULT_USER_ROLE,
+            environment_ids: invitation ? invitation.environment_ids : null
         });
         if (!user) {
             res.status(500).send({ error: { code: 'error_creating_user', message: 'There was a problem creating the user. Please reach out to support.' } });

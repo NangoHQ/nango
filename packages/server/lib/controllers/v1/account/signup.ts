@@ -81,6 +81,7 @@ export const signup = asyncWrapper<PostSignup>(async (req, res) => {
 
     let account: DBTeam | null;
     let invitationRole: Role = envs.DEFAULT_USER_ROLE;
+    let invitationEnvironmentIds: number[] | null = null;
     if (token) {
         // Invitation signup
         const invitation = validateInvitation(await getInvitation(token), email);
@@ -96,6 +97,7 @@ export const signup = asyncWrapper<PostSignup>(async (req, res) => {
         }
 
         invitationRole = invitation.value.role;
+        invitationEnvironmentIds = invitation.value.environment_ids;
         await acceptInvitation(token);
     } else {
         if (!envs.AUTH_ALLOW_SIGNUP) {
@@ -123,7 +125,8 @@ export const signup = asyncWrapper<PostSignup>(async (req, res) => {
         salt,
         account_id: account.id,
         email_verified: token ? true : false,
-        role: token ? invitationRole : envs.DEFAULT_USER_ROLE
+        role: token ? invitationRole : envs.DEFAULT_USER_ROLE,
+        environment_ids: token ? invitationEnvironmentIds : null
     });
     if (!user) {
         res.status(500).send({ error: { code: 'error_creating_user', message: 'There was a problem creating the user. Please reach out to support.' } });

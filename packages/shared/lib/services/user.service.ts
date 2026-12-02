@@ -155,7 +155,8 @@ class UserService {
         account_id,
         email_verified,
         account_discovery_pending = false,
-        role = envs.DEFAULT_USER_ROLE
+        role = envs.DEFAULT_USER_ROLE,
+        environment_ids = null
     }: {
         email: string;
         name: string;
@@ -165,6 +166,7 @@ class UserService {
         email_verified: boolean;
         account_discovery_pending?: boolean;
         role?: DBUser['role'];
+        environment_ids?: DBUser['environment_ids'];
     }): Promise<DBUser | null> {
         const expires_at = new Date(new Date().getTime() + VERIFICATION_EMAIL_EXPIRATION);
         const result: Pick<DBUser, 'id'>[] = await db.knex
@@ -179,7 +181,8 @@ class UserService {
                 email_verification_token: email_verified ? null : uuid.v4(),
                 email_verification_token_expires_at: email_verified ? null : expires_at,
                 account_discovery_pending,
-                role
+                role,
+                environment_ids: role === 'administrator' ? null : environment_ids
             })
             .returning('id');
 
