@@ -1,0 +1,40 @@
+---
+title: 'BytePlus ModelArk - How do I link my account?'
+sidebarTitle: 'BytePlus ModelArk'
+description: 'Create a BytePlus ModelArk API key and connect it to Nango'
+---
+
+## Overview
+
+To authenticate with BytePlus ModelArk, you need:
+1. **API Key** - A ModelArk API key for the project whose models you want to call.
+
+This guide walks you through creating a ModelArk API key and connecting it to Nango.
+
+### Prerequisites
+
+- A BytePlus account with access to the [ModelArk console](https://console.byteplus.com/ark).
+- The models you plan to call (for example, Seedance video generation models) activated in the ModelArk console.
+
+### Instructions
+
+#### Step 1: Create an API key
+
+1. Sign in to the [ModelArk console](https://console.byteplus.com/ark).
+2. (Optional) Switch to the project you want to use in the lower-left corner of the console. An API key can only access models and inference endpoints in the project it was created in.
+3. Go to [**API keys**](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey).
+4. Click **Create API key**.
+5. Confirm or change the **Name**, such as `Nango integration`, then click **Create**.
+6. Copy the API key from the **API keys** list and store it securely. You'll paste it into Nango during setup.
+
+You can also restrict the key to specific model IDs, inference endpoints, or IP addresses. For more details, see the [ModelArk API key guide](https://docs.byteplus.com/en/docs/ModelArk/api-key).
+
+#### Step 2: Enter credentials in the Connect UI
+
+Once you have your **API Key**:
+
+1. Open the form where you need to authenticate with BytePlus ModelArk.
+2. Enter your **API Key** in the API Key field.
+3. Submit the form, and you should be successfully authenticated.
+
+You are now connected to BytePlus ModelArk.

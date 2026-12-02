@@ -857,6 +857,7 @@
               "integrations/all/builtwith",
               "integrations/all/bullhorn",
               "api-integrations/byteforms",
+              "api-integrations/byteplus-modelark",
               "api-integrations/cabinpanda",
               "api-integrations/cal-com-oauth",
               "integrations/all/cal-com-v1",

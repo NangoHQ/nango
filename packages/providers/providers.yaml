@@ -7860,6 +7860,29 @@ byteforms:
             example: 9c4e****************************b7a2
             doc_section: '#step-1-generate-an-api-key'
 
+byteplus-modelark:
+    display_name: BytePlus ModelArk
+    categories:
+        - dev-tools
+        - video
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://ark.ap-southeast.bytepluses.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/v3/models
+    docs: https://nango.dev/docs/api-integrations/byteplus-modelark
+    docs_connect: https://nango.dev/docs/api-integrations/byteplus-modelark/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your BytePlus ModelArk API key
+            doc_section: '#step-1-create-an-api-key'
+
 cabinpanda:
     display_name: CabinPanda
     categories:
