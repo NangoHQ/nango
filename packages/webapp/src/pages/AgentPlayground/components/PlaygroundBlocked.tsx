@@ -27,7 +27,7 @@ const BlockedNotice: React.FC<{ reason: PlaygroundBlockedReason }> = ({ reason }
                 <NoticePanel title="Agent Playground isn't available">
                     <div className="flex flex-col items-center gap-4">
                         <p>{`The Agent Playground is turned off for your account. Contact us if you'd like to use it.`}</p>
-                        <Button variant="outline" size="md" onClick={openSupportChat}>
+                        <Button variant="outline-filled" size="md" onClick={openSupportChat}>
                             Contact us
                         </Button>
                     </div>
@@ -37,8 +37,8 @@ const BlockedNotice: React.FC<{ reason: PlaygroundBlockedReason }> = ({ reason }
             return (
                 <NoticePanel title="Set up the Agent Playground">
                     <div className="flex flex-col items-center gap-4">
-                        <p>Turn on the Agent Playground and add an OpenAI API key to try an agent on your integrations.</p>
-                        <Button asChild variant="outline" size="md">
+                        <p>Turn on the Agent Playground to try an agent on your integrations.</p>
+                        <Button asChild variant="outline-filled" size="md">
                             <a href={SETUP_DOCS_URL} target="_blank" rel="noopener noreferrer">
                                 Read the setup guide <ArrowUpRight />
                             </a>
