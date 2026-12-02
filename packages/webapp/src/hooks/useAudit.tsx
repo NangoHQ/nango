@@ -2,7 +2,9 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 
 import { APIError, apiFetch } from '../utils/api';
 import { downloadBlob } from '../utils/download';
+import { resolveTimeRange, serializeTimeRange } from '../utils/timeRange';
 
+import type { TimeRange } from '../utils/timeRange';
 import type { AuditAction, AuditResource, GetAuditTrail, GetAuditTrailExport } from '@nangohq/types';
 
 interface AuditTrailFilters {
@@ -29,12 +31,19 @@ function auditFilterParams(filters: AuditTrailFilters): URLSearchParams {
     return params;
 }
 
-export function useApiGetAuditTrail(filters: AuditTrailFilters, options?: { enabled?: boolean }) {
+interface AuditTrailQuery {
+    range: TimeRange;
+    resources: AuditResource[];
+    actions: AuditAction[];
+}
+
+export function useApiGetAuditTrail({ range, resources, actions }: AuditTrailQuery, options?: { enabled?: boolean }) {
     return useInfiniteQuery<GetAuditTrail['Success'], APIError, { pages: GetAuditTrail['Success'][] }, unknown[], string | null>({
         enabled: options?.enabled ?? true,
-        queryKey: ['audit-trail:infinite', filters.from ?? null, filters.to ?? null, filters.resources ?? null, filters.actions ?? null],
+        queryKey: ['audit-trail:infinite', serializeTimeRange(range), resources, actions],
         queryFn: async ({ pageParam, signal }) => {
-            const params = auditFilterParams(filters);
+            const { from, to } = resolveTimeRange(range);
+            const params = auditFilterParams({ from: from.toISOString(), to: to.toISOString(), resources, actions });
             params.append('showTotal', 'true');
             if (pageParam) {
                 params.append('cursor', pageParam);

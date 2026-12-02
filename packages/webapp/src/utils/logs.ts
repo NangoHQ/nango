@@ -1,8 +1,7 @@
-import { addDays, startOfDay, subDays, subHours, subMinutes } from 'date-fns';
+import { addDays, startOfDay } from 'date-fns';
 
 import { days, hours, minutes } from './timeRange';
 
-import type { PeriodPreset } from './dates';
 import type { TimeRange, TimeRangePreset } from './timeRange';
 import type { SearchOperations, SearchOperationsType } from '@nangohq/types';
 
@@ -51,62 +50,6 @@ export function getLogsUrl(options: LogsUrlOptions): string {
     usp.sort();
     return `/${options.env}/logs?${usp.toString()}`;
 }
-
-export const last24hPreset: PeriodPreset = {
-    name: 'last24h',
-    label: 'Last 24 hours',
-    shortLabel: '24h',
-    toPeriod: () => ({
-        from: subDays(new Date(), 1)
-    })
-};
-
-export const last14dPreset: PeriodPreset = {
-    name: 'last14d',
-    label: 'Last 14 days',
-    shortLabel: '2w',
-    toPeriod: () => ({
-        from: startOfDay(subDays(new Date(), 14))
-    })
-};
-
-// Define presets
-export const logsPresets: PeriodPreset[] = [
-    {
-        name: 'last5m',
-        label: 'Last 5 minutes',
-        shortLabel: '5m',
-        toPeriod: () => ({
-            from: subMinutes(new Date(), 5)
-        })
-    },
-    {
-        name: 'last1h',
-        label: 'Last hour',
-        shortLabel: '1h',
-        toPeriod: () => ({
-            from: subHours(new Date(), 1)
-        })
-    },
-    last24hPreset,
-    {
-        name: 'last3d',
-        label: 'Last 3 days',
-        shortLabel: '3d',
-        toPeriod: () => ({
-            from: startOfDay(subDays(new Date(), 3))
-        })
-    },
-    {
-        name: 'last7d',
-        label: 'Last 7 days',
-        shortLabel: '1w',
-        toPeriod: () => ({
-            from: startOfDay(subDays(new Date(), 7))
-        })
-    },
-    last14dPreset
-] as const;
 
 export const logsTimeRangePresets: TimeRangePreset[] = [
     { label: 'Last 15 minutes', ms: minutes(15) },
