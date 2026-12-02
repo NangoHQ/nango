@@ -207,13 +207,16 @@ jobs:
                     docker exec nango-db pg_isready -h 127.0.0.1 -U nango && break
                     sleep 1
                   done
+                  if ! docker exec nango-db pg_isready -h 127.0.0.1 -U nango; then
+                    echo "nango-db did not accept connections within 30s"
+                    docker compose logs --no-color nango-db
+                    exit 1
+                  fi
                   docker compose up -d
 
             - name: Sleep
               if: env.CAN_RUN == 'true'
-              uses: jakejarvis/wait-action@master
-              with:
-                  time: '30s'
+              run: sleep 30
 
             - name: Verify containers
               if: env.CAN_RUN == 'true'
