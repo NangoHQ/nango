@@ -121,15 +121,20 @@ describe('installations', () => {
         expect(billableConnectionsOf(created)).toStrictEqual({ tag: 'organization_id', skip: { tag: 'billing_status', values: ['Dev', 'trial'] } });
     });
 
-    it('refuses billable connections without a tag key, or a skip without a tag key or tag values, on create and on update', async () => {
+    it('refuses billable connections whose tag keys or tag values a connection tag would not accept, on create and on update', async () => {
         const base = { customerId: await customer(), name: 'unbilled', mode: 'byoc' as const, stage: 'production' as const };
-        const message = 'billable connections need a tag key, and a skip needs a tag key and at least one tag value';
+        const message = 'billable connections need a tag key, and a skip needs a tag key and at least one tag value, each as a connection tag accepts it';
 
         for (const billableConnections of [
             { tag: '' },
+            { tag: 'organization id' },
+            { tag: '1organization' },
+            { tag: 'o'.repeat(65) },
             { tag: 'organization_id', skip: { tag: '', values: ['dev'] } },
+            { tag: 'organization_id', skip: { tag: 'billing status', values: ['dev'] } },
             { tag: 'organization_id', skip: { tag: 'billing_status', values: [] } },
-            { tag: 'organization_id', skip: { tag: 'billing_status', values: [''] } }
+            { tag: 'organization_id', skip: { tag: 'billing_status', values: [''] } },
+            { tag: 'organization_id', skip: { tag: 'billing_status', values: ['dev', 'x'.repeat(256)] } }
         ]) {
             const res = await createInstallation(db, { ...base, billableConnections });
             expect(res.isErr() && res.error.message).toBe(message);
@@ -138,6 +143,17 @@ describe('installations', () => {
 
         const updated = await updateInstallation(db, { id: await installation(), billableConnections: { tag: '' } });
         expect(updated.isErr() && updated.error.message).toBe(message);
+    });
+
+    it('accepts a tag key and a tag value at the longest a connection tag allows', async () => {
+        const billableConnections = { tag: `o${'.-_/9'.repeat(12)}rgs`, skip: { tag: 'billing_status', values: ['x'.repeat(255)] } };
+        expect(billableConnections.tag).toHaveLength(64);
+
+        const created = (
+            await createInstallation(db, { customerId: await customer(), name: 'limits', mode: 'byoc', stage: 'production', billableConnections })
+        ).unwrap();
+
+        expect(billableConnectionsOf(created)).toStrictEqual(billableConnections);
     });
 
     it('returns a duplicate name under the same customer as an error', async () => {
