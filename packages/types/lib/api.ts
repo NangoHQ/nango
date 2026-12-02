@@ -43,7 +43,7 @@ export type ResDefaultErrors =
     | ApiError<'too_many_request'>
     | ApiError<'missing_environment'>
     | ApiError<'invalid_secret_key_format'>
-    | ApiError<'unhandled_plan_not_found'>;
+    | ApiError<'plan_not_found'>;
 
 export type EndpointMethod = 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE' | 'PROPFIND' | 'REPORT';
 /**

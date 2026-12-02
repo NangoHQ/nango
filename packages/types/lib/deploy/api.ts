@@ -34,7 +34,7 @@ export type DeployErrorCode =
     | 'deploy_missing_json_schema_model'
     | 'file_upload_error'
     | 'error_creating_sync_config'
-    | 'unhandled_error_updating_sync_schedule_frequency';
+    | 'error_updating_sync_schedule_frequency';
 
 export type PostDeploy = ApiEndpoint<{
     Audit: AuditPolicy<'function', 'deployed', 'environment'>;
