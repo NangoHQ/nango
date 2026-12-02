@@ -88,7 +88,7 @@ async function processKeepWarm(event: LambdaKeepWarmInvokeEvent): Promise<void> 
 
     for (const r of results) {
         if (r.isErr()) {
-            report(new Error('lambda_keep_warm_invoke_failed', { cause: r.error }), { accountId, environmentId });
+            report(new Error('lambda_keep_warm_invoke_failed', { cause: r.error }), { accountId, environmentId, tenantId });
         }
     }
 }

@@ -29,7 +29,6 @@ export function getLambdaTenantIdFromAccountEnv(accountId: number, _environmentI
     return `account-${accountId}`;
 }
 
-/** The end user steers agent session query code, so it never shares a warm Lambda with anything outside its session. */
 export function getLambdaTenantIdForAgentSession(agentSessionId: string): string {
     return `agent-session-${agentSessionId}`;
 }
