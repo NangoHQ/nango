@@ -86,10 +86,21 @@ function toStandardConfig(integration: FlowZeroJson): StandardNangoConfig {
 }
 
 class FlowService {
+    private readonly standardConfigs = new WeakMap<FlowZeroJson, StandardNangoConfig>();
+
     /** A provider's templates (syncs and actions) as standard config, or null when the catalog has none for it. */
     public getProviderTemplates(provider: string): StandardNangoConfig | null {
         const integration = catalogStore.getEntry(provider);
-        return integration ? toStandardConfig(integration) : null;
+        if (!integration) {
+            return null;
+        }
+
+        let config = this.standardConfigs.get(integration);
+        if (!config) {
+            config = toStandardConfig(integration);
+            this.standardConfigs.set(integration, config);
+        }
+        return { ...config, actions: [...config.actions], syncs: [...config.syncs], 'on-events': [...config['on-events']] };
     }
 
     public getSymLinkTargetName(provider: string): string | null {

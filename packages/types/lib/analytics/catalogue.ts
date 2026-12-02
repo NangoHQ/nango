@@ -41,6 +41,15 @@ const toolCallResult = {
     call_duration_ms: z.number().optional()
 };
 
+/** Consented ad click context (see SignupAdvertising). Only ever sent on conversion events, never as a group property. */
+const advertising = {
+    advertising_consent_method: z.enum(['explicit', 'implied']).optional(),
+    advertising_consent_timestamp: z.string().optional(),
+    advertising_oppref_click_timestamp: z.string().optional(),
+    advertising_fbc: z.string().optional(),
+    advertising_oppref: z.string().optional()
+};
+
 const toolList = z.object({ tools: z.array(z.string()) });
 const integrationPolicy = z.union([z.literal('*'), z.object({ allow: z.union([z.literal('*'), toolList]).optional(), deny: toolList.optional() })]);
 const toolset = z.union([z.literal('*'), z.record(z.string(), integrationPolicy)]);
@@ -162,7 +171,8 @@ export const analyticsEventCatalogue = defineCatalogue({
     },
     'billing:plan_update': {
         surface: 'server',
-        insight: 'How many accounts upgrade and downgrade each month, counted when the change takes effect',
+        insight:
+            "How many accounts upgrade and downgrade each month, counted when the change takes effect. An account's first paid plan carries the permitted advertising_* fields for ad-platform conversion destinations.",
         fires: "After an account's plan changes in our database",
         properties: z.object({
             previous_plan: z.string(),
@@ -170,7 +180,9 @@ export const analyticsEventCatalogue = defineCatalogue({
             previous_has_growth_addon: z.boolean(),
             has_growth_addon: z.boolean(),
             is_downgrade: z.boolean(),
-            is_scheduled: z.boolean()
+            is_scheduled: z.boolean(),
+            is_first_paid_plan: z.boolean().optional(),
+            ...advertising
         })
     },
 
@@ -408,14 +420,17 @@ export const analyticsEventCatalogue = defineCatalogue({
     },
     'integrations:integration_create': {
         surface: 'server',
-        insight: "How many accounts create integrations each week, from where, and whether they use Nango's developer app or fill in their own credentials",
+        insight:
+            "How many accounts create integrations each week, from where, and whether they use Nango's developer app or fill in their own credentials. An account's first integration carries the permitted advertising_* fields for ad-platform conversion destinations.",
         fires: 'After an integration is created from the dashboard, the API, the management MCP or an Agent Playground starter',
         properties: z.object({
             provider: z.string(),
             is_playground: z.boolean(),
             source: z.enum(['dashboard', 'api', 'mcp', 'playground']),
             is_shared_credentials: z.boolean(),
-            has_missing_fields: z.boolean()
+            has_missing_fields: z.boolean(),
+            is_first_integration: z.boolean().optional(),
+            ...advertising
         })
     },
     'integrations:filter_update': {
@@ -503,6 +518,18 @@ export const analyticsEventCatalogue = defineCatalogue({
         fires: 'When someone opens an operation from the logs list',
         properties: none
     },
+    'logs:mcp_link_click': {
+        surface: 'app',
+        insight: 'How many accounts follow the Logs banner to set up the management MCP',
+        fires: 'When someone clicks Install management MCP in the Logs banner',
+        properties: none
+    },
+    'logs:mcp_dismiss_button_click': {
+        surface: 'app',
+        insight: 'How many accounts hide the management MCP banner on Logs without following it',
+        fires: 'When someone dismisses the management MCP banner on Logs',
+        properties: none
+    },
 
     'auth:account_create': {
         surface: 'server',
@@ -516,11 +543,7 @@ export const analyticsEventCatalogue = defineCatalogue({
             acquisition_utm_term: z.string().optional(),
             acquisition_referring_domain: z.string().optional(),
             acquisition_landing_path: z.string().optional(),
-            advertising_consent_method: z.enum(['explicit', 'implied']).optional(),
-            advertising_consent_timestamp: z.string().optional(),
-            advertising_oppref_click_timestamp: z.string().optional(),
-            advertising_fbc: z.string().optional(),
-            advertising_oppref: z.string().optional()
+            ...advertising
         })
     },
     'auth:user_create': {
@@ -672,10 +695,12 @@ export const analyticsEventCatalogue = defineCatalogue({
             meta_tool: stringOf<AgentSessionMetaTool>().optional(),
             is_pinned: z.boolean().optional(),
             integration_id: z.string().optional(),
+            provider: z.string().optional(),
             underlying_error_code: z.string().optional(),
             is_mcp_tool: z.boolean().optional(),
             // Catalog is a function Nango ships, custom is one the customer wrote. Unset for MCP tools and calls that failed before the tool resolved.
             function_source: z.enum(['catalog', 'custom']).optional(),
+            function_version: z.string().optional(),
             invalid_arguments: z.string().optional(),
             goal: z.string().optional(),
             intent: z.string().optional()

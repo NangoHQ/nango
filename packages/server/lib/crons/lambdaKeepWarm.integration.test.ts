@@ -5,7 +5,7 @@ import { pubsub, seeders, updatePlan } from '@nangohq/shared';
 import { Ok } from '@nangohq/utils';
 
 import { envs } from '../env.js';
-import { exec } from './lambdaKeepWarm.js';
+import { drainLambdaKeepWarm, exec, startRun } from './lambdaKeepWarm.js';
 
 import type { DBPlan } from '@nangohq/types';
 
@@ -150,5 +150,86 @@ describe('lambdaKeepWarm cron exec', () => {
         const warmed = await warmedEnvironmentIds();
         expect(warmed).not.toContain(deleted);
         expect(warmed).not.toContain(noIsolation);
+    });
+
+    describe('shutdown drain', () => {
+        it('publishes nothing when the signal is already aborted', async () => {
+            await seedEnv({ plan: { name: 'pay-as-you-go' } });
+            const publish = vi.spyOn(pubsub.publisher, 'publish').mockResolvedValue(Ok(undefined));
+
+            const controller = new AbortController();
+            controller.abort();
+            await exec({ signal: controller.signal });
+
+            expect(publish).not.toHaveBeenCalled();
+        });
+
+        it('lets an in-flight run finish when it fits in the drain timeout', async () => {
+            await seedEnv({ plan: { name: 'pay-as-you-go' } });
+            await seedEnv({ plan: { name: 'pay-as-you-go' } });
+            const publish = vi.spyOn(pubsub.publisher, 'publish').mockImplementation(async () => {
+                await new Promise((resolve) => setTimeout(resolve, 5));
+                return Ok(undefined);
+            });
+
+            const expected = (await warmedEnvironmentIds()).size;
+            publish.mockClear();
+
+            const done = startRun();
+            await drainLambdaKeepWarm(10_000);
+            await done;
+
+            expect(publish).toHaveBeenCalledTimes(expected);
+        });
+
+        it('stops publishing when the drain timeout is reached', async () => {
+            await seedEnv({ plan: { name: 'pay-as-you-go' } });
+            await seedEnv({ plan: { name: 'pay-as-you-go' } });
+            await seedEnv({ plan: { name: 'pay-as-you-go' } });
+            const publish = vi.spyOn(pubsub.publisher, 'publish').mockImplementation(async () => {
+                await new Promise((resolve) => setTimeout(resolve, 50));
+                return Ok(undefined);
+            });
+
+            const done = startRun();
+            // Let the run get past the lock and query and into the publish loop.
+            await vi.waitFor(() => expect(publish).toHaveBeenCalled());
+            await drainLambdaKeepWarm(10);
+            await done;
+
+            const callsAtAbort = publish.mock.calls.length;
+            await new Promise((resolve) => setTimeout(resolve, 200));
+            expect(publish.mock.calls.length).toBe(callsAtAbort);
+            expect(callsAtAbort).toBeLessThan(3);
+        });
+
+        it('still drains a long run after an overlapping run on the same pod finishes', async () => {
+            await seedEnv({ plan: { name: 'pay-as-you-go' } });
+            await seedEnv({ plan: { name: 'pay-as-you-go' } });
+            await seedEnv({ plan: { name: 'pay-as-you-go' } });
+            const publish = vi.spyOn(pubsub.publisher, 'publish').mockImplementation(async () => {
+                await new Promise((resolve) => setTimeout(resolve, 50));
+                return Ok(undefined);
+            });
+
+            const long = startRun();
+            await vi.waitFor(() => expect(publish).toHaveBeenCalled());
+            // The next tick can't take the lock, so it returns while the first run is still publishing.
+            await startRun();
+
+            await drainLambdaKeepWarm(10);
+            await long;
+
+            const callsAtAbort = publish.mock.calls.length;
+            await new Promise((resolve) => setTimeout(resolve, 200));
+            expect(publish.mock.calls.length).toBe(callsAtAbort);
+            expect(callsAtAbort).toBeLessThan(3);
+        });
+
+        it('returns immediately when nothing is running', async () => {
+            const start = Date.now();
+            await drainLambdaKeepWarm(10_000);
+            expect(Date.now() - start).toBeLessThan(100);
+        });
     });
 });

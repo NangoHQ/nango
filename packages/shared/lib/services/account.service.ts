@@ -328,21 +328,6 @@ class AccountService {
         return account[0].uuid;
     }
 
-    async getOrCreateAccount(
-        name: string,
-        acquisition?: SignupAcquisition,
-        advertising?: SignupAdvertising
-    ): Promise<{ account: DBTeam; created: boolean } | null> {
-        const account = await db.knex.select('*').from<DBTeam>(`_nango_accounts`).where({ name });
-
-        if (account == null || account.length == 0 || !account[0]) {
-            const created = await this.createAccount({ name, acquisition, advertising });
-            return created ? { account: created, created: true } : null;
-        }
-
-        return { account: account[0], created: false };
-    }
-
     /**
      * Create Account
      * @desc create a new account and assign to the default environments
@@ -365,7 +350,10 @@ class AccountService {
         const account = await db.knex.transaction(async (trx) => {
             const emailTeamName = emailToTeamName({ email });
             const teamName = `${emailTeamName || name}'s Team`;
-            const result = await trx.from<DBTeam>(`_nango_accounts`).insert({ name: teamName, found_us: foundUs }).returning('*');
+            const result = await trx
+                .from<DBTeam>(`_nango_accounts`)
+                .insert({ name: teamName, found_us: foundUs, ...(advertising ? { signup_advertising: advertising } : {}) })
+                .returning('*');
 
             if (!result[0]) {
                 trx.rollback();

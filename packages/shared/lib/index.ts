@@ -21,6 +21,7 @@ import { getEncryptionManager, pbkdf2 } from './utils/encryption.manager.js';
 import errorManager, { ErrorSourceEnum } from './utils/error.manager.js';
 
 export { accountGroupProperties, isInternalAccount, productTracking, withProductTrackingContext } from './utils/productTracking.js';
+export { FREE_PLAN_CODES, conversionAdvertising, firstIntegrationProperties, firstPaidPlanProperties, isPaidPlan } from './utils/conversionAdvertising.js';
 export * as billClient from './auth/bill.js';
 export * as githubAppClient from './auth/githubApp.js';
 export * as jwtClient from './auth/jwt.js';
@@ -97,6 +98,7 @@ export * from './models/index.js';
 export * from './constants.js';
 
 export * from './utils/utils.js';
+export * from './utils/connectionConfigValidation.js';
 export * from './utils/error.js';
 
 export { getRoutes as getOtlpRoutes } from './otlp/otlp.js';

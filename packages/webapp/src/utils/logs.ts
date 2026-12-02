@@ -1,7 +1,10 @@
-import { addMilliseconds, startOfDay, subDays, subHours, subMinutes } from 'date-fns';
+import { addDays, startOfDay, subDays, subHours, subMinutes } from 'date-fns';
 
-import type { Period, PeriodPreset } from './dates';
-import type { SearchOperations, SearchOperationsType, SearchPeriod } from '@nangohq/types';
+import { days, hours, minutes } from './timeRange';
+
+import type { PeriodPreset } from './dates';
+import type { TimeRange, TimeRangePreset } from './timeRange';
+import type { SearchOperations, SearchOperationsType } from '@nangohq/types';
 
 export function expandLogsTypes(types: SearchOperationsType[]): SearchOperationsType[] {
     return [...new Set(types.flatMap((type) => (type === 'tool' || type === 'tool:call' ? [type, 'action:run' as const] : [type])))];
@@ -28,11 +31,11 @@ export function getLogsUrl(options: LogsUrlOptions): string {
     const usp = new URLSearchParams();
 
     if (options.day) {
-        const from = new Date(options.day);
-        from.setHours(0, 0);
-        const to = new Date(options.day);
-        to.setHours(23, 59);
-        usp.set('period', `${from.getTime()},${to.getTime()}`);
+        const from = startOfDay(new Date(options.day));
+        usp.set('from', String(from.getTime()));
+        usp.set('to', String(addDays(from, 1).getTime()));
+    } else if (!options.live) {
+        usp.set('live', 'false');
     }
 
     setParam(usp, 'operationId', options.operationId != null ? String(options.operationId) : undefined);
@@ -45,20 +48,8 @@ export function getLogsUrl(options: LogsUrlOptions): string {
     setParam(usp, 'syncs', options.syncs);
     setParam(usp, 'cursor', options.cursor ?? undefined);
 
-    usp.set('live', options.live ? 'true' : 'false');
     usp.sort();
     return `/${options.env}/logs?${usp.toString()}`;
-}
-
-export function slidePeriod(period: Period | SearchPeriod): Period {
-    const now = new Date();
-    let from = new Date(period.from);
-    let to = new Date(period.to ?? now);
-    const sliding = now.getTime() - to.getTime();
-    to = addMilliseconds(to, sliding);
-    from = addMilliseconds(from, sliding);
-
-    return { from, to };
 }
 
 export const last24hPreset: PeriodPreset = {
@@ -116,3 +107,15 @@ export const logsPresets: PeriodPreset[] = [
     },
     last14dPreset
 ] as const;
+
+export const logsTimeRangePresets: TimeRangePreset[] = [
+    { label: 'Last 15 minutes', ms: minutes(15) },
+    { label: 'Last hour', ms: hours(1) },
+    { label: 'Last 6 hours', ms: hours(6) },
+    { label: 'Last 24 hours', ms: hours(24) },
+    { label: 'Last 3 days', ms: days(3) },
+    { label: 'Last 7 days', ms: days(7) },
+    { label: 'Last 14 days', ms: days(14) }
+];
+
+export const defaultLogsTimeRange: TimeRange = { kind: 'relative', ms: hours(24) };

@@ -255,6 +255,9 @@ function internalAuthPublicKeysSchema(varName: string) {
 // batch window and the delete.
 export const AUDIT_CONSUMER_WRITE_TIMEOUT_FRACTION_OF_VISIBILITY = 2 / 3;
 
+export const EMAIL_PROVIDERS = ['mailgun', 'smtp', 'ses', 'http', 'none'] as const;
+export type EmailProviderName = (typeof EMAIL_PROVIDERS)[number];
+
 const ENVS_SHAPE = z.object({
     // Node ecosystem
     NODE_ENV: z.enum(['production', 'staging', 'development', 'test']).default('development'), // TODO: a better name would be NANGO_ENV
@@ -320,6 +323,10 @@ const ENVS_SHAPE = z.object({
     SERVER_EGRESS_TELEMETRY_FLUSH_INTERVAL_MS: z.coerce.number().int().nonnegative().default(60_000),
     SERVER_EGRESS_TELEMETRY_MAX_QUEUE_SIZE: z.coerce.number().int().positive().default(100_000),
     NANGO_PROXY_BASE_URL_OVERRIDE_ENABLED: z.stringbool().optional().default(true),
+    // OAuth URL host checks on integrations with the customer's own OAuth app. Nango-managed credentials always enforce.
+    NANGO_OAUTH_HOST_CHECK: z.enum(['enforce', 'log', 'off']).optional().default('enforce'),
+    // How config values are put into provider URL templates. "legacy" brings back the decode-and-retry for an invalid URL; emergency use only.
+    NANGO_URL_INTERPOLATION: z.enum(['strict', 'legacy']).optional().default('strict'),
     NANGO_PROXY_BASE_URL_OVERRIDE_DENYLIST: z
         .string()
         .optional()
@@ -400,6 +407,9 @@ const ENVS_SHAPE = z.object({
     CRON_REFRESH_CONNECTIONS_LIMIT: z.coerce.number().optional().default(100),
     CRON_MANAGE_GROWTH_ADDONS_EVERY_MIN: z.coerce.number().optional().default(60),
     CRON_LAMBDA_KEEP_WARM_EVERY_MINUTES: z.coerce.number().optional().default(0),
+    // How long server shutdown waits for an in-flight keep-warm run before stopping it.
+    // Must fit in the pod's termination grace period, after the preStop hook and SERVER_SHUTDOWN_DELAY_MS.
+    CRON_LAMBDA_KEEP_WARM_SHUTDOWN_DRAIN_MS: z.coerce.number().int().nonnegative().optional().default(15_000),
     // Billing-events S3 export cron (hourly). Value is the minute-of-the-hour the
     // cron fires on (0–59). -1 (default) disables the cron entirely. 15 gives
     // ClickHouse a ~15min buffer to ingest the previous UTC day's tail before we
@@ -741,6 +751,16 @@ const ENVS_SHAPE = z.object({
     // Logodev
     PUBLIC_LOGODEV_KEY: z.string().optional(),
 
+    // Email
+    // Picks the email provider explicitly. Left unset, the provider is inferred from which of
+    // MAILGUN_API_KEY, SMTP_URL and EMAIL_HTTP_URL is set, so existing deployments keep working.
+    EMAIL_PROVIDER: z.enum(EMAIL_PROVIDERS).optional(),
+
+    // AWS SES (EMAIL_PROVIDER=ses). Region comes from AWS_REGION, credentials from the default AWS credential chain.
+    EMAIL_SES_FROM: z.string().optional(), // sender address; must be a verified SES identity
+    EMAIL_SES_CONFIGURATION_SET: z.string().optional(),
+    EMAIL_SES_TIMEOUT_MS: z.coerce.number().int().positive().optional().default(10_000), // whole send, retries included
+
     // Mailgun
     MAILGUN_API_KEY: z.string().optional(),
     MAILGUN_URL: z.url().optional(),
@@ -925,6 +945,11 @@ const ENVS_SHAPE = z.object({
     NANGO_INTERNAL_AUTH_RUNNER_NODE_TOKEN: z.string().optional(),
     NANGO_INTERNAL_AUTH_RUNNER_PUBLIC_KEY: z.string().optional(),
     NANGO_INTERNAL_AUTH_REQUIRED: z
+        .stringbool({ truthy: ['true'], falsy: ['false'] })
+        .optional()
+        .default(false),
+    // Jobs drops secretKey from the runner payload only after this is set. Default keeps the secret.
+    NANGO_INTERNAL_AUTH_OMIT_SECRET_KEY: z
         .stringbool({ truthy: ['true'], falsy: ['false'] })
         .optional()
         .default(false),
@@ -1159,6 +1184,22 @@ const ENVS_SHAPE = z.object({
     NANGO_INTERNAL_TLS_CA_FILE: z.string().optional(),
     NANGO_INTERNAL_TLS_KEY_PASSPHRASE: z.string().optional(),
 
+    // Secret used to derive connect session browser-binding tokens (flag `connect-session-browser-binding`).
+    // Falls back to a key derived from the data encryption key when unset.
+    NANGO_CONNECT_SESSION_BINDING_SECRET: z.string().trim().min(32).optional(),
+    // Domain for the binding cookie the dashboard sets, when the dashboard and public API are on different hosts.
+    NANGO_CONNECT_SESSION_BINDING_COOKIE_DOMAIN: z
+        .string()
+        .trim()
+        .transform((value) => value || undefined)
+        .pipe(
+            z
+                .string()
+                .regex(/^\.?(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i, 'must be a bare domain, like example.com')
+                .optional()
+        )
+        .optional(),
+
     // Feature Flags
     NANGO_FLAG_PROVIDER: z.enum(['noop', 'unleash', 'env']).optional().default('noop'),
     NANGO_UNLEASH_URL: z.url().optional(),
@@ -1267,6 +1308,22 @@ function checkInternalAuthKeyPair(
     }
 }
 
+/**
+ * Env vars each email provider needs. Providers marked `inferred` are picked, in EMAIL_PROVIDERS
+ * order, when EMAIL_PROVIDER is unset and their required vars are present. SES is never inferred:
+ * AWS_REGION is set on most AWS deployments and must not silently switch their provider.
+ * EMAIL_HTTP_BODY is not listed for http: its own check requires it whenever EMAIL_HTTP_URL is set.
+ */
+export const EMAIL_PROVIDER_ENVS = {
+    mailgun: { required: ['MAILGUN_API_KEY'], inferred: true },
+    smtp: { required: ['SMTP_URL'], inferred: true },
+    ses: { required: ['AWS_REGION', 'EMAIL_SES_FROM'], inferred: false },
+    http: { required: ['EMAIL_HTTP_URL'], inferred: true },
+    none: { required: [], inferred: false }
+} as const satisfies Record<EmailProviderName, { required: readonly (keyof z.infer<typeof ENVS_SHAPE>)[]; inferred: boolean }>;
+
+export type EmailProviderRequiredEnv = (typeof EMAIL_PROVIDER_ENVS)[EmailProviderName]['required'][number];
+
 export const ENVS = ENVS_SHAPE.check((ctx) => {
     if (ctx.value.SIGNUP_AD_CONTEXT_ENABLED && !ctx.value.SIGNUP_AD_CONTEXT_COOKIE_NAME) {
         ctx.issues.push({
@@ -1279,13 +1336,28 @@ export const ENVS = ENVS_SHAPE.check((ctx) => {
 
     // EMAIL_HTTP_URL on its own selects the HTTP email provider, which cannot send without a body
     // template. Fail here so a half-configured provider surfaces at startup instead of on the
-    // first email, and keep the error pointed at the var that is actually missing.
-    if (ctx.value.EMAIL_HTTP_URL && ctx.value.EMAIL_HTTP_BODY === undefined) {
+    // first email, and keep the error pointed at the var that is actually missing. Skipped when
+    // EMAIL_PROVIDER picks another provider, since the HTTP settings are then unused.
+    const httpProviderInUse = ctx.value.EMAIL_PROVIDER === undefined || ctx.value.EMAIL_PROVIDER === 'http';
+    if (httpProviderInUse && ctx.value.EMAIL_HTTP_URL && ctx.value.EMAIL_HTTP_BODY === undefined) {
         ctx.issues.push({
             code: 'custom',
             message: 'EMAIL_HTTP_BODY is required when EMAIL_HTTP_URL is set',
             path: ['EMAIL_HTTP_BODY'],
             input: ctx.value.EMAIL_HTTP_BODY
+        });
+    }
+
+    // An explicitly chosen email provider must be fully configured, so a typo fails at startup
+    // rather than on a user's first signup email. Inferred providers are not checked here, to
+    // keep existing deployments booting exactly as before.
+    const requiredEmailEnvs: readonly EmailProviderRequiredEnv[] = ctx.value.EMAIL_PROVIDER ? EMAIL_PROVIDER_ENVS[ctx.value.EMAIL_PROVIDER].required : [];
+    for (const name of requiredEmailEnvs.filter((name) => !ctx.value[name])) {
+        ctx.issues.push({
+            code: 'custom',
+            message: `${name} is required when EMAIL_PROVIDER=${ctx.value.EMAIL_PROVIDER}`,
+            path: [name],
+            input: ctx.value[name]
         });
     }
 

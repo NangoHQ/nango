@@ -22,6 +22,8 @@ export interface DBSelfHostingInstallation extends Timestamps {
     alerts: SelfHostingInstallationAlerts;
     deleted_at: Date | null;
     last_seen_at: Date | null;
+    /** From the last upload that carried one. */
+    managed_version: string | null;
 }
 
 export interface DBSelfHostingInstallationKey {

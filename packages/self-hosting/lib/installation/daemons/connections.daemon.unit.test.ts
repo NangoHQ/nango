@@ -1,17 +1,25 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { hostedTelemetry } from '@nangohq/hosted-telemetry';
-import { flags } from '@nangohq/utils';
+import { Err, flags, Ok } from '@nangohq/utils';
 
 import { connectionsDaemon, recordConnections } from './connections.daemon.js';
 
-const counts = vi.hoisted(() => ({ current: [] as { isProduction: boolean; active: number; total: number }[] }));
+import type { ConnectionCounts } from '../connections.js';
+import type { Result } from '@nangohq/utils';
+
+const none = { active: 0, total: 0 };
+const database = vi.hoisted(() => ({ current: true }));
+const counts = vi.hoisted(() => ({ current: undefined as unknown as Result<{ production: ConnectionCounts; other: ConnectionCounts }> }));
 
 vi.mock('@nangohq/hosted-telemetry', () => ({
     hostedTelemetry: { gauge: vi.fn() }
 }));
-vi.mock('@nangohq/shared', () => ({
-    connectionService: { countActiveAndTotalConnections: () => Promise.resolve(counts.current) }
+vi.mock('@nangohq/database', () => ({
+    isDbConfigured: () => database.current
+}));
+vi.mock('../connections.js', () => ({
+    countActiveAndTotalConnections: () => Promise.resolve(counts.current)
 }));
 
 const active = 'nango.hosted_metric.active_connections';
@@ -19,7 +27,8 @@ const total = 'nango.hosted_metric.connections';
 
 beforeEach(() => {
     flags.hasHostedTelemetryConnections = true;
-    counts.current = [];
+    database.current = true;
+    counts.current = Ok({ production: none, other: none });
 });
 
 afterEach(() => {
@@ -34,11 +43,15 @@ describe('connectionsDaemon', () => {
         expect(hostedTelemetry.gauge).not.toHaveBeenCalled();
     });
 
+    it('does not start when the main database is not configured', () => {
+        database.current = false;
+
+        expect(connectionsDaemon()).toBeUndefined();
+        expect(hostedTelemetry.gauge).not.toHaveBeenCalled();
+    });
+
     it('starts and records at once', async () => {
-        counts.current = [
-            { isProduction: true, active: 2, total: 5 },
-            { isProduction: false, active: 0, total: 0 }
-        ];
+        counts.current = Ok({ production: { active: 2, total: 5 }, other: none });
 
         const daemon = connectionsDaemon();
         expect(daemon).toBeDefined();
@@ -54,10 +67,7 @@ describe('connectionsDaemon', () => {
 
 describe('recordConnections', () => {
     it('records the active and the total count per production flag', async () => {
-        counts.current = [
-            { isProduction: true, active: 2, total: 5 },
-            { isProduction: false, active: 3, total: 4 }
-        ];
+        counts.current = Ok({ production: { active: 2, total: 5 }, other: { active: 3, total: 4 } });
 
         await recordConnections(new Date('2026-11-24T10:00:00Z'));
 
@@ -67,5 +77,13 @@ describe('recordConnections', () => {
             [active, 3, { is_production: false }],
             [total, 4, { is_production: false }]
         ]);
+    });
+
+    it('records nothing when the count fails', async () => {
+        counts.current = Err(new Error('database is down'));
+
+        await recordConnections(new Date('2026-11-24T10:00:00Z'));
+
+        expect(hostedTelemetry.gauge).not.toHaveBeenCalled();
     });
 });

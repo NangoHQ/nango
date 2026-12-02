@@ -34,6 +34,7 @@ describe('readUpload', () => {
 
         expect(res.unwrap()).toEqual({
             installationId,
+            managedVersion: null,
             rows: [
                 { ts: new Date('2026-11-08T00:00:00.000Z'), metric: 'nango.hosted_metric.connections.count', attributes: '{}', value: 3 },
                 { ts: new Date('2026-11-08T00:01:00.000Z'), metric: 'nango.hosted_metric.connections.count', attributes: '{}', value: 5 }
