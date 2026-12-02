@@ -19,18 +19,19 @@ export const EnvironmentAccessSelect: React.FC<{
 
     const options = useMemo(() => (environments ?? []).map((env) => ({ value: String(env.id), label: env.name })), [environments]);
 
-    // Drop ids for environments that no longer exist, so the count matches what is shown.
+    // Only ids of existing environments are shown. Ids of deleted ones stay in `value` until the next change: they
+    // never match, and dropping them could empty the list, which would remove the limit.
     const selected = useMemo(() => value.map(String).filter((id) => options.some((option) => option.value === id)), [value, options]);
 
     const label = useMemo(() => {
         if (selected.length === 0) {
-            return 'All environments';
+            return value.length > 0 ? 'No environments' : 'All environments';
         }
         if (selected.length === 1) {
             return options.find((option) => option.value === selected[0])?.label ?? '1 environment';
         }
         return 'Environments';
-    }, [selected, options]);
+    }, [selected, options, value.length]);
 
     if (role === 'administrator') {
         return null;

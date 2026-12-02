@@ -11,7 +11,8 @@ export const inviteRowSchema = z.object({
     email: z.string().max(255).email('Please enter a valid email address'),
     role: z.enum(roleValues),
     // Empty means every environment the role reaches. Ignored for administrators.
-    environmentIds: z.array(z.number().int().positive())
+    // max(100) mirrors the invite endpoint.
+    environmentIds: z.array(z.number().int().positive()).max(100)
 });
 
 export const inviteSchema = z.object({ invites: z.array(inviteRowSchema).min(1) }).superRefine(({ invites }, ctx) => {

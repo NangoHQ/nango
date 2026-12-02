@@ -70,7 +70,12 @@ export const patchTeamUser = asyncWrapper<PatchTeamUser>(async (req, res) => {
 
     // Omitted keeps the current list, unless the new role can't hold one.
     const requestedEnvironmentIds = body.environment_ids === undefined ? (body.role === 'administrator' ? null : user.environment_ids) : body.environment_ids;
-    const environmentIdsRes = await resolveEnvironmentIds({ accountId: account.id, role: body.role, environmentIds: requestedEnvironmentIds });
+    const environmentIdsRes = await resolveEnvironmentIds({
+        accountId: account.id,
+        role: body.role,
+        environmentIds: requestedEnvironmentIds,
+        alreadyHeld: user.environment_ids
+    });
     if (!environmentIdsRes.ok) {
         res.status(400).send({ error: { code: environmentIdsRes.error, message: environmentIdsMessage[environmentIdsRes.error] } });
         return;
