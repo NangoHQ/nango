@@ -122,7 +122,8 @@ const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
                     {details != null && (
                         <td
                             data-slot="table-row-details"
-                            className={cn('col-span-full block cursor-auto', variant === 'default' ? 'px-5' : 'px-3')}
+                            // isolate keeps a z-indexed child, like a copy button, under the row's sticky cells.
+                            className={cn('isolate col-span-full block cursor-auto', variant === 'default' ? 'px-5' : 'px-3')}
                             onClick={(event) => event.stopPropagation()}
                         >
                             {details}
