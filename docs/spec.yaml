@@ -4510,7 +4510,6 @@ components:
                     properties:
                         code:
                             type: string
-                            description: Codes Nango does not recognize, including a custom `ActionError` type, are prefixed with `unhandled_`.
                             example: action_script_runtime_error
                         message:
                             type: string
