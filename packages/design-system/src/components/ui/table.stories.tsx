@@ -99,7 +99,17 @@ export const Bordered: Story = {
                         {sorted.map((line) => {
                             const index = lines.indexOf(line);
                             return (
-                                <TableRow key={line.time} interactive selected={open === index} onClick={() => setOpen(open === index ? null : index)}>
+                                <TableRow
+                                    key={line.time}
+                                    interactive
+                                    selected={open === index}
+                                    onClick={() => setOpen(open === index ? null : index)}
+                                    details={
+                                        open === index ? (
+                                            <pre className="py-2 type-code-regular-xs text-text-default">{'{\n  "response": { "status": 200 }\n}'}</pre>
+                                        ) : undefined
+                                    }
+                                >
                                     <TableCell>
                                         <Mono>{line.time}</Mono>
                                     </TableCell>
@@ -114,11 +124,6 @@ export const Bordered: Story = {
                                             <Mono>{line.duration}</Mono>
                                         </span>
                                     </TableCell>
-                                    {open === index && (
-                                        <TableCell fullWidth>
-                                            <pre className="py-2 type-code-regular-xs text-text-default">{'{\n  "response": { "status": 200 }\n}'}</pre>
-                                        </TableCell>
-                                    )}
                                 </TableRow>
                             );
                         })}

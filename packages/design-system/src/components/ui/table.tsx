@@ -73,33 +73,48 @@ export interface TableRowProps extends React.ComponentProps<'tr'> {
     /** Runs once while set; it must be cleared before it can run again. */
     flash?: boolean;
     offset?: number;
+    /** Grid tables only. Clicks inside it don't reach the row's onClick. */
+    details?: React.ReactNode;
 }
 
+const RowContext = React.createContext<{ interactive: boolean; selected: boolean }>({ interactive: false, selected: false });
+
 const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
-    ({ className, style, interactive = false, selected = false, flash = false, offset, ...props }, ref) => {
+    ({ className, style, interactive = false, selected = false, flash = false, offset, details, children, ...props }, ref) => {
         const { variant, grid } = React.useContext(TableContext);
         const inHeader = React.useContext(HeaderContext);
+        const rowContext = React.useMemo(() => ({ interactive, selected }), [interactive, selected]);
         return (
-            <tr
-                ref={ref}
-                data-slot="table-row"
-                data-selected={selected || undefined}
-                data-flash={flash || undefined}
-                className={cn(
-                    'group/row',
-                    grid && 'grid w-full grid-cols-(--table-columns)',
-                    grid && !inHeader && variant === 'bordered' && 'border-b border-border-muted last:border-b-0',
-                    grid && selected && 'shadow-[inset_2px_0_0_var(--color-text-strong)]',
-                    offset !== undefined && 'absolute top-0 left-0',
-                    interactive && 'cursor-pointer outline-none hover:bg-state-hover',
-                    interactive && grid && 'focus-visible:shadow-[inset_2px_0_0_var(--color-text-strong)]',
-                    selected && 'bg-state-selected hover:bg-state-selected',
-                    flash && 'motion-safe:animate-row-flash',
-                    className
-                )}
-                style={offset === undefined ? style : { ...style, transform: `translateY(${offset}px)` }}
-                {...props}
-            />
+            <RowContext.Provider value={rowContext}>
+                <tr
+                    ref={ref}
+                    data-slot="table-row"
+                    data-selected={selected || undefined}
+                    data-flash={flash || undefined}
+                    className={cn(
+                        'group/row',
+                        grid && 'grid w-full grid-cols-(--table-columns)',
+                        grid && !inHeader && variant === 'bordered' && 'border-b border-border-muted last:border-b-0',
+                        offset !== undefined && 'absolute top-0 left-0',
+                        interactive && 'cursor-pointer outline-none',
+                        flash && 'motion-safe:animate-row-flash',
+                        className
+                    )}
+                    style={offset === undefined ? style : { ...style, transform: `translateY(${offset}px)` }}
+                    {...props}
+                >
+                    {children}
+                    {details != null && (
+                        <td
+                            data-slot="table-row-details"
+                            className={cn('col-span-full block cursor-auto', variant === 'default' ? 'px-5' : 'px-3')}
+                            onClick={(event) => event.stopPropagation()}
+                        >
+                            {details}
+                        </td>
+                    )}
+                </tr>
+            </RowContext.Provider>
         );
     }
 );
@@ -112,7 +127,9 @@ function cellClasses(variant: TableVariant, grid: boolean, align: CellAlign) {
         'min-w-0 whitespace-nowrap',
         grid ? 'flex items-center' : 'align-middle',
         align === 'end' && (grid ? 'justify-end text-right' : 'text-right'),
-        variant === 'default' ? 'px-2.5 first:pl-5 last:pr-5' : 'px-1 first:pl-3 last:pr-3'
+        variant === 'default'
+            ? 'px-2.5 first:pl-5 last:pr-5 [&:has(+[data-slot=table-row-details])]:pr-5'
+            : 'px-1 first:pl-3 last:pr-3 [&:has(+[data-slot=table-row-details])]:pr-3'
     );
 }
 
@@ -145,6 +162,7 @@ export interface TableCellProps extends Omit<React.ComponentProps<'td'>, 'align'
 
 const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(({ className, fullWidth = false, align = 'start', colSpan, ...props }, ref) => {
     const { variant, grid } = React.useContext(TableContext);
+    const { interactive, selected } = React.useContext(RowContext);
     return (
         <td
             ref={ref}
@@ -154,8 +172,9 @@ const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(({ clas
                 cellClasses(variant, grid, align),
                 'type-text-regular-sm',
                 variant === 'default' ? 'min-h-9' : 'min-h-8',
-                !grid &&
-                    'group-focus-visible/row:first:shadow-[inset_2px_0_0_var(--color-text-strong)] group-data-selected/row:first:shadow-[inset_2px_0_0_var(--color-text-strong)]',
+                interactive && !selected && 'group-hover/row:bg-state-hover',
+                selected && 'bg-state-selected',
+                'group-focus-visible/row:first:shadow-[inset_2px_0_0_var(--color-text-strong)] group-data-selected/row:first:shadow-[inset_2px_0_0_var(--color-text-strong)]',
                 !grid && variant === 'default' && 'h-9',
                 !grid && variant === 'bordered' && 'h-8 border-b border-border-muted group-last/row:border-b-0',
                 fullWidth && 'whitespace-normal',

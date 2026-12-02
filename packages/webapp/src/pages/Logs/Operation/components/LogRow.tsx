@@ -1,17 +1,15 @@
 import { format } from 'date-fns';
 import { Globe, MessageSquare } from 'lucide-react';
-import { useMemo } from 'react';
+import { forwardRef, useMemo } from 'react';
 
-import { StatusIndicator, Tooltip, TooltipContent, TooltipTrigger } from '@nangohq/design-system';
+import { StatusIndicator, TableCell, TableRow, Tooltip, TooltipContent, TooltipTrigger } from '@nangohq/design-system';
 
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { cn } from '@/utils/utils';
 import { formatDuration } from '../../format';
 
-import type { StatusIndicatorProps } from '@nangohq/design-system';
+import type { StatusIndicatorProps, TableRowProps } from '@nangohq/design-system';
 import type { LogLevel, MessageRow } from '@nangohq/types';
-
-export const LOG_GRID = 'grid grid-cols-[92px_64px_minmax(0,1fr)_54px] items-center gap-2 px-3';
 
 const levels: Record<LogLevel, { label: string; tone: StatusIndicatorProps['tone'] }> = {
     error: { label: 'Error', tone: 'danger' },
@@ -21,7 +19,7 @@ const levels: Record<LogLevel, { label: string; tone: StatusIndicatorProps['tone
 };
 
 const Level: React.FC<{ level: LogLevel }> = ({ level }) => (
-    <span className="flex h-5 items-center type-text-regular-xs text-text-secondary">
+    <span className="flex h-8 items-center self-start type-text-regular-xs text-text-secondary">
         <StatusIndicator tone={levels[level].tone} size="sm">
             {levels[level].label}
         </StatusIndicator>
@@ -84,12 +82,14 @@ const HttpSummary: React.FC<{ message: MessageRow }> = ({ message }) => {
     );
 };
 
-export const LogRow: React.FC<{
+interface LogRowProps extends Omit<TableRowProps, 'children' | 'onClick' | 'onKeyDown' | 'details'> {
     message: MessageRow;
     functionName: string | undefined;
     open: boolean;
     onToggle: () => void;
-}> = ({ message, functionName, open, onToggle }) => {
+}
+
+export const LogRow = forwardRef<HTMLTableRowElement, LogRowProps>(({ message, functionName, open, onToggle, ...props }, ref) => {
     const isHttp = message.type === 'http' && Boolean(message.request);
     const payload = useMemo(() => messagePayload(message), [message]);
     const json = useMemo(() => (payload ? JSON.stringify(payload, null, 2) : ''), [payload]);
@@ -106,84 +106,94 @@ export const LogRow: React.FC<{
         </Tooltip>
     );
 
-    const cells = (
-        <>
-            <span className="flex h-5 items-center type-code-regular-xs text-text-muted">{format(new Date(message.createdAt), 'HH:mm:ss.SSS')}</span>
-            <Level level={message.level} />
-            {open ? (
-                <span className={cn('min-w-0 select-text pl-5.5 -indent-5.5', isHttp ? 'type-code-regular-sm' : 'type-text-regular-sm', 'leading-5')}>
-                    {icon}
-                    {isHttp && message.request ? (
-                        <span className="break-all type-code-regular-sm leading-5 text-text-secondary" data-ph-mask>
-                            <span className="text-text-strong">{message.request.method}</span>{' '}
-                            {message.response?.code !== undefined && (
-                                <>
-                                    <StatusCode code={message.response.code} />{' '}
-                                </>
-                            )}
-                            {message.request.url}
-                        </span>
-                    ) : (
-                        <span className="whitespace-pre-wrap break-words type-text-regular-sm leading-5 text-text-default" data-ph-mask>
-                            {message.message}
-                        </span>
-                    )}
-                </span>
-            ) : (
-                <span className="flex min-w-0 items-center gap-2">
-                    {icon}
-                    {isHttp ? (
-                        <HttpSummary message={message} />
-                    ) : (
-                        <span className="truncate type-text-regular-sm text-text-default" data-ph-mask>
-                            {message.message}
-                        </span>
-                    )}
-                </span>
-            )}
-            <span className="flex h-5 items-center justify-end type-code-regular-xs text-text-muted">
-                {isHttp && message.durationMs !== undefined ? formatDuration(message.durationMs) : null}
-            </span>
-        </>
-    );
-
     return (
-        <div>
-            {/* A div, because browsers don't let users select text inside a <button>. */}
-            <div
-                role="button"
-                tabIndex={0}
-                aria-expanded={open}
-                onClick={(event) => {
-                    const selection = window.getSelection();
-                    if (selection && !selection.isCollapsed && event.currentTarget.contains(selection.anchorNode)) {
-                        return;
-                    }
+        <TableRow
+            ref={ref}
+            interactive
+            selected={open}
+            role="row"
+            tabIndex={0}
+            aria-expanded={open}
+            onClick={(event) => {
+                const selection = window.getSelection();
+                const details = event.currentTarget.querySelector('[data-slot="table-row-details"]');
+                if (selection && !selection.isCollapsed && event.currentTarget.contains(selection.anchorNode) && !details?.contains(selection.anchorNode)) {
+                    return;
+                }
+                onToggle();
+            }}
+            onKeyDown={(event) => {
+                if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
+                    event.preventDefault();
                     onToggle();
-                }}
-                onKeyDown={(event) => {
-                    if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
-                        event.preventDefault();
-                        onToggle();
-                    }
-                }}
-                className={cn(
-                    LOG_GRID,
-                    'focus-default min-h-8 w-full cursor-pointer text-left outline-none hover:bg-state-hover',
-                    open && 'items-start bg-state-selected py-1.5 hover:bg-state-selected'
-                )}
-            >
-                {cells}
-            </div>
-            {open && (
-                <div className="flex flex-col gap-2 px-3 pb-3 pt-2.5">
-                    <div className="flex items-center gap-2 type-text-regular-xs">
-                        <span className="text-text-secondary">Source</span>
-                        <span className="text-text-default">{source}</span>
+                }
+            }}
+            details={
+                open ? (
+                    <div className="flex flex-col gap-2 pb-3 pt-2.5">
+                        <div className="flex items-center gap-2 type-text-regular-xs">
+                            <span className="text-text-secondary">Source</span>
+                            <span className="text-text-default">{source}</span>
+                        </div>
+                        {payload && <CodeBlock bare language="json" code={json} wrapLines constrainHeight={false} collapsedLines={40} data-ph-mask />}
                     </div>
-                    {payload && <CodeBlock bare language="json" code={json} wrapLines constrainHeight={false} collapsedLines={40} data-ph-mask />}
-                </div>
-            )}
-        </div>
+                ) : undefined
+            }
+            {...props}
+        >
+            <TableCell>
+                <span className="flex h-8 items-center self-start type-code-regular-xs text-text-muted">
+                    {format(new Date(message.createdAt), 'HH:mm:ss.SSS')}
+                </span>
+            </TableCell>
+            <TableCell>
+                <Level level={message.level} />
+            </TableCell>
+            <TableCell>
+                {open ? (
+                    <span
+                        className={cn(
+                            'min-w-0 flex-1 select-text self-start whitespace-normal py-1.5 pl-5.5 -indent-5.5',
+                            isHttp ? 'type-code-regular-sm' : 'type-text-regular-sm',
+                            'leading-5'
+                        )}
+                    >
+                        {icon}
+                        {isHttp && message.request ? (
+                            <span className="break-all type-code-regular-sm leading-5 text-text-secondary" data-ph-mask>
+                                <span className="text-text-strong">{message.request.method}</span>{' '}
+                                {message.response?.code !== undefined && (
+                                    <>
+                                        <StatusCode code={message.response.code} />{' '}
+                                    </>
+                                )}
+                                {message.request.url}
+                            </span>
+                        ) : (
+                            <span className="whitespace-pre-wrap break-words type-text-regular-sm leading-5 text-text-default" data-ph-mask>
+                                {message.message}
+                            </span>
+                        )}
+                    </span>
+                ) : (
+                    <span className="flex h-8 min-w-0 flex-1 items-center gap-2 self-start">
+                        {icon}
+                        {isHttp ? (
+                            <HttpSummary message={message} />
+                        ) : (
+                            <span className="truncate type-text-regular-sm text-text-default" data-ph-mask>
+                                {message.message}
+                            </span>
+                        )}
+                    </span>
+                )}
+            </TableCell>
+            <TableCell align="end">
+                <span className="flex h-8 items-center self-start type-code-regular-xs text-text-muted">
+                    {isHttp && message.durationMs !== undefined ? formatDuration(message.durationMs) : null}
+                </span>
+            </TableCell>
+        </TableRow>
     );
-};
+});
+LogRow.displayName = 'LogRow';
