@@ -4044,7 +4044,11 @@ paths:
                     $ref: '#/components/responses/ProxyError'
                 '404':
                     $ref: '#/components/responses/ProxyError'
+                '402':
+                    $ref: '#/components/responses/ProxyError'
                 '424':
+                    $ref: '#/components/responses/ProxyError'
+                '500':
                     $ref: '#/components/responses/ProxyError'
         post:
             summary: Proxy POST request
@@ -4102,7 +4106,11 @@ paths:
                     $ref: '#/components/responses/ProxyError'
                 '404':
                     $ref: '#/components/responses/ProxyError'
+                '402':
+                    $ref: '#/components/responses/ProxyError'
                 '424':
+                    $ref: '#/components/responses/ProxyError'
+                '500':
                     $ref: '#/components/responses/ProxyError'
         put:
             summary: Proxy PUT request
@@ -4160,7 +4168,11 @@ paths:
                     $ref: '#/components/responses/ProxyError'
                 '404':
                     $ref: '#/components/responses/ProxyError'
+                '402':
+                    $ref: '#/components/responses/ProxyError'
                 '424':
+                    $ref: '#/components/responses/ProxyError'
+                '500':
                     $ref: '#/components/responses/ProxyError'
         patch:
             summary: Proxy PATCH request
@@ -4218,7 +4230,11 @@ paths:
                     $ref: '#/components/responses/ProxyError'
                 '404':
                     $ref: '#/components/responses/ProxyError'
+                '402':
+                    $ref: '#/components/responses/ProxyError'
                 '424':
+                    $ref: '#/components/responses/ProxyError'
+                '500':
                     $ref: '#/components/responses/ProxyError'
         delete:
             summary: Proxy DELETE request
@@ -4273,7 +4289,11 @@ paths:
                     $ref: '#/components/responses/ProxyError'
                 '404':
                     $ref: '#/components/responses/ProxyError'
+                '402':
+                    $ref: '#/components/responses/ProxyError'
                 '424':
+                    $ref: '#/components/responses/ProxyError'
+                '500':
                     $ref: '#/components/responses/ProxyError'
     /connect/sessions:
         post:
@@ -4417,12 +4437,14 @@ components:
                         $ref: '#/components/schemas/StdError'
         ProxyError:
             description: |
-                An error from Nango, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424) or `invalid_proxy_url` (400).
+                An error from Nango, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). An internal error is a 500 with an empty body.
                 Errors from the external API are passed through with the external API's status and body.
             content:
                 application/json:
                     schema:
-                        $ref: '#/components/schemas/StdError'
+                        anyOf:
+                            - $ref: '#/components/schemas/StdError'
+                            - description: The external API's response body
         ActionBadRequest:
             description: Invalid request, or the action function failed, for example with `invalid_action_input`
             content:
