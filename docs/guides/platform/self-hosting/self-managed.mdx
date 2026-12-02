@@ -262,6 +262,7 @@ Everything below is what you configure directly to run a production instance —
 | `NANGO_LOGS_ES_PREFIX` | `cust` | Index prefix |
 | `NANGO_LOGS_ES_INDEX_OPERATIONS` | `cust-operations` | Operations index name |
 | `NANGO_LOGS_ES_INDEX_MESSAGES` | `cust-messages` | Messages index name |
+| `NANGO_LOGS_ES_RETENTION_DAYS` | `15` | Days to keep logs. See [Data retention](#data-retention) |
 | `NANGO_ADMIN_UUID` | `3fa85f64-5717-4562-b3fc-2c963f66afa6` | A new UUID identifying your admin account |
 | `NANGO_CLOUD` | `false` | Marks this as a self-hosted instance |
 | `NANGO_ENTERPRISE` | `true` | Enables Enterprise features |
@@ -403,6 +404,8 @@ Credentials come from the environment (IAM role, workload identity or managed id
 ### Data retention
 
 The default retention period for deleted connections is 31 days. You can configure this via the `CRON_DELETE_OLD_CONNECTIONS_MAX_DAYS` environment variable.
+
+Logs are kept for 15 days by default. You can configure this via the `NANGO_LOGS_ES_RETENTION_DAYS` environment variable.
 
 ### Audit trail
 
