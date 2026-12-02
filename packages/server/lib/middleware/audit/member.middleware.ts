@@ -89,7 +89,8 @@ function environmentIdsMetadata(value: unknown): number[] | null | undefined {
     if (value === null || (Array.isArray(value) && value.length === 0)) {
         return null;
     }
-    if (Array.isArray(value) && value.every((id) => typeof id === 'number')) {
+    // Same rules as the endpoints, so an invalid list is never recorded.
+    if (Array.isArray(value) && value.length <= 100 && value.every((id) => Number.isInteger(id) && (id as number) > 0)) {
         return value as number[];
     }
     return undefined;
