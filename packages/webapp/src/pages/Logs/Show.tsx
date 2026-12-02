@@ -18,14 +18,19 @@ import { navigationDirection, neighbourId } from './operationNavigation';
 
 import type { LogsListState } from './listState';
 
-function toolbarCount(state: LogsListState, total: number): string | null {
+function toolbarCount(state: LogsListState, total: number): React.ReactNode {
     if (state === 'loading') {
         return 'Loading…';
     }
     if (state !== 'rows') {
         return null;
     }
-    return `${formatQuantity(total)} ${total === 1 ? 'operation' : 'operations'} found`;
+    return (
+        <span>
+            {formatQuantity(total)}
+            <span className="sr-only @min-[1180px]:not-sr-only"> {total === 1 ? 'operation' : 'operations'} found</span>
+        </span>
+    );
 }
 
 function focusedRowId(target: EventTarget | null): string | null {
@@ -131,7 +136,7 @@ export const LogsShow: React.FC = () => {
                         <McpBanner />
                     </div>
                 )}
-                <div className="px-5">
+                <div className="@container px-5">
                     <OperationsToolbar count={toolbarCount(listState, total)} />
                 </div>
                 <DockedPanelLayout>
