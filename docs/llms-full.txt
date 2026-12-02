@@ -7035,19 +7035,21 @@ For more details, see the [pricing page](https://nango.dev/pricing) or [schedule
 | --- | --- | --- |
 | API Auth | Yes | Yes |
 | Proxy | Yes | Yes |
+| Nango-managed OAuth apps | No | Nango Cloud and BYOC |
 | Observability | Auth + proxy only | Full |
 | OpenTelemetry export | No | Yes |
-| Pre-built syncs, tools & triggers | No | Yes |
+| Pre-built syncs, tools & triggers | No | 27,000+ |
 | Syncs | No | Yes |
 | Tool calls | No | Yes |
 | Webhooks | No | Yes |
 | Triggers | No | Yes |
-| MCP server | No | Yes |
+| Agent sessions (MCP) | No | Yes |
 | Customize auth branding | No | Yes |
 | RBAC | No | Yes |
 | MFA | No | Yes |
 | SAML SSO | No | Nango Cloud and BYOC |
 | Audit trail | No | Yes |
+| Support for new APIs | 2–3 weeks | Less than 48 hours |
 
 ### Run and update Nango
 
