@@ -28748,7 +28748,7 @@ neon:
         verification:
             method: GET
             endpoints:
-                - /v2/users/me
+                - /v2/auth
     docs: https://nango.dev/docs/api-integrations/neon
     docs_connect: https://nango.dev/docs/api-integrations/neon/connect
     credentials:
