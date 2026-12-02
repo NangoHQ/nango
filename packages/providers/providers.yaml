@@ -17060,7 +17060,7 @@ facebook-system-user:
             type: string
             title: System User Access Token
             description: A long-lived access token generated for a system user.
-            pattern: '^EAA[A-Za-z0-9]+$'
+            pattern: '^EA[A-Za-z0-9]+$'
             example: EAAM5b*******************TgZDZD
             doc_section: '#step-1-generating-a-system-user-access-token'
 
@@ -28748,7 +28748,7 @@ neon:
         verification:
             method: GET
             endpoints:
-                - /v2/users/me
+                - /v2/auth
     docs: https://nango.dev/docs/api-integrations/neon
     docs_connect: https://nango.dev/docs/api-integrations/neon/connect
     credentials:
