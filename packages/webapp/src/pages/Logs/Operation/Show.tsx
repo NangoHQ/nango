@@ -13,6 +13,7 @@ import { usePageVisible } from '@/hooks/usePageVisible';
 import { useGetOperation } from '../../../hooks/useLogs';
 import { useStore } from '../../../store';
 import { APIError } from '../../../utils/api';
+import { globalEnv } from '../../../utils/env';
 import { getRunTime } from '../../../utils/utils';
 import { OperationProperties } from '../components/OperationProperties';
 import { OperationStatus } from '../components/OperationStatus';
@@ -248,7 +249,7 @@ export const ShowOperation: React.FC<{ operationId: string; actions: (options: P
                     className="px-8 pt-12 pb-30"
                     icon={<Clock />}
                     title="This operation isn't available"
-                    description="Operations are deleted after 15 days. If this link is newer, it may be from another environment."
+                    description={`Operations are deleted after ${globalEnv.logsRetentionDays} days. If this link is newer, it may be from another environment.`}
                     actions={
                         <LinkButton asChild tone="accent" size="sm" rightIcon={<ArrowUpRight />}>
                             <a href={LOG_RETENTION_DOCS_URL} target="_blank" rel="noreferrer">
