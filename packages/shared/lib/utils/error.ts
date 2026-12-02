@@ -101,6 +101,18 @@ export class NangoError extends NangoInternalError {
                 this.message = 'Authentication failed. The provided connect session token does not match any account.';
                 break;
 
+            case 'connect_session_browser_mismatch':
+                this.status = 401;
+                this.message =
+                    'Authentication failed. This connect session is bound to the browser it was issued to; start the authorization flow from the browser that received the session.';
+                break;
+
+            case 'connect_session_browser_binding_unavailable':
+                this.status = 500;
+                this.message =
+                    'Connect session browser binding is enabled but no signing key is configured. Set NANGO_CONNECT_SESSION_BINDING_SECRET or NANGO_ENCRYPTION_KEY.';
+                break;
+
             case 'invalid_agent_session_token_format':
                 this.status = 401;
                 this.message = 'Authentication failed. The provided agent session token is not following correct format: nango_agent_session_RANDOM';
@@ -736,6 +748,16 @@ export class NangoError extends NangoInternalError {
             case 'invalid_inline_source':
                 this.status = 400;
                 this.message = 'The inline code is not a valid function body';
+                break;
+
+            case 'inline_function_timeout':
+                this.status = 400;
+                this.message = 'The inline code ran longer than allowed';
+                break;
+
+            case 'inline_function_unsettled':
+                this.status = 400;
+                this.message = 'The inline code awaited something that never settles';
                 break;
 
             case 'agent_session_result_not_found':

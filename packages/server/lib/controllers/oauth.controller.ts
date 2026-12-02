@@ -58,6 +58,7 @@ import { requireEnvironment } from '../utils/asyncWrapper.js';
 import { errorRestrictConnectionId, isIntegrationAllowed, resolveOutboundWebhookUrlOverride } from '../utils/auth.js';
 import { hmacCheck } from '../utils/hmac.js';
 import { authHtml } from '../utils/html.js';
+import { normalizeHeaderTag, SEC_FETCH_DEST_VALUES, SEC_FETCH_MODE_VALUES, SEC_FETCH_SITE_VALUES } from '../utils/secFetch.js';
 import {
     getAdditionalAuthorizationParams,
     getConnectionMetadataFromCallbackRequest,
@@ -93,26 +94,11 @@ import type {
 } from '@nangohq/types';
 import type { NextFunction, Request, Response } from 'express';
 
-// Sec-Fetch-* are forbidden headers for browsers (they set them, JS can't), but a non-browser caller can
-// send arbitrary values. Validate against the spec-defined sets before tagging so untrusted input can't blow
-// up metric cardinality, while still preserving the values we actually discriminate on (navigate/cors/...).
-const SEC_FETCH_MODE_VALUES = new Set(['navigate', 'cors', 'no-cors', 'same-origin', 'websocket']);
-const SEC_FETCH_DEST_VALUES = new Set(['document', 'empty', 'iframe', 'frame', 'nested-document']);
-const SEC_FETCH_SITE_VALUES = new Set(['cross-site', 'same-origin', 'same-site', 'none']);
-
 class MalformedAuthorizationResponseIssuerError extends Error {
     constructor() {
         super('The OAuth authorization response issuer could not be verified.');
         this.name = 'MalformedAuthorizationResponseIssuerError';
     }
-}
-
-function normalizeHeaderTag(value: string | undefined, allowed: Set<string>): string {
-    if (!value) {
-        return 'absent';
-    }
-    const normalized = value.toLowerCase();
-    return allowed.has(normalized) ? normalized : 'other';
 }
 
 class OAuthController {
@@ -1356,7 +1342,11 @@ class OAuthController {
                     });
                 } else {
                     // Flag off (default) => keep current behaviour (measure only); on => reject below.
-                    const enforced = await getFlags().isOAuthStateCookieEnforced(account.uuid);
+                    // Connect session browser binding implies it: without it, a bound browser could start the flow and
+                    // hand the provider approval URL to someone else.
+                    const enforced =
+                        (await getFlags().isOAuthStateCookieEnforced(account.uuid)) ||
+                        (Boolean(session.connectSessionId) && (await getFlags().isConnectSessionBrowserBindingEnabled(account.uuid)));
                     // How the callback reached us: `navigate`/`document` = a real top-level browser redirect (so a
                     // missing cookie points to an iframe/3p-cookie/expiry issue), `cors`/`empty` = a fetch/XHR
                     // forward, and absent = a non-browser server-side call. The rest corroborate that classification.

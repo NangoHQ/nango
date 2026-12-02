@@ -48,6 +48,7 @@ const TOOL = {
     kind: 'function',
     uuid: '11111111-1111-4111-8111-111111111111',
     source: 'repo',
+    version: '9f86d081884c7d65',
     inputSchemaRef: '#/definitions/ReadDocInput'
 } satisfies ResolvedTool;
 
@@ -471,6 +472,29 @@ describe('executeSessionTool', () => {
         await execute('read_doc');
 
         expect(track).toHaveBeenCalledWith(expect.objectContaining({ eventProperties: expect.objectContaining({ function_source: expected }) }));
+    });
+
+    it('tracks the version of the action that ran', async () => {
+        const track = vi.spyOn(productTracking, 'track').mockImplementation(() => {});
+        executeAction.mockResolvedValue({
+            logCtx: undefined,
+            functionSource: 'catalog',
+            functionVersion: '1.0.1',
+            result: Err(new ActionExecutionError({ code: 'action_failed', message: 'boom' }))
+        });
+
+        await execute('read_doc');
+
+        expect(track).toHaveBeenCalledWith(expect.objectContaining({ eventProperties: expect.objectContaining({ function_version: '1.0.1' }) }));
+    });
+
+    it('tracks the version of an invoked tool', async () => {
+        const track = vi.spyOn(productTracking, 'track').mockImplementation(() => {});
+        vi.spyOn(toolService, 'resolveTool').mockResolvedValue(Ok(TOOL));
+
+        await execute('read_doc', { input: { id: '1' } });
+
+        expect(track).toHaveBeenCalledWith(expect.objectContaining({ eventProperties: expect.objectContaining({ function_version: '9f86d081884c7d65' }) }));
     });
 
     it('tracks the source of an invoked tool', async () => {

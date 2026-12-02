@@ -130,7 +130,7 @@ describe('exec in transform mode', () => {
     it('rejects code that awaits something that never settles', async () => {
         const error = await failure(`await new Promise(() => {}); return 1;`);
 
-        expect(error.type).toBe('invalid_inline_source');
+        expect(error.type).toBe('inline_function_unsettled');
         expect(error.payload).toEqual({ message: 'The code awaited something that never settles' });
     });
 
