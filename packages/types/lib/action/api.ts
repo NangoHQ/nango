@@ -1,9 +1,5 @@
 import type { ApiEndpoint, ApiError } from '../api.js';
 
-/**
- * Codes sent when an action function fails.
- * Codes Nango does not recognize, including a custom `ActionError.type`, are sent prefixed with `unhandled_`.
- */
 export type ActionFailureCode =
     | 'action_failure'
     | 'action_script_failure'
