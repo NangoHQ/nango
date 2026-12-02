@@ -1741,6 +1741,7 @@
               "api-integrations/postman",
               "api-integrations/postmark",
               "api-integrations/postscript",
+              "api-integrations/postyard",
               "api-integrations/practicefusion",
               "api-integrations/predictleads",
               "integrations/all/precisefp",

@@ -33331,6 +33331,33 @@ postscript:
             example: 'sk_12********abc'
             doc_section: '#step-1-finding-your-private-api-key'
 
+postyard:
+    display_name: Postyard
+    categories:
+        - communication
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.postyard.dev
+        headers:
+            authorization: Bearer ${apiKey}
+        retry:
+            after:
+                - 'retry-after'
+        verification:
+            method: GET
+            endpoints:
+                - /v1/me
+    docs: https://nango.dev/docs/api-integrations/postyard
+    docs_connect: https://nango.dev/docs/api-integrations/postyard/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Postyard API key
+            pattern: '^py_live_[a-z2-7]{52}$'
+            example: 'py_live_a1b2***************************x7y'
+            doc_section: '#step-1-creating-your-api-key'
+
 prive:
     display_name: Prive
     categories:
