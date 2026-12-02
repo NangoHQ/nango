@@ -1,13 +1,12 @@
-import { ExternalLink, Play, Plus } from 'lucide-react';
+import { ArrowUpRight, Play } from 'lucide-react';
+import { useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link, useParams } from 'react-router-dom';
 
 import { Button } from '@nangohq/design-system';
 
 import { CriticalErrorAlert } from '@/components/patterns/CriticalErrorAlert';
-import { IntegrationLogo } from '@/components/patterns/IntegrationLogo';
-import { PermissionGate } from '@/components/patterns/PermissionGate';
-import { ButtonLink } from '@/components/ui/ButtonLink';
+import { TestConnectionButton } from '@/components/patterns/TestConnectionButton';
 import { Separator } from '@/components/ui/Separator';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs';
@@ -16,9 +15,10 @@ import { useGetIntegration } from '@/hooks/useIntegration';
 import { usePathNavigation } from '@/hooks/usePathNavigation';
 import { usePermissions } from '@/hooks/usePermissions';
 import DashboardLayout from '@/layout/DashboardLayout';
+import { TryInPlaygroundButton } from '@/pages/AgentPlayground/components/TryInPlaygroundButton';
+import { CatalogLogo } from '@/pages/Catalog/components/CatalogLogo';
 import { useStore } from '@/store';
 import { openPlaygroundWithContext, useCanRunFunctions } from '@/utils/playground';
-import { AutoIdlingBanner } from '../components/AutoIdlingBanner';
 import { FunctionsTab } from './Functions/Tab';
 import { SettingsTab } from './Settings/Tab';
 
@@ -29,7 +29,9 @@ const integrationLinkClassName =
 export const ShowIntegration: React.FC = () => {
     const { providerConfigKey } = useParams();
     const env = useStore((state) => state.env);
-    const [activeTab, setActiveTab] = usePathNavigation(`/${env}/integrations/${providerConfigKey}`, 'functions');
+    const [activeTab, setActiveTab] = usePathNavigation(`/${env}/integrations/${providerConfigKey}`, 'settings');
+    const [functionOpen, setFunctionOpen] = useState(false);
+    const functionDrawerOpen = activeTab === 'functions' && functionOpen;
 
     const { data: environmentData, isLoading: loadingEnvironment, error: environmentError } = useEnvironment(env);
     const environmentAndAccount = environmentData?.environmentAndAccount;
@@ -49,16 +51,17 @@ export const ShowIntegration: React.FC = () => {
 
     if (isLoading) {
         return (
-            <DashboardLayout
-                fullWidth
-                className="flex flex-col gap-4"
-                title=" "
-                titleLeading={<Skeleton className="size-6" />}
-                titleActions={<Skeleton className="h-8 w-44" />}
-            >
+            <DashboardLayout hasPageHeading className="flex flex-col gap-6">
                 <Helmet>
                     <title>Integration - Nango</title>
                 </Helmet>
+                <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                        <Skeleton className="size-10" />
+                        <Skeleton className="h-6 w-40" />
+                    </div>
+                    <Skeleton className="h-8 w-44" />
+                </div>
                 <Skeleton className="w-full h-10" />
                 <Skeleton className="w-56 h-8" />
             </DashboardLayout>
@@ -68,27 +71,26 @@ export const ShowIntegration: React.FC = () => {
     const displayName = integration.integration.display_name || integration.template.display_name;
 
     return (
-        <DashboardLayout
-            fullWidth
-            className="flex flex-col gap-4"
-            title={displayName}
-            titleLeading={<IntegrationLogo provider={integration.integration.provider} className="size-6 rounded-[10px] p-0.5" />}
-            titleActions={
-                <PermissionGate condition={canCreateTestConnection} asChild>
-                    {(allowed) => (
-                        <ButtonLink to={`/${env}/connections/create?integration_id=${integration.integration.unique_key}`} size="md" disabled={!allowed}>
-                            <Plus />
-                            Add test connection
-                        </ButtonLink>
-                    )}
-                </PermissionGate>
-            }
-        >
+        <DashboardLayout hasPageHeading className="flex flex-col gap-6">
             <Helmet>
                 <title>Integration - Nango</title>
             </Helmet>
 
-            <AutoIdlingBanner />
+            <header className="flex items-center justify-between gap-4">
+                <div className="flex min-w-0 items-center gap-3">
+                    <CatalogLogo provider={integration.integration.provider} displayName={displayName} size="lg" />
+                    <h1 className="truncate type-heading-sm text-text-strong">{displayName}</h1>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                    <TestConnectionButton
+                        env={env}
+                        provider={integration.integration.provider}
+                        integrationId={integration.integration.unique_key}
+                        canCreate={canCreateTestConnection}
+                        size="md"
+                    />
+                </div>
+            </header>
 
             <Tabs value={activeTab} onValueChange={setActiveTab} className="gap-4">
                 <div className="flex items-center justify-between gap-4">
@@ -108,13 +110,16 @@ export const ShowIntegration: React.FC = () => {
                         <Link to={`/${env}/connections?integrations=${integration.integration.unique_key}`} className={integrationLinkClassName}>
                             Connections
                         </Link>
-                        <Separator orientation="vertical" className="data-[orientation=vertical]:h-4" />
-                        <Link to={integration.template.docs} target="_blank" rel="noopener noreferrer" className={integrationLinkClassName}>
-                            Docs
-                            <ExternalLink className="size-3.5" />
-                        </Link>
-                        {canRunFunctions && (
-                            <div className="ml-3">
+                        {integration.template.docs && (
+                            <>
+                                <Separator orientation="vertical" className="data-[orientation=vertical]:h-4" />
+                                <a href={integration.template.docs} target="_blank" rel="noreferrer" className={integrationLinkClassName}>
+                                    Setup guide <ArrowUpRight className="size-3.5" />
+                                </a>
+                            </>
+                        )}
+                        <div className="ml-3 flex items-center gap-2">
+                            {canRunFunctions && !functionDrawerOpen && (
                                 <Button
                                     variant="outline"
                                     size="sm"
@@ -123,12 +128,19 @@ export const ShowIntegration: React.FC = () => {
                                     <Play />
                                     Test run
                                 </Button>
-                            </div>
-                        )}
+                            )}
+                            <TryInPlaygroundButton
+                                provider={integration.integration.provider}
+                                integrationName={displayName}
+                                source="integration"
+                                variant="outline"
+                                size="sm"
+                            />
+                        </div>
                     </div>
                 </div>
                 <TabsContent value="functions">
-                    <FunctionsTab integration={integration.integration} />
+                    <FunctionsTab integration={integration.integration} onFunctionOpenChange={setFunctionOpen} />
                 </TabsContent>
                 <TabsContent value="settings">
                     <SettingsTab

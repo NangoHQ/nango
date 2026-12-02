@@ -2,9 +2,31 @@ import { Err, Ok, resolveSchemaRef } from '@nangohq/utils';
 
 import { eventTypeMapper } from '../../on-event-scripts.service.js';
 
-import type { FunctionRow } from './models/functions.js';
-import type { DBOnEventScript, ListedNangoActionFunction, ListedNangoFunction, ListedNangoOnEventFunction, ListedNangoSyncFunction } from '@nangohq/types';
+import type { FunctionRow } from './models/listing.js';
+import type {
+    DBOnEventScript,
+    FunctionTags,
+    FunctionTagValue,
+    ListedNangoActionFunction,
+    ListedNangoFunction,
+    ListedNangoOnEventFunction,
+    ListedNangoSyncFunction,
+    ListedNangoToolFunction,
+    ToolTags
+} from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
+
+export function toToolMeta(toolTags: FunctionTags | ToolTags): ListedNangoToolFunction['meta'] {
+    const { instructions, required_scopes, ...customTags } = toolTags;
+    const tags = Object.fromEntries(
+        Object.entries(customTags).filter((entry): entry is [string, FunctionTagValue] => typeof entry[1] === 'string' || Array.isArray(entry[1]))
+    );
+    return {
+        tags,
+        ...(typeof instructions === 'string' && { instructions }),
+        ...(typeof required_scopes === 'object' && !Array.isArray(required_scopes) && { required_scopes })
+    };
+}
 
 export function toListedNangoFunction(row: FunctionRow): Result<ListedNangoFunction> {
     const description = row.metadata?.description;
@@ -26,7 +48,6 @@ export function toListedNangoFunction(row: FunctionRow): Result<ListedNangoFunct
             if (!row.tool) {
                 return Err(new Error('Missing tool function details'));
             }
-            const { instructions, required_scopes, ...tags } = row.tool.tags;
             return Ok({
                 ...base,
                 ...availability,
@@ -37,11 +58,7 @@ export function toListedNangoFunction(row: FunctionRow): Result<ListedNangoFunct
                 description: description ?? '',
                 input_json_schema: resolveSchemaRef(row.json_schema, row.tool.input_schema_ref),
                 output_json_schema: resolveSchemaRef(row.json_schema, row.tool.output_schema_ref),
-                meta: {
-                    tags,
-                    ...(typeof instructions === 'string' && { instructions }),
-                    ...(Array.isArray(required_scopes) && { required_scopes })
-                }
+                meta: toToolMeta(row.tool.tags)
             });
         }
         case 'sync': {

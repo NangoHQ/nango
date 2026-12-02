@@ -1,10 +1,20 @@
 import db from '@nangohq/database';
-import { configService, connectionService, getGlobalWebhookReceiveUrl, getProvider, getProviders, sharedCredentialsService } from '@nangohq/shared';
+import {
+    configService,
+    connectionService,
+    firstIntegrationProperties,
+    getGlobalWebhookReceiveUrl,
+    getProvider,
+    getProviders,
+    productTracking,
+    sharedCredentialsService
+} from '@nangohq/shared';
 import { Err, getLogger, Ok } from '@nangohq/utils';
 
 import { normalizeMcpOAuth2Scopes } from '../controllers/v1/integrations/buildIntegrationConfig.js';
 import { getIntegrationCredentials } from '../utils/integrations.js';
 import { getOrchestrator } from '../utils/utils.js';
+import { NANGO_APP_AUTH_MODES } from './instantSetup.js';
 import { resolveIntegrationConfig } from './integrationConfig.js';
 import {
     cleanupMcpClientRegistration,
@@ -16,8 +26,37 @@ import {
 
 import type { IntegrationCredentials } from '../utils/integrations.js';
 import type { McpClientRegistration } from './mcpClientRegistration.js';
-import type { DBCreateIntegration, DBEnvironment, DBTeam, IntegrationConfig, Provider, ProviderMcpOAUTH2 } from '@nangohq/types';
+import type { AnalyticsEventProperties, DBCreateIntegration, DBEnvironment, DBTeam, IntegrationConfig, Provider, ProviderMcpOAUTH2 } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
+
+/**
+ * Fire and forget: an account's first integration is a conversion, so the event first looks up whether this is it
+ * (and the signup ad click when it is). The request's tracking context carries over the lookup.
+ */
+export function trackIntegrationCreate(
+    integration: Pick<IntegrationConfig, 'provider' | 'shared_credentials_id' | 'missing_fields' | 'environment_id'>,
+    source: Exclude<AnalyticsEventProperties<'integrations:integration_create'>['source'], 'playground'>,
+    environment?: Pick<DBEnvironment, 'is_production'>
+): void {
+    // Tracking off (no PostHog key: tests, self-hosted): no event, so no first-integration lookup either.
+    if (!productTracking.client) {
+        return;
+    }
+    void firstIntegrationProperties(integration.environment_id).then((first) => {
+        productTracking.track({
+            name: 'integrations:integration_create',
+            environment,
+            eventProperties: {
+                provider: integration.provider,
+                is_playground: false,
+                source,
+                is_shared_credentials: integration.shared_credentials_id !== null,
+                has_missing_fields: integration.missing_fields.length > 0,
+                ...first
+            }
+        });
+    });
+}
 
 export type GetIntegrationServiceErrorCode = 'get_failed' | 'not_found';
 export type ListIntegrationsServiceErrorCode = 'list_failed';
@@ -141,7 +180,6 @@ export interface UpdateIntegrationParams {
     environment?: DBEnvironment | undefined;
 }
 
-const nangoCredentialsAuthModes = new Set(['OAUTH1', 'OAUTH2', 'APP']);
 const machineErrorCodePattern = /^(?:E[A-Z0-9_]{2,63}|[0-9A-Z]{5})$/;
 const defaultLogger = getLogger('Server.IntegrationService');
 
@@ -300,11 +338,18 @@ export class IntegrationService {
                         );
                     }
                 }
-            } else if (!nangoCredentialsAuthModes.has(provider.auth_mode)) {
+            } else if (!NANGO_APP_AUTH_MODES.has(provider.auth_mode)) {
                 return Err(
                     new IntegrationServiceError({
                         code: 'nango_credentials_unsupported',
                         message: 'Nango-provided credentials are unavailable for this provider'
+                    })
+                );
+            } else if (provider.integration_config) {
+                return Err(
+                    new IntegrationServiceError({
+                        code: 'invalid_integration_config',
+                        message: "Nango-managed credentials aren't available for providers that use integration_config"
                     })
                 );
             }

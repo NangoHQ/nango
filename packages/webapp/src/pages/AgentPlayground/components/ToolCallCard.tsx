@@ -1,22 +1,20 @@
-import { Braces, CheckCircle2, ChevronDown, ChevronUp, CircleSlash, RotateCcw, Table2, Wrench, XCircle } from 'lucide-react';
+import { Braces, CheckCircle2, ChevronDown, CircleSlash, RotateCcw, Table2, Wrench, XCircle } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-import { Badge, Button } from '@nangohq/design-system';
+import { Badge, Button, SegmentedControl, SegmentedControlItem } from '@nangohq/design-system';
 
 import { LogoInverted } from '@/assets/LogoInverted';
 import { IntegrationLogo } from '@/components/patterns/IntegrationLogo';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/Collapsible';
-import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Spinner } from '@/components/ui/Spinner';
-import { INTERRUPTED_CALL } from '@/store/agentPlaygroundChat';
 import { cn } from '@/utils/utils';
-import { isUnfinished } from '../replyOutcome';
-import { describeTool, labelFor, toolArguments } from '../toolDisplay';
+import { isFailed, isInterrupted, isUnfinished } from '../replyOutcome';
+import { describeTool, labelFor, searchSummary, toolArguments } from '../toolDisplay';
 import { ConnectCard } from './ConnectCard';
 
 import type { PendingApproval } from '../approvalTracking';
-import type { IntegrationLabels, ToolDisplay } from '../toolDisplay';
+import type { IntegrationLabels, SearchOutput, ToolDisplay } from '../toolDisplay';
 import type { BadgeProps } from '@nangohq/design-system';
 import type { DynamicToolUIPart } from 'ai';
 
@@ -35,39 +33,35 @@ interface ToolCallCardProps {
 
 type PayloadView = 'table' | 'json';
 
-function useRunDuration(running: boolean, awaitingApproval: boolean, done: boolean): number | null {
-    const startedAt = useRef<number | null>(null);
-    const [duration, setDuration] = useState<number | null>(null);
+// Kept outside the card, because a card remounts when its call joins a group.
+const runStarts = new Map<string, number>();
+const runDurations = new Map<string, number>();
+
+function useRunDuration(toolCallId: string, running: boolean, awaitingApproval: boolean, done: boolean): number | null {
+    const [duration, setDuration] = useState<number | null>(() => runDurations.get(toolCallId) ?? null);
 
     useEffect(() => {
         // The input streams in before the approval card appears, so restart the clock once the user answers.
         if (awaitingApproval) {
-            startedAt.current = null;
+            runStarts.delete(toolCallId);
             return;
         }
-        if (running && startedAt.current === null) {
-            startedAt.current = Date.now();
+        if (running && !runStarts.has(toolCallId)) {
+            runStarts.set(toolCallId, Date.now());
         }
-        if (done && duration === null && startedAt.current !== null) {
-            setDuration(Date.now() - startedAt.current);
+        const startedAt = runStarts.get(toolCallId);
+        if (done && duration === null && startedAt !== undefined) {
+            const elapsed = Date.now() - startedAt;
+            runDurations.set(toolCallId, elapsed);
+            setDuration(elapsed);
         }
-    }, [running, awaitingApproval, done, duration]);
+    }, [toolCallId, running, awaitingApproval, done, duration]);
 
     return duration;
 }
 
 function formatDuration(ms: number): string {
     return ms < 1000 ? `${ms}ms` : `${(ms / 1000).toFixed(1)}s`;
-}
-
-function searchSummary(matches: number, related: number): string {
-    if (matches > 0) {
-        return matches === 1 ? '1 match' : `${matches} matches`;
-    }
-    if (related > 0) {
-        return related === 1 ? '1 related tool' : `${related} related tools`;
-    }
-    return 'No tool found';
 }
 
 const METHOD_VARIANT: Record<string, BadgeProps['variant']> = {
@@ -103,7 +97,18 @@ const ToolIcon: React.FC<{ display: ToolDisplay }> = ({ display }) => {
     );
 };
 
-const StatusIcon: React.FC<{ running: boolean; stopped: boolean; failed: boolean }> = ({ running, stopped, failed }) => {
+export const RowLogo: React.FC<{ provider: string | undefined }> = ({ provider }) => (
+    <span className="flex size-4 shrink-0 items-center justify-center">
+        {provider ? (
+            // Larger than its 16px slot, because integration logo artwork has built-in padding.
+            <IntegrationLogo key={provider} provider={provider} className="size-5.5 shrink-0 border-0 bg-transparent p-0" />
+        ) : (
+            <Wrench className="size-4 text-icon-secondary" />
+        )}
+    </span>
+);
+
+export const StatusIcon: React.FC<{ running: boolean; stopped: boolean; failed: boolean }> = ({ running, stopped, failed }) => {
     if (running) {
         return <Spinner />;
     }
@@ -135,8 +140,8 @@ export const ToolCallCard: React.FC<ToolCallCardProps> = ({
     const stopped = unfinished && !chatActive && !(part.state === 'approval-responded' && approvalSending);
     const running = unfinished && !stopped;
     const done = part.state === 'output-available' || part.state === 'output-error' || part.state === 'output-denied';
-    const failed = part.state === 'output-error' || part.state === 'output-denied';
-    const duration = useRunDuration(running, awaitingApproval, done);
+    const failed = isFailed(part);
+    const duration = useRunDuration(part.toolCallId, running, awaitingApproval, done);
 
     if (display.kind === 'connect' && part.state === 'output-available') {
         const output = part.output as { connect_url?: string; expires_at?: string; integration?: string; provider?: string };
@@ -157,7 +162,7 @@ export const ToolCallCard: React.FC<ToolCallCardProps> = ({
         }
     }
 
-    if (part.state === 'output-error' && part.errorText === INTERRUPTED_CALL) {
+    if (isInterrupted(part)) {
         return <InterruptedCard display={display} onRetry={onRetryInterrupted} />;
     }
 
@@ -165,8 +170,7 @@ export const ToolCallCard: React.FC<ToolCallCardProps> = ({
         return <ApprovalCard part={part} display={display} onApprove={onApprove} />;
     }
 
-    const searchOutput =
-        display.kind === 'search' && part.state === 'output-available' ? (part.output as { matches?: unknown[]; related?: unknown[] }) : undefined;
+    const searchOutput = display.kind === 'search' && part.state === 'output-available' ? (part.output as SearchOutput) : undefined;
 
     const payload = (
         <Payload
@@ -187,51 +191,46 @@ export const ToolCallCard: React.FC<ToolCallCardProps> = ({
             Try again
         </Button>
     );
-    const chevron = (
-        <CollapsibleTrigger tabIndex={-1} aria-hidden className="cursor-pointer self-stretch">
-            <ChevronDown className="size-4 transition-transform group-data-[state=open]/card:rotate-180" />
-        </CollapsibleTrigger>
+
+    const status = (
+        <>
+            {searchOutput && <span>{searchSummary(searchOutput)}</span>}
+            {meta}
+        </>
     );
 
+    const source = display.kind === 'search' ? 'Session' : display.integration?.integrationName;
+
+    let rowSubtitle: React.ReactNode = null;
     if (display.kind === 'search') {
-        return (
-            <Collapsible className="group/card">
-                <div className="flex min-h-7 items-center gap-2 pr-[17px] text-body-medium-regular text-text-secondary hover:text-text-default">
-                    <CollapsibleTrigger className="flex min-w-0 flex-1 items-center gap-2 py-1 text-left">
-                        <LogoInverted className="size-4 shrink-0 text-text-strong" />
-                        <span className={cn('shrink-0', running && 'animate-pulse')}>{display.title}</span>
-                        {display.subtitle && <span className="min-w-0 truncate text-text-muted">{display.subtitle}</span>}
-                        <span className="ml-auto flex shrink-0 items-center gap-2 pl-2 text-body-small-regular">
-                            {searchOutput && <span>{searchSummary(searchOutput.matches?.length ?? 0, searchOutput.related?.length ?? 0)}</span>}
-                            {meta}
-                        </span>
-                    </CollapsibleTrigger>
-                    {tryAgain}
-                    {chevron}
-                </div>
-                <CollapsibleContent className="pt-3">
-                    <div className="rounded-ds-xs border border-border-muted bg-surface-panel p-3">{payload}</div>
-                </CollapsibleContent>
-            </Collapsible>
-        );
+        rowSubtitle = display.subtitle && <span className="min-w-0 truncate text-text-muted">{display.subtitle}</span>;
+    } else if (display.method || display.path) {
+        rowSubtitle = <Subtitle display={display} />;
     }
 
     return (
-        <Collapsible className="group/card rounded-ds-xs border border-border-muted bg-surface-panel">
-            <div className="flex items-center gap-2 pr-4 text-text-secondary">
-                <CollapsibleTrigger className="flex min-w-0 flex-1 items-center gap-3 py-3 pl-4 text-left">
-                    <ToolIcon display={display} />
-                    <div className="flex min-w-0 flex-1 flex-col">
-                        <span className="truncate text-body-medium-medium text-text-strong">{display.title}</span>
-                        <Subtitle display={display} />
-                    </div>
-                    <div className="flex shrink-0 items-center gap-2 text-body-small-regular">{meta}</div>
+        <Collapsible className="group/card">
+            <div className="flex min-h-7 items-center gap-2 pr-[17px] text-body-medium-regular text-text-secondary hover:text-text-default group-data-[state=open]/card:text-text-default">
+                <CollapsibleTrigger className="flex min-w-0 flex-1 items-center gap-2 rounded-ds-xs py-1 text-left focus-visible:outline-offset-4">
+                    {display.kind === 'search' ? (
+                        <LogoInverted className="size-4 shrink-0 text-text-strong" />
+                    ) : (
+                        <RowLogo provider={display.integration?.provider} />
+                    )}
+                    <span className="shrink-0">
+                        {source && <span className="text-body-medium-medium text-text-default">{source} </span>}
+                        <span className={cn(running && 'animate-pulse')}>{display.title}</span>
+                    </span>
+                    {rowSubtitle}
+                    <span className="ml-auto flex shrink-0 items-center gap-2 pl-2 text-body-small-regular">
+                        {status}
+                        <ChevronDown className="size-4 transition-transform group-data-[state=open]/card:rotate-180" />
+                    </span>
                 </CollapsibleTrigger>
                 {tryAgain}
-                {chevron}
             </div>
-            <CollapsibleContent className="border-t border-border-muted">
-                <div className="p-3">{payload}</div>
+            <CollapsibleContent className="pt-3">
+                <div className="mr-[41px] ml-6 rounded-ds-xs border border-border-muted bg-surface-panel px-4 py-3">{payload}</div>
             </CollapsibleContent>
         </Collapsible>
     );
@@ -335,36 +334,32 @@ const Payload: React.FC<{ input: unknown; output: unknown; error: string | undef
     const [view, setView] = useState<PayloadView>('table');
 
     return (
-        <div className="flex flex-col gap-4">
+        <div className="grid grid-cols-[fit-content(40%)_minmax(0,1fr)] gap-x-6 gap-y-4">
             <Section
                 title="Parameters"
                 value={input}
                 view={view}
                 action={
-                    <SegmentedControl<PayloadView>
-                        aria-label="Payload view"
-                        value={view}
-                        onChange={setView}
-                        options={[
-                            { value: 'table', label: 'Table', Icon: Table2 },
-                            { value: 'json', label: 'JSON', Icon: Braces }
-                        ]}
-                    />
+                    <SegmentedControl size="sm" aria-label="Payload view" value={view} onValueChange={(next) => setView(next as PayloadView)}>
+                        <SegmentedControlItem value="table" icon={<Table2 />}>
+                            Table
+                        </SegmentedControlItem>
+                        <SegmentedControlItem value="json" icon={<Braces />}>
+                            JSON
+                        </SegmentedControlItem>
+                    </SegmentedControl>
                 }
             />
-            {error !== undefined ? (
-                <Section title="Error" value={error} view="json" />
-            ) : output !== undefined ? (
-                <Section title="Response" value={output} view={view} />
-            ) : null}
+            {(error !== undefined || output !== undefined) && (
+                <div className="col-span-2 grid grid-cols-subgrid border-t border-border-muted pt-3">
+                    {error !== undefined ? <Section title="Error" value={error} view="json" /> : <Section title="Response" value={output} view={view} />}
+                </div>
+            )}
         </div>
     );
 };
 
 const COLLAPSED_LINES = 20;
-const COLLAPSED_LENGTH = 2_000;
-// Prism highlights the whole block, so a large response freezes the page while it renders.
-const MAX_HIGHLIGHTED_LENGTH = 50_000;
 
 const Value: React.FC<{ value: unknown }> = ({ value }) => {
     if (typeof value === 'boolean') {
@@ -374,59 +369,15 @@ const Value: React.FC<{ value: unknown }> = ({ value }) => {
         if (Object.keys(value).length === 0) {
             return <span className="text-body-small-regular text-text-muted">None</span>;
         }
-        return <CollapsibleCode language="json" code={JSON.stringify(value, null, 2)} title={sizeLabel(value)} />;
+        return <CodeBlock bare language="json" code={JSON.stringify(value, null, 2)} constrainHeight={false} collapsedLines={COLLAPSED_LINES} />;
     }
     if (typeof value === 'string' && /\s/.test(value)) {
         return <p className="whitespace-pre-wrap wrap-anywhere text-body-small-regular text-text-default">{value}</p>;
     }
     return (
-        <code className="box-decoration-clone whitespace-pre-wrap break-all rounded-ds-xs bg-surface-panel-inset px-1 py-0.5 font-mono text-[0.9em] text-text-default">
+        <code className="box-decoration-clone whitespace-pre-wrap break-all rounded-ds-xs border border-border-muted bg-surface-panel-muted px-1 py-0.5 font-mono text-[0.9em] text-text-default">
             {String(value)}
         </code>
-    );
-};
-
-function sizeLabel(value: object): string {
-    if (Array.isArray(value)) {
-        return value.length === 1 ? '1 item' : `${value.length} items`;
-    }
-    const count = Object.keys(value).length;
-    return count === 1 ? '1 field' : `${count} fields`;
-}
-
-const CollapsibleCode: React.FC<{ code: string; language: 'json' | 'bash'; wrapLines?: boolean; title?: string }> = ({
-    code,
-    language,
-    wrapLines = false,
-    title
-}) => {
-    const [expanded, setExpanded] = useState(false);
-    const lines = code.split('\n');
-    const long = lines.length > COLLAPSED_LINES || code.length > COLLAPSED_LENGTH;
-    // Highlighting runs over every line it is given, so a collapsed block only gets the lines it shows.
-    const collapsed = lines.slice(0, COLLAPSED_LINES).join('\n');
-    const shown = long && !expanded ? (collapsed.length > COLLAPSED_LENGTH ? `${collapsed.slice(0, COLLAPSED_LENGTH)}…` : collapsed) : code;
-
-    return (
-        <div className="flex flex-col items-start gap-2">
-            <div className="w-full">
-                <CodeBlock
-                    title={title}
-                    language={language}
-                    code={shown}
-                    copyValue={code}
-                    constrainHeight={false}
-                    wrapLines={wrapLines}
-                    syntaxHighlight={shown.length <= MAX_HIGHLIGHTED_LENGTH}
-                />
-            </div>
-            {long && (
-                <Button size="xs" variant="outline" onClick={() => setExpanded((open) => !open)}>
-                    {expanded ? <ChevronUp /> : <ChevronDown />}
-                    {expanded ? 'Show less' : 'Show more'}
-                </Button>
-            )}
-        </div>
     );
 };
 
@@ -434,29 +385,34 @@ const Section: React.FC<{ title: string; value: unknown; view: PayloadView; acti
     const rows = view === 'table' && value && typeof value === 'object' && !Array.isArray(value) ? Object.entries(value as Record<string, unknown>) : null;
 
     return (
-        <div className="flex flex-col gap-1.5">
-            <div className="flex min-h-7 items-center justify-between gap-2">
+        <div className="col-span-2 grid grid-cols-subgrid gap-y-1.5">
+            <div className="col-span-2 flex min-h-7 items-center justify-between gap-2">
                 <span className="text-body-small-medium text-text-strong">{title}</span>
                 {action}
             </div>
             {rows ? (
-                <div className="overflow-hidden rounded-ds-xs border border-border-muted">
-                    {rows.length === 0 && <div className="px-3 py-2 text-body-small-regular text-text-secondary">Empty</div>}
+                <div className="col-span-2 grid grid-cols-subgrid">
+                    {rows.length === 0 && <div className="col-span-2 py-2 text-body-small-regular text-text-secondary">Empty</div>}
                     {rows.map(([key, entry]) => (
-                        <div key={key} className="grid grid-cols-[minmax(120px,25%)_1fr] border-b border-border-muted last:border-b-0">
-                            <span className="border-r border-border-muted px-3 py-2 text-body-small-regular text-text-secondary">{key}</span>
-                            <div className="min-w-0 px-3 py-2 text-body-small-regular">
+                        <div key={key} className="col-span-2 grid grid-cols-subgrid py-2">
+                            <span className="text-body-small-regular text-text-muted">{key}</span>
+                            <div className="min-w-0 text-body-small-regular">
                                 <Value value={entry} />
                             </div>
                         </div>
                     ))}
                 </div>
             ) : (
-                <CollapsibleCode
-                    language={typeof value === 'string' ? 'bash' : 'json'}
-                    code={typeof value === 'string' ? value : JSON.stringify(value ?? {}, null, 2)}
-                    wrapLines={typeof value === 'string'}
-                />
+                <div className="col-span-2 min-w-0">
+                    <CodeBlock
+                        bare
+                        language={typeof value === 'string' ? 'bash' : 'json'}
+                        code={typeof value === 'string' ? value : JSON.stringify(value ?? {}, null, 2)}
+                        wrapLines={typeof value === 'string'}
+                        constrainHeight={false}
+                        collapsedLines={COLLAPSED_LINES}
+                    />
+                </div>
             )}
         </div>
     );

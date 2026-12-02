@@ -1,7 +1,7 @@
 {
     "name": "@nangohq/nango",
     "type": "module",
-    "version": "0.71.13",
+    "version": "0.72.6",
     "workspaces": [
         "packages/*",
         "scripts"
@@ -66,7 +66,9 @@
         "@ianvs/prettier-plugin-sort-imports": "4.7.1",
         "@testcontainers/elasticsearch": "12.0.2",
         "@testcontainers/postgresql": "12.0.2",
-        "@types/node": "22.15.29",
+        "@types/node": "22.20.5",
+        "@types/react": "18.3.32",
+        "@vitest/browser-playwright": "4.1.12",
         "concurrently": "9.2.0",
         "husky": "8.0.3",
         "lint-staged": "15.5.1",
@@ -79,7 +81,7 @@
         "testcontainers": "12.2.0",
         "tsx": "4.22.4",
         "typescript": "5.8.3",
-        "vitest": "4.1.11"
+        "vitest": "4.1.12"
     },
     "lint-staged": {
         "*.{js,jsx,ts,tsx,cjs,mjs}": [
@@ -99,14 +101,24 @@
         "js-cookie": "3.0.8",
         "tmp": "0.2.7",
         "protobufjs": "7.6.5",
+        "qs": "6.17.1",
         "esbuild": "0.28.1",
         "js-yaml": "4.3.2",
         "@apidevtools/swagger-cli": {
             "js-yaml": "3.15.2"
         },
-        "dd-trace": "5.117.0",
+        "dd-trace": "5.134.0",
         "@elastic/transport": {
-            "undici": "6.29.0"
+            "undici": "6.29.1"
+        },
+        "@ai-sdk/provider-utils": {
+            "undici": "7.30.1"
+        },
+        "jsdom": {
+            "undici": "8.12.3"
+        },
+        "testcontainers": {
+            "undici": "8.12.3"
         },
         "@tokens-studio/sd-transforms": {
             "style-dictionary": "5.4.4"
@@ -114,9 +126,10 @@
         "compression": "1.8.2",
         "@xmldom/xmldom": "0.8.15",
         "axios": "1.20.0",
-        "joi": "17.13.8",
+        "joi": "17.13.9",
         "valibot": "1.5.0",
-        "follow-redirects": "1.16.1",
-        "vite": "8.3.5"
+        "follow-redirects": "1.16.2",
+        "vite": "8.3.5",
+        "zod": "4.6.7"
     }
 }

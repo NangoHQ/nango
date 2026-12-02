@@ -6,12 +6,12 @@ import db from '@nangohq/database';
 import { getFlags } from '@nangohq/feature-flags';
 import { productTracking, seeders } from '@nangohq/shared';
 
-import { playgroundConnectionTags } from '../../../services/agentPlayground.service.js';
+import { playgroundConnectionTags } from '../../../services/agentPlayground/service.js';
 import * as agentSessionService from '../../../services/agentSession.service.js';
 import { AGENT_SESSION_TAG_KEY } from '../../../services/agentSessionConnections.service.js';
 import { authenticateUser, isError, runServer, shouldBeProtected } from '../../../utils/tests.js';
 
-import type * as ModelService from '../../../services/agentPlaygroundModel.service.js';
+import type * as ModelService from '../../../services/agentPlayground/model.service.js';
 import type { LanguageModelV4StreamPart } from '@ai-sdk/provider';
 import type { AgentPlaygroundIntegrationSetup, AgentPlaygroundMessageMetadata, AgentPlaygroundSessionCreated } from '@nangohq/types';
 import type { LanguageModel } from 'ai';
@@ -20,7 +20,7 @@ import type { MockInstance } from 'vitest';
 const modelOverride = vi.hoisted(() => ({ current: undefined as (() => LanguageModel) | undefined }));
 
 // A developer's OPENAI_API_KEY would otherwise send these tests to the real model.
-vi.mock('../../../services/agentPlaygroundModel.service.js', async (importOriginal) => {
+vi.mock('../../../services/agentPlayground/model.service.js', async (importOriginal) => {
     const original = await importOriginal<typeof ModelService>();
     return { ...original, createPlaygroundModel: () => (modelOverride.current ?? original.createStreamingMockModel)() };
 });
@@ -37,7 +37,12 @@ function twoStepModel(secondStep: LanguageModelV4StreamPart[] | 'until-aborted' 
                 return Promise.resolve({
                     stream: simulateReadableStream<LanguageModelV4StreamPart>({
                         chunks: [
-                            { type: 'tool-call', toolCallId: 'call-1', toolName: 'nango_tool_search', input: JSON.stringify({ query: 'calendar' }) },
+                            {
+                                type: 'tool-call',
+                                toolCallId: 'call-1',
+                                toolName: 'nango_tool_search',
+                                input: JSON.stringify({ queries: ['calendar'], goal: 'show my calendar for today' })
+                            },
                             { type: 'finish', finishReason: { unified: 'tool-calls', raw: undefined }, usage: stepUsage }
                         ]
                     })
@@ -99,9 +104,17 @@ async function chat(
     const chunks = text
         .split('\n')
         .filter((line) => line.startsWith('data: {'))
-        .map((line) => JSON.parse(line.slice('data: '.length)) as { type: string; messageMetadata?: AgentPlaygroundMessageMetadata });
+        .map(
+            (line) =>
+                JSON.parse(line.slice('data: '.length)) as {
+                    type: string;
+                    messageMetadata?: AgentPlaygroundMessageMetadata;
+                    data?: AgentPlaygroundSessionCreated;
+                }
+        );
     const start = chunks.find((chunk) => chunk.type === 'start')?.messageMetadata;
-    return { status: res.status, sessionId: start?.sessionId, integrationSetup: start?.integrationSetup, sessionCreated: start?.sessionCreated, text };
+    const sessionCreated = chunks.find((chunk) => chunk.type === 'data-session')?.data;
+    return { status: res.status, sessionId: start?.sessionId, integrationSetup: start?.integrationSetup, sessionCreated, text };
 }
 
 async function integrationsIn(environmentId: number): Promise<{ unique_key: string; shared_credentials_id: number | null }[]> {
@@ -230,6 +243,75 @@ describe('POST /api/v1/agent-playground/chat', () => {
         }
     });
 
+    function labellingModel(): MockLanguageModelV4 {
+        return new MockLanguageModelV4({
+            modelId: 'gpt-6-luna',
+            doGenerate: () =>
+                Promise.resolve({
+                    content: [{ type: 'text', text: JSON.stringify({ intent: 'copy tasks into issues', apps: ['Asana', 'Linear', 'Not A Real App'] }) }],
+                    finishReason: { unified: 'stop', raw: undefined },
+                    usage: stepUsage,
+                    warnings: []
+                }),
+            doStream: () =>
+                Promise.resolve({
+                    stream: simulateReadableStream<LanguageModelV4StreamPart>({
+                        chunks: [
+                            { type: 'text-start', id: 'text-1' },
+                            { type: 'text-delta', id: 'text-1', delta: 'Asana is not set up here.' },
+                            { type: 'text-end', id: 'text-1' },
+                            { type: 'finish', finishReason: { unified: 'stop', raw: undefined }, usage: stepUsage }
+                        ]
+                    })
+                })
+        });
+    }
+
+    it('labels what a typed first message asks for, alongside the reply', async () => {
+        vi.spyOn(getFlags(), 'isAgentPlaygroundEnabled').mockResolvedValue(true);
+        const { user } = await seeders.seedAccountEnvAndUser();
+        const session = await authenticateUser(api, user);
+        const model = labellingModel();
+        modelOverride.current = () => model;
+        const track = vi.spyOn(productTracking, 'track');
+
+        const turn = await chat(session, { messages: [userMessage('Copy my Asana tasks into Linear')] });
+
+        expect(turn.text).toContain('Asana is not set up here.');
+        await vi.waitFor(() => {
+            expect(playgroundTurnEvents(track)).toEqual([
+                expect.objectContaining({
+                    is_first_turn: true,
+                    step_count: 1,
+                    intent: 'copy tasks into issues',
+                    requested_providers: ['asana', 'linear'],
+                    requested_provider_count: 2,
+                    has_unsupported_provider: true
+                })
+            ]);
+        });
+        expect(model.doGenerateCalls).toHaveLength(1);
+        expect(JSON.stringify(track.mock.calls)).not.toContain('Copy my Asana tasks into Linear');
+    });
+
+    it('does not label a later message', async () => {
+        vi.spyOn(getFlags(), 'isAgentPlaygroundEnabled').mockResolvedValue(true);
+        const { user } = await seeders.seedAccountEnvAndUser();
+        const session = await authenticateUser(api, user);
+        const model = labellingModel();
+        modelOverride.current = () => model;
+        const track = vi.spyOn(productTracking, 'track');
+        const reply = { id: crypto.randomUUID(), role: 'assistant', parts: [{ type: 'text', text: 'Asana is not set up here.' }] };
+
+        await chat(session, { messages: [userMessage('Copy my Asana tasks into Linear'), reply, userMessage('Use GitHub then')] });
+
+        await vi.waitFor(() => {
+            expect(playgroundTurnEvents(track)).toHaveLength(1);
+        });
+        expect(playgroundTurnEvents(track)[0]).not.toHaveProperty('intent');
+        expect(model.doGenerateCalls).toHaveLength(0);
+    });
+
     it('tracks a turn that fails mid-stream once, as a failure, with the failing step', async () => {
         vi.spyOn(getFlags(), 'isAgentPlaygroundEnabled').mockResolvedValue(true);
         const { user } = await seeders.seedAccountEnvAndUser();
@@ -338,23 +420,79 @@ describe('POST /api/v1/agent-playground/chat', () => {
         );
     });
 
-    it("creates only the pre-made prompt's integration, on Nango's OAuth app", async () => {
-        vi.spyOn(getFlags(), 'isAgentPlaygroundEnabled').mockResolvedValue(true);
-        const { user, env } = await seeders.seedAccountEnvAndUser();
-        const session = await authenticateUser(api, user);
+    // integrations:integration_create waits on the first-integration claim, so it only goes out when tracking is on
+    // (a PostHog client is configured) and arrives after the response. Both modes are covered.
+    describe("creates only the pre-made prompt's integration, on Nango's OAuth app", () => {
+        async function startTurn() {
+            vi.spyOn(getFlags(), 'isAgentPlaygroundEnabled').mockResolvedValue(true);
+            const { user, env, account } = await seeders.seedAccountEnvAndUser();
+            const session = await authenticateUser(api, user);
+            const track = vi.spyOn(productTracking, 'track');
+            const turn = await chat(session, { messages: [userMessage("What's on my Google Calendar today?", { starterProvider: 'google-calendar' })] });
+            return { turn, track, env, account };
+        }
 
-        const track = vi.spyOn(productTracking, 'track');
+        async function expectCalendarCreated(
+            turn: Awaited<ReturnType<typeof startTurn>>['turn'],
+            track: MockInstance<typeof productTracking.track>,
+            envId: number
+        ) {
+            expect(turn.status).toBe(200);
+            expect(turn.integrationSetup).toEqual({
+                provider: 'google-calendar',
+                displayName: 'Google Calendar',
+                integrationId: 'google-calendar',
+                outcome: 'created',
+                usesSharedCredentials: true
+            });
+            expect(eventsNamed(track, 'playground:integration_create')).toEqual([
+                { provider: 'google-calendar', is_success: true, is_existing: false, trigger: 'starter' }
+            ]);
+            expect(turn.text).toContain('Mock reply');
+            expect(turn.sessionCreated?.request.toolset).toBe('*');
+            const integrations = await integrationsIn(envId);
+            expect(integrations.map(({ unique_key }) => unique_key)).toEqual(['google-calendar']);
+            expect(integrations[0]?.shared_credentials_id).not.toBeNull();
+        }
 
-        const turn = await chat(session, { messages: [userMessage("What's on my Google Calendar today?", { starterProvider: 'google-calendar' })] });
+        async function firstIntegrationAt(accountId: number): Promise<Date | null> {
+            const row = await db
+                .knex<{ id: number; first_integration_at: Date | null }>('_nango_accounts')
+                .select('first_integration_at')
+                .where({ id: accountId })
+                .first();
+            return row?.first_integration_at ?? null;
+        }
 
-        expect(turn.status).toBe(200);
-        expect(turn.integrationSetup).toEqual({ provider: 'google-calendar', integrationId: 'pg-google-calendar', outcome: 'created' });
-        expect(eventsNamed(track, 'playground:integration_create')).toEqual([{ provider: 'google-calendar', is_success: true, is_existing: false }]);
-        expect(turn.text).toContain('Mock reply');
-        expect(turn.sessionCreated?.request.toolset).toBe('*');
-        const integrations = await integrationsIn(env.id);
-        expect(integrations.map(({ unique_key }) => unique_key)).toEqual(['pg-google-calendar']);
-        expect(integrations[0]?.shared_credentials_id).not.toBeNull();
+        it('with tracking on, sends integrations:integration_create as the first integration', async () => {
+            const realClient = productTracking.client;
+            productTracking.client = { capture: vi.fn(), groupIdentify: vi.fn() } as unknown as typeof productTracking.client;
+            try {
+                const { turn, track, env, account } = await startTurn();
+                await expectCalendarCreated(turn, track, env.id);
+                await vi.waitFor(() =>
+                    expect(eventsNamed(track, 'integrations:integration_create')).toEqual([
+                        expect.objectContaining({ is_shared_credentials: true, is_playground: true, is_first_integration: true })
+                    ])
+                );
+                expect(await firstIntegrationAt(account.id)).not.toBeNull();
+            } finally {
+                productTracking.client = realClient;
+            }
+        });
+
+        it('with tracking off, sends no integrations:integration_create and claims nothing', async () => {
+            const realClient = productTracking.client;
+            productTracking.client = undefined;
+            try {
+                const { turn, track, env, account } = await startTurn();
+                await expectCalendarCreated(turn, track, env.id);
+                expect(eventsNamed(track, 'integrations:integration_create')).toEqual([]);
+                expect(await firstIntegrationAt(account.id)).toBeNull();
+            } finally {
+                productTracking.client = realClient;
+            }
+        });
     });
 
     it('reuses an existing integration, and stops for one that is missing credentials', async () => {
@@ -366,30 +504,35 @@ describe('POST /api/v1/agent-playground/chat', () => {
         const turn = await chat(session, { messages: [userMessage("What's on my Google Calendar today?", { starterProvider: 'google-calendar' })] });
 
         expect(turn.status).toBe(200);
-        expect(turn.integrationSetup).toEqual({ provider: 'google-calendar', integrationId: 'my-calendar', outcome: 'missing_credentials' });
+        expect(turn.integrationSetup).toEqual({
+            provider: 'google-calendar',
+            displayName: 'Google Calendar',
+            integrationId: 'my-calendar',
+            outcome: 'missing_credentials'
+        });
         expect(turn.sessionId).toBeUndefined();
         expect(turn.sessionCreated).toBeUndefined();
         expect(turn.text).not.toContain('Mock reply');
         expect((await integrationsIn(env.id)).map(({ unique_key }) => unique_key)).toEqual(['my-calendar']);
     });
 
-    it("stops without creating anything when Nango has no OAuth app for the prompt's provider", async () => {
+    it("stops without creating anything when the prompt's provider needs the user's own OAuth app", async () => {
         vi.spyOn(getFlags(), 'isAgentPlaygroundEnabled').mockResolvedValue(true);
         const { user, env } = await seeders.seedAccountEnvAndUser();
         const session = await authenticateUser(api, user);
 
         const track = vi.spyOn(productTracking, 'track');
 
-        const turn = await chat(session, { messages: [userMessage('Show my 5 newest HubSpot contacts', { starterProvider: 'hubspot' })] });
+        const turn = await chat(session, { messages: [userMessage('What Linear issues are assigned to me?', { starterProvider: 'linear' })] });
 
         expect(turn.status).toBe(200);
-        expect(turn.integrationSetup).toEqual({ provider: 'hubspot', outcome: 'not_created' });
+        expect(turn.integrationSetup).toEqual({ provider: 'linear', displayName: 'Linear', outcome: 'needs_developer_app' });
         expect(turn.sessionId).toBeUndefined();
         expect(turn.sessionCreated).toBeUndefined();
         expect(turn.text).not.toContain('Mock reply');
         expect(await integrationsIn(env.id)).toEqual([]);
         expect(eventsNamed(track, 'playground:integration_create')).toEqual([
-            { provider: 'hubspot', is_success: false, error_code: 'not_created', is_existing: false }
+            { provider: 'linear', is_success: false, error_code: 'needs_developer_app', is_existing: false, trigger: 'starter' }
         ]);
         expect(playgroundTurnEvents(track)).toEqual([]);
     });

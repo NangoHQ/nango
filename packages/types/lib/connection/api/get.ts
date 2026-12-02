@@ -34,6 +34,8 @@ export type GetConnections = ApiEndpoint<{
         env: string;
         integrationIds?: string[] | undefined;
         search?: string | undefined;
+        /** Matches the `end_user_email` tag exactly. */
+        endUserEmail?: string | undefined;
         withError?: boolean | undefined;
         page?: number | undefined;
     };
@@ -65,7 +67,7 @@ export type ApiPublicConnection = Pick<DBConnection, 'id' | 'connection_id'> & {
     tags: Tags;
 };
 export type GetPublicConnections = ApiEndpoint<{
-    Audit: { kind: 'no-audit'; reason: 'non-auditable' };
+    Audit: { kind: 'no-audit'; reason: 'no credentials returned' };
     Method: 'GET';
     Querystring: {
         connectionId?: string | undefined;
@@ -100,7 +102,8 @@ export type PostPublicConnection = ApiEndpoint<{
             | Omit<ApiKeyCredentials, 'raw'>
             | Omit<BasicApiCredentials, 'raw'>
             | Omit<TbaCredentials, 'raw'>
-            | { type: 'APP'; app_id: string; installation_id: string }
+            | { type: 'APP'; app_id: string; installation_id: string; private_key?: never; webhook_secret?: never }
+            | { type: 'APP'; app_id: string; installation_id: string; private_key: string; webhook_secret: string }
             | { type: 'CUSTOM'; app_id: string; installation_id: string }
             | { type: 'NONE' };
         end_user?: EndUserInput | undefined;
@@ -125,7 +128,7 @@ export type GetConnection = ApiEndpoint<{
     };
     Path: '/api/v1/connections/:connectionId';
     Error: ApiError<'unknown_provider_config'>;
-    Audit: { kind: 'no-audit'; reason: 'non-auditable' };
+    Audit: AuditPolicy<'connection', 'credentials_read', 'environment'>;
     Success: {
         data: {
             provider: string;
@@ -149,7 +152,7 @@ export type ApiPublicConnectionFull = Pick<DBConnection, 'id' | 'connection_id' 
     credentials: ApiPublicAllAuthCredentials;
 };
 export type GetPublicConnection = ApiEndpoint<{
-    Audit: { kind: 'no-audit'; reason: 'non-auditable' };
+    Audit: AuditPolicy<'connection', 'credentials_read', 'environment', 'read_credentials'>;
     Method: 'GET';
     Params: {
         connectionId: string;

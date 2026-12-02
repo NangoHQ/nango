@@ -247,6 +247,15 @@ describe('POST /api/v1/account/signup', () => {
                     []
                 );
             }
+            const user = await userService.getUserByEmail(body.email);
+            const account = await db.knex('_nango_accounts').select('signup_advertising').where({ id: user!.account_id }).first();
+            expect(account?.signup_advertising).toEqual({
+                advertising_consent_method: 'explicit',
+                advertising_consent_timestamp: new Date(now).toISOString(),
+                advertising_fbc: `fb.1.${now - 60_000}.synthetic_meta`,
+                advertising_oppref: 'synthetic_openai',
+                advertising_oppref_click_timestamp: new Date(now - 30_000).toISOString()
+            });
             const second = await api.fetch(route, { method: 'POST', body, headers });
             expect(second.res.status).toBe(400);
             expect(track.mock.calls.filter(([e]) => e.name === 'auth:account_create')).toHaveLength(1);

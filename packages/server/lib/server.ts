@@ -10,12 +10,29 @@ import { WebSocketServer } from 'ws';
 
 import db, { KnexDatabase } from '@nangohq/database';
 import { destroy as destroyFeatureFlags, initialize as initializeFeatureFlags } from '@nangohq/feature-flags';
-import { hostedTelemetry, initHostedTelemetry } from '@nangohq/hosted-telemetry';
+import {
+    destroyHostedTelemetryDb,
+    hostedTelemetry,
+    hostedTelemetryDb,
+    initHostedTelemetry,
+    migrateHostedTelemetryDb,
+    startHostedTelemetryPartitions
+} from '@nangohq/hosted-telemetry';
 import { migrate as migrateKeystore } from '@nangohq/keystore';
 import { destroy as destroyKvstore } from '@nangohq/kvstore';
 import { destroy as destroyLogs, start as migrateLogs, otlp } from '@nangohq/logs';
 import { records } from '@nangohq/records';
-import { getGlobalOAuthCallbackUrl, getOtlpRoutes, getProviders, getServerPort, getWebsocketsPath, productTracking, pubsub } from '@nangohq/shared';
+import {
+    getGlobalOAuthCallbackUrl,
+    getOtlpRoutes,
+    getProviders,
+    getServerPort,
+    getWebsocketsPath,
+    productTracking,
+    pubsub,
+    startCatalogFlagRefresh,
+    stopCatalogFlagRefresh
+} from '@nangohq/shared';
 import { flags, getLogger, metrics, NANGO_VERSION, once, report } from '@nangohq/utils';
 
 import { destroyAuditDb, migrateAuditDb, startAuditPartitions } from './auditDb.js';
@@ -26,10 +43,9 @@ import { manageGrowthAddonsCron } from './crons/manageGrowthAddons.js';
 import { refreshConnectionsCron } from './crons/refreshConnections.js';
 import { timeoutFunctionAsyncJobsCron } from './crons/timeoutFunctionAsyncJobs.js';
 import { timeoutLogsOperations } from './crons/timeoutLogsOperations.js';
-import { trialCron } from './crons/trial.js';
 import { envs } from './env.js';
 import { migrateFleets, stopFleets } from './fleet.js';
-import { destroyHostedTelemetryDb, hostedTelemetryDb, migrateHostedTelemetryDb, startHostedTelemetryPartitions } from './hostedTelemetryDb.js';
+import { checkEnterpriseLicense } from './license.js';
 import { beginShutdown } from './ready.js';
 import { router } from './routes.js';
 import { tasks } from './tasks/index.js';
@@ -52,6 +68,9 @@ process.on('uncaughtException', (err) => {
     report(err);
     // not closing on purpose
 });
+
+// no-op in cloud and in the community image
+await checkEnterpriseLicense();
 
 const app = express();
 
@@ -111,7 +130,6 @@ timeoutLogsOperations();
 timeoutFunctionAsyncJobsCron();
 deleteOldData();
 manageGrowthAddonsCron();
-trialCron();
 lambdaKeepWarmCron();
 tasks.start();
 void otlp.register(getOtlpRoutes);
@@ -122,6 +140,8 @@ if (pubsubConnect.isErr()) {
 }
 
 await initializeFeatureFlags();
+// Decides whether the template catalog is read from catalog.json; read before serving requests.
+await startCatalogFlagRefresh();
 
 const port = getServerPort();
 server.listen(port, () => {
@@ -153,6 +173,7 @@ const close = once(() => {
         await destroyLogs();
         otlp.stop();
         await destroyKvstore();
+        stopCatalogFlagRefresh();
         await destroyFeatureFlags();
         await egressTelemetryRecorder.shutdown();
         await pubsub.disconnect();

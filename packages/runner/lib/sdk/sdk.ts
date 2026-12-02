@@ -18,6 +18,7 @@ import {
 import { PersistClient } from '../clients/persist.js';
 import { envs } from '../env.js';
 import { logger } from '../logger.js';
+import { nangoClientConfig } from '../runner-bearer.js';
 import { Checkpointing } from './checkpointing.js';
 
 import type { TelemetryRecorder } from '../telemetry.js';
@@ -81,32 +82,24 @@ export class NangoActionRunner extends NangoActionBase<never, ZodCheckpoint> {
     constructor(props: NangoProps, runnerProps: { persistClient?: PersistClient; telemetryRecorder?: TelemetryRecorder; locks: Locks }) {
         super(props);
 
-        this.nango = new Nango(
-            {
-                isScript: true,
-                isSync: false,
-                dryRun: isTest,
-                ...props
-            },
-            {
-                ...internalAxiosProps,
-                interceptors: {
-                    request: (config) => {
-                        // @ts-expect-error yes it's internal
-                        config.metadata = { startTime: new Date() };
-                        return config;
-                    },
-                    response: { onFulfilled: this.logAPICall.bind(this) }
-                }
+        this.nango = new Nango(nangoClientConfig(props, { isSync: false, dryRun: isTest }), {
+            ...internalAxiosProps,
+            interceptors: {
+                request: (config) => {
+                    // @ts-expect-error yes it's internal
+                    config.metadata = { startTime: new Date() };
+                    return config;
+                },
+                response: { onFulfilled: this.logAPICall.bind(this) }
             }
-        );
+        });
 
         if (!this.activityLogId) throw new Error('Parameter activityLogId is required');
         if (!this.environmentId) throw new Error('Parameter environmentId is required');
         if (!this.nangoConnectionId) throw new Error('Parameter nangoConnectionId is required');
         if (!this.syncConfig) throw new Error('Parameter syncConfig is required');
 
-        this.persistClient = runnerProps?.persistClient || new PersistClient({ secretKey: props.secretKey });
+        this.persistClient = runnerProps?.persistClient || new PersistClient(props);
         this.telemetryRecorder = runnerProps?.telemetryRecorder;
         this.locking = new Locking({ locks: runnerProps.locks, owner: this.activityLogId });
         this.checkpointKey = getCheckpointKey({ type: this.scriptType, name: this.syncConfig.sync_name });
@@ -119,9 +112,8 @@ export class NangoActionRunner extends NangoActionBase<never, ZodCheckpoint> {
 
     public override async uncontrolledFetch(options: UncontrolledFetchOptions): Promise<Response> {
         this.throwIfAbortedOrKilled();
-        return executeUncontrolledFetch(
-            options,
-            ({ bytesSent, bytesReceived }) => {
+        return executeUncontrolledFetch(options, {
+            onBytes: ({ bytesSent, bytesReceived }) => {
                 this.telemetryRecorder?.record({
                     type: 'data_transfer',
                     callsite: 'uncontrolled_fetch',
@@ -133,8 +125,9 @@ export class NangoActionRunner extends NangoActionBase<never, ZodCheckpoint> {
                     count: 1
                 });
             },
-            runnerOutboundPolicy
-        );
+            outboundPolicy: runnerOutboundPolicy,
+            ErrorClass: this.scriptType === 'function' ? this.Error : this.ActionError
+        });
     }
 
     public override async proxy<T = any>(config: ProxyConfiguration): Promise<AxiosResponse<T>> {
@@ -171,7 +164,8 @@ export class NangoActionRunner extends NangoActionBase<never, ZodCheckpoint> {
                         : {})
                 },
                 internalConfig: {
-                    providerName: this.provider!
+                    providerName: this.provider!,
+                    monitoringContext: { accountId: this.accountId, environmentId: this.environmentId, callsite: 'sdk' }
                 }
             }).unwrap(),
             outboundPolicy: runnerOutboundPolicy,
@@ -439,7 +433,7 @@ export class NangoActionRunner extends NangoActionBase<never, ZodCheckpoint> {
         return this.checkpointing.clearCheckpoint(this.checkpointKey);
     }
 
-    public getCheckpointRange(): CheckpointRange | null {
+    public override getCheckpointRange(): CheckpointRange | null {
         return this.checkpointing.getRange(this.checkpointKey);
     }
 }
@@ -463,32 +457,24 @@ export class NangoSyncRunner extends NangoSyncBase<never, never, ZodCheckpoint> 
     constructor(props: NangoProps, runnerProps: { persistClient?: PersistClient; telemetryRecorder?: TelemetryRecorder; locks: Locks }) {
         super(props);
 
-        this.nango = new Nango(
-            {
-                isScript: true,
-                isSync: true,
-                dryRun: isTest,
-                ...props
-            },
-            {
-                ...internalAxiosProps,
-                interceptors: {
-                    request: (config) => {
-                        // @ts-expect-error yes it's internal
-                        config.metadata = { startTime: new Date() };
-                        return config;
-                    },
-                    response: { onFulfilled: this.logAPICall.bind(this) }
-                }
+        this.nango = new Nango(nangoClientConfig(props, { isSync: true, dryRun: isTest }), {
+            ...internalAxiosProps,
+            interceptors: {
+                request: (config) => {
+                    // @ts-expect-error yes it's internal
+                    config.metadata = { startTime: new Date() };
+                    return config;
+                },
+                response: { onFulfilled: this.logAPICall.bind(this) }
             }
-        );
+        });
 
         if (!this.syncConfig) throw new Error('Parameter syncConfig is required');
         if (!this.syncId) throw new Error('Parameter syncId is required');
         if (!this.syncJobId) throw new Error('Parameter syncJobId is required');
         if (!this.nangoConnectionId) throw new Error('Parameter nangoConnectionId is required');
 
-        this.persistClient = runnerProps?.persistClient || new PersistClient({ secretKey: props.secretKey });
+        this.persistClient = runnerProps?.persistClient || new PersistClient(props);
         this.telemetryRecorder = runnerProps?.telemetryRecorder;
         this.locking = new Locking({ locks: runnerProps.locks, owner: this.activityLogId });
         this.checkpointKey = getCheckpointKey({ type: this.scriptType, name: this.syncConfig.sync_name, variant: this.variant });
@@ -901,7 +887,7 @@ export class NangoSyncRunner extends NangoSyncBase<never, never, ZodCheckpoint> 
         return this.checkpointing.clearCheckpoint(this.checkpointKey);
     }
 
-    public getCheckpointRange(): CheckpointRange | null {
+    public override getCheckpointRange(): CheckpointRange | null {
         return this.checkpointing.getRange(this.checkpointKey);
     }
 }

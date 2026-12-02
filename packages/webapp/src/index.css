@@ -50,6 +50,20 @@
 
     --animate-accordion-down: accordion-down 0.2s ease-out;
     --animate-accordion-up: accordion-up 0.2s ease-out;
+    --animate-row-flash: row-flash 1.6s ease-out;
+    --animate-status-halo: status-halo 1.4s ease-in-out infinite;
+
+    @keyframes status-halo {
+        50% {
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-dot) 25%, transparent);
+        }
+    }
+
+    @keyframes row-flash {
+        from {
+            background-color: var(--color-status-info-bg);
+        }
+    }
 
     @keyframes accordion-down {
         from {
@@ -82,6 +96,11 @@
         outline: none;
         box-shadow: inset 0 0 0 2px var(--color-focus-ring-default);
     }
+}
+
+@utility bg-state-selected-hover {
+    background-color: var(--color-state-selected);
+    background-image: linear-gradient(var(--color-state-hover), var(--color-state-hover));
 }
 
 @utility focus-error {
@@ -247,6 +266,12 @@
         height: 100%;
     }
 
+    /* Without this, iOS Safari rubber-bands the zoomed-out dashboard past its edges. */
+    [data-viewport='desktop'],
+    [data-viewport='desktop'] * {
+        overscroll-behavior: none;
+    }
+
     [data-theme='dark'] {
         color-scheme: dark;
     }
@@ -279,7 +304,30 @@
     white-space: 'normal';
 }
 
+:root {
+    --surface-code: var(--surface-canvas);
+}
+
+[data-theme='dark'] {
+    --surface-code: var(--surface-panel-muted);
+}
+
+/* These selectors match Tailwind's surface classes. Code inside a white surface takes its lighter tint from here. */
+.bg-surface-panel,
+.bg-surface-raised,
+.bg-surface-overlay {
+    --surface-code: var(--surface-panel-muted);
+}
+
+@theme inline {
+    --color-surface-code: var(--surface-code);
+}
+
 .mantine-Prism-code {
     font-family: 'Geist Mono';
-    background-color: var(--surface-canvas) !important;
+    background-color: var(--surface-code) !important;
+}
+
+.muted-code {
+    --surface-code: var(--surface-panel-muted);
 }

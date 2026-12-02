@@ -2,10 +2,12 @@ import * as z from 'zod';
 
 import type { LambdaRequestType } from '@nangohq/types';
 
-export const nangoPropsSchema = z.object({
+const nangoPropsBase = z.object({
     scriptType: z.enum(['function', 'sync', 'action', 'webhook', 'on-event']),
+    execMode: z.enum(['module', 'transform']).optional(),
     host: z.string().optional(),
-    secretKey: z.string().min(1),
+    secretKey: z.string().min(1).optional(),
+    taskAuthToken: z.string().min(1).optional(),
     team: z.object({
         id: z.number(),
         name: z.string().min(1)
@@ -53,7 +55,7 @@ export const nangoPropsSchema = z.object({
         sync_type: z.enum(['full', 'incremental']).nullable(),
         webhook_subscriptions: z.array(z.string()).nullable(),
         enabled: z.boolean(),
-        models_json_schema: z.any().nullable(), // JSONSchema7
+        models_json_schema: z.any().nullable().default(null), // JSONSchema7
         sdk_version: z.string().nullable(),
         created_at: z.coerce.date(),
         updated_at: z.coerce.date(),
@@ -81,6 +83,7 @@ export const nangoPropsSchema = z.object({
         .nullable(),
     heartbeatTimeoutSecs: z.number().optional(),
     isCLI: z.boolean().optional(),
+    agentSessionResult: z.object({ sessionId: z.uuid(), recordId: z.uuid() }).optional(),
     lifecycle: z
         .object({
             killAfterMs: z.number(),
@@ -94,6 +97,10 @@ export const nangoPropsSchema = z.object({
             custom: z.record(z.string(), z.string()).nullish()
         })
         .optional()
+});
+
+export const nangoPropsSchema = nangoPropsBase.refine((props) => Boolean(props.secretKey) || Boolean(props.taskAuthToken), {
+    message: 'a runner payload needs a secretKey or a taskAuthToken'
 });
 
 const s3RefSchema = z.object({

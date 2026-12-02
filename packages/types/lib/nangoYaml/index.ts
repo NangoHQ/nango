@@ -1,3 +1,4 @@
+import type { CatalogFunctionManifestEntry } from '../function/catalog.js';
 import type { OnEventType } from '../scripts/on-events/api.js';
 import type { Feature } from '../syncConfigs/db.js';
 import type { JSONSchema7 } from 'json-schema';
@@ -175,11 +176,29 @@ export interface FlowsYaml {
 }
 
 // --- flows.zero.json is a parsed nango.yaml
-// TODO: drop the functions override once flows.zero.json is regenerated with `functions` (NAN-5943)
-export type FlowZeroJson = Omit<NangoYamlParsedIntegration, 'functions'> & {
+export type FlowZeroJson = NangoYamlParsedIntegration & {
+    functions?: CatalogFunctionManifestEntry[];
     jsonSchema?: JSONSchema7;
     sdkVersion: string;
     // Set when this integration symlinks to a canonical templates-repo folder (e.g. `quickbooks-sandbox` → `quickbooks`).
     symLinkTargetName?: string;
 };
 export type FlowsZeroJson = FlowZeroJson[];
+
+// --- catalog.json: the same catalog as flows.zero.json, split per provider (written by integration-templates)
+export interface CatalogIndexProvider {
+    /** Path of the provider's definitions (a FlowZeroJson without `symLinkTargetName`), relative to catalog.json's folder. */
+    file: string;
+    /** sha256 of the file's bytes. */
+    sha256: string;
+    /** `functions` counts every entry in `functions`; `tools` only those that are tools (HTTP trigger without subscriptions). */
+    counts: { actions: number; syncs: number; functions: number; tools: number };
+}
+/** A provider that symlinks another one in integration-templates. It has no file of its own. */
+export interface CatalogIndexAlias {
+    aliasOf: string;
+}
+export interface CatalogIndex {
+    formatVersion: 1;
+    providers: Record<string, CatalogIndexProvider | CatalogIndexAlias>;
+}

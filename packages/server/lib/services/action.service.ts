@@ -1,5 +1,5 @@
 import { defaultOperationExpiration, logContextGetter, OtlpSpan } from '@nangohq/logs';
-import { configService, connectionService, pubsub, resolveRunnableTool } from '@nangohq/shared';
+import { configService, connectionService, pubsub, resolveLegacyAction } from '@nangohq/shared';
 import { Err, Ok, truncateJson } from '@nangohq/utils';
 
 import { envs } from '../env.js';
@@ -7,7 +7,7 @@ import { getOrchestrator } from '../utils/utils.js';
 
 import type { LogContextOrigin } from '@nangohq/logs';
 import type { NangoError } from '@nangohq/shared';
-import type { AsyncActionResponse, DBEnvironment, DBTeam, OperationActor, Result } from '@nangohq/types';
+import type { AsyncActionResponse, DBTeam, EnvironmentWithoutSecrets, FunctionSource, OperationActor, Result } from '@nangohq/types';
 import type { Span } from 'dd-trace';
 
 export type ActionExecutionSuccess = AsyncActionResponse | { data: unknown };
@@ -30,6 +30,8 @@ export class ActionExecutionError extends Error {
 export interface ActionExecution {
     /** Created once the action is known to exist, so callers can enrich the operation afterwards. */
     logCtx: LogContextOrigin | undefined;
+    functionSource?: FunctionSource | undefined;
+    functionVersion?: string | undefined;
     result: Result<ActionExecutionSuccess, ActionExecutionError>;
 }
 
@@ -49,10 +51,11 @@ export async function executeAction({
     isAsync,
     retryMax,
     span,
-    actor
+    actor,
+    logMeta
 }: {
     account: DBTeam;
-    environment: DBEnvironment;
+    environment: EnvironmentWithoutSecrets;
     connectionId: string;
     providerConfigKey: string;
     actionName: string;
@@ -61,8 +64,12 @@ export async function executeAction({
     retryMax: number;
     span: Span;
     actor?: OperationActor | undefined;
+    /** Added to the operation's meta, next to the input. */
+    logMeta?: Record<string, unknown> | undefined;
 }): Promise<ActionExecution> {
     let logCtx: LogContextOrigin | undefined;
+    let functionSource: FunctionSource | undefined;
+    let functionVersion: string | undefined;
     try {
         const { success, response: connection } = await connectionService.getConnection(connectionId, providerConfigKey, environment.id);
         if (!success || !connection) {
@@ -74,13 +81,21 @@ export async function executeAction({
             return { logCtx, result: Err(new ActionExecutionError({ code: 'unknown_provider', message: 'Failed to find provider' })) };
         }
 
-        const resolved = await resolveRunnableTool({ accountUuid: account.uuid, environmentId: environment.id, integration: provider, name: actionName });
+        const resolved = await resolveLegacyAction({ accountUuid: account.uuid, environmentId: environment.id, integration: provider, name: actionName });
         if (resolved.kind === 'missing') {
             return { logCtx, result: Err(new ActionExecutionError({ code: 'unknown_action', message: 'Action not found' })) };
         }
 
+        functionSource = resolved.kind === 'deployed' ? resolved.config.source : 'catalog';
+        functionVersion = resolved.kind === 'deployed' ? resolved.config.version : resolved.tool.version;
+
         if (resolved.kind === 'deployed' && !resolved.config.enabled) {
-            return { logCtx, result: Err(new ActionExecutionError({ code: 'disabled_action', message: 'The action is disabled' })) };
+            return {
+                logCtx,
+                functionSource,
+                functionVersion,
+                result: Err(new ActionExecutionError({ code: 'disabled_action', message: 'The action is disabled' }))
+            };
         }
 
         const loggedSyncConfig = resolved.kind === 'deployed' ? { id: resolved.config.id, name: resolved.config.sync_name } : { name: resolved.tool.name };
@@ -99,7 +114,7 @@ export async function executeAction({
                 integration: { id: provider.id!, name: connection.provider_config_key, provider: provider.provider },
                 connection: { id: connection.id, name: connection.connection_id },
                 syncConfig: loggedSyncConfig,
-                meta: truncateJson({ input: envs.NANGO_LOG_FUNCTION_INPUT ? input : 'REDACTED' })
+                meta: { ...logMeta, ...truncateJson({ input: envs.NANGO_LOG_FUNCTION_INPUT ? input : 'REDACTED' }) }
             }
         );
         logCtx.attachSpan(new OtlpSpan(logCtx.operation));
@@ -120,6 +135,8 @@ export async function executeAction({
             await logCtx.failed();
             return {
                 logCtx,
+                functionSource,
+                functionVersion,
                 result: Err(new ActionExecutionError({ code: 'action_failed', message: actionResponse.error.message, nangoError: actionResponse.error }))
             };
         }
@@ -141,13 +158,13 @@ export async function executeAction({
             }
         });
 
-        return { logCtx, result: Ok(actionResponse.value) };
+        return { logCtx, functionSource, functionVersion, result: Ok(actionResponse.value) };
     } catch (err) {
         span.setTag('nango.error', err);
         if (logCtx) {
             void logCtx.error('Failed to run action', { error: err });
             await logCtx.failed();
         }
-        return { logCtx, result: Err(new ActionExecutionError({ code: 'internal_error', message: 'Failed to run action' })) };
+        return { logCtx, functionSource, functionVersion, result: Err(new ActionExecutionError({ code: 'internal_error', message: 'Failed to run action' })) };
     }
 }

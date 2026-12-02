@@ -66,12 +66,18 @@ export const SCOPE_GROUPS: ScopeGroup[] = [
         ]
     },
     { group: 'Logs', items: [{ value: 'environment:logs:read', label: 'read' }] },
-    { group: 'Actions', items: [{ value: 'environment:actions:execute', label: 'execute' }] },
+    { group: 'Tools', items: [{ value: 'environment:tools:call', label: 'call' }] },
     { group: 'Proxy', items: [{ value: 'environment:proxy', label: 'proxy' }] },
     { group: 'Variables', items: [{ value: 'environment:variables:read', label: 'read' }] },
     { group: 'Webhooks', items: [{ value: 'environment:webhook_signing_key:rotate', label: 'rotate signing key' }] },
     { group: 'MCP', items: [{ value: 'environment:mcp', label: 'mcp' }] }
 ];
+
+/** Shows a key's scopes under their current names, so saving it rewrites any old ones. */
+export function renameLegacyScopes(scopes: string[]): string[] {
+    const renamed = scopes.map((scope) => (scope === 'environment:actions:execute' || scope === 'environment:actions:*' ? 'environment:tools:call' : scope));
+    return Array.from(new Set(renamed));
+}
 
 export function allGroupScopes(group: ScopeGroup): string[] {
     return group.items.flatMap((item) => (item.credentials ? [item.value, item.credentials] : [item.value]));
@@ -150,17 +156,12 @@ export function toggleGroup(group: ScopeGroup, selectedScopes: string[]): string
     if (selectedScopes.includes('environment:*')) return selectedScopes;
     const wc = groupWildcard(group);
     const all = allGroupScopes(group);
-    if (wc && selectedScopes.includes(wc)) {
-        return selectedScopes.filter((s) => s !== wc);
-    } else if (wc) {
-        const cleaned = selectedScopes.filter((s) => !all.includes(s));
-        return [...cleaned, wc];
-    } else {
-        const allSelected = all.every((s) => selectedScopes.includes(s));
-        if (allSelected) {
-            return selectedScopes.filter((s) => !all.includes(s));
-        } else {
-            return Array.from(new Set([...selectedScopes, ...all]));
-        }
+    const allSelected = (wc && selectedScopes.includes(wc)) || all.every((s) => selectedScopes.includes(s));
+    if (allSelected) {
+        return selectedScopes.filter((s) => s !== wc && !all.includes(s));
     }
+    if (wc) {
+        return [...selectedScopes.filter((s) => !all.includes(s)), wc];
+    }
+    return Array.from(new Set([...selectedScopes, ...all]));
 }

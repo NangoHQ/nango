@@ -7,7 +7,7 @@ import { CodeBlock } from '@/components/ui/CodeBlock';
 import { useConnection } from '@/hooks/useConnections';
 import { CatalogBadge } from '@/pages/Integrations/components/CatalogBadge';
 import { usePlaygroundStore } from '@/store/playground';
-import { JSON_DISPLAY_LIMIT } from './types';
+import { JSON_DISPLAY_LIMIT } from '@/utils/json';
 
 import type { InputField } from './types';
 
@@ -45,7 +45,7 @@ export const PlaygroundInputs: React.FC<Props> = ({ env, isSync, inputFields, in
                                 </AlertButtonLink>
                             )}
                             <AlertButtonLink
-                                to="https://nango.dev/docs/getting-started/use-cases/customer-configuration"
+                                to="https://nango.dev/docs/guides/auth/connection-tags-configuration-metadata#connection-metadata"
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >

@@ -1,4 +1,5 @@
-import type { CreatedAgentSession, EndedSession } from '../services/agentSession.service.js';
+import type { EndedSession } from '../services/agentSession.service.js';
+import type { CreatedAgentSession } from '../services/agentSessionCreation.service.js';
 import type {
     AgentSessionCompiledToolset,
     AgentSessionMetaTools,
@@ -39,7 +40,8 @@ export function toolsetSummary(
                 connected: Object.hasOwn(resolvedConnections, integrationId),
                 tools_pinned: integration.pinned.length,
                 tools_searchable: integration.searchable.length,
-                ...(integration.mcpServer ? { mcp_server: integration.mcpServer } : {})
+                // A pending server has not been listed yet, so there is no status to report.
+                ...(typeof integration.mcpServer === 'string' ? { mcp_server: integration.mcpServer } : {})
             }
         ])
     );
@@ -50,6 +52,7 @@ export function metaToolsSummary(metaTools: AgentSessionMetaTools): AgentSession
         nango_tool_search: metaTools.nangoToolSearch,
         nango_execute: metaTools.nangoExecute,
         nango_proxy: metaTools.nangoProxy,
-        nango_create_connection: metaTools.nangoCreateConnection
+        nango_create_connection: metaTools.nangoCreateConnection,
+        ...(metaTools.nangoQueryResult !== undefined && { nango_query_result: metaTools.nangoQueryResult })
     };
 }

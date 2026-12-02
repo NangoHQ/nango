@@ -6,6 +6,7 @@ import {
     expandScopes,
     groupWildcard,
     isScopeSelected,
+    renameLegacyScopes,
     SCOPE_GROUPS,
     toggleCredential,
     toggleGroup,
@@ -234,6 +235,12 @@ describe('toggleGroup', () => {
         expect(result).not.toContain('environment:integrations:create');
     });
 
+    it('unchecking a group whose scopes were all picked one by one clears them', () => {
+        const all = allGroupScopes(integrations);
+        const result = toggleGroup(integrations, [...all, 'environment:deploy']);
+        expect(result).toEqual(['environment:deploy']);
+    });
+
     it('preserves other scopes when toggling group', () => {
         const result = toggleGroup(integrations, ['environment:deploy']);
         expect(result).toContain('environment:integrations:*');
@@ -262,5 +269,19 @@ describe('allGroupScopes', () => {
             'environment:syncs:variant:create',
             'environment:syncs:variant:delete'
         ]);
+    });
+});
+
+describe('renameLegacyScopes', () => {
+    it('renames actions:execute to tools:call', () => {
+        expect(renameLegacyScopes(['environment:deploy', 'environment:actions:execute'])).toEqual(['environment:deploy', 'environment:tools:call']);
+    });
+
+    it('renames the actions wildcard', () => {
+        expect(renameLegacyScopes(['environment:actions:*'])).toEqual(['environment:tools:call']);
+    });
+
+    it('does not duplicate when both names are held', () => {
+        expect(renameLegacyScopes(['environment:tools:call', 'environment:actions:execute'])).toEqual(['environment:tools:call']);
     });
 });

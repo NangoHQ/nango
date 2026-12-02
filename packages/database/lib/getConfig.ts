@@ -29,3 +29,14 @@ export function getDbConfig({ timeoutMs }: { timeoutMs: number }): Knex.Config {
         searchPath: [defaultSchema, 'public', ...additionalSchemas]
     };
 }
+
+export function isDbConfigured(): boolean {
+    return Boolean(process.env['NANGO_DATABASE_URL'] || process.env['NANGO_DB_HOST']);
+}
+
+export function getDbConfigIfSet({ timeoutMs }: { timeoutMs: number }): Knex.Config | undefined {
+    if (!isDbConfigured()) {
+        return undefined;
+    }
+    return getDbConfig({ timeoutMs });
+}

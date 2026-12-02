@@ -6,9 +6,13 @@ import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc.js';
 import get from 'lodash-es/get.js';
 
-import { isEnterprise, localhostUrl } from '@nangohq/utils';
+import { getLogger, isEnterprise, localhostUrl } from '@nangohq/utils';
+
+import { envs } from '../env.js';
 
 import type { DBConnection, NangoProps, Provider } from '@nangohq/types';
+
+const urlLogger = getLogger('UrlInterpolation');
 
 export enum NodeEnv {
     Dev = 'development',
@@ -313,40 +317,52 @@ function replaceAwsSigV4Expression(str: string, resolveInner: (inner: string) =>
  * @remarks
  * Copied from https://stackoverflow.com/a/1408373/250880
  */
-export function interpolateString(str: string, replacers: Record<string, any>, optionalReplacers?: Record<string, any>): string {
+export function interpolateString(
+    str: string,
+    replacers: Record<string, any>,
+    optionalReplacers?: Record<string, any>,
+    onResolved?: (field: string) => void
+): string {
     const effective = optionalReplacers ? { ...replacers, ...optionalReplacers } : replacers;
 
-    str = replaceHmacSha1HexExpression(str, (inner) => interpolateString(inner, effective));
-    str = replaceHmacSha256HexExpression(str, (inner) => interpolateString(inner, effective));
-    str = replaceAwsSigV4Expression(str, (inner) => interpolateString(inner, effective), effective);
+    str = replaceHmacSha1HexExpression(str, (inner) => interpolateString(inner, effective, undefined, onResolved));
+    str = replaceHmacSha256HexExpression(str, (inner) => interpolateString(inner, effective, undefined, onResolved));
+    str = replaceAwsSigV4Expression(str, (inner) => interpolateString(inner, effective, undefined, onResolved), effective);
 
-    str = replaceBase64Expression(str, (inner) => interpolateString(inner, effective));
+    str = replaceBase64Expression(str, (inner) => interpolateString(inner, effective, undefined, onResolved));
 
     str = str.replace(/\${fingerprint\((.*?)\)}/g, (_, inner) => {
-        const resolvedInner = interpolateString(inner, effective);
+        const resolvedInner = interpolateString(inner, effective, undefined, onResolved);
         return getFingerprint(resolvedInner);
     });
 
-    str = replaceSha256HexExpression(str, (inner) => interpolateString(inner, effective));
-    str = replaceSha256Base64Expression(str, (inner) => interpolateString(inner, effective));
-    str = replaceEd25519SignExpression(str, (inner) => interpolateString(inner, effective));
+    str = replaceSha256HexExpression(str, (inner) => interpolateString(inner, effective, undefined, onResolved));
+    str = replaceSha256Base64Expression(str, (inner) => interpolateString(inner, effective, undefined, onResolved));
+    str = replaceEd25519SignExpression(str, (inner) => interpolateString(inner, effective, undefined, onResolved));
 
     const interpolated = str.replace(/\${([^{}]*)}/g, (a, b) => {
         const nowValue = resolveNowExpression(b, effective);
         if (nowValue !== null) {
+            onResolved?.('now');
             return nowValue;
         }
         if (b === 'random') {
+            onResolved?.('random');
             return (effective['random'] as string | undefined) ?? crypto.randomUUID();
         }
         if (b.startsWith('base64(')) {
             return a;
         }
         if (b in effective && effective[b] != null) {
+            onResolved?.(b);
             return `${effective[b]}`;
         }
         const r = resolveKey(b, effective);
-        return typeof r === 'string' || typeof r === 'number' ? (r as string) : a; // Typecast needed to make TypeScript happy
+        if (typeof r === 'string' || typeof r === 'number') {
+            onResolved?.(b);
+            return r as string;
+        }
+        return a;
     });
 
     return interpolated;
@@ -369,35 +385,38 @@ function resolveKey(key: string, replacers: Record<string, any>): any {
 
     return value;
 }
-export function interpolateStringFromObject(str: string, replacers: Record<string, any>): string {
-    str = replaceHmacSha1HexExpression(str, (inner) => interpolateStringFromObject(inner, replacers));
-    str = replaceHmacSha256HexExpression(str, (inner) => interpolateStringFromObject(inner, replacers));
-    str = replaceAwsSigV4Expression(str, (inner) => interpolateStringFromObject(inner, replacers), replacers);
-    str = replaceBase64Expression(str, (inner) => interpolateStringFromObject(inner, replacers));
-    str = replaceSha256HexExpression(str, (inner) => interpolateString(inner, replacers));
-    str = replaceSha256Base64Expression(str, (inner) => interpolateStringFromObject(inner, replacers));
-    str = replaceEd25519SignExpression(str, (inner) => interpolateStringFromObject(inner, replacers));
+export function interpolateStringFromObject(str: string, replacers: Record<string, any>, onResolved?: (field: string) => void): string {
+    str = replaceHmacSha1HexExpression(str, (inner) => interpolateStringFromObject(inner, replacers, onResolved));
+    str = replaceHmacSha256HexExpression(str, (inner) => interpolateStringFromObject(inner, replacers, onResolved));
+    str = replaceAwsSigV4Expression(str, (inner) => interpolateStringFromObject(inner, replacers, onResolved), replacers);
+    str = replaceBase64Expression(str, (inner) => interpolateStringFromObject(inner, replacers, onResolved));
+    str = replaceSha256HexExpression(str, (inner) => interpolateString(inner, replacers, undefined, onResolved));
+    str = replaceSha256Base64Expression(str, (inner) => interpolateStringFromObject(inner, replacers, onResolved));
+    str = replaceEd25519SignExpression(str, (inner) => interpolateStringFromObject(inner, replacers, onResolved));
 
     if (str.includes('||')) {
         const [left, right = ''] = str.split('||').map((part) => part.trim());
 
         if (left) {
-            const interpolated = interpolateStringFromObject(left, replacers);
+            const interpolated = interpolateStringFromObject(left, replacers, onResolved);
             if (interpolated && interpolated !== left) return interpolated;
         }
 
-        return right ? interpolateStringFromObject(right, replacers) : '';
+        return right ? interpolateStringFromObject(right, replacers, onResolved) : '';
     }
 
     const interpolated = str.replace(/\${([^{}]*)}/g, (a, b) => {
         const nowValue = resolveNowExpression(b, replacers);
         if (nowValue !== null) {
+            onResolved?.('now');
             return nowValue;
         }
         if (b === 'random') {
+            onResolved?.('random');
             return (replacers['random'] as string | undefined) ?? crypto.randomUUID();
         }
         if (b === 'endpoint') {
+            onResolved?.('endpoint');
             return (replacers['endpoint'] as string | undefined) ?? '';
         }
         // try dot-notation path first, fall back to a flat key lookup
@@ -407,7 +426,11 @@ export function interpolateStringFromObject(str: string, replacers: Record<strin
                 .split('.')
                 .reduce((o: Record<string, any> | undefined, i: string) => (o != null ? o[i] : undefined), replacers as Record<string, any> | undefined) ??
             replacers[b];
-        return typeof r === 'string' || typeof r === 'number' ? (r as string) : a;
+        if (typeof r === 'string' || typeof r === 'number') {
+            onResolved?.(b);
+            return r as string;
+        }
+        return a;
     });
     return interpolated;
 }
@@ -528,20 +551,20 @@ export function interpolateProxyUrlParts(proxyUrlPart: string | undefined): stri
     return proxyUrlPart ? proxyUrlPart.replace(/connectionConfig/g, 'connection_config') : proxyUrlPart;
 }
 
-export function interpolateIfNeeded(str: string, replacers: Record<string, any>) {
+export function interpolateIfNeeded(str: string, replacers: Record<string, any>, onResolved?: (field: string) => void) {
     if (str.includes('${')) {
         if (str.includes('||')) {
             const parts = str.split('||').map((part) => part.trim());
-            const left = parts[0] ? interpolateStringFromObject(parts[0], replacers) : undefined;
+            const left = parts[0] ? interpolateStringFromObject(parts[0], replacers, onResolved) : undefined;
 
             if (left && left !== parts[0]) {
                 return left;
             }
 
-            return parts[1] ? interpolateStringFromObject(parts[1], replacers) : '';
+            return parts[1] ? interpolateStringFromObject(parts[1], replacers, onResolved) : '';
         }
 
-        return interpolateStringFromObject(str, replacers);
+        return interpolateStringFromObject(str, replacers, onResolved);
     }
 
     return str;
@@ -606,9 +629,82 @@ export function getConnectionMetadata(
     return combinedArr.length > 0 ? (Object.fromEntries(combinedArr) as Record<string, any>) : {};
 }
 
+/**
+ * Encodes a value for interpolation into a URL template. Everything that could end the host or start a path,
+ * query, fragment or userinfo is encoded. ':' is kept so a value can still carry a port (`host:8443`).
+ */
+function encodeUrlParameters(params: Record<string, unknown>): Record<string, string> {
+    return Object.fromEntries(Object.entries(params).map(([key, value]) => [key, encodeURIComponent(String(value)).replace(/%3A/gi, ':')]));
+}
+
+/**
+ * Keys whose placeholder starts a URL alternative (`${connectionConfig.accounts-server}/oauth/v2/token`).
+ * Their value is a whole URL by design, so it is inserted as is; the provider's `allowed_hosts` restricts it.
+ */
+function getLeadingUrlKeys(template: string): Set<string> {
+    const keys = new Set<string>();
+    for (const segment of template.split('||')) {
+        const match = segment.trim().match(/^\$\{([^{}]+)\}/);
+        if (match?.[1]) {
+            keys.add(match[1]);
+        }
+    }
+    return keys;
+}
+
+/**
+ * Encodes a value that fills a URL's whole host, keeping the slashes of a path after the host.
+ * A scheme (`https://sellercentral.amazon.com`) and trailing slashes are dropped, since the template supplies both.
+ * A value that starts with `/` or contains `//` isn't a host and path, so it stays fully encoded and the URL fails.
+ */
+function encodeWholeHostValue(value: string): string {
+    const hostAndPath = value.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+    const encoded = encodeUrlParameters({ value: hostAndPath })['value'] as string;
+    if (hostAndPath.startsWith('/') || hostAndPath.includes('//')) {
+        return encoded;
+    }
+    return encoded.replace(/%2F/gi, '/');
+}
+
+/**
+ * Keys whose every placeholder is the URL's whole host (`https://${connectionConfig.domain}/Login`).
+ * The value already decides the host there, so it may also carry a path (`my-server.com:50000/b1s/v1`).
+ */
+function getWholeHostKeys(template: string): Set<string> {
+    const keys = new Set<string>();
+    const partial = new Set<string>();
+    for (const match of template.matchAll(/\$\{([^{}]+)\}/g)) {
+        const key = match[1];
+        if (!key) {
+            continue;
+        }
+        const before = template.slice(0, match.index);
+        const after = template.slice(match.index + match[0].length);
+        if (before.endsWith('://') && /^(?:[/?#\s]|\|\||$)/.test(after)) {
+            keys.add(key);
+        } else {
+            partial.add(key);
+        }
+    }
+    return new Set([...keys].filter((key) => !partial.has(key)));
+}
+
 export function makeUrl(template: string, config: Record<string, any>, skipEncodeKeys: string[] = []): URL {
     const cleanTemplate = template.replace(/connectionConfig\./g, '').replace(/credentials\./g, '');
-    const encodedParams = skipEncodeKeys.includes('base_url') ? config : encodeParameters(config);
+    let encodedParams: Record<string, unknown> = config;
+    if (!skipEncodeKeys.includes('base_url')) {
+        encodedParams = encodeUrlParameters(config);
+        for (const key of getWholeHostKeys(cleanTemplate)) {
+            if (key in config) {
+                encodedParams[key] = encodeWholeHostValue(String(config[key]));
+            }
+        }
+        for (const key of getLeadingUrlKeys(cleanTemplate)) {
+            if (key in config) {
+                encodedParams[key] = config[key] as unknown;
+            }
+        }
+    }
     const interpolatedUrl = interpolateStringFromObject(cleanTemplate, removeEmptyValues(encodedParams));
 
     if (interpolatedUrl.includes('${')) {
@@ -618,11 +714,23 @@ export function makeUrl(template: string, config: Record<string, any>, skipEncod
     try {
         return new URL(interpolatedUrl);
     } catch {
-        try {
-            return new URL(decodeURIComponent(interpolatedUrl));
-        } catch {
-            throw new Error(`Invalid URL after interpolation: ${interpolatedUrl}. Template: ${template}`);
+        // Decoding undoes the encoding above and lets a value rewrite the URL's host, so it only happens under NANGO_URL_INTERPOLATION=legacy.
+        const decodedUrl = parseDecodedUrl(interpolatedUrl);
+        if (decodedUrl) {
+            if (envs.NANGO_URL_INTERPOLATION === 'legacy') {
+                return decodedUrl;
+            }
+            urlLogger.warning('URL template produced an invalid URL that NANGO_URL_INTERPOLATION=legacy would accept', { template });
         }
+        throw new Error(`Invalid URL after interpolation: ${interpolatedUrl}. Template: ${template}`);
+    }
+}
+
+function parseDecodedUrl(url: string): URL | null {
+    try {
+        return new URL(decodeURIComponent(url));
+    } catch {
+        return null;
     }
 }
 

@@ -101,6 +101,18 @@ export class NangoError extends NangoInternalError {
                 this.message = 'Authentication failed. The provided connect session token does not match any account.';
                 break;
 
+            case 'connect_session_browser_mismatch':
+                this.status = 401;
+                this.message =
+                    'Authentication failed. This connect session is bound to the browser it was issued to; start the authorization flow from the browser that received the session.';
+                break;
+
+            case 'connect_session_browser_binding_unavailable':
+                this.status = 500;
+                this.message =
+                    'Connect session browser binding is enabled but no signing key is configured. Set NANGO_CONNECT_SESSION_BINDING_SECRET or NANGO_ENCRYPTION_KEY.';
+                break;
+
             case 'invalid_agent_session_token_format':
                 this.status = 401;
                 this.message = 'Authentication failed. The provided agent session token is not following correct format: nango_agent_session_RANDOM';
@@ -261,6 +273,11 @@ export class NangoError extends NangoInternalError {
                 this.message = `Token URL is missing or invalid.`;
                 break;
 
+            case 'provider_host_not_allowed':
+                this.status = 400;
+                this.message = `The URL host is not allowed for this provider.`;
+                break;
+
             case 'provider_config_creation_failure':
                 this.status = 500;
                 this.message = `Failed to create the Provider Configuration. Please try again.`;
@@ -364,6 +381,14 @@ export class NangoError extends NangoInternalError {
                 this.message = `No connection matching the provided params of 'connection_id' and 'provider_config_key'.`;
                 if (this.payload) {
                     this.message += ` Please make sure these values exist in the Nango dashboard ${JSON.stringify(this.payload, null, 2)}`;
+                }
+                break;
+
+            case 'deputy_token_request_error':
+                this.status = 400;
+                this.message = `The Deputy API returned an error when requesting or refreshing the access token. Please try again later.`;
+                if (this.payload) {
+                    this.message += ` Error: ${typeof this.payload === 'string' ? this.payload : JSON.stringify(this.payload)}`;
                 }
                 break;
 
@@ -624,6 +649,11 @@ export class NangoError extends NangoInternalError {
                 this.message = `The on-event script failed with an error: ${stringifyError(this.payload)}`;
                 break;
 
+            case 'function_runtime_error':
+                this.status = 500;
+                this.message = 'The function failed with a runtime error';
+                break;
+
             case 'action_script_runtime_error':
                 this.status = 500;
                 this.message = 'The action script failed with a runtime error';
@@ -713,6 +743,26 @@ export class NangoError extends NangoInternalError {
             case 'script_internal_error':
                 this.status = 500;
                 this.message = `An internal error occurred during the script execution`;
+                break;
+
+            case 'invalid_inline_source':
+                this.status = 400;
+                this.message = 'The inline code is not a valid function body';
+                break;
+
+            case 'inline_function_timeout':
+                this.status = 400;
+                this.message = 'The inline code ran longer than allowed';
+                break;
+
+            case 'inline_function_unsettled':
+                this.status = 400;
+                this.message = 'The inline code awaited something that never settles';
+                break;
+
+            case 'agent_session_result_not_found':
+                this.status = 404;
+                this.message = 'The stored agent session result was not found';
                 break;
 
             case 'wsse_token_generation_error':
@@ -813,6 +863,11 @@ export class NangoError extends NangoInternalError {
             case 'function_runtime_other':
                 this.status = 500;
                 this.message = 'An unknown error occurred with the function runtime';
+                break;
+
+            case 'function_runtime_event_age_exceeded':
+                this.status = 500;
+                this.message = 'The function was not started because it waited too long to run';
                 break;
 
             case 'execution_timeout':

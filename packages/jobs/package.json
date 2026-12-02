@@ -15,11 +15,11 @@
         "directory": "packages/jobs"
     },
     "dependencies": {
-        "@aws-sdk/client-application-auto-scaling": "3.993.0",
-        "@aws-sdk/client-cloudwatch-logs": "3.993.0",
-        "@aws-sdk/client-lambda": "3.993.0",
-        "@aws-sdk/client-s3": "3.993.0",
-        "@aws-sdk/client-sqs": "3.993.0",
+        "@aws-sdk/client-application-auto-scaling": "3.1175.0",
+        "@aws-sdk/client-cloudwatch-logs": "3.1175.0",
+        "@aws-sdk/client-lambda": "3.1175.0",
+        "@aws-sdk/client-s3": "3.1175.0",
+        "@aws-sdk/client-sqs": "3.1175.0",
         "@kubernetes/client-node": "1.4.0",
         "@nangohq/data-ingestion": "file:../data-ingestion",
         "@nangohq/database": "file:../database",
@@ -39,18 +39,18 @@
         "@nangohq/utils": "file:../utils",
         "@nangohq/webhooks": "file:../webhooks",
         "axios": "1.20.0",
-        "dd-trace": "5.117.0",
+        "dd-trace": "5.134.0",
         "express": "5.1.0",
         "get-port": "7.1.0",
         "rate-limiter-flexible": "5.0.3",
         "redis": "5.12.1",
-        "zod": "4.3.6"
+        "zod": "4.6.7"
     },
     "devDependencies": {
         "@nangohq/types": "file:../types",
         "nodemon": "3.1.10",
         "type-fest": "4.41.0",
         "typescript": "5.8.3",
-        "vitest": "4.1.11"
+        "vitest": "4.1.12"
     }
 }

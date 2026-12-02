@@ -10,6 +10,7 @@ export { default as checkrPartnerWebhookRouting } from './checkr-partner-webhook
 export { default as microsoftTeamsWebhookRouting } from './microsoft-teams-webhook-routing.js';
 export { default as microsoftClientCredentialsWebhookRouting } from './microsoft-client-credentials-webhook-routing.js';
 export { default as outlookWebhookRouting } from './outlook-webhook-routing.js';
+export { default as microsoftWebhookRouting } from './microsoft-webhook-routing.js';
 export { default as unauthenticatedWebhookRouting } from './unauthenticated-webhook-routing.js';
 export { default as airtableWebhookRouting } from './airtable-webhook-routing.js';
 export { default as calendlyWebhookRouting } from './calendly-webhook-routing.js';
@@ -43,4 +44,10 @@ export { default as zoomWebhookRouting } from './zoom-webhook-routing.js';
 export { default as zoomCcWebhookRouting } from './zoom-cc-webhook-routing.js';
 export { default as haloPsaWebhookRouting } from './halo-psa-webhook-routing.js';
 export { default as intercomWebhookRouting } from './intercom-webhook-routing.js';
+export { default as woocommerceWebhookRouting } from './woocommerce-webhook-routing.js';
+export { default as commandAlkonWebhookRouting } from './command-alkon-webhook-routing.js';
+export { default as docusignWebhookRouting } from './docusign-webhook-routing.js';
+export { default as layloWebhookRouting } from './laylo-webhook-routing.js';
+export { default as bambooHrWebhookRouting } from './bamboohr-webhook-routing.js';
+export { default as oktaWebhookRouting } from './okta-webhook-routing.js';
 export type * from './types.js';

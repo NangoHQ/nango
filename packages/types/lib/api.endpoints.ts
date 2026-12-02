@@ -17,9 +17,9 @@ import type {
     PostSignup,
     PutResetPassword
 } from './account/api.js';
-import type { GetAsyncActionResult, GetPublicV1, PostInternalTriggerFunction, PostPublicTriggerAction } from './action/api.js';
+import type { GetAsyncActionResult, GetPublicV1, PostInternalInvokeFunction, PostPublicTriggerAction } from './action/api.js';
 import type { PostImpersonate } from './admin/http.api.js';
-import type { DeleteAgentSession, PostAgentSessions } from './agent/api.js';
+import type { DeleteAgentSession, GetAgentSessionTools, PostAgentSessions } from './agent/api.js';
 import type { GetAgentSessionMcp, PostAgentSessionMcp } from './agent/mcp.api.js';
 import type { PostAgentPlaygroundChat } from './agent/playground.api.js';
 import type { EndpointMethod } from './api.js';
@@ -36,6 +36,7 @@ import type {
     PostPublicTwoStepAuthorization,
     PostPublicUnauthenticatedAuthorization
 } from './auth/http.api.js';
+import type { GetPublicCatalogFunction, GetPublicCatalogFunctions, GetPublicCatalogProvider, GetPublicCatalogProviders } from './catalog/api.js';
 import type { PostCliTelemetry } from './cli/api.js';
 import type { GetPublicClientMetadata } from './clientMetadata/http.api.js';
 import type {
@@ -72,11 +73,13 @@ import type {
     GetEnvironments,
     GetPublicApiKey,
     GetPublicApiKeys,
+    GetPublicEnvironment,
     GetPublicEnvironments,
     ListApiKeys,
     PatchApiKey,
     PatchEnvironment,
     PatchPublicApiKey,
+    PatchPublicEnvironment,
     PostEnvironment,
     PostPublicApiKey,
     PostPublicEnvironment,
@@ -98,9 +101,11 @@ import type {
     GetIntegrationFunction,
     GetIntegrationFunctions,
     GetIntegrationTemplates,
+    GetProviderTemplateCode,
     GetProviderTemplates,
     GetPublicIntegrationFunction,
     GetPublicIntegrationFunctions,
+    GetPublicProviderTemplateCode,
     GetPublicProviderTemplates,
     PatchConnectionFunction,
     PatchFunction,
@@ -116,7 +121,14 @@ import type {
     PostFunctionVariant,
     PostToolCall
 } from './functions/api.js';
-import type { GetGettingStarted, PatchGettingStarted } from './gettingStarted/api.js';
+import type {
+    GetAgentGettingStarted,
+    GetGettingStarted,
+    PatchGettingStarted,
+    PostAgentGettingStartedDismiss,
+    PostAgentGettingStartedRestart
+} from './gettingStarted/api.js';
+import type { GetInstallation } from './installation/api.js';
 import type {
     DeleteIntegration,
     DeletePublicIntegration,
@@ -148,7 +160,6 @@ import type {
     GetSpendAlert,
     GetUpcomingInvoice,
     PostPlanChange,
-    PostPlanExtendTrial,
     PutBillingInvoicingDetails,
     PutSpendAlert
 } from './plans/http.api.js';
@@ -187,11 +198,16 @@ export type PublicApiEndpoints =
     | PostPublicBasicAuthorization
     | GetPublicProviders
     | GetPublicProvider
+    | GetPublicCatalogProviders
+    | GetPublicCatalogProvider
+    | GetPublicCatalogFunctions
+    | GetPublicCatalogFunction
     | GetPublicListIntegrations
     | GetPublicIntegration
     | DeletePublicIntegration
     | PostConnectSessions
     | PostAgentSessions
+    | GetAgentSessionTools
     | DeleteAgentSession
     | PostAgentSessionMcp
     | GetAgentSessionMcp
@@ -253,10 +269,13 @@ export type PublicApiEndpoints =
     | PostToolCall
     | DeletePublicIntegrationFunction
     | GetPublicProviderTemplates
+    | GetPublicProviderTemplateCode
     | PostPublicRotateWebhookSigningKey
     | AllPublicProxy
     | PostPublicEnvironment
+    | PatchPublicEnvironment
     | DeletePublicEnvironment
+    | GetPublicEnvironment
     | GetPublicEnvironments
     | GetPublicApiKey
     | GetPublicApiKeys
@@ -276,7 +295,6 @@ export type PrivateApiEndpoints =
     | PostLogout
     | GetTeam
     | PutTeam
-    | PostPlanExtendTrial
     | PostPlanChange
     | PutBillingInvoicingDetails
     | GetOverdueInvoices
@@ -310,6 +328,7 @@ export type PrivateApiEndpoints =
     | DeleteIntegrationFunction
     | GetIntegrationTemplates
     | GetProviderTemplates
+    | GetProviderTemplateCode
     | DeleteIntegration
     | PatchIntegration
     | GetIntegration
@@ -323,6 +342,7 @@ export type PrivateApiEndpoints =
     | GetConnectionRecords
     | GetConnectionSyncs
     | GetInvite
+    | GetInstallation
     | GetMeta
     | GetEmailByExpiredToken
     | GetEmailByUuid
@@ -356,12 +376,15 @@ export type PrivateApiEndpoints =
     | PostSharedCredentialsProvider
     | PatchSharedCredentialsProvider
     | GetGettingStarted
+    | GetAgentGettingStarted
+    | PostAgentGettingStartedRestart
+    | PostAgentGettingStartedDismiss
     | PatchGettingStarted
     | GetConnectUISettings
     | PutConnectUISettings
     | GetProviders
     | GetProvider
-    | PostInternalTriggerFunction
+    | PostInternalInvokeFunction
     | GetMFAStatus
     | PostMFAEnrollment
     | PostMFAActivation

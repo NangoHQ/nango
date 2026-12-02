@@ -7,7 +7,7 @@ import { BASE_VARIANT, executeUncontrolledFetch, InvalidRecordSDKError, NangoAct
 import { getCliTlsProps } from '../tls.js';
 
 import type { DryRunService } from './dryrun.service.js';
-import type { AdminAxiosProps, ListRecordsRequestConfig } from '@nangohq/node';
+import type { AdminAxiosProps, ListRecordsRequestConfig, NangoProps as NodeNangoProps } from '@nangohq/node';
 import type { ProxyConfiguration, UncontrolledFetchOptions, ZodCheckpoint } from '@nangohq/runner-sdk';
 import type { Checkpoint, FunctionCapabilities, GetPublicConnection, Metadata, NangoProps, NangoRecord, UserLogParameters } from '@nangohq/types';
 import type { AxiosError, AxiosResponse } from 'axios';
@@ -57,7 +57,7 @@ export class NangoActionCLI extends NangoActionBase<never, ZodCheckpoint> {
             this.stubbedCheckpoint = cliProps.stubbedCheckpoint;
         }
 
-        this.nango = new Nango({ isSync: false, dryRun: true, ...props }, getAxiosSettings(props));
+        this.nango = new Nango(dryRunProps(props, { isSync: false }), getAxiosSettings(props));
     }
 
     public override async proxy<T = any>(config: ProxyConfiguration): Promise<AxiosResponse<T>> {
@@ -73,7 +73,10 @@ export class NangoActionCLI extends NangoActionBase<never, ZodCheckpoint> {
     }
 
     public override uncontrolledFetch(options: UncontrolledFetchOptions): Promise<Response> {
-        return executeUncontrolledFetch(options, () => {});
+        return executeUncontrolledFetch(options, {
+            onBytes: () => {},
+            ErrorClass: this.scriptType === 'function' ? this.Error : this.ActionError
+        });
     }
 
     public override log(...args: [...any]): void {
@@ -199,7 +202,7 @@ export class NangoSyncCLI extends NangoSyncBase<never, never, ZodCheckpoint> {
 
         this.dryRunService = cliProps.dryRunService;
 
-        this.nango = new Nango({ isSync: true, dryRun: true, ...props }, getAxiosSettings(props));
+        this.nango = new Nango(dryRunProps(props, { isSync: true }), getAxiosSettings(props));
     }
 
     // Can't double extends
@@ -448,6 +451,7 @@ export function createFunctionCLI({
 }): Record<string, unknown> {
     let metadata = stubbedMetadata;
     const sdk: Record<string, unknown> = {
+        Error: nango.Error,
         log: (message: string, options?: unknown) => {
             if (options === undefined) {
                 nango.log(message);
@@ -538,6 +542,22 @@ export function createFunctionCLI({
     }
 
     return sdk;
+}
+
+/** Dry-run client. CLI props carry a secret and never a task token. */
+export function dryRunProps(props: NangoProps, opts: { isSync: boolean }): NodeNangoProps {
+    if (!props.secretKey) {
+        throw new Error('CLI dry run requires a secretKey');
+    }
+    return {
+        ...(props.host ? { host: props.host } : {}),
+        connectionId: props.connectionId,
+        providerConfigKey: props.providerConfigKey,
+        ...(props.activityLogId ? { activityLogId: props.activityLogId } : {}),
+        isSync: opts.isSync,
+        dryRun: true as const,
+        secretKey: props.secretKey
+    };
 }
 
 function getAxiosSettings(props: NangoProps) {

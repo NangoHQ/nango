@@ -1,29 +1,23 @@
 import db from '@nangohq/database';
 import * as keystore from '@nangohq/keystore';
 import { logContextGetter } from '@nangohq/logs';
-import { baseUrl, Err, Ok, report } from '@nangohq/utils';
+import { inlineFunctionService } from '@nangohq/shared';
+import { Err, Ok, report } from '@nangohq/utils';
 
-import * as agentSessionConnectionsService from './agentSessionConnections.service.js';
-import * as agentSessionMcpDiscoveryService from './agentSessionMcpDiscovery.service.js';
-import * as agentSessionToolsetService from './agentSessionToolset.service.js';
+import { deleteSessionResults } from './agentSessionResults.service.js';
 
 import type { Knex } from '@nangohq/database';
 import type {
     AgentSession,
     AgentSessionCompiledToolset,
     AgentSessionCreateConnectionConfig,
-    AgentSessionCreationErrorCode,
     AgentSessionEndedReason,
     AgentSessionMetaTools,
-    AgentSessionPinnedTools,
     AgentSessionResolvedConnection,
     AgentSessionResolvedConnections,
     AgentSessionResolvedConnectionSummary,
-    AgentSessionTenantConnections,
     AgentSessionToolNames,
-    AgentSessionToolsetPolicy,
     DBEnvironment,
-    DBPlan,
     DBTeam
 } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
@@ -31,17 +25,10 @@ import type { Result } from '@nangohq/utils';
 const AGENT_SESSIONS_TABLE = 'agent_sessions';
 const ENVIRONMENTS_TABLE = '_nango_environments';
 
-const DEFAULT_EXPIRES_IN_MS = 15 * 24 * 60 * 60 * 1000;
+const ENDED_SESSION_GRACE_MS = 5 * 60 * 1000;
+const TERMINATED_SESSION_DATA_DELETE_BUDGET_MS = 60 * 1000;
 
 export const DEFAULT_CREATE_CONNECTION_CONFIG: AgentSessionCreateConnectionConfig = { enabled: false, tags: {} };
-
-const DEFAULT_META_TOOLS: AgentSessionMetaTools = {
-    nangoToolSearch: true,
-    nangoExecute: true,
-    // Off by default: it reaches any endpoint of a connected integration, not only the toolset's tools.
-    nangoProxy: false,
-    nangoCreateConnection: DEFAULT_CREATE_CONNECTION_CONFIG
-};
 
 export interface DBAgentSession {
     readonly id: string;
@@ -53,25 +40,9 @@ export interface DBAgentSession {
     readonly expires_at: Date;
     readonly ended_at: Date | null;
     readonly ended_reason: AgentSessionEndedReason | null;
+    readonly data_deleted_at: Date | null;
     readonly created_at: Date;
     readonly updated_at: Date;
-}
-
-export interface CreateAgentSessionParams {
-    account: DBTeam;
-    environment: DBEnvironment;
-    plan: DBPlan | null;
-    connections: AgentSessionTenantConnections;
-    toolset: AgentSessionToolsetPolicy | undefined;
-    pinnedTools: AgentSessionPinnedTools | undefined;
-    metaTools: Partial<AgentSessionMetaTools> | undefined;
-    expiresInMs: number | undefined;
-}
-
-export interface CreatedAgentSession {
-    session: AgentSession;
-    token: string;
-    mcpUrl: string;
 }
 
 export interface InsertAgentSessionParams {
@@ -112,30 +83,6 @@ export class AgentSessionError extends Error {
     }
 }
 
-export type AgentSessionCreationFailureCode = AgentSessionCreationErrorCode | 'server_error';
-
-export class AgentSessionCreationError extends Error {
-    public readonly code: AgentSessionCreationFailureCode;
-    public readonly payload: Record<string, unknown>;
-
-    constructor({
-        code,
-        message,
-        payload,
-        cause
-    }: {
-        code: AgentSessionCreationFailureCode;
-        message: string;
-        payload?: Record<string, unknown>;
-        cause?: unknown;
-    }) {
-        super(message, { cause });
-        this.name = 'AgentSessionCreationError';
-        this.code = code;
-        this.payload = payload ?? {};
-    }
-}
-
 export type AgentSessionTerminationErrorCode = 'not_found' | 'server_error';
 
 export class AgentSessionTerminationError extends Error {
@@ -145,46 +92,6 @@ export class AgentSessionTerminationError extends Error {
         super(message, { cause });
         this.name = 'AgentSessionTerminationError';
         this.code = code;
-    }
-}
-
-/**
- * Every entry point that creates a session goes through here, so the session created operation and
- * the creation error codes stay in one place.
- */
-export async function createAgentSession(params: CreateAgentSessionParams): Promise<Result<CreatedAgentSession, AgentSessionCreationError>> {
-    const { account, environment } = params;
-    const logCtx = await logContextGetter.create(
-        { operation: { type: 'agent_session', action: 'create' } },
-        { account, environment, meta: { requested: requestedConfig(params) } }
-    );
-
-    try {
-        const created = await runCreation(params);
-        if (created.isErr()) {
-            void logCtx.error(created.error.message, { code: created.error.code, payload: created.error.payload });
-            await logCtx.failed();
-            return Err(withoutCandidateTags(created.error));
-        }
-
-        await logCtx.enrichOperation({
-            actor: { kind: 'session', id: created.value.session.id },
-            meta: {
-                requested: requestedConfig(params),
-                resolvedConnections: resolvedConnectionsSummary(created.value.session.resolvedConnections),
-                toolset: toolsetToolNames(created.value.session.compiledToolset),
-                metaTools: created.value.session.metaTools,
-                expiresAt: created.value.session.expiresAt.toISOString()
-            }
-        });
-        void logCtx.info('Agent session created');
-        await logCtx.success();
-
-        return created;
-    } catch (err) {
-        void logCtx.error('Failed to create the agent session', { error: err });
-        await logCtx.failed();
-        throw err;
     }
 }
 
@@ -220,6 +127,9 @@ export async function terminateAgentSession(params: TerminateAgentSessionParams)
         await logCtx.enrichOperation({ actor: { kind: 'session', id: session.id } });
         void logCtx.info('Agent session terminated');
         await logCtx.success();
+
+        // Not awaited so terminating stays fast. deleteEndedSessionsData finishes whatever this leaves.
+        void deleteSessionData(session, { deadline: new Date(Date.now() + TERMINATED_SESSION_DATA_DELETE_BUDGET_MS) });
     }
 
     return Ok(ended.value);
@@ -300,6 +210,74 @@ export async function endAgentSession(
     } catch (err) {
         return Err(terminationFailedError({ id, accountId, environmentId }, err));
     }
+}
+
+/**
+ * Sessions have no cap on the results and inline functions they store, so ending one is what bounds them.
+ * Marks the session once everything is gone. A session left unmarked is retried by deleteEndedSessionsData.
+ */
+async function deleteSessionData(
+    session: Pick<AgentSession, 'id' | 'environmentId' | 'resolvedConnections'>,
+    { deadline }: { deadline: Date }
+): Promise<boolean> {
+    try {
+        const [results, inlineFunctions] = await Promise.all([
+            deleteSessionResults(session, { deadline }),
+            inlineFunctionService.deleteBySession(db.knex, { agentSessionId: session.id })
+        ]);
+        if (inlineFunctions.isErr()) {
+            report(inlineFunctions.error, { agentSessionId: session.id });
+        }
+        if (results.isErr()) {
+            report(results.error, { agentSessionId: session.id });
+            return false;
+        }
+        if (inlineFunctions.isErr()) {
+            return false;
+        }
+        if (!results.value.done) {
+            return false;
+        }
+
+        await db.knex<DBAgentSession>(AGENT_SESSIONS_TABLE).where({ id: session.id }).update({ data_deleted_at: db.knex.fn.now() });
+        return true;
+    } catch (err) {
+        report(err, { agentSessionId: session.id });
+        return false;
+    }
+}
+
+/**
+ * Deletes the data of ended sessions that are not marked as deleted yet, oldest first: expired sessions, and
+ * terminated ones whose delete failed or ran out of time. Returns how many sessions it finished.
+ */
+export async function deleteEndedSessionsData({ limit, deadline }: { limit: number; deadline: Date }): Promise<number> {
+    // Candidates can come from a lagging replica: ended_at and data_deleted_at are only ever set, so the worst case is a repeated no-op delete.
+    const sessions = await db.readOnly
+        .from<DBAgentSession>(AGENT_SESSIONS_TABLE)
+        .select('id', 'environment_id', 'resolved_connections')
+        .whereNotNull('ended_at')
+        .whereNull('data_deleted_at')
+        // Leaves a just-terminated session to the delete its termination started.
+        .where('ended_at', '<', new Date(Date.now() - ENDED_SESSION_GRACE_MS))
+        .orderBy('ended_at', 'asc')
+        .limit(limit);
+
+    let done = 0;
+    for (const session of sessions) {
+        if (Date.now() >= deadline.getTime()) {
+            break;
+        }
+        const deleted = await deleteSessionData(
+            { id: session.id, environmentId: session.environment_id, resolvedConnections: session.resolved_connections },
+            { deadline }
+        );
+        if (deleted) {
+            done++;
+        }
+    }
+
+    return done;
 }
 
 // Agent session tokens are minted through the keystore for now. Once the unified authz project
@@ -397,6 +375,49 @@ export async function fillResolvedConnection(
     }
 }
 
+/**
+ * Stores the compiled tools of MCP servers listed mid-session and returns the toolset the session
+ * serves from now on.
+ *
+ * The write only lands while every server that was pending when the caller read the session still is.
+ * Otherwise another request listed one first, and the caller gets what that request stored, since its
+ * own tools were named without seeing those.
+ */
+export async function fillPendingMcpServers(
+    trx: Knex,
+    { id, pending, integrations }: { id: string; pending: string[]; integrations: AgentSessionCompiledToolset }
+): Promise<Result<AgentSessionCompiledToolset, AgentSessionError>> {
+    try {
+        const query = trx<DBAgentSession>(AGENT_SESSIONS_TABLE).where({ id });
+        for (const integrationId of pending) {
+            void query.whereRaw(`compiled_toolset -> ? -> 'mcpServer' ->> 'status' = 'pending'`, [integrationId]);
+        }
+
+        const [session] = await query
+            .update({ compiled_toolset: trx.raw('compiled_toolset || ?::jsonb', [JSON.stringify(integrations)]), updated_at: new Date() })
+            .returning('*');
+        if (session) {
+            return Ok(session.compiled_toolset);
+        }
+
+        const current = await getAgentSessionById(trx, id);
+        if (current.isErr()) {
+            return Err(current.error);
+        }
+
+        return Ok(current.value.compiledToolset);
+    } catch (err) {
+        return Err(
+            new AgentSessionError({
+                code: 'creation_failed',
+                message: "Failed to attach the MCP servers' tools to the agent session",
+                payload: { sessionId: id, integrationIds: Object.keys(integrations) },
+                cause: err
+            })
+        );
+    }
+}
+
 export async function listExpiredAgentSessions(trx: Knex, { limit }: { limit: number }): Promise<ExpiredAgentSession[]> {
     const sessions = await trx<DBAgentSession>(AGENT_SESSIONS_TABLE)
         .select('id', 'account_id', 'environment_id', 'expires_at')
@@ -457,61 +478,6 @@ export function toolsetToolNames(toolset: AgentSessionCompiledToolset): Record<s
     );
 }
 
-async function runCreation(params: CreateAgentSessionParams): Promise<Result<CreatedAgentSession, AgentSessionCreationError>> {
-    const { account, environment } = params;
-
-    const resolvedConnections = await agentSessionConnectionsService.resolveTenantConnections({
-        environmentId: environment.id,
-        connections: params.connections
-    });
-    if (resolvedConnections.isErr()) {
-        return Err(rejected(resolvedConnections.error));
-    }
-
-    const connectedIntegrations = Object.keys(resolvedConnections.value);
-    const mcpServers = await agentSessionMcpDiscoveryService.discoverMcpTools({
-        account,
-        environment,
-        plan: params.plan,
-        connections: agentSessionToolsetService
-            .integrationsInScope({ toolset: params.toolset, pinnedTools: params.pinnedTools, connectedIntegrations })
-            .flatMap((integrationId) => (resolvedConnections.value[integrationId] ? [resolvedConnections.value[integrationId]] : []))
-    });
-
-    const compiledToolset = await agentSessionToolsetService.compileToolset({
-        environmentId: environment.id,
-        toolset: params.toolset,
-        pinnedTools: params.pinnedTools,
-        connectedIntegrations,
-        mcpServers
-    });
-    if (compiledToolset.isErr()) {
-        return Err(rejected(compiledToolset.error));
-    }
-
-    // A session no token can reach is unusable, so a failed mint rolls back the insert with it.
-    try {
-        return await db.knex.transaction(async (trx) => {
-            const session = (
-                await insertAgentSession(trx, {
-                    accountId: account.id,
-                    environmentId: environment.id,
-                    resolvedConnections: resolvedConnections.value,
-                    compiledToolset: compiledToolset.value,
-                    metaTools: { ...DEFAULT_META_TOOLS, ...params.metaTools },
-                    expiresAt: new Date(Date.now() + (params.expiresInMs ?? DEFAULT_EXPIRES_IN_MS))
-                })
-            ).unwrap();
-            const { token } = (await createAgentSessionToken(trx, session)).unwrap();
-
-            return Ok({ session, token, mcpUrl: `${baseUrl}/session/${session.id}/mcp` });
-        });
-    } catch (err) {
-        report(err);
-        return Err(new AgentSessionCreationError({ code: 'server_error', message: 'Failed to create agent session', cause: err }));
-    }
-}
-
 async function getAgentSessionById(trx: Knex, id: string): Promise<Result<AgentSession, AgentSessionError>> {
     const session = await trx<DBAgentSession>(AGENT_SESSIONS_TABLE).where({ id }).first();
     if (!session) {
@@ -523,58 +489,6 @@ async function getAgentSessionById(trx: Knex, id: string): Promise<Result<AgentS
 
 function jsonb(trx: Knex, value: object): Knex.Raw {
     return trx.raw('?::jsonb', [JSON.stringify(value)]);
-}
-
-function requestedConfig(params: CreateAgentSessionParams): Record<string, unknown> {
-    return {
-        connections: params.connections,
-        toolset: params.toolset,
-        pinnedTools: params.pinnedTools,
-        metaTools: params.metaTools,
-        expiresInMs: params.expiresInMs
-    };
-}
-
-/**
- * Tags are customer data and creating a session does not require the connections read scope, so a
- * candidate keeps the connection id the caller needs to pin it and loses everything else. The
- * operation above already recorded the full payload, which is where an ambiguity gets debugged.
- */
-function withoutCandidateTags(error: AgentSessionCreationError): AgentSessionCreationError {
-    return new AgentSessionCreationError({
-        code: error.code,
-        message: error.message,
-        payload: redactCandidates(error.payload) as Record<string, unknown>,
-        cause: error.cause
-    });
-}
-
-function redactCandidates(value: unknown): unknown {
-    if (Array.isArray(value)) {
-        return value.map(redactCandidates);
-    }
-
-    if (value === null || typeof value !== 'object') {
-        return value;
-    }
-
-    return Object.fromEntries(
-        Object.entries(value).map(([key, nested]) =>
-            key === 'candidates' && Array.isArray(nested) ? [key, nested.map(onlyConnectionId)] : [key, redactCandidates(nested)]
-        )
-    );
-}
-
-function onlyConnectionId(candidate: unknown): unknown {
-    if (candidate === null || typeof candidate !== 'object') {
-        return candidate;
-    }
-
-    return Object.fromEntries(Object.entries(candidate).filter(([field]) => field === 'connection_id'));
-}
-
-function rejected(error: { code: AgentSessionCreationErrorCode; message: string; payload: Record<string, unknown> }): AgentSessionCreationError {
-    return new AgentSessionCreationError({ code: error.code, message: error.message, payload: error.payload });
 }
 
 function creationFailedError(params: InsertAgentSessionParams, cause?: unknown): AgentSessionError {
