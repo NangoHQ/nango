@@ -196,7 +196,7 @@ export const TeamMembers: React.FC = () => {
                             <TableCell>
                                 <div className="inline-flex items-center gap-2">
                                     <RoleBadge role={user.role} />
-                                    {user.role !== 'administrator' && (
+                                    {hasRBAC && user.role !== 'administrator' && (
                                         <EnvironmentAccessBadge environmentIds={user.is_invitation ? user.environment_ids : user.environmentIds} />
                                     )}
                                     {!hasRBAC && user.role !== 'administrator' && (
@@ -341,7 +341,8 @@ const EnvironmentAccessBadge: React.FC<{ environmentIds: number[] | null }> = ({
         return null;
     }
     const names = (meta?.data.environments ?? []).filter((env) => environmentIds.includes(env.id)).map((env) => env.name);
-    return <Badge variant="outline">{names.length > 0 ? names.join(', ') : `${environmentIds.length} environments`}</Badge>;
+    // Ids of deleted environments never match, so a list of only those gives access to none.
+    return <Badge variant="outline">{names.length > 0 ? names.join(', ') : 'No environments'}</Badge>;
 };
 
 export const RoleBadge: React.FC<{ role: Role }> = ({ role }) => {

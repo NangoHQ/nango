@@ -36,6 +36,8 @@ export interface AuditTrailQueriedMetadata extends AuditTrailFiltersMetadata {
 
 export interface MemberInvitedMetadata {
     role?: string;
+    /** Environments the role is limited to. Absent means no limit. */
+    environmentIds?: number[];
 }
 
 export interface FunctionDeployedMetadata {
@@ -95,6 +97,8 @@ export interface SyncTriggeredMetadata extends SyncBaseMetadata {
 export interface MemberRoleChangedMetadata {
     fromRole?: string;
     toRole?: string;
+    /** Environments the role is limited to. null means the limit was removed. */
+    environmentIds?: number[] | null;
 }
 
 export interface TeamUpdatedMetadata {

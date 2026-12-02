@@ -60,7 +60,13 @@ export function limitToEnvironments(grants: readonly Grant[], environmentIds: re
         return grants;
     }
     const within = environmentIds.map((id): WhereSelector => `env:${id}`);
-    return grants.map((grant) => (grant.where.includes('account') ? grant : { ...grant, within }));
+    return grants.map((grant) => {
+        if (grant.where.includes('account')) {
+            return grant;
+        }
+        // Applied to a grant that is already limited, keep only what both lists allow.
+        return { ...grant, within: grant.within ? grant.within.filter((where) => within.includes(where)) : within };
+    });
 }
 
 /** An account scope needs no environment. An environment scope with none to answer against is a no. */

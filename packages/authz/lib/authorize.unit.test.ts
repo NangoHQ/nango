@@ -158,6 +158,13 @@ describe('limitToEnvironments', () => {
         expect(authorize(p, 'environment:connections:read', otherDev)).toBe(false);
     });
 
+    it('narrows a grant that is already limited, never widens it', () => {
+        const once = limitToEnvironments(ROLES.development_full_access, [9]);
+        const p = principal([...limitToEnvironments(once, [9, 11])]);
+        expect(authorize(p, 'environment:connections:read', devEnv)).toBe(true);
+        expect(authorize(p, 'environment:connections:read', otherDev)).toBe(false);
+    });
+
     it('leaves account grants alone', () => {
         const p = limited(ROLES.production_support, [9]);
         expect(authorize(p, 'account:installation:read', account)).toBe(true);
