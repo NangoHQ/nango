@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { authorize, authorizeIn, issuedGrant, scopeMatches } from './authorize.js';
+import { authorize, authorizeIn, issuedGrant, limitToEnvironments, scopeMatches } from './authorize.js';
 import { ROLES } from './roles.js';
 import { expandIssuable, ISSUABLE_SCOPES, PRIVATE_SCOPES } from './scopes.js';
 import { accountTarget, environmentTarget, isIssuableWhere, ScopeRequiresEnvironmentError, targetForScope, whereContains } from './where.js';
@@ -125,6 +125,42 @@ describe('authorize', () => {
         const p = principal([{ can: ['account:environments:create'], where: ['account'] }]);
         expect(authorize(p, 'account:environments:create', account)).toBe(true);
         expect(authorize(p, 'account:environments:create', prodEnv)).toBe(false);
+    });
+});
+
+describe('limitToEnvironments', () => {
+    const otherDev: Target = environmentTarget({ id: 11, account_id: 1, is_production: false });
+    const limited = (grants: Grant[], ids: number[] | null) => principal([...limitToEnvironments(grants, ids)]);
+
+    it('no list, or an empty one, changes nothing', () => {
+        expect(limitToEnvironments(ROLES.development_full_access, null)).toBe(ROLES.development_full_access);
+        expect(limitToEnvironments(ROLES.development_full_access, [])).toBe(ROLES.development_full_access);
+    });
+
+    it('keeps the role inside the listed environments', () => {
+        const p = limited(ROLES.development_full_access, [9]);
+        expect(authorize(p, 'environment:connections:delete', devEnv)).toBe(true);
+        expect(authorize(p, 'environment:connections:delete', otherDev)).toBe(false);
+    });
+
+    // A list narrows the role, it never widens it.
+    it('intersects with the role, so listing a production environment grants nothing the role lacks', () => {
+        const p = limited(ROLES.development_full_access, [5]);
+        expect(authorize(p, 'environment:connections:read', prodEnv)).toBe(false);
+        expect(authorize(p, 'environment:connections:read', devEnv)).toBe(false);
+    });
+
+    it('keeps each grant tier: production_support stays read-only in a listed production environment', () => {
+        const p = limited(ROLES.production_support, [5, 9]);
+        expect(authorize(p, 'environment:connections:read', prodEnv)).toBe(true);
+        expect(authorize(p, 'environment:connections:delete', prodEnv)).toBe(false);
+        expect(authorize(p, 'environment:connections:delete', devEnv)).toBe(true);
+        expect(authorize(p, 'environment:connections:read', otherDev)).toBe(false);
+    });
+
+    it('leaves account grants alone', () => {
+        const p = limited(ROLES.production_support, [9]);
+        expect(authorize(p, 'account:installation:read', account)).toBe(true);
     });
 });
 

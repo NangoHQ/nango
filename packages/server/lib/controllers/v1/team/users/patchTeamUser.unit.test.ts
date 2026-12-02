@@ -68,7 +68,7 @@ describe('patchTeamUser', () => {
 
         await patchTeamUser(req, res, vi.fn());
 
-        expect(mockUpdateUser).toHaveBeenCalledWith({ id: 5, role: nonDefaultRole });
+        expect(mockUpdateUser).toHaveBeenCalledWith({ id: 5, role: nonDefaultRole, environment_ids: null });
         expect(status).toHaveBeenCalledWith(200);
         expect(send).toHaveBeenCalledWith({ data: { success: true } });
     });

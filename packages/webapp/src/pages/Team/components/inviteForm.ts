@@ -9,7 +9,9 @@ const roleValues = ['administrator', 'production_support', 'development_full_acc
 export const inviteRowSchema = z.object({
     // max(255) mirrors the invite endpoint, so an over-long address fails here instead of as a 400.
     email: z.string().max(255).email('Please enter a valid email address'),
-    role: z.enum(roleValues)
+    role: z.enum(roleValues),
+    // Empty means every environment the role reaches. Ignored for administrators.
+    environmentIds: z.array(z.number().int().positive())
 });
 
 export const inviteSchema = z.object({ invites: z.array(inviteRowSchema).min(1) }).superRefine(({ invites }, ctx) => {
@@ -30,7 +32,7 @@ export const inviteSchema = z.object({ invites: z.array(inviteRowSchema).min(1) 
 
 export type InviteFormData = z.infer<typeof inviteSchema>;
 
-export const emptyRow = (): InviteFormData['invites'][number] => ({ email: '', role: 'administrator' });
+export const emptyRow = (): InviteFormData['invites'][number] => ({ email: '', role: 'administrator', environmentIds: [] });
 
 // The email comes from a link in a notification email, so treat it as untrusted. The form uses
 // mode: 'onTouched', so an invalid value would sit there looking fine and only fail on submit.

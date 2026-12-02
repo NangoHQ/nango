@@ -38,7 +38,12 @@ export const acceptInvite = asyncWrapper<AcceptInvite>(async (req, res) => {
     }
 
     await acceptInvitation(data.id);
-    const updated = await userService.update({ id: user.id, account_id: invitation.value.account_id, role: invitation.value.role });
+    const updated = await userService.update({
+        id: user.id,
+        account_id: invitation.value.account_id,
+        role: invitation.value.role,
+        environment_ids: invitation.value.environment_ids
+    });
     if (!updated) {
         res.status(500).send({ error: { code: 'server_error', message: 'failed to update user team' } });
         return;

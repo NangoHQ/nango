@@ -29,6 +29,7 @@ import { StatusWithIcon } from '@/components/ui/StatusWithIcon';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/Table';
 import { useConfirmDialog } from '@/hooks/useConfirmDialog';
 import { useDeleteInvite } from '@/hooks/useInvite';
+import { useMeta } from '@/hooks/useMeta';
 import { usePermissions } from '@/hooks/usePermissions';
 import { planHasRbac, SELF_HOSTED_UPGRADE_URL, useApiGetCurrentPlan } from '@/hooks/usePlan';
 import { useToast } from '@/hooks/useToast';
@@ -36,6 +37,7 @@ import { useUser } from '@/hooks/useUser';
 import { globalEnv } from '@/utils/env';
 import { useDeleteTeamUser, usePatchTeamUser, useTeam } from '../../../hooks/useTeam';
 import { useStore } from '../../../store';
+import { EnvironmentAccessSelect } from './EnvironmentAccessSelect';
 import { RoleSelect } from './RoleSelect';
 
 import type { ApiInvitation, ApiTeamUser, ApiUser, Role } from '@nangohq/types';
@@ -44,17 +46,20 @@ const EditRoleDialog: React.FC<{ user: ApiUser; onClose: () => void }> = ({ user
     const env = useStore((state) => state.env);
     const { toast } = useToast();
     const [role, setRole] = useState<Role>(user.role);
+    const [environmentIds, setEnvironmentIds] = useState<number[]>(user.environmentIds ?? []);
     const { mutateAsync: patchTeamUser, isPending } = usePatchTeamUser(env);
     const { data: currentPlan } = useApiGetCurrentPlan(env);
     const hasRBAC = planHasRbac(currentPlan?.data);
 
     const onSubmit = async () => {
-        if (role === user.role) {
+        const nextEnvironmentIds = role === 'administrator' || environmentIds.length === 0 ? null : [...environmentIds].sort((a, b) => a - b);
+        const currentEnvironmentIds = user.environmentIds && user.environmentIds.length > 0 ? [...user.environmentIds].sort((a, b) => a - b) : null;
+        if (role === user.role && JSON.stringify(nextEnvironmentIds) === JSON.stringify(currentEnvironmentIds)) {
             onClose();
             return;
         }
         try {
-            await patchTeamUser({ id: user.id, role });
+            await patchTeamUser({ id: user.id, role, environment_ids: nextEnvironmentIds });
             toast({ title: `${user.name}'s role has been updated`, variant: 'success' });
             onClose();
         } catch {
@@ -88,6 +93,15 @@ const EditRoleDialog: React.FC<{ user: ApiUser; onClose: () => void }> = ({ user
                             <FieldLabel>Role</FieldLabel>
                             <RoleSelect value={role} onChange={setRole} hasRBAC={hasRBAC} triggerClassName="w-full" />
                         </Field>
+                        {hasRBAC && role !== 'administrator' && (
+                            <Field>
+                                <FieldLabel>Environments</FieldLabel>
+                                <EnvironmentAccessSelect role={role} value={environmentIds} onChange={setEnvironmentIds} />
+                                <p className="text-text-secondary text-body-small-regular">
+                                    Limit this role to the selected environments. Leave empty to apply it in every environment.
+                                </p>
+                            </Field>
+                        )}
                     </div>
                 </DialogBody>
                 <DialogFooter>
@@ -182,6 +196,9 @@ export const TeamMembers: React.FC = () => {
                             <TableCell>
                                 <div className="inline-flex items-center gap-2">
                                     <RoleBadge role={user.role} />
+                                    {user.role !== 'administrator' && (
+                                        <EnvironmentAccessBadge environmentIds={user.is_invitation ? user.environment_ids : user.environmentIds} />
+                                    )}
                                     {!hasRBAC && user.role !== 'administrator' && (
                                         <Popover>
                                             <PopoverTrigger asChild>
@@ -316,6 +333,15 @@ export const TeamMembers: React.FC = () => {
             {editingUser && <EditRoleDialog user={editingUser} onClose={() => setEditingUser(null)} />}
         </div>
     );
+};
+
+const EnvironmentAccessBadge: React.FC<{ environmentIds: number[] | null }> = ({ environmentIds }) => {
+    const { data: meta } = useMeta();
+    if (!environmentIds || environmentIds.length === 0) {
+        return null;
+    }
+    const names = (meta?.data.environments ?? []).filter((env) => environmentIds.includes(env.id)).map((env) => env.name);
+    return <Badge variant="outline">{names.length > 0 ? names.join(', ') : `${environmentIds.length} environments`}</Badge>;
 };
 
 export const RoleBadge: React.FC<{ role: Role }> = ({ role }) => {
