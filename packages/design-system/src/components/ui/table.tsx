@@ -25,7 +25,8 @@ const Table = React.forwardRef<HTMLTableElement, TableProps>(({ className, style
                 className={cn(
                     'w-full border-separate border-spacing-0 text-left text-text-default',
                     grid && 'grid',
-                    variant === 'bordered' && 'overflow-hidden rounded-ds-sm border-ds-1 border-border-muted',
+                    // Not overflow-hidden: it would stop a sticky header or row from sticking.
+                    variant === 'bordered' && 'overflow-clip rounded-ds-sm border-ds-1 border-border-muted',
                     className
                 )}
                 style={grid ? { ...style, ['--table-columns' as string]: columns } : style}
@@ -38,11 +39,22 @@ Table.displayName = 'Table';
 
 const HeaderContext = React.createContext(false);
 
-const TableHeader = React.forwardRef<HTMLTableSectionElement, React.ComponentProps<'thead'>>(({ className, ...props }, ref) => {
+export interface TableHeaderProps extends React.ComponentProps<'thead'> {
+    /** Sticks under `--table-sticky-top`. Defaults to on for the default variant. */
+    sticky?: boolean;
+}
+
+const TableHeader = React.forwardRef<HTMLTableSectionElement, TableHeaderProps>(({ className, sticky, ...props }, ref) => {
     const { variant, grid } = React.useContext(TableContext);
+    const isSticky = sticky ?? variant === 'default';
     return (
         <HeaderContext.Provider value={true}>
-            <thead ref={ref} data-slot="table-header" className={cn(grid && 'grid', variant === 'default' && 'sticky top-0 z-10', className)} {...props} />
+            <thead
+                ref={ref}
+                data-slot="table-header"
+                className={cn(grid && 'grid', isSticky && 'sticky top-(--table-sticky-top,0px) z-10', className)}
+                {...props}
+            />
         </HeaderContext.Provider>
     );
 });
@@ -73,33 +85,51 @@ export interface TableRowProps extends React.ComponentProps<'tr'> {
     /** Runs once while set; it must be cleared before it can run again. */
     flash?: boolean;
     offset?: number;
+    /** Grid tables only. Clicks inside it don't reach the row's onClick. */
+    details?: React.ReactNode;
+    /** Cells stick at `--table-sticky-top` plus `--table-header-height`, which the consumer sets. */
+    stickyCells?: boolean;
 }
 
+const RowContext = React.createContext<{ interactive: boolean; selected: boolean; sticky: boolean }>({ interactive: false, selected: false, sticky: false });
+
 const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
-    ({ className, style, interactive = false, selected = false, flash = false, offset, ...props }, ref) => {
+    ({ className, style, interactive = false, selected = false, flash = false, offset, details, stickyCells = false, children, ...props }, ref) => {
         const { variant, grid } = React.useContext(TableContext);
         const inHeader = React.useContext(HeaderContext);
+        const rowContext = React.useMemo(() => ({ interactive, selected, sticky: stickyCells }), [interactive, selected, stickyCells]);
         return (
-            <tr
-                ref={ref}
-                data-slot="table-row"
-                data-selected={selected || undefined}
-                data-flash={flash || undefined}
-                className={cn(
-                    'group/row',
-                    grid && 'grid w-full grid-cols-(--table-columns)',
-                    grid && !inHeader && variant === 'bordered' && 'border-b border-border-muted last:border-b-0',
-                    grid && selected && 'shadow-[inset_2px_0_0_var(--color-text-strong)]',
-                    offset !== undefined && 'absolute top-0 left-0',
-                    interactive && 'cursor-pointer outline-none hover:bg-state-hover',
-                    interactive && grid && 'focus-visible:shadow-[inset_2px_0_0_var(--color-text-strong)]',
-                    selected && 'bg-state-selected hover:bg-state-selected',
-                    flash && 'motion-safe:animate-row-flash',
-                    className
-                )}
-                style={offset === undefined ? style : { ...style, transform: `translateY(${offset}px)` }}
-                {...props}
-            />
+            <RowContext.Provider value={rowContext}>
+                <tr
+                    ref={ref}
+                    data-slot="table-row"
+                    data-selected={selected || undefined}
+                    data-flash={flash || undefined}
+                    className={cn(
+                        'group/row',
+                        grid && 'grid w-full grid-cols-(--table-columns)',
+                        grid && !inHeader && variant === 'bordered' && 'border-b border-border-muted last:border-b-0',
+                        offset !== undefined && 'absolute left-0',
+                        interactive && 'cursor-pointer outline-none',
+                        flash && 'motion-safe:animate-row-flash',
+                        className
+                    )}
+                    // Not a transform: sticky cells ignore it and would stick as if the row sat at the top.
+                    style={offset === undefined ? style : { ...style, top: offset }}
+                    {...props}
+                >
+                    {children}
+                    {details != null && (
+                        <td
+                            data-slot="table-row-details"
+                            className={cn('col-span-full block cursor-auto', variant === 'default' ? 'px-5' : 'px-3')}
+                            onClick={(event) => event.stopPropagation()}
+                        >
+                            {details}
+                        </td>
+                    )}
+                </tr>
+            </RowContext.Provider>
         );
     }
 );
@@ -112,7 +142,9 @@ function cellClasses(variant: TableVariant, grid: boolean, align: CellAlign) {
         'min-w-0 whitespace-nowrap',
         grid ? 'flex items-center' : 'align-middle',
         align === 'end' && (grid ? 'justify-end text-right' : 'text-right'),
-        variant === 'default' ? 'px-2.5 first:pl-5 last:pr-5' : 'px-1 first:pl-3 last:pr-3'
+        variant === 'default'
+            ? 'px-2.5 first:pl-5 last:pr-5 [&:has(+[data-slot=table-row-details])]:pr-5'
+            : 'px-1 first:pl-3 last:pr-3 [&:has(+[data-slot=table-row-details])]:pr-3'
     );
 }
 
@@ -145,6 +177,7 @@ export interface TableCellProps extends Omit<React.ComponentProps<'td'>, 'align'
 
 const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(({ className, fullWidth = false, align = 'start', colSpan, ...props }, ref) => {
     const { variant, grid } = React.useContext(TableContext);
+    const { interactive, selected, sticky } = React.useContext(RowContext);
     return (
         <td
             ref={ref}
@@ -154,8 +187,10 @@ const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(({ clas
                 cellClasses(variant, grid, align),
                 'type-text-regular-sm',
                 variant === 'default' ? 'min-h-9' : 'min-h-8',
-                !grid &&
-                    'group-focus-visible/row:first:shadow-[inset_2px_0_0_var(--color-text-strong)] group-data-selected/row:first:shadow-[inset_2px_0_0_var(--color-text-strong)]',
+                interactive && !selected && 'group-hover/row:bg-state-hover',
+                selected && 'bg-state-selected',
+                sticky && 'sticky top-[calc(var(--table-sticky-top,0px)+var(--table-header-height,0px))] z-[5]',
+                'group-focus-visible/row:first:shadow-[inset_2px_0_0_var(--color-text-strong)] group-data-selected/row:first:shadow-[inset_2px_0_0_var(--color-text-strong)]',
                 !grid && variant === 'default' && 'h-9',
                 !grid && variant === 'bordered' && 'h-8 border-b border-border-muted group-last/row:border-b-0',
                 fullWidth && 'whitespace-normal',

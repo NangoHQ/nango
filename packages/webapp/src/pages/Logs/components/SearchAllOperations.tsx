@@ -14,7 +14,8 @@ import { operationQueryKey } from '../../../hooks/useLogs';
 import { queryClient, useStore } from '../../../store';
 import { track } from '../../../utils/analytics';
 import { APIError, apiFetch } from '../../../utils/api';
-import { expandLogsTypes, slidePeriod } from '../../../utils/logs';
+import { expandLogsTypes } from '../../../utils/logs';
+import { resolveTimeRange, serializeTimeRange } from '../../../utils/timeRange';
 import { computeLogsGridTemplate } from '../column-sizing';
 import { defaultLimit, LOGS_DOCS_URL, refreshInterval, STATUS_PAGE_URL } from '../constants';
 import { useLogsFilterReset, useLogsFilters } from '../filters';
@@ -76,7 +77,8 @@ export const SearchAllOperations: React.FC<Props> = ({
 
     // --- Data fetch
     const [search] = useSearchQueryState();
-    const { isLive, states, types, integrations, connections, syncs, agentSessions, period } = useLogsFilters();
+    const { isLive, states, types, integrations, connections, syncs, agentSessions, range } = useLogsFilters();
+    const period = serializeTimeRange(range);
 
     // We optimize the refresh and memory when the users is waiting for new operations (= scroll is on top)
     const [isScrollTop, setIsScrollTop] = useState(false);
@@ -118,15 +120,8 @@ export const SearchAllOperations: React.FC<Props> = ({
     >({
         queryKey,
         queryFn: async ({ pageParam, signal }) => {
-            let periodCopy: SearchOperations['Body']['period'];
-            // Slide the window automatically when live
-            // We do it only at query time so the URL stays the same
-            if (isLive) {
-                const tmp = slidePeriod({ from: period[0], to: period[1] });
-                periodCopy = { from: tmp.from.toISOString(), to: tmp.to!.toISOString() };
-            } else {
-                periodCopy = { from: new Date(period[0]).toISOString(), to: new Date(period[1]).toISOString() };
-            }
+            const resolved = resolveTimeRange(range);
+            const periodCopy: SearchOperations['Body']['period'] = { from: resolved.from.toISOString(), to: resolved.to.toISOString() };
 
             const res = await apiFetch(`/api/v1/logs/operations?env=${env}`, {
                 method: 'POST',
