@@ -96,7 +96,7 @@ const ConnectUISettingsForm: React.FC<{ saved: ConnectUISettingsValues }> = ({ s
 
     const noPlanAvailable = !globalEnv.features.plan || !plan;
     const canCustomizeTheme = noPlanAvailable ? globalEnv.isEnterprise : (plan?.can_customize_connect_ui_theme ?? false);
-    const canDisableWatermark = noPlanAvailable ? globalEnv.isHosted || globalEnv.isEnterprise : (plan?.can_disable_connect_ui_watermark ?? false);
+    const canDisableWatermark = noPlanAvailable ? globalEnv.isEnterprise : (plan?.can_disable_connect_ui_watermark ?? false);
 
     const sendToPreview = (values: ConnectUISettingsValues | undefined) => {
         if (values) {
