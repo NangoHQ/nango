@@ -83,7 +83,7 @@ export class CatalogReader {
                 continue;
             }
             for (const entry of integration.functions) {
-                const uuid = resolveFunctionUuid(integration.providerConfigKey, entry);
+                const uuid = resolveFunctionUuid(integration.providerConfigKey, entry, integration.symLinkTargetName);
                 if (providersByUuid.has(uuid)) {
                     throw new Error(`Duplicate catalog function UUID '${uuid}' across the catalog`);
                 }
@@ -119,11 +119,11 @@ export class CatalogReader {
     }
 
     private build(provider: string, integration: FlowZeroJson): ProviderCatalog {
-        const folder = integration.symLinkTargetName ?? provider;
-        const actions = loadActions(integration, folder);
+        const canonicalProvider = integration.symLinkTargetName ?? provider;
+        const actions = loadActions(integration, canonicalProvider);
         const functions: CatalogFunctionDefinition[] = (integration.functions ?? []).map((item) => ({
             ...item,
-            uuid: resolveFunctionUuid(provider, item),
+            uuid: resolveFunctionUuid(provider, item, integration.symLinkTargetName),
             source: 'catalog',
             provider,
             sdkVersion: integration.sdkVersion
@@ -149,14 +149,16 @@ export class CatalogReader {
     }
 }
 
-function resolveFunctionUuid(provider: string, entry: CatalogFunctionManifestEntry): string {
+function resolveFunctionUuid(provider: string, entry: CatalogFunctionManifestEntry, aliasOf?: string | null): string {
     if (entry.uuid === undefined) {
         return generateCatalogFunctionUuid({ provider, name: entry.name });
     }
     if (!isCatalogFunctionUuid(entry.uuid)) {
         throw new Error(`Invalid catalog function UUID for '${entry.name}' in provider '${provider}'`);
     }
-    return entry.uuid;
+    // Give aliases distinct UUIDs so lookup resolves to the alias provider, not the canonical one.
+    // Derive the alias UUID from the explicit UUID so renaming the function doesn't change it.
+    return aliasOf ? generateCatalogFunctionUuid({ provider, name: entry.uuid }) : entry.uuid;
 }
 
 function loadActions(integration: FlowZeroJson, folder: string): CatalogAction[] {
