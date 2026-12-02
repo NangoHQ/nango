@@ -57,7 +57,10 @@ export type PatchTeamUser = ApiEndpoint<{
     Path: '/api/v1/team/users/:id';
     Querystring: { env: string };
     Params: { id: number };
-    /** environment_ids: omitted keeps the current list, null or [] removes it. Always cleared for administrators. */
+    /**
+     * environment_ids: omitted keeps the current list, null or [] removes it. Changing someone to administrator clears it,
+     * and a non-empty list for an administrator is rejected with environment_ids_not_allowed_for_administrator.
+     */
     Body: { role: Role; environment_ids?: number[] | null | undefined };
     Error: ApiError<'user_not_found'> | ApiError<'forbidden_self_demotion'> | ApiError<'environment_ids_not_allowed_for_administrator' | 'unknown_environment'>;
     Success: {

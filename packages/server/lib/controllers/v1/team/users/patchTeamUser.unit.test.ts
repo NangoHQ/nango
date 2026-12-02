@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { roles } from '@nangohq/utils';
+import { Ok, roles } from '@nangohq/utils';
 
 import { envs } from '../../../../env.js';
 import { patchTeamUser } from './patchTeamUser.js';
@@ -8,8 +8,9 @@ import { patchTeamUser } from './patchTeamUser.js';
 import type * as NangoUtils from '@nangohq/utils';
 import type { Request, Response } from 'express';
 
-const { mockGetUserByIdAndAccountId, mockUpdateUser } = vi.hoisted(() => {
+const { mockGetEnvironmentsByAccountId, mockGetUserByIdAndAccountId, mockUpdateUser } = vi.hoisted(() => {
     return {
+        mockGetEnvironmentsByAccountId: vi.fn(),
         mockGetUserByIdAndAccountId: vi.fn(),
         mockUpdateUser: vi.fn()
     };
@@ -17,6 +18,7 @@ const { mockGetUserByIdAndAccountId, mockUpdateUser } = vi.hoisted(() => {
 
 vi.mock('@nangohq/shared', () => ({
     productTracking: { track: vi.fn() },
+    environmentService: { getEnvironmentsByAccountId: mockGetEnvironmentsByAccountId },
     userService: {
         getUserByIdAndAccountId: mockGetUserByIdAndAccountId,
         update: mockUpdateUser
@@ -71,5 +73,53 @@ describe('patchTeamUser', () => {
         expect(mockUpdateUser).toHaveBeenCalledWith({ id: 5, role: nonDefaultRole, environment_ids: null });
         expect(status).toHaveBeenCalledWith(200);
         expect(send).toHaveBeenCalledWith({ data: { success: true } });
+    });
+
+    describe('environment lists', () => {
+        function request(body: Record<string, unknown>) {
+            const status = vi.fn().mockReturnThis();
+            const send = vi.fn().mockReturnThis();
+            const req = {
+                params: { id: 5 },
+                body,
+                query: { env: 'dev' },
+                route: { path: '/api/v1/team/users/:id' },
+                originalUrl: '/api/v1/team/users/5',
+                header: vi.fn()
+            } as unknown as Request;
+            const res = { locals: { account: { id: 1 }, user: { id: 2 }, plan: null }, status, send } as unknown as Response;
+            return { req, res, status, send };
+        }
+
+        beforeEach(() => {
+            // Environment 7 was deleted: only 9 and 11 exist.
+            mockGetEnvironmentsByAccountId.mockResolvedValue(Ok([{ id: 9 }, { id: 11 }]));
+            mockGetUserByIdAndAccountId.mockResolvedValue({ id: 5, account_id: 1, role: 'development_full_access', environment_ids: [7, 9] });
+        });
+
+        it('keeps a list that holds a deleted environment when the list is not sent', async () => {
+            const { req, res, status } = request({ role: 'production_support' });
+            await patchTeamUser(req, res, vi.fn());
+            expect(mockUpdateUser).toHaveBeenCalledWith({ id: 5, role: 'production_support', environment_ids: [7, 9] });
+            expect(status).toHaveBeenCalledWith(200);
+        });
+
+        it('accepts a deleted environment the member already has, and rejects a new unknown one', async () => {
+            const kept = request({ role: 'development_full_access', environment_ids: [7, 11] });
+            await patchTeamUser(kept.req, kept.res, vi.fn());
+            expect(mockUpdateUser).toHaveBeenCalledWith({ id: 5, role: 'development_full_access', environment_ids: [7, 11] });
+
+            mockUpdateUser.mockClear();
+            const unknown = request({ role: 'development_full_access', environment_ids: [8] });
+            await patchTeamUser(unknown.req, unknown.res, vi.fn());
+            expect(unknown.status).toHaveBeenCalledWith(400);
+            expect(mockUpdateUser).not.toHaveBeenCalled();
+        });
+
+        it('clears the list when the member becomes an administrator', async () => {
+            const { req, res } = request({ role: 'administrator' });
+            await patchTeamUser(req, res, vi.fn());
+            expect(mockUpdateUser).toHaveBeenCalledWith({ id: 5, role: 'administrator', environment_ids: null });
+        });
     });
 });

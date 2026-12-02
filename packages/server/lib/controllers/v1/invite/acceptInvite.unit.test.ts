@@ -94,4 +94,36 @@ describe('acceptInvite', () => {
         expect(status).toHaveBeenCalledWith(200);
         expect(send).toHaveBeenCalledWith({ data: { success: true } });
     });
+
+    it('gives the member the environments the invitation was limited to', async () => {
+        const invitationId = crypto.randomUUID();
+        mockGetInvitation.mockResolvedValue({
+            token: invitationId,
+            email: 'invitee@example.com',
+            account_id: 3,
+            role: 'development_full_access',
+            environment_ids: [9, 11]
+        });
+
+        const req = {
+            params: { id: invitationId },
+            query: {},
+            route: { path: '/api/v1/invite/:id' },
+            originalUrl: '/api/v1/invite/:id',
+            header: vi.fn(),
+            session: {
+                passport: {},
+                save: vi.fn((callback: (err?: Error) => void) => callback())
+            }
+        } as unknown as Request;
+        const res = {
+            locals: { user: { id: 2, email: 'invitee@example.com' } },
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+        } as unknown as Response;
+
+        await acceptInvite(req, res, vi.fn());
+
+        expect(mockUpdateUser).toHaveBeenCalledWith({ id: 2, account_id: 3, role: 'development_full_access', environment_ids: [9, 11] });
+    });
 });
