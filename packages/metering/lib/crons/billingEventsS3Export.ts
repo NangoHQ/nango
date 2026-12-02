@@ -305,8 +305,6 @@ async function withLock(fn: () => Promise<void>): Promise<void> {
     }
 }
 
-// The body is uploaded as ClickHouse renders it: parsing and re-serializing
-// would change how the Float64 properties print.
 export async function exportMetric({
     client,
     s3,
