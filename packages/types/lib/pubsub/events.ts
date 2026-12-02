@@ -24,6 +24,8 @@ export type LambdaKeepWarmInvokeEvent = EventBase<
         accountId: number;
         environmentId: number;
         provisionedConcurrency: number;
+        /** Warms the agent session's own tenant instead of the account's. */
+        agentSessionId?: string | undefined;
     }
 >;
 
