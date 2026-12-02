@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { Badge, Field, FieldError, Input } from '@nangohq/design-system';
+import { Badge, Button, Field, FieldError, Input } from '@nangohq/design-system';
 
 import { KeyValueInput } from '@/components/patterns/KeyValueInput';
 import { usePermissions } from '@/hooks/usePermissions';
@@ -11,7 +11,7 @@ import { useEnvironment, usePatchEnvironment } from '../../../hooks/useEnvironme
 import { useToast } from '../../../hooks/useToast';
 import { useStore } from '../../../store';
 import { RowErrors, rowErrorsFromApi } from './components/RowErrors';
-import { GrowthFooter, SettingsCard, SettingsDocsLink, SettingsRow } from './components/SettingsCard';
+import { SettingsCard, SettingsDocsLink, SettingsRow, UpgradeFooter } from './components/SettingsCard';
 import { apiErrorMessage, sameRecord } from './utils';
 
 import type { RowError } from './components/RowErrors';
@@ -27,10 +27,11 @@ export const Telemetry: React.FC = () => {
 
     const { data: planData } = useCurrentPlan(env);
     const plan = planData?.plan;
-    const hasOtel = !globalEnv.features.plan || !plan || plan.has_otel;
+    const hasOtel = !globalEnv.features.plan || !plan ? !globalEnv.isHosted : plan.has_otel;
 
     const { can } = usePermissions();
-    const canEdit = can('environment:settings:update') && hasOtel;
+    const canUpdate = can('environment:settings:update');
+    const canEdit = canUpdate && hasOtel;
 
     const savedEndpoint = otlpSettings?.endpoint ?? '';
     const savedHeaders = otlpSettings?.headers ?? {};
@@ -57,6 +58,19 @@ export const Telemetry: React.FC = () => {
         }
     };
 
+    const onStopExporting = async () => {
+        try {
+            await patchEnvironmentAsync({ otlp_endpoint: '', otlp_headers: [] });
+            setEndpoint('');
+            setHeaders({});
+            setErrors([]);
+            setResetKey((k) => k + 1);
+            toast({ title: 'OTel export stopped', variant: 'success' });
+        } catch (err) {
+            toast({ title: apiErrorMessage(err, 'Failed to stop OTel export'), variant: 'error' });
+        }
+    };
+
     return (
         <SettingsCard
             title={
@@ -65,8 +79,17 @@ export const Telemetry: React.FC = () => {
                     {savedEndpoint && <Badge variant="success">Exporting</Badge>}
                 </span>
             }
-            action={<SettingsDocsLink href={SETUP_GUIDE_URL}>Setup guide</SettingsDocsLink>}
-            footer={!hasOtel && <GrowthFooter>OTel export needs the Growth add-on.</GrowthFooter>}
+            action={
+                <div className="flex items-center gap-2">
+                    {!hasOtel && canUpdate && savedEndpoint && (
+                        <Button variant="outline" size="sm" loading={isPending} onClick={() => void onStopExporting()}>
+                            Stop exporting
+                        </Button>
+                    )}
+                    <SettingsDocsLink href={SETUP_GUIDE_URL}>Setup guide</SettingsDocsLink>
+                </div>
+            }
+            footer={!hasOtel && <UpgradeFooter>OTel export needs {globalEnv.isHosted ? 'Enterprise or Nango Cloud' : 'the Growth add-on'}.</UpgradeFooter>}
             dirty={endpointChanged || headersChanged}
             invalid={!!endpointError}
             saving={isPending}
