@@ -2,9 +2,10 @@ import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { useMeta } from '../hooks/useMeta';
+import { usePermissions } from '../hooks/usePermissions';
 import { useUser } from '../hooks/useUser';
 import { useStore } from '../store';
-import { PROD_ENVIRONMENT_NAME } from '../utils/environments';
+import { pickStartingEnvironment } from '../utils/environments';
 
 /**
  * Rendered at `/`. Redirects the user to the right starting route based on
@@ -19,7 +20,7 @@ export const Root: React.FC = () => {
     const { user, loading: isLoadingUser, error: userError } = useUser();
     const { data: metaData } = useMeta(!!user);
     const meta = metaData?.data;
-    const hasDev = meta?.environments.some((e) => e.name === 'dev');
+    const { can } = usePermissions();
 
     useEffect(() => {
         if (isLoadingUser) {
@@ -33,27 +34,26 @@ export const Root: React.FC = () => {
             return;
         }
 
-        if (env === 'dev' && showGettingStarted && !meta.gettingStartedDismissed) {
-            if (!hasDev) {
-                const randomEnv = meta.environments[0]?.name;
-                navigate(`/${randomEnv}`, { replace: true });
-                return;
-            }
+        // Land in an environment the user can access: the last one they used, else dev, else another one.
+        // With none, PrivateRoute shows the unauthorized page.
+        const target =
+            pickStartingEnvironment(meta.environments, (environment) => can('environment:settings:read', environment), env)?.name ??
+            meta.environments[0]?.name ??
+            env;
+
+        // showGettingStarted follows the stored env, which is still dev here when dev is the target.
+        if (target === 'dev' && env === 'dev' && showGettingStarted && !meta.gettingStartedDismissed) {
             navigate('/dev/getting-started');
             return;
         }
 
-        if (location.pathname === '/' && env) {
-            // Redirect to an env that exists; prefer prod (cannot be deleted/renamed)
-            const targetEnv = meta.environments?.some((e) => e.name === env)
-                ? env
-                : (meta.environments?.find((e) => e.name === PROD_ENVIRONMENT_NAME)?.name ?? meta.environments?.[0]?.name ?? env);
-            navigate(`/${targetEnv}`, { replace: true });
+        if (location.pathname === '/') {
+            navigate(`/${target}`, { replace: true });
             return;
         }
 
-        navigate(`/${env}/`);
-    }, [isLoadingUser, userError, user, meta, hasDev, location, env, navigate, showGettingStarted]);
+        navigate(`/${target}/`);
+    }, [isLoadingUser, userError, user, meta, can, location, env, navigate, showGettingStarted]);
 
     return null;
 };
