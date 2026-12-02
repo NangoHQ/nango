@@ -1,4 +1,4 @@
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { deleteIndex, migrateMapping } from '../es/helpers.js';
 import { indexMessages } from '../es/schema.js';
@@ -94,5 +94,20 @@ describe('messages', () => {
         expect(list.items.map((item) => item.level).sort()).toStrictEqual(['error', 'warn']);
         expect(await countMessagesByLevel({ parentId: ctx.id })).toStrictEqual({ debug: 0, info: 2, warn: 1, error: 1 });
         expect(await countMessagesByLevel({ parentId: ctx.id, search: 'info' })).toStrictEqual({ debug: 0, info: 2, warn: 0, error: 0 });
+    });
+});
+
+describe('messages once retention has deleted every index', () => {
+    beforeAll(async () => {
+        await deleteIndex({ prefix: indexMessages.index });
+    });
+    afterAll(async () => {
+        await migrateMapping();
+    });
+
+    it('lists nothing instead of failing', async () => {
+        const list = await listMessages({ limit: 10, parentId: '1' });
+        expect(list.count).toBe(0);
+        expect(list.items).toEqual([]);
     });
 });

@@ -1,4 +1,4 @@
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { nanoid } from '@nangohq/utils';
 
@@ -118,5 +118,19 @@ describe('operations', () => {
 
         const list = await listOperations({ accountId: account.id, environmentId: environment.id, limit: 10, agentSessions: [] });
         expect(list.items.length).toBeGreaterThan(0);
+    });
+});
+
+describe('operations once retention has deleted every index', () => {
+    beforeAll(async () => {
+        await deleteIndex({ prefix: indexOperations.index });
+    });
+    afterAll(async () => {
+        await migrateMapping();
+    });
+
+    it('lists nothing instead of failing', async () => {
+        const list = await listOperations({ accountId: account.id, limit: 10, states: ['all'] });
+        expect(list).toStrictEqual<ListOperations>({ cursor: null, count: 0, items: [] });
     });
 });
