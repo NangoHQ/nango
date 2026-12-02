@@ -24,6 +24,10 @@ export const EnvironmentAccessSelect: React.FC<{
     const selected = useMemo(() => value.map(String).filter((id) => options.some((option) => option.value === id)), [value, options]);
 
     const label = useMemo(() => {
+        // Until the environments load, nothing can be matched, so don't claim "No environments".
+        if (!environments && value.length > 0) {
+            return 'Environments';
+        }
         if (selected.length === 0) {
             return value.length > 0 ? 'No environments' : 'All environments';
         }
@@ -31,7 +35,7 @@ export const EnvironmentAccessSelect: React.FC<{
             return options.find((option) => option.value === selected[0])?.label ?? '1 environment';
         }
         return 'Environments';
-    }, [selected, options, value.length]);
+    }, [environments, selected, options, value.length]);
 
     if (role === 'administrator') {
         return null;

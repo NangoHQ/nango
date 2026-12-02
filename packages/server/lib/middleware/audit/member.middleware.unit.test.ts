@@ -55,6 +55,23 @@ describe('member audit middleware (unit)', () => {
         expect(event?.metadata).toBeUndefined();
     });
 
+    it('member invited: records a valid environment list', async () => {
+        const req = fakeReq({ body: { emails: ['alice@example.com'], role: 'development_full_access', environment_ids: [9, 11] } });
+        const event = await runAudit(auditMemberInvited, req, fakeRes(locals));
+        expect(event?.metadata).toEqual({ role: 'development_full_access', environmentIds: [9, 11] });
+    });
+
+    it.each([
+        ['an empty list', []],
+        ['a decimal id', [9.5]],
+        ['a non-positive id', [0]],
+        ['more than 100 ids', Array.from({ length: 101 }, (_, i) => i + 1)]
+    ])('member invited: %s is not recorded', async (_name, environmentIds) => {
+        const req = fakeReq({ body: { emails: ['alice@example.com'], role: 'development_full_access', environment_ids: environmentIds } });
+        const event = await runAudit(auditMemberInvited, req, fakeRes(locals));
+        expect(event?.metadata).toEqual({ role: 'development_full_access' });
+    });
+
     it('invite revoked: the revoked email is the target, account-scoped', async () => {
         const req = fakeReq({ body: { email: 'revoke-me@example.com' } });
         const event = await runAudit(auditMemberInviteRevoked, req, fakeRes(locals));

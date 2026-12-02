@@ -337,10 +337,11 @@ export const TeamMembers: React.FC = () => {
 
 const EnvironmentAccessBadge: React.FC<{ environmentIds: number[] | null }> = ({ environmentIds }) => {
     const { data: meta } = useMeta();
-    if (!environmentIds || environmentIds.length === 0) {
+    // Wait for the environments to load, or every list would read as "No environments".
+    if (!environmentIds || environmentIds.length === 0 || !meta) {
         return null;
     }
-    const names = (meta?.data.environments ?? []).filter((env) => environmentIds.includes(env.id)).map((env) => env.name);
+    const names = meta.data.environments.filter((env) => environmentIds.includes(env.id)).map((env) => env.name);
     // Ids of deleted environments never match, so a list of only those gives access to none.
     return <Badge variant="outline">{names.length > 0 ? names.join(', ') : 'No environments'}</Badge>;
 };
