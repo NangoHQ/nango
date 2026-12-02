@@ -7943,6 +7943,8 @@ Some providers build their OAuth authorization, token and refresh URLs from conn
 
 If you connect to one of these providers on a custom domain, set `NANGO_OAUTH_HOST_CHECK=log` when you upgrade, look for `OAuth host check failed` warnings in the server logs, then switch back to `enforce`.
 
+Nango no longer decodes and retries a provider URL that comes out invalid after connection config values are inserted into it. If a provider URL that worked before upgrading now fails, set `NANGO_URL_INTERPOLATION=legacy` to restore the previous behavior, and restart the Nango services. The default is `strict`. Under `strict`, Nango logs the warning `URL template produced an invalid URL that NANGO_URL_INTERPOLATION=legacy would accept` with the URL template, but not the values, each time `legacy` would have accepted the URL. `NANGO_OAUTH_HOST_CHECK` still applies under `legacy`.
+
 #### Outbound URL policy (DNS rebinding, private IPs, redirects)
 
 Beyond the hostname denylist, Nango routes every outbound connection on the **proxy**, **customer webhook delivery**, and **`uncontrolledFetch`** paths through DNS-pinning agents that re-validate the *resolved* IP address — closing DNS-rebinding and redirect-to-internal-address SSRF holes. The behavior is controlled by `NANGO_OUTBOUND_URL_POLICY`, a JSON object (applied on top of the denylist). It propagates automatically to runners.
@@ -8085,6 +8087,8 @@ Set the new keys in this order so a rolling deploy keeps accepting in-flight tok
 3. Recycle runners so every live runner can verify both shapes.
 4. Set the server private key, then the jobs private key. Jobs then mints service and workload JWTs. In-flight HMAC task tokens (up to 25 hours) and node tokens on runners that have not been recycled still verify.
 
+Once the jobs private key is set, jobs mints one task token per run, bound to the run's environment, connection, and sync. Runners and Lambda use it to call persist and the API in place of the environment secret key. To stop sending the secret key to runners, set `NANGO_INTERNAL_AUTH_OMIT_SECRET_KEY=true` on jobs, but only after every runner and Lambda function runs a version that supports task tokens. Until then, runners on an older version still need the secret key.
+
 To rotate a key, append the new entry to the public-key JSON array and deploy the verifiers before you switch the minter's key id and private key.
 
 ```yaml
@@ -8113,6 +8117,7 @@ NANGO_INTERNAL_AUTH_JOBS_PUBLIC_KEYS: |
 | `NANGO_INTERNAL_AUTH_SERVER_PRIVATE_KEY` | server only | Unencrypted Ed25519 PKCS8 PEM. Mints tokens for orchestrator. |
 | `NANGO_INTERNAL_AUTH_SERVER_PUBLIC_KEYS` | server, orchestrator | Same JSON array. Must include the server key id on the server process before the private key is set. |
 | `NANGO_INTERNAL_AUTH_REQUIRED` | orchestrator, jobs, runners | Fail closed. Default `false`. Flip independently on orchestrator, then jobs. Runners inherit `REQUIRED` at node start. |
+| `NANGO_INTERNAL_AUTH_OMIT_SECRET_KEY` | jobs | Default `false`. When `true`, jobs removes the environment secret key from the runner payload, so runners use only the task token. Jobs refuses to dispatch a run if the jobs private key is not set. |
 
 #### Custom websockets path
 
