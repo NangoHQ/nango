@@ -7,10 +7,12 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { trackSetupButtonClick } from '../analytics';
 import { pluralize } from '../catalog.utils';
 
+import type { ApiProviderListItem } from '@nangohq/types';
+
 export type ProviderCalloutState =
     | { kind: 'loading' }
     | { kind: 'configured'; integrationIds: string[] }
-    | { kind: 'instant-managed' }
+    | { kind: 'instant-managed'; authMode: ApiProviderListItem['authMode'] }
     | { kind: 'instant-api-key' }
     | { kind: 'instant-mcp' }
     | { kind: 'instant-other' }
@@ -22,9 +24,10 @@ interface ProviderCalloutProps {
     provider: string;
     env: string;
     canAddAnother: boolean;
+    customSetupLabel?: string | undefined;
 }
 
-export const ProviderCallout: React.FC<ProviderCalloutProps> = ({ state, displayName, provider, env, canAddAnother }) => {
+export const ProviderCallout: React.FC<ProviderCalloutProps> = ({ state, displayName, provider, env, canAddAnother, customSetupLabel }) => {
     if (state.kind === 'none') {
         return null;
     }
@@ -69,14 +72,29 @@ export const ProviderCallout: React.FC<ProviderCalloutProps> = ({ state, display
         <Alert variant="neutral" size="wide" cta="button" role="note">
             <Zap data-filled />
             <AlertTitle>Instant setup</AlertTitle>
-            <AlertDescription>{INSTANT_SETUP_COPY[state.kind](displayName)}</AlertDescription>
+            <AlertDescription>{getInstantSetupCopy(state, displayName)}</AlertDescription>
+            {customSetupLabel && canAddAnother && (
+                <AlertActions>
+                    <AlertButtonLink to={`/${env}/catalog/${provider}/add?app=custom`} onClick={() => trackSetupButtonClick(provider, 'callout', 'advanced')}>
+                        {customSetupLabel} <ArrowRight />
+                    </AlertButtonLink>
+                </AlertActions>
+            )}
         </Alert>
     );
 };
 
-const INSTANT_SETUP_COPY: Record<'instant-managed' | 'instant-api-key' | 'instant-mcp' | 'instant-other', (displayName: string) => string> = {
-    'instant-managed': (displayName) => `Use Nango's OAuth app and skip ${displayName}'s developer app review. You can switch to your own app any time.`,
-    'instant-api-key': () => 'Your users will add their own API key when they connect. Nango provides a step-by-step guide for them.',
-    'instant-mcp': (displayName) => `Your users will sign in to ${displayName} when they connect. No developer app needed.`,
-    'instant-other': () => 'Your users will add their own credentials when they connect. Nango provides a step-by-step guide for them.'
-};
+function getInstantSetupCopy(state: Extract<ProviderCalloutState, { kind: `instant-${string}` }>, displayName: string): string {
+    switch (state.kind) {
+        case 'instant-managed': {
+            const app = state.authMode === 'APP' ? 'app' : 'OAuth app';
+            return `Use Nango's ${app} and skip ${displayName}'s developer app review. You can switch to your own app any time.`;
+        }
+        case 'instant-api-key':
+            return 'Your users will add their own API key when they connect. Nango provides a step-by-step guide for them.';
+        case 'instant-mcp':
+            return `Your users will sign in to ${displayName} when they connect. No developer app needed.`;
+        case 'instant-other':
+            return 'Your users will add their own credentials when they connect. Nango provides a step-by-step guide for them.';
+    }
+}

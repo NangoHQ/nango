@@ -26,6 +26,45 @@ export function hasCustomSetup(provider: Pick<ApiProviderListItem, 'authMode' | 
     return provider.preConfigured || provider.authMode === 'MCP_OAUTH2' || provider.authMode === 'MCP_OAUTH2_GENERIC';
 }
 
+export function getCustomSetupLabel(provider: Pick<ApiProviderListItem, 'authMode'>): string {
+    switch (provider.authMode) {
+        case 'OAUTH1':
+        case 'OAUTH2':
+            return 'Add with custom OAuth app';
+        case 'APP':
+            return 'Add with custom app';
+        case 'MCP_OAUTH2':
+            return 'Add with custom scopes';
+        case 'MCP_OAUTH2_GENERIC':
+            return 'Add with custom client';
+        default:
+            return 'Add with custom settings';
+    }
+}
+
+export function getCalloutCustomSetupLabel(provider: Pick<ApiProviderListItem, 'authMode'>): string {
+    if (provider.authMode === 'OAUTH1' || provider.authMode === 'OAUTH2' || provider.authMode === 'APP') {
+        return 'Add with custom app';
+    }
+    return getCustomSetupLabel(provider);
+}
+
+export function getCustomSetupDescription(provider: Pick<ApiProviderListItem, 'authMode' | 'displayName'>): string {
+    switch (provider.authMode) {
+        case 'OAUTH1':
+        case 'OAUTH2':
+            return `Enter the client ID and secret from your ${provider.displayName} app.`;
+        case 'APP':
+            return `Enter the app ID, link and private key from your ${provider.displayName} app.`;
+        case 'MCP_OAUTH2':
+            return 'Choose the scopes your users grant when they connect.';
+        case 'MCP_OAUTH2_GENERIC':
+            return 'Set the name, URI and logo your users see when they connect.';
+        default:
+            return 'Configure the integration before adding it.';
+    }
+}
+
 export function countIntegrationsByProvider(integrations: { provider: string }[]): Map<string, number> {
     const counts = new Map<string, number>();
     for (const integration of integrations) {

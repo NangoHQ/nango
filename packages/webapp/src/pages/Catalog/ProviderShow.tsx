@@ -1,4 +1,4 @@
-import { ArrowUpRight, Zap } from 'lucide-react';
+import { ArrowUpRight, KeyRound, Zap } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -21,7 +21,16 @@ import { useStore } from '@/store';
 import { getDisplayName } from '../Integrations/utils';
 import PageNotFound from '../PageNotFound';
 import { trackSetupButtonClick } from './analytics';
-import { getCategoryLabel, getOneClickSetupBody, getVisibleCategories, hasCustomSetup, isMcp } from './catalog.utils';
+import {
+    getCalloutCustomSetupLabel,
+    getCategoryLabel,
+    getCustomSetupDescription,
+    getCustomSetupLabel,
+    getOneClickSetupBody,
+    getVisibleCategories,
+    hasCustomSetup,
+    isMcp
+} from './catalog.utils';
 import { CatalogFunctions } from './components/CatalogFunctions';
 import { CatalogLogo } from './components/CatalogLogo';
 import { ProviderCallout } from './components/ProviderCallout';
@@ -114,12 +123,17 @@ export const CatalogProviderShow: React.FC = () => {
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="end">
                                     <DropdownMenuItem
+                                        className="max-w-72 items-start"
                                         onSelect={() => {
                                             trackSetupButtonClick(provider.name, source, 'advanced');
-                                            void navigate(`/${env}/catalog/${provider.name}/add`);
+                                            void navigate(`/${env}/catalog/${provider.name}/add?app=custom`);
                                         }}
                                     >
-                                        Advanced…
+                                        <KeyRound className="mt-0.5" />
+                                        <span className="flex flex-col gap-0.5">
+                                            {getCustomSetupLabel(provider)}
+                                            <span className="type-text-regular-xs text-text-muted">{getCustomSetupDescription(provider)}</span>
+                                        </span>
                                     </DropdownMenuItem>
                                 </DropdownMenuContent>
                             </DropdownMenu>
@@ -184,7 +198,14 @@ export const CatalogProviderShow: React.FC = () => {
                 </div>
             </header>
 
-            <ProviderCallout state={calloutState} displayName={provider.displayName} provider={provider.name} env={env} canAddAnother={canSetUp} />
+            <ProviderCallout
+                state={calloutState}
+                displayName={provider.displayName}
+                provider={provider.name}
+                env={env}
+                canAddAnother={canSetUp}
+                customSetupLabel={oneClickSetupBody && hasCustomSetup(provider) ? getCalloutCustomSetupLabel(provider) : undefined}
+            />
 
             {templatesPending ? (
                 <Skeleton className="h-24 w-full" />
@@ -215,7 +236,7 @@ function getCalloutState(provider: ApiProviderListItem, configuredIntegrationIds
         return { kind: 'configured', integrationIds: configuredIntegrationIds };
     }
     if (instantSetup === 'nango-managed-app') {
-        return { kind: 'instant-managed' };
+        return { kind: 'instant-managed', authMode: provider.authMode };
     }
     if (instantSetup === 'no-dev-app') {
         if (provider.authMode === 'MCP_OAUTH2') {
