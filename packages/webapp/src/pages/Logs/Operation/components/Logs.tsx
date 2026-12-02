@@ -218,8 +218,9 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
         }
         const rowRect = row.getBoundingClientRect();
         const viewRect = scrollParent.getBoundingClientRect();
-        // The panel header, the toolbar and the column header above the list stick over the top of the scroll area.
-        const visibleTop = listRef.current?.previousElementSibling?.getBoundingClientRect().bottom ?? viewRect.top;
+        // Where the column header sticks, not where it is now: before the panel scrolls, it sits lower.
+        const header = listRef.current?.previousElementSibling;
+        const visibleTop = header instanceof HTMLElement ? viewRect.top + parseFloat(getComputedStyle(header).top) + header.offsetHeight : viewRect.top;
         if (openId !== toggledId.current) {
             if (rowRect.top < visibleTop) {
                 scrollParent.scrollTop -= visibleTop - rowRect.top;
