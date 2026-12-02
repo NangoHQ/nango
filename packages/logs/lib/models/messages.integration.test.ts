@@ -1,5 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
+import { envs } from '../env.js';
 import { deleteIndex, migrateMapping } from '../es/helpers.js';
 import { indexMessages } from '../es/schema.js';
 import { logContextGetter } from './logContextGetter.js';
@@ -97,7 +98,8 @@ describe('messages', () => {
     });
 });
 
-describe('messages once retention has deleted every index', () => {
+// serverless stores logs in data streams, which retention never removes (and deleteIndex can't delete by prefix)
+describe.skipIf(envs.NANGO_LOGS_PROVIDER === 'ec-serverless')('messages once retention has deleted every index', () => {
     beforeAll(async () => {
         await deleteIndex({ prefix: indexMessages.index });
     });
