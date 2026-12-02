@@ -35,6 +35,7 @@ function setup({ optIn, hasPlan, backend = true }: { optIn: boolean; hasPlan: bo
 describe('audit trail entitlement', () => {
     afterEach(() => {
         flags.hasAuditTrail = false;
+        flags.hasPaidFeaturesWithoutPlan = true;
         planFlag.enabled = true;
         backendFlag.configured = true;
         envs.FLAG_AUDIT_TRAIL_DATA_PLANE_SCOPES = ['read_credentials'];
@@ -47,6 +48,14 @@ describe('audit trail entitlement', () => {
 
             await expect(canRecordAuditTrail(null)).resolves.toBe(true);
             await expect(canAccessAuditTrail(null)).resolves.toBe(true);
+        });
+
+        it('stays off on free self-hosted even when the deployment opted in', async () => {
+            setup({ optIn: true, hasPlan: false });
+            flags.hasPaidFeaturesWithoutPlan = false;
+
+            await expect(canRecordAuditTrail(null)).resolves.toBe(false);
+            await expect(canAccessAuditTrail(null)).resolves.toBe(false);
         });
 
         it('stays off when the deployment opted in with nowhere to keep the trail', async () => {

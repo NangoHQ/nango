@@ -13,9 +13,9 @@ type EntitlementPlan = Partial<Pick<DBPlan, AuditTrailEntitlement>> | null | und
 
 async function isEntitled(loadPlan: () => EntitlementPlan | Promise<EntitlementPlan>, entitlement: AuditTrailEntitlement): Promise<boolean> {
     // No plans layer, so no entitlement to read — the deployment opt-in is the only way in (local dev
-    // sets it, self-hosted does not). Opposite of `hasRbac`, which reads plan-less as unrestricted.
+    // sets it, self-hosted does not).
     if (!flagHasPlan) {
-        return flags.hasAuditTrail && auditBackend.configured;
+        return flags.hasPaidFeaturesWithoutPlan && flags.hasAuditTrail && auditBackend.configured;
     }
     const plan = await loadPlan();
     return plan?.[entitlement] === true;
