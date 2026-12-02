@@ -9,6 +9,7 @@ import { createCustomer, deleteCustomer, deleteCustomerPreview, getCustomerByNam
 import { createInstallationKey, deleteInstallationKey, getInstallationKey, listInstallationKeys, requireInstallationKey } from './installation-key.service.js';
 import { createInstallationLicense, deactivateLicense, getActiveLicense, listLicenses } from './installation-license.service.js';
 import {
+    billableConnectionsOf,
     createInstallation,
     deleteInstallation,
     deleteInstallationPreview,
@@ -99,6 +100,44 @@ describe('installations', () => {
             await createInstallation(db, { customerId: await customer(), name: 'dev', mode: 'byoc', stage: 'development', telemetry: false, alerts: 'slack' })
         ).unwrap();
         expect(created).toMatchObject({ telemetry: false, alerts: 'slack' });
+    });
+
+    it('stores the billable connections when given, with the tag keys in lowercase', async () => {
+        const created = (
+            await createInstallation(db, {
+                customerId: await customer(),
+                name: 'billed',
+                mode: 'byoc',
+                stage: 'production',
+                billableConnections: { tag: 'Organization_ID', skip: { tag: 'Billing_Status', values: ['Dev', 'trial'] } }
+            })
+        ).unwrap();
+        expect(created).toMatchObject({
+            name: 'billed',
+            billable_connections_tag: 'organization_id',
+            billable_connections_skip_tag: 'billing_status',
+            billable_connections_skip_values: ['Dev', 'trial']
+        });
+        expect(billableConnectionsOf(created)).toStrictEqual({ tag: 'organization_id', skip: { tag: 'billing_status', values: ['Dev', 'trial'] } });
+    });
+
+    it('refuses billable connections without a tag key, or a skip without a tag key or tag values, on create and on update', async () => {
+        const base = { customerId: await customer(), name: 'unbilled', mode: 'byoc' as const, stage: 'production' as const };
+        const message = 'billable connections need a tag key, and a skip needs a tag key and at least one tag value';
+
+        for (const billableConnections of [
+            { tag: '' },
+            { tag: 'organization_id', skip: { tag: '', values: ['dev'] } },
+            { tag: 'organization_id', skip: { tag: 'billing_status', values: [] } },
+            { tag: 'organization_id', skip: { tag: 'billing_status', values: [''] } }
+        ]) {
+            const res = await createInstallation(db, { ...base, billableConnections });
+            expect(res.isErr() && res.error.message).toBe(message);
+        }
+        expect((await searchInstallations(db, { customerId: base.customerId })).unwrap()).toStrictEqual([]);
+
+        const updated = await updateInstallation(db, { id: await installation(), billableConnections: { tag: '' } });
+        expect(updated.isErr() && updated.error.message).toBe(message);
     });
 
     it('returns a duplicate name under the same customer as an error', async () => {
@@ -274,6 +313,39 @@ describe('installation updates and deletion', () => {
 
         expect(updated).toMatchObject({ id: created.id, name: 'after', telemetry: false, alerts: 'off', mode: 'byoc', stage: 'production' });
         expect(updated.updated_at.getTime()).toBeGreaterThan(lastWeek.getTime());
+    });
+
+    it('keeps the billable connections on an unrelated update, replaces them as a whole when given, and turns them off on null', async () => {
+        const created = (
+            await createInstallation(db, {
+                customerId: await customer(),
+                name: 'rebilled',
+                mode: 'byoc',
+                stage: 'production',
+                billableConnections: { tag: 'organization_id', skip: { tag: 'billing_status', values: ['dev'] } }
+            })
+        ).unwrap();
+
+        const renamed = (await updateInstallation(db, { id: created.id, name: 'rebilled-2' })).unwrap();
+        expect(billableConnectionsOf(renamed)).toStrictEqual({ tag: 'organization_id', skip: { tag: 'billing_status', values: ['dev'] } });
+
+        const replaced = (await updateInstallation(db, { id: created.id, billableConnections: { tag: 'tenant_id' } })).unwrap();
+        expect(replaced).toMatchObject({
+            id: created.id,
+            name: 'rebilled-2',
+            billable_connections_tag: 'tenant_id',
+            billable_connections_skip_tag: null,
+            billable_connections_skip_values: []
+        });
+
+        const off = (await updateInstallation(db, { id: created.id, billableConnections: null })).unwrap();
+        expect(off).toMatchObject({
+            id: created.id,
+            billable_connections_tag: null,
+            billable_connections_skip_tag: null,
+            billable_connections_skip_values: []
+        });
+        expect(billableConnectionsOf(off)).toBeNull();
     });
 
     it('refuses a rename to a name the customer already uses', async () => {
