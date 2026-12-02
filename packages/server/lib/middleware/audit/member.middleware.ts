@@ -17,7 +17,7 @@ export const auditMemberInvited = auditable<PostInvite>({
         Array.isArray(req.body.emails)
             ? req.body.emails.map((email) => makeTarget('member', email, email)).filter((t): t is AuditTarget => Boolean(t))
             : undefined,
-    metadata: (req) => omitUndefined({ role: nonEmptyString(req.body.role) })
+    metadata: (req) => omitUndefined({ role: nonEmptyString(req.body.role), environmentIds: environmentIdsMetadata(req.body.environment_ids) })
 });
 
 // Accept/decline run under webAuth, so the acting user IS the invited member — the actor is resolved
@@ -56,7 +56,8 @@ export const auditMemberRoleChanged = auditable<PatchTeamUser>({
         }
         return omitUndefined({
             toRole: nonEmptyString(role),
-            fromRole: fromRole ? fromRole : undefined
+            fromRole: fromRole ? fromRole : undefined,
+            environmentIds: environmentIdsMetadata(req.body.environment_ids)
         });
     }
 });
@@ -75,4 +76,15 @@ async function invitingAccount(req: Request<{ id: string }>): Promise<{ id: numb
         return undefined;
     }
     return (await accountService.getAccountById(db.knex, invitation.account_id)) ?? undefined;
+}
+
+/** The requested environment list, as recorded on the audit event. null means the limit was removed. */
+function environmentIdsMetadata(value: unknown): number[] | null | undefined {
+    if (value === null) {
+        return null;
+    }
+    if (Array.isArray(value) && value.every((id) => typeof id === 'number')) {
+        return value as number[];
+    }
+    return undefined;
 }

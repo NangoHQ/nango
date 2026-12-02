@@ -28,8 +28,8 @@ describe('inviteSchema', () => {
     it('accepts distinct emails', () => {
         const res = inviteSchema.safeParse({
             invites: [
-                { email: 'a@b.com', role: 'administrator' },
-                { email: 'c@d.com', role: 'production_support' }
+                { email: 'a@b.com', role: 'administrator', environmentIds: [] },
+                { email: 'c@d.com', role: 'production_support', environmentIds: [] }
             ]
         });
         expect(res.success).toBe(true);
@@ -38,8 +38,8 @@ describe('inviteSchema', () => {
     it('flags a case-insensitive duplicate on the later row', () => {
         const res = inviteSchema.safeParse({
             invites: [
-                { email: 'a@b.com', role: 'administrator' },
-                { email: 'A@B.com', role: 'administrator' }
+                { email: 'a@b.com', role: 'administrator', environmentIds: [] },
+                { email: 'A@B.com', role: 'administrator', environmentIds: [] }
             ]
         });
         expect(res.success).toBe(false);

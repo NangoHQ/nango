@@ -11,4 +11,6 @@ export interface DBInvitation extends Timestamps {
     expires_at: Date;
     accepted: boolean;
     role: Role;
+    /** Environments the role applies in. Null means no limit. Never set for administrators. */
+    environment_ids: number[] | null;
 }

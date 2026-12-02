@@ -337,7 +337,7 @@ web.route('/environment/webhook-signing-key/rotate').post(
     postRotateWebhookSigningKey
 );
 
-web.route('/environment/hmac').get(webAuth, environmentController.getHmacDigest.bind(environmentController));
+web.route('/environment/hmac').get(webAuth, can('environment:connections:update'), environmentController.getHmacDigest.bind(environmentController));
 web.route('/environment/admin-auth').get(webAuth, can('environment:settings:update'), environmentController.getAdminAuthInfo.bind(environmentController));
 
 // Connect
@@ -405,8 +405,8 @@ web.route('/flows/:id/download').get(webAuth, can('environment:functions:read'),
 web.route('/functions/invoke').post(webAuth, can('environment:syncs:execute'), postInvokeFunction);
 
 // Getting Started
-web.route('/getting-started').get(webAuth, getGettingStarted);
-web.route('/getting-started').patch(webAuth, patchGettingStarted);
+web.route('/getting-started').get(webAuth, can('environment:connections:read'), getGettingStarted);
+web.route('/getting-started').patch(webAuth, can('environment:connections:update'), patchGettingStarted);
 web.route('/agent-getting-started').get(webAuth, getAgentGettingStarted);
 web.route('/agent-getting-started/restart').post(webAuth, postAgentGettingStartedRestart);
 web.route('/agent-getting-started/dismiss').post(webAuth, postAgentGettingStartedDismiss);

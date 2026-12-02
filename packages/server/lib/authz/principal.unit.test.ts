@@ -210,3 +210,45 @@ describe('principalCan', () => {
         }
     });
 });
+
+describe('users limited to some environments', () => {
+    const originalFlag = flags.hasAuthRoles;
+    beforeAll(() => {
+        flags.hasAuthRoles = true;
+    });
+    afterAll(() => {
+        flags.hasAuthRoles = originalFlag;
+    });
+
+    const otherDevEnv = { id: 11, account_id: 1, is_production: false } as DBEnvironment;
+    const user = (role: DBUser['role'], environmentIds: number[] | null) => ({ id: 7, role, email: 'a@b.c', environment_ids: environmentIds }) as DBUser;
+
+    it('keeps a contributor to the listed environment', () => {
+        const contributor = user('development_full_access', [9]);
+        expect(principalCan(locals({ environment: devEnv, user: contributor }), 'environment:connections:delete')).toBe(true);
+        expect(principalCan(locals({ environment: otherDevEnv, user: contributor }), 'environment:connections:read')).toBe(false);
+    });
+
+    it('never widens the role: listing production gives a contributor nothing there', () => {
+        const contributor = user('development_full_access', [5]);
+        expect(principalCan(locals({ environment: prodEnv, user: contributor }), 'environment:connections:read')).toBe(false);
+    });
+
+    // The audit trail shows events from every environment.
+    it('drops the account-wide audit trail but keeps other account scopes', () => {
+        const support = user('production_support', [5]);
+        expect(principalCan(locals({ user: support }), 'account:audit_trail:read')).toBe(false);
+        expect(principalCan(locals({ user: support }), 'account:installation:read')).toBe(true);
+        expect(principalCan(locals({ user: user('production_support', null) }), 'account:audit_trail:read')).toBe(true);
+    });
+
+    it('never limits an administrator', () => {
+        const admin = user('administrator', [9]);
+        expect(principalCan(locals({ environment: prodEnv, user: admin }), 'environment:settings:update')).toBe(true);
+    });
+
+    it('applies no limit when RBAC does not', () => {
+        const contributor = user('development_full_access', [9]);
+        expect(principalCan({ account, plan: null, environment: otherDevEnv, user: contributor }, 'environment:connections:delete')).toBe(true);
+    });
+});

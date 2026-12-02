@@ -7,6 +7,11 @@ import type { Target, TargetEnvironment, WhereSelector } from './where.js';
 export interface Grant {
     can: ScopeSelector[];
     where: WhereSelector[];
+    /**
+     * Narrows `where`: when set, the target must also match one of these.
+     * Used to limit a role to specific environments without changing what the role allows.
+     */
+    within?: WhereSelector[];
 }
 
 export interface PrincipalSubject {
@@ -38,7 +43,24 @@ export function authorize(principal: Principal, scope: Scope, target: Target): b
     if (principal.accountId !== target.accountId) {
         return false;
     }
-    return principal.grants.some((grant) => scopeMatches(grant.can, scope) && grant.where.some((where) => whereContains(where, target)));
+    return principal.grants.some(
+        (grant) =>
+            scopeMatches(grant.can, scope) &&
+            grant.where.some((where) => whereContains(where, target)) &&
+            (!grant.within || grant.within.some((where) => whereContains(where, target)))
+    );
+}
+
+/**
+ * Limits every environment grant to the given environments. Account grants are left as they are.
+ * An empty or missing list means no limit.
+ */
+export function limitToEnvironments(grants: readonly Grant[], environmentIds: readonly number[] | null | undefined): readonly Grant[] {
+    if (!environmentIds || environmentIds.length === 0) {
+        return grants;
+    }
+    const within = environmentIds.map((id): WhereSelector => `env:${id}`);
+    return grants.map((grant) => (grant.where.includes('account') ? grant : { ...grant, within }));
 }
 
 /** An account scope needs no environment. An environment scope with none to answer against is a no. */

@@ -1,9 +1,9 @@
-import { authorize, issuedGrant, ROLES, targetForScope } from '@nangohq/authz';
+import { authorize, issuedGrant, limitToEnvironments, ROLES, targetForScope } from '@nangohq/authz';
 import { flagHasPlan, flags } from '@nangohq/utils';
 
 import type { RequestLocals } from '../utils/express.js';
 import type { Grant, Principal, PrincipalSubject, Scope, ScopeSelector, WhereSelector } from '@nangohq/authz';
-import type { ApiKeyPrincipal, Role } from '@nangohq/types';
+import type { ApiKeyPrincipal, DBUser, Role } from '@nangohq/types';
 
 function rbacApplies(locals: { plan?: { has_rbac: boolean } | null }): boolean {
     if (!flags.hasAuthRoles) {
@@ -56,7 +56,7 @@ export function buildPrincipal(locals: Partial<RequestLocals>): Principal | null
         return {
             subject: { type: 'user', id: String(user.id), display: user.email },
             accountId: account.id,
-            grants: grantsForRole(user.role, locals.plan)
+            grants: grantsForUser(user, locals.plan)
         };
     }
 
@@ -71,6 +71,27 @@ export function buildPrincipal(locals: Partial<RequestLocals>): Principal | null
 /** Administrator grants when RBAC does not apply. */
 export function grantsForRole(role: Role, plan?: { has_rbac: boolean } | null): readonly Grant[] {
     return ROLES[rbacApplies({ plan: plan ?? null }) ? role : 'administrator'];
+}
+
+/**
+ * The account scopes a user limited to some environments loses, because they read across every environment.
+ */
+const CROSS_ENVIRONMENT_ACCOUNT_SCOPES: readonly ScopeSelector[] = ['account:audit_trail:read'];
+
+/**
+ * A user's grants: their role, limited to their environments when they have a list.
+ * Administrators are never limited, and nothing is limited when RBAC does not apply.
+ */
+export function grantsForUser(user: Pick<DBUser, 'role' | 'environment_ids'>, plan?: { has_rbac: boolean } | null): readonly Grant[] {
+    const grants = grantsForRole(user.role, plan);
+    if (!rbacApplies({ plan: plan ?? null }) || user.role === 'administrator' || !user.environment_ids || user.environment_ids.length === 0) {
+        return grants;
+    }
+    return limitToEnvironments(grants, user.environment_ids)
+        .map((grant) =>
+            grant.where.includes('account') ? { ...grant, can: grant.can.filter((scope) => !CROSS_ENVIRONMENT_ACCOUNT_SCOPES.includes(scope)) } : grant
+        )
+        .filter((grant) => grant.can.length > 0);
 }
 
 /** `buildPrincipal`, computed once per request and kept on locals for later handlers. */

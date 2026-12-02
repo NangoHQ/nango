@@ -20,4 +20,6 @@ export interface DBUser extends Timestamps {
     account_discovery_pending: boolean;
     account_invitation_requested_at: Date | null;
     role: Role;
+    /** Environments the role applies in. Null means no limit. Never set for administrators. */
+    environment_ids: number[] | null;
 }
