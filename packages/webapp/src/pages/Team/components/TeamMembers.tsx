@@ -38,7 +38,7 @@ import { globalEnv } from '@/utils/env';
 import { useDeleteTeamUser, usePatchTeamUser, useTeam } from '../../../hooks/useTeam';
 import { useStore } from '../../../store';
 import { EnvironmentAccessSelect } from './EnvironmentAccessSelect';
-import { RoleSelect } from './RoleSelect';
+import { roles, RoleSelect } from './RoleSelect';
 
 import type { ApiInvitation, ApiTeamUser, ApiUser, Role } from '@nangohq/types';
 
@@ -347,16 +347,5 @@ const EnvironmentAccessBadge: React.FC<{ environmentIds: number[] | null }> = ({
 };
 
 export const RoleBadge: React.FC<{ role: Role }> = ({ role }) => {
-    const roleLabel = useMemo(() => {
-        switch (role) {
-            case 'production_support':
-                return 'Support';
-            case 'development_full_access':
-                return 'Contributor';
-            default:
-                return 'Full access';
-        }
-    }, [role]);
-
-    return <Badge variant="outline">{roleLabel}</Badge>;
+    return <Badge variant="outline">{roles.find(({ value }) => value === role)?.label ?? 'Full access'}</Badge>;
 };

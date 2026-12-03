@@ -1,6 +1,6 @@
 import type { Timestamps } from '../db.js';
 
-export type Role = 'administrator' | 'production_support' | 'development_full_access';
+export type Role = 'administrator' | 'environment_admin' | 'production_support' | 'development_full_access';
 
 export interface DBUser extends Timestamps {
     id: number;

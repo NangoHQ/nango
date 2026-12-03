@@ -10,6 +10,10 @@ export const ROLES: Record<Role, Grant[]> = {
         { can: ['account:*'], where: ['account'] }
     ],
 
+    // Everything inside environments, production included, and nothing on the account. Meant to be limited to the
+    // environments a team owns: unlike administrator, it holds nothing that could widen its own reach.
+    environment_admin: [{ can: ['environment:*'], where: ['env:*'] }],
+
     production_support: [
         { can: ['environment:*'], where: ['env:non-production'] },
         {
