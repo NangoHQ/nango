@@ -87,7 +87,7 @@ export class Clickhouse {
         }
 
         this.client = client;
-        this.batcher = this.createBatcher('primary', this.insertInto(client, 'primary'));
+        this.batcher = this.createBatcher('primary', this.createInsert(client, 'primary'));
 
         const mirror = clickhouseMirror(
             mirrorUrl,
@@ -95,7 +95,7 @@ export class Clickhouse {
             () => getFlags().isClickhouseMirrorEnabled()
         );
         if (mirror?.client) {
-            const insert = this.insertInto(mirror.client, 'mirror');
+            const insert = this.createInsert(mirror.client, 'mirror');
             this.mirror = {
                 client: mirror.client,
                 // Switched off, the mirror drains its queue without inserting.
@@ -108,7 +108,7 @@ export class Clickhouse {
         }
     }
 
-    private insertInto(client: ClickHouseClient, target: 'primary' | 'mirror'): Insert {
+    private createInsert(client: ClickHouseClient, target: 'primary' | 'mirror'): Insert {
         return async (events, { retryKey }) => {
             try {
                 await client.insert({
