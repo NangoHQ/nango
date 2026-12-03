@@ -690,7 +690,7 @@ Requires an API key with the `environment:agent_sessions:write` scope, the same 
 }
 ```
 
-Termination revokes the session token. New MCP requests return `401`, and calls already in progress can finish.
+Termination revokes the session token. New MCP requests return `401`, and calls already in progress can finish. Tool results the session [stored](/guides/agent-sessions/meta-tools#nango_query_result) are deleted.
 
 Repeating the request returns the original `ended_at` and `reason`. An unknown session or a session in another environment returns `404`.
 
@@ -915,6 +915,7 @@ Enabled meta tools appear in the session's MCP tool list alongside pinned tools.
 | [`nango_execute`](#nango_execute) | Runs a session tool by name | On |
 | [`nango_proxy`](#nango_proxy) | Makes an authenticated request to a provider API | Off |
 | [`nango_create_connection`](#nango_create_connection) | Creates a link to connect or reauthorize an integration | Off |
+| [`nango_query_result`](#nango_query_result) | Runs JavaScript over a stored tool result | Off |
 
 Use `meta_tools` when you create a session to enable or disable individual tools.
 
@@ -1014,6 +1015,34 @@ To reuse the connection in a later session for Acme, match `organization_id: acm
 Connections can stop working when tokens expire and can't be refreshed, or when the user revokes access. Pass `reconnect: true` to create a reauthorization link for an integration already connected in the session. Once the user reauthorizes, the agent can resume using the integration's tools in the same session. The connection keeps its ID, tags, and metadata.
 
 See [Build re-authorization](/guides/auth/setup#build-reauthorization) for the general Nango flow.
+
+## nango_query_result
+
+Keep large tool results out of the agent's context. Instead of reading a long response, the agent runs JavaScript over it and gets back only what it needs, such as a filtered list, a count, or a few fields.
+
+```json
+{ "meta_tools": { "nango_query_result": true } }
+```
+
+With `nango_query_result` enabled, results from `nango_execute`, pinned tools, [MCP server tools](/guides/agent-sessions/toolsets#mcp-server-tools), and `nango_proxy` are stored for the session and come back with a `result_id`:
+
+- A result up to 8 KB comes back in full.
+- A larger result comes back as its shape and a sample of its first items. The agent calls `nango_query_result` with the `result_id` and code that reads the result.
+- What the code returns comes back with a `result_id` of its own, so the agent can query it again.
+- Failed calls and results over 2 MB are not stored. They come back in full, as without `nango_query_result`.
+- For `nango_proxy`, only the response body is stored. The status and headers come back as they are.
+
+The code runs with the JavaScript built-ins only: no network, no imports, and no Nango SDK. Each query appears in Nango logs. Errors tell the agent what to fix, such as code that does not parse or returns too much.
+
+| Limit | Value |
+| --- | --- |
+| Largest result returned in full | 8 KB |
+| Largest result stored | 2 MB |
+| Largest code | 8,192 characters |
+| Longest query | 2 minutes |
+| Largest query output | 2 MB |
+
+Stored results last for the session, and a `result_id` works only in the session that returned it. Terminating a session deletes its results right away. An expired session's results are deleted shortly after it expires.
 
 ## Auth
 
