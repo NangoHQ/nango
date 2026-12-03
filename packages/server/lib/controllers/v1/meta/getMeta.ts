@@ -38,6 +38,7 @@ export const getMeta = asyncWrapper<GetMeta>(async (req, res) => {
             toolsCatalog: await getFlags().hasCatalogTools(account.uuid),
             accountGroup: accountGroupProperties(account, plan),
             agentPlayground: await getAgentPlaygroundAvailability(account.uuid),
+            environmentRoles: await getFlags().hasEnvironmentRoles(account.uuid),
             hasBaa: account.has_baa
         }
     });

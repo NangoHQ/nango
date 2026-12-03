@@ -6434,7 +6434,7 @@ Any environment can be designated as a production environment. This affects how 
 2. Toggle the **Production environment** switch
 
 <Info>
-Only **Full Access** team members can toggle the production flag. Once an environment is marked as production, **Support** members get read-only access to it, and **Contributor** members lose access entirely. **Environment admin** members keep full access.
+Only **Full Access** team members can toggle the production flag. Once an environment is marked as production, **Support** members get read-only access to it, and **Contributor** members lose access entirely.
 </Info>
 
 By default, the `prod` environment created with your account is already marked as production.
@@ -6697,25 +6697,15 @@ Each [environment](/guides/platform/environments) is fully isolated — separate
 
 Roles govern what each team member can see and change.
 
-| | **Full Access** | **Environment admin** | **Support** | **Contributor** |
-| - | - | - | - | - |
-| **Designed for** | Account admins | Running one or more environments, such as a team's own | Monitoring production without changing it | Developers working outside production |
-| Non-production: read, write, delete | ✓ | ✓ | ✓ | ✓ |
-| Production: read non-sensitive data, trigger syncs | ✓ | ✓ | ✓ | — |
-| Production: view API keys & credentials, write, delete | ✓ | ✓ | — | — |
-| Manage team, billing, environments | ✓ | — | — | — |
+| | **Full Access** | **Support** | **Contributor** |
+| - | - | - | - |
+| **Designed for** | Admins and production operators | Monitoring production without changing it | Developers working outside production |
+| Non-production: read, write, delete | ✓ | ✓ | ✓ |
+| Production: read non-sensitive data, trigger syncs | ✓ | ✓ | — |
+| Production: view API keys & credentials, write, delete | ✓ | — | — |
+| Manage team, billing, environments | ✓ | — | — |
 
 **Full Access** is the default for just-in-time provisioning via SSO, and every account needs at least one. Manual invitations let you pick the role.
-
-#### Limiting a role to specific environments
-
-You can limit an **Environment admin**, **Support** or **Contributor** member to specific environments when you invite them or edit their role. They then only get their role's access in those environments, and none in the others. Leave the list empty to apply the role in every environment.
-
-The list only narrows the role. For example, a **Contributor** limited to a production environment still has no access to it, because Contributors have no production access.
-
-A common setup is one environment per team, with an **Environment admin** limited to their team's environment. They can manage its integrations, connections and settings, but can't see other teams' environments.
-
-**Full Access** members always have access to every environment. Members limited to some environments can't see the audit trail, because it covers every environment. New environments aren't added to anyone's list automatically.
 
 <Info>
 Roles apply to the dashboard only. They do not affect API authentication: any caller with a valid API key retains the access that key grants.

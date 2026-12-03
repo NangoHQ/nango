@@ -1,4 +1,4 @@
-import { authorize, issuedGrant, limitToEnvironments, ROLES, targetForScope } from '@nangohq/authz';
+import { authorize, isEnvironmentRole, issuedGrant, limitToEnvironments, ROLES, targetForScope } from '@nangohq/authz';
 import { flagHasPlan, flags } from '@nangohq/utils';
 
 import type { RequestLocals } from '../utils/express.js';
@@ -74,24 +74,19 @@ export function grantsForRole(role: Role, plan?: { has_rbac: boolean } | null): 
 }
 
 /**
- * The account scopes a user limited to some environments loses, because they read across every environment.
- */
-const CROSS_ENVIRONMENT_ACCOUNT_SCOPES: readonly ScopeSelector[] = ['account:audit_trail:read'];
-
-/**
- * A user's grants: their role, limited to their environments when they have a list.
- * Administrators are never limited, and nothing is limited when RBAC does not apply.
+ * A user's grants. An environment role applies only in the user's listed environments, and in none without a list.
+ * Other roles ignore the list. Nothing is limited when RBAC does not apply, because every user is then an administrator.
  */
 export function grantsForUser(user: Pick<DBUser, 'role' | 'environment_ids'>, plan?: { has_rbac: boolean } | null): readonly Grant[] {
     const grants = grantsForRole(user.role, plan);
-    if (!rbacApplies({ plan: plan ?? null }) || user.role === 'administrator' || !user.environment_ids || user.environment_ids.length === 0) {
+    if (!rbacApplies({ plan: plan ?? null }) || !isEnvironmentRole(user.role)) {
         return grants;
     }
-    return limitToEnvironments(grants, user.environment_ids)
-        .map((grant) =>
-            grant.where.includes('account') ? { ...grant, can: grant.can.filter((scope) => !CROSS_ENVIRONMENT_ACCOUNT_SCOPES.includes(scope)) } : grant
-        )
-        .filter((grant) => grant.can.length > 0);
+    // Fail closed: an empty list would otherwise mean no limit.
+    if (!user.environment_ids || user.environment_ids.length === 0) {
+        return [];
+    }
+    return limitToEnvironments(grants, user.environment_ids);
 }
 
 /** `buildPrincipal`, computed once per request and kept on locals for later handlers. */

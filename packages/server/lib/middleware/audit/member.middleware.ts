@@ -58,9 +58,8 @@ export const auditMemberRoleChanged = auditable<PatchTeamUser>({
         return omitUndefined({
             toRole: nonEmptyString(role),
             fromRole: fromRole ? fromRole : undefined,
-            // Changing someone to administrator clears their list even when none was sent.
-            environmentIds:
-                req.body.role === 'administrator' && req.body.environment_ids === undefined ? null : environmentIdsMetadata(req.body.environment_ids)
+            // Changing away from an environment role clears the list; fromRole and toRole already show that.
+            environmentIds: environmentIdsMetadata(req.body.environment_ids)
         });
     }
 });

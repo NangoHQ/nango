@@ -1,5 +1,6 @@
 import * as z from 'zod';
 
+import { isEnvironmentRole } from '@nangohq/authz';
 import db from '@nangohq/database';
 import { expirePreviousInvitations, inviteEmail, productTracking, userService } from '@nangohq/shared';
 import { requireEmptyQuery, roles, zodErrorToHTTP } from '@nangohq/utils';
@@ -7,7 +8,7 @@ import { requireEmptyQuery, roles, zodErrorToHTTP } from '@nangohq/utils';
 import { envs } from '../../../env.js';
 import { sendInviteEmail } from '../../../helpers/email.js';
 import { asyncWrapper } from '../../../utils/asyncWrapper.js';
-import { environmentIdsMessage, hasRbac, resolveEnvironmentIds } from '../../../utils/rbac.js';
+import { environmentIdsMessage, environmentRolesEnabled, hasRbac, resolveEnvironmentIds } from '../../../utils/rbac.js';
 
 import type { PostInvite } from '@nangohq/types';
 
@@ -46,6 +47,11 @@ export const postInvite = asyncWrapper<PostInvite>(async (req, res) => {
 
     if (!hasRbacRes.value && effectiveRole !== 'administrator') {
         res.status(403).send({ error: { code: 'feature_disabled', message: 'Role-based access control requires the Growth add-on' } });
+        return;
+    }
+
+    if (isEnvironmentRole(effectiveRole) && !(await environmentRolesEnabled(account))) {
+        res.status(403).send({ error: { code: 'feature_disabled', message: 'Environment roles are not available for this team' } });
         return;
     }
 

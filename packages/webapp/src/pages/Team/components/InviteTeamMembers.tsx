@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Controller, useFieldArray, useForm } from 'react-hook-form';
 import { useSearchParams } from 'react-router-dom';
 
+import { isEnvironmentRole } from '@nangohq/authz';
 import {
     Button,
     Card,
@@ -73,7 +74,7 @@ export const InviteTeamMembers = () => {
                 inviteAsync({
                     emails: [row.email],
                     role: row.role,
-                    ...(row.role !== 'administrator' && row.environmentIds.length > 0 ? { environment_ids: row.environmentIds } : {})
+                    ...(isEnvironmentRole(row.role) ? { environment_ids: row.environmentIds } : {})
                 })
             )
         );
@@ -144,15 +145,18 @@ export const InviteTeamMembers = () => {
                                                     <RoleSelect value={field.value} onChange={field.onChange} hasRBAC={hasRBAC} triggerClassName="w-full" />
                                                 )}
                                             />
-                                            <Controller
+                                            <FormField
                                                 control={form.control}
                                                 name={`invites.${index}.environmentIds`}
                                                 render={({ field }) => (
-                                                    <EnvironmentAccessSelect
-                                                        role={form.watch(`invites.${index}.role`)}
-                                                        value={field.value}
-                                                        onChange={field.onChange}
-                                                    />
+                                                    <FormItem>
+                                                        <EnvironmentAccessSelect
+                                                            role={form.watch(`invites.${index}.role`)}
+                                                            value={field.value}
+                                                            onChange={field.onChange}
+                                                        />
+                                                        <FormMessage />
+                                                    </FormItem>
                                                 )}
                                             />
                                         </div>
