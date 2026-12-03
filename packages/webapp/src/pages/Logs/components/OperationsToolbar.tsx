@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupKbd, LinkButton, StatusIndicator } from '@nangohq/design-system';
 
 import { TimeRangePicker } from '@/components/patterns/TimeRangePicker';
-import { FilterMenu } from '@/components/ui/FilterMenu';
+import { FilterMenu, toggled } from '@/components/ui/FilterMenu';
 import { FilterTrigger } from '@/components/ui/FilterTrigger';
 import { useSearchQueryState } from '@/hooks/useSearchQueryState';
 import { globalEnv } from '@/utils/env';
@@ -19,7 +19,7 @@ import { groupState, toggleGroup, toggleSubtype, typeLabel } from '../typeFilter
 import { CopyRangeLink } from './CopyRangeLink';
 import { MoreFilters } from './MoreFilters';
 import { OperationStatus } from './OperationStatus';
-import { RemoteFilterMenu, toggled } from './RemoteFilterMenu';
+import { RemoteFilterMenu } from './RemoteFilterMenu';
 
 import type { LogsState, LogsType } from '../constants';
 import type { MoreFilter } from './MoreFilters';
