@@ -17,6 +17,7 @@ export {
     TOP_N_BREAKDOWN_DEFAULT,
     TOP_N_BREAKDOWN_PAGE_SIZE
 } from './clickhouse/clickhouse.query.js';
+export type { ClickHouseClient } from '@clickhouse/client';
 export { clickhouseClient } from './clickhouse/config.js';
 export { migrate } from './clickhouse/migrate.js';
 

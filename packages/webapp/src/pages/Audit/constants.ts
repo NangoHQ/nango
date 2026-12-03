@@ -1,7 +1,7 @@
 // Relative, not `@/`: the root vitest config has no alias, and this module is reachable from a unit test.
 import { formatKeyToLabel } from '../../utils/utils';
 
-import type { FilterOption } from '@/components/patterns/FilterMultiSelect';
+import type { FilterMenuOption } from '@/components/ui/FilterMenu';
 import type { ApiAuditTrailEvent, AuditAction, AuditActionOf, AuditEventKey, AuditResource } from '@nangohq/types';
 
 /**
@@ -53,37 +53,42 @@ const resourceLabels: Record<AuditResource, string> = {
     agent_session: 'Agent session'
 };
 
-export const ALL = 'all';
-
-export type ResourceFilter = AuditResource | typeof ALL;
-export type ActionFilter = AuditAction | typeof ALL;
-
 const allResources = Object.keys(actionsByResource) as AuditResource[];
 
 const byLabel = (a: { label: string }, b: { label: string }) => a.label.localeCompare(b.label);
 
-export const resourceOptions: FilterOption<ResourceFilter>[] = [
-    { value: ALL, label: 'All' },
-    ...allResources.map((resource) => ({ value: resource, label: resourceLabels[resource] })).sort(byLabel)
+export const resourceOptions: FilterMenuOption[] = allResources.map((resource) => ({ value: resource, label: resourceLabels[resource] })).sort(byLabel);
+
+// `all` is accepted so links written before an empty filter meant "all" still load.
+export const resourceValues: (AuditResource | 'all')[] = ['all', ...allResources];
+export const actionValues: (AuditAction | 'all')[] = [
+    'all',
+    ...new Set(allResources.flatMap((resource) => actionsByResource[resource] as readonly AuditAction[]))
 ];
 
-export const resourceValues: ResourceFilter[] = [ALL, ...allResources];
-export const actionValues: ActionFilter[] = [ALL, ...new Set(allResources.flatMap((resource) => actionsByResource[resource] as readonly AuditAction[]))];
+export function withoutAll<T extends string>(values: (T | 'all')[]): T[] {
+    return values.filter((value): value is T => value !== 'all');
+}
 
-export function actionOptionsForResources(resources: AuditResource[]): FilterOption<ActionFilter>[] {
+export function actionsForResources(resources: AuditResource[]): Set<AuditAction> {
     const scope = resources.length ? resources : allResources;
-    const actions = new Set(scope.flatMap((resource) => actionsByResource[resource] as readonly AuditAction[]));
-    const options = [...actions]
+    return new Set(scope.flatMap((resource) => actionsByResource[resource] as readonly AuditAction[]));
+}
+
+export function actionOptionsForResources(resources: AuditResource[]): FilterMenuOption[] {
+    return [...actionsForResources(resources)]
         .map((action) => ({
             value: action,
             label: formatKeyToLabel(action),
             ...(action === 'webhook_urls_changed' && {
-                tooltip:
-                    'Historical events only. New webhook URL and subscription changes appear under Environment · Updated. Select both actions to include older and newer changes.'
+                hint: 'Historical events only. New webhook URL and subscription changes appear under Environment · Updated. Select both actions to include older and newer changes.'
             })
         }))
         .sort(byLabel);
-    return [{ value: ALL, label: 'All' }, ...options];
+}
+
+export function resourceLabel(resource: AuditResource): string {
+    return resourceLabels[resource];
 }
 
 function selectionLabel<T>(values: T[], toLabel: (value: T) => string): string {
