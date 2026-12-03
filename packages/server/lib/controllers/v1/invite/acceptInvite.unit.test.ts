@@ -101,7 +101,7 @@ describe('acceptInvite', () => {
             token: invitationId,
             email: 'invitee@example.com',
             account_id: 3,
-            role: 'development_full_access',
+            role: 'environment_viewer',
             environment_ids: [9, 11]
         });
 
@@ -124,6 +124,6 @@ describe('acceptInvite', () => {
 
         await acceptInvite(req, res, vi.fn());
 
-        expect(mockUpdateUser).toHaveBeenCalledWith({ id: 2, account_id: 3, role: 'development_full_access', environment_ids: [9, 11] });
+        expect(mockUpdateUser).toHaveBeenCalledWith({ id: 2, account_id: 3, role: 'environment_viewer', environment_ids: [9, 11] });
     });
 });

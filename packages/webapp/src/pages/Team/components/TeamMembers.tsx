@@ -2,6 +2,7 @@ import { ArrowUpRight, Ellipsis, ExternalLink, Trash2, TriangleAlert, X } from '
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 
+import { isEnvironmentRole } from '@nangohq/authz';
 import {
     Badge,
     Button,
@@ -51,8 +52,13 @@ const EditRoleDialog: React.FC<{ user: ApiUser; onClose: () => void }> = ({ user
     const { data: currentPlan } = useApiGetCurrentPlan(env);
     const hasRBAC = planHasRbac(currentPlan?.data);
 
+    const needsEnvironments = isEnvironmentRole(role) && environmentIds.length === 0;
+
     const onSubmit = async () => {
-        const nextEnvironmentIds = role === 'administrator' || environmentIds.length === 0 ? null : [...environmentIds].sort((a, b) => a - b);
+        if (needsEnvironments) {
+            return;
+        }
+        const nextEnvironmentIds = isEnvironmentRole(role) ? [...environmentIds].sort((a, b) => a - b) : null;
         const currentEnvironmentIds = user.environmentIds && user.environmentIds.length > 0 ? [...user.environmentIds].sort((a, b) => a - b) : null;
         if (role === user.role && JSON.stringify(nextEnvironmentIds) === JSON.stringify(currentEnvironmentIds)) {
             onClose();
@@ -93,12 +99,12 @@ const EditRoleDialog: React.FC<{ user: ApiUser; onClose: () => void }> = ({ user
                             <FieldLabel>Role</FieldLabel>
                             <RoleSelect value={role} onChange={setRole} hasRBAC={hasRBAC} triggerClassName="w-full" />
                         </Field>
-                        {hasRBAC && role !== 'administrator' && (
+                        {hasRBAC && isEnvironmentRole(role) && (
                             <Field>
                                 <FieldLabel>Environments</FieldLabel>
                                 <EnvironmentAccessSelect role={role} value={environmentIds} onChange={setEnvironmentIds} />
                                 <p className="text-text-secondary text-body-small-regular">
-                                    Limit this role to the selected environments. Leave empty to apply it in every environment.
+                                    This role applies only in the selected environments. New environments aren&apos;t added automatically.
                                 </p>
                             </Field>
                         )}
@@ -110,7 +116,7 @@ const EditRoleDialog: React.FC<{ user: ApiUser; onClose: () => void }> = ({ user
                             Cancel
                         </Button>
                     </DialogClose>
-                    <Button variant="primary" size="sm" onClick={onSubmit} loading={isPending}>
+                    <Button variant="primary" size="sm" onClick={onSubmit} loading={isPending} disabled={needsEnvironments}>
                         Save changes
                     </Button>
                 </DialogFooter>
@@ -196,7 +202,7 @@ export const TeamMembers: React.FC = () => {
                             <TableCell>
                                 <div className="inline-flex items-center gap-2">
                                     <RoleBadge role={user.role} />
-                                    {hasRBAC && user.role !== 'administrator' && (
+                                    {hasRBAC && isEnvironmentRole(user.role) && (
                                         <EnvironmentAccessBadge environmentIds={user.is_invitation ? user.environment_ids : user.environmentIds} />
                                     )}
                                     {!hasRBAC && user.role !== 'administrator' && (

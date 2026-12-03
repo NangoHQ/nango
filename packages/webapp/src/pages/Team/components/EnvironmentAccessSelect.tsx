@@ -1,13 +1,15 @@
 import { useMemo } from 'react';
 
+import { isEnvironmentRole } from '@nangohq/authz';
+
 import { MultiSelect } from '@/components/ui/MultiSelect';
 import { useMeta } from '@/hooks/useMeta';
 
 import type { Role } from '@nangohq/types';
 
 /**
- * Picks the environments a non-admin role applies in. Nothing selected means every environment the role reaches.
- * Administrators can't be limited, so the picker only renders for other roles.
+ * Picks the environments an environment role applies in. It needs at least one; other roles can't have any,
+ * so the picker only renders for environment roles.
  */
 export const EnvironmentAccessSelect: React.FC<{
     role: Role;
@@ -20,7 +22,7 @@ export const EnvironmentAccessSelect: React.FC<{
     const options = useMemo(() => (environments ?? []).map((env) => ({ value: String(env.id), label: env.name })), [environments]);
 
     // Only ids of existing environments are shown. Ids of deleted ones stay in `value` until the next change: they
-    // never match, and dropping them could empty the list, which would remove the limit.
+    // never match, so keeping them is harmless.
     const selected = useMemo(() => value.map(String).filter((id) => options.some((option) => option.value === id)), [value, options]);
 
     const label = useMemo(() => {
@@ -29,7 +31,7 @@ export const EnvironmentAccessSelect: React.FC<{
             return 'Environments';
         }
         if (selected.length === 0) {
-            return value.length > 0 ? 'No environments' : 'All environments';
+            return value.length > 0 ? 'No environments' : 'Select environments';
         }
         if (selected.length === 1) {
             return options.find((option) => option.value === selected[0])?.label ?? '1 environment';
@@ -37,7 +39,7 @@ export const EnvironmentAccessSelect: React.FC<{
         return 'Environments';
     }, [environments, selected, options, value.length]);
 
-    if (role === 'administrator') {
+    if (!isEnvironmentRole(role)) {
         return null;
     }
 

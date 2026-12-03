@@ -35,6 +35,18 @@ describe('inviteSchema', () => {
         expect(res.success).toBe(true);
     });
 
+    it('requires at least one environment for an environment role only', () => {
+        const res = inviteSchema.safeParse({
+            invites: [
+                { email: 'a@b.com', role: 'environment_admin', environmentIds: [] },
+                { email: 'c@d.com', role: 'production_support', environmentIds: [] },
+                { email: 'e@f.com', role: 'environment_viewer', environmentIds: [9] }
+            ]
+        });
+        expect(res.success).toBe(false);
+        expect(res.error?.issues.map((issue) => issue.path)).toEqual([['invites', 0, 'environmentIds']]);
+    });
+
     it('flags a case-insensitive duplicate on the later row', () => {
         const res = inviteSchema.safeParse({
             invites: [

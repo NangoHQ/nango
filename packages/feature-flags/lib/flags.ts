@@ -102,6 +102,13 @@ export function buildFlags(client: FeatureFlagsClient) {
         allowUnauthorizedAirtableWebhook(accountUuid: string) {
             return client.isEnabled('allow-unauthorized-airtable-webhook', { targetingKey: accountUuid, accountUuid }, false);
         },
+        /**
+         * Whether this account can assign environment roles (environment admin, reader and viewer), which apply only in
+         * the environments listed on the member. Default `false`.
+         */
+        hasEnvironmentRoles(accountUuid: string) {
+            return client.isEnabled('environment-roles', { targetingKey: accountUuid, accountUuid }, false);
+        },
         isAgentPlaygroundEnabled(accountUuid: string) {
             return client.isEnabled('agent-playground', { targetingKey: accountUuid, accountUuid }, false);
         },
