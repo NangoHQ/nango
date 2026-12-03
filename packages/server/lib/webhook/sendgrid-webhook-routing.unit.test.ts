@@ -1,11 +1,13 @@
 import crypto from 'node:crypto';
 
+import qs from 'qs';
 import { describe, expect, it, vi } from 'vitest';
 
 import { logContextGetter } from '@nangohq/logs';
 import { seeders } from '@nangohq/shared';
 import { getTestConfig } from '@nangohq/shared/lib/seeders/config.seeder.js';
 
+import { connectionIdSchema } from '../helpers/validation.js';
 import { InternalNango } from './internal-nango.js';
 import route from './sendgrid-webhook-routing.js';
 
@@ -13,10 +15,16 @@ import type { SendGridWebhookPayload } from './sendgrid-webhook-routing.js';
 
 const CONNECTION_ID = 'my-connection-id';
 const QUERY = { nangoConnectionId: CONNECTION_ID };
+// Allowed by connectionIdSchema.
+const AWKWARD_CONNECTION_ID = 'tenant:1/a b@x+y';
 
 function keyPair(namedCurve = 'prime256v1') {
     const { publicKey, privateKey } = crypto.generateKeyPairSync('ec', { namedCurve });
-    return { privateKey, verificationKey: publicKey.export({ format: 'der', type: 'spki' }).toString('base64') };
+    return {
+        privateKey,
+        verificationKey: publicKey.export({ format: 'der', type: 'spki' }).toString('base64'),
+        pem: publicKey.export({ format: 'pem', type: 'spki' }) as string
+    };
 }
 
 const OURS = keyPair();
@@ -33,8 +41,8 @@ function getNangoMock({ verificationKey = OURS.verificationKey as unknown, conne
     });
     const getConnection = vi
         .spyOn(nango, 'getConnectionForWebhook')
-        .mockResolvedValue(
-            connectionExists ? { connectionId: CONNECTION_ID, metadata: verificationKey !== null ? { webhookSecret: verificationKey } : null } : null
+        .mockImplementation((connectionId: string) =>
+            Promise.resolve(connectionExists ? { connectionId, metadata: verificationKey !== null ? { webhookSecret: verificationKey } : null } : null)
         );
     const execute = vi.spyOn(nango, 'executeScriptForWebhooks').mockResolvedValue({ connectionIds: [CONNECTION_ID], connectionMetadata: {} });
 
@@ -74,6 +82,47 @@ describe('SendGrid webhook routing', () => {
             propName: 'connectionId'
         });
         expect(result.isOk() && result.value).toMatchObject({ statusCode: 200, connectionIds: [CONNECTION_ID], toForward: BODY });
+    });
+
+    // A connection id may hold characters a URL treats specially. The webhook URL carries it URL-encoded, and the
+    // server's query parser (qs, see server.ts) decodes it before the router sees it.
+    it.each([
+        ['percent-encoded', encodeURIComponent(AWKWARD_CONNECTION_ID)],
+        ['form-encoded', new URLSearchParams({ id: AWKWARD_CONNECTION_ID }).toString().slice('id='.length)]
+    ])('routes by a connection id with characters a URL makes awkward, sent %s', async (_encoding, encoded) => {
+        expect(connectionIdSchema.parse(AWKWARD_CONNECTION_ID)).toBe(AWKWARD_CONNECTION_ID);
+        const query = qs.parse(`nangoConnectionId=${encoded}`) as Record<string, string>;
+        expect(query).toEqual({ nangoConnectionId: AWKWARD_CONNECTION_ID });
+        const { nango, getConnection, execute } = getNangoMock();
+
+        const result = await route(nango, sign(RAW_BODY), BODY, RAW_BODY, query);
+
+        expect(result.isOk()).toBe(true);
+        expect(getConnection).toHaveBeenCalledWith(AWKWARD_CONNECTION_ID);
+        expect(execute).toHaveBeenCalledTimes(2);
+        expect(execute).toHaveBeenCalledWith(expect.objectContaining({ connectionIdentifierValue: AWKWARD_CONNECTION_ID }));
+    });
+
+    it.each([
+        ['wrapped in PEM lines', OURS.pem],
+        ['wrapped in PEM lines with Windows line endings', OURS.pem.replace(/\n/g, '\r\n')],
+        ['pasted with surrounding whitespace', `  ${OURS.verificationKey}\n`]
+    ])('accepts a verification key %s', async (_case, verificationKey) => {
+        const { nango, execute } = getNangoMock({ verificationKey });
+
+        const result = await route(nango, sign(RAW_BODY), BODY, RAW_BODY, QUERY);
+
+        expect(result.isOk()).toBe(true);
+        expect(execute).toHaveBeenCalledTimes(2);
+    });
+
+    it('rejects a delivery signed with another key when the connection holds a PEM key', async () => {
+        const { nango, execute } = getNangoMock({ verificationKey: OURS.pem });
+
+        const result = await route(nango, sign(RAW_BODY, { privateKey: THEIRS.privateKey }), BODY, RAW_BODY, QUERY);
+
+        expect(result.isErr() && result.error).toMatchObject({ type: 'webhook_invalid_signature' });
+        expect(execute).not.toHaveBeenCalled();
     });
 
     it('accepts a retry signed within the 24 hours SendGrid retries for, since it may not sign retries again', async () => {

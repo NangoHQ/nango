@@ -32,7 +32,7 @@ In the Nango dashboard, open your SendGrid integration and copy the **Webhook UR
 
 ### 3. Set the verification key in Nango
 
-Store the verification key as `webhookSecret` in the connection's metadata:
+Store the verification key as `webhookSecret` in the connection's metadata. Paste it as SendGrid shows it; a key wrapped in `-----BEGIN PUBLIC KEY-----` lines works too.
 
 ```bash
 curl -X PATCH "https://api.nango.dev/connections/metadata" \

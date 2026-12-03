@@ -24,7 +24,8 @@ const TIMESTAMP_HEADER = 'x-twilio-email-event-webhook-timestamp';
 const TOLERANCE_SECONDS = 24 * 60 * 60 + 5 * 60;
 
 // SendGrid signs `{timestamp}{rawBody}` with ECDSA P-256 over SHA-256 and sends the base64 DER signature. The
-// end user stores the webhook's verification key, a base64 DER public key, as the connection's `webhookSecret`.
+// end user stores the webhook's verification key as the connection's `webhookSecret`: the base64 DER public key
+// the dashboard shows, or the same key wrapped in PEM `-----BEGIN PUBLIC KEY-----` lines, as SendGrid's helpers take it.
 // https://www.twilio.com/docs/sendgrid/for-developers/tracking-events/getting-started-event-webhook-security-features
 // A delivery replayed within that window runs again, so dedupe on each event's `sg_event_id`.
 // The payload carries no account identifier, so each webhook is registered with `?nangoConnectionId=`.
@@ -81,7 +82,9 @@ const route: WebhookHandler<SendGridWebhookPayload> = async (nango, headers, bod
 
 function verifySignature({ verificationKey, payload, signature }: { verificationKey: string; payload: string; signature: string }): boolean {
     try {
-        const key = crypto.createPublicKey({ key: Buffer.from(verificationKey, 'base64'), format: 'der', type: 'spki' });
+        const key = verificationKey.includes('-----BEGIN')
+            ? crypto.createPublicKey({ key: verificationKey, format: 'pem' })
+            : crypto.createPublicKey({ key: Buffer.from(verificationKey, 'base64'), format: 'der', type: 'spki' });
         return crypto.verify('sha256', Buffer.from(payload, 'utf8'), key, Buffer.from(signature, 'base64'));
     } catch {
         return false;
