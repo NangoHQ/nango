@@ -129,7 +129,7 @@ With `nango_query_result` enabled, results from `nango_execute`, pinned tools, [
 - Failed calls and results over 2 MB are not stored. They come back in full, as without `nango_query_result`.
 - For `nango_proxy`, only the response body is stored. The status and headers come back as they are.
 
-The code runs with the JavaScript built-ins only: no network, no imports, and no Nango SDK. Each query appears in Nango logs. Errors tell the agent what to fix, such as code that does not parse or returns too much.
+The code runs with the JavaScript built-ins only: no network, no imports, and no Nango SDK. Each query appears in Nango logs.
 
 | Limit | Value |
 | --- | --- |
@@ -139,4 +139,4 @@ The code runs with the JavaScript built-ins only: no network, no imports, and no
 | Longest query | 2 minutes |
 | Largest query output | 2 MB |
 
-Stored results last for the session, and a `result_id` works only in the session that returned it. Terminating a session deletes its results right away. An expired session's results are deleted shortly after it expires.
+Stored results last for the session, and a `result_id` works only in the session that returned it. Terminating a session deletes its results right away. An expired session's results are usually deleted within 20 minutes of it expiring.
