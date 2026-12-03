@@ -1,0 +1,127 @@
+---
+title: 'Kudosity'
+sidebarTitle: 'Kudosity'
+description: 'Integrate your application with the Kudosity API to send SMS, MMS, RCS and WhatsApp messages'
+---
+
+## 🚀 Quickstart
+
+Connect to Kudosity with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to [Integrations](https://app.nango.dev/dev/integrations) -> _Configure New Integration_ -> _Kudosity_.
+    </Step>
+    <Step id="authorize-kudosity" title="Authorize Kudosity">
+    Go to [Connections](https://app.nango.dev/dev/connections) -> _Add Test Connection_ -> _Authorize_, then enter your Kudosity API key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-kudosity-api" title="Call the Kudosity API">
+    Let's send an SMS. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), [integration ID](https://app.nango.dev/dev/integrations), and [connection ID](https://app.nango.dev/dev/connections), plus a sender assigned to your Kudosity account and a recipient in international format:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl -X POST "https://api.nango.dev/proxy/v2/sms" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>" \
+              -H "Content-Type: application/json" \
+              -d '{"recipient": "<RECIPIENT>", "sender": "<SENDER>", "message": "Hello from Nango"}'
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.post({
+            endpoint: '/v2/sms',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>',
+            data: {
+                recipient: '<RECIPIENT>',
+                sender: '<SENDER>',
+                message: 'Hello from Nango'
+            }
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+
+    </Tabs>
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the [Logs](https://app.nango.dev/dev/logs) tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-nango" title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+
+        To obtain your own production credentials, follow the setup guide linked below.
+    </Step>
+</Steps>
+
+## 💬 Send RCS with SMS fallback
+
+The same connection sends RCS: rich messages with images, cards and reply buttons, delivered through a branded RCS agent. Phones that can't receive RCS get the `sms_fallback` text instead. Your account needs an approved RCS agent; its Agent ID goes in `sender`.
+
+```bash
+curl -X POST "https://api.nango.dev/proxy/v2/rcs/messages" \
+  -H "Authorization: Bearer <NANGO-API-KEY>" \
+  -H "Provider-Config-Key: <INTEGRATION-ID>" \
+  -H "Connection-Id: <CONNECTION-ID>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "sender": "<RCS-AGENT-ID>",
+    "recipient": "<RECIPIENT>",
+    "content_type": "text",
+    "content": {
+      "text": { "message": "Can you confirm your appointment on Thursday at 10am?" },
+      "suggestions": [
+        { "reply": { "text": "Yes", "postback_data": "appt-789-yes" } },
+        { "reply": { "text": "No", "postback_data": "appt-789-no" } }
+      ]
+    },
+    "sms_fallback": {
+      "sender": "<SMS-SENDER>",
+      "message": "Can you confirm your appointment on Thursday at 10am? Reply YES or NO."
+    },
+    "message_ref": "appt-789"
+  }'
+```
+
+`content_type` can also be `media` (one image or video) or `rich_card` (a card or carousel). Check whether numbers can receive RCS first with `POST /v2/rcs/capabilities`, and track delivery with the `RCS_STATUS` webhook.
+
+## 📚 Kudosity integration guides
+
+Nango maintained guides for common use cases.
+
+- [How do I link my Kudosity account?](/api-integrations/kudosity/connect)  
+Learn how to obtain your Kudosity API key and link your account
+
+
+Official docs: [Kudosity API docs](https://developers.kudosity.com)
+
+## 🧩 Pre-built syncs & tools for Kudosity
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/kudosity/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- The key goes in the `x-api-key` header, with no `Bearer` prefix. Nango adds it for you on proxied requests.
+- `sender` must be a number or sender ID assigned to the Kudosity account for the destination country, otherwise the send is rejected. Recipients should be in international format, for example `61400000000`.
+- A send returns an `id` straight away; delivery is asynchronous. Track it with `GET /v2/sms/{id}`, or register a webhook with `POST /v2/webhook` (`SMS_STATUS`, `SMS_INBOUND`, `RCS_STATUS`, `OPT_OUT` and more). Set `message_ref` on the send to correlate webhook events with your own records.
+- Put `[opt-out-link]` in a message body to have Kudosity insert a per-recipient opt-out link. STOP replies are handled by the platform and reported through the `OPT_OUT` webhook.
+- An RCS `sender` is the Agent ID, not a phone number. Always set `sms_fallback.sender` to a number or sender ID on the account; it is what the fallback SMS is sent from.
+- MMS (`POST /v2/mms`), RCS (`POST /v2/rcs/messages`) and WhatsApp (`POST /v2/whatsapp/messages`) use the same key and base URL. The full reference is in the [OpenAPI spec](https://developers.kudosity.com/openapi/public-openapi.yaml).

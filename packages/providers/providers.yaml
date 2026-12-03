@@ -24979,6 +24979,31 @@ krea-ai:
             example: 8e1d********************************:****************************b04a
             doc_section: '#step-1-create-an-api-token'
 
+kudosity:
+    display_name: Kudosity
+    categories:
+        - communication
+        - marketing
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.transmitmessage.com
+        headers:
+            x-api-key: ${apiKey}
+            user-agent: nango-kudosity/1.0 (+https://nango.dev)
+        verification:
+            method: GET
+            endpoints:
+                - /v2/webhook
+    docs: https://nango.dev/docs/api-integrations/kudosity
+    docs_connect: https://nango.dev/docs/api-integrations/kudosity/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Kudosity API key, from Settings > API Settings in the Kudosity app
+            doc_section: '#step-1-find-your-api-key'
+            example: 3f9c1a**************************
+
 kustomer:
     display_name: Kustomer
     categories:
