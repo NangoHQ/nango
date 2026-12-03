@@ -54,8 +54,9 @@ export function can(scope: Scope, ...or: Scope[]) {
 }
 
 /**
- * Targets the environment in `:environmentUuid`, so environment scopes are checked against it.
- * A key tied to a single environment can only target that one. Other callers get the environment loaded from the path.
+ * Sets the environment in `:environmentUuid` as the one environment scopes are checked against.
+ * Keys tied to a single environment already have theirs set by auth, so the path must name that one.
+ * Other callers, like account keys, have none yet, so it's loaded from the path.
  */
 export async function resolveEnvironmentFromPath(
     req: Request<{ environmentUuid?: string }>,
