@@ -7,12 +7,13 @@ import type { AgentPlaygroundAvailability } from '@nangohq/types';
 
 export async function getAgentPlaygroundAvailability(accountUuid: string): Promise<AgentPlaygroundAvailability> {
     const flagOn = await getFlags().isAgentPlaygroundEnabled(accountUuid);
+    const blocked = isCloud ? 'not_available' : 'not_set_up';
     if (!flagOn) {
-        return isCloud ? 'not_available' : 'not_set_up';
+        return blocked;
     }
     // Outside Docker, a missing key falls back to the mock model, so local dev still works.
     if (!envs.OPENAI_API_KEY && isDocker) {
-        return 'not_set_up';
+        return blocked;
     }
     return 'enabled';
 }

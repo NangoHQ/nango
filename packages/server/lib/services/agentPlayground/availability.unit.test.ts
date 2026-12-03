@@ -39,6 +39,7 @@ describe('getAgentPlaygroundAvailability', () => {
         { flag: false, isCloud: true, isDocker: true, key: 'sk-test', expected: 'not_available' },
         { flag: false, isCloud: false, isDocker: true, key: 'sk-test', expected: 'not_set_up' },
         { flag: true, isCloud: false, isDocker: true, key: undefined, expected: 'not_set_up' },
+        { flag: true, isCloud: true, isDocker: true, key: undefined, expected: 'not_available' },
         { flag: true, isCloud: false, isDocker: false, key: undefined, expected: 'enabled' }
     ])('flag $flag, cloud $isCloud, docker $isDocker, key $key is $expected', async ({ flag, isCloud, isDocker, key, expected }) => {
         vi.spyOn(getFlags(), 'isAgentPlaygroundEnabled').mockResolvedValue(flag);
