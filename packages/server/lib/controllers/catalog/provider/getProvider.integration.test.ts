@@ -4,7 +4,7 @@ import { seeders } from '@nangohq/shared';
 
 import { isError, isSuccess, runServer, shouldBeProtected } from '../../../utils/tests.js';
 
-const route = '/catalog/providers/:provider';
+const route = '/catalog/:provider';
 let api: Awaited<ReturnType<typeof runServer>>;
 
 describe(`GET ${route}`, () => {
@@ -23,7 +23,7 @@ describe(`GET ${route}`, () => {
 
     it('returns the same object as the list', async () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
-        const list = await api.fetch('/catalog/providers', { method: 'GET', token: apiKey.secret, query: { search: 'posthog', limit: 1 } });
+        const list = await api.fetch('/catalog', { method: 'GET', token: apiKey.secret, query: { search: 'posthog', limit: 1 } });
         const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'posthog' } });
 
         isSuccess(list.json);

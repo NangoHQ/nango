@@ -2,10 +2,10 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { catalogStore, seeders } from '@nangohq/shared';
 
-import providerService, { isCatalogToolTemplate } from '../../../../../services/provider.service.js';
-import { isError, isSuccess, runServer, shouldBeProtected } from '../../../../../utils/tests.js';
+import providerService, { isCatalogToolTemplate } from '../../../../services/provider.service.js';
+import { isError, isSuccess, runServer, shouldBeProtected } from '../../../../utils/tests.js';
 
-const route = '/catalog/providers/:provider/functions/:name';
+const route = '/catalog/:provider/functions/:name';
 let api: Awaited<ReturnType<typeof runServer>>;
 
 function findProviderWithCatalogTool(): string {
@@ -32,7 +32,7 @@ describe(`GET ${route}`, () => {
 
     it('returns a legacy action as a tool with its schemas, matching the list item', async () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
-        const list = await api.fetch('/catalog/providers/:provider/functions', {
+        const list = await api.fetch('/catalog/:provider/functions', {
             method: 'GET',
             token: apiKey.secret,
             params: { provider: 'google-calendar' },
@@ -53,7 +53,7 @@ describe(`GET ${route}`, () => {
 
     it('returns a sync with its models and schedule, matching the list item', async () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
-        const list = await api.fetch('/catalog/providers/:provider/functions', {
+        const list = await api.fetch('/catalog/:provider/functions', {
             method: 'GET',
             token: apiKey.secret,
             params: { provider: 'google-calendar' },
@@ -81,7 +81,7 @@ describe(`GET ${route}`, () => {
     it('returns a tool with its resolved input and output schemas', async () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
         const provider = findProviderWithCatalogTool();
-        const list = await api.fetch('/catalog/providers/:provider/functions', {
+        const list = await api.fetch('/catalog/:provider/functions', {
             method: 'GET',
             token: apiKey.secret,
             params: { provider },

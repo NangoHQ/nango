@@ -1,10 +1,25 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { ArrowDown, ArrowUp, CircleAlert, RotateCcw, Search, X } from 'lucide-react';
+import { CircleAlert, RotateCcw, Search, X } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDebounce, useInterval } from 'react-use';
 
-import { Button, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, SegmentedControl, SegmentedControlItem } from '@nangohq/design-system';
+import {
+    Button,
+    InputGroup,
+    InputGroupAddon,
+    InputGroupButton,
+    InputGroupInput,
+    SegmentedControl,
+    SegmentedControlItem,
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+    TableSortButton
+} from '@nangohq/design-system';
 
 import { EmptyState } from '@/components/ui/EmptyState';
 import { InfoTooltip } from '@/components/ui/InfoTooltip';
@@ -14,13 +29,15 @@ import { usePageVisible } from '@/hooks/usePageVisible';
 import { useStore } from '@/store';
 import { APIError, apiFetch } from '@/utils/api';
 import { findScrollParent } from '@/utils/scroll';
-import { cn, formatQuantity } from '@/utils/utils';
-import { LOG_GRID, LogRow } from './LogRow';
+import { formatQuantity } from '@/utils/utils';
+import { LogRow } from './LogRow';
 
 import type { LogLevel, MessageRow, OperationRow, SearchMessages } from '@nangohq/types';
 
 const PAGE_SIZE = 50;
 const ROW_HEIGHT_PX = 33;
+// Tracks include the cells' side padding: 92/64/fill/54 of content.
+const LOG_COLUMNS = '108px 72px minmax(0,1fr) 70px';
 
 type Order = NonNullable<SearchMessages['Body']['order']>;
 type LevelFilter = 'all' | LogLevel;
@@ -39,7 +56,7 @@ function levelCount(counts: Record<LogLevel, number>, level: LevelFilter): numbe
     return counts[level];
 }
 
-function useScrollParent(listRef: React.RefObject<HTMLDivElement | null>) {
+function useScrollParent(listRef: React.RefObject<HTMLElement | null>) {
     const [scrollParent, setScrollParent] = useState<HTMLElement | null>(null);
     const [offsetTop, setOffsetTop] = useState(0);
 
@@ -142,7 +159,7 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
     });
     useInterval(fetchNewLines, isLive && pageVisible ? 5000 : null);
 
-    const listRef = useRef<HTMLDivElement>(null);
+    const listRef = useRef<HTMLTableSectionElement>(null);
     const { scrollParent, offsetTop } = useScrollParent(listRef);
     const sentinelRef = useInfiniteScroll({ hasNextPage: hasMore, isFetchingNextPage, fetchNextPage: () => fetchNextPage({ cancelRefetch: false }) });
 
@@ -273,77 +290,92 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
                 </SegmentedControl>
             </div>
 
-            <div className="overflow-hidden rounded border border-border-muted">
-                <div className={`${LOG_GRID} min-h-7 border-b border-border-muted bg-surface-panel-muted type-text-regular-xs text-text-secondary`}>
-                    <button
-                        type="button"
-                        className="focus-default -mx-1 flex w-fit cursor-pointer items-center gap-1 rounded-ds-xs px-1 outline-none hover:text-text-strong"
-                        aria-label={order === 'asc' ? 'Timestamp, oldest first. Show newest first' : 'Timestamp, newest first. Show oldest first'}
-                        onClick={() => {
-                            setOpenId(null);
-                            setOrder(order === 'asc' ? 'desc' : 'asc');
-                        }}
-                    >
-                        Timestamp
-                        {order === 'asc' ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" />}
-                    </button>
-                    <span>Level</span>
-                    <span>Message</span>
-                    <span className="text-right">Duration</span>
-                </div>
+            <Table variant="bordered" columns={LOG_COLUMNS} role="treegrid" aria-label="Logs">
+                <TableHeader>
+                    <TableRow>
+                        <TableHead>
+                            <TableSortButton
+                                label="Timestamp"
+                                direction={order}
+                                directionLabels={{ asc: 'oldest first', desc: 'newest first' }}
+                                onClick={() => {
+                                    setOpenId(null);
+                                    setOrder(order === 'asc' ? 'desc' : 'asc');
+                                }}
+                            />
+                        </TableHead>
+                        <TableHead>Level</TableHead>
+                        <TableHead>Message</TableHead>
+                        <TableHead align="end">Duration</TableHead>
+                    </TableRow>
+                </TableHeader>
 
-                <div ref={listRef} data-owns-arrow-keys className="relative" style={{ height: rowVirtualizer.getTotalSize() }}>
+                <TableBody ref={listRef} data-owns-arrow-keys height={rowVirtualizer.getTotalSize()}>
                     {rowVirtualizer.getVirtualItems().map((item) => {
                         const message = messages[item.index];
                         if (!message) {
                             return null;
                         }
                         return (
-                            <div
+                            <LogRow
                                 key={item.key}
+                                ref={rowVirtualizer.measureElement}
                                 data-index={item.index}
                                 data-log-id={message.id}
-                                ref={rowVirtualizer.measureElement}
-                                className={cn('absolute left-0 top-0 w-full', item.index < messages.length - 1 && 'border-b border-border-muted')}
-                                style={{ transform: `translateY(${item.start - rowVirtualizer.options.scrollMargin}px)` }}
-                            >
-                                <LogRow
-                                    message={message}
-                                    functionName={operation.syncConfigName}
-                                    open={openId === message.id}
-                                    onToggle={() => onToggle(message.id)}
-                                />
-                            </div>
+                                offset={item.start - rowVirtualizer.options.scrollMargin}
+                                message={message}
+                                functionName={operation.syncConfigName}
+                                open={openId === message.id}
+                                onToggle={() => onToggle(message.id)}
+                            />
                         );
                     })}
-                </div>
+                </TableBody>
 
-                {isLoading && (
-                    <div className={`${LOG_GRID} min-h-8`}>
-                        <Skeleton className="w-20" />
-                        <Skeleton className="w-10" />
-                        <Skeleton className="w-48" />
-                        <span />
-                    </div>
+                {messages.length === 0 && (
+                    <TableBody>
+                        {isLoading && (
+                            <TableRow>
+                                <TableCell>
+                                    <Skeleton className="w-20" />
+                                </TableCell>
+                                <TableCell>
+                                    <Skeleton className="w-10" />
+                                </TableCell>
+                                <TableCell>
+                                    <Skeleton className="w-48" />
+                                </TableCell>
+                                <TableCell />
+                            </TableRow>
+                        )}
+                        {!isFetching && isError && (
+                            <TableRow>
+                                <TableCell fullWidth>
+                                    <EmptyState
+                                        className="py-10"
+                                        icon={<CircleAlert />}
+                                        title="Couldn't load the logs"
+                                        description="Something went wrong while loading them. Try again in a moment."
+                                        actions={
+                                            <Button variant="outline" size="sm" onClick={() => void refetch()}>
+                                                <RotateCcw />
+                                                Try again
+                                            </Button>
+                                        }
+                                    />
+                                </TableCell>
+                            </TableRow>
+                        )}
+                        {!isLoading && !isError && (
+                            <TableRow>
+                                <TableCell fullWidth>
+                                    <p className="py-2 type-text-regular-sm text-text-muted">{filtered ? 'No logs match' : 'No logs'}</p>
+                                </TableCell>
+                            </TableRow>
+                        )}
+                    </TableBody>
                 )}
-                {!isFetching && isError && messages.length === 0 && (
-                    <EmptyState
-                        className="py-10"
-                        icon={<CircleAlert />}
-                        title="Couldn't load the logs"
-                        description="Something went wrong while loading them. Try again in a moment."
-                        actions={
-                            <Button variant="outline" size="sm" onClick={() => void refetch()}>
-                                <RotateCcw />
-                                Try again
-                            </Button>
-                        }
-                    />
-                )}
-                {!isLoading && !isError && messages.length === 0 && (
-                    <p className="px-3 py-2 type-text-regular-sm text-text-muted">{filtered ? 'No logs match' : 'No logs'}</p>
-                )}
-            </div>
+            </Table>
             {hasMore && <div ref={sentinelRef} className="h-px" />}
         </section>
     );

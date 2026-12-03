@@ -8,10 +8,11 @@ import { flagHasPlan, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 import { principalCan } from '../../authz/principal.js';
 import { envSchema, webhookUrlSchema } from '../../helpers/validation.js';
 import { asyncWrapper } from '../../utils/asyncWrapper.js';
+import { canExportOtel, isClearingOtlpSettings } from '../../utils/otel.js';
 import { sendUpdateEnvironmentError as sendError } from '../shared/environments/updateEnvironmentErrors.js';
 
 import type { UpdateEnvironmentSettings } from '@nangohq/shared';
-import type { PatchPublicEnvironment } from '@nangohq/types';
+import type { DBPlan, PatchPublicEnvironment } from '@nangohq/types';
 
 const validationParams = z.object({ environmentUuid: z.uuid() }).strict();
 const validationBody = z
@@ -75,14 +76,18 @@ export const patchPublicEnvironment = asyncWrapper<PatchPublicEnvironment>(async
         return;
     }
 
-    if (hasOtlpSettings && flagHasPlan) {
-        const plan = await getPlan(db.knex, { accountId: account.id });
-        if (plan.isErr()) {
-            span?.setTag('error', plan.error);
-            res.status(500).send({ error: { code: 'server_error', message: 'Unable to get plan' } });
-            return;
+    if (hasOtlpSettings && !isClearingOtlpSettings({ endpoint: otlp_endpoint, headers: otlp_headers })) {
+        let plan: DBPlan | null = null;
+        if (flagHasPlan) {
+            const planRes = await getPlan(db.knex, { accountId: account.id });
+            if (planRes.isErr()) {
+                span?.setTag('error', planRes.error);
+                res.status(500).send({ error: { code: 'server_error', message: 'Unable to get plan' } });
+                return;
+            }
+            plan = planRes.value;
         }
-        if (!plan.value.has_otel) {
+        if (!canExportOtel(plan)) {
             res.status(403).send({
                 error: {
                     code: 'forbidden',

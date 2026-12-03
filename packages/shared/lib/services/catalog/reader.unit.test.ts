@@ -264,6 +264,62 @@ describe('CatalogReader', () => {
         expect(() => reader.listEntries('github')).toThrow("Invalid catalog function UUID for 'fetch_issue' in provider 'github'");
     });
 
+    it.each(['generated', 'explicit'] as const)('gives aliases distinct %s UUIDs and resolves their own providers', (kind) => {
+        const uuid = generateCatalogFunctionUuid({ provider: 'github', name: kind === 'explicit' ? 'original_issue' : 'fetch_issue' });
+        const definition = nativeFunction(kind === 'explicit' ? { uuid } : {});
+        const canonical = integration({ functions: [definition] });
+        const aliases = ['github-app', 'github-alias'].map((providerConfigKey) => ({
+            ...canonical,
+            providerConfigKey,
+            symLinkTargetName: 'github'
+        }));
+        const unrelated = integration({ providerConfigKey: 'gitlab', functions: [nativeFunction()] });
+        // Aliases can be listed before their canonical provider.
+        const reader = new CatalogReader(sourceFor([...aliases, canonical, unrelated]));
+
+        const uuids = new Set([uuid]);
+        for (const alias of aliases) {
+            const aliasUuid = generateCatalogFunctionUuid({ provider: alias.providerConfigKey, name: definition.uuid ?? definition.name });
+            expect(reader.getEntry(alias.providerConfigKey, definition.name)).toMatchObject({
+                uuid: aliasUuid,
+                provider: alias.providerConfigKey,
+                location: definition.location
+            });
+            expect(reader.getFunctionByUuid(aliasUuid)).toStrictEqual(reader.getEntry(alias.providerConfigKey, definition.name));
+            expect(reader.getFunctionByUuid(aliasUuid)?.provider).toBe(alias.providerConfigKey);
+            uuids.add(aliasUuid);
+        }
+        expect(uuids.size).toBe(aliases.length + 1);
+        expect(reader.getFunctionByUuid(uuid)).toStrictEqual(reader.getEntry('github', definition.name));
+        expect(reader.getFunctionByUuid(uuid)?.provider).toBe('github');
+        expect(reader.getFunctionByUuid(generateCatalogFunctionUuid({ provider: 'gitlab', name: definition.name }))).toStrictEqual(
+            reader.getEntry('gitlab', definition.name)
+        );
+    });
+
+    it('keeps an alias UUID stable when an explicitly identified function is renamed', () => {
+        const uuid = generateCatalogFunctionUuid({ provider: 'github', name: 'original_issue' });
+        const alias = integration({ providerConfigKey: 'github-app', symLinkTargetName: 'github', functions: [nativeFunction({ uuid })] });
+        const original = readerFor(alias).getEntry('github-app', 'fetch_issue');
+        const renamed = readerFor({ ...alias, functions: [nativeFunction({ uuid, name: 'renamed_issue' })] });
+
+        const aliasUuid = generateCatalogFunctionUuid({ provider: 'github-app', name: uuid });
+        expect(original).toMatchObject({ uuid: aliasUuid });
+        expect(renamed.getEntry('github-app', 'renamed_issue')).toMatchObject({ uuid: aliasUuid });
+        expect(renamed.getFunctionByUuid(aliasUuid)).toStrictEqual(renamed.getEntry('github-app', 'renamed_issue'));
+    });
+
+    it('rejects invalid explicit UUIDs on aliases', () => {
+        const reader = readerFor(
+            integration({ providerConfigKey: 'github-app', symLinkTargetName: 'github', functions: [nativeFunction({ uuid: 'invalid' })] })
+        );
+
+        expect(() => reader.listEntries('github-app')).toThrow("Invalid catalog function UUID for 'fetch_issue' in provider 'github-app'");
+        expect(() => reader.getFunctionByUuid(generateCatalogFunctionUuid({ provider: 'github-app', name: 'fetch_issue' }))).toThrow(
+            "Invalid catalog function UUID for 'fetch_issue' in provider 'github-app'"
+        );
+    });
+
     it('rejects duplicate UUIDs globally', () => {
         const uuid = generateCatalogFunctionUuid({ provider: 'github', name: 'fetch_issue' });
         const definition = nativeFunction({ uuid });
