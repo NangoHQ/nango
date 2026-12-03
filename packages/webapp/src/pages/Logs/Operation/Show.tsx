@@ -13,6 +13,7 @@ import { usePageVisible } from '@/hooks/usePageVisible';
 import { useGetOperation } from '../../../hooks/useLogs';
 import { useStore } from '../../../store';
 import { APIError } from '../../../utils/api';
+import { globalEnv } from '../../../utils/env';
 import { getRunTime } from '../../../utils/utils';
 import { OperationProperties } from '../components/OperationProperties';
 import { OperationStatus } from '../components/OperationStatus';
@@ -20,18 +21,22 @@ import { LOG_RETENTION_DOCS_URL } from '../constants';
 import { operationTypeLabel } from '../format';
 import { Elapsed } from '../OperationCells';
 import { findListedOperation, syncOperationIntoLists } from '../operationSync';
+import { useStickyHeight } from '../useStickyHeight';
 import { Logs } from './components/Logs';
 
 import type { ApiError, OperationRow } from '@nangohq/types';
 
 const PAYLOAD_COLLAPSED_LINES = 9;
 
-const PanelHeader: React.FC<{ actions: React.ReactNode; children?: React.ReactNode }> = ({ actions, children }) => (
-    <header className="sticky top-0 z-20 flex items-start gap-3 border-b border-border-muted bg-surface-panel py-3.5 pr-4 pl-5">
-        <div className="flex min-w-0 flex-1 flex-col gap-1">{children}</div>
-        <div className="flex shrink-0 items-center gap-0.5">{actions}</div>
-    </header>
-);
+const PanelHeader: React.FC<{ actions: React.ReactNode; children?: React.ReactNode }> = ({ actions, children }) => {
+    const ref = useStickyHeight<HTMLElement>('--panel-header-height');
+    return (
+        <header ref={ref} className="sticky top-0 z-20 flex items-start gap-3 border-b border-border-muted bg-surface-panel py-3.5 pr-4 pl-5">
+            <div className="flex min-w-0 flex-1 flex-col gap-1">{children}</div>
+            <div className="flex shrink-0 items-center gap-0.5">{actions}</div>
+        </header>
+    );
+};
 
 const OperationHeading: React.FC<{ operation: OperationRow }> = ({ operation }) => {
     const { type, action } = operationTypeLabel(operation);
@@ -244,7 +249,7 @@ export const ShowOperation: React.FC<{ operationId: string; actions: (options: P
                     className="px-8 pt-12 pb-30"
                     icon={<Clock />}
                     title="This operation isn't available"
-                    description="Operations are deleted after 15 days. If this link is newer, it may be from another environment."
+                    description={`Operations are deleted after ${globalEnv.logsRetentionDays} days. If this link is newer, it may be from another environment.`}
                     actions={
                         <LinkButton asChild tone="accent" size="sm" rightIcon={<ArrowUpRight />}>
                             <a href={LOG_RETENTION_DOCS_URL} target="_blank" rel="noreferrer">

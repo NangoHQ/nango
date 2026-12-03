@@ -1,6 +1,6 @@
 import { format } from 'date-fns';
 import { Globe, MessageSquare } from 'lucide-react';
-import { forwardRef, useMemo } from 'react';
+import { forwardRef, Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { StatusIndicator, TableCell, TableRow, Tooltip, TooltipContent, TooltipTrigger } from '@nangohq/design-system';
 
@@ -10,6 +10,9 @@ import { formatDuration } from '../../format';
 
 import type { StatusIndicatorProps, TableRowProps } from '@nangohq/design-system';
 import type { LogLevel, MessageRow } from '@nangohq/types';
+
+// Taller open lines don't stick, or they'd cover their own payload.
+const MAX_STICKY_ROW_HEIGHT = 120;
 
 const levels: Record<LogLevel, { label: string; tone: StatusIndicatorProps['tone'] }> = {
     error: { label: 'Error', tone: 'danger' },
@@ -63,6 +66,15 @@ function splitUrl(url: string): [head: string, lastSegment: string, query: strin
     return [path.slice(0, lastSlash), path.slice(lastSlash), query];
 }
 
+function breakableUrl(url: string): React.ReactNode {
+    return url.split(/(?<=[/.?&=-])/).map((part, index) => (
+        <Fragment key={index}>
+            {index > 0 && <wbr />}
+            {part}
+        </Fragment>
+    ));
+}
+
 const StatusCode: React.FC<{ code: number }> = ({ code }) => <span className={code >= 400 ? 'text-text-danger' : 'text-text-success'}>{code}</span>;
 
 const HttpSummary: React.FC<{ message: MessageRow }> = ({ message }) => {
@@ -94,6 +106,18 @@ export const LogRow = forwardRef<HTMLTableRowElement, LogRowProps>(({ message, f
     const payload = useMemo(() => messagePayload(message), [message]);
     const json = useMemo(() => (payload ? JSON.stringify(payload, null, 2) : ''), [payload]);
     const source = message.source === 'internal' ? 'Nango' : (functionName ?? 'Function');
+    const cellRef = useRef<HTMLTableCellElement>(null);
+    const [tall, setTall] = useState(false);
+
+    useLayoutEffect(() => {
+        const cell = cellRef.current;
+        if (!open || !cell) {
+            return;
+        }
+        const observer = new ResizeObserver(() => setTall(cell.offsetHeight > MAX_STICKY_ROW_HEIGHT));
+        observer.observe(cell, { box: 'border-box' });
+        return () => observer.disconnect();
+    }, [open]);
 
     const icon = (
         <Tooltip>
@@ -111,6 +135,7 @@ export const LogRow = forwardRef<HTMLTableRowElement, LogRowProps>(({ message, f
             ref={ref}
             interactive
             selected={open}
+            stickyCells={open && !tall}
             role="row"
             tabIndex={0}
             aria-expanded={open}
@@ -141,7 +166,7 @@ export const LogRow = forwardRef<HTMLTableRowElement, LogRowProps>(({ message, f
             }
             {...props}
         >
-            <TableCell>
+            <TableCell ref={cellRef}>
                 <span className="flex h-8 items-center self-start type-code-regular-xs text-text-muted">
                     {format(new Date(message.createdAt), 'HH:mm:ss.SSS')}
                 </span>
@@ -160,14 +185,14 @@ export const LogRow = forwardRef<HTMLTableRowElement, LogRowProps>(({ message, f
                     >
                         {icon}
                         {isHttp && message.request ? (
-                            <span className="break-all type-code-regular-sm leading-5 text-text-secondary" data-ph-mask>
+                            <span className="break-words type-code-regular-sm leading-5 text-text-secondary" data-ph-mask>
                                 <span className="text-text-strong">{message.request.method}</span>{' '}
                                 {message.response?.code !== undefined && (
                                     <>
                                         <StatusCode code={message.response.code} />{' '}
                                     </>
                                 )}
-                                {message.request.url}
+                                {breakableUrl(message.request.url)}
                             </span>
                         ) : (
                             <span className="whitespace-pre-wrap break-words type-text-regular-sm leading-5 text-text-default" data-ph-mask>
