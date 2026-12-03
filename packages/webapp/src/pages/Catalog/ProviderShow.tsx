@@ -22,7 +22,6 @@ import { getDisplayName } from '../Integrations/utils';
 import PageNotFound from '../PageNotFound';
 import { trackSetupButtonClick } from './analytics';
 import {
-    getCalloutCustomSetupLabel,
     getCategoryLabel,
     getCustomSetupDescription,
     getCustomSetupLabel,
@@ -59,6 +58,9 @@ export const CatalogProviderShow: React.FC = () => {
                 ? null
                 : (integrationsData?.data ?? []).filter((integration) => integration.provider === providerName).map((integration) => integration.unique_key),
         [integrationsPending, integrationsData, providerName]
+    );
+    const hasNangoManagedIntegration = (integrationsData?.data ?? []).some(
+        (integration) => integration.provider === providerName && integration.shared_credentials_id !== null
     );
 
     if (error && !providersData) {
@@ -204,7 +206,7 @@ export const CatalogProviderShow: React.FC = () => {
                 provider={provider.name}
                 env={env}
                 canAddAnother={canSetUp}
-                customSetupLabel={oneClickSetupBody && hasCustomSetup(provider) ? getCalloutCustomSetupLabel(provider) : undefined}
+                addAnotherCustom={hasNangoManagedIntegration && hasCustomSetup(provider)}
             />
 
             {templatesPending ? (

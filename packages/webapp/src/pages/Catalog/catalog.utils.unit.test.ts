@@ -4,7 +4,6 @@ import {
     countIntegrationsByProvider,
     filterProviders,
     formatFunctionCounts,
-    getCalloutCustomSetupLabel,
     getCardMeta,
     getCategoryLabel,
     getCustomSetupDescription,
@@ -132,14 +131,6 @@ describe('getCustomSetupLabel', () => {
         expect(getCustomSetupLabel({ authMode: 'MCP_OAUTH2' })).toBe('Add with custom scopes');
         expect(getCustomSetupLabel({ authMode: 'MCP_OAUTH2_GENERIC' })).toBe('Add with custom client');
         expect(getCustomSetupLabel({ authMode: 'API_KEY' })).toBe('Add with custom settings');
-    });
-});
-
-describe('getCalloutCustomSetupLabel', () => {
-    it('says custom app for Nango-managed app providers and keeps MCP labels specific', () => {
-        expect(getCalloutCustomSetupLabel({ authMode: 'OAUTH2' })).toBe('Add with custom app');
-        expect(getCalloutCustomSetupLabel({ authMode: 'APP' })).toBe('Add with custom app');
-        expect(getCalloutCustomSetupLabel({ authMode: 'MCP_OAUTH2' })).toBe('Add with custom scopes');
     });
 });
 

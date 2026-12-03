@@ -42,13 +42,6 @@ export function getCustomSetupLabel(provider: Pick<ApiProviderListItem, 'authMod
     }
 }
 
-export function getCalloutCustomSetupLabel(provider: Pick<ApiProviderListItem, 'authMode'>): string {
-    if (provider.authMode === 'OAUTH1' || provider.authMode === 'OAUTH2' || provider.authMode === 'APP') {
-        return 'Add with custom app';
-    }
-    return getCustomSetupLabel(provider);
-}
-
 export function getCustomSetupDescription(provider: Pick<ApiProviderListItem, 'authMode' | 'displayName'>): string {
     switch (provider.authMode) {
         case 'OAUTH1':

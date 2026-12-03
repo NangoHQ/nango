@@ -24,10 +24,10 @@ interface ProviderCalloutProps {
     provider: string;
     env: string;
     canAddAnother: boolean;
-    customSetupLabel?: string | undefined;
+    addAnotherCustom: boolean;
 }
 
-export const ProviderCallout: React.FC<ProviderCalloutProps> = ({ state, displayName, provider, env, canAddAnother, customSetupLabel }) => {
+export const ProviderCallout: React.FC<ProviderCalloutProps> = ({ state, displayName, provider, env, canAddAnother, addAnotherCustom }) => {
     if (state.kind === 'none') {
         return null;
     }
@@ -50,7 +50,10 @@ export const ProviderCallout: React.FC<ProviderCalloutProps> = ({ state, display
                 </AlertDescription>
                 <AlertActions>
                     {canAddAnother && (
-                        <AlertButtonLink to={`/${env}/catalog/${provider}/add`} onClick={() => trackSetupButtonClick(provider, 'callout', 'form')}>
+                        <AlertButtonLink
+                            to={`/${env}/catalog/${provider}/add${addAnotherCustom ? '?app=custom' : ''}`}
+                            onClick={() => trackSetupButtonClick(provider, 'callout', addAnotherCustom ? 'advanced' : 'form')}
+                        >
                             <Plus /> Add another
                         </AlertButtonLink>
                     )}
@@ -69,17 +72,10 @@ export const ProviderCallout: React.FC<ProviderCalloutProps> = ({ state, display
     }
 
     return (
-        <Alert variant="neutral" size="wide" cta="button" role="note">
+        <Alert variant="neutral" size="wide" role="note">
             <Zap data-filled />
             <AlertTitle>Instant setup</AlertTitle>
             <AlertDescription>{getInstantSetupCopy(state, displayName)}</AlertDescription>
-            {customSetupLabel && canAddAnother && (
-                <AlertActions>
-                    <AlertButtonLink to={`/${env}/catalog/${provider}/add?app=custom`} onClick={() => trackSetupButtonClick(provider, 'callout', 'advanced')}>
-                        {customSetupLabel} <ArrowRight />
-                    </AlertButtonLink>
-                </AlertActions>
-            )}
         </Alert>
     );
 };
@@ -88,7 +84,7 @@ function getInstantSetupCopy(state: Extract<ProviderCalloutState, { kind: `insta
     switch (state.kind) {
         case 'instant-managed': {
             const app = state.authMode === 'APP' ? 'app' : 'OAuth app';
-            return `Use Nango's ${app} and skip ${displayName}'s developer app review. You can switch to your own app any time.`;
+            return `Use Nango's ${app} and skip ${displayName}'s developer app review.`;
         }
         case 'instant-api-key':
             return 'Your users will add their own API key when they connect. Nango provides a step-by-step guide for them.';
