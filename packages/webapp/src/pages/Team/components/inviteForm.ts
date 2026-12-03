@@ -4,7 +4,7 @@ import type { Role } from '@nangohq/types';
 
 export const INVITE_PREFILL_PARAM = 'invite_email';
 
-const roleValues = ['administrator', 'production_support', 'development_full_access'] as const satisfies readonly Role[];
+const roleValues = ['administrator', 'environment_admin', 'production_support', 'development_full_access'] as const satisfies readonly Role[];
 
 export const inviteRowSchema = z.object({
     // max(255) mirrors the invite endpoint, so an over-long address fails here instead of as a 400.

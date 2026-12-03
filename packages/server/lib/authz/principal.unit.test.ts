@@ -242,6 +242,16 @@ describe('users limited to some environments', () => {
         expect(principalCan(locals({ user: user('production_support', null) }), 'account:audit_trail:read')).toBe(true);
     });
 
+    // One environment per team, with a team admin limited to theirs.
+    it('gives an environment admin full control of their environments, production included, and nothing else', () => {
+        const teamAdmin = user('environment_admin', [5]);
+        expect(principalCan(locals({ environment: prodEnv, user: teamAdmin }), 'environment:connections:delete')).toBe(true);
+        expect(principalCan(locals({ environment: prodEnv, user: teamAdmin }), 'environment:settings:read_secret')).toBe(true);
+        expect(principalCan(locals({ environment: devEnv, user: teamAdmin }), 'environment:connections:read')).toBe(false);
+        expect(principalCan(locals({ user: teamAdmin }), 'account:team:update')).toBe(false);
+        expect(principalCan(locals({ user: teamAdmin }), 'account:environments:create')).toBe(false);
+    });
+
     it('never limits an administrator', () => {
         const admin = user('administrator', [9]);
         expect(principalCan(locals({ environment: prodEnv, user: admin }), 'environment:settings:update')).toBe(true);

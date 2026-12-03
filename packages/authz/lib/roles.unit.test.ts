@@ -29,6 +29,18 @@ describe('administrator', () => {
     });
 });
 
+describe('environment_admin', () => {
+    it('reaches every environment scope, production included', () => {
+        expect(denied('environment_admin', ENVIRONMENT_SCOPES, prod)).toEqual([]);
+        expect(denied('environment_admin', ENVIRONMENT_SCOPES, dev)).toEqual([]);
+    });
+
+    // Anything on the account could widen its own reach: inviting members, creating environments, account keys.
+    it('holds nothing on the account', () => {
+        expect(allowed('environment_admin', ACCOUNT_SCOPES, dev)).toEqual([]);
+    });
+});
+
 describe('production_support', () => {
     // Snapshotted rather than derived from `ROLES`, which would assert the table against itself.
     it('keeps only these reads in production', () => {
