@@ -317,11 +317,13 @@ describe('ClickhouseAuditStore mirror', () => {
         const id = 'bbbbbbbb-0000-0000-0000-000000000002';
         const nowhere = createClient({ url: process.env['CLICKHOUSE_URL']!, database: 'audit_store_mirror_test_nowhere' });
         const mirrored = new ClickhouseAuditStore(client, { mirror: { client: nowhere, enabled: on } });
+        const insert = vi.spyOn(nowhere, 'insert');
         try {
             (await mirrored.recordMany([{ event: JSON.stringify(eventFor({ id, accountId: 20, occurredAt: at(0) })) }], { dedupToken: 'mirror-2' })).unwrap();
 
             expect(await storedIn(database, id)).toBe(1);
-            await new Promise(setImmediate);
+            await vi.waitFor(() => expect(insert).toHaveBeenCalledOnce());
+            await expect(insert.mock.results[0]!.value).rejects.toThrow();
             expect(await storedIn(mirrorDatabase, id)).toBe(0);
         } finally {
             await nowhere.close();

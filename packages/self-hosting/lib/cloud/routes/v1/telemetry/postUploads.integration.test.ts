@@ -373,6 +373,7 @@ describe('POST /v1/telemetry/uploads', () => {
             const { uuid, privateKeyPem } = await installation('mirror-down');
             const nowhere = installationsClickhouseClient(process.env['CLICKHOUSE_URL']!, { database: 'installations_upload_mirror_test_nowhere' });
             const broken = await listen(createCloudServer({ db, clickhouse, mirror: { client: nowhere, enabled: on } }));
+            const insert = vi.spyOn(nowhere, 'insert');
             try {
                 const body = upload(uuid, [row()]);
 
@@ -380,7 +381,8 @@ describe('POST /v1/telemetry/uploads', () => {
 
                 expect(res).toEqual({ status: 200, json: { rows: 1 } });
                 expect(await stored(uuid)).toHaveLength(1);
-                await new Promise(setImmediate);
+                await vi.waitFor(() => expect(insert).toHaveBeenCalledOnce());
+                await expect(insert.mock.results[0]!.value).rejects.toThrow();
                 expect(await storedIn(mirrorDatabase, uuid)).toEqual([]);
             } finally {
                 await new Promise((resolve) => broken.close(resolve));

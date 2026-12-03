@@ -16,7 +16,8 @@ export function clickhouseMirror<T>(url: string | undefined, build: (url: string
         logger.info(`Mirroring ClickHouse writes to ${new URL(url).host}`);
         return { client, enabled };
     } catch (err) {
-        logger.error('Failed to create the ClickHouse mirror client, writing to the primary only', err);
+        // The message alone: a URL parse error carries the whole URL, credentials included.
+        logger.error(`Failed to create the ClickHouse mirror client, writing to the primary only: ${err instanceof Error ? err.message : String(err)}`);
         return null;
     }
 }
