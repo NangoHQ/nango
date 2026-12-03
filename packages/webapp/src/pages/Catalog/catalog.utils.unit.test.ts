@@ -136,10 +136,8 @@ describe('getCustomSetupLabel', () => {
 
 describe('getCustomSetupDescription', () => {
     it('names what the custom form asks for', () => {
-        expect(getCustomSetupDescription({ authMode: 'OAUTH2', displayName: 'Confluence' })).toBe('Enter the client ID and secret from your Confluence app.');
-        expect(getCustomSetupDescription({ authMode: 'MCP_OAUTH2', displayName: 'Notion (MCP)' })).toBe(
-            'Choose the scopes your users grant when they connect.'
-        );
+        expect(getCustomSetupDescription({ authMode: 'OAUTH2' })).toBe("Enter your app's client ID and secret.");
+        expect(getCustomSetupDescription({ authMode: 'MCP_OAUTH2' })).toBe('Choose the scopes your users grant.');
     });
 });
 

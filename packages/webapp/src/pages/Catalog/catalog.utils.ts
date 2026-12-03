@@ -42,19 +42,19 @@ export function getCustomSetupLabel(provider: Pick<ApiProviderListItem, 'authMod
     }
 }
 
-export function getCustomSetupDescription(provider: Pick<ApiProviderListItem, 'authMode' | 'displayName'>): string {
+export function getCustomSetupDescription(provider: Pick<ApiProviderListItem, 'authMode'>): string {
     switch (provider.authMode) {
         case 'OAUTH1':
         case 'OAUTH2':
-            return `Enter the client ID and secret from your ${provider.displayName} app.`;
+            return "Enter your app's client ID and secret.";
         case 'APP':
-            return `Enter the app ID, link and private key from your ${provider.displayName} app.`;
+            return "Enter your app's ID, link and private key.";
         case 'MCP_OAUTH2':
-            return 'Choose the scopes your users grant when they connect.';
+            return 'Choose the scopes your users grant.';
         case 'MCP_OAUTH2_GENERIC':
-            return 'Set the name, URI and logo your users see when they connect.';
+            return 'Set the name, URI and logo users see.';
         default:
-            return 'Configure the integration before adding it.';
+            return 'Configure the integration first.';
     }
 }
 
