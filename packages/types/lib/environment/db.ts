@@ -100,6 +100,7 @@ export interface DBCustomerKey extends Timestamps {
     sandbox_signing_secret_iv: string | null;
     sandbox_signing_secret_tag: string | null;
     last_used_at: Date | null;
+    expires_at: Date | null;
     deleted_at: Date | null;
 }
 

@@ -3626,6 +3626,7 @@ paths:
                                                 - display_name
                                                 - scopes
                                                 - last_used_at
+                                                - expires_at
                                                 - created_at
                                             properties:
                                                 id:
@@ -3647,6 +3648,10 @@ paths:
                                                 last_used_at:
                                                     type: [string, 'null']
                                                     format: date-time
+                                                expires_at:
+                                                    type: [string, 'null']
+                                                    format: date-time
+                                                    description: When the key stops working. `null` if it never expires.
                                                 created_at:
                                                     type: string
                                                     format: date-time
@@ -3797,6 +3802,7 @@ paths:
                                             - scopes
                                             - secret
                                             - last_used_at
+                                            - expires_at
                                             - created_at
                                         properties:
                                             id:
@@ -3819,6 +3825,10 @@ paths:
                                             last_used_at:
                                                 type: [string, 'null']
                                                 format: date-time
+                                            expires_at:
+                                                type: [string, 'null']
+                                                format: date-time
+                                                description: When the key stops working. `null` if it never expires.
                                             created_at:
                                                 type: string
                                                 format: date-time
@@ -3893,6 +3903,7 @@ paths:
                                             - display_name
                                             - scopes
                                             - last_used_at
+                                            - expires_at
                                             - created_at
                                         properties:
                                             id:
@@ -3914,6 +3925,10 @@ paths:
                                             last_used_at:
                                                 type: [string, 'null']
                                                 format: date-time
+                                            expires_at:
+                                                type: [string, 'null']
+                                                format: date-time
+                                                description: When the key stops working. `null` if it never expires.
                                             created_at:
                                                 type: string
                                                 format: date-time
