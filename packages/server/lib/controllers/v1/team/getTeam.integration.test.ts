@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import db from '@nangohq/database';
 import { seeders } from '@nangohq/shared';
 
 import { isSuccess, runServer, shouldBeProtected, shouldRequireQueryEnv } from '../../../utils/tests.js';
@@ -31,8 +32,20 @@ describe(`GET ${route}`, () => {
         shouldRequireQueryEnv(res);
     });
 
-    it('should get team', async () => {
+    it.each([false, true])('should get team without internal fields (populated: %s)', async (populated) => {
         const { user, account, apiKey } = await seeders.seedAccountEnvAndUser();
+
+        if (populated) {
+            await db.knex('_nango_accounts').where({ id: account.id }).update({
+                signup_advertising: {
+                    advertising_consent_method: 'explicit',
+                    advertising_consent_timestamp: '2026-12-01T00:00:00.000Z',
+                    advertising_fbc: 'fb.1.1796083200000.test'
+                },
+                first_paid_plan_at: new Date('2026-12-01T00:00:00.000Z'),
+                first_integration_at: new Date('2026-12-01T00:00:00.000Z')
+            });
+        }
 
         const res = await api.fetch(route, {
             method: 'GET',
