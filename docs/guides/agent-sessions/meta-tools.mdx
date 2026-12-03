@@ -125,18 +125,18 @@ With `nango_query_result` enabled, results from `nango_execute`, pinned tools, [
 
 - A result up to 8 KB comes back in full.
 - A larger result comes back as its shape and a sample of its first items. The agent calls `nango_query_result` with the `result_id` and code that reads the result.
-- What the code returns comes back with a `result_id` of its own, so the agent can query it again.
+- Results from `nango_query_result` also return a `result_id`, so the agent can query them again with the same tool.
 - Failed calls and results over 2 MB are not stored. They come back in full, as without `nango_query_result`.
-- For `nango_proxy`, only the response body is stored. The status and headers come back as they are.
+- For `nango_proxy`, only the response body is stored, and over 8 KB it comes back as its shape and a sample. The status and headers are always sent to the agent unmodified in the tool response.
 
 The code runs with the JavaScript built-ins only: no network, no imports, and no Nango SDK. Each query appears in Nango logs.
 
 | Limit | Value |
 | --- | --- |
-| Largest result returned in full | 8 KB |
-| Largest result stored | 2 MB |
-| Largest code | 8,192 characters |
-| Longest query | 2 minutes |
-| Largest query output | 2 MB |
+| Maximum result size returned in full | 8 KB |
+| Maximum stored result size | 2 MB |
+| Maximum code length | 8,192 characters |
+| Maximum JavaScript execution time | 2 minutes |
+| Maximum query result size | 2 MB |
 
-Stored results last for the session, and a `result_id` works only in the session that returned it. Terminating a session deletes its results right away. An expired session's results are usually deleted within 20 minutes of it expiring.
+Results are stored for the duration of the session, and a `result_id` works only in the session that returned it. Terminating a session deletes its results right away. An expired session's results are deleted shortly after its expiration.
