@@ -36,15 +36,18 @@ describe(`GET ${route}`, () => {
         const { user, account, apiKey } = await seeders.seedAccountEnvAndUser();
 
         if (populated) {
-            await db.knex('_nango_accounts').where({ id: account.id }).update({
-                signup_advertising: {
-                    advertising_consent_method: 'explicit',
-                    advertising_consent_timestamp: '2026-12-01T00:00:00.000Z',
-                    advertising_fbc: 'fb.1.1796083200000.test'
-                },
-                first_paid_plan_at: new Date('2026-12-01T00:00:00.000Z'),
-                first_integration_at: new Date('2026-12-01T00:00:00.000Z')
-            });
+            await db
+                .knex('_nango_accounts')
+                .where({ id: account.id })
+                .update({
+                    signup_advertising: {
+                        advertising_consent_method: 'explicit',
+                        advertising_consent_timestamp: '2026-12-01T00:00:00.000Z',
+                        advertising_fbc: 'fb.1.1796083200000.test'
+                    },
+                    first_paid_plan_at: new Date('2026-12-01T00:00:00.000Z'),
+                    first_integration_at: new Date('2026-12-01T00:00:00.000Z')
+                });
         }
 
         const res = await api.fetch(route, {
