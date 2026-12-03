@@ -22332,6 +22332,76 @@ holiday-api:
             example: 7c2e****-****-****-****-********4a13
             doc_section: '#step-1-copy-your-api-key'
 
+hollyhr:
+    display_name: HollyHR
+    categories:
+        - hr
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://app.hollyhr.com/api/v1
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /me
+        retry:
+            after:
+                - 'retry-after'
+    docs: https://nango.dev/docs/api-integrations/hollyhr
+    docs_connect: https://nango.dev/docs/api-integrations/hollyhr/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: The API key created in HollyHR under Settings > Developers > API keys
+            example: hhr_live_ak_************************.************************************************
+            pattern: '^hhr_(live|test)_ak_[A-Za-z0-9]+\.[A-Za-z0-9]{32,}$'
+            doc_section: '#step-1-create-an-api-key'
+
+hollyhr-mcp:
+    display_name: HollyHR (MCP)
+    categories:
+        - hr
+        - mcp
+    auth_mode: MCP_OAUTH2
+    client_registration: dynamic
+    authorization_url: https://app.hollyhr.com/api/auth/oauth2/authorize
+    token_url: https://app.hollyhr.com/api/auth/oauth2/token
+    registration_url: https://app.hollyhr.com/api/auth/oauth2/register
+    scope_separator: ' '
+    default_scopes:
+        - organisation:read
+        - people:read
+        - reference:read
+        - org_units:read
+        - employers:read
+        - working_patterns:read
+        - time_off:read
+        - documents:read
+        - offline_access
+    authorization_params:
+        response_type: code
+        resource: https://app.hollyhr.com/api/mcp
+    registration_params:
+        response_types:
+            - code
+        grant_types:
+            - authorization_code
+            - refresh_token
+    token_params:
+        grant_type: authorization_code
+        resource: https://app.hollyhr.com/api/mcp
+    refresh_params:
+        grant_type: refresh_token
+        resource: https://app.hollyhr.com/api/mcp
+    mcp_endpoint: /api/mcp
+    proxy:
+        base_url: https://app.hollyhr.com
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/hollyhr-mcp
+
 homeworks:
     display_name: Homeworks
     categories:
