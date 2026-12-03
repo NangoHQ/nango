@@ -46,7 +46,7 @@ const handler = (scheduler: Scheduler) => {
             res.status(500).json({ error: { code: 'recurring_run_failed', message: schedule.error.message } });
             return;
         }
-        res.status(200).json({ scheduleId: schedule.value.id });
+        res.status(200).json({ scheduleId: schedule.value.task.id });
         return;
     };
 };
