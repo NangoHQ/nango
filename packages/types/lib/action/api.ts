@@ -68,9 +68,6 @@ export type GetAsyncActionResult = ApiEndpoint<{
     Error: ActionExecutionError;
 }>;
 
-/**
- * Use `PostPublicTriggerAction['Errors']` to type error responses.
- */
 export type PostPublicTriggerAction = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
     Method: 'POST';

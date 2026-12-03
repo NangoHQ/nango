@@ -78,7 +78,7 @@ export type PostDeployInternal = ApiEndpoint<{
         jsonSchema?: JSONSchema7 | undefined;
         sdkVersion?: string | undefined;
     };
-    Error: ApiError<'forbidden'> | ApiError<'environment_creation_error'> | ApiError<DeployErrorCode>;
+    Error: ApiError<'forbidden' | 'environment_creation_error' | DeployErrorCode>;
     Success: SyncDeploymentResult[];
 }>;
 

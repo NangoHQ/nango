@@ -2,8 +2,7 @@ import type { ApiEndpoint, ApiError } from '../api.js';
 import type { ProxyErrorCode } from './api.js';
 
 /**
- * Use `AllPublicProxy['Errors']` to type Nango's error responses.
- * Errors from the external API keep the external API's status and body, and are not typed here.
+ * Errors from the external API keep the external API's status and body.
  */
 export type AllPublicProxy = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
