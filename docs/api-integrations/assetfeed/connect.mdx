@@ -1,0 +1,29 @@
+---
+title: 'AssetFeed - How do I link my account?'
+sidebarTitle: 'AssetFeed'
+---
+
+## Overview
+
+To authenticate with AssetFeed, you need:
+
+1. **API Key** — an AssetFeed API key.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- An AssetFeed account. Free accounts get 100 credits a month. See [pricing](https://assetfeed.com/pricing). Data handling is described in the [inference data policy](https://assetfeed.com/inference-data-policy).
+
+### Step 1: Create an API key
+
+1. Sign in to AssetFeed and open [API keys](https://assetfeed.com/api-keys).
+2. Create a key and copy it.
+
+To try the models before you connect, see the [models overview](https://assetfeed.com/models). The API pages cover [embeddings](https://assetfeed.com/models/embeddings/api), [reranker](https://assetfeed.com/models/reranker/api), [OCR](https://assetfeed.com/models/ocr/api), [classifier](https://assetfeed.com/models/classifier/api) and the [AI content detector](https://assetfeed.com/ai-content-detector/api).
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with AssetFeed.
+2. Enter your **API Key** from Step 1.
+3. Submit the form. Nango saves the key. It does not check the key against AssetFeed at this point, so a wrong key shows up as a `401` on the first request.

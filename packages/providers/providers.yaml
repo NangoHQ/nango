@@ -3856,6 +3856,24 @@ assemblyai:
             pattern: '^[a-zA-Z0-9]+$'
             doc_section: '#step-2-create-an-api-key'
 
+assetfeed:
+    display_name: AssetFeed
+    categories:
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.assetfeed.com
+        headers:
+            authorization: Bearer ${apiKey}
+    docs: https://nango.dev/docs/api-integrations/assetfeed
+    docs_connect: https://nango.dev/docs/api-integrations/assetfeed/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your AssetFeed API key.
+            doc_section: '#step-1-create-an-api-key'
+
 astro-mcp:
     display_name: Astro (MCP)
     categories:
