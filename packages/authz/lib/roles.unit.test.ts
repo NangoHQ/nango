@@ -41,6 +41,29 @@ describe('environment_admin', () => {
     });
 });
 
+describe('environment_reader and environment_viewer', () => {
+    const CREDENTIAL_SCOPES = ENVIRONMENT_SCOPES.filter((scope) => /credentials|secret|variables:read/.test(scope));
+
+    it('only read', () => {
+        for (const role of ['environment_reader', 'environment_viewer'] as const) {
+            expect(allowed(role, ENVIRONMENT_SCOPES, prod).filter((scope) => !/:(list|read)\w*$/.test(scope))).toEqual([]);
+            expect(allowed(role, ACCOUNT_SCOPES, dev)).toEqual([]);
+        }
+    });
+
+    it('differ only in secrets and credentials', () => {
+        expect(denied('environment_reader', CREDENTIAL_SCOPES, prod)).toEqual([]);
+        expect(allowed('environment_viewer', CREDENTIAL_SCOPES, prod)).toEqual([]);
+        const viewing = allowed('environment_viewer', ENVIRONMENT_SCOPES, prod);
+        expect(allowed('environment_reader', ENVIRONMENT_SCOPES, prod).filter((scope) => !viewing.includes(scope))).toEqual(CREDENTIAL_SCOPES);
+    });
+
+    // Production or not makes no difference: the member's list decides where they apply.
+    it('apply the same in production and non-production', () => {
+        expect(allowed('environment_viewer', ENVIRONMENT_SCOPES, dev)).toEqual(allowed('environment_viewer', ENVIRONMENT_SCOPES, prod));
+    });
+});
+
 describe('production_support', () => {
     // Snapshotted rather than derived from `ROLES`, which would assert the table against itself.
     it('keeps only these reads in production', () => {

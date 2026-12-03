@@ -1,10 +1,11 @@
 import * as z from 'zod';
 
+import { isEnvironmentRole } from '@nangohq/authz';
 import { productTracking, userService } from '@nangohq/shared';
 import { requireEmptyQuery, roles, zodErrorToHTTP } from '@nangohq/utils';
 
 import { asyncWrapper } from '../../../../utils/asyncWrapper.js';
-import { environmentIdsMessage, hasRbac, resolveEnvironmentIds } from '../../../../utils/rbac.js';
+import { environmentIdsMessage, environmentRolesEnabled, hasRbac, resolveEnvironmentIds } from '../../../../utils/rbac.js';
 
 import type { PatchTeamUser } from '@nangohq/types';
 
@@ -68,8 +69,13 @@ export const patchTeamUser = asyncWrapper<PatchTeamUser>(async (req, res) => {
         return;
     }
 
+    if (isEnvironmentRole(body.role) && !(await environmentRolesEnabled(account))) {
+        res.status(403).send({ error: { code: 'feature_disabled', message: 'Environment roles are not available for this team' } });
+        return;
+    }
+
     // Omitted keeps the current list, unless the new role can't hold one.
-    const requestedEnvironmentIds = body.environment_ids === undefined ? (body.role === 'administrator' ? null : user.environment_ids) : body.environment_ids;
+    const requestedEnvironmentIds = body.environment_ids === undefined ? (isEnvironmentRole(body.role) ? user.environment_ids : null) : body.environment_ids;
     const environmentIdsRes = await resolveEnvironmentIds({
         accountId: account.id,
         role: body.role,

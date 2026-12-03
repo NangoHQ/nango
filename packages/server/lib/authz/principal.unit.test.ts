@@ -211,7 +211,7 @@ describe('principalCan', () => {
     });
 });
 
-describe('users limited to some environments', () => {
+describe('environment roles', () => {
     const originalFlag = flags.hasAuthRoles;
     beforeAll(() => {
         flags.hasAuthRoles = true;
@@ -223,25 +223,6 @@ describe('users limited to some environments', () => {
     const otherDevEnv = { id: 11, account_id: 1, is_production: false } as DBEnvironment;
     const user = (role: DBUser['role'], environmentIds: number[] | null) => ({ id: 7, role, email: 'a@b.c', environment_ids: environmentIds }) as DBUser;
 
-    it('keeps a contributor to the listed environment', () => {
-        const contributor = user('development_full_access', [9]);
-        expect(principalCan(locals({ environment: devEnv, user: contributor }), 'environment:connections:delete')).toBe(true);
-        expect(principalCan(locals({ environment: otherDevEnv, user: contributor }), 'environment:connections:read')).toBe(false);
-    });
-
-    it('never widens the role: listing production gives a contributor nothing there', () => {
-        const contributor = user('development_full_access', [5]);
-        expect(principalCan(locals({ environment: prodEnv, user: contributor }), 'environment:connections:read')).toBe(false);
-    });
-
-    // The audit trail shows events from every environment.
-    it('drops the account-wide audit trail but keeps other account scopes', () => {
-        const support = user('production_support', [5]);
-        expect(principalCan(locals({ user: support }), 'account:audit_trail:read')).toBe(false);
-        expect(principalCan(locals({ user: support }), 'account:installation:read')).toBe(true);
-        expect(principalCan(locals({ user: user('production_support', null) }), 'account:audit_trail:read')).toBe(true);
-    });
-
     // One environment per team, with a team admin limited to theirs.
     it('gives an environment admin full control of their environments, production included, and nothing else', () => {
         const teamAdmin = user('environment_admin', [5]);
@@ -252,13 +233,33 @@ describe('users limited to some environments', () => {
         expect(principalCan(locals({ user: teamAdmin }), 'account:environments:create')).toBe(false);
     });
 
-    it('never limits an administrator', () => {
-        const admin = user('administrator', [9]);
-        expect(principalCan(locals({ environment: prodEnv, user: admin }), 'environment:settings:update')).toBe(true);
+    it('lets a reader see credentials and a viewer not, in their environments only', () => {
+        const reader = user('environment_reader', [9]);
+        const viewer = user('environment_viewer', [9]);
+        expect(principalCan(locals({ environment: devEnv, user: reader }), 'environment:connections:read_credentials')).toBe(true);
+        expect(principalCan(locals({ environment: devEnv, user: viewer }), 'environment:connections:read_credentials')).toBe(false);
+        expect(principalCan(locals({ environment: devEnv, user: viewer }), 'environment:connections:read')).toBe(true);
+        expect(principalCan(locals({ environment: devEnv, user: reader }), 'environment:connections:delete')).toBe(false);
+        expect(principalCan(locals({ environment: otherDevEnv, user: reader }), 'environment:connections:read')).toBe(false);
     });
 
-    it('applies no limit when RBAC does not', () => {
+    // An empty list must never read as "every environment".
+    it('gives an environment role without a list no access', () => {
+        for (const environmentIds of [null, []]) {
+            const teamAdmin = user('environment_admin', environmentIds);
+            expect(principalCan(locals({ environment: devEnv, user: teamAdmin }), 'environment:connections:read')).toBe(false);
+        }
+    });
+
+    it('leaves the other roles applying by production and non-production, whatever list they hold', () => {
         const contributor = user('development_full_access', [9]);
-        expect(principalCan({ account, plan: null, environment: otherDevEnv, user: contributor }, 'environment:connections:delete')).toBe(true);
+        expect(principalCan(locals({ environment: otherDevEnv, user: contributor }), 'environment:connections:delete')).toBe(true);
+        expect(principalCan(locals({ environment: prodEnv, user: contributor }), 'environment:connections:read')).toBe(false);
+        expect(principalCan(locals({ user: user('production_support', [5]) }), 'account:audit_trail:read')).toBe(true);
+    });
+
+    it('makes everyone an administrator when RBAC does not apply', () => {
+        const teamAdmin = user('environment_admin', [9]);
+        expect(principalCan({ account, plan: null, environment: otherDevEnv, user: teamAdmin }, 'account:team:update')).toBe(true);
     });
 });

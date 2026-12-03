@@ -1,4 +1,6 @@
+import { isEnvironmentRole } from '@nangohq/authz';
 import db from '@nangohq/database';
+import { getFlags } from '@nangohq/feature-flags';
 import { environmentService, getPlan } from '@nangohq/shared';
 import { Err, flagHasPlan, flags, Ok } from '@nangohq/utils';
 
@@ -22,17 +24,23 @@ export async function hasRbac({ accountId, plan }: { accountId: DBPlan['account_
     return Ok(planRes.value.has_rbac);
 }
 
-export type EnvironmentIdsError = 'environment_ids_not_allowed_for_administrator' | 'unknown_environment';
+export type EnvironmentIdsError = 'environment_ids_required' | 'environment_ids_not_allowed' | 'unknown_environment';
 
 export const environmentIdsMessage: Record<EnvironmentIdsError, string> = {
-    environment_ids_not_allowed_for_administrator: 'Administrators have access to every environment and cannot be limited to some',
+    environment_ids_required: 'Environment roles need at least one environment',
+    environment_ids_not_allowed: 'Only environment roles can be limited to environments',
     unknown_environment: 'One or more environments do not exist in this team'
 };
 
+/** Whether this account may assign environment roles: they are rolled out behind a feature flag. */
+export async function environmentRolesEnabled(account: { uuid: string }): Promise<boolean> {
+    return await getFlags().hasEnvironmentRoles(account.uuid);
+}
+
 /**
- * Checks a list of environments a role is limited to, and normalizes it for storage.
- * An empty or missing list means no limit and is stored as null. Administrators can't be limited:
- * their account-level permissions can't be scoped to an environment.
+ * Checks the environments a member is given and normalizes them for storage.
+ * Environment roles must have at least one. Other roles can't have any, and store null:
+ * they keep applying by production and non-production.
  */
 export async function resolveEnvironmentIds({
     accountId,
@@ -49,11 +57,12 @@ export async function resolveEnvironmentIds({
      */
     alreadyHeld?: readonly number[] | null | undefined;
 }): Promise<{ ok: true; environmentIds: number[] | null } | { ok: false; error: EnvironmentIdsError }> {
-    if (!environmentIds || environmentIds.length === 0) {
-        return { ok: true, environmentIds: null };
+    const hasList = Boolean(environmentIds && environmentIds.length > 0);
+    if (!isEnvironmentRole(role)) {
+        return hasList ? { ok: false, error: 'environment_ids_not_allowed' } : { ok: true, environmentIds: null };
     }
-    if (role === 'administrator') {
-        return { ok: false, error: 'environment_ids_not_allowed_for_administrator' };
+    if (!environmentIds || !hasList) {
+        return { ok: false, error: 'environment_ids_required' };
     }
 
     const environmentsRes = await environmentService.getEnvironmentsByAccountId(accountId);

@@ -33,6 +33,8 @@ export type GetMeta = ApiEndpoint<{
             toolsCatalog: boolean;
             accountGroup: AccountGroupProperties;
             agentPlayground: boolean;
+            /** Whether this team can assign environment roles. */
+            environmentRoles: boolean;
             hasBaa: boolean;
         };
     };
