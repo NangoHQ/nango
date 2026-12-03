@@ -17,7 +17,7 @@
         "form-data": "4.0.6",
         "mailgun.js": "13.2.0",
         "nodemailer": "10.3.1",
-        "ws": "8.21.0"
+        "ws": "8.23.1"
     },
     "devDependencies": {
         "@nangohq/types": "file:../types",
