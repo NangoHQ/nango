@@ -188,7 +188,7 @@ const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(({ clas
                 cellClasses(variant, grid, align),
                 'type-text-regular-sm',
                 variant === 'default' ? 'min-h-9' : 'min-h-8',
-                interactive && !selected && 'group-hover/row:bg-state-hover',
+                interactive && !selected && 'group-hover/row:bg-state-hover-subtle',
                 selected && 'bg-state-selected',
                 sticky && 'sticky top-[calc(var(--table-sticky-top,0px)+var(--table-header-height,0px))] z-[5]',
                 'group-focus-visible/row:first:shadow-[inset_2px_0_0_var(--color-text-strong)] group-data-selected/row:first:shadow-[inset_2px_0_0_var(--color-text-strong)]',
