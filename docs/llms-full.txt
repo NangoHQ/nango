@@ -7779,7 +7779,7 @@ NANGO_AGENT_PLAYGROUND_MODEL=<openai-model-id>
 
 Set `NANGO_FLAG_PROVIDER=env` and `NANGO_FEATURE_FLAG_TOOLS_CATALOG=true` on the jobs service as well, because jobs runs the catalog tools the agent calls.
 
-The `tools-catalog` flag lets the agent run Nango's pre-built tools without deploying them first. The agent runs on OpenAI, so `OPENAI_API_KEY` is required, and messages from the chat are sent to OpenAI with that key. Without the key, the dashboard shows the playground as unavailable.
+The `tools-catalog` flag lets the agent run Nango's pre-built tools without deploying them first. The agent runs on OpenAI, so `OPENAI_API_KEY` is required, and messages from the chat are sent to OpenAI with that key. Until `NANGO_FEATURE_FLAG_AGENT_PLAYGROUND` and `OPENAI_API_KEY` are both set, the Playground page in the dashboard links to this section.
 
 ### Connect UI
 
