@@ -484,6 +484,13 @@
                         "type": "string"
                     }
                 },
+                "allowed_hosts": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$"
+                    }
+                },
                 "refresh_url": {
                     "type": "string"
                 },
@@ -727,6 +734,9 @@
                     "type": "boolean"
                 },
                 "webhook_signature_enforced": {
+                    "type": "boolean"
+                },
+                "webhook_get_verification": {
                     "type": "boolean"
                 },
                 "webhook_routing_script": {

@@ -14,6 +14,7 @@ import { migrate as migrateClickhouse } from '../../../clickhouse/migrate.js';
 import { migrate } from '../../../db/migrate.js';
 import { seedInstallation } from '../../../seeders/installation.seeder.js';
 import { createCloudServer } from '../../../server.js';
+import { requireInstallation } from '../../../services/installation.service.js';
 import { TELEMETRY_UPLOAD_MAX_BODY_BYTES } from '../../../uploads/constants.js';
 import { route } from './postUploads.js';
 
@@ -50,10 +51,10 @@ const row = (overrides: Record<string, unknown> = {}) => ({
     ...overrides
 });
 
-const upload = (installationId: string, rows: Record<string, unknown>[]) =>
+const upload = (installationId: string, rows: Record<string, unknown>[], header: Record<string, unknown> = {}) =>
     gzipSync(
         Buffer.from(
-            [{ kind: 'header', installation_id: installationId, metric, from: `${yesterday}T00:00:00.000Z`, to: `${today}T00:00:00.000Z` }, ...rows]
+            [{ kind: 'header', installation_id: installationId, metric, from: `${yesterday}T00:00:00.000Z`, to: `${today}T00:00:00.000Z`, ...header }, ...rows]
                 .map((line) => JSON.stringify(line))
                 .join('\n')
         )
@@ -147,6 +148,23 @@ describe('POST /v1/telemetry/uploads', () => {
         ]);
         expect(span.addTags).toHaveBeenCalledExactlyOnceWith({ 'nango.installationId': uuid, 'nango.upload.rows': 2 });
         expect(span.setTag).not.toHaveBeenCalledWith('error', expect.anything());
+    });
+
+    it('keeps the last managed version the installation sent', async () => {
+        const { uuid, privateKeyPem } = await installation('managed-version');
+        const recorded = async () => (await requireInstallation(db, { uuid })).unwrap().managed_version;
+
+        expect(await recorded()).toBeNull();
+
+        expect((await send(privateKeyPem, upload(uuid, [row()], { managed_version: '1.7.4' }))).status).toBe(200);
+        expect(await recorded()).toBe('1.7.4');
+
+        expect((await send(privateKeyPem, upload(uuid, [row()]))).status).toBe(200);
+        expect((await send(privateKeyPem, upload(uuid, [row()], { managed_version: null }))).status).toBe(200);
+        expect(await recorded()).toBe('1.7.4');
+
+        expect((await send(privateKeyPem, upload(uuid, [row()], { managed_version: '1.8.0' }))).status).toBe(200);
+        expect(await recorded()).toBe('1.8.0');
     });
 
     it('a replayed upload leaves one copy of each row', async () => {

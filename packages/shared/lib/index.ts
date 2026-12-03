@@ -21,6 +21,7 @@ import { getEncryptionManager, pbkdf2 } from './utils/encryption.manager.js';
 import errorManager, { ErrorSourceEnum } from './utils/error.manager.js';
 
 export { accountGroupProperties, isInternalAccount, productTracking, withProductTrackingContext } from './utils/productTracking.js';
+export { FREE_PLAN_CODES, conversionAdvertising, firstIntegrationProperties, firstPaidPlanProperties, isPaidPlan } from './utils/conversionAdvertising.js';
 export * as billClient from './auth/bill.js';
 export * as githubAppClient from './auth/githubApp.js';
 export * as jwtClient from './auth/jwt.js';
@@ -28,6 +29,7 @@ export * as signatureClient from './auth/signature.js';
 export * as awsSigV4Client from './auth/aws-sigv4.js';
 export * from './services/connections/credentials/refresh.js';
 export * from './services/sandbox-api-key.js';
+export * from './services/agentSessionResults.js';
 export * from './services/functions/index.js';
 export * from './services/on-event-scripts.service.js';
 export * from './services/sync/sync.service.js';
@@ -79,6 +81,8 @@ export {
     isTemplatesZeroPath
 } from './services/catalog/actions.js';
 export { generateCatalogFunctionUuid, isCatalogFunctionUuid } from './services/catalog/uuid.js';
+export { catalogStore, startCatalogFlagRefresh, stopCatalogFlagRefresh } from './services/catalog/store.js';
+export type { CatalogCounts } from './services/catalog/store.js';
 export type { CatalogEntry, CatalogFunctionDefinition, CatalogTool } from './services/catalog/actions.js';
 export { findCatalogFunctions } from './services/catalog/functions.js';
 export type { CatalogFunction } from './services/catalog/functions.js';
@@ -94,6 +98,7 @@ export * from './models/index.js';
 export * from './constants.js';
 
 export * from './utils/utils.js';
+export * from './utils/connectionConfigValidation.js';
 export * from './utils/error.js';
 
 export { getRoutes as getOtlpRoutes } from './otlp/otlp.js';

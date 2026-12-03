@@ -2,7 +2,7 @@ import { filterJsonSchemaForModels } from '@nangohq/utils';
 
 import { generateCatalogFunctionUuid, isCatalogFunctionUuid } from './uuid.js';
 
-import type { CatalogFunctionManifestEntry, Feature, FlowsZeroJson, FlowZeroJson, FunctionCapabilities } from '@nangohq/types';
+import type { CatalogFunctionManifestEntry, Feature, FlowZeroJson, FunctionCapabilities } from '@nangohq/types';
 import type { JSONSchema7 } from 'json-schema';
 
 export const TEMPLATES_ZERO_PREFIX = 'templates-zero';
@@ -43,14 +43,20 @@ type ProviderCatalog = {
     byUuid: Map<string, CatalogFunctionDefinition>;
 };
 
-export class CatalogReader {
-    private readonly providers = new Map<string, ProviderCatalog>();
-    private providersByUuid: Map<string, string> | undefined;
+/** Where the reader gets each provider's catalog entry: the catalog store. */
+export interface CatalogSource {
+    getEntry(provider: string): FlowZeroJson | null;
+    listProvidersWithFunctions(): string[];
+}
 
-    constructor(private readonly loadManifest: () => FlowsZeroJson) {}
+export class CatalogReader {
+    private providersByUuid: Map<string, string> | undefined;
+    private readonly catalogs = new WeakMap<FlowZeroJson, ProviderCatalog>();
+
+    constructor(private readonly source: CatalogSource) {}
 
     public listEntries(provider: string): CatalogEntry[] {
-        return this.load(provider).entries;
+        return [...this.load(provider).entries];
     }
 
     public getEntry(provider: string, name: string): CatalogEntry | undefined {
@@ -71,12 +77,13 @@ export class CatalogReader {
             return this.providersByUuid;
         }
         const providersByUuid = new Map<string, string>();
-        for (const integration of this.loadManifest()) {
-            if (!integration.functions?.length) {
+        for (const provider of this.source.listProvidersWithFunctions()) {
+            const integration = this.source.getEntry(provider);
+            if (!integration?.functions?.length) {
                 continue;
             }
             for (const entry of integration.functions) {
-                const uuid = resolveFunctionUuid(integration.providerConfigKey, entry);
+                const uuid = resolveFunctionUuid(integration.providerConfigKey, entry, integration.symLinkTargetName);
                 if (providersByUuid.has(uuid)) {
                     throw new Error(`Duplicate catalog function UUID '${uuid}' across the catalog`);
                 }
@@ -88,7 +95,7 @@ export class CatalogReader {
     }
 
     public listActions(provider: string): CatalogAction[] {
-        return this.load(provider).actions;
+        return [...this.load(provider).actions];
     }
 
     public getAction(provider: string, name: string): CatalogAction | undefined {
@@ -97,23 +104,30 @@ export class CatalogReader {
     }
 
     private load(provider: string): ProviderCatalog {
-        const cached = this.providers.get(provider);
+        const integration = this.source.getEntry(provider);
+        if (!integration) {
+            return { entries: [], actions: [], byName: new Map(), byUuid: new Map() };
+        }
+
+        const cached = this.catalogs.get(integration);
         if (cached) {
             return cached;
         }
+        const catalog = this.build(provider, integration);
+        this.catalogs.set(integration, catalog);
+        return catalog;
+    }
 
-        const integration = this.loadManifest().find((entry) => entry.providerConfigKey === provider);
-        const folder = integration?.symLinkTargetName ?? provider;
-        const actions = integration ? loadActions(integration, folder) : [];
-        const functions: CatalogFunctionDefinition[] = integration
-            ? (integration.functions ?? []).map((item) => ({
-                  ...item,
-                  uuid: resolveFunctionUuid(provider, item),
-                  source: 'catalog',
-                  provider,
-                  sdkVersion: integration.sdkVersion
-              }))
-            : [];
+    private build(provider: string, integration: FlowZeroJson): ProviderCatalog {
+        const canonicalProvider = integration.symLinkTargetName ?? provider;
+        const actions = loadActions(integration, canonicalProvider);
+        const functions: CatalogFunctionDefinition[] = (integration.functions ?? []).map((item) => ({
+            ...item,
+            uuid: resolveFunctionUuid(provider, item, integration.symLinkTargetName),
+            source: 'catalog',
+            provider,
+            sdkVersion: integration.sdkVersion
+        }));
         const entries: CatalogEntry[] = [...actions, ...functions];
         const byName = new Map<string, CatalogEntry>();
         for (const entry of entries) {
@@ -131,20 +145,20 @@ export class CatalogReader {
             byUuid.set(entry.uuid, entry);
         }
 
-        const catalog = { entries, actions, byName, byUuid };
-        this.providers.set(provider, catalog);
-        return catalog;
+        return { entries, actions, byName, byUuid };
     }
 }
 
-function resolveFunctionUuid(provider: string, entry: CatalogFunctionManifestEntry): string {
+function resolveFunctionUuid(provider: string, entry: CatalogFunctionManifestEntry, aliasOf?: string | null): string {
     if (entry.uuid === undefined) {
         return generateCatalogFunctionUuid({ provider, name: entry.name });
     }
     if (!isCatalogFunctionUuid(entry.uuid)) {
         throw new Error(`Invalid catalog function UUID for '${entry.name}' in provider '${provider}'`);
     }
-    return entry.uuid;
+    // Give aliases distinct UUIDs so lookup resolves to the alias provider, not the canonical one.
+    // Derive the alias UUID from the explicit UUID so renaming the function doesn't change it.
+    return aliasOf ? generateCatalogFunctionUuid({ provider, name: entry.uuid }) : entry.uuid;
 }
 
 function loadActions(integration: FlowZeroJson, folder: string): CatalogAction[] {

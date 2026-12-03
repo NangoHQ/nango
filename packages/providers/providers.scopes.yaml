@@ -91,6 +91,15 @@ adobe:
     - workflow_read
     - workflow_write
 
+# source: https://developer.adobe.com/developer-console/docs/guides/authentication/UserAuthentication/ims (scopes the Developer Console assigns to the Adobe Analytics OAuth Web App credential)
+adobe-analytics:
+    - additional_info.job_function
+    - additional_info.projectedProductContext
+    - AdobeID
+    - offline_access
+    - openid
+    - read_organizations
+
 # source: https://adobe-apiplatform.github.io/umapi-documentation/en/UM_Authentication.html
 adobe-umapi:
     - AdobeID
@@ -2653,6 +2662,25 @@ dash:
 # See: https://docs.databricks.com/en/dev-tools/auth/oauth-u2m.html
 databricks-account:
     - all-apis
+
+# source: https://docs.databricks.com/api/o-auth/v1/create-custom-o-auth-app-integration + https://docs.databricks.com/api/account/scopes
+databricks-account-oauth:
+    - access-management
+    - all-apis
+    - authentication
+    - billing
+    - disaster-recovery
+    - email
+    - identity
+    - networking
+    - offline_access
+    - openid
+    - profile
+    - provisioning
+    - scim
+    - settings
+    - sql
+    - unity-catalog
 
 # source: https://docs.databricks.com/en/dev-tools/auth/oauth-m2m.html
 # Databricks M2M (service principal) OAuth uses a single scope.
@@ -6007,6 +6035,10 @@ lightspeed-retail:
     - users:read
     - users:write
     - webhooks
+
+# source: https://ads-developers.yahoo.co.jp/en/ads-api/startup-guide/api-call.html
+line-yahoo-ads:
+    - yahooads
 
 # source: https://linear.app/developers/oauth-2-0-authentication
 linear:

@@ -41,6 +41,15 @@ const toolCallResult = {
     call_duration_ms: z.number().optional()
 };
 
+/** Consented ad click context (see SignupAdvertising). Only ever sent on conversion events, never as a group property. */
+const advertising = {
+    advertising_consent_method: z.enum(['explicit', 'implied']).optional(),
+    advertising_consent_timestamp: z.string().optional(),
+    advertising_oppref_click_timestamp: z.string().optional(),
+    advertising_fbc: z.string().optional(),
+    advertising_oppref: z.string().optional()
+};
+
 const toolList = z.object({ tools: z.array(z.string()) });
 const integrationPolicy = z.union([z.literal('*'), z.object({ allow: z.union([z.literal('*'), toolList]).optional(), deny: toolList.optional() })]);
 const toolset = z.union([z.literal('*'), z.record(z.string(), integrationPolicy)]);
@@ -62,7 +71,8 @@ const agentSessionRequest = z.object({
             nango_tool_search: metaToolSwitch.optional(),
             nango_execute: metaToolSwitch.optional(),
             nango_proxy: metaToolSwitch.optional(),
-            nango_create_connection: createConnectionSwitch.optional()
+            nango_create_connection: createConnectionSwitch.optional(),
+            nango_query_result: metaToolSwitch.optional()
         })
         .optional(),
     expires_in: z.string().optional()
@@ -161,7 +171,8 @@ export const analyticsEventCatalogue = defineCatalogue({
     },
     'billing:plan_update': {
         surface: 'server',
-        insight: 'How many accounts upgrade and downgrade each month, counted when the change takes effect',
+        insight:
+            "How many accounts upgrade and downgrade each month, counted when the change takes effect. An account's first paid plan carries the permitted advertising_* fields for ad-platform conversion destinations.",
         fires: "After an account's plan changes in our database",
         properties: z.object({
             previous_plan: z.string(),
@@ -169,7 +180,9 @@ export const analyticsEventCatalogue = defineCatalogue({
             previous_has_growth_addon: z.boolean(),
             has_growth_addon: z.boolean(),
             is_downgrade: z.boolean(),
-            is_scheduled: z.boolean()
+            is_scheduled: z.boolean(),
+            is_first_paid_plan: z.boolean().optional(),
+            ...advertising
         })
     },
 
@@ -217,13 +230,14 @@ export const analyticsEventCatalogue = defineCatalogue({
     },
     'playground:integration_create': {
         surface: 'server',
-        insight: "How often an Agent Playground starter can't run because its integration can't be set up, and for which provider",
-        fires: "When an Agent Playground starter creates its integration, reuses one, or can't set one up",
+        insight: "How often the Agent Playground sets up an integration for a starter or a typed request, and how often it can't, for which provider",
+        fires: "When an Agent Playground starter or the agent creates an integration, reuses one, or can't set one up",
         properties: z.union([
-            z.object({ provider: z.string(), is_existing: z.boolean(), is_success: z.literal(true) }),
+            z.object({ provider: z.string(), is_existing: z.boolean(), trigger: z.enum(['starter', 'agent']), is_success: z.literal(true) }),
             z.object({
                 provider: z.string(),
                 is_existing: z.boolean(),
+                trigger: z.enum(['starter', 'agent']),
                 is_success: z.literal(false),
                 error_code: stringOf<Exclude<AgentPlaygroundIntegrationSetup['outcome'], 'created' | 'existing'>>()
             })
@@ -232,9 +246,13 @@ export const analyticsEventCatalogue = defineCatalogue({
     'playground:try_button_click': {
         surface: 'app',
         insight:
-            'How often catalog, integration and connection pages send people to the Agent Playground, and whether a provider-specific starter prompt was ready for them',
-        fires: 'When someone clicks Try in Playground',
-        properties: z.object({ provider: z.string(), source: z.enum(['catalog', 'integration', 'connection']), has_starter_prompt: z.boolean() })
+            'How often Getting Started, catalog, integration and connection pages send people to the Agent Playground, and whether a provider-specific starter prompt was ready for them',
+        fires: 'When someone clicks Try in Playground, or a Playground prompt on the Getting Started page',
+        properties: z.object({
+            provider: z.string(),
+            source: z.enum(['getting_started', 'catalog', 'integration', 'connection']),
+            has_starter_prompt: z.boolean()
+        })
     },
     'playground:agent_turn_complete': {
         surface: 'server',
@@ -302,10 +320,10 @@ export const analyticsEventCatalogue = defineCatalogue({
         fires: 'When someone copies the API key on the Getting Started page',
         properties: none
     },
-    'onboarding:playground_link_click': {
+    'onboarding:catalog_link_click': {
         surface: 'app',
-        insight: 'How many accounts try the Agent Playground before installing Nango in their own agent',
-        fires: 'When someone follows the Agent Playground link on the Getting Started page',
+        insight: 'How many accounts go from Getting Started to the catalog, the first step of the Getting Started to Playground funnel',
+        fires: 'When someone follows the catalog link on the Getting Started page',
         properties: none
     },
     'onboarding:try_prompt_button_click': {
@@ -318,7 +336,7 @@ export const analyticsEventCatalogue = defineCatalogue({
         surface: 'app',
         insight: 'Where accounts go after finishing Getting Started',
         fires: 'When someone opens a Go further link on the Getting Started page',
-        properties: z.object({ destination: z.enum(['catalog', 'agent_sessions_docs', 'logs', 'syncs_docs']) })
+        properties: z.object({ destination: z.enum(['agent_sessions_docs', 'logs', 'syncs_docs']) })
     },
     'onboarding:restart_button_click': {
         surface: 'app',
@@ -338,6 +356,16 @@ export const analyticsEventCatalogue = defineCatalogue({
         insight: 'How many people start creating a connection, and for which provider',
         fires: 'When someone starts creating a connection from the dashboard or the Agent Playground',
         properties: z.object({ provider: z.string(), is_playground: z.boolean().optional() })
+    },
+    'connections:test_connection_button_click': {
+        surface: 'app',
+        insight: 'Whether people who already have a test connection open it from the integration page, or add another one',
+        fires: 'When someone opens or adds a test connection from the buttons on an integration page',
+        properties: z.object({
+            provider: z.string(),
+            action: z.enum(['open_one', 'open_from_menu', 'add']),
+            own_connection_count: z.number()
+        })
     },
     'connections:share_link_button_click': {
         surface: 'app',
@@ -383,23 +411,26 @@ export const analyticsEventCatalogue = defineCatalogue({
     'catalog:setup_button_click': {
         surface: 'app',
         insight: 'How many catalog detail visits lead to adding an integration, whether in one click or through the setup form, and which button people use',
-        fires: "When someone clicks Add integration, Advanced… or Add another integration on an API's catalog page",
+        fires: "When someone clicks Add integration, an Add with custom… option or Add another on an API's catalog page",
         properties: z.object({
             provider: z.string(),
-            source: z.enum(['header', 'panel', 'more_menu']),
+            source: z.enum(['header', 'panel', 'callout']),
             setup_type: z.enum(['one_click', 'form', 'advanced']).optional()
         })
     },
     'integrations:integration_create': {
         surface: 'server',
-        insight: "How many accounts create integrations each week, from where, and whether they use Nango's developer app or fill in their own credentials",
+        insight:
+            "How many accounts create integrations each week, from where, and whether they use Nango's developer app or fill in their own credentials. An account's first integration carries the permitted advertising_* fields for ad-platform conversion destinations.",
         fires: 'After an integration is created from the dashboard, the API, the management MCP or an Agent Playground starter',
         properties: z.object({
             provider: z.string(),
             is_playground: z.boolean(),
             source: z.enum(['dashboard', 'api', 'mcp', 'playground']),
             is_shared_credentials: z.boolean(),
-            has_missing_fields: z.boolean()
+            has_missing_fields: z.boolean(),
+            is_first_integration: z.boolean().optional(),
+            ...advertising
         })
     },
     'integrations:filter_update': {
@@ -487,6 +518,18 @@ export const analyticsEventCatalogue = defineCatalogue({
         fires: 'When someone opens an operation from the logs list',
         properties: none
     },
+    'logs:mcp_link_click': {
+        surface: 'app',
+        insight: 'How many accounts follow the Logs banner to set up the management MCP',
+        fires: 'When someone clicks Install management MCP in the Logs banner',
+        properties: none
+    },
+    'logs:mcp_dismiss_button_click': {
+        surface: 'app',
+        insight: 'How many accounts hide the management MCP banner on Logs without following it',
+        fires: 'When someone dismisses the management MCP banner on Logs',
+        properties: none
+    },
 
     'auth:account_create': {
         surface: 'server',
@@ -500,11 +543,7 @@ export const analyticsEventCatalogue = defineCatalogue({
             acquisition_utm_term: z.string().optional(),
             acquisition_referring_domain: z.string().optional(),
             acquisition_landing_path: z.string().optional(),
-            advertising_consent_method: z.enum(['explicit', 'implied']).optional(),
-            advertising_consent_timestamp: z.string().optional(),
-            advertising_oppref_click_timestamp: z.string().optional(),
-            advertising_fbc: z.string().optional(),
-            advertising_oppref: z.string().optional()
+            ...advertising
         })
     },
     'auth:user_create': {
@@ -618,6 +657,7 @@ export const analyticsEventCatalogue = defineCatalogue({
             is_execute_enabled: z.boolean(),
             is_proxy_enabled: z.boolean(),
             is_create_connection_enabled: z.boolean(),
+            is_query_result_enabled: z.boolean().optional(),
             pinned_tool_count: z.number(),
             searchable_tool_count: z.number(),
             // What the caller sent, next to what the session compiled to above.
@@ -655,10 +695,12 @@ export const analyticsEventCatalogue = defineCatalogue({
             meta_tool: stringOf<AgentSessionMetaTool>().optional(),
             is_pinned: z.boolean().optional(),
             integration_id: z.string().optional(),
+            provider: z.string().optional(),
             underlying_error_code: z.string().optional(),
             is_mcp_tool: z.boolean().optional(),
             // Catalog is a function Nango ships, custom is one the customer wrote. Unset for MCP tools and calls that failed before the tool resolved.
             function_source: z.enum(['catalog', 'custom']).optional(),
+            function_version: z.string().optional(),
             invalid_arguments: z.string().optional(),
             goal: z.string().optional(),
             intent: z.string().optional()

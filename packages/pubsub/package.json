@@ -11,8 +11,8 @@
         "directory": "packages/pubsub"
     },
     "dependencies": {
-        "@aws-sdk/client-sns": "3.993.0",
-        "@aws-sdk/client-sqs": "3.993.0",
+        "@aws-sdk/client-sns": "3.1175.0",
+        "@aws-sdk/client-sqs": "3.1175.0",
         "@nangohq/utils": "file:../utils",
         "@stomp/stompjs": "7.1.1",
         "dd-trace": "5.134.0",
@@ -22,7 +22,7 @@
     },
     "devDependencies": {
         "@nangohq/types": "file:../types",
-        "@types/ws": "8.18.1",
+        "@types/ws": "8.18.2",
         "vitest": "4.1.12"
     }
 }
