@@ -1,4 +1,4 @@
-import { ArrowUpRight, KeyRound, Zap } from 'lucide-react';
+import { AppWindow, ArrowUpRight, IdCard, KeyRound, ListChecks, Settings2, Zap } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -131,7 +131,7 @@ export const CatalogProviderShow: React.FC = () => {
                                             void navigate(`/${env}/catalog/${provider.name}/add?app=custom`);
                                         }}
                                     >
-                                        <KeyRound className="mt-0.5" />
+                                        <CustomSetupIcon authMode={provider.authMode} />
                                         <span className="flex flex-col gap-0.5">
                                             {getCustomSetupLabel(provider)}
                                             <span className="type-text-regular-xs text-text-muted">{getCustomSetupDescription(provider)}</span>
@@ -226,6 +226,22 @@ export const CatalogProviderShow: React.FC = () => {
             )}
         </DashboardLayout>
     );
+};
+
+const CustomSetupIcon: React.FC<{ authMode: ApiProviderListItem['authMode'] }> = ({ authMode }) => {
+    switch (authMode) {
+        case 'OAUTH1':
+        case 'OAUTH2':
+            return <KeyRound className="mt-0.5" />;
+        case 'APP':
+            return <AppWindow className="mt-0.5" />;
+        case 'MCP_OAUTH2':
+            return <ListChecks className="mt-0.5" />;
+        case 'MCP_OAUTH2_GENERIC':
+            return <IdCard className="mt-0.5" />;
+        default:
+            return <Settings2 className="mt-0.5" />;
+    }
 };
 
 function getCalloutState(provider: ApiProviderListItem, configuredIntegrationIds: string[] | null): ProviderCalloutState {
