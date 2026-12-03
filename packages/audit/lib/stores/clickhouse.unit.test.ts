@@ -163,13 +163,13 @@ describe('ClickhouseAuditStore mirror', () => {
 
         expect(result.isOk()).toBe(true);
         expect(primary).toHaveBeenCalledOnce();
-        await vi.waitFor(() => expect(mirror).toHaveBeenCalledOnce());
+        expect(mirror).toHaveBeenCalledOnce();
         expect(mirror.mock.calls[0]![0]).toEqual(primary.mock.calls[0]![0]);
         expect(
             (mirror.mock.calls[0]![0] as { clickhouse_settings: { insert_deduplication_token: string } }).clickhouse_settings.insert_deduplication_token
         ).toBe('token-1');
         expect(inc).toHaveBeenCalledWith(metrics.Types.AUDIT_CLICKHOUSE_INGEST_RESULT, 2, { target: 'primary', success: 'true' });
-        await vi.waitFor(() => expect(inc).toHaveBeenCalledWith(metrics.Types.AUDIT_CLICKHOUSE_INGEST_RESULT, 2, { target: 'mirror', success: 'true' }));
+        expect(inc).toHaveBeenCalledWith(metrics.Types.AUDIT_CLICKHOUSE_INGEST_RESULT, 2, { target: 'mirror', success: 'true' });
     });
 
     it('leaves the mirror alone while the switch is off', async () => {
@@ -191,9 +191,7 @@ describe('ClickhouseAuditStore mirror', () => {
         expect((await store.recordMany([record], { dedupToken: 't' })).isOk()).toBe(true);
 
         expect(inc).toHaveBeenCalledWith(metrics.Types.AUDIT_CLICKHOUSE_INGEST_RESULT, 1, { target: 'primary', success: 'true' });
-        await vi.waitFor(() =>
-            expect(inc).toHaveBeenCalledWith(metrics.Types.AUDIT_CLICKHOUSE_INGEST_RESULT, 1, { target: 'mirror', success: 'false', reason: 'no_response' })
-        );
+        expect(inc).toHaveBeenCalledWith(metrics.Types.AUDIT_CLICKHOUSE_INGEST_RESULT, 1, { target: 'mirror', success: 'false', reason: 'no_response' });
         expect(inc).not.toHaveBeenCalledWith(metrics.Types.AUDIT_CLICKHOUSE_INGEST_RESULT, 1, { target: 'primary', success: 'false', reason: 'no_response' });
     });
 
@@ -203,6 +201,6 @@ describe('ClickhouseAuditStore mirror', () => {
         const store = new ClickhouseAuditStore(client(vi.fn().mockRejectedValue(new Error('primary down'))), { mirror: mirrorOf(mirror) });
 
         expect((await store.recordMany([record], { dedupToken: 't' })).isErr()).toBe(true);
-        await vi.waitFor(() => expect(mirror).toHaveBeenCalledOnce());
+        expect(mirror).toHaveBeenCalledOnce();
     });
 });

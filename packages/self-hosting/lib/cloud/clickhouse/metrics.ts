@@ -37,9 +37,11 @@ export async function insertMetricsBatch(
                 }))
             });
             metrics.distribution(metrics.Types.SELF_HOSTING_CLICKHOUSE_INSERT_ROWS, rows.length, { target });
+            metrics.increment(metrics.Types.SELF_HOSTING_CLICKHOUSE_INSERT_RESULT, rows.length, { target, success: 'true' });
             return Ok(undefined);
         } catch (err) {
             span?.setTag('error', err);
+            metrics.increment(metrics.Types.SELF_HOSTING_CLICKHOUSE_INSERT_RESULT, rows.length, { target, success: 'false' });
             return Err(err);
         }
     });

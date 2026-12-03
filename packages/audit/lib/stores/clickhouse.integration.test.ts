@@ -294,7 +294,7 @@ describe('ClickhouseAuditStore mirror', () => {
         (await mirrored.recordMany([{ event: JSON.stringify(eventFor({ id, accountId: 20, occurredAt: at(0) })) }], { dedupToken: 'mirror-1' })).unwrap();
 
         expect(await storedIn(database, id)).toBe(1);
-        await vi.waitFor(async () => expect(await storedIn(mirrorDatabase, id)).toBe(1));
+        expect(await storedIn(mirrorDatabase, id)).toBe(1);
     });
 
     it('stores the batch on the primary alone while the switch is off', async () => {
@@ -322,7 +322,7 @@ describe('ClickhouseAuditStore mirror', () => {
             (await mirrored.recordMany([{ event: JSON.stringify(eventFor({ id, accountId: 20, occurredAt: at(0) })) }], { dedupToken: 'mirror-2' })).unwrap();
 
             expect(await storedIn(database, id)).toBe(1);
-            await vi.waitFor(() => expect(insert).toHaveBeenCalledOnce());
+            expect(insert).toHaveBeenCalledOnce();
             await expect(insert.mock.results[0]!.value).rejects.toThrow();
             expect(await storedIn(mirrorDatabase, id)).toBe(0);
         } finally {

@@ -74,12 +74,12 @@ export class ClickhouseAuditStore implements AuditWriter, AuditBatchWriter, Audi
         return this.insert(records, { insert_deduplication_token: dedupToken });
     }
 
-    private insert(records: SerializedAuditEvent[], settings: { insert_deduplication_token?: string }): Promise<Result<void>> {
-        if (this.mirror) {
-            // Detached so a slow mirror never holds back the primary.
-            void this.mirrorInsert(this.mirror, records, settings).catch((err) => logger.error('Failed to mirror audit events', err));
-        }
-        return this.insertInto(this.client, records, settings, { target: 'primary' });
+    private async insert(records: SerializedAuditEvent[], settings: { insert_deduplication_token?: string }): Promise<Result<void>> {
+        const [primary] = await Promise.all([
+            this.insertInto(this.client, records, settings, { target: 'primary' }),
+            this.mirror && this.mirrorInsert(this.mirror, records, settings)
+        ]);
+        return primary;
     }
 
     private async mirrorInsert(

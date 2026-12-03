@@ -56,7 +56,8 @@ function observed() {
     const span = { addTags: vi.fn(), setTag: vi.fn() };
     vi.spyOn(tracer, 'trace').mockImplementation(((_name: string, fn: (span: unknown) => unknown) => fn(span)) as typeof tracer.trace);
     const distribution = vi.spyOn(tracer.dogstatsd, 'distribution');
-    return { span, distribution, measured: () => distribution.mock.calls.map(([name, value]) => [name, value]) };
+    const increment = vi.spyOn(tracer.dogstatsd, 'increment');
+    return { span, distribution, increment, measured: () => distribution.mock.calls.map(([name, value]) => [name, value]) };
 }
 
 const day = (minute: number) => new Date(Date.UTC(2026, 10, 8, 0, minute));
@@ -122,23 +123,25 @@ describe('insertMetricsBatch', () => {
 
     it('measures a stored batch and tags its span with the installation and the rows', async () => {
         const installationId = randomUUID();
-        const { span, distribution } = observed();
+        const { span, distribution, increment } = observed();
 
         (await insertMetricsBatch(client, { installationId, rows: [{ ts: day(0), metric: 'm', attributes: '{}', value: 1 }] })).unwrap();
 
         expect(span.addTags).toHaveBeenCalledExactlyOnceWith({ 'nango.installationId': installationId, rows: 1, target: 'primary' });
         expect(span.setTag).not.toHaveBeenCalled();
         expect(distribution).toHaveBeenCalledExactlyOnceWith(metrics.Types.SELF_HOSTING_CLICKHOUSE_INSERT_ROWS, 1, { target: 'primary' });
+        expect(increment).toHaveBeenCalledExactlyOnceWith(metrics.Types.SELF_HOSTING_CLICKHOUSE_INSERT_RESULT, 1, { target: 'primary', success: 'true' });
     });
 
     it('tags the span and the measurement of a mirror insert', async () => {
         const installationId = randomUUID();
-        const { span, distribution } = observed();
+        const { span, distribution, increment } = observed();
 
         (await insertMetricsBatch(client, { installationId, rows: [{ ts: day(0), metric: 'm', attributes: '{}', value: 1 }], target: 'mirror' })).unwrap();
 
         expect(span.addTags).toHaveBeenCalledExactlyOnceWith({ 'nango.installationId': installationId, rows: 1, target: 'mirror' });
         expect(distribution).toHaveBeenCalledExactlyOnceWith(metrics.Types.SELF_HOSTING_CLICKHOUSE_INSERT_ROWS, 1, { target: 'mirror' });
+        expect(increment).toHaveBeenCalledExactlyOnceWith(metrics.Types.SELF_HOSTING_CLICKHOUSE_INSERT_RESULT, 1, { target: 'mirror', success: 'true' });
     });
 
     it('an empty batch writes nothing and succeeds', async () => {
@@ -148,13 +151,14 @@ describe('insertMetricsBatch', () => {
     it('returns the error when ClickHouse rejects the batch', async () => {
         const broken = installationsClickhouseClient(process.env['CLICKHOUSE_URL']!, { database: 'installations_metrics_test_nowhere' });
         try {
-            const { span, measured } = observed();
+            const { span, measured, increment } = observed();
 
             const res = await insertMetricsBatch(broken, { installationId: randomUUID(), rows: [{ ts: day(0), metric: 'm', attributes: '{}', value: 1 }] });
 
             expect(res.isErr()).toBe(true);
             expect(span.setTag).toHaveBeenCalledExactlyOnceWith('error', res.isErr() && res.error);
             expect(measured()).toEqual([]);
+            expect(increment).toHaveBeenCalledExactlyOnceWith(metrics.Types.SELF_HOSTING_CLICKHOUSE_INSERT_RESULT, 1, { target: 'primary', success: 'false' });
         } finally {
             await broken.close();
         }
