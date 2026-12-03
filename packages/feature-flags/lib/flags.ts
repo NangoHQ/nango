@@ -146,6 +146,13 @@ export function buildFlags(client: FeatureFlagsClient) {
          */
         isCatalogIndexFileEnabled() {
             return client.isEnabled('catalog-index-file', {}, false);
+        },
+        /**
+         * Whether writes also go to the ClickHouse cluster named by `CLICKHOUSE_MIRROR_URL`. Global. Default `true`;
+         * turning it off is the kill switch, no deploy needed.
+         */
+        isClickhouseMirrorEnabled() {
+            return client.isEnabled('clickhouse-mirror-writes', {}, true);
         }
     };
 }

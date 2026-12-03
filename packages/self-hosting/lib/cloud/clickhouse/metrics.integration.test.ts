@@ -56,7 +56,7 @@ function observed() {
     const span = { addTags: vi.fn(), setTag: vi.fn() };
     vi.spyOn(tracer, 'trace').mockImplementation(((_name: string, fn: (span: unknown) => unknown) => fn(span)) as typeof tracer.trace);
     const distribution = vi.spyOn(tracer.dogstatsd, 'distribution');
-    return { span, measured: () => distribution.mock.calls.map(([name, value]) => [name, value]) };
+    return { span, distribution, measured: () => distribution.mock.calls.map(([name, value]) => [name, value]) };
 }
 
 const day = (minute: number) => new Date(Date.UTC(2026, 10, 8, 0, minute));
@@ -122,13 +122,23 @@ describe('insertMetricsBatch', () => {
 
     it('measures a stored batch and tags its span with the installation and the rows', async () => {
         const installationId = randomUUID();
-        const { span, measured } = observed();
+        const { span, distribution } = observed();
 
         (await insertMetricsBatch(client, { installationId, rows: [{ ts: day(0), metric: 'm', attributes: '{}', value: 1 }] })).unwrap();
 
-        expect(span.addTags).toHaveBeenCalledExactlyOnceWith({ 'nango.installationId': installationId, rows: 1 });
+        expect(span.addTags).toHaveBeenCalledExactlyOnceWith({ 'nango.installationId': installationId, rows: 1, target: 'primary' });
         expect(span.setTag).not.toHaveBeenCalled();
-        expect(measured()).toEqual([[metrics.Types.SELF_HOSTING_CLICKHOUSE_INSERT_ROWS, 1]]);
+        expect(distribution).toHaveBeenCalledExactlyOnceWith(metrics.Types.SELF_HOSTING_CLICKHOUSE_INSERT_ROWS, 1, { target: 'primary' });
+    });
+
+    it('tags the span and the measurement of a mirror insert', async () => {
+        const installationId = randomUUID();
+        const { span, distribution } = observed();
+
+        (await insertMetricsBatch(client, { installationId, rows: [{ ts: day(0), metric: 'm', attributes: '{}', value: 1 }], target: 'mirror' })).unwrap();
+
+        expect(span.addTags).toHaveBeenCalledExactlyOnceWith({ 'nango.installationId': installationId, rows: 1, target: 'mirror' });
+        expect(distribution).toHaveBeenCalledExactlyOnceWith(metrics.Types.SELF_HOSTING_CLICKHOUSE_INSERT_ROWS, 1, { target: 'mirror' });
     });
 
     it('an empty batch writes nothing and succeeds', async () => {
