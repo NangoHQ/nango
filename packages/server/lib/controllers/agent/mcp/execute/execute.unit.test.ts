@@ -1,13 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { NangoError, productTracking, toolService } from '@nangohq/shared';
+import { connectionService, NangoError, productTracking, toolService } from '@nangohq/shared';
 import { Err, Ok } from '@nangohq/utils';
 
 import { ActionExecutionError } from '../../../../services/action.service.js';
-import * as agentSessionConnectionsService from '../../../../services/agentSessionConnections.service.js';
+import { buildSessionTools, executeInputSchema } from '../../../../services/agentSessionToolCatalog.service/index.js';
 import { InternalMcpError, PublicMcpError } from '../../../mcp/utils.js';
-import { buildSessionTools } from '../sessionServer.js';
-import { executeInputSchema } from './schema.js';
 
 import type * as actionService from '../../../../services/action.service.js';
 import type { AgentSessionMcpContext } from '../sessionTool.js';
@@ -50,6 +48,7 @@ const TOOL = {
     kind: 'function',
     uuid: '11111111-1111-4111-8111-111111111111',
     source: 'repo',
+    version: '9f86d081884c7d65',
     inputSchemaRef: '#/definitions/ReadDocInput'
 } satisfies ResolvedTool;
 
@@ -249,7 +248,7 @@ describe('executeSessionTool', () => {
     });
 
     it('points a session that can connect at nango_create_connection', async () => {
-        vi.spyOn(agentSessionConnectionsService, 'findConnectionCreatedForSession').mockResolvedValue(null);
+        vi.spyOn(connectionService, 'groupConnectionMatchesByIntegration').mockResolvedValue([]);
 
         const result = await execute('read_doc', { context: context({ resolvedConnections: {}, createConnection: { enabled: true, tags: {} } }) });
 
@@ -473,6 +472,29 @@ describe('executeSessionTool', () => {
         await execute('read_doc');
 
         expect(track).toHaveBeenCalledWith(expect.objectContaining({ eventProperties: expect.objectContaining({ function_source: expected }) }));
+    });
+
+    it('tracks the version of the action that ran', async () => {
+        const track = vi.spyOn(productTracking, 'track').mockImplementation(() => {});
+        executeAction.mockResolvedValue({
+            logCtx: undefined,
+            functionSource: 'catalog',
+            functionVersion: '1.0.1',
+            result: Err(new ActionExecutionError({ code: 'action_failed', message: 'boom' }))
+        });
+
+        await execute('read_doc');
+
+        expect(track).toHaveBeenCalledWith(expect.objectContaining({ eventProperties: expect.objectContaining({ function_version: '1.0.1' }) }));
+    });
+
+    it('tracks the version of an invoked tool', async () => {
+        const track = vi.spyOn(productTracking, 'track').mockImplementation(() => {});
+        vi.spyOn(toolService, 'resolveTool').mockResolvedValue(Ok(TOOL));
+
+        await execute('read_doc', { input: { id: '1' } });
+
+        expect(track).toHaveBeenCalledWith(expect.objectContaining({ eventProperties: expect.objectContaining({ function_version: '9f86d081884c7d65' }) }));
     });
 
     it('tracks the source of an invoked tool', async () => {

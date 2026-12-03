@@ -16,6 +16,7 @@ export {
 } from './components/ui/alert-dialog';
 export { Alert, AlertActions, AlertButton, type AlertButtonProps, AlertDescription, type AlertProps, AlertTitle, alertVariants } from './components/ui/alert';
 export { Badge, type BadgeProps, badgeVariants } from './components/ui/badge';
+export { StatusIndicator, type StatusIndicatorProps, statusIndicatorVariants } from './components/ui/status-indicator';
 export {
     Button,
     type ButtonProps,
@@ -27,7 +28,15 @@ export {
     ICON_BUTTON_VARIANTS,
     buttonVariants
 } from './components/ui/button';
-export { COPY_BUTTON_RESET_MS, COPY_BUTTON_SIZES, CopyButton, type CopyButtonProps, type CopyButtonSize } from './components/ui/copy-button';
+export {
+    COPY_BUTTON_ICONS,
+    COPY_BUTTON_RESET_MS,
+    COPY_BUTTON_SIZES,
+    CopyButton,
+    type CopyButtonIcon,
+    type CopyButtonProps,
+    type CopyButtonSize
+} from './components/ui/copy-button';
 export {
     SplitButton,
     SplitButtonAction,
@@ -40,7 +49,7 @@ export {
     SPLIT_BUTTON_SIZES,
     SPLIT_BUTTON_VARIANTS
 } from './components/ui/split-button';
-export { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './components/ui/card';
+export { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, cardVariants, type CardProps } from './components/ui/card';
 export {
     Dialog,
     DialogBody,
@@ -55,6 +64,22 @@ export {
     DialogTitle,
     DialogTrigger
 } from './components/ui/dialog';
+export { DOCKED_PANEL_MIN_WIDTH, DockedPanel, DockedPanelLayout, DockedPanelMain, type DockedPanelProps } from './components/ui/docked-panel';
+export {
+    Table,
+    TableBody,
+    type TableBodyProps,
+    TableCell,
+    type TableCellProps,
+    TableHead,
+    type TableHeadProps,
+    TableHeader,
+    type TableProps,
+    TableRow,
+    type TableRowProps,
+    TableSortButton,
+    type TableSortButtonProps
+} from './components/ui/table';
 export {
     InlineCode,
     type InlineCodeProps,

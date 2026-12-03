@@ -134,6 +134,15 @@ export async function markInstallationSeen(db: RegistryDb, { id, at }: { id: num
     }
 }
 
+export async function recordManagedVersion(db: RegistryDb, { id, managedVersion }: { id: number; managedVersion: string }): Promise<Result<void>> {
+    try {
+        await installations(db).where({ id }).whereRaw('managed_version IS DISTINCT FROM ?', [managedVersion]).update({ managed_version: managedVersion });
+        return Ok(undefined);
+    } catch (err) {
+        return Err(err);
+    }
+}
+
 /** A changed telemetry flag reaches the installation with its next license. */
 export async function updateInstallation(
     db: RegistryDb,

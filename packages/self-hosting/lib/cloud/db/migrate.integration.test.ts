@@ -94,7 +94,8 @@ describe('self-hosting registry', () => {
             telemetry: true,
             alerts: 'off',
             deleted_at: null,
-            last_seen_at: null
+            last_seen_at: null,
+            managed_version: null
         });
         expect(row?.id).toEqual(expect.any(Number));
         expect(row?.uuid).toBeUUID();

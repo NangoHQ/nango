@@ -31,6 +31,7 @@ export interface ActionExecution {
     /** Created once the action is known to exist, so callers can enrich the operation afterwards. */
     logCtx: LogContextOrigin | undefined;
     functionSource?: FunctionSource | undefined;
+    functionVersion?: string | undefined;
     result: Result<ActionExecutionSuccess, ActionExecutionError>;
 }
 
@@ -68,6 +69,7 @@ export async function executeAction({
 }): Promise<ActionExecution> {
     let logCtx: LogContextOrigin | undefined;
     let functionSource: FunctionSource | undefined;
+    let functionVersion: string | undefined;
     try {
         const { success, response: connection } = await connectionService.getConnection(connectionId, providerConfigKey, environment.id);
         if (!success || !connection) {
@@ -85,9 +87,15 @@ export async function executeAction({
         }
 
         functionSource = resolved.kind === 'deployed' ? resolved.config.source : 'catalog';
+        functionVersion = resolved.kind === 'deployed' ? resolved.config.version : resolved.tool.version;
 
         if (resolved.kind === 'deployed' && !resolved.config.enabled) {
-            return { logCtx, functionSource, result: Err(new ActionExecutionError({ code: 'disabled_action', message: 'The action is disabled' })) };
+            return {
+                logCtx,
+                functionSource,
+                functionVersion,
+                result: Err(new ActionExecutionError({ code: 'disabled_action', message: 'The action is disabled' }))
+            };
         }
 
         const loggedSyncConfig = resolved.kind === 'deployed' ? { id: resolved.config.id, name: resolved.config.sync_name } : { name: resolved.tool.name };
@@ -128,6 +136,7 @@ export async function executeAction({
             return {
                 logCtx,
                 functionSource,
+                functionVersion,
                 result: Err(new ActionExecutionError({ code: 'action_failed', message: actionResponse.error.message, nangoError: actionResponse.error }))
             };
         }
@@ -149,13 +158,13 @@ export async function executeAction({
             }
         });
 
-        return { logCtx, functionSource, result: Ok(actionResponse.value) };
+        return { logCtx, functionSource, functionVersion, result: Ok(actionResponse.value) };
     } catch (err) {
         span.setTag('nango.error', err);
         if (logCtx) {
             void logCtx.error('Failed to run action', { error: err });
             await logCtx.failed();
         }
-        return { logCtx, functionSource, result: Err(new ActionExecutionError({ code: 'internal_error', message: 'Failed to run action' })) };
+        return { logCtx, functionSource, functionVersion, result: Err(new ActionExecutionError({ code: 'internal_error', message: 'Failed to run action' })) };
     }
 }

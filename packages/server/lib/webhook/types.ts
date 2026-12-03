@@ -38,12 +38,26 @@ export interface WebhookResponseNoForward extends WebhookResponseOnly {
     noForward: true;
 }
 
+export interface WebhookForwardGroup {
+    connectionIds: string[];
+    payload: unknown;
+}
+
+/**
+ * One forward per group, for batches that mix connections: each connection only receives its own events.
+ * A group without connection ids is forwarded without a `connectionId`.
+ */
+export interface WebhookResponseWithForwardGroups extends WebhookResponseWithConnectionIds {
+    forwardGroups: WebhookForwardGroup[];
+}
+
 export type WebhookResponse =
     | WebhookResponseOnly
     | WebhookResponseWithConnectionIds
     | WebhookResponseWithForward
     | WebhookResponseNoContent
-    | WebhookResponseNoForward;
+    | WebhookResponseNoForward
+    | WebhookResponseWithForwardGroups;
 
 export type WebhookHandlersMap = Record<string, WebhookHandler>;
 
@@ -405,6 +419,28 @@ export interface FathomWebhookResponse {
     crm_matches?: CRMMatches;
 }
 
+/** https://learn.microsoft.com/en-us/graph/api/resources/changenotification */
+export interface MicrosoftGraphNotification {
+    id?: string;
+    subscriptionId?: string;
+    subscriptionExpirationDateTime?: string;
+    clientState?: string | null;
+    changeType?: 'created' | 'updated' | 'deleted' | (string & {});
+    lifecycleEvent?: 'reauthorizationRequired' | 'subscriptionRemoved' | 'missed' | (string & {});
+    resource?: string;
+    tenantId?: string;
+    resourceData?: {
+        id?: string;
+        '@odata.type'?: string;
+        '@odata.id'?: string;
+        organizationId?: string;
+    };
+}
+
+export interface MicrosoftGraphNotificationPayload {
+    value?: MicrosoftGraphNotification[];
+}
+
 /** https://developer.okta.com/docs/concepts/event-hooks/#sample-event-delivery-payload */
 export interface OktaEventHookPayload {
     eventType: 'com.okta.event_hook' | (string & {});
@@ -526,4 +562,17 @@ export interface DocusignWebhookEvent {
         recipientId?: string;
         envelopeSummary?: Record<string, unknown>;
     };
+}
+
+export interface ZohoCrmWebhookPayload {
+    server_time?: number;
+    query_params?: Record<string, string>;
+    module?: string;
+    resource_uri?: string;
+    ids?: string[];
+    affected_fields?: unknown[];
+    affected_values?: { record_id: string; values: Record<string, unknown> }[];
+    operation?: string;
+    channel_id?: string;
+    token?: string;
 }

@@ -53,6 +53,7 @@ export enum LocalStorageKeys {
     Theme = 'nango_theme',
     RecordsDocsBannerDismissed = 'nango_records_docs_banner_dismissed',
     IntegrationSetupGuideDismissed = 'nango_integration_setup_guide_dismissed',
+    LogsMcpBannerDismissed = 'nango_logs_mcp_banner_dismissed',
     DevPlanOverride = 'nango_dev_plan_override',
     GettingStartedPromptCopied = 'nango_getting_started_prompt_copied'
 }
@@ -75,6 +76,7 @@ const KEY_CATEGORY: Record<LocalStorageKeys, 'session' | 'preference'> = {
     [LocalStorageKeys.Theme]: 'preference',
     [LocalStorageKeys.RecordsDocsBannerDismissed]: 'preference',
     [LocalStorageKeys.IntegrationSetupGuideDismissed]: 'preference',
+    [LocalStorageKeys.LogsMcpBannerDismissed]: 'preference',
     [LocalStorageKeys.DevPlanOverride]: 'session',
     [LocalStorageKeys.GettingStartedPromptCopied]: 'session'
 };
