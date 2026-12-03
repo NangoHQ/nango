@@ -7881,6 +7881,8 @@ byteplus-modelark:
             type: string
             title: API Key
             description: Your BytePlus ModelArk API key
+            pattern: '^(ark-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-[A-Za-z0-9]{5}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$'
+            example: ark-1a2b************************3c4d5
             doc_section: '#step-1-create-an-api-key'
 
 cabinpanda:

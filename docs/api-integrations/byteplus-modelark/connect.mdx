@@ -22,12 +22,20 @@ This guide walks you through creating a ModelArk API key and connecting it to Na
 
 1. Sign in to the [ModelArk console](https://console.byteplus.com/ark).
 2. (Optional) Switch to the project you want to use in the lower-left corner of the console. An API key can only access models and inference endpoints in the project it was created in.
-3. Go to [**API keys**](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey).
-4. Click **Create API key**.
-5. Confirm or change the **Name**, such as `Nango integration`, then click **Create**.
-6. Copy the API key from the **API keys** list and store it securely. You'll paste it into Nango during setup.
+3. Go to [**API keys**](https://ai.byteplus.com/ark/region:ap-southeast-1/apiKey) and click **Create API Key**.
 
-You can also restrict the key to specific model IDs, inference endpoints, or IP addresses. For more details, see the [ModelArk API key guide](https://docs.byteplus.com/en/docs/ModelArk/api-key).
+<img src="/api-integrations/byteplus-modelark/api_keys_page.png" alt="ModelArk API keys page with the Create API Key button"/>
+
+4. Enter a **name**, such as `nango-integration`. Names can only contain letters, digits, hyphens, and underscores.
+5. Keep **Permissions** set to **All**, or restrict the key to the model IDs or inference endpoints your integration needs. Then click **create**.
+
+<img src="/api-integrations/byteplus-modelark/create_api_key_dialog.png" alt="ModelArk Create API Key dialog with the project, name, and permissions fields"/>
+
+6. In the **API keys** list, click the eye icon next to your key to reveal it, then copy it and store it securely. You'll paste it into Nango during setup. New ModelArk API keys start with `ark-`.
+
+<img src="/api-integrations/byteplus-modelark/api_key_created.png" alt="ModelArk API keys list showing the new nango-integration key, masked, with the eye icon to reveal it"/>
+
+For more details, see the [ModelArk API key guide](https://docs.byteplus.com/en/docs/ModelArk/api-key).
 
 #### Step 2: Enter credentials in the Connect UI
 
@@ -36,5 +44,7 @@ Once you have your **API Key**:
 1. Open the form where you need to authenticate with BytePlus ModelArk.
 2. Enter your **API Key** in the API Key field.
 3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/byteplus-modelark/form.png" alt="BytePlus ModelArk Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
 
 You are now connected to BytePlus ModelArk.
