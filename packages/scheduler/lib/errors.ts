@@ -25,6 +25,17 @@ export function isDuplicateTaskNameError(err: unknown): boolean {
     return err instanceof DuplicateTaskNameError;
 }
 
+export class DebounceKeyFingerprintMismatchError extends Error {
+    constructor() {
+        super('Debounce key is held by a task created with a different fingerprint');
+        this.name = 'DebounceKeyFingerprintMismatchError';
+    }
+}
+
+export function isDebounceKeyFingerprintMismatchError(err: unknown): boolean {
+    return err instanceof DebounceKeyFingerprintMismatchError;
+}
+
 export class DuplicateScheduleNameError extends Error {
     constructor(scheduleName: string) {
         super(`Schedule '${scheduleName}' already exists`);
