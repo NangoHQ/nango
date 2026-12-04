@@ -203,16 +203,6 @@ describe(`PUT ${route}`, () => {
                 code: 'invalid_body',
                 errors: [
                     {
-                        code: 'invalid_type',
-                        message: 'Invalid input: expected string, received undefined',
-                        path: ['theme', 'light', 'primary']
-                    },
-                    {
-                        code: 'invalid_type',
-                        message: 'Invalid input: expected string, received undefined',
-                        path: ['theme', 'dark', 'primary']
-                    },
-                    {
                         code: 'invalid_value',
                         message: 'Invalid option: expected one of "light"|"dark"|"system"',
                         path: ['defaultTheme']
@@ -225,6 +215,24 @@ describe(`PUT ${route}`, () => {
                 ]
             }
         });
+    });
+
+    it('should store an empty primary color as no color', async () => {
+        const { env, plan, user } = await seeders.seedAccountEnvAndUser();
+        const session = await authenticateUser(api, user);
+        await updatePlan(db.knex, { id: plan.id, can_customize_connect_ui_theme: true, can_disable_connect_ui_watermark: true });
+
+        const res = await api.fetch(route, {
+            method: 'PUT',
+            query: { env: 'dev' },
+            session,
+            body: { ...getCustomSettings(), theme: { light: { primary: '' }, dark: { primary: '#111111' } } }
+        });
+
+        expect(res.res.status).toBe(200);
+        const dbSettings = await connectUISettingsService.getRawConnectUISettings(db.knex, env.id);
+        assert(dbSettings.isOk());
+        expect(dbSettings.value?.theme).toStrictEqual({ light: {}, dark: { primary: '#111111' } });
     });
 
     it('should override theme to defaults when plan does not have can_customize_connect_ui_theme flag', async () => {
