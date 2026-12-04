@@ -44416,6 +44416,30 @@ xai:
             pattern: 'xai-[A-Za-z0-9]+$'
             doc_section: '#step-1-generating-your-api-key'
 
+xe:
+    display_name: Xe Currency Data
+    categories:
+        - other
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://xecdapi.xe.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/account_info
+    docs: https://nango.dev/docs/api-integrations/xe
+    docs_connect: https://nango.dev/docs/api-integrations/xe/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: An API key from the API page of your Xe Currency Data account.
+            pattern: '^xecd_[a-z]+_\S+$'
+            example: xecd_prod_****.****
+            doc_section: '#step-1-create-an-api-key'
+
 xendit:
     display_name: Xendit
     categories:
