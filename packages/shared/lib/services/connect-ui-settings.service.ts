@@ -7,12 +7,8 @@ const defaultConnectUISettings: ConnectUISettings = {
     showWatermark: true,
     defaultTheme: 'system',
     theme: {
-        light: {
-            primary: '#00B2E3'
-        },
-        dark: {
-            primary: '#00B2E3'
-        }
+        light: {},
+        dark: {}
     }
 };
 
