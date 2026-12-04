@@ -1,18 +1,12 @@
-import { createRequire } from 'node:module';
-
 import { Ajv } from 'ajv';
 import { describe, expect, it, vi } from 'vitest';
 
-import { getCatalogTool } from '@nangohq/shared';
+import { catalogStore, getCatalogTool, listCatalogTools } from '@nangohq/shared';
 
 import { validateMcpActionInput } from './inputValidation.js';
 
 import type { ResolvedLegacyAction } from '@nangohq/shared';
-import type { FlowsZeroJson } from '@nangohq/types';
 import type { JSONSchema7 } from 'json-schema';
-
-const nodeRequire = createRequire(import.meta.url);
-const flows = nodeRequire('../../../../shared/flows.zero.json') as FlowsZeroJson;
 
 let nextId = 0;
 function deployed(schema: JSONSchema7 | null, model: string | null = 'Input'): Exclude<ResolvedLegacyAction, { kind: 'missing' }> {
@@ -145,14 +139,11 @@ describe('validateMcpActionInput', () => {
         expect(validateMcpActionInput(action, '{"id":"order"}').isErr()).toBe(true);
     });
 
-    it.each(flows)('can compile the input schemas for $providerConfigKey', (integration) => {
+    it.each(catalogStore.listProviders())('can compile the input schemas for %s', (provider) => {
         const failures: string[] = [];
-        for (const action of integration.actions) {
-            const tool = getCatalogTool(integration.providerConfigKey, action.name);
-            if (!tool) throw new Error('Missing catalog action');
+        for (const tool of listCatalogTools(provider)) {
             const result = validateMcpActionInput({ kind: 'catalog', tool }, '');
-            if (result.isErr() && result.error.code === 'invalid_schema')
-                failures.push(`${integration.providerConfigKey}/${action.name}: ${String(result.error.cause)}`);
+            if (result.isErr() && result.error.code === 'invalid_schema') failures.push(`${provider}/${tool.name}: ${String(result.error.cause)}`);
         }
         expect(failures).toEqual([]);
     });
