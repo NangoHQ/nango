@@ -2,7 +2,11 @@ import type { InternalNango as Nango } from '../../credentials-verification-scri
 
 export default async function execute(nango: Nango) {
     const { provider_config_key, connection_config } = nango.getConnection();
-    const domain = typeof connection_config['domain'] === 'string' ? connection_config['domain'] : undefined;
+    const domain = typeof connection_config['domain'] === 'string' ? connection_config['domain'].trim() : '';
+    // A 400 below counts as an accepted key, and a missing domain would also get a 400, so check it first.
+    if (!domain) {
+        throw new Error('Missing ShopMy brand domain');
+    }
 
     // POST /v1/Partners/OrderReport (Fetch Order Report), a read-only report of the brand's orders, asking for one order.
     // The developer key is the only credential it takes; Nango adds the Authorization: Bearer header.
@@ -15,7 +19,7 @@ export default async function execute(nango: Nango) {
             method: 'POST',
             endpoint: '/v1/Partners/OrderReport',
             providerConfigKey: provider_config_key,
-            data: { ...(domain ? { domain } : {}), limit: 1 }
+            data: { domain, limit: 1 }
         });
     } catch (err) {
         const status = errorStatus(err);

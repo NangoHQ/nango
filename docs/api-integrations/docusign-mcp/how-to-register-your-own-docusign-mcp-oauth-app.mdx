@@ -21,7 +21,7 @@ This guide shows you how to create a Docusign app to get the client ID (integrat
     2. Under **Integration Type**, pick the type that fits your use. Docusign warns that this choice can't be changed later.
     3. Under **Authentication** > **User Application**, leave **Is your application able to securely store a client secret?** set to **Yes** (Authorization Code Grant).
     4. Click **Add Secret Key** and copy the secret right away: this is your client secret.
-    5. Under **Additional settings** > **Redirect URIs**, click **Add URI** and enter `https://api.nango.dev/oauth/callback`.
+    5. Under **Additional settings** > **Redirect URIs**, click **Add URI** and enter `https://api.nango.dev/oauth/callback` (or your own [custom callback URL](/guides/auth/setup#custom-oauth-callback-url-optional)).
     6. Click **Save**.
 
     <img src="/api-integrations/docusign-mcp/add_redirect_uri.png" alt="Docusign app settings with the Add Secret Key button and the Redirect URIs field under Additional settings" />

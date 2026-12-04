@@ -19,7 +19,7 @@ This guide shows you how to register your own API client with Lightspeed Restaur
     2. Choose **Create new API client** and fill in the form.
   </Step>
   <Step id="configure-oauth" title="Configure OAuth settings">
-    1. Enter `https://api.nango.dev/oauth/callback` as the **Redirect URI**.
+    1. Enter `https://api.nango.dev/oauth/callback` (or your own [custom callback URL](/guides/auth/setup#custom-oauth-callback-url-optional)) as the **Redirect URI**.
     2. Select `offline_access`, which Nango requests by default so it can refresh tokens, and the other [access scopes](https://api-portal.lsk.lightspeed.app/quick-start/authentication/access-scopes) your integration needs, such as `orders-api` or `financial-api`. Your users can only grant the scopes your API client is approved for.
     3. Submit the request.
   </Step>
