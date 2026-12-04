@@ -1,0 +1,36 @@
+---
+title: 'ProxiedMail - How do I link my account?'
+sidebarTitle: 'ProxiedMail'
+---
+
+## Overview
+
+To authenticate with ProxiedMail, you need:
+
+1. **API Token** - The API token from your ProxiedMail settings.
+
+This guide will show you how to find it.
+
+### Prerequisites
+
+- A ProxiedMail account. You can [sign up](https://proxiedmail.com/en/signup) for free: the free Personal plan includes API access.
+
+### Step 1: Copy your API token
+
+1. Sign in to [ProxiedMail](https://proxiedmail.com/en/signin).
+2. Click **Settings** (or **API**) in the top menu to open the [Settings page](https://proxiedmail.com/en/settings).
+3. On the **General** tab, under **API KEY**, click the copy icon next to the token. The page shows the token after `Bearer `; the copy icon copies only the token, which is what you need.
+
+<img src="/api-integrations/proxiedmail/settings_api_key.png" alt="API KEY section on the ProxiedMail Settings page with the copy icon next to the token"/>
+
+The token does not expire, but it can be revoked.
+
+### Step 2: Enter your API token in the Connect UI
+
+1. Open the form where you need to authenticate with ProxiedMail.
+2. Enter your **API Token** in the designated field, without the `Bearer ` prefix.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/proxiedmail/form.png" alt="ProxiedMail connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to ProxiedMail.
