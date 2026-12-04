@@ -16,12 +16,21 @@ export function DockedFunctionLayout<T>({ selected, getKey, renderPanel, onClose
     const panelRef = useRef<HTMLElement>(null);
     const returnFocusRef = useRef<HTMLElement | null>(null);
     const selectedKey = selected ? getKey(selected) : null;
+    const previousKeyRef = useRef(selectedKey);
 
     useEffect(() => {
+        // Also skips the mount, so loading a page with a function open doesn't move focus.
+        if (selectedKey === previousKeyRef.current) {
+            return;
+        }
+        previousKeyRef.current = selectedKey;
         const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
         const focusInPanel = Boolean(active && panelRef.current?.contains(active));
         if (!selectedKey) {
-            returnFocusRef.current?.focus({ preventScroll: true });
+            // The panel has unmounted by now, so focus that was in it sits on the body.
+            if (!active || active === document.body) {
+                returnFocusRef.current?.focus({ preventScroll: true });
+            }
             returnFocusRef.current = null;
             return;
         }
