@@ -30,6 +30,7 @@ import { useStore } from '@/store';
 import { APIError, apiFetch } from '@/utils/api';
 import { findScrollParent } from '@/utils/scroll';
 import { formatQuantity } from '@/utils/utils';
+import { useStickyHeight } from '../../useStickyHeight';
 import { LogRow } from './LogRow';
 
 import type { LogLevel, MessageRow, OperationRow, SearchMessages } from '@nangohq/types';
@@ -87,6 +88,8 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
     const [level, setLevel] = useState<LevelFilter>('all');
     const [order, setOrder] = useState<Order>('asc');
     const [openId, setOpenId] = useState<string | null>(null);
+    const toolbarRef = useStickyHeight<HTMLDivElement>('--logs-toolbar-height');
+    const headerRef = useStickyHeight<HTMLTableSectionElement>('--table-header-height');
 
     useDebounce(() => setDebouncedSearch(search), 250, [search]);
 
@@ -190,18 +193,17 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
         }
     }, [lineCount, order, isLive, scrollParent]);
 
-    const revealId = useRef<string | null>(null);
-    // By default the virtualizer shifts the scroll by a resized row's growth, which would push the line just opened out of view.
+    const toggledId = useRef<string | null>(null);
+    // By default the virtualizer shifts the scroll by a resized row's change in height, which would move the line just toggled out of view.
     rowVirtualizer.shouldAdjustScrollPositionOnItemSizeChange = (item, _delta, instance) =>
-        item.key !== revealId.current && item.start < (instance.scrollOffset ?? 0);
+        item.key !== toggledId.current && item.start < (instance.scrollOffset ?? 0);
     const onToggle = useCallback(
         (id: string) => {
-            const next = openId === id ? null : id;
-            revealId.current = next;
-            setOpenId(next);
+            toggledId.current = id;
+            setOpenId(openId === id ? null : id);
             window.setTimeout(() => {
-                if (revealId.current === next) {
-                    revealId.current = null;
+                if (toggledId.current === id) {
+                    toggledId.current = null;
                 }
             }, 500);
         },
@@ -210,14 +212,21 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
     const totalSize = rowVirtualizer.getTotalSize();
     // Reruns on totalSize: the panel can't scroll to the line's end until the virtualizer measures it.
     useLayoutEffect(() => {
-        const row = revealId.current ? listRef.current?.querySelector(`[data-log-id="${CSS.escape(revealId.current)}"]`) : null;
+        const row = toggledId.current ? listRef.current?.querySelector(`[data-log-id="${CSS.escape(toggledId.current)}"]`) : null;
         if (!row || !scrollParent) {
             return;
         }
         const rowRect = row.getBoundingClientRect();
         const viewRect = scrollParent.getBoundingClientRect();
-        // The panel's sticky header covers the top of the scroll area.
-        const visibleTop = scrollParent.querySelector('header')?.getBoundingClientRect().bottom ?? viewRect.top;
+        // Where the column header sticks, not where it is now: before the panel scrolls, it sits lower.
+        const header = listRef.current?.previousElementSibling;
+        const visibleTop = header instanceof HTMLElement ? viewRect.top + parseFloat(getComputedStyle(header).top) + header.offsetHeight : viewRect.top;
+        if (openId !== toggledId.current) {
+            if (rowRect.top < visibleTop) {
+                scrollParent.scrollTop -= visibleTop - rowRect.top;
+            }
+            return;
+        }
         const overflow = rowRect.bottom - viewRect.bottom;
         if (overflow > 0) {
             scrollParent.scrollTop += Math.max(0, Math.min(overflow, rowRect.top - visibleTop));
@@ -227,7 +236,7 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
     const filtered = Boolean(debouncedSearch) || level !== 'all';
 
     return (
-        <section className="flex flex-col gap-2">
+        <section className="flex flex-col gap-2 [--table-sticky-top:calc(var(--panel-header-height,0px)+var(--logs-toolbar-height,0px))]">
             <div className="flex min-h-7 items-center gap-2">
                 <h3 className="type-label-md text-text-strong">Logs</h3>
                 {data && (
@@ -245,7 +254,7 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
                 )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div ref={toolbarRef} className="sticky top-[var(--panel-header-height,0px)] z-10 -my-2 flex flex-wrap items-center gap-2 bg-surface-panel py-2">
                 <div className="min-w-48 flex-1">
                     <InputGroup>
                         <InputGroupAddon>
@@ -291,7 +300,7 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
             </div>
 
             <Table variant="bordered" columns={LOG_COLUMNS} role="treegrid" aria-label="Logs">
-                <TableHeader>
+                <TableHeader ref={headerRef} sticky>
                     <TableRow>
                         <TableHead>
                             <TableSortButton

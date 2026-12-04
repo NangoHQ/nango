@@ -74,6 +74,7 @@ export {
     TableHead,
     type TableHeadProps,
     TableHeader,
+    type TableHeaderProps,
     type TableProps,
     TableRow,
     type TableRowProps,
