@@ -19,8 +19,9 @@ export type SendGridWebhookPayload = {
 
 const SIGNATURE_HEADER = 'x-twilio-email-event-webhook-signature';
 const TIMESTAMP_HEADER = 'x-twilio-email-event-webhook-timestamp';
-// SendGrid retries failed deliveries for up to 24 hours and doesn't say whether a retry is signed again, so a
-// signature is accepted for that long (plus some clock skew) and no longer.
+// SendGrid retries failed deliveries for up to 24 hours, and a retry isn't signed again: a real retry after a 500
+// came with the first attempt's timestamp and signature. So a signature is accepted for that long (plus some clock
+// skew) and no longer.
 const TOLERANCE_SECONDS = 24 * 60 * 60 + 5 * 60;
 
 // SendGrid signs `{timestamp}{rawBody}` with ECDSA P-256 over SHA-256 and sends the base64 DER signature. The
