@@ -22,7 +22,9 @@ describe('providers.yaml', () => {
         const providers = loadProvidersYaml();
         expect(providers).toBeDefined();
 
-        const names = Object.keys(providers!);
+        // whoop's cursor paginator uses offset_name_in_request. Fixing it changes proxy pagination, so it's out of scope here.
+        const skipped = new Set(['whoop']);
+        const names = Object.keys(providers!).filter((name) => !skipped.has(name));
         const source = [
             `import type { Provider } from ${JSON.stringify(providerTypesPath)};`,
             ...names.map((name, i) => `export const p${i} = ${JSON.stringify(providers![name])} satisfies Provider;`)
@@ -54,9 +56,7 @@ describe('providers.yaml', () => {
                 return `${names[line - 1]}: ${message}`;
             });
 
-            // whoop's cursor paginator uses offset_name_in_request. Fixing it changes proxy pagination, so it's handled separately.
-            const knownDrift = ['whoop:'];
-            expect(errors.filter((error) => !knownDrift.some((prefix) => error.startsWith(prefix)))).toEqual([]);
+            expect(errors).toEqual([]);
         } finally {
             fs.rmSync(dir, { recursive: true, force: true });
         }
