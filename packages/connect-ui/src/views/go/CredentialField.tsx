@@ -47,6 +47,7 @@ const FieldControl: React.FC<ControlProps> = ({ field, input, id, invalid, descr
                 optional={field.optional}
                 options={field.options}
                 placeholder={field.placeholder || field.label}
+                ref={input.ref}
                 value={value}
                 onBlur={input.onBlur}
                 onChange={input.onChange}
@@ -125,6 +126,7 @@ export const CredentialField: React.FC<{
     const id = useId();
     const descriptionId = `${id}-description`;
     const readOnlyId = `${id}-readonly`;
+    const errorId = `${id}-error`;
 
     return (
         <Controller
@@ -135,7 +137,9 @@ export const CredentialField: React.FC<{
                 if (field.mode === 'hidden') {
                     return <input name={input.name} type="hidden" value={typeof input.value === 'string' ? input.value : ''} />;
                 }
-                const describedBy = [field.description && descriptionId, field.mode === 'readonly' && readOnlyId].filter(Boolean).join(' ') || undefined;
+                const describedBy =
+                    [field.description && descriptionId, field.mode === 'readonly' && readOnlyId, fieldState.error && errorId].filter(Boolean).join(' ') ||
+                    undefined;
                 return (
                     <Field>
                         <div className="flex items-center justify-between gap-2">
@@ -149,7 +153,7 @@ export const CredentialField: React.FC<{
                                 {t('go.prefilled')}
                             </span>
                         )}
-                        <FieldError errors={[fieldState.error]} />
+                        <FieldError errors={[fieldState.error]} id={errorId} />
                     </Field>
                 );
             }}

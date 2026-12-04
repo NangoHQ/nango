@@ -35,7 +35,7 @@ export const FailedView: React.FC<{
             {details && (
                 <div className="flex flex-col items-start gap-1">
                     <LinkButton
-                        aria-controls="error-details-panel"
+                        aria-controls={showErrorDetails ? 'error-details-panel' : undefined}
                         aria-expanded={showErrorDetails}
                         leftIcon={showErrorDetails ? <ChevronDown aria-hidden="true" /> : <ChevronRight aria-hidden="true" />}
                         size="sm"

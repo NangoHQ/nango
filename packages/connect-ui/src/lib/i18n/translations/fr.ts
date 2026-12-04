@@ -49,7 +49,7 @@ const fr: Translation = {
         showValue: 'Afficher la valeur',
         hideValue: 'Masquer la valeur',
         externalIdLabel: 'ID externe',
-        externalIdDescription: "Utilisez cet ID externe pour configurer votre politique d'approbation IAM.",
+        externalIdDescription: 'Utilisez cet ID externe pour configurer votre politique de confiance IAM.',
         connect: 'Connecter',
         successTitle: '{provider} connecté',
         successDescription: "Vous pouvez revenir à l'application.",

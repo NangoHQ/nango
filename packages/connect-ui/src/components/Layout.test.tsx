@@ -140,6 +140,14 @@ describe('Layout', () => {
 
         await expect.element(page.getByRole('dialog')).toBeInTheDocument();
         expect(document.documentElement.dataset['customerPrimary']).toBeUndefined();
+        expect(getComputedStyle(document.documentElement).getPropertyValue('--interactive-primary').trim()).toBe('#007ca0');
+    });
+
+    it.each(['transparent', 'rgba(255, 0, 144, 0.5)', 'inherit', 'var(--x)'])('falls back to the Nango colors for %s', async (primary) => {
+        await renderLayout({ theme: 'light', settings: settingsFixture({ theme: { light: { primary }, dark: { primary } } }) });
+
+        await expect.element(page.getByRole('dialog')).toBeInTheDocument();
+        expect(document.documentElement.dataset['customerPrimary']).toBeUndefined();
     });
 
     describe('focus ring with a customer color', () => {

@@ -213,6 +213,18 @@ export const Go: React.FC = () => {
         [provider, integration, loading, nango, t, detectClosedAuthWindow, displayName, awsExternalId]
     );
 
+    const reopenPopup = useCallback(() => {
+        const modal = nango?.win?.modal;
+        if (modal && !modal.closed) {
+            modal.focus();
+            return;
+        }
+        // Without closed-window detection the pending auth never settles, so stop waiting and offer a retry.
+        nango?.clear();
+        setLoading(false);
+        setPopupIssue('closed');
+    }, [nango]);
+
     if (!provider || !integration) {
         // typescript pleasing or if we enter the URL directly
         return <Navigate to="/" />;
@@ -250,6 +262,7 @@ export const Go: React.FC = () => {
             preconfiguredParams={preconfiguredParams}
             provider={provider}
             shouldAutoTrigger={shouldAutoTrigger}
+            onReopenPopup={reopenPopup}
             onSubmit={onSubmit}
         />
     );

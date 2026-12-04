@@ -37,8 +37,16 @@ export function parseCssColor(color: string): Rgb | undefined {
     if (!ctx) {
         return undefined;
     }
+    // Canvas ignores values it can't paint (`inherit`, `var(--x)`), so a sentinel left in place means rejected.
+    ctx.fillStyle = '#010203';
     ctx.fillStyle = color;
+    if (ctx.fillStyle === '#010203') {
+        return undefined;
+    }
     ctx.fillRect(0, 0, 1, 1);
-    const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+    const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+    if (a !== 255) {
+        return undefined;
+    }
     return [r, g, b];
 }

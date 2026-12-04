@@ -19,7 +19,7 @@ const de: Translation = {
         expiredDescription: 'Verbindungslinks sind 30 Minuten gültig. Kehren Sie zur App zurück und starten Sie die Verbindung erneut.',
         openedDirectlyTitle: 'Öffnen Sie dies aus Ihrer App',
         openedDirectlyDescription:
-            'Diese Seite funktioniert nur, wenn die von Ihnen verwendete App sie für Sie öffnet. Kehren Sie zu dieser App zurück und wählen Sie erneut „Verbinden".',
+            'Diese Seite funktioniert nur, wenn die von Ihnen verwendete App sie für Sie öffnet. Kehren Sie zu dieser App zurück und wählen Sie erneut „Verbinden“.',
         errorTitle: 'Etwas ist schiefgelaufen',
         errorDescription: 'Laden Sie die Seite neu und versuchen Sie es erneut. Wenn das Problem weiterhin besteht, wenden Sie sich an den Support der App.'
     },
@@ -27,7 +27,7 @@ const de: Translation = {
         title: 'App zum Verbinden auswählen',
         description: 'Im nächsten Schritt melden Sie sich dort an.',
         search: 'Apps suchen',
-        noResults: 'Keine Apps passen zu „{query}"',
+        noResults: 'Keine Apps passen zu „{query}“',
         noIntegrations: 'Keine Apps zum Verbinden',
         noIntegrationsDescription:
             'Diese App hat noch keine Integrationen eingerichtet. Wenden Sie sich an ihren Support, wenn Sie hier welche erwartet haben.',

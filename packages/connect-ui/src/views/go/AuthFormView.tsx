@@ -17,7 +17,6 @@ import {
 import { Screen } from '@/components/Screen';
 import { IntegrationTile } from '@/components/Tile';
 import { useI18n } from '@/lib/i18n';
-import { useNango } from '@/lib/nango';
 import { useGlobal } from '@/lib/store';
 import { telemetry } from '@/lib/telemetry';
 import { CredentialField } from './CredentialField';
@@ -46,6 +45,7 @@ export interface AuthFormViewProps {
     popupIssue: PopupIssue | null;
     loading: boolean;
     onSubmit: (values: Record<string, unknown>) => Promise<void>;
+    onReopenPopup: () => void;
 }
 
 export const AuthFormView: React.FC<AuthFormViewProps> = ({
@@ -61,10 +61,10 @@ export const AuthFormView: React.FC<AuthFormViewProps> = ({
     awsExternalId,
     popupIssue,
     loading,
-    onSubmit
+    onSubmit,
+    onReopenPopup
 }) => {
     const { t } = useI18n();
-    const nango = useNango();
     const { session, isSingleIntegration, isPreview, setIsDirty } = useGlobal();
 
     const fields = orderedFields.map(([name]) => resolveField({ name, provider, integration, preconfiguredParams, integrationConfigFallbackFields }));
@@ -110,7 +110,7 @@ export const AuthFormView: React.FC<AuthFormViewProps> = ({
                     )}
                     {waitingForPopup && (
                         <div className="flex justify-center">
-                            <LinkButton size="sm" tone="accent" onClick={() => nango?.win?.modal?.focus()}>
+                            <LinkButton size="sm" tone="accent" onClick={onReopenPopup}>
                                 {t('go.reopenPopup')}
                             </LinkButton>
                         </div>

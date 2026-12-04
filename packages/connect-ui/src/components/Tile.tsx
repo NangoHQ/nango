@@ -24,10 +24,8 @@ export const IntegrationTile: React.FC<{ logo: string; name: string; status?: Ti
             </div>
             {badge && (
                 <div
-                    className={cn(
-                        'absolute left-[38px] top-9 size-[26px] flex items-center justify-center rounded-ds-full border-ds-hairline',
-                        badge.className
-                    )}
+                    // Not cn(): tailwind-merge reads border-ds-hairline as a border colour and drops it next to the status colour.
+                    className={`absolute left-[38px] top-9 size-[26px] flex items-center justify-center rounded-ds-full border-ds-hairline ${badge.className}`}
                     data-status={status}
                 >
                     <badge.icon aria-hidden="true" className="size-3" />

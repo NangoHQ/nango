@@ -153,6 +153,18 @@ describe('Go', () => {
             await expect.element(page.getByRole('button', { name: 'Reopen pop-up' })).toBeInTheDocument();
         });
 
+        it('offers to try again when Reopen finds the pop-up already closed', async () => {
+            auth.mockReturnValue(new Promise(() => {}));
+            vi.mocked(useNango).mockReturnValue({ auth, create, clear, win: { modal: { closed: true } } } as unknown as Nango);
+            await renderApp({ route: '/go', seedStore: oauthSeed });
+
+            await userEvent.click(page.getByRole('button', { name: 'Connect to Salesforce' }));
+            await userEvent.click(page.getByRole('button', { name: 'Reopen pop-up' }));
+
+            await expect.element(page.getByRole('button', { name: 'Try again' })).toBeEnabled();
+            expect(clear).toHaveBeenCalled();
+        });
+
         it('keeps the pop-up wording when the only field is pre-filled by the session', async () => {
             await renderApp({
                 route: '/go',
