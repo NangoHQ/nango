@@ -5533,6 +5533,7 @@ components:
                 - unique_key
                 - display_name
                 - provider
+                - auth_mode
                 - created_at
                 - updated_at
             properties:
