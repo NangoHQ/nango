@@ -13,6 +13,12 @@ import route from './sendgrid-webhook-routing.js';
 
 import type { SendGridWebhookPayload } from './sendgrid-webhook-routing.js';
 
+const logError = vi.hoisted(() => vi.fn());
+vi.mock('@nangohq/utils', async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    getLogger: () => ({ error: logError, warning: vi.fn(), info: vi.fn(), debug: vi.fn() })
+}));
+
 const CONNECTION_ID = 'my-connection-id';
 const QUERY = { nangoConnectionId: CONNECTION_ID };
 // Allowed by connectionIdSchema.
@@ -218,18 +224,42 @@ describe('SendGrid webhook routing', () => {
     it.each([
         ['does not exist', { connectionExists: false }],
         ['has no verification key', { verificationKey: null }],
-        ['has a key that is not a string', { verificationKey: 1234567890123456 }],
-        ['has a key that is not a public key', { verificationKey: Buffer.from('not-a-key').toString('base64') }],
-        [
-            'has a public key that is not an EC key',
-            { verificationKey: crypto.generateKeyPairSync('ed25519').publicKey.export({ format: 'der', type: 'spki' }).toString('base64') }
-        ]
-    ])('rejects when the connection %s, like a wrong signature', async (_case, options) => {
+        ['has a key that is not a string', { verificationKey: 1234567890123456 }]
+    ])('rejects when the connection %s, like a wrong signature, without logging', async (_case, options) => {
+        logError.mockClear();
         const { nango, execute } = getNangoMock(options);
 
         const result = await route(nango, sign(RAW_BODY), BODY, RAW_BODY, QUERY);
 
         expect(result.isErr() && result.error).toMatchObject({ type: 'webhook_invalid_signature' });
         expect(execute).not.toHaveBeenCalled();
+        expect(logError).not.toHaveBeenCalled();
+    });
+
+    // These fail every delivery until someone fixes the key, so they are logged, by connection and without the key.
+    it.each([
+        ['is not a public key', Buffer.from('not-a-key').toString('base64')],
+        ['is a PEM block that is not a public key', '-----BEGIN PUBLIC KEY-----\nnot-a-key\n-----END PUBLIC KEY-----\n'],
+        ['is a public key that is not an EC key', crypto.generateKeyPairSync('ed25519').publicKey.export({ format: 'der', type: 'spki' }).toString('base64')]
+    ])('rejects like a wrong signature, and logs why, when the key %s', async (_case, verificationKey) => {
+        logError.mockClear();
+        const { nango, execute } = getNangoMock({ verificationKey });
+
+        const result = await route(nango, sign(RAW_BODY), BODY, RAW_BODY, QUERY);
+
+        expect(result.isErr() && result.error).toMatchObject({ type: 'webhook_invalid_signature' });
+        expect(execute).not.toHaveBeenCalled();
+        expect(logError).toHaveBeenCalledOnce();
+        expect(logError).toHaveBeenCalledWith(expect.any(String), { configId: nango.integration.id, connectionId: CONNECTION_ID });
+        expect(JSON.stringify(logError.mock.calls)).not.toContain(verificationKey.replace(/-----[A-Z ]+-----|\s/g, '').slice(0, 12));
+    });
+
+    it('does not log for a good key and a wrong signature', async () => {
+        logError.mockClear();
+        const { nango } = getNangoMock();
+
+        await route(nango, sign(RAW_BODY, { privateKey: THEIRS.privateKey }), BODY, RAW_BODY, QUERY);
+
+        expect(logError).not.toHaveBeenCalled();
     });
 });

@@ -1,11 +1,13 @@
 import crypto from 'node:crypto';
 
 import { NangoError } from '@nangohq/shared';
-import { Err, Ok } from '@nangohq/utils';
+import { Err, getLogger, Ok } from '@nangohq/utils';
 
 import { isFreshTimestamp } from './signature.js';
 
 import type { WebhookHandler } from './types.js';
+
+const logger = getLogger('Webhook.SendGrid');
 
 /** SendGrid posts a batch of events, each with its own `event` type. https://www.twilio.com/docs/sendgrid/for-developers/tracking-events/event */
 export type SendGridWebhookPayload = {
@@ -50,12 +52,12 @@ const route: WebhookHandler<SendGridWebhookPayload> = async (nango, headers, bod
     const connection = await nango.getConnectionForWebhook(nangoConnectionId);
     // TODO: NAN-6927 move off metadata
     const verificationKey = connection?.metadata?.['webhookSecret'];
-    if (
-        typeof verificationKey !== 'string' ||
-        !verificationKey ||
-        !isFreshTimestamp(timestamp, TOLERANCE_SECONDS) ||
-        !verifySignature({ verificationKey, payload: `${timestamp}${rawBody}`, signature })
-    ) {
+    const key = typeof verificationKey === 'string' && verificationKey ? readVerificationKey(verificationKey) : null;
+    if (typeof verificationKey === 'string' && verificationKey && !key) {
+        // Every delivery fails until the key is fixed, so say why. Never log the key itself.
+        logger.error('SendGrid verification key is not an EC public key', { configId: nango.integration.id, connectionId: nangoConnectionId });
+    }
+    if (!key || !isFreshTimestamp(timestamp, TOLERANCE_SECONDS) || !verifySignature({ key, payload: `${timestamp}${rawBody}`, signature })) {
         return Err(new NangoError('webhook_invalid_signature'));
     }
 
@@ -81,11 +83,19 @@ const route: WebhookHandler<SendGridWebhookPayload> = async (nango, headers, bod
     });
 };
 
-function verifySignature({ verificationKey, payload, signature }: { verificationKey: string; payload: string; signature: string }): boolean {
+function readVerificationKey(verificationKey: string): crypto.KeyObject | null {
     try {
         const key = verificationKey.includes('-----BEGIN')
             ? crypto.createPublicKey({ key: verificationKey, format: 'pem' })
             : crypto.createPublicKey({ key: Buffer.from(verificationKey, 'base64'), format: 'der', type: 'spki' });
+        return key.asymmetricKeyType === 'ec' ? key : null;
+    } catch {
+        return null;
+    }
+}
+
+function verifySignature({ key, payload, signature }: { key: crypto.KeyObject; payload: string; signature: string }): boolean {
+    try {
         return crypto.verify('sha256', Buffer.from(payload, 'utf8'), key, Buffer.from(signature, 'base64'));
     } catch {
         return false;
