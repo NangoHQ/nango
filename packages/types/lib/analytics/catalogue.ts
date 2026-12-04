@@ -543,7 +543,14 @@ export const analyticsEventCatalogue = defineCatalogue({
             acquisition_utm_term: z.string().optional(),
             acquisition_referring_domain: z.string().optional(),
             acquisition_landing_path: z.string().optional(),
-            ...advertising
+            ...advertising,
+            // Derived from the server signup identity, never browser attribution metadata.
+            is_signup_creator_internal: z.boolean().optional(),
+            advertising_google_click_type: z.enum(['gclid', 'gbraid', 'wbraid']).optional(),
+            advertising_google_click_id: z.string().optional(),
+            advertising_google_click_timestamp: z.string().optional(),
+            advertising_google_ad_user_data: z.literal('granted').optional(),
+            advertising_google_ad_personalization: z.literal('granted').optional()
         })
     },
     'auth:user_create': {
