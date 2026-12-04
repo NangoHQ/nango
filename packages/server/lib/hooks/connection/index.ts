@@ -93,6 +93,8 @@ export { default as xenditCredentialsVerification } from './providers/xendit/cre
 export { default as impactCredentialsVerification } from './providers/impact/credentials-verification.js';
 export { default as statuspalCredentialsVerification } from './providers/statuspal/credentials-verification.js';
 export { default as deeplCredentialsVerification } from './providers/deepl/credentials-verification.js';
+export { default as tinypngCredentialsVerification } from './providers/tinypng/credentials-verification.js';
+export { default as zyteCredentialsVerification } from './providers/zyte/credentials-verification.js';
 export { default as shortpixelCredentialsVerification } from './providers/shortpixel/credentials-verification.js';
 export { default as stackbyCredentialsVerification } from './providers/stackby/credentials-verification.js';
 export { default as heyzineCredentialsVerification } from './providers/heyzine/credentials-verification.js';

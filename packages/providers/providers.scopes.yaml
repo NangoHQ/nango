@@ -2652,6 +2652,57 @@ coros-sandbox: []
 # source: providers.yaml (no official scopes page or discovery endpoint found)
 coupa-compass: []
 
+# source: https://support.crowdin.com/developer/understanding-scopes/
+crowdin:
+    - '*'
+    - ai
+    - ai.fine-tuning
+    - ai.prompt
+    - ai.provider
+    - ai.proxy
+    - ai.request-log
+    - ai.translate
+    - application
+    - application.consent
+    - application.credits
+    - application.installation
+    - application.proxy
+    - application.storage
+    - application.transaction
+    - client
+    - custom-placeholder
+    - custom-spellchecker
+    - external-qa-check
+    - field
+    - glossary
+    - group
+    - language
+    - manager
+    - mt
+    - notification
+    - oauth-client
+    - organization
+    - project
+    - project.advisor
+    - project.discussion
+    - project.member
+    - project.placeholder
+    - project.report
+    - project.screenshot
+    - project.settings
+    - project.source
+    - project.status
+    - project.task
+    - project.translation
+    - project.webhook
+    - security-log
+    - style-guide
+    - team
+    - tm
+    - user
+    - vendor
+    - webhook
+
 # source: https://api-docs.dash.app/ (offline_access; subdomain:<subdomain> is built from the connection's subdomain field)
 dash:
     - offline_access
@@ -5375,6 +5426,17 @@ ironclad:
 
 # source: providers.yaml (no official scopes page or discovery endpoint found)
 jamf: []
+
+# source: https://identity.prod.jibble.io/.well-known/openid-configuration (scopes_supported)
+jibble:
+    - api1
+    - email
+    - jibble-mcp
+    - offline_access
+    - openid
+    - phone
+    - profile
+    - role
 
 # source: https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps/
 jira:
@@ -10297,6 +10359,21 @@ quickbooks-sandbox:
     - phone
     - profile
     - project-management.project
+
+# source: https://backboard.railway.com/oauth/.well-known/openid-configuration (scopes_supported) + https://docs.railway.com/integrations/oauth/scopes-and-user-consent
+railway:
+    - email
+    - notifications
+    - offline_access
+    - openid
+    - profile
+    - project:admin
+    - project:member
+    - project:viewer
+    - ssh_keys
+    - workspace:admin
+    - workspace:member
+    - workspace:viewer
 
 # source: https://app.ramp.com/.well-known/openid-configuration (scopes_supported)
 ramp:
