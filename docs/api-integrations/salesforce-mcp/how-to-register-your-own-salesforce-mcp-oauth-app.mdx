@@ -1,0 +1,47 @@
+---
+title: 'How to register your own Salesforce MCP OAuth app'
+sidebarTitle: 'Salesforce MCP setup'
+description: 'Create a Salesforce External Client App for the hosted MCP server and connect it to Nango'
+---
+
+This guide shows you how to create a Salesforce External Client App to get the client ID and client secret Nango needs for the Salesforce hosted MCP server. Salesforce does not support dynamic client registration, and Connected Apps aren't supported, so an admin of the Salesforce org creates the app.
+
+<Steps>
+  <Step id="create-account" title="Create an account">
+    If you don't already have one, sign up for a free [Salesforce Developer Edition org](https://developer.salesforce.com/signup). Open the welcome email, set a password and security question, and you are signed in to the org.
+  </Step>
+  <Step id="activate-mcp-server" title="Activate the MCP server">
+    In **Setup**, open the **MCP Servers** page and activate **SObject All** (`platform/sobject-all`), the server this integration connects to. Salesforce Hosted MCP Servers are intended only for customers with Flex Credits, and Salesforce may bill for server usage.
+  </Step>
+  <Step id="create-external-client-app" title="Create an External Client App">
+    In **Setup**, open **Apps** > **External Client Apps** > **External Client App Manager** and click **New External Client App**.
+
+    <img src="/api-integrations/salesforce-mcp/external_client_app_manager.png" alt="External Client App Manager in Salesforce Setup with the New External Client App button" />
+  </Step>
+  <Step id="configure-oauth-settings" title="Configure OAuth settings">
+    1. Under **API (Enable OAuth Settings)**, check **Enable OAuth**.
+    2. Enter `https://api.nango.dev/oauth/callback` as the **Callback URL**.
+    3. Add the `mcp_api` and `refresh_token` OAuth scopes.
+    4. Leave PKCE enabled: Salesforce requires it for this app, and Nango sends it.
+
+    <img src="/api-integrations/salesforce-mcp/enable_oauth_callback_url.png" alt="API (Enable OAuth Settings) section with Enable OAuth checked and the Nango callback URL entered" />
+
+    The External Client App can take up to 30 minutes to become available.
+  </Step>
+  <Step id="copy-consumer-key-and-secret" title="Copy the consumer key and secret">
+    1. On the app's **Settings** tab, expand **OAuth Settings** and click **Consumer Key and Secret**.
+    2. Enter the verification code Salesforce emails you.
+    3. Copy the **Consumer Key** (client ID) and **Consumer Secret** (client secret).
+
+    <img src="/api-integrations/salesforce-mcp/consumer_key_and_secret.png" alt="OAuth Settings on the app's Settings tab with the Consumer Key and Secret button" />
+
+    <img src="/api-integrations/salesforce-mcp/consumer_details_copy.png" alt="Consumer details page showing the Consumer Key and Consumer Secret with copy buttons" />
+  </Step>
+  <Step id="next" title="Next">
+    Enter the **Consumer Key** as the client ID and the **Consumer Secret** as the client secret in the integration settings in Nango, then follow the [_Quickstart_](/getting-started/quickstart) to connect your first account.
+  </Step>
+</Steps>
+
+For more details, see [Create an External Client App](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/create-external-client-app).
+
+---
