@@ -44645,6 +44645,31 @@ yokoy:
             doc_section: '#step-1-generate-your-client-credentials'
             secret: true
 
+zaltrack:
+    display_name: ZalTrack
+    categories:
+        - e-commerce
+        - analytics
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://www.zaltrack.dev
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/v1/account
+    docs: https://nango.dev/docs/api-integrations/zaltrack
+    docs_connect: https://nango.dev/docs/api-integrations/zaltrack/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your ZalTrack API key, starting with zal_.
+            pattern: '^zal_[A-Za-z0-9_-]+$'
+            example: zal_Xq7P************************m2Kd
+            doc_section: '#step-1-create-an-api-key'
+
 zapier:
     display_name: Zapier
     categories:
