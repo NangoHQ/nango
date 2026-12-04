@@ -1,3 +1,57 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-agents` | Make the account's AI voice-agent configurations and assigned-number associations available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-api-keys` | Make non-secret account API-key metadata available as replicated records for credential inventory. | [Sync](/guides/syncs/sync-functions) |
+| `sync-call-charges` | Make individual voice-call charge records available for billing analysis. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calls` | Make call metadata, available historical configuration and dialogue available as replicated call records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make contacts from the account's agents available as records with explicit owning-agent references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversations` | Make SMS conversation threads available as records with their identifiers and available participant and preview information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-messages` | Make incoming and outgoing SMS history available as message records, including content, phone numbers, direction, and delivery status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pending-events` | Make pending fallback-mailbox events available as records. This dataset represents queued events, not a complete historical event archive. | [Sync](/guides/syncs/sync-functions) |
+| `sync-phone-number-charges` | Make phone-number provisioning charge records available for billing analysis. | [Sync](/guides/syncs/sync-functions) |
+| `sync-phone-numbers` | Make provisioned phone-number records available with their assignments, country, carrier identity when available, and lifecycle status, including released records. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-call` | Terminate an active voice call without waiting for final transcript or billing processing. | [Tool](/guides/tools/customize-tools) |
+| `consume-events` | Retrieve and consume pending telephony events, permanently removing the returned events from the fallback mailbox. | [Tool](/guides/tools/customize-tools) |
+| `create-agent` | Create an AI voice agent with its default voice, instructions, greeting, owner phone, and voicemail message. | [Tool](/guides/tools/customize-tools) |
+| `create-api-key` | Mint an additional API key for the connected account. | [Tool](/guides/tools/customize-tools) |
+| `create-call` | Place a real outbound phone call from an agent, optionally overriding its voice, instructions, greeting and originating number for this call. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Save a named phone number and optional relationship label in one agent's contact list. | [Tool](/guides/tools/customize-tools) |
+| `create-phone-number` | Buy and assign a US or Canadian phone number to an AI agent that has no active number, using an included allowance or charging the wallet. | [Tool](/guides/tools/customize-tools) |
+| `delete-account-voice-override` | Remove the account-level voice override so the system default applies where no agent or per-call override is set. | [Tool](/guides/tools/customize-tools) |
+| `delete-agent` | Permanently delete an agent, its calls, messages, conversations, and contacts, while leaving its phone numbers active but detached. | [Tool](/guides/tools/customize-tools) |
+| `delete-api-key` | Revoke an account API key using a different active key for authentication. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a contact record from one agent's private contact list. | [Tool](/guides/tools/customize-tools) |
+| `delete-phone-number` | Permanently surrender an unused phone number to its carrier. The number cannot be recovered and calls and texts to it stop. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Remove an agent's existing webhook configuration and stop future HTTP event delivery for that agent. Mailbox events remain available. | [Tool](/guides/tools/customize-tools) |
+| `get-account-voice` | Get the account-level default voice used unless an agent or call overrides it. | [Tool](/guides/tools/customize-tools) |
+| `get-agent` | Get an AI voice agent's full default configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-balance` | Get the account's current telephony balance, currency and rate card. | [Tool](/guides/tools/customize-tools) |
+| `get-call` | Get a call's current metadata, configuration snapshot and conversation transcript when available. | [Tool](/guides/tools/customize-tools) |
+| `get-call-transcript` | Get the available speech-to-text dialogue for a call as ordered speaker-labeled turns. | [Tool](/guides/tools/customize-tools) |
+| `get-expenditure` | Get a period's expenditure breakdown by provider charge category, including counts and averages when available. | [Tool](/guides/tools/customize-tools) |
+| `get-phone-number` | Get the current details, assignment, and lifecycle status of one provisioned phone number. | [Tool](/guides/tools/customize-tools) |
+| `get-spending-summary` | Get total debits grouped by billing month for a selected number of recent months. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect the existing webhook configuration for one AI agent, with any signing secret masked. | [Tool](/guides/tools/customize-tools) |
+| `list-agents` | List all AI voice agents configured on the connected account, including default settings and assigned phone numbers when available. | [Tool](/guides/tools/customize-tools) |
+| `list-api-keys` | List account API-key metadata and identifiers for credential administration, without exposing secret keys. | [Tool](/guides/tools/customize-tools) |
+| `list-call-charges` | List one page of individual voice-call charges, with cost, duration, direction, phone numbers and charge time. | [Tool](/guides/tools/customize-tools) |
+| `list-calls` | List one page of call history, optionally filtered by agent and status. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one name-sorted page of an agent's contacts, optionally matching text, an exact label or an inbound caller's number. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | List SMS conversation threads, optionally limited to one AI agent. | [Tool](/guides/tools/customize-tools) |
+| `list-messages` | Return one page of incoming and outgoing SMS history, optionally filtered by agent or conversation. | [Tool](/guides/tools/customize-tools) |
+| `list-pending-events` | Preview a bounded set of pending telephony events without removing them from the mailbox. | [Tool](/guides/tools/customize-tools) |
+| `list-phone-number-charges` | List one page of phone-number provisioning charges with number, cost, country and current status. | [Tool](/guides/tools/customize-tools) |
+| `list-phone-numbers` | List all provisioned account phone numbers, including released numbers and their agent assignments. | [Tool](/guides/tools/customize-tools) |
+| `list-voices` | List available named voice presets for configuring account, agent, or call voices. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect the account's existing per-agent webhook configurations without creating or renewing notification subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `move-phone-number` | Move an existing active phone number from its current AI agent to another agent that has no active number. | [Tool](/guides/tools/customize-tools) |
+| `send-message` | Send one outbound SMS, or an MMS with a media URL, from an AI agent's phone number. | [Tool](/guides/tools/customize-tools) |
+| `send-sign-in-code` | Request an email one-time code for signing up or signing in to AgentLine. | [Tool](/guides/tools/customize-tools) |
+| `send-webhook-test` | Send a signed webhook.test event to an agent's already-configured webhook without creating or renewing a subscription. | [Tool](/guides/tools/customize-tools) |
+| `update-account-voice` | Replace the account-level default voice without changing agent-level or per-call overrides. | [Tool](/guides/tools/customize-tools) |
+| `update-agent` | Partially update an agent's default configuration for future calls without changing calls already in progress. | [Tool](/guides/tools/customize-tools) |
+| `update-call-context` | Provide facts, progress or a final disposition for a specific live relay-mode call turn. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially change an agent contact's name, phone number or relationship label; explicitly clear a label with null. | [Tool](/guides/tools/customize-tools) |
+| `verify-sign-in-code` | Verify an email one-time code and obtain the account ID, balance, and a newly minted plaintext API key. | [Tool](/guides/tools/customize-tools) |

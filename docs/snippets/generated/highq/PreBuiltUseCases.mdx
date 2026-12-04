@@ -1,3 +1,29 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-files` | Make HighQ file metadata available as records for a configured folder. | [Sync](/guides/syncs/sync-functions) |
+| `sync-isheet-items` | Make accessible records from a configured iSheet available as a replicated dataset, retaining column identity and decoded values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sites` | Make accessible collaboration sites and their business and metadata references available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-isheet-items` | Submit up to 50 new iSheet records in one native multiple-record request and return its aggregate processing receipt. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-isheet-items` | Submit deletion of up to 50 selected records from one iSheet. | [Tool](/guides/tools/customize-tools) |
+| `create-folder` | Create a folder inside a known parent folder, with explicit permission-inheritance and duplicate-name choices. | [Tool](/guides/tools/customize-tools) |
+| `create-isheet-item` | Submit creation of one iSheet record using ordinary text and typed column values. Returns a processing receipt, not a completed record. | [Tool](/guides/tools/customize-tools) |
+| `create-site` | Create a collaboration site, optionally from a site template, with selected modules and business references. Requires site-creation authority. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a task in an existing task list, with optional assignments, dates, reminders, tags, and existing file attachments. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a system user with an existing organisation reference and optional profile details. Requires user-administration authority; it does not promise an invitation email or site membership. | [Tool](/guides/tools/customize-tools) |
+| `delete-all-isheet-items` | Submit deletion of every record in one iSheet, leaving the sheet itself in place. | [Tool](/guides/tools/customize-tools) |
+| `delete-isheet-item` | Submit deletion of one iSheet record and return its processing receipt. Recovery of deleted records is not established. | [Tool](/guides/tools/customize-tools) |
+| `delete-task` | Delete an existing task. HighQ's documentation does not establish whether deletion is recoverable, so no restore guarantee is made. | [Tool](/guides/tools/customize-tools) |
+| `download-isheet-attachment` | Download the exact bytes of an existing attachment using its iSheet item and attachment IDs. | [Tool](/guides/tools/customize-tools) |
+| `get-isheet-item` | Get an iSheet record with decoded column values, including linked users and groups. | [Tool](/guides/tools/customize-tools) |
+| `get-site` | Get a site's accessible details, administration notes and metadata record identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-document-changes` | Read one page of file and folder change events, or obtain the current change position. Content administrator authority is needed to see item changes. | [Tool](/guides/tools/customize-tools) |
+| `list-isheet-items` | List one page of accessible iSheet records in a selected view and order. | [Tool](/guides/tools/customize-tools) |
+| `list-sites` | List sites accessible to the caller, optionally limited to favourites and ordered by last access. | [Tool](/guides/tools/customize-tools) |
+| `move-task` | Move an existing task to another existing task list while retaining its task identity and other task content. | [Tool](/guides/tools/customize-tools) |
+| `update-file` | Partially modify a file's name or external DMS references without uploading new content. | [Tool](/guides/tools/customize-tools) |
+| `update-folder` | Partially modify a folder's name, description or external DMS linkage without changing permission inheritance. | [Tool](/guides/tools/customize-tools) |
+| `update-isheet-item` | Modify selected iSheet columns, including task date and assignee columns, without intentionally replacing unrelated values. | [Tool](/guides/tools/customize-tools) |
+| `upload-file` | Upload file bytes into a HighQ folder, optionally recording external DMS references. | [Tool](/guides/tools/customize-tools) |
+| `upload-isheet-attachment` | Submit attachment bytes for an iSheet image-as-attachment or external-attachment field and return the provider's processing reference. This does not attach the upload to an item or guarantee processing is complete. | [Tool](/guides/tools/customize-tools) |

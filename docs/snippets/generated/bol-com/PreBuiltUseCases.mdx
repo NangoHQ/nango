@@ -1,3 +1,98 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-delivery-promise-profiles` | Make the retailer's delivery promise profiles and weekly handover/carrier settings available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-event-notification-subscriptions` | Make existing event notification subscription configuration available as read-only audit records, without creating or renewing subscriptions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inventory` | Make fulfilment by bol.com inventory available as product records with saleable and graded stock quantities. This dataset excludes stock in the retailer's own warehouse. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoice-requests` | Make customer invoice-request statuses, products, billing details, and status history available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Make retailer invoice summaries and their available document and specification formats available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-offers` | A replicated dataset of retailer offers, including commercial terms, condition, fulfilment, stock, and country availability. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | A replicated operational order dataset with product, financial, fulfilment, and partial shipment/cancellation details, excluding customer address and contact data. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-categories` | Make localized product taxonomy nodes available as category records with parent relationships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | Make products matching a configured storefront, category or search term available with webshop IDs, titles, and related EANs. The dataset is limited to the provider's accessible product-list result window, not the entire global catalog. | [Sync](/guides/syncs/sync-functions) |
+| `sync-promotions` | Make retailer promotions of both documented types available with activity windows, countries, and parent campaigns. | [Sync](/guides/syncs/sync-functions) |
+| `sync-replenishments` | Make replenishment identities, warehouse receipt quantities, lifecycle state, and transport progress available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-returns` | Make multi-item return registrations, reasons, quantities, and handling outcomes available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shipments` | Make available shipment summaries from the provider's three-month shipment collection, including related order items and transport identity. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-product-destination-requests` | Request warehouse destination calculation for 1–50 product EANs with one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-commission-rates` | Get date-, condition-, and price-band commission schedules for up to 100 products using bol.com's beta rate lookup. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-commissions` | Calculate commissions and reductions for up to 100 EAN, price, and condition combinations. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-process-statuses` | Read the available snapshots for up to 1,000 known asynchronous process identifiers in one native request. | [Tool](/guides/tools/customize-tools) |
+| `cancel-order-item` | Cancel one order item that cannot be fulfilled, or confirm a customer's cancellation request. | [Tool](/guides/tools/customize-tools) |
+| `cancel-replenishment` | Request cancellation of a replenishment without deleting its identity or recorded history. | [Tool](/guides/tools/customize-tools) |
+| `create-economic-operator` | Create a retailer-linked economic operator with identity, address, and contact details. | [Tool](/guides/tools/customize-tools) |
+| `create-offer` | Create a retailer offer with product condition, pricing, fulfilment, stock, and country availability. | [Tool](/guides/tools/customize-tools) |
+| `create-product-content` | Submit localized attribute and asset contributions for an existing product, creating a content-processing submission rather than a new catalog product. | [Tool](/guides/tools/customize-tools) |
+| `create-product-destination-request` | Request warehouse destination calculation for one product EAN and return its initial asynchronous receipt. | [Tool](/guides/tools/customize-tools) |
+| `create-replenishment` | Announce products being replenished into bol.com warehousing, with delivery or pickup arrangements. Returns the initial asynchronous process receipt. | [Tool](/guides/tools/customize-tools) |
+| `create-return` | Create a return for one order item and automatically handle it with the selected decision. Returns the initial asynchronous receipt. | [Tool](/guides/tools/customize-tools) |
+| `create-shipment` | Confirm shipment of up to 100 order items within one customer order using a purchased label or your own transporter. | [Tool](/guides/tools/customize-tools) |
+| `create-shipping-label` | Purchase/create a shipping label for a shippable order-item configuration using a selected delivery offer. | [Tool](/guides/tools/customize-tools) |
+| `create-unpublished-offer-report` | Request preparation of a CSV report containing unpublished offers and their reasons. | [Tool](/guides/tools/customize-tools) |
+| `delete-economic-operator` | Delete a selected economic operator linked to the connected retailer. Recovery and effects on existing offer associations are not established. | [Tool](/guides/tools/customize-tools) |
+| `delete-offer` | Delete a retailer offer rather than merely suspending its availability. | [Tool](/guides/tools/customize-tools) |
+| `download-invoice` | Download one retailer invoice as its original PDF document when available. | [Tool](/guides/tools/customize-tools) |
+| `download-invoice-specification` | Download one page of a retailer invoice's original spreadsheet specification. | [Tool](/guides/tools/customize-tools) |
+| `download-load-carrier-labels` | Download a replenishment's warehouse or transport load carrier labels as a PDF. | [Tool](/guides/tools/customize-tools) |
+| `download-offer-export` | Download the original CSV content of an already prepared offer export. | [Tool](/guides/tools/customize-tools) |
+| `download-product-labels` | Generate and download one PDF of product labels in a selected printer layout. | [Tool](/guides/tools/customize-tools) |
+| `download-replenishment-pick-list` | Download the printable PDF pick list for one replenishment. | [Tool](/guides/tools/customize-tools) |
+| `download-shipping-label` | Download a purchased shipping-label PDF and available carrier metadata. | [Tool](/guides/tools/customize-tools) |
+| `download-unpublished-offer-report` | Download the original CSV bytes of a prepared unpublished-offer report. | [Tool](/guides/tools/customize-tools) |
+| `export-offers` | Submit preparation of a CSV export containing all retailer offers, without waiting for the file. | [Tool](/guides/tools/customize-tools) |
+| `get-catalog-product` | Get catalog classification, publication readiness, attributes, parties, series, enrichment, and audio tracks for an EAN in a selected language. | [Tool](/guides/tools/customize-tools) |
+| `get-commission` | Calculate the commission and available reductions for a product at an intended selling price and condition. | [Tool](/guides/tools/customize-tools) |
+| `get-commission-rates` | Get the date, condition, and price-band commission schedule for one EAN using the beta rate lookup. | [Tool](/guides/tools/customize-tools) |
+| `get-content-upload-report` | Get the processing and publication decisions for submitted product attributes and assets. | [Tool](/guides/tools/customize-tools) |
+| `get-economic-operator` | Get identity, postal address, and contact details for a known economic operator linked to the connected retailer. | [Tool](/guides/tools/customize-tools) |
+| `get-event-notification-subscription` | Read one existing event notification subscription without modifying or renewing it. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Get structured details for one retailer invoice when its JSON representation is available. | [Tool](/guides/tools/customize-tools) |
+| `get-offer` | Get the current commercial, stock, and country availability details of an offer. | [Tool](/guides/tools/customize-tools) |
+| `get-offer-insights` | Get product visits or buy-box percentage for an offer, grouped by day, week, or month. | [Tool](/guides/tools/customize-tools) |
+| `get-offer-not-for-sale-reasons` | Explain why an offer is not for sale in each reported country, including missing product attributes. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Get an order's items, financial amounts, customer addresses, and delivery requirements, including partial shipment and cancellation quantities. | [Tool](/guides/tools/customize-tools) |
+| `get-performance-indicators` | Get weekly retailer performance measurements and their service norms for a selected indicator. | [Tool](/guides/tools/customize-tools) |
+| `get-process-status` | Get the current state and explanation of one previously submitted asynchronous operation. | [Tool](/guides/tools/customize-tools) |
+| `get-product-classification-recommendations` | Get predicted GPC product classification identifiers and probabilities from descriptive product attributes. | [Tool](/guides/tools/customize-tools) |
+| `get-product-destinations` | Get the warehouse assignments from one completed product-destination request. | [Tool](/guides/tools/customize-tools) |
+| `get-product-identifiers` | Resolve an EAN to the bol.com product identifier and all related EANs. | [Tool](/guides/tools/customize-tools) |
+| `get-product-list-filters` | Get available category refinements, discrete filter values, and range bounds and units for product browsing. | [Tool](/guides/tools/customize-tools) |
+| `get-product-price-star-boundaries` | Get the current price-star boundary levels and their last-update time for a product. | [Tool](/guides/tools/customize-tools) |
+| `get-promotion` | Read one promotion, its active countries, activity window, and optional parent campaign. | [Tool](/guides/tools/customize-tools) |
+| `get-retailer` | Get company identity, registration, ratings, and review counts for a retailer, defaulting to the connected retailer. | [Tool](/guides/tools/customize-tools) |
+| `get-return` | Get one multi-item return including customer contact details, tracking, reasons, and handling history. | [Tool](/guides/tools/customize-tools) |
+| `get-sales-forecast` | Get platform sales expectations for an offer over a requested number of weeks ahead, including country and period ranges. | [Tool](/guides/tools/customize-tools) |
+| `get-search-term-insights` | Get historical marketplace search volume for a term, with country and period breakdowns and optional related terms. | [Tool](/guides/tools/customize-tools) |
+| `get-shipment` | Get shipment items, prices, customer addresses, fulfilment, and transport events for one shipment. | [Tool](/guides/tools/customize-tools) |
+| `list-competing-offers` | Compare webshop offers from all retailers for a product EAN, with country, condition, and best-offer filters. | [Tool](/guides/tools/customize-tools) |
+| `list-delivery-promise-profiles` | Read the retailer's delivery promise profiles, handover cutoffs, and carrier working-day settings. | [Tool](/guides/tools/customize-tools) |
+| `list-economic-operators` | Browse economic operators or narrow the results by a partial name match. | [Tool](/guides/tools/customize-tools) |
+| `list-event-notification-subscriptions` | Inspect existing retailer event notification subscriptions, their event types, destinations, and enabled state without changing delivery infrastructure. | [Tool](/guides/tools/customize-tools) |
+| `list-inventory` | List one page of fulfilment by bol.com inventory, optionally filtered by product, stock type, stock level, and quantity. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-requests` | List one page of customer invoice requests, including billing details, ordered products, and processing history. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-transactions` | List one page of the transactions in a retailer invoice specification as structured data. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List retailer invoice summaries and the formats available for each invoice and its transaction specification. | [Tool](/guides/tools/customize-tools) |
+| `list-notification-signature-keys` | Get public keys and key IDs for verifying signatures on received notifications. | [Tool](/guides/tools/customize-tools) |
+| `list-offers` | Browse one page of offers, optionally restricted by identifiers, EANs, reference, sale availability, or modification time. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | Browse one page of order summaries and item fulfilment quantities with optional status and recent-change filters. | [Tool](/guides/tools/customize-tools) |
+| `list-process-statuses` | Browse process snapshots for one entity and event type in provider descending order. | [Tool](/guides/tools/customize-tools) |
+| `list-product-assets` | List a product's available asset URLs, image ordering, and size variants. | [Tool](/guides/tools/customize-tools) |
+| `list-product-ranks` | List one page of a product's search or category ranks for a historical date and language. | [Tool](/guides/tools/customize-tools) |
+| `list-product-ratings` | Read a product's rating distribution by rating scale and count. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | Browse one page of webshop products by category, optional search term, range filters, and discrete filter values. | [Tool](/guides/tools/customize-tools) |
+| `list-promotions` | Browse retailer promotions of a selected promotion type, including campaign and activity windows. | [Tool](/guides/tools/customize-tools) |
+| `list-replenishment-delivery-dates` | List currently available warehouse delivery dates for replenishment planning. | [Tool](/guides/tools/customize-tools) |
+| `list-replenishment-pickup-time-slots` | List pickup windows available for a replenishment's address and parcel count, without booking one. | [Tool](/guides/tools/customize-tools) |
+| `list-replenishments` | List one page of replenishments, optionally filtered by reference, product, creation dates, or states. | [Tool](/guides/tools/customize-tools) |
+| `list-returns` | List one page of multi-item returns with reasons, expected quantities, and handling history. | [Tool](/guides/tools/customize-tools) |
+| `list-shipments` | List one page of shipments up to three months old, newest first. | [Tool](/guides/tools/customize-tools) |
+| `list-shipping-label-delivery-options` | List available shipping-label offers, quoted costs, package restrictions, and handover requirements for one order-item configuration. | [Tool](/guides/tools/customize-tools) |
+| `update-economic-operator` | Partially modify a retailer-linked economic operator's identity, postal address, or contact details while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-offer` | Partially change an offer's reference, suspension, product identification, territory, stock, pricing, or fulfilment configuration. | [Tool](/guides/tools/customize-tools) |
+| `update-offer-price` | Replace an offer's complete quantity-price schedule and return its asynchronous process state. | [Tool](/guides/tools/customize-tools) |
+| `update-offer-stock` | Set retailer warehouse stock and its order-correction configuration for an offer. | [Tool](/guides/tools/customize-tools) |
+| `update-replenishment` | Partially update a replenishment's expected delivery date, parcel count, or SSCC list. Returns an initial process receipt. | [Tool](/guides/tools/customize-tools) |
+| `update-return-item` | Record or change the handling decision for one RMA return item. | [Tool](/guides/tools/customize-tools) |
+| `update-transport` | Update the tracking code and optionally the carrier of an existing shipment transport. Return the processing status reported by bol.com; a pending response does not establish that the change has completed. | [Tool](/guides/tools/customize-tools) |
+| `upload-shipment-invoice` | Upload an existing invoice file for a shipment and return its initial processing receipt. | [Tool](/guides/tools/customize-tools) |
