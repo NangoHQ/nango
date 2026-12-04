@@ -1,6 +1,6 @@
 # Nango Docs
 
-> Nango is the tool calling layer for AI agents to act across 1,500+ APIs. These files are curated for agents: core docs are listed directly, while provider-specific API pages live in a compact catalog.
+> Nango is the tool calling layer for AI agents to act across 1,600+ APIs. These files are curated for agents: core docs are listed directly, while provider-specific API pages live in a compact catalog.
 
 - [OpenAPI spec](https://nango.dev/docs/spec.yaml): Exact HTTP API schemas for code generation or typed clients.
 - [Docs MCP server](https://nango.dev/docs/mcp): Live docs context without authentication. The Management MCP server includes the same docs tools.
@@ -128,6 +128,10 @@ Use provider URLs by replacing `{slug}` with a slug from the API catalog:
 - [Backend: HTTP API: Proxy: Proxy - PUT requests](https://nango.dev/docs/reference/backend/http-api/proxy/put.md)
 - [Backend: HTTP API: Proxy: Proxy - PATCH requests](https://nango.dev/docs/reference/backend/http-api/proxy/patch.md)
 - [Backend: HTTP API: Proxy: Proxy - DELETE requests](https://nango.dev/docs/reference/backend/http-api/proxy/delete.md)
+- [Backend: HTTP API: Catalog: Search catalog providers](https://nango.dev/docs/reference/backend/http-api/catalog/list-providers.md)
+- [Backend: HTTP API: Catalog: Get a catalog provider](https://nango.dev/docs/reference/backend/http-api/catalog/get-provider.md)
+- [Backend: HTTP API: Catalog: List a catalog provider's functions](https://nango.dev/docs/reference/backend/http-api/catalog/list-functions.md)
+- [Backend: HTTP API: Catalog: Get a catalog function](https://nango.dev/docs/reference/backend/http-api/catalog/get-function.md)
 - [Backend: HTTP API: Providers: List all providers](https://nango.dev/docs/reference/backend/http-api/providers/list.md)
 - [Backend: HTTP API: Providers: Get a provider](https://nango.dev/docs/reference/backend/http-api/providers/get.md)
 - [Backend: HTTP API: Providers: List provider templates](https://nango.dev/docs/reference/backend/http-api/providers/templates.md)
@@ -150,7 +154,7 @@ Use provider URLs by replacing `{slug}` with a slug from the API catalog:
 
 ## APIs and integrations
 
-- [API catalog](https://nango.dev/docs/api-catalog.txt): 1580 provider slugs with canonical docs routes, auth modes, setup guides, and connect guides.
+- [API catalog](https://nango.dev/docs/api-catalog.txt): 1606 provider slugs with canonical docs routes, auth modes, setup guides, and connect guides.
 - Provider-specific pages are intentionally not expanded here so core Nango guides remain easy for agents to find.
 
 ## Resources

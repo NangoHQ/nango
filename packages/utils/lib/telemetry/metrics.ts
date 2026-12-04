@@ -185,6 +185,7 @@ export enum Types {
     PUBSUB_PUBLISH = 'nango.pubsub.publish',
 
     AUTH_CALLBACK_STATE_COOKIE = 'nango.server.auth.callback.state_cookie',
+    AUTH_CONNECT_SESSION_BROWSER_BINDING = 'nango.server.auth.connect_session.browser_binding',
 
     AUDIT_EVENT_ENRICHMENT_FAILED = 'nango.audit.event.enrichment.failed',
     AUDIT_EVENT_RECORDED = 'nango.audit.event.recorded',

@@ -1,3 +1,20 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-groups` | Make workspace group identities, names and returned member associations available as replicated group records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspace-members` | Make workspace member identities, access states, workspace roles and returned SCIM profile attributes available as replicated records. General workspace guests are not included. | [Sync](/guides/syncs/sync-functions) |
+| `add-member-to-group` | Add an existing workspace member to a group without replacing the group's other memberships. | [Tool](/guides/tools/customize-tools) |
+| `add-workspace-member` | Add a person to the connected workspace by email, creating their Notion account if necessary. Also supports transitioning a page guest to a restricted member. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a workspace group, optionally with an initial set of workspace members. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Delete a workspace group, subject to Notion's safeguard against leaving pages with no one having full access. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Retrieve a workspace group's name and returned membership information by Notion group ID. | [Tool](/guides/tools/customize-tools) |
+| `get-service-provider-config` | Retrieve the SCIM protocol features and authentication schemes advertised for the connected workspace. | [Tool](/guides/tools/customize-tools) |
+| `get-workspace-member` | Retrieve a workspace member's identity, workspace role and returned SCIM profile attributes by Notion user ID. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | Retrieve one page of workspace groups, optionally matching a display name. | [Tool](/guides/tools/customize-tools) |
+| `list-resource-types` | Retrieve the SCIM resource types available to the connected workspace for provisioning integration discovery. | [Tool](/guides/tools/customize-tools) |
+| `list-workspace-members` | Retrieve one page of workspace members, optionally matching an email, given name or family name. | [Tool](/guides/tools/customize-tools) |
+| `remove-member-from-group` | Remove one workspace member's group association without deleting the group, the person's account or their workspace membership. | [Tool](/guides/tools/customize-tools) |
+| `remove-workspace-member` | Remove a person's workspace membership and log them out of active sessions without deleting their Notion account. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Partially update a workspace group's name or replace its complete member set while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-workspace-member` | Partially modify a workspace member's supported profile attributes, workspace role or active state. Setting active to false removes workspace access. | [Tool](/guides/tools/customize-tools) |

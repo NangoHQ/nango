@@ -1,3 +1,87 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-app-trustees` | Make an application's user, group and email domain group trustee associations available as records, including available role assignments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-apps` | Make properties and application variables for explicitly selected apps available as replicated app records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-fields` | Make field definitions, type-specific settings and optional custom permissions for selected tables available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-records` | A replicated dataset of readable records in a configured Quickbase table, with direct field values and table-scoped identities. | [Sync](/guides/syncs/sync-functions) |
+| `sync-relationships` | Relationship definitions for a configured child table, including available parent, lookup and summary configuration. Cross-application definitions may be limited. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reports` | Report schemas for a configured table, including type-specific configuration and personal-report owners when visible to an application administrator. | [Sync](/guides/syncs/sync-functions) |
+| `sync-solutions` | Make metadata and real/logical application and pipeline identity mappings available for a configured collection of known solutions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tables` | Make the table metadata of a configured application available as records, including names, descriptions and record labels. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make account users available as records, including their complete user IDs and available profile and realm-denial information. Requires realm or account administrator authority. | [Sync](/guides/syncs/sync-functions) |
+| `add-app-trustee` | Associate one existing user, group or email domain group with an application as a trustee with selected roles. | [Tool](/guides/tools/customize-tools) |
+| `add-child-group-to-group` | Associate an existing child group with a parent group, requiring authority to manage group nesting. | [Tool](/guides/tools/customize-tools) |
+| `add-manager-to-group` | Grant a user manager membership in a Quickbase group. Requires authority to manage that group. | [Tool](/guides/tools/customize-tools) |
+| `add-member-to-group` | Add an existing user as a member of a Quickbase group, requiring group-management authority. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-app-trustees` | Add up to 50 existing principals as application trustees using the native multiple-principal operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-child-groups-to-group` | Associate up to 100 existing child groups with one parent group. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-managers-to-group` | Grant manager membership to up to 100 users in one group using Quickbase's native list operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-members-to-group` | Add up to 100 users as ordinary members of one group. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-fields` | Delete up to 100 fields in one table with permanent loss of their data and calculations. Does not promise atomic processing. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-records` | Delete up to 100 records selected by known Record IDs in one table. | [Tool](/guides/tools/customize-tools) |
+| `batch-disable-user-access` | Deny realm access for up to 50 users, optionally removing all their group memberships. Requires realm or account administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-app-trustees` | Remove up to 50 application trustee associations through the native multiple-principal operation, without deleting users or groups. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-child-groups-from-group` | Remove up to 100 child-group associations from one parent group. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-managers-from-group` | Remove manager associations for up to 100 users in one group. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-members-from-group` | Remove member associations for up to 100 users from one group. | [Tool](/guides/tools/customize-tools) |
+| `batch-restore-user-access` | Restore realm access for up to 50 previously denied users using the native multiple-user operation. Requires realm or account administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-app-trustees` | Replace role assignments for up to 50 existing application trustees using a native multiple-principal update. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-records` | Create or partially update up to 100 records in one table using a common supported unique match field, preserving native partial processing. | [Tool](/guides/tools/customize-tools) |
+| `copy-app` | Create a separate app with the source app's schema, with explicit choices for copying data and users. | [Tool](/guides/tools/customize-tools) |
+| `copy-user-token` | Clone the authenticated user token, automatically associating all its applications with the new token. | [Tool](/guides/tools/customize-tools) |
+| `create-app` | Create an app with its main properties and application variables. Requires application creation rights in the account. | [Tool](/guides/tools/customize-tools) |
+| `create-document` | Generate a PDF, HTML or DOCX document from a template and optional record on a business or enterprise plan. | [Tool](/guides/tools/customize-tools) |
+| `create-field` | Create a field in a table with common settings, type-specific configuration and optional custom role permissions. | [Tool](/guides/tools/customize-tools) |
+| `create-record` | Create one new table record from direct field values; never intentionally update a matching existing record. | [Tool](/guides/tools/customize-tools) |
+| `create-relationship` | Create a parent-child relationship between tables in the same app, optionally creating lookup and summary fields. Requires schema-management authority. | [Tool](/guides/tools/customize-tools) |
+| `create-relationship-fields` | Create additional lookup and summary fields on an existing relationship without deleting its existing fields. Requires schema-management authority. | [Tool](/guides/tools/customize-tools) |
+| `create-solution` | Create a Quickbase solution from a QBL document supplied as text or stored in a record attachment, optionally assigning an alias. | [Tool](/guides/tools/customize-tools) |
+| `create-table` | Create a table in an application with a name and optional description and record labels. | [Tool](/guides/tools/customize-tools) |
+| `delete-field` | Delete one table field and permanently delete its data and calculations. | [Tool](/guides/tools/customize-tools) |
+| `delete-file-version` | Delete one file attachment version without deleting the record or field. Version 0 selects the most recent version at invocation time; reversibility is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-record` | Delete a known record from a table by Record ID. No restoration capability is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-records-by-query` | Delete records matching a Quickbase query, or all table records when no query is supplied. Table structure is retained; recovery is not promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-relationship` | Delete a relationship and all its lookup and summary fields while retaining the child reference field. Requires schema-management authority. | [Tool](/guides/tools/customize-tools) |
+| `delete-table` | Delete a table from an application, including all data within it. This tool offers no restore operation. | [Tool](/guides/tools/customize-tools) |
+| `delete-user-token` | Irreversibly delete the user token authenticating this connection, preventing further use of that token. | [Tool](/guides/tools/customize-tools) |
+| `disable-user-access` | Deny one user access to the realm, optionally removing the user from all groups. Requires realm or account administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `download-file-version` | Download the exact bytes and filename of a specific record attachment version. | [Tool](/guides/tools/customize-tools) |
+| `export-solution` | Export a known solution as a QBL source document for inspection, storage, or reuse, optionally selecting a QBL version. | [Tool](/guides/tools/customize-tools) |
+| `export-solution-to-record` | Create a new record containing a solution's exported QBL in a specified file attachment field. The destination table must have no other required fields. | [Tool](/guides/tools/customize-tools) |
+| `get-app` | Get an app's main properties and application variables. | [Tool](/guides/tools/customize-tools) |
+| `get-field` | Get one table field's common and type-specific properties and optional custom permissions. | [Tool](/guides/tools/customize-tools) |
+| `get-field-usage` | Get one field's usage statistics to assess dependencies before schema changes. | [Tool](/guides/tools/customize-tools) |
+| `get-formula-result` | Evaluate a Quickbase formula and return its value without creating a formula field on a record. | [Tool](/guides/tools/customize-tools) |
+| `get-record` | Get a table record by its Quickbase Record ID, returning direct field values rather than value envelopes. | [Tool](/guides/tools/customize-tools) |
+| `get-record-changes` | Check whether a table's records changed after an instant, including supported lookup and summary dependencies. Requires application administrator permissions. | [Tool](/guides/tools/customize-tools) |
+| `get-report` | Get the schema and type-specific configuration of one report identified within a table. | [Tool](/guides/tools/customize-tools) |
+| `get-report-results` | Run a saved report and return one page of its underlying records or configured summarized data, not UI visualizations or display totals. | [Tool](/guides/tools/customize-tools) |
+| `get-solution` | Get a solution's metadata and its contained applications and pipelines, including real and logical resource IDs. | [Tool](/guides/tools/customize-tools) |
+| `get-solution-changes` | Inspect the changes that supplied QBL or a record attachment would make to a solution, without applying them. | [Tool](/guides/tools/customize-tools) |
+| `get-table` | Get the main properties of a known table within an application. | [Tool](/guides/tools/customize-tools) |
+| `list-app-trustees` | List an application's user, group and email domain group trustees and their assigned roles. | [Tool](/guides/tools/customize-tools) |
+| `list-audit-logs` | Get one page of enterprise realm audit logs for one calendar day. Initial day queries consume the realm's annual audit-query entitlement. | [Tool](/guides/tools/customize-tools) |
+| `list-event-summaries` | Get enterprise event analytics for a date span of at most one year. Data is updated hourly. | [Tool](/guides/tools/customize-tools) |
+| `list-field-usages` | Get one page of field usage statistics for a table. | [Tool](/guides/tools/customize-tools) |
+| `list-fields` | List a table's field definitions, optionally including custom permissions. | [Tool](/guides/tools/customize-tools) |
+| `list-read-summaries` | Get enterprise user-read and integration-read analytics summaries for a past calendar day. | [Tool](/guides/tools/customize-tools) |
+| `list-records` | Return one page of records from a table, optionally filtered with Quickbase query language and ordered by fields. | [Tool](/guides/tools/customize-tools) |
+| `list-relationships` | Return one provider page of relationship definitions for a child table, preserving limited cross-application details. | [Tool](/guides/tools/customize-tools) |
+| `list-reports` | List report schemas in a table. Application administrators also receive personal reports and their owners' user IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-tables` | List the tables in a specified application, including their main properties. | [Tool](/guides/tools/customize-tools) |
+| `list-user-apps` | List the applications a specific user can access within an account. Requires account administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of account users, optionally restricted to supplied email addresses. Requires realm or account administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `remove-app-trustee` | Remove one user, group or email domain group's trustee association from an application without deleting the principal. | [Tool](/guides/tools/customize-tools) |
+| `remove-child-group-from-group` | Remove a child-group association from a parent without deleting either group. | [Tool](/guides/tools/customize-tools) |
+| `remove-manager-from-group` | Remove a user's manager association from a group without deleting the user or group. | [Tool](/guides/tools/customize-tools) |
+| `remove-member-from-group` | Remove an existing user's member association from a group without deleting the user. | [Tool](/guides/tools/customize-tools) |
+| `restore-user-access` | Restore realm access for one previously denied user. Requires realm or account administrator authority and does not recreate removed group memberships. | [Tool](/guides/tools/customize-tools) |
+| `update-app` | Partially update an app's main properties and replace its application variable collection when supplied. | [Tool](/guides/tools/customize-tools) |
+| `update-app-trustee` | Replace the role assignment of one existing application trustee while leaving other trustees unchanged. | [Tool](/guides/tools/customize-tools) |
+| `update-field` | Partially update a field's common/type-specific properties and custom permissions. Changes incompatible with existing data may be rejected. | [Tool](/guides/tools/customize-tools) |
+| `update-record` | Partially modify a known record by Record ID, preserving fields not supplied. | [Tool](/guides/tools/customize-tools) |
+| `update-solution` | Apply a supplied QBL document or record attachment to an existing solution identified by UUID or alias. | [Tool](/guides/tools/customize-tools) |
+| `update-table` | Partially update a table's name, description, and record labels without changing omitted properties. | [Tool](/guides/tools/customize-tools) |
+| `upsert-record` | Create or partially update one record by an explicitly chosen unique field within a table. | [Tool](/guides/tools/customize-tools) |

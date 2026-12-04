@@ -144,6 +144,20 @@ export function InvalidConnectionConfig(url: string, params: string): WSErr {
     };
 }
 
+export function InvalidConnectionConfigValues(errors: { field: string; message: string }[]): WSErr {
+    return {
+        type: 'invalid_connection_config',
+        message: `Invalid connection config: ${errors.map((error) => `${error.field}: ${error.message}`).join('; ')}`
+    };
+}
+
+export function ProviderHostNotAllowed(fields: string[]): WSErr {
+    return {
+        type: 'provider_host_not_allowed',
+        message: `The provider returned a URL outside its allowed hosts for: ${fields.join(', ')}.`
+    };
+}
+
 export function FailedCredentialsCheck(errorMessage: string): WSErr {
     return {
         type: 'connection_validation_failed',

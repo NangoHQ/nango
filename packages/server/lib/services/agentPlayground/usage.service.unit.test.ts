@@ -7,6 +7,12 @@ import { stepCostUsd, sumTurnUsage, trackIntegrationSetup, trackPlaygroundTurn }
 import type { PlaygroundStep } from './usage.service.js';
 import type { DBEnvironment, DBTeam, DBUser } from '@nangohq/types';
 
+// The first-integration claim reads the database; this suite only checks which events go out.
+vi.mock('@nangohq/shared', async (importOriginal) => ({
+    ...(await importOriginal<Record<string, unknown>>()),
+    firstIntegrationProperties: vi.fn(() => Promise.resolve({ is_first_integration: true }))
+}));
+
 type Capture = (payload: { event: string; distinctId: string; properties: Record<string, unknown>; groups?: Record<string, string> }) => void;
 
 const capture = vi.fn<Capture>();
@@ -217,11 +223,13 @@ describe('trackIntegrationSetup', () => {
         });
     });
 
-    it('counts a new integration as a playground integration create', () => {
+    it('counts a new integration as a playground integration create, and claims the first integration like other sources', async () => {
         trackIntegrationSetup(ctx, { provider: 'github', integrationId: 'pg-github', outcome: 'created' }, 'agent');
 
-        expect(capture.mock.calls.map(([payload]) => payload.event)).toEqual(['playground:integration_create', 'integrations:integration_create']);
-        expect(capture.mock.calls[1]?.[0].properties).toMatchObject({ provider: 'github', is_playground: true });
+        await vi.waitFor(() =>
+            expect(capture.mock.calls.map(([payload]) => payload.event)).toEqual(['playground:integration_create', 'integrations:integration_create'])
+        );
+        expect(capture.mock.calls[1]?.[0].properties).toMatchObject({ provider: 'github', is_playground: true, is_first_integration: true });
     });
 
     it('sends no integration create for a reused integration', () => {

@@ -156,6 +156,11 @@ describe('getLambdaTenantId', () => {
     it('returns team and environment scoped id', () => {
         expect(getLambdaTenantId(minimalNangoProps())).toBe('account-1');
     });
+
+    it('gives agent session query code a tenant of its own session', () => {
+        const nangoProps = { ...minimalNangoProps(), agentSessionResult: { sessionId: 'session-1', recordId: 'record-1' } };
+        expect(getLambdaTenantId(nangoProps)).toBe('agent-session-session-1');
+    });
 });
 
 describe('getLambdaTenantIdFromAccountEnv', () => {

@@ -22,6 +22,12 @@ export interface DBSelfHostingInstallation extends Timestamps {
     alerts: SelfHostingInstallationAlerts;
     deleted_at: Date | null;
     last_seen_at: Date | null;
+    /** From the last upload that carried one. */
+    managed_version: string | null;
+    /** The connection tag key that holds the organization ID. Null when the installation is not billed per organization. */
+    billable_connections_tag: string | null;
+    billable_connections_skip_tag: string | null;
+    billable_connections_skip_values: string[];
 }
 
 export interface DBSelfHostingInstallationKey {

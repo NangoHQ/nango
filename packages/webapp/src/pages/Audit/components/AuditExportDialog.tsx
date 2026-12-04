@@ -1,5 +1,5 @@
 import { Info, Share } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 
 import {
     Alert,
@@ -22,9 +22,11 @@ import { useToast } from '@/hooks/useToast';
 import { track } from '@/utils/analytics';
 import { apiErrorCode } from '@/utils/api';
 import { openSupportChat } from '@/utils/support';
+import { resolveTimeRange } from '@/utils/timeRange';
 import { actionSelectionLabel, resourceSelectionLabel } from '../constants';
 import { AUDIT_EXPORT_MAX_ROWS, exportWindowField } from '../export';
 
+import type { TimeRange } from '@/utils/timeRange';
 import type { AuditAction, AuditResource, AuditTrailTotal } from '@nangohq/types';
 
 // Matches DialogContent's own `duration-200` exit animation.
@@ -32,7 +34,7 @@ const DIALOG_EXIT_MS = 200;
 
 interface AuditExportDialogProps {
     /** Sent to the API. Its resources can be wider than the ones picked, since an action only matches paired with a resource. */
-    query: { from: string | undefined; to: string | undefined; resources: AuditResource[]; actions: AuditAction[] };
+    query: { range: TimeRange; resources: AuditResource[]; actions: AuditAction[] };
     selection: { resources: AuditResource[]; actions: AuditAction[] };
     /** Absent when the count failed, in which case the cap has to be stated unconditionally. */
     total?: AuditTrailTotal | undefined;
@@ -45,7 +47,13 @@ export const AuditExportDialog: React.FC<AuditExportDialogProps> = ({ query, sel
     const [isExporting, setIsExporting] = useState(false);
     const exportButtonRef = useRef<HTMLButtonElement>(null);
     const openSupportOnClose = useRef(false);
-    const windowField = exportWindowField(query.from, query.to);
+    // Fixed when the dialog opens, so the window shown is the window exported.
+    const exportWindow = useMemo(() => {
+        const { from, to } = resolveTimeRange(query.range);
+        return { from: from.toISOString(), to: to.toISOString() };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [query.range, isOpen]);
+    const windowField = exportWindowField(exportWindow.from, exportWindow.to);
     // A capped count knows only that the window is bigger than the cap, never by how much.
     const truncates = total ? total.relation === 'gte' || total.value > AUDIT_EXPORT_MAX_ROWS : undefined;
     const exportedCount = total && (truncates ? AUDIT_EXPORT_MAX_ROWS : total.value);
@@ -58,7 +66,7 @@ export const AuditExportDialog: React.FC<AuditExportDialogProps> = ({ query, sel
     const onExport = async () => {
         setIsExporting(true);
         try {
-            const { truncated } = await apiAuditTrailExport(query);
+            const { truncated } = await apiAuditTrailExport({ ...exportWindow, resources: query.resources, actions: query.actions });
             track('audit:export_complete', { is_success: true, is_truncated: truncated });
             setIsOpen(false);
             toast(
@@ -81,8 +89,8 @@ export const AuditExportDialog: React.FC<AuditExportDialogProps> = ({ query, sel
     return (
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
             <DialogTrigger asChild>
-                <Button variant="outline" size="md" disabled={disabled}>
-                    <Share size={14} />
+                <Button variant="outline-filled" size="sm" disabled={disabled}>
+                    <Share />
                     Export
                 </Button>
             </DialogTrigger>

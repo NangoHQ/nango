@@ -30,8 +30,12 @@ export function getDbConfig({ timeoutMs }: { timeoutMs: number }): Knex.Config {
     };
 }
 
+export function isDbConfigured(): boolean {
+    return Boolean(process.env['NANGO_DATABASE_URL'] || process.env['NANGO_DB_HOST']);
+}
+
 export function getDbConfigIfSet({ timeoutMs }: { timeoutMs: number }): Knex.Config | undefined {
-    if (!process.env['NANGO_DATABASE_URL'] && !process.env['NANGO_DB_HOST']) {
+    if (!isDbConfigured()) {
         return undefined;
     }
     return getDbConfig({ timeoutMs });

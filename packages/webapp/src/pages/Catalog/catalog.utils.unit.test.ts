@@ -6,6 +6,8 @@ import {
     formatFunctionCounts,
     getCardMeta,
     getCategoryLabel,
+    getCustomSetupDescription,
+    getCustomSetupLabel,
     getInitials,
     getOneClickSetupBody,
     listCategories,
@@ -118,6 +120,24 @@ describe('formatFunctionCounts', () => {
         expect(formatFunctionCounts({ tools: 1, syncs: 0 })).toBe('1 tool');
         expect(formatFunctionCounts({ tools: 0, syncs: 2 })).toBe('2 syncs');
         expect(formatFunctionCounts({ tools: 0, syncs: 0 })).toBeNull();
+    });
+});
+
+describe('getCustomSetupLabel', () => {
+    it('names what the add form offers for each auth mode', () => {
+        expect(getCustomSetupLabel({ authMode: 'OAUTH2' })).toBe('Add with custom OAuth app');
+        expect(getCustomSetupLabel({ authMode: 'OAUTH1' })).toBe('Add with custom OAuth app');
+        expect(getCustomSetupLabel({ authMode: 'APP' })).toBe('Add with custom app');
+        expect(getCustomSetupLabel({ authMode: 'MCP_OAUTH2' })).toBe('Add with custom scopes');
+        expect(getCustomSetupLabel({ authMode: 'MCP_OAUTH2_GENERIC' })).toBe('Add with custom client');
+        expect(getCustomSetupLabel({ authMode: 'API_KEY' })).toBe('Add with custom settings');
+    });
+});
+
+describe('getCustomSetupDescription', () => {
+    it('names what the custom form asks for', () => {
+        expect(getCustomSetupDescription({ authMode: 'OAUTH2' })).toBe("Enter your app's client ID and secret.");
+        expect(getCustomSetupDescription({ authMode: 'MCP_OAUTH2' })).toBe('Choose the scopes your users grant.');
     });
 });
 
