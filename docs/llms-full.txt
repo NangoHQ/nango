@@ -16615,6 +16615,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `lastpass` | LastPass | BASIC | [docs](https://nango.dev/docs/integrations/all/lastpass.md) | [connect](https://nango.dev/docs/integrations/all/lastpass/connect.md) |  | productivity |
 | `lattice` | Lattice | API_KEY | [docs](https://nango.dev/docs/api-integrations/lattice.md) | [connect](https://nango.dev/docs/api-integrations/lattice/connect.md) |  | hr |
 | `laylo` | Laylo | API_KEY | [docs](https://nango.dev/docs/api-integrations/laylo.md) | [connect](https://nango.dev/docs/api-integrations/laylo/connect.md) |  | marketing |
+| `lea-crm` | Lea CRM | API_KEY | [docs](https://nango.dev/docs/api-integrations/lea-crm.md) | [connect](https://nango.dev/docs/api-integrations/lea-crm/connect.md) |  | crm |
 | `leadfeeder` | Leadfeeder | API_KEY | [docs](https://nango.dev/docs/api-integrations/leadfeeder.md) | [connect](https://nango.dev/docs/api-integrations/leadfeeder/connect.md) |  | marketing, crm |
 | `leadmagic` | LeadMagic | API_KEY | [docs](https://nango.dev/docs/integrations/all/leadmagic.md) | [connect](https://nango.dev/docs/integrations/all/leadmagic/connect.md) |  | marketing, crm |
 | `leapsome` | Leapsome | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/leapsome.md) | [connect](https://nango.dev/docs/api-integrations/leapsome/connect.md) |  | hr |

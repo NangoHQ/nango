@@ -25222,6 +25222,30 @@ laylo:
             example: eyJh*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************k3Rd
             doc_section: '#step-1-create-an-api-key'
 
+lea-crm:
+    display_name: Lea CRM
+    categories:
+        - crm
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://app.leacrm.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/v1/me
+    docs: https://nango.dev/docs/api-integrations/lea-crm
+    docs_connect: https://nango.dev/docs/api-integrations/lea-crm/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Token
+            description: Your Lea CRM API token
+            pattern: '^crm_[A-Za-z0-9_-]+$'
+            example: crm_1a2b3c4d_************************
+            doc_section: '#step-1-create-an-api-token'
+
 leadmagic:
     display_name: LeadMagic
     categories:
