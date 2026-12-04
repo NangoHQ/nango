@@ -342,6 +342,7 @@
     --interactive-disabled: #ebebeb;
     --interactive-selected-fill: #007ca0;
     --state-hover: #0000000f;
+    --state-hover-subtle: #0000000a;
     --state-pressed: #0000001a;
     --state-selected: #ebebeb;
     --state-selected-muted: #0000000a;
@@ -491,6 +492,7 @@
     --interactive-disabled: #2a2b2f;
     --interactive-selected-fill: #007ca0;
     --state-hover: #ffffff14;
+    --state-hover-subtle: #ffffff0a;
     --state-pressed: #ffffff1f;
     --state-selected: #2a2b2f;
     --state-selected-muted: #ffffff0f;
@@ -644,6 +646,7 @@
     --color-interactive-disabled: var(--interactive-disabled);
     --color-interactive-selected-fill: var(--interactive-selected-fill);
     --color-state-hover: var(--state-hover);
+    --color-state-hover-subtle: var(--state-hover-subtle);
     --color-state-pressed: var(--state-pressed);
     --color-state-selected: var(--state-selected);
     --color-state-selected-muted: var(--state-selected-muted);

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 
-import { navigationDirection, neighbourId } from './operationNavigation';
+import { navigationDirection, neighbourId } from './listNavigation';
 
 describe('neighbourId', () => {
     const ids = ['a', 'b', 'c'];

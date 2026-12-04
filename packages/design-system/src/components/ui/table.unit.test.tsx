@@ -43,7 +43,7 @@ describe('Table', () => {
         );
         expect(container.querySelector('table')!.style.getPropertyValue('--table-columns')).toBe('96px minmax(0,1fr)');
         expect(container.querySelector('tbody')!.style.height).toBe('120px');
-        expect(row().style.transform).toBe('translateY(40px)');
+        expect(row().style.top).toBe('40px');
     });
 
     it('marks selected and flashing rows only when set', () => {

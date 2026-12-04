@@ -82,6 +82,54 @@
   },
   "redirects": [
     {
+      "source": "/guides/platform/free-self-hosting",
+      "destination": "/guides/platform/self-hosting/self-hosting#free-self-hosting"
+    },
+    {
+      "source": "/guides/self-hosting/free-self-hosting/overview",
+      "destination": "/guides/platform/self-hosting/self-hosting#free-self-hosting"
+    },
+    {
+      "source": "/guides/platform/free-self-hosting/overview",
+      "destination": "/guides/platform/self-hosting/self-hosting#free-self-hosting"
+    },
+    {
+      "source": "/implementation-guides/platform/auth/contribute-new-api",
+      "destination": "/integrations/contribute-or-request-api"
+    },
+    {
+      "source": "/changelog",
+      "destination": "/updates/changelog"
+    },
+    {
+      "source": "/integrations/all/freshdesk/connect",
+      "destination": "/api-integrations/freshdesk/connect"
+    },
+    {
+      "source": "/integrations/all/metabase/connect",
+      "destination": "/api-integrations/metabase/connect"
+    },
+    {
+      "source": "/integrations/all/microsoft-oauth2-cc/connect",
+      "destination": "/api-integrations/microsoft-oauth2-cc/connect"
+    },
+    {
+      "source": "/integrations/all/google-drive",
+      "destination": "/api-integrations/google-drive"
+    },
+    {
+      "source": "/integrations/all/supabase",
+      "destination": "/api-integrations/supabase"
+    },
+    {
+      "source": "/integrations/all/zendesk",
+      "destination": "/api-integrations/zendesk"
+    },
+    {
+      "source": "/integrations/all/github",
+      "destination": "/api-integrations/github"
+    },
+    {
       "source": "/integrations/all/grain-api-key",
       "destination": "/api-integrations/grain-api-key"
     },
@@ -857,6 +905,7 @@
               "integrations/all/builtwith",
               "integrations/all/bullhorn",
               "api-integrations/byteforms",
+              "api-integrations/byteplus-modelark",
               "api-integrations/cabinpanda",
               "api-integrations/cal-com-oauth",
               "integrations/all/cal-com-v1",

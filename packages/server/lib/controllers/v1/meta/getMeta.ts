@@ -4,6 +4,7 @@ import { accountGroupProperties, environmentService } from '@nangohq/shared';
 import { baseUrl, NANGO_VERSION, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
 import * as agentGettingStartedService from '../../../services/agentGettingStarted.service.js';
+import { getAgentPlaygroundAvailability } from '../../../services/agentPlayground/availability.js';
 import { asyncWrapper } from '../../../utils/asyncWrapper.js';
 import { canViewAuditTrail } from '../../../utils/auditTrail.js';
 
@@ -36,7 +37,7 @@ export const getMeta = asyncWrapper<GetMeta>(async (req, res) => {
             auditTrail: await canViewAuditTrail(req, plan),
             toolsCatalog: await getFlags().hasCatalogTools(account.uuid),
             accountGroup: accountGroupProperties(account, plan),
-            agentPlayground: await getFlags().isAgentPlaygroundEnabled(account.uuid),
+            agentPlayground: await getAgentPlaygroundAvailability(account.uuid),
             environmentRoles: await getFlags().hasEnvironmentRoles(account.uuid),
             hasBaa: account.has_baa
         }

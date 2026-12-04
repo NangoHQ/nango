@@ -12,6 +12,8 @@ export type AccountGroupProperties = SignupAcquisition & {
     discovery_source?: string;
 };
 
+export type AgentPlaygroundAvailability = 'enabled' | 'not_available' | 'not_set_up';
+
 export type GetMeta = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
     Method: 'GET';
@@ -32,7 +34,7 @@ export type GetMeta = ApiEndpoint<{
             // Whether actions are always enabled. Gates the actions status column.
             toolsCatalog: boolean;
             accountGroup: AccountGroupProperties;
-            agentPlayground: boolean;
+            agentPlayground: AgentPlaygroundAvailability;
             /** Whether this team can assign environment roles. */
             environmentRoles: boolean;
             hasBaa: boolean;
