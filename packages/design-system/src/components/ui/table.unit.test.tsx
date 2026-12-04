@@ -43,7 +43,7 @@ describe('Table', () => {
         );
         expect(container.querySelector('table')!.style.getPropertyValue('--table-columns')).toBe('96px minmax(0,1fr)');
         expect(container.querySelector('tbody')!.style.height).toBe('120px');
-        expect(row().style.transform).toBe('translateY(40px)');
+        expect(row().style.top).toBe('40px');
     });
 
     it('marks selected and flashing rows only when set', () => {
@@ -83,6 +83,28 @@ describe('Table', () => {
             </Table>
         );
         expect(container.querySelector('td')!.colSpan).toBe(1000);
+    });
+
+    it('keeps clicks inside a row’s details from reaching the row', () => {
+        let clicks = 0;
+        render(
+            <Table columns="96px minmax(0,1fr)">
+                <TableBody>
+                    <TableRow interactive selected onClick={() => clicks++} details={<button type="button">payload</button>}>
+                        <TableCell>a</TableCell>
+                        <TableCell>b</TableCell>
+                    </TableRow>
+                </TableBody>
+            </Table>
+        );
+        const details = container.querySelector<HTMLElement>('[data-slot="table-row-details"]')!;
+        expect(details.className).not.toContain('bg-state-selected');
+
+        act(() => details.querySelector('button')!.click());
+        expect(clicks).toBe(0);
+
+        act(() => container.querySelector<HTMLElement>('[data-slot="table-cell"]')!.click());
+        expect(clicks).toBe(1);
     });
 });
 

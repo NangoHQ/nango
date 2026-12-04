@@ -75,6 +75,21 @@ describe('queryRunErrorToMcp', () => {
         expect(code).toBe('timeout');
     });
 
+    it('reports a timeout when the code runs past the inline deadline', () => {
+        const { code, message } = mapped('inline_function_timeout', { message: 'The code ran longer than 10s.' });
+
+        expect(code).toBe('timeout');
+        expect(message).toContain('Make it do less work');
+    });
+
+    it('tells the agent when the code awaits something that never resolves', () => {
+        const { code, message } = mapped('inline_function_unsettled', { message: 'The code awaited something that never settles' });
+
+        expect(code).toBe('never_resolves');
+        expect(message).toContain('awaited something that never resolves');
+        expect(message).not.toContain('does not parse');
+    });
+
     it('clips a long message', () => {
         const { message } = mapped('script_internal_error', { name: 'Error', message: 'x'.repeat(2000) });
 

@@ -7891,6 +7891,31 @@ byteforms:
             example: 9c4e****************************b7a2
             doc_section: '#step-1-generate-an-api-key'
 
+byteplus-modelark:
+    display_name: BytePlus ModelArk
+    categories:
+        - dev-tools
+        - video
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://ark.ap-southeast.bytepluses.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/v3/models
+    docs: https://nango.dev/docs/api-integrations/byteplus-modelark
+    docs_connect: https://nango.dev/docs/api-integrations/byteplus-modelark/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your BytePlus ModelArk API key
+            pattern: '^(ark-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-[A-Za-z0-9]{5}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$'
+            example: ark-1a2b************************3c4d5
+            doc_section: '#step-1-create-an-api-key'
+
 cabinpanda:
     display_name: CabinPanda
     categories:
@@ -17229,7 +17254,7 @@ facebook-system-user:
             type: string
             title: System User Access Token
             description: A long-lived access token generated for a system user.
-            pattern: '^EAA[A-Za-z0-9]+$'
+            pattern: '^EA[A-Za-z0-9]+$'
             example: EAAM5b*******************TgZDZD
             doc_section: '#step-1-generating-a-system-user-access-token'
 
@@ -22845,6 +22870,10 @@ hunter:
         base_url: https://api.hunter.io
         headers:
             x-api-key: ${apiKey}
+        retry:
+            error_code:
+                - '403'
+                - '5xx'
         verification:
             method: GET
             endpoints:
@@ -22856,7 +22885,7 @@ hunter:
             type: string
             title: API Key
             description: Your Hunter API key.
-            pattern: '^[A-Za-z0-9]+$'
+            pattern: '^[a-f0-9]{40}$'
             example: c4e7********************************19ab
             doc_section: '#step-1-copy-your-api-key'
 
@@ -29118,7 +29147,7 @@ neon:
         verification:
             method: GET
             endpoints:
-                - /v2/users/me
+                - /v2/auth
     docs: https://nango.dev/docs/api-integrations/neon
     docs_connect: https://nango.dev/docs/api-integrations/neon/connect
     credentials:
@@ -43830,7 +43859,9 @@ visions-awards:
     categories:
         - erp
     auth_mode: TWO_STEP
-    token_url: https://webservices.visionsawards.com/proofs/api/auth/token
+    allowed_hosts:
+        - visionsawards.com
+    token_url: https://webservices.visionsawards.com/${connectionConfig.environment}/api/auth/token || https://webservices.visionsawards.com/proofs/api/auth/token
     token_headers:
         content-type: application/json
     token_params:
@@ -43841,7 +43872,7 @@ visions-awards:
         token_expiration: expires_in
         token_expiration_strategy: expireIn
     proxy:
-        base_url: https://webservices.visionsawards.com/proofs
+        base_url: https://webservices.visionsawards.com/${connectionConfig.environment} || https://webservices.visionsawards.com/proofs
     docs: https://nango.dev/docs/api-integrations/visions-awards
     docs_connect: https://nango.dev/docs/api-integrations/visions-awards/connect
     credentials:
@@ -43858,6 +43889,16 @@ visions-awards:
             example: k4tz**********************q8wm
             secret: true
             doc_section: '#step-1-get-your-api-client-credentials'
+    connection_config:
+        environment:
+            type: string
+            title: Environment
+            description: Select proofs for production or sandbox for your V-Suite sandbox.
+            enum:
+                - proofs
+                - sandbox
+            order: 1
+            doc_section: '#step-2-choose-your-environment'
 
 vwo:
     display_name: Wingify (VWO)
@@ -45699,6 +45740,9 @@ zoho-crm:
     categories:
         - crm
     alias: zoho
+    webhook_routing_script: zohoCrmWebhookRouting
+    webhook_allowed_query_params:
+        - nangoConnectionId
     docs: https://nango.dev/docs/api-integrations/zoho-crm
     setup_guide_url: https://nango.dev/docs/api-integrations/zoho-crm/how-to-register-your-own-zoho-crm-api-oauth-app
     docs_connect: https://nango.dev/docs/api-integrations/zoho-crm/connect

@@ -1,18 +1,35 @@
-import { parseAsArrayOf, parseAsBoolean, parseAsString, parseAsStringEnum, parseAsStringLiteral, parseAsTimestamp, useQueryState } from 'nuqs';
+import { parseAsArrayOf, parseAsString, parseAsStringEnum, parseAsStringLiteral, useQueryState } from 'nuqs';
 import { useMemo } from 'react';
 
 import { useSearchQueryState } from '@/hooks/useSearchQueryState';
-import { last24hPreset } from '../../utils/logs';
+import { useTimeRangeQueryState } from '@/hooks/useTimeRangeQueryState';
+import { defaultLogsTimeRange } from '../../utils/logs';
+import { timeRangeToParams } from '../../utils/timeRange';
 import { statusValues, typesList } from './constants';
 
+import type { TimeRange } from '../../utils/timeRange';
 import type { LogsState, LogsType } from './constants';
 
-const parseLive = parseAsBoolean.withDefault(true);
 const parseStates = parseAsArrayOf(parseAsStringLiteral<LogsState | 'all'>(['all', ...statusValues]), ',').withDefault([]);
 const parseTypes = parseAsArrayOf(parseAsStringEnum<LogsType | 'all'>(['all', ...typesList]), ',').withDefault([]);
 const parseIds = parseAsArrayOf(parseAsString, ',').withDefault([]);
-const defaultPeriod = last24hPreset.toPeriod()!;
-const parsePeriod = parseAsArrayOf(parseAsTimestamp, ',').withDefault([defaultPeriod.from, defaultPeriod.to ?? new Date()]);
+
+// nuqs writes shallow updates that React Router's location never sees, so read the browser's.
+export function linkWithTimeRange(range: TimeRange): string {
+    const params = new URLSearchParams(window.location.search);
+    for (const [key, value] of Object.entries(timeRangeToParams(range))) {
+        if (value === null) {
+            params.delete(key);
+        } else {
+            params.set(key, String(value));
+        }
+    }
+    return `${window.location.origin}${window.location.pathname}?${params.toString().replaceAll('%2C', ',')}`;
+}
+
+export function useLogsTimeRange() {
+    return useTimeRangeQueryState(defaultLogsTimeRange);
+}
 
 /** Links written before empty meant "all" carry an explicit `all`, sometimes next to real values. */
 export function withoutAll<T extends string>(values: (T | 'all')[]): T[] {
@@ -32,14 +49,13 @@ export function normalizeTypes(values: (LogsType | 'all')[]): LogsType[] {
 }
 
 export function useLogsFilters() {
-    const [isLive, setLive] = useQueryState('live', parseLive);
+    const { range, setRange, isLive } = useLogsTimeRange();
     const [rawStates, setStates] = useQueryState('states', parseStates);
     const [rawTypes, setTypes] = useQueryState('types', parseTypes);
     const [rawIntegrations, setIntegrations] = useQueryState('integrations', parseIds);
     const [rawConnections, setConnections] = useQueryState('connections', parseIds);
     const [rawSyncs, setSyncs] = useQueryState('syncs', parseIds);
     const [rawAgentSessions, setAgentSessions] = useQueryState('agentSessions', parseIds);
-    const [period, setPeriod] = useQueryState('period', parsePeriod);
 
     const states = useMemo(() => withoutAll<LogsState>(rawStates), [rawStates]);
     const types = useMemo(() => normalizeTypes(rawTypes), [rawTypes]);
@@ -49,8 +65,9 @@ export function useLogsFilters() {
     const agentSessions = useMemo(() => withoutAll(rawAgentSessions), [rawAgentSessions]);
 
     return {
+        range,
+        setRange,
         isLive,
-        setLive,
         states,
         setStates,
         types,
@@ -62,9 +79,7 @@ export function useLogsFilters() {
         syncs,
         setSyncs,
         agentSessions,
-        setAgentSessions,
-        period,
-        setPeriod
+        setAgentSessions
     };
 }
 

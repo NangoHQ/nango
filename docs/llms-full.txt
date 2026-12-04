@@ -7035,19 +7035,21 @@ For more details, see the [pricing page](https://nango.dev/pricing) or [schedule
 | --- | --- | --- |
 | API Auth | Yes | Yes |
 | Proxy | Yes | Yes |
+| Nango-managed OAuth apps | No | Nango Cloud and BYOC |
 | Observability | Auth + proxy only | Full |
 | OpenTelemetry export | No | Yes |
-| Pre-built syncs, tools & triggers | No | Yes |
+| Pre-built syncs, tools & triggers | No | 27,000+ |
 | Syncs | No | Yes |
 | Tool calls | No | Yes |
 | Webhooks | No | Yes |
 | Triggers | No | Yes |
-| MCP server | No | Yes |
+| Agent sessions (MCP) | No | Yes |
 | Customize auth branding | No | Yes |
 | RBAC | No | Yes |
 | MFA | No | Yes |
 | SAML SSO | No | Nango Cloud and BYOC |
 | Audit trail | No | Yes |
+| Support for new APIs | 2–3 weeks | Less than 48 hours |
 
 ### Run and update Nango
 
@@ -7485,6 +7487,7 @@ Everything below is what you configure directly to run a production instance —
 | `NANGO_LOGS_ES_PREFIX` | `cust` | Index prefix |
 | `NANGO_LOGS_ES_INDEX_OPERATIONS` | `cust-operations` | Operations index name |
 | `NANGO_LOGS_ES_INDEX_MESSAGES` | `cust-messages` | Messages index name |
+| `NANGO_LOGS_ES_RETENTION_DAYS` | `15` | Days to keep logs. See [Data retention](#data-retention) |
 | `NANGO_ADMIN_UUID` | `3fa85f64-5717-4562-b3fc-2c963f66afa6` | A new UUID identifying your admin account |
 | `NANGO_CLOUD` | `false` | Marks this as a self-hosted instance |
 | `NANGO_ENTERPRISE` | `true` | Enables Enterprise features |
@@ -7626,6 +7629,8 @@ Credentials come from the environment (IAM role, workload identity or managed id
 ### Data retention
 
 The default retention period for deleted connections is 31 days. You can configure this via the `CRON_DELETE_OLD_CONNECTIONS_MAX_DAYS` environment variable.
+
+Logs are kept for 15 days by default. You can configure this via the `NANGO_LOGS_ES_RETENTION_DAYS` environment variable.
 
 ### Audit trail
 
@@ -7774,7 +7779,7 @@ NANGO_AGENT_PLAYGROUND_MODEL=<openai-model-id>
 
 Set `NANGO_FLAG_PROVIDER=env` and `NANGO_FEATURE_FLAG_TOOLS_CATALOG=true` on the jobs service as well, because jobs runs the catalog tools the agent calls.
 
-The `tools-catalog` flag lets the agent run Nango's pre-built tools without deploying them first. The agent runs on OpenAI, so `OPENAI_API_KEY` is required, and messages from the chat are sent to OpenAI with that key. Without the key, the dashboard shows the playground as unavailable.
+The `tools-catalog` flag lets the agent run Nango's pre-built tools without deploying them first. The agent runs on OpenAI, so `OPENAI_API_KEY` is required, and messages from the chat are sent to OpenAI with that key. Until `NANGO_FEATURE_FLAG_AGENT_PLAYGROUND` and `OPENAI_API_KEY` are both set, the Playground page in the dashboard links to this section.
 
 ### Connect UI
 
@@ -7938,6 +7943,8 @@ Some providers build their OAuth authorization, token and refresh URLs from conn
 
 If you connect to one of these providers on a custom domain, set `NANGO_OAUTH_HOST_CHECK=log` when you upgrade, look for `OAuth host check failed` warnings in the server logs, then switch back to `enforce`.
 
+Nango no longer decodes and retries a provider URL that comes out invalid after connection config values are inserted into it. If a provider URL that worked before upgrading now fails, set `NANGO_URL_INTERPOLATION=legacy` to restore the previous behavior, and restart the Nango services. The default is `strict`. Under `strict`, Nango logs the warning `URL template produced an invalid URL that NANGO_URL_INTERPOLATION=legacy would accept` with the URL template, but not the values, each time `legacy` would have accepted the URL. `NANGO_OAUTH_HOST_CHECK` still applies under `legacy`.
+
 #### Outbound URL policy (DNS rebinding, private IPs, redirects)
 
 Beyond the hostname denylist, Nango routes every outbound connection on the **proxy**, **customer webhook delivery**, and **`uncontrolledFetch`** paths through DNS-pinning agents that re-validate the *resolved* IP address — closing DNS-rebinding and redirect-to-internal-address SSRF holes. The behavior is controlled by `NANGO_OUTBOUND_URL_POLICY`, a JSON object (applied on top of the denylist). It propagates automatically to runners.
@@ -8080,6 +8087,8 @@ Set the new keys in this order so a rolling deploy keeps accepting in-flight tok
 3. Recycle runners so every live runner can verify both shapes.
 4. Set the server private key, then the jobs private key. Jobs then mints service and workload JWTs. In-flight HMAC task tokens (up to 25 hours) and node tokens on runners that have not been recycled still verify.
 
+Once the jobs private key is set, jobs mints one task token per run, bound to the run's environment, connection, and sync. Runners and Lambda use it to call persist and the API in place of the environment secret key. To stop sending the secret key to runners, set `NANGO_INTERNAL_AUTH_OMIT_SECRET_KEY=true` on jobs, but only after every runner and Lambda function runs a version that supports task tokens. Until then, runners on an older version still need the secret key.
+
 To rotate a key, append the new entry to the public-key JSON array and deploy the verifiers before you switch the minter's key id and private key.
 
 ```yaml
@@ -8108,6 +8117,7 @@ NANGO_INTERNAL_AUTH_JOBS_PUBLIC_KEYS: |
 | `NANGO_INTERNAL_AUTH_SERVER_PRIVATE_KEY` | server only | Unencrypted Ed25519 PKCS8 PEM. Mints tokens for orchestrator. |
 | `NANGO_INTERNAL_AUTH_SERVER_PUBLIC_KEYS` | server, orchestrator | Same JSON array. Must include the server key id on the server process before the private key is set. |
 | `NANGO_INTERNAL_AUTH_REQUIRED` | orchestrator, jobs, runners | Fail closed. Default `false`. Flip independently on orchestrator, then jobs. Runners inherit `REQUIRED` at node start. |
+| `NANGO_INTERNAL_AUTH_OMIT_SECRET_KEY` | jobs | Default `false`. When `true`, jobs removes the environment secret key from the runner payload, so runners use only the task token. Jobs refuses to dispatch a run if the jobs private key is not set. |
 
 #### Custom websockets path
 
@@ -10872,6 +10882,139 @@ The response from the external API is passed back to you exactly as Nango gets i
 * Response code
 * Response headers
 * Response body
+
+## Search catalog providers
+
+Source: https://nango.dev/docs/reference/backend/http-api/catalog/list-providers.md
+
+<ResponseExample>
+```json Example Response
+{
+  "data": [
+    {
+      "name": "google-calendar",
+      "display_name": "Google Calendar",
+      "categories": ["productivity"],
+      "auth_mode": "OAUTH2",
+      "logo_url": "https://app.nango.dev/images/template-logos/google-calendar.svg",
+      "docs": "https://nango.dev/docs/api-integrations/google-calendar",
+      "docs_connect": null,
+      "setup_guide_url": "https://nango.dev/docs/api-integrations/google-calendar/how-to-register-your-own-google-calendar-api-oauth-app",
+      "default_scopes": [],
+      "setup": { "type": "nango-managed-app", "scopes": ["https://www.googleapis.com/auth/calendar"] },
+      "function_counts": { "tool": 43, "sync": 3 }
+    }
+  ],
+  "pagination": { "total": 1, "page": 0, "limit": 20 }
+}
+```
+</ResponseExample>
+
+## Get a catalog provider
+
+Source: https://nango.dev/docs/reference/backend/http-api/catalog/get-provider.md
+
+<ResponseExample>
+```json Example Response
+{
+  "data": {
+    "name": "posthog",
+    "display_name": "PostHog",
+    "categories": ["dev-tools"],
+    "auth_mode": "API_KEY",
+    "logo_url": "https://app.nango.dev/images/template-logos/posthog.svg",
+    "docs": "https://nango.dev/docs/api-integrations/posthog",
+    "docs_connect": "https://nango.dev/docs/api-integrations/posthog/connect",
+    "setup_guide_url": null,
+    "default_scopes": [],
+    "setup": { "type": "none" },
+    "function_counts": { "tool": 66, "sync": 14 }
+  }
+}
+```
+</ResponseExample>
+
+## List a catalog provider's functions
+
+Source: https://nango.dev/docs/reference/backend/http-api/catalog/list-functions.md
+
+<ResponseExample>
+```json Example Response
+{
+  "data": [
+    {
+      "name": "add-attendee",
+      "type": "tool",
+      "description": "Fetch an event, append an attendee, and patch the attendee list",
+      "meta": {
+        "required_scopes": { "all": ["https://www.googleapis.com/auth/calendar.events"] },
+        "tags": {}
+      }
+    },
+    {
+      "name": "calendar-events",
+      "type": "sync",
+      "description": "Incrementally sync full Google Calendar event objects",
+      "meta": {
+        "required_scopes": { "all": ["https://www.googleapis.com/auth/calendar.events.readonly"] },
+        "tags": {}
+      }
+    }
+  ],
+  "pagination": { "total": 46, "page": 0, "limit": 2 }
+}
+```
+</ResponseExample>
+
+## Get a catalog function
+
+Source: https://nango.dev/docs/reference/backend/http-api/catalog/get-function.md
+
+<ResponseExample>
+```json Example Response
+{
+  "data": {
+    "name": "create-domain-record",
+    "type": "tool",
+    "description": "Create an A, AAAA, CAA, CNAME, MX, NS, SRV or TXT record in a managed DNS domain.",
+    "meta": {
+      "instructions": "Get the domain from `list-domains`. Use @ for apex or the provider-style host/service name, and supply type-specific fields. Use `update-domain-record` to change an existing record. SOA is managed automatically and is not created through this tool.",
+      "required_scopes": { "any": ["domain:create", "domain:update"] },
+      "tags": { "read_only_hint": "false", "destructive_hint": "false", "idempotent_hint": "false" }
+    },
+    "input_json_schema": {
+      "$ref": "#/definitions/FunctionInput_digitalocean_createdomainrecord",
+      "definitions": {
+        "FunctionInput_digitalocean_createdomainrecord": {
+          "type": "object",
+          "properties": {
+            "domainName": { "type": "string", "minLength": 1, "description": "Parent managed DNS domain name." },
+            "type": { "type": "string", "enum": ["A", "AAAA", "CAA", "CNAME", "MX", "NS", "SRV", "TXT"], "description": "Type of DNS record to create." },
+            "name": { "type": "string", "minLength": 1, "description": "Provider host, alias or service name, such as @, www or _service._tcp." },
+            "data": { "type": "string", "description": "Record address, target or TXT content as ordinary text; empty text is retained for provider validation." }
+          },
+          "required": ["domainName", "type", "name", "data"]
+        }
+      }
+    },
+    "output_json_schema": {
+      "$ref": "#/definitions/FunctionOutput_digitalocean_createdomainrecord",
+      "definitions": {
+        "FunctionOutput_digitalocean_createdomainrecord": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string", "description": "Created record identifier." },
+            "domainName": { "type": "string", "description": "Parent managed domain name." },
+            "type": { "type": "string", "description": "Created DNS record type." }
+          },
+          "required": ["id", "domainName", "type"]
+        }
+      }
+    }
+  }
+}
+```
+</ResponseExample>
 
 ## List all providers
 
@@ -15858,6 +16001,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `bullhorn` | Bullhorn | OAUTH2 | [docs](https://nango.dev/docs/integrations/all/bullhorn.md) | [connect](https://nango.dev/docs/integrations/all/bullhorn/connect.md) |  | hr, ats |
 | `bunnycdn` | bunny.net | API_KEY | [docs](https://nango.dev/docs/api-integrations/bunnycdn.md) | [connect](https://nango.dev/docs/api-integrations/bunnycdn/connect.md) |  | dev-tools |
 | `byteforms` | Byteforms | API_KEY | [docs](https://nango.dev/docs/api-integrations/byteforms.md) | [connect](https://nango.dev/docs/api-integrations/byteforms/connect.md) |  | surveys |
+| `byteplus-modelark` | BytePlus ModelArk | API_KEY | [docs](https://nango.dev/docs/api-integrations/byteplus-modelark.md) | [connect](https://nango.dev/docs/api-integrations/byteplus-modelark/connect.md) |  | dev-tools, video |
 | `cabinpanda` | CabinPanda | API_KEY | [docs](https://nango.dev/docs/api-integrations/cabinpanda.md) | [connect](https://nango.dev/docs/api-integrations/cabinpanda/connect.md) |  | surveys |
 | `cal-com-oauth` | Cal.com (OAuth) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/cal-com-oauth.md) |  | [setup](https://nango.dev/docs/api-integrations/cal-com-oauth/how-to-register-your-own-cal-com-oauth-app.md) | productivity |
 | `cal-com-v1` | Cal.com (v1) | API_KEY | [docs](https://nango.dev/docs/integrations/all/cal-com-v1.md) | [connect](https://nango.dev/docs/integrations/all/cal-com-v1/connect.md) |  | productivity |

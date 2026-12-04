@@ -1,6 +1,6 @@
 import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { ArrowUpRight, CircleAlert, List, LoaderCircle, RotateCcw, SearchX } from 'lucide-react';
+import { ArrowUpRight, CircleAlert, History, List, LoaderCircle, RotateCcw, SearchX } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDebounce, useInterval, useMount } from 'react-use';
 
@@ -14,10 +14,12 @@ import { operationQueryKey } from '../../../hooks/useLogs';
 import { queryClient, useStore } from '../../../store';
 import { track } from '../../../utils/analytics';
 import { APIError, apiFetch } from '../../../utils/api';
-import { expandLogsTypes, slidePeriod } from '../../../utils/logs';
+import { globalEnv } from '../../../utils/env';
+import { defaultLogsTimeRange, expandLogsTypes } from '../../../utils/logs';
+import { resolveTimeRange, retentionStart, serializeTimeRange } from '../../../utils/timeRange';
 import { computeLogsGridTemplate } from '../column-sizing';
 import { defaultLimit, LOGS_DOCS_URL, refreshInterval, STATUS_PAGE_URL } from '../constants';
-import { useLogsFilterReset, useLogsFilters } from '../filters';
+import { useLogsFilterReset, useLogsFilters, useLogsTimeRange } from '../filters';
 import { logsListState } from '../listState';
 import { ConnectionCell, DurationCell, FunctionCell, IntegrationCell, StatusCell, TimestampCell, TypeCell } from '../OperationCells';
 import { operationsListKey } from '../operationSync';
@@ -76,7 +78,8 @@ export const SearchAllOperations: React.FC<Props> = ({
 
     // --- Data fetch
     const [search] = useSearchQueryState();
-    const { isLive, states, types, integrations, connections, syncs, agentSessions, period } = useLogsFilters();
+    const { isLive, states, types, integrations, connections, syncs, agentSessions, range } = useLogsFilters();
+    const period = serializeTimeRange(range);
 
     // We optimize the refresh and memory when the users is waiting for new operations (= scroll is on top)
     const [isScrollTop, setIsScrollTop] = useState(false);
@@ -118,15 +121,8 @@ export const SearchAllOperations: React.FC<Props> = ({
     >({
         queryKey,
         queryFn: async ({ pageParam, signal }) => {
-            let periodCopy: SearchOperations['Body']['period'];
-            // Slide the window automatically when live
-            // We do it only at query time so the URL stays the same
-            if (isLive) {
-                const tmp = slidePeriod({ from: period[0], to: period[1] });
-                periodCopy = { from: tmp.from.toISOString(), to: tmp.to!.toISOString() };
-            } else {
-                periodCopy = { from: new Date(period[0]).toISOString(), to: new Date(period[1]).toISOString() };
-            }
+            const resolved = resolveTimeRange(range);
+            const periodCopy: SearchOperations['Body']['period'] = { from: resolved.from.toISOString(), to: resolved.to.toISOString() };
 
             const res = await apiFetch(`/api/v1/logs/operations?env=${env}`, {
                 method: 'POST',
@@ -405,6 +401,9 @@ function skeletonWidth(columnId: string, row: number): number {
 
 const ListStateMessage: React.FC<{ state: 'empty' | 'noResults' | 'error'; onRetry: () => void }> = ({ state, onRetry }) => {
     const { anyFilter, clearAll } = useLogsFilterReset();
+    const { range, setRange } = useLogsTimeRange();
+    const retentionDays = globalEnv.logsRetentionDays;
+    const pastRetention = resolveTimeRange(range).to < retentionStart(retentionDays);
 
     switch (state) {
         case 'empty':
@@ -412,7 +411,7 @@ const ListStateMessage: React.FC<{ state: 'empty' | 'noResults' | 'error'; onRet
                 <EmptyState
                     icon={<List />}
                     title="No operations"
-                    description="Each sync run, action, webhook and proxy call shows up here as an operation, with its logs. Operations are kept for 15 days."
+                    description={`Each sync run, action, webhook and proxy call shows up here as an operation, with its logs. Operations are kept for ${retentionDays} days.`}
                     actions={
                         <Button asChild variant="outline" size="sm">
                             <a href={LOGS_DOCS_URL} target="_blank" rel="noreferrer">
@@ -424,6 +423,20 @@ const ListStateMessage: React.FC<{ state: 'empty' | 'noResults' | 'error'; onRet
                 />
             );
         case 'noResults':
+            if (pastRetention) {
+                return (
+                    <EmptyState
+                        icon={<History />}
+                        title="These operations are deleted"
+                        description={`Logs older than ${retentionDays} days are deleted. Pick a later range.`}
+                        actions={
+                            <Button variant="outline" size="sm" onClick={() => void setRange(defaultLogsTimeRange)}>
+                                Show last 24 hours
+                            </Button>
+                        }
+                    />
+                );
+            }
             return (
                 <EmptyState
                     icon={<SearchX />}
@@ -431,9 +444,9 @@ const ListStateMessage: React.FC<{ state: 'empty' | 'noResults' | 'error'; onRet
                     description="Try changing your filters or the time range."
                     actions={
                         anyFilter && (
-                            <LinkButton tone="accent" size="sm" onClick={clearAll}>
+                            <Button variant="outline" size="sm" onClick={clearAll}>
                                 Clear filters
-                            </LinkButton>
+                            </Button>
                         )
                     }
                 />

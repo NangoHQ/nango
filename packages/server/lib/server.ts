@@ -38,7 +38,7 @@ import { flags, getLogger, metrics, NANGO_VERSION, once, report } from '@nangohq
 import { destroyAuditDb, migrateAuditDb, startAuditPartitions } from './auditDb.js';
 import publisher from './clients/publisher.client.js';
 import { deleteOldData } from './crons/deleteOldData.js';
-import { lambdaKeepWarmCron } from './crons/lambdaKeepWarm.js';
+import { drainLambdaKeepWarm, lambdaKeepWarmCron } from './crons/lambdaKeepWarm.js';
 import { manageGrowthAddonsCron } from './crons/manageGrowthAddons.js';
 import { refreshConnectionsCron } from './crons/refreshConnections.js';
 import { timeoutFunctionAsyncJobsCron } from './crons/timeoutFunctionAsyncJobs.js';
@@ -157,9 +157,13 @@ const close = once(() => {
     logger.info('Closing...');
 
     cron.getTasks().forEach((task) => task.stop());
+    // Start draining now so it overlaps with server.close() waiting for open connections.
+    const keepWarmDrained = drainLambdaKeepWarm(envs.CRON_LAMBDA_KEEP_WARM_SHUTDOWN_DRAIN_MS);
 
     // eslint-disable-next-line @typescript-eslint/no-misused-promises
     server.close(async () => {
+        // The keep-warm run publishes to pubsub and releases its lock in kvstore; let it finish before tearing those down.
+        await keepWarmDrained;
         wss.close();
         await stopFleets();
         await auditPartitions?.abort();
