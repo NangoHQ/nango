@@ -915,7 +915,7 @@ Enabled meta tools appear in the session's MCP tool list alongside pinned tools.
 | [`nango_execute`](#nango_execute) | Runs a session tool by name | On |
 | [`nango_proxy`](#nango_proxy) | Makes an authenticated request to a provider API | Off |
 | [`nango_create_connection`](#nango_create_connection) | Creates a link to connect or reauthorize an integration | Off |
-| [`nango_query_result`](#nango_query_result) | Runs JavaScript over a stored tool result | Off |
+| [`nango_query_result`](#nango_query_result) | Runs JavaScript over a stored tool result | On |
 
 Use `meta_tools` when you create a session to enable or disable individual tools.
 
@@ -1020,8 +1020,10 @@ See [Build re-authorization](/guides/auth/setup#build-reauthorization) for the g
 
 Keep large tool results out of the agent's context. Instead of reading a long response, the agent runs JavaScript over it and gets back only what it needs, such as a filtered list, a count, or a few fields.
 
+`nango_query_result` is on by default. Turn it off to return every result in full:
+
 ```json
-{ "meta_tools": { "nango_query_result": true } }
+{ "meta_tools": { "nango_query_result": false } }
 ```
 
 With `nango_query_result` enabled, results from `nango_execute`, pinned tools, [MCP server tools](/guides/agent-sessions/toolsets#mcp-server-tools), and `nango_proxy` are stored for the session and come back with a `result_id`:
