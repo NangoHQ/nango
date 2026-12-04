@@ -3920,6 +3920,33 @@ google-chat:
     - openid
     - profile
 
+# source: https://developers.google.com/workspace/classroom/guides/auth + https://classroom.googleapis.com/$discovery/rest?version=v1
+google-classroom:
+    - https://www.googleapis.com/auth/classroom.addons.student
+    - https://www.googleapis.com/auth/classroom.addons.teacher
+    - https://www.googleapis.com/auth/classroom.announcements
+    - https://www.googleapis.com/auth/classroom.announcements.readonly
+    - https://www.googleapis.com/auth/classroom.courses
+    - https://www.googleapis.com/auth/classroom.courses.readonly
+    - https://www.googleapis.com/auth/classroom.coursework.me
+    - https://www.googleapis.com/auth/classroom.coursework.me.readonly
+    - https://www.googleapis.com/auth/classroom.coursework.students
+    - https://www.googleapis.com/auth/classroom.coursework.students.readonly
+    - https://www.googleapis.com/auth/classroom.courseworkmaterials
+    - https://www.googleapis.com/auth/classroom.courseworkmaterials.readonly
+    - https://www.googleapis.com/auth/classroom.guardianlinks.me.readonly
+    - https://www.googleapis.com/auth/classroom.guardianlinks.students
+    - https://www.googleapis.com/auth/classroom.guardianlinks.students.readonly
+    - https://www.googleapis.com/auth/classroom.profile.emails
+    - https://www.googleapis.com/auth/classroom.profile.photos
+    - https://www.googleapis.com/auth/classroom.push-notifications
+    - https://www.googleapis.com/auth/classroom.rosters
+    - https://www.googleapis.com/auth/classroom.rosters.readonly
+    - https://www.googleapis.com/auth/classroom.student-submissions.me.readonly
+    - https://www.googleapis.com/auth/classroom.student-submissions.students.readonly
+    - https://www.googleapis.com/auth/classroom.topics
+    - https://www.googleapis.com/auth/classroom.topics.readonly
+
 # source: https://accounts.google.com/.well-known/openid-configuration (scopes_supported) + https://developers.google.com/identity/protocols/oauth2/scopes#storage
 google-cloud-storage:
     - email
@@ -6044,6 +6071,56 @@ lever-sandbox:
     - users:write:admin
     - webhooks:read:admin
     - webhooks:write:admin
+
+# source: https://api-portal.lsk.lightspeed.app/quick-start/authentication/access-scopes
+lightspeed-k-series:
+    - financial-api
+    - id-cards
+    - items
+    - offline_access
+    - orders-api
+    - propertymanagement
+    - reservations-api
+    - staff-api
+
+# source: https://developers.lightspeedhq.com/retail/authentication/scopes/
+lightspeed-r-series:
+    - employee:admin
+    - employee:admin_employees
+    - employee:admin_inventory
+    - employee:admin_purchases
+    - employee:admin_shops
+    - employee:admin_void_sale
+    - employee:all
+    - employee:all_read
+    - employee:categories
+    - employee:customers
+    - employee:customers_read
+    - employee:customers_view_gift_card_numbers
+    - employee:inventory
+    - employee:inventory_base
+    - employee:inventory_counts
+    - employee:inventory_counts_reconcile
+    - employee:inventory_read
+    - employee:item_fees
+    - employee:manufacturers
+    - employee:product_cost
+    - employee:product_edit
+    - employee:purchase_orders
+    - employee:register
+    - employee:register_close
+    - employee:register_layaway
+    - employee:register_open
+    - employee:register_read
+    - employee:register_refund
+    - employee:register_withdraw
+    - employee:reports
+    - employee:special_orders
+    - employee:tags
+    - employee:transfers
+    - employee:vendor_returns
+    - employee:vendors
+    - employee:workbench
 
 # source: https://x-series-api.lightspeedhq.com/v1.0/docs/scopes
 lightspeed-retail:

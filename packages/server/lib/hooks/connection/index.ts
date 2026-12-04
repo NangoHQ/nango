@@ -105,3 +105,5 @@ export { default as runpodCredentialsVerification } from './providers/runpod/cre
 export { default as taggunCredentialsVerification } from './providers/taggun/credentials-verification.js';
 export { default as winstonAiCredentialsVerification } from './providers/winston-ai/credentials-verification.js';
 export { default as netlicensingCredentialsVerification } from './providers/netlicensing/credentials-verification.js';
+export { default as lightspeedRSeriesPostConnection } from './providers/lightspeed-r-series/post-connection.js';
+export { default as shopmyCredentialsVerification } from './providers/shopmy/credentials-verification.js';
