@@ -2150,6 +2150,7 @@
               "api-integrations/wappalyzer",
               "integrations/all/wave-accounting",
               "integrations/all/wealthbox",
+              "api-integrations/watchlog",
               "api-integrations/weatherapi",
               "api-integrations/weatherstack",
               "integrations/all/webex",
