@@ -95,3 +95,5 @@ export { default as statuspalCredentialsVerification } from './providers/statusp
 export { default as deeplCredentialsVerification } from './providers/deepl/credentials-verification.js';
 export { default as tinypngCredentialsVerification } from './providers/tinypng/credentials-verification.js';
 export { default as zyteCredentialsVerification } from './providers/zyte/credentials-verification.js';
+export { default as shortpixelCredentialsVerification } from './providers/shortpixel/credentials-verification.js';
+export { default as stackbyCredentialsVerification } from './providers/stackby/credentials-verification.js';

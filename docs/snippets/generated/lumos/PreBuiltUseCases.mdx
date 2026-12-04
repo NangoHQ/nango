@@ -1,3 +1,115 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-access-policies` | Make access-policy definitions, identity eligibility, publication state, and app grants available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-access-requests` | Replicated access-request lifecycle records for organization reporting, including app, user references, request timing, duration and state-keyed reasons. | [Sync](/guides/syncs/sync-functions) |
+| `sync-access-reviews` | Make access-review campaigns available as records with lifecycle, ownership, schedule, and included app-review summaries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-accounts` | Make company software-account inventory and available lifecycle and activity details available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-activity-logs` | Make Lumos audit events, actors, targets, outcomes, and event-specific details available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-apps` | Make company app inventory, governance and connection state, links, and custom attributes available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-appstore-apps` | Replicated AppStore app catalog records visible to the connection, including identity, descriptions, access-request instructions and integration state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-memberships` | Make group-to-user membership relationships and available member profile details available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make group inventory and its source-app references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-identity-events` | Make detected user identity-attribute changes, including previous and new values, available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inline-webhooks` | Make available inline webhook definitions, names, descriptions, and workflow types as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-integrations` | Make the domain's connectable integration catalog available as metadata records, distinct from connected app instances. | [Sync](/guides/syncs/sync-functions) |
+| `sync-knowledge-entries` | Make domain knowledge entries, ordinary text, attachment URLs, tags, consuming product scopes, and creation/update instants available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pre-approval-rules` | Replicated AppStore pre-approval policy records with app identity, justification, duration labels, group and permission references, inline hooks and strict attribute conditions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-requestable-permissions` | Replicated requestable permission inventory and effective-policy summary, including app identity, origin, visibility, eligibility overrides, approval completeness and fulfillment duration options. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make available visible task records with workflow state, users, apps, actions, assignments, and comments. Optional domain-wide visibility requires permission to view every task. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make company users and their configured custom attributes available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vendor-agreements` | Make available company vendor agreements with contract dates, renewal metadata, owners, costs, active or most recent line items, and custom attributes. | [Sync](/guides/syncs/sync-functions) |
+| `add-app-to-access-review` | Include one domain app in an existing access-review campaign with a review type and optional scope filters. Requires access_reviews.manage. | [Tool](/guides/tools/customize-tools) |
+| `add-app-to-appstore` | Add an existing Lumos app to AppStore membership. This does not create an integrated application or grant users access. | [Tool](/guides/tools/customize-tools) |
+| `add-role-to-user` | Assign an existing named role to a user in the current domain. This may grant administrative authority. | [Tool](/guides/tools/customize-tools) |
+| `archive-knowledge-entry` | Soft-delete a knowledge entry by marking it archived and removing it from active knowledge results. Requires Knowledge Hub manage permission. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-apps-to-access-review` | Add up to 200 domain apps to a campaign in one native request, retaining successful additions and per-app rejection reasons. Requires access_reviews.manage. | [Tool](/guides/tools/customize-tools) |
+| `batch-import-accounts` | Submit up to 100 externally sourced accounts to one app for asynchronous inventory import. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-access-review-apps` | Update configuration for up to 200 included app reviews in one campaign using the native multi-app patch. Requires access_reviews.manage; atomicity and per-item outcomes are not promised. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-activity-records` | Submit up to 100 login or activity events to update account activity metadata asynchronously. | [Tool](/guides/tools/customize-tools) |
+| `cancel-access-request` | Cancel an access request, optionally recording a reason. This is a workflow cancellation, not deletion of the historical request. | [Tool](/guides/tools/customize-tools) |
+| `cancel-user-offboarding` | Cancel a scheduled or in-progress user offboarding. Cancellation is not a promise to restore access already removed by the workflow. | [Tool](/guides/tools/customize-tools) |
+| `create-access-policy` | Create an access policy defining eligible identities and the apps and permissions they may request. | [Tool](/guides/tools/customize-tools) |
+| `create-access-request` | Request app access for yourself or another user, optionally selecting permissions and a finite access duration. Organization administrators can override the recorded requester. | [Tool](/guides/tools/customize-tools) |
+| `create-access-review` | Create an access-review campaign, optionally with up to 200 apps, a scheduled launch date, and recurrence. Requires domain access_reviews.create permission. | [Tool](/guides/tools/customize-tools) |
+| `create-app` | Create a custom app in the company inventory, marked as API-managed. | [Tool](/guides/tools/customize-tools) |
+| `create-app-connection` | Connect a supported integration app using credentials and non-secret configuration, or initiate a connection completed by browser consent. | [Tool](/guides/tools/customize-tools) |
+| `create-knowledge-entry` | Create a domain knowledge entry with a unique title, Markdown text or an optional file attachment, tags, and product scopes. Requires Knowledge Hub manage permission. | [Tool](/guides/tools/customize-tools) |
+| `create-pre-approval-rule` | Create an AppStore pre-approval rule using groups, attribute equality conditions, permission references and existing pre-approval inline hooks. | [Tool](/guides/tools/customize-tools) |
+| `create-requestable-permission` | Create a permission attached to an AppStore app, optionally configuring visibility, eligibility, approval, fulfillment and existing business inline-hook associations. | [Tool](/guides/tools/customize-tools) |
+| `create-task-comment` | Create a text comment on a task without requesting a status change. | [Tool](/guides/tools/customize-tools) |
+| `create-user-offboarding` | Trigger an immediate user offboarding or schedule it for a future instant using the organization's default or a selected workflow. Requires offboarding authority. | [Tool](/guides/tools/customize-tools) |
+| `delete-access-policy` | Delete an access policy from Lumos. Recovery and effects on already-granted access are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-access-review` | Soft-delete an access-review campaign. Requires access_reviews.manage; no restore capability is established. | [Tool](/guides/tools/customize-tools) |
+| `delete-pre-approval-rule` | Delete a pre-approval policy rule. No restoration operation or recovery guarantee is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-requestable-permission` | Delete a NATIVE requestable permission. Synced permissions cannot be deleted with this operation, and no restoration guarantee is documented. | [Tool](/guides/tools/customize-tools) |
+| `get-access-policy` | Get one access policy by its Lumos identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-access-request` | Get one access request with its lifecycle, participants, permission references, notes, intake responses, and associated task summaries. | [Tool](/guides/tools/customize-tools) |
+| `get-access-review` | Get a campaign's lifecycle, ownership, schedule, recurrence, and included app reviews. | [Tool](/guides/tools/customize-tools) |
+| `get-access-review-app` | Get one included app-review record from a campaign by its app-review UUID. | [Tool](/guides/tools/customize-tools) |
+| `get-account-import-job` | Get the aggregate processing state of an account import job. | [Tool](/guides/tools/customize-tools) |
+| `get-activity-record-job` | Get the state of an activity-record post-processing job. | [Tool](/guides/tools/customize-tools) |
+| `get-api-art` | Get the API's Lumos ASCII art as a lightweight diagnostic response. | [Tool](/guides/tools/customize-tools) |
+| `get-api-info` | Get the API's current deployed git revision for diagnostics. | [Tool](/guides/tools/customize-tools) |
+| `get-app` | Get app inventory details, custom attributes, and the most recent integration sync status. | [Tool](/guides/tools/customize-tools) |
+| `get-appstore-app` | Get an AppStore app's identity, user-facing description, integration state, links and expanded custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `get-appstore-app-settings` | Read AppStore request-flow and provisioning settings, including approval participants, access duration choices, defaults, redirect behavior and existing inline-hook references. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the user associated with the current Lumos connection. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get one group's inventory details by its Lumos group identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-integration` | Get catalog metadata for one connectable integration by its canonical identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-integration-connection-schema` | Discover the authentication and non-secret settings schemas needed to connect a catalog integration. | [Tool](/guides/tools/customize-tools) |
+| `get-knowledge-entry` | Get a knowledge entry's content, tags, product scopes, and attachment URL by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-pre-approval-rule` | Read an AppStore pre-approval rule's app identity, justification, duration options, eligible groups, permissions, attribute conditions and inline-hook references. | [Tool](/guides/tools/customize-tools) |
+| `get-requestable-permission` | Read a requestable permission and its visibility, eligibility, approval and fulfillment policy, either with inherited app settings or as local configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get one task by ID with actions, assignees, and comments. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a company user by ID, including configured custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `get-user-offboarding` | Get the current state and lifecycle timestamps of a user offboarding. | [Tool](/guides/tools/customize-tools) |
+| `import-account` | Submit one externally sourced account to a Lumos app for asynchronous import. | [Tool](/guides/tools/customize-tools) |
+| `import-airbase-purchase-request-approved-event` | Submit an original Airbase purchase-request approval event to an existing Lumos integration for processing. This is event ingestion, not notification registration. | [Tool](/guides/tools/customize-tools) |
+| `import-order` | Import one external structured vendor order with term dates, renewal settings, line items, and preconfigured custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `import-vendr-request-completed-event` | Submit an original Vendr request-completed event to an existing Lumos integration for processing, without registering notifications. | [Tool](/guides/tools/customize-tools) |
+| `list-access-policies` | List one page of access policies, optionally filtered by policy name. | [Tool](/guides/tools/customize-tools) |
+| `list-access-requests` | Browse one page of organization access requests with user and lifecycle filters. | [Tool](/guides/tools/customize-tools) |
+| `list-access-review-apps` | List the app-review records included in one campaign, preserving their separate review-record and domain-app identities. | [Tool](/guides/tools/customize-tools) |
+| `list-access-review-scope-options` | Discover available scope-filter groups, exact selectable values, and variable-value templates for a domain app or included app-review record. | [Tool](/guides/tools/customize-tools) |
+| `list-access-reviews` | Browse one page of the organization's access-review campaigns. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List one page of company software accounts, optionally filtered by app, discovery time, source, or lifecycle status. | [Tool](/guides/tools/customize-tools) |
+| `list-activity-logs` | List one page of Lumos audit activity, optionally bounded by time. | [Tool](/guides/tools/customize-tools) |
+| `list-app-categories` | List the category labels available for app metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-apps` | List one page of company apps, with optional text, connection-source, and disconnected-state filters. | [Tool](/guides/tools/customize-tools) |
+| `list-appstore-apps` | Browse one page of AppStore apps, optionally matching name, instance identifier or app class ID. Administrators can include all visibility levels. | [Tool](/guides/tools/customize-tools) |
+| `list-group-members` | List one page of user members of a group. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of groups, optionally filtered by name, source-app group identifier, or Lumos app. | [Tool](/guides/tools/customize-tools) |
+| `list-identity-events` | List one page of detected user identity-attribute changes, optionally filtered by users, changed fields, and detection time. | [Tool](/guides/tools/customize-tools) |
+| `list-inline-webhooks` | List available inline webhook definitions and their workflow types. Does not register notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `list-integrations` | List one page of connectable integration catalog entries, optionally filtered by identifier or name. These are not connected app instances. | [Tool](/guides/tools/customize-tools) |
+| `list-knowledge-entries` | List one page of knowledge entries with optional title and product-scope filters. | [Tool](/guides/tools/customize-tools) |
+| `list-pre-approval-rules` | Browse one page of AppStore pre-approval rules, optionally limited to an app. | [Tool](/guides/tools/customize-tools) |
+| `list-requestable-permissions` | Browse one page of requestable permissions across apps or for one app, with optional text matching and AppStore visibility filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-task-actions` | List a task's currently available workflow actions and possible status transitions. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List one page of visible tasks using workflow, assignment, or text filters. Authorized callers can include all domain tasks. | [Tool](/guides/tools/customize-tools) |
+| `list-user-accounts` | List one page of app accounts associated with a Lumos user, including lifecycle and activity information. | [Tool](/guides/tools/customize-tools) |
+| `list-user-roles` | List the roles assigned to a user in the current domain. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of company users, optionally matching a name or email, with custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `list-vendor-agreements` | List one page of company vendor agreements with terms, renewal metadata, owners, costs, line items, and custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `remove-app-connection` | Disconnect an API-managed integration by removing stored credentials, or remove an API-managed custom app. | [Tool](/guides/tools/customize-tools) |
+| `remove-app-from-access-review` | Soft-delete one app-review record from a campaign without deleting the underlying domain app. Requires access_reviews.manage. | [Tool](/guides/tools/customize-tools) |
+| `remove-app-from-appstore` | Remove an app's AppStore membership without representing this as deletion of the integrated app. | [Tool](/guides/tools/customize-tools) |
+| `remove-role-from-user` | Remove one role assignment from a current-domain user without deleting the user or role. This may revoke administrative authority. | [Tool](/guides/tools/customize-tools) |
+| `sync-app` | Launch a full integration sync to refresh an app's accounts, groups, and entitlements in Lumos. | [Tool](/guides/tools/customize-tools) |
+| `update-access-policy` | Replace an access policy's configuration, including eligibility, grants, publication state, and enablement. | [Tool](/guides/tools/customize-tools) |
+| `update-access-review` | Partially update a campaign's name, owner, deadline, scheduled launch, or recurrence. Requires access_reviews.manage on that campaign. | [Tool](/guides/tools/customize-tools) |
+| `update-access-review-app` | Partially change one included app review's scope filters, removal action, or evidence policy. Requires access_reviews.manage. | [Tool](/guides/tools/customize-tools) |
+| `update-activity-record` | Submit an externally sourced login or activity event to update a matched account's last-login or last-activity information. | [Tool](/guides/tools/customize-tools) |
+| `update-app` | Partially update domain-specific app metadata overrides without touching integration credentials. | [Tool](/guides/tools/customize-tools) |
+| `update-app-connection` | Replace credentials for an API-managed integration app, revalidate the connection, and trigger a sync or browser-consent flow. | [Tool](/guides/tools/customize-tools) |
+| `update-appstore-app-settings` | Partially modify AppStore request and provisioning policy, administrators, approvers, visibility, defaults and existing inline-hook associations. | [Tool](/guides/tools/customize-tools) |
+| `update-pre-approval-rule` | Partially modify an AppStore pre-approval rule's justification, groups, permissions, duration labels, attribute conditions or existing inline-hook associations. | [Tool](/guides/tools/customize-tools) |
+| `update-requestable-permission` | Partially modify a requestable permission's label, app association identifiers and local request policy. Provisioning group is not writable through this operation. | [Tool](/guides/tools/customize-tools) |
+| `update-task-assignees` | Replace the complete task assignee set or add users and groups to existing assignees. | [Tool](/guides/tools/customize-tools) |
+| `update-task-status-to-completed` | Apply the unique completion action to transition a task to COMPLETED. For approval tasks this approves the request; requires an assignee or domain administrator. | [Tool](/guides/tools/customize-tools) |
+| `update-task-status-to-dismissed` | Apply the unique dismissal action to transition a task to DISMISSED. This denies approvals or cancels other task work; requires an assignee or domain administrator. | [Tool](/guides/tools/customize-tools) |
+| `update-task-workflow` | Perform a workflow-specific task action with an optional explicit target status. | [Tool](/guides/tools/customize-tools) |
+| `update-vendor-agreement-custom-attribute` | Replace or clear one preconfigured vendor-agreement custom-attribute value without replacing the agreement or its other metadata. | [Tool](/guides/tools/customize-tools) |
+| `upload-found-document` | Upload a discovered contract document with related attachments and optional metadata for Lumos review, without claiming an approved agreement was created. | [Tool](/guides/tools/customize-tools) |

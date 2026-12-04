@@ -1,3 +1,33 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-action-items` | A replicated dataset of accessible action items with assignment, completion and meeting references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calendar-events` | Calendar events visible through the connected calendars, including attendees, recording decisions and associated Circleback meeting references, within the provider's default calendar window. | [Sync](/guides/syncs/sync-functions) |
+| `sync-meeting-transcripts` | Meeting transcripts available to the connected user, with one record per meeting and chronological speaker-labelled segments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-meetings` | Accessible meetings with notes, attendees, action items, insights, sharing principals and recording metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-people` | People attending the connected user's meetings, including profile details, company references and external links. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Tags available to the connected user, including display names and nullable descriptions. | [Sync](/guides/syncs/sync-functions) |
+| `create-action-item` | Create an action item owned by the connected user. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a tag with a display name and optional description; duplicate names conflict. | [Tool](/guides/tools/customize-tools) |
+| `delete-action-item` | Delete an action item, rather than mark it completed. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-meeting` | Delete a meeting owned by the connected user. Recovery and effects on separately accessible associated resources are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-tag` | Permanently delete a tag and remove it from every meeting where it is applied. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a company by domain, including people you have met and external platform links. | [Tool](/guides/tools/customize-tools) |
+| `get-current-account` | Identify the Circleback account and optional API key name used by the connection. | [Tool](/guides/tools/customize-tools) |
+| `get-meeting` | Get a meeting's notes, attendees, action items, insights, access settings and recording details. | [Tool](/guides/tools/customize-tools) |
+| `get-meeting-transcript` | Get the full chronological transcript of a meeting as speaker-labelled text segments. | [Tool](/guides/tools/customize-tools) |
+| `get-person` | Get a meeting participant's profile details and external platform links by profile ID. | [Tool](/guides/tools/customize-tools) |
+| `import-meeting` | Import an existing meeting with Markdown notes, optional transcript, attendees, tags and sharing recipients. | [Tool](/guides/tools/customize-tools) |
+| `list-action-items` | Return one page of action items filtered by assignment, completion, meeting attendees and tags. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-events` | Return one page of connected-calendar events, including recording decisions and associated meeting IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | Return one page of companies represented by people attending the connected user's meetings. | [Tool](/guides/tools/customize-tools) |
+| `list-meetings` | Browse one page of meetings by ownership, status, tags and attendees, with directly usable notes and summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-people` | Return one page of people who attend the connected user's meetings, ordered by most recent meeting. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List every tag available to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `search-meetings` | Find meetings by name and content, optionally restricted to meeting IDs, tags or attendees. | [Tool](/guides/tools/customize-tools) |
+| `share-meeting` | Grant, change or remove meeting access for up to 50 people, teams, workspaces or the share link, with optional notification emails. | [Tool](/guides/tools/customize-tools) |
+| `update-action-item` | Edit an action item's title, description, completion state or assigned person. | [Tool](/guides/tools/customize-tools) |
+| `update-meeting` | Replace selected meeting name, shared notes, private notes or tags while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-tag` | Rename a tag or replace or clear its description. | [Tool](/guides/tools/customize-tools) |
+| `upsert-meeting-for-calendar-event` | Create the Circleback meeting for a calendar event if needed, or update its private notes and tags. | [Tool](/guides/tools/customize-tools) |

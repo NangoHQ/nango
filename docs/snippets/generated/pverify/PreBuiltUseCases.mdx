@@ -1,3 +1,31 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-down-payers` | Make the provider-default temporary-down-payer report available as payer records with the provider's status and transaction statistic. The provider's default reporting window is unspecified. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payer-statuses` | Make payer operational-status records available, preserving the provider's distinct availability categories. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payers` | Make the payer directory available as records containing payer codes, names, supported services, and payer-specific instructions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pending-eligibility-inquiries` | Make pending back-office eligibility transaction records available for a configured service calendar date. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-eligibility-inquiry` | Request cancellation of a back-office eligibility transaction that cannot be completed in time for the patient visit. | [Tool](/guides/tools/customize-tools) |
+| `create-claim-status-inquiry` | Submit a claim-status inquiry using payer, provider, subscriber, charge, and service information. | [Tool](/guides/tools/customize-tools) |
+| `create-eligibility-details-link` | Generate a secure eligibility-details link that permits viewing without portal login and is valid for 60 minutes. | [Tool](/guides/tools/customize-tools) |
+| `create-eligibility-inquiry` | Submit a medical or dental eligibility inquiry for a subscriber or dependent and return the available result and transaction identifier. | [Tool](/guides/tools/customize-tools) |
+| `create-insurance-discovery-details-link` | Generate a details URL for an insurance discovery transaction. | [Tool](/guides/tools/customize-tools) |
+| `create-insurance-discovery-inquiry` | Start insurance discovery from patient demographics and service dates, optionally including Medicare verification. | [Tool](/guides/tools/customize-tools) |
+| `create-mbi-inquiry` | Submit a Medicare Beneficiary Identifier lookup using patient SSN or HICN and provider identity. | [Tool](/guides/tools/customize-tools) |
+| `create-patient-cost-estimate` | Create a patient responsibility estimate for practice-type services using a processed eligibility inquiry or self-pay pricing. | [Tool](/guides/tools/customize-tools) |
+| `create-standalone-patient-cost-estimate` | Calculate patient costs using supplied benefit amounts and CMS Medicare non-facility pricing, without requiring a prior eligibility transaction. The estimator service must be enabled on the account. | [Tool](/guides/tools/customize-tools) |
+| `download-eligibility-report` | Download the original PDF eligibility report for a completed transaction, optionally in short form. | [Tool](/guides/tools/customize-tools) |
+| `download-patient-cost-estimate-report` | Download the original Patient Responsibility Estimate PDF using the eligibility inquiry ID associated with an estimate. | [Tool](/guides/tools/customize-tools) |
+| `get-claim-status-inquiry` | Retrieve a stored claim-status transaction result; pVerify deletes this data after 90 days. | [Tool](/guides/tools/customize-tools) |
+| `get-eligibility-edi` | Get the original ANSI X12 271 eligibility response for an eligibility transaction. | [Tool](/guides/tools/customize-tools) |
+| `get-eligibility-inquiry` | Retrieve the available medical or dental eligibility result for a known transaction. | [Tool](/guides/tools/customize-tools) |
+| `get-insurance-discovery-inquiry` | Retrieve the stored result of a previously submitted insurance discovery inquiry. | [Tool](/guides/tools/customize-tools) |
+| `get-mbi-inquiry` | Retrieve a previously submitted Medicare Beneficiary Identifier lookup result. | [Tool](/guides/tools/customize-tools) |
+| `get-patient-matching-inquiry` | Retrieve a stored patient demographic matching result by its transaction ID. | [Tool](/guides/tools/customize-tools) |
+| `list-down-payers` | List payers reported as temporarily down, including the provider's status and transaction-percentage statistic when supplied. | [Tool](/guides/tools/customize-tools) |
+| `list-payer-statuses` | List payer operational statuses, optionally selecting one of the documented status categories. | [Tool](/guides/tools/customize-tools) |
+| `list-payers` | List current pVerify payers, their supported services, and any payer-specific instructions. | [Tool](/guides/tools/customize-tools) |
+| `list-pending-eligibility-inquiries` | List pending back-office eligibility transactions for one service date. | [Tool](/guides/tools/customize-tools) |
+| `search-best-patient-match` | Submit patient demographics to obtain pVerify's single best matching patient, with at most one returned candidate. | [Tool](/guides/tools/customize-tools) |
+| `search-patient-matches` | Submit demographic search criteria and return all patient candidates in the provider's single matching response for review. | [Tool](/guides/tools/customize-tools) |
