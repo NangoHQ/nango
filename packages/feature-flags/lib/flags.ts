@@ -106,8 +106,8 @@ export function buildFlags(client: FeatureFlagsClient) {
             return client.isEnabled('agent-playground', { targetingKey: accountUuid, accountUuid }, false);
         },
         /**
-         * Whether this account can create agent sessions with `nango_query_result`, which is then on unless
-         * the request turns it off. Without it the setting is rejected as an unknown meta tool. Default `false`.
+         * Whether this account can create agent sessions with `nango_query_result`. Without it the setting
+         * is rejected as an unknown meta tool. Default `false`.
          */
         isAgentSessionRunCodeEnabled(accountUuid: string) {
             return client.isEnabled('agent-session-run-code', { targetingKey: accountUuid, accountUuid }, false);
