@@ -2039,6 +2039,7 @@
               "api-integrations/tally",
               "api-integrations/tanium",
               "integrations/all/tapclicks",
+              "api-integrations/taplio",
               "api-integrations/tavily",
               "api-integrations/td-synnex",
               "api-integrations/td-synnex-streamone-ion",
