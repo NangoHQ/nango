@@ -69,8 +69,8 @@ const PAGE_STYLES = `
   .nango-chevron.nango-chevron-down svg { transform: rotate(-90deg); }
   .nango-code { position: relative; box-sizing: border-box; width: 100%; padding: 20px 42px 20px 20px; border: 0.5px solid var(--border-default); border-radius: 2px; background: var(--surface-page); }
   .nango-code pre { margin: 0; font: 400 11px/1.5 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text-default); white-space: pre-wrap; word-break: break-word; text-align: left; }
-  .nango-copy { position: absolute; top: 16px; right: 16px; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 2px; background: none; color: var(--icon-muted); cursor: pointer; }
-  .nango-copy:hover { color: var(--icon-secondary); }
+  .nango-copy { position: absolute; top: 16px; right: 16px; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 2px; background: none; color: var(--icon-secondary); cursor: pointer; }
+  .nango-copy:hover { color: var(--text-strong); }
   :focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface-page), 0 0 0 4px var(--focus-ring-default); }
   footer { flex-shrink: 0; height: 60px; display: flex; align-items: center; justify-content: center; background: var(--surface-panel-muted); border-top: 0.5px solid var(--border-default); }
   footer a { display: inline-flex; align-items: center; gap: 4px; border-radius: 2px; font-size: 12px; line-height: 1.5; color: var(--text-secondary); text-decoration: none; }
@@ -269,6 +269,8 @@ Nango OAuth flow callback. Read more about how to use it at: https://github.com/
             copyBtn.innerHTML = ${JSON.stringify(ICON_CHECK_SMALL)};
           }).catch(function() {});
         });
+      } else if (copyBtn) {
+        copyBtn.style.display = 'none';
       }
     </script>
   </body>
