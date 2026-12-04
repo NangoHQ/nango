@@ -1,0 +1,50 @@
+---
+title: 'Stackby - How do I link my account?'
+sidebarTitle: 'Stackby'
+---
+
+## Overview
+
+To authenticate with Stackby, you need:
+
+1. **Personal Access Token** - a token from your Stackby account. A legacy API key also works.
+
+This guide will show you how to create it.
+
+### Prerequisites
+
+- A Stackby account. [Sign up](https://stackby.com/signup) if you don't have one: a free plan is available.
+
+### Step 1: Create a personal access token
+
+1. [Log in to Stackby](https://stackby.com/login), click your profile icon in the top-right corner and choose **Builder hub**.
+2. Under **Developers**, open **Personal access tokens** and click **Create token**.
+
+<img src="/api-integrations/stackby/personal_access_tokens_page.png" alt="Stackby Builder Hub Personal access tokens page with the Create token button highlighted"/>
+
+3. Enter a name for the token.
+4. Click **Add a scope** and add the scopes your app needs, for example `data:read` and `schema:read`.
+5. Under **Access**, click **Add all resources**, or **Add a stack** to limit the token to specific stacks.
+6. Click **Create token**.
+
+<img src="/api-integrations/stackby/create_token_form.png" alt="Create personal access token form with a name, the data:read and schema:read scopes, access to all resources and the Create token button highlighted"/>
+
+7. Copy the token (it starts with `pat_`). It is shown only once.
+
+<img src="/api-integrations/stackby/token_created.png" alt="Your token has been created dialog with the copy button highlighted"/>
+
+<Note>
+A legacy API key also works, though Stackby recommends personal access tokens. To use one, click your profile icon, choose **Account**, click **Create API key** in the **API Key** section and copy the key.
+
+<img src="/api-integrations/stackby/legacy_api_key_created.png" alt="Stackby Account overview page with the API Key section and its copy button highlighted"/>
+</Note>
+
+### Step 2: Enter your personal access token in the Connect UI
+
+1. Open the form where you need to authenticate with Stackby.
+2. Paste the token you copied in Step 1 into the **Personal Access Token** field.
+3. Submit the form.
+
+<img src="/api-integrations/stackby/form.png" alt="Stackby Connect UI form with the Personal Access Token field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Stackby.
