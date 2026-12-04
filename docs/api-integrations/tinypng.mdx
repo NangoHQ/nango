@@ -1,0 +1,82 @@
+---
+title: 'TinyPNG'
+sidebarTitle: 'TinyPNG'
+description: 'Integrate your application with the TinyPNG API'
+---
+
+## 🚀 Quickstart
+
+Connect to TinyPNG with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _TinyPNG_.
+    </Step>
+    <Step id="authorize-tinypng" title="Authorize TinyPNG">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your TinyPNG API Key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-tinypng-api" title="Call the TinyPNG API">
+    Let's make your first request to the TinyPNG API (compress an image from a URL). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl -X POST "https://api.nango.dev/proxy/shrink" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>" \
+              -H "Content-Type: application/json" \
+              -d '{"source": {"url": "https://tinypng.com/images/panda-happy.png"}}'
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.post({
+            endpoint: '/shrink',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>',
+            data: {
+                source: { url: 'https://tinypng.com/images/panda-happy.png' }
+            }
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 TinyPNG integration guides
+
+- [How do I link my account?](/api-integrations/tinypng/connect)  
+Create and copy a TinyPNG API key to connect your account.
+
+Official docs: [TinyPNG API reference](https://tinypng.com/developers/reference)
+
+## 🧩 Pre-built syncs & tools for TinyPNG
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/tinypng/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---
