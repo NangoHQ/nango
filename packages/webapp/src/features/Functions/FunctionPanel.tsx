@@ -10,9 +10,7 @@ import type { FunctionSchemas } from './schemas';
 import type { JSONSchema7 } from 'json-schema';
 
 export const FunctionPanel: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-    <aside className="sticky top-0 flex max-h-[calc(100dvh-7rem)] min-h-[min(606px,calc(100dvh-7rem))] w-full flex-col overflow-y-auto overscroll-y-contain bg-surface-panel">
-        {children}
-    </aside>
+    <div className="flex min-h-0 w-full flex-1 flex-col overflow-y-auto overscroll-y-none">{children}</div>
 );
 
 interface FunctionPanelHeaderProps {
