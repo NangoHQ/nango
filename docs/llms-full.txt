@@ -17243,6 +17243,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `wakatime` | Wakatime | OAUTH2 | [docs](https://nango.dev/docs/integrations/all/wakatime.md) |  |  | analytics, dev-tools |
 | `walmart` | Walmart Marketplace | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/walmart.md) |  | [setup](https://nango.dev/docs/api-integrations/walmart/how-to-register-your-own-walmart-marketplace-oauth-app.md) | e-commerce |
 | `wappalyzer` | Wappalyzer | API_KEY | [docs](https://nango.dev/docs/api-integrations/wappalyzer.md) | [connect](https://nango.dev/docs/api-integrations/wappalyzer/connect.md) |  | marketing, analytics |
+| `watchlog` | Watchlog | API_KEY | [docs](https://nango.dev/docs/api-integrations/watchlog.md) | [connect](https://nango.dev/docs/api-integrations/watchlog/connect.md) |  | e-commerce, analytics |
 | `wave-accounting` | Wave Accounting | OAUTH2 | [docs](https://nango.dev/docs/integrations/all/wave-accounting.md) |  |  | accounting |
 | `wealthbox` | Wealthbox | OAUTH2 | [docs](https://nango.dev/docs/integrations/all/wealthbox.md) |  |  | crm |
 | `weatherapi` | WeatherAPI.com | API_KEY | [docs](https://nango.dev/docs/api-integrations/weatherapi.md) | [connect](https://nango.dev/docs/api-integrations/weatherapi/connect.md) |  | other |
