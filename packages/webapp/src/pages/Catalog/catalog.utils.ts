@@ -26,6 +26,38 @@ export function hasCustomSetup(provider: Pick<ApiProviderListItem, 'authMode' | 
     return provider.preConfigured || provider.authMode === 'MCP_OAUTH2' || provider.authMode === 'MCP_OAUTH2_GENERIC';
 }
 
+export function getCustomSetupLabel(provider: Pick<ApiProviderListItem, 'authMode'>): string {
+    switch (provider.authMode) {
+        case 'OAUTH1':
+        case 'OAUTH2':
+            return 'Add with custom OAuth app';
+        case 'APP':
+            return 'Add with custom app';
+        case 'MCP_OAUTH2':
+            return 'Add with custom scopes';
+        case 'MCP_OAUTH2_GENERIC':
+            return 'Add with custom client';
+        default:
+            return 'Add with custom settings';
+    }
+}
+
+export function getCustomSetupDescription(provider: Pick<ApiProviderListItem, 'authMode'>): string {
+    switch (provider.authMode) {
+        case 'OAUTH1':
+        case 'OAUTH2':
+            return "Enter your app's client ID and secret.";
+        case 'APP':
+            return "Enter your app's ID, link and private key.";
+        case 'MCP_OAUTH2':
+            return 'Choose the scopes your users grant.';
+        case 'MCP_OAUTH2_GENERIC':
+            return 'Set the name, URI and logo users see.';
+        default:
+            return 'Configure the integration first.';
+    }
+}
+
 export function countIntegrationsByProvider(integrations: { provider: string }[]): Map<string, number> {
     const counts = new Map<string, number>();
     for (const integration of integrations) {

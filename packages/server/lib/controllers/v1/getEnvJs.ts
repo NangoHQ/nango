@@ -40,6 +40,7 @@ export const getEnvJs: RequestHandler = (_, res) => {
         isEnterprise,
         isManaged: Boolean(licensePublicKey),
         logsRetentionDays: envs.NANGO_LOGS_ES_RETENTION_DAYS,
+        auditRetentionDays: envs.NANGO_AUDIT_POSTGRES_RETENTION_DAYS,
         features: {
             logs: envs.NANGO_LOGS_ENABLED,
             scripts: flagHasScripts,

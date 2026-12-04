@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { ExternalLinkIcon } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { useSearchParams } from 'react-router-dom';
 import z from 'zod';
 
 import {
@@ -58,6 +59,8 @@ export const OAuthCreateForm: React.FC<Props> = ({ provider, onSubmit }) => {
     } = useIntegrationConfigFormPieces(provider.integration_config);
     const hasIntegrationConfig = configFields.length > 0;
     const canUseSharedCredentials = provider.preConfigured && !hasIntegrationConfig;
+    const [searchParams] = useSearchParams();
+    const defaultTab = canUseSharedCredentials && searchParams.get('app') !== 'custom' ? 'template' : 'custom';
     const integrationConfigSchema = useMemo(() => buildIntegrationConfigSchema(configFields, configSchemaMap), [configFields, configSchemaMap]);
     const integrationConfigForm = useForm({ resolver: zodResolver(integrationConfigSchema), defaultValues: configDefaultValues });
     const watchedConfig = integrationConfigForm.watch();
@@ -105,7 +108,7 @@ export const OAuthCreateForm: React.FC<Props> = ({ provider, onSubmit }) => {
     };
 
     return (
-        <Navigation defaultValue={canUseSharedCredentials ? 'template' : 'custom'} orientation="horizontal">
+        <Navigation defaultValue={defaultTab} orientation="horizontal">
             <NavigationList>
                 {canUseSharedCredentials ? (
                     <NavigationTrigger value="template">Nango-managed OAuth app</NavigationTrigger>

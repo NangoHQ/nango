@@ -2646,10 +2646,10 @@
         },
         "linkedin": {
             "file": "catalog/linkedin.json",
-            "sha256": "def8fdab5419eed29141461a7d7081eb8f75b3af4fe5a4f2e40d9853f8faa39f",
+            "sha256": "97498d4febcf1b985aa7f799299c9dea4f8c95c1c10dec43da651dc4678b6876",
             "counts": {
-                "actions": 10,
-                "syncs": 1,
+                "actions": 17,
+                "syncs": 4,
                 "functions": 0,
                 "tools": 0
             }
