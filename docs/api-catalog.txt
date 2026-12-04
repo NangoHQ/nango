@@ -5,7 +5,7 @@
 - [OpenAPI spec](https://nango.dev/docs/spec.yaml): Exact HTTP API schemas for code generation or typed clients.
 - [Docs MCP server](https://nango.dev/docs/mcp): Live docs context without authentication. The Management MCP server includes the same docs tools.
 
-Provider count: 1579
+Provider count: 1580
 
 URL patterns:
 - Main provider page: https://nango.dev/docs/integrations/all/{slug}.md or https://nango.dev/docs/api-integrations/{slug}.md
@@ -251,6 +251,7 @@ URL patterns:
 | `brex` | Brex (OAuth) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/brex.md) |  | [setup](https://nango.dev/docs/api-integrations/brex/how-to-register-your-own-brex-oauth-app.md) | banking |
 | `brex-api-key` | Brex (API Key) | API_KEY | [docs](https://nango.dev/docs/api-integrations/brex-api-key.md) | [connect](https://nango.dev/docs/api-integrations/brex-api-key/connect.md) |  | banking |
 | `brex-staging` | Brex (Staging OAuth) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/brex-staging.md) |  | [setup](https://nango.dev/docs/api-integrations/brex-staging/how-to-register-your-own-brex-staging-oauth-app.md) | banking |
+| `bricktrack` | BrickTrack | API_KEY | [docs](https://nango.dev/docs/api-integrations/bricktrack.md) | [connect](https://nango.dev/docs/api-integrations/bricktrack/connect.md) |  | e-commerce, analytics |
 | `bright-data` | Bright Data | API_KEY | [docs](https://nango.dev/docs/api-integrations/bright-data.md) | [connect](https://nango.dev/docs/api-integrations/bright-data/connect.md) |  | dev-tools, analytics |
 | `brightcrowd` | BrightCrowd | OAUTH2_CC | [docs](https://nango.dev/docs/integrations/all/brightcrowd.md) | [connect](https://nango.dev/docs/integrations/all/brightcrowd/connect.md) |  | social |
 | `brilliant-directories` | Brilliant Directories | API_KEY | [docs](https://nango.dev/docs/api-integrations/brilliant-directories.md) | [connect](https://nango.dev/docs/api-integrations/brilliant-directories/connect.md) |  | cms |

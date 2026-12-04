@@ -882,6 +882,7 @@
               "api-integrations/brex",
               "api-integrations/brex-api-key",
               "api-integrations/brex-staging",
+              "api-integrations/bricktrack",
               "api-integrations/bright-data",
               "integrations/all/brightcrowd",
               "api-integrations/brilliant-directories",
