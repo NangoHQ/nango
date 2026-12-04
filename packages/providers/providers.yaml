@@ -23721,6 +23721,33 @@ intercom:
             optional: true
             doc_section: '#step-1-finding-your-region'
 
+internetdata:
+    display_name: InternetData
+    categories:
+        - analytics
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.internetdata.io
+        headers:
+            authorization: Bearer ${apiKey}
+        retry:
+            after:
+                - 'retry-after'
+        verification:
+            method: GET
+            endpoints:
+                - /8.8.8.8
+    docs: https://nango.dev/docs/api-integrations/internetdata
+    docs_connect: https://nango.dev/docs/api-integrations/internetdata/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your InternetData API key.
+            pattern: '^mk_[0-9a-f]{8}_[A-Za-z0-9_-]{32}$'
+            example: mk_a1b2c3d4_Xq7m************************R2tB
+            doc_section: '#step-1-copy-your-api-key'
+
 intuit:
     display_name: Intuit
     categories:

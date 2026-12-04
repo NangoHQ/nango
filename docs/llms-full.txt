@@ -16558,6 +16558,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `instantly` | Instantly | API_KEY | [docs](https://nango.dev/docs/integrations/all/instantly.md) | [connect](https://nango.dev/docs/integrations/all/instantly/connect.md) |  | marketing, communication |
 | `inteliquent` | Inteliquent | BASIC | [docs](https://nango.dev/docs/api-integrations/inteliquent.md) | [connect](https://nango.dev/docs/api-integrations/inteliquent/connect.md) |  | communication |
 | `intercom` | Intercom | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/intercom.md) | [connect](https://nango.dev/docs/api-integrations/intercom/connect.md) | [setup](https://nango.dev/docs/api-integrations/intercom/how-to-register-your-own-intercom-api-oauth-app.md) | marketing, popular, support, surveys, ticketing |
+| `internetdata` | InternetData | API_KEY | [docs](https://nango.dev/docs/api-integrations/internetdata.md) | [connect](https://nango.dev/docs/api-integrations/internetdata/connect.md) |  | analytics |
 | `intuit` | Intuit | OAUTH2 | [docs](https://nango.dev/docs/integrations/all/intuit.md) |  |  | accounting |
 | `ip2location-io` | IP2Location.io | API_KEY | [docs](https://nango.dev/docs/api-integrations/ip2location-io.md) | [connect](https://nango.dev/docs/api-integrations/ip2location-io/connect.md) |  | other |
 | `ipdata-co` | ipdata | API_KEY | [docs](https://nango.dev/docs/api-integrations/ipdata-co.md) | [connect](https://nango.dev/docs/api-integrations/ipdata-co/connect.md) |  | other |
