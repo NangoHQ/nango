@@ -43256,6 +43256,31 @@ vwo:
             example: 7fe29f36****************************************************80f9
             doc_section: '#step-1-generate-an-api-token'
 
+waltrack:
+    display_name: Waltrack
+    categories:
+        - e-commerce
+        - analytics
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://www.waltrack.dev
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/v1/account
+    docs: https://nango.dev/docs/api-integrations/waltrack
+    docs_connect: https://nango.dev/docs/api-integrations/waltrack/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Waltrack API key, starting with wal_.
+            pattern: '^wal_[A-Za-z0-9_-]+$'
+            example: wal_Xq7P************************m2Kd
+            doc_section: '#step-1-create-an-api-key'
+
 wappalyzer:
     display_name: Wappalyzer
     categories:
