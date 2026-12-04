@@ -67,6 +67,7 @@ The webapp uses both Radix and Base UI (`@base-ui/react`).
 - A Base UI `Menu` submenu can't host a search input. For a nested searchable menu, use a non-modal Base UI `Popover` as the outer layer and a Base UI `Combobox` inside it. A Radix outer layer with a Base UI inner one doesn't nest: the outer closes when the inner takes focus.
 - Base UI renders as another element with `render={<element />}`, not Radix's `asChild`.
 - For hover-to-open, use `onPointerEnter`, not only `onMouseEnter`.
+- A tab panel is not a Tab stop: Tab goes from the tabs to the first control inside. `TabsContent` and `NavigationContent` default to `tabIndex={-1}`. On a raw Radix `Tabs.Content`, set it yourself. A panel that can have nothing focusable inside takes `tabIndex={0}` back, with `focus-default` so focus shows.
 
 Reference implementation: `components/patterns/FilterSelect.tsx`.
 

@@ -68,10 +68,10 @@ export const FunctionSchemaTabs: React.FC<FunctionSchemaTabsProps> = ({ inputSch
                     </TabsTrigger>
                 ))}
             </TabsList>
-            <TabsContent value="input">
+            <TabsContent value="input" tabIndex={0} className="focus-default">
                 {inputSchema ? <JsonSchemaTopLevelObject schema={inputSchema} /> : <CompactEmptyState>No inputs.</CompactEmptyState>}
             </TabsContent>
-            <TabsContent value="output">
+            <TabsContent value="output" tabIndex={0} className="focus-default">
                 {outputSchemas.length > 0 ? (
                     <Navigation defaultValue={outputSchemas[0]?.name ?? ''} orientation="horizontal">
                         {outputSchemas.length > 1 && (
