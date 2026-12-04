@@ -2147,6 +2147,7 @@
               "api-integrations/vwo",
               "integrations/all/wakatime",
               "api-integrations/walmart",
+              "api-integrations/waltrack",
               "api-integrations/wappalyzer",
               "integrations/all/wave-accounting",
               "integrations/all/wealthbox",

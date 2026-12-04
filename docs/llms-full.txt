@@ -17242,6 +17242,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `vwo` | Wingify (VWO) | API_KEY | [docs](https://nango.dev/docs/api-integrations/vwo.md) | [connect](https://nango.dev/docs/api-integrations/vwo/connect.md) |  | marketing, analytics |
 | `wakatime` | Wakatime | OAUTH2 | [docs](https://nango.dev/docs/integrations/all/wakatime.md) |  |  | analytics, dev-tools |
 | `walmart` | Walmart Marketplace | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/walmart.md) |  | [setup](https://nango.dev/docs/api-integrations/walmart/how-to-register-your-own-walmart-marketplace-oauth-app.md) | e-commerce |
+| `waltrack` | Waltrack | API_KEY | [docs](https://nango.dev/docs/api-integrations/waltrack.md) | [connect](https://nango.dev/docs/api-integrations/waltrack/connect.md) |  | e-commerce, analytics |
 | `wappalyzer` | Wappalyzer | API_KEY | [docs](https://nango.dev/docs/api-integrations/wappalyzer.md) | [connect](https://nango.dev/docs/api-integrations/wappalyzer/connect.md) |  | marketing, analytics |
 | `wave-accounting` | Wave Accounting | OAUTH2 | [docs](https://nango.dev/docs/integrations/all/wave-accounting.md) |  |  | accounting |
 | `wealthbox` | Wealthbox | OAUTH2 | [docs](https://nango.dev/docs/integrations/all/wealthbox.md) |  |  | crm |
