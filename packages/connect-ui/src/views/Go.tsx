@@ -222,8 +222,10 @@ export const Go: React.FC = () => {
         // Without closed-window detection the pending auth never settles, so stop waiting and offer a retry.
         nango?.clear();
         setLoading(false);
+        telemetry('popup:closed_early');
         setPopupIssue('closed');
-    }, [nango]);
+        triggerError('window_closed', t('go.popupClosed', { provider: displayName }));
+    }, [nango, t, displayName]);
 
     if (!provider || !integration) {
         // typescript pleasing or if we enter the URL directly

@@ -159,10 +159,11 @@ describe('Go', () => {
             await renderApp({ route: '/go', seedStore: oauthSeed });
 
             await userEvent.click(page.getByRole('button', { name: 'Connect to Salesforce' }));
+            clear.mockClear();
             await userEvent.click(page.getByRole('button', { name: 'Reopen pop-up' }));
 
             await expect.element(page.getByRole('button', { name: 'Try again' })).toBeEnabled();
-            expect(clear).toHaveBeenCalled();
+            expect(clear).toHaveBeenCalledOnce();
         });
 
         it('keeps the pop-up wording when the only field is pre-filled by the session', async () => {
