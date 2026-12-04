@@ -3,16 +3,17 @@ import { inspect } from 'node:util';
 
 import express from 'express';
 import getPort from 'get-port';
-import { expect } from 'vitest';
+import { expect, vi } from 'vitest';
 
 import db, { multipleMigrations } from '@nangohq/database';
 import { migrate as migrateKeystore } from '@nangohq/keystore';
 import { migrateLogsMapping } from '@nangohq/logs';
+import { catalogStore } from '@nangohq/shared';
 
 import { router } from '../routes.js';
 import { tasks } from '../tasks/index.js';
 
-import type { APIEndpoints, APIEndpointsPicker, APIEndpointsPickerWithPath, DBUser } from '@nangohq/types';
+import type { APIEndpoints, APIEndpointsPicker, APIEndpointsPickerWithPath, CatalogFileLocation, DBUser } from '@nangohq/types';
 import type { Server } from 'node:http';
 
 function uriParamsReplacer(tpl: string, data: Record<string, any>) {
@@ -222,4 +223,21 @@ export async function authenticateUser(api: Awaited<ReturnType<typeof runServer>
 
     // Only grab `nango_session=...`
     return setCookie[0]!.split(';')[0]!;
+}
+
+/**
+ * Serves a provider's catalog entry with `location` set on one of its syncs, or removed from it, until mocks are
+ * restored, so tests don't depend on whether the committed catalog has sync locations.
+ */
+export function setCatalogSyncLocation(provider: string, name: string, location: CatalogFileLocation | undefined): void {
+    const original = catalogStore.getEntry.bind(catalogStore);
+    const spy = vi.spyOn(catalogStore, 'getEntry');
+    // When an earlier call in the same test patched the catalog, patch on top of it.
+    const getEntry = spy.getMockImplementation() ?? original;
+    const entry = getEntry(provider);
+    if (!entry?.syncs.some((sync) => sync.name === name)) {
+        throw new Error(`Expected a catalog sync fixture ${provider}/${name}`);
+    }
+    const patched = { ...entry, syncs: entry.syncs.map((sync) => (sync.name === name ? { ...sync, location } : sync)) };
+    spy.mockImplementation((key) => (key === provider ? patched : getEntry(key)));
 }

@@ -175,8 +175,27 @@ export interface FlowsYaml {
     integrations: Record<string, NangoYamlV2Integration & { models: NangoYamlModel }>;
 }
 
+/** Where a catalog template's files are: object keys from the root of the templates store (`templates-zero/...`). */
+export interface CatalogFileLocation {
+    /** Compiled code (`.cjs`). */
+    js: string;
+    /** TypeScript source (`.ts`). */
+    ts: string;
+}
+
+/**
+ * A sync in the catalog. integration-templates stores each version of a sync's files under its own write-once keys
+ * (`templates-zero/<provider>/syncs/<name>/<hash>.cjs` and `.ts`) and writes them in `location`, so the files always
+ * match the catalog they're read with. Catalogs written before that have no `location`: their syncs' files are the
+ * unversioned ones in the provider's folder.
+ */
+export type CatalogSync = ParsedNangoSync & {
+    location?: CatalogFileLocation | undefined;
+};
+
 // --- flows.zero.json is a parsed nango.yaml
-export type FlowZeroJson = NangoYamlParsedIntegration & {
+export type FlowZeroJson = Omit<NangoYamlParsedIntegration, 'syncs'> & {
+    syncs: CatalogSync[];
     functions?: CatalogFunctionManifestEntry[];
     jsonSchema?: JSONSchema7;
     sdkVersion: string;

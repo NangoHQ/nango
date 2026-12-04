@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 
 import { listCatalogEntries, remoteFileService, seeders } from '@nangohq/shared';
 
-import { isError, isSuccess, runServer, shouldBeProtected } from '../../../../utils/tests.js';
+import { isError, isSuccess, runServer, setCatalogSyncLocation, shouldBeProtected } from '../../../../utils/tests.js';
 
 const route = '/providers/:provider/templates/:name/code';
 let api: Awaited<ReturnType<typeof runServer>>;
@@ -26,6 +26,7 @@ describe(`GET ${route}`, () => {
 
     it('should return the source of a catalog function', async () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
+        setCatalogSyncLocation('github', 'issues', { js: 'templates-zero/github/syncs/issues/a1b2c3.cjs', ts: 'templates-zero/github/syncs/issues/a1b2c3.ts' });
         const getFileSpy = vi.spyOn(remoteFileService, 'getFile').mockResolvedValue('sync source');
 
         const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'github', name: 'issues' }, query: {} });
@@ -33,6 +34,17 @@ describe(`GET ${route}`, () => {
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
         expect(res.json).toStrictEqual({ type: 'sync', code: 'sync source' });
+        expect(getFileSpy).toHaveBeenCalledWith('templates-zero/github/syncs/issues/a1b2c3.ts');
+    });
+
+    it('should read a sync without a location in the catalog from the provider folder', async () => {
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
+        setCatalogSyncLocation('github', 'issues', undefined);
+        const getFileSpy = vi.spyOn(remoteFileService, 'getFile').mockResolvedValue('sync source');
+
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'github', name: 'issues' }, query: {} });
+
+        expect(res.res.status).toBe(200);
         expect(getFileSpy).toHaveBeenCalledWith('templates-zero/github/syncs/issues.ts');
     });
 
@@ -59,6 +71,7 @@ describe(`GET ${route}`, () => {
 
     it('should read aliased providers from the folder they point to', async () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
+        setCatalogSyncLocation('airtable-pat', 'bases', undefined);
         const getFileSpy = vi.spyOn(remoteFileService, 'getFile').mockResolvedValue('sync source');
 
         const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'airtable-pat', name: 'bases' }, query: {} });

@@ -1,7 +1,7 @@
 import { getCatalogEntry, TEMPLATES_ZERO_PREFIX } from './actions.js';
 import { catalogStore } from './store.js';
 
-import type { FunctionListType, ScriptTypeLiteral } from '@nangohq/types';
+import type { CatalogFileLocation, FunctionListType, ScriptTypeLiteral } from '@nangohq/types';
 
 export interface CatalogFunction {
     type: FunctionListType;
@@ -17,8 +17,18 @@ const scriptTypeToFolder: Record<ScriptTypeLiteral, 'syncs' | 'actions' | 'on-ev
 };
 
 /**
+ * Where a catalog sync's files are: the write-once keys in its catalog entry's `location`. Null when the sync isn't
+ * in the catalog, or the catalog was written before syncs had a `location`; their files are the unversioned ones in
+ * the provider's folder.
+ */
+export function getCatalogSyncLocation(provider: string, name: string): CatalogFileLocation | null {
+    return catalogStore.getEntry(provider)?.syncs.find((sync) => sync.name === name)?.location ?? null;
+}
+
+/**
  * Catalog functions of a provider matching a name, one per type.
- * Legacy entries use the canonical provider folder; Functions use their published locations.
+ * Syncs and Functions use their published locations; other entries, and syncs without one, use the canonical
+ * provider folder.
  */
 export function findCatalogFunctions({ provider, name, type }: { provider: string; name: string; type?: FunctionListType | undefined }): CatalogFunction[] {
     const integration = catalogStore.getEntry(provider);
@@ -30,12 +40,17 @@ export function findCatalogFunctions({ provider, name, type }: { provider: strin
     const onEventNames = Object.values(integration.onEventScripts).flat();
 
     const matches: CatalogFunction[] = [];
-    const addMatch = (matchType: ScriptTypeLiteral) => {
-        matches.push({ type: matchType, name, sourceLocation: `${TEMPLATES_ZERO_PREFIX}/${folder}/${scriptTypeToFolder[matchType]}/${name}.ts` });
+    const addMatch = (matchType: ScriptTypeLiteral, location?: CatalogFileLocation) => {
+        matches.push({
+            type: matchType,
+            name,
+            sourceLocation: location?.ts ?? `${TEMPLATES_ZERO_PREFIX}/${folder}/${scriptTypeToFolder[matchType]}/${name}.ts`
+        });
     };
 
-    if (integration.syncs.some((sync) => sync.name === name)) {
-        addMatch('sync');
+    const sync = integration.syncs.find((sync) => sync.name === name);
+    if (sync) {
+        addMatch('sync', sync.location);
     }
     if (integration.actions.some((action) => action.name === name)) {
         addMatch('action');
