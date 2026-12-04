@@ -5548,6 +5548,9 @@ components:
                 logo:
                     type: string
                     description: Absolute path to the logo of this integration (svg)
+                auth_mode:
+                    type: string
+                    description: How end users authenticate with the provider, e.g. `OAUTH2` or `API_KEY`.
                 created_at:
                     type: string
                     format: date-time
