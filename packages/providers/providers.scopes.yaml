@@ -11861,6 +11861,27 @@ todoist:
 # source: providers.yaml (no official scopes page or discovery endpoint found)
 trafft: []
 
+# source: https://transloadit.com/.well-known/oauth-authorization-server (scopes_supported)
+transloadit:
+    - assemblies:read
+    - assemblies:write
+    - assembly_notifications:write
+    - audit_log:read
+    - auth_keys:read
+    - auth_keys:write
+    - billing:read
+    - dam:read
+    - dam:write
+    - queues:read
+    - read
+    - smart_cdn:sign
+    - storage_grants:write
+    - template_credentials:read
+    - template_credentials:write
+    - templates:read
+    - templates:write
+    - write
+
 # source: https://developers.tremendous.com/docs/oauth-20
 tremendous:
     - default
