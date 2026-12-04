@@ -1,3 +1,107 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-brands` | Make accessible brand configurations available as records, including appearance, signer experience and document defaults. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make all address-book contacts visible to the connection available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-fields` | Make reusable custom-field definitions for accessible brands available as typed records, including specialized configuration and sharing. | [Sync](/guides/syncs/sync-functions) |
+| `sync-documents` | Make document identity, lifecycle, labels, participants, and constituent file references available as a replicated dataset, including accessible delegated documents. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-contacts` | Make available accessible group contacts with names, members, directory associations, and creator information when supplied. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sender-identities` | Make available sender identities with approval states, branding, locale, metadata, and email preferences. | [Sync](/guides/syncs/sync-functions) |
+| `sync-team-documents` | Make available document summaries visible through the connection's team-document access, including participants, lifecycle state, labels, and brand. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Make available accessible teams with their names and associated users, roles, and account statuses. | [Sync](/guides/syncs/sync-functions) |
+| `sync-templates` | Make the connection's accessible template catalog available as reusable-template summary records, including separate template and default document tags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make organization user profiles, team membership, roles, status and metadata available as a dataset. Visibility may require administrative authority. | [Sync](/guides/syncs/sync-functions) |
+| `add-recipient-authentication` | Add an authentication requirement to a document recipient, including email OTP, SMS OTP, access code, identity verification, or KBA. | [Tool](/guides/tools/customize-tools) |
+| `add-tags-to-document` | Associate one or more tags with an existing document without replacing its other tags. | [Tool](/guides/tools/customize-tools) |
+| `add-template-tags` | Add tags to a reusable template or its default document-tag collection without replacing the other tags. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-contacts` | Create up to 25 contacts in one native request and return provider-reported created records. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-users` | Create up to 20 organization users in one native request, with explicit roles and optional teams and metadata. Requires administrative authority. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-document-fields` | Prefill up to 50 existing fields in one document with one native multiple-field request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-template-team-permissions` | Change up to 20 team permissions on one template in a native collection request. | [Tool](/guides/tools/customize-tools) |
+| `cancel-document-editing` | Cancel the editing session of a document currently in edit mode. | [Tool](/guides/tools/customize-tools) |
+| `cancel-document-signature-request` | Revoke a document's active signature request with a reason message. | [Tool](/guides/tools/customize-tools) |
+| `cancel-user-invitation` | Cancel a pending organization user's invitation. Requires administrative authority. | [Tool](/guides/tools/customize-tools) |
+| `create-brand` | Create a signing brand with a logo and configurable appearance, signer experience and document defaults. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create one address-book contact with optional company, job and phone information. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-field` | Create a reusable brand custom field with typed appearance, validation and sharing settings. | [Tool](/guides/tools/customize-tools) |
+| `create-embedded-custom-field-url` | Generate a time-limited embedded Designer URL for creating or modifying a brand's custom fields. | [Tool](/guides/tools/customize-tools) |
+| `create-embedded-document-clone-url` | Create an embedded cloning session from an existing document, optionally including existing form-field values. | [Tool](/guides/tools/customize-tools) |
+| `create-embedded-document-edit-url` | Create an embedded editing session for an existing document. | [Tool](/guides/tools/customize-tools) |
+| `create-embedded-document-send-url` | Create a document-preparation and sending session that a person can complete inside an application. | [Tool](/guides/tools/customize-tools) |
+| `create-embedded-identity-verification-url` | Generate a URL for embedding manual identity verification for one document signer in an application. | [Tool](/guides/tools/customize-tools) |
+| `create-embedded-signing-url` | Generate a recipient-specific embedded signing link for an existing document. | [Tool](/guides/tools/customize-tools) |
+| `create-group-contact` | Create a named group contact containing people and optional directory associations. | [Tool](/guides/tools/customize-tools) |
+| `create-merged-template-send-url` | Create an embedded workflow that prepares one combined signature request from up to 10 template occurrences. | [Tool](/guides/tools/customize-tools) |
+| `create-sender-identity` | Create a sender identity with optional branding, locale, metadata, redirect, and email-notification preferences. | [Tool](/guides/tools/customize-tools) |
+| `create-team` | Create a team in the connected account, subject to the account's team-administration authority. | [Tool](/guides/tools/customize-tools) |
+| `create-template` | Create a reusable signing template from document URLs, recipient roles and positioned fields. | [Tool](/guides/tools/customize-tools) |
+| `create-template-clone-url` | Start an embedded workflow for cloning a reusable template and return its URL and new template ID when supplied. | [Tool](/guides/tools/customize-tools) |
+| `create-template-creation-url` | Start an embedded designer workflow for creating a reusable template from source document URLs. | [Tool](/guides/tools/customize-tools) |
+| `create-template-edit-url` | Generate an embedded editing URL for an existing reusable template. | [Tool](/guides/tools/customize-tools) |
+| `create-template-preview-url` | Generate an embeddable URL for viewing a template without editing it. | [Tool](/guides/tools/customize-tools) |
+| `create-template-send-url` | Create an embedded document preparation and sending workflow from one reusable template. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create one organization user with a chosen role, optional team and metadata. Requires administrative authority and may send an invitation. | [Tool](/guides/tools/customize-tools) |
+| `delete-brand` | Delete one brand configuration; restoration and existing-document effects are undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete one address-book contact; restoration and existing-document effects are undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-custom-field` | Delete one reusable custom-field definition; restoration and existing-document effects are undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-document` | Delete one document using ordinary deletion by default, or permanently delete it when explicitly requested. | [Tool](/guides/tools/customize-tools) |
+| `delete-group-contact` | Delete an existing group contact. Recovery and effects on existing documents are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-sender-identity` | Delete a sender identity identified by email. No recovery path is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-template` | Delete a reusable template so it is no longer available for future use. Recoverability is not established. | [Tool](/guides/tools/customize-tools) |
+| `disable-user` | Deactivate an organization user, optionally requesting document transfer, while preserving their privilege role. Requires administrative authority. | [Tool](/guides/tools/customize-tools) |
+| `download-document` | Download a document's original provider-produced bytes in combined or individual-file form. | [Tool](/guides/tools/customize-tools) |
+| `download-document-attachment` | Download the exact bytes of one attachment belonging to a document. | [Tool](/guides/tools/customize-tools) |
+| `download-document-audit-trail` | Download the provider-produced audit-trail document as exact binary content. | [Tool](/guides/tools/customize-tools) |
+| `download-identity-verification-image` | Download the exact uploaded ID-document or selfie image for a document signer using a verification file ID. | [Tool](/guides/tools/customize-tools) |
+| `download-template` | Download a template's exact file bytes, optionally including form-field values. | [Tool](/guides/tools/customize-tools) |
+| `enable-user` | Activate an organization user while preserving their privilege role. Requires administrative authority. | [Tool](/guides/tools/customize-tools) |
+| `get-api-credit-balance` | Get the connected account's remaining API credit balance. | [Tool](/guides/tools/customize-tools) |
+| `get-brand` | Get one brand's appearance, signer-experience, email and document-default settings. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get one address-book contact by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-document` | Get a document's status, files, recipients, and field values by its document ID. | [Tool](/guides/tools/customize-tools) |
+| `get-group-contact` | Get a group contact's name, members, directory associations, and creator by its ID. | [Tool](/guides/tools/customize-tools) |
+| `get-identity-verification-report` | Retrieve a document signer's identity-verification result, extracted identity details, and image file references. | [Tool](/guides/tools/customize-tools) |
+| `get-sender-identity` | Get a sender identity by its ID or email, including lifecycle status and preferences. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Get a team's name and its users, roles, and account statuses by team ID. | [Tool](/guides/tools/customize-tools) |
+| `get-template` | Get a template's reusable document content, roles, fields, and team access settings. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get an organization user's profile, team, role, status and metadata. Administrative authority may be required. | [Tool](/guides/tools/customize-tools) |
+| `list-behalf-documents` | List one page of documents sent on the user's behalf or sent by the user on behalf of others. | [Tool](/guides/tools/customize-tools) |
+| `list-brands` | List accessible brands and their signing configuration in one provider response. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of contacts with optional name/email matching and personal or all-visible scope. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-fields` | List a brand's reusable custom fields with typed appearance, behavior and validation settings. | [Tool](/guides/tools/customize-tools) |
+| `list-documents` | List one page of the user's documents, optionally filtering by participants, status, labels, brand, dates, or a text search key. | [Tool](/guides/tools/customize-tools) |
+| `list-group-contacts` | List one page of group contacts, optionally filtering by name or email, contact ownership, and directories. | [Tool](/guides/tools/customize-tools) |
+| `list-sender-identities` | List one page of sender identities, optionally matching name or email and restricting brands. | [Tool](/guides/tools/customize-tools) |
+| `list-team-documents` | Browse one page of documents accessible through the connection's teams, with document, participant, lifecycle, and organizational filters. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List one page of accessible team summaries, optionally filtered by the provider's team search key. | [Tool](/guides/tools/customize-tools) |
+| `list-templates` | List one page of owned or shared templates with optional text, label, creator, brand, team, and date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of organization users, optionally filtering by user IDs or provider user-ID search text. | [Tool](/guides/tools/customize-tools) |
+| `move-user-to-team` | Move an organization user to another team, optionally requesting transfer of their documents to another user. Requires administrative authority. | [Tool](/guides/tools/customize-tools) |
+| `remove-recipient-access-code` | Remove the access-code authentication requirement for a document recipient. | [Tool](/guides/tools/customize-tools) |
+| `remove-tags-from-document` | Remove selected tag associations from one document without deleting the document. | [Tool](/guides/tools/customize-tools) |
+| `remove-template-tags` | Remove specified tag associations from a template or its default document tags, without deleting the template. | [Tool](/guides/tools/customize-tools) |
+| `restore-default-brand` | Invoke BoldSign's distinct default-brand reset action for one specified brand. | [Tool](/guides/tools/customize-tools) |
+| `send-document` | Send new document files to configured recipients for signature, with typed recipient, field-placement, delivery, and scheduling choices. | [Tool](/guides/tools/customize-tools) |
+| `send-document-from-merged-templates` | Merge up to 10 template occurrences into one document and send it for signature, with role assignments and occurrence-specific field prefills. | [Tool](/guides/tools/customize-tools) |
+| `send-document-from-template` | Create and send one signature-request document from a reusable template, assigning recipients to its roles and optionally prefilling fields. | [Tool](/guides/tools/customize-tools) |
+| `send-document-reminder` | Send a reminder to pending document recipients, optionally selecting recipient emails or phone numbers. | [Tool](/guides/tools/customize-tools) |
+| `send-draft-document` | Send an existing draft document to its configured recipients for signature. | [Tool](/guides/tools/customize-tools) |
+| `send-sender-identity-approval-request` | Request approval again for a denied sender identity identified by email. | [Tool](/guides/tools/customize-tools) |
+| `send-sender-identity-invitation` | Resend the invitation associated with a sender identity's email address. | [Tool](/guides/tools/customize-tools) |
+| `send-user-invitation` | Send another invitation to a pending organization user. Requires administrative authority. | [Tool](/guides/tools/customize-tools) |
+| `update-brand` | Partially modify a brand while preserving settings not supplied. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially modify one contact, preserving fields not supplied. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-field` | Partially modify a reusable custom-field definition, preserving omitted settings. | [Tool](/guides/tools/customize-tools) |
+| `update-document` | Partially update an existing document's title, message, labels, delivery/settings, files, recipients, and field definitions. Return whether the edit completed or was queued. | [Tool](/guides/tools/customize-tools) |
+| `update-document-expiry` | Extend a document's expiration to a caller-specified instant, optionally controlling the expiry warning. | [Tool](/guides/tools/customize-tools) |
+| `update-document-field` | Prefill one existing document field with a nonempty value. | [Tool](/guides/tools/customize-tools) |
+| `update-document-recipient` | Change a document recipient's name or delivery identity with a required reason. | [Tool](/guides/tools/customize-tools) |
+| `update-group-contact` | Partially modify a group contact's name, complete member list, or directory associations. | [Tool](/guides/tools/customize-tools) |
+| `update-recipient-access-code` | Replace the access code used by one document recipient. | [Tool](/guides/tools/customize-tools) |
+| `update-sender-identity` | Partially modify a sender identity's display name, locale, metadata, redirect URL, and email preferences, identified by email. | [Tool](/guides/tools/customize-tools) |
+| `update-team` | Update a team's display name without changing its identity or membership, subject to team-administration access. | [Tool](/guides/tools/customize-tools) |
+| `update-template` | Partially update reusable template metadata and document defaults without intentionally changing other template settings. | [Tool](/guides/tools/customize-tools) |
+| `update-template-team-permission` | Grant a team Use or Edit access to a template, or revoke that team's access. | [Tool](/guides/tools/customize-tools) |
+| `update-user-metadata` | Replace an organization user's complete metadata map without intentionally changing their role, team or lifecycle. Requires administrative authority. | [Tool](/guides/tools/customize-tools) |
+| `update-user-role` | Change one organization user's privilege role without intentionally changing account activation state. Requires administrative authority. | [Tool](/guides/tools/customize-tools) |
