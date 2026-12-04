@@ -97,3 +97,11 @@ export { default as tinypngCredentialsVerification } from './providers/tinypng/c
 export { default as zyteCredentialsVerification } from './providers/zyte/credentials-verification.js';
 export { default as shortpixelCredentialsVerification } from './providers/shortpixel/credentials-verification.js';
 export { default as stackbyCredentialsVerification } from './providers/stackby/credentials-verification.js';
+export { default as heyzineCredentialsVerification } from './providers/heyzine/credentials-verification.js';
+export { default as genderapiIoCredentialsVerification } from './providers/genderapi-io/credentials-verification.js';
+export { default as kaggleCredentialsVerification } from './providers/kaggle/credentials-verification.js';
+export { default as stormglassCredentialsVerification } from './providers/stormglass/credentials-verification.js';
+export { default as runpodCredentialsVerification } from './providers/runpod/credentials-verification.js';
+export { default as taggunCredentialsVerification } from './providers/taggun/credentials-verification.js';
+export { default as winstonAiCredentialsVerification } from './providers/winston-ai/credentials-verification.js';
+export { default as netlicensingCredentialsVerification } from './providers/netlicensing/credentials-verification.js';
