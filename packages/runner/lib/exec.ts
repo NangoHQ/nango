@@ -29,8 +29,8 @@ interface ScriptExports {
     default: ((nango: NangoActionRunner | NangoSyncRunner, payload?: object) => Promise<unknown>) | CreateAnyResponse;
 }
 
-function formatStackTrace(stack: string | undefined, filename: string): string[] {
-    if (!stack) {
+function formatStackTrace(stack: unknown, filename: string): string[] {
+    if (typeof stack !== 'string' || !stack) {
         return [];
     }
     return stack

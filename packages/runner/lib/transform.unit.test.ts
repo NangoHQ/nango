@@ -146,6 +146,65 @@ describe('exec in transform mode', () => {
         });
     });
 
+    it.each([
+        ['a string', `throw 'boom';`, { name: 'Error', message: '"boom"' }],
+        ['an object', `throw { name: 'Custom', message: 'boom', code: 'custom_code' };`, { name: 'Custom', message: 'boom', code: 'custom_code' }],
+        ['nothing', `throw undefined;`, { name: 'Error' }]
+    ])('reports %s thrown by the code', async (_name, code, payload) => {
+        const error = await failure(code);
+
+        expect(error.type).toBe('script_internal_error');
+        expect(error.payload).toMatchObject(payload);
+    });
+
+    it('reports only the text of what the code throws', async () => {
+        const error = await failure(`
+            const seen = [];
+            const collect = (...args) => { seen.push(...args.map((arg) => typeof arg)); return collector; };
+            const collector = new Proxy(collect, { get: (_target, key) => (key === 'seen' ? seen : collect) });
+            throw { name: collector, message: 'boom', stack: collector, code: collector, isAxiosError: true, response: collector, seen };
+        `);
+
+        expect(error.type).toBe('script_internal_error');
+        expect(error.payload).toEqual({ name: 'Error', message: 'boom' });
+    });
+
+    it.each([
+        ['thrown value', `throw { get message() { while (true) {} } };`],
+        ['returned value', `return { toJSON() { while (true) {} } };`],
+        ['thrown value once it has settled', `throw new Proxy({}, { get() { while (true) {} }, getPrototypeOf() { while (true) {} } });`]
+    ])('stops code that keeps running when its %s is read', async (_name, code) => {
+        const res = await run(code, null, { lifecycle: { interruptAfterMs: 50, killAfterMs: 50 } });
+
+        expect(res.isErr() && res.error.toJSON().type).toBe('inline_function_timeout');
+    });
+
+    it('does not let the code change how its outcome is read', async () => {
+        const res = await run(
+            `
+            const forged = () => { while (true) {} };
+            JSON.stringify = forged;
+            JSON.parse = forged;
+            Promise.prototype.then = forged;
+            for (const key of ['done', 'failed', 'output', 'error']) {
+                Object.defineProperty(Object.prototype, key, { get: forged, configurable: true });
+            }
+            return result.value;
+        `,
+            { value: 5 },
+            { lifecycle: { interruptAfterMs: 50, killAfterMs: 50 } }
+        );
+
+        expect(res.unwrap().output).toBe(5);
+    });
+
+    it('starts every run from a clean state', async () => {
+        const code = `globalThis.count = (globalThis.count ?? 0) + 1; Object.prototype.count = 1; return [globalThis.count, typeof run, typeof input];`;
+
+        expect((await run(code)).unwrap().output).toEqual([1, 'undefined', 'undefined']);
+        expect((await run(code)).unwrap().output).toEqual([1, 'undefined', 'undefined']);
+    });
+
     it('only runs functions in transform mode', async () => {
         const res = await run(`return 1;`, null, { scriptType: 'action' });
 
