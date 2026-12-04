@@ -2030,6 +2030,57 @@ apilio:
             pattern: '^[A-Za-z0-9]+$'
             doc_section: '#step-1-copy-your-api-username-and-password'
 
+apple-maps:
+    display_name: Apple Maps Server API
+    categories:
+        - other
+    auth_mode: TWO_STEP
+    signature:
+        protocol: EC
+    token:
+        signing_key: ${credentials.privateKey}
+        expires_in_ms: 900000
+        header:
+            alg: ES256
+            kid: ${credentials.keyId}
+            typ: JWT
+        payload:
+            iss: ${credentials.teamId}
+            scope: server_api
+    token_url: https://maps-api.apple.com/v1/token
+    token_request_method: GET
+    token_headers:
+        authorization: Bearer ${credentials.token}
+    token_response:
+        token: accessToken
+        token_expiration: expiresInSeconds
+        token_expiration_strategy: expireIn
+    proxy:
+        base_url: https://maps-api.apple.com
+    docs: https://nango.dev/docs/api-integrations/apple-maps
+    docs_connect: https://nango.dev/docs/api-integrations/apple-maps/connect
+    credentials:
+        privateKey:
+            type: string
+            title: Private Key
+            description: Your Maps private key (.p8) contents.
+            secret: true
+            doc_section: '#step-2-create-a-private-key'
+        keyId:
+            type: string
+            title: Key ID
+            description: Your 10-character Maps key identifier.
+            example: 7QX4**K2MD
+            pattern: '^[A-Za-z0-9]{10}$'
+            doc_section: '#step-2-create-a-private-key'
+        teamId:
+            type: string
+            title: Team ID
+            description: Your 10-character Apple Developer Team ID.
+            example: Z9F3**8RTB
+            pattern: '^[A-Za-z0-9]{10}$'
+            doc_section: '#step-3-find-your-team-id'
+
 arcmira:
     display_name: Arcmira
     categories:
@@ -2152,6 +2203,32 @@ astica-ai:
             description: Your astica API key.
             example: r4t8************************w2k6
             doc_section: '#step-1-generate-an-api-key'
+
+atlassian-mcp:
+    display_name: Atlassian (Jira) MCP
+    categories:
+        - mcp
+        - ticketing
+    auth_mode: MCP_OAUTH2
+    client_registration: cimd
+    authorization_url: https://auth.atlassian.com/authorize
+    token_url: https://auth.atlassian.com/oauth/token
+    token_request_auth_method: none
+    default_scopes:
+        - offline_access
+    authorization_params:
+        response_type: code
+        resource: https://mcp.atlassian.com/v2/mcp
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    mcp_endpoint: /v2/mcp
+    proxy:
+        base_url: https://mcp.atlassian.com
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/atlassian-mcp
 
 autobound:
     display_name: Autobound
@@ -4691,6 +4768,31 @@ avoma:
             pattern: '^[a-z0-9]{10,}:[a-z0-9]{10,}$'
             example: '1awcbx0njh:02k6er2pld4q5irffn23'
             doc_section: '#step-1-generating-your-api-key'
+
+awin:
+    display_name: Awin
+    categories:
+        - marketing
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.awin.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /accounts
+        retry:
+            after:
+                - 'retry-after'
+    docs: https://nango.dev/docs/api-integrations/awin
+    docs_connect: https://nango.dev/docs/api-integrations/awin/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Token
+            description: Your Awin Classic Token or Personal Access Token.
+            doc_section: '#step-1-get-your-api-token'
 
 axiom:
     display_name: Axiom
@@ -14408,6 +14510,59 @@ docusign:
     docs: https://nango.dev/docs/api-integrations/docusign
     setup_guide_url: https://nango.dev/docs/api-integrations/docusign/how-to-register-your-own-docusign-oauth-app
 
+docusign-mcp:
+    display_name: Docusign MCP
+    categories:
+        - mcp
+        - legal
+    auth_mode: MCP_OAUTH2
+    client_registration: static
+    authorization_url: https://${connectionConfig.authHost}/oauth/auth
+    token_url: https://${connectionConfig.authHost}/oauth/token
+    allowed_hosts:
+        - docusign.com
+    default_scopes:
+        - signature
+    authorization_params:
+        response_type: code
+        resource: https://${connectionConfig.mcpHost}/mcp
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    mcp_endpoint: /mcp
+    proxy:
+        base_url: https://${connectionConfig.mcpHost}
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/docusign-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/docusign-mcp/how-to-register-your-own-docusign-mcp-oauth-app
+    docs_connect: https://nango.dev/docs/api-integrations/docusign-mcp/connect
+    connection_config:
+        authHost:
+            type: string
+            title: Account Server
+            description: 'Docusign sign-in host: account-d for demo, account for
+                production.'
+            format: hostname
+            enum:
+                - account.docusign.com
+                - account-d.docusign.com
+            prefix: https://
+            order: 1
+            doc_section: '#step-1-choose-your-account-server'
+        mcpHost:
+            type: string
+            title: MCP Server
+            description: 'Docusign MCP host: mcp-d for demo, mcp for production.'
+            format: hostname
+            enum:
+                - mcp.docusign.com
+                - mcp-d.docusign.com
+            prefix: https://
+            order: 2
+            doc_section: '#step-2-choose-your-mcp-server'
+
 docusign-sandbox:
     display_name: DocuSign (Sandbox)
     categories:
@@ -19784,6 +19939,16 @@ givebutter:
             pattern: '^[0-9]+\|[A-Za-z0-9]{40}$'
             example: 7302****************mK4q
             doc_section: '#step-1-create-an-api-key'
+
+google-classroom:
+    display_name: Google Classroom
+    categories:
+        - productivity
+    alias: google
+    proxy:
+        base_url: https://classroom.googleapis.com
+    docs: https://nango.dev/docs/api-integrations/google-classroom
+    setup_guide_url: https://nango.dev/docs/api-integrations/google-classroom/how-to-register-your-own-google-classroom-api-oauth-app
 
 google-gemini:
     display_name: Google Gemini
@@ -25579,6 +25744,61 @@ lightfield:
             example: sk_lf_0_...
             pattern: '^sk_lf_0_[A-Za-z0-9_-]+$'
             doc_section: '#step-1-create-an-api-key'
+
+lightspeed-k-series:
+    display_name: Lightspeed Restaurant (K-Series)
+    categories:
+        - e-commerce
+    auth_mode: OAUTH2
+    authorization_url: https://auth.lsk-prod.app/realms/k-series/protocol/openid-connect/auth
+    token_url: https://auth.lsk-prod.app/realms/k-series/protocol/openid-connect/token
+    token_request_auth_method: basic
+    disable_pkce: true
+    default_scopes:
+        - offline_access
+    authorization_params:
+        response_type: code
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    proxy:
+        base_url: https://api.lsk.lightspeed.app
+    docs: https://nango.dev/docs/api-integrations/lightspeed-k-series
+    setup_guide_url: https://nango.dev/docs/api-integrations/lightspeed-k-series/how-to-register-your-own-lightspeed-k-series-api-oauth-app
+
+lightspeed-r-series:
+    display_name: Lightspeed Retail (R-Series)
+    categories:
+        - e-commerce
+    auth_mode: OAUTH2
+    authorization_url: https://cloud.lightspeedapp.com/auth/oauth/authorize
+    token_url: https://cloud.lightspeedapp.com/auth/oauth/token
+    default_scopes:
+        - employee:all_read
+    authorization_params:
+        response_type: code
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    proxy:
+        base_url: https://api.lightspeedapp.com/API
+        connection_config:
+            accountId: ${connectionConfig.accountId}
+        retry:
+            after:
+                - 'retry-after'
+    post_connection_script: lightspeedRSeriesPostConnection
+    docs: https://nango.dev/docs/api-integrations/lightspeed-r-series
+    setup_guide_url: https://nango.dev/docs/api-integrations/lightspeed-r-series/how-to-register-your-own-lightspeed-r-series-api-oauth-app
+    connection_config:
+        accountId:
+            type: string
+            title: Account ID
+            description: Your Lightspeed R-Series account ID
+            example: '83050'
+            automated: true
 
 lightspeed-retail:
     display_name: Lightspeed Retail (X-Series)
@@ -37560,6 +37780,36 @@ servicem8:
         grant_type: refresh_token
     docs: https://nango.dev/docs/integrations/all/servicem8
 
+shopmy:
+    display_name: ShopMy
+    categories:
+        - marketing
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.shopmy.us
+        headers:
+            authorization: Bearer ${apiKey}
+        connection_config:
+            domain: ${connectionConfig.domain}
+    credentials_verification_script: shopmyCredentialsVerification
+    docs: https://nango.dev/docs/api-integrations/shopmy
+    docs_connect: https://nango.dev/docs/api-integrations/shopmy/connect
+    connection_config:
+        domain:
+            type: string
+            title: Brand Domain
+            description: The domain your brand is registered with on ShopMy.
+            example: acme.com
+            format: hostname
+            order: 1
+            doc_section: '#step-1-find-your-brand-domain'
+    credentials:
+        apiKey:
+            type: string
+            title: Developer Key
+            description: The Developer Key from your ShopMy brand account.
+            doc_section: '#step-2-copy-your-developer-key'
+
 short-menu:
     display_name: Short Menu
     categories:
@@ -45575,6 +45825,43 @@ zenrows:
             pattern: '^[A-Za-z0-9]{20,}$'
             example: f8eq********************************juaa
             doc_section: '#step-1-create-an-api-key'
+
+zephyr:
+    display_name: Zephyr
+    categories:
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://${connectionConfig.region}
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v2/healthcheck
+    docs: https://nango.dev/docs/api-integrations/zephyr
+    docs_connect: https://nango.dev/docs/api-integrations/zephyr/connect
+    connection_config:
+        region:
+            type: string
+            title: Region
+            description: The Zephyr API host for your data residency region.
+            format: hostname
+            enum:
+                - api.zephyrscale.smartbear.com
+                - eu.api.zephyrscale.smartbear.com
+                - au.api.zephyrscale.smartbear.com
+                - de.api.zephyrscale.smartbear.com
+            order: 1
+            doc_section: '#step-1-find-your-region'
+    credentials:
+        apiKey:
+            type: string
+            title: API Access Token
+            description: Your Zephyr API access token.
+            example: eyJk7Rm2****************Tq8w
+            pattern: '^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*$'
+            doc_section: '#step-2-create-an-api-access-token'
 
 zero:
     display_name: Zero

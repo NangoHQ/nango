@@ -95,3 +95,5 @@ export { default as statuspalCredentialsVerification } from './providers/statusp
 export { default as deeplCredentialsVerification } from './providers/deepl/credentials-verification.js';
 export { default as shortpixelCredentialsVerification } from './providers/shortpixel/credentials-verification.js';
 export { default as stackbyCredentialsVerification } from './providers/stackby/credentials-verification.js';
+export { default as lightspeedRSeriesPostConnection } from './providers/lightspeed-r-series/post-connection.js';
+export { default as shopmyCredentialsVerification } from './providers/shopmy/credentials-verification.js';
