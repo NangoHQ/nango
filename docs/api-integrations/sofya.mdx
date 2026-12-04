@@ -1,0 +1,90 @@
+---
+title: 'Sofya'
+sidebarTitle: 'Sofya'
+description: 'Integrate your application with the Sofya API'
+---
+
+Sofya ([sofya.co](https://sofya.co)) is a web search, fetch, extract and research API for AI agents.
+
+## 🚀 Quickstart
+
+Connect to Sofya with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _Sofya_.
+    </Step>
+    <Step id="authorize-sofya" title="Authorize Sofya">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your Sofya API key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-sofya-api" title="Call the Sofya API">
+    Let's make your first request to the Sofya API (search the web). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl -X POST "https://api.nango.dev/proxy/v1/search" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>" \
+              -H "Content-Type: application/json" \
+              -d '{"query": "latest Node.js LTS release", "max_results": 3, "search_depth": "snippets"}'
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.post({
+            endpoint: '/v1/search',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>',
+            data: {
+                query: 'latest Node.js LTS release',
+                max_results: 3,
+                search_depth: 'snippets'
+            }
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Sofya integration guides
+
+- [How do I link my account?](/api-integrations/sofya/connect)  
+Create a Sofya API key to connect your account.
+
+Official docs: [Sofya API reference](https://sofya.co/docs)
+
+<Note>
+Search, fetch, extract and research calls spend credits from the connected Sofya account. `GET /v1/billing/balance` is free and returns the credits left.
+</Note>
+
+## 🧩 Pre-built syncs & actions for Sofya
+
+Enable them in your dashboard. Extend and customize to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/sofya/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---

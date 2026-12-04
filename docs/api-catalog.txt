@@ -5,7 +5,7 @@
 - [OpenAPI spec](https://nango.dev/docs/spec.yaml): Exact HTTP API schemas for code generation or typed clients.
 - [Docs MCP server](https://nango.dev/docs/mcp): Live docs context without authentication. The Management MCP server includes the same docs tools.
 
-Provider count: 1695
+Provider count: 1696
 
 URL patterns:
 - Main provider page: https://nango.dev/docs/api-integrations/{slug}.md
@@ -1442,6 +1442,7 @@ URL patterns:
 | `snowflake` | Snowflake | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/snowflake.md) | [connect](https://nango.dev/docs/api-integrations/snowflake/connect.md) | [setup](https://nango.dev/docs/api-integrations/snowflake/how-to-register-your-own-snowflake-api-oauth-app.md) | dev-tools |
 | `snowflake-jwt` | Snowflake (JWT) | JWT | [docs](https://nango.dev/docs/api-integrations/snowflake-jwt.md) | [connect](https://nango.dev/docs/api-integrations/snowflake-jwt/connect.md) |  | dev-tools |
 | `sociality-mcp` | Sociality (MCP) | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/sociality-mcp.md) |  |  | marketing, mcp |
+| `sofya` | Sofya | API_KEY | [docs](https://nango.dev/docs/api-integrations/sofya.md) | [connect](https://nango.dev/docs/api-integrations/sofya/connect.md) |  | search, dev-tools |
 | `sophos-central` | Sophos Central | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/sophos-central.md) | [connect](https://nango.dev/docs/api-integrations/sophos-central/connect.md) |  | dev-tools |
 | `spendesk` | Spendesk | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/spendesk.md) |  | [setup](https://nango.dev/docs/api-integrations/spendesk/how-to-register-your-own-spendesk-api-oauth-app.md) | accounting, invoicing |
 | `splitwise` | Splitwise | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/splitwise.md) |  |  | payment, social |
