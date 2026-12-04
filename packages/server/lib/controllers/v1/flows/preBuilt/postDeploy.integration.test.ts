@@ -1,10 +1,10 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { getSyncConfigRaw, remoteFileService, seeders } from '@nangohq/shared';
 
 import db from '../../../../../../database/lib/index.js';
 import flowService from '../../../../services/flow.service.js';
-import { isError, isSuccess, runServer, shouldBeProtected } from '../../../../utils/tests.js';
+import { isError, isSuccess, runServer, setCatalogSyncLocation, shouldBeProtected } from '../../../../utils/tests.js';
 
 let api: Awaited<ReturnType<typeof runServer>>;
 
@@ -16,6 +16,9 @@ describe(`POST ${endpoint}`, () => {
     });
     afterAll(() => {
         api.server.close();
+    });
+    afterEach(() => {
+        vi.restoreAllMocks();
     });
 
     it('should be protected', async () => {
@@ -114,6 +117,45 @@ describe(`POST ${endpoint}`, () => {
             updated_at: expect.any(Date),
             version: template.version,
             webhook_subscriptions: null
+        });
+    });
+
+    describe('copies the sync files', () => {
+        const deploy = async (providerConfigKey: string) => {
+            const copy = vi.spyOn(remoteFileService, 'copy').mockResolvedValue('_LOCAL_FILE_');
+            const { env, apiKey } = await seeders.seedAccountEnvAndUser();
+            await seeders.createConfigSeed(env, providerConfigKey, providerConfigKey);
+            const res = await api.fetch(endpoint, {
+                method: 'POST',
+                query: { env: 'dev' },
+                token: apiKey.secret,
+                body: { providerConfigKey, scriptName: 'tables', type: 'sync' }
+            });
+            isSuccess(res.json);
+            return copy.mock.calls.map(([args]) => args.sourcePath);
+        };
+
+        it('from their location in the catalog', async () => {
+            const location = { js: 'templates-zero/airtable/syncs/tables/a1b2c3.cjs', ts: 'templates-zero/airtable/syncs/tables/a1b2c3.ts' };
+            setCatalogSyncLocation('airtable', 'tables', location);
+
+            expect(await deploy('airtable')).toStrictEqual([location.js, location.ts]);
+        });
+
+        it("of an alias from its target's location", async () => {
+            const location = { js: 'templates-zero/airtable/syncs/tables/a1b2c3.cjs', ts: 'templates-zero/airtable/syncs/tables/a1b2c3.ts' };
+            setCatalogSyncLocation('airtable-pat', 'tables', location);
+
+            expect(await deploy('airtable-pat')).toStrictEqual([location.js, location.ts]);
+        });
+
+        it('from the provider folder when the catalog has no location', async () => {
+            setCatalogSyncLocation('airtable', 'tables', undefined);
+
+            expect(await deploy('airtable')).toStrictEqual([
+                'templates-zero/airtable/build/airtable_syncs_tables.cjs',
+                'templates-zero/airtable/syncs/tables.ts'
+            ]);
         });
     });
 });
