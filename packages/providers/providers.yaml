@@ -38650,6 +38650,31 @@ snowflake-jwt:
             secret: true
             doc_section: '#step-4-generating-your-private-key'
 
+specstream:
+    display_name: SpecStream
+    categories:
+        - search
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.specstream.ai
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/me
+    docs: https://nango.dev/docs/api-integrations/specstream
+    docs_connect: https://nango.dev/docs/api-integrations/specstream/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your SpecStream API key.
+            pattern: '^ss_(live|test)_[A-Za-z0-9_-]+$'
+            example: ss_live_1a2b********************3c4d
+            doc_section: '#step-1-create-an-api-key'
+
 spendesk:
     display_name: Spendesk
     categories:
