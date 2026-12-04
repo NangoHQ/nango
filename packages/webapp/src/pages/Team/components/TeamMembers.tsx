@@ -229,7 +229,7 @@ export const TeamMembers: React.FC = () => {
                                                 </div>
                                                 {globalEnv.isHosted ? (
                                                     <p className="text-body-small-regular text-text-secondary">
-                                                        This role is treated as Full access. Roles need Enterprise or Nango Cloud.{' '}
+                                                        This role is treated as Account admin. Roles need Enterprise or Nango Cloud.{' '}
                                                         <LinkButton asChild size="sm">
                                                             <a href={SELF_HOSTED_UPGRADE_URL} target="_blank" rel="noopener noreferrer">
                                                                 Contact us
@@ -239,7 +239,7 @@ export const TeamMembers: React.FC = () => {
                                                     </p>
                                                 ) : (
                                                     <p className="text-body-small-regular text-text-secondary">
-                                                        This role is treated as Full access.{' '}
+                                                        This role is treated as Account admin.{' '}
                                                         <LinkButton asChild size="sm">
                                                             <Link to="/team/billing#plans">Add the Growth add-on</Link>
                                                         </LinkButton>{' '}
@@ -353,5 +353,5 @@ const EnvironmentAccessBadge: React.FC<{ environmentIds: number[] | null }> = ({
 };
 
 export const RoleBadge: React.FC<{ role: Role }> = ({ role }) => {
-    return <Badge variant="outline">{roles.find(({ value }) => value === role)?.label ?? 'Full access'}</Badge>;
+    return <Badge variant="outline">{roles.find(({ value }) => value === role)?.label ?? 'Account admin'}</Badge>;
 };

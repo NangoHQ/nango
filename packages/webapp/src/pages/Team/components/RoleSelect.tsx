@@ -11,7 +11,7 @@ import { globalEnv } from '@/utils/env';
 import type { Role } from '@nangohq/types';
 
 export const roles: { value: Role; label: string; description: string }[] = [
-    { value: 'administrator', label: 'Full access', description: 'Full access to all environments.' },
+    { value: 'administrator', label: 'Account admin', description: 'Full access to all environments, the team, billing and environment management.' },
     {
         value: 'production_support',
         label: 'Support',
@@ -84,7 +84,7 @@ export const RoleSelect: React.FC<{
                             <span className="text-text-secondary text-body-small-regular whitespace-normal">
                                 {globalEnv.isHosted ? (
                                     <>
-                                        Roles other than Full access need Enterprise or Nango Cloud.{' '}
+                                        Roles other than Account admin need Enterprise or Nango Cloud.{' '}
                                         <span className="text-text-link inline-flex items-center gap-0.5">
                                             Contact us
                                             <ArrowUpRight className="size-3.5" />
@@ -92,7 +92,7 @@ export const RoleSelect: React.FC<{
                                     </>
                                 ) : (
                                     <>
-                                        Add the <span className="text-text-link">Growth add-on</span> to use roles other than Full access.
+                                        Add the <span className="text-text-link">Growth add-on</span> to use roles other than Account admin.
                                     </>
                                 )}
                             </span>
