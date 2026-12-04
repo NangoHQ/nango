@@ -1,9 +1,9 @@
-import { authorize, issuedGrant, ROLES, targetForScope } from '@nangohq/authz';
+import { authorize, isEnvironmentRole, issuedGrant, limitToEnvironments, ROLES, targetForScope } from '@nangohq/authz';
 import { flagHasPlan, flags } from '@nangohq/utils';
 
 import type { RequestLocals } from '../utils/express.js';
 import type { Grant, Principal, PrincipalSubject, Scope, ScopeSelector, WhereSelector } from '@nangohq/authz';
-import type { ApiKeyPrincipal, Role } from '@nangohq/types';
+import type { ApiKeyPrincipal, DBUser, Role } from '@nangohq/types';
 
 function rbacApplies(locals: { plan?: { has_rbac: boolean } | null }): boolean {
     if (!flags.hasAuthRoles) {
@@ -56,7 +56,7 @@ export function buildPrincipal(locals: Partial<RequestLocals>): Principal | null
         return {
             subject: { type: 'user', id: String(user.id), display: user.email },
             accountId: account.id,
-            grants: grantsForRole(user.role, locals.plan)
+            grants: grantsForUser(user, locals.plan)
         };
     }
 
@@ -71,6 +71,22 @@ export function buildPrincipal(locals: Partial<RequestLocals>): Principal | null
 /** Administrator grants when RBAC does not apply. */
 export function grantsForRole(role: Role, plan?: { has_rbac: boolean } | null): readonly Grant[] {
     return ROLES[rbacApplies({ plan: plan ?? null }) ? role : 'administrator'];
+}
+
+/**
+ * A user's grants. An environment role applies only in the user's listed environments, and in none without a list.
+ * Other roles ignore the list. Nothing is limited when RBAC does not apply, because every user is then an administrator.
+ */
+export function grantsForUser(user: Pick<DBUser, 'role' | 'environment_ids'>, plan?: { has_rbac: boolean } | null): readonly Grant[] {
+    const grants = grantsForRole(user.role, plan);
+    if (!rbacApplies({ plan: plan ?? null }) || !isEnvironmentRole(user.role)) {
+        return grants;
+    }
+    // Fail closed: an empty list would otherwise mean no limit.
+    if (!user.environment_ids || user.environment_ids.length === 0) {
+        return [];
+    }
+    return limitToEnvironments(grants, user.environment_ids);
 }
 
 /** `buildPrincipal`, computed once per request and kept on locals for later handlers. */

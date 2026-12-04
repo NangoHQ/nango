@@ -17,7 +17,8 @@ export const auditMemberInvited = auditable<PostInvite>({
         Array.isArray(req.body.emails)
             ? req.body.emails.map((email) => makeTarget('member', email, email)).filter((t): t is AuditTarget => Boolean(t))
             : undefined,
-    metadata: (req) => omitUndefined({ role: nonEmptyString(req.body.role) })
+    // An invite without a list has no limit, so there is nothing to record.
+    metadata: (req) => omitUndefined({ role: nonEmptyString(req.body.role), environmentIds: environmentIdsMetadata(req.body.environment_ids) ?? undefined })
 });
 
 // Accept/decline run under webAuth, so the acting user IS the invited member — the actor is resolved
@@ -56,7 +57,9 @@ export const auditMemberRoleChanged = auditable<PatchTeamUser>({
         }
         return omitUndefined({
             toRole: nonEmptyString(role),
-            fromRole: fromRole ? fromRole : undefined
+            fromRole: fromRole ? fromRole : undefined,
+            // Changing away from an environment role clears the list; fromRole and toRole already show that.
+            environmentIds: environmentIdsMetadata(req.body.environment_ids)
         });
     }
 });
@@ -75,4 +78,19 @@ async function invitingAccount(req: Request<{ id: string }>): Promise<{ id: numb
         return undefined;
     }
     return (await accountService.getAccountById(db.knex, invitation.account_id)) ?? undefined;
+}
+
+/**
+ * The requested environment list, as recorded on the audit event. null means the limit was removed,
+ * matching how an empty list is stored.
+ */
+function environmentIdsMetadata(value: unknown): number[] | null | undefined {
+    if (value === null || (Array.isArray(value) && value.length === 0)) {
+        return null;
+    }
+    // Same rules as the endpoints, so an invalid list is never recorded.
+    if (Array.isArray(value) && value.length <= 100 && value.every((id) => Number.isInteger(id) && (id as number) > 0)) {
+        return value as number[];
+    }
+    return undefined;
 }

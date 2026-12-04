@@ -1,20 +1,38 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
+import { isEnvironmentRole } from '@nangohq/authz';
+
 import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger, SelectValue } from '@/components/ui/Select';
+import { useMeta } from '@/hooks/useMeta';
 import { SELF_HOSTED_UPGRADE_URL } from '@/hooks/usePlan';
 import { globalEnv } from '@/utils/env';
 
 import type { Role } from '@nangohq/types';
 
 export const roles: { value: Role; label: string; description: string }[] = [
-    { value: 'administrator', label: 'Full access', description: 'Full access to all environments.' },
+    { value: 'administrator', label: 'Account admin', description: 'Full access to all environments, the team, billing and environment management.' },
     {
         value: 'production_support',
         label: 'Support',
         description: 'Read-only access of non-sensitive data in production environments.'
     },
-    { value: 'development_full_access', label: 'Contributor', description: 'Full access to non-production environments.' }
+    { value: 'development_full_access', label: 'Contributor', description: 'Full access to non-production environments.' },
+    {
+        value: 'environment_admin',
+        label: 'Environment admin',
+        description: 'Full access to the selected environments. No team, billing or environment management.'
+    },
+    {
+        value: 'environment_reader',
+        label: 'Environment reader',
+        description: 'Read-only access to the selected environments, including secrets and credentials.'
+    },
+    {
+        value: 'environment_viewer',
+        label: 'Environment viewer',
+        description: 'Read-only access to the selected environments, without secrets or credentials.'
+    }
 ];
 
 export const RoleSelect: React.FC<{
@@ -24,6 +42,9 @@ export const RoleSelect: React.FC<{
     triggerClassName?: string;
 }> = ({ value, onChange, hasRBAC = true, triggerClassName = 'w-40' }) => {
     const navigate = useNavigate();
+    const { data: meta } = useMeta();
+    // Environment roles roll out behind a feature flag. A member who already has one keeps seeing it.
+    const available = roles.filter(({ value: v }) => !isEnvironmentRole(v) || meta?.data.environmentRoles || v === value);
 
     return (
         <Select
@@ -45,7 +66,7 @@ export const RoleSelect: React.FC<{
                 <SelectValue placeholder="Select a role">{roles.find((r) => r.value === value)?.label}</SelectValue>
             </SelectTrigger>
             <SelectContent align="start" className="p-0">
-                {roles.map(({ value: v, label, description }) => {
+                {available.map(({ value: v, label, description }) => {
                     const locked = !hasRBAC && v !== 'administrator';
                     return (
                         <SelectItem key={v} value={v} className="h-fit p-2 pr-6" disabled={locked}>
@@ -63,7 +84,7 @@ export const RoleSelect: React.FC<{
                             <span className="text-text-secondary text-body-small-regular whitespace-normal">
                                 {globalEnv.isHosted ? (
                                     <>
-                                        Support and Contributor roles need Enterprise or Nango Cloud.{' '}
+                                        Roles other than Account admin need Enterprise or Nango Cloud.{' '}
                                         <span className="text-text-link inline-flex items-center gap-0.5">
                                             Contact us
                                             <ArrowUpRight className="size-3.5" />
@@ -71,7 +92,7 @@ export const RoleSelect: React.FC<{
                                     </>
                                 ) : (
                                     <>
-                                        Add the <span className="text-text-link">Growth add-on</span> to use Support and Contributor roles.
+                                        Add the <span className="text-text-link">Growth add-on</span> to use roles other than Account admin.
                                     </>
                                 )}
                             </span>
