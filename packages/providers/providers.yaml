@@ -28901,6 +28901,34 @@ netdocuments:
                 - can.netdocuments.com
             doc_section: '#step-1-find-your-data-center'
 
+netlify:
+    display_name: Netlify
+    categories:
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.netlify.com
+        headers:
+            authorization: Bearer ${apiKey}
+        retry:
+            at:
+                - 'x-ratelimit-reset'
+            remaining: 'x-ratelimit-remaining'
+        verification:
+            method: GET
+            endpoints:
+                - /api/v1/user
+    docs: https://nango.dev/docs/api-integrations/netlify
+    docs_connect: https://nango.dev/docs/api-integrations/netlify/connect
+    credentials:
+        apiKey:
+            type: string
+            title: Personal Access Token
+            description: Your Netlify personal access token.
+            pattern: '^[A-Za-z0-9_-]+$'
+            example: nfp_Xq7K****************************m2Rd
+            doc_section: '#step-1-create-a-personal-access-token'
+
 netsapiens:
     display_name: NetSapiens
     categories:

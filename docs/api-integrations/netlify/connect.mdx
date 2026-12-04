@@ -1,0 +1,38 @@
+---
+title: 'Netlify - How do I link my account?'
+sidebarTitle: 'Netlify'
+---
+
+## Overview
+
+To authenticate with Netlify, you need:
+
+1. **Personal Access Token** — a personal access token from your Netlify user settings.
+
+This guide will show you how to create it.
+
+### Prerequisites
+
+- A Netlify account. If you don't have one, [sign up](https://app.netlify.com/signup) for free.
+
+### Step 1: Create a personal access token
+
+1. Sign in to Netlify and open [User settings > Applications](https://app.netlify.com/user/applications#personal-access-tokens).
+2. Under **Personal access tokens**, click **New access token**.
+3. Enter a description that helps you recognize the token later.
+4. Choose an **Expiration**.
+5. Click **Generate token**.
+
+<img src="/api-integrations/netlify/create_token.png" alt="Netlify Create a new personal access token page with the description field, the Expiration menu and the Generate token button" />
+
+6. Copy the token. New tokens start with `nfp_`, but older tokens may not. You will not be able to view it again.
+
+### Step 2: Enter your personal access token in the Connect UI
+
+1. Open the form where you need to authenticate with Netlify.
+2. Enter your token in the **Personal Access Token** field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/netlify/form.png" alt="Netlify Connect UI form with the Personal Access Token field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Netlify.
