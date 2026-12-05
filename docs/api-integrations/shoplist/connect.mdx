@@ -1,0 +1,33 @@
+---
+title: 'Shoplist - How do I link my account?'
+sidebarTitle: 'Shoplist'
+---
+
+## Overview
+
+To authenticate with Shoplist, you need:
+
+1. **API Key** — a team API key you create in Shoplist settings.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A Shoplist account where you are a team owner. If you don't have one, [sign up](https://app.shoplist.co/sign-up); API access is part of the free plan.
+
+### Step 1: Create an API key
+
+1. Sign in to [Shoplist](https://app.shoplist.co), choose your team, and open **Settings → API keys**.
+2. Click **Create key**.
+3. Enter a name for the key (for example, `nango-integration`) and choose the scopes your integration needs, such as `stores:read` and `usage:read`.
+4. Copy the key. Shoplist shows the full key only once, so store it somewhere safe. Keys start with `sl_live_`.
+
+For more details, see [Shoplist authentication](https://shoplist.co/docs/authentication).
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Shoplist.
+2. Paste your key in the **API Key** field.
+3. Submit the form, and you should be successfully authenticated.
+
+You are now connected to Shoplist.
