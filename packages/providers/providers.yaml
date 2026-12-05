@@ -18701,6 +18701,31 @@ fraudlabs-pro:
             example: Q7XK************************3M9P
             doc_section: '#step-1-copy-your-api-key'
 
+foxapis:
+    display_name: FoxAPIs
+    categories:
+        - search
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.foxapis.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/util/platforms
+    docs: https://nango.dev/docs/api-integrations/foxapis
+    docs_connect: https://nango.dev/docs/api-integrations/foxapis/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your FoxAPIs API key.
+            pattern: '^fxp_[A-Za-z0-9_]{16,}$'
+            example: fxp_live_****************************
+            doc_section: '#step-1-copy-your-api-key'
+
 freeagent:
     display_name: FreeAgent
     categories:
