@@ -73,7 +73,8 @@ export async function runnerAuth(taskId: string, props: NangoProps): Promise<{ n
         res: {
             environmentId: props.environmentId,
             connectionId: props.nangoConnectionId,
-            ...(props.syncId ? { syncId: props.syncId } : {})
+            ...(props.syncId ? { syncId: props.syncId } : {}),
+            ...(props.agentSessionResult ? { sessionId: props.agentSessionResult.sessionId } : {})
         },
         scopes: taskScopesForScriptType(props.scriptType)
     });

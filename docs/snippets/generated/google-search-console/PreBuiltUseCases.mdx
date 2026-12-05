@@ -1,3 +1,17 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-properties` | Make the connected user's Search Console properties and permission levels available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-search-analytics` | Make finalized daily web-search performance totals available for the connected user's accessible properties, aggregated by property and Pacific calendar date. This dataset is not a query-level or page-level traffic inventory. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sitemaps` | Make sitemap submission metadata for the connected user's accessible Search Console properties available as records, including processing status and content counts. | [Sync](/guides/syncs/sync-functions) |
+| `add-property-to-account` | Add a property to the connected user's Search Console account. This does not verify ownership or create a website. | [Tool](/guides/tools/customize-tools) |
+| `get-property` | Get a Search Console property's identifier and the connected user's permission level. | [Tool](/guides/tools/customize-tools) |
+| `get-sitemap` | Get processing status, submission/download times, and content counts for one sitemap in a property. | [Tool](/guides/tools/customize-tools) |
+| `inspect-url` | Inspect Google's indexed version of a URL, returning index status, crawl and canonical information, AMP findings, and rich-result issues. This does not test a live page or request indexing. | [Tool](/guides/tools/customize-tools) |
+| `list-properties` | List the connected user's Search Console properties and permission levels. | [Tool](/guides/tools/customize-tools) |
+| `list-sitemaps` | List sitemap submissions for a property or entries in a specified sitemap index, including processing status and counts. | [Tool](/guides/tools/customize-tools) |
+| `query-search-analytics` | Query one page of search traffic metrics for a property and inclusive Pacific-time date range, with grouping, filters, aggregation, and finalized or fresh data. Google returns top available rows, not a guaranteed exhaustive export. | [Tool](/guides/tools/customize-tools) |
+| `remove-property-from-account` | Remove a property from the connected user's Search Console property set, rather than delete the website or remove its URLs from Google Search. | [Tool](/guides/tools/customize-tools) |
+| `remove-sitemap-from-property` | Remove a sitemap submission from a Search Console property without deleting its hosted file or directly removing indexed pages. | [Tool](/guides/tools/customize-tools) |
+| `submit-sitemap` | Submit a hosted sitemap URL for a Search Console property. Acknowledgment does not mean the sitemap has been downloaded, processed, or its URLs indexed. | [Tool](/guides/tools/customize-tools) |

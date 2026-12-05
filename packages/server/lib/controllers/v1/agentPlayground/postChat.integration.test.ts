@@ -420,79 +420,32 @@ describe('POST /api/v1/agent-playground/chat', () => {
         );
     });
 
-    // integrations:integration_create waits on the first-integration claim, so it only goes out when tracking is on
-    // (a PostHog client is configured) and arrives after the response. Both modes are covered.
-    describe("creates only the pre-made prompt's integration, on Nango's OAuth app", () => {
-        async function startTurn() {
-            vi.spyOn(getFlags(), 'isAgentPlaygroundEnabled').mockResolvedValue(true);
-            const { user, env, account } = await seeders.seedAccountEnvAndUser();
-            const session = await authenticateUser(api, user);
-            const track = vi.spyOn(productTracking, 'track');
-            const turn = await chat(session, { messages: [userMessage("What's on my Google Calendar today?", { starterProvider: 'google-calendar' })] });
-            return { turn, track, env, account };
-        }
+    it("creates only the pre-made prompt's integration, on Nango's OAuth app", async () => {
+        vi.spyOn(getFlags(), 'isAgentPlaygroundEnabled').mockResolvedValue(true);
+        const { user, env } = await seeders.seedAccountEnvAndUser();
+        const session = await authenticateUser(api, user);
 
-        async function expectCalendarCreated(
-            turn: Awaited<ReturnType<typeof startTurn>>['turn'],
-            track: MockInstance<typeof productTracking.track>,
-            envId: number
-        ) {
-            expect(turn.status).toBe(200);
-            expect(turn.integrationSetup).toEqual({
-                provider: 'google-calendar',
-                displayName: 'Google Calendar',
-                integrationId: 'google-calendar',
-                outcome: 'created',
-                usesSharedCredentials: true
-            });
-            expect(eventsNamed(track, 'playground:integration_create')).toEqual([
-                { provider: 'google-calendar', is_success: true, is_existing: false, trigger: 'starter' }
-            ]);
-            expect(turn.text).toContain('Mock reply');
-            expect(turn.sessionCreated?.request.toolset).toBe('*');
-            const integrations = await integrationsIn(envId);
-            expect(integrations.map(({ unique_key }) => unique_key)).toEqual(['google-calendar']);
-            expect(integrations[0]?.shared_credentials_id).not.toBeNull();
-        }
+        const track = vi.spyOn(productTracking, 'track');
 
-        async function firstIntegrationAt(accountId: number): Promise<Date | null> {
-            const row = await db
-                .knex<{ id: number; first_integration_at: Date | null }>('_nango_accounts')
-                .select('first_integration_at')
-                .where({ id: accountId })
-                .first();
-            return row?.first_integration_at ?? null;
-        }
+        const turn = await chat(session, { messages: [userMessage("What's on my Google Calendar today?", { starterProvider: 'google-calendar' })] });
 
-        it('with tracking on, sends integrations:integration_create as the first integration', async () => {
-            const realClient = productTracking.client;
-            productTracking.client = { capture: vi.fn(), groupIdentify: vi.fn() } as unknown as typeof productTracking.client;
-            try {
-                const { turn, track, env, account } = await startTurn();
-                await expectCalendarCreated(turn, track, env.id);
-                await vi.waitFor(() =>
-                    expect(eventsNamed(track, 'integrations:integration_create')).toEqual([
-                        expect.objectContaining({ is_shared_credentials: true, is_playground: true, is_first_integration: true })
-                    ])
-                );
-                expect(await firstIntegrationAt(account.id)).not.toBeNull();
-            } finally {
-                productTracking.client = realClient;
-            }
+        expect(turn.status).toBe(200);
+        expect(turn.integrationSetup).toEqual({
+            provider: 'google-calendar',
+            displayName: 'Google Calendar',
+            integrationId: 'google-calendar',
+            outcome: 'created',
+            usesSharedCredentials: true
         });
-
-        it('with tracking off, sends no integrations:integration_create and claims nothing', async () => {
-            const realClient = productTracking.client;
-            productTracking.client = undefined;
-            try {
-                const { turn, track, env, account } = await startTurn();
-                await expectCalendarCreated(turn, track, env.id);
-                expect(eventsNamed(track, 'integrations:integration_create')).toEqual([]);
-                expect(await firstIntegrationAt(account.id)).toBeNull();
-            } finally {
-                productTracking.client = realClient;
-            }
-        });
+        expect(eventsNamed(track, 'playground:integration_create')).toEqual([
+            { provider: 'google-calendar', is_success: true, is_existing: false, trigger: 'starter' }
+        ]);
+        expect(eventsNamed(track, 'integrations:integration_create')).toEqual([expect.objectContaining({ is_shared_credentials: true })]);
+        expect(turn.text).toContain('Mock reply');
+        expect(turn.sessionCreated?.request.toolset).toBe('*');
+        const integrations = await integrationsIn(env.id);
+        expect(integrations.map(({ unique_key }) => unique_key)).toEqual(['google-calendar']);
+        expect(integrations[0]?.shared_credentials_id).not.toBeNull();
     });
 
     it('reuses an existing integration, and stops for one that is missing credentials', async () => {

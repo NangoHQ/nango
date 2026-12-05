@@ -1,8 +1,8 @@
 import { Combobox } from '@base-ui/react';
-import { CheckIcon, ChevronRight, MinusIcon, Search } from 'lucide-react';
+import { CheckIcon, ChevronRight, Info, MinusIcon, Search } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 
-import { LinkButton } from '@nangohq/design-system';
+import { LinkButton, Tooltip, TooltipContent, TooltipTrigger } from '@nangohq/design-system';
 
 import { Spinner } from '@/components/ui/Spinner';
 import { cn } from '@/utils/utils';
@@ -12,10 +12,14 @@ export interface FilterMenuOption {
     label: string;
     icon?: React.ReactNode;
     mono?: boolean;
+    hint?: string;
     children?: FilterMenuOption[];
 }
 
 export type FilterCheckState = 'checked' | 'indeterminate' | 'unchecked';
+
+export const toggled = <T extends string>(selected: T[], value: T): T[] =>
+    selected.includes(value) ? selected.filter((v) => v !== value) : [...selected, value];
 
 export interface FilterMenuProps {
     label: string;
@@ -141,6 +145,7 @@ export const FilterMenu: React.FC<FilterMenuProps> = ({
     const [search, setSearch] = useState('');
     const [expanded, setExpanded] = useState<Set<string>>(new Set());
     const highlighted = useRef<string | undefined>(undefined);
+    const [highlightedValue, setHighlightedValue] = useState<string | undefined>(undefined);
 
     const query = onSearchChange ? '' : search.trim().toLowerCase();
     const rows = useMemo(() => buildRows(options, expanded, query), [options, expanded, query]);
@@ -203,6 +208,7 @@ export const FilterMenu: React.FC<FilterMenuProps> = ({
             onOpenChange={handleOpenChange}
             onItemHighlighted={(value) => {
                 highlighted.current = value;
+                setHighlightedValue(value);
             }}
         >
             {trigger && <Combobox.Trigger render={trigger} />}
@@ -251,7 +257,7 @@ export const FilterMenu: React.FC<FilterMenuProps> = ({
                             {rows.map(({ option, depth, expandable }) => {
                                 const state = checkState(option.value);
                                 const groupOpen = expanded.has(option.value) || Boolean(query);
-                                return (
+                                const item = (
                                     <Combobox.Item
                                         key={option.value}
                                         value={option.value}
@@ -285,6 +291,7 @@ export const FilterMenu: React.FC<FilterMenuProps> = ({
                                         >
                                             {option.label}
                                         </span>
+                                        {option.hint && <Info aria-hidden className="size-3 shrink-0 text-icon-secondary" />}
                                         {/* `option` can't carry aria-expanded, so the group and partial states are read out as text. */}
                                         {(expandable || state === 'indeterminate') && (
                                             <span className="sr-only">
@@ -294,6 +301,18 @@ export const FilterMenu: React.FC<FilterMenuProps> = ({
                                         )}
                                         <CheckMark state={state} />
                                     </Combobox.Item>
+                                );
+                                if (!option.hint) {
+                                    return item;
+                                }
+                                // Opens on highlight, so keyboard users see the hint too.
+                                return (
+                                    <Tooltip key={option.value} open={open && highlightedValue === option.value}>
+                                        <TooltipTrigger asChild>{item}</TooltipTrigger>
+                                        <TooltipContent side="right" sideOffset={8}>
+                                            {option.hint}
+                                        </TooltipContent>
+                                    </Tooltip>
                                 );
                             })}
                             {(rows.length === 0 || error) && (

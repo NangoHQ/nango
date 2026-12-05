@@ -6,8 +6,8 @@ import * as z from 'zod/v4';
 import db from '@nangohq/database';
 import { logContextGetter } from '@nangohq/logs';
 import { records, format as recordsFormatter } from '@nangohq/records';
-import { agentSessionResultModel } from '@nangohq/shared';
-import { Err, Ok } from '@nangohq/utils';
+import { agentSessionResultModel, pubsub } from '@nangohq/shared';
+import { Err, Ok, report, useLambdaKeepWarm } from '@nangohq/utils';
 
 import { envs } from '../env.js';
 import { getAgentSession } from './agentSession.service.js';
@@ -110,6 +110,8 @@ export async function storeResult(params: ResultToStore): Promise<StoredResult> 
         return { kind: 'stored', result: { truncated: false, data } };
     }
 
+    void warmQueryLambda(params);
+
     const { shape, sample } = describeResult(data);
     return { kind: 'stored', result: { result_id: resultId, truncated: true, bytes, shape, sample, hint: STORED_RESULT_HINT } };
 }
@@ -176,6 +178,26 @@ export function decodeResultId(resultId: string): StoredResultRef | null {
         // not an id we issued
     }
     return null;
+}
+
+/**
+ * A truncated result is usually followed by a nango_query_result call, and query code runs on a Lambda
+ * tenant of its own session, so that tenant is warmed now to hide its cold start.
+ */
+async function warmQueryLambda({ plan, session, environmentId }: ResultToStore): Promise<void> {
+    if (!useLambdaKeepWarm || !plan?.lambda_tenant_isolation || plan.function_runtime !== 'lambda') {
+        return;
+    }
+    const res = await pubsub.publisher
+        .publish({
+            subject: 'lambda_keep_warm',
+            type: 'lambda_keep_warm.invoke',
+            payload: { accountId: plan.account_id, environmentId, provisionedConcurrency: 1, agentSessionId: session.id }
+        })
+        .catch((err: unknown): Result<void> => Err(err));
+    if (res.isErr()) {
+        report(new Error('lambda_keep_warm_publish_failed', { cause: res.error }), { environmentId, agentSessionId: session.id });
+    }
 }
 
 /** Never rejects: a failure is tagged on the span and reported on the tool run's log operation. */

@@ -1,3 +1,27 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-groups` | Make organization group records and their stored user memberships available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make Roam organization user records available as a replicated dataset, including identity, profile, email records, active status, and role. | [Sync](/guides/syncs/sync-functions) |
+| `add-member-to-group` | Request membership for one user without replacing the group's other members. Roam skips unknown or archived users. | [Tool](/guides/tools/customize-tools) |
+| `archive-group` | Archive a group and remove its members while retaining the group's data. This is not permanent deletion. | [Tool](/guides/tools/customize-tools) |
+| `archive-user` | Archive a user and remove their access while retaining their data. This is not permanent deletion. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-members-to-group` | Request up to 100 membership additions to one group using a native members-array update. Unresolved or archived users are skipped. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-members-from-group` | Request removal of up to 100 user memberships from one group without replacing unrelated memberships. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a group with a name and optional initial user memberships. Unknown or archived users are skipped by Roam. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Provision a Roam user with an email, name, and optional role and provisioning attributes. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Retrieve a group by its Roam Address ID, including the membership actually stored. | [Tool](/guides/tools/customize-tools) |
+| `get-schema` | Retrieve the documented definition metadata for one supported SCIM schema by its URN. | [Tool](/guides/tools/customize-tools) |
+| `get-service-provider-config` | Retrieve Roam's advertised SCIM capabilities, including PATCH and filtering support. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve one Roam user by their Person ID, including profile, email records, active status, and role. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of groups in the connected organization, including actual memberships. | [Tool](/guides/tools/customize-tools) |
+| `list-resource-types` | List the SCIM resource types supported by Roam and their discovery metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-schemas` | List the SCIM schemas supported by Roam, including core resources and Roam and enterprise-user extensions. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of users in the connected Roam organization, optionally matching an email address or SCIM filter. | [Tool](/guides/tools/customize-tools) |
+| `remove-member-from-group` | Remove one user's membership without archiving the user or the group. | [Tool](/guides/tools/customize-tools) |
+| `replace-group` | Replace a group's name and desired membership in one full-replacement request, subject to Roam's best-effort member resolution and archived-membership preservation. | [Tool](/guides/tools/customize-tools) |
+| `replace-user` | Replace a user's complete supported profile with explicit name, email, role, active status, and external identifier values. | [Tool](/guides/tools/customize-tools) |
+| `restore-user` | Reactivate an archived Roam user by setting their active status to true. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Change a group's name and/or replace its member list while leaving omitted attributes untouched. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Change selected stored user attributes, including a coordinated email change, without replacing the whole profile. | [Tool](/guides/tools/customize-tools) |

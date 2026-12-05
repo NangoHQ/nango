@@ -402,16 +402,14 @@ export const FunctionsTab: React.FC<FunctionsTabProps> = ({ integration, onFunct
     }
 
     return (
-        <div className="flex flex-col gap-3 w-full">
-            <FunctionTypeTabs
-                tabs={visibleTabs.map((tab) => ({ value: tab.value, label: tab.label, count: counts[tab.value] }))}
-                value={typeFilter}
-                onChange={(type) => {
-                    void setSelectedFunctionName(null);
-                    void setType(type);
-                }}
-            />
-
+        <FunctionTypeTabs
+            tabs={visibleTabs.map((tab) => ({ value: tab.value, label: tab.label, count: counts[tab.value] }))}
+            value={typeFilter}
+            onChange={(type) => {
+                void setSelectedFunctionName(null);
+                void setType(type);
+            }}
+        >
             <div className="flex items-center gap-2">
                 <SearchField
                     value={search || ''}
@@ -452,6 +450,6 @@ export const FunctionsTab: React.FC<FunctionsTabProps> = ({ integration, onFunct
 
             <div ref={sentinelRef} aria-hidden />
             {isFetchingNextPage && <Skeleton className="h-13 w-full" />}
-        </div>
+        </FunctionTypeTabs>
     );
 };

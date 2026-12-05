@@ -68,10 +68,10 @@ export const FunctionSchemaTabs: React.FC<FunctionSchemaTabsProps> = ({ inputSch
                     </TabsTrigger>
                 ))}
             </TabsList>
-            <TabsContent value="input">
+            <TabsContent value="input" tabIndex={0} className="focus-default">
                 {inputSchema ? <JsonSchemaTopLevelObject schema={inputSchema} /> : <CompactEmptyState>No inputs.</CompactEmptyState>}
             </TabsContent>
-            <TabsContent value="output">
+            <TabsContent value="output" tabIndex={0} className="focus-default">
                 {outputSchemas.length > 0 ? (
                     <Navigation defaultValue={outputSchemas[0]?.name ?? ''} orientation="horizontal">
                         {outputSchemas.length > 1 && (
@@ -114,7 +114,7 @@ function countFields(schemas: JSONSchema7[]): number | null {
 }
 
 export const CompactEmptyState: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-    <EmptyCard className="h-24 min-h-0 p-3">
+    <EmptyCard className="h-24 p-3">
         <span className="type-label-sm text-text-secondary">{children}</span>
     </EmptyCard>
 );

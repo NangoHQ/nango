@@ -1,3 +1,24 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-groups` | Make directory group identities and metadata available as a replicated dataset. Records intentionally do not claim to contain membership lists. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make IAM Identity Center user identity and profile records available as a replicated dataset. Group membership is not inferred from absent profile fields. | [Sync](/guides/syncs/sync-functions) |
+| `add-member-to-group` | Add one existing user to an existing directory group without replacing other memberships. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-members-to-group` | Add up to 100 existing users to one directory group using the provider's native multiple-member operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-members-from-group` | Remove up to 100 explicitly identified user memberships from one directory group using a native aggregate operation. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a directory group, optionally assigning an external identifier and up to 100 initial user members. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create an IAM Identity Center user with identity, contact, and organizational attributes. Group membership is managed separately. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Delete an existing directory group by ID. No restoration capability is provided by this contract. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Delete an existing IAM Identity Center user by ID. This is deletion, not administrative deactivation; no restore is offered by this contract. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Retrieve a directory group's identity and metadata by ID. AWS does not return its actual member list through this read. | [Tool](/guides/tools/customize-tools) |
+| `get-service-provider-config` | Retrieve read-only SCIM implementation capabilities and advertised authentication schemes for the connected directory. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve one IAM Identity Center user's current identity, contact, and enterprise profile by ID. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | Return one page of directory groups, optionally matched by display name, external ID, user membership, or a particular group-user association. | [Tool](/guides/tools/customize-tools) |
+| `list-resource-types` | List the SCIM resource types supported by the connected IAM Identity Center directory, including endpoints and schema extensions. | [Tool](/guides/tools/customize-tools) |
+| `list-schemas` | List supported SCIM schema definitions, including nested attribute types, mutability, requiredness, and canonical values. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | Return one page of users, optionally matched by login name, external ID, group membership, or a specific user-manager relationship. | [Tool](/guides/tools/customize-tools) |
+| `remove-member-from-group` | Remove one specified user-group association without deleting either resource or requesting removal of unspecified members. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Partially modify a group's display name or external provisioning identifier without changing its members. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially modify a user's identity, administrative active status, contact details, or enterprise attributes without replacing the entire profile. | [Tool](/guides/tools/customize-tools) |
+| `update-user-by-replacement` | Overwrite an existing user's writable profile with a supplied replacement. Unlike a partial update, omitted optional attributes are not requested to be preserved. | [Tool](/guides/tools/customize-tools) |

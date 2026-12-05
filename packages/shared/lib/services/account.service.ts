@@ -3,7 +3,6 @@ import { Err, FixedSizeMap, flagHasPlan, getLogger, isCloud, metrics, Ok, report
 
 import { envs } from '../env.js';
 import { LogActionEnum } from '../models/Telemetry.js';
-import { conversionAdvertising } from '../utils/conversionAdvertising.js';
 import { getEncryptionManager } from '../utils/encryption.manager.js';
 import errorManager, { ErrorSourceEnum } from '../utils/error.manager.js';
 import { productTracking } from '../utils/productTracking.js';
@@ -351,12 +350,7 @@ class AccountService {
         const account = await db.knex.transaction(async (trx) => {
             const emailTeamName = emailToTeamName({ email });
             const teamName = `${emailTeamName || name}'s Team`;
-            // Google attribution belongs to the signup event only.
-            const storedAdvertising = advertising?.advertising_google_click_id ? conversionAdvertising(advertising) : advertising;
-            const result = await trx
-                .from<DBTeam>(`_nango_accounts`)
-                .insert({ name: teamName, found_us: foundUs, ...(storedAdvertising ? { signup_advertising: storedAdvertising } : {}) })
-                .returning('*');
+            const result = await trx.from<DBTeam>(`_nango_accounts`).insert({ name: teamName, found_us: foundUs }).returning('*');
 
             if (!result[0]) {
                 trx.rollback();
