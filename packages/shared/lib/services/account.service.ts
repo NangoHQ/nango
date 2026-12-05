@@ -350,10 +350,7 @@ class AccountService {
         const account = await db.knex.transaction(async (trx) => {
             const emailTeamName = emailToTeamName({ email });
             const teamName = `${emailTeamName || name}'s Team`;
-            const result = await trx
-                .from<DBTeam>(`_nango_accounts`)
-                .insert({ name: teamName, found_us: foundUs, ...(advertising ? { signup_advertising: advertising } : {}) })
-                .returning('*');
+            const result = await trx.from<DBTeam>(`_nango_accounts`).insert({ name: teamName, found_us: foundUs }).returning('*');
 
             if (!result[0]) {
                 trx.rollback();

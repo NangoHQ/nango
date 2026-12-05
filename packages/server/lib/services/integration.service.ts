@@ -2,7 +2,6 @@ import db from '@nangohq/database';
 import {
     configService,
     connectionService,
-    firstIntegrationProperties,
     getGlobalWebhookReceiveUrl,
     getProvider,
     getProviders,
@@ -29,32 +28,21 @@ import type { McpClientRegistration } from './mcpClientRegistration.js';
 import type { AnalyticsEventProperties, DBCreateIntegration, DBEnvironment, DBTeam, IntegrationConfig, Provider, ProviderMcpOAUTH2 } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 
-/**
- * Fire and forget: an account's first integration is a conversion, so the event first looks up whether this is it
- * (and the signup ad click when it is). The request's tracking context carries over the lookup.
- */
 export function trackIntegrationCreate(
-    integration: Pick<IntegrationConfig, 'provider' | 'shared_credentials_id' | 'missing_fields' | 'environment_id'>,
+    integration: Pick<IntegrationConfig, 'provider' | 'shared_credentials_id' | 'missing_fields'>,
     source: Exclude<AnalyticsEventProperties<'integrations:integration_create'>['source'], 'playground'>,
     environment?: Pick<DBEnvironment, 'is_production'>
 ): void {
-    // Tracking off (no PostHog key: tests, self-hosted): no event, so no first-integration lookup either.
-    if (!productTracking.client) {
-        return;
-    }
-    void firstIntegrationProperties(integration.environment_id).then((first) => {
-        productTracking.track({
-            name: 'integrations:integration_create',
-            environment,
-            eventProperties: {
-                provider: integration.provider,
-                is_playground: false,
-                source,
-                is_shared_credentials: integration.shared_credentials_id !== null,
-                has_missing_fields: integration.missing_fields.length > 0,
-                ...first
-            }
-        });
+    productTracking.track({
+        name: 'integrations:integration_create',
+        environment,
+        eventProperties: {
+            provider: integration.provider,
+            is_playground: false,
+            source,
+            is_shared_credentials: integration.shared_credentials_id !== null,
+            has_missing_fields: integration.missing_fields.length > 0
+        }
     });
 }
 
