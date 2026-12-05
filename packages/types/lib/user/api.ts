@@ -41,10 +41,12 @@ export interface ApiUser {
     name: string;
     uuid: string;
     role: Role;
+    /** Environments the role applies in. Null means no limit. */
+    environmentIds: number[] | null;
     gettingStartedClosed: boolean;
 }
 
-export type ApiGrant = { can: string[]; where: string[] };
+export type ApiGrant = { can: string[]; where: string[]; within?: string[] };
 
 export type ApiUserWithGrants = ApiUser & {
     grants: readonly ApiGrant[];

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Controller, useFieldArray, useForm } from 'react-hook-form';
 import { useSearchParams } from 'react-router-dom';
 
+import { isEnvironmentRole } from '@nangohq/authz';
 import {
     Button,
     Card,
@@ -25,6 +26,7 @@ import { usePermissions } from '@/hooks/usePermissions';
 import { planHasRbac, useApiGetCurrentPlan } from '@/hooks/usePlan';
 import { useToast } from '@/hooks/useToast';
 import { useStore } from '@/store';
+import { EnvironmentAccessSelect } from './EnvironmentAccessSelect';
 import { emptyRow, INVITE_PREFILL_PARAM, inviteSchema, parseInvitePrefillEmail } from './inviteForm';
 import { RoleSelect } from './RoleSelect';
 
@@ -67,7 +69,15 @@ export const InviteTeamMembers = () => {
         // One request per row (not batched by role): the invite endpoint commits per email, so a batched
         // call that fails midway would already have invited earlier emails — retrying would then re-invite
         // them (expiring their invite + sending a duplicate). Per-row lets us keep only the actual failures.
-        const results = await Promise.allSettled(invites.map((row) => inviteAsync({ emails: [row.email], role: row.role })));
+        const results = await Promise.allSettled(
+            invites.map((row) =>
+                inviteAsync({
+                    emails: [row.email],
+                    role: row.role,
+                    ...(isEnvironmentRole(row.role) ? { environment_ids: row.environmentIds } : {})
+                })
+            )
+        );
         const remaining = invites.filter((_, i) => results[i]?.status === 'rejected');
 
         if (remaining.length === 0) {
@@ -127,12 +137,26 @@ export const InviteTeamMembers = () => {
                                                 </FormItem>
                                             )}
                                         />
-                                        <div className="flex-1">
+                                        <div className="flex flex-1 flex-col gap-2">
                                             <Controller
                                                 control={form.control}
                                                 name={`invites.${index}.role`}
                                                 render={({ field }) => (
                                                     <RoleSelect value={field.value} onChange={field.onChange} hasRBAC={hasRBAC} triggerClassName="w-full" />
+                                                )}
+                                            />
+                                            <FormField
+                                                control={form.control}
+                                                name={`invites.${index}.environmentIds`}
+                                                render={({ field }) => (
+                                                    <FormItem>
+                                                        <EnvironmentAccessSelect
+                                                            role={form.watch(`invites.${index}.role`)}
+                                                            value={field.value}
+                                                            onChange={field.onChange}
+                                                        />
+                                                        <FormMessage />
+                                                    </FormItem>
                                                 )}
                                             />
                                         </div>

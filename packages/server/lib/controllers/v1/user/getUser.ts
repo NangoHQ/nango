@@ -1,6 +1,6 @@
 import { requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
-import { grantsForRole } from '../../../authz/principal.js';
+import { grantsForUser } from '../../../authz/principal.js';
 import { userToAPI } from '../../../formatters/user.js';
 import { asyncWrapper } from '../../../utils/asyncWrapper.js';
 
@@ -17,7 +17,7 @@ export const getUser = asyncWrapper<GetUser>((req, res) => {
     res.status(200).send({
         data: {
             ...userToAPI(user),
-            grants: grantsForRole(user.role, plan),
+            grants: grantsForUser(user, plan),
             hasPassword: Boolean(user.hashed_password)
         }
     });

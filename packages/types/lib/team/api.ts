@@ -57,8 +57,15 @@ export type PatchTeamUser = ApiEndpoint<{
     Path: '/api/v1/team/users/:id';
     Querystring: { env: string };
     Params: { id: number };
-    Body: { role: Role };
-    Error: ApiError<'user_not_found'> | ApiError<'forbidden_self_demotion'>;
+    /**
+     * environment_ids: required, non-empty, for environment roles; omitted keeps the current list.
+     * Other roles can't have one: it is cleared when changing to them, and a non-empty list is rejected.
+     */
+    Body: { role: Role; environment_ids?: number[] | null | undefined };
+    Error:
+        | ApiError<'user_not_found'>
+        | ApiError<'forbidden_self_demotion'>
+        | ApiError<'environment_ids_required' | 'environment_ids_not_allowed' | 'unknown_environment'>;
     Success: {
         data: { success: true };
     };

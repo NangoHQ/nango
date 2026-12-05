@@ -1,21 +1,35 @@
 import { z } from 'zod';
 
+import { isEnvironmentRole } from '@nangohq/authz';
+
 import type { Role } from '@nangohq/types';
 
 export const INVITE_PREFILL_PARAM = 'invite_email';
 
-const roleValues = ['administrator', 'production_support', 'development_full_access'] as const satisfies readonly Role[];
+const roleValues = [
+    'administrator',
+    'production_support',
+    'development_full_access',
+    'environment_admin',
+    'environment_reader',
+    'environment_viewer'
+] as const satisfies readonly Role[];
 
 export const inviteRowSchema = z.object({
     // max(255) mirrors the invite endpoint, so an over-long address fails here instead of as a 400.
     email: z.string().max(255).email('Please enter a valid email address'),
-    role: z.enum(roleValues)
+    role: z.enum(roleValues),
+    // Required for environment roles, ignored for the others. max(100) mirrors the invite endpoint.
+    environmentIds: z.array(z.number().int().positive()).max(100)
 });
 
 export const inviteSchema = z.object({ invites: z.array(inviteRowSchema).min(1) }).superRefine(({ invites }, ctx) => {
     // Reject duplicate emails (case-insensitive) so one address isn't invited twice / raced across role requests.
     const seen = new Set<string>();
     invites.forEach((row, index) => {
+        if (isEnvironmentRole(row.role) && row.environmentIds.length === 0) {
+            ctx.addIssue({ code: 'custom', message: 'Select at least one environment', path: ['invites', index, 'environmentIds'] });
+        }
         const email = row.email.trim().toLowerCase();
         if (!email) {
             return; // empty rows are handled by the per-row email() check
@@ -30,7 +44,7 @@ export const inviteSchema = z.object({ invites: z.array(inviteRowSchema).min(1) 
 
 export type InviteFormData = z.infer<typeof inviteSchema>;
 
-export const emptyRow = (): InviteFormData['invites'][number] => ({ email: '', role: 'administrator' });
+export const emptyRow = (): InviteFormData['invites'][number] => ({ email: '', role: 'administrator', environmentIds: [] });
 
 // The email comes from a link in a notification email, so treat it as untrusted. The form uses
 // mode: 'onTouched', so an invalid value would sit there looking fine and only fail on submit.

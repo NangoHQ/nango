@@ -1,5 +1,45 @@
 import type { Grant } from './authorize.js';
+import type { ScopeSelector } from './scopes.js';
 import type { Role } from '@nangohq/types';
+
+/**
+ * Everything an environment holds, read-only, except what reveals a secret or a credential.
+ */
+const VIEW_SCOPES: ScopeSelector[] = [
+    'environment:integrations:list',
+    'environment:integrations:list_functions',
+    'environment:integrations:read',
+    'environment:connections:list',
+    'environment:connections:read',
+    'environment:syncs:read',
+    'environment:functions:list',
+    'environment:functions:read',
+    'environment:records:read',
+    'environment:logs:read',
+    'environment:settings:read',
+    'environment:api_keys:list'
+];
+
+/** What viewing adds to reveal secrets and credentials. */
+const SECRET_SCOPES: ScopeSelector[] = [
+    'environment:integrations:list_credentials',
+    'environment:integrations:read_credentials',
+    'environment:connections:list_credentials',
+    'environment:connections:read_credentials',
+    'environment:variables:read',
+    'environment:settings:read_secret'
+];
+
+/**
+ * Roles that apply only in the environments listed on the member, and must have that list.
+ * They hold nothing on the account, so nothing that could widen their own reach.
+ * They ignore whether an environment is production: the list alone decides where they apply.
+ */
+export const ENVIRONMENT_ROLES = ['environment_admin', 'environment_reader', 'environment_viewer'] as const satisfies readonly Role[];
+
+export function isEnvironmentRole(role: Role): role is (typeof ENVIRONMENT_ROLES)[number] {
+    return (ENVIRONMENT_ROLES as readonly Role[]).includes(role);
+}
 
 /**
  * Roles as grant sets.
@@ -9,6 +49,11 @@ export const ROLES: Record<Role, Grant[]> = {
         { can: ['environment:*'], where: ['env:*'] },
         { can: ['account:*'], where: ['account'] }
     ],
+
+    // Environment roles reach every environment here, and are narrowed to the member's list (see ENVIRONMENT_ROLES).
+    environment_admin: [{ can: ['environment:*'], where: ['env:*'] }],
+    environment_reader: [{ can: [...VIEW_SCOPES, ...SECRET_SCOPES], where: ['env:*'] }],
+    environment_viewer: [{ can: VIEW_SCOPES, where: ['env:*'] }],
 
     production_support: [
         { can: ['environment:*'], where: ['env:non-production'] },
