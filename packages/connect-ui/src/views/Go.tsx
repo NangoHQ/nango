@@ -324,6 +324,21 @@ export const Go: React.FC = () => {
     });
     const isDirty = Object.keys(form.formState.dirtyFields).length;
 
+    const reportedInvalidFields = useRef(new Set<string>());
+    const reportInvalidFormat = useCallback(
+        (name: string) => {
+            if (!integration || reportedInvalidFields.current.has(name)) {
+                return;
+            }
+            if (form.getFieldState(name as Parameters<typeof form.getFieldState>[0]).error?.type !== 'invalid_format') {
+                return;
+            }
+            reportedInvalidFields.current.add(name);
+            telemetry('view:invalid_field', { integration: integration.unique_key, field: name });
+        },
+        [form, integration]
+    );
+
     useEffect(() => {
         if (isDirty) {
             setIsDirty(true);
@@ -737,6 +752,10 @@ export const Go: React.FC = () => {
                                                                     prefix={definition?.prefix}
                                                                     suffix={definition?.suffix}
                                                                     {...(field as InputHTMLAttributes<HTMLInputElement>)}
+                                                                    onBlur={() => {
+                                                                        field.onBlur();
+                                                                        reportInvalidFormat(name);
+                                                                    }}
                                                                     autoComplete="off"
                                                                     type={definition?.secret || base?.secret ? 'password' : 'text'}
                                                                 />

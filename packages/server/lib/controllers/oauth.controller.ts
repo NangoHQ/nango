@@ -1310,6 +1310,13 @@ class OAuthController {
             }
 
             const { environment, account } = accountRes;
+            (res.locals as Partial<RequestLocals>).oauthAttempt = {
+                account,
+                environment,
+                providerConfigKey,
+                authMode: session.authMode,
+                isConnectSession: Boolean(session.connectSessionId)
+            } satisfies RequestLocals['oauthAttempt'];
 
             logCtx = logContextGetter.get({ id: session.activityLogId, accountId: account.id });
 

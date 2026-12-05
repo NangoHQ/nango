@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { seeders } from '@nangohq/shared';
+import { productTracking, seeders } from '@nangohq/shared';
 
 import { getConnectSessionToken, isError, runServer } from '../../utils/tests.js';
 import { MAX_CLOCK_SKEW_MS } from './postTelemetry.js';
@@ -68,5 +68,53 @@ describe(`POST ${endpoint}`, () => {
             }
         });
         expect(res.res.status).toBe(400);
+    });
+
+    describe('view:invalid_field', () => {
+        it('logs it and counts it as a failed connection attempt, with the field name only', async () => {
+            const { env, apiKey } = await seeders.seedAccountEnvAndUser();
+            await seeders.createConfigSeed(env, 'neon-telemetry', 'neon');
+            const token = await getConnectSessionToken(api, apiKey.secret);
+            const track = vi.spyOn(productTracking, 'track');
+
+            const res = await api.fetch(endpoint, {
+                method: 'POST',
+                body: {
+                    token,
+                    event: 'view:invalid_field',
+                    timestamp: new Date(),
+                    dimensions: { integration: 'neon-telemetry', field: 'credentials.apiKey' }
+                }
+            });
+
+            expect(res.res.status).toBe(204);
+            await vi.waitFor(() => expect(track).toHaveBeenCalled());
+            expect(track.mock.calls[0]?.[0]).toMatchObject({
+                name: 'connections:connection_authorize',
+                eventProperties: {
+                    is_success: false,
+                    error_code: 'invalid_field_format',
+                    provider: 'neon',
+                    auth_mode: 'API_KEY',
+                    is_connect_session: true,
+                    verification_method: 'endpoint',
+                    field_name: 'credentials.apiKey'
+                }
+            });
+        });
+
+        it('rejects a field that looks like a value rather than a field name', async () => {
+            const res = await api.fetch(endpoint, {
+                method: 'POST',
+                body: {
+                    token: connectSessionToken,
+                    event: 'view:invalid_field',
+                    timestamp: new Date(),
+                    dimensions: { integration: 'neon-telemetry', field: 'EAAM5b secret token!' }
+                }
+            });
+
+            expect(res.res.status).toBe(400);
+        });
     });
 });

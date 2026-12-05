@@ -2,12 +2,17 @@ import { UAParser } from 'ua-parser-js';
 import * as z from 'zod';
 
 import { logContextGetter } from '@nangohq/logs';
-import { requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
+import { configService, getProvider, productTracking } from '@nangohq/shared';
+import { getLogger, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
 import { providerConfigKeySchema } from '../../helpers/validation.js';
+import { isTrackedAuthMode, verificationMethodOf } from '../../middleware/connectionAuthorize.middleware.js';
 import { asyncWrapper } from '../../utils/asyncWrapper.js';
 
+import type { RequestLocals } from '../../utils/express.js';
 import type { PostPublicConnectTelemetry } from '@nangohq/types';
+
+const logger = getLogger('connectTelemetry');
 
 export const MAX_CLOCK_SKEW_MS = 2 * 60 * 60 * 1000;
 
@@ -29,13 +34,22 @@ export const bodySchema = z
             'click:finish',
             'click:outside',
             'popup:blocked_by_browser',
-            'popup:closed_early'
+            'popup:closed_early',
+            'view:invalid_field'
         ]),
         // Discard dates too far from the current time to deal with clients with a misconfigured clock
         timestamp: z.coerce.date().refine((date) => Math.abs(date.getTime() - Date.now()) <= MAX_CLOCK_SKEW_MS, {
             message: `timestamp is more than ${MAX_CLOCK_SKEW_MS}ms away from the current time`
         }),
-        dimensions: z.object({ integration: providerConfigKeySchema.optional() }).optional()
+        dimensions: z
+            .object({
+                integration: providerConfigKeySchema.optional(),
+                field: z
+                    .string()
+                    .regex(/^[\w.-]{1,128}$/)
+                    .optional()
+            })
+            .optional()
     })
     .strict();
 
@@ -54,7 +68,8 @@ const mapEvents: Record<PostPublicConnectTelemetry['Body']['event'], string> = {
     'click:finish': 'Clicked finish button to quit',
     'click:outside': 'Clicked outside the UI to quit',
     'popup:blocked_by_browser': 'Popup was blocked by the browser',
-    'popup:closed_early': 'Popup was closed by the user before connecting'
+    'popup:closed_early': 'Popup was closed by the user before connecting',
+    'view:invalid_field': 'Viewed a field rejected for its format'
 };
 
 export const postConnectTelemetry = asyncWrapper<PostPublicConnectTelemetry>(async (req, res) => {
@@ -91,6 +106,7 @@ export const postConnectTelemetry = asyncWrapper<PostPublicConnectTelemetry>(asy
         case 'view:credentials_error':
         case 'popup:blocked_by_browser':
         case 'popup:closed_early':
+        case 'view:invalid_field':
             await logCtx.log({
                 type: 'log',
                 level: 'error',
@@ -111,5 +127,40 @@ export const postConnectTelemetry = asyncWrapper<PostPublicConnectTelemetry>(asy
             break;
     }
 
+    if (body.event === 'view:invalid_field') {
+        void trackInvalidField({ locals: res.locals, integration: body.dimensions?.integration, field: body.dimensions?.field }).catch((err: unknown) => {
+            logger.error('Failed to track invalid field', { error: err });
+        });
+    }
+
     res.status(204).send();
 });
+
+async function trackInvalidField({ locals, integration, field }: { locals: RequestLocals; integration: string | undefined; field: string | undefined }) {
+    const { account, environment, connectSession } = locals;
+    if (!environment || !integration || !field) {
+        return;
+    }
+
+    const config = await configService.getProviderConfig(integration, environment.id);
+    const provider = config ? getProvider(config.provider) : null;
+    if (provider && !isTrackedAuthMode(provider.auth_mode)) {
+        return;
+    }
+
+    productTracking.track({
+        name: 'connections:connection_authorize',
+        team: account,
+        environment,
+        eventProperties: {
+            is_success: false,
+            error_code: 'invalid_field_format',
+            provider: config?.provider ?? 'unknown',
+            auth_mode: provider?.auth_mode ?? 'unknown',
+            is_connect_session: true,
+            is_reconnect: Boolean(connectSession.connectionId),
+            verification_method: verificationMethodOf(provider),
+            field_name: field
+        }
+    });
+}
