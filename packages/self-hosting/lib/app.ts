@@ -2,6 +2,7 @@ import './tracer.js';
 
 import { setTimeout } from 'node:timers/promises';
 
+import { destroy as destroyFeatureFlags, initialize as initializeFeatureFlags } from '@nangohq/feature-flags';
 import { destroyHostedTelemetryDb, hostedTelemetry } from '@nangohq/hosted-telemetry';
 import { metrics, once, report } from '@nangohq/utils';
 
@@ -15,6 +16,7 @@ import { mode } from './mode.js';
 import { logger } from './utils.js';
 
 import type { ClickHouseClient } from '@clickhouse/client';
+import type { ClickhouseMirror } from '@nangohq/utils';
 import type { Express } from 'express';
 import type { Server } from 'node:http';
 
@@ -30,6 +32,7 @@ process.on('uncaughtException', (err) => {
 
 let api: Server;
 let clickhouse: ClickHouseClient | undefined;
+let mirror: ClickhouseMirror<ClickHouseClient> | null | undefined;
 let bookkeeper: { abort: () => Promise<void> } | undefined;
 let uploadTelemetry: { abort: () => Promise<void> } | undefined;
 let connections: { abort: () => Promise<void> } | undefined;
@@ -38,8 +41,10 @@ const DAEMON_STOP_TIMEOUT_MS = 5_000;
 try {
     let server: Express;
     if (mode === 'cloud') {
+        await initializeFeatureFlags();
         const cloud = await bootCloud();
         clickhouse = cloud.clickhouse;
+        mirror = cloud.mirror;
         bookkeeper = cloud.bookkeeper;
         server = createCloudServer(cloud);
     } else {
@@ -79,6 +84,8 @@ const close = once(() => {
         ]);
         await destroyCloudDb();
         await clickhouse?.close();
+        await mirror?.client.close();
+        await destroyFeatureFlags();
         await hostedTelemetry.shutdown();
         await destroyHostedTelemetryDb();
 

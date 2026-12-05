@@ -18,6 +18,7 @@
         "@nangohq/clickhouse-migrations": "file:../clickhouse-migrations",
         "@nangohq/database": "file:../database",
         "@nangohq/email": "file:../email",
+        "@nangohq/feature-flags": "file:../feature-flags",
         "@nangohq/kvstore": "file:../kvstore",
         "@nangohq/records": "file:../records",
         "@nangohq/shared": "file:../shared",

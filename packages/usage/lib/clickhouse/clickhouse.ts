@@ -1,4 +1,5 @@
-import { ENVS, Err, metrics, Ok, parseEnvs, stringifyError } from '@nangohq/utils';
+import { getFlags } from '@nangohq/feature-flags';
+import { clickhouseMirror, ENVS, Err, metrics, Ok, parseEnvs, stringifyError } from '@nangohq/utils';
 
 import { logger } from '../logger.js';
 import { Batcher } from './batcher.js';
@@ -27,6 +28,7 @@ import type {
     GetTopDimensionValuesQuery,
     GetTopDimensionValuesResult
 } from './clickhouse.query.js';
+import type { ClickHouseClient } from '@clickhouse/client';
 import type {
     BillingUsageMetrics,
     UsageActionsEvent,
@@ -68,13 +70,16 @@ export interface ClickhouseRawUsageEvent {
     attributes: ClickhouseRawUsageEventAttrs;
 }
 
+type Insert = (events: ClickhouseRawUsageEvent[], opts: { retryKey: string }) => Promise<void>;
+
 export class Clickhouse {
     private batcher: Batcher<ClickhouseRawUsageEvent> | null = null;
     private client: ReturnType<typeof clickhouseClient> = null;
+    private mirror: { client: ClickHouseClient; batcher: Batcher<ClickhouseRawUsageEvent> } | null = null;
 
     public database: string;
 
-    constructor({ database }: { database: string } = { database: usageDatabase }) {
+    constructor({ database = usageDatabase, mirrorUrl = envs.CLICKHOUSE_MIRROR_URL }: { database?: string; mirrorUrl?: string } = {}) {
         this.database = database;
         const client = clickhouseClient({ database });
         if (!client) {
@@ -82,27 +87,54 @@ export class Clickhouse {
         }
 
         this.client = client;
-        this.batcher = new Batcher({
-            process: async (events, { retryKey }) => {
-                try {
-                    await client.insert({
-                        table: 'raw_events',
-                        values: events,
-                        format: 'JSONEachRow',
-                        // Token is stable across retries of the same logical batch, so CH
-                        // server-side dedup catches a retried INSERT even if the block
-                        // content has drifted. Paired with the cluster-wide settings in
-                        // config.ts, this propagates the dedup decision to all dependent MVs.
-                        clickhouse_settings: { insert_deduplication_token: retryKey }
-                    });
-                } catch (err) {
-                    logger.error(`Failed to insert usage events into Clickhouse: ${stringifyError(err)}`);
-                    throw err;
-                }
-            },
+        this.batcher = this.createBatcher('primary', this.createInsert(client, 'primary'));
+
+        const mirror = clickhouseMirror(
+            mirrorUrl,
+            (url) => clickhouseClient({ url, database }),
+            () => getFlags().isClickhouseMirrorEnabled()
+        );
+        if (mirror?.client) {
+            const insert = this.createInsert(mirror.client, 'mirror');
+            this.mirror = {
+                client: mirror.client,
+                // Switched off, the mirror drains its queue without inserting.
+                batcher: this.createBatcher('mirror', async (events, opts) => {
+                    if (await mirror.enabled()) {
+                        await insert(events, opts);
+                    }
+                })
+            };
+        }
+    }
+
+    private createInsert(client: ClickHouseClient, target: 'primary' | 'mirror'): Insert {
+        return async (events, { retryKey }) => {
+            try {
+                await client.insert({
+                    table: 'raw_events',
+                    values: events,
+                    format: 'JSONEachRow',
+                    // Token is stable across retries of the same logical batch, so CH
+                    // server-side dedup catches a retried INSERT even if the block
+                    // content has drifted. Paired with the cluster-wide settings in
+                    // config.ts, this propagates the dedup decision to all dependent MVs.
+                    clickhouse_settings: { insert_deduplication_token: retryKey }
+                });
+            } catch (err) {
+                logger.error(`Failed to insert usage events into the ${target} ClickHouse: ${stringifyError(err)}`);
+                throw err;
+            }
+        };
+    }
+
+    private createBatcher(target: 'primary' | 'mirror', process: Insert): Batcher<ClickhouseRawUsageEvent> {
+        return new Batcher({
+            process,
             maxBatchSize: envs.CLICKHOUSE_USAGE_INGEST_BATCH_SIZE,
             flushIntervalMs: envs.CLICKHOUSE_USAGE_INGEST_BATCH_INTERVAL_MS,
-            maxQueueSize: envs.CLICKHOUSE_USAGE_INGEST_MAX_QUEUE_SIZE
+            maxQueueSize: envs.CLICKHOUSE_USAGE_INGEST_MAX_QUEUE_SIZE,
+            metricTags: { target }
         });
     }
 
@@ -114,18 +146,24 @@ export class Clickhouse {
             const raw = toRaw(event);
             return raw ? [raw] : [];
         });
-        return this.batcher.add(...raws);
+        return this.addRaw(raws);
     }
 
     addRaw(events: ClickhouseRawUsageEvent[]): Result<void> {
         if (!this.batcher) {
             return Ok(undefined);
         }
+        // A full mirror queue drops and counts on its own; it never fails the primary.
+        this.mirror?.batcher.add(...events);
         return this.batcher.add(...events);
     }
 
-    flush(): Promise<Result<void>> {
-        return this.batcher ? this.batcher.flush() : Promise.resolve(Ok(undefined));
+    async flush(): Promise<Result<void>> {
+        if (!this.batcher) {
+            return Ok(undefined);
+        }
+        const [res] = await Promise.all([this.batcher.flush(), this.mirror?.batcher.flush()]);
+        return res;
     }
 
     // Per-day `value` series for a single counter metric. Dimension breakdown
@@ -583,10 +621,10 @@ export class Clickhouse {
     }
 
     async shutdown(opts?: { timeoutMs: number }): Promise<Result<void>> {
-        const res = this.batcher ? await this.batcher.shutdown(opts) : Ok(undefined);
+        const [res] = await Promise.all([this.batcher ? this.batcher.shutdown(opts) : Ok(undefined), this.mirror?.batcher.shutdown(opts)]);
 
         try {
-            await this.client?.close();
+            await Promise.all([this.client?.close(), this.mirror?.client.close()]);
         } catch (err) {
             return Err(new Error('Failed to close Clickhouse client', { cause: err }));
         }
