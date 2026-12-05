@@ -21,10 +21,9 @@ export function configuration(diagnostics = false) {
                 secret: true,
                 templating: false
             })),
-            { key: 'deliveryApproved', type: 'boolean', required: true, default: false },
             ...(!diagnostics ? [{ key: 'validateOnly', type: 'boolean', required: true, default: true }] : [])
         ],
-        inputs: { deliveryApproved: { value: false }, ...(!diagnostics ? { validateOnly: { value: true } } : {}) },
+        inputs: diagnostics ? {} : { validateOnly: { value: true } },
         filters: { events: [{ id: 'auth:account_create', type: 'events' }], filter_test_accounts: true }
     };
 }

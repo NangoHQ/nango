@@ -110,13 +110,12 @@ describe('POST /api/v1/account/signup', () => {
         const { account, user: inviter } = await seeders.seedAccountEnvAndUser();
         const email = `${nanoid()}@example.com`;
         const invitation = await inviteEmail({ email, name: email, accountId: account.id, invitedByUserId: inviter.id, role: 'administrator', trx: db.knex });
-        const previous = { enabled: envs.SIGNUP_AD_CONTEXT_ENABLED, name: envs.SIGNUP_AD_CONTEXT_COOKIE_NAME, version: envs.SIGNUP_AD_CONTEXT_VERSION };
+        const previous = { enabled: envs.SIGNUP_AD_CONTEXT_ENABLED, name: envs.SIGNUP_AD_CONTEXT_COOKIE_NAME };
         envs.SIGNUP_AD_CONTEXT_ENABLED = true;
         envs.SIGNUP_AD_CONTEXT_COOKIE_NAME = 'nango_signup_ads_test';
-        envs.SIGNUP_AD_CONTEXT_VERSION = 2;
         const now = Date.now();
         const context = {
-            version: 2,
+            version: 1,
             marketing: true,
             gpc: false,
             method: 'explicit',
@@ -138,7 +137,6 @@ describe('POST /api/v1/account/signup', () => {
         } finally {
             envs.SIGNUP_AD_CONTEXT_ENABLED = previous.enabled;
             envs.SIGNUP_AD_CONTEXT_COOKIE_NAME = previous.name;
-            envs.SIGNUP_AD_CONTEXT_VERSION = previous.version;
             track.mockRestore();
         }
     });
@@ -147,14 +145,12 @@ describe('POST /api/v1/account/signup', () => {
         async (scenario) => {
             const previous = envs.SIGNUP_AD_CONTEXT_ENABLED;
             const previousCookieName = envs.SIGNUP_AD_CONTEXT_COOKIE_NAME;
-            const previousVersion = envs.SIGNUP_AD_CONTEXT_VERSION;
-            envs.SIGNUP_AD_CONTEXT_VERSION = 2;
             envs.SIGNUP_AD_CONTEXT_ENABLED = true;
             envs.SIGNUP_AD_CONTEXT_COOKIE_NAME = 'nango_signup_ads_test';
             const track = vi.spyOn(productTracking, 'track');
             const now = Date.now();
             const context = {
-                version: scenario === 'missing-version' ? undefined : scenario === 'invalid-version' ? 3 : 2,
+                version: scenario === 'missing-version' ? undefined : scenario === 'invalid-version' ? 2 : 1,
                 marketing: scenario !== 'denied',
                 gpc: false,
                 method: 'explicit',
@@ -185,28 +181,20 @@ describe('POST /api/v1/account/signup', () => {
             } finally {
                 envs.SIGNUP_AD_CONTEXT_ENABLED = previous;
                 envs.SIGNUP_AD_CONTEXT_COOKIE_NAME = previousCookieName;
-                envs.SIGNUP_AD_CONTEXT_VERSION = previousVersion;
                 track.mockRestore();
             }
         }
     );
 
-    it.each([
-        { cookieVersion: 1, gate: 1 },
-        { cookieVersion: 1, gate: 2 },
-        { cookieVersion: 2, gate: 1 },
-        { cookieVersion: 2, gate: 2 }
-    ] as const)('preserves shared context for cookie $cookieVersion / gate $gate and deduplicates signup retries', async ({ cookieVersion, gate }) => {
+    it.each([false, true])('preserves v1 context and deduplicates signup retries (Google click present: %s)', async (withGoogle) => {
         const previous = envs.SIGNUP_AD_CONTEXT_ENABLED;
         const previousCookieName = envs.SIGNUP_AD_CONTEXT_COOKIE_NAME;
-        const previousVersion = envs.SIGNUP_AD_CONTEXT_VERSION;
-        envs.SIGNUP_AD_CONTEXT_VERSION = gate;
         envs.SIGNUP_AD_CONTEXT_ENABLED = true;
         envs.SIGNUP_AD_CONTEXT_COOKIE_NAME = 'nango_signup_ads_test';
         const track = vi.spyOn(productTracking, 'track');
         const now = Date.now();
         const context = {
-            version: cookieVersion,
+            version: 1,
             marketing: true,
             gpc: false,
             method: 'explicit',
@@ -214,7 +202,7 @@ describe('POST /api/v1/account/signup', () => {
             lgpd: false,
             ccpa: false,
             observedAt: now,
-            google: { clickType: 'wbraid', clickId: 'synthetic_google', clickAt: now - 1000 },
+            google: withGoogle ? { clickType: 'wbraid', clickId: 'synthetic_google', clickAt: now - 1000 } : undefined,
             fbclidAt: now - 60_000,
             fbclid: 'synthetic_meta',
             opprefAt: now - 30_000,
@@ -236,16 +224,13 @@ describe('POST /api/v1/account/signup', () => {
                 })
             );
             const properties = track.mock.calls.find(([event]) => event.name === 'auth:account_create')?.[0].eventProperties;
-            if (cookieVersion === 2 && gate === 2) {
+            if (withGoogle) {
                 expect(properties).toMatchObject({
-                    is_signup_creator_internal: false,
                     advertising_google_click_type: 'wbraid',
                     advertising_google_click_id: 'synthetic_google'
                 });
             } else {
-                expect(Object.keys(properties ?? {}).filter((key) => key.startsWith('advertising_google_') || key === 'is_signup_creator_internal')).toEqual(
-                    []
-                );
+                expect(Object.keys(properties ?? {}).filter((key) => key.startsWith('advertising_google_'))).toEqual([]);
             }
             const user = await userService.getUserByEmail(body.email);
             const account = await db.knex('_nango_accounts').select('signup_advertising').where({ id: user!.account_id }).first();
@@ -256,7 +241,6 @@ describe('POST /api/v1/account/signup', () => {
         } finally {
             envs.SIGNUP_AD_CONTEXT_ENABLED = previous;
             envs.SIGNUP_AD_CONTEXT_COOKIE_NAME = previousCookieName;
-            envs.SIGNUP_AD_CONTEXT_VERSION = previousVersion;
             track.mockRestore();
         }
     });

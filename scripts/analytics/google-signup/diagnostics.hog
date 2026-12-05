@@ -13,7 +13,6 @@ fn responseBody(response) {
 }
 
 // Manual read only. Never ingests or resends a conversion.
-if (inputs.deliveryApproved != true) { print('SKIP: diagnostics not approved'); return }
 if (typeof(inputs.requestId) != 'string' or not match(inputs.requestId, '^[A-Za-z0-9_-]{1,128}$')) { throw Error('Google diagnostics request ID missing') }
 if (empty(inputs.oauthClientId) or empty(inputs.oauthClientSecret) or empty(inputs.oauthRefreshToken)) { throw Error('Google OAuth configuration missing') }
 // A fresh access token per eligible invocation avoids persistent short-lived tokens.

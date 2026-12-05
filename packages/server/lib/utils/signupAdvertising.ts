@@ -10,7 +10,7 @@ import type { Request } from 'express';
 const MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const choice = z
     .object({
-        version: z.union([z.literal(1), z.literal(2)]),
+        version: z.literal(1),
         marketing: z.literal(true),
         gpc: z.literal(false),
         method: z.enum(['explicit', 'implied']),
@@ -31,7 +31,7 @@ const googleClick = z
     .strict();
 
 /** Browser-reported choice, not verified CMP evidence. Invalid optional data never blocks signup. */
-export function parseSignupAdvertising(raw: unknown, now = Date.now(), payloadVersion: 1 | 2 = 1): SignupAdvertising | undefined {
+export function parseSignupAdvertising(raw: unknown, now = Date.now()): SignupAdvertising | undefined {
     if (typeof raw !== 'string' || raw.length > 4096) return;
     try {
         const parsed = choice.safeParse(JSON.parse(raw));
@@ -51,16 +51,11 @@ export function parseSignupAdvertising(raw: unknown, now = Date.now(), payloadVe
             result.advertising_oppref = c.oppref;
             result.advertising_oppref_click_timestamp = new Date(c.opprefAt).toISOString();
         }
-        if (c.version === 2 && payloadVersion === 2) {
-            const click = googleClick.safeParse(c.google);
-            if (click.success && fresh(click.data.clickAt)) {
-                result.advertising_google_click_type = click.data.clickType;
-                result.advertising_google_click_id = click.data.clickId;
-                result.advertising_google_click_timestamp = new Date(click.data.clickAt).toISOString();
-                // Cookiebot's marketing category maps both purposes. Consent was checked once above.
-                result.advertising_google_ad_user_data = 'granted';
-                result.advertising_google_ad_personalization = 'granted';
-            }
+        const click = googleClick.safeParse(c.google);
+        if (click.success && fresh(click.data.clickAt)) {
+            result.advertising_google_click_type = click.data.clickType;
+            result.advertising_google_click_id = click.data.clickId;
+            result.advertising_google_click_timestamp = new Date(click.data.clickAt).toISOString();
         }
         return result.advertising_fbc || result.advertising_oppref || result.advertising_google_click_id ? result : undefined;
     } catch {
@@ -69,11 +64,6 @@ export function parseSignupAdvertising(raw: unknown, now = Date.now(), payloadVe
 }
 
 export function signupAdvertisingFromRequest(req: Pick<Request, 'cookies' | 'headers'>, email: string): SignupAdvertising | undefined {
-    const isSignupCreatorInternal = isInternalAccount([{ email }]);
-    if (!envs.SIGNUP_AD_CONTEXT_ENABLED || !envs.SIGNUP_AD_CONTEXT_COOKIE_NAME || req.headers['sec-gpc'] === '1' || isSignupCreatorInternal) return;
-    const advertising = parseSignupAdvertising(req.cookies?.[envs.SIGNUP_AD_CONTEXT_COOKIE_NAME], Date.now(), envs.SIGNUP_AD_CONTEXT_VERSION);
-    // The creator is known here before the account event, unlike the later async company update.
-    return advertising
-        ? { ...advertising, ...(advertising.advertising_google_click_id ? { is_signup_creator_internal: isSignupCreatorInternal } : {}) }
-        : undefined;
+    if (!envs.SIGNUP_AD_CONTEXT_ENABLED || !envs.SIGNUP_AD_CONTEXT_COOKIE_NAME || req.headers['sec-gpc'] === '1' || isInternalAccount([{ email }])) return;
+    return parseSignupAdvertising(req.cookies?.[envs.SIGNUP_AD_CONTEXT_COOKIE_NAME]);
 }

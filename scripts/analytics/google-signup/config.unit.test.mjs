@@ -23,17 +23,13 @@ describe('Google destination provisioning contract', () => {
     it.each([false, true])('keeps unprovisioned preparation disabled without credential placeholders (diagnostics=%s)', (diagnostics) => {
         const config = configuration(diagnostics);
         expect(config.enabled).toBe(false);
-        expect(config.inputs.deliveryApproved).toEqual({ value: false });
-        expect(config.inputs_schema.find((input) => input.key === 'deliveryApproved')).toMatchObject({ required: true, default: false });
-        expect(config.inputs).toEqual(
-            diagnostics ? { deliveryApproved: { value: false } } : { deliveryApproved: { value: false }, validateOnly: { value: true } }
-        );
+        expect(config.inputs).toEqual(diagnostics ? {} : { validateOnly: { value: true } });
         expect(config.filters.filter_test_accounts).toBe(true);
     });
 
     it('keeps sender-only requirements out of the read-only diagnostics configuration', () => {
         const diagnostics = configuration(true);
-        expect(diagnostics.inputs_schema.map((input) => input.key).sort()).toEqual([...oauthKeys, 'requestId', 'deliveryApproved'].sort());
+        expect(diagnostics.inputs_schema.map((input) => input.key).sort()).toEqual([...oauthKeys, 'requestId'].sort());
         const sender = configuration();
         expect(sender.inputs.validateOnly).toEqual({ value: true });
         expect(sender.inputs_schema.find((input) => input.key === 'validateOnly')).toMatchObject({ required: true, default: true });

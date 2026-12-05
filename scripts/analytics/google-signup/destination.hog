@@ -15,11 +15,10 @@ fn responseBody(response) {
 if (event.event != 'auth:account_create' or event.properties.surface != 'server' or event.properties.host != 'https://api.nango.dev') { print('SKIP: wrong event or origin'); return }
 let companyId := event.properties.$groups.company
 if (typeof(companyId) != 'string' or not match(companyId, '^[1-9][0-9]*$') or event.distinct_id != concat('account-', companyId)) { print('SKIP: account mismatch'); return }
-if (event.properties.is_signup_creator_internal != false) { print('SKIP: internal or unknown signup creator'); return }
 if (groups.company.properties.is_internal == true) { print('SKIP: internal company conflict'); return }
 let p := event.properties
 let method := p.advertising_consent_method
-if ((method != 'explicit' and method != 'implied') or p.advertising_google_ad_user_data != 'granted' or p.advertising_google_ad_personalization != 'granted') { print('SKIP: Google consent missing'); return }
+if (method != 'explicit' and method != 'implied') { print('SKIP: Google consent missing'); return }
 let eventMs := timestampMs(event.timestamp)
 let consentMs := timestampMs(p.advertising_consent_timestamp)
 let startMs := timestampMs(inputs.startAt)
@@ -31,7 +30,6 @@ let clickType := p.advertising_google_click_type
 let click := p.advertising_google_click_id
 if ((clickType != 'gclid' and clickType != 'wbraid' and clickType != 'gbraid') or typeof(click) != 'string' or not match(click, '^[A-Za-z0-9_-]{1,512}$')) { print('SKIP: missing or malformed Google click'); return }
 if (startsWith(p.acquisition_utm_campaign ?? '', 'om_') or p.meta_test_fixture == true or startsWith(click, 'om_') or startsWith(click, 'synthetic_')) { print('SKIP: QA'); return }
-if (inputs.deliveryApproved != true) { print('SKIP: delivery not approved'); return }
 if (not match(inputs.customerId ?? '', '^[0-9]{10}$') or not match(inputs.loginCustomerId ?? '', '^[0-9]{10}$') or not match(inputs.conversionActionId ?? '', '^[1-9][0-9]*$')) { throw Error('Google destination configuration missing') }
 if (empty(inputs.oauthClientId) or empty(inputs.oauthClientSecret) or empty(inputs.oauthRefreshToken)) { throw Error('Google OAuth configuration missing') }
 

@@ -356,15 +356,13 @@ describe(`POST ${route}`, () => {
         const { productTracking } = await import('@nangohq/shared');
         const previous = envs.SIGNUP_AD_CONTEXT_ENABLED;
         const previousCookieName = envs.SIGNUP_AD_CONTEXT_COOKIE_NAME;
-        const previousVersion = envs.SIGNUP_AD_CONTEXT_VERSION;
-        envs.SIGNUP_AD_CONTEXT_VERSION = 2;
         envs.SIGNUP_AD_CONTEXT_ENABLED = true;
         envs.SIGNUP_AD_CONTEXT_COOKIE_NAME = 'nango_signup_ads_test';
         const track = vi.spyOn(productTracking, 'track');
         const email = `${nanoid()}@example.com`;
         const now = Date.now();
         const context = {
-            version: 2,
+            version: 1,
             marketing: true,
             gpc: false,
             method: 'implied',
@@ -386,7 +384,6 @@ describe(`POST ${route}`, () => {
                 expect.objectContaining({
                     name: 'auth:account_create',
                     eventProperties: expect.objectContaining({
-                        is_signup_creator_internal: false,
                         advertising_google_click_type: 'wbraid',
                         advertising_google_click_id: 'synthetic_google',
                         advertising_oppref: 'synthetic_google_flow',
@@ -400,7 +397,6 @@ describe(`POST ${route}`, () => {
         } finally {
             envs.SIGNUP_AD_CONTEXT_ENABLED = previous;
             envs.SIGNUP_AD_CONTEXT_COOKIE_NAME = previousCookieName;
-            envs.SIGNUP_AD_CONTEXT_VERSION = previousVersion;
             track.mockRestore();
         }
     });
