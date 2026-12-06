@@ -2294,6 +2294,7 @@
               "integrations/all/wrike",
               "api-integrations/wufoo",
               "integrations/all/xai",
+              "api-integrations/xe",
               "api-integrations/xendit",
               "api-integrations/xero",
               "integrations/all/xero-oauth2-cc",
