@@ -7,7 +7,7 @@ import { Err } from '@nangohq/utils';
 
 import { runServer, shouldBeProtected } from '../../utils/tests.js';
 
-import type { AccountApiKeyScope, PatchPublicEnvironment } from '@nangohq/types';
+import type { AccountApiKeyScope, ApiKeyScope, PatchPublicEnvironment } from '@nangohq/types';
 
 let api: Awaited<ReturnType<typeof runServer>>;
 const route = '/environments/:environmentUuid';
@@ -27,13 +27,59 @@ describe('PATCH /environments/:environmentUuid', () => {
     afterAll(() => api.server.close());
     afterEach(() => vi.restoreAllMocks());
 
-    it('requires an account key with the update scope', async () => {
-        const { env, apiKey, key } = await seed(['account:environments:read']);
+    it('denies an account key without the update scope', async () => {
+        const { env, key } = await seed(['account:environments:read']);
         const options = { method: 'PATCH' as const, params: { environmentUuid: env.uuid }, body: { slack_notifications: false } };
         shouldBeProtected(await api.fetch(route, options));
-        for (const token of [apiKey.secret, key.secret]) {
-            expect((await api.fetch(route, { ...options, token })).res.status).toBe(403);
+        expect((await api.fetch(route, { ...options, token: key.secret })).res.status).toBe(403);
+    });
+
+    describe('with an environment key', () => {
+        async function seedEnvironmentKey(scopes: ApiKeyScope[]) {
+            const context = await seeders.seedAccountEnvAndUser();
+            const envKey = (
+                await customerKeyService.createApiKey(db.knex, {
+                    accountId: context.account.id,
+                    environmentId: context.env.id,
+                    displayName: 'Settings updater',
+                    scopes
+                })
+            ).unwrap();
+            const patch = (body: PatchPublicEnvironment['Body'], environmentUuid = context.env.uuid) =>
+                api.fetch(route, { method: 'PATCH', token: envKey.secret, params: { environmentUuid }, body });
+            return { ...context, patch };
         }
+
+        it('updates its own environment with the settings scope', async () => {
+            const { env, patch } = await seedEnvironmentKey(['environment:settings:update']);
+            const { res } = await patch({ callback_url: 'https://example.com/callback', webhooks: { primary_url: 'https://example.com/webhook' } });
+            expect(res.status).toBe(200);
+            expect((await environmentService.getByIdWithoutSecrets(env.id))?.callback_url).toBe('https://example.com/callback');
+            expect(await externalWebhookService.get(env.id)).toMatchObject({ primary_url: 'https://example.com/webhook' });
+        });
+
+        it('matches its own environment whatever the UUID case', async () => {
+            const { env, patch } = await seedEnvironmentKey(['environment:settings:update']);
+            expect((await patch({ slack_notifications: false }, env.uuid.toUpperCase())).res.status).toBe(200);
+        });
+
+        it('is denied without the settings scope', async () => {
+            const { patch } = await seedEnvironmentKey(['environment:connections:read']);
+            expect((await patch({ slack_notifications: false })).res.status).toBe(403);
+        });
+
+        it('cannot update another environment of the same account', async () => {
+            const { account, patch } = await seedEnvironmentKey(['environment:*']);
+            const other = await seeders.createEnvironmentSeed(account.id, 'other');
+            expect((await patch({ callback_url: 'https://example.com/hijack' }, other.uuid)).res.status).toBe(404);
+            expect((await environmentService.getByIdWithoutSecrets(other.id))?.callback_url).toBe(other.callback_url);
+        });
+
+        it('cannot change the production flag', async () => {
+            const { env, patch } = await seedEnvironmentKey(['environment:*']);
+            expect((await patch({ is_production: true })).res.status).toBe(403);
+            expect((await environmentService.getByIdWithoutSecrets(env.id))?.is_production).toBe(false);
+        });
     });
 
     it('updates environment and webhook settings together and returns only an acknowledgement', async () => {
