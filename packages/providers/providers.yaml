@@ -33885,6 +33885,28 @@ positionstack:
             example: q8n2************************w5ty
             doc_section: '#step-1-get-your-api-access-key'
 
+postfast:
+    display_name: PostFast
+    categories:
+        - marketing
+        - social
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.postfa.st
+        headers:
+            pf-api-key: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /social-media/my-social-accounts
+    docs: https://nango.dev/docs/api-integrations/postfast
+    docs_connect: https://nango.dev/docs/api-integrations/postfast/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: The API key of your PostFast workspace. A workspace admin creates it under API in the PostFast sidebar (Generate API Key).
+
 postgrid-verify:
     display_name: PostGrid Verify
     categories:
