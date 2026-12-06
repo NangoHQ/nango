@@ -872,6 +872,7 @@
               "api-integrations/botpress",
               "api-integrations/botstar",
               "api-integrations/bouncer",
+              "api-integrations/bowmark",
               "api-integrations/box",
               "api-integrations/boxhero",
               "integrations/all/braintree",
