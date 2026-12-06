@@ -291,7 +291,7 @@ Requires an API key with the `environment:agent_sessions:write` scope, the same 
 }
 ```
 
-Termination revokes the session token. New MCP requests return `401`, and calls already in progress can finish.
+Termination revokes the session token. New MCP requests return `401`, and calls already in progress can finish. Tool results the session [stored](/guides/agent-sessions/meta-tools#nango_query_result) are deleted.
 
 Repeating the request returns the original `ended_at` and `reason`. An unknown session or a session in another environment returns `404`.
 
