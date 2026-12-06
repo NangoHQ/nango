@@ -3,7 +3,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { useSearchParam } from 'react-use';
 
-import { ErrorFallback } from '@/components/ErrorFallback';
+import { ErrorFallback, OpenedDirectly } from '@/components/ErrorFallback';
 import { LoadingView } from '@/components/LoadingView';
 import { getConnectSession } from '@/lib/api';
 import { triggerReady } from '@/lib/events';
@@ -132,7 +132,7 @@ export const Home: React.FC = () => {
     }
 
     if (noSessionToken) {
-        return <ErrorFallback message="This page can't be opened directly. Please start a connection from your application." />;
+        return <OpenedDirectly />;
     }
 
     return <LoadingView />;
