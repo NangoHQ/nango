@@ -30,25 +30,11 @@ import type {
     OAuth2ClientCredentials,
     ProviderOAuth1,
     ProxyBodyValue,
+    ProxyErrorCode,
     UserProvidedProxyConfiguration
 } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { AxiosRequestConfig } from 'axios';
-
-type ProxyErrorCode =
-    | 'missing_api_url'
-    | 'missing_provider'
-    | 'unsupported_auth'
-    | 'unknown_provider'
-    | 'unsupported_provider'
-    | 'invalid_proxy_url'
-    | 'invalid_query_params'
-    | 'unknown_error'
-    | 'failed_to_get_connection'
-    | 'invalid_certificate_or_key_format'
-    | 'proxy_redirect_to_denied_host'
-    | 'base_url_override_disabled'
-    | 'base_url_override_not_allowed';
 
 export interface RetryReason {
     retry: boolean;
