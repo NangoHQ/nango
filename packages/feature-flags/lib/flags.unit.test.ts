@@ -31,3 +31,18 @@ describe.each([
         expect(isEnabled).toHaveBeenCalledWith(key, { targetingKey: accountUuid, accountUuid }, true);
     });
 });
+
+describe('isClickhouseMirrorEnabled', () => {
+    it('is enabled when no provider has a value, so setting the mirror url is enough to mirror', async () => {
+        const flags = buildFlags(buildFeatureFlagsClient(new NoopProvider()));
+
+        await expect(flags.isClickhouseMirrorEnabled()).resolves.toBe(true);
+    });
+
+    it("returns the provider's value, so the mirror can be switched off without a deploy", async () => {
+        const { client, isEnabled } = makeClient(false);
+
+        await expect(buildFlags(client).isClickhouseMirrorEnabled()).resolves.toBe(false);
+        expect(isEnabled).toHaveBeenCalledWith('clickhouse-mirror-writes', {}, true);
+    });
+});

@@ -7,7 +7,7 @@ import { sanitizeClickhouseError } from '../error.js';
 import type { AuditBatchWriter, AuditReader, AuditTrailFilter, AuditTrailPage, AuditWriter, ListAuditTrailEventsParams } from '../store.js';
 import type { ClickHouseClient } from '@clickhouse/client';
 import type { ApiAuditTrailEvent, AuditExportMaxRows, AuditTrailTotal, SerializedAuditEvent } from '@nangohq/types';
-import type { Result } from '@nangohq/utils';
+import type { ClickhouseMirror, Result } from '@nangohq/utils';
 
 const logger = getLogger('audit');
 
@@ -44,13 +44,24 @@ function buildFilter({ accountId, from, to, resources, actions }: AuditTrailFilt
 }
 
 export class ClickhouseAuditStore implements AuditWriter, AuditBatchWriter, AuditReader {
+    private readonly retentionDays: number;
+    private readonly countScanLimit: number;
+    private readonly mirror: ClickhouseMirror<ClickHouseClient> | null;
+
     constructor(
         private readonly client: ClickHouseClient,
-        private readonly retentionDays = AUDIT_RETENTION_DAYS,
-        private readonly countScanLimit: number = COUNT_SCAN_LIMIT
-    ) {}
+        {
+            retentionDays = AUDIT_RETENTION_DAYS,
+            countScanLimit = COUNT_SCAN_LIMIT,
+            mirror = null
+        }: { retentionDays?: number; countScanLimit?: number; mirror?: ClickhouseMirror<ClickHouseClient> | null } = {}
+    ) {
+        this.retentionDays = retentionDays;
+        this.countScanLimit = countScanLimit;
+        this.mirror = mirror;
+    }
 
-    // Never throws, so every call emits exactly one ingest-result metric — callers rely on that to
+    // Never throws, so every call emits exactly one ingest-result metric per target written — callers rely on that to
     // reconcile events published against events stored.
     async record(record: SerializedAuditEvent): Promise<Result<void>> {
         return this.insert([record], {});
@@ -64,23 +75,50 @@ export class ClickhouseAuditStore implements AuditWriter, AuditBatchWriter, Audi
     }
 
     private async insert(records: SerializedAuditEvent[], settings: { insert_deduplication_token?: string }): Promise<Result<void>> {
+        const [primary] = await Promise.all([
+            this.insertInto(this.client, records, settings, { target: 'primary' }),
+            this.mirror && this.mirrorInsert(this.mirror, records, settings)
+        ]);
+        return primary;
+    }
+
+    private async mirrorInsert(
+        mirror: ClickhouseMirror<ClickHouseClient>,
+        records: SerializedAuditEvent[],
+        settings: { insert_deduplication_token?: string }
+    ): Promise<void> {
+        if (await mirror.enabled()) {
+            await this.insertInto(mirror.client, records, settings, { target: 'mirror' });
+        }
+    }
+
+    private async insertInto(
+        client: ClickHouseClient,
+        records: SerializedAuditEvent[],
+        settings: { insert_deduplication_token?: string },
+        { target }: { target: 'primary' | 'mirror' }
+    ): Promise<Result<void>> {
         try {
-            await this.client.insert({
+            await client.insert({
                 table: 'audit_trail_events',
                 values: records.map((r) => ({ event: r.event, retention_days: this.retentionDays })),
                 format: 'JSONEachRow',
                 clickhouse_settings: settings
             });
-            metrics.increment(metrics.Types.AUDIT_CLICKHOUSE_INGEST_RESULT, records.length, { success: 'true' });
+            metrics.increment(metrics.Types.AUDIT_CLICKHOUSE_INGEST_RESULT, records.length, { target, success: 'true' });
             return Ok(undefined);
         } catch (err) {
             // A block insert is atomic, so a server error means nothing was written. No response means the
             // opposite: the rows may be stored and a retry can duplicate them. The specific code is logged
             // rather than tagged, to keep this dimension bounded.
             const reason = err instanceof ClickHouseError ? 'server_error' : 'no_response';
-            metrics.increment(metrics.Types.AUDIT_CLICKHOUSE_INGEST_RESULT, records.length, { success: 'false', reason });
+            metrics.increment(metrics.Types.AUDIT_CLICKHOUSE_INGEST_RESULT, records.length, { target, success: 'false', reason });
             // Sanitised here so no caller can log the row ClickHouse quotes back.
-            return Err(new Error(sanitizeClickhouseError(err)));
+            const error = new Error(sanitizeClickhouseError(err));
+            if (target === 'mirror') {
+                logger.error(`Failed to insert ${records.length} audit events into the mirror ClickHouse: ${error.message}`);
+            }
+            return Err(error);
         }
     }
 
