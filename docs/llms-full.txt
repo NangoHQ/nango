@@ -9366,7 +9366,7 @@ The Nango Frontend SDK may throw different types of errors during authentication
    - Message: "The given credentials were found to be invalid. Please check the credentials and try again."
 
 7. `connection_validation_failed`
-   - Occurs when your [connection validation function](/guides/functions/event-functions#create-a-connection-validation-function) rejects the connection.
+   - Occurs when your [connection validation function](/guides/platform/functions/event-functions#create-a-connection-validation-function) rejects the connection.
    - Message: The message returned by your validation function.
 
 8. `missing_connect_session_token`
