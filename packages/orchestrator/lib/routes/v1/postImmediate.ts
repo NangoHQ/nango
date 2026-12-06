@@ -139,7 +139,7 @@ const handler = (scheduler: Scheduler, rateLimiter: SlidingWindowRateLimiter) =>
             res.status(500).json({ error: { code: 'immediate_failed', message: task.error.message } });
             return;
         }
-        res.status(200).json({ taskId: task.value.id, retryKey: task.value.retryKey! });
+        res.status(200).json({ taskId: task.value.task.id, retryKey: task.value.task.retryKey! });
         return;
     };
 };

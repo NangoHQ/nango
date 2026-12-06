@@ -3,12 +3,14 @@ import { uuidv4, uuidv7 } from 'uuidv7';
 import { Err, Ok, stringifyError, stringToHash } from '@nangohq/utils';
 
 import { defaultSchedulerConfig } from '../config.js';
-import { DuplicateTaskNameError, ScheduleTaskAlreadyRunningError, TaskCapExceededError } from '../errors.js';
+import { DebounceKeyFingerprintMismatchError, DuplicateTaskNameError, ScheduleTaskAlreadyRunningError, TaskCapExceededError } from '../errors.js';
 import { taskStates } from '../types.js';
+import { DEBOUNCE_KEYS_TABLE } from './debounceKeys.js';
 import * as groupOverrides from './groupOverrides.js';
 import { SCHEDULES_TABLE } from './schedules.js';
 
-import type { Task, TaskNonTerminalState, TaskState, TaskTerminalState } from '../types.js';
+import type { Task, TaskDebounceOptions, TaskNonTerminalState, TaskState, TaskTerminalState } from '../types.js';
+import type { DBDebounceKey } from './debounceKeys.js';
 import type { Result } from '@nangohq/utils';
 import type knex from 'knex';
 import type { JsonObject, JsonValue, SetOptional } from 'type-fest';
@@ -129,65 +131,128 @@ export interface CreateOpts {
     onConflict?: 'throw' | 'skip';
 }
 
+export interface CreateOneOpts {
+    groupTaskCap?: number;
+    debounce?: TaskDebounceOptions | undefined;
+}
+
 export type DiscardReason = 'capped' | 'duplicate' | 'conflict';
 export type DiscardedTask =
     | { props: TaskProps; reason: 'capped'; error: TaskCapExceededError }
     | { props: TaskProps; reason: 'duplicate'; error: DuplicateTaskNameError }
     | { props: TaskProps; reason: 'conflict'; error: ScheduleTaskAlreadyRunningError };
 
+interface TaskCandidate {
+    props: TaskProps;
+    task: Task;
+}
+
 export async function create(db: knex.Knex, taskProps: TaskProps[], opts: CreateOpts = {}): Promise<Result<{ created: Task[]; discarded: DiscardedTask[] }>> {
-    const groupTaskCap = opts.groupTaskCap ?? defaultSchedulerConfig.limits.groupTaskCap;
-    const onConflict = opts.onConflict ?? 'throw';
     if (taskProps.length === 0) {
         return Ok({ created: [], discarded: [] });
     }
+    const underCap = await candidatesUnderCap(db, taskProps, opts.groupTaskCap);
+    if (underCap.isErr()) {
+        return Err(underCap.error);
+    }
+    const inserted = await insertCandidates(db, underCap.value.candidates, opts.onConflict);
+    if (inserted.isErr()) {
+        return Err(inserted.error);
+    }
+    return Ok({ created: inserted.value.created, discarded: [...underCap.value.discarded, ...inserted.value.discarded] });
+}
+
+export async function createOne(
+    db: knex.Knex,
+    taskProps: TaskProps,
+    opts: CreateOneOpts = {}
+): Promise<Result<{ created: Task[]; discarded: DiscardedTask[]; debounced: Task | null }>> {
+    const { debounce } = opts;
+    if (debounce && taskProps.retryMax > 0) {
+        return Err(new Error('Debounce is not supported for tasks with retries'));
+    }
+    const underCap = await candidatesUnderCap(db, [taskProps], opts.groupTaskCap);
+    if (underCap.isErr()) {
+        return Err(underCap.error);
+    }
+    const { candidates, discarded } = underCap.value;
+    const [candidate] = candidates;
+    if (debounce && candidate) {
+        const claim = await claimDebounceKey(db, { debounce, taskId: candidate.task.id });
+        if (claim.isErr()) {
+            return Err(claim.error);
+        }
+        if (!claim.value.claimed) {
+            return Ok({ created: [], discarded, debounced: claim.value.holder });
+        }
+    }
+    const inserted = await insertCandidates(db, candidates);
+    if (inserted.isErr()) {
+        return Err(inserted.error);
+    }
+    return Ok({ created: inserted.value.created, discarded: [...discarded, ...inserted.value.discarded], debounced: null });
+}
+
+async function candidatesUnderCap(
+    db: knex.Knex,
+    taskProps: TaskProps[],
+    groupTaskCap: number = defaultSchedulerConfig.limits.groupTaskCap
+): Promise<Result<{ candidates: TaskCandidate[]; discarded: DiscardedTask[] }>> {
+    // safeguard to prevent creating an unbounded number of tasks for the same group
+    // Note: check and insertion are not atomic so creating more tasks than the limit is still possible but this is a safeguard, not a strict limit
+    const groupKeys = [...new Set(taskProps.map((p) => p.groupKey))];
+    const sizes = await queueSizes(db, { groupKeys });
+    if (sizes.isErr()) {
+        return Err(sizes.error);
+    }
+
+    const overrides = await groupOverrides.getByGroupKeys(db, groupKeys);
+    if (overrides.isErr()) {
+        return Err(overrides.error);
+    }
+
+    const now = new Date();
+    const candidatesPerGroup = new Map<string, TaskCandidate[]>();
+    const discarded: DiscardedTask[] = [];
+    for (const props of taskProps) {
+        const override = overrides.value.get(props.groupKey);
+        const taskCap = override?.taskCap ?? groupTaskCap;
+        if (!candidatesPerGroup.has(props.groupKey)) {
+            candidatesPerGroup.set(props.groupKey, []);
+        }
+        const group = candidatesPerGroup.get(props.groupKey)!;
+        const remainingSlots = taskCap - (sizes.value.get(props.groupKey) ?? 0);
+        if (group.length < remainingSlots) {
+            group.push({
+                props,
+                task: {
+                    ...props,
+                    groupMaxConcurrency: override?.maxConcurrency ?? props.groupMaxConcurrency,
+                    id: uuidv7(),
+                    state: 'CREATED',
+                    createdAt: now,
+                    lastStateTransitionAt: now,
+                    lastHeartbeatAt: now,
+                    terminated: false,
+                    output: null,
+                    retryKey: props.retryKey || uuidv4()
+                }
+            });
+        } else {
+            discarded.push({ props, reason: 'capped', error: new TaskCapExceededError({ groupKey: props.groupKey, cap: taskCap }) });
+        }
+    }
+    return Ok({ candidates: Array.from(candidatesPerGroup.values()).flat(), discarded });
+}
+
+async function insertCandidates(
+    db: knex.Knex,
+    candidates: TaskCandidate[],
+    onConflict: 'throw' | 'skip' = 'throw'
+): Promise<Result<{ created: Task[]; discarded: DiscardedTask[] }>> {
     try {
-        // safeguard to prevent creating an unbounded number of tasks for the same group
-        // Note: check and insertion are not atomic so creating more tasks than the limit is still possible but this is a safeguard, not a strict limit
-        const groupKeys = [...new Set(taskProps.map((p) => p.groupKey))];
-        const sizes = await queueSizes(db, { groupKeys });
-        if (sizes.isErr()) {
-            return Err(sizes.error);
-        }
-
-        const overrides = await groupOverrides.getByGroupKeys(db, groupKeys);
-        if (overrides.isErr()) {
-            return Err(overrides.error);
-        }
-
-        const now = new Date();
-        const candidatesPerGroup = new Map<string, { props: TaskProps; task: Task }[]>();
-        const discarded: DiscardedTask[] = [];
-        for (const props of taskProps) {
-            const override = overrides.value.get(props.groupKey);
-            const taskCap = override?.taskCap ?? groupTaskCap;
-            if (!candidatesPerGroup.has(props.groupKey)) {
-                candidatesPerGroup.set(props.groupKey, []);
-            }
-            const group = candidatesPerGroup.get(props.groupKey)!;
-            const remainingSlots = taskCap - (sizes.value.get(props.groupKey) ?? 0);
-            if (group.length < remainingSlots) {
-                group.push({
-                    props,
-                    task: {
-                        ...props,
-                        groupMaxConcurrency: override?.maxConcurrency ?? props.groupMaxConcurrency,
-                        id: uuidv7(),
-                        state: 'CREATED',
-                        createdAt: now,
-                        lastStateTransitionAt: now,
-                        lastHeartbeatAt: now,
-                        terminated: false,
-                        output: null,
-                        retryKey: props.retryKey || uuidv4()
-                    }
-                });
-            } else {
-                discarded.push({ props, reason: 'capped', error: new TaskCapExceededError({ groupKey: props.groupKey, cap: taskCap }) });
-            }
-        }
-        const candidates = Array.from(candidatesPerGroup.values()).flat();
         const created: Task[] = [];
+        const discarded: DiscardedTask[] = [];
         const insertedNameCounts = new Map<string, number>();
         const insertedTaskIds = new Set<string>();
         for (let i = 0; i < candidates.length; i += TASKS_INSERT_BATCH_SIZE) {
@@ -230,6 +295,52 @@ export async function create(db: knex.Knex, taskProps: TaskProps[], opts: Create
             return Err(new DuplicateTaskNameError());
         }
         return Err(new Error(`Error creating tasks: ${stringifyError(err)}`));
+    }
+}
+
+const debounceKeyHoldingStates: ReadonlySet<TaskState> = new Set(['CREATED', 'STARTED', 'SUCCEEDED']);
+
+// The key's row stays locked until the surrounding transaction ends, so the caller must insert the task in that same transaction.
+async function claimDebounceKey(
+    trx: knex.Knex,
+    { debounce, taskId }: { debounce: TaskDebounceOptions; taskId: string }
+): Promise<Result<{ claimed: true } | { claimed: false; holder: Task }>> {
+    try {
+        const fingerprint = debounce.fingerprint ?? null;
+        const claim = { task_id: taskId, fingerprint, expires_at: trx.raw(`NOW() + ? * INTERVAL '1 millisecond'`, [debounce.ttlMs]) };
+
+        const inserted = await trx
+            .from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE)
+            .insert({ key: debounce.key, ...claim })
+            .onConflict('key')
+            .ignore()
+            .returning('key');
+        if (inserted.length > 0) {
+            return Ok({ claimed: true });
+        }
+
+        // The row lock serializes calls for the same key. The task is read afterwards, in its own statement, so that it sees what the previous call committed.
+        const { rows } = await trx.raw<{ rows: { task_id: string; fingerprint: string | null; expired: boolean }[] }>(
+            `SELECT task_id, fingerprint, expires_at < NOW() AS expired FROM ${DEBOUNCE_KEYS_TABLE} WHERE key = ? FOR UPDATE`,
+            [debounce.key]
+        );
+        const current = rows[0];
+        if (!current) {
+            return Err(new Error(`Debounce key '${debounce.key}' was deleted while being claimed`));
+        }
+
+        const [holder] = await trx.from<DBTask>(TASKS_TABLE).where('id', current.task_id).select<DBTask[]>('*');
+        if (holder && !current.expired && debounceKeyHoldingStates.has(holder.state)) {
+            if (current.fingerprint !== fingerprint) {
+                return Err(new DebounceKeyFingerprintMismatchError());
+            }
+            return Ok({ claimed: false, holder: DbTask.from(holder) });
+        }
+
+        await trx.from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE).where('key', debounce.key).update(claim);
+        return Ok({ claimed: true });
+    } catch (err) {
+        return Err(new Error(`Error claiming debounce key '${debounce.key}': ${stringifyError(err)}`));
     }
 }
 
