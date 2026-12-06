@@ -3619,37 +3619,7 @@ paths:
                                     data:
                                         type: array
                                         items:
-                                            type: object
-                                            required:
-                                                - id
-                                                - uuid
-                                                - display_name
-                                                - scopes
-                                                - last_used_at
-                                                - created_at
-                                            properties:
-                                                id:
-                                                    type: integer
-                                                    description: Numeric API-key ID.
-                                                    example: 456
-                                                uuid:
-                                                    type: string
-                                                    format: uuid
-                                                    description: API-key UUID.
-                                                    example: 123e4567-e89b-12d3-a456-426614174001
-                                                display_name:
-                                                    type: string
-                                                    example: provisioned-ci
-                                                scopes:
-                                                    type: array
-                                                    items:
-                                                        type: string
-                                                last_used_at:
-                                                    type: [string, 'null']
-                                                    format: date-time
-                                                created_at:
-                                                    type: string
-                                                    format: date-time
+                                            $ref: '#/components/schemas/EnvironmentApiKey'
                 '400':
                     $ref: '#/components/responses/BadRequest'
                 '401':
@@ -3789,39 +3759,7 @@ paths:
                                     - data
                                 properties:
                                     data:
-                                        type: object
-                                        required:
-                                            - id
-                                            - uuid
-                                            - display_name
-                                            - scopes
-                                            - secret
-                                            - last_used_at
-                                            - created_at
-                                        properties:
-                                            id:
-                                                type: integer
-                                                example: 456
-                                            uuid:
-                                                type: string
-                                                format: uuid
-                                                example: 123e4567-e89b-12d3-a456-426614174001
-                                            display_name:
-                                                type: string
-                                                example: provisioned-ci
-                                            scopes:
-                                                type: array
-                                                items:
-                                                    type: string
-                                            secret:
-                                                type: string
-                                                description: The Environment API-key secret.
-                                            last_used_at:
-                                                type: [string, 'null']
-                                                format: date-time
-                                            created_at:
-                                                type: string
-                                                format: date-time
+                                        $ref: '#/components/schemas/EnvironmentApiKeyWithSecret'
                 '400':
                     $ref: '#/components/responses/BadRequest'
                 '401':
@@ -3886,37 +3824,7 @@ paths:
                                     - data
                                 properties:
                                     data:
-                                        type: object
-                                        required:
-                                            - id
-                                            - uuid
-                                            - display_name
-                                            - scopes
-                                            - last_used_at
-                                            - created_at
-                                        properties:
-                                            id:
-                                                type: integer
-                                                example: 456
-                                            uuid:
-                                                type: string
-                                                format: uuid
-                                                example: 123e4567-e89b-12d3-a456-426614174001
-                                            display_name:
-                                                type: string
-                                                example: provisioned-ci
-                                            scopes:
-                                                type: array
-                                                items:
-                                                    type: string
-                                                example:
-                                                    - environment:deploy
-                                            last_used_at:
-                                                type: [string, 'null']
-                                                format: date-time
-                                            created_at:
-                                                type: string
-                                                format: date-time
+                                        $ref: '#/components/schemas/EnvironmentApiKey'
                 '400':
                     $ref: '#/components/responses/BadRequest'
                 '401':
@@ -6523,3 +6431,52 @@ components:
                       scopes:
                           type: string
                           pattern: '^(?:[0-9a-zA-Z:/_.*-]+([, ]+[0-9a-zA-Z:/_.*-]+)*)?$'
+        EnvironmentApiKey:
+            type: object
+            required:
+                - id
+                - uuid
+                - display_name
+                - scopes
+                - last_used_at
+                - expires_at
+                - created_at
+            properties:
+                id:
+                    type: integer
+                    description: Numeric API-key ID.
+                    example: 456
+                uuid:
+                    type: string
+                    format: uuid
+                    description: API-key UUID.
+                    example: 123e4567-e89b-12d3-a456-426614174001
+                display_name:
+                    type: string
+                    example: provisioned-ci
+                scopes:
+                    type: array
+                    items:
+                        type: string
+                    example:
+                        - environment:deploy
+                last_used_at:
+                    type: [string, 'null']
+                    format: date-time
+                expires_at:
+                    type: [string, 'null']
+                    format: date-time
+                    description: When the key stops working. `null` if it never expires.
+                created_at:
+                    type: string
+                    format: date-time
+        EnvironmentApiKeyWithSecret:
+            allOf:
+                - $ref: '#/components/schemas/EnvironmentApiKey'
+                - type: object
+                  required:
+                      - secret
+                  properties:
+                      secret:
+                          type: string
+                          description: The Environment API-key secret.
