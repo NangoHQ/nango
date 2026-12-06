@@ -23,6 +23,8 @@ import { renderApp } from '@/test/render';
 
 import type * as EventsModule from '@/lib/events';
 import type Nango from '@nangohq/frontend';
+import type { SimplifiedJSONSchema } from '@nangohq/types';
+import type { MockInstance } from 'vitest';
 
 vi.mock('@/lib/nango', () => ({ useNango: vi.fn() }));
 
@@ -79,6 +81,72 @@ describe('Go', () => {
             await vi.waitFor(() => {
                 expect(auth).toHaveBeenCalled();
             });
+        });
+    });
+
+    describe('invalid field telemetry', () => {
+        const patternProvider = {
+            ...apiKeyProvider,
+            credentials: {
+                apiKey: {
+                    type: 'string',
+                    title: 'API Key',
+                    description: 'API Key',
+                    example: 'Your API Key',
+                    pattern: '^EA[A-Za-z0-9]+$',
+                    automated: false,
+                    order: 1
+                }
+            }
+        } satisfies typeof apiKeyProvider & { credentials: Record<string, SimplifiedJSONSchema> };
+
+        // The real telemetry() runs, so capture the beacon it sends instead of mocking the module: a module mock
+        // here leaks into other files when the browser runner executes them in parallel.
+        let sendBeacon: MockInstance<Navigator['sendBeacon']>;
+        beforeEach(() => {
+            sendBeacon = vi.spyOn(navigator, 'sendBeacon').mockReturnValue(true);
+        });
+        afterEach(() => {
+            sendBeacon.mockRestore();
+        });
+
+        const seedStore = { provider: patternProvider, integration: integrationFixture, sessionToken: 'session-token' };
+
+        async function invalidFieldEvents(): Promise<{ event: string; dimensions?: Record<string, unknown>; [key: string]: unknown }[]> {
+            const bodies = await Promise.all(sendBeacon.mock.calls.map(([, body]) => (body as Blob).text()));
+            return bodies.map((body) => JSON.parse(body) as { event: string }).filter((body) => body.event === 'view:invalid_field');
+        }
+
+        it('reports a field the user leaves with a value that fails its pattern, once, with no value', async () => {
+            await renderApp({ route: '/go', seedStore });
+            const apiKey = page.getByPlaceholder('Your API Key');
+
+            await userEvent.type(apiKey, 'XYZ-not-a-token');
+            expect(await invalidFieldEvents()).toHaveLength(0);
+
+            await userEvent.tab();
+            await vi.waitFor(async () => expect(await invalidFieldEvents()).toHaveLength(1));
+            const [event] = await invalidFieldEvents();
+            expect(event?.dimensions).toEqual({ integration: 'github', field: 'credentials.apiKey' });
+            expect(JSON.stringify(event)).not.toContain('XYZ-not-a-token');
+
+            await userEvent.click(apiKey);
+            await userEvent.tab();
+            expect(await invalidFieldEvents()).toHaveLength(1);
+        });
+
+        it('does not report an empty field or a valid value', async () => {
+            await renderApp({ route: '/go', seedStore });
+            const apiKey = page.getByPlaceholder('Your API Key');
+
+            await userEvent.type(apiKey, 'x');
+            await userEvent.clear(apiKey);
+            await userEvent.tab();
+
+            await userEvent.type(apiKey, 'EAJO123abc');
+            await userEvent.tab();
+
+            expect(await invalidFieldEvents()).toHaveLength(0);
         });
     });
 
