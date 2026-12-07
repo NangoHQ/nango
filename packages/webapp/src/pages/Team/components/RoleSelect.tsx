@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger, Sele
 import { useMeta } from '@/hooks/useMeta';
 import { SELF_HOSTED_UPGRADE_URL } from '@/hooks/usePlan';
 import { globalEnv } from '@/utils/env';
+import { openSupportChat } from '@/utils/support';
 
 import type { Role } from '@nangohq/types';
 
@@ -43,13 +44,18 @@ export const RoleSelect: React.FC<{
 }> = ({ value, onChange, hasRBAC = true, triggerClassName = 'w-40' }) => {
     const navigate = useNavigate();
     const { data: meta } = useMeta();
-    // Environment roles roll out behind a feature flag. A member who already has one keeps seeing it.
-    const available = roles.filter(({ value: v }) => !isEnvironmentRole(v) || meta?.data.environmentRoles || v === value);
+    // Environment roles roll out behind a feature flag. While it's off they stay listed, disabled, with a way to ask for them.
+    const environmentRolesBlocked = meta?.data.environmentRoles !== 'enabled';
+    const showEnvironmentRolesNotice = hasRBAC && meta?.data.environmentRoles === 'not_available';
 
     return (
         <Select
             value={value}
             onValueChange={(nextValue) => {
+                if (nextValue === 'contact-environment-roles') {
+                    openSupportChat();
+                    return;
+                }
                 if (nextValue === 'upgrade-rbac') {
                     if (globalEnv.isHosted) {
                         window.open(SELF_HOSTED_UPGRADE_URL, '_blank', 'noopener,noreferrer');
@@ -66,8 +72,8 @@ export const RoleSelect: React.FC<{
                 <SelectValue placeholder="Select a role">{roles.find((r) => r.value === value)?.label}</SelectValue>
             </SelectTrigger>
             <SelectContent align="start" className="p-0">
-                {available.map(({ value: v, label, description }) => {
-                    const locked = !hasRBAC && v !== 'administrator';
+                {roles.map(({ value: v, label, description }) => {
+                    const locked = (!hasRBAC && v !== 'administrator') || (isEnvironmentRole(v) && environmentRolesBlocked);
                     return (
                         <SelectItem key={v} value={v} className="h-fit p-2 pr-6" disabled={locked}>
                             <div className="flex min-w-0 flex-col gap-1">
@@ -77,6 +83,20 @@ export const RoleSelect: React.FC<{
                         </SelectItem>
                     );
                 })}
+                {showEnvironmentRolesNotice && (
+                    <>
+                        <SelectSeparator />
+                        <SelectItem value="contact-environment-roles" className="h-fit p-2 pr-6">
+                            <span className="text-text-secondary text-body-small-regular whitespace-normal">
+                                Environment roles aren&apos;t available for your team yet.{' '}
+                                <span className="text-text-link inline-flex items-center gap-0.5">
+                                    Contact us
+                                    <ArrowUpRight className="size-3.5" />
+                                </span>
+                            </span>
+                        </SelectItem>
+                    </>
+                )}
                 {!hasRBAC && (
                     <>
                         <SelectSeparator />

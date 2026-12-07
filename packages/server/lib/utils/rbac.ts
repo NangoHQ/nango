@@ -4,7 +4,7 @@ import { getFlags } from '@nangohq/feature-flags';
 import { environmentService, getPlan } from '@nangohq/shared';
 import { Err, flagHasPlan, flags, Ok } from '@nangohq/utils';
 
-import type { DBPlan, Role } from '@nangohq/types';
+import type { DBPlan, EnvironmentRolesAvailability, Role } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 
 export async function hasRbac({ accountId, plan }: { accountId: DBPlan['account_id']; plan?: Pick<DBPlan, 'has_rbac'> | null }): Promise<Result<boolean>> {
@@ -35,6 +35,11 @@ export const environmentIdsMessage: Record<EnvironmentIdsError, string> = {
 /** Whether this account may assign environment roles: they are rolled out behind a feature flag. */
 export async function environmentRolesEnabled(account: { uuid: string }): Promise<boolean> {
     return await getFlags().hasEnvironmentRoles(account.uuid);
+}
+
+/** The same answer as a status for the dashboard, which shows the roles either way and explains why they are blocked. */
+export async function getEnvironmentRolesAvailability(account: { uuid: string }): Promise<EnvironmentRolesAvailability> {
+    return (await environmentRolesEnabled(account)) ? 'enabled' : 'not_available';
 }
 
 /**
