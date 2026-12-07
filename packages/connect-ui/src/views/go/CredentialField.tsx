@@ -1,5 +1,5 @@
-import { Eye, EyeOff, Lock } from 'lucide-react';
-import { useId, useState } from 'react';
+import { Lock } from 'lucide-react';
+import { useId } from 'react';
 import { Controller } from 'react-hook-form';
 
 import {
@@ -9,9 +9,9 @@ import {
     FieldLabel,
     InputGroup,
     InputGroupAddon,
-    InputGroupButton,
     InputGroupInput,
     InputGroupText,
+    SecretInput,
     Textarea
 } from '@nangohq/design-system';
 
@@ -32,7 +32,6 @@ interface ControlProps {
 
 const FieldControl: React.FC<ControlProps> = ({ field, input, id, invalid, describedBy }) => {
     const { t } = useI18n();
-    const [revealed, setRevealed] = useState(false);
     const value = typeof input.value === 'string' ? input.value : '';
     const aria = { 'aria-invalid': invalid, 'aria-describedby': describedBy, 'aria-required': !field.optional };
     const readOnly = field.mode === 'readonly';
@@ -74,7 +73,23 @@ const FieldControl: React.FC<ControlProps> = ({ field, input, id, invalid, descr
         );
     }
 
-    const masked = field.kind === 'secret' && !revealed;
+    if (field.kind === 'secret' && !readOnly) {
+        return (
+            <SecretInput
+                {...aria}
+                ref={input.ref}
+                editable
+                autoComplete="off"
+                id={id}
+                labels={{ show: t('go.showValue'), hide: t('go.hideValue'), copy: t('common.copy') }}
+                name={input.name}
+                placeholder={field.placeholder}
+                value={value}
+                onBlur={input.onBlur}
+                onChange={input.onChange}
+            />
+        );
+    }
 
     return (
         <InputGroup>
@@ -91,7 +106,7 @@ const FieldControl: React.FC<ControlProps> = ({ field, input, id, invalid, descr
                 id={id}
                 name={input.name}
                 placeholder={field.placeholder}
-                type={masked ? 'password' : 'text'}
+                type={field.kind === 'secret' ? 'password' : 'text'}
                 value={value}
                 onBlur={input.onBlur}
                 onChange={input.onChange}
@@ -99,13 +114,6 @@ const FieldControl: React.FC<ControlProps> = ({ field, input, id, invalid, descr
             {field.suffix && (
                 <InputGroupAddon align="inline-end">
                     <InputGroupText>{field.suffix}</InputGroupText>
-                </InputGroupAddon>
-            )}
-            {field.kind === 'secret' && !readOnly && (
-                <InputGroupAddon align="inline-end">
-                    <InputGroupButton label={revealed ? t('go.hideValue') : t('go.showValue')} size="icon-sm" onClick={() => setRevealed((v) => !v)}>
-                        {revealed ? <EyeOff className="size-3" /> : <Eye className="size-3" />}
-                    </InputGroupButton>
                 </InputGroupAddon>
             )}
             {readOnly && (
