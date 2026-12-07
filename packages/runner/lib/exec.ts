@@ -23,7 +23,6 @@ import { compileTransform } from './transform.js';
 
 import type { Locks } from './sdk/locks.js';
 import type { CreateAnyResponse } from '@nangohq/runner-sdk';
-import type { StoredAgentSessionResult } from '@nangohq/shared';
 import type { NangoProps, Result, RunnerOutput } from '@nangohq/types';
 
 interface ScriptExports {
@@ -137,8 +136,14 @@ async function loadAgentSessionResult({
     return res.value.record['data'];
 }
 
-/** Null when no store was asked, the result is small enough, or storing failed, so the result goes back as is. */
-async function storeAgentSessionResult({
+// jobs and the orchestrator take requests up to 10 MB, and a result that was not stored goes back through both.
+const MAX_UNSTORED_RESULT_BYTES = 8 * 1024 * 1024;
+
+/**
+ * Null when no store was asked, so the usual output checks apply. Otherwise what goes back in place of the result.
+ * The tool has already run, so a failed store returns the result itself rather than failing the run.
+ */
+async function agentSessionOutput({
     persistClient,
     nangoProps,
     output
@@ -146,7 +151,7 @@ async function storeAgentSessionResult({
     persistClient: PersistClient;
     nangoProps: NangoProps;
     output: unknown;
-}): Promise<Record<string, StoredAgentSessionResult> | null> {
+}): Promise<{ output: unknown } | null> {
     const session = nangoProps.agentSession;
     const request = session?.storeResult;
     if (!session || !request) {
@@ -156,11 +161,11 @@ async function storeAgentSessionResult({
     const body = JSON.stringify(output ?? null);
     const bytes = Buffer.byteLength(body, 'utf8');
     if (bytes <= request.inlineMaxBytes) {
-        return null;
+        return { output };
     }
     if (bytes > request.maxBytes) {
         if (isEnterprise) {
-            return null;
+            return { output };
         }
         throw new Error(`Output size is too large: ${bytes} bytes. Maximum allowed size is ${request.maxBytes} bytes.`);
     }
@@ -175,11 +180,14 @@ async function storeAgentSessionResult({
     });
     if (res.isErr()) {
         logger.error('Failed to store agent session result', { error: res.error, sessionId });
-        return null;
+        if (bytes > MAX_UNSTORED_RESULT_BYTES) {
+            throw new Error(`The result could not be stored, and at ${bytes} bytes it is too large to return directly.`);
+        }
+        return { output };
     }
 
     const { shape, sample } = describeResult(output);
-    return storedAgentSessionResultOutput({ recordId: request.recordId, bytes, shape, sample });
+    return { output: storedAgentSessionResultOutput({ recordId: request.recordId, bytes, shape, sample }) };
 }
 
 export async function exec({
@@ -300,12 +308,12 @@ export async function exec({
                     : codeParams;
 
                 const output = await def.exec(functionNango as any, trigger as any);
-                const stored = await storeAgentSessionResult({ persistClient, nangoProps, output });
-                if (!stored) {
+                const forSession = await agentSessionOutput({ persistClient, nangoProps, output });
+                if (!forSession) {
                     assertOutputSizeAllowed(output);
                 }
                 return Ok({
-                    output: stored ?? output ?? null,
+                    output: (forSession ? forSession.output : output) ?? null,
                     telemetryBag: nango.telemetryBag,
                     checkpoints: nango.getCheckpointRange()
                 });
@@ -332,13 +340,13 @@ export async function exec({
                     output = await def(functionNango, inputParams);
                 }
 
-                const stored = await storeAgentSessionResult({ persistClient, nangoProps, output });
-                if (!stored) {
+                const forSession = await agentSessionOutput({ persistClient, nangoProps, output });
+                if (!forSession) {
                     assertOutputSizeAllowed(output, 'See the deprecation announcement: https://nango.dev/docs/updates/changelog#august-22-2025');
                 }
 
                 return Ok({
-                    output: stored ?? output,
+                    output: forSession ? forSession.output : output,
                     telemetryBag: nango.telemetryBag,
                     checkpoints: nango.getCheckpointRange()
                 });

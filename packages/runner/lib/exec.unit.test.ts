@@ -221,6 +221,35 @@ describe('Exec', () => {
             expect(JSON.stringify(res.error.toJSON())).toContain('Output size is too large');
             expect(post).not.toHaveBeenCalled();
         });
+
+        describe('when the result cannot be stored', () => {
+            const largeProps: NangoProps = { ...nangoProps, agentSession: { id: sessionId, storeResult: { ...request, maxBytes: 75 * 1024 * 1024 } } };
+            const codeReturningBytes = (bytes: number) => `
+            exports.default = {
+                type: '${scriptType}',
+                exec: async () => ({ blob: 'x'.repeat(${bytes}) })
+            }
+            `;
+
+            it('returns a result over 2 MB as is, since the tool already ran', async () => {
+                vi.spyOn(PersistClient.prototype, 'postAgentSessionResult').mockResolvedValueOnce(Err(new Error('persist is down')));
+
+                const res = await exec({ nangoProps: largeProps, code: codeReturningBytes(3 * 1024 * 1024) });
+
+                expect((res.unwrap().output as { blob: string }).blob).toHaveLength(3 * 1024 * 1024);
+            });
+
+            it('fails a result too large to return directly', async () => {
+                vi.spyOn(PersistClient.prototype, 'postAgentSessionResult').mockResolvedValueOnce(Err(new Error('persist is down')));
+
+                const res = await exec({ nangoProps: largeProps, code: codeReturningBytes(9 * 1024 * 1024) });
+                if (res.isOk()) {
+                    throw new Error('Expected an error');
+                }
+
+                expect(JSON.stringify(res.error.toJSON())).toContain('could not be stored');
+            });
+        });
     });
 
     it('executes a function that uses botbuilder', async () => {
