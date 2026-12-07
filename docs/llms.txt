@@ -9,8 +9,8 @@ Full core-docs context: https://nango.dev/docs/llms-full.txt
 API and integration catalog: https://nango.dev/docs/api-catalog.txt
 
 Use provider URLs by replacing `{slug}` with a slug from the API catalog:
-- Main provider page: https://nango.dev/docs/integrations/all/{slug}.md or https://nango.dev/docs/api-integrations/{slug}.md
-- Connect guide when available: https://nango.dev/docs/integrations/all/{slug}/connect.md or https://nango.dev/docs/api-integrations/{slug}/connect.md
+- Main provider page: https://nango.dev/docs/api-integrations/{slug}.md
+- Connect guide when available: https://nango.dev/docs/api-integrations/{slug}/connect.md
 
 ## Getting started
 
