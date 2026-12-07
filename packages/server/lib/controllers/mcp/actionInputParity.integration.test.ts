@@ -181,7 +181,7 @@ describe('action input parity between REST and MCP', () => {
                 const viaMcp = await call(tenant, input);
 
                 expect(viaMcp.ok).toBe(false);
-                expect(JSON.stringify(viaMcp.body)).toContain('input must be object');
+                expect(JSON.stringify(viaMcp.body)).toContain('input must not be a string');
                 expect(triggerAction).toHaveBeenCalledOnce();
             });
         }

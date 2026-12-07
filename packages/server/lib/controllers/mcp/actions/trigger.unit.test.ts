@@ -129,13 +129,13 @@ describe('triggerActionTool', () => {
     it('returns a schema validation error that the agent can correct', async () => {
         vi.spyOn(actionService, 'executeMcpAction').mockResolvedValue({
             logCtx: undefined,
-            result: Err(new McpActionInputError('input must be object'))
+            result: Err(new McpActionInputError())
         });
         const result = await triggerActionTool.handler(validArguments, context);
         expect(result.isErr()).toBe(true);
         if (result.isErr()) {
             expect(result.error).toBeInstanceOf(PublicMcpError);
-            expect(result.error.message).toContain('input must be object');
+            expect(result.error.message).toContain('input must not be a string');
             expect((result.error as PublicMcpError).code).toBe('invalid_input');
         }
     });

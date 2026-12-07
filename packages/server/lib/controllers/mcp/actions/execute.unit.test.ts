@@ -71,7 +71,7 @@ describe('executeMcpAction input validation', () => {
         expect(result.isErr()).toBe(true);
         if (result.isErr()) {
             expect(result.error.code).toBe('invalid_input');
-            expect(result.error.message).toBe('Invalid input: input must be object. Pass a JSON value matching the input schema.');
+            expect(result.error.message).toBe('Invalid input: input must not be a string. Pass a JSON value matching the input schema.');
         }
         expect(mocks.triggerAction).not.toHaveBeenCalled();
         expect(createLog).not.toHaveBeenCalled();
@@ -87,9 +87,9 @@ describe('executeMcpAction input validation', () => {
         expect(mocks.triggerAction).not.toHaveBeenCalled();
     });
 
-    it('runs the action when its input schema cannot be compiled', async () => {
+    it('runs the action when its input schema does not say what it takes', async () => {
         const { run } = setup();
-        const resolvedAction = { ...action, config: { ...action.config, id: 8406, models_json_schema: { definitions: {} } } };
+        const resolvedAction = { ...action, config: { ...action.config, models_json_schema: { definitions: {} } } };
         const input = '{"calendarId":"primary"}';
         const { result } = await run(input, false, resolvedAction);
         expect(result.isOk()).toBe(true);

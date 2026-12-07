@@ -532,10 +532,10 @@ describe('executeSessionTool', () => {
     });
 
     it('returns invalid action input as a correctable error', async () => {
-        executeAction.mockResolvedValue({ logCtx: undefined, result: Err(new McpActionInputError('input must be object')) });
+        executeAction.mockResolvedValue({ logCtx: undefined, result: Err(new McpActionInputError()) });
         const result = await execute('read_doc', { input: '{"id":"1"}' });
         expect(codeOf(result)).toBe('invalid_input');
-        expect(errorOf(result).message).toMatch(/rejected its input: input must be object\. Correct the input and call it again\.$/);
+        expect(errorOf(result).message).toMatch(/rejected its input: input must not be a string\. Correct the input and call it again\.$/);
     });
 
     it('refuses an integration that was deleted after the session was created', async () => {
