@@ -298,10 +298,30 @@ publicAPI.route('/catalog/:provider/functions').get(envAuth, withEnvironmentTarg
 publicAPI.route('/catalog/:provider/functions/:name').get(envAuth, withEnvironmentTarget, getPublicCatalogFunction);
 
 publicAPI.use('/providers', jsonContentTypeMiddleware);
-publicAPI.route('/providers').get(connectSessionOrEnvAuth, withEnvironmentTarget, acceptLanguageMiddleware, getPublicProviders);
-publicAPI.route('/providers/:provider').get(connectSessionOrEnvAuth, withEnvironmentTarget, acceptLanguageMiddleware, getPublicProvider);
-publicAPI.route('/providers/:provider/templates').get(envAuth, withEnvironmentTarget, getPublicProviderTemplates);
-publicAPI.route('/providers/:provider/templates/:name/code').get(envAuth, withEnvironmentTarget, catalogCodeRateLimit, getPublicProviderTemplateCode);
+publicAPI
+    .route('/providers')
+    .get(connectSessionOrEnvAuth, withEnvironmentTarget, acceptLanguageMiddleware, trackDeprecatedPublicEndpoint('GET /providers'), getPublicProviders);
+publicAPI
+    .route('/providers/:provider')
+    .get(
+        connectSessionOrEnvAuth,
+        withEnvironmentTarget,
+        acceptLanguageMiddleware,
+        trackDeprecatedPublicEndpoint('GET /providers/:provider'),
+        getPublicProvider
+    );
+publicAPI
+    .route('/providers/:provider/templates')
+    .get(envAuth, withEnvironmentTarget, trackDeprecatedPublicEndpoint('GET /providers/:provider/templates'), getPublicProviderTemplates);
+publicAPI
+    .route('/providers/:provider/templates/:name/code')
+    .get(
+        envAuth,
+        withEnvironmentTarget,
+        catalogCodeRateLimit,
+        trackDeprecatedPublicEndpoint('GET /providers/:provider/templates/:name/code'),
+        getPublicProviderTemplateCode
+    );
 
 publicAPI.use('/environments', jsonContentTypeMiddleware);
 publicAPI.route('/environments').get(apiAuth, can('account:environments:list'), getPublicEnvironments);
