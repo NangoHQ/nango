@@ -21,7 +21,7 @@ import {
     SyncJobsType,
     SyncStatus
 } from '@nangohq/shared';
-import { Ok } from '@nangohq/utils';
+import { Err, Ok } from '@nangohq/utils';
 
 import { server } from './server.js';
 
@@ -709,6 +709,18 @@ describe('Persist API', () => {
 
             expect(response.status).toEqual(410);
             expect(await storedRecord(unknownSessionId)).toBeNull();
+        });
+
+        it('should keep what a session stored when its status cannot be checked', async () => {
+            await postResult(JSON.stringify({ emails: ['a'] }), await taskToken({ sessionId }));
+            const shared = await import('@nangohq/shared');
+            const check = vi.spyOn(shared, 'isAgentSessionEnded').mockResolvedValueOnce(Err(new Error('database is down')));
+
+            const response = await postResult(JSON.stringify({ emails: ['b'] }), await taskToken({ sessionId }));
+
+            expect(response.status).toEqual(500);
+            expect(await storedRecord()).toMatchObject({ data: { emails: ['b'] } });
+            check.mockRestore();
         });
 
         it('should 401 a task token bound to another session', async () => {

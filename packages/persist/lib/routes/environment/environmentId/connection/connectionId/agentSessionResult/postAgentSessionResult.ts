@@ -63,14 +63,20 @@ const handler = async (req: EndpointRequest, res: EndpointResponse<PostAgentSess
 
     // Checked after the write: cleanup deletes after setting ended_at, so either it removes this record or this check does.
     const ended = await isAgentSessionEnded(db.knex, { sessionId, environmentId });
-    if (ended.isErr() || ended.value) {
+    if (ended.isErr()) {
+        // Nothing is deleted on a failed check: the session may be live, and its other results with it.
+        report(ended.error, { agentSessionId: sessionId });
+        res.status(500).json({
+            error: { code: 'post_agent_session_result_failed', message: `Failed to store agent session result: ${ended.error.message}` }
+        });
+        return;
+    }
+    if (ended.value) {
         const deleted = await records.deleteRecords({ connectionId: nangoConnectionId, environmentId, model, mode: 'hard', plan });
         if (deleted.isErr()) {
             report(deleted.error, { agentSessionId: sessionId });
-        }
-        if (ended.isErr()) {
             res.status(500).json({
-                error: { code: 'post_agent_session_result_failed', message: `Failed to store agent session result: ${ended.error.message}` }
+                error: { code: 'post_agent_session_result_failed', message: `Failed to delete the result of an ended agent session: ${deleted.error.message}` }
             });
             return;
         }
