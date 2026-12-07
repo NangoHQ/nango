@@ -13,13 +13,19 @@ describe('rowWidth', () => {
 });
 
 describe('fitsOnOneRow', () => {
-    const base = { searchMin: 160, filters: [100, 100], filtersGap: 6, controls: 300, gap: 6 };
+    const base = { searchMin: 160, filters: [100, 100], filtersGap: 6, controls: 300, gap: 6, slack: 0 };
+    const needed = 160 + 6 + 206 + 6 + 300;
 
     it('fits when everything is exactly as wide as the toolbar', () => {
-        expect(fitsOnOneRow({ ...base, available: 160 + 6 + 206 + 6 + 300 })).toBe(true);
+        expect(fitsOnOneRow({ ...base, available: needed })).toBe(true);
     });
 
     it('wraps one pixel short', () => {
-        expect(fitsOnOneRow({ ...base, available: 160 + 6 + 206 + 6 + 300 - 1 })).toBe(false);
+        expect(fitsOnOneRow({ ...base, available: needed - 1 })).toBe(false);
+    });
+
+    it('needs the slack on top to fit', () => {
+        expect(fitsOnOneRow({ ...base, slack: 80, available: needed + 79 })).toBe(false);
+        expect(fitsOnOneRow({ ...base, slack: 80, available: needed + 80 })).toBe(true);
     });
 });

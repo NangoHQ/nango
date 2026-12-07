@@ -1,9 +1,11 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
-import { fitsOnOneRow } from '../toolbarFit';
+import { fitsOnOneRow, RETURN_TO_ONE_ROW_SLACK } from '../toolbarFit';
 
 const px = (value: string) => Number.parseFloat(value) || 0;
 const width = (el: Element) => el.getBoundingClientRect().width;
+const inFlow = (el: Element) => !['fixed', 'absolute'].includes(getComputedStyle(el).position);
 
 // Sum each item's own width, never the toolbar's current layout: switching rows would flip the answer back.
 export function useToolbarRows() {
@@ -21,21 +23,22 @@ export function useToolbarRows() {
         if (!toolbar || !search || !filters || !controls) {
             return;
         }
-        const fits = fitsOnOneRow({
-            available: toolbar.clientWidth,
+        const widths = {
+            available: width(toolbar),
             searchMin: px(getComputedStyle(search).minWidth),
-            filters: Array.from(filters.children, width),
+            filters: Array.from(filters.children).filter(inFlow).map(width),
             filtersGap: px(getComputedStyle(filters).columnGap),
             controls: width(controls),
             gap: px(getComputedStyle(toolbar).columnGap)
-        });
-        setTwoRows(!fits);
+        };
+        setTwoRows((wasTwoRows) => !fitsOnOneRow({ ...widths, slack: wasTwoRows ? RETURN_TO_ONE_ROW_SLACK : 0 }));
     }, []);
 
     useLayoutEffect(measure);
 
     useLayoutEffect(() => {
-        const observer = new ResizeObserver(measure);
+        // Without flushSync, React 18 renders the switch after the browser paints the wrapped frame.
+        const observer = new ResizeObserver(() => flushSync(measure));
         for (const el of [toolbarRef.current, controlsRef.current, ...Array.from(filtersRef.current?.children ?? [])]) {
             if (el) {
                 observer.observe(el);

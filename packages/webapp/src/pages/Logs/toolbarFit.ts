@@ -5,7 +5,11 @@ export interface ToolbarWidths {
     filtersGap: number;
     controls: number;
     gap: number;
+    slack: number;
 }
+
+// Keep it wider than the Live button, which hides while searching, or typing flips the rows.
+export const RETURN_TO_ONE_ROW_SLACK = 80;
 
 export function rowWidth(items: number[], gap: number): number {
     const visible = items.filter((width) => width > 0);
@@ -15,6 +19,6 @@ export function rowWidth(items: number[], gap: number): number {
     return visible.reduce((sum, width) => sum + width, 0) + gap * (visible.length - 1);
 }
 
-export function fitsOnOneRow({ available, searchMin, filters, filtersGap, controls, gap }: ToolbarWidths): boolean {
-    return searchMin + gap + rowWidth(filters, filtersGap) + gap + controls <= available;
+export function fitsOnOneRow({ available, searchMin, filters, filtersGap, controls, gap, slack }: ToolbarWidths): boolean {
+    return searchMin + gap + rowWidth(filters, filtersGap) + gap + controls + slack <= available;
 }
