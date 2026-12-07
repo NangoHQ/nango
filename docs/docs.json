@@ -2143,6 +2143,7 @@
               "api-integrations/tempo",
               "api-integrations/tenable",
               "integrations/all/terraform",
+              "api-integrations/testingbot",
               "api-integrations/testmu-ai",
               "api-integrations/testrail",
               "api-integrations/textrazor",
