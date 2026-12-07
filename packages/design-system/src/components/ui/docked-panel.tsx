@@ -10,10 +10,10 @@ const card =
     'overflow-hidden rounded-t-ds-md border-ds-1 border-b-0 border-border-default bg-surface-panel group-data-[edge=inset]/docked:rounded-b-ds-md group-data-[edge=inset]/docked:border-b';
 
 export interface DockedPanelLayoutProps extends React.HTMLAttributes<HTMLDivElement> {
-    edge?: 'bleed' | 'inset';
+    edge?: 'flush' | 'inset';
 }
 
-export const DockedPanelLayout = forwardRef<HTMLDivElement, DockedPanelLayoutProps>(({ className, edge = 'bleed', ...props }, ref) => (
+export const DockedPanelLayout = forwardRef<HTMLDivElement, DockedPanelLayoutProps>(({ className, edge = 'flush', ...props }, ref) => (
     <div ref={ref} data-edge={edge} className={cn('group/docked relative flex h-full min-h-0 w-full gap-4 px-5', className)} {...props} />
 ));
 DockedPanelLayout.displayName = 'DockedPanelLayout';
