@@ -208,6 +208,16 @@ describe('parse', () => {
         expect(parseEnvs(ENVS, { NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY: 'false' }).NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY).toBe(false);
     });
 
+    it('defaults NANGO_METRICS_INCLUDE_ENVIRONMENT_ID to false', () => {
+        const res = parseEnvs(ENVS, {});
+        expect(res.NANGO_METRICS_INCLUDE_ENVIRONMENT_ID).toBe(false);
+    });
+
+    it('parses NANGO_METRICS_INCLUDE_ENVIRONMENT_ID', () => {
+        expect(parseEnvs(ENVS, { NANGO_METRICS_INCLUDE_ENVIRONMENT_ID: 'true' }).NANGO_METRICS_INCLUDE_ENVIRONMENT_ID).toBe(true);
+        expect(parseEnvs(ENVS, { NANGO_METRICS_INCLUDE_ENVIRONMENT_ID: 'false' }).NANGO_METRICS_INCLUDE_ENVIRONMENT_ID).toBe(false);
+    });
+
     it('should parse the management MCP server URL', () => {
         const res = parseEnvs(ENVS, { NANGO_MANAGEMENT_MCP_SERVER_URL: 'https://mcp-development.nango.dev' });
         expect(res.NANGO_MANAGEMENT_MCP_SERVER_URL).toBe('https://mcp-development.nango.dev');

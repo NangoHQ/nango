@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import haloPsaRoute from './halo-psa-webhook-routing.js';
 import { InternalNango } from './internal-nango.js';
@@ -145,7 +145,13 @@ function nativeFunction({
 }
 
 describe('webhook dispatch', () => {
+    afterEach(() => {
+        vi.unstubAllEnvs();
+    });
+
     beforeEach(() => {
+        vi.stubEnv('NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY', 'true');
+        vi.stubEnv('NANGO_METRICS_INCLUDE_ENVIRONMENT_ID', 'true');
         vi.clearAllMocks();
         mocks.increment.mockClear();
         mocks.envs.WEBHOOK_INGRESS_USE_DISPATCH_QUEUE = true;
@@ -259,12 +265,14 @@ describe('webhook dispatch', () => {
         expect(mocks.increment).toHaveBeenCalledWith('nango.webhook.direct_trigger.success', 2, {
             kind: 'webhook',
             provider: 'github',
-            providerConfigKey: 'github-dev'
+            providerConfigKey: 'github-dev',
+            environmentId: 2
         });
         expect(mocks.increment).toHaveBeenCalledWith('nango.webhook.direct_trigger.success', 0, {
             kind: 'function',
             provider: 'github',
-            providerConfigKey: 'github-dev'
+            providerConfigKey: 'github-dev',
+            environmentId: 2
         });
     });
 
@@ -403,7 +411,8 @@ describe('webhook dispatch', () => {
         expect(mocks.increment).toHaveBeenCalledWith('nango.webhook.direct_trigger.success', 1, {
             kind: 'webhook',
             provider: 'github',
-            providerConfigKey: 'github-dev'
+            providerConfigKey: 'github-dev',
+            environmentId: 2
         });
     });
 

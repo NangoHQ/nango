@@ -206,63 +206,44 @@ export enum Types {
 
 type Dimensions = Record<string, string | number> | undefined;
 
-const CARDINALITY_GATED_PROVIDER_CONFIG_KEY_METRICS = new Set<Types>([
-    Types.REFRESH_CONNECTIONS_FAILED,
-    Types.REFRESH_CONNECTIONS_FRESH,
-    Types.REFRESH_CONNECTIONS_SUCCESS,
-    Types.REFRESH_CONNECTIONS_UNKNOWN,
-    Types.AUTH_SUCCESS,
-    Types.AUTH_FAILURE,
-    Types.POST_CONNECTION_SUCCESS,
-    Types.POST_CONNECTION_FAILURE,
-    Types.PRE_CONNECTION_DELETION_SUCCESS,
-    Types.PRE_CONNECTION_DELETION_FAILURE,
-    Types.WEBHOOK_INCOMING_RECEIVED,
-    Types.WEBHOOK_DIRECT_TRIGGER_SUCCESS,
-    Types.WEBHOOK_DISPATCH_LARGE_FANOUT,
-    Types.WEBHOOK_DISPATCH_BYPASS_OVERSIZE,
-    Types.WEBHOOK_DISPATCH_PUBLISH_SUCCESS,
-    Types.WEBHOOK_DISPATCH_PUBLISH_FAILURE,
-    Types.WEBHOOK_DISPATCH_DWELL_MS,
-    Types.WEBHOOK_DISPATCH_CONSUME,
-    Types.WEBHOOK_DISPATCH_DROPPED,
-    Types.MCP_CLIENT_ID_METHOD,
-    Types.PROXY,
-    Types.PROXY_FAILURE,
-    Types.PROXY_SUCCESS,
-    Types.PROXY_BASE_URL_OVERRIDE_DENIED
-]);
+function isFlagOn(name: string): boolean {
+    return process.env[name]?.toLowerCase() === 'true';
+}
 
-export function applyDimensionPolicy(metricName: Types, dimensions?: Dimensions): Dimensions {
-    if (!dimensions) {
-        return dimensions;
-    }
-    if (!CARDINALITY_GATED_PROVIDER_CONFIG_KEY_METRICS.has(metricName)) {
-        return dimensions;
-    }
-    if (process.env['NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY']?.toLowerCase() === 'true') {
-        return dimensions;
-    }
-    const { providerConfigKey: _providerConfigKey, ...rest } = dimensions;
-    return rest;
+/**
+ * High-cardinality dimensions that only self-hosted deployments opt into, each behind its own env flag.
+ * Spread the result into a metric's dimensions: a value is kept only when its flag is on.
+ * Pass a dimension directly instead when it must always be sent.
+ */
+export function gatedDimensions({
+    providerConfigKey,
+    environmentId
+}: {
+    providerConfigKey?: string | undefined;
+    environmentId?: number | undefined;
+}): Record<string, string | number> {
+    return {
+        ...(providerConfigKey !== undefined && isFlagOn('NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY') ? { providerConfigKey } : {}),
+        ...(environmentId !== undefined && isFlagOn('NANGO_METRICS_INCLUDE_ENVIRONMENT_ID') ? { environmentId } : {})
+    };
 }
 
 export function increment(metricName: Types, value = 1, dimensions?: Dimensions): void {
     if (value === 0) {
         return;
     }
-    tracer.dogstatsd.increment(metricName, value, applyDimensionPolicy(metricName, dimensions) ?? {});
+    tracer.dogstatsd.increment(metricName, value, dimensions ?? {});
 }
 
 export function decrement(metricName: Types, value = 1, dimensions?: Dimensions): void {
     if (value === 0) {
         return;
     }
-    tracer.dogstatsd.decrement(metricName, value, applyDimensionPolicy(metricName, dimensions) ?? {});
+    tracer.dogstatsd.decrement(metricName, value, dimensions ?? {});
 }
 
 export function gauge(metricName: Types, value?: number, dimensions?: Dimensions): void {
-    tracer.dogstatsd.gauge(metricName, value ?? 1, applyDimensionPolicy(metricName, dimensions) ?? {});
+    tracer.dogstatsd.gauge(metricName, value ?? 1, dimensions ?? {});
 }
 
 export function histogram(metricName: Types, value: number): void {
@@ -270,11 +251,11 @@ export function histogram(metricName: Types, value: number): void {
 }
 
 export function duration(metricName: Types, value: number, dimensions?: Dimensions): void {
-    tracer.dogstatsd.distribution(metricName, value, applyDimensionPolicy(metricName, dimensions) ?? {});
+    tracer.dogstatsd.distribution(metricName, value, dimensions ?? {});
 }
 
 export function distribution(metricName: Types, value: number, dimensions?: Dimensions): void {
-    tracer.dogstatsd.distribution(metricName, value, applyDimensionPolicy(metricName, dimensions) ?? {});
+    tracer.dogstatsd.distribution(metricName, value, dimensions ?? {});
 }
 
 const FLUSH_SETTLE_MS = 100;
