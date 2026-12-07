@@ -198,7 +198,7 @@ const Integration: React.FC<{ integration: ApiPublicIntegration }> = ({ integrat
         >
             <div className="flex items-center gap-4 w-full">
                 <div className="flex items-center gap-2 flex-1 min-w-0">
-                    <div className="size-[38px] shrink-0 flex items-center justify-center rounded-ds-xs border-ds-hairline border-border-default bg-white">
+                    <div className="size-[38px] shrink-0 flex items-center justify-center rounded-ds-xs bg-white">
                         <img alt="" className="size-6 object-contain" src={integration.logo} />
                     </div>
                     <div className="flex flex-col min-w-0">
