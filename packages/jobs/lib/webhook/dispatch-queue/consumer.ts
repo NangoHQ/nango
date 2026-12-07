@@ -407,7 +407,11 @@ export class DispatchQueueConsumer {
             } else if (result.error.name === 'rate_limit_exceeded') {
                 const groupKey = dispatchGroupKey(group[0]!.parsed);
                 this.throttles.throttleFor(groupKey, getRetryAfterMs(result.error.payload));
-                metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, { result: 'rate_limited', provider });
+                metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, {
+                    result: 'rate_limited',
+                    provider,
+                    ...metrics.gatedDimensions({ providerConfigKey, environmentId })
+                });
                 const remainingMs = this.throttles.remainingMs(groupKey);
                 if (remainingMs > 0) {
                     await this.deferGroup(group, remainingMs, receivedAt);

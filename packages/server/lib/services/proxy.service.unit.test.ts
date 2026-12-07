@@ -35,6 +35,7 @@ describe('proxyService', () => {
 
     afterEach(() => {
         vi.restoreAllMocks();
+        vi.unstubAllEnvs();
         vi.mocked(logCtx.enrichOperation).mockClear();
         vi.mocked(logCtx.error).mockClear();
         vi.mocked(logCtx.failed).mockClear();
