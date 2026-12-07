@@ -1,0 +1,106 @@
+---
+title: 'Salesforce MCP'
+sidebarTitle: 'Salesforce MCP'
+description: 'Connect AI tools to Salesforce via the Model Context Protocol (MCP)'
+---
+
+## 🚀 Quickstart
+
+Connect to the Salesforce hosted MCP server with Nango and call MCP tools in minutes. Salesforce does not support dynamic client registration, so you first register your own External Client App.
+
+<Steps>
+    <Step id="register-oauth-app" title="Register your External Client App">
+    Follow [How to register your own Salesforce MCP OAuth app](/api-integrations/salesforce-mcp/how-to-register-your-own-salesforce-mcp-oauth-app) to get a client ID and client secret.
+    </Step>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _Salesforce MCP_, then enter your client ID and client secret.
+    </Step>
+    <Step id="authorize-salesforce" title="Authorize Salesforce">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then log in to your Salesforce org. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-salesforce-mcp" title="Initialize the Salesforce MCP connection">
+    Make your first MCP request (initialize handshake). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/platform/mcp/v1/platform/sobject-all" \
+              -X POST \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>" \
+              -H "Content-Type: application/json" \
+              -d '{
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "initialize",
+                "params": {
+                    "protocolVersion": "2024-11-05",
+                    "capabilities": {},
+                    "clientInfo": {
+                        "name": "nango-client",
+                        "version": "1.0.0"
+                    }
+                }
+            }'
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.post({
+            endpoint: '/platform/mcp/v1/platform/sobject-all',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>',
+            data: {
+                jsonrpc: '2.0',
+                id: 1,
+                method: 'initialize',
+                params: {
+                    protocolVersion: '2024-11-05',
+                    capabilities: {},
+                    clientInfo: {
+                        name: 'nango-client',
+                        version: '1.0.0'
+                    }
+                }
+            }
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+
+     </Tabs>
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-nango" title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Salesforce MCP guides
+
+Salesforce does not support dynamic client registration: an admin of the Salesforce org creates an External Client App, and you enter its client ID and client secret in the Nango integration. Nango requests the `mcp_api` and `refresh_token` scopes.
+
+Each user signs in to their Salesforce org, so the MCP server acts with that user's permissions. Salesforce Hosted MCP Servers are intended only for customers with Flex Credits, and Salesforce may bill for server usage.
+
+- [How to register your own Salesforce MCP OAuth app](/api-integrations/salesforce-mcp/how-to-register-your-own-salesforce-mcp-oauth-app)  
+Create an External Client App in Salesforce and connect it to Nango.
+
+Official resources: [Salesforce Hosted MCP Servers](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview), [Create an External Client App](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/create-external-client-app)
+
+## API gotchas
+
+- This connection only reaches the hosted MCP server. To call Salesforce's REST APIs, use the `salesforce` integration, which connects with Salesforce OAuth 2.0.
+
+---

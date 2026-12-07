@@ -1,3 +1,31 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-attachments` | Make available the attachment metadata in one configured record field: current file positions, decoded names, and byte sizes. Records describe field slots, not durable identities of file content; file bytes are not included. | [Sync](/guides/syncs/sync-functions) |
+| `sync-records` | Make records from one configured Agiloft table available as a dataset with decoded dynamic field values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-saved-searches` | Make one table's saved-search catalog available as a dataset of identifiers, internal names, labels and descriptions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tables` | Make the knowledgebase's table definitions and supported field metadata available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `batch-delete-records` | Delete up to 50 records from one table in a native all-or-none request, with explicit dependent-record handling. | [Tool](/guides/tools/customize-tools) |
+| `create-action-button-execution` | Submit a configured action button on a record for asynchronous execution. The button can modify records or trigger other business effects according to its configuration. | [Tool](/guides/tools/customize-tools) |
+| `create-record` | Create a record in a selected table using ordinary field values and structured linked-record lookups. | [Tool](/guides/tools/customize-tools) |
+| `create-record-lock` | Lock an existing record for the connection's service user using the KB-configured lock duration. | [Tool](/guides/tools/customize-tools) |
+| `delete-record` | Delete one record, explicitly choosing how dependent records are handled or reparented. | [Tool](/guides/tools/customize-tools) |
+| `delete-record-lock` | Release a record lock owned by the connection's service user, or administratively release another user's lock when explicitly requested and permitted. | [Tool](/guides/tools/customize-tools) |
+| `download-attachment` | Download one file of at most 1 MiB from a record attachment field, preserving its exact bytes and original media type. | [Tool](/guides/tools/customize-tools) |
+| `get-async-operation` | Get the current execution state of one asynchronous Agiloft call without waiting for it to finish. | [Tool](/guides/tools/customize-tools) |
+| `get-attachment` | Get the current name and size of one attachment identified by its position in a record field, without downloading its content. | [Tool](/guides/tools/customize-tools) |
+| `get-choice-value-id` | Resolve a choice field's displayed value to its current internal identifier for use in SQL-based expressions. | [Tool](/guides/tools/customize-tools) |
+| `get-record` | Read a record by its table-scoped ID or a SQL predicate that identifies exactly one record, returning decoded field values. | [Tool](/guides/tools/customize-tools) |
+| `get-record-lock` | Get a record's current lock state, lock owner, and remaining lock duration when supplied. | [Tool](/guides/tools/customize-tools) |
+| `get-saved-search` | Get one saved search's catalog details by its table and known identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-table` | Get one table's field names, labels, types, requiredness and available linked-field metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-attachments` | List the current file positions, names, and sizes in one attachment field on one record. | [Tool](/guides/tools/customize-tools) |
+| `list-records` | Browse one page of records in a table, optionally choosing returned fields. | [Tool](/guides/tools/customize-tools) |
+| `list-saved-searches` | List the saved-search identifiers, names, labels and descriptions defined for a table. | [Tool](/guides/tools/customize-tools) |
+| `remove-attachment` | Remove one attached file from a record field by its current file position. No restore capability is established. | [Tool](/guides/tools/customize-tools) |
+| `search-record-ids` | Find table-scoped record IDs using Agiloft's limited, security-filtered database SQL WHERE interface. | [Tool](/guides/tools/customize-tools) |
+| `search-records` | Find one page of records using a saved search, an ad hoc query, or both, with selectable return fields. | [Tool](/guides/tools/customize-tools) |
+| `update-record` | Modify supplied fields of one record selected by ID or a unique SQL predicate, optionally overriding its lock, and return its updated fields. | [Tool](/guides/tools/customize-tools) |
+| `upload-attachment` | Upload one file to an attachment field on an existing record and return the field's resulting attachment count. | [Tool](/guides/tools/customize-tools) |
+| `upsert-record` | Create a record when business matching criteria find no record, or partially update the one matching record; reject multiple matches. | [Tool](/guides/tools/customize-tools) |

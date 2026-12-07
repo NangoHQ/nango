@@ -64,7 +64,14 @@ export {
     DialogTitle,
     DialogTrigger
 } from './components/ui/dialog';
-export { DOCKED_PANEL_MIN_WIDTH, DockedPanel, DockedPanelLayout, DockedPanelMain, type DockedPanelProps } from './components/ui/docked-panel';
+export {
+    DOCKED_PANEL_MIN_WIDTH,
+    DockedPanel,
+    DockedPanelLayout,
+    DockedPanelMain,
+    type DockedPanelLayoutProps,
+    type DockedPanelProps
+} from './components/ui/docked-panel';
 export {
     Table,
     TableBody,
@@ -74,6 +81,7 @@ export {
     TableHead,
     type TableHeadProps,
     TableHeader,
+    type TableHeaderProps,
     type TableProps,
     TableRow,
     type TableRowProps,

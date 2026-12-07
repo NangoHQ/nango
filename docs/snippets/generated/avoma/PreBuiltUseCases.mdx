@@ -1,3 +1,65 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-calls` | Make organization call records available with dialer identity, processing state, recording references, classification, and metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-engagements` | Make Revenue Intelligence engagement records available for a chosen CRM entity type and engagement type, retaining the beta API's variable structured record data. | [Sync](/guides/syncs/sync-functions) |
+| `sync-meeting-outcomes` | Make organization outcome definitions available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-meeting-sentiments` | Make meeting-scoped sentiment analysis available as records, retaining each returned analysis and its provider time coordinates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-meeting-types` | Make organization type definitions available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-meetings` | Make organization meetings available with lifecycle, schedule, organizer, attendee, classification and CRM reference fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notes` | Make structured meeting notes available as one meeting-scoped record containing its note entries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-recordings` | Make meeting recording identities and available signed audio/video links with their expiration instants available as records. Link availability is time-limited. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scorecard-evaluations` | Make completed meeting scorecard evaluations available with scores, question answers, evaluated people, evaluators, and meeting context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scorecard-templates` | Make scorecard rubric definitions available with questions, answer choices, tags, lifecycle state, and attribution. | [Sync](/guides/syncs/sync-functions) |
+| `sync-smart-categories` | Make organization smart categories available with detailed prompts, keywords, variations and extraction settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-templates` | Make organization meeting note templates available with owner, visibility, meeting types and parsed structured editor content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transcriptions` | Make meeting transcriptions available with speaker definitions, ordinary paragraph text, per-word second offsets and signed VTT links. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make organization users available with profile information, active status, membership status and assigned roles. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhook-subscriptions` | Make the organization's active webhook subscription records available as a dataset, including event types and destination URLs. | [Sync](/guides/syncs/sync-functions) |
+| `create-call` | Import a dialer call and public recording into Avoma, optionally using an existing transcript for note generation. | [Tool](/guides/tools/customize-tools) |
+| `create-meeting-outcome` | Create a reusable organization meeting outcome definition. | [Tool](/guides/tools/customize-tools) |
+| `create-meeting-type` | Create a reusable organization meeting type definition. | [Tool](/guides/tools/customize-tools) |
+| `create-smart-category` | Create a smart category with prompts, keywords, and extraction settings. | [Tool](/guides/tools/customize-tools) |
+| `create-template` | Create a meeting note template from smart categories and meeting types, with explicit privacy and default-template choices. | [Tool](/guides/tools/customize-tools) |
+| `create-webhook-signing-secret` | Generate a new random webhook signing secret in Avoma, replacing any existing organization-wide secret, and return the new sensitive value. | [Tool](/guides/tools/customize-tools) |
+| `delete-meeting-outcome` | Delete an organization outcome definition; recovery and effects on existing classifications are undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-meeting-type` | Delete an organization type definition; recovery and effects on existing classifications/category rules are undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook-signing-secret` | Remove the organization's configured webhook signing secret. Outbound webhook deliveries continue without the X-Avoma-Signature header. | [Tool](/guides/tools/customize-tools) |
+| `disable-webhook-subscription` | Deactivate one webhook subscription to stop further event delivery to its destination. Avoma soft-deletes the subscription rather than permanently removing it. | [Tool](/guides/tools/customize-tools) |
+| `get-call` | Get one call by its dialer-assigned external ID. | [Tool](/guides/tools/customize-tools) |
+| `get-engagement-summary` | Get provider-aggregated engagement statistics across organization users for a meeting-start interval. | [Tool](/guides/tools/customize-tools) |
+| `get-meeting` | Get an Avoma meeting by UUID, optionally including CRM references. | [Tool](/guides/tools/customize-tools) |
+| `get-meeting-insights` | Get completed-meeting AI notes, keyword popularity/occurrences and speaker references. | [Tool](/guides/tools/customize-tools) |
+| `get-meeting-outcome` | Get one organization meeting outcome definition by UUID. | [Tool](/guides/tools/customize-tools) |
+| `get-meeting-segments` | Get topic-labelled recording time ranges for a meeting. | [Tool](/guides/tools/customize-tools) |
+| `get-meeting-sentiments` | Get overall sentiment and sentiment ranges for a meeting without interpreting undocumented sentiment scales. | [Tool](/guides/tools/customize-tools) |
+| `get-meeting-type` | Get an organization meeting type definition by UUID. | [Tool](/guides/tools/customize-tools) |
+| `get-recording` | Get expiring audio and video download links using a meeting ID or recording ID. A recording-ID lookup may return processing status and cause Avoma to email a download link when ready. | [Tool](/guides/tools/customize-tools) |
+| `get-scorecard-template` | Get one scorecard rubric, including questions, answer choices, tags, lifecycle state and attribution. | [Tool](/guides/tools/customize-tools) |
+| `get-smart-category` | Get a smart category and its detailed prompts, keywords, variations and extraction settings. | [Tool](/guides/tools/customize-tools) |
+| `get-template` | Get a meeting note template with owner, visibility, meeting types and parsed editor content. | [Tool](/guides/tools/customize-tools) |
+| `get-transcription` | Get one transcription with speaker identities, paragraph text, per-word second offsets and a signed VTT link. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get an organization user with profile, active flag, membership status and role details. | [Tool](/guides/tools/customize-tools) |
+| `get-user-engagement-summary` | Get provider-aggregated engagement statistics for one user's activity across participants. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-signing-secret` | Retrieve the organization's current webhook signing secret and whether outbound webhook signing is configured. The result contains sensitive secret material. | [Tool](/guides/tools/customize-tools) |
+| `list-calls` | List one page of organization calls started within an inclusive interval, optionally filtered by direction. | [Tool](/guides/tools/customize-tools) |
+| `list-engagements` | List one page of Revenue Intelligence meeting, call, or email engagements for a CRM entity type and time range. | [Tool](/guides/tools/customize-tools) |
+| `list-meeting-outcomes` | List organization meeting outcome definitions and UUIDs. | [Tool](/guides/tools/customize-tools) |
+| `list-meeting-types` | List organization meeting type definitions and UUIDs. | [Tool](/guides/tools/customize-tools) |
+| `list-meetings` | List one page of organization meetings with inclusive start-time, attendee, CRM and recording filters. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | List one page of meeting notes in structured JSON, HTML, or Markdown, with meeting, smart-category, date, and ordering filters. | [Tool](/guides/tools/customize-tools) |
+| `list-scorecard-evaluations` | List one page of completed meeting scorecard evaluations, with question-level answers, scores, people, and meeting context. | [Tool](/guides/tools/customize-tools) |
+| `list-scorecard-templates` | List available scorecard rubrics with lifecycle state, questions, answer choices, tags, and attribution. | [Tool](/guides/tools/customize-tools) |
+| `list-smart-categories` | List one page of organization smart categories with prompts, keywords, variations and extraction settings. | [Tool](/guides/tools/customize-tools) |
+| `list-templates` | List organization meeting note templates with visibility, owner, meeting types and parsed editor content. | [Tool](/guides/tools/customize-tools) |
+| `list-transcriptions` | List a page of meeting transcriptions with speakers, paragraph text, per-word timing and VTT links, or retrieve the collection for one meeting. | [Tool](/guides/tools/customize-tools) |
+| `list-user-engagement-metrics` | List one page of organization users' engagement metrics for meetings started within an inclusive interval. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List organization users with profile details, active status, membership status and role information. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-subscriptions` | List the organization's active webhook subscriptions, including their destination URLs and event types. | [Tool](/guides/tools/customize-tools) |
+| `remove-meeting-bot` | Request the Avoma bot to leave a meeting it is attending; not calendar cancellation or meeting deletion. | [Tool](/guides/tools/customize-tools) |
+| `update-call` | Partially update call-specific metadata after processing, without replacing its recording or transcript. | [Tool](/guides/tools/customize-tools) |
+| `update-meeting-outcome` | Partially edit an organization outcome definition's label or description. | [Tool](/guides/tools/customize-tools) |
+| `update-meeting-type` | Partially edit an organization meeting type's label or description. | [Tool](/guides/tools/customize-tools) |
+| `update-smart-category` | Partially update a smart category's prompt text, keyword text, or supported extraction settings. Supplied term arrays replace those collections. | [Tool](/guides/tools/customize-tools) |
+| `update-template` | Replace an existing meeting note template from a complete set of categories, meeting types, visibility and default selection. Existing template content is replaced. | [Tool](/guides/tools/customize-tools) |

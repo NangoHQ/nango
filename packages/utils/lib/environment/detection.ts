@@ -48,5 +48,7 @@ export const flags = {
     hasPaidFeaturesWithoutPlan: !isHosted || isTest,
     hasHostedTelemetry: !isCloud && (z.stringbool().safeParse(process.env['FLAG_HOSTED_TELEMETRY_ENABLED']).data ?? true),
     hasHostedTelemetryUpload: !isCloud && (z.stringbool().safeParse(process.env['FLAG_HOSTED_TELEMETRY_UPLOAD_ENABLED']).data ?? false),
-    hasHostedTelemetryConnections: !isCloud && (z.stringbool().safeParse(process.env['FLAG_HOSTED_TELEMETRY_CONNECTIONS_ENABLED']).data ?? true)
+    hasHostedTelemetryConnections: !isCloud && (z.stringbool().safeParse(process.env['FLAG_HOSTED_TELEMETRY_CONNECTIONS_ENABLED']).data ?? true),
+    hasHostedTelemetryBillableConnections:
+        !isCloud && (z.stringbool().safeParse(process.env['FLAG_HOSTED_TELEMETRY_BILLABLE_CONNECTIONS_ENABLED']).data ?? true)
 };

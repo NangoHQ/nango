@@ -1,0 +1,51 @@
+---
+title: 'Turbot Pipes - How do I link my account?'
+sidebarTitle: 'Turbot Pipes'
+---
+
+## Overview
+
+To authenticate with Turbot Pipes, you need:
+
+1. **API Token** - A Turbot Pipes API token for your user account or for a service account.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A Turbot Pipes account. You can [sign up](https://pipes.turbot.com/signup) for the free Developer plan with no credit card.
+- To use a service account token instead: an organization on the Team plan or a tenant on the Enterprise plan.
+
+### Step 1: Create an API token
+
+1. Log in to [Turbot Pipes](https://pipes.turbot.com), click your avatar in the top right and select **Your profile**.
+
+<img src="/api-integrations/turbot-pipes/open_your_profile.png" alt="Your profile option in the Turbot Pipes avatar menu"/>
+
+2. On the **Advanced** tab of your profile, click **Credentials & Access** in the left-hand menu.
+
+<img src="/api-integrations/turbot-pipes/credentials_and_access.png" alt="Credentials & Access page on the Advanced tab of a Turbot Pipes profile"/>
+
+3. In the **Tokens** section, click **New Token**, enter a **Title**, choose an **Expiration** (a duration or **Never**) and click **Create Token**.
+
+<img src="/api-integrations/turbot-pipes/create_user_token.png" alt="New Token form with Title and Expiration fields in Turbot Pipes"/>
+
+4. Copy the token from the **User token created** dialog. You will not be able to retrieve it again.
+
+<img src="/api-integrations/turbot-pipes/user_token_created.png" alt="User token created dialog in Turbot Pipes"/>
+
+<Note>
+To connect with a service account instead of your user account, go to your organization's **Members** page, click **Add Member** -> **Create Service Account**, enter a title and click **Create**. Then click the cog on the service account, open the **Tokens** tab, click **New Token** and copy the token. A service account can have at most 2 tokens.
+
+<img src="/api-integrations/turbot-pipes/service_account_token_created.png" alt="Token created dialog for a Turbot Pipes service account"/>
+</Note>
+
+### Step 2: Enter your API token in the Connect UI
+
+1. Open the form where you need to authenticate with Turbot Pipes.
+2. Enter your **API Token** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/turbot-pipes/form.png" alt="Turbot Pipes connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Turbot Pipes.

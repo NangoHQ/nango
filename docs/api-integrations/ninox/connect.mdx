@@ -1,0 +1,47 @@
+---
+title: 'Ninox - How do I link my account?'
+sidebarTitle: 'Ninox'
+---
+
+## Overview
+
+To authenticate with Ninox, you need:
+
+1. **API Key** — a workspace API key. It only works for the workspace it was created in.
+2. **Workspace ID** — the ID of that workspace.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A Ninox account. You can sign up for free at [go.ninox.com](https://go.ninox.com/user/signup). The Free plan includes 1,000 API calls per month.
+- The **Admin** role in the workspace. Only Admins can see and manage API keys, and a key only works while the person who created it is an Admin in the workspace.
+
+### Step 1: Create an API key
+
+1. Sign in to [Ninox](https://go.ninox.com/user/signin) and click the gear icon (**Settings**) at the bottom of the left navigation.
+2. Under **Workspace**, click **API and connections**.
+
+<img src="/api-integrations/ninox/workspace_api_and_connections.png" alt="Ninox Settings sidebar with API and connections highlighted under Workspace"/>
+
+3. On the **API keys** tab, click **Create API key**.
+
+<img src="/api-integrations/ninox/create_api_key_button.png" alt="Ninox API and connections page with the Create API key button on the API keys tab"/>
+
+4. Enter an **API key name**. Leave **Expiration date** empty for a key that does not expire.
+5. Under **Scope**, select the scopes your app needs, for example **Read records** and **Read app structure**.
+6. Click **Create API key**, then click **Copy API key**. Ninox shows the full key only once.
+
+### Step 2: Find your workspace ID
+
+Your workspace ID is the 12-character `workspaceId` value in the page URL while you are on **API and connections** (`...&workspaceId=<id>`).
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Ninox.
+2. Enter your **API Key** and **Workspace ID** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/ninox/form.png" alt="Ninox connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Ninox.
