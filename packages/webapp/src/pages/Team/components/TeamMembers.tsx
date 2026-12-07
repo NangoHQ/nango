@@ -43,6 +43,8 @@ import { roles, RoleSelect } from './RoleSelect';
 
 import type { ApiInvitation, ApiTeamUser, ApiUser, Role } from '@nangohq/types';
 
+const ENVIRONMENT_ROLES_UNAVAILABLE = "Environment roles aren't available for your team yet. Choose another role, or contact us to enable them.";
+
 const EditRoleDialog: React.FC<{ user: ApiUser; onClose: () => void }> = ({ user, onClose }) => {
     const env = useStore((state) => state.env);
     const { toast } = useToast();
@@ -52,10 +54,14 @@ const EditRoleDialog: React.FC<{ user: ApiUser; onClose: () => void }> = ({ user
     const { data: currentPlan } = useApiGetCurrentPlan(env);
     const hasRBAC = planHasRbac(currentPlan?.data);
 
+    const { data: meta } = useMeta();
     const needsEnvironments = isEnvironmentRole(role) && environmentIds.length === 0;
+    // A member can still hold an environment role after its flag is turned off. The server then rejects any save
+    // that keeps one, so only a change to another role can go through.
+    const environmentRolesBlocked = isEnvironmentRole(role) && meta?.data.environmentRoles !== 'enabled';
 
     const onSubmit = async () => {
-        if (needsEnvironments) {
+        if (needsEnvironments || environmentRolesBlocked) {
             return;
         }
         const nextEnvironmentIds = isEnvironmentRole(role) ? [...environmentIds].sort((a, b) => a - b) : null;
@@ -102,7 +108,18 @@ const EditRoleDialog: React.FC<{ user: ApiUser; onClose: () => void }> = ({ user
                         {hasRBAC && isEnvironmentRole(role) && (
                             <Field>
                                 <FieldLabel>Environments</FieldLabel>
-                                <EnvironmentAccessSelect role={role} value={environmentIds} onChange={setEnvironmentIds} />
+                                <PermissionGate condition={!environmentRolesBlocked} message={ENVIRONMENT_ROLES_UNAVAILABLE} asChild>
+                                    {() => (
+                                        <div className="w-fit">
+                                            <EnvironmentAccessSelect
+                                                role={role}
+                                                value={environmentIds}
+                                                onChange={setEnvironmentIds}
+                                                disabled={environmentRolesBlocked}
+                                            />
+                                        </div>
+                                    )}
+                                </PermissionGate>
                                 <p className="text-text-secondary text-body-small-regular">
                                     This role applies only in the selected environments. New environments aren&apos;t added automatically.
                                 </p>
@@ -116,9 +133,15 @@ const EditRoleDialog: React.FC<{ user: ApiUser; onClose: () => void }> = ({ user
                             Cancel
                         </Button>
                     </DialogClose>
-                    <Button variant="primary" size="sm" onClick={onSubmit} loading={isPending} disabled={needsEnvironments}>
-                        Save changes
-                    </Button>
+                    <PermissionGate condition={!environmentRolesBlocked} message={ENVIRONMENT_ROLES_UNAVAILABLE} asChild>
+                        {(allowed) => (
+                            <span>
+                                <Button variant="primary" size="sm" onClick={onSubmit} loading={isPending} disabled={!allowed || needsEnvironments}>
+                                    Save changes
+                                </Button>
+                            </span>
+                        )}
+                    </PermissionGate>
                 </DialogFooter>
             </DialogContent>
         </Dialog>

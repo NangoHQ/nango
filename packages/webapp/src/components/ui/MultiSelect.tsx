@@ -15,6 +15,7 @@ interface MultiSelectProps<T extends string = string> {
     selected: T[];
     defaultSelect?: T[];
     loading?: boolean;
+    disabled?: boolean;
     searchPlaceholder?: string;
     onValueChange: (selected: T[]) => void;
     renderOption?: (option: ComboboxOption<T>, selected: boolean) => React.ReactNode;
@@ -30,6 +31,7 @@ export function MultiSelect<T extends string = string>({
     defaultSelect = [],
     onValueChange,
     loading = false,
+    disabled = false,
     searchPlaceholder = 'Search',
     renderOption,
     renderOptionRight,
@@ -131,7 +133,7 @@ export function MultiSelect<T extends string = string>({
             <PopoverTrigger asChild>
                 <Button
                     loading={loading}
-                    disabled={options.length === 0}
+                    disabled={disabled || options.length === 0}
                     variant="ghost"
                     size="md"
                     className={cn(
