@@ -14,7 +14,7 @@ export interface DockedPanelLayoutProps extends React.HTMLAttributes<HTMLDivElem
 }
 
 export const DockedPanelLayout = forwardRef<HTMLDivElement, DockedPanelLayoutProps>(({ className, edge = 'bleed', ...props }, ref) => (
-    <div ref={ref} data-edge={edge} className={cn('group/docked relative flex h-full min-h-0 w-full gap-3 px-5', className)} {...props} />
+    <div ref={ref} data-edge={edge} className={cn('group/docked relative flex h-full min-h-0 w-full gap-4 px-5', className)} {...props} />
 ));
 DockedPanelLayout.displayName = 'DockedPanelLayout';
 
