@@ -5610,7 +5610,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/confluence/syncs/attachments/612be3996836479e66ffb6db0fb90aa77399a0d6b010c154859642072009856a.cjs",
+                "ts": "templates-zero/confluence/syncs/attachments/612be3996836479e66ffb6db0fb90aa77399a0d6b010c154859642072009856a.ts"
+            }
         },
         {
             "type": "sync",
@@ -5737,7 +5741,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/confluence/syncs/blog-posts/b0bc0547d53588734231d0119515b6035f0fc62a017e13607533b300221f6a93.cjs",
+                "ts": "templates-zero/confluence/syncs/blog-posts/b0bc0547d53588734231d0119515b6035f0fc62a017e13607533b300221f6a93.ts"
+            }
         },
         {
             "type": "sync",
@@ -5835,7 +5843,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/confluence/syncs/footer-comments/4a660c68f4321e0adf9fd85073642f9288c18dacae29eee281e43218eb41ad4d.cjs",
+                "ts": "templates-zero/confluence/syncs/footer-comments/4a660c68f4321e0adf9fd85073642f9288c18dacae29eee281e43218eb41ad4d.ts"
+            }
         },
         {
             "type": "sync",
@@ -5918,7 +5930,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/confluence/syncs/inline-comments/335def973b49a291342e285381ab8b92a4389cc8d0b31856b820bdaee9c001fa.cjs",
+                "ts": "templates-zero/confluence/syncs/inline-comments/335def973b49a291342e285381ab8b92a4389cc8d0b31856b820bdaee9c001fa.ts"
+            }
         },
         {
             "type": "sync",
@@ -6016,7 +6032,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/confluence/syncs/pages/ccdf9464fd36ef805b0b9d1eae9ddab69dfdd5a1f714948448a36f8124b32926.cjs",
+                "ts": "templates-zero/confluence/syncs/pages/ccdf9464fd36ef805b0b9d1eae9ddab69dfdd5a1f714948448a36f8124b32926.ts"
+            }
         },
         {
             "type": "sync",
@@ -6098,7 +6118,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/confluence/syncs/spaces/7da7656fe2256f7b8889539fe0897492028be62cde2f4d44a8a8cb583bdd968b.cjs",
+                "ts": "templates-zero/confluence/syncs/spaces/7da7656fe2256f7b8889539fe0897492028be62cde2f4d44a8a8cb583bdd968b.ts"
+            }
         }
     ],
     "onEventScripts": {

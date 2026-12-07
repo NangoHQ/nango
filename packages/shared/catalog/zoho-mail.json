@@ -3636,7 +3636,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoho-mail/syncs/accounts/8a94f3c4c2a62af30c3606da1ee9758101754cfbd1d30c973e8c66e3ec0031f9.cjs",
+                "ts": "templates-zero/zoho-mail/syncs/accounts/8a94f3c4c2a62af30c3606da1ee9758101754cfbd1d30c973e8c66e3ec0031f9.ts"
+            }
         },
         {
             "type": "sync",
@@ -3715,7 +3719,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-mail/syncs/folders/9c687fa26d28700eafea0ea6153bc319d476b6c1863b7e3894a5d48e9aeb1794.cjs",
+                "ts": "templates-zero/zoho-mail/syncs/folders/9c687fa26d28700eafea0ea6153bc319d476b6c1863b7e3894a5d48e9aeb1794.ts"
+            }
         },
         {
             "type": "sync",
@@ -3785,7 +3793,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-mail/syncs/labels/1e43b7c589aef47b081ce87e265a162469b8b43fe9dcd75d6d69185540bdd941.cjs",
+                "ts": "templates-zero/zoho-mail/syncs/labels/1e43b7c589aef47b081ce87e265a162469b8b43fe9dcd75d6d69185540bdd941.ts"
+            }
         },
         {
             "type": "sync",
@@ -3872,7 +3884,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-mail/syncs/messages/2e982d4c0bb5cbb72417e02e5040045a311885add3d6ff6a0543934940a56a0f.cjs",
+                "ts": "templates-zero/zoho-mail/syncs/messages/2e982d4c0bb5cbb72417e02e5040045a311885add3d6ff6a0543934940a56a0f.ts"
+            }
         },
         {
             "type": "sync",
@@ -3961,7 +3977,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-mail/syncs/tasks/b6c3a3be68fed015e1fab82ff1f33cf0684f79373687acfa9bcd47c27b752517.cjs",
+                "ts": "templates-zero/zoho-mail/syncs/tasks/b6c3a3be68fed015e1fab82ff1f33cf0684f79373687acfa9bcd47c27b752517.ts"
+            }
         }
     ],
     "onEventScripts": {

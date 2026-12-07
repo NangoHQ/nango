@@ -6166,7 +6166,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/paypal/syncs/disputes/72d55f9ad09d0b7537b40f540c79f3124e711d449b6d1882efca3b36b128a462.cjs",
+                "ts": "templates-zero/paypal/syncs/disputes/72d55f9ad09d0b7537b40f540c79f3124e711d449b6d1882efca3b36b128a462.ts"
+            }
         },
         {
             "type": "sync",
@@ -6225,7 +6229,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/paypal/syncs/invoices/10af472bb447dcfae959324da4c58c6b0df2a044ed2f6b57df1017ef032c0abb.cjs",
+                "ts": "templates-zero/paypal/syncs/invoices/10af472bb447dcfae959324da4c58c6b0df2a044ed2f6b57df1017ef032c0abb.ts"
+            }
         },
         {
             "type": "sync",
@@ -6395,7 +6403,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/paypal/syncs/plans/128070d304297dca91ddc42af6d3b812e024940f7a86b233cbcb1dd5ae143432.cjs",
+                "ts": "templates-zero/paypal/syncs/plans/128070d304297dca91ddc42af6d3b812e024940f7a86b233cbcb1dd5ae143432.ts"
+            }
         },
         {
             "type": "sync",
@@ -6460,7 +6472,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/paypal/syncs/products/efbaeed6f8e3406cf927b98cea34ae08c7fac89f4a28e75de7dfe3e20f29897a.cjs",
+                "ts": "templates-zero/paypal/syncs/products/efbaeed6f8e3406cf927b98cea34ae08c7fac89f4a28e75de7dfe3e20f29897a.ts"
+            }
         },
         {
             "type": "sync",
@@ -6586,7 +6602,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/paypal/syncs/subscriptions/6d7d7d0416cd22020521b15773070ab61a628c97e970f09f6dadbe40e6b90b7e.cjs",
+                "ts": "templates-zero/paypal/syncs/subscriptions/6d7d7d0416cd22020521b15773070ab61a628c97e970f09f6dadbe40e6b90b7e.ts"
+            }
         },
         {
             "type": "sync",
@@ -6673,7 +6693,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/paypal/syncs/transactions/6af087c05a2fe74258b8f33bbc1462525f2715f9a382de19dcd6e23b577d696b.cjs",
+                "ts": "templates-zero/paypal/syncs/transactions/6af087c05a2fe74258b8f33bbc1462525f2715f9a382de19dcd6e23b577d696b.ts"
+            }
         }
     ],
     "onEventScripts": {

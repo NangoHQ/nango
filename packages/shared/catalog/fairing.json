@@ -313,7 +313,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fairing/syncs/sync-responses/9f99918b9c69c642f3a766bed16b8678607d502556c4d6c8014dab324efce2aa.cjs",
+                "ts": "templates-zero/fairing/syncs/sync-responses/9f99918b9c69c642f3a766bed16b8678607d502556c4d6c8014dab324efce2aa.ts"
+            }
         }
     ],
     "onEventScripts": {

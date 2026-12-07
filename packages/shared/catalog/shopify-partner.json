@@ -1276,7 +1276,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopify-partner/syncs/events/5b2c4e064bbeba286277f38ad28626c8f4db195d0fa8e5966e43726596ce0af9.cjs",
+                "ts": "templates-zero/shopify-partner/syncs/events/5b2c4e064bbeba286277f38ad28626c8f4db195d0fa8e5966e43726596ce0af9.ts"
+            }
         },
         {
             "type": "sync",
@@ -1352,7 +1356,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopify-partner/syncs/transactions/5d5eff520d46606eef6e1deedfadd7024540fa57c31997a6e7313e10f4acf42a.cjs",
+                "ts": "templates-zero/shopify-partner/syncs/transactions/5d5eff520d46606eef6e1deedfadd7024540fa57c31997a6e7313e10f4acf42a.ts"
+            }
         }
     ],
     "onEventScripts": {

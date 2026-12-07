@@ -56,7 +56,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/replicate/syncs/sync-collections/d5ad4d7c298c99b03a810928f8cbea6e899e595476523dea1368da3433cb1d81.cjs",
+                "ts": "templates-zero/replicate/syncs/sync-collections/d5ad4d7c298c99b03a810928f8cbea6e899e595476523dea1368da3433cb1d81.ts"
+            }
         },
         {
             "type": "sync",
@@ -180,7 +184,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/replicate/syncs/sync-deployments/bfbe4f859463e7430a9f090ffb2a4965dbf3b9134d70e6aabe40b7cd6b509407.cjs",
+                "ts": "templates-zero/replicate/syncs/sync-deployments/bfbe4f859463e7430a9f090ffb2a4965dbf3b9134d70e6aabe40b7cd6b509407.ts"
+            }
         },
         {
             "type": "sync",
@@ -275,7 +283,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/replicate/syncs/sync-files/b8dc292e6708360c0c5023b40bc6cc8d8d27dd6efa66b4f0d192490a4573c4d7.cjs",
+                "ts": "templates-zero/replicate/syncs/sync-files/b8dc292e6708360c0c5023b40bc6cc8d8d27dd6efa66b4f0d192490a4573c4d7.ts"
+            }
         },
         {
             "type": "sync",
@@ -324,7 +336,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/replicate/syncs/sync-hardware/e92928741dc607fe1a69797bc8d1f3b596dc03b7104270ce2f209e6ed47596e0.cjs",
+                "ts": "templates-zero/replicate/syncs/sync-hardware/e92928741dc607fe1a69797bc8d1f3b596dc03b7104270ce2f209e6ed47596e0.ts"
+            }
         },
         {
             "type": "sync",
@@ -508,7 +524,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/replicate/syncs/sync-model-examples/5dfca35b1a131e59f56de604683f45f6845f3680717329867cb1eb3748805581.cjs",
+                "ts": "templates-zero/replicate/syncs/sync-model-examples/5dfca35b1a131e59f56de604683f45f6845f3680717329867cb1eb3748805581.ts"
+            }
         },
         {
             "type": "sync",
@@ -598,7 +618,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/replicate/syncs/sync-model-versions/08966387ee052fb7076e707cfc13d0b11e11467a505814d01cd93fb001777cf4.cjs",
+                "ts": "templates-zero/replicate/syncs/sync-model-versions/08966387ee052fb7076e707cfc13d0b11e11467a505814d01cd93fb001777cf4.ts"
+            }
         },
         {
             "type": "sync",
@@ -803,7 +827,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/replicate/syncs/sync-models/68489de20d0d1c62a5d8ca6c997f4df6f1698ec60a2f0a7bc70541ad44c5a00a.cjs",
+                "ts": "templates-zero/replicate/syncs/sync-models/68489de20d0d1c62a5d8ca6c997f4df6f1698ec60a2f0a7bc70541ad44c5a00a.ts"
+            }
         },
         {
             "type": "sync",
@@ -975,7 +1003,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/replicate/syncs/sync-predictions/842cf5f567eb69a557222bef58054ae2d2dd1633a1410201946db43c2ae8f0a9.cjs",
+                "ts": "templates-zero/replicate/syncs/sync-predictions/842cf5f567eb69a557222bef58054ae2d2dd1633a1410201946db43c2ae8f0a9.ts"
+            }
         },
         {
             "type": "sync",
@@ -1132,7 +1164,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/replicate/syncs/sync-trainings/3d0e9510ef680061a699d2fcdaff2ca84fdebb44bf391302a453838bb4611815.cjs",
+                "ts": "templates-zero/replicate/syncs/sync-trainings/3d0e9510ef680061a699d2fcdaff2ca84fdebb44bf391302a453838bb4611815.ts"
+            }
         }
     ],
     "onEventScripts": {

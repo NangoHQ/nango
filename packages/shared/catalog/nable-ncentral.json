@@ -112,7 +112,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nable-ncentral/syncs/sync-access-groups/333ee3eb2f6cdd4678a027ed701dacf51e402840823f179b6e4772be133e24d3.cjs",
+                "ts": "templates-zero/nable-ncentral/syncs/sync-access-groups/333ee3eb2f6cdd4678a027ed701dacf51e402840823f179b6e4772be133e24d3.ts"
+            }
         },
         {
             "type": "sync",
@@ -270,7 +274,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nable-ncentral/syncs/sync-active-issues/ce775f1a2a770ade538bdbceffd70c625896b99eb76e56c6235276b06e64610f.cjs",
+                "ts": "templates-zero/nable-ncentral/syncs/sync-active-issues/ce775f1a2a770ade538bdbceffd70c625896b99eb76e56c6235276b06e64610f.ts"
+            }
         },
         {
             "type": "sync",
@@ -472,7 +480,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nable-ncentral/syncs/sync-customers/6d1b8e62a5cda1b4e2121c1a5ff3eab9f9e13d0a7d8a4ecb86e5d082ff6bd05c.cjs",
+                "ts": "templates-zero/nable-ncentral/syncs/sync-customers/6d1b8e62a5cda1b4e2121c1a5ff3eab9f9e13d0a7d8a4ecb86e5d082ff6bd05c.ts"
+            }
         },
         {
             "type": "sync",
@@ -605,7 +617,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nable-ncentral/syncs/sync-device-asset-lifecycles/5dd4e3507c32c9ee0e47ab5111164ae0c460687941c08862bece5f6bbe37766c.cjs",
+                "ts": "templates-zero/nable-ncentral/syncs/sync-device-asset-lifecycles/5dd4e3507c32c9ee0e47ab5111164ae0c460687941c08862bece5f6bbe37766c.ts"
+            }
         },
         {
             "type": "sync",
@@ -680,7 +696,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nable-ncentral/syncs/sync-device-assets/48ec84af6700ec33741d0ebe35ce97ee3a4a483e87dd497c8c0252aa4651956b.cjs",
+                "ts": "templates-zero/nable-ncentral/syncs/sync-device-assets/48ec84af6700ec33741d0ebe35ce97ee3a4a483e87dd497c8c0252aa4651956b.ts"
+            }
         },
         {
             "type": "sync",
@@ -775,7 +795,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/nable-ncentral/syncs/sync-device-custom-properties/5a89d9e276a8b62036cb85f66bedece49e9c5916d4210da2bdaef87154028990.cjs",
+                "ts": "templates-zero/nable-ncentral/syncs/sync-device-custom-properties/5a89d9e276a8b62036cb85f66bedece49e9c5916d4210da2bdaef87154028990.ts"
+            }
         },
         {
             "type": "sync",
@@ -824,7 +848,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nable-ncentral/syncs/sync-device-filters/7aba5bfdb36865207e557670eda2d697b47bdb791c90a1a76086238720a9cf97.cjs",
+                "ts": "templates-zero/nable-ncentral/syncs/sync-device-filters/7aba5bfdb36865207e557670eda2d697b47bdb791c90a1a76086238720a9cf97.ts"
+            }
         },
         {
             "type": "sync",
@@ -965,7 +993,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nable-ncentral/syncs/sync-devices/d9d38a7dc0e47d745a90805b62732fc6692363700855968219547f5cfc389053.cjs",
+                "ts": "templates-zero/nable-ncentral/syncs/sync-devices/d9d38a7dc0e47d745a90805b62732fc6692363700855968219547f5cfc389053.ts"
+            }
         },
         {
             "type": "sync",
@@ -1062,7 +1094,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nable-ncentral/syncs/sync-organization-unit-custom-properties/76f932ea0f2bc4c90aaaf28db707cfa8d3aabdb8f4db621b627659b7b88a7558.cjs",
+                "ts": "templates-zero/nable-ncentral/syncs/sync-organization-unit-custom-properties/76f932ea0f2bc4c90aaaf28db707cfa8d3aabdb8f4db621b627659b7b88a7558.ts"
+            }
         },
         {
             "type": "sync",
@@ -1236,7 +1272,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nable-ncentral/syncs/sync-organization-units/ac14547bcae748cc493a354218fdb3f6190e13d20670bc87ba0744d77e8c281c.cjs",
+                "ts": "templates-zero/nable-ncentral/syncs/sync-organization-units/ac14547bcae748cc493a354218fdb3f6190e13d20670bc87ba0744d77e8c281c.ts"
+            }
         },
         {
             "type": "sync",
@@ -1357,7 +1397,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nable-ncentral/syncs/sync-scheduled-tasks/44aef778e39a51deb121422c07b070a220ae4a96d703666c732170cd949809af.cjs",
+                "ts": "templates-zero/nable-ncentral/syncs/sync-scheduled-tasks/44aef778e39a51deb121422c07b070a220ae4a96d703666c732170cd949809af.ts"
+            }
         },
         {
             "type": "sync",
@@ -1545,7 +1589,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nable-ncentral/syncs/sync-service-organizations/3fa035196f62e5fa17c73bae0248eb809d9565aaa24bacb1e45a719345ea1c24.cjs",
+                "ts": "templates-zero/nable-ncentral/syncs/sync-service-organizations/3fa035196f62e5fa17c73bae0248eb809d9565aaa24bacb1e45a719345ea1c24.ts"
+            }
         },
         {
             "type": "sync",
@@ -1740,7 +1788,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nable-ncentral/syncs/sync-sites/55484adaacb1ccbba0d5dc3315e31182f1eea82ad14986fce8a4a3f56fed0628.cjs",
+                "ts": "templates-zero/nable-ncentral/syncs/sync-sites/55484adaacb1ccbba0d5dc3315e31182f1eea82ad14986fce8a4a3f56fed0628.ts"
+            }
         },
         {
             "type": "sync",
@@ -1846,7 +1898,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nable-ncentral/syncs/sync-user-roles/22a401b32bc304ebb65a4e2141cfe4184c96ef1787f3a7a224283fe02296b9a5.cjs",
+                "ts": "templates-zero/nable-ncentral/syncs/sync-user-roles/22a401b32bc304ebb65a4e2141cfe4184c96ef1787f3a7a224283fe02296b9a5.ts"
+            }
         },
         {
             "type": "sync",
@@ -1988,7 +2044,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nable-ncentral/syncs/sync-users/cc9b57886a242b1945d0f759a6ef2cf907939ba50de186e8fd2f87446b2a8306.cjs",
+                "ts": "templates-zero/nable-ncentral/syncs/sync-users/cc9b57886a242b1945d0f759a6ef2cf907939ba50de186e8fd2f87446b2a8306.ts"
+            }
         }
     ],
     "onEventScripts": {
