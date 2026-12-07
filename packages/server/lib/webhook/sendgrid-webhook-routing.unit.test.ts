@@ -1,8 +1,9 @@
 import crypto from 'node:crypto';
 
 import qs from 'qs';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { InMemoryKVStore } from '@nangohq/kvstore';
 import { logContextGetter } from '@nangohq/logs';
 import { seeders } from '@nangohq/shared';
 import { getTestConfig } from '@nangohq/shared/lib/seeders/config.seeder.js';
@@ -12,6 +13,13 @@ import { InternalNango } from './internal-nango.js';
 import route from './sendgrid-webhook-routing.js';
 
 import type { SendGridWebhookPayload } from './sendgrid-webhook-routing.js';
+import type * as NangoKVStore from '@nangohq/kvstore';
+
+const kvStoreRef = vi.hoisted(() => ({ current: null as InMemoryKVStore | null }));
+vi.mock('@nangohq/kvstore', async (importOriginal) => {
+    const actual = await importOriginal<typeof NangoKVStore>();
+    return { ...actual, getKVStore: () => (kvStoreRef.current ? Promise.resolve(kvStoreRef.current) : Promise.reject(new Error('store unavailable'))) };
+});
 
 const logError = vi.hoisted(() => vi.fn());
 vi.mock('@nangohq/utils', async (importOriginal) => ({
@@ -67,6 +75,14 @@ const BODY: SendGridWebhookPayload = [
 const RAW_BODY = JSON.stringify(BODY);
 
 describe('SendGrid webhook routing', () => {
+    beforeEach(() => {
+        kvStoreRef.current = new InMemoryKVStore();
+    });
+
+    afterEach(async () => {
+        await kvStoreRef.current?.destroy();
+    });
+
     it("routes each event of a batch by nangoConnectionId, verified with that connection's own key", async () => {
         const { nango, getConnection, execute } = getNangoMock();
 
@@ -261,5 +277,81 @@ describe('SendGrid webhook routing', () => {
         await route(nango, sign(RAW_BODY, { privateKey: THEIRS.privateKey }), BODY, RAW_BODY, QUERY);
 
         expect(logError).not.toHaveBeenCalled();
+    });
+
+    describe('when an event arrives more than once', () => {
+        it('handles a retried batch once, and accepts the retry without forwarding it', async () => {
+            const { nango, execute } = getNangoMock();
+            const headers = sign(RAW_BODY);
+
+            const first = await route(nango, headers, BODY, RAW_BODY, QUERY);
+            const retry = await route(nango, headers, BODY, RAW_BODY, QUERY);
+
+            expect(first.isOk() && first.value).toMatchObject({ statusCode: 200, toForward: BODY });
+            expect(retry.isOk() && retry.value).toEqual({ content: null, statusCode: 204 });
+            expect(execute).toHaveBeenCalledTimes(2);
+        });
+
+        it('handles and forwards only the events of a new batch it has not seen', async () => {
+            const { nango, execute } = getNangoMock();
+            await route(nango, sign(RAW_BODY), BODY, RAW_BODY, QUERY);
+            execute.mockClear();
+            const fresh = { email: 'c@example.com', timestamp: 1763900002, event: 'click', sg_event_id: 'evt_3' };
+            const next: SendGridWebhookPayload = [...BODY.slice(1), fresh];
+            const raw = JSON.stringify(next);
+
+            const result = await route(nango, sign(raw), next, raw, QUERY);
+
+            expect(execute).toHaveBeenCalledTimes(1);
+            expect(execute).toHaveBeenCalledWith(expect.objectContaining({ payload: fresh }));
+            expect(result.isOk() && result.value).toMatchObject({ statusCode: 200, toForward: [fresh] });
+        });
+
+        it('handles on retry the events of a batch that failed partway, and not the ones before', async () => {
+            const { nango, execute } = getNangoMock();
+            const headers = sign(RAW_BODY);
+            execute.mockResolvedValueOnce({ connectionIds: [CONNECTION_ID], connectionMetadata: {} }).mockRejectedValueOnce(new Error('script failed'));
+
+            await expect(route(nango, headers, BODY, RAW_BODY, QUERY)).rejects.toThrow('script failed');
+            execute.mockClear();
+            const retry = await route(nango, headers, BODY, RAW_BODY, QUERY);
+
+            expect(execute).toHaveBeenCalledTimes(1);
+            expect(execute).toHaveBeenCalledWith(expect.objectContaining({ payload: BODY[1] }));
+            expect(retry.isOk() && retry.value).toMatchObject({ statusCode: 200, toForward: [BODY[1]] });
+        });
+
+        it('keeps one connection from claiming events of the same id sent to another', async () => {
+            const { nango, execute } = getNangoMock();
+
+            await route(nango, sign(RAW_BODY), BODY, RAW_BODY, QUERY);
+            await route(nango, sign(RAW_BODY), BODY, RAW_BODY, { nangoConnectionId: 'another-connection' });
+
+            expect(execute).toHaveBeenCalledTimes(4);
+        });
+
+        it('handles events without an sg_event_id every time, since it cannot tell them apart', async () => {
+            const { nango, execute } = getNangoMock();
+            const anonymous = [{ email: 'a@example.com', timestamp: 1763900000, event: 'delivered' }] as unknown as SendGridWebhookPayload;
+            const raw = JSON.stringify(anonymous);
+
+            await route(nango, sign(raw), anonymous, raw, QUERY);
+            await route(nango, sign(raw), anonymous, raw, QUERY);
+
+            expect(execute).toHaveBeenCalledTimes(2);
+        });
+
+        it('still handles events, and logs, when the store cannot be reached', async () => {
+            await kvStoreRef.current?.destroy();
+            kvStoreRef.current = null;
+            logError.mockClear();
+            const { nango, execute } = getNangoMock();
+
+            const result = await route(nango, sign(RAW_BODY), BODY, RAW_BODY, QUERY);
+
+            expect(result.isOk() && result.value).toMatchObject({ statusCode: 200, toForward: BODY });
+            expect(execute).toHaveBeenCalledTimes(2);
+            expect(logError).toHaveBeenCalledWith('SendGrid webhook dedupe claim failed', expect.objectContaining({ connectionId: CONNECTION_ID }));
+        });
     });
 });

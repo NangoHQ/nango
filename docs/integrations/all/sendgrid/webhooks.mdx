@@ -12,7 +12,7 @@ description: 'Learn how to receive real-time SendGrid email events in your app u
 
 SendGrid payloads don't say which account they come from, so each connection needs its own Event Webhook in SendGrid and its own verification key in Nango. Deliveries without a valid signature are rejected.
 
-SendGrid retries each failed event for up to 24 hours after it occurred, and a retry keeps the first attempt's signature, so Nango accepts a signature for 24 hours (plus a few minutes of clock skew) and rejects older ones. A delivery can arrive more than once within that time, so use each event's `sg_event_id` to ignore events you have already handled.
+SendGrid retries each failed event for up to 24 hours after it occurred, and a retry keeps the first attempt's signature, so Nango accepts a signature for 24 hours (plus a few minutes of clock skew) and rejects older ones. A delivery can arrive more than once within that time, so Nango handles each event once per `sg_event_id`: an event that arrives again after being handled is accepted, so SendGrid stops retrying, but isn't forwarded or run through your webhook functions again. If handling an event fails, SendGrid's retry handles it again.
 
 ## Setup
 

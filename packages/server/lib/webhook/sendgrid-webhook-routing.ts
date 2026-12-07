@@ -1,10 +1,12 @@
 import crypto from 'node:crypto';
 
+import { getKVStore } from '@nangohq/kvstore';
 import { NangoError } from '@nangohq/shared';
 import { Err, getLogger, Ok } from '@nangohq/utils';
 
 import { isFreshTimestamp } from './signature.js';
 
+import type { InternalNango } from './internal-nango.js';
 import type { WebhookHandler } from './types.js';
 
 const logger = getLogger('Webhook.SendGrid');
@@ -30,7 +32,7 @@ const TOLERANCE_SECONDS = 24 * 60 * 60 + 5 * 60;
 // end user stores the webhook's verification key as the connection's `webhookSecret`: the base64 DER public key
 // the dashboard shows, or the same key wrapped in PEM `-----BEGIN PUBLIC KEY-----` lines, as SendGrid's helpers take it.
 // https://www.twilio.com/docs/sendgrid/for-developers/tracking-events/getting-started-event-webhook-security-features
-// A delivery replayed within that window runs again, so dedupe on each event's `sg_event_id`.
+// A delivery can be retried or replayed within that window, so each event is handled once per `sg_event_id` (below).
 // The payload carries no account identifier, so each webhook is registered with `?nangoConnectionId=`.
 const route: WebhookHandler<SendGridWebhookPayload> = async (nango, headers, body, rawBody, query) => {
     const nangoConnectionId = query?.['nangoConnectionId'];
@@ -61,27 +63,85 @@ const route: WebhookHandler<SendGridWebhookPayload> = async (nango, headers, bod
         return Err(new NangoError('webhook_invalid_signature'));
     }
 
-    // Each event in the batch runs the webhook functions subscribed to its own type.
+    // Each event in the batch runs the webhook functions subscribed to its own type. An event already handled, by an
+    // earlier delivery or a retry of a batch that failed partway, is skipped and not forwarded again.
     const connectionIds = new Set<string>();
+    const toForward: SendGridWebhookPayload = [];
     for (const event of body) {
-        const response = await nango.executeScriptForWebhooks({
-            payload: event,
-            webhookType: 'event',
-            connectionIdentifierValue: nangoConnectionId,
-            propName: 'connectionId'
-        });
+        const claim = await claimEvent(nango, nangoConnectionId, event.sg_event_id);
+        if (claim === null) {
+            continue;
+        }
+        let response;
+        try {
+            response = await nango.executeScriptForWebhooks({
+                payload: event,
+                webhookType: 'event',
+                connectionIdentifierValue: nangoConnectionId,
+                propName: 'connectionId'
+            });
+        } catch (err) {
+            // Let SendGrid's retry handle this event again.
+            await releaseClaim(claim);
+            throw err;
+        }
         for (const id of response?.connectionIds || []) {
             connectionIds.add(id);
         }
+        toForward.push(event);
+    }
+
+    if (toForward.length === 0) {
+        return Ok({ content: null, statusCode: 204 });
     }
 
     return Ok({
         content: { status: 'success' },
         statusCode: 200,
         connectionIds: Array.from(connectionIds),
-        toForward: body
+        toForward
     });
 };
+
+interface EventClaim {
+    key: string;
+    token: string;
+}
+
+/**
+ * Claims an event so it's handled once while a signature naming it is still accepted. Returns null when the event was
+ * already claimed, and undefined when it can't be deduped (no `sg_event_id`, or the store failed), so it's handled anyway.
+ */
+async function claimEvent(nango: InternalNango, connectionId: string, eventId: unknown): Promise<EventClaim | null | undefined> {
+    if (typeof eventId !== 'string' || !eventId) {
+        return undefined;
+    }
+    const key = `sendgrid:webhook:dedupe:${nango.integration.id}:${connectionId}:${eventId}`;
+    const token = crypto.randomUUID();
+    try {
+        const store = await getKVStore();
+        await store.set(key, token, { canOverride: false, ttlMs: TOLERANCE_SECONDS * 1000 });
+        return { key, token };
+    } catch (err) {
+        if (err instanceof Error && err.message === 'set_key_already_exists') {
+            return null;
+        }
+        logger.error('SendGrid webhook dedupe claim failed', { error: err, configId: nango.integration.id, connectionId });
+        return undefined;
+    }
+}
+
+async function releaseClaim(claim: EventClaim | undefined): Promise<void> {
+    if (!claim) {
+        return;
+    }
+    try {
+        const store = await getKVStore();
+        await store.deleteIfValueEquals(claim.key, claim.token);
+    } catch (err) {
+        logger.error('SendGrid webhook dedupe release failed', { error: err, key: claim.key });
+    }
+}
 
 function readVerificationKey(verificationKey: string): crypto.KeyObject | null {
     try {
