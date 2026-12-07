@@ -106,6 +106,13 @@ class NangoCommand extends Command {
                 process.env['NANGO_CLI_DEBUG'] = 'true';
             }
 
+            // --header (only on deploy for now) must be set before the first API call, telemetry included.
+            const customHeaders = parseCustomHeaders(actionCommand.opts<{ header?: string[] }>().header);
+            if (customHeaders.isErr()) {
+                actionCommand.error(chalk.red(customHeaders.error.message), { exitCode: NangoCliExitCode.DeployError });
+            }
+            setCustomHeaders(customHeaders.unwrap());
+
             const commandName = actionCommand.name();
             if (isTelemetryCommand(commandName)) {
                 trackCliCommand(commandName);
@@ -521,15 +528,6 @@ program
         const options = this.opts<DeployOptions>();
         const { debug, interactive, dependencyUpdate, sourcemap } = options;
         const fullPath = process.cwd();
-
-        // Before anything that calls the API, like the environment prompt.
-        const customHeaders = parseCustomHeaders(options.header);
-        if (customHeaders.isErr()) {
-            console.error(chalk.red(customHeaders.error.message));
-            process.exitCode = NangoCliExitCode.DeployError;
-            return;
-        }
-        setCustomHeaders(customHeaders.value);
 
         try {
             const ensure = new Ensure(interactive);

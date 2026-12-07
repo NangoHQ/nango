@@ -45,8 +45,8 @@ export function parseCustomHeaders(raw: string[] | undefined): Result<Record<str
         if (!HEADER_NAME.test(name)) {
             return Err(new Error(`Invalid --header name "${name}".`));
         }
-        if (['\r', '\n', '\0'].some((char) => value.includes(char))) {
-            return Err(new Error(`Invalid --header value for "${name}": it must not contain line breaks.`));
+        if (hasControlCharacter(value)) {
+            return Err(new Error(`Invalid --header value for "${name}": it must not contain control characters or line breaks.`));
         }
         if (!value) {
             return Err(new Error(`Invalid --header value for "${name}": it must not be empty.`));
@@ -75,4 +75,16 @@ export function setCustomHeaders(headers: Record<string, string>): void {
 
 export function getCustomHeaders(): Record<string, string> {
     return customHeaders;
+}
+
+// RFC 9110 field values allow tab but no other control character. Undici and Node reject them only
+// when the request is sent, so catch them while parsing the flag.
+function hasControlCharacter(value: string): boolean {
+    for (let i = 0; i < value.length; i++) {
+        const code = value.charCodeAt(i);
+        if ((code < 0x20 && code !== 0x09) || code === 0x7f) {
+            return true;
+        }
+    }
+    return false;
 }

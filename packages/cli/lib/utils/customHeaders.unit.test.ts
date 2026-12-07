@@ -30,8 +30,15 @@ describe('parseCustomHeaders', () => {
         expect(parseCustomHeaders(['X-Empty:   ']).isErr()).toBe(true);
     });
 
-    it('rejects line breaks in the value', () => {
-        expect(parseCustomHeaders(['X-Inject: a\r\nHost: evil']).isErr()).toBe(true);
+    it.each(['X-Inject: a\r\nHost: evil', 'X-Ctrl: a\u0001b', 'X-Null: a\u0000b', 'X-Del: a\u007fb'])(
+        'rejects control characters in the value: %j',
+        (entry) => {
+            expect(parseCustomHeaders([entry]).isErr()).toBe(true);
+        }
+    );
+
+    it('allows a tab inside the value', () => {
+        expect(parseCustomHeaders(['X-Tab: a\tb']).unwrap()).toStrictEqual({ 'X-Tab': 'a\tb' });
     });
 
     it.each(['Authorization: Bearer x', 'user-agent: x', 'HOST: x', 'Content-Length: 1', 'Cookie: a=b'])('rejects a reserved header: %s', (entry) => {
