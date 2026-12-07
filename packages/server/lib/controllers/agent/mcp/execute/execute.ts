@@ -7,7 +7,7 @@ import { executeAction } from '../../../../services/action.service.js';
 import * as agentGettingStartedService from '../../../../services/agentGettingStarted.service.js';
 import { trackAgentSessionToolCall } from '../../../../services/agentSessionAnalytics.service.js';
 import { resolveSessionConnection } from '../../../../services/agentSessionConnections.service.js';
-import { toolResultForAgent } from '../../../../services/agentSessionResults.service.js';
+import { runnerResultForAgent, runnerStoreRequest, toolResultForAgent } from '../../../../services/agentSessionResults.service.js';
 import { executeToolDefinition } from '../../../../services/agentSessionToolCatalog.service/index.js';
 import { callRemoteTool, withRemoteMcpSession } from '../../../../services/remoteMcp.service.js';
 import { getOrchestrator } from '../../../../utils/utils.js';
@@ -18,7 +18,7 @@ import { actionExecutionErrorToMcp, functionInvokeErrorToMcp, remoteMcpErrorToMc
 
 import type { AgentSessionMcpContext } from '../sessionTool.js';
 import type { CallToolResult } from '@modelcontextprotocol/server';
-import type { AgentSession, AgentSessionMetaTool, AgentSessionResolvedConnection, FunctionSource } from '@nangohq/types';
+import type { AgentSession, AgentSessionMetaTool, AgentSessionResolvedConnection, AgentSessionStoreResult, FunctionSource } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { Span } from 'dd-trace';
 
@@ -143,8 +143,9 @@ export async function executeSessionTool({
         });
     }
 
-    const resultForAgent = async (data: unknown, logOperationId: string | undefined) =>
-        (await toolResultForAgent({ environmentId: environment.id, plan: context.plan, session, connection, toolName, data, logOperationId })) ?? data;
+    const resultForAgent = async (data: unknown, logOperationId: string | undefined, request: AgentSessionStoreResult | undefined) =>
+        (await runnerResultForAgent({ environmentId: environment.id, plan: context.plan, session, connection, toolName, data, logOperationId, request })) ??
+        data;
 
     return await tracer.trace<Promise<Result<unknown>>>('server.mcp.agentSession.execute', async (span: Span) => {
         // The same keys executeAction sets, so one concept is not queried under two names. It tags
@@ -173,6 +174,8 @@ export async function executeSessionTool({
             return Err(toolUnavailableError({ integrationId, toolName }));
         }
 
+        const storeRequest = runnerStoreRequest({ session, toolName });
+
         if (tool.kind === 'function') {
             const { source: functionSource, version: functionVersion } = tool;
 
@@ -188,7 +191,8 @@ export async function executeSessionTool({
                 invocationType: 'wait',
                 orchestrator: getOrchestrator(),
                 actor: { kind: 'session', id: session.id },
-                logMeta: purpose
+                logMeta: purpose,
+                agentSession: storeRequest && { id: session.id, storeResult: storeRequest }
             });
 
             if (result.isErr()) {
@@ -204,7 +208,7 @@ export async function executeSessionTool({
             }
 
             track({ logOperationId: logCtx?.id, functionSource, functionVersion });
-            return Ok(await resultForAgent('data' in result.value ? result.value.data : null, logCtx?.id));
+            return Ok(await resultForAgent('data' in result.value ? result.value.data : null, logCtx?.id, storeRequest));
         }
 
         const { logCtx, functionSource, functionVersion, result } = await executeAction({
@@ -218,7 +222,8 @@ export async function executeSessionTool({
             retryMax: RETRY_MAX,
             span,
             actor: { kind: 'session', id: session.id },
-            logMeta: purpose
+            logMeta: purpose,
+            agentSession: storeRequest && { id: session.id, storeResult: storeRequest }
         });
 
         if (result.isErr()) {
@@ -234,7 +239,7 @@ export async function executeSessionTool({
         }
 
         track({ logOperationId: logCtx?.id, functionSource, functionVersion });
-        return Ok(await resultForAgent('data' in result.value ? result.value.data : null, logCtx?.id));
+        return Ok(await resultForAgent('data' in result.value ? result.value.data : null, logCtx?.id, storeRequest));
     });
 }
 

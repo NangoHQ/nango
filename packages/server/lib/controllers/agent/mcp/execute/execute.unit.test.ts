@@ -441,6 +441,24 @@ describe('executeSessionTool', () => {
         expect(executeAction).not.toHaveBeenCalled();
     });
 
+    it('asks the runner to store the result of an invoked tool when the session can query results', async () => {
+        vi.spyOn(toolService, 'resolveTool').mockResolvedValue(Ok(TOOL));
+        // Failed, so nothing is stored and only the request the runner got is checked.
+        invokeFunction.mockResolvedValue({ logCtx: undefined, result: Err(functionInvokeError('function_failed')) });
+        const base = context();
+
+        await execute('read_doc', {
+            input: { id: '1' },
+            context: { ...base, session: { ...base.session, metaTools: { ...base.session.metaTools, nangoQueryResult: true } } }
+        });
+
+        expect(invokeFunction).toHaveBeenCalledWith(
+            expect.objectContaining({
+                agentSession: { id: 'session-1', storeResult: expect.objectContaining({ toolName: 'read_doc', recordId: expect.any(String) }) }
+            })
+        );
+    });
+
     it('logs the goal and the intent on the invocation', async () => {
         vi.spyOn(toolService, 'resolveTool').mockResolvedValue(Ok(TOOL));
 
