@@ -31299,6 +31299,30 @@ ocr-space:
             pattern: '^[A-Za-z0-9]+$'
             doc_section: '#step-1-get-your-api-key'
 
+odds-api-io:
+    display_name: Odds-API.io
+    categories:
+        - sports
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.odds-api.io
+        query:
+            apiKey: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v3/bookmakers/selected
+    docs: https://nango.dev/docs/api-integrations/odds-api-io
+    docs_connect: https://nango.dev/docs/api-integrations/odds-api-io/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your API key from the Odds-API.io dashboard.
+            example: 9c1e************************************************************4b7d
+            pattern: '^[A-Za-z0-9-]{20,}$'
+            doc_section: '#step-1-copy-your-api-key'
+
 odoo:
     display_name: Odoo (OAuth)
     categories:
