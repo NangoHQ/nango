@@ -318,8 +318,8 @@ publicAPI
     .get(
         envAuth,
         withEnvironmentTarget,
-        catalogCodeRateLimit,
         trackDeprecatedPublicEndpoint('GET /providers/:provider/templates/:name/code'),
+        catalogCodeRateLimit,
         getPublicProviderTemplateCode
     );
 
