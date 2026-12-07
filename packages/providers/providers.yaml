@@ -33948,6 +33948,31 @@ postman:
             example: PMAK-06jz***************************************************r7rv
             doc_section: '#step-2-generate-an-api-key'
 
+pricebell:
+    display_name: PriceBell
+    categories:
+        - e-commerce
+        - analytics
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://www.pricebell.dev
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/v1/account
+    docs: https://nango.dev/docs/api-integrations/pricebell
+    docs_connect: https://nango.dev/docs/api-integrations/pricebell/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your PriceBell API key, starting with pb_.
+            pattern: '^pb_[A-Za-z0-9_-]+$'
+            example: pb_Xq7P************************m2Kd
+            doc_section: '#step-1-create-an-api-key'
+
 printnode:
     display_name: PrintNode
     categories:
