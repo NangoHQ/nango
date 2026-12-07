@@ -2,7 +2,7 @@ import { configService, resolveLegacyAction } from '@nangohq/shared';
 import { Err, getLogger } from '@nangohq/utils';
 
 import { ActionExecutionError, executeAction } from '../../../services/action.service.js';
-import { validateMcpActionInput } from '../inputValidation.js';
+import { rejectsStringInput } from '../inputValidation.js';
 
 import type { ActionExecution, ActionExecutionSuccess } from '../../../services/action.service.js';
 import type { ResolvedLegacyAction } from '@nangohq/shared';
@@ -13,16 +13,17 @@ const logger = getLogger('Server.MCP.Actions');
 export class McpActionInputError extends Error {
     readonly code = 'invalid_input';
     readonly nangoError = undefined;
+    readonly detail = 'input must not be a string';
 
-    constructor(readonly detail: string) {
-        super(`Invalid input: ${detail}. Pass a JSON value matching the input schema.`);
+    constructor() {
+        super('Invalid input: input must not be a string. Pass a JSON value matching the input schema.');
     }
 }
 
 export type McpActionExecutionError = ActionExecutionError | McpActionInputError;
 export type McpActionExecution = Omit<ActionExecution, 'result'> & { result: Result<ActionExecutionSuccess, McpActionExecutionError> };
 
-/** Validate MCP input before dispatching to the unchanged legacy action executor. */
+/** Reject a JSON-encoded string sent in place of structured input, then run the unchanged legacy action executor. */
 export async function executeMcpAction({
     resolvedAction,
     ...args
@@ -47,16 +48,11 @@ export async function executeMcpAction({
         }
         if (action.kind === 'deployed' && !action.config.enabled) return await executeAction(args);
 
-        const validation = validateMcpActionInput(action, args.input);
-        if (validation.isErr()) {
-            if (validation.error.code === 'invalid_schema') {
-                logger.warning('Skipping MCP action input validation, the input schema is unusable', { err: validation.error });
-                return await executeAction(args);
-            }
+        if (rejectsStringInput(action)) {
             return {
                 logCtx: undefined,
                 functionSource: action.kind === 'deployed' ? action.config.source : 'catalog',
-                result: Err(new McpActionInputError(validation.error.message))
+                result: Err(new McpActionInputError())
             };
         }
         return await executeAction(args);

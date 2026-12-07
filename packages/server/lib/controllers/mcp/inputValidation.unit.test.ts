@@ -1,150 +1,89 @@
-import { Ajv } from 'ajv';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { catalogStore, getCatalogTool, listCatalogTools } from '@nangohq/shared';
 
-import { validateMcpActionInput } from './inputValidation.js';
+import { rejectsStringInput } from './inputValidation.js';
 
 import type { ResolvedLegacyAction } from '@nangohq/shared';
 import type { JSONSchema7 } from 'json-schema';
 
-let nextId = 0;
 function deployed(schema: JSONSchema7 | null, model: string | null = 'Input'): Exclude<ResolvedLegacyAction, { kind: 'missing' }> {
-    return { kind: 'deployed', config: { id: ++nextId, version: '1', input: model, models_json_schema: schema } } as Exclude<
+    return { kind: 'deployed', config: { id: 1, version: '1', input: model, models_json_schema: schema } } as Exclude<
         ResolvedLegacyAction,
         { kind: 'missing' }
     >;
 }
 
-const objectSchema: JSONSchema7 = {
-    definitions: { Input: { type: 'object', properties: { calendarId: { type: 'string' } }, required: ['calendarId'], additionalProperties: false } }
-};
+function withInput(input: JSONSchema7, definitions: Record<string, JSONSchema7> = {}) {
+    return deployed({ definitions: { Input: input, ...definitions } });
+}
 
-describe('validateMcpActionInput', () => {
-    it('rejects JSON-encoded object input without parsing it', () => {
-        const action = deployed(objectSchema);
-        const result = validateMcpActionInput(action, '{"calendarId":"primary"}');
-        expect(result.isErr()).toBe(true);
-        if (result.isErr()) {
-            expect(result.error.code).toBe('invalid_input');
-            expect(result.error.message).toBe('input must be object');
-        }
-        expect(validateMcpActionInput(action, { calendarId: 'primary' }).isOk()).toBe(true);
-    });
-
-    it.each([undefined, null, {}, [], 123, { calendarId: 123 }, { calendarId: 'primary', extra: true }])('lets non-string input %j through', (input) => {
-        expect(validateMcpActionInput(deployed(objectSchema), input).isOk()).toBe(true);
-    });
-
-    it('rejects a string when no branch of the schema accepts one', () => {
-        const action = deployed({ definitions: { Input: { anyOf: [{ type: 'object', properties: { calendarId: { type: 'string' } } }, { type: 'null' }] } } });
-        const result = validateMcpActionInput(action, '{"calendarId":"primary"}');
-        expect(result.isErr()).toBe(true);
-        if (result.isErr()) expect(result.error.code).toBe('invalid_input');
+describe('rejectsStringInput', () => {
+    it.each([
+        { type: 'object', properties: { calendarId: { type: 'string' } }, required: ['calendarId'] },
+        { type: 'array', items: { type: 'string' } },
+        { type: 'null' },
+        { type: 'number' },
+        { type: ['object', 'null'] },
+        { anyOf: [{ type: 'object' }, { type: 'null' }] },
+        { oneOf: [{ type: 'object' }, { type: 'array' }] },
+        { anyOf: [{ oneOf: [{ type: 'object' }, { type: 'object' }] }, { type: 'null' }] }
+    ] as JSONSchema7[])('rejects a string for %j', (schema) => {
+        expect(rejectsStringInput(withInput(schema))).toBe(true);
     });
 
     it.each([
         { type: 'string', pattern: '^[0-9]+$' },
         { type: 'string', enum: ['a', 'b'] },
+        { type: ['string', 'null'] },
         { anyOf: [{ type: 'string', minLength: 50 }, { type: 'null' }] },
         { oneOf: [{ type: 'string' }, { type: 'string', minLength: 1 }] }
-    ] as const)('lets a string through when the schema takes a string: %j', (schema) => {
-        expect(validateMcpActionInput(deployed({ definitions: { Input: schema } } as JSONSchema7), 'not matching').isOk()).toBe(true);
+    ] as JSONSchema7[])('takes a string for %j', (schema) => {
+        expect(rejectsStringInput(withInput(schema))).toBe(false);
     });
 
     it.each([
-        { type: 'array', input: ['primary'] },
-        { type: 'string', input: '{"calendarId":"primary"}' },
-        { type: 'number', input: 0 },
-        { type: 'boolean', input: false },
-        { type: 'null', input: null }
-    ] as const)('preserves valid $type inputs', ({ type, input }) => {
-        expect(validateMcpActionInput(deployed({ definitions: { Input: { type } } }), input).isOk()).toBe(true);
+        {},
+        { properties: { calendarId: { type: 'string' } } },
+        { enum: [1, 2] },
+        { allOf: [{ type: 'object' }] },
+        { anyOf: [] },
+        { anyOf: [{ type: 'object' }, {}] },
+        { $ref: '#/definitions/Missing' },
+        { $ref: 'https://example.com/schema.json' }
+    ] as JSONSchema7[])('takes a string when the schema does not say: %j', (schema) => {
+        expect(rejectsStringInput(withInput(schema))).toBe(false);
     });
 
-    it('does not validate nested fields', () => {
-        const schema: JSONSchema7 = {
-            definitions: {
-                Input: { type: 'object', properties: { event: { $ref: '#/definitions/Event' } }, required: ['event'] },
-                Event: { type: 'object', properties: { summary: { type: 'string' } }, required: ['summary'] }
-            }
-        };
-        const action = deployed(schema);
-        expect(validateMcpActionInput(action, { event: { summary: 'Focus time' } }).isOk()).toBe(true);
-        expect(validateMcpActionInput(action, { event: {} }).isOk()).toBe(true);
-        expect(validateMcpActionInput(action, {}).isOk()).toBe(true);
-        expect(validateMcpActionInput(action, '{"event":{"summary":"Focus time"}}').isErr()).toBe(true);
+    it('follows a reference to another definition', () => {
+        expect(rejectsStringInput(withInput({ $ref: '#/definitions/Event' }, { Event: { type: 'object' } }))).toBe(true);
+        expect(rejectsStringInput(withInput({ $ref: '#/definitions/Name' }, { Name: { type: 'string' } }))).toBe(false);
     });
 
-    it('preserves omitted input for optional object and null schemas', () => {
-        for (const schema of [{ type: 'object', properties: {} }, { type: 'null' }] as const) {
-            expect(validateMcpActionInput(deployed({ definitions: { Input: schema } }), undefined).isOk()).toBe(true);
-        }
+    it('takes a string when references never resolve to a type', () => {
+        expect(rejectsStringInput(withInput({ $ref: '#/definitions/Input' }))).toBe(false);
     });
 
-    it('accepts any structured arguments for no-input actions', () => {
-        const action = deployed({ definitions: { Input: { type: 'null' } } });
-        expect(validateMcpActionInput(action, {}).isOk()).toBe(true);
-        expect(validateMcpActionInput(action, { unexpected: true }).isOk()).toBe(true);
-        expect(validateMcpActionInput(action, []).isOk()).toBe(true);
-        expect(validateMcpActionInput(action, '').isErr()).toBe(true);
+    it('takes a string for deployments without a JSON schema', () => {
+        expect(rejectsStringInput(deployed(null))).toBe(false);
+        expect(rejectsStringInput(deployed({ definitions: { Input: { type: 'object' } } }, null))).toBe(false);
+        expect(rejectsStringInput(deployed({}))).toBe(false);
+        expect(rejectsStringInput(deployed({ definitions: {} }))).toBe(false);
     });
 
-    it('keeps deployments without a JSON schema compatible', () => {
-        expect(validateMcpActionInput(deployed(null), 'legacy input').isOk()).toBe(true);
-        expect(validateMcpActionInput(deployed(objectSchema, null), undefined).isOk()).toBe(true);
-    });
-
-    it('distinguishes an invalid schema from invalid caller input', () => {
-        const result = validateMcpActionInput(deployed({ definitions: {} }), '{}');
-        expect(result.isErr()).toBe(true);
-        if (result.isErr()) expect(result.error.code).toBe('invalid_schema');
-    });
-
-    it('compiles a broken schema only once and keeps the reason', () => {
-        const compile = vi.spyOn(Ajv.prototype, 'compile');
-        const action = deployed({ definitions: {} });
-        for (let i = 0; i < 3; i++) {
-            const result = validateMcpActionInput(action, '{}');
-            expect(result.isErr() && result.error.code).toBe('invalid_schema');
-            expect(result.isErr() && result.error.cause).toBeInstanceOf(Error);
-        }
-        expect(compile).toHaveBeenCalledTimes(1);
-        compile.mockRestore();
-    });
-
-    it('rejects encoded input for the actual Calendar create-event catalog schema', () => {
+    it('rejects a string for the Calendar create-event catalog action', () => {
         const tool = getCatalogTool('google-calendar', 'create-event');
-        expect(tool).toBeDefined();
         if (!tool) throw new Error('Missing Calendar catalog action');
-        const action = { kind: 'catalog' as const, tool };
-        const input = {
-            calendarId: 'primary',
-            summary: 'Focus time',
-            start: { dateTime: '2026-11-20T11:00:00-03:00' },
-            end: { dateTime: '2026-11-20T12:00:00-03:00' }
-        };
-        expect(validateMcpActionInput(action, input).isOk()).toBe(true);
-        expect(validateMcpActionInput(action, JSON.stringify(input)).isErr()).toBe(true);
+        expect(rejectsStringInput({ kind: 'catalog', tool })).toBe(true);
     });
 
-    it('resolves embedded JSON value definitions in the PayPal patch schema', () => {
-        const tool = getCatalogTool('paypal', 'update-order');
-        if (!tool) throw new Error('Missing PayPal catalog action');
-        const action = { kind: 'catalog' as const, tool };
-        expect(validateMcpActionInput(action, { id: 'order', patch: [{ op: 'add', path: '/value', value: { nested: [true, null, 'text'] } }] }).isOk()).toBe(
-            true
-        );
-        expect(validateMcpActionInput(action, { id: 'order', patch: [{ op: 'invalid', path: '/value' }] }).isOk()).toBe(true);
-        expect(validateMcpActionInput(action, '{"id":"order"}').isErr()).toBe(true);
-    });
-
-    it.each(catalogStore.listProviders())('can compile the input schemas for %s', (provider) => {
-        const failures: string[] = [];
-        for (const tool of listCatalogTools(provider)) {
-            const result = validateMcpActionInput({ kind: 'catalog', tool }, '');
-            if (result.isErr() && result.error.code === 'invalid_schema') failures.push(`${provider}/${tool.name}: ${String(result.error.cause)}`);
+    it('recognises the input schema of every catalog action that takes input', () => {
+        const unrecognised: string[] = [];
+        for (const provider of catalogStore.listProviders()) {
+            for (const tool of listCatalogTools(provider)) {
+                if (tool.input && !rejectsStringInput({ kind: 'catalog', tool })) unrecognised.push(`${provider}/${tool.name}`);
+            }
         }
-        expect(failures).toEqual([]);
+        expect(unrecognised).toEqual([]);
     });
 });
