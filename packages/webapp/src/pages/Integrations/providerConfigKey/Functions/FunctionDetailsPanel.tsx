@@ -5,7 +5,8 @@ import { Badge, CopyButton, IconButton, LinkButton } from '@nangohq/design-syste
 
 import { Separator } from '@/components/ui/Separator';
 import { FunctionCodeBlock } from '@/features/Functions/FunctionCodeBlock';
-import { FunctionPanel, FunctionPanelHeader, FunctionSchemaTabs } from '@/features/Functions/FunctionPanel';
+import { FunctionMetadataItem, FunctionMetadataList, FunctionPanel, FunctionPanelHeader, FunctionSchemaTabs } from '@/features/Functions/FunctionPanel';
+import { ToolMetaItems } from '@/features/Functions/ToolMetaItems';
 import { useConfirmDialog } from '@/hooks/useConfirmDialog';
 import { useDeleteIntegrationFunction } from '@/hooks/useIntegration';
 import { useGetIntegrationFunctionCode, useGetTemplateFunctionCode } from '@/hooks/useIntegrationFunctions';
@@ -14,10 +15,13 @@ import { useStore } from '@/store';
 import { APIError } from '@/utils/api';
 import { openPlaygroundWithContext, useCanRunFunctions } from '@/utils/playground';
 import { toFunctionDetails } from './functionDetails.utils';
+import { FunctionImplementationLabel } from './FunctionImplementationLabel';
 import { FunctionSourceLabel } from './FunctionSourceLabel';
 
 import type { DetailsFunction, FunctionDetails } from './functionDetails.utils';
 import type { ApiIntegration } from '@nangohq/types';
+
+const MIGRATE_FROM_ACTIONS_URL = 'https://nango.dev/docs/guides/platform/migrations/migrate-from-actions';
 
 interface FunctionDetailsPanelProps {
     fn: DetailsFunction;
@@ -53,6 +57,7 @@ export const FunctionDetailsPanel: React.FC<FunctionDetailsPanelProps> = ({ fn: 
     }, [deleteFunction, fn.name, onClose, toast]);
 
     const { source, pullCommand } = fn;
+    const isOwn = source === 'repo' || source === 'standalone';
 
     return (
         <FunctionPanel>
@@ -108,23 +113,41 @@ export const FunctionDetailsPanel: React.FC<FunctionDetailsPanelProps> = ({ fn: 
             />
 
             <div className="pb-6">
-                <div className="grid grid-cols-2 gap-3 border-b border-border-default p-3">
-                    <Metadata label="Source">
+                <FunctionMetadataList>
+                    <FunctionMetadataItem label="Source">
                         <FunctionSourceLabel source={source} />
-                    </Metadata>
-                    {fn.frequency && <Metadata label="Frequency">{fn.frequency}</Metadata>}
+                    </FunctionMetadataItem>
+                    {fn.implementation && (
+                        <FunctionMetadataItem label="Type">
+                            <div className="flex items-center gap-2">
+                                <FunctionImplementationLabel implementation={fn.implementation} own={isOwn} />
+                                {fn.implementation === 'action' && isOwn && (
+                                    <LinkButton asChild size="sm">
+                                        <a href={MIGRATE_FROM_ACTIONS_URL} target="_blank" rel="noreferrer">
+                                            Migrate to a tool <ArrowUpRight />
+                                        </a>
+                                    </LinkButton>
+                                )}
+                            </div>
+                        </FunctionMetadataItem>
+                    )}
+                    {fn.frequency && <FunctionMetadataItem label="Frequency">{fn.frequency}</FunctionMetadataItem>}
                     {fn.scopes && fn.scopes.length > 0 && (
-                        <Metadata label={fn.scopesMatch === 'any' ? 'Requires one of these scopes' : 'Required scopes'} className="col-span-2">
-                            <div className="flex flex-wrap gap-2">
+                        <FunctionMetadataItem label="Scopes">
+                            <div className="flex flex-col items-start gap-1.5">
+                                {fn.scopesMatch === 'any' && fn.scopes.length > 1 && (
+                                    <span className="type-text-regular-xs text-text-secondary">Requires one of:</span>
+                                )}
                                 {fn.scopes.map((scope) => (
                                     <Badge key={scope} variant="secondary">
                                         {scope}
                                     </Badge>
                                 ))}
                             </div>
-                        </Metadata>
+                        </FunctionMetadataItem>
                     )}
-                </div>
+                    {fn.toolMeta && <ToolMetaItems meta={fn.toolMeta} />}
+                </FunctionMetadataList>
 
                 <div className="border-b-[0.5px] border-border-default p-3">
                     <div className="flex flex-col gap-1 bg-surface-panel-muted p-3">
@@ -155,13 +178,6 @@ export const FunctionDetailsPanel: React.FC<FunctionDetailsPanelProps> = ({ fn: 
         </FunctionPanel>
     );
 };
-
-const Metadata: React.FC<{ label: string; className?: string; children: React.ReactNode }> = ({ label, className, children }) => (
-    <div className={`flex min-w-0 items-center gap-2 ${className ?? ''}`}>
-        <span className="shrink-0 type-label-xxs uppercase text-text-secondary">{label}</span>
-        <div className="min-w-0 type-label-sm text-text-default">{children}</div>
-    </div>
-);
 
 const FunctionCode: React.FC<{ fn: FunctionDetails; integration: ApiIntegration }> = ({ fn, integration }) => {
     const env = useStore((state) => state.env);

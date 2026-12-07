@@ -2,7 +2,7 @@ import { toFunctionSchemas } from '@/features/Functions/schemas';
 import { buildPullCommand, isRunnableFunction, isSyncOrAction } from '@/utils/scripts';
 
 import type { FunctionSchemas } from '@/features/Functions/schemas';
-import type { FunctionListSource, FunctionListType, FunctionType, ListedNangoFunction, NangoFunctionTemplate } from '@nangohq/types';
+import type { FunctionListSource, FunctionListType, FunctionType, ListedNangoFunction, ListedNangoToolFunction, NangoFunctionTemplate } from '@nangohq/types';
 
 export type DetailsFunction = ListedNangoFunction | NangoFunctionTemplate;
 
@@ -15,6 +15,8 @@ export interface FunctionDetails extends FunctionSchemas {
     frequency: string | null;
     pullCommand: string;
     runType: 'sync' | 'action' | 'tool' | null;
+    implementation: 'tool' | 'action' | null;
+    toolMeta: ListedNangoToolFunction['meta'] | null;
     delete: { type: 'sync' | 'action'; description: string } | undefined;
     code: { kind: 'deployed'; type: FunctionListType } | { kind: 'template'; type: FunctionType };
 }
@@ -44,6 +46,8 @@ export function toFunctionDetails(
         const requiredScopes = fn.meta.required_scopes;
         return {
             ...base,
+            implementation: 'tool',
+            toolMeta: fn.meta,
             scopes: requiredScopes?.all ?? requiredScopes?.any ?? [],
             scopesMatch: requiredScopes?.any ? 'any' : 'all',
             pullCommand: buildPullCommand({ integration, name: fn.name, type: 'tool', source: { env } }),
@@ -52,6 +56,8 @@ export function toFunctionDetails(
     }
     return {
         ...base,
+        implementation: fn.type === 'action' ? 'action' : null,
+        toolMeta: null,
         scopes: fn.scopes ?? [],
         scopesMatch: 'all',
         pullCommand: buildPullCommand({ integration, name: fn.name, type: fn.type, source: listed ? { env } : { catalog: true, provider } }),

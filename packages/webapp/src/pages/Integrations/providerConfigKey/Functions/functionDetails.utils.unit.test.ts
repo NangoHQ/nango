@@ -91,6 +91,12 @@ describe('toFunctionDetails', () => {
         expect(toFunctionDetails({ ...action, enabled: false }, context).runType).toBeNull();
     });
 
+    it('tells a tool apart from an action listed under tools, and carries only the tool its meta', () => {
+        const meta = { tags: { read_only_hint: 'true' }, instructions: 'Confirm the repository first.' };
+        expect(toFunctionDetails({ ...tool, meta }, context)).toMatchObject({ implementation: 'tool', toolMeta: meta });
+        expect(toFunctionDetails(action, context)).toMatchObject({ implementation: 'action', toolMeta: null });
+    });
+
     it('pulls a native tool by public name from the selected integration and environment', () => {
         expect(toFunctionDetails({ ...tool, name: 'get_issue' }, { ...context, integration: 'my-github', env: 'prod' }).pullCommand).toBe(
             'nango pull my-github get_issue --env prod'

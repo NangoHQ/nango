@@ -4,14 +4,16 @@ import { useMemo } from 'react';
 import { IconButton } from '@nangohq/design-system';
 
 import { FunctionCodeBlock } from '@/features/Functions/FunctionCodeBlock';
-import { FunctionPanel, FunctionPanelHeader, FunctionSchemaTabs } from '@/features/Functions/FunctionPanel';
+import { FunctionMetadataList, FunctionPanel, FunctionPanelHeader, FunctionSchemaTabs } from '@/features/Functions/FunctionPanel';
 import { toFunctionSchemas } from '@/features/Functions/schemas';
+import { ToolMetaItems } from '@/features/Functions/ToolMetaItems';
+import { hasToolMeta } from '@/features/Functions/toolTags';
 import { useGetTemplateFunctionCode } from '@/hooks/useIntegrationFunctions';
 import { useStore } from '@/store';
 
-import type { ProviderTemplatesSuccess } from '@nangohq/types';
+import type { DashboardProviderTemplatesSuccess } from '@nangohq/types';
 
-type CatalogFunction = ProviderTemplatesSuccess['data'][number];
+type CatalogFunction = DashboardProviderTemplatesSuccess['data'][number];
 
 interface CatalogFunctionPanelProps {
     fn: CatalogFunction;
@@ -36,6 +38,11 @@ export const CatalogFunctionPanel: React.FC<CatalogFunctionPanelProps> = ({ fn, 
             >
                 <div>{setupButton}</div>
             </FunctionPanelHeader>
+            {fn.type === 'tool' && fn.meta && hasToolMeta(fn.meta) && (
+                <FunctionMetadataList>
+                    <ToolMetaItems meta={fn.meta} />
+                </FunctionMetadataList>
+            )}
             <div className="pb-6">
                 <FunctionSchemaTabs
                     inputSchema={inputSchema}

@@ -11,7 +11,7 @@ import { FunctionList, FunctionListNoMatches, FunctionListRow } from '@/features
 import { FunctionTypeTabs } from '@/features/Functions/FunctionTypeTabs';
 import { CatalogFunctionPanel } from './CatalogFunctionPanel';
 
-import type { ProviderTemplatesSuccess } from '@nangohq/types';
+import type { DashboardProviderTemplatesSuccess } from '@nangohq/types';
 
 const FUNCTIONS_GUIDE_URL = 'https://nango.dev/docs/guides/platform/functions/functions-guide';
 const PROXY_GUIDE_URL = 'https://nango.dev/docs/guides/auth/proxy-requests';
@@ -25,7 +25,7 @@ const TAB_LABELS: Record<FunctionTypeTab, { singular: string; plural: string }> 
 };
 
 interface CatalogFunctionsProps {
-    templates: ProviderTemplatesSuccess['data'];
+    templates: DashboardProviderTemplatesSuccess['data'];
     provider: string;
     displayName: string;
     isMcp: boolean;
