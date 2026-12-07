@@ -31402,6 +31402,31 @@ odoo-api-key:
             example: 20d6113f****************************2921
             doc_section: '#step-3-generating-an-api-key'
 
+ohspotted:
+    display_name: OhSpotted
+    categories:
+        - marketing
+        - analytics
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://www.ohspotted.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/v1/usage
+    docs: https://nango.dev/docs/api-integrations/ohspotted
+    docs_connect: https://nango.dev/docs/api-integrations/ohspotted/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your OhSpotted API key, starting with spt_.
+            pattern: '^spt_[A-Za-z0-9_-]+$'
+            example: spt_Xq7P************************m2Kd
+            doc_section: '#step-1-create-an-api-key'
+
 okendo:
     display_name: Okendo
     categories:

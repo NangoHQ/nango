@@ -1743,6 +1743,7 @@
               "integrations/all/odoo",
               "api-integrations/odoo-api-key",
               "integrations/all/odoo-cc",
+              "api-integrations/ohspotted",
               "api-integrations/okendo",
               "integrations/all/okta",
               "api-integrations/okta-api-key",

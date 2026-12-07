@@ -16846,6 +16846,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `odoo` | Odoo (OAuth) | OAUTH2 | [docs](https://nango.dev/docs/integrations/all/odoo.md) |  |  | erp |
 | `odoo-api-key` | Odoo (API Key) | API_KEY | [docs](https://nango.dev/docs/api-integrations/odoo-api-key.md) | [connect](https://nango.dev/docs/api-integrations/odoo-api-key/connect.md) |  | erp |
 | `odoo-cc` | Odoo (Client Credentials) | TWO_STEP | [docs](https://nango.dev/docs/integrations/all/odoo-cc.md) | [connect](https://nango.dev/docs/integrations/all/odoo-cc/connect.md) |  | erp |
+| `ohspotted` | OhSpotted | API_KEY | [docs](https://nango.dev/docs/api-integrations/ohspotted.md) | [connect](https://nango.dev/docs/api-integrations/ohspotted/connect.md) |  | marketing, analytics |
 | `okendo` | Okendo | BASIC | [docs](https://nango.dev/docs/api-integrations/okendo.md) | [connect](https://nango.dev/docs/api-integrations/okendo/connect.md) |  | e-commerce, marketing |
 | `okta` | Okta | OAUTH2 | [docs](https://nango.dev/docs/integrations/all/okta.md) |  |  | dev-tools, iam |
 | `okta-api-key` | Okta (API Token) | API_KEY | [docs](https://nango.dev/docs/api-integrations/okta-api-key.md) | [connect](https://nango.dev/docs/api-integrations/okta-api-key/connect.md) |  | dev-tools, iam |
