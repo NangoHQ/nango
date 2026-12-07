@@ -6,9 +6,9 @@ import { LinkButton } from '@nangohq/design-system';
 
 import { SearchField } from '@/components/patterns/SearchField';
 import { EmptyCard } from '@/components/ui/EmptyCard';
+import { DockedFunctionLayout } from '@/features/Functions/DockedFunctionLayout';
 import { FunctionList, FunctionListNoMatches, FunctionListRow } from '@/features/Functions/FunctionList';
 import { FunctionTypeTabs } from '@/features/Functions/FunctionTypeTabs';
-import { SlidingPanelLayout } from '@/features/Functions/SlidingPanelLayout';
 import { CatalogFunctionPanel } from './CatalogFunctionPanel';
 
 import type { ProviderTemplatesSuccess } from '@nangohq/types';
@@ -63,7 +63,7 @@ export const CatalogFunctions: React.FC<CatalogFunctionsProps> = ({ templates, p
         >
             <SearchField value={search} placeholder={`Search ${labels.plural.toLowerCase()}`} onChange={setSearch} />
 
-            <SlidingPanelLayout
+            <DockedFunctionLayout
                 selected={selected}
                 getKey={(fn) => `${fn.type}:${fn.name}`}
                 renderPanel={(fn) => (
@@ -88,7 +88,7 @@ export const CatalogFunctions: React.FC<CatalogFunctionsProps> = ({ templates, p
                         />
                     ))}
                 </FunctionList>
-            </SlidingPanelLayout>
+            </DockedFunctionLayout>
         </FunctionTypeTabs>
     );
 };

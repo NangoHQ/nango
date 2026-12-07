@@ -6,10 +6,15 @@ export const DOCKED_PANEL_MIN_WIDTH = 480;
 const MAIN_MIN_WIDTH = 420;
 const KEYBOARD_STEP = 16;
 
-const card = 'overflow-hidden rounded-t-ds-md border-ds-1 border-b-0 border-border-default bg-surface-panel';
+const card =
+    'overflow-hidden rounded-t-ds-md border-ds-1 border-b-0 border-border-default bg-surface-panel group-data-[edge=inset]/docked:rounded-b-ds-md group-data-[edge=inset]/docked:border-b';
 
-export const DockedPanelLayout = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
-    <div ref={ref} className={cn('relative flex h-full min-h-0 w-full gap-3 px-5', className)} {...props} />
+export interface DockedPanelLayoutProps extends React.HTMLAttributes<HTMLDivElement> {
+    edge?: 'flush' | 'inset';
+}
+
+export const DockedPanelLayout = forwardRef<HTMLDivElement, DockedPanelLayoutProps>(({ className, edge = 'flush', ...props }, ref) => (
+    <div ref={ref} data-edge={edge} className={cn('group/docked relative flex h-full min-h-0 w-full gap-4 px-5', className)} {...props} />
 ));
 DockedPanelLayout.displayName = 'DockedPanelLayout';
 
@@ -178,7 +183,7 @@ export const DockedPanel = forwardRef<HTMLElement, DockedPanelProps>(
                         'focus-visible:outline-none focus-visible:shadow-focus-outline-default'
                     )}
                 />
-                <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-t-[inherit]">{children}</div>
+                <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[inherit]">{children}</div>
             </aside>
         );
     }
