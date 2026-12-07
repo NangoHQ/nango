@@ -33,7 +33,7 @@ export const NavigationTrigger: React.FC<React.ComponentProps<typeof TabsPrimiti
 };
 
 export const NavigationContent: React.FC<React.ComponentProps<typeof TabsPrimitive.Content>> = (props) => {
-    return <TabsPrimitive.Content {...props} className={cn('focus:outline-none', props.className)} />;
+    return <TabsPrimitive.Content tabIndex={-1} {...props} className={cn('focus:outline-none', props.className)} />;
 };
 
 export interface NavigationProps extends Omit<React.ComponentProps<typeof TabsPrimitive.Root>, 'value' | 'onValueChange'> {

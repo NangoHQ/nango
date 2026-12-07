@@ -1,0 +1,42 @@
+---
+title: 'Sender - How do I link my account?'
+sidebarTitle: 'Sender'
+---
+
+## Overview
+
+To authenticate with Sender, you need:
+
+1. **API Access Token** - a Sender API access token.
+
+This guide shows you how to create one.
+
+### Prerequisites
+
+- A Sender account. You can [sign up](https://www.sender.net/pricing/) for the Free Forever plan, no credit card required.
+
+### Step 1: Create an API access token
+
+1. Log in to [Sender](https://app.sender.net/).
+2. Go to **Settings** -> **API access tokens**, or go directly to [app.sender.net/settings/tokens](https://app.sender.net/settings/tokens).
+3. Click **Create API token**.
+
+<img src="/api-integrations/sender/api_tokens_page.png" alt="Sender API access tokens settings page with the Create API token button"/>
+
+4. Under **How long token will be valid?**, pick how long the token stays valid: **Forever**, **30 days**, **7 days** or **1 day**. Then click **Create**. Pick **Forever** unless you want the connection to stop working when the token expires.
+
+<img src="/api-integrations/sender/select_token_validity.png" alt="Sender Select token validity time dialog with the validity set to Forever and the Create button"/>
+
+5. In the token list, click **Copy token** next to the new token and store it somewhere safe.
+
+<img src="/api-integrations/sender/copy_api_token.png" alt="Sender API access tokens list with the Copy token button next to the new token"/>
+
+### Step 2: Enter your API access token in the Connect UI
+
+1. Open the form where you need to authenticate with Sender.
+2. Enter your **API Access Token** in the designated field.
+3. Click **Connect**. Nango checks the token with Sender and rejects it if it is wrong.
+
+<img src="/api-integrations/sender/form.png" alt="Nango Connect UI form for entering the Sender API access token" style={{maxWidth: "450px" }}/>
+
+You are now connected to Sender.

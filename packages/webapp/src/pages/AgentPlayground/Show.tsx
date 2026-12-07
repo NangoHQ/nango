@@ -21,6 +21,7 @@ import {
 
 import { OpenAIIcon } from '@/assets/OpenAIIcon';
 import { PromptCard } from '@/components/patterns/PromptCard';
+import { agentPlaygroundAvailability } from '@/hooks/useCanUseAgentPlayground';
 import { useListIntegrations } from '@/hooks/useIntegration';
 import { useMeta } from '@/hooks/useMeta';
 import { usePermissions } from '@/hooks/usePermissions';
@@ -36,6 +37,7 @@ import { describeChatError } from './chatError';
 import { HeroIllustration } from './components/HeroIllustration';
 import { IntegrationSetupNotice } from './components/IntegrationSetupNotice';
 import { Markdown } from './components/Markdown';
+import { PlaygroundBlocked } from './components/PlaygroundBlocked';
 import { SessionNotice } from './components/SessionNotice';
 import { ToolCallCard } from './components/ToolCallCard';
 import { ToolCallGroup } from './components/ToolCallGroup';
@@ -76,19 +78,12 @@ export const AgentPlayground: React.FC = () => {
     if (!meta) {
         return null;
     }
-    if (!meta.data.agentPlayground) {
-        return (
-            <DashboardLayout>
-                <p className="text-text-secondary">The Agent Playground is not enabled for this account.</p>
-            </DashboardLayout>
-        );
+    const availability = agentPlaygroundAvailability(meta.data.agentPlayground);
+    if (availability !== 'enabled') {
+        return <PlaygroundBlocked reason={availability} />;
     }
     if (!can('environment:agent_sessions:write')) {
-        return (
-            <DashboardLayout>
-                <p className="text-text-secondary">{`Your role can't use the Agent Playground in this environment.`}</p>
-            </DashboardLayout>
-        );
+        return <PlaygroundBlocked reason="role" />;
     }
 
     return (

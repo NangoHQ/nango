@@ -1,3 +1,117 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-calendar-events` | Make accessible calendar events available as records with schedules, visibility, participants, and related business-record references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-comments` | Make accessible comments available with content, parent threading, related business records, and time-tracking entries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Make company CRM records available with business category, contact information, legal identifiers, lifecycle and accounting references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make contact CRM records available with profile, communication preferences, marketing synchronization settings and lifecycle state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-credit-notes` | A replicated collection of credit-note identities, customer references, financial totals, and classic and e-invoicing lifecycle states. | [Sync](/guides/syncs/sync-functions) |
+| `sync-estimates` | A replicated collection of sales-estimate headers, financial totals, expiry dates, lifecycle states, and linked business-record references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-individuals` | A replicated collection of individual prospects, clients, and suppliers with identity, communication, ownership, and archive data. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Make invoice identities, customer relationships, billing balances and electronic invoicing states available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-items` | Make catalog item identity, descriptions, tax-aware reference pricing and accounting settings available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-opportunities` | Make sales opportunity values, lifecycle states, pipeline references, client relationships and assignments available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Replicated visible orders with commercial and fulfillment states, customer references, exact financial totals, and document dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payments` | Replicated recorded payments with exact totals, unallocated amounts, customer references and document allocations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-phone-calls` | Replicated CRM phone-call activities with outcomes, schedule instants, duration, ownership, related references and reminder settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-staff-members` | Replicated visible staff directory records, including identities, account states and available team/job references. Visibility depends on the connection and subscription plan. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Replicated visible CRM tasks with content, state, privacy, due instants, labels, owners, assignments, business-record references and reminder settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Replicated team directory records with their associated job-label references. | [Sync](/guides/syncs/sync-functions) |
+| `add-contact-to-company` | Associate an existing contact with a company and optionally assign main, invoicing and dunning roles. | [Tool](/guides/tools/customize-tools) |
+| `archive-company` | Mark a company archived without deleting its identity or content. | [Tool](/guides/tools/customize-tools) |
+| `archive-contact` | Mark an existing contact archived without deleting its identity or profile. | [Tool](/guides/tools/customize-tools) |
+| `archive-individual` | Mark an individual as archived without deleting its identity or business data. | [Tool](/guides/tools/customize-tools) |
+| `create-calendar-event` | Create a calendar event, including participants, a related business record, and an optional video meeting link. | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Create a top-level comment on a business record, optionally recording time and mentioning staff; optionally validate without persisting. | [Tool](/guides/tools/customize-tools) |
+| `create-company` | Create a prospect, client, or supplier company with contact, legal, accounting, segmentation and marketing preferences, or validate without persisting. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact with profile, communication preferences and marketing synchronization settings, or validate without persisting. | [Tool](/guides/tools/customize-tools) |
+| `create-credit-note` | Create a credit note for a client or prospect, optionally based on an eligible invoice or document model. | [Tool](/guides/tools/customize-tools) |
+| `create-estimate` | Create a sales estimate with a customer or opportunity context, document rows, and optional model and payment configuration. | [Tool](/guides/tools/customize-tools) |
+| `create-individual` | Create an individual prospect, client, or supplier with communication and accounting details. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice` | Create an invoice for a client company or individual, with document rows and billing preferences. Validation is a separate, irreversible editing boundary. | [Tool](/guides/tools/customize-tools) |
+| `create-item` | Create a product or service catalog item with pricing, quantity, tax and accounting preferences. | [Tool](/guides/tools/customize-tools) |
+| `create-opportunity` | Create a sales opportunity linked to a company or individual, or check the proposed creation without saving it. | [Tool](/guides/tools/customize-tools) |
+| `create-order` | Create a commercial order linked to a customer or opportunity, with optional document rows and commercial terms. | [Tool](/guides/tools/customize-tools) |
+| `create-phone-call` | Record a completed CRM phone call or schedule a future one, optionally with an email reminder. Does not dial a telephone. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a CRM task with a due instant, label, optional business-record link, assignments and reminder settings. | [Tool](/guides/tools/customize-tools) |
+| `delete-calendar-event` | Delete one calendar event. Recovery and external-calendar cancellation effects are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-comment` | Delete one comment; recovery, child-comment effects, and time-entry cascade behavior are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-company` | Delete a company rather than merely archive it. Recoverability and cascades to associated resources are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a contact, not merely archive it or remove a company association. Recoverability and cascade behavior are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-individual` | Delete an individual business record. Recovery and effects on linked records are not documented; treat this as potentially irreversible. | [Tool](/guides/tools/customize-tools) |
+| `delete-item` | Delete one catalog item. Recoverability and effects on existing documents are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-opportunity` | Delete one sales opportunity. Recovery and cascading behavior are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-phone-call` | Delete one CRM phone-call record. Recovery or restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-task` | Delete a task rather than marking it complete. Restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `forward-email` | Forward an existing Sellsy email's body to explicit new recipients, optionally adding an introductory note. Source attachments are not copied. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar-event` | Get one calendar event with its participants, related record, and calendar reference. | [Tool](/guides/tools/customize-tools) |
+| `get-comment` | Get a comment's content, parent, related record, ownership, and time entry. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get company details, including French legal identifiers, accounting references, communication preferences and principal contacts. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a contact's profile, communication preferences, marketing synchronization flags and address references. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-note` | Get a credit note's content, financial totals, related records, and document links by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-email` | Get the content, participants, business links, and privacy metadata of an email by its Sellsy email ID. | [Tool](/guides/tools/customize-tools) |
+| `get-estimate` | Get a sales estimate's header, rows, related references, totals, and document links. | [Tool](/guides/tools/customize-tools) |
+| `get-individual` | Get an individual prospect, client, or supplier by ID, including communication details and business references. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Get an invoice's identity, billing status, customer relationships, amounts and document rows. | [Tool](/guides/tools/customize-tools) |
+| `get-item` | Get a catalog item's identity, pricing basis, tax, quantity and accounting settings. | [Tool](/guides/tools/customize-tools) |
+| `get-opportunity` | Get a sales opportunity's value, lifecycle, client relationships, pipeline step and assignments. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Get an order's commercial details, lifecycle state, totals, and document rows. | [Tool](/guides/tools/customize-tools) |
+| `get-payment` | Get a payment's status, exact amounts, customer reference, and allocations to commercial documents. | [Tool](/guides/tools/customize-tools) |
+| `get-phone-call` | Get a CRM phone-call record, its outcome, schedule, duration, owner and related records. | [Tool](/guides/tools/customize-tools) |
+| `get-staff-member` | Get a staff member's visible directory details, optionally including preferences, permission flags and privilege profile. The current logged-in member can be selected with me. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get a task's content, due instant, lifecycle state, ownership, assignments and reminders. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-events` | Browse one page of accessible calendar events. | [Tool](/guides/tools/customize-tools) |
+| `list-comments` | Browse one page of accessible comments and their time-tracking details. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | Browse one page of companies, including prospects, clients and suppliers. | [Tool](/guides/tools/customize-tools) |
+| `list-company-contacts` | Browse one page of contacts associated with a company. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-companies` | List the company associations returned by Sellsy for a contact. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | Browse one page of contact records. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-notes` | Browse one page of credit notes and their financial and lifecycle summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-estimates` | Browse one page of sales estimates with lifecycle and financial summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-individuals` | Browse one page of individual prospects, clients, and suppliers. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-payments` | Read one provider page of payment transactions associated with an invoice. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | Browse one page of invoice summaries in the connected account. | [Tool](/guides/tools/customize-tools) |
+| `list-items` | Browse one page of catalog items, including products, services, shipping and packaging. | [Tool](/guides/tools/customize-tools) |
+| `list-opportunities` | Browse one page of sales opportunity summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-opportunity-pipeline-steps` | Browse one page of a pipeline's steps, probabilities and current opportunity counts. | [Tool](/guides/tools/customize-tools) |
+| `list-opportunity-pipelines` | Browse one page of opportunity pipeline definitions, ranks and default selection. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | Browse one page of visible orders with their states and monetary totals. | [Tool](/guides/tools/customize-tools) |
+| `list-payments` | Browse one page of recorded payments and their financial states. | [Tool](/guides/tools/customize-tools) |
+| `list-phone-calls` | Browse one page of visible CRM phone-call activities. | [Tool](/guides/tools/customize-tools) |
+| `list-staff-members` | Browse one page of visible staff directory records for ownership, assignment and administration lookups. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | Browse one page of visible tasks with their due instants, state and assignments. | [Tool](/guides/tools/customize-tools) |
+| `reply-comment` | Create a child comment in response to an existing comment, preserving its business-record context. | [Tool](/guides/tools/customize-tools) |
+| `reply-email` | Send a reply or reply-all with explicit recipients and the source email's Message-ID as reply context. | [Tool](/guides/tools/customize-tools) |
+| `resend-email` | Submit an existing Sellsy email for resending with explicit recipients, using its current subject and body unless overridden. Attachments are not automatically recovered. | [Tool](/guides/tools/customize-tools) |
+| `restore-company` | Return an archived company to an unarchived state; this does not restore a deleted company. | [Tool](/guides/tools/customize-tools) |
+| `restore-contact` | Return an archived contact to an unarchived state; this does not recover deleted contacts. | [Tool](/guides/tools/customize-tools) |
+| `restore-individual` | Return an archived individual to active use without creating a new identity. This does not recover a deleted individual. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Find companies using exact identifiers, business attributes, date ranges, saved filters, or main-address criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-contacts` | Find contacts using exact personal/contact attributes, company or individual links, date ranges, main-address criteria, or a saved filter. | [Tool](/guides/tools/customize-tools) |
+| `search-credit-notes` | Find one page of credit notes by business status, e-invoicing status, related records, deposit flag, or update time. | [Tool](/guides/tools/customize-tools) |
+| `search-estimates` | Find one page of sales estimates by number, status, currency, dates, staff, contacts, or related business records. | [Tool](/guides/tools/customize-tools) |
+| `search-individuals` | Find one page of individuals by exact name, email, internal references, IDs, business type, archive flag, address, or date criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-invoices` | Find one page of invoices by billing status, exact number, dates, relationships or electronic invoicing state. | [Tool](/guides/tools/customize-tools) |
+| `search-items` | Find one page of catalog items by name, reference, type, archive state or saved filter. | [Tool](/guides/tools/customize-tools) |
+| `search-opportunities` | Find one page of opportunities by name, number, pipeline, status, value, ownership or dates. | [Tool](/guides/tools/customize-tools) |
+| `search-orders` | Find one page of orders matching commercial states, fulfillment states, related CRM records, or last-update bounds. | [Tool](/guides/tools/customize-tools) |
+| `search-payments` | Find one page of payments matching recorded statuses and company or individual references. | [Tool](/guides/tools/customize-tools) |
+| `send-email` | Send or schedule a new email through Sellsy's connected email account, with business links and existing Sellsy-file attachments. Provider access is available upon request. | [Tool](/guides/tools/customize-tools) |
+| `update-calendar-event` | Partially modify a calendar event, including its schedule, participants, privacy, label, and main related record. | [Tool](/guides/tools/customize-tools) |
+| `update-comment` | Partially change comment content or replace or remove its time entry, optionally validating without persistence. | [Tool](/guides/tools/customize-tools) |
+| `update-company` | Partially edit company profile, legal, accounting, segmentation and marketing information, optionally validating without persisting. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially edit contact profile, consent and marketing synchronization settings, optionally validating without persistence. | [Tool](/guides/tools/customize-tools) |
+| `update-credit-note` | Partially modify an existing credit note's header, references, sharing setting, or existing financial rows. | [Tool](/guides/tools/customize-tools) |
+| `update-estimate` | Partially modify an estimate's header, existing rows, payment/shipping options, and PDF display settings without changing lifecycle status. | [Tool](/guides/tools/customize-tools) |
+| `update-estimate-status` | Change an estimate's recorded lifecycle status, including acceptance, refusal, or cancellation, subject to Sellsy's transition rules. | [Tool](/guides/tools/customize-tools) |
+| `update-individual` | Partially modify an individual's communication, ownership, accounting, marketing, or archive fields. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice` | Partially edit an editable invoice's header, routing, ownership and payment preferences without validating it. | [Tool](/guides/tools/customize-tools) |
+| `update-item` | Partially change catalog details, pricing, tax and accounting settings, or archive and unarchive an item. | [Tool](/guides/tools/customize-tools) |
+| `update-opportunity` | Partially edit an opportunity's lifecycle, value, pipeline, relationships and assignments, or check the changes without saving. | [Tool](/guides/tools/customize-tools) |
+| `update-order` | Partially modify an existing order's commercial metadata, customer links, and existing document-row values. | [Tool](/guides/tools/customize-tools) |
+| `update-phone-call` | Partially change a CRM phone-call record, including outcome, scheduling, owner, links and reminder settings. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially modify a task, including completing or reopening it, content, due instant, ownership, assignments, privacy and reminders. | [Tool](/guides/tools/customize-tools) |
+| `validate-individual-creation` | Validate a proposed new individual without saving it. | [Tool](/guides/tools/customize-tools) |
+| `validate-individual-update` | Validate changes to an existing individual without saving them. | [Tool](/guides/tools/customize-tools) |
+| `validate-invoice` | Finalize a draft invoice into due status. After validation the invoice can no longer be edited; electronic invoicing routing may apply. | [Tool](/guides/tools/customize-tools) |

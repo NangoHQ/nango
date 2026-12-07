@@ -1,3 +1,18 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-meeting-notes` | Make accessible meeting notes available as one record per meeting, preserving structured entries, Markdown, and topics. | [Sync](/guides/syncs/sync-functions) |
+| `sync-meeting-transcripts` | Make completed, accessible meeting transcripts available as records with ordered speaker-attributed segments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-meetings` | Make accessible meeting metadata, organizer and invitee details, and caller correlation metadata available as meeting records. Programmatic visibility depends on provider permissions and the organizer's plan. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-recording-upload` | Abort a pending beta recording upload and discard its stored parts. This does not delete an already imported meeting. | [Tool](/guides/tools/customize-tools) |
+| `complete-recording-upload` | Assemble an uploaded recording and obtain its asynchronous import job ID. All planned parts must already be stored. | [Tool](/guides/tools/customize-tools) |
+| `create-recording-upload` | Create a beta recording-upload session and obtain the signed part plan for a file up to 2 GiB. This prepares the upload; it does not transfer file bytes or wait for processing. | [Tool](/guides/tools/customize-tools) |
+| `get-api-health` | Check whether the tl;dv API responds successfully to its health check. | [Tool](/guides/tools/customize-tools) |
+| `get-meeting` | Get an accessible meeting's details and correlation metadata by its ID. | [Tool](/guides/tools/customize-tools) |
+| `get-meeting-highlights` | Get a meeting's legacy highlights, including source and topic information. This endpoint is deprecated; prefer current meeting notes. | [Tool](/guides/tools/customize-tools) |
+| `get-meeting-notes` | Get a meeting's structured notes, Markdown content, and ordered topics. | [Tool](/guides/tools/customize-tools) |
+| `get-meeting-transcript` | Get a meeting's completed transcript as ordered speaker-attributed segments. | [Tool](/guides/tools/customize-tools) |
+| `get-recording-upload` | Get a beta recording upload's status and part plan, including fresh signed URLs for missing parts. | [Tool](/guides/tools/customize-tools) |
+| `import-meeting` | Submit a publicly accessible media URL for asynchronous meeting import, or validate the request without persisting it using dryRun. | [Tool](/guides/tools/customize-tools) |
+| `list-meetings` | List one page of accessible meetings, optionally narrowed by a text query, meeting date, participation, or internal/external meeting type. | [Tool](/guides/tools/customize-tools) |

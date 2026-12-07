@@ -1,3 +1,61 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-blocked-urls` | A site-scoped dataset of Bing page and directory blocks, including their removal mode and available block metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-crawl-issues` | A site-scoped dataset of URLs with Bing crawl issues, including decoded issue categories and provider-reported HTTP and inbound-link information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-crawl-statistics` | A site-scoped dataset of Bing crawl statistic records with their provider report timestamps and individual response, index, link and error counters. | [Sync](/guides/syncs/sync-functions) |
+| `sync-directory-url-info` | A dataset of child URL index records for a configured site and directory, including page kind, status, counts and crawl/discovery instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-directory-url-traffic` | A site-and-directory-scoped dataset of child URL clicks and impressions for Bing's provider-defined reporting window. | [Sync](/guides/syncs/sync-functions) |
+| `sync-feeds` | Make available a site's top-level feeds and the feed-detail records reported for sitemap indexes, retaining their processing metadata and index context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-legacy-deep-link-algorithm-urls` | A legacy dataset of a site's algorithm URLs with deep-link impressions and available counts. The source is obsolete and marked no longer in use. | [Sync](/guides/syncs/sync-functions) |
+| `sync-legacy-deep-links` | Sync legacy deep links. A legacy dataset of deep links, titles, positions and weights for a configured site and algorithm URL. Bing marks the source obsolete in favor of deep-link blocks. | [Sync](/guides/syncs/sync-functions) |
+| `sync-link-counts` | Make available the site's pages with Bing-reported inbound-link counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-page-query-statistics` | Make available the query traffic rows reported for a selected site page. | [Sync](/guides/syncs/sync-functions) |
+| `sync-page-statistics` | Make available Bing's top-page traffic report rows for a selected site, including click, impression, and average-position metrics. | [Sync](/guides/syncs/sync-functions) |
+| `sync-query-page-detail-statistics` | Make available detailed traffic rows, including Position, for a selected query/page pair on a site. | [Sync](/guides/syncs/sync-functions) |
+| `sync-query-page-statistics` | Make available the detailed page traffic rows Bing reports for a selected search query on a site. | [Sync](/guides/syncs/sync-functions) |
+| `sync-query-parameters` | Make available a site's URL normalization parameter records with enabled state, provider source code, and reported date. | [Sync](/guides/syncs/sync-functions) |
+| `sync-query-statistics` | Make Bing's retained detailed top-query statistics for a configured verified site available as records, including traffic counts and average positions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-query-traffic-statistics` | Make the retained traffic statistics for one configured query and verified site available as records. Bing retains only top queries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-roles` | Make site access roles available for a configured registered site, including subdomain roles and delegation context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-traffic-statistics` | Make Bing's retained site-wide traffic statistic records available for a configured verified site, with clicks and impressions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sites` | Make the connected user's registered sites available as records with verification state and available ownership verification values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-url-links` | Make inbound-link records for a configured target URL within a verified site available, including source URLs and anchor text. | [Sync](/guides/syncs/sync-functions) |
+| `add-site` | Add an existing website to the connected user's site list. This does not create a website or verify ownership. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-site` | Delegate access to a user for a site or subdomain with read-only, read-write, or administrator authority. The connected user must be authorized to delegate access. | [Tool](/guides/tools/customize-tools) |
+| `block-url` | Request a page or directory block for a verified site, choosing cache-only or full removal. | [Tool](/guides/tools/customize-tools) |
+| `create-query-parameter` | Create a URL normalization parameter entry for a verified site. Bing limits the number of entries a site can have. | [Tool](/guides/tools/customize-tools) |
+| `disable-query-parameter` | Disable URL normalization for an existing parameter entry without deleting it. | [Tool](/guides/tools/customize-tools) |
+| `enable-query-parameter` | Enable URL normalization for an existing parameter entry on a site. | [Tool](/guides/tools/customize-tools) |
+| `get-content-submission-quota` | Get Bing's reported daily and monthly content submission quota values for a verified site. | [Tool](/guides/tools/customize-tools) |
+| `get-crawl-settings` | Get the site's reported crawl settings, including its crawl-rate sequence and available capability flags. | [Tool](/guides/tools/customize-tools) |
+| `get-site` | Get one site from the connected user's site list by its exact site URL, including verification information. | [Tool](/guides/tools/customize-tools) |
+| `get-url-info` | Get Bing's index and crawl information for one URL or domain within a verified site. | [Tool](/guides/tools/customize-tools) |
+| `get-url-submission-quota` | Get the daily and monthly URL submission quota values reported by Bing for a verified site. | [Tool](/guides/tools/customize-tools) |
+| `get-url-traffic-info` | Get clicks and impressions reported by Bing for one page or domain within a verified site. The reporting window is provider-defined and undocumented. | [Tool](/guides/tools/customize-tools) |
+| `list-blocked-urls` | List the page and directory blocks reported for a verified site. | [Tool](/guides/tools/customize-tools) |
+| `list-crawl-issues` | List URLs with crawl issues for a verified site, decoding known issue flags while preserving unknown flags. | [Tool](/guides/tools/customize-tools) |
+| `list-crawl-statistics` | List the last six months of Bing crawl statistics for a verified site; Bing updates the data daily. | [Tool](/guides/tools/customize-tools) |
+| `list-directory-url-info` | List one page of Bing index details for child pages and directories, optionally filtering crawl dates, discovery dates, HTTP codes and document flags. | [Tool](/guides/tools/customize-tools) |
+| `list-directory-url-traffic` | List one provider-sized page of clicks and impressions for child pages and directories. | [Tool](/guides/tools/customize-tools) |
+| `list-feed-details` | List the feed-detail records Bing reports for a specified sitemap index. | [Tool](/guides/tools/customize-tools) |
+| `list-feeds` | List the site's top-level sitemap feeds and their reported processing information. | [Tool](/guides/tools/customize-tools) |
+| `list-legacy-deep-link-algorithm-urls` | List algorithm URLs and their deep-link metadata through Bing's obsolete interface, which is marked no longer in use. | [Tool](/guides/tools/customize-tools) |
+| `list-legacy-deep-links` | List deep links, titles, positions and weights for a specific algorithm URL using Bing's obsolete interface. | [Tool](/guides/tools/customize-tools) |
+| `list-link-counts` | List one page of site URLs with Bing's reported inbound-link counts. | [Tool](/guides/tools/customize-tools) |
+| `list-page-query-statistics` | List detailed query traffic statistics for a specified site page, from Bing's weekly-updated report. | [Tool](/guides/tools/customize-tools) |
+| `list-page-statistics` | List Bing's detailed traffic statistics for the site's top pages. The reference says this report is updated weekly. | [Tool](/guides/tools/customize-tools) |
+| `list-query-page-detail-statistics` | List detailed traffic rows, including reported positions, for an exact query/page pair on a site. | [Tool](/guides/tools/customize-tools) |
+| `list-query-page-statistics` | List detailed page traffic rows for a specified search query from Bing's weekly-updated report. | [Tool](/guides/tools/customize-tools) |
+| `list-query-parameters` | List a site's URL normalization parameters, including enabled state and provider source information. | [Tool](/guides/tools/customize-tools) |
+| `list-query-statistics` | List detailed traffic statistics for a site's top queries, including clicks, impressions, and average positions. Bing documents weekly updates. | [Tool](/guides/tools/customize-tools) |
+| `list-query-traffic-statistics` | List the traffic time series retained by Bing for one query on a site. Data is updated daily and only top queries are retained. | [Tool](/guides/tools/customize-tools) |
+| `list-site-roles` | List user access roles for a site, optionally including its subdomains, with delegation and verification context. | [Tool](/guides/tools/customize-tools) |
+| `list-site-traffic-statistics` | List a site's traffic statistics, including clicks and impressions. Bing updates the data daily and includes all documented verticals from March 24, 2023 onward. | [Tool](/guides/tools/customize-tools) |
+| `list-sites` | List the connected user's sites, including verification state and available verification codes. | [Tool](/guides/tools/customize-tools) |
+| `list-url-links` | List one page of inbound links for a specific URL in a verified site, including anchor text. | [Tool](/guides/tools/customize-tools) |
+| `remove-feed-from-site` | Remove an existing feed registration from a site in Bing Webmaster Tools. This does not delete the hosted sitemap file. | [Tool](/guides/tools/customize-tools) |
+| `unblock-url` | Remove a matching cache-only or full-removal block on a page or directory without changing website content. | [Tool](/guides/tools/customize-tools) |
+| `update-legacy-deep-link-weight` | Replace one legacy deep link's weight, including disabling it from showing on the search results page. Bing marks this interface obsolete in favor of deep-link blocks. | [Tool](/guides/tools/customize-tools) |
+| `verify-site` | Ask Bing to verify ownership of a site already in the connected user's site list and return whether verification succeeded. | [Tool](/guides/tools/customize-tools) |

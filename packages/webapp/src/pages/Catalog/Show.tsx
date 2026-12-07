@@ -189,7 +189,7 @@ export const CatalogShow: React.FC = () => {
                                     {(Object.keys(SORT_LABELS) as CatalogSort[]).map((option) => (
                                         <DropdownMenuItem
                                             key={option}
-                                            className="h-7 gap-2 text-body-medium-regular text-text-secondary"
+                                            className="h-7 min-h-7 gap-2 text-body-medium-regular text-text-secondary"
                                             onSelect={() => {
                                                 if (option === sort) {
                                                     return;

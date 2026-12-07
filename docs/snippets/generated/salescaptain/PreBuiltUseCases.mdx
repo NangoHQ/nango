@@ -1,3 +1,40 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-accounts` | Company-associated user-account records with access level, names, contact information, and last login. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | A dataset of companies associated with the connected user's accounts, including hierarchy type and lifecycle status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Company contact records, including names, contact addresses, tag names, and custom-field values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversation-profiles` | Company communication-channel profiles, including display names and associated phone numbers or email addresses. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversations` | Company conversation records with contact and channel references, assignment, latest text, and open/viewed states. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-fields` | Company contact custom-field definitions, including internal names, display labels, datatypes, and descriptions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-messages` | Conversation message and call records across accessible companies, including content, direction, channel, media references, and call metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sms-templates` | Make a company's active SMS templates available as a replicated dataset, with one record per template containing its type, display name, message, and optional referral image. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Company tag records with display names and creation/update instants. | [Sync](/guides/syncs/sync-functions) |
+| `add-tag-to-contact` | Assign an existing company tag to a contact. Requires the contacts access role. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a company contact with a name, at least one contact address, and optional custom-field values. Requires the contacts access role. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a company tag with an explicit active/inactive choice. Requires the contacts access role. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact-permanently` | Permanently delete a company contact. Requires the contacts access role. | [Tool](/guides/tools/customize-tools) |
+| `delete-tag-permanently` | Permanently delete a company tag. Requires the contacts access role. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get a user account's access level, contact details, and last login. | [Tool](/guides/tools/customize-tools) |
+| `get-call-analytics` | Get inbound and outbound call counts and durations grouped by account for one or more companies and an optional time window. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a company's identity, hierarchy type, and lifecycle status. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a contact's details, tag names, and custom-field values. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation` | Get a conversation's contact, channel, assignment, latest text, and open/viewed state. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation-profile` | Get the details of a communication-channel profile such as a phone line or email address. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-field` | Get a contact custom-field definition, including internal name, display label, and datatype. | [Tool](/guides/tools/customize-tools) |
+| `get-message` | Get one message or call record, including content, channel, direction, and media or recording information. | [Tool](/guides/tools/customize-tools) |
+| `get-service-health` | Get the API's public service-information and health response without requiring account access. | [Tool](/guides/tools/customize-tools) |
+| `get-sms-template` | Get one active SMS template by its UUID within a company, including its unrendered message text. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List user accounts associated with the connected user for a company. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | List the companies associated with the connected user's accounts. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of company contacts, optionally matching a name, phone, or email and filtering by channel. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-profiles` | List a company's communication-channel profiles. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | List one page of company conversations with optional contact, channel, chat-state, and awaiting-reply filters. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-fields` | List the contact custom-field definitions for a company. | [Tool](/guides/tools/customize-tools) |
+| `list-messages` | List one page of a conversation's messages and call records, optionally bounded by creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-sms-templates` | List all active SMS templates for a company, including their message text, type, and optional referral image. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List company tags, optionally matching a partial or specific tag name. | [Tool](/guides/tools/customize-tools) |
+| `remove-tag-from-contact` | Remove a tag assignment from one contact without deleting the contact or tag. Requires the contacts access role. | [Tool](/guides/tools/customize-tools) |
+| `reply-conversation` | Send an outbound text response in an existing company conversation, optionally using an SMS template. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially update a company contact's name, email, phone, or selected custom-field values. Requires the contacts access role. | [Tool](/guides/tools/customize-tools) |
