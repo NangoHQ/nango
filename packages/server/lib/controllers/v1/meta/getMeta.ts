@@ -7,6 +7,7 @@ import * as agentGettingStartedService from '../../../services/agentGettingStart
 import { getAgentPlaygroundAvailability } from '../../../services/agentPlayground/availability.js';
 import { asyncWrapper } from '../../../utils/asyncWrapper.js';
 import { canViewAuditTrail } from '../../../utils/auditTrail.js';
+import { getEnvironmentRolesAvailability } from '../../../utils/rbac.js';
 
 import type { GetMeta } from '@nangohq/types';
 
@@ -38,7 +39,7 @@ export const getMeta = asyncWrapper<GetMeta>(async (req, res) => {
             toolsCatalog: await getFlags().hasCatalogTools(account.uuid),
             accountGroup: accountGroupProperties(account, plan),
             agentPlayground: await getAgentPlaygroundAvailability(account.uuid),
-            environmentRoles: await getFlags().hasEnvironmentRoles(account.uuid),
+            environmentRoles: await getEnvironmentRolesAvailability(account),
             hasBaa: account.has_baa
         }
     });

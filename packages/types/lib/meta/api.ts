@@ -14,6 +14,9 @@ export type AccountGroupProperties = SignupAcquisition & {
 
 export type AgentPlaygroundAvailability = 'enabled' | 'not_available' | 'not_set_up';
 
+/** Whether this team can assign environment roles. They roll out behind a feature flag. */
+export type EnvironmentRolesAvailability = 'enabled' | 'not_available';
+
 export type GetMeta = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
     Method: 'GET';
@@ -35,8 +38,7 @@ export type GetMeta = ApiEndpoint<{
             toolsCatalog: boolean;
             accountGroup: AccountGroupProperties;
             agentPlayground: AgentPlaygroundAvailability;
-            /** Whether this team can assign environment roles. */
-            environmentRoles: boolean;
+            environmentRoles: EnvironmentRolesAvailability;
             hasBaa: boolean;
         };
     };
