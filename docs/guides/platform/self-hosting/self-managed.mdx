@@ -851,7 +851,7 @@ nango deploy prod \
   --header "CF-Access-Client-Secret: $CF_ACCESS_CLIENT_SECRET"
 ```
 
-The CLI sends these headers only to `NANGO_HOSTPORT`. Keep the values in your CI secret store rather than in the command or the repository. The shell still expands them into the command's arguments, which other processes on the same machine can read, so run deploys on a runner you don't share, such as GitHub-hosted runners.
+Keep the values in your CI secret store rather than in the command or the repository. The shell still expands them into the command's arguments, which other processes on the same machine can read, so run deploys on a runner you don't share, such as GitHub-hosted runners.
 
 #### Internal service auth
 
