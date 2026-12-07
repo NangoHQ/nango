@@ -84,6 +84,15 @@ const nangoPropsBase = z.object({
     heartbeatTimeoutSecs: z.number().optional(),
     isCLI: z.boolean().optional(),
     agentSessionResult: z.object({ sessionId: z.uuid(), recordId: z.uuid() }).optional(),
+    storeAgentSessionResult: z
+        .object({
+            sessionId: z.uuid(),
+            recordId: z.uuid(),
+            toolName: z.string().min(1),
+            inlineMaxBytes: z.number().int().nonnegative(),
+            maxBytes: z.number().int().positive()
+        })
+        .optional(),
     lifecycle: z
         .object({
             killAfterMs: z.number(),

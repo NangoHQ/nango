@@ -2,7 +2,7 @@ import type { PostImmediate } from '../routes/v1/postImmediate.js';
 import type { RecurringEntry } from '../routes/v1/postRecurring.js';
 import type { PostScheduleRun } from '../routes/v1/schedules/postRun.js';
 import type { ScheduleState, TaskState } from '@nangohq/scheduler';
-import type { ConnectionJobs, DBConnection, FunctionTrigger } from '@nangohq/types';
+import type { ConnectionJobs, DBConnection, FunctionTrigger, StoreAgentSessionResult } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { JsonValue, SetOptional } from 'type-fest';
 
@@ -33,6 +33,7 @@ interface ActionArgs {
     activityLogId: string;
     input: JsonValue;
     async: boolean;
+    storeAgentSessionResult?: StoreAgentSessionResult;
 }
 interface WebhookArgs {
     webhookName: string;
@@ -207,6 +208,7 @@ export function TaskAction(props: TaskCommonFields & ActionArgs): TaskAction {
         groupMaxConcurrency: props.groupMaxConcurrency,
         ownerKey: props.ownerKey,
         async: props.async,
+        ...(props.storeAgentSessionResult ? { storeAgentSessionResult: props.storeAgentSessionResult } : {}),
         heartbeatTimeoutSecs: props.heartbeatTimeoutSecs,
         isSync: (): this is TaskSync => false,
         isWebhook: (): this is TaskWebhook => false,

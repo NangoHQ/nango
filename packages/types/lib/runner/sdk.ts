@@ -9,6 +9,19 @@ export interface SdkLogger {
     level: LogLevel | 'off';
 }
 
+/**
+ * Asks the runner to store an agent session tool result itself, so a large one never crosses jobs and the orchestrator.
+ * A result up to `inlineMaxBytes` is returned as is. A larger one, up to `maxBytes`, is stored under `recordId`.
+ */
+// A type rather than an interface, so it is assignable to the JSON that orchestrator task args must be.
+export type StoreAgentSessionResult = {
+    sessionId: string;
+    recordId: string;
+    toolName: string;
+    inlineMaxBytes: number;
+    maxBytes: number;
+};
+
 export type ConflictResolutionMode = 'IN_MEMORY' | 'DISTRIBUTED';
 
 export type ScriptType = 'function' | 'sync' | 'action' | 'webhook' | 'on-event';
@@ -56,6 +69,7 @@ export interface NangoProps {
     isCLI?: boolean | undefined;
     integrationConfig?: IntegrationConfigForProxy;
     agentSessionResult?: { sessionId: string; recordId: string };
+    storeAgentSessionResult?: StoreAgentSessionResult | undefined;
 
     axios?: {
         request?: AxiosInterceptorManager<AxiosRequestConfig>;

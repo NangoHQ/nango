@@ -5,10 +5,11 @@ import { INTERNAL_SERVICE_ISSUER_JOBS, keyRegistryFromPublicKeys } from '@nangoh
 import { createRoute } from '@nangohq/utils';
 
 import { envs } from './env.js';
-import { authenticate, authorize, authorizeBodySyncId, rejectTaskCredential } from './middleware/capability.js';
+import { authenticate, authorize, authorizeBodySyncId, rejectTaskCredential, requireBoundSession } from './middleware/capability.js';
 import { connectionOwnershipMiddleware } from './middleware/connectionOwnership.middleware.js';
 import { syncJobOwnershipMiddleware } from './middleware/syncJobOwnership.middleware.js';
 import { routeHandler as getAgentSessionResultHandler } from './routes/environment/environmentId/connection/connectionId/agentSessionResult/getAgentSessionResult.js';
+import { routeHandler as postAgentSessionResultHandler } from './routes/environment/environmentId/connection/connectionId/agentSessionResult/postAgentSessionResult.js';
 import { routeHandler as deleteCheckpointHandler } from './routes/environment/environmentId/connection/connectionId/checkpoint/deleteCheckpoint.js';
 import { routeHandler as getCheckpointHandler } from './routes/environment/environmentId/connection/connectionId/checkpoint/getCheckpoint.js';
 import { routeHandler as putCheckpointHandler } from './routes/environment/environmentId/connection/connectionId/checkpoint/putCheckpoint.js';
@@ -36,6 +37,8 @@ import type { NextFunction, Request, RequestHandler, Response } from 'express';
 
 const maxSizeJsonLog = '100kb';
 const maxSizeJsonRecords = '100mb';
+// Above the largest result a runner stores, which it checks itself before sending.
+const maxSizeJsonAgentSessionResult = '100mb';
 const maxSizeJsonRunnerTelemetry = '256kb';
 const maxSizeJsonRunnerCoordination = '4kb';
 
@@ -48,6 +51,8 @@ server.set('query parser', (str: string) => {
 const jsonLog = express.json({ limit: maxSizeJsonLog });
 const jsonRecords = express.json({ limit: maxSizeJsonRecords });
 const jsonDefault = express.json();
+// The body is the result itself, which can be any JSON value.
+const jsonAgentSessionResult = express.json({ limit: maxSizeJsonAgentSessionResult, strict: false });
 const jsonTelemetry = express.json({ limit: maxSizeJsonRunnerTelemetry });
 const jsonCoordination = express.json({ limit: maxSizeJsonRunnerCoordination });
 
@@ -66,6 +71,9 @@ createRoute(server, deleteHardRecordsHandler, { middleware: [authorize('persist:
 createRoute(server, getRecordsHandler, { middleware: [authorize('persist:records'), connectionOwnershipMiddleware as RequestHandler, jsonDefault] });
 createRoute(server, getAgentSessionResultHandler, {
     middleware: [authorize('persist:agent-session-result'), connectionOwnershipMiddleware as RequestHandler, jsonDefault]
+});
+createRoute(server, postAgentSessionResultHandler, {
+    middleware: [authorize('persist:agent-session-result'), requireBoundSession, connectionOwnershipMiddleware as RequestHandler, jsonAgentSessionResult]
 });
 createRoute(server, getCursorHandler, { middleware: [authorize('persist:cursor'), connectionOwnershipMiddleware as RequestHandler, jsonDefault] });
 createRoute(server, getCheckpointHandler, { middleware: [authorize('persist:checkpoint'), connectionOwnershipMiddleware as RequestHandler, jsonDefault] });

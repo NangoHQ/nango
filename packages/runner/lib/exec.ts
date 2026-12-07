@@ -10,6 +10,7 @@ import * as unzipper from 'unzipper';
 import * as zod from 'zod';
 
 import { ActionError, ExecutionError, SDKError } from '@nangohq/runner-sdk';
+import { describeResult, storedAgentSessionResultOutput } from '@nangohq/shared';
 import { Err, errorToObject, isEnterprise, Ok, truncateJson } from '@nangohq/utils';
 
 import { botbuilder } from './botbuilder.js';
@@ -22,7 +23,8 @@ import { compileTransform } from './transform.js';
 
 import type { Locks } from './sdk/locks.js';
 import type { CreateAnyResponse } from '@nangohq/runner-sdk';
-import type { NangoProps, Result, RunnerOutput } from '@nangohq/types';
+import type { StoredAgentSessionResult } from '@nangohq/shared';
+import type { NangoProps, Result, RunnerOutput, StoreAgentSessionResult } from '@nangohq/types';
 
 interface ScriptExports {
     onWebhookPayloadReceived?: (nango: NangoSyncRunner, payload?: object) => Promise<unknown>;
@@ -131,6 +133,51 @@ async function loadAgentSessionResult({
         throw new AgentSessionResultNotFoundError({ message: 'The stored result was not found. It may have been deleted with its session.' });
     }
     return res.value.record['data'];
+}
+
+/**
+ * Stores a tool result for its agent session from here, so a large one never crosses jobs and the orchestrator,
+ * and returns what goes back in its place. Null when the result is small enough to return as is, or could not
+ * be stored, so it goes back the usual way.
+ */
+async function storeAgentSessionResult({
+    persistClient,
+    nangoProps,
+    request,
+    output
+}: {
+    persistClient: PersistClient;
+    nangoProps: NangoProps;
+    request: StoreAgentSessionResult;
+    output: unknown;
+}): Promise<Record<string, StoredAgentSessionResult> | null> {
+    const body = JSON.stringify(output ?? null);
+    const bytes = Buffer.byteLength(body, 'utf8');
+    if (bytes <= request.inlineMaxBytes) {
+        return null;
+    }
+    if (bytes > request.maxBytes) {
+        if (isEnterprise) {
+            return null;
+        }
+        throw new Error(`Output size is too large: ${bytes} bytes. Maximum allowed size is ${request.maxBytes} bytes.`);
+    }
+
+    const res = await persistClient.postAgentSessionResult({
+        environmentId: nangoProps.environmentId,
+        nangoConnectionId: nangoProps.nangoConnectionId,
+        sessionId: request.sessionId,
+        recordId: request.recordId,
+        toolName: request.toolName,
+        body
+    });
+    if (res.isErr()) {
+        logger.error('Failed to store agent session result', { error: res.error, sessionId: request.sessionId });
+        return null;
+    }
+
+    const { shape, sample } = describeResult(output);
+    return storedAgentSessionResultOutput({ bytes, shape, sample });
 }
 
 export async function exec({
@@ -276,10 +323,15 @@ export async function exec({
                     output = await def(functionNango, inputParams);
                 }
 
-                assertOutputSizeAllowed(output, 'See the deprecation announcement: https://nango.dev/docs/updates/changelog#august-22-2025');
+                const stored = nangoProps.storeAgentSessionResult
+                    ? await storeAgentSessionResult({ persistClient, nangoProps, request: nangoProps.storeAgentSessionResult, output })
+                    : null;
+                if (!stored) {
+                    assertOutputSizeAllowed(output, 'See the deprecation announcement: https://nango.dev/docs/updates/changelog#august-22-2025');
+                }
 
                 return Ok({
-                    output,
+                    output: stored ?? output,
                     telemetryBag: nango.telemetryBag,
                     checkpoints: nango.getCheckpointRange()
                 });

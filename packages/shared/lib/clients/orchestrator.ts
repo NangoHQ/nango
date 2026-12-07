@@ -49,7 +49,8 @@ import type {
     DBEnvironment,
     DBFunctionInstance,
     DBSyncConfig,
-    FunctionTrigger
+    FunctionTrigger,
+    StoreAgentSessionResult
 } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { JsonValue } from 'type-fest';
@@ -250,7 +251,8 @@ export class Orchestrator {
         retryMax,
         async,
         maxConcurrency,
-        logCtx
+        logCtx,
+        storeAgentSessionResult
     }: {
         accountId: number;
         connection: DBConnection | DBConnectionDecrypted;
@@ -260,6 +262,7 @@ export class Orchestrator {
         async: boolean;
         maxConcurrency: number;
         logCtx: LogContext;
+        storeAgentSessionResult?: StoreAgentSessionResult | undefined;
     }): Promise<Result<AsyncActionResponse | { data: T }, NangoError>> {
         const activeSpan = tracer.scope().active();
         const spanTags = {
@@ -301,7 +304,8 @@ export class Orchestrator {
                 },
                 activityLogId: logCtx.id,
                 input: parsedInput,
-                async
+                async,
+                ...(storeAgentSessionResult ? { storeAgentSessionResult } : {})
             };
 
             if (async) {

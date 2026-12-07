@@ -48,14 +48,27 @@ export const syncAbortArgsSchema = z
     })
     .merge(abortArgsSchema);
 
-export const actionArgsSchema = z.object({
+const actionArgsObjectSchema = z.object({
     type: z.literal('action'),
     actionName: z.string().min(1),
     activityLogId: z.string(),
     input: jsonSchema,
     async: z.boolean().optional().default(false),
+    storeAgentSessionResult: z
+        .object({
+            sessionId: z.string().uuid(),
+            recordId: z.string().uuid(),
+            toolName: z.string().min(1),
+            inlineMaxBytes: z.number().int().nonnegative(),
+            maxBytes: z.number().int().positive()
+        })
+        .optional(),
     ...commonSchemaArgsFields
 });
+export const actionArgsSchema = actionArgsObjectSchema.transform(({ storeAgentSessionResult, ...args }) => ({
+    ...args,
+    ...(storeAgentSessionResult !== undefined && { storeAgentSessionResult })
+}));
 export const webhookArgsSchema = z.object({
     type: z.literal('webhook'),
     webhookName: z.string().min(1),
@@ -241,6 +254,7 @@ export function validateTask(task: Task): Result<OrchestratorTask> {
                 retryKey: action.data.retryKey,
                 input: action.data.payload.input,
                 async: action.data.payload.async,
+                ...(action.data.payload.storeAgentSessionResult ? { storeAgentSessionResult: action.data.payload.storeAgentSessionResult } : {}),
                 heartbeatTimeoutSecs: action.data.heartbeatTimeoutSecs
             })
         );

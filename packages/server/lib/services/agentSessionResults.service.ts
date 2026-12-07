@@ -6,14 +6,13 @@ import * as z from 'zod/v4';
 import db from '@nangohq/database';
 import { logContextGetter } from '@nangohq/logs';
 import { records, format as recordsFormatter } from '@nangohq/records';
-import { agentSessionResultModel, pubsub } from '@nangohq/shared';
+import { agentSessionResultModel, agentSessionResultRecord, describeResult, parseStoredAgentSessionResultOutput, pubsub } from '@nangohq/shared';
 import { Err, Ok, report, useLambdaKeepWarm } from '@nangohq/utils';
 
 import { envs } from '../env.js';
 import { getAgentSession } from './agentSession.service.js';
-import { describeResult } from './agentSessionResultShape.js';
 
-import type { AgentSession, AgentSessionResolvedConnection, DBPlan, MessageMeta } from '@nangohq/types';
+import type { AgentSession, AgentSessionResolvedConnection, DBPlan, MessageMeta, StoreAgentSessionResult } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { Span } from 'dd-trace';
 
@@ -81,6 +80,48 @@ export async function toolResultForAgent(params: ResultToStore): Promise<ToolRes
         bytes: Buffer.byteLength(JSON.stringify(params.data ?? null), 'utf8')
     });
     return { truncated: false, data: params.data, notice: `This result is over the ${limit} that can be stored, so it is returned in full.` };
+}
+
+/** What the runner is asked to do with an action's result, or undefined when the session does not store results. */
+export function runnerStoreRequest({ session, toolName }: { session: AgentSession; toolName: string }): StoreAgentSessionResult | undefined {
+    if (!session.metaTools.nangoQueryResult) {
+        return undefined;
+    }
+    return {
+        sessionId: session.id,
+        recordId: randomUUID(),
+        toolName,
+        inlineMaxBytes: envs.AGENT_SESSION_RESULT_INLINE_MAX_BYTES,
+        maxBytes: envs.AGENT_SESSION_RESULT_STORED_MAX_BYTES
+    };
+}
+
+/**
+ * What the agent gets back for an action's result. The runner stores a large result itself and returns
+ * only its summary. A small one comes back whole and goes through {@link toolResultForAgent}.
+ */
+export async function runnerResultForAgent(params: ResultToStore & { request: StoreAgentSessionResult | undefined }): Promise<ToolResultForAgent | null> {
+    const { request } = params;
+    const stored = request ? parseStoredAgentSessionResultOutput(params.data) : null;
+    if (!request || !stored) {
+        return await toolResultForAgent(params);
+    }
+
+    const ended = await deleteIfSessionEnded(params);
+    if (ended.isErr()) {
+        report(ended.error, { agentSessionId: params.session.id });
+    }
+
+    void warmQueryLambda(params);
+
+    return {
+        result_id: encodeResultId({ integrationId: params.connection.integrationId, recordId: request.recordId }),
+        truncated: true,
+        bytes: stored.bytes,
+        shape: stored.shape,
+        sample: stored.sample,
+        hint: STORED_RESULT_HINT
+    };
 }
 
 /**
@@ -269,7 +310,7 @@ async function insertResult({
     const model = agentSessionResultModel(session.id);
 
     const formatted = recordsFormatter.formatRecords({
-        data: [{ id: recordId, tool: toolName, storedAt: new Date().toISOString(), data: (data ?? null) as never }],
+        data: [agentSessionResultRecord({ recordId, toolName, data }) as never],
         connectionId: connection.internalConnectionId,
         model,
         syncJobId: 0

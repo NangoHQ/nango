@@ -34,6 +34,8 @@ export interface McpProxyRequest {
     forwardHeadersOnRedirect?: boolean | undefined;
     actor?: OperationActor | undefined;
     logMeta?: Record<string, unknown> | undefined;
+    /** Defaults to the MCP limit. Raised where the response is stored rather than returned over MCP. */
+    maxResponseBytes?: number | undefined;
 }
 
 export interface McpProxyExecution {
@@ -84,7 +86,7 @@ export async function executeMcpProxyRequest(params: McpProxyRequest): Promise<M
 
     const response = execution.result.value;
     try {
-        const responseBody = await readProxyResponseBody(response);
+        const responseBody = await readProxyResponseBody(response, params.maxResponseBytes);
         const output = proxyResponseToMcp(response, responseBody);
         egressTelemetryRecorder.record({
             accountId: account.id,

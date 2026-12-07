@@ -626,6 +626,62 @@ describe('Persist API', () => {
         });
     });
 
+    describe('postAgentSessionResult', () => {
+        const sessionId = '2f6b1c0e-8d3b-4e0a-9d4c-3f0d6c1b2a10';
+        const recordId = '7a1f7c0e-2f3a-4c59-8f0b-7a6f1d2e3b4c';
+        const query = new URLSearchParams({ recordId, toolName: 'list-emails' }).toString();
+
+        const taskToken = async (res: Record<string, unknown>) =>
+            await mintTaskCapabilityToken({
+                privateKey: taskKeyMaterial.pem,
+                kid: taskKeyId,
+                taskId: 'task-1',
+                res: { environmentId: seed.env.id, connectionId: seed.connection.id, ...res },
+                scopes: ['persist:agent-session-result']
+            });
+
+        const postResult = async (body: string, bearer: string, session = sessionId) =>
+            fetch(`${serverUrl}/environment/${seed.env.id}/connection/${seed.connection.id}/agent-session-result/${session}?${query}`, {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${bearer}`, 'Content-Type': 'application/json' },
+                body
+            });
+
+        const storedRecord = async () => {
+            const res = await fetch(
+                `${serverUrl}/environment/${seed.env.id}/connection/${seed.connection.id}/agent-session-result/${sessionId}?${new URLSearchParams({ recordId }).toString()}`,
+                { headers: { Authorization: `Bearer ${mockSecretKey}` } }
+            );
+            return ((await res.json()) as { record: Record<string, unknown> | null }).record;
+        };
+
+        it('should store the body as the result, readable back by its record id', async () => {
+            const response = await postResult(JSON.stringify({ emails: ['a', 'b'] }), await taskToken({ sessionId }));
+
+            expect(response.status).toEqual(204);
+            expect(await storedRecord()).toMatchObject({ id: recordId, tool: 'list-emails', data: { emails: ['a', 'b'] } });
+        });
+
+        it('should store a result that is not an object', async () => {
+            const response = await postResult(JSON.stringify('a plain string result'), await taskToken({ sessionId }));
+
+            expect(response.status).toEqual(204);
+            expect(await storedRecord()).toMatchObject({ id: recordId, data: 'a plain string result' });
+        });
+
+        it('should 401 a task token bound to another session', async () => {
+            const response = await postResult('{}', await taskToken({ sessionId: '11111111-2222-4333-8444-555555555555' }));
+
+            expect(response.status).toEqual(401);
+        });
+
+        it('should 401 a task token bound to no session', async () => {
+            const response = await postResult('{}', await taskToken({}));
+
+            expect(response.status).toEqual(401);
+        });
+    });
+
     describe('deleteOutdatedRecords', () => {
         describe('streaming client (Accept: application/x-ndjson)', () => {
             it('should delete outdated records', async () => {

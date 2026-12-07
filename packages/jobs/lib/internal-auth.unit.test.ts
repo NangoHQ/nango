@@ -185,6 +185,21 @@ describe('runnerAuth', () => {
         expect(auth?.res).toEqual({ environmentId: 4, connectionId: 9, sessionId: 'session-1' });
     });
 
+    it('binds the agent session id when the action stores its result for the session', async () => {
+        const { pem, raw } = jobsKey();
+        mockEnvs.NANGO_INTERNAL_AUTH_JOBS_PRIVATE_KEY = pem;
+        mockEnvs.NANGO_INTERNAL_AUTH_JOBS_KEY_ID = 'jobs-2026-09';
+        const registry = keyRegistryFromPublicKeys([{ kid: 'jobs-2026-09', publicKey: raw }], INTERNAL_SERVICE_ISSUER_JOBS);
+
+        const props = {
+            ...capabilityProps('action'),
+            storeAgentSessionResult: { sessionId: 'session-1', recordId: 'record-1', toolName: 'list-emails', inlineMaxBytes: 8192, maxBytes: 1024 }
+        };
+        const { internalAuthToken } = await runnerAuth('task-action', props);
+        const auth = await verifyTaskCapabilityToken(internalAuthToken!, INTERNAL_SERVICE_AUDIENCE_PERSIST, registry);
+        expect(auth?.res).toEqual({ environmentId: 4, connectionId: 9, sessionId: 'session-1' });
+    });
+
     it('verifies the sync and action tokens for persist and the server', async () => {
         const { pem, raw } = jobsKey();
         mockEnvs.NANGO_INTERNAL_AUTH_JOBS_PRIVATE_KEY = pem;

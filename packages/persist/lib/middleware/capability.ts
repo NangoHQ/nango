@@ -128,6 +128,25 @@ export const authorizeBodySyncId: RequestHandler = (req, res, next) => {
     next();
 };
 
+/** Writing a session's result needs a token bound to that session, without the unbound fallback reads still allow. */
+export const requireBoundSession: RequestHandler = (req, res, next) => {
+    const credential = (res as Response<unknown, PersistLocals>).locals.credential;
+    if (!credential) {
+        unauthorized(res);
+        return;
+    }
+    if (credential.kind === 'secret') {
+        next();
+        return;
+    }
+    const sessionId = routeParam(req, 'sessionId');
+    if (sessionId === undefined || credential.auth.res.sessionId === undefined || !isResourceBound(credential.auth, 'sessionId', sessionId)) {
+        unauthorized(res);
+        return;
+    }
+    next();
+};
+
 /** Routes that never accept a task token, such as `/health`. */
 export const rejectTaskCredential: RequestHandler = (req, res, next) => {
     if (eddsaBearerToken(req.get('authorization'))) {

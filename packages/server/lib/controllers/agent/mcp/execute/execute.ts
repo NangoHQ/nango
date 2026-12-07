@@ -7,7 +7,7 @@ import { executeAction } from '../../../../services/action.service.js';
 import * as agentGettingStartedService from '../../../../services/agentGettingStarted.service.js';
 import { trackAgentSessionToolCall } from '../../../../services/agentSessionAnalytics.service.js';
 import { resolveSessionConnection } from '../../../../services/agentSessionConnections.service.js';
-import { toolResultForAgent } from '../../../../services/agentSessionResults.service.js';
+import { runnerResultForAgent, runnerStoreRequest, toolResultForAgent } from '../../../../services/agentSessionResults.service.js';
 import { executeToolDefinition } from '../../../../services/agentSessionToolCatalog.service/index.js';
 import { callRemoteTool, withRemoteMcpSession } from '../../../../services/remoteMcp.service.js';
 import { getOrchestrator } from '../../../../utils/utils.js';
@@ -207,6 +207,7 @@ export async function executeSessionTool({
             return Ok(await resultForAgent('data' in result.value ? result.value.data : null, logCtx?.id));
         }
 
+        const storeRequest = runnerStoreRequest({ session, toolName });
         const { logCtx, functionSource, functionVersion, result } = await executeAction({
             account,
             environment,
@@ -218,7 +219,8 @@ export async function executeSessionTool({
             retryMax: RETRY_MAX,
             span,
             actor: { kind: 'session', id: session.id },
-            logMeta: purpose
+            logMeta: purpose,
+            storeAgentSessionResult: storeRequest
         });
 
         if (result.isErr()) {
@@ -234,7 +236,19 @@ export async function executeSessionTool({
         }
 
         track({ logOperationId: logCtx?.id, functionSource, functionVersion });
-        return Ok(await resultForAgent('data' in result.value ? result.value.data : null, logCtx?.id));
+        const data = 'data' in result.value ? result.value.data : null;
+        return Ok(
+            (await runnerResultForAgent({
+                environmentId: environment.id,
+                plan: context.plan,
+                session,
+                connection,
+                toolName,
+                data,
+                logOperationId: logCtx?.id,
+                request: storeRequest
+            })) ?? data
+        );
     });
 }
 
