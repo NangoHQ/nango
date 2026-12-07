@@ -708,7 +708,7 @@ export const Go: React.FC = () => {
                                                                             field: labelOverride || definition?.title || base?.title || key
                                                                         })}
                                                                         target="_blank"
-                                                                        to={`${docsConnectUrl}${urlOverride ? '' : definition?.doc_section ?? ''}`}
+                                                                        to={`${docsConnectUrl}${urlOverride ? '' : (definition?.doc_section ?? '')}`}
                                                                         onClick={() => telemetry('click:doc_section')}
                                                                     >
                                                                         <Info className="w-4 h-4 text-text-secondary" />
