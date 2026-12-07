@@ -1,0 +1,44 @@
+---
+title: 'Runpod - How do I link my account?'
+sidebarTitle: 'Runpod'
+---
+
+## Overview
+
+To authenticate with Runpod, you need:
+
+1. **API Key** — a Runpod API key.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Runpod account. You can [sign up](https://www.console.runpod.io/signup) yourself.
+
+### Step 1: Create an API key
+
+1. Sign in to the [Runpod console](https://console.runpod.io/) and open the [Credentials page](https://console.runpod.io/user/credentials).
+2. Select the **API Keys** tab and click **Create API Key**.
+
+<img src="/api-integrations/runpod/credentials_create_api_key.png" alt="Runpod Credentials page with the API Keys tab and the Create API Key button"/>
+
+3. Give your key a name and set its permissions (**All**, **Restricted** or **Read Only**). Give the key only the access your integration needs.
+4. Click **Create**.
+
+<img src="/api-integrations/runpod/create_api_key_dialog.png" alt="Runpod Create API key dialog with read permissions selected and the Create button"/>
+
+5. Copy the new key before you close the dialog. Runpod does not store it, so it is not shown again.
+
+<img src="/api-integrations/runpod/api_key_created.png" alt="Runpod dialog showing the new API key with a copy button"/>
+
+### Step 2: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Runpod.
+2. Paste the key you copied in Step 1 into the **API Key** field.
+3. Submit the form.
+
+Nango checks the key when you submit the form and rejects a wrong one.
+
+<img src="/api-integrations/runpod/form.png" alt="Runpod Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Runpod.

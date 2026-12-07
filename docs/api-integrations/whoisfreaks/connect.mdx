@@ -1,0 +1,45 @@
+---
+title: 'WhoisFreaks - How do I link my account?'
+sidebarTitle: 'WhoisFreaks'
+---
+
+## Overview
+
+To authenticate with WhoisFreaks, you need:
+
+1. **API Key** — the Primary Key or a Dev API Key of your WhoisFreaks account.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A WhoisFreaks account. [Sign up](https://billing.whoisfreaks.com/signup) with your email address; no credit card is needed.
+
+### Step 1: Copy your API key
+
+1. Log in to the [WhoisFreaks billing dashboard](https://billing.whoisfreaks.com/).
+2. In the left sidebar, open **API Solutions** → **API Credits**. The **API Keys** card shows your Primary Key. Click **View All Keys** to open the **API Key Details** panel.
+
+<img src="/api-integrations/whoisfreaks/api_keys_card.png" alt="WhoisFreaks API Credits page with the API Keys card showing the Primary Key and the View All Keys link"/>
+
+3. In **API Key Details**, click **Copy** next to the **Primary Key**.
+
+<img src="/api-integrations/whoisfreaks/api_key_details_copy.png" alt="WhoisFreaks API Key Details panel with the Copy button of the Primary Key highlighted"/>
+
+To connect with a key that has its own daily credit limit, use a **Dev API Key** instead: under **Dev API Key**, click **Add Dev Key**, enter the daily allowed credits, click **Save**, then click **Copy**.
+
+<img src="/api-integrations/whoisfreaks/dev_key_created.png" alt="WhoisFreaks API Key Details panel with the Copy button of the Dev API Key highlighted"/>
+
+Don't connect with the **Secondary Key**. After **Rotate after 7 days**, the panel shows your previous key as the Secondary Key, which expires in 7 days. Copy the new **Primary Key** instead.
+
+<img src="/api-integrations/whoisfreaks/secondary_key_created.png" alt="WhoisFreaks API Key Details panel after a rotation, with the Secondary Key marked Expire In: 7 days below the new Primary Key"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with WhoisFreaks.
+2. Enter your key in the **API Key** field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/whoisfreaks/form.png" alt="WhoisFreaks Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to WhoisFreaks.
