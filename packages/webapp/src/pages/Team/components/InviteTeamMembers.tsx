@@ -142,7 +142,16 @@ export const InviteTeamMembers = () => {
                                                 control={form.control}
                                                 name={`invites.${index}.role`}
                                                 render={({ field }) => (
-                                                    <RoleSelect value={field.value} onChange={field.onChange} hasRBAC={hasRBAC} triggerClassName="w-full" />
+                                                    <RoleSelect
+                                                        value={field.value}
+                                                        onChange={(nextRole) => {
+                                                            field.onChange(nextRole);
+                                                            // The environments error only applies to environment roles, and only re-checks on submit.
+                                                            form.clearErrors(`invites.${index}.environmentIds`);
+                                                        }}
+                                                        hasRBAC={hasRBAC}
+                                                        triggerClassName="w-full"
+                                                    />
                                                 )}
                                             />
                                             <FormField
@@ -155,7 +164,7 @@ export const InviteTeamMembers = () => {
                                                             value={field.value}
                                                             onChange={field.onChange}
                                                         />
-                                                        <FormMessage />
+                                                        {isEnvironmentRole(form.watch(`invites.${index}.role`)) && <FormMessage />}
                                                     </FormItem>
                                                 )}
                                             />

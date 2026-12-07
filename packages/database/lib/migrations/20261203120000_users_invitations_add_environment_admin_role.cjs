@@ -13,8 +13,8 @@ exports.up = async function (knex) {
         ['_nango_users', 'check_users_role'],
         ['_nango_invited_users', 'check_invited_users_role']
     ]) {
-        await knex.raw(`ALTER TABLE ${table} DROP CONSTRAINT IF EXISTS ${constraint}`);
-        await knex.raw(`ALTER TABLE ${table} ADD CONSTRAINT ${constraint} CHECK (role IN ${roles}) NOT VALID`);
+        // One statement, so the table is never without the check between the drop and the add.
+        await knex.raw(`ALTER TABLE ${table} DROP CONSTRAINT IF EXISTS ${constraint}, ADD CONSTRAINT ${constraint} CHECK (role IN ${roles}) NOT VALID`);
         await knex.raw(`ALTER TABLE ${table} VALIDATE CONSTRAINT ${constraint}`);
     }
 };
