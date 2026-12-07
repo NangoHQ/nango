@@ -1,3 +1,24 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-groups` | Make the connected team's group identities, display names, and creation instants available as records. Group membership is not included because the API does not expose it. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make the connected team's active and inactive user provisioning profiles available as records, including identity-provider references, work email, names, locale, role, and creation time. | [Sync](/guides/syncs/sync-functions) |
+| `activate-user` | Request activation of an eligible SCIM user by setting active to true. This does not bypass SSO linking, ownership confirmation, or soft-deleted-account login requirements. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-group` | Add an existing team user to an existing group without replacing the group's other memberships. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-users-to-group` | Add up to 1000 existing users to one group using a native membership request, without replacing other members. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-users-from-group` | Remove up to 1000 users' memberships from one group without deleting or deprovisioning their accounts. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create an initially empty user group in the connected Canva team. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Provision a Canva team user from identity-provider information. The team must have SSO configured and authorize the email domain for SCIM. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Delete an existing group from the connected team without removing its users. Recovery or restoration of the group is not documented. | [Tool](/guides/tools/customize-tools) |
+| `deprovision-user` | Deprovision a SCIM user by setting active to false without deleting the user resource or replacing its profile. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get a group's identity, name, and creation time from the connected team. The API cannot report its members. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a user's provisioning profile and activation state by Canva-generated SCIM ID. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of groups in the connected Canva team, optionally matching a display name. Membership information is not available through this API. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of users in the connected team, including inactive users, optionally matching a username or IdP external ID. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-group` | Remove one user's association with a group without deleting or deprovisioning the user. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Update a group's display name without replacing or removing its membership. | [Tool](/guides/tools/customize-tools) |
+| `update-group-members` | Replace the entire member list of an existing group while leaving its name unchanged. | [Tool](/guides/tools/customize-tools) |
+| `update-group-replacement` | Replace a group's complete editable information, including its entire membership list. Existing members not listed are removed from the group, not from the team. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially update a user's provisioning attributes without removing omitted information. Setting active to false deprovisions the user. | [Tool](/guides/tools/customize-tools) |
+| `update-user-replacement` | Replace a user's complete editable provisioning profile. Existing information not supplied is removed according to Canva's replacement semantics. | [Tool](/guides/tools/customize-tools) |

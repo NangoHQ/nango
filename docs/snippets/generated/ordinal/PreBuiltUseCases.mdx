@@ -1,3 +1,93 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-approvals` | Workspace approval requests with approver/requester identities, deadlines, blocking state, timestamps, and reviewed-post context; includes requests on archived posts and excludes soft-deleted requests. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ideas` | Non-archived workspace ideas with titles, lifecycle state, channel identities, timestamps, and ordered channel text and media references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invites` | Pending workspace invitations with email address, identity, and creation timestamp; excludes immediately-added members that have no pending invite. | [Sync](/guides/syncs/sync-functions) |
+| `sync-labels` | Make workspace label definitions, display colors, and modification instants available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-linkedin-follower-history` | Make LinkedIn scheduling-profile follower observations available, each identified by its profile and recorded instant. | [Sync](/guides/syncs/sync-functions) |
+| `sync-linkedin-lead-posts` | Make LinkedIn posts with scraped lead counts available for scheduling profiles on which lead scraping is enabled. | [Sync](/guides/syncs/sync-functions) |
+| `sync-linkedin-post-analytics` | Make LinkedIn scheduling-profile post analytics available with external post identity, all reported performance metrics, and linked workspace post context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-linkedin-post-leads` | Make scraped LinkedIn engagement leads available with post/profile context, engagement text, author identity, follower count, and current-job details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-post-comments` | Internal discussion comments for one configured post, including readable mention text and author identity. | [Sync](/guides/syncs/sync-functions) |
+| `sync-post-engagements` | Configured automated team Likes, Comments, and Reposts for one selected post, including profile, copy, delay, and LinkedIn reaction. | [Sync](/guides/syncs/sync-functions) |
+| `sync-post-inline-comments` | Text-anchored discussion threads for a selected post, including highlighted text, resolution, replies, authors, mention identities, and emoji reactions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-post-slack-boosts` | Make available the Slack boost records belonging to a configured post, including custom text and target channel metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-post-subscribers` | Make subscriber memberships for a configured post available with user and creator metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-posts` | Make non-archived workspace post calendar records available with identifiers, workflow state, target channels, labels, and scheduling dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-profiles` | Make connected workspace profiles available with their scheduling or engagement-only role, channel, reconnection state, and creator. | [Sync](/guides/syncs/sync-functions) |
+| `sync-slack-webhooks` | Make existing connected Slack marketing boost channel records available with their auto-boost metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make the connected workspace's user directory available with user IDs, names, and email addresses. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make existing workspace webhook configuration records available for auditing, without setting up event delivery. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspaces` | Make the connection's single workspace record available, including its configured timezone. | [Sync](/guides/syncs/sync-functions) |
+| `sync-x-follower-history` | Make recorded X follower-count observations for a configured scheduling profile available with their observation instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-x-post-analytics` | Make X post analytics for a configured scheduling profile available, including available engagement metrics and linked Ordinal post metadata. | [Sync](/guides/syncs/sync-functions) |
+| `add-idea-to-calendar` | Convert an idea into a regular calendar post by assigning a publish date, preserving its ID. This does not itself schedule an exact publication instant. | [Tool](/guides/tools/customize-tools) |
+| `add-subscriber-to-post` | Add one workspace user as a post subscriber, reporting whether the membership already existed. | [Tool](/guides/tools/customize-tools) |
+| `archive-idea` | Move an idea to Trash, where it will be permanently deleted after 30 days unless restored. | [Tool](/guides/tools/customize-tools) |
+| `archive-post` | Move a workspace post to Trash, where it is scheduled for permanent deletion after 30 days unless restored. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-subscribers-to-post` | Add up to 50 workspace users as subscribers to one post, preserving the provider's created-versus-existing membership results. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-approvals` | Request approval from up to 25 workspace members for one post, distinguishing newly created from existing requests. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-engagements` | Configure up to 25 automated team Likes, Comments, or Reposts for one post on one social platform. | [Tool](/guides/tools/customize-tools) |
+| `cancel-post-schedule` | Cancel a post's pending scheduled publishes and change its workflow status to Finalized. | [Tool](/guides/tools/customize-tools) |
+| `create-approval` | Request one workspace member's approval of a post, optionally blocking publication until approved. | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Create an internal comment on a post with optional workspace-member mentions. The commenter and mentioned users are automatically subscribed to the post. | [Tool](/guides/tools/customize-tools) |
+| `create-engagement` | Configure one Like, Comment, or Repost to execute through a connected team profile after a post is published. | [Tool](/guides/tools/customize-tools) |
+| `create-idea` | Create a workspace idea with LinkedIn, X, TikTok, and optional YouTube Shorts content, attachments, labels, campaign association, and internal notes. | [Tool](/guides/tools/customize-tools) |
+| `create-invite` | Invite a user by email. Existing Ordinal account holders are added to the workspace immediately; otherwise an invite email is sent. | [Tool](/guides/tools/customize-tools) |
+| `create-label` | Create a workspace label using a display name and one of Ordinal's supported palette colors. | [Tool](/guides/tools/customize-tools) |
+| `create-post` | Create a workspace post with ordinary channel text, uploaded asset references, calendar time, workflow status, and platform-specific publishing choices. | [Tool](/guides/tools/customize-tools) |
+| `create-slack-boost` | Attach a marketing Slack boost to a post so Ordinal notifies an already-connected channel when the post publishes. A post can have at most one boost. | [Tool](/guides/tools/customize-tools) |
+| `create-upload` | Create an upload job and obtain short-lived signed credentials for direct transfer of an exact local or private file. | [Tool](/guides/tools/customize-tools) |
+| `delete-approval` | Delete an approval request and return its ID. No recovery operation for a deleted request is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-comment` | Delete an internal post comment. Only its author may delete it; no restoration is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-engagement` | Delete a configured team engagement from a post. This does not promise to undo activity already executed on a social platform. | [Tool](/guides/tools/customize-tools) |
+| `delete-invite` | Invalidate a pending invitation so it can no longer be used to join the workspace. Does not remove existing workspace members. | [Tool](/guides/tools/customize-tools) |
+| `delete-label` | Delete a label from the workspace and return its former details. Recovery and effects on existing post assignments are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-slack-boost` | Delete a post's Slack boost so its publication-time notification is no longer sent. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an existing event-delivery webhook from the connected workspace so it no longer receives events. | [Tool](/guides/tools/customize-tools) |
+| `get-cpm-settings` | Get platform cost-per-1,000-impressions values used for Earned Media Value calculations. | [Tool](/guides/tools/customize-tools) |
+| `get-idea` | Get an idea's full channel content, profiles, assets, and platform-specific publishing preferences by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-linkedin-mentions` | Look up user and organization mention information for a LinkedIn username, including ready-to-use full-name and first-name mention strings. | [Tool](/guides/tools/customize-tools) |
+| `get-linkedin-profile` | Get a LinkedIn person or organization's identity details by URN. This is an external LinkedIn identity, not an Ordinal scheduling-profile connection. | [Tool](/guides/tools/customize-tools) |
+| `get-post` | Get a workspace post's calendar metadata, labels, channel content, attachment metadata, and publishing settings. | [Tool](/guides/tools/customize-tools) |
+| `get-post-version-content` | Read the reconstructed plain-text copy of one saved draft version for a post's channel editor. | [Tool](/guides/tools/customize-tools) |
+| `get-slack-boost` | Get one Slack boost's message, post, channel, and metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-upload` | Get one upload job's current status and, when ready, its asset ID and media metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect an existing workspace webhook's destination, topics, headers, and creator metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-workspace` | Get the workspace associated with the connection, including its name, slug, and configured timezone. | [Tool](/guides/tools/customize-tools) |
+| `list-approvals` | Browse one page of workspace approval requests with status, people, post, time, and sorting filters. Includes approvals on archived posts and excludes soft-deleted approvals. | [Tool](/guides/tools/customize-tools) |
+| `list-engagement-profiles` | List engagement-only workspace profiles that can be used for team engagements, not scheduling or analytics. | [Tool](/guides/tools/customize-tools) |
+| `list-ideas` | Browse one page of non-archived workspace ideas with channel, profile, label, ID, and creation-date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-invites` | List all pending invitations for the connected workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-labels` | List the workspace's labels, including their display colors and identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-linkedin-follower-history` | List the follower-count observations returned for a LinkedIn scheduling profile within an optional calendar-date range. | [Tool](/guides/tools/customize-tools) |
+| `list-linkedin-lead-posts` | List one page of a LinkedIn profile's posts with scraped reaction, comment and reshare lead counts. | [Tool](/guides/tools/customize-tools) |
+| `list-linkedin-post-analytics` | List LinkedIn post performance for a scheduling profile and date range, preserving profile-specific metrics and linked Ordinal post metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-linkedin-post-leads` | List one page of scraped reactions, comments, and reshares for a LinkedIn post, with author profile and job information. | [Tool](/guides/tools/customize-tools) |
+| `list-post-approvals` | Retrieve all approval requests for one post, including approver and requester details. | [Tool](/guides/tools/customize-tools) |
+| `list-post-comments` | Read all internal comments on a post, oldest first, with readable text and typed mention references. | [Tool](/guides/tools/customize-tools) |
+| `list-post-engagements` | Read Likes, Comments, and Reposts configured to run automatically for one post. | [Tool](/guides/tools/customize-tools) |
+| `list-post-inline-comments` | Read text-anchored discussion threads on a post, including replies, emoji reactions, and optional channel/resolution filters. | [Tool](/guides/tools/customize-tools) |
+| `list-post-slack-boosts` | List the Slack boosts attached to one workspace post. | [Tool](/guides/tools/customize-tools) |
+| `list-post-subscribers` | List the workspace users subscribed to one post, including who added each subscription. | [Tool](/guides/tools/customize-tools) |
+| `list-post-versions` | List saved post draft versions newest first, grouped into independently paginated channel histories with editor attribution. | [Tool](/guides/tools/customize-tools) |
+| `list-posts` | List one page of non-archived workspace posts with status, channel, profile, label, date, and identifier filters. | [Tool](/guides/tools/customize-tools) |
+| `list-scheduling-profiles` | List workspace profiles that support scheduling, team engagements, and analytics, including reconnection and lead-scraping status. | [Tool](/guides/tools/customize-tools) |
+| `list-slack-webhooks` | List already-connected Slack marketing boost channels and their auto-boost settings. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List users in the connected workspace with IDs, names, and email addresses. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect existing event-delivery webhooks in the connected workspace without registering or modifying them. | [Tool](/guides/tools/customize-tools) |
+| `list-x-follower-history` | List recorded follower counts for one X scheduling profile within an optional calendar-date range. | [Tool](/guides/tools/customize-tools) |
+| `list-x-post-analytics` | List analytics for posts on an X scheduling profile within an optional calendar-date range, including linked Ordinal post metadata when available. | [Tool](/guides/tools/customize-tools) |
+| `remove-subscriber-from-post` | Remove one user-to-post subscriber membership and return the removed membership, without deleting the user or post. | [Tool](/guides/tools/customize-tools) |
+| `restore-idea` | Restore an archived idea from Trash and cancel its scheduled permanent deletion. | [Tool](/guides/tools/customize-tools) |
+| `restore-post` | Restore an archived workspace post from Trash and cancel its pending permanent deletion. | [Tool](/guides/tools/customize-tools) |
+| `search-instagram-locations` | Find locations for tagging Instagram posts, with identifiers, address, coordinates and verification details. Requires a connected Instagram profile in the workspace. | [Tool](/guides/tools/customize-tools) |
+| `update-cpm-settings` | Change selected workspace platform CPM values used in Earned Media Value calculations and return all current platform values. | [Tool](/guides/tools/customize-tools) |
+| `update-engagement` | Partially modify an unpublished post's engagement text, delay, acting profile, or LinkedIn Like reaction. | [Tool](/guides/tools/customize-tools) |
+| `update-idea` | Partially update a non-archived idea's title, notes, labels, campaign, and supported channel content without scheduling it. | [Tool](/guides/tools/customize-tools) |
+| `update-post` | Modify selected fields of a non-archived post, including workflow state, labels, internal notes, campaign, and channel content. | [Tool](/guides/tools/customize-tools) |
+| `update-post-schedule` | Schedule a workspace post for publication or reschedule it to a different instant. The post must be non-archived and have at least one connected channel profile. | [Tool](/guides/tools/customize-tools) |
+| `update-slack-boost` | Partially modify a post's Slack boost message or target connected channel; clear custom text with null. | [Tool](/guides/tools/customize-tools) |
+| `upload-file-from-url` | Start an asynchronous upload by having Ordinal download a supported file from a public URL; return the upload job without waiting for processing. | [Tool](/guides/tools/customize-tools) |

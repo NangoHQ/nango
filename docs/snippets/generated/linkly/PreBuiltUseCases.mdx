@@ -1,3 +1,31 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-conversions` | Make recorded conversion events available with attribution, signed smallest-unit amounts, metadata, occurrence time and provider recording time. | [Sync](/guides/syncs/sync-functions) |
+| `sync-domains` | Make configured custom domain names available as workspace-scoped records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-links` | Make workspace link records available with destinations, short URLs, configuration summaries and separate human and all-traffic click statistics. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspaces` | Make the connected user's accessible Linkly workspaces available as records containing their identifiers and display names. | [Sync](/guides/syncs/sync-functions) |
+| `batch-delete-links` | Move up to 100 specified links in one workspace to trash using a native batch request. | [Tool](/guides/tools/customize-tools) |
+| `batch-restore-links` | Attempt to restore up to 100 trashed links, retaining the provider's restored count and short-URL collision report. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-links` | Create new links and partially update identified links in one bounded native request, returning a correlated outcome for each item. | [Tool](/guides/tools/customize-tools) |
+| `create-conversion` | Report a lead, sale, refund or custom event, explicitly distinguishing stored attributed conversions from events discarded for missing attribution. | [Tool](/guides/tools/customize-tools) |
+| `create-domain` | Configure a new custom short-link domain in a workspace after its CNAME has been prepared. | [Tool](/guides/tools/customize-tools) |
+| `create-link` | Create a shortened link with optional branding, redirect rules, tracking, expiry and privacy settings. | [Tool](/guides/tools/customize-tools) |
+| `delete-domain` | Delete a custom domain configuration from a workspace. Links using that domain will no longer work. | [Tool](/guides/tools/customize-tools) |
+| `delete-link` | Move one link to its workspace's trash. The link can later be restored. | [Tool](/guides/tools/customize-tools) |
+| `export-click-analytics` | Export a bounded click time series or dimensional count report as CSV or TSV text for use outside Linkly. | [Tool](/guides/tools/customize-tools) |
+| `get-click-analytics` | Get bounded daily or hourly click analytics for a workspace or selected links, optionally split into per-link series. | [Tool](/guides/tools/customize-tools) |
+| `get-click-counts` | Get click counts grouped by a selected dimension, with the provider's all-group total even when only the top 10,000 groups are returned. | [Tool](/guides/tools/customize-tools) |
+| `get-link` | Get a shortened link's destination, configuration, short URL, and available click statistics. | [Tool](/guides/tools/customize-tools) |
+| `list-conversions` | List one page of conversions in recording order, optionally restricted to those recorded at or after an instant. | [Tool](/guides/tools/customize-tools) |
+| `list-domains` | List all custom domain names configured in a workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-link-webhooks` | List existing webhook subscriptions for one link without registering notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `list-links` | List one page of active or trashed links in a workspace, with search, exact-match filters, sorting, and click statistics. | [Tool](/guides/tools/customize-tools) |
+| `list-workspace-webhooks` | List existing workspace-wide webhook subscriptions without setting up notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `list-workspaces` | List all workspaces the connected user can access, including the identifiers needed for workspace-specific tasks. | [Tool](/guides/tools/customize-tools) |
+| `remove-link-webhook` | Remove an existing webhook subscription from one link, stopping that association's future notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `remove-workspace-webhook` | Remove one existing workspace-wide webhook subscription without modifying link-specific subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `restore-link` | Attempt to restore one trashed link using its preserved short URL, reporting a collision when that URL is occupied. | [Tool](/guides/tools/customize-tools) |
+| `update-domain-favicon` | Replace the favicon URL configured for a custom domain. | [Tool](/guides/tools/customize-tools) |
+| `update-link` | Partially update an existing shortened link, including advanced privacy, expiry, routing and branding settings. | [Tool](/guides/tools/customize-tools) |

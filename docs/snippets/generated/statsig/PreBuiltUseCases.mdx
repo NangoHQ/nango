@@ -1,3 +1,91 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-autotunes` | Make Autotune configurations available as records, including variants, optimization windows, running state, and winner. | [Sync](/guides/syncs/sync-functions) |
+| `sync-dynamic-configs` | Make dynamic config records available with fallback content, targeting rules, lifecycle classifications, ownership, team and app associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-experiments` | Make the connected project's experiment inventory available as normalized records with lifecycle, assignment groups, metric references, targeting, ownership, and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-gates` | A replicated dataset of gate identity, lifecycle, enablement, ownership, targeting rules and archive state in the connected project. | [Sync](/guides/syncs/sync-functions) |
+| `sync-holdouts` | A replicated dataset of holdout configuration, percentages, targeting references and gate/experiment/layer associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-layers` | A replicated dataset of layer definitions, typed parameter defaults, holdout values and shipped targeting-gate values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-metric-values` | Make daily metric values for one configured reporting date available as replicated records, distinguished by metric name, type and unit type. | [Sync](/guides/syncs/sync-functions) |
+| `sync-metrics` | Make metric catalog identities, lineage and governance settings available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-param-stores` | Make Param Store metadata and static or referenced parameter definitions available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-segment-memberships` | Make explicit ID-list segment associations available as records linking a segment to one opaque member ID; does not represent rule-evaluated user matches. | [Sync](/guides/syncs/sync-functions) |
+| `sync-segments` | Make segment identities, source types, metadata and conditional rules available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `abandon-experiment` | Abandon a started experiment and record the reason for stopping it early, without selecting a group to launch. | [Tool](/guides/tools/customize-tools) |
+| `add-id-to-segment` | Add one opaque member ID to an id_list segment without replacing its other memberships. | [Tool](/guides/tools/customize-tools) |
+| `archive-experiment` | Move an experiment into its archived lifecycle state, optionally recording why it is no longer needed. | [Tool](/guides/tools/customize-tools) |
+| `archive-gate` | Move a gate to the archived lifecycle state while retaining the gate configuration and an optional archive reason. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-ids-to-segment` | Add up to 1,000 explicit member IDs to one id_list segment using the native multiple-ID operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-experiments` | Get a provider page of experiment summaries for up to 100 known experiment IDs in one native multiple-ID request. Unknown IDs are omitted. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-ids-from-segment` | Remove up to 1,000 explicit ID associations from one id_list segment using the native multiple-ID operation. | [Tool](/guides/tools/customize-tools) |
+| `create-autotune` | Create an Autotune with variants and an event-based optimization objective, including contextual optimization settings. | [Tool](/guides/tools/customize-tools) |
+| `create-dynamic-config` | Create a dynamic config with fallback values, targeting rules, ownership, app targeting, and optional return-value schema. | [Tool](/guides/tools/customize-tools) |
+| `create-experiment` | Create an experiment with its groups, parameters, metrics, targeting, and initial configuration. | [Tool](/guides/tools/customize-tools) |
+| `create-gate` | Create a feature gate with its identity, ownership, targeting rules, and rollout settings. | [Tool](/guides/tools/customize-tools) |
+| `create-gate-rule` | Create a new targeting rule within an existing gate. | [Tool](/guides/tools/customize-tools) |
+| `create-holdout` | Create a holdout configuration with a name, bucketing identifier type, team, and purpose. | [Tool](/guides/tools/customize-tools) |
+| `create-layer` | Create a layer with its bucketing identifier type, responsible team, target applications, and purpose. | [Tool](/guides/tools/customize-tools) |
+| `create-metric` | Create an event-based, composite, warehouse-native, or local metric, or validate its definition without saving it. | [Tool](/guides/tools/customize-tools) |
+| `create-param-store` | Create a named Param Store with description, display name, application targeting and optional team and tags. | [Tool](/guides/tools/customize-tools) |
+| `create-segment` | Create an ID-list, rule-based, analysis-list or user-store ID-list segment, with optional ownership and initial rules. | [Tool](/guides/tools/customize-tools) |
+| `delete-autotune` | Delete an Autotune from the connected project. Recovery or permanent-erasure semantics are not documented; do not assume it can be restored. | [Tool](/guides/tools/customize-tools) |
+| `delete-dynamic-config` | Delete a dynamic config rather than merely disable it. Recovery and permanent-erasure semantics are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-experiment` | Delete an experiment from the project. Recoverability is not documented; do not assume that it can be restored. | [Tool](/guides/tools/customize-tools) |
+| `delete-gate` | Delete a gate configuration. Recovery is not documented; use archiving when retention is desired. | [Tool](/guides/tools/customize-tools) |
+| `delete-holdout` | Delete a holdout configuration; no recovery mechanism is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-layer` | Delete a layer configuration. No recovery mechanism is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-metric` | Delete a metric definition from the connected project. No restore guarantee is available. | [Tool](/guides/tools/customize-tools) |
+| `delete-param-store` | Delete a Param Store and its parameter definitions. No restoration guarantee is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-segment` | Delete a segment definition and its segment membership container. Restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `disable-dynamic-config` | Disable a dynamic config without deleting its identity or configuration. | [Tool](/guides/tools/customize-tools) |
+| `disable-gate` | Disable an existing gate using its dedicated evaluation-enable­ment operation. | [Tool](/guides/tools/customize-tools) |
+| `enable-dynamic-config` | Enable an existing dynamic config without replacing its content or targeting rules. | [Tool](/guides/tools/customize-tools) |
+| `enable-gate` | Enable an existing gate through its dedicated evaluation-enable­ment operation. | [Tool](/guides/tools/customize-tools) |
+| `finish-experiment-early` | Record an early experiment decision and launch a selected group, optionally removing targeting or retaining a holdback for continued measurement. | [Tool](/guides/tools/customize-tools) |
+| `get-autotune` | Get an Autotune's variants, optimization settings, winner, and running state by identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-dynamic-config` | Read a dynamic config's fallback content, targeting rules, lifecycle state, ownership, and metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-experiment` | Get an experiment's identity, lifecycle, groups, metrics, targeting, and key inventory metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-experiment-overrides` | Get the gate, segment, and unit-ID assignments that force units into groups of an experiment. | [Tool](/guides/tools/customize-tools) |
+| `get-experiment-pulse-results` | Get the available Pulse statistics for one experiment test-versus-control group pair, retaining primary, secondary, and exploratory metric distinctions and metric-level data-availability errors. | [Tool](/guides/tools/customize-tools) |
+| `get-gate` | Get a gate's configuration, lifecycle state, targeting rules, ownership, and archive information. | [Tool](/guides/tools/customize-tools) |
+| `get-gate-overrides` | Get a gate's explicit passing and failing user, custom-ID, and environment-specific overrides. | [Tool](/guides/tools/customize-tools) |
+| `get-holdout` | Get a holdout's percentage, enablement, global behavior, targeting gate, and configuration associations. | [Tool](/guides/tools/customize-tools) |
+| `get-layer` | Get a layer's parameter definitions, typed defaults, holdout-specific values and shipped targeting-gate values. | [Tool](/guides/tools/customize-tools) |
+| `get-metric` | Get one metric's definition, calculation inputs, lineage and governance settings. | [Tool](/guides/tools/customize-tools) |
+| `get-param-store` | Get a Param Store by name, including static values and gate, layer, dynamic config or experiment parameter references. | [Tool](/guides/tools/customize-tools) |
+| `get-segment` | Get a segment's source type, metadata, enabled state and conditional rules. | [Tool](/guides/tools/customize-tools) |
+| `launch-gate` | Apply Statsig's native launch transition to a gate and return its resulting lifecycle and enablement state. | [Tool](/guides/tools/customize-tools) |
+| `list-autotunes` | Browse one page of Autotunes with their variants, objectives, and running states. | [Tool](/guides/tools/customize-tools) |
+| `list-dynamic-config-rules` | List a dynamic config's targeting rules with conditions, return values, safeguards and rollout phases. | [Tool](/guides/tools/customize-tools) |
+| `list-dynamic-configs` | Browse one page of dynamic configs, optionally filtered by team, app, creator, tags, release pipeline or lifecycle classification. | [Tool](/guides/tools/customize-tools) |
+| `list-event-metrics` | Find one page of metric definitions associated with an exact event name, including metric identity, aggregation type, directionality and lineage. | [Tool](/guides/tools/customize-tools) |
+| `list-events` | Inspect one page of recently logged event occurrences, optionally for a specific event name. This is a limited rolling window, not full event history. | [Tool](/guides/tools/customize-tools) |
+| `list-experiments` | List one page of experiment inventory records, optionally filtered by lifecycle, ownership, app, tags, creation dates, and experiment type. | [Tool](/guides/tools/customize-tools) |
+| `list-gate-rules` | Get a gate's ordered targeting rules, including safeguard and automated rollout settings when returned. | [Tool](/guides/tools/customize-tools) |
+| `list-gates` | Browse one page of gates filtered by ownership, targeting, rollout, or lifecycle classification. | [Tool](/guides/tools/customize-tools) |
+| `list-holdouts` | Browse one page of holdouts, optionally filtered by creator or tags. | [Tool](/guides/tools/customize-tools) |
+| `list-layers` | Browse one page of layer summaries, including implicit-layer classification. | [Tool](/guides/tools/customize-tools) |
+| `list-metric-values` | List one page of computed metric values for a calendar date, optionally restricted by metric name and type. | [Tool](/guides/tools/customize-tools) |
+| `list-metrics` | List one page of metrics, optionally matching a text query or any/all selected tags. | [Tool](/guides/tools/customize-tools) |
+| `list-param-stores` | List one page of Param Store identities and metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-segment-ids` | List one page of explicit member IDs from a segment's ID list. | [Tool](/guides/tools/customize-tools) |
+| `list-segments` | List one page of segment identities, source types and metadata. | [Tool](/guides/tools/customize-tools) |
+| `remove-id-from-segment` | Remove one explicit ID association from an id_list segment without deleting the segment or underlying user. | [Tool](/guides/tools/customize-tools) |
+| `start-experiment` | Start an experiment, optionally supplying a Warehouse Native analysis-only date range and initial Turbo setting. The result acknowledges the start request, not completed analysis. | [Tool](/guides/tools/customize-tools) |
+| `update-autotune` | Partially modify an Autotune's variants, optimization objective, or contextual settings. | [Tool](/guides/tools/customize-tools) |
+| `update-dynamic-config` | Partially update dynamic config content, targeting rules, lifecycle designation, ownership, app targeting or release-pipeline assignment. | [Tool](/guides/tools/customize-tools) |
+| `update-dynamic-config-rule` | Partially modify one dynamic config targeting rule without replacing the config's entire rule collection. | [Tool](/guides/tools/customize-tools) |
+| `update-experiment` | Partially modify an experiment's configuration, including groups, analysis corrections, Warehouse Native settings, Sidecar settings, and manual quality scores. | [Tool](/guides/tools/customize-tools) |
+| `update-experiment-overrides` | Replace supplied categories of experiment forced assignments while preserving categories omitted from the call. | [Tool](/guides/tools/customize-tools) |
+| `update-gate` | Partially modify a gate's metadata, ownership, review requirements, and rollout configuration without replacing unspecified fields. | [Tool](/guides/tools/customize-tools) |
+| `update-gate-overrides` | Update one gate's global ID override lists or environment-specific override lists with explicit replacement semantics. | [Tool](/guides/tools/customize-tools) |
+| `update-gate-rule` | Partially modify a specific gate rule, including targeting, safeguards, and scheduled rollout phases. | [Tool](/guides/tools/customize-tools) |
+| `update-holdout` | Partially modify holdout percentage, enablement, global behavior, targeting gate, monitoring metrics, and gate/experiment/layer associations. | [Tool](/guides/tools/customize-tools) |
+| `update-layer` | Partially modify a layer's description, target applications, or complete parameter definitions and typed defaults. | [Tool](/guides/tools/customize-tools) |
+| `update-metric` | Partially modify a metric's catalog, governance, ownership, or warehouse reload settings, or validate those changes without saving. | [Tool](/guides/tools/customize-tools) |
+| `update-param-store` | Partially update a Param Store's description and replace its parameter definitions, including static, gate, layer, dynamic config and experiment sources. | [Tool](/guides/tools/customize-tools) |
+| `update-segment-rules` | Replace the ordered conditional-rule collection of a rule-based segment. | [Tool](/guides/tools/customize-tools) |
+| `validate-dynamic-config-rule-update` | Validate proposed changes to one targeting rule without saving them. | [Tool](/guides/tools/customize-tools) |
+| `validate-dynamic-config-update` | Validate proposed dynamic config changes without saving them, including fallback JSON, schema, lifecycle designation and administrative settings. | [Tool](/guides/tools/customize-tools) |

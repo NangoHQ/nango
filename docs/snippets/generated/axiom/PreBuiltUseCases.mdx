@@ -1,3 +1,110 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-annotations` | Replicate organization event annotations and their dataset associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-api-tokens` | Make active organization API-token metadata and capability grants available as records, excluding secrets, expired tokens, and personal access tokens. | [Sync](/guides/syncs/sync-functions) |
+| `sync-dashboards` | Replicate visible dashboards, including complete chart configurations, layout, label assignments, ownership, and save metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-dataset-fields` | Replicate schema fields and their display settings for selected non-metrics datasets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-dataset-map-fields` | Replicate configured map-field associations for selected datasets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-datasets` | Make the accessible dataset catalog available as replicated records containing dataset identity, description, creation instant, and creator name. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make organization groups available as records with their role IDs, member IDs, and identity-provider management state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-metrics` | Make the metric catalog observed in a configured metrics dataset and absolute time range available as records, including type, temporality, and unit when supplied. | [Sync](/guides/syncs/sync-functions) |
+| `sync-monitors` | Make visible monitor configurations, referenced datasets, labels, and evaluation metadata available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notifiers` | Make existing notifier identities, non-secret channel configuration, disablement, and labels available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organizations` | Make PAT-visible organization identities, plans, payment states, and license entitlements available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-roles` | Make organization custom roles available as records with normalized permission grants and directly assigned user IDs. Built-in roles are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `sync-saved-queries` | Make saved APL query definitions on readable datasets available as records, including owner, dataset, metadata, and decoded reusable execution/display settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make organization member identities and their detailed organization roles available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-views` | Make organization view definitions, derived dataset references, and incoming sharing provenance available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-virtual-fields` | Make the virtual-field definitions of a selected dataset available as records, retaining stable IDs, APL expressions, and metadata. | [Sync](/guides/syncs/sync-functions) |
+| `add-dataset-map-field` | Configure a field for map-style ingestion in a dataset, without rewriting existing events. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-organization` | Add a user to the organization with a chosen role and send an invitation email. Existing Axiom accounts retain their existing name. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-dataset-fields` | Queue schema deletion for up to 100 fields in one dataset using a native multiple-field request. | [Tool](/guides/tools/customize-tools) |
+| `batch-search-datasets` | Run up to 10 independent APL or MPL queries in one native batch and return correlated decoded results or per-query errors. | [Tool](/guides/tools/customize-tools) |
+| `batch-send-events` | Ingest up to 1,000 JSON events in one request to an events or logs dataset, returning honest aggregate counts and available failure details. | [Tool](/guides/tools/customize-tools) |
+| `create-annotation` | Mark an event on the charts of one or more existing datasets. | [Tool](/guides/tools/customize-tools) |
+| `create-api-token` | Create an organization API token with selected capabilities and return its one-time secret. | [Tool](/guides/tools/customize-tools) |
+| `create-dashboard` | Create a new dashboard with a generated UID from a normalized dashboard configuration. | [Tool](/guides/tools/customize-tools) |
+| `create-dataset` | Create a named dataset with an optional description. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create an organization group whose members inherit its assigned roles. Requires Enterprise or the RBAC add-on and sufficient RBAC authority. | [Tool](/guides/tools/customize-tools) |
+| `create-monitor` | Create a threshold, event-match, or anomaly-detection monitor in the connected organization. | [Tool](/guides/tools/customize-tools) |
+| `create-organization` | Create a Personal-plan organization owned by the authenticated user. Requires a personal access token connection. | [Tool](/guides/tools/customize-tools) |
+| `create-replacement-api-token` | Create a replacement API token and set when the existing token stops working, with optional replacement capabilities. | [Tool](/guides/tools/customize-tools) |
+| `create-role` | Create a custom role with organization, dataset, and view permission grants. Requires Enterprise or the RBAC add-on. | [Tool](/guides/tools/customize-tools) |
+| `create-saved-query` | Save an APL query for the authenticated user without executing it. | [Tool](/guides/tools/customize-tools) |
+| `create-temporary-organization` | Provision an unauthenticated temporary agent organization and return its one-time full-permission API token and human ownership-claim URL. | [Tool](/guides/tools/customize-tools) |
+| `create-view` | Create a named APL query that can be queried like a dataset. | [Tool](/guides/tools/customize-tools) |
+| `create-virtual-field` | Create a dataset virtual field defined by an APL expression, with optional type, unit, and description metadata. | [Tool](/guides/tools/customize-tools) |
+| `delete-annotation` | Delete an annotation and its event marker; no restore capability is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-api-token` | Permanently delete an API token, preventing it from authenticating future requests. | [Tool](/guides/tools/customize-tools) |
+| `delete-dashboard` | Permanently delete a dashboard by UID and remove its label assignments. | [Tool](/guides/tools/customize-tools) |
+| `delete-dataset-field` | Queue deletion of one schema field. Stored values remain but cannot be queried through the deleted field. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Permanently delete an unmanaged group, revoking its inherited roles and sharing its owned dashboards with everyone. Requires Enterprise or the RBAC add-on. | [Tool](/guides/tools/customize-tools) |
+| `delete-monitor` | Permanently delete a monitor and its label assignments. | [Tool](/guides/tools/customize-tools) |
+| `delete-notifier` | Permanently delete an unused notifier and its label assignments. Axiom rejects deletion while a monitor still references it. | [Tool](/guides/tools/customize-tools) |
+| `delete-old-dataset-events` | Queue deletion of dataset data older than a selected maximum age. Returns a job ID without waiting for deletion. | [Tool](/guides/tools/customize-tools) |
+| `delete-role` | Permanently delete a custom role, assigning its direct users the none role and removing it from all groups. Requires Enterprise or the RBAC add-on. | [Tool](/guides/tools/customize-tools) |
+| `delete-saved-query` | Delete a saved APL query without deleting its dataset or underlying events. The documentation does not establish a restoration mechanism. | [Tool](/guides/tools/customize-tools) |
+| `delete-view` | Delete a named APL view definition. No restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-virtual-field` | Delete a virtual-field definition by its stable ID. No restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `get-annotation` | Retrieve one annotation by its organization-scoped ID. | [Tool](/guides/tools/customize-tools) |
+| `get-api-token` | Get an active API token's metadata and capabilities without retrieving its secret. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the authenticated user's identity, role value, and permission names. | [Tool](/guides/tools/customize-tools) |
+| `get-dashboard` | Retrieve a dashboard's full configuration and current version using its UID. | [Tool](/guides/tools/customize-tools) |
+| `get-dataset` | Get one dataset by its identifier or unique name, including available retention, deployment, access, and label metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-dataset-field` | Retrieve one schema field by name within a dataset. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get an organization group's role assignments, members, and identity-provider management state. | [Tool](/guides/tools/customize-tools) |
+| `get-hec-health` | Check whether the connected deployment's HEC collector reports that it is accepting data. | [Tool](/guides/tools/customize-tools) |
+| `get-monitor` | Get a monitor's saved configuration, labels, referenced datasets, and evaluation metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-notifier` | Inspect an existing notifier's channel, destinations, labels and disablement without exposing delivery credentials. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Get an organization the authenticated user belongs to, including plan, payment state and license limits. Requires a personal access token. | [Tool](/guides/tools/customize-tools) |
+| `get-role` | Get a custom role's capabilities and directly assigned user IDs. Built-in roles are not returned by this endpoint. | [Tool](/guides/tools/customize-tools) |
+| `get-saved-query` | Get a saved APL query's reusable definition, owner, dataset, and metadata without executing it. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get one organization member and their detailed role by user ID. | [Tool](/guides/tools/customize-tools) |
+| `get-view` | Get a named APL view's definition, derived dataset references, and available sharing provenance. | [Tool](/guides/tools/customize-tools) |
+| `get-virtual-field` | Get a virtual field's current definition using its stable provider ID. | [Tool](/guides/tools/customize-tools) |
+| `import-events` | Import a bounded text payload of existing CSV, NDJSON, or Logplex event data into a named events or logs dataset. | [Tool](/guides/tools/customize-tools) |
+| `list-annotations` | List organization annotations, optionally restricted to datasets and a time interval. | [Tool](/guides/tools/customize-tools) |
+| `list-api-tokens` | List the organization's active API tokens and their capabilities, expiry, and usage metadata. Personal access tokens and secret values are excluded. | [Tool](/guides/tools/customize-tools) |
+| `list-dashboards` | Browse one name-sorted page of visible dashboard summaries, optionally requiring specified labels. | [Tool](/guides/tools/customize-tools) |
+| `list-dataset-fields` | List schema fields and their display settings for an events or logs dataset. | [Tool](/guides/tools/customize-tools) |
+| `list-dataset-map-fields` | List the field names configured for map ingestion within one dataset. | [Tool](/guides/tools/customize-tools) |
+| `list-dataset-tag-values` | List typed values of one tag across every metric in a metrics dataset during a time range. | [Tool](/guides/tools/customize-tools) |
+| `list-dataset-tags` | List tag names occurring across metrics in a metrics dataset during a time range. | [Tool](/guides/tools/customize-tools) |
+| `list-datasets` | List the datasets available to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List all organization groups with their role assignments and member IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-metric-tag-values` | List typed values of a tag on one metric during a specified time range. | [Tool](/guides/tools/customize-tools) |
+| `list-metric-tags` | List tag names used by one metric in a metrics dataset during a time range. | [Tool](/guides/tools/customize-tools) |
+| `list-metrics` | List metrics observed in a metrics dataset during a specified time range, with their available type, temporality, and unit. | [Tool](/guides/tools/customize-tools) |
+| `list-monitor-notifications` | List a monitor's recorded notification deliveries in a specified time range, including failed deliveries. | [Tool](/guides/tools/customize-tools) |
+| `list-monitors` | List visible monitors in name order, optionally requiring all specified labels. | [Tool](/guides/tools/customize-tools) |
+| `list-notifiers` | List existing notifiers by name with channel and non-secret destination details. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List organizations available to the authenticated PAT user, including plan, payment state and license entitlements. | [Tool](/guides/tools/customize-tools) |
+| `list-roles` | List organization custom roles with their capabilities and directly assigned users; built-in roles are excluded. | [Tool](/guides/tools/customize-tools) |
+| `list-saved-queries` | List one name-sorted page of readable saved APL queries, optionally filtered by owner audience, dataset, and a case-insensitive name substring. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List all organization members with their detailed organization roles. | [Tool](/guides/tools/customize-tools) |
+| `list-views` | List organization views, including views shared by other organizations, with their APL definitions and sharing provenance. | [Tool](/guides/tools/customize-tools) |
+| `list-virtual-fields` | List a dataset's virtual fields and their expressions in creation-time order. | [Tool](/guides/tools/customize-tools) |
+| `remove-dataset-map-field` | Remove a field's map-ingestion association without deleting the field or its stored data. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-organization` | Remove a user's organization membership without deleting their Axiom account. The organization's last member cannot be removed. | [Tool](/guides/tools/customize-tools) |
+| `search-datasets-apl` | Run an APL query and return one result page as decoded tables. | [Tool](/guides/tools/customize-tools) |
+| `search-metrics` | Find metrics carrying a specified tag value and identify the matching tag names. | [Tool](/guides/tools/customize-tools) |
+| `search-metrics-mpl` | Run an interactive MPL expression against metrics datasets and return decoded time series. | [Tool](/guides/tools/customize-tools) |
+| `send-event` | Ingest one JSON event into an events or logs dataset in its edge deployment. | [Tool](/guides/tools/customize-tools) |
+| `update-annotation` | Modify supplied nonempty annotation fields while retaining all other values. Fields cannot be cleared. | [Tool](/guides/tools/customize-tools) |
+| `update-current-user` | Change the display name of the user who owns the connection's personal access token. API-token authentication is not supported. | [Tool](/guides/tools/customize-tools) |
+| `update-dashboard-chart` | Partially modify one chart using merge semantics while preserving the other dashboard content. | [Tool](/guides/tools/customize-tools) |
+| `update-dataset` | Partially modify a dataset's description or retention period while preserving the other setting. Reducing retention can cause existing event data to expire. | [Tool](/guides/tools/customize-tools) |
+| `update-dataset-field` | Partially modify a field's display unit, explanation, or hidden setting without changing its name or type. | [Tool](/guides/tools/customize-tools) |
+| `update-dataset-field-schema` | Queue rebuilding of a dataset's field schema from stored events, removing unused schema fields without deleting events. | [Tool](/guides/tools/customize-tools) |
+| `update-dataset-map-fields` | Replace a dataset's complete map-field configuration, removing associations omitted from the supplied list. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Modify selected group fields while preserving omitted fields. Role and membership changes affect access immediately; requires Enterprise or the RBAC add-on. | [Tool](/guides/tools/customize-tools) |
+| `update-monitor` | Replace a monitor's complete configuration. Omitted optional settings reset to provider defaults, and the current alert state is cleared. | [Tool](/guides/tools/customize-tools) |
+| `update-organization` | Rename an organization using an owner's personal access token. This does not change its plan, license or region. | [Tool](/guides/tools/customize-tools) |
+| `update-role` | Modify a custom role's name, purpose, or complete permission set while preserving omitted fields. Requires Enterprise or the RBAC add-on. | [Tool](/guides/tools/customize-tools) |
+| `update-saved-query` | Modify selected saved-query fields while preserving omitted data and ownership; supplying query replaces the complete reusable query definition. | [Tool](/guides/tools/customize-tools) |
+| `update-user-role` | Replace an organization member's role. You cannot change your own role; owner-role changes require an owner using a PAT. | [Tool](/guides/tools/customize-tools) |
+| `update-view` | Replace a view's APL query and description while retaining its name and identity. | [Tool](/guides/tools/customize-tools) |
+| `update-virtual-field` | Replace a virtual field's complete definition, optionally renaming it or changing its dataset while retaining its ID. Omitted optional metadata is cleared. | [Tool](/guides/tools/customize-tools) |
+| `upsert-dashboard` | Create or completely replace dashboard content matched by an organization-scoped UID, with version checking or an explicit overwrite choice. | [Tool](/guides/tools/customize-tools) |

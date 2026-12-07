@@ -1,3 +1,67 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-activity` | Make the authenticated user's accessible activity stream items available as replicated records, retaining HTML and linked resource context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-comments` | Make accessible CRM comments available with both plain text and HTML and their resource references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make accessible contacts available with identity, classification, communication addresses, household reference, custom fields, and role assignments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-events` | Make accessible calendar events available with schedule instants, all-day and repeating flags, lifecycle state, links, invitees, visibility, and custom fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notes` | Make accessible notes available with their body text, linked contacts, tags, visibility, author, and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-opportunities` | Make accessible opportunity records available, including financial amounts, linked resources, custom fields, and open or closed lifecycle coverage. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make accessible project records available with organizer, visibility, image, timestamps, and custom-field metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Make workspace tags available with their labels, resource type, and applicable document type. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Make workspace team records available with member login profiles. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-groups` | Make workspace visibility groups available, retaining personal-group ownership and current member IDs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make the workspace user directory available across active, invited, inactive, and legacy statuses. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workflow-templates` | Make accessible workflow-template definitions available with readiness, sequencing, milestones, step scheduling, descriptions, and subtask definitions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workflows` | Make accessible workspace workflows available as replicated records with their linked resources, template summaries, start times, milestones, steps, outcomes, and subtasks. | [Sync](/guides/syncs/sync-functions) |
+| `add-contact-to-household` | Associate an existing contact with an existing household and assign its household title. | [Tool](/guides/tools/customize-tools) |
+| `cancel-event` | Mark an existing calendar event cancelled without deleting its record. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact with identity, communication addresses, household association, classification, financial profile, custom fields, contact roles, and visibility. | [Tool](/guides/tools/customize-tools) |
+| `create-event` | Create a calendar event with scheduling, linked contacts, invitees, visibility, category, and custom fields, optionally emailing invitations. | [Tool](/guides/tools/customize-tools) |
+| `create-note` | Create a CRM note with ordinary text, optional contact links, tags, and visibility. | [Tool](/guides/tools/customize-tools) |
+| `create-opportunity` | Create a sales opportunity with its stage, expected close time, probability, financial amounts, and optional contact association. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a workspace project with an explanation, optional organizer, visibility, and custom-field values. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a task assigned to a user or team, with optional linked resources, subtasks, custom fields, priority, and visibility. | [Tool](/guides/tools/customize-tools) |
+| `create-workflow` | Create a workflow from an existing workflow template, optionally linking it to a resource and specifying its start and milestone dates. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a contact by identifier. Restoration and effects on linked records are not established by the API documentation. | [Tool](/guides/tools/customize-tools) |
+| `delete-event` | Delete an event from the workspace so it is no longer available through the account. | [Tool](/guides/tools/customize-tools) |
+| `delete-opportunity` | Delete an opportunity from the workspace so it is no longer available. No recovery mechanism is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-project` | Delete a workspace project so it is no longer available; recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-task` | Delete a task from the workspace so it is no longer available. Subtask effects and recovery are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-workflow` | Delete an existing workflow from the connected workspace, making it unavailable going forward. No recovery or restore capability is promised. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Retrieve a contact's identity, communication details, household, classification, financial profile, custom field values, and contact role assignments. | [Tool](/guides/tools/customize-tools) |
+| `get-event` | Retrieve one event with scheduling, state, visibility, linked contacts, invitees, and custom field values. | [Tool](/guides/tools/customize-tools) |
+| `get-login-profile` | Retrieve the authenticated login profile, current workspace user, accessible workspaces, and associated users. | [Tool](/guides/tools/customize-tools) |
+| `get-note` | Retrieve one note's content, linked contacts, tags, visibility, author, and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `get-opportunity` | Retrieve one accessible opportunity by its workspace identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Retrieve one accessible project and its custom-field values. | [Tool](/guides/tools/customize-tools) |
+| `get-workflow` | Retrieve one accessible workflow, including its linked resource, template summary, schedule, milestones, steps, outcomes, and subtasks. | [Tool](/guides/tools/customize-tools) |
+| `get-workflow-template` | Retrieve a workflow template with readiness, sequencing, milestones, step scheduling, and included subtask definitions. | [Tool](/guides/tools/customize-tools) |
+| `list-activity` | Return one page of the authenticated user's activity stream, optionally restricted to a contact or linked resource type. | [Tool](/guides/tools/customize-tools) |
+| `list-category-members` | Return one page of entries in a workspace's customizable category, such as contact types, event categories, or investment objectives. | [Tool](/guides/tools/customize-tools) |
+| `list-comments` | Return one page of accessible comments, optionally restricted to a resource and update interval. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-roles` | Return one page of workspace contact role definitions, including available options and removed options still referenced by contacts. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | Return one page of contacts using optional identity, classification, activity status, household title, tags, ordering, and update filters. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-fields` | Return one page of workspace custom field definitions and selectable options, optionally restricted to a document type. | [Tool](/guides/tools/customize-tools) |
+| `list-deleted-contacts` | Return one page of deleted contact identifiers and deletion instants, optionally restricted by deletion time. | [Tool](/guides/tools/customize-tools) |
+| `list-events` | Return one page of accessible calendar events, optionally restricted by linked resource, start dates, update instants, and ordering. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | Return one page of accessible notes with optional linked-resource and update filters. | [Tool](/guides/tools/customize-tools) |
+| `list-opportunities` | Browse one page of accessible opportunities, optionally including closed opportunities and filtering by a linked resource or modification time. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | Browse one page of accessible projects with optional inclusive modification-time bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | Browse workspace tags, optionally limited to contact or note tags. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | Browse one page of accessible tasks with assignment, linked-resource, completion-inclusion, task-kind, creator, and modification-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | Browse workspace teams with their member login profiles. | [Tool](/guides/tools/customize-tools) |
+| `list-user-groups` | Browse workspace visibility groups and their member user IDs, including personal Only Me groups. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | Browse workspace users by active, invited, inactive, legacy, or all statuses. | [Tool](/guides/tools/customize-tools) |
+| `list-workflow-templates` | Browse one page of accessible workflow templates with readiness, sequencing, and classification. | [Tool](/guides/tools/customize-tools) |
+| `list-workflows` | List one page of accessible workflows, optionally filtered by linked resource, workflow status, and inclusive last-update timestamps. | [Tool](/guides/tools/customize-tools) |
+| `remove-contact-from-household` | Remove a contact's association with a household without deleting the contact or household. | [Tool](/guides/tools/customize-tools) |
+| `restore-workflow-step` | Revert the completion status of a live workflow step. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially update a contact's identity, classification, company association, financial values, custom fields, role assignments, and tags without changing omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-event` | Partially modify an event's schedule, content, state, invitees, associations, visibility, and custom fields while preserving omitted properties. | [Tool](/guides/tools/customize-tools) |
+| `update-note` | Partially modify a note's body, contact links, tags, and visibility while preserving omitted properties. | [Tool](/guides/tools/customize-tools) |
+| `update-opportunity` | Modify selected opportunity properties while retaining omitted properties. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Modify selected project properties, preserving omitted properties. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Modify task properties, user assignment, completion, linked resources, and nested subtasks while retaining omitted properties. | [Tool](/guides/tools/customize-tools) |
+| `update-workflow-step-completion` | Complete an active workflow step and optionally apply one of its configured outcomes, including restart or routing effects. | [Tool](/guides/tools/customize-tools) |

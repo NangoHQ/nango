@@ -1,3 +1,139 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-accounts` | Make active accounts available with configurable typed fields, relationship identities and application metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-channels` | Make caller-visible communication channels available with typed fields, relationships and application metadata; visibility belongs to the connection's caller. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make active contacts available with typed configurable fields, structured names, relationships and application metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-object-records` | Make custom object records available with their type, typed field values, relationships and record metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-object-types` | Make the available custom object type catalog available as records keyed by type slug. | [Sync](/guides/syncs/sync-functions) |
+| `sync-emails` | Replicated privacy-filtered email content available to the connection, including permitted HTML and attachment references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-files` | Enumerable workspace file metadata and upload lifecycle state. Excludes app uploads and synced chat attachments omitted by file enumeration; does not contain file bytes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-list-members` | Replicated associations between CRM lists and their account, contact or opportunity members. Each record is one membership edge, not a member entity snapshot. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lists` | Replicated CRM list metadata, including member resource type and specialized APG target purpose. | [Sync](/guides/syncs/sync-functions) |
+| `sync-meetings` | Make active meetings visible to the connection available as privacy-aware records with typed attributes and transcript and note identities. | [Sync](/guides/syncs/sync-functions) |
+| `sync-members` | Make workspace member profiles, roles and underlying user identities available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-messages` | Make channel messages visible to the connection available with privacy-aware text, source-thread context, timestamps and attachment identities. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notes` | Make active notes available with titles, Markdown bodies, record timestamps and associated record identities. | [Sync](/guides/syncs/sync-functions) |
+| `sync-opportunities` | Make active opportunity records available with typed fields, relationships and record metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-senders` | Make email and LinkedIn senders available, including archived senders, health, pacing and ownership. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sequence-enrollments` | Make live and final sequence enrollment history available across the workspace, excluding tests. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sequence-messages` | Make outbound sequence messages and each enrollment's first reply available with engagement metadata and plain-text content, excluding superseded attempts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sequences` | Make sequence identities, sending states and published cadence configuration available as a replicated dataset, including never-published identities. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make live task workflow fields, deadlines, attribution and associations available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `add-list-member` | Associate one existing account, contact or opportunity with a list without moving or recreating the member. | [Tool](/guides/tools/customize-tools) |
+| `add-sequence-enrollment` | Enroll one contact in a published sequence, leaving an existing open enrollment unchanged. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-list-members` | Add up to 25 existing members to one list using the native multiple-ID association operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-list-members` | Remove up to 25 member associations from one list without deleting those entities. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-sequence-enrollments` | Atomically enroll and cancel up to 25 contacts in one sequence with actual per-contact outcomes. | [Tool](/guides/tools/customize-tools) |
+| `cancel-file-upload` | Cancel a pending file upload session, transitioning it to CANCELLED. | [Tool](/guides/tools/customize-tools) |
+| `cancel-sequence-enrollment` | Cancel a contact's currently open enrollment in one sequence, preserving history. | [Tool](/guides/tools/customize-tools) |
+| `create-account` | Create an account with a name, configurable field values, initial associations and optional suppression of metered enrichment. | [Tool](/guides/tools/customize-tools) |
+| `create-account-merge` | Merge two accounts, keep the primary ID and soft-delete the duplicate, with explicit field conflict choices. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact with structured name, email addresses, configurable fields and associations, optionally skipping metered enrichment. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-enrichment-run` | Start background enrichment for a contact, or return its existing in-flight run. Results may overwrite values or become suggestions according to workspace policy. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-merge` | Merge two contacts, retaining the primary ID and soft-deleting the duplicate, with optional conflict overrides. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-object-record` | Create a record of a custom object type with field values and initial relationships. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-object-record-merge` | Merge two records of one custom object type, keeping the primary identity and soft-deleting the duplicate. | [Tool](/guides/tools/customize-tools) |
+| `create-email` | Record historical email on CRM timelines without sending it, with explicit privacy, threading and optional participant record creation. | [Tool](/guides/tools/customize-tools) |
+| `create-file-upload-session` | Create a pending file upload session for a caller-controlled byte transfer, including knowledge-staging and email-attachment purposes. | [Tool](/guides/tools/customize-tools) |
+| `create-list` | Create an account, contact or opportunity list, optionally with initial members or the specialized account-prioritization target purpose. | [Tool](/guides/tools/customize-tools) |
+| `create-meeting` | Record a past meeting, optionally attaching a completed transcript file and allowing attendee-related CRM record creation. | [Tool](/guides/tools/customize-tools) |
+| `create-note` | Create a titled Markdown note and optionally associate it with CRM records. The author is the API key owner. | [Tool](/guides/tools/customize-tools) |
+| `create-opportunity` | Create an opportunity for an account, with a required name and optional fields and initial relationships. | [Tool](/guides/tools/customize-tools) |
+| `create-opportunity-merge` | Merge two opportunities belonging to the same account, retaining the primary ID and soft-deleting the duplicate. | [Tool](/guides/tools/customize-tools) |
+| `create-sequence-test` | Start asynchronous no-send composition test using one contact's real data; creates drafts and may consume model credits. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create an assigned task with workflow status, optional deadline and account or opportunity associations. | [Tool](/guides/tools/customize-tools) |
+| `delete-account` | Move an account to recoverable trash without deleting its associated contacts, tasks or notes. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Move a contact into recoverable trash. | [Tool](/guides/tools/customize-tools) |
+| `delete-custom-object-record` | Move a custom object record to the trash. This is recoverable soft deletion, not permanent removal. | [Tool](/guides/tools/customize-tools) |
+| `delete-list` | Move a list to trash without deleting its member accounts, contacts or opportunities. Restorable from the Lightfield UI. | [Tool](/guides/tools/customize-tools) |
+| `delete-meeting` | Move one meeting to recoverable trash. Only meeting participants and workspace administrators with edit access may do this. | [Tool](/guides/tools/customize-tools) |
+| `delete-note` | Move a note to recoverable trash, leaving its identity available for restoration. | [Tool](/guides/tools/customize-tools) |
+| `delete-opportunity` | Move an opportunity to trash without deleting associated tasks, notes or meetings. | [Tool](/guides/tools/customize-tools) |
+| `delete-sequence-draft` | Discard a reviewed open draft revision; also delete the sequence if never published. | [Tool](/guides/tools/customize-tools) |
+| `delete-task` | Move a task to recoverable trash, not permanent deletion. | [Tool](/guides/tools/customize-tools) |
+| `disable-sequence` | Pause a published sequence's sending without removing enrollments. | [Tool](/guides/tools/customize-tools) |
+| `enable-sequence` | Enable sending for a published sequence and existing enrollments. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get the current account by its Lightfield ID, including configurable typed fields and relationships. | [Tool](/guides/tools/customize-tools) |
+| `get-account-definitions` | Get system and custom account field definitions, select options, pipelines and relationship metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-account-enrichment-run` | Retrieve the current state and target fields of an account enrichment run. | [Tool](/guides/tools/customize-tools) |
+| `get-api-key-validation` | Validate the connection's current API key and return its subject, credential family and granted public scopes. | [Tool](/guides/tools/customize-tools) |
+| `get-channel` | Get one communication channel visible to the caller by its Lightfield ID. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Retrieve a current contact by ID with typed fields and relationships. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-definitions` | Get system/custom contact field definitions, select options, pipelines and relationship metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-enrichment-run` | Retrieve the current status and target fields of a contact enrichment run without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-object-definitions` | Get the available fields, select options, pipelines, and relationships for one custom object type. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-object-record` | Get one custom object record by its type and ID, including typed fields and relationships. | [Tool](/guides/tools/customize-tools) |
+| `get-email` | Retrieve one email with the content and attachment references permitted by the caller's privacy access. | [Tool](/guides/tools/customize-tools) |
+| `get-file` | Retrieve file metadata and upload status by ID, including accessible app-uploaded files omitted from enumeration. | [Tool](/guides/tools/customize-tools) |
+| `get-file-download-url` | Obtain a temporary download link for a completed, accessible file, including permitted synced email attachments. | [Tool](/guides/tools/customize-tools) |
+| `get-list` | Retrieve one list's metadata by ID. Members are available through separate list-member collection tools. | [Tool](/guides/tools/customize-tools) |
+| `get-meeting` | Get the latest available meeting record and its caller-specific visibility and related transcript IDs. | [Tool](/guides/tools/customize-tools) |
+| `get-meeting-definitions` | Get field types, writable flags, select configuration and relationship definitions for meetings. | [Tool](/guides/tools/customize-tools) |
+| `get-member` | Get a workspace member's profile, role and underlying user identity. | [Tool](/guides/tools/customize-tools) |
+| `get-merge` | Get current status and retained/duplicate identities for a merge operation. | [Tool](/guides/tools/customize-tools) |
+| `get-message` | Get a channel message's visible text, source context, timestamps and related attachment IDs. | [Tool](/guides/tools/customize-tools) |
+| `get-note` | Get a note's title, Markdown body, associations and record metadata by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-note-definitions` | Get note field types, writable flags, type configuration and relationship definitions. | [Tool](/guides/tools/customize-tools) |
+| `get-opportunity` | Get one opportunity by ID, including typed fields and relationship IDs. | [Tool](/guides/tools/customize-tools) |
+| `get-opportunity-definitions` | Get opportunity field and relationship definitions, including select options and pipeline ownership. | [Tool](/guides/tools/customize-tools) |
+| `get-sender` | Get a sender's current health, pacing, ownership, channel and archive status, including archived senders. | [Tool](/guides/tools/customize-tools) |
+| `get-sequence` | Read current published sequence configuration and sending state, excluding unpublished edits. | [Tool](/guides/tools/customize-tools) |
+| `get-sequence-draft` | Read the shared open sequence draft, its revision token and warnings about publishing to existing enrollments. | [Tool](/guides/tools/customize-tools) |
+| `get-sequence-enrollment` | Read current or historical enrollment position, activity and next-send estimate, excluding tests. | [Tool](/guides/tools/customize-tools) |
+| `get-sequence-message` | Read outbound sequence message or first reply metadata and plain-text content regardless of underlying email privacy. | [Tool](/guides/tools/customize-tools) |
+| `get-sequence-performance` | Read lifetime engagement totals by step type and per step, current enrollments included and tests excluded. | [Tool](/guides/tools/customize-tools) |
+| `get-sequence-test` | Read current test status and ordered per-step composition results without sending. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Read the latest task by ID with workflow fields, deadline, attribution and associations. | [Tool](/guides/tools/customize-tools) |
+| `get-task-definitions` | Read task field types, select options and relationship metadata for validation and interpretation. | [Tool](/guides/tools/customize-tools) |
+| `get-workflow-run-status` | Retrieve the current status of a workflow run using its known identifier. This is a status snapshot, not a request to wait for completion. | [Tool](/guides/tools/customize-tools) |
+| `list-account-field-history` | List one newest-first page of recorded values for an attribute-backed account field. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List one page of active or trashed accounts matching optional field or relationship criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-channels` | List one newest-first page of communication channels visible to the connection's caller. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-field-history` | List one newest-first page of recorded values for an attribute-backed contact field. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of active or trashed contacts matching optional field and relationship criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-object-field-history` | List one newest-first page of recorded values for an attribute-backed field on a custom object record. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-object-records` | List one newest-first page of a custom object's records, optionally narrowed by field and relationship criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-object-types` | List the custom object types available to the connection, alphabetically by object type. | [Tool](/guides/tools/customize-tools) |
+| `list-emails` | Browse one page of emails visible to the connection, newest CRM creation first. Message bodies are excluded. | [Tool](/guides/tools/customize-tools) |
+| `list-files` | Browse one page of enumerable workspace file metadata, newest created first. App uploads and synced chat attachments are excluded. | [Tool](/guides/tools/customize-tools) |
+| `list-list-accounts` | Browse one page of account records belonging to a CRM list, newest account creation first. | [Tool](/guides/tools/customize-tools) |
+| `list-list-contacts` | Browse one page of contact records belonging to a CRM list, newest contact creation first. | [Tool](/guides/tools/customize-tools) |
+| `list-list-opportunities` | Browse one page of opportunity records belonging to a CRM list, newest opportunity creation first. | [Tool](/guides/tools/customize-tools) |
+| `list-lists` | Browse one page of CRM lists, newest created first. | [Tool](/guides/tools/customize-tools) |
+| `list-meetings` | Browse one page of privacy-filtered meetings, active or trashed, newest record creation first. | [Tool](/guides/tools/customize-tools) |
+| `list-members` | Browse one page of workspace members, newest created first. | [Tool](/guides/tools/customize-tools) |
+| `list-messages` | Browse one page of channel messages visible to the caller, optionally filtered, newest record creation first. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | Browse one page of active or trashed notes, optionally filtered, newest creation first. | [Tool](/guides/tools/customize-tools) |
+| `list-opportunity-field-history` | List a page of an opportunity field's recorded values, newest first with consecutive duplicates collapsed. | [Tool](/guides/tools/customize-tools) |
+| `list-senders` | List one page of email and LinkedIn senders, including archived senders unless filtered out. | [Tool](/guides/tools/customize-tools) |
+| `list-sequence-enrollments` | Browse one page of live and historical sequence enrollments, excluding tests. | [Tool](/guides/tools/customize-tools) |
+| `list-sequence-messages` | Browse a page of outbound sequence message metadata and each enrollment's first reply, without content. | [Tool](/guides/tools/customize-tools) |
+| `list-sequence-template-variables` | Discover supported contact, first-account and sender variables for sequence templates. | [Tool](/guides/tools/customize-tools) |
+| `list-sequences` | Browse one page of sequences including never-published ones, with lifecycle, channel and activation-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List one page of live tasks newest created first, optionally filtered by workflow status, title prefix and associations. | [Tool](/guides/tools/customize-tools) |
+| `list-trashed-opportunities` | List one newest-first page of opportunities currently in trash, with optional field and relationship filters. | [Tool](/guides/tools/customize-tools) |
+| `list-trashed-tasks` | Browse a page of tasks currently in recoverable trash. | [Tool](/guides/tools/customize-tools) |
+| `remove-list-member` | Remove one member's association with a list without deleting the member entity. | [Tool](/guides/tools/customize-tools) |
+| `restore-account` | Return a trashed account to active state with the same identity. | [Tool](/guides/tools/customize-tools) |
+| `restore-contact` | Return a trashed contact to active state with the same identity. | [Tool](/guides/tools/customize-tools) |
+| `restore-custom-object-record` | Return a trashed custom object record to active state while retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `restore-email` | Restore a trashed historically logged email to active state, retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `restore-meeting` | Restore a trashed meeting to active use without creating a new meeting identity. | [Tool](/guides/tools/customize-tools) |
+| `restore-note` | Restore a trashed note to active use, preserving its identity. | [Tool](/guides/tools/customize-tools) |
+| `restore-opportunity` | Return a trashed opportunity to active state with the same ID. | [Tool](/guides/tools/customize-tools) |
+| `restore-task` | Restore a trashed task to live use with its original identity. | [Tool](/guides/tools/customize-tools) |
+| `update-account` | Partially modify account fields and relationship memberships, including configured pipeline stage membership. | [Tool](/guides/tools/customize-tools) |
+| `update-channel` | Change whether an owned LinkedIn or WhatsApp DM channel appears in the CRM; only its owner may change this setting. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially modify supplied contact fields and relationship memberships, including configured pipeline stage membership. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-object-record` | Partially update a custom object's supplied fields and relationship operations without replacing unspecified record data. | [Tool](/guides/tools/customize-tools) |
+| `update-file-upload-status` | Finalize a pending file after its bytes have been uploaded, optionally verifying an MD5 checksum. | [Tool](/guides/tools/customize-tools) |
+| `update-list` | Partially update list name, description or specialized target purpose without changing membership or member resource type. | [Tool](/guides/tools/customize-tools) |
+| `update-meeting` | Partially update meeting privacy, replace attendees, edit generated prep or summary, or attach and select a canonical transcript. Requires participant or administrator edit access. | [Tool](/guides/tools/customize-tools) |
+| `update-note` | Partially edit a note's title or Markdown body and add or remove related-record associations without replacing unrelated links. | [Tool](/guides/tools/customize-tools) |
+| `update-opportunity` | Partially modify an opportunity's supplied fields and associations, including stage/pipeline membership. | [Tool](/guides/tools/customize-tools) |
+| `update-sender-health` | Clear an eligible sending-related health reason so a sender can be selected for new sends again. | [Tool](/guides/tools/customize-tools) |
+| `update-sender-pacing` | Partially change a sender's pacing settings while retaining omitted settings from its current configuration. Concurrent changes are last-write-wins. | [Tool](/guides/tools/customize-tools) |
+| `update-sequence-from-draft` | Publish the exact reviewed draft revision; enrolled contacts continue on the new version. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially update task fields and singular associations without rewriting omitted data. | [Tool](/guides/tools/customize-tools) |

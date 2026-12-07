@@ -16,7 +16,6 @@ import {
 } from '@/components/ui/Sidebar';
 import { OverdueInvoiceAlert } from '@/features/Billing/OverdueInvoiceAlert';
 import { useDismissAgentGettingStarted } from '@/hooks/useAgentGettingStarted';
-import { useCanUseAgentPlayground } from '@/hooks/useCanUseAgentPlayground';
 import { useMeta } from '@/hooks/useMeta';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useApiGetOverdueInvoices, useCurrentPlan } from '@/hooks/usePlan';
@@ -48,19 +47,18 @@ export const AppSidebar: React.FC = () => {
     const { data: environmentData } = useCurrentPlan(env);
     const plan = environmentData?.plan;
     const { can } = usePermissions();
-    const showPlayground = useCanUseAgentPlayground();
 
     const items = useMemo<SidebarItem[]>(() => {
         return [
             { title: 'Catalog', url: `/${env}/catalog`, icon: LibraryBig },
-            showPlayground ? { title: 'Playground', url: `/${env}/playground`, icon: Bot } : null,
+            { title: 'Playground', url: `/${env}/playground`, icon: Bot },
             { title: 'Integrations', url: `/${env}/integrations`, icon: Blocks },
             { title: 'Connections', url: `/${env}/connections`, icon: Plug },
             { title: 'Logs', url: `/${env}/logs`, icon: List },
             { title: 'Metrics', url: `/${env}`, icon: BarChart3, exact: true },
             { title: 'Environment settings', url: `/${env}/environment-settings`, icon: Cog }
-        ].filter((item) => item !== null);
-    }, [env, showPlayground]);
+        ];
+    }, [env]);
 
     const gettingStartedUrl = `/${env}/getting-started`;
     const showGettingStartedItem = Boolean(meta && showGettingStarted && !meta.gettingStartedDismissed);

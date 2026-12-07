@@ -1,3 +1,30 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-groups` | Make account group identity, lifecycle, provisioning, membership counts, and current risk reporting available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-phishing-campaigns` | Make phishing campaign reporting records available as a replicated dataset, including target groups, scheduling descriptors, test references, and latest results. | [Sync](/guides/syncs/sync-functions) |
+| `sync-phishing-recipient-results` | Make standard and callback recipient-level phishing outcomes available with security-test and user references and recorded event instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-phishing-security-tests` | Make standard and callback phishing security-test reporting available as records with parent campaign references and aggregate outcomes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-policies` | Make uploaded training-policy metadata available as a replicated dataset, retaining provider status codes and language metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-store-purchases` | Make purchased training-content metadata available as a replicated dataset with publisher, retirement, publication, and purchase information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-training-campaigns` | Make training campaign targets, content references, schedule descriptors, enrollment settings, and available completion percentages accessible as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-training-enrollments` | Make training enrollment assignments, user and campaign references, completion outcomes, and available scores accessible as a replicated dataset, including archived-user assignments where available. | [Sync](/guides/syncs/sync-functions) |
+| `get-account` | Get the connected account's subscription, licensed seats, administrators, domains, and current risk score. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get a group's identity, lifecycle, provisioning reference, membership count, and current risk score. | [Tool](/guides/tools/customize-tools) |
+| `get-phishing-campaign` | Get one phishing campaign, including the callback-campaign reporting variant when selected. | [Tool](/guides/tools/customize-tools) |
+| `get-phishing-recipient-result` | Get an individual recipient's results within a specified standard or callback phishing security test. | [Tool](/guides/tools/customize-tools) |
+| `get-phishing-security-test` | Get one standard or callback phishing security test and its aggregate results. | [Tool](/guides/tools/customize-tools) |
+| `get-policy` | Get the reporting metadata of one uploaded training policy. | [Tool](/guides/tools/customize-tools) |
+| `get-store-purchase` | Get one purchased training-content record, including publisher, retirement, and publication metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-training-campaign` | Get one training campaign's targeting, content references, schedule, enrollment settings, and completion reporting. | [Tool](/guides/tools/customize-tools) |
+| `get-training-enrollment` | Get one training assignment's user, campaign reference, lifecycle, completion, and policy-acknowledgment reporting. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a user's workforce, lifecycle, group membership, and current risk reporting profile by user ID. | [Tool](/guides/tools/customize-tools) |
+| `list-group-members` | List one page of users belonging to a specified group. | [Tool](/guides/tools/customize-tools) |
+| `list-group-risk-scores` | List one page of dated risk-score observations for a group, using six months or the entire available history. | [Tool](/guides/tools/customize-tools) |
+| `list-phishing-campaigns` | List one page of phishing campaigns with lifecycle, scheduling descriptors, group targets, and latest risk results. | [Tool](/guides/tools/customize-tools) |
+| `list-policies` | List one page of uploaded training policies and their provider status and language metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-store-purchases` | List one page of purchased training content and its publication, retirement, and publisher metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-training-campaigns` | List one page of training campaigns, with a choice to include completion percentages at the provider's smaller page bound. | [Tool](/guides/tools/customize-tools) |
+| `list-training-enrollments` | List one page of training assignments and completion outcomes, optionally narrowed by campaign, purchased content, or user. | [Tool](/guides/tools/customize-tools) |
+| `list-user-risk-scores` | List dated risk-score observations for one user, within the provider's limit of up to 1,000 available records. | [Tool](/guides/tools/customize-tools) |

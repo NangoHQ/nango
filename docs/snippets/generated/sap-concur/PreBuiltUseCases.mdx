@@ -1,3 +1,108 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-allocations` | Allocation records for a configured report expense, with percentages, amounts, ledger codes and configured custom fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-attendees` | Accessible attendee records with owner identity, names, spend totals, annual exceptions and configured custom fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-expected-expenses` | Expected-expense records belonging to a configured travel request, including planned costs, transaction instants and remaining travel business details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-expense-itemizations` | Make the itemizations of a selected expense available as records in traveler context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-expense-report-comments` | Make a selected report's comments available as a report-keyed record containing its comment collection, using company/system-user authority. | [Sync](/guides/syncs/sync-functions) |
+| `sync-expenses` | Expense entries for a configured report, including amounts, lifecycle flags, custom fields and additional expense business details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-financial-transactions` | Financial documents available in the READY processing collection for a configured document type, with exact structured financial business content. This is not a complete historical ledger. | [Sync](/guides/syncs/sync-functions) |
+| `sync-first-level-list-items` | Make first-level items of a selected company list available as records. Deeper connected-list descendants are not included. | [Sync](/guides/syncs/sync-functions) |
+| `sync-image-only-receipts` | Make one user's Receipts v4 image-only receipt metadata available as records, excluding binary image content and expense-report attachments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lists` | Make configured company lists available as records with category, display/search settings and management restrictions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payment-requests` | Make invoice payment request summaries available as replicated records, including historical deleted flags, invoice references and financial status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-receipts` | Make one user's structured receipts submitted through Receipts v4 available as records. Does not include every Concur receipt, expense entry data, or binary image content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-requests` | Make a traveler's Concur Request headers available as replicated records, preserving workflow state and local trip dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-spend-users` | Make company Spend user profiles available as replicated records with reimbursement configuration, roles and custom fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-trips` | Make company trip records available as a replicated dataset of core itinerary metadata and booking references. Historical trip discovery is limited to the provider's six-month availability. Ongoing changes require externally configured Concur itinerary event delivery. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Company user identity profiles, including active status, login, core name/email data, identity timestamps and available enterprise/SAP business attributes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vendors` | Make Invoice vendor address records available as a replicated vendor master dataset. | [Sync](/guides/syncs/sync-functions) |
+| `acknowledge-financial-transaction` | Acknowledge one financial document and remove it from the ready queue when successful. | [Tool](/guides/tools/customize-tools) |
+| `approve-expense-report` | Advance an expense report to its next workflow step using company-level authorization, including reports at a system step. This is not a promise of final approval or payment. | [Tool](/guides/tools/customize-tools) |
+| `approve-request` | Advance a Request to its next approval step as an approver, processor or TMC agent. | [Tool](/guides/tools/customize-tools) |
+| `approve-request-external-validation` | Advance a Request from an external-system validation step using dedicated external workflow authority. | [Tool](/guides/tools/customize-tools) |
+| `archive-request` | Close a Request into its archived lifecycle state while preserving its identity. | [Tool](/guides/tools/customize-tools) |
+| `batch-acknowledge-financial-transactions` | Acknowledge receipt of up to 100 financial documents of one type and remove successfully acknowledged documents from the ready queue. | [Tool](/guides/tools/customize-tools) |
+| `batch-confirm-financial-payments` | Record payment-processing results and clearing references for up to 100 expense financial documents. Does not initiate payments. | [Tool](/guides/tools/customize-tools) |
+| `batch-confirm-financial-postings` | Send ERP posting success or failure and audit messages for up to 100 financial documents of one type. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-vendors` | Create up to 100 vendor address records through the native vendor collection operation and return the provider's processing results. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-vendors` | Update up to 100 vendor address records through the native vendor collection operation using complete desired payment/address settings. | [Tool](/guides/tools/customize-tools) |
+| `cancel-request` | Cancel a Request and its attached itineraries according to the current user's available workflow actions. | [Tool](/guides/tools/customize-tools) |
+| `cancel-trip` | Cancel all segments in an itinerary while retaining the trip record and its identity. On-behalf-of cancellation requires registered supplier/TMC access and administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `confirm-financial-payment` | Record one expense document's payment processing result and clearing details in SAP Concur without initiating a payment. | [Tool](/guides/tools/customize-tools) |
+| `confirm-financial-posting` | Record one document's ERP posting result and optional ERP references and audit messages in SAP Concur. | [Tool](/guides/tools/customize-tools) |
+| `create-attendee` | Create an attendee with the company's configured duplicate checks. Administrator authority is needed to select another owner. | [Tool](/guides/tools/customize-tools) |
+| `create-expected-expense` | Create a planned expense attached to a travel request, with a cost, transaction instant and optional travel segment details. | [Tool](/guides/tools/customize-tools) |
+| `create-expense-report` | Create an expense report header for a traveler or proxy without submitting it for approval. | [Tool](/guides/tools/customize-tools) |
+| `create-expense-report-comment` | Create a new report-header comment as the system user using a company connection. | [Tool](/guides/tools/customize-tools) |
+| `create-list` | Create a configured company list, optionally categorized and managed by this application. Requires a Configuration Administrator and Professional Edition; Standard Edition list creation is unsupported. | [Tool](/guides/tools/customize-tools) |
+| `create-list-item` | Create a company list item at the first level or beneath a parent identified by ID or long code. Requires Configuration Administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `create-receipt` | Submit structured receipt data for a user with an optional image. Concur generates an image when none is supplied; success means accepted creation, not completed processing. | [Tool](/guides/tools/customize-tools) |
+| `create-request` | Create a Concur Request, including travel, authorization, budget or child-Request header information, without initiating approval. | [Tool](/guides/tools/customize-tools) |
+| `create-trip` | Create a trip itinerary with core booking, passenger, and travel-segment data. Creating for another traveler requires the documented supplier/TMC registration and administrative authority. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a user's company identity profile with core identity, email and optional enterprise/SAP identifiers. Does not provision all product-specific roles or entitlements. | [Tool](/guides/tools/customize-tools) |
+| `create-vendor` | Create one vendor address record in the Invoice vendor master. | [Tool](/guides/tools/customize-tools) |
+| `delete-expense` | Delete one expense entry from an unsubmitted report. No recovery or restoration capability is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-expense-report` | Delete an unsubmitted expense report. Recovery of the deleted report is not established by this API. | [Tool](/guides/tools/customize-tools) |
+| `delete-list-item` | Delete a list item from every list that contains it, also deleting its children in connected lists. No restore capability is established. | [Tool](/guides/tools/customize-tools) |
+| `delete-request` | Delete an existing Request rather than canceling or archiving it. Restoration is not established by the API. | [Tool](/guides/tools/customize-tools) |
+| `download-image-only-receipt` | Download the stored image or PDF for an image-only receipt submitted through Receipts v4. | [Tool](/guides/tools/customize-tools) |
+| `download-receipt-image` | Download the image or PDF generated by or uploaded with a Receipts v4 e-receipt. Images created through v3 or attached to reports are not covered. | [Tool](/guides/tools/customize-tools) |
+| `get-allocation` | Get an expense allocation, including its amounts, percentage, ledger codes, and configured custom fields. | [Tool](/guides/tools/customize-tools) |
+| `get-attendee` | Get an attendee's current or specified historical version, optionally including a deleted attendee. | [Tool](/guides/tools/customize-tools) |
+| `get-expense` | Get details of a report expense, including reimbursement amounts, exception and receipt flags, custom fields and related business data. | [Tool](/guides/tools/customize-tools) |
+| `get-expense-report` | Get an expense report header, including its owner, approval and payment states, dates, and monetary totals. | [Tool](/guides/tools/customize-tools) |
+| `get-financial-transaction` | Get one financial document by type and ID, optionally requiring that it remains ready for processing. Requires a company connection. | [Tool](/guides/tools/customize-tools) |
+| `get-image-only-receipt` | Get metadata for an image-only receipt submitted through Receipts v4. This does not retrieve images attached to expense reports. | [Tool](/guides/tools/customize-tools) |
+| `get-list` | Get a configured company list, including category, display settings, and management restrictions. | [Tool](/guides/tools/customize-tools) |
+| `get-list-item` | Get a list item's value, code, hierarchy position and list memberships. | [Tool](/guides/tools/customize-tools) |
+| `get-purchase-order` | Get a purchase order with billing and shipping addresses, line items, accounting references and receipt requirements. | [Tool](/guides/tools/customize-tools) |
+| `get-receipt` | Get one e-receipt submitted through Receipts v4, including structured transaction data. This does not retrieve expense entry data or all report attachments. | [Tool](/guides/tools/customize-tools) |
+| `get-request` | Get a Request's header, workflow state, local trip schedule, custom values and available workflow actions. | [Tool](/guides/tools/customize-tools) |
+| `get-spend-user` | Get a user's Spend profile, roles, custom data and optionally the provider's top-1000 approver-limit configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-travel-profile` | Get the connected user's travel profile or an authorized selected user's profile, returning parsed identity and contact information. | [Tool](/guides/tools/customize-tools) |
+| `get-trip` | Get a company's trip itinerary, including core booking, passenger, and travel-segment details. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a company's user identity profile by UUID, including core, enterprise and SAP attributes available to the connection. | [Tool](/guides/tools/customize-tools) |
+| `get-vendor` | Get one vendor address record by its vendor master code and address code. | [Tool](/guides/tools/customize-tools) |
+| `list-allocations` | List allocations belonging to one expense on a report. | [Tool](/guides/tools/customize-tools) |
+| `list-attendees` | List accessible attendees with optional type, external identifier, and owner filters. | [Tool](/guides/tools/customize-tools) |
+| `list-expected-expenses` | List one page of expected expenses attached to a travel request. | [Tool](/guides/tools/customize-tools) |
+| `list-expense-itemizations` | List the itemizations belonging to one expense in traveler context. | [Tool](/guides/tools/customize-tools) |
+| `list-expense-report-comments` | List report header comments using a company/system-user connection, optionally including comments from all report levels. | [Tool](/guides/tools/customize-tools) |
+| `list-expense-report-form-fields` | List configured report fields, their access, validation and list dependencies for an expense report. | [Tool](/guides/tools/customize-tools) |
+| `list-expense-reports-to-approve` | List expense reports a manager can approve, optionally including delegated approvals. | [Tool](/guides/tools/customize-tools) |
+| `list-expenses` | List the expense entries of a known expense report. | [Tool](/guides/tools/customize-tools) |
+| `list-financial-transactions` | List one page of financial documents ready for processing by an external system. Requires a company connection. | [Tool](/guides/tools/customize-tools) |
+| `list-image-only-receipts` | List one page of a user's image-only receipt metadata from Receipts v4, not expense-report attachments. | [Tool](/guides/tools/customize-tools) |
+| `list-list-items` | List one page of first-level items in a specified company list, optionally filtered by value, short code, deletion state and child presence. Does not enumerate deeper levels. | [Tool](/guides/tools/customize-tools) |
+| `list-lists` | List one page of configured company lists with typed filters and sorting. | [Tool](/guides/tools/customize-tools) |
+| `list-payment-requests` | List one page of invoice payment request summaries with invoice, status, vendor and date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-receipts` | List one page of structured receipts submitted through Receipts v4 for a user. The collection is not comprehensive of all receipts in SAP Concur. | [Tool](/guides/tools/customize-tools) |
+| `list-requests` | List one page of Concur Requests for a traveler, approver or TMC agent, filtered by workflow view and approval or modification times. | [Tool](/guides/tools/customize-tools) |
+| `list-spend-users` | List one page of company Spend users with optional supported field comparisons, without requiring callers to construct SCIM filters. | [Tool](/guides/tools/customize-tools) |
+| `list-trips` | List one page of company trip references available through Concur's six-month historical itinerary lookup, optionally filtered by trip end dates. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of company user identity profiles. Requires a company-level connection. | [Tool](/guides/tools/customize-tools) |
+| `list-vendors` | List one page of vendor address records, optionally matching master codes, names, tax information, address fields or custom values. | [Tool](/guides/tools/customize-tools) |
+| `recall-expense-report` | Move an expense report to an unsubmitted state as a traveler or authorized proxy using a user-level connection. | [Tool](/guides/tools/customize-tools) |
+| `recall-request` | Return a Request from its approval workflow to the traveler, usually so its content can be edited. | [Tool](/guides/tools/customize-tools) |
+| `restore-request` | Get back an archived Request using its reopen workflow action. | [Tool](/guides/tools/customize-tools) |
+| `search-users` | Find company user identities matching email, login, active state or an advanced identity filter expression. | [Tool](/guides/tools/customize-tools) |
+| `send-back-expense-report` | Send an expense report back to its owner with a required explanation using company-level workflow authorization. | [Tool](/guides/tools/customize-tools) |
+| `send-back-request` | Reject the current approval step and send a Request back to its traveler, optionally adding a visible explanation. | [Tool](/guides/tools/customize-tools) |
+| `send-back-request-external-validation` | Reject an external-system validation step and send the Request back to the traveler with an optional visible explanation. | [Tool](/guides/tools/customize-tools) |
+| `submit-expense-report` | Submit an unsubmitted expense report for approval using an authorized company-level or user-level connection. | [Tool](/guides/tools/customize-tools) |
+| `submit-request` | Initiate the approval workflow for an existing Request. | [Tool](/guides/tools/customize-tools) |
+| `update-allocation` | Replace the custom-field array of a report allocation for the specified expense associations, without changing its amount or percentage. | [Tool](/guides/tools/customize-tools) |
+| `update-attendee` | Modify supplied attendee name, company, external identifier, or configured custom fields without changing omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-expense` | Update the limited supported fields of a submitted or unsubmitted report expense before Paid status. Requires company-level authentication; rejecting an entry can move it into an addendum report. | [Tool](/guides/tools/customize-tools) |
+| `update-list` | Partially update a company's list name, display/search settings, or managed state. Requires Configuration Administrator authority; managed restrictions apply. | [Tool](/guides/tools/customize-tools) |
+| `update-list-item` | Partially update a list item's short code or value while preserving omitted fields. Requires Configuration Administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `update-purchase-order` | Replace the writable content of an existing purchase order with a complete order definition, including line items and addresses. | [Tool](/guides/tools/customize-tools) |
+| `update-request` | Partially edit supported Request content without changing workflow status; null explicitly clears a field. | [Tool](/guides/tools/customize-tools) |
+| `update-submitted-expense-report` | Use company-level authority to edit the limited permitted header fields of a submitted expense report before Paid status. The same limited edit also works on unsubmitted reports. | [Tool](/guides/tools/customize-tools) |
+| `update-unsubmitted-expense-report` | Partially modify an unsubmitted expense report header, optionally propagating configured header changes to expenses, itemizations and allocations. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially update a user's identity, active status, emails, and enterprise/SAP identifiers. Omitted fields remain unchanged; supplied emails replace the complete email collection. | [Tool](/guides/tools/customize-tools) |
+| `update-vendor` | Update one vendor address record by its vendor/address code pair, including explicit clearing of the buyer account number. | [Tool](/guides/tools/customize-tools) |
+| `upload-image-only-receipt` | Upload one image or PDF as a new image-only receipt for a user. Success acknowledges asynchronous acceptance, not completed processing. | [Tool](/guides/tools/customize-tools) |
