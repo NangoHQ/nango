@@ -16060,6 +16060,7 @@ elevenlabs:
     webhook_allowed_query_params:
         - nangoConnectionId
     docs: https://nango.dev/docs/integrations/all/elevenlabs
+    docs_connect: https://nango.dev/docs/integrations/all/elevenlabs/connect
     credentials:
         apiKey:
             type: string
@@ -19043,6 +19044,7 @@ fireflies:
     webhook_allowed_query_params:
         - nangoConnectionId
     docs: https://nango.dev/docs/integrations/all/fireflies
+    docs_connect: https://nango.dev/docs/integrations/all/fireflies/connect
     credentials:
         apiKey:
             type: string
