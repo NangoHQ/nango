@@ -3311,7 +3311,7 @@
         },
         "outlook": {
             "file": "catalog/outlook.json",
-            "sha256": "679faec500201264c64da370c0ebf79f412cc6a6512616f694cb425f85fdebf1",
+            "sha256": "2007f0cf9eaf26e29c23acb70b53d2743c409f9c3ad492501127a0e00ed52531",
             "counts": {
                 "actions": 30,
                 "syncs": 4,

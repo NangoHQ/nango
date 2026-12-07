@@ -1246,7 +1246,7 @@
                 "ActionInput_outlook_downloadmessageattachment",
                 "ActionOutput_outlook_downloadmessageattachment"
             ],
-            "version": "1.0.1",
+            "version": "1.0.2",
             "json_schema": {
                 "definitions": {
                     "ActionInput_outlook_downloadmessageattachment": {
