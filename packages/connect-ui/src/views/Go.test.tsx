@@ -286,6 +286,31 @@ describe('Go', () => {
             // Back returns to the credentials form.
             await expect.element(page.getByRole('heading', { name: 'Connect GitHub' })).toBeInTheDocument();
         });
+
+        it('says the credentials were rejected', async () => {
+            await renderError();
+
+            await expect.element(page.getByText("GitHub didn't accept these credentials. Check them and try again.")).toBeInTheDocument();
+        });
+
+        it('offers Close instead of Try again when the connection limit is reached', async () => {
+            auth.mockRejectedValue(new AuthError('Resource capped', 'resource_capped'));
+            await renderApp({ route: '/go', seedStore });
+            await submitCredentials();
+
+            await expect.element(page.getByText("This app has reached its connection limit. Contact the app's support team.")).toBeInTheDocument();
+            expect(page.getByRole('button', { name: 'Try again' }).query()).toBeNull();
+            await userEvent.click(page.getByText('Close', { exact: true }));
+            await vi.waitFor(() => expect(triggerClose).toHaveBeenCalledWith('click:close'));
+        });
+
+        it('keeps the generic description for an unknown error', async () => {
+            auth.mockRejectedValue(new Error('Request failed with status code 504'));
+            await renderApp({ route: '/go', seedStore });
+            await submitCredentials();
+
+            await expect.element(page.getByText('Something went wrong while connecting to GitHub. Try again, or check the error details.')).toBeInTheDocument();
+        });
     });
 
     describe('preconfigured credentials (integration_config)', () => {

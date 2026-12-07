@@ -18,6 +18,7 @@ import { opensPopup } from './go/resolveField';
 import { SuccessView } from './go/SuccessView';
 
 import type { PopupIssue } from './go/AuthFormView';
+import type { FailureReason } from './go/FailedView';
 import type { AuthResult } from '@nangohq/frontend';
 
 const generateExternalId = (): string => crypto.randomUUID();
@@ -30,7 +31,7 @@ export const Go: React.FC = () => {
     const [loading, setLoading] = useState(false);
     const [result, setResult] = useState<AuthResult>();
     const [error, setError] = useState<string | null>(null);
-    const [connectionFailed, setConnectionFailed] = useState(false);
+    const [failure, setFailure] = useState<FailureReason | null>(null);
     const [popupIssue, setPopupIssue] = useState<PopupIssue | null>(null);
 
     const integrationConfigFallbackFields = useIntegrationConfigFallbackFields(provider);
@@ -78,10 +79,10 @@ export const Go: React.FC = () => {
         }
     }, [result, setIsDirty]);
     useEffect(() => {
-        if (connectionFailed) {
+        if (failure) {
             telemetry('view:credentials_error');
         }
-    }, [connectionFailed]);
+    }, [failure]);
 
     const apiURL = useGlobal((state) => state.apiURL);
     const allowedCallbackOrigin = useMemo(() => getAllowedCallbackOrigin(apiURL), [apiURL]);
@@ -109,7 +110,7 @@ export const Go: React.FC = () => {
             const fallback = t('go.authorizationFailed');
             const displayMessage = message || fallback;
             setLoading(false);
-            setConnectionFailed(true);
+            setFailure('unknown');
             setError(displayMessage);
             triggerError('connection_validation_failed', displayMessage);
             sendAck(evt);
@@ -182,27 +183,24 @@ export const Go: React.FC = () => {
                         triggerError(err.type, errorMsg);
                         return;
                     } else if (err.type === 'connection_test_failed') {
-                        setConnectionFailed(true);
-                        const errorMsg = t('go.invalidCredentials', { provider: displayName });
-                        setError(errorMsg);
-                        triggerError(err.type, errorMsg);
+                        setFailure('credentials');
+                        setError(err.message || null);
+                        triggerError(err.type, t('go.invalidCredentials', { provider: displayName }));
                         return;
                     } else if (err.type === 'connection_validation_failed') {
-                        setConnectionFailed(true);
+                        setFailure('credentials');
                         const errorMsg = err.message || t('go.invalidCredentials', { provider: displayName });
-                        setError(errorMsg);
+                        setError(err.message || null);
                         triggerError(err.type, errorMsg);
                         return;
                     } else if (err.type === 'resource_capped') {
-                        setConnectionFailed(true);
-                        const errorMsg = t('go.resourceCapped');
-                        setError(errorMsg);
-                        triggerError(err.type, errorMsg);
+                        setFailure('limit');
+                        triggerError(err.type, t('go.resourceCapped'));
                         return;
                     }
                 }
 
-                setConnectionFailed(true);
+                setFailure('unknown');
                 const errorMsg = err instanceof Error ? err.message : 'Unknown error';
                 setError(errorMsg);
                 triggerError(err instanceof AuthError ? err.type : 'unknown_error', errorMsg);
@@ -236,14 +234,15 @@ export const Go: React.FC = () => {
         return <SuccessView displayName={displayName} integration={integration} />;
     }
 
-    if (connectionFailed) {
+    if (failure) {
         return (
             <FailedView
                 displayName={displayName}
                 error={error}
                 integration={integration}
+                reason={failure}
                 onRetry={() => {
-                    setConnectionFailed(false);
+                    setFailure(null);
                     setError(null);
                 }}
             />

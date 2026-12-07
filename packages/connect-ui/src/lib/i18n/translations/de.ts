@@ -28,6 +28,7 @@ const de: Translation = {
         description: 'Im nächsten Schritt melden Sie sich dort an.',
         search: 'Apps suchen',
         noResults: 'Keine Apps passen zu „{query}“',
+        noResultsDescription: 'Prüfen Sie die Schreibweise oder leeren Sie die Suche, um alle Apps zu sehen.',
         noIntegrations: 'Keine Apps zum Verbinden',
         noIntegrationsDescription:
             'Diese App hat noch keine Integrationen eingerichtet. Wenden Sie sich an ihren Support, wenn Sie hier welche erwartet haben.',
@@ -57,6 +58,8 @@ const de: Translation = {
         successDescriptionTab: 'Sie können diesen Tab schließen und zur App zurückkehren.',
         failedTitle: '{provider} konnte nicht verbunden werden',
         failedDescription: 'Beim Verbinden mit {provider} ist ein Fehler aufgetreten. Versuchen Sie es erneut oder prüfen Sie die Fehlerdetails.',
+        failedCredentialsDescription: '{provider} hat diese Zugangsdaten nicht akzeptiert. Prüfen Sie sie und versuchen Sie es erneut.',
+        failedLimitDescription: 'Diese App hat ihr Verbindungslimit erreicht. Wenden Sie sich an das Support-Team der App.',
         copyErrorDetails: 'Fehlerdetails kopieren',
         showErrorDetails: 'Fehlerdetails anzeigen',
         hideErrorDetails: 'Fehlerdetails ausblenden',

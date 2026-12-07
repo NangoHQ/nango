@@ -5,17 +5,32 @@ import { Button, CopyButton, LinkButton } from '@nangohq/design-system';
 
 import { Screen } from '@/components/Screen';
 import { IntegrationTile } from '@/components/Tile';
+import { triggerClose } from '@/lib/events';
 import { useI18n } from '@/lib/i18n';
 import { compactErrorDisplay } from '@/lib/utils';
 
 import type { Integration } from './formDefinition';
 
+export type FailureReason = 'credentials' | 'limit' | 'unknown';
+
+function describeFailure(reason: FailureReason, t: ReturnType<typeof useI18n>['t'], provider: string): string {
+    switch (reason) {
+        case 'credentials':
+            return t('go.failedCredentialsDescription', { provider });
+        case 'limit':
+            return t('go.failedLimitDescription');
+        case 'unknown':
+            return t('go.failedDescription', { provider });
+    }
+}
+
 export const FailedView: React.FC<{
     integration: Integration;
     displayName: string;
+    reason: FailureReason;
     error: string | null;
     onRetry: () => void;
-}> = ({ integration, displayName, error, onRetry }) => {
+}> = ({ integration, displayName, reason, error, onRetry }) => {
     const { t } = useI18n();
     const [showErrorDetails, setShowErrorDetails] = useState(false);
     const details = error ? compactErrorDisplay(error) : null;
@@ -23,12 +38,18 @@ export const FailedView: React.FC<{
     return (
         <Screen
             action={
-                <Button size="lg" variant="secondary" onClick={onRetry}>
-                    {t('common.tryAgain')}
-                </Button>
+                reason === 'limit' ? (
+                    <Button size="lg" variant="secondary" onClick={() => triggerClose('click:close')}>
+                        {t('common.close')}
+                    </Button>
+                ) : (
+                    <Button size="lg" variant="secondary" onClick={onRetry}>
+                        {t('common.tryAgain')}
+                    </Button>
+                )
             }
             back={{ onClick: onRetry }}
-            description={t('go.failedDescription', { provider: displayName })}
+            description={describeFailure(reason, t, displayName)}
             tile={<IntegrationTile logo={integration.logo} name={displayName} status="error" />}
             title={t('go.failedTitle', { provider: displayName })}
         >
