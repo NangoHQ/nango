@@ -44,6 +44,10 @@ describe('hasToolMeta', () => {
         expect(hasToolMeta({ tags: { destructive_hint: 'false' } })).toBe(false);
     });
 
+    it('is true for instructions alone', () => {
+        expect(hasToolMeta({ tags: {}, instructions: 'Confirm first.' })).toBe(true);
+    });
+
     it('is true for a custom tag alone', () => {
         expect(hasToolMeta({ tags: { category: 'crm' } })).toBe(true);
     });
