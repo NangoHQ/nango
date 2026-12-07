@@ -15,7 +15,8 @@ export const EnvironmentAccessSelect: React.FC<{
     role: Role;
     value: number[];
     onChange: (value: number[]) => void;
-}> = ({ role, value, onChange }) => {
+    disabled?: boolean;
+}> = ({ role, value, onChange, disabled = false }) => {
     const { data: meta } = useMeta();
     const environments = meta?.data.environments;
 
@@ -49,6 +50,7 @@ export const EnvironmentAccessSelect: React.FC<{
             options={options}
             selected={selected}
             loading={!environments}
+            disabled={disabled}
             searchPlaceholder="Search environments"
             emptyText="No environments found."
             onValueChange={(next) => onChange(next.map(Number))}
