@@ -19,8 +19,8 @@ export const ThemePendingSpinner: React.FC = () => {
 
     return (
         // The dialog's own loading view announces the load; a status role here would announce it twice.
-        <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <Spinner className="size-8 text-icon-secondary" />
+        <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center pointer-events-none text-icon-secondary">
+            <Spinner size="2xl" />
         </div>
     );
 };
