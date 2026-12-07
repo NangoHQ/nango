@@ -1,4 +1,4 @@
-import { ArrowUpRight, CircleAlert, Clock10 } from 'lucide-react';
+import { AppWindow, CircleAlert, TimerOff } from 'lucide-react';
 import { useMount } from 'react-use';
 
 import { APIError } from '@/lib/api';
@@ -20,7 +20,7 @@ export const ErrorFallback: React.FC<{ error?: unknown }> = ({ error }) => {
     });
 
     if (expired) {
-        return <Screen centered description={t('status.expiredDescription')} tile={<IconTile icon={Clock10} />} title={t('status.expiredTitle')} />;
+        return <Screen centered description={t('status.expiredDescription')} tile={<IconTile icon={TimerOff} />} title={t('status.expiredTitle')} />;
     }
     return <Screen centered description={t('status.errorDescription')} tile={<IconTile icon={CircleAlert} />} title={t('status.errorTitle')} />;
 };
@@ -47,7 +47,7 @@ export const OpenedDirectly: React.FC = () => {
             centered
             hideHeader
             description={t('status.openedDirectlyDescription')}
-            tile={<IconTile icon={ArrowUpRight} />}
+            tile={<IconTile icon={AppWindow} />}
             title={t('status.openedDirectlyTitle')}
         />
     );

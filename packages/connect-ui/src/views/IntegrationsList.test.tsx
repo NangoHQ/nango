@@ -94,6 +94,7 @@ describe('IntegrationsList', () => {
         await userEvent.type(page.getByRole('searchbox', { name: 'Search apps' }), 'zzz');
 
         await expect.element(page.getByText('No apps match "zzz"')).toBeInTheDocument();
+        await expect.element(page.getByText('Check the spelling, or clear the search to see every app.')).toBeInTheDocument();
     });
 
     it('shows the empty state when the environment has no integrations', async () => {

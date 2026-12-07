@@ -1,6 +1,6 @@
 import { QueryErrorResetBoundary, useSuspenseQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
-import { ArrowRight, CircleAlert, Inbox, Search } from 'lucide-react';
+import { ArrowRight, CircleAlert, Inbox, Search, SearchX } from 'lucide-react';
 import { Suspense, useEffect, useMemo, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useEffectOnce } from 'react-use';
@@ -107,7 +107,15 @@ const Integrations: React.FC = () => {
                     ))}
                 </ul>
             ) : (
-                <p className="text-center text-ds-sm text-text-secondary">{t('integrationsList.noResults', { query: query.trim() })}</p>
+                <div className="flex-1 flex flex-col items-center justify-center gap-2 px-6 pb-16 text-center">
+                    <div className="pb-1.5">
+                        <div className="size-10 flex items-center justify-center rounded-ds-sm border-ds-hairline border-border-default bg-surface-panel">
+                            <SearchX aria-hidden="true" className="size-[18px] text-icon-secondary" />
+                        </div>
+                    </div>
+                    <p className="type-text-medium-md text-text-strong">{t('integrationsList.noResults', { query: query.trim() })}</p>
+                    <p className="type-text-regular-sm text-text-secondary">{t('integrationsList.noResultsDescription')}</p>
+                </div>
             )}
         </Screen>
     );
