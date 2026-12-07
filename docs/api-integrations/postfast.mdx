@@ -16,13 +16,13 @@ Connect to PostFast with Nango and see data flow in 2 minutes. PostFast schedule
     Go to [Connections](https://app.nango.dev/dev/connections) -> _Add Test Connection_. Enter your PostFast API key, then save.
     </Step>
     <Step title="Call the PostFast API" id="call-postfast-api">
-    Let's make your first request to the PostFast API: list the social accounts connected to the key's workspace. Replace the placeholders below with your [secret key](https://app.nango.dev/dev/environment-settings), [integration ID](https://app.nango.dev/dev/integrations), and [connection ID](https://app.nango.dev/dev/connections):
+    Let's make your first request to the PostFast API: list the social accounts connected to the key's workspace. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), [integration ID](https://app.nango.dev/dev/integrations), and [connection ID](https://app.nango.dev/dev/connections):
     <Tabs>
         <Tab title="cURL">
 
             ```bash
             curl "https://api.nango.dev/proxy/social-media/my-social-accounts" \
-              -H "Authorization: Bearer <NANGO-SECRET-KEY>" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
               -H "Provider-Config-Key: <INTEGRATION-ID>" \
               -H "Connection-Id: <CONNECTION-ID>"
             ```
@@ -36,7 +36,7 @@ Connect to PostFast with Nango and see data flow in 2 minutes. PostFast schedule
         ```typescript
         import { Nango } from '@nangohq/node';
 
-        const nango = new Nango({ secretKey: '<NANGO-SECRET-KEY>' });
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
 
         const res = await nango.get({
             endpoint: '/social-media/my-social-accounts',
@@ -48,7 +48,7 @@ Connect to PostFast with Nango and see data flow in 2 minutes. PostFast schedule
         ```
         </Tab>
     </Tabs>
-    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connection/get).
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
 
     You're connected! Check the [Logs](https://app.nango.dev/dev/logs) tab in Nango to inspect requests.
     </Step>
