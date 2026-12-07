@@ -32,11 +32,11 @@ export class ProxyResponseFormatError extends Error {
     }
 }
 
-export async function readProxyResponseBody(response: ProxyServiceResponse, maxBytes: number = MAX_MCP_PROXY_RESPONSE_BYTES): Promise<Buffer> {
+export async function readProxyResponseBody(response: ProxyServiceResponse): Promise<Buffer> {
     const contentType = getContentType(response.headers);
     assertSupportedContentType(contentType, response.body);
 
-    const bodyBuffer = await readBoundedBody(response.body, maxBytes);
+    const bodyBuffer = await readBoundedBody(response.body);
     if (!isUtf8(bodyBuffer)) {
         throw new ProxyResponseFormatError(
             'unsupported_response_body',
@@ -54,7 +54,7 @@ export function isProxyResponseJsonMediaType(mediaType: string): boolean {
     return jsonMediaTypes.has(mediaType) || mediaType.endsWith('+json');
 }
 
-async function readBoundedBody(body: ProxyServiceResponse['body'], maxBytes: number): Promise<Buffer> {
+async function readBoundedBody(body: ProxyServiceResponse['body']): Promise<Buffer> {
     const chunks: Buffer[] = [];
     let bodyBytes = 0;
     for await (const unsafeChunk of body) {
@@ -73,11 +73,11 @@ async function readBoundedBody(body: ProxyServiceResponse['body'], maxBytes: num
         }
 
         bodyBytes += buffer.length;
-        if (bodyBytes > maxBytes) {
+        if (bodyBytes > MAX_MCP_PROXY_RESPONSE_BYTES) {
             body.destroy();
             throw new ProxyResponseFormatError(
                 'response_too_large',
-                `The provider response exceeds the ${maxBytes === MAX_MCP_PROXY_RESPONSE_BYTES ? MAX_MCP_PROXY_RESPONSE_SIZE_LABEL : `${Math.round(maxBytes / (1024 * 1024))} MB`} MCP limit. Use the HTTP proxy for large responses.`
+                `The provider response exceeds the ${MAX_MCP_PROXY_RESPONSE_SIZE_LABEL} MCP limit. Use the HTTP proxy for large responses.`
             );
         }
         chunks.push(buffer);

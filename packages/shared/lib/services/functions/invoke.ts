@@ -15,6 +15,7 @@ import type { ResolvedFunction, ResolvedInlineFunction } from './lookup/service.
 import type { FunctionInputValidationError } from './models/validate.js';
 import type { LogContextOrigin } from '@nangohq/logs';
 import type {
+    AgentSessionTask,
     AsyncFunctionResponse,
     ConnectionJobs,
     DBEnvironment,
@@ -74,7 +75,8 @@ export async function invokeFunction({
     orchestrator,
     actor,
     logMeta,
-    operation = { type: 'function', action: 'invoke' }
+    operation = { type: 'function', action: 'invoke' },
+    agentSession
 }: {
     account: DBTeam;
     environment: DBEnvironment;
@@ -91,6 +93,7 @@ export async function invokeFunction({
     /** Added to the operation's meta, next to the input. */
     logMeta?: Record<string, unknown> | undefined;
     operation?: OperationFunction | OperationTool;
+    agentSession?: AgentSessionTask | undefined;
 }): Promise<FunctionInvocation> {
     let logCtx: LogContextOrigin | undefined;
     const result = await tracer.trace('nango.function.invocation', async (span): Promise<Result<FunctionInvocationResult, FunctionInvokeError>> => {
@@ -181,7 +184,8 @@ export async function invokeFunction({
             async: invocationType === 'no_wait',
             retryMax: 0,
             maxConcurrency,
-            logCtx
+            logCtx,
+            agentSession
         });
 
         if (invocation.isErr()) {

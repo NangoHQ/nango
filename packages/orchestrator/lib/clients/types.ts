@@ -2,7 +2,7 @@ import type { PostImmediate } from '../routes/v1/postImmediate.js';
 import type { RecurringEntry } from '../routes/v1/postRecurring.js';
 import type { PostScheduleRun } from '../routes/v1/schedules/postRun.js';
 import type { ScheduleState, TaskState } from '@nangohq/scheduler';
-import type { ConnectionJobs, DBConnection, FunctionTrigger, StoreAgentSessionResult } from '@nangohq/types';
+import type { AgentSessionTask, ConnectionJobs, DBConnection, FunctionTrigger } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { JsonValue, SetOptional } from 'type-fest';
 
@@ -33,7 +33,7 @@ interface ActionArgs {
     activityLogId: string;
     input: JsonValue;
     async: boolean;
-    storeAgentSessionResult?: StoreAgentSessionResult;
+    agentSession?: AgentSessionTask;
 }
 interface WebhookArgs {
     webhookName: string;
@@ -59,6 +59,7 @@ interface FunctionArgs {
     variant?: string;
     trigger: FunctionTrigger;
     async: boolean;
+    agentSession?: AgentSessionTask;
 }
 export type SchedulesReturn = Result<OrchestratorSchedule[]>;
 export type VoidReturn = Result<void, ClientError>;
@@ -208,7 +209,7 @@ export function TaskAction(props: TaskCommonFields & ActionArgs): TaskAction {
         groupMaxConcurrency: props.groupMaxConcurrency,
         ownerKey: props.ownerKey,
         async: props.async,
-        ...(props.storeAgentSessionResult ? { storeAgentSessionResult: props.storeAgentSessionResult } : {}),
+        ...(props.agentSession ? { agentSession: props.agentSession } : {}),
         heartbeatTimeoutSecs: props.heartbeatTimeoutSecs,
         isSync: (): this is TaskSync => false,
         isWebhook: (): this is TaskWebhook => false,
@@ -295,6 +296,7 @@ export function TaskFunction(props: TaskCommonFields & FunctionArgs): TaskFuncti
         groupMaxConcurrency: props.groupMaxConcurrency,
         ownerKey: props.ownerKey,
         async: props.async,
+        ...(props.agentSession ? { agentSession: props.agentSession } : {}),
         heartbeatTimeoutSecs: props.heartbeatTimeoutSecs,
         isSync: (): this is TaskSync => false,
         isWebhook: (): this is TaskWebhook => false,

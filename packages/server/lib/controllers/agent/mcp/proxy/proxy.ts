@@ -4,7 +4,6 @@ import * as z from 'zod/v4';
 import { getProvider } from '@nangohq/shared';
 import { Err, Ok } from '@nangohq/utils';
 
-import { envs } from '../../../../env.js';
 import { trackAgentSessionProxyRequest } from '../../../../services/agentSessionAnalytics.service.js';
 import { resolveSessionConnection } from '../../../../services/agentSessionConnections.service.js';
 import { toolResultForAgent } from '../../../../services/agentSessionResults.service.js';
@@ -105,9 +104,7 @@ export const proxyTool = makeAgentSessionMcpTool({
                     headers: args.headers,
                     body: args.body,
                     actor: { kind: 'session', id: session.id },
-                    logMeta: purpose,
-                    // With nango_query_result a large body is stored and summarized, so it never goes back over MCP whole.
-                    ...(session.metaTools.nangoQueryResult ? { maxResponseBytes: envs.AGENT_SESSION_RESULT_STORED_MAX_BYTES } : {})
+                    logMeta: purpose
                 });
             } catch (err) {
                 track({ provider: connection.provider, errorCode: 'internal_error' });

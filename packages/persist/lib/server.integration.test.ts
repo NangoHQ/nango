@@ -1290,7 +1290,7 @@ describe('Persist API', () => {
 
         it('rejects every connection route when the connection belongs to another environment', async () => {
             const routes = connectionRoutes();
-            expect(routes).toHaveLength(11);
+            expect(routes).toHaveLength(12);
             for (const route of routes) {
                 const path = route.path
                     .replace(':environmentId', String(seed.env.id))

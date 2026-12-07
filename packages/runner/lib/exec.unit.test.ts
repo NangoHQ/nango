@@ -79,7 +79,7 @@ describe('Exec', () => {
             syncJobId: undefined,
             syncConfig: { sync_name: 'inline' } as DBSyncConfig
         };
-        const nangoProps = { ...propsWithoutRef, agentSessionResult: ref };
+        const nangoProps = { ...propsWithoutRef, agentSession: { id: ref.sessionId, input: { recordId: ref.recordId } } };
         const code = `
         exports.default = {
             type: 'function',
@@ -135,9 +135,28 @@ describe('Exec', () => {
         });
     });
 
-    describe('action asked to store its agent session result', () => {
+    describe.each([
+        {
+            scriptType: 'action' as const,
+            codeReturning: (count: number) => `
+        exports.default = {
+            type: 'action',
+            exec: async () => ({ emails: Array.from({ length: ${count} }, (_, i) => 'email-' + i) })
+        }
+        `
+        },
+        {
+            scriptType: 'function' as const,
+            codeReturning: (count: number) => `
+        exports.default = {
+            type: 'function',
+            exec: async () => ({ emails: Array.from({ length: ${count} }, (_, i) => 'email-' + i) })
+        }
+        `
+        }
+    ])('$scriptType asked to store its agent session result', ({ scriptType, codeReturning }) => {
+        const sessionId = '0b5ff4f1-8d3b-4e0a-9d4c-3f0d6c1b2a10';
         const request = {
-            sessionId: '0b5ff4f1-8d3b-4e0a-9d4c-3f0d6c1b2a10',
             recordId: '5c1f7c0e-2f3a-4c59-8f0b-7a6f1d2e3b4c',
             toolName: 'list-emails',
             inlineMaxBytes: 64,
@@ -145,18 +164,12 @@ describe('Exec', () => {
         };
         const nangoProps: NangoProps = {
             ...getNangoProps(),
-            scriptType: 'action',
+            scriptType,
             syncId: undefined,
             syncJobId: undefined,
             syncConfig: { sync_name: 'list-emails', sdk_version: '0.60.0-zero' } as DBSyncConfig,
-            storeAgentSessionResult: request
+            agentSession: { id: sessionId, storeResult: request }
         };
-        const actionReturning = (count: number) => `
-        exports.default = {
-            type: 'action',
-            exec: async () => ({ emails: Array.from({ length: ${count} }, (_, i) => 'email-' + i) })
-        }
-        `;
 
         afterEach(() => {
             vi.restoreAllMocks();
@@ -165,7 +178,7 @@ describe('Exec', () => {
         it('returns a small result as is', async () => {
             const post = vi.spyOn(PersistClient.prototype, 'postAgentSessionResult');
 
-            const res = await exec({ nangoProps, code: actionReturning(1) });
+            const res = await exec({ nangoProps, code: codeReturning(1) });
 
             expect(res.unwrap().output).toEqual({ emails: ['email-0'] });
             expect(post).not.toHaveBeenCalled();
@@ -174,25 +187,25 @@ describe('Exec', () => {
         it('stores a larger result and returns its summary', async () => {
             const post = vi.spyOn(PersistClient.prototype, 'postAgentSessionResult').mockResolvedValueOnce(Ok(undefined));
 
-            const res = await exec({ nangoProps, code: actionReturning(20) });
+            const res = await exec({ nangoProps, code: codeReturning(20) });
 
             const body = JSON.stringify({ emails: Array.from({ length: 20 }, (_, i) => `email-${i}`) });
             expect(post).toHaveBeenCalledWith({
                 environmentId: 1,
                 nangoConnectionId: 1,
-                sessionId: request.sessionId,
+                sessionId,
                 recordId: request.recordId,
                 toolName: 'list-emails',
                 body
             });
             const output = res.unwrap().output;
-            expect(parseStoredAgentSessionResultOutput(output)).toMatchObject({ bytes: Buffer.byteLength(body), shape: expect.any(String) });
+            expect(parseStoredAgentSessionResultOutput(output, request.recordId)).toMatchObject({ bytes: Buffer.byteLength(body), shape: expect.any(String) });
         });
 
         it('returns the result as is when it cannot be stored', async () => {
             vi.spyOn(PersistClient.prototype, 'postAgentSessionResult').mockResolvedValueOnce(Err(new Error('persist is down')));
 
-            const res = await exec({ nangoProps, code: actionReturning(20) });
+            const res = await exec({ nangoProps, code: codeReturning(20) });
 
             expect(res.unwrap().output).toEqual({ emails: Array.from({ length: 20 }, (_, i) => `email-${i}`) });
         });
@@ -200,7 +213,7 @@ describe('Exec', () => {
         it('fails a result over the stored limit without sending it', async () => {
             const post = vi.spyOn(PersistClient.prototype, 'postAgentSessionResult');
 
-            const res = await exec({ nangoProps, code: actionReturning(200) });
+            const res = await exec({ nangoProps, code: codeReturning(200) });
             if (res.isOk()) {
                 throw new Error('Expected an error');
             }

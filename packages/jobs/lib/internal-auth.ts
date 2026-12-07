@@ -66,7 +66,7 @@ export async function runnerAuth(taskId: string, props: NangoProps): Promise<{ n
         const { taskAuthToken: _stale, ...withoutToken } = props;
         return { nangoProps: props.taskAuthToken ? withoutToken : props, internalAuthToken: mintTaskAuthToken(taskId, props) };
     }
-    const sessionId = props.agentSessionResult?.sessionId ?? props.storeAgentSessionResult?.sessionId;
+    const sessionId = props.agentSession?.id;
     const token = await mint(signer, {
         sub: taskSubject(taskId),
         aud: TASK_CAPABILITY_AUDIENCES,

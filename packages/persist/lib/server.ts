@@ -37,8 +37,6 @@ import type { NextFunction, Request, RequestHandler, Response } from 'express';
 
 const maxSizeJsonLog = '100kb';
 const maxSizeJsonRecords = '100mb';
-// Above the largest result a runner stores, which it checks itself before sending.
-const maxSizeJsonAgentSessionResult = '100mb';
 const maxSizeJsonRunnerTelemetry = '256kb';
 const maxSizeJsonRunnerCoordination = '4kb';
 
@@ -51,8 +49,8 @@ server.set('query parser', (str: string) => {
 const jsonLog = express.json({ limit: maxSizeJsonLog });
 const jsonRecords = express.json({ limit: maxSizeJsonRecords });
 const jsonDefault = express.json();
-// The body is the result itself, which can be any JSON value.
-const jsonAgentSessionResult = express.json({ limit: maxSizeJsonAgentSessionResult, strict: false });
+// The body is the result itself, any JSON value, and exactly what the runner measured against the same limit.
+const jsonAgentSessionResult = express.json({ limit: envs.AGENT_SESSION_RESULT_STORED_MAX_BYTES, strict: false });
 const jsonTelemetry = express.json({ limit: maxSizeJsonRunnerTelemetry });
 const jsonCoordination = express.json({ limit: maxSizeJsonRunnerCoordination });
 

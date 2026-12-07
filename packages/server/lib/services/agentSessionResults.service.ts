@@ -12,7 +12,7 @@ import { Err, Ok, report, useLambdaKeepWarm } from '@nangohq/utils';
 import { envs } from '../env.js';
 import { getAgentSession } from './agentSession.service.js';
 
-import type { AgentSession, AgentSessionResolvedConnection, DBPlan, MessageMeta, StoreAgentSessionResult } from '@nangohq/types';
+import type { AgentSession, AgentSessionResolvedConnection, AgentSessionStoreResult, DBPlan, MessageMeta } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { Span } from 'dd-trace';
 
@@ -82,13 +82,12 @@ export async function toolResultForAgent(params: ResultToStore): Promise<ToolRes
     return { truncated: false, data: params.data, notice: `This result is over the ${limit} that can be stored, so it is returned in full.` };
 }
 
-/** What the runner is asked to do with an action's result, or undefined when the session does not store results. */
-export function runnerStoreRequest({ session, toolName }: { session: AgentSession; toolName: string }): StoreAgentSessionResult | undefined {
+/** What the runner is asked to do with a tool's result, or undefined when the session does not store results. */
+export function runnerStoreRequest({ session, toolName }: { session: AgentSession; toolName: string }): AgentSessionStoreResult | undefined {
     if (!session.metaTools.nangoQueryResult) {
         return undefined;
     }
     return {
-        sessionId: session.id,
         recordId: randomUUID(),
         toolName,
         inlineMaxBytes: envs.AGENT_SESSION_RESULT_INLINE_MAX_BYTES,
@@ -100,9 +99,9 @@ export function runnerStoreRequest({ session, toolName }: { session: AgentSessio
  * What the agent gets back for an action's result. The runner stores a large result itself and returns
  * only its summary. A small one comes back whole and goes through {@link toolResultForAgent}.
  */
-export async function runnerResultForAgent(params: ResultToStore & { request: StoreAgentSessionResult | undefined }): Promise<ToolResultForAgent | null> {
+export async function runnerResultForAgent(params: ResultToStore & { request: AgentSessionStoreResult | undefined }): Promise<ToolResultForAgent | null> {
     const { request } = params;
-    const stored = request ? parseStoredAgentSessionResultOutput(params.data) : null;
+    const stored = request ? parseStoredAgentSessionResultOutput(params.data, request.recordId) : null;
     if (!request || !stored) {
         return await toolResultForAgent(params);
     }

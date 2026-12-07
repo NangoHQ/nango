@@ -40,6 +40,7 @@ import type {
 } from '@nangohq/nango-orchestrator';
 import type { RecordCount } from '@nangohq/records';
 import type {
+    AgentSessionTask,
     AsyncActionResponse,
     AsyncFunctionResponse,
     ConnectionInternal,
@@ -49,8 +50,7 @@ import type {
     DBEnvironment,
     DBFunctionInstance,
     DBSyncConfig,
-    FunctionTrigger,
-    StoreAgentSessionResult
+    FunctionTrigger
 } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { JsonValue } from 'type-fest';
@@ -166,7 +166,8 @@ export class Orchestrator {
         async,
         retryMax,
         maxConcurrency,
-        logCtx
+        logCtx,
+        agentSession
     }: {
         environment: DBEnvironment;
         connection: ConnectionJobs;
@@ -176,6 +177,7 @@ export class Orchestrator {
         retryMax: number;
         maxConcurrency: number;
         logCtx: LogContext;
+        agentSession?: AgentSessionTask | undefined;
     }): Promise<Result<AsyncFunctionResponse | { data: JsonValue }, NangoError>> {
         try {
             const groupKey = `function:environment:${environment.id}:connection:${connection.id}:function:${functionUuid}`;
@@ -190,7 +192,8 @@ export class Orchestrator {
                 },
                 activityLogId: logCtx.id,
                 trigger,
-                async
+                async,
+                ...(agentSession ? { agentSession } : {})
             };
 
             const res = await this.client.executeFunction({
@@ -252,7 +255,7 @@ export class Orchestrator {
         async,
         maxConcurrency,
         logCtx,
-        storeAgentSessionResult
+        agentSession
     }: {
         accountId: number;
         connection: DBConnection | DBConnectionDecrypted;
@@ -262,7 +265,7 @@ export class Orchestrator {
         async: boolean;
         maxConcurrency: number;
         logCtx: LogContext;
-        storeAgentSessionResult?: StoreAgentSessionResult | undefined;
+        agentSession?: AgentSessionTask | undefined;
     }): Promise<Result<AsyncActionResponse | { data: T }, NangoError>> {
         const activeSpan = tracer.scope().active();
         const spanTags = {
@@ -305,7 +308,7 @@ export class Orchestrator {
                 activityLogId: logCtx.id,
                 input: parsedInput,
                 async,
-                ...(storeAgentSessionResult ? { storeAgentSessionResult } : {})
+                ...(agentSession ? { agentSession } : {})
             };
 
             if (async) {

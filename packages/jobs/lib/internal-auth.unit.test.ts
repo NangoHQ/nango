@@ -179,7 +179,7 @@ describe('runnerAuth', () => {
         mockEnvs.NANGO_INTERNAL_AUTH_JOBS_KEY_ID = 'jobs-2026-09';
         const registry = keyRegistryFromPublicKeys([{ kid: 'jobs-2026-09', publicKey: raw }], INTERNAL_SERVICE_ISSUER_JOBS);
 
-        const props = { ...capabilityProps('function'), agentSessionResult: { sessionId: 'session-1', recordId: 'record-1' } };
+        const props = { ...capabilityProps('function'), agentSession: { id: 'session-1', input: { recordId: 'record-1' } } };
         const { internalAuthToken } = await runnerAuth('task-fn', props);
         const auth = await verifyTaskCapabilityToken(internalAuthToken!, INTERNAL_SERVICE_AUDIENCE_PERSIST, registry);
         expect(auth?.res).toEqual({ environmentId: 4, connectionId: 9, sessionId: 'session-1' });
@@ -193,7 +193,7 @@ describe('runnerAuth', () => {
 
         const props = {
             ...capabilityProps('action'),
-            storeAgentSessionResult: { sessionId: 'session-1', recordId: 'record-1', toolName: 'list-emails', inlineMaxBytes: 8192, maxBytes: 1024 }
+            agentSession: { id: 'session-1', storeResult: { recordId: 'record-1', toolName: 'list-emails', inlineMaxBytes: 8192, maxBytes: 1024 } }
         };
         const { internalAuthToken } = await runnerAuth('task-action', props);
         const auth = await verifyTaskCapabilityToken(internalAuthToken!, INTERNAL_SERVICE_AUDIENCE_PERSIST, registry);

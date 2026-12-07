@@ -19,6 +19,7 @@ export function agentSessionResultRecord({ recordId, toolName, data }: { recordI
 const STORED_RESULT_KEY = '_nango_agent_session_stored_result';
 
 export interface StoredAgentSessionResult {
+    recordId: string;
     bytes: number;
     shape: string;
     sample: unknown;
@@ -26,7 +27,7 @@ export interface StoredAgentSessionResult {
 
 const storedAgentSessionResultSchema = z
     .object({
-        [STORED_RESULT_KEY]: z.object({ bytes: z.number().int().nonnegative(), shape: z.string(), sample: z.unknown() }).strict()
+        [STORED_RESULT_KEY]: z.object({ recordId: z.string(), bytes: z.number().int().nonnegative(), shape: z.string(), sample: z.unknown() }).strict()
     })
     .strict();
 
@@ -35,7 +36,12 @@ export function storedAgentSessionResultOutput(stored: StoredAgentSessionResult)
     return { [STORED_RESULT_KEY]: stored };
 }
 
-export function parseStoredAgentSessionResultOutput(output: unknown): StoredAgentSessionResult | null {
+/** Null unless the output is the summary of the record the runner was asked to store, so an action result of the same shape is never taken for one. */
+export function parseStoredAgentSessionResultOutput(output: unknown, recordId: string): StoredAgentSessionResult | null {
     const parsed = storedAgentSessionResultSchema.safeParse(output);
-    return parsed.success ? (parsed.data[STORED_RESULT_KEY] as StoredAgentSessionResult) : null;
+    if (!parsed.success) {
+        return null;
+    }
+    const stored = parsed.data[STORED_RESULT_KEY] as StoredAgentSessionResult;
+    return stored.recordId === recordId ? stored : null;
 }
