@@ -5,7 +5,7 @@
 - [OpenAPI spec](https://nango.dev/docs/spec.yaml): Exact HTTP API schemas for code generation or typed clients.
 - [Docs MCP server](https://nango.dev/docs/mcp): Live docs context without authentication. The Management MCP server includes the same docs tools.
 
-Provider count: 1685
+Provider count: 1686
 
 URL patterns:
 - Main provider page: https://nango.dev/docs/api-integrations/{slug}.md
@@ -314,6 +314,7 @@ URL patterns:
 | `certn-partner` | Certn Partner | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/certn-partner.md) |  |  | legal |
 | `chameleoni` | Chameleon-i | API_KEY | [docs](https://nango.dev/docs/api-integrations/chameleoni.md) | [connect](https://nango.dev/docs/api-integrations/chameleoni/connect.md) |  | ats, crm |
 | `chargebee` | Chargebee | BASIC | [docs](https://nango.dev/docs/api-integrations/chargebee.md) | [connect](https://nango.dev/docs/api-integrations/chargebee/connect.md) |  | payment |
+| `charitylog` | Charitylog | API_KEY | [docs](https://nango.dev/docs/api-integrations/charitylog.md) | [connect](https://nango.dev/docs/api-integrations/charitylog/connect.md) |  | crm |
 | `charliehr` | CharlieHR | BASIC | [docs](https://nango.dev/docs/api-integrations/charliehr.md) | [connect](https://nango.dev/docs/api-integrations/charliehr/connect.md) |  | hr |
 | `chartboost` | Chartboost | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/chartboost.md) | [connect](https://nango.dev/docs/api-integrations/chartboost/connect.md) |  | marketing, gaming |
 | `chartly` | Chartly | API_KEY | [docs](https://nango.dev/docs/api-integrations/chartly.md) | [connect](https://nango.dev/docs/api-integrations/chartly/connect.md) |  | analytics |

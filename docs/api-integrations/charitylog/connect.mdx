@@ -1,0 +1,53 @@
+---
+title: 'Charitylog - How do I link my account?'
+sidebarTitle: 'Charitylog'
+description: 'Get your Charitylog Source, Org and User keys and connect them to Nango'
+---
+
+## Overview
+
+To authenticate with Charitylog, you need:
+1. **Source Key** - A key that identifies the software provider calling the API.
+2. **Org Key** - A key that identifies your organisation's Charitylog system.
+3. **User Key** - A key that identifies the Charitylog user the API calls are made as.
+
+This guide walks you through finding these three keys and connecting them to Nango.
+
+### Prerequisites
+
+- A Charitylog (or Crossdata) system with the API module enabled. The API is a paid module. See [API: Purchasing](https://support.charitylog.co.uk/portal/en/kb/articles/api-purchasing).
+- A Charitylog administrator account that can create users.
+
+### Instructions
+
+#### Step 1: Get your Source key
+
+The Source key identifies the software provider that calls the API. The same Source key is used for all of that provider's Charitylog customers.
+
+1. Dizions sends the Source key by text message to the phone number given when the API module was purchased.
+2. If you are connecting an application built by a third party, that provider supplies the Source key.
+3. If the Source key is lost or needs to be replaced, contact [Charitylog support](mailto:support@dizions.co.uk).
+
+#### Step 2: Create an API user and reveal the Org and User keys
+
+1. Sign in to Charitylog as an administrator.
+2. Click the **Settings cog**, then go to **User Access** > **Users** and click **Create New User**. You can also use an existing user.
+3. Fill in the **General User Details**. A username and password are required even for a user that will only be used for the API.
+4. Choose the user group, projects and branches for the user. These settings control what the API connection can read and write.
+5. Save the user, then open the **3rd Party Systems** section of the user record.
+6. Tick the name of the integration you are connecting. Charitylog generates the keys for this user.
+7. Reveal and copy the **Org** key and the **User** key, and store them securely. Treat them like passwords.
+
+Live and replica (test) systems have different Org keys, so make sure you copy the keys from the system you want to connect.
+
+For more details, see the [Charitylog API Authentication guide](https://support.charitylog.co.uk/portal/en/kb/articles/api-authentication).
+
+#### Step 3: Enter credentials in the Connect UI
+
+Once you have your **Source Key**, **Org Key** and **User Key**:
+
+1. Open the form where you need to authenticate with Charitylog.
+2. Enter your **Source Key**, **Org Key** and **User Key** in their respective fields.
+3. Submit the form, and you should be successfully authenticated.
+
+You are now connected to Charitylog.
