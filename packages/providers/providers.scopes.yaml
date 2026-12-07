@@ -10601,7 +10601,7 @@ ring-central-sandbox:
     - Voicemail
     - VoipCalling
 
-# source: https://nango.dev/docs/integrations/all/rippling-shop-app (no official OAuth2 scopes documentation found)
+# source: https://nango.dev/docs/api-integrations/rippling-shop-app (no official OAuth2 scopes documentation found)
 rippling-shop-app: []
 
 # source: providers.yaml (no official scopes page or discovery endpoint found)

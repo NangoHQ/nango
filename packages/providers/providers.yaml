@@ -75,8 +75,8 @@
                 content-type: application/json
             endpoints:
                 - /Users
-    docs: https://nango.dev/docs/integrations/all/1password-scim
-    docs_connect: https://nango.dev/docs/integrations/all/1password-scim/connect
+    docs: https://nango.dev/docs/api-integrations/1password-scim
+    docs_connect: https://nango.dev/docs/api-integrations/1password-scim/connect
     connection_config:
         domain:
             type: string
@@ -408,8 +408,8 @@ active-campaign:
                 content-type: application/json
             endpoints:
                 - /3/users/me
-    docs: https://nango.dev/docs/integrations/all/active-campaign
-    docs_connect: https://nango.dev/docs/integrations/all/active-campaign/connect
+    docs: https://nango.dev/docs/api-integrations/active-campaign
+    docs_connect: https://nango.dev/docs/api-integrations/active-campaign/connect
     connection_config:
         hostname:
             type: string
@@ -464,7 +464,7 @@ acuity-scheduling:
         - api-v1
     proxy:
         base_url: https://acuityscheduling.com/api/v1
-    docs: https://nango.dev/docs/integrations/all/acuity-scheduling
+    docs: https://nango.dev/docs/api-integrations/acuity-scheduling
 
 acumatica:
     display_name: Acumatica
@@ -574,8 +574,8 @@ addepar:
             after:
                 - 'x-ratelimit-retry-after'
         base_url: https://api.addepar.com
-    docs: https://nango.dev/docs/integrations/all/addepar
-    docs_connect: https://nango.dev/docs/integrations/all/addepar/connect
+    docs: https://nango.dev/docs/api-integrations/addepar
+    docs_connect: https://nango.dev/docs/api-integrations/addepar/connect
     connection_config:
         firmId:
             type: string
@@ -596,8 +596,8 @@ addepar-basic:
             after:
                 - 'x-ratelimit-retry-after'
         base_url: https://${connectionConfig.subdomain}.addepar.com/api
-    docs: https://nango.dev/docs/integrations/all/addepar-basic
-    docs_connect: https://nango.dev/docs/integrations/all/addepar-basic/connect
+    docs: https://nango.dev/docs/api-integrations/addepar-basic
+    docs_connect: https://nango.dev/docs/api-integrations/addepar-basic/connect
     credentials:
         username:
             type: string
@@ -716,7 +716,7 @@ adobe:
         grant_type: refresh_token
     proxy:
         base_url: https://ims-na1.adobelogin.com/ims
-    docs: https://nango.dev/docs/integrations/all/adobe
+    docs: https://nango.dev/docs/api-integrations/adobe
 
 adobe-analytics:
     display_name: Adobe Analytics
@@ -761,9 +761,9 @@ adobe-umapi:
             after:
                 - 'retry-after'
         base_url: https://usermanagement.adobe.io
-    docs: https://nango.dev/docs/integrations/all/adobe-umapi
+    docs: https://nango.dev/docs/api-integrations/adobe-umapi
     post_connection_script: adobeUmapiPostConnection
-    docs_connect: https://nango.dev/docs/integrations/all/adobe-umapi/connect
+    docs_connect: https://nango.dev/docs/api-integrations/adobe-umapi/connect
     connection_config:
         clientId:
             type: string
@@ -788,8 +788,8 @@ adobe-workfront:
         grant_type: refresh_token
     proxy:
         base_url: https://${connectionConfig.hostname}/attask/api
-    docs: https://nango.dev/docs/integrations/all/adobe-workfront
-    docs_connect: https://nango.dev/docs/integrations/all/adobe-workfront/connect
+    docs: https://nango.dev/docs/api-integrations/adobe-workfront
+    docs_connect: https://nango.dev/docs/api-integrations/adobe-workfront/connect
     connection_config:
         hostname:
             type: string
@@ -869,8 +869,8 @@ adp:
     token_params:
         grant_type: client_credentials
     require_client_certificate: true
-    docs: https://nango.dev/docs/integrations/all/adp
-    docs_connect: https://nango.dev/docs/integrations/all/adp/connect
+    docs: https://nango.dev/docs/api-integrations/adp
+    docs_connect: https://nango.dev/docs/api-integrations/adp/connect
     credentials:
         client_certificate:
             type: string
@@ -894,32 +894,32 @@ adp-lyric:
     display_name: ADP Lyric
     categories:
         - hr
-    docs: https://nango.dev/docs/integrations/all/adp-lyric
-    docs_connect: https://nango.dev/docs/integrations/all/adp-lyric/connect
+    docs: https://nango.dev/docs/api-integrations/adp-lyric
+    docs_connect: https://nango.dev/docs/api-integrations/adp-lyric/connect
 
 adp-run:
     alias: adp
     display_name: RUN Powered by ADP
     categories:
         - hr
-    docs: https://nango.dev/docs/integrations/all/adp-run
-    docs_connect: https://nango.dev/docs/integrations/all/adp-run/connect
+    docs: https://nango.dev/docs/api-integrations/adp-run
+    docs_connect: https://nango.dev/docs/api-integrations/adp-run/connect
 
 adp-workforce-now:
     alias: adp
     display_name: ADP Workforce Now
     categories:
         - hr
-    docs: https://nango.dev/docs/integrations/all/adp-workforce-now
-    docs_connect: https://nango.dev/docs/integrations/all/adp-workforce-now/connect
+    docs: https://nango.dev/docs/api-integrations/adp-workforce-now
+    docs_connect: https://nango.dev/docs/api-integrations/adp-workforce-now/connect
 
 adp-workforce-now-next-gen:
     alias: adp
     display_name: ADP Workforce Now Next Generation
     categories:
         - hr
-    docs: https://nango.dev/docs/integrations/all/adp-workforce-now-next-gen
-    docs_connect: https://nango.dev/docs/integrations/all/adp-workforce-now-next-gen/connect
+    docs: https://nango.dev/docs/api-integrations/adp-workforce-now-next-gen
+    docs_connect: https://nango.dev/docs/api-integrations/adp-workforce-now-next-gen/connect
 
 adrapid:
     display_name: Adrapid
@@ -992,7 +992,7 @@ adyen:
         grant_type: refresh_token
     proxy:
         base_url: https://${connectionConfig.resource}-${connectionConfig.environment}.adyen.com
-    docs: https://nango.dev/docs/integrations/all/adyen
+    docs: https://nango.dev/docs/api-integrations/adyen
     connection_config:
         environment:
             type: string
@@ -1277,8 +1277,8 @@ affinity:
     webhook_allowed_query_params:
         - nangoConnectionId
         - nangoWebhookSecret
-    docs: https://nango.dev/docs/integrations/all/affinity
-    docs_connect: https://nango.dev/docs/integrations/all/affinity/connect
+    docs: https://nango.dev/docs/api-integrations/affinity
+    docs_connect: https://nango.dev/docs/api-integrations/affinity/connect
     credentials:
         username:
             type: string
@@ -1313,8 +1313,8 @@ affinity-v2:
             at:
                 - 'x-ratelimit-limit-user'
                 - 'x-ratelimit-limit-org-reset'
-    docs: https://nango.dev/docs/integrations/all/affinity-v2
-    docs_connect: https://nango.dev/docs/integrations/all/affinity-v2/connect
+    docs: https://nango.dev/docs/api-integrations/affinity-v2
+    docs_connect: https://nango.dev/docs/api-integrations/affinity-v2/connect
     credentials:
         apiKey:
             type: string
@@ -1571,8 +1571,8 @@ aimfox:
             method: GET
             endpoints:
                 - /v2/campaigns
-    docs: https://nango.dev/docs/integrations/all/aimfox
-    docs_connect: https://nango.dev/docs/integrations/all/aimfox/connect
+    docs: https://nango.dev/docs/api-integrations/aimfox
+    docs_connect: https://nango.dev/docs/api-integrations/aimfox/connect
     credentials:
         apiKey:
             type: string
@@ -1598,7 +1598,7 @@ aimfox-oauth:
         grant_type: refresh_token
     proxy:
         base_url: https://api.aimfox.com/api
-    docs: https://nango.dev/docs/integrations/all/aimfox-oauth
+    docs: https://nango.dev/docs/api-integrations/aimfox-oauth
 
 aimtell:
     display_name: Aimtell
@@ -1646,7 +1646,7 @@ aircall:
             type: link
             link_path_in_response_body: meta.next_page_link
             response_path: results
-    docs: https://nango.dev/docs/integrations/all/aircall
+    docs: https://nango.dev/docs/api-integrations/aircall
 
 aircall-basic:
     alias: aircall
@@ -1669,8 +1669,8 @@ aircall-basic:
             type: link
             link_path_in_response_body: meta.next_page_link
             response_path: results
-    docs_connect: https://nango.dev/docs/integrations/all/aircall-basic/connect
-    docs: https://nango.dev/docs/integrations/all/aircall-basic
+    docs_connect: https://nango.dev/docs/api-integrations/aircall-basic/connect
+    docs: https://nango.dev/docs/api-integrations/aircall-basic
     credentials:
         username:
             type: string
@@ -1767,8 +1767,8 @@ airtable-pat:
         base_url: https://api.airtable.com
         headers:
             authorization: Bearer ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/airtable-pat
-    docs_connect: https://nango.dev/docs/integrations/all/airtable-pat/connect
+    docs: https://nango.dev/docs/api-integrations/airtable-pat
+    docs_connect: https://nango.dev/docs/api-integrations/airtable-pat/connect
     credentials:
         apiKey:
             type: string
@@ -2278,7 +2278,7 @@ autodesk:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/autodesk
+    docs: https://nango.dev/docs/api-integrations/autodesk
 
 autom:
     display_name: Autom
@@ -2346,8 +2346,8 @@ autotask:
                 content-type: application/json
             endpoints:
                 - /v1.0/Companies/entityinformation
-    docs: https://nango.dev/docs/integrations/all/autotask
-    docs_connect: https://nango.dev/docs/integrations/all/autotask/connect
+    docs: https://nango.dev/docs/api-integrations/autotask
+    docs_connect: https://nango.dev/docs/api-integrations/autotask/connect
     connection_config:
         subdomain:
             type: string
@@ -2440,8 +2440,8 @@ algolia:
                 content-type: application/json
             endpoints:
                 - /1/keys/${credentials.apiKey}
-    docs: https://nango.dev/docs/integrations/all/algolia
-    docs_connect: https://nango.dev/docs/integrations/all/algolia/connect
+    docs: https://nango.dev/docs/api-integrations/algolia
+    docs_connect: https://nango.dev/docs/api-integrations/algolia/connect
     connection_config:
         APP_ID:
             type: string
@@ -2912,8 +2912,8 @@ a-leads:
         base_url: https://api.a-leads.co/gateway
         headers:
             x-api-key: ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/a-leads
-    docs_connect: https://nango.dev/docs/integrations/all/a-leads/connect
+    docs: https://nango.dev/docs/api-integrations/a-leads
+    docs_connect: https://nango.dev/docs/api-integrations/a-leads/connect
     credentials:
         apiKey:
             type: string
@@ -2948,8 +2948,8 @@ anrok:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/anrok
-    docs_connect: https://nango.dev/docs/integrations/all/anrok/connect
+    docs: https://nango.dev/docs/api-integrations/anrok
+    docs_connect: https://nango.dev/docs/api-integrations/anrok/connect
     credentials:
         apiKey:
             type: string
@@ -3088,7 +3088,7 @@ anthropic:
                 content-type: application/json
             endpoints:
                 - v1/models
-    docs: https://nango.dev/docs/integrations/all/anthropic
+    docs: https://nango.dev/docs/api-integrations/anthropic
     connection_config:
         version:
             type: string
@@ -3123,7 +3123,7 @@ anthropic-admin:
             method: GET
             endpoints:
                 - /v1/organizations/users
-    docs: https://nango.dev/docs/integrations/all/anthropic-admin
+    docs: https://nango.dev/docs/api-integrations/anthropic-admin
     connection_config:
         version:
             type: string
@@ -3245,7 +3245,7 @@ apaleo:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/apaleo
+    docs: https://nango.dev/docs/api-integrations/apaleo
 
 apiframe:
     display_name: Apiframe
@@ -3390,8 +3390,8 @@ apify:
         base_url: https://api.apify.com
         headers:
             authorization: Bearer ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/apify
-    docs_connect: https://nango.dev/docs/integrations/all/apify/connect
+    docs: https://nango.dev/docs/api-integrations/apify
+    docs_connect: https://nango.dev/docs/api-integrations/apify/connect
     credentials:
         apiKey:
             type: string
@@ -3490,7 +3490,7 @@ apollo-oauth:
         grant_type: refresh_token
     proxy:
         base_url: https://app.apollo.io/api
-    docs: https://nango.dev/docs/integrations/all/apollo-oauth
+    docs: https://nango.dev/docs/api-integrations/apollo-oauth
 
 apple-app-store:
     display_name: Apple App Store
@@ -3673,8 +3673,8 @@ appstle-subscriptions:
         base_url: https://subscription-admin.appstle.com
         headers:
             x-api-key: ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/appstle-subscriptions
-    docs_connect: https://nango.dev/docs/integrations/all/appstle-subscriptions/connect
+    docs: https://nango.dev/docs/api-integrations/appstle-subscriptions
+    docs_connect: https://nango.dev/docs/api-integrations/appstle-subscriptions/connect
     credentials:
         apiKey:
             type: string
@@ -3784,8 +3784,8 @@ asana-scim:
                 - /1.0/scim/Users
         headers:
             authorization: Bearer ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/asana-scim
-    docs_connect: https://nango.dev/docs/integrations/all/asana-scim/connect
+    docs: https://nango.dev/docs/api-integrations/asana-scim
+    docs_connect: https://nango.dev/docs/api-integrations/asana-scim/connect
     credentials:
         apiKey:
             type: string
@@ -3807,8 +3807,8 @@ ashby:
                 content-type: application/json
             endpoints:
                 - apiKey.info
-    docs: https://nango.dev/docs/integrations/all/ashby
-    docs_connect: https://nango.dev/docs/integrations/all/ashby/connect
+    docs: https://nango.dev/docs/api-integrations/ashby
+    docs_connect: https://nango.dev/docs/api-integrations/ashby/connect
     credentials:
         username:
             type: string
@@ -4005,7 +4005,7 @@ atlas-so:
         headers:
             authorization: Bearer ${apiKey}
         base_url: https://api.atlas.so/v1
-    docs: https://nango.dev/docs/integrations/all/atlas-so
+    docs: https://nango.dev/docs/api-integrations/atlas-so
     credentials:
         apiKey:
             type: string
@@ -4031,7 +4031,7 @@ atlassian:
         grant_type: refresh_token
     proxy:
         base_url: https://api.atlassian.com
-    docs: https://nango.dev/docs/integrations/all/atlassian
+    docs: https://nango.dev/docs/api-integrations/atlassian
 
 athenahealth:
     display_name: athenahealth
@@ -4180,8 +4180,8 @@ atlassian-admin:
             authorization: Bearer ${apiKey}
         connection_config:
             organizationId: ${connectionConfig.organizationId}
-    docs: https://nango.dev/docs/integrations/all/atlassian-admin
-    docs_connect: https://nango.dev/docs/integrations/all/atlassian-admin/connect
+    docs: https://nango.dev/docs/api-integrations/atlassian-admin
+    docs_connect: https://nango.dev/docs/api-integrations/atlassian-admin/connect
     credentials:
         apiKey:
             type: string
@@ -4221,8 +4221,8 @@ atlassian-government-cloud:
             at:
                 - 'x-ratelimit-reset'
     post_connection_script: atlassianGovernmentCloudPostConnection
-    docs: https://nango.dev/docs/integrations/all/atlassian-government-cloud
-    docs_connect: https://nango.dev/docs/integrations/all/atlassian-government-cloud/connect
+    docs: https://nango.dev/docs/api-integrations/atlassian-government-cloud
+    docs_connect: https://nango.dev/docs/api-integrations/atlassian-government-cloud/connect
     connection_config:
         subdomain:
             type: string
@@ -4473,7 +4473,7 @@ auth0:
         grant_type: authorization_code
     refresh_params:
         grant_type: refresh_token
-    docs: https://nango.dev/docs/integrations/all/auth0
+    docs: https://nango.dev/docs/api-integrations/auth0
     proxy:
         base_url: https://${connectionConfig.subdomain}.auth0.com
     connection_config:
@@ -4497,8 +4497,8 @@ auth0-cc:
         grant_type: client_credentials
         audience: ${connectionConfig.audience}
         organization: ${connectionConfig.organization}
-    docs: https://nango.dev/docs/integrations/all/auth0-cc
-    docs_connect: https://nango.dev/docs/integrations/all/auth0-cc/connect
+    docs: https://nango.dev/docs/api-integrations/auth0-cc
+    docs_connect: https://nango.dev/docs/api-integrations/auth0-cc/connect
     proxy:
         base_url: https://${connectionConfig.hostname}
     connection_config:
@@ -4557,8 +4557,8 @@ auvik:
             doc_section: '#step-2-determine-your-region'
             example: us1
             pattern: '^[a-z0-9-]+$'
-    docs: https://nango.dev/docs/integrations/all/auvik
-    docs_connect: https://nango.dev/docs/integrations/all/auvik/connect
+    docs: https://nango.dev/docs/api-integrations/auvik
+    docs_connect: https://nango.dev/docs/api-integrations/auvik/connect
 
 avanan:
     display_name: Avanan
@@ -4658,8 +4658,8 @@ avalara:
                 content-type: application/json
             endpoints:
                 - /utilities/subscriptions
-    docs: https://nango.dev/docs/integrations/all/avalara
-    docs_connect: https://nango.dev/docs/integrations/all/avalara/connect
+    docs: https://nango.dev/docs/api-integrations/avalara
+    docs_connect: https://nango.dev/docs/api-integrations/avalara/connect
     credentials:
         username:
             type: string
@@ -4697,8 +4697,8 @@ avalara-sandbox:
                 content-type: application/json
             endpoints:
                 - /utilities/subscriptions
-    docs: https://nango.dev/docs/integrations/all/avalara-sandbox
-    docs_connect: https://nango.dev/docs/integrations/all/avalara-sandbox/connect
+    docs: https://nango.dev/docs/api-integrations/avalara-sandbox
+    docs_connect: https://nango.dev/docs/api-integrations/avalara-sandbox/connect
     credentials:
         username:
             type: string
@@ -4759,8 +4759,8 @@ avoma:
                 content-type: application/json
             endpoints:
                 - /v1/users
-    docs: https://nango.dev/docs/integrations/all/avoma
-    docs_connect: https://nango.dev/docs/integrations/all/avoma/connect
+    docs: https://nango.dev/docs/api-integrations/avoma
+    docs_connect: https://nango.dev/docs/api-integrations/avoma/connect
     credentials:
         apiKey:
             type: string
@@ -4845,7 +4845,7 @@ aws:
         - openid
     proxy:
         base_url: https://cognito-${apiSubdomain}.amazonaws.com
-    docs: https://nango.dev/docs/integrations/all/aws
+    docs: https://nango.dev/docs/api-integrations/aws
     connection_config:
         subdomain:
             type: string
@@ -5010,8 +5010,8 @@ aws-scim:
                 content-type: application/json
             endpoints:
                 - /Users
-    docs: https://nango.dev/docs/integrations/all/aws-scim
-    docs_connect: https://nango.dev/docs/integrations/all/aws-scim/connect
+    docs: https://nango.dev/docs/api-integrations/aws-scim
+    docs_connect: https://nango.dev/docs/api-integrations/aws-scim/connect
     credentials:
         apiKey:
             type: string
@@ -5038,8 +5038,8 @@ aws-sigv4:
     auth_mode: AWS_SIGV4
     proxy:
         base_url: https://${connectionConfig.service}.${connectionConfig.region}.amazonaws.com
-    docs: https://nango.dev/docs/integrations/all/aws-sigv4
-    docs_connect: https://nango.dev/docs/integrations/all/aws-sigv4/connect
+    docs: https://nango.dev/docs/api-integrations/aws-sigv4
+    docs_connect: https://nango.dev/docs/api-integrations/aws-sigv4/connect
     credentials:
         role_arn:
             type: string
@@ -5237,8 +5237,8 @@ azure-blob-storage:
         base_url: https://${connectionConfig.accountName}.blob.core.windows.net
         headers:
             x-ms-version: ${connectionConfig.version} || 2025-05-05
-    docs: https://nango.dev/docs/integrations/all/azure-blob-storage
-    docs_connect: https://nango.dev/docs/integrations/all/azure-blob-storage/connect
+    docs: https://nango.dev/docs/api-integrations/azure-blob-storage
+    docs_connect: https://nango.dev/docs/api-integrations/azure-blob-storage/connect
     connection_config:
         accountName:
             type: string
@@ -5259,8 +5259,8 @@ azure-devops:
     auth_mode: BASIC
     proxy:
         base_url: https://${connectionConfig.organizationUrl}
-    docs: https://nango.dev/docs/integrations/all/azure-devops
-    docs_connect: https://nango.dev/docs/integrations/all/azure-devops/connect
+    docs: https://nango.dev/docs/api-integrations/azure-devops
+    docs_connect: https://nango.dev/docs/api-integrations/azure-devops/connect
     # Azure DevOps returns a 202 when the credentials are invalid,
     # so we need to explicitly check for this and return respective error message
     credentials_verification_script: azureDevopsCredentialsVerification
@@ -5388,8 +5388,8 @@ bamboohr-basic:
     webhook_routing_script: bambooHrWebhookRouting
     webhook_allowed_query_params:
         - nangoConnectionId
-    docs: https://nango.dev/docs/integrations/all/bamboohr-basic
-    docs_connect: https://nango.dev/docs/integrations/all/bamboohr-basic/connect
+    docs: https://nango.dev/docs/api-integrations/bamboohr-basic
+    docs_connect: https://nango.dev/docs/api-integrations/bamboohr-basic/connect
     connection_config:
         subdomain:
             type: string
@@ -5527,8 +5527,8 @@ basecamp:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/basecamp
-    docs_connect: https://nango.dev/docs/integrations/all/basecamp/connect
+    docs: https://nango.dev/docs/api-integrations/basecamp
+    docs_connect: https://nango.dev/docs/api-integrations/basecamp/connect
     post_connection_script: basecampPostConnection
     connection_config:
         appDetails:
@@ -5657,7 +5657,7 @@ battlenet:
         grant_type: authorization_code
     proxy:
         base_url: https://${connectionConfig.apiDomain}
-    docs: https://nango.dev/docs/integrations/all/battlenet
+    docs: https://nango.dev/docs/api-integrations/battlenet
     connection_config:
         extension:
             type: string
@@ -5751,7 +5751,7 @@ beehiiv:
                 content-type: application/json
             endpoints:
                 - /posts
-    docs: https://nango.dev/docs/integrations/all/beehiiv
+    docs: https://nango.dev/docs/api-integrations/beehiiv
     credentials:
         apiKey:
             type: string
@@ -6266,8 +6266,8 @@ bill-sandbox:
     token_url: https://gateway.stage.bill.com/connect/v3/login
     proxy:
         base_url: https://gateway.stage.bill.com/connect
-    docs: https://nango.dev/docs/integrations/all/bill-sandbox
-    docs_connect: https://nango.dev/docs/integrations/all/bill-sandbox/connect
+    docs: https://nango.dev/docs/api-integrations/bill-sandbox
+    docs_connect: https://nango.dev/docs/api-integrations/bill-sandbox/connect
 
 bill:
     display_name: Bill (Connect API)
@@ -6277,7 +6277,7 @@ bill:
     token_url: https://gateway.prod.bill.com/connect/v3/login
     proxy:
         base_url: https://gateway.prod.bill.com/connect
-    docs: https://nango.dev/docs/integrations/all/bill
+    docs: https://nango.dev/docs/api-integrations/bill
 
 billit:
     display_name: Billit
@@ -6351,7 +6351,7 @@ bitbucket:
     token_url: https://bitbucket.org/site/oauth2/access_token
     proxy:
         base_url: https://api.bitbucket.org
-    docs: https://nango.dev/docs/integrations/all/bitbucket
+    docs: https://nango.dev/docs/api-integrations/bitbucket
 
 bitdefender:
     display_name: Bitdefender
@@ -6364,8 +6364,8 @@ bitdefender:
             after:
                 - 'retry-after'
     credentials_verification_script: bitdefenderCredentialsVerification
-    docs: https://nango.dev/docs/integrations/all/bitdefender
-    docs_connect: https://nango.dev/docs/integrations/all/bitdefender/connect
+    docs: https://nango.dev/docs/api-integrations/bitdefender
+    docs_connect: https://nango.dev/docs/api-integrations/bitdefender/connect
     credentials:
         username:
             type: string
@@ -6402,7 +6402,7 @@ bitly:
         grant_type: authorization_code
     proxy:
         base_url: https://api-ssl.bitly.com
-    docs: https://nango.dev/docs/integrations/all/bitly
+    docs: https://nango.dev/docs/api-integrations/bitly
 
 blackbaud:
     display_name: Blackbaud
@@ -6419,7 +6419,7 @@ blackbaud:
         grant_type: refresh_token
     proxy:
         base_url: https://api.sky.blackbaud.com
-    docs: https://nango.dev/docs/integrations/all/blackbaud
+    docs: https://nango.dev/docs/api-integrations/blackbaud
 
 blackbaud-basic:
     display_name: Blackbaud (Basic Auth)
@@ -6430,8 +6430,8 @@ blackbaud-basic:
         base_url: https://${connectionConfig.hostName}
         headers:
             content-type: application/soap+xml; charset=utf-8
-    docs: https://nango.dev/docs/integrations/all/blackbaud-basic
-    docs_connect: https://nango.dev/docs/integrations/all/blackbaud-basic
+    docs: https://nango.dev/docs/api-integrations/blackbaud-basic
+    docs_connect: https://nango.dev/docs/api-integrations/blackbaud-basic
     connection_config:
         hostName:
             type: string
@@ -6468,7 +6468,7 @@ blandai:
                 content-type: application/json
             endpoints:
                 - v1/calls
-    docs: https://nango.dev/docs/integrations/all/blandai
+    docs: https://nango.dev/docs/api-integrations/blandai
     credentials:
         apiKey:
             type: string
@@ -6530,7 +6530,7 @@ boldsign:
         grant_type: refresh_token
     proxy:
         base_url: https://api.boldsign.com
-    docs: https://nango.dev/docs/integrations/all/boldsign
+    docs: https://nango.dev/docs/api-integrations/boldsign
 
 bling:
     display_name: Bling
@@ -6875,7 +6875,7 @@ booking-com:
     auth_mode: BASIC
     proxy:
         base_url: https://${connectionConfig.environmentType}-xml.booking.com
-    docs: https://nango.dev/docs/integrations/all/booking-com
+    docs: https://nango.dev/docs/api-integrations/booking-com
     connection_config:
         environmentType:
             type: string
@@ -6935,7 +6935,7 @@ braintree:
         - merchantId
     proxy:
         base_url: https://api.braintreegateway.com
-    docs: https://nango.dev/docs/integrations/all/braintree
+    docs: https://nango.dev/docs/api-integrations/braintree
 
 braintree-sandbox:
     display_name: Braintree (Sandbox)
@@ -6953,7 +6953,7 @@ braintree-sandbox:
         - merchantId
     proxy:
         base_url: https://api.sandbox.braintreegateway.com
-    docs: https://nango.dev/docs/integrations/all/braintree-sandbox
+    docs: https://nango.dev/docs/api-integrations/braintree-sandbox
 
 brandfetch:
     display_name: Brandfetch
@@ -6992,8 +6992,8 @@ braze:
         retry:
             at:
                 - 'x-ratelimit-reset'
-    docs: https://nango.dev/docs/integrations/all/braze
-    docs_connect: https://nango.dev/docs/integrations/all/braze/connect
+    docs: https://nango.dev/docs/api-integrations/braze
+    docs_connect: https://nango.dev/docs/api-integrations/braze/connect
     connection_config:
         instanceUrl:
             type: string
@@ -7135,7 +7135,7 @@ brevo-api-key:
                 content-type: application/json
             endpoints:
                 - /account
-    docs: https://nango.dev/docs/integrations/all/brevo-api-key
+    docs: https://nango.dev/docs/api-integrations/brevo-api-key
     credentials:
         apiKey:
             type: string
@@ -7164,8 +7164,8 @@ breezy-hr:
         retry:
             at:
                 - 'x-ratelimit-reset'
-    docs: https://nango.dev/docs/integrations/all/breezy-hr
-    docs_connect: https://nango.dev/docs/integrations/all/breezy-hr/connect
+    docs: https://nango.dev/docs/api-integrations/breezy-hr
+    docs_connect: https://nango.dev/docs/api-integrations/breezy-hr/connect
     credentials:
         email:
             type: string
@@ -7270,8 +7270,8 @@ brightcrowd:
             type: cursor
             cursor_path_in_response: nextPageToken
             cursor_name_in_request: pageToken
-    docs: https://nango.dev/docs/integrations/all/brightcrowd
-    docs_connect: https://nango.dev/docs/integrations/all/brightcrowd/connect
+    docs: https://nango.dev/docs/api-integrations/brightcrowd
+    docs_connect: https://nango.dev/docs/api-integrations/brightcrowd/connect
 
 brilliant-directories:
     display_name: Brilliant Directories
@@ -7832,8 +7832,8 @@ buildium:
                 content-type: application/json
             endpoints:
                 - /v1/rentals
-    docs: https://nango.dev/docs/integrations/all/buildium
-    docs_connect: https://nango.dev/docs/integrations/all/buildium/connect
+    docs: https://nango.dev/docs/api-integrations/buildium
+    docs_connect: https://nango.dev/docs/api-integrations/buildium/connect
     connection_config:
         clientId:
             type: string
@@ -7865,8 +7865,8 @@ builtwith:
         base_url: https://api.builtwith.com
         query:
             KEY: ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/builtwith
-    docs_connect: https://nango.dev/docs/integrations/all/builtwith/connect
+    docs: https://nango.dev/docs/api-integrations/builtwith
+    docs_connect: https://nango.dev/docs/api-integrations/builtwith/connect
     credentials:
         apiKey:
             type: string
@@ -7926,8 +7926,8 @@ bullhorn:
         - restUrl
     refresh_token_response_metadata:
         - restUrl
-    docs: https://nango.dev/docs/integrations/all/bullhorn
-    docs_connect: https://nango.dev/docs/integrations/all/bullhorn/connect
+    docs: https://nango.dev/docs/api-integrations/bullhorn
+    docs_connect: https://nango.dev/docs/api-integrations/bullhorn/connect
     connection_config:
         restUrl:
             type: string
@@ -8061,8 +8061,8 @@ cal-com-v1:
                 content-type: application/json
             endpoints:
                 - /me
-    docs: https://nango.dev/docs/integrations/all/cal-com-v1
-    docs_connect: https://nango.dev/docs/integrations/all/cal-com-v1/connect
+    docs: https://nango.dev/docs/api-integrations/cal-com-v1
+    docs_connect: https://nango.dev/docs/api-integrations/cal-com-v1/connect
     credentials:
         apiKey:
             type: string
@@ -8275,7 +8275,7 @@ callrail:
                 content-type: application/json
             endpoints:
                 - /v3/a.json
-    docs_connect: https://nango.dev/docs/integrations/all/callrail/connect
+    docs_connect: https://nango.dev/docs/api-integrations/callrail/connect
     credentials:
         apiKey:
             type: string
@@ -8284,7 +8284,7 @@ callrail:
             pattern: '^(ctrk_)?[a-f0-9]{32,}$'
             example: 'ctrk_1234567890abcdef1234567890abcdef1234567890ab'
             doc_section: '#step-1-finding-your-api-key'
-    docs: https://nango.dev/docs/integrations/all/callrail
+    docs: https://nango.dev/docs/api-integrations/callrail
 
 caly:
     display_name: Caly
@@ -8373,8 +8373,8 @@ canny:
                 content-type: application/json
             endpoints:
                 - /boards/list
-    docs: https://nango.dev/docs/integrations/all/canny
-    docs_connect: https://nango.dev/docs/integrations/all/canny/connect
+    docs: https://nango.dev/docs/api-integrations/canny
+    docs_connect: https://nango.dev/docs/api-integrations/canny/connect
     credentials:
         apiKey:
             type: string
@@ -8430,7 +8430,7 @@ canva:
                 content-type: application/json
             endpoints:
                 - /rest/v1/users/me
-    docs: https://nango.dev/docs/integrations/all/canva
+    docs: https://nango.dev/docs/api-integrations/canva
     token_request_auth_method: basic
 
 canva-mcp:
@@ -8504,8 +8504,8 @@ canva-scim:
                 content-type: application/json
             endpoints:
                 - /v2/Users
-    docs: https://nango.dev/docs/integrations/all/canva-scim
-    docs_connect: https://nango.dev/docs/integrations/all/canva-scim/connect
+    docs: https://nango.dev/docs/api-integrations/canva-scim
+    docs_connect: https://nango.dev/docs/api-integrations/canva-scim/connect
     credentials:
         apiKey:
             type: string
@@ -8888,8 +8888,8 @@ certn:
                 content-type: application/json
             endpoints:
                 - /api/v2/teams
-    docs: https://nango.dev/docs/integrations/all/certn
-    docs_connect: https://nango.dev/docs/integrations/all/certn
+    docs: https://nango.dev/docs/api-integrations/certn
+    docs_connect: https://nango.dev/docs/api-integrations/certn
     credentials:
         apiKey:
             type: string
@@ -8917,7 +8917,7 @@ certn-partner:
                 content-type: application/json
             endpoints:
                 - /api/v2/teams
-    docs: https://nango.dev/docs/integrations/all/certn-partner
+    docs: https://nango.dev/docs/api-integrations/certn-partner
 
 chameleoni:
     display_name: Chameleon-i
@@ -8961,8 +8961,8 @@ chargebee:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/chargebee
-    docs_connect: https://nango.dev/docs/integrations/all/chargebee/connect
+    docs: https://nango.dev/docs/api-integrations/chargebee
+    docs_connect: https://nango.dev/docs/api-integrations/chargebee/connect
     connection_config:
         subdomain:
             type: string
@@ -9263,7 +9263,7 @@ chattermill:
                 content-type: application/json
             endpoints:
                 - /v1/projects
-    docs: https://nango.dev/docs/integrations/all/chattermill
+    docs: https://nango.dev/docs/api-integrations/chattermill
     credentials:
         apiKey:
             type: string
@@ -9334,8 +9334,8 @@ checkhq:
         base_url: https://api.checkhq.com
         headers:
             authorization: Bearer ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/checkhq
-    docs_connect: https://nango.dev/docs/integrations/all/checkhq/connect
+    docs: https://nango.dev/docs/api-integrations/checkhq
+    docs_connect: https://nango.dev/docs/api-integrations/checkhq/connect
     credentials:
         apiKey:
             type: string
@@ -9363,7 +9363,7 @@ checkr-partner:
     webhook_routing_script: checkrPartnerWebhookRouting
     webhook_user_defined_secret: true
     post_connection_script: checkrPartnerPostConnection
-    docs: https://nango.dev/docs/integrations/all/checkr-partner
+    docs: https://nango.dev/docs/api-integrations/checkr-partner
     connection_config:
         client_id:
             type: string
@@ -9390,7 +9390,7 @@ checkr-partner-staging:
     webhook_routing_script: checkrPartnerWebhookRouting
     webhook_user_defined_secret: true
     post_connection_script: checkrPartnerPostConnection
-    docs: https://nango.dev/docs/integrations/all/checkr-partner-staging
+    docs: https://nango.dev/docs/api-integrations/checkr-partner-staging
     connection_config:
         client_id:
             type: string
@@ -9411,8 +9411,8 @@ checkout-com:
             content-type: application/json
             accept: application/json
         base_url: https://api.checkout.com
-    docs: https://nango.dev/docs/integrations/all/checkout-com
-    docs_connect: https://nango.dev/docs/integrations/all/checkout-com/connect
+    docs: https://nango.dev/docs/api-integrations/checkout-com
+    docs_connect: https://nango.dev/docs/api-integrations/checkout-com/connect
 
 checkout-com-sandbox:
     display_name: Checkout.com (Sandbox)
@@ -9428,8 +9428,8 @@ checkout-com-sandbox:
             content-type: application/json
             accept: application/json
         base_url: https://api.sandbox.checkout.com
-    docs: https://nango.dev/docs/integrations/all/checkout-com-sandbox
-    docs_connect: https://nango.dev/docs/integrations/all/checkout-com-sandbox/connect
+    docs: https://nango.dev/docs/api-integrations/checkout-com-sandbox
+    docs_connect: https://nango.dev/docs/api-integrations/checkout-com-sandbox/connect
 
 checkvist:
     display_name: Checkvist
@@ -9548,8 +9548,8 @@ chorus:
                 - /api/v1/users/me
         headers:
             authorization: Bearer ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/chorus
-    docs_connect: https://nango.dev/docs/integrations/all/chorus/connect
+    docs: https://nango.dev/docs/api-integrations/chorus
+    docs_connect: https://nango.dev/docs/api-integrations/chorus/connect
     credentials:
         apiKey:
             type: string
@@ -9624,7 +9624,7 @@ circle-so:
         base_url: https://app.circle.so
         headers:
             authorization: Token ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/circle-so
+    docs: https://nango.dev/docs/api-integrations/circle-so
     credentials:
         apiKey:
             type: string
@@ -9752,7 +9752,7 @@ clari-copilot:
                 content-type: application/json
             endpoints:
                 - /calls
-    docs: https://nango.dev/docs/integrations/all/clari-copilot
+    docs: https://nango.dev/docs/api-integrations/clari-copilot
     connection_config:
         API_PASSWORD:
             type: string
@@ -10013,8 +10013,8 @@ clicksend:
                 content-type: application/json
             endpoints:
                 - /v3/account
-    docs: https://nango.dev/docs/integrations/all/clicksend
-    docs_connect: https://nango.dev/docs/integrations/all/clicksend/connect
+    docs: https://nango.dev/docs/api-integrations/clicksend
+    docs_connect: https://nango.dev/docs/api-integrations/clicksend/connect
     credentials:
         username:
             type: string
@@ -10475,8 +10475,8 @@ clerk:
     webhook_routing_script: clerkWebhookRouting
     webhook_allowed_query_params:
         - nangoConnectionId
-    docs: https://nango.dev/docs/integrations/all/clerk
-    docs_connect: https://nango.dev/docs/integrations/all/clerk/connect
+    docs: https://nango.dev/docs/api-integrations/clerk
+    docs_connect: https://nango.dev/docs/api-integrations/clerk/connect
     credentials:
         apiKey:
             type: string
@@ -10498,8 +10498,8 @@ cloudentity:
         grant_type: client_credentials
     proxy:
         base_url: https://${connectionConfig.tenantID}.${connectionConfig.regionID}.authz.cloudentity.io/${connectionConfig.tenantID}/${connectionConfig.workspaceID}
-    docs: https://nango.dev/docs/integrations/all/cloudentity
-    docs_connect: https://nango.dev/docs/integrations/all/cloudentity/connect
+    docs: https://nango.dev/docs/api-integrations/cloudentity
+    docs_connect: https://nango.dev/docs/api-integrations/cloudentity/connect
     connection_config:
         tenantID:
             type: string
@@ -10616,7 +10616,7 @@ close:
         - offline_access
     proxy:
         base_url: https://api.close.com/api
-    docs: https://nango.dev/docs/integrations/all/close
+    docs: https://nango.dev/docs/api-integrations/close
 
 coassemble:
     display_name: Coassemble
@@ -10662,8 +10662,8 @@ coda:
                 content-type: application/json
             endpoints:
                 - /whoami
-    docs: https://nango.dev/docs/integrations/all/coda
-    docs_connect: https://nango.dev/docs/integrations/all/coda/connect
+    docs: https://nango.dev/docs/api-integrations/coda
+    docs_connect: https://nango.dev/docs/api-integrations/coda/connect
     credentials:
         apiKey:
             type: string
@@ -10712,8 +10712,8 @@ codeclimate:
                 content-type: application/json
             endpoints:
                 - /v1/user
-    docs: https://nango.dev/docs/integrations/all/codeclimate
-    docs_connect: https://nango.dev/docs/integrations/all/codeclimate/connect
+    docs: https://nango.dev/docs/api-integrations/codeclimate
+    docs_connect: https://nango.dev/docs/api-integrations/codeclimate/connect
     connection_config:
         domain:
             type: string
@@ -10744,8 +10744,8 @@ codegen:
                 content-type: application/json
             endpoints:
                 - /v1/organizations
-    docs: https://nango.dev/docs/integrations/all/codegen
-    docs_connect: https://nango.dev/docs/integrations/all/codegen/connect
+    docs: https://nango.dev/docs/api-integrations/codegen
+    docs_connect: https://nango.dev/docs/api-integrations/codegen/connect
     credentials:
         apiKey:
             type: string
@@ -11183,8 +11183,8 @@ commercetools:
         base_url: https://api.${connectionConfig.region}.${connectionConfig.cloudProvider}.commercetools.com/${connectionConfig.projectKey}
         headers:
             authorization: Bearer ${accessToken}
-    docs: https://nango.dev/docs/integrations/all/commercetools
-    docs_connect: https://nango.dev/docs/integrations/all/commercetools/connect
+    docs: https://nango.dev/docs/api-integrations/commercetools
+    docs_connect: https://nango.dev/docs/api-integrations/commercetools/connect
     connection_config:
         region:
             type: string
@@ -11416,8 +11416,8 @@ crowdstrike:
         retry:
             after:
                 - 'x-ratelimit-retryafter'
-    docs: https://nango.dev/docs/integrations/all/crowdstrike
-    docs_connect: https://nango.dev/docs/integrations/all/crowdstrike/connect
+    docs: https://nango.dev/docs/api-integrations/crowdstrike
+    docs_connect: https://nango.dev/docs/api-integrations/crowdstrike/connect
     connection_config:
         baseUrl:
             type: string
@@ -11444,7 +11444,7 @@ companycam:
                 content-type: application/json
             endpoints:
                 - /v2/company
-    docs: https://nango.dev/docs/integrations/all/companycam
+    docs: https://nango.dev/docs/api-integrations/companycam
     credentials:
         apiKey:
             type: string
@@ -11569,7 +11569,7 @@ copper:
         grant_type: authorization_code
     refresh_params:
         grant_type: refresh_token
-    docs: https://nango.dev/docs/integrations/all/copper
+    docs: https://nango.dev/docs/api-integrations/copper
 
 copper-api-key:
     display_name: Copper (API Key)
@@ -11589,7 +11589,7 @@ copper-api-key:
                 content-type: application/json
             endpoints:
                 - /v1/account
-    docs_connect: https://nango.dev/docs/integrations/all/copper-api-key/connect
+    docs_connect: https://nango.dev/docs/api-integrations/copper-api-key/connect
     credentials:
         apiKey:
             type: string
@@ -11603,7 +11603,7 @@ copper-api-key:
             type: string
             title: User Email
             description: Email address of the user who generated the token
-    docs: https://nango.dev/docs/integrations/all/copper-api-key
+    docs: https://nango.dev/docs/api-integrations/copper-api-key
 
 connecteam:
     display_name: Connecteam
@@ -11750,7 +11750,7 @@ connectwise-psa-staging:
         headers:
             accept: application/vnd.connectwise.com+json; version=${connectionConfig.apiVersion}
             clientid: ${connectionConfig.clientId}
-    docs: https://nango.dev/docs/integrations/all/connectwise-psa-staging
+    docs: https://nango.dev/docs/api-integrations/connectwise-psa-staging
     connection_config:
         apiVersion:
             type: string
@@ -11884,8 +11884,8 @@ confluence-basic:
                 content-type: application/json
             endpoints:
                 - /wiki/api/v2/spaces
-    docs: https://nango.dev/docs/integrations/all/confluence-basic
-    docs_connect: https://nango.dev/docs/integrations/all/confluence-basic/connect
+    docs: https://nango.dev/docs/api-integrations/confluence-basic
+    docs_connect: https://nango.dev/docs/api-integrations/confluence-basic/connect
     connection_config:
         subdomain:
             type: string
@@ -11922,8 +11922,8 @@ confluence-data-center:
             after:
                 - 'retry-after'
         base_url: https://${connectionConfig.endpointURL}
-    docs: https://nango.dev/docs/integrations/all/confluence-data-center
-    docs_connect: https://nango.dev/docs/integrations/all/confluence-data-center/connect
+    docs: https://nango.dev/docs/api-integrations/confluence-data-center
+    docs_connect: https://nango.dev/docs/api-integrations/confluence-data-center/connect
     connection_config:
         endpointURL:
             type: string
@@ -11954,7 +11954,7 @@ contentful:
         retry:
             after:
                 - x-contentful-ratelimit-reset
-    docs: https://nango.dev/docs/integrations/all/contentful
+    docs: https://nango.dev/docs/api-integrations/contentful
     connection_config:
         subdomain:
             type: string
@@ -11972,7 +11972,7 @@ contentstack:
     auth_mode: OAUTH2
     authorization_url: https://${connectionConfig.subdomain}.contentstack.com/apps/${connectionConfig.appId}/authorize
     token_url: https://${connectionConfig.subdomain}.contentstack.com/apps-api/apps/token
-    docs: https://nango.dev/docs/integrations/all/contentstack
+    docs: https://nango.dev/docs/api-integrations/contentstack
     proxy:
         base_url: https://${connectionConfig.apiDomain}
     connection_config:
@@ -12104,7 +12104,7 @@ coros:
         grant_type: refresh_token
     proxy:
         base_url: https://open.coros.com
-    docs: https://nango.dev/docs/integrations/all/coros
+    docs: https://nango.dev/docs/api-integrations/coros
 
 coros-sandbox:
     display_name: Coros (Sandbox)
@@ -12124,7 +12124,7 @@ coros-sandbox:
         grant_type: refresh_token
     proxy:
         base_url: https://opentest.coros.com
-    docs: https://nango.dev/docs/integrations/all/coros-sandbox
+    docs: https://nango.dev/docs/api-integrations/coros-sandbox
 
 countdown-api:
     display_name: Countdown API
@@ -12162,7 +12162,7 @@ coupa-compass:
         grant_type: client_credentials
     proxy:
         base_url: https://${connectionConfig.instanceDomain}
-    docs: https://nango.dev/docs/integrations/all/coupa-compass
+    docs: https://nango.dev/docs/api-integrations/coupa-compass
     connection_config:
         instanceDomain:
             type: string
@@ -12423,8 +12423,8 @@ cyberimpact:
                 content-type: application/json
             endpoints:
                 - /ping
-    docs: https://nango.dev/docs/integrations/all/cyberimpact
-    docs_connect: https://nango.dev/docs/integrations/all/cyberimpact/connect
+    docs: https://nango.dev/docs/api-integrations/cyberimpact
+    docs_connect: https://nango.dev/docs/api-integrations/cyberimpact/connect
     credentials:
         apiKey:
             type: string
@@ -12510,8 +12510,8 @@ cursor:
             method: GET
             endpoints:
                 - /v0/me
-    docs: https://nango.dev/docs/integrations/all/cursor
-    docs_connect: https://nango.dev/docs/integrations/all/cursor/connect
+    docs: https://nango.dev/docs/api-integrations/cursor
+    docs_connect: https://nango.dev/docs/api-integrations/cursor/connect
     credentials:
         apiKey:
             type: string
@@ -12532,8 +12532,8 @@ cursor-admin:
             method: GET
             endpoints:
                 - /teams/members
-    docs: https://nango.dev/docs/integrations/all/cursor-admin
-    docs_connect: https://nango.dev/docs/integrations/all/cursor-admin/connect
+    docs: https://nango.dev/docs/api-integrations/cursor-admin
+    docs_connect: https://nango.dev/docs/api-integrations/cursor-admin/connect
     credentials:
         username:
             type: string
@@ -12756,7 +12756,7 @@ databricks-account:
         grant_type: client_credentials
     proxy:
         base_url: https://accounts.cloud.databricks.com/api/2.0/accounts/${connectionConfig.accountId}
-    docs: https://nango.dev/docs/integrations/all/databricks-account
+    docs: https://nango.dev/docs/api-integrations/databricks-account
     connection_config:
         accountId:
             type: string
@@ -12816,7 +12816,7 @@ databricks-workspace:
         grant_type: client_credentials
     proxy:
         base_url: https://${connectionConfig.databricksInstance}/api/2.0/
-    docs: https://nango.dev/docs/integrations/all/databricks-workspace
+    docs: https://nango.dev/docs/api-integrations/databricks-workspace
     connection_config:
         databricksInstance:
             type: string
@@ -12951,7 +12951,7 @@ datev:
         grant_type: refresh_token
     proxy:
         base_url: https://api.datev.de
-    docs: https://nango.dev/docs/integrations/all/datev
+    docs: https://nango.dev/docs/api-integrations/datev
 
 datacandy:
     display_name: DataCandy
@@ -12994,7 +12994,7 @@ datacandy:
             title: Password
             description: DataCandy password
             secret: true
-    docs: https://nango.dev/docs/integrations/all/datacandy
+    docs: https://nango.dev/docs/api-integrations/datacandy
 
 datadog:
     display_name: Datadog
@@ -13196,8 +13196,8 @@ datto-rmm:
     disable_pkce: true
     proxy:
         base_url: https://${connectionConfig.platform}-api.centrastage.net/api
-    docs: https://nango.dev/docs/integrations/all/datto-rmm
-    docs_connect: https://nango.dev/docs/integrations/all/datto-rmm/connect
+    docs: https://nango.dev/docs/api-integrations/datto-rmm
+    docs_connect: https://nango.dev/docs/api-integrations/datto-rmm/connect
     connection_config:
         platform:
             type: string
@@ -13232,8 +13232,8 @@ datto-rmm-password-grant:
         token: access_token
         token_expiration: expires_in
         token_expiration_strategy: expireIn
-    docs: https://nango.dev/docs/integrations/all/datto-rmm-password-grant
-    docs_connect: https://nango.dev/docs/integrations/all/datto-rmm-password-grant/connect
+    docs: https://nango.dev/docs/api-integrations/datto-rmm-password-grant
+    docs_connect: https://nango.dev/docs/api-integrations/datto-rmm-password-grant/connect
     connection_config:
         platform:
             type: string
@@ -13292,7 +13292,7 @@ deel:
         grant_type: refresh_token
     proxy:
         base_url: https://api.letsdeel.com
-    docs: https://nango.dev/docs/integrations/all/deel
+    docs: https://nango.dev/docs/api-integrations/deel
 
 deel-sandbox:
     display_name: Deel (Sandbox)
@@ -13310,7 +13310,7 @@ deel-sandbox:
         grant_type: refresh_token
     proxy:
         base_url: https://api-sandbox.demo.deel.com
-    docs: https://nango.dev/docs/integrations/all/deel-sandbox
+    docs: https://nango.dev/docs/api-integrations/deel-sandbox
 
 deepgram:
     display_name: Deepgram
@@ -13602,8 +13602,8 @@ devin:
             endpoints:
                 - /v1/sessions
                 - /v3/self
-    docs: https://nango.dev/docs/integrations/all/devin
-    docs_connect: https://nango.dev/docs/integrations/all/devin/connect
+    docs: https://nango.dev/docs/api-integrations/devin
+    docs_connect: https://nango.dev/docs/api-integrations/devin/connect
     credentials:
         apiKey:
             type: string
@@ -13673,7 +13673,7 @@ dialpad:
         grant_type: refresh_token
     proxy:
         base_url: https://dialpad.com
-    docs: https://nango.dev/docs/integrations/all/dialpad
+    docs: https://nango.dev/docs/api-integrations/dialpad
 
 dialpad-sandbox:
     display_name: Dialpad (Sandbox)
@@ -13690,7 +13690,7 @@ dialpad-sandbox:
         grant_type: refresh_token
     proxy:
         base_url: https://sandbox.dialpad.com
-    docs: https://nango.dev/docs/integrations/all/dialpad-sandbox
+    docs: https://nango.dev/docs/api-integrations/dialpad-sandbox
 
 dialpad-wfm:
     display_name: Dialpad WFM
@@ -13806,7 +13806,7 @@ digitalocean:
         grant_type: refresh_token
     proxy:
         base_url: https://api.digitalocean.com
-    docs: https://nango.dev/docs/integrations/all/digitalocean
+    docs: https://nango.dev/docs/api-integrations/digitalocean
 
 digits:
     display_name: Digits
@@ -13990,7 +13990,7 @@ discourse:
             api-username: ${connectionConfig.apiUsername}
             api-key: ${apiKey}
             accept: application/json
-    docs: https://nango.dev/docs/integrations/all/discourse
+    docs: https://nango.dev/docs/api-integrations/discourse
     connection_config:
         defaultHost:
             type: string
@@ -14022,8 +14022,8 @@ crisp:
             method: GET
             endpoints:
                 - /v1/plugin/connect/account
-    docs: https://nango.dev/docs/integrations/all/crisp
-    docs_connect: https://nango.dev/docs/integrations/all/crisp/connect
+    docs: https://nango.dev/docs/api-integrations/crisp
+    docs_connect: https://nango.dev/docs/api-integrations/crisp/connect
     credentials:
         username:
             type: string
@@ -14209,7 +14209,7 @@ dixa:
             endpoints:
                 - /v1/agents
             base_url_override: https://dev.dixa.io
-    docs: https://nango.dev/docs/integrations/all/dixa
+    docs: https://nango.dev/docs/api-integrations/dixa
     credentials:
         apiKey:
             type: string
@@ -14479,7 +14479,7 @@ document360:
         headers:
             api_token: ${apiKey}
         base_url: https://api.document360.com
-    docs: https://nango.dev/docs/integrations/all/document360
+    docs: https://nango.dev/docs/api-integrations/document360
     credentials:
         apiKey:
             type: string
@@ -14794,8 +14794,8 @@ docuware:
         token: access_token
         token_expiration: expires_in
         token_expiration_strategy: expireIn
-    docs: https://nango.dev/docs/integrations/all/docuware
-    docs_connect: https://nango.dev/docs/integrations/all/docuware/connect
+    docs: https://nango.dev/docs/api-integrations/docuware
+    docs_connect: https://nango.dev/docs/api-integrations/docuware/connect
     connection_config:
         domain:
             type: string
@@ -15185,7 +15185,7 @@ dropbox-sign:
             at:
                 - 'x-ratelimit-reset'
         base_url: https://api.hellosign.com
-    docs: https://nango.dev/docs/integrations/all/dropbox-sign
+    docs: https://nango.dev/docs/api-integrations/dropbox-sign
 
 dropcontact:
     display_name: Dropcontact
@@ -15227,7 +15227,7 @@ drchrono:
         grant_type: refresh_token
     proxy:
         base_url: https://app.drchrono.com
-    docs: https://nango.dev/docs/integrations/all/drchrono
+    docs: https://nango.dev/docs/api-integrations/drchrono
 
 drata:
     display_name: Drata
@@ -15300,8 +15300,8 @@ contactout:
             method: GET
             endpoints:
                 - /v1/stats
-    docs: https://nango.dev/docs/integrations/all/contactout
-    docs_connect: https://nango.dev/docs/integrations/all/contactout/connect
+    docs: https://nango.dev/docs/api-integrations/contactout
+    docs_connect: https://nango.dev/docs/api-integrations/contactout/connect
     credentials:
         apiKey:
             type: string
@@ -15332,8 +15332,8 @@ drupal:
         token_expiration_strategy: expireIn
     proxy:
         base_url: https://${connectionConfig.baseUrl}
-    docs: https://nango.dev/docs/integrations/all/drupal
-    docs_connect: https://nango.dev/docs/integrations/all/drupal/connect
+    docs: https://nango.dev/docs/api-integrations/drupal
+    docs_connect: https://nango.dev/docs/api-integrations/drupal/connect
     credentials:
         clientId:
             type: string
@@ -15696,7 +15696,7 @@ emarsys:
                 - 'x-ratelimit-reset'
     token:
         expires_in_ms: 300000
-    docs: https://nango.dev/docs/integrations/all/emarsys
+    docs: https://nango.dev/docs/api-integrations/emarsys
     credentials:
         username:
             type: string
@@ -15723,8 +15723,8 @@ emarsys-oauth:
         retry:
             at:
                 - 'x-ratelimit-reset'
-    docs: https://nango.dev/docs/integrations/all/emarsys-oauth
-    docs_connect: https://nango.dev/docs/integrations/all/emarsys-oauth/connect
+    docs: https://nango.dev/docs/api-integrations/emarsys-oauth
+    docs_connect: https://nango.dev/docs/api-integrations/emarsys-oauth/connect
 
 embat:
     display_name: Embat
@@ -15801,7 +15801,7 @@ employment-hero:
         grant_type: refresh_token
     proxy:
         base_url: https://api.employmenthero.com/api
-    docs: https://nango.dev/docs/integrations/all/employment-hero
+    docs: https://nango.dev/docs/api-integrations/employment-hero
 
 ebay:
     display_name: eBay
@@ -15819,7 +15819,7 @@ ebay:
     token_request_auth_method: basic
     proxy:
         base_url: https://api.ebay.com/
-    docs: https://nango.dev/docs/integrations/all/ebay
+    docs: https://nango.dev/docs/api-integrations/ebay
 
 ebay-sandbox:
     display_name: eBay (Sandbox)
@@ -15837,7 +15837,7 @@ ebay-sandbox:
     token_request_auth_method: basic
     proxy:
         base_url: https://api.sandbox.ebay.com/
-    docs: https://nango.dev/docs/integrations/all/ebay-sandbox
+    docs: https://nango.dev/docs/api-integrations/ebay-sandbox
 
 easypost:
     display_name: EasyPost
@@ -15910,7 +15910,7 @@ e-conomic:
         base_url: https://restapi.e-conomic.com
         headers:
             content-type: application/json
-    docs: https://nango.dev/docs/integrations/all/e-conomic
+    docs: https://nango.dev/docs/api-integrations/e-conomic
     credentials:
         username:
             type: string
@@ -16009,7 +16009,7 @@ egnyte:
         grant_type: refresh_token
     proxy:
         base_url: https://${connectionConfig.subdomain}.egnyte.com/pubapi
-    docs: https://nango.dev/docs/integrations/all/egnyte
+    docs: https://nango.dev/docs/api-integrations/egnyte
     connection_config:
         subdomain:
             type: string
@@ -16056,7 +16056,7 @@ elevenlabs:
                 content-type: application/json
             endpoints:
                 - /v1/user
-    docs: https://nango.dev/docs/integrations/all/elevenlabs
+    docs: https://nango.dev/docs/api-integrations/elevenlabs
     credentials:
         apiKey:
             type: string
@@ -16233,7 +16233,7 @@ entrata:
     auth_mode: BASIC
     proxy:
         base_url: https://${connectionConfig.subdomain}.entrata.com
-    docs: https://nango.dev/docs/integrations/all/entrata
+    docs: https://nango.dev/docs/api-integrations/entrata
     connection_config:
         subdomain:
             type: string
@@ -16301,7 +16301,7 @@ envoy:
         grant_type: refresh_token
     proxy:
         base_url: https://api.envoy.com
-    docs: https://nango.dev/docs/integrations/all/envoy
+    docs: https://nango.dev/docs/api-integrations/envoy
 
 eodhd-apis:
     display_name: EODHD APIs
@@ -16531,7 +16531,7 @@ epic-games:
     authorization_method: header
     proxy:
         base_url: https://api.epicgames.dev
-    docs: https://nango.dev/docs/integrations/all/epic-games
+    docs: https://nango.dev/docs/api-integrations/epic-games
 
 epicor-prophet-21:
     display_name: Epicor Prophet 21
@@ -16840,7 +16840,7 @@ evaluagent:
                 content-type: application/json
             endpoints:
                 - /v1/ping
-    docs: https://nango.dev/docs/integrations/all/evaluagent
+    docs: https://nango.dev/docs/api-integrations/evaluagent
     connection_config:
         region:
             type: string
@@ -16900,7 +16900,7 @@ eventbrite:
         grant_type: authorization_code
     proxy:
         base_url: https://www.eventbriteapi.com
-    docs: https://nango.dev/docs/integrations/all/eventbrite
+    docs: https://nango.dev/docs/api-integrations/eventbrite
 
 eventee:
     display_name: Eventee
@@ -17067,7 +17067,7 @@ exa:
         base_url: https://api.exa.ai
         headers:
             x-api-key: ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/exa
+    docs: https://nango.dev/docs/api-integrations/exa
     credentials:
         apiKey:
             type: string
@@ -17104,7 +17104,7 @@ exact-online:
         paginate:
             type: link
             link_path_in_response_body: d.__next
-    docs: https://nango.dev/docs/integrations/all/exact-online
+    docs: https://nango.dev/docs/api-integrations/exact-online
     connection_config:
         extension:
             type: string
@@ -17161,7 +17161,7 @@ exist:
         paginate:
             type: link
             link_path_in_response_body: next
-    docs: https://nango.dev/docs/integrations/all/exist
+    docs: https://nango.dev/docs/api-integrations/exist
 
 exotel:
     display_name: Exotel
@@ -17232,8 +17232,8 @@ expensify:
             description: Unique secret for your account
             doc_section: '#step-1-finding-your-partneruserid-and-partnerusersecret'
     credentials_verification_script: expensifyCredentialsVerification
-    docs: https://nango.dev/docs/integrations/all/expensify
-    docs_connect: https://nango.dev/docs/integrations/all/expensify/connect
+    docs: https://nango.dev/docs/api-integrations/expensify
+    docs_connect: https://nango.dev/docs/api-integrations/expensify/connect
 
 expofp:
     display_name: ExpoFP
@@ -17357,7 +17357,7 @@ factorial:
     disable_pkce: true
     proxy:
         base_url: https://api.factorialhr.com/api
-    docs: https://nango.dev/docs/integrations/all/factorial
+    docs: https://nango.dev/docs/api-integrations/factorial
 
 factorial-api-key:
     display_name: Factorial (API Key)
@@ -17456,8 +17456,8 @@ fairing:
                 content-type: application/json
             endpoints:
                 - /questions
-    docs: https://nango.dev/docs/integrations/all/fairing
-    docs_connect: https://nango.dev/docs/integrations/all/fairing/connect
+    docs: https://nango.dev/docs/api-integrations/fairing
+    docs_connect: https://nango.dev/docs/api-integrations/fairing/connect
     credentials:
         apiKey:
             type: string
@@ -18774,7 +18774,7 @@ figjam:
         - design
         - productivity
     alias: figma
-    docs: https://nango.dev/docs/integrations/all/figjam
+    docs: https://nango.dev/docs/api-integrations/figjam
 
 figma:
     display_name: Figma
@@ -18790,7 +18790,7 @@ figma:
     disable_pkce: true
     proxy:
         base_url: https://api.figma.com
-    docs: https://nango.dev/docs/integrations/all/figma
+    docs: https://nango.dev/docs/api-integrations/figma
 
 figma-scim:
     display_name: Figma (SCIM)
@@ -18808,8 +18808,8 @@ figma-scim:
                 content-type: application/json
             endpoints:
                 - /Users
-    docs: https://nango.dev/docs/integrations/all/figma-scim
-    docs_connect: https://nango.dev/docs/integrations/all/figma-scim/connect
+    docs: https://nango.dev/docs/api-integrations/figma-scim
+    docs_connect: https://nango.dev/docs/api-integrations/figma-scim/connect
     credentials:
         apiKey:
             type: string
@@ -18850,7 +18850,7 @@ falai:
                 content-type: application/json
             endpoints:
                 - /fal-ai/fast-sdxl
-    docs: https://nango.dev/docs/integrations/all/falai
+    docs: https://nango.dev/docs/api-integrations/falai
     credentials:
         apiKey:
             type: string
@@ -18922,8 +18922,8 @@ findymail:
         base_url: https://app.findymail.com
         headers:
             authorization: Bearer ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/findymail
-    docs_connect: https://nango.dev/docs/integrations/all/findymail/connect
+    docs: https://nango.dev/docs/api-integrations/findymail
+    docs_connect: https://nango.dev/docs/api-integrations/findymail/connect
     credentials:
         apiKey:
             type: string
@@ -19017,7 +19017,7 @@ firefish:
         grant_type: client_credentials
     proxy:
         base_url: https://api.firefishsoftware.com
-    docs: https://nango.dev/docs/integrations/all/firefish
+    docs: https://nango.dev/docs/api-integrations/firefish
 
 fireflies:
     display_name: Fireflies
@@ -19036,7 +19036,7 @@ fireflies:
                 content-type: application/json
             endpoints:
                 - /graphql?query=%7B__schema%7Btypes%7Bname%7D%7D%7D
-    docs: https://nango.dev/docs/integrations/all/fireflies
+    docs: https://nango.dev/docs/api-integrations/fireflies
     credentials:
         apiKey:
             type: string
@@ -19080,7 +19080,7 @@ fiserv:
         grant_type: client_credentials
     proxy:
         base_url: https://${connectionConfig.hostUrl}
-    docs: https://nango.dev/docs/integrations/all/fiserv
+    docs: https://nango.dev/docs/api-integrations/fiserv
     connection_config:
         hostUrl:
             type: string
@@ -19105,7 +19105,7 @@ fiserv-api-key:
                 content-type: application/json
             endpoints:
                 - /sandbox/exp/v1/authorisations
-    docs: https://nango.dev/docs/integrations/all/fiserv-api-key
+    docs: https://nango.dev/docs/api-integrations/fiserv-api-key
     credentials:
         apiKey:
             type: string
@@ -19122,7 +19122,7 @@ fitbit:
     authorization_method: header
     proxy:
         base_url: https://api.fitbit.com
-    docs: https://nango.dev/docs/integrations/all/fitbit
+    docs: https://nango.dev/docs/api-integrations/fitbit
 
 fillout-api-key:
     display_name: Fillout (API Key)
@@ -19141,8 +19141,8 @@ fillout-api-key:
     webhook_signature_enforced: true
     webhook_allowed_query_params:
         - nangoWebhookSecret
-    docs: https://nango.dev/docs/integrations/all/fillout-api-key
-    docs_connect: https://nango.dev/docs/integrations/all/fillout-api-key/connect
+    docs: https://nango.dev/docs/api-integrations/fillout-api-key
+    docs_connect: https://nango.dev/docs/api-integrations/fillout-api-key/connect
     connection_config:
         hostname:
             type: string
@@ -19176,7 +19176,7 @@ fillout:
     webhook_signature_enforced: true
     webhook_allowed_query_params:
         - nangoWebhookSecret
-    docs: https://nango.dev/docs/integrations/all/fillout
+    docs: https://nango.dev/docs/api-integrations/fillout
     connection_config:
         base_url:
             type: string
@@ -19200,8 +19200,8 @@ float:
                 content-type: application/json
             endpoints:
                 - /v3/tasks
-    docs: https://nango.dev/docs/integrations/all/float
-    docs_connect: https://nango.dev/docs/integrations/all/float/connect
+    docs: https://nango.dev/docs/api-integrations/float
+    docs_connect: https://nango.dev/docs/api-integrations/float/connect
     credentials:
         apiKey:
             type: string
@@ -19433,7 +19433,7 @@ fortnox:
         grant_type: refresh_token
     proxy:
         base_url: https://api.fortnox.se/3
-    docs: https://nango.dev/docs/integrations/all/fortnox
+    docs: https://nango.dev/docs/api-integrations/fortnox
 
 freshbooks:
     display_name: FreshBooks
@@ -19446,7 +19446,7 @@ freshbooks:
         response_type: code
     proxy:
         base_url: https://api.freshbooks.com
-    docs: https://nango.dev/docs/integrations/all/freshbooks
+    docs: https://nango.dev/docs/api-integrations/freshbooks
 
 freshdesk:
     display_name: FreshDesk
@@ -19591,8 +19591,8 @@ freshservice:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/freshservice
-    docs_connect: https://nango.dev/docs/integrations/all/freshservice/connect
+    docs: https://nango.dev/docs/api-integrations/freshservice
+    docs_connect: https://nango.dev/docs/api-integrations/freshservice/connect
     connection_config:
         subdomain:
             type: string
@@ -19713,8 +19713,8 @@ freshteam:
         headers:
             authorization: Bearer ${apiKey}
             accept: application/json
-    docs: https://nango.dev/docs/integrations/all/freshteam
-    docs_connect: https://nango.dev/docs/integrations/all/freshteam/connect
+    docs: https://nango.dev/docs/api-integrations/freshteam
+    docs_connect: https://nango.dev/docs/api-integrations/freshteam/connect
     connection_config:
         accountName:
             type: string
@@ -19793,7 +19793,7 @@ front:
             type: link
             response_path: _results
             link_path_in_response_body: _pagination.next
-    docs: https://nango.dev/docs/integrations/all/front
+    docs: https://nango.dev/docs/api-integrations/front
 
 front-api-key:
     display_name: Front (API Key)
@@ -19974,8 +19974,8 @@ gainsight-cc:
         grant_type: client_credentials
     proxy:
         base_url: https://api2-${connectionConfig.region}.insided.com
-    docs: https://nango.dev/docs/integrations/all/gainsight-cc
-    docs_connect: https://nango.dev/docs/integrations/all/gainsight-cc/connect
+    docs: https://nango.dev/docs/api-integrations/gainsight-cc
+    docs_connect: https://nango.dev/docs/api-integrations/gainsight-cc/connect
     connection_config:
         region:
             type: string
@@ -19996,7 +19996,7 @@ garmin:
     signature_method: 'HMAC-SHA1'
     proxy:
         base_url: https://apis.garmin.com
-    docs: https://nango.dev/docs/integrations/all/garmin
+    docs: https://nango.dev/docs/api-integrations/garmin
 
 garmin-oauth2:
     display_name: Garmin (OAuth2)
@@ -20031,7 +20031,7 @@ gebruder-weiss:
         headers:
             accept-language: en-US
         base_url: https://my.api.gw-world.com
-    docs: https://nango.dev/docs/integrations/all/gebruder-weiss
+    docs: https://nango.dev/docs/api-integrations/gebruder-weiss
 
 gender-api:
     display_name: Gender API
@@ -20254,8 +20254,8 @@ gem:
                 content-type: application/json
             endpoints:
                 - /v0/users
-    docs: https://nango.dev/docs/integrations/all/gem
-    docs_connect: https://nango.dev/docs/integrations/all/gem/connect
+    docs: https://nango.dev/docs/api-integrations/gem
+    docs_connect: https://nango.dev/docs/api-integrations/gem/connect
     credentials:
         apiKey:
             type: string
@@ -20322,8 +20322,8 @@ gerrit:
                 content-type: application/json
             endpoints:
                 - /config/server/version
-    docs: https://nango.dev/docs/integrations/all/gerrit
-    docs_connect: https://nango.dev/docs/integrations/all/gerrit/connect
+    docs: https://nango.dev/docs/api-integrations/gerrit
+    docs_connect: https://nango.dev/docs/api-integrations/gerrit/connect
     connection_config:
         host:
             type: string
@@ -20425,7 +20425,7 @@ grammarly:
                 content-type: application/json
             endpoints:
                 - /v2/analytics/users
-    docs: https://nango.dev/docs/integrations/all/grammarly
+    docs: https://nango.dev/docs/api-integrations/grammarly
 
 grammarly-scim:
     display_name: Grammarly SCIM
@@ -20442,8 +20442,8 @@ grammarly-scim:
                 - /v2/scim/Users
         headers:
             authorization: Bearer ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/grammarly-scim
-    docs_connect: https://nango.dev/docs/integrations/all/grammarly-scim/connect
+    docs: https://nango.dev/docs/api-integrations/grammarly-scim
+    docs_connect: https://nango.dev/docs/api-integrations/grammarly-scim/connect
     credentials:
         apiKey:
             type: string
@@ -20553,8 +20553,8 @@ guru:
                 content-type: application/json
             endpoints:
                 - /whoami
-    docs: https://nango.dev/docs/integrations/all/guru
-    docs_connect: https://nango.dev/docs/integrations/all/guru/connect
+    docs: https://nango.dev/docs/api-integrations/guru
+    docs_connect: https://nango.dev/docs/api-integrations/guru/connect
     credentials:
         username:
             type: string
@@ -20585,8 +20585,8 @@ guru-scim:
                 - /v2/Users
             headers:
                 content-type: application/scim+json
-    docs: https://nango.dev/docs/integrations/all/guru-scim
-    docs_connect: https://nango.dev/docs/integrations/all/guru-scim/connect
+    docs: https://nango.dev/docs/api-integrations/guru-scim
+    docs_connect: https://nango.dev/docs/api-integrations/guru-scim/connect
     credentials:
         username:
             type: string
@@ -20715,8 +20715,8 @@ github-pat:
                 content-type: application/json
             endpoints:
                 - /user
-    docs: https://nango.dev/docs/integrations/all/github-pat
-    docs_connect: https://nango.dev/docs/integrations/all/github-pat/connect
+    docs: https://nango.dev/docs/api-integrations/github-pat
+    docs_connect: https://nango.dev/docs/api-integrations/github-pat/connect
     connection_config:
         version:
             type: string
@@ -20747,7 +20747,7 @@ gitlab:
         base_url: https://gitlab.com
     webhook_allowed_query_params:
         - nangoConnectionId
-    docs: https://nango.dev/docs/integrations/all/gitlab
+    docs: https://nango.dev/docs/api-integrations/gitlab
 
 gitlab-pat:
     display_name: GitLab  (Personal Access Token)
@@ -20771,8 +20771,8 @@ gitlab-pat:
                 - /api/v4/users
     webhook_allowed_query_params:
         - nangoConnectionId
-    docs: https://nango.dev/docs/integrations/all/gitlab-pat
-    docs_connect: https://nango.dev/docs/integrations/all/gitlab-pat/connect
+    docs: https://nango.dev/docs/api-integrations/gitlab-pat
+    docs_connect: https://nango.dev/docs/api-integrations/gitlab-pat/connect
     credentials:
         apiKey:
             type: string
@@ -20865,7 +20865,7 @@ ghost-admin:
                 content-type: application/json
             endpoints:
                 - /users
-    docs: https://nango.dev/docs/integrations/all/ghost-admin
+    docs: https://nango.dev/docs/api-integrations/ghost-admin
     connection_config:
         adminDomain:
             type: string
@@ -20908,7 +20908,7 @@ ghost-content:
                 content-type: application/json
             endpoints:
                 - /tags
-    docs: https://nango.dev/docs/integrations/all/ghost-content
+    docs: https://nango.dev/docs/api-integrations/ghost-content
     connection_config:
         version:
             type: string
@@ -21463,7 +21463,7 @@ google-play:
         grant_type: refresh_token
     proxy:
         base_url: https://play.googleapis.com
-    docs: https://nango.dev/docs/integrations/all/google-play
+    docs: https://nango.dev/docs/api-integrations/google-play
 
 google-cloud-storage:
     display_name: Google Cloud Storage
@@ -21512,8 +21512,8 @@ google-service-account:
         token_expiration_strategy: expireIn
     proxy:
         base_url: https://www.googleapis.com
-    docs: https://nango.dev/docs/integrations/all/google-service-account
-    docs_connect: https://nango.dev/docs/integrations/all/google-service-account/connect
+    docs: https://nango.dev/docs/api-integrations/google-service-account
+    docs_connect: https://nango.dev/docs/api-integrations/google-service-account/connect
     credentials:
         serviceAccountEmailAddress:
             type: string
@@ -21574,7 +21574,7 @@ gorgias:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/gorgias
+    docs: https://nango.dev/docs/api-integrations/gorgias
     connection_config:
         subdomain:
             type: string
@@ -21592,8 +21592,8 @@ gorgias-basic:
         - e-commerce
     proxy:
         base_url: https://${connectionConfig.subdomain}.gorgias.com
-    docs: https://nango.dev/docs/integrations/all/gorgias-basic
-    docs_connect: https://nango.dev/docs/integrations/all/gorgias-basic/connect
+    docs: https://nango.dev/docs/api-integrations/gorgias-basic
+    docs_connect: https://nango.dev/docs/api-integrations/gorgias-basic/connect
     credentials:
         username:
             type: string
@@ -21629,8 +21629,8 @@ grafana:
             method: GET
         headers:
             authorization: Bearer ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/grafana
-    docs_connect: https://nango.dev/docs/integrations/all/grafana/connect
+    docs: https://nango.dev/docs/api-integrations/grafana
+    docs_connect: https://nango.dev/docs/api-integrations/grafana/connect
     connection_config:
         domain:
             type: string
@@ -21665,7 +21665,7 @@ grain:
         grant_type: authorization_code
     proxy:
         base_url: https://api.grain.com
-    docs: https://nango.dev/docs/integrations/all/grain
+    docs: https://nango.dev/docs/api-integrations/grain
 
 grain-api-key:
     display_name: Grain (API Key)
@@ -21777,8 +21777,8 @@ greenhouse:
             type: link
             limit_name_in_request: per_page
             link_rel_in_response_header: next
-    docs: https://nango.dev/docs/integrations/all/greenhouse
-    docs_connect: https://nango.dev/docs/integrations/all/greenhouse/connect
+    docs: https://nango.dev/docs/api-integrations/greenhouse
+    docs_connect: https://nango.dev/docs/api-integrations/greenhouse/connect
     connection_config:
         resource:
             type: string
@@ -21809,8 +21809,8 @@ greenhouse-basic:
                 content-type: application/json
             endpoints:
                 - /v1/candidates/
-    docs: https://nango.dev/docs/integrations/all/greenhouse-basic
-    docs_connect: https://nango.dev/docs/integrations/all/greenhouse-basic/connect
+    docs: https://nango.dev/docs/api-integrations/greenhouse-basic
+    docs_connect: https://nango.dev/docs/api-integrations/greenhouse-basic/connect
     connection_config:
         resource:
             type: string
@@ -21855,8 +21855,8 @@ greenhouse-harvest:
                 content-type: application/json
             endpoints:
                 - /v1/candidates
-    docs: https://nango.dev/docs/integrations/all/greenhouse-harvest
-    docs_connect: https://nango.dev/docs/integrations/all/greenhouse-harvest/connect
+    docs: https://nango.dev/docs/api-integrations/greenhouse-harvest
+    docs_connect: https://nango.dev/docs/api-integrations/greenhouse-harvest/connect
     credentials:
         username:
             type: string
@@ -21949,8 +21949,8 @@ greenhouse-job-board:
                 content-type: application/json
             endpoints:
                 - /v1/boards/${connectionConfig.boardToken}
-    docs: https://nango.dev/docs/integrations/all/greenhouse-job-board
-    docs_connect: https://nango.dev/docs/integrations/all/greenhouse-job-board/connect
+    docs: https://nango.dev/docs/api-integrations/greenhouse-job-board
+    docs_connect: https://nango.dev/docs/api-integrations/greenhouse-job-board/connect
     credentials:
         username:
             type: string
@@ -21987,8 +21987,8 @@ greenhouse-assessment:
                 content-type: application/json
             endpoints:
                 - /list_tests
-    docs: https://nango.dev/docs/integrations/all/greenhouse-assessment
-    docs_connect: https://nango.dev/docs/integrations/all/greenhouse-assessment/connect
+    docs: https://nango.dev/docs/api-integrations/greenhouse-assessment
+    docs_connect: https://nango.dev/docs/api-integrations/greenhouse-assessment/connect
     connection_config:
         baseUrl:
             type: string
@@ -22026,7 +22026,7 @@ greenhouse-ingestion:
         - ats
     proxy:
         base_url: https://api.greenhouse.io
-    docs: https://nango.dev/docs/integrations/all/greenhouse-ingestion
+    docs: https://nango.dev/docs/api-integrations/greenhouse-ingestion
 
 greenhouse-onboarding:
     display_name: Greenhouse (Onboarding API)
@@ -22053,8 +22053,8 @@ greenhouse-onboarding:
             description: The Secret Key to your Greenhouse Onboarding account
             pattern: '^[a-zA-Z0-9-]+$'
             doc_section: '#step-1-generating-your-access-and-secret-keys'
-    docs: https://nango.dev/docs/integrations/all/greenhouse-onboarding
-    docs_connect: https://nango.dev/docs/integrations/all/greenhouse-onboarding/connect
+    docs: https://nango.dev/docs/api-integrations/greenhouse-onboarding
+    docs_connect: https://nango.dev/docs/api-integrations/greenhouse-onboarding/connect
 
 grist:
     display_name: Grist
@@ -22134,7 +22134,7 @@ gumroad:
         grant_type: refresh_token
     proxy:
         base_url: https://api.gumroad.com
-    docs: https://nango.dev/docs/integrations/all/gumroad
+    docs: https://nango.dev/docs/api-integrations/gumroad
 
 gusto:
     display_name: Gusto
@@ -22152,7 +22152,7 @@ gusto:
     proxy:
         base_url: https://api.gusto.com
     post_connection_script: gustoPostConnection
-    docs: https://nango.dev/docs/integrations/all/gusto
+    docs: https://nango.dev/docs/api-integrations/gusto
 
 gusto-demo:
     display_name: Gusto (Demo)
@@ -22170,7 +22170,7 @@ gusto-demo:
     proxy:
         base_url: https://api.gusto-demo.com
     post_connection_script: gustoPostConnection
-    docs: https://nango.dev/docs/integrations/all/gusto-demo
+    docs: https://nango.dev/docs/api-integrations/gusto-demo
 
 hackerrank-work:
     display_name: HackerRank Work
@@ -22185,8 +22185,8 @@ hackerrank-work:
                 content-type: application/json
             endpoints:
                 - /x/api/v3/users?limit=10&offset=10
-    docs: https://nango.dev/docs/integrations/all/hackerrank-work
-    docs_connect: https://nango.dev/docs/integrations/all/hackerrank-work/connect
+    docs: https://nango.dev/docs/api-integrations/hackerrank-work
+    docs_connect: https://nango.dev/docs/api-integrations/hackerrank-work/connect
     credentials:
         username:
             type: string
@@ -22404,7 +22404,7 @@ harvest:
             after:
                 - 'retry-after'
         base_url: https://api.harvestapp.com
-    docs: https://nango.dev/docs/integrations/all/harvest
+    docs: https://nango.dev/docs/api-integrations/harvest
     connection_config:
         appDetails:
             type: string
@@ -22451,7 +22451,7 @@ health-gorilla:
         grant_type: refresh_token
     proxy:
         base_url: https://healthgorilla.com
-    docs: https://nango.dev/docs/integrations/all/health-gorilla
+    docs: https://nango.dev/docs/api-integrations/health-gorilla
 
 heap:
     display_name: Heap
@@ -22467,8 +22467,8 @@ heap:
         token: access_token
         token_expiration: expires_in
         token_expiration_strategy: expireIn
-    docs: https://nango.dev/docs/integrations/all/heap
-    docs_connect: https://nango.dev/docs/integrations/all/heap/connect
+    docs: https://nango.dev/docs/api-integrations/heap
+    docs_connect: https://nango.dev/docs/api-integrations/heap/connect
     credentials:
         appId:
             type: string
@@ -22576,8 +22576,8 @@ heyreach:
             method: GET
             endpoints:
                 - /public/auth/CheckApiKey
-    docs: https://nango.dev/docs/integrations/all/heyreach
-    docs_connect: https://nango.dev/docs/integrations/all/heyreach/connect
+    docs: https://nango.dev/docs/api-integrations/heyreach
+    docs_connect: https://nango.dev/docs/api-integrations/heyreach/connect
     credentials:
         apiKey:
             type: string
@@ -22638,8 +22638,8 @@ hibob-service-user:
             default_value: ''
             secret: true
             doc_section: '#step-2-finding-your-hibob-token'
-    docs: https://nango.dev/docs/integrations/all/hibob-service-user
-    docs_connect: https://nango.dev/docs/integrations/all/hibob-service-user/connect
+    docs: https://nango.dev/docs/api-integrations/hibob-service-user
+    docs_connect: https://nango.dev/docs/api-integrations/hibob-service-user/connect
 
 hibob-oauth:
     display_name: HiBob (OAuth)
@@ -22876,7 +22876,7 @@ holded:
                 content-type: application/json
             endpoints:
                 - /invoicing/v1/contacts
-    docs: https://nango.dev/docs/integrations/all/holded
+    docs: https://nango.dev/docs/api-integrations/holded
     credentials:
         apiKey:
             type: string
@@ -23134,7 +23134,7 @@ hover:
         grant_type: refresh_token
     proxy:
         base_url: https://api.hover.to
-    docs: https://nango.dev/docs/integrations/all/hover
+    docs: https://nango.dev/docs/api-integrations/hover
 
 html-css-to-image:
     display_name: HTML/CSS to Image
@@ -23747,8 +23747,8 @@ incident-io:
     webhook_routing_script: incidentIoWebhookRouting
     webhook_allowed_query_params:
         - nangoConnectionId
-    docs: https://nango.dev/docs/integrations/all/incident-io
-    docs_connect: https://nango.dev/docs/integrations/all/incident-io/connect
+    docs: https://nango.dev/docs/api-integrations/incident-io
+    docs_connect: https://nango.dev/docs/api-integrations/incident-io/connect
     credentials:
         apiKey:
             type: string
@@ -24066,7 +24066,7 @@ insightly:
                 content-type: application/json
             endpoints:
                 - /v3.1/Contacts
-    docs: https://nango.dev/docs/integrations/all/insightly
+    docs: https://nango.dev/docs/api-integrations/insightly
     connection_config:
         pod:
             type: string
@@ -24098,8 +24098,8 @@ instantly:
         base_url: https://api.instantly.ai/api
         headers:
             authorization: Bearer ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/instantly
-    docs_connect: https://nango.dev/docs/integrations/all/instantly/connect
+    docs: https://nango.dev/docs/api-integrations/instantly
+    docs_connect: https://nango.dev/docs/api-integrations/instantly/connect
     credentials:
         apiKey:
             type: string
@@ -24144,8 +24144,8 @@ icypeas:
             method: POST
             endpoints:
                 - /email-search
-    docs: https://nango.dev/docs/integrations/all/icypeas
-    docs_connect: https://nango.dev/docs/integrations/all/icypeas/connect
+    docs: https://nango.dev/docs/api-integrations/icypeas
+    docs_connect: https://nango.dev/docs/api-integrations/icypeas/connect
     credentials:
         apiKey:
             type: string
@@ -24329,8 +24329,8 @@ itglue:
                 content-type: application/json
             endpoints:
                 - /organizations
-    docs: https://nango.dev/docs/integrations/all/itglue
-    docs_connect: https://nango.dev/docs/integrations/all/itglue/connect
+    docs: https://nango.dev/docs/api-integrations/itglue
+    docs_connect: https://nango.dev/docs/api-integrations/itglue/connect
     credentials:
         apiKey:
             type: string
@@ -24497,7 +24497,7 @@ intuit:
     token_url: https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer
     proxy:
         base_url: https://quickbooks.api.intuit.com
-    docs: https://nango.dev/docs/integrations/all/intuit
+    docs: https://nango.dev/docs/api-integrations/intuit
 
 ip2location-io:
     display_name: IP2Location.io
@@ -24563,8 +24563,8 @@ ironclad:
         grant_type: refresh_token
     proxy:
         base_url: https://${connectionConfig.subdomain}.ironcladapp.com
-    docs: https://nango.dev/docs/integrations/all/ironclad
-    docs_connect: https://nango.dev/docs/integrations/all/ironclad/connect
+    docs: https://nango.dev/docs/api-integrations/ironclad
+    docs_connect: https://nango.dev/docs/api-integrations/ironclad/connect
     connection_config:
         subdomain:
             type: string
@@ -24622,7 +24622,7 @@ jamf:
     proxy:
         base_url: https://${connectionConfig.instance}.jamfcloud.com
     scope_separator: ' '
-    docs: https://nango.dev/docs/integrations/all/jamf
+    docs: https://nango.dev/docs/api-integrations/jamf
     connection_config:
         instance:
             type: string
@@ -24649,7 +24649,7 @@ jamf-basic:
         token: token
         token_expiration: expires
         token_expiration_strategy: expireAt
-    docs: https://nango.dev/docs/integrations/all/jamf-basic
+    docs: https://nango.dev/docs/api-integrations/jamf-basic
     connection_config:
         instance:
             type: string
@@ -24706,8 +24706,8 @@ jazzhr:
                 - /v1/users?apikey=${credentials.apiKey}
         query:
             apikey: ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/jazzhr
-    docs_connect: https://nango.dev/docs/integrations/all/jazzhr/connect
+    docs: https://nango.dev/docs/api-integrations/jazzhr
+    docs_connect: https://nango.dev/docs/api-integrations/jazzhr/connect
     credentials:
         apiKey:
             type: string
@@ -24955,7 +24955,7 @@ jira-basic:
                 content-type: application/json
             endpoints:
                 - /rest/api/3/myself
-    docs: https://nango.dev/docs/integrations/all/jira-basic
+    docs: https://nango.dev/docs/api-integrations/jira-basic
     connection_config:
         subdomain:
             type: string
@@ -24979,7 +24979,7 @@ jira-basic:
             title: API Key
             description: The API Key of your Jira account
             doc_section: '#step-1-finding-atlassian-api-key'
-    docs_connect: https://nango.dev/docs/integrations/all/jira-basic/connect
+    docs_connect: https://nango.dev/docs/api-integrations/jira-basic/connect
 
 jira-data-center:
     display_name: Jira Data Center
@@ -24991,7 +24991,7 @@ jira-data-center:
     authorization_params:
         grant_type: authorization_code
     token_url: https://${connectionConfig.endpointURL}/rest/oauth2/latest/token
-    docs: https://nango.dev/docs/integrations/all/jira-data-center
+    docs: https://nango.dev/docs/api-integrations/jira-data-center
     proxy:
         base_url: https://${connectionConfig.endpointURL}/rest/api/latest
     connection_config:
@@ -25016,8 +25016,8 @@ jira-data-center-api-key:
                 - 'retry-after'
         headers:
             authorization: Bearer ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/jira-data-center-api-key
-    docs_connect: https://nango.dev/docs/integrations/all/jira-data-center-api-key/connect
+    docs: https://nango.dev/docs/api-integrations/jira-data-center-api-key
+    docs_connect: https://nango.dev/docs/api-integrations/jira-data-center-api-key/connect
     connection_config:
         baseUrl:
             type: string
@@ -25045,8 +25045,8 @@ jira-data-center-basic:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/jira-data-center-basic
-    docs_connect: https://nango.dev/docs/integrations/all/jira-data-center-basic/connect
+    docs: https://nango.dev/docs/api-integrations/jira-data-center-basic
+    docs_connect: https://nango.dev/docs/api-integrations/jira-data-center-basic/connect
     connection_config:
         baseUrl:
             type: string
@@ -25083,7 +25083,7 @@ jobadder:
         response_type: code
     proxy:
         base_url: https://api.jobadder.com
-    docs: https://nango.dev/docs/integrations/all/jobadder
+    docs: https://nango.dev/docs/api-integrations/jobadder
 
 jobdiva:
     display_name: JobDiva
@@ -25099,8 +25099,8 @@ jobdiva:
         token: ''
     webhook_routing_script: jobdivaWebhookRouting
     webhook_user_defined_secret: true
-    docs: https://nango.dev/docs/integrations/all/jobdiva
-    docs_connect: https://nango.dev/docs/integrations/all/jobdiva/connect
+    docs: https://nango.dev/docs/api-integrations/jobdiva
+    docs_connect: https://nango.dev/docs/api-integrations/jobdiva/connect
     credentials:
         clientId:
             type: string
@@ -25187,8 +25187,8 @@ jobvite:
                 content-type: application/json
             endpoints:
                 - /v2/candidate
-    docs: https://nango.dev/docs/integrations/all/jobvite
-    docs_connect: https://nango.dev/docs/integrations/all/jobvite/connect
+    docs: https://nango.dev/docs/api-integrations/jobvite
+    docs_connect: https://nango.dev/docs/api-integrations/jobvite/connect
     credentials:
         apiKey:
             type: string
@@ -25212,7 +25212,7 @@ jotform:
         base_url: https://api.jotform.com
         headers:
             apikey: ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/jotform
+    docs: https://nango.dev/docs/api-integrations/jotform
     credentials:
         apiKey:
             type: string
@@ -25302,8 +25302,8 @@ jumpcloud:
                 content-type: application/json
             endpoints:
                 - /organizations
-    docs: https://nango.dev/docs/integrations/all/jumpcloud
-    docs_connect: https://nango.dev/docs/integrations/all/jumpcloud/connect
+    docs: https://nango.dev/docs/api-integrations/jumpcloud
+    docs_connect: https://nango.dev/docs/api-integrations/jumpcloud/connect
     credentials:
         apiKey:
             type: string
@@ -25330,8 +25330,8 @@ helpscout-docs:
                 content-type: application/json
             endpoints:
                 - /v1/sites
-    docs: https://nango.dev/docs/integrations/all/helpscout-docs
-    docs_connect: https://nango.dev/docs/integrations/all/helpscout-docs/connect
+    docs: https://nango.dev/docs/api-integrations/helpscout-docs
+    docs_connect: https://nango.dev/docs/api-integrations/helpscout-docs/connect
     credentials:
         username:
             type: string
@@ -25364,7 +25364,7 @@ helpscout-mailbox:
             after:
                 - 'x-ratelimit-retry-after'
         base_url: https://api.helpscout.net
-    docs: https://nango.dev/docs/integrations/all/helpscout-mailbox
+    docs: https://nango.dev/docs/api-integrations/helpscout-mailbox
 
 kaggle:
     display_name: Kaggle
@@ -25398,8 +25398,8 @@ kandji:
         base_url: https://${connectionConfig.subdomain}.kandji.io
         headers:
             authorization: Bearer ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/kandji
-    docs_connect: https://nango.dev/docs/integrations/all/kandji/connect
+    docs: https://nango.dev/docs/api-integrations/kandji
+    docs_connect: https://nango.dev/docs/api-integrations/kandji/connect
     connection_config:
         subdomain:
             type: string
@@ -25431,7 +25431,7 @@ keap:
         grant_type: refresh_token
     proxy:
         base_url: https://api.infusionsoft.com
-    docs: https://nango.dev/docs/integrations/all/keap
+    docs: https://nango.dev/docs/api-integrations/keap
 
 keeper-scim:
     display_name: Keeper (SCIM)
@@ -25448,8 +25448,8 @@ keeper-scim:
                 content-type: application/json
             endpoints:
                 - /Users
-    docs: https://nango.dev/docs/integrations/all/keeper-scim
-    docs_connect: https://nango.dev/docs/integrations/all/keeper-scim/connect
+    docs: https://nango.dev/docs/api-integrations/keeper-scim
+    docs_connect: https://nango.dev/docs/api-integrations/keeper-scim/connect
     credentials:
         apiKey:
             type: string
@@ -25514,8 +25514,8 @@ kintone:
         grant_type: refresh_token
     proxy:
         base_url: https://${connectionConfig.subdomain}.kintone.com
-    docs: https://nango.dev/docs/integrations/all/kintone
-    docs_connect: https://nango.dev/docs/integrations/all/kintone/connect
+    docs: https://nango.dev/docs/api-integrations/kintone
+    docs_connect: https://nango.dev/docs/api-integrations/kintone/connect
     connection_config:
         subdomain:
             type: string
@@ -25578,8 +25578,8 @@ kintone-user-api:
                 - /v1/users.json
         headers:
             authorization: Bearer ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/kintone-user-api
-    docs_connect: https://nango.dev/docs/integrations/all/kintone-user-api/connect
+    docs: https://nango.dev/docs/api-integrations/kintone-user-api
+    docs_connect: https://nango.dev/docs/api-integrations/kintone-user-api/connect
     credentials:
         apiKey:
             type: string
@@ -25720,7 +25720,7 @@ klipfolio:
                 content-type: application/json
             endpoints:
                 - /api/1.0/profile
-    docs: https://nango.dev/docs/integrations/all/klipfolio
+    docs: https://nango.dev/docs/api-integrations/klipfolio
     credentials:
         apiKey:
             type: string
@@ -25746,8 +25746,8 @@ klaviyo:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/klaviyo
-    docs_connect: https://nango.dev/docs/integrations/all/klaviyo/connect
+    docs: https://nango.dev/docs/api-integrations/klaviyo
+    docs_connect: https://nango.dev/docs/api-integrations/klaviyo/connect
     credentials:
         apiKey:
             type: string
@@ -25777,7 +25777,7 @@ klaviyo-oauth:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/klaviyo-oauth
+    docs: https://nango.dev/docs/api-integrations/klaviyo-oauth
 
 klicktipp:
     display_name: KlickTipp
@@ -25969,7 +25969,7 @@ kustomer:
                 - 'x-ratelimit-reset'
         headers:
             authorization: Bearer ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/kustomer
+    docs: https://nango.dev/docs/api-integrations/kustomer
     connection_config:
         extension:
             type: string
@@ -25994,8 +25994,8 @@ lagrowthmachine:
         base_url: https://apiv2.lagrowthmachine.com
         query:
             KEY: ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/lagrowthmachine
-    docs_connect: https://nango.dev/docs/integrations/all/lagrowthmachine/connect
+    docs: https://nango.dev/docs/api-integrations/lagrowthmachine
+    docs_connect: https://nango.dev/docs/api-integrations/lagrowthmachine/connect
     credentials:
         apiKey:
             type: string
@@ -26094,8 +26094,8 @@ lastpass:
     auth_mode: BASIC
     proxy:
         base_url: https://lastpass.com
-    docs: https://nango.dev/docs/integrations/all/lastpass
-    docs_connect: https://nango.dev/docs/integrations/all/lastpass/connect
+    docs: https://nango.dev/docs/api-integrations/lastpass
+    docs_connect: https://nango.dev/docs/api-integrations/lastpass/connect
     credentials_verification_script: lastpassCredentialsVerification
     credentials:
         username:
@@ -26189,8 +26189,8 @@ leadmagic:
             method: GET
             endpoints:
                 - /v1/credits
-    docs: https://nango.dev/docs/integrations/all/leadmagic
-    docs_connect: https://nango.dev/docs/integrations/all/leadmagic/connect
+    docs: https://nango.dev/docs/api-integrations/leadmagic
+    docs_connect: https://nango.dev/docs/api-integrations/leadmagic/connect
     credentials:
         apiKey:
             type: string
@@ -26256,7 +26256,7 @@ lessonly:
     auth_mode: BASIC
     proxy:
         base_url: https://api.lessonly.com/api
-    docs: https://nango.dev/docs/integrations/all/lessonly
+    docs: https://nango.dev/docs/api-integrations/lessonly
     credentials:
         username:
             type: string
@@ -26284,8 +26284,8 @@ lemlist:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/lemlist
-    docs_connect: https://nango.dev/docs/integrations/all/lemlist/connect
+    docs: https://nango.dev/docs/api-integrations/lemlist
+    docs_connect: https://nango.dev/docs/api-integrations/lemlist/connect
     credentials:
         username:
             type: string
@@ -26314,7 +26314,7 @@ lever:
         audience: https://api.lever.co/v1/
     proxy:
         base_url: https://api.lever.co
-    docs: https://nango.dev/docs/integrations/all/lever
+    docs: https://nango.dev/docs/api-integrations/lever
 
 lever-basic:
     display_name: Lever (Basic Auth)
@@ -26323,8 +26323,8 @@ lever-basic:
         - ats
     proxy:
         base_url: https://api.lever.co
-    docs: https://nango.dev/docs/integrations/all/lever-basic
-    docs_connect: https://nango.dev/docs/integrations/all/lever-basic/connect
+    docs: https://nango.dev/docs/api-integrations/lever-basic
+    docs_connect: https://nango.dev/docs/api-integrations/lever-basic/connect
     credentials:
         username:
             type: string
@@ -26351,7 +26351,7 @@ lever-sandbox:
         audience: https://api.sandbox.lever.co/v1/
     proxy:
         base_url: https://api.sandbox.lever.co
-    docs: https://nango.dev/docs/integrations/all/lever-sandbox
+    docs: https://nango.dev/docs/api-integrations/lever-sandbox
 
 lever-basic-sandbox:
     display_name: Lever (Basic Auth Sandbox))
@@ -26360,7 +26360,7 @@ lever-basic-sandbox:
     auth_mode: BASIC
     proxy:
         base_url: https://api.sandbox.lever.co
-    docs: https://nango.dev/docs/integrations/all/lever-basic-sandbox
+    docs: https://nango.dev/docs/api-integrations/lever-basic-sandbox
     credentials:
         username:
             type: string
@@ -26584,7 +26584,7 @@ linkhut:
     token_url: https://api.ln.ht/v1/oauth/token
     proxy:
         base_url: https://api.ln.ht
-    docs: https://nango.dev/docs/integrations/all/linkhut
+    docs: https://nango.dev/docs/api-integrations/linkhut
 
 linkly:
     display_name: Linkly
@@ -26791,8 +26791,8 @@ loom-scim:
                 content-type: application/json
             endpoints:
                 - /Users
-    docs: https://nango.dev/docs/integrations/all/loom-scim
-    docs_connect: https://nango.dev/docs/integrations/all/loom-scim/connect
+    docs: https://nango.dev/docs/api-integrations/loom-scim
+    docs_connect: https://nango.dev/docs/api-integrations/loom-scim/connect
     connection_config:
         domain:
             type: string
@@ -26827,7 +26827,7 @@ loops-so:
                 content-type: application/json
             endpoints:
                 - /v1/api-key
-    docs: https://nango.dev/docs/integrations/all/loops-so
+    docs: https://nango.dev/docs/api-integrations/loops-so
     credentials:
         apiKey:
             type: string
@@ -26845,8 +26845,8 @@ loop-returns:
         headers:
             x-authorization: ${apiKey}
         base_url: https://api.loopreturns.com/api
-    docs: https://nango.dev/docs/integrations/all/loop-returns
-    docs_connect: https://nango.dev/docs/integrations/all/loop-returns/connect
+    docs: https://nango.dev/docs/api-integrations/loop-returns
+    docs_connect: https://nango.dev/docs/api-integrations/loop-returns/connect
     credentials:
         apiKey:
             type: string
@@ -26999,8 +26999,8 @@ lucid-scim:
                 content-type: application/json
             endpoints:
                 - /v2/Users
-    docs: https://nango.dev/docs/integrations/all/lucid-scim
-    docs_connect: https://nango.dev/docs/integrations/all/lucid-scim/connect
+    docs: https://nango.dev/docs/api-integrations/lucid-scim
+    docs_connect: https://nango.dev/docs/api-integrations/lucid-scim/connect
     credentials:
         apiKey:
             type: string
@@ -27024,7 +27024,7 @@ luma:
                 content-type: application/json
             endpoints:
                 - /public/v1/user/get-self
-    docs: https://nango.dev/docs/integrations/all/luma
+    docs: https://nango.dev/docs/api-integrations/luma
     credentials:
         apiKey:
             type: string
@@ -27121,7 +27121,7 @@ listmonk:
                 content-type: application/json
             endpoints:
                 - /lists
-    docs: https://nango.dev/docs/integrations/all/listmonk
+    docs: https://nango.dev/docs/api-integrations/listmonk
     connection_config:
         domain:
             type: string
@@ -27360,8 +27360,8 @@ make:
                 content-type: application/json
             endpoints:
                 - /users/me
-    docs: https://nango.dev/docs/integrations/all/make
-    docs_connect: https://nango.dev/docs/integrations/all/make/connect
+    docs: https://nango.dev/docs/api-integrations/make
+    docs_connect: https://nango.dev/docs/api-integrations/make/connect
     connection_config:
         environmentUrl:
             type: string
@@ -27390,8 +27390,8 @@ mailgun:
                 content-type: application/json
             endpoints:
                 - /v4/domains
-    docs: https://nango.dev/docs/integrations/all/mailgun
-    docs_connect: https://nango.dev/docs/integrations/all/mailgun/connect
+    docs: https://nango.dev/docs/api-integrations/mailgun
+    docs_connect: https://nango.dev/docs/api-integrations/mailgun/connect
     connection_config:
         region:
             type: string
@@ -27414,7 +27414,7 @@ mailchimp:
         response_type: code
     proxy:
         base_url: https://${connectionConfig.dc}.api.mailchimp.com
-    docs: https://nango.dev/docs/integrations/all/mailchimp
+    docs: https://nango.dev/docs/api-integrations/mailchimp
     post_connection_script: mailchimpPostConnection
     connection_config:
         dc:
@@ -27637,7 +27637,7 @@ mcp-generic:
             description: The base URL of your MCP server
             example: https://mcp.notion.com/mcp
             pattern: '^https://[a-zA-Z0-9.-]+(?:\:[0-9]+)?(?:/.*)?$'
-    docs: https://nango.dev/docs/integrations/all/mcp-generic
+    docs: https://nango.dev/docs/api-integrations/mcp-generic
 
 # Untested configuration. Please reach out if you have a test account that we can use to test it.
 
@@ -27663,8 +27663,8 @@ manatal:
             limit_name_in_request: page_size
             link_path_in_response_body: next
             response_path: results
-    docs: https://nango.dev/docs/integrations/all/manatal
-    docs_connect: https://nango.dev/docs/integrations/all/manatal/connect
+    docs: https://nango.dev/docs/api-integrations/manatal
+    docs_connect: https://nango.dev/docs/api-integrations/manatal/connect
     credentials:
         apiKey:
             type: string
@@ -27682,8 +27682,8 @@ marketo:
     token_url: https://${connectionConfig.identityURL}/identity/oauth/token
     token_params:
         grant_type: client_credentials
-    docs: https://nango.dev/docs/integrations/all/marketo
-    docs_connect: https://nango.dev/docs/integrations/all/marketo/connect
+    docs: https://nango.dev/docs/api-integrations/marketo
+    docs_connect: https://nango.dev/docs/api-integrations/marketo/connect
     connection_config:
         endpointURL:
             type: string
@@ -27767,8 +27767,8 @@ malwarebytes:
             order: 1
             doc_section: '#step-1-finding-your-account-id'
 
-    docs: https://nango.dev/docs/integrations/all/malwarebytes
-    docs_connect: https://nango.dev/docs/integrations/all/malwarebytes/connect
+    docs: https://nango.dev/docs/api-integrations/malwarebytes
+    docs_connect: https://nango.dev/docs/api-integrations/malwarebytes/connect
 
 medallia:
     display_name: Medallia
@@ -27786,8 +27786,8 @@ medallia:
             after:
                 - 'x-ratelimit-reset'
         base_url: https://${connectionConfig.apiHostUrl} || https://${connectionConfig.gatewayUrl}.apis.medallia.com
-    docs: https://nango.dev/docs/integrations/all/medallia
-    docs_connect: https://nango.dev/docs/integrations/all/medallia/connect
+    docs: https://nango.dev/docs/api-integrations/medallia
+    docs_connect: https://nango.dev/docs/api-integrations/medallia/connect
     connection_config:
         reportingInstance:
             type: string
@@ -28182,8 +28182,8 @@ microsoft-admin:
             after:
                 - 'retry-after'
         decompress: true
-    docs: https://nango.dev/docs/integrations/all/microsoft-admin
-    docs_connect: https://nango.dev/docs/integrations/all/microsoft-admin/connect
+    docs: https://nango.dev/docs/api-integrations/microsoft-admin
+    docs_connect: https://nango.dev/docs/api-integrations/microsoft-admin/connect
     connection_config:
         tenantId:
             type: string
@@ -28306,7 +28306,7 @@ microsoft-excel:
         - productivity
         - analytics
     alias: microsoft
-    docs: https://nango.dev/docs/integrations/all/microsoft-excel
+    docs: https://nango.dev/docs/api-integrations/microsoft-excel
 
 microsoft-oauth2-cc:
     display_name: Microsoft (Client Credentials)
@@ -28532,7 +28532,7 @@ microsoft-tenant-specific:
         grant_type: refresh_token
     proxy:
         base_url: https://graph.microsoft.com
-    docs: https://nango.dev/docs/integrations/all/microsoft-tenant-specific
+    docs: https://nango.dev/docs/api-integrations/microsoft-tenant-specific
     connection_config:
         tenant:
             type: string
@@ -28549,8 +28549,8 @@ microsoft-business-central:
         grant_type: client_credentials
     proxy:
         base_url: https://api.businesscentral.dynamics.com/v2.0/${connectionConfig.tenantId}/${connectionConfig.environmentName}
-    docs: https://nango.dev/docs/integrations/all/microsoft-business-central
-    docs_connect: https://nango.dev/docs/integrations/all/microsoft-business-central/connect
+    docs: https://nango.dev/docs/api-integrations/microsoft-business-central
+    docs_connect: https://nango.dev/docs/api-integrations/microsoft-business-central/connect
     connection_config:
         tenantId:
             type: string
@@ -28727,14 +28727,14 @@ microsoft-ads:
     refresh_params:
         grant_type: refresh_token
         scope: https://ads.microsoft.com/msads.manage
-    docs: https://nango.dev/docs/integrations/all/microsoft-ads
+    docs: https://nango.dev/docs/api-integrations/microsoft-ads
 
 microsoft-entra-id:
     display_name: Microsoft Entra ID
     categories:
         - iam
     alias: microsoft
-    docs: https://nango.dev/docs/integrations/all/microsoft-entra-id
+    docs: https://nango.dev/docs/api-integrations/microsoft-entra-id
 
 microsoft-power-bi:
     display_name: Microsoft Power BI
@@ -28745,7 +28745,7 @@ microsoft-power-bi:
     webhook_user_defined_secret: false
     proxy:
         base_url: https://api.powerbi.com
-    docs: https://nango.dev/docs/integrations/all/microsoft-power-bi
+    docs: https://nango.dev/docs/api-integrations/microsoft-power-bi
 
 maximizer:
     display_name: Maximizer (Cloud)
@@ -28884,8 +28884,8 @@ mindbody:
                 content-type: application/json
             endpoints:
                 - /public/v6/site/locations
-    docs: https://nango.dev/docs/integrations/all/mindbody
-    docs_connect: https://nango.dev/docs/integrations/all/mindbody/connect
+    docs: https://nango.dev/docs/api-integrations/mindbody
+    docs_connect: https://nango.dev/docs/api-integrations/mindbody/connect
     credentials:
         apiKey:
             type: string
@@ -28947,8 +28947,8 @@ minimax:
             group-id: ${connectionConfig.groupId}
         query:
             GroupId: ${connectionConfig.groupId}
-    docs: https://nango.dev/docs/integrations/all/minimax
-    docs_connect: https://nango.dev/docs/integrations/all/minimax/connect
+    docs: https://nango.dev/docs/api-integrations/minimax
+    docs_connect: https://nango.dev/docs/api-integrations/minimax/connect
     connection_config:
         groupId:
             type: string
@@ -28982,8 +28982,8 @@ mip-cloud:
         content-type: application/json
     token_response:
         token: AccessToken
-    docs: https://nango.dev/docs/integrations/all/mip-cloud
-    docs_connect: https://nango.dev/docs/integrations/all/mip-cloud/connect
+    docs: https://nango.dev/docs/api-integrations/mip-cloud
+    docs_connect: https://nango.dev/docs/api-integrations/mip-cloud/connect
     credentials:
         username:
             type: string
@@ -29027,8 +29027,8 @@ mip-on-premise:
         content-type: application/json
     token_response:
         token: AccessToken
-    docs: https://nango.dev/docs/integrations/all/mip-on-premise
-    docs_connect: https://nango.dev/docs/integrations/all/mip-on-premise/connect
+    docs: https://nango.dev/docs/api-integrations/mip-on-premise
+    docs_connect: https://nango.dev/docs/api-integrations/mip-on-premise/connect
     credentials:
         login:
             type: string
@@ -29111,8 +29111,8 @@ mixpanel:
             title: Service Account Secret
             description: Mixpanel Service Account Secret
             doc_section: '#step-1-finding-mixpanel-api-key'
-    docs: https://nango.dev/docs/integrations/all/mixpanel
-    docs_connect: https://nango.dev/docs/integrations/all/mixpanel/connect
+    docs: https://nango.dev/docs/api-integrations/mixpanel
+    docs_connect: https://nango.dev/docs/api-integrations/mixpanel/connect
 
 mimecast:
     display_name: Mimecast
@@ -29125,8 +29125,8 @@ mimecast:
         grant_type: client_credentials
     proxy:
         base_url: https://api.services.mimecast.com
-    docs: https://nango.dev/docs/integrations/all/mimecast
-    docs_connect: https://nango.dev/docs/integrations/all/mimecast/connect
+    docs: https://nango.dev/docs/api-integrations/mimecast
+    docs_connect: https://nango.dev/docs/api-integrations/mimecast/connect
 
 miro:
     display_name: Miro
@@ -29144,7 +29144,7 @@ miro:
         grant_type: refresh_token
     proxy:
         base_url: https://api.miro.com
-    docs: https://nango.dev/docs/integrations/all/miro
+    docs: https://nango.dev/docs/api-integrations/miro
 
 miro-mcp:
     display_name: Miro MCP
@@ -29194,8 +29194,8 @@ miro-scim:
                 - /v1/scim/Users
         headers:
             authorization: Bearer ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/miro-scim
-    docs_connect: https://nango.dev/docs/integrations/all/miro-scim/connect
+    docs: https://nango.dev/docs/api-integrations/miro-scim
+    docs_connect: https://nango.dev/docs/api-integrations/miro-scim/connect
     credentials:
         apiKey:
             type: string
@@ -29212,7 +29212,7 @@ missive:
         headers:
             api_token: ${apiKey}
         base_url: https://missiveapp.com
-    docs: https://nango.dev/docs/integrations/all/missive
+    docs: https://nango.dev/docs/api-integrations/missive
     credentials:
         apiKey:
             type: string
@@ -29361,8 +29361,8 @@ momentum-io:
             method: GET
             endpoints:
                 - /v1/meetings?from=1970-01-01T00:00:00.000Z&pageSize=1
-    docs: https://nango.dev/docs/integrations/all/momentum-io
-    docs_connect: https://nango.dev/docs/integrations/all/momentum-io/connect
+    docs: https://nango.dev/docs/api-integrations/momentum-io
+    docs_connect: https://nango.dev/docs/api-integrations/momentum-io/connect
     credentials:
         apiKey:
             type: string
@@ -29726,7 +29726,7 @@ mural:
         grant_type: refresh_token
     proxy:
         base_url: https://app.mural.co
-    docs: https://nango.dev/docs/integrations/all/mural
+    docs: https://nango.dev/docs/api-integrations/mural
 
 mux:
     display_name: Mux
@@ -29928,7 +29928,7 @@ nationbuilder:
         grant_type: refresh_token
     default_scopes:
         - default
-    docs: https://nango.dev/docs/integrations/all/nationbuilder
+    docs: https://nango.dev/docs/api-integrations/nationbuilder
     proxy:
         base_url: https://${connectionConfig.accountId}.nationbuilder.com/api
     connection_config:
@@ -29952,8 +29952,8 @@ namely:
         grant_type: refresh_token
     proxy:
         base_url: https://${connectionConfig.company}.namely.com/api
-    docs: https://nango.dev/docs/integrations/all/namely
-    docs_connect: https://nango.dev/docs/integrations/all/namely/connect
+    docs: https://nango.dev/docs/api-integrations/namely
+    docs_connect: https://nango.dev/docs/api-integrations/namely/connect
     connection_config:
         company:
             type: string
@@ -29971,8 +29971,8 @@ namely-pat:
         headers:
             authorization: Bearer ${apiKey}
         base_url: https://${connectionConfig.company}.namely.com/api
-    docs: https://nango.dev/docs/integrations/all/namely-pat
-    docs_connect: https://nango.dev/docs/integrations/all/namely-pat/connect
+    docs: https://nango.dev/docs/api-integrations/namely-pat
+    docs_connect: https://nango.dev/docs/api-integrations/namely-pat/connect
     connection_config:
         company:
             type: string
@@ -30342,7 +30342,7 @@ netsuite:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/netsuite
+    docs: https://nango.dev/docs/api-integrations/netsuite
     connection_config:
         accountId:
             type: string
@@ -30584,8 +30584,8 @@ next-cloud-ocs:
         base_url: https://${connectionConfig.domain}/ocs/v1.php
         headers:
             'ocs-apirequest': 'true'
-    docs: http://nango.dev/docs/integrations/all/next-cloud-ocs
-    docs_connect: https://nango.dev/docs/integrations/all/next-cloud-ocs/connect
+    docs: http://nango.dev/docs/api-integrations/next-cloud-ocs
+    docs_connect: https://nango.dev/docs/api-integrations/next-cloud-ocs/connect
     connection_config:
         domain:
             type: string
@@ -30780,8 +30780,8 @@ ninjaone-rmm:
             pattern: '^[A-Za-z0-9_/+-]{10,}$'
             secret: true
             doc_section: '#step-2-copy-your-credentials'
-    docs: https://nango.dev/docs/integrations/all/ninjaone-rmm
-    docs_connect: https://nango.dev/docs/integrations/all/ninjaone-rmm/connect
+    docs: https://nango.dev/docs/api-integrations/ninjaone-rmm
+    docs_connect: https://nango.dev/docs/api-integrations/ninjaone-rmm/connect
 
 ninjaone-rmm-oauth2:
     display_name: NinjaOne RMM (OAuth2)
@@ -31133,8 +31133,8 @@ notion-scim:
                 - /v2/Users
         headers:
             authorization: Bearer ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/notion-scim
-    docs_connect: https://nango.dev/docs/integrations/all/notion-scim/connect
+    docs: https://nango.dev/docs/api-integrations/notion-scim
+    docs_connect: https://nango.dev/docs/api-integrations/notion-scim/connect
     credentials:
         apiKey:
             type: string
@@ -31330,7 +31330,7 @@ odoo:
         grant_type: refresh_token
     proxy:
         base_url: https://${connectionConfig.serverUrl}
-    docs: https://nango.dev/docs/integrations/all/odoo
+    docs: https://nango.dev/docs/api-integrations/odoo
     connection_config:
         serverUrl:
             type: string
@@ -31358,8 +31358,8 @@ odoo-cc:
         token_expiration_strategy: expireIn
     proxy:
         base_url: https://${connectionConfig.serverUrl}/restapi
-    docs: https://nango.dev/docs/integrations/all/odoo-cc
-    docs_connect: https://nango.dev/docs/integrations/all/odoo-cc/connect
+    docs: https://nango.dev/docs/api-integrations/odoo-cc
+    docs_connect: https://nango.dev/docs/api-integrations/odoo-cc/connect
     credentials:
         consumerId:
             type: string
@@ -31489,7 +31489,7 @@ okta:
             link_rel_in_response_header: 'next'
     webhook_routing_script: oktaWebhookRouting
     webhook_get_verification: true
-    docs: https://nango.dev/docs/integrations/all/okta
+    docs: https://nango.dev/docs/api-integrations/okta
     connection_config:
         subdomain:
             type: string
@@ -31606,7 +31606,7 @@ okta-preview:
     token_url: https://${connectionConfig.subdomain}.oktapreview.com/oauth2/v1/token
     proxy:
         base_url: https://${connectionConfig.subdomain}.oktapreview.com
-    docs: https://nango.dev/docs/integrations/all/okta-preview
+    docs: https://nango.dev/docs/api-integrations/okta-preview
     connection_config:
         subdomain:
             type: string
@@ -31759,7 +31759,7 @@ one-drive-personal:
             after:
                 - 'retry-after'
         decompress: true
-    docs: https://nango.dev/docs/integrations/all/one-drive-personal
+    docs: https://nango.dev/docs/api-integrations/one-drive-personal
 
 one-note:
     display_name: One Note
@@ -31768,7 +31768,7 @@ one-note:
     alias: microsoft
     webhook_routing_script: ''
     webhook_user_defined_secret: false
-    docs: https://nango.dev/docs/integrations/all/one-note
+    docs: https://nango.dev/docs/api-integrations/one-note
 
 onelogin:
     display_name: OneLogin
@@ -31782,8 +31782,8 @@ onelogin:
     proxy:
         base_url: https://${connectionConfig.subdomain}.onelogin.com
     pre_connection_deletion_script: oneloginPreConnectionDeletion
-    docs: https://nango.dev/docs/integrations/all/onelogin
-    docs_connect: https://nango.dev/docs/integrations/all/onelogin/connect
+    docs: https://nango.dev/docs/api-integrations/onelogin
+    docs_connect: https://nango.dev/docs/api-integrations/onelogin/connect
     connection_config:
         subdomain:
             type: string
@@ -32036,8 +32036,8 @@ openai:
     webhook_routing_script: openaiWebhookRouting
     webhook_allowed_query_params:
         - nangoConnectionId
-    docs: https://nango.dev/docs/integrations/all/openai
-    docs_connect: https://nango.dev/docs/integrations/all/openai/connect
+    docs: https://nango.dev/docs/api-integrations/openai
+    docs_connect: https://nango.dev/docs/api-integrations/openai/connect
     credentials:
         apiKey:
             type: string
@@ -32091,8 +32091,8 @@ open-hands:
                 content-type: application/json
             endpoints:
                 - /api/conversations
-    docs: https://nango.dev/docs/integrations/all/open-hands
-    docs_connect: https://nango.dev/docs/integrations/all/open-hands/connect
+    docs: https://nango.dev/docs/api-integrations/open-hands
+    docs_connect: https://nango.dev/docs/api-integrations/open-hands/connect
     credentials:
         apiKey:
             type: string
@@ -32219,8 +32219,8 @@ oracle-hcm:
         base_url: https://${connectionConfig.restServerUrl}
         headers:
             content-type: application/vnd.oracle.adf.resourceitem+json
-    docs: https://nango.dev/docs/integrations/all/oracle-hcm
-    docs_connect: https://nango.dev/docs/integrations/all/oracle-hcm/connect
+    docs: https://nango.dev/docs/api-integrations/oracle-hcm
+    docs_connect: https://nango.dev/docs/api-integrations/oracle-hcm/connect
     credentials:
         username:
             type: string
@@ -32362,7 +32362,7 @@ ory:
     scope_separator: ' '
     token_params:
         grant_type: client_credentials
-    docs: https://nango.dev/docs/integrations/all/ory
+    docs: https://nango.dev/docs/api-integrations/ory
     connection_config:
         projectSlug:
             type: string
@@ -32386,7 +32386,7 @@ osu:
         grant_type: refresh_token
     proxy:
         base_url: https://osu.ppy.sh
-    docs: https://nango.dev/docs/integrations/all/osu
+    docs: https://nango.dev/docs/api-integrations/osu
 
 oura:
     display_name: Oura
@@ -32404,7 +32404,7 @@ oura:
         grant_type: refresh_token
     proxy:
         base_url: https://api.ouraring.com
-    docs: https://nango.dev/docs/integrations/all/oura
+    docs: https://nango.dev/docs/api-integrations/oura
 
 outline:
     display_name: Outline
@@ -32453,7 +32453,7 @@ outreach:
         grant_type: refresh_token
     proxy:
         base_url: https://api.outreach.io
-    docs: https://nango.dev/docs/integrations/all/outreach
+    docs: https://nango.dev/docs/api-integrations/outreach
 
 pagerduty:
     display_name: PagerDuty
@@ -32468,7 +32468,7 @@ pagerduty:
         retry:
             after:
                 - 'ratelimit-reset'
-    docs: https://nango.dev/docs/integrations/all/pagerduty
+    docs: https://nango.dev/docs/api-integrations/pagerduty
 
 paligo:
     display_name: Paligo
@@ -32552,8 +32552,8 @@ pandadoc-api-key:
                 - /public/v1/members/current
         headers:
             authorization: API-Key ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/pandadoc-api-key
-    docs_connect: https://nango.dev/docs/integrations/all/pandadoc-api-key/connect
+    docs: https://nango.dev/docs/api-integrations/pandadoc-api-key
+    docs_connect: https://nango.dev/docs/api-integrations/pandadoc-api-key/connect
     credentials:
         apiKey:
             type: string
@@ -32831,8 +32831,8 @@ passportal:
             description: Plain text message used to compute the HMAC token
             example: api-content-hash
             doc_section: '#step-3-generate-hmac-token'
-    docs: https://nango.dev/docs/integrations/all/passportal
-    docs_connect: https://nango.dev/docs/integrations/all/passportal/connect
+    docs: https://nango.dev/docs/api-integrations/passportal
+    docs_connect: https://nango.dev/docs/api-integrations/passportal/connect
 
 pave:
     display_name: Pave
@@ -32900,8 +32900,8 @@ paychex:
         grant_type: client_credentials
     proxy:
         base_url: https://api.paychex.com
-    docs: https://nango.dev/docs/integrations/all/paychex
-    docs_connect: https://nango.dev/docs/integrations/all/paychex/connect
+    docs: https://nango.dev/docs/api-integrations/paychex
+    docs_connect: https://nango.dev/docs/api-integrations/paychex/connect
     credentials:
         client_id:
             type: string
@@ -32935,8 +32935,8 @@ paycor:
         base_url: https://apis.paycor.com
         headers:
             ocp-apim-subscription-key: ${connectionConfig.subscriptionKey}
-    docs: https://nango.dev/docs/integrations/all/paycor
-    docs_connect: https://nango.dev/docs/integrations/all/paycor/connect
+    docs: https://nango.dev/docs/api-integrations/paycor
+    docs_connect: https://nango.dev/docs/api-integrations/paycor/connect
     connection_config:
         subscriptionKey:
             type: string
@@ -32972,8 +32972,8 @@ paycor-sandbox:
         base_url: https://apis-sandbox.paycor.com
         headers:
             ocp-apim-subscription-key: ${connectionConfig.subscriptionKey}
-    docs: https://nango.dev/docs/integrations/all/paycor-sandbox
-    docs_connect: https://nango.dev/docs/integrations/all/paycor-sandbox/connect
+    docs: https://nango.dev/docs/api-integrations/paycor-sandbox
+    docs_connect: https://nango.dev/docs/api-integrations/paycor-sandbox/connect
     connection_config:
         subscriptionKey:
             type: string
@@ -32995,8 +32995,8 @@ paycom:
     auth_mode: BASIC
     proxy:
         base_url: https://api.paycomonline.net
-    docs: https://nango.dev/docs/integrations/all/paycom
-    docs_connect: https://nango.dev/docs/integrations/all/paycom/connect
+    docs: https://nango.dev/docs/api-integrations/paycom
+    docs_connect: https://nango.dev/docs/api-integrations/paycom/connect
     credentials:
         username:
             type: string
@@ -33022,7 +33022,7 @@ payfit:
         grant_type: authorization_code
     proxy:
         base_url: https://partner-api.payfit.com
-    docs: https://nango.dev/docs/integrations/all/payfit
+    docs: https://nango.dev/docs/api-integrations/payfit
 
 paylocity-nextgen:
     display_name: Paylocity (NextGen)
@@ -33106,7 +33106,7 @@ paypal:
         grant_type: refresh_token
     proxy:
         base_url: https://api-m.paypal.com
-    docs: https://nango.dev/docs/integrations/all/paypal
+    docs: https://nango.dev/docs/api-integrations/paypal
 
 paypal-sandbox:
     display_name: Paypal (Sandbox)
@@ -33124,7 +33124,7 @@ paypal-sandbox:
         grant_type: refresh_token
     proxy:
         base_url: https://api-m.sandbox.paypal.com
-    docs: https://nango.dev/docs/integrations/all/paypal-sandbox
+    docs: https://nango.dev/docs/api-integrations/paypal-sandbox
 
 pax8:
     display_name: Pax8
@@ -33138,8 +33138,8 @@ pax8:
         audience: ${connectionConfig.audience} || https://api.pax8.com
     proxy:
         base_url: https://api.pax8.com
-    docs: https://nango.dev/docs/integrations/all/pax8
-    docs_connect: https://nango.dev/docs/integrations/all/pax8/connect
+    docs: https://nango.dev/docs/api-integrations/pax8
+    docs_connect: https://nango.dev/docs/api-integrations/pax8/connect
     connection_config:
         audience:
             type: string
@@ -33303,8 +33303,8 @@ pendo:
                 - /api/v1/page
         headers:
             x-pendo-integration-key: ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/pendo
-    docs_connect: https://nango.dev/docs/integrations/all/pendo/connect
+    docs: https://nango.dev/docs/api-integrations/pendo
+    docs_connect: https://nango.dev/docs/api-integrations/pendo/connect
     credentials:
         apiKey:
             type: string
@@ -33364,7 +33364,7 @@ pennylane:
         grant_type: refresh_token
     authorization_url_skip_encode:
         - scopes
-    docs: https://nango.dev/docs/integrations/all/pennylane
+    docs: https://nango.dev/docs/api-integrations/pennylane
 
 pennylane-company-api:
     display_name: Pennylane (Company API)
@@ -33387,8 +33387,8 @@ pennylane-company-api:
         retry:
             at:
                 - 'ratelimit-reset'
-    docs: https://nango.dev/docs/integrations/all/pennylane-company-api
-    docs_connect: https://nango.dev/docs/integrations/all/pennylane-company-api/connect
+    docs: https://nango.dev/docs/api-integrations/pennylane-company-api
+    docs_connect: https://nango.dev/docs/api-integrations/pennylane-company-api/connect
     credentials:
         apiKey:
             type: string
@@ -33441,7 +33441,7 @@ peopledatalabs:
         base_url: https://api.peopledatalabs.com
         query:
             api_key: ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/peopledatalabs
+    docs: https://nango.dev/docs/api-integrations/peopledatalabs
     credentials:
         apiKey:
             type: string
@@ -33511,7 +33511,7 @@ perplexity:
         headers:
             authorization: Bearer ${apiKey}
         base_url: https://api.perplexity.ai
-    docs: https://nango.dev/docs/integrations/all/perplexity
+    docs: https://nango.dev/docs/api-integrations/perplexity
     credentials:
         apiKey:
             type: string
@@ -33537,8 +33537,8 @@ perimeter81:
         token: data.accessToken
         token_expiration: data.accessTokenExpire
         token_expiration_strategy: expireAt
-    docs: https://nango.dev/docs/integrations/all/perimeter81
-    docs_connect: https://nango.dev/docs/integrations/all/perimeter81/connect
+    docs: https://nango.dev/docs/api-integrations/perimeter81
+    docs_connect: https://nango.dev/docs/api-integrations/perimeter81/connect
     connection_config:
         domain:
             type: string
@@ -33568,8 +33568,8 @@ personio:
             x-personio-app-id: ${connectionConfig.appId}
     token_url: https://api.personio.de/v1/auth
     body_format: json
-    docs: https://nango.dev/docs/integrations/all/personio
-    docs_connect: https://nango.dev/docs/integrations/all/personio/connect
+    docs: https://nango.dev/docs/api-integrations/personio
+    docs_connect: https://nango.dev/docs/api-integrations/personio/connect
     connection_config:
         partnerId:
             type: string
@@ -33593,7 +33593,7 @@ personio-v2:
             content-type: application/x-www-form-urlencoded
     token_url: https://api.personio.de/v2/auth/token
     scope_separator: ' '
-    docs: https://nango.dev/docs/integrations/all/personio-v2
+    docs: https://nango.dev/docs/api-integrations/personio-v2
     token_params:
         grant_type: client_credentials
 
@@ -33618,7 +33618,7 @@ personio-recruiting:
             headers:
                 accept: application/xml
                 content-type: xml
-    docs: https://nango.dev/docs/integrations/all/personio-recruiting
+    docs: https://nango.dev/docs/api-integrations/personio-recruiting
     connection_config:
         companyId:
             type: string
@@ -33756,7 +33756,7 @@ pingboard:
     scope_separator: ' '
     token_params:
         grant_type: client_credentials
-    docs: https://nango.dev/docs/integrations/all/pingboard
+    docs: https://nango.dev/docs/api-integrations/pingboard
 
 pingone:
     display_name: PingOne
@@ -33778,8 +33778,8 @@ pingone:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/pingone
-    docs_connect: https://nango.dev/docs/integrations/all/pingone/connect
+    docs: https://nango.dev/docs/api-integrations/pingone
+    docs_connect: https://nango.dev/docs/api-integrations/pingone/connect
     connection_config:
         tld:
             type: string
@@ -33817,8 +33817,8 @@ pingone-cc:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/pingone-cc
-    docs_connect: https://nango.dev/docs/integrations/all/pingone-cc/connect
+    docs: https://nango.dev/docs/api-integrations/pingone-cc
+    docs_connect: https://nango.dev/docs/api-integrations/pingone-cc/connect
     connection_config:
         tld:
             type: string
@@ -33861,7 +33861,7 @@ pinterest:
         grant_type: refresh_token
     proxy:
         base_url: https://api.pinterest.com
-    docs: https://nango.dev/docs/integrations/all/pinterest
+    docs: https://nango.dev/docs/api-integrations/pinterest
 
 polygon:
     display_name: Polygon
@@ -34399,8 +34399,8 @@ rocketlane:
             method: GET
             endpoints:
                 - /1.0/users/?pageSize=1
-    docs: https://nango.dev/docs/integrations/all/rocketlane
-    docs_connect: https://nango.dev/docs/integrations/all/rocketlane/connect
+    docs: https://nango.dev/docs/api-integrations/rocketlane
+    docs_connect: https://nango.dev/docs/api-integrations/rocketlane/connect
     credentials:
         apiKey:
             type: string
@@ -34480,8 +34480,8 @@ pipedream:
                 content-type: application/json
             endpoints:
                 - /v1/users/me
-    docs: https://nango.dev/docs/integrations/all/pipedream
-    docs_connect: https://nango.dev/docs/integrations/all/pipedream/connect
+    docs: https://nango.dev/docs/api-integrations/pipedream
+    docs_connect: https://nango.dev/docs/api-integrations/pipedream/connect
     credentials:
         apiKey:
             type: string
@@ -34502,8 +34502,8 @@ pipedream-oauth2-cc:
         grant_type: client_credentials
     proxy:
         base_url: https://api.pipedream.com
-    docs: https://nango.dev/docs/integrations/all/pipedream-oauth2-cc
-    docs_connect: https://nango.dev/docs/integrations/all/pipedream-oauth2-cc/connect
+    docs: https://nango.dev/docs/api-integrations/pipedream-oauth2-cc
+    docs_connect: https://nango.dev/docs/api-integrations/pipedream-oauth2-cc/connect
 
 pipelinecrm:
     display_name: Pipeline CRM
@@ -34556,7 +34556,7 @@ pivotaltracker:
                 content-type: application/json
             endpoints:
                 - /accounts
-    docs: https://nango.dev/docs/integrations/all/pivotaltracker
+    docs: https://nango.dev/docs/api-integrations/pivotaltracker
     credentials:
         apiKey:
             type: string
@@ -34864,8 +34864,8 @@ plain:
                 content-type: application/json
             endpoints:
                 - /v1?query=%7B__schema%7Btypes%7Bname,kind,fields%7Bname%7D%7D%7D%7D
-    docs: https://nango.dev/docs/integrations/all/plain
-    docs_connect: https://nango.dev/docs/integrations/all/plain/connect
+    docs: https://nango.dev/docs/api-integrations/plain
+    docs_connect: https://nango.dev/docs/api-integrations/plain/connect
     credentials:
         apiKey:
             type: string
@@ -35051,7 +35051,7 @@ podium:
         retry:
             after:
                 - 'x-ratelimit-reset'
-    docs: https://nango.dev/docs/integrations/all/podium
+    docs: https://nango.dev/docs/api-integrations/podium
     connection_config:
         apiVersion:
             type: string
@@ -35234,8 +35234,8 @@ prive:
             authorization: Bearer ${apiKey}
             content-type: application/json
         base_url: https://subs.api.tryprive.com
-    docs: https://nango.dev/docs/integrations/all/prive
-    docs_connect: https://nango.dev/docs/integrations/all/prive/connect
+    docs: https://nango.dev/docs/api-integrations/prive
+    docs_connect: https://nango.dev/docs/api-integrations/prive/connect
     credentials:
         apiKey:
             type: string
@@ -35313,8 +35313,8 @@ private-api-bearer:
         headers:
             authorization: Bearer ${apiKey}
         base_url: https://my-private-api
-    docs: https://nango.dev/docs/integrations/all/private-api-bearer
-    docs_connect: https://nango.dev/docs/integrations/all/private-api-bearer/connect
+    docs: https://nango.dev/docs/api-integrations/private-api-bearer
+    docs_connect: https://nango.dev/docs/api-integrations/private-api-bearer/connect
     credentials:
         apiKey:
             type: string
@@ -35328,8 +35328,8 @@ private-api-basic:
     auth_mode: BASIC
     proxy:
         base_url: https://my-private-api
-    docs: https://nango.dev/docs/integrations/all/private-api-basic
-    docs_connect: https://nango.dev/docs/integrations/all/private-api-basic/connect
+    docs: https://nango.dev/docs/api-integrations/private-api-basic
+    docs_connect: https://nango.dev/docs/api-integrations/private-api-basic/connect
     credentials:
         username:
             type: string
@@ -35388,8 +35388,8 @@ private-api-generic:
             default_value: API Key
             optional: true
             order: 5
-    docs: https://nango.dev/docs/integrations/all/private-api-generic
-    docs_connect: https://nango.dev/docs/integrations/all/private-api-generic/connect
+    docs: https://nango.dev/docs/api-integrations/private-api-generic
+    docs_connect: https://nango.dev/docs/api-integrations/private-api-generic/connect
     credentials:
         apiKey:
             type: string
@@ -35414,7 +35414,7 @@ precisefp:
     authorization_method: header
     proxy:
         base_url: https://app.precisefp.com
-    docs: https://nango.dev/docs/integrations/all/precisefp
+    docs: https://nango.dev/docs/api-integrations/precisefp
 
 practicefusion:
     display_name: PracticeFusion
@@ -35514,7 +35514,7 @@ productboard:
         headers:
             x-version: '1'
         base_url: https://api.productboard.com
-    docs: https://nango.dev/docs/integrations/all/productboard
+    docs: https://nango.dev/docs/api-integrations/productboard
 
 printful:
     display_name: Printful
@@ -35750,7 +35750,7 @@ qualtrics:
     token_url: https://${connectionConfig.subdomain}.qualtrics.com/oauth2/token
     proxy:
         base_url: https://${connectionConfig.subdomain}.qualtrics.com
-    docs: https://nango.dev/docs/integrations/all/qualtrics
+    docs: https://nango.dev/docs/api-integrations/qualtrics
     connection_config:
         subdomain:
             type: string
@@ -35810,8 +35810,8 @@ quickbase:
             authorization: QB-USER-TOKEN ${apiKey}
         query:
             apiKey: ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/quickbase
-    docs_connect: https://nango.dev/docs/integrations/all/quickbase/connect
+    docs: https://nango.dev/docs/api-integrations/quickbase
+    docs_connect: https://nango.dev/docs/api-integrations/quickbase/connect
     connection_config:
         domain:
             type: string
@@ -35979,7 +35979,7 @@ ragieai:
                 content-type: application/json
             endpoints:
                 - /documents
-    docs: https://nango.dev/docs/integrations/all/ragieai
+    docs: https://nango.dev/docs/api-integrations/ragieai
     credentials:
         apiKey:
             type: string
@@ -35998,7 +35998,7 @@ ramp:
     authorization_method: header
     proxy:
         base_url: https://api.ramp.com
-    docs: https://nango.dev/docs/integrations/all/ramp
+    docs: https://nango.dev/docs/api-integrations/ramp
 
 ramp-sandbox:
     display_name: Ramp (Sandbox)
@@ -36010,7 +36010,7 @@ ramp-sandbox:
     authorization_method: header
     proxy:
         base_url: https://demo-api.ramp.com
-    docs: https://nango.dev/docs/integrations/all/ramp-sandbox
+    docs: https://nango.dev/docs/api-integrations/ramp-sandbox
 
 rapid7:
     display_name: Rapid7
@@ -36063,7 +36063,7 @@ rapidapi:
             x-rapidapi-key: ${apiKey}
             x-rapidapi-host: ${connectionConfig.subdomain}.p.rapidapi.com
         base_url: https://${connectionConfig.subdomain}.p.rapidapi.com
-    docs: https://nango.dev/docs/integrations/all/rapidapi
+    docs: https://nango.dev/docs/api-integrations/rapidapi
     credentials:
         apiKey:
             type: string
@@ -36094,8 +36094,8 @@ razorpay:
                 content-type: application/json
             endpoints:
                 - /v1/orders
-    docs: https://nango.dev/docs/integrations/all/razorpay
-    docs_connect: https://nango.dev/docs/integrations/all/razorpay/connect
+    docs: https://nango.dev/docs/api-integrations/razorpay
+    docs_connect: https://nango.dev/docs/api-integrations/razorpay/connect
     credentials:
         username:
             type: string
@@ -36151,8 +36151,8 @@ readwise:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/readwise
-    docs_connect: https://nango.dev/docs/integrations/all/readwise/connect
+    docs: https://nango.dev/docs/api-integrations/readwise
+    docs_connect: https://nango.dev/docs/api-integrations/readwise/connect
     credentials:
         apiKey:
             type: string
@@ -36181,8 +36181,8 @@ readwise-reader:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/readwise-reader
-    docs_connect: https://nango.dev/docs/integrations/all/readwise-reader/connect
+    docs: https://nango.dev/docs/api-integrations/readwise-reader
+    docs_connect: https://nango.dev/docs/api-integrations/readwise-reader/connect
     credentials:
         apiKey:
             type: string
@@ -36201,8 +36201,8 @@ recharge:
         headers:
             x-recharge-access-token: ${apiKey}
         base_url: https://api.rechargeapps.com
-    docs: https://nango.dev/docs/integrations/all/recharge
-    docs_connect: https://nango.dev/docs/integrations/all/recharge/connect
+    docs: https://nango.dev/docs/api-integrations/recharge
+    docs_connect: https://nango.dev/docs/api-integrations/recharge/connect
     credentials:
         apiKey:
             type: string
@@ -36268,8 +36268,8 @@ recruitcrm:
                 content-type: application/json
             endpoints:
                 - /v1/candidates/search
-    docs: https://nango.dev/docs/integrations/all/recruitcrm
-    docs_connect: https://nango.dev/docs/integrations/all/recruitcrm/connect
+    docs: https://nango.dev/docs/api-integrations/recruitcrm
+    docs_connect: https://nango.dev/docs/api-integrations/recruitcrm/connect
     credentials:
         apiKey:
             type: string
@@ -36293,8 +36293,8 @@ recruitee:
             method: GET
             endpoints:
                 - /departments
-    docs: https://nango.dev/docs/integrations/all/recruitee
-    docs_connect: https://nango.dev/docs/integrations/all/recruitee/connect
+    docs: https://nango.dev/docs/api-integrations/recruitee
+    docs_connect: https://nango.dev/docs/api-integrations/recruitee/connect
     connection_config:
         companyId:
             type: string
@@ -36336,8 +36336,8 @@ recruiterflow:
                 content-type: application/json
             endpoints:
                 - /api/external/user/list
-    docs: https://nango.dev/docs/integrations/all/recruiterflow
-    docs_connect: https://nango.dev/docs/integrations/all/recruiterflow/connect
+    docs: https://nango.dev/docs/api-integrations/recruiterflow
+    docs_connect: https://nango.dev/docs/api-integrations/recruiterflow/connect
     credentials:
         apiKey:
             type: string
@@ -36429,7 +36429,7 @@ reddit:
         duration: permanent
     proxy:
         base_url: https://oauth.reddit.com
-    docs: https://nango.dev/docs/integrations/all/reddit
+    docs: https://nango.dev/docs/api-integrations/reddit
 
 redo:
     display_name: Redo
@@ -36474,8 +36474,8 @@ redtail-crm-sandbox:
         headers:
             authorization: Userkeyauth ${base64(${credentials.apiKey}:${accessToken})}
         base_url: https://review.crm.redtailtechnology.com/api/public
-    docs: https://nango.dev/docs/integrations/all/redtail-crm-sandbox
-    docs_connect: https://nango.dev/docs/integrations/all/redtail-crm-sandbox/connect
+    docs: https://nango.dev/docs/api-integrations/redtail-crm-sandbox
+    docs_connect: https://nango.dev/docs/api-integrations/redtail-crm-sandbox/connect
     credentials:
         username:
             type: string
@@ -36512,7 +36512,7 @@ refiner:
                 content-type: application/json
             endpoints:
                 - /account
-    docs: https://nango.dev/docs/integrations/all/refiner
+    docs: https://nango.dev/docs/api-integrations/refiner
     credentials:
         apiKey:
             type: string
@@ -36534,7 +36534,7 @@ replicate:
                 content-type: application/json
             endpoints:
                 - /v1/account
-    docs: https://nango.dev/docs/integrations/all/replicate
+    docs: https://nango.dev/docs/api-integrations/replicate
     credentials:
         apiKey:
             type: string
@@ -36685,8 +36685,8 @@ retell-ai:
         headers:
             authorization: Bearer ${apiKey}
             content-type: application/json
-    docs: https://nango.dev/docs/integrations/all/retell-ai
-    docs_connect: https://nango.dev/docs/integrations/all/retell-ai/connect
+    docs: https://nango.dev/docs/api-integrations/retell-ai
+    docs_connect: https://nango.dev/docs/api-integrations/retell-ai/connect
     credentials:
         apiKey:
             type: string
@@ -36774,7 +36774,7 @@ ring-central:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/ring-central
+    docs: https://nango.dev/docs/api-integrations/ring-central
 
 ring-central-sandbox:
     display_name: RingCentral (Sandbox)
@@ -36795,7 +36795,7 @@ ring-central-sandbox:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/ring-central-sandbox
+    docs: https://nango.dev/docs/api-integrations/ring-central-sandbox
 
 ringover:
     display_name: Ringover
@@ -36827,8 +36827,8 @@ rippling:
             authorization: Bearer ${apiKey}
             user-agent: Node.js/20.12.2 (linux; x64)
         base_url: https://rest.ripplingapis.com
-    docs: https://nango.dev/docs/integrations/all/rippling
-    docs_connect: https://nango.dev/docs/integrations/all/rippling/connect
+    docs: https://nango.dev/docs/api-integrations/rippling
+    docs_connect: https://nango.dev/docs/api-integrations/rippling/connect
     credentials:
         apiKey:
             type: string
@@ -36852,7 +36852,7 @@ rippling-shop-app:
     proxy:
         base_url: https://api.rippling.com
     post_connection_script: ripplingShopAppPostConnection
-    docs: https://nango.dev/docs/integrations/all/rippling-shop-app
+    docs: https://nango.dev/docs/api-integrations/rippling-shop-app
     connection_config:
         appName:
             type: string
@@ -36877,8 +36877,8 @@ roam-scim:
                 content-type: application/json
             endpoints:
                 - /v2/Users
-    docs: https://nango.dev/docs/integrations/all/roam-scim
-    docs_connect: https://nango.dev/docs/integrations/all/roam-scim/connect
+    docs: https://nango.dev/docs/api-integrations/roam-scim
+    docs_connect: https://nango.dev/docs/api-integrations/roam-scim/connect
     credentials:
         apiKey:
             type: string
@@ -36929,7 +36929,7 @@ rock-gym-pro:
             type: offset
             offset_name_in_request: page
             limit_name_in_request: limit
-    docs: https://nango.dev/docs/integrations/all/rock-gym-pro
+    docs: https://nango.dev/docs/api-integrations/rock-gym-pro
     credentials:
         username:
             type: string
@@ -36988,7 +36988,7 @@ roller:
     proxy:
         base_url: https://api.roller.app
 
-    docs: https://nango.dev/docs/integrations/all/roller
+    docs: https://nango.dev/docs/api-integrations/roller
 
 rocketreach:
     display_name: RocketReach
@@ -37403,7 +37403,7 @@ segment:
     token_request_auth_method: basic
     proxy:
         base_url: https://api.segment.io
-    docs: https://nango.dev/docs/integrations/all/segment
+    docs: https://nango.dev/docs/api-integrations/segment
 
 sage:
     display_name: Sage
@@ -37417,7 +37417,7 @@ sage:
         filter: apiv3.1
     proxy:
         base_url: https://api.accounting.sage.com
-    docs: https://nango.dev/docs/integrations/all/sage
+    docs: https://nango.dev/docs/api-integrations/sage
 
 sage-200:
     display_name: Sage 200
@@ -37545,8 +37545,8 @@ sage-hr:
                 content-type: application/json
             endpoints:
                 - /api/employees
-    docs: https://nango.dev/docs/integrations/all/sage-hr
-    docs_connect: https://nango.dev/docs/integrations/all/sage-hr/connect
+    docs: https://nango.dev/docs/api-integrations/sage-hr
+    docs_connect: https://nango.dev/docs/api-integrations/sage-hr/connect
     credentials:
         apiKey:
             type: string
@@ -37582,7 +37582,7 @@ sage-intacct-oauth:
         grant_type: refresh_token
     proxy:
         base_url: https://api.intacct.com/ia/api
-    docs: https://nango.dev/docs/integrations/all/sage-intacct-oauth
+    docs: https://nango.dev/docs/api-integrations/sage-intacct-oauth
 
 sage-intacct-cc:
     display_name: Sage Intacct (Client Credentials)
@@ -37670,8 +37670,8 @@ sage-intacct:
         token: response.operation.result.data.api.sessionid
         token_expiration: response.operation.authentication.sessiontimeout
         token_expiration_strategy: expireAt
-    docs: https://nango.dev/docs/integrations/all/sage-intacct
-    docs_connect: https://nango.dev/docs/integrations/all/sage-intacct/connect
+    docs: https://nango.dev/docs/api-integrations/sage-intacct
+    docs_connect: https://nango.dev/docs/api-integrations/sage-intacct/connect
     credentials:
         senderId:
             type: string
@@ -37757,8 +37757,8 @@ sage-people:
             accept: application/json
     token_response_metadata:
         - instance_url
-    docs: https://nango.dev/docs/integrations/all/sage-people
-    docs_connect: https://nango.dev/docs/integrations/all/sage-people/connect
+    docs: https://nango.dev/docs/api-integrations/sage-people
+    docs_connect: https://nango.dev/docs/api-integrations/sage-people/connect
     connection_config:
         instance_url:
             type: string
@@ -38076,7 +38076,7 @@ salesforce-experience-cloud:
         - instance_url
     proxy:
         base_url: ${connectionConfig.instance_url}
-    docs: https://nango.dev/docs/integrations/all/salesforce-experience-cloud
+    docs: https://nango.dev/docs/api-integrations/salesforce-experience-cloud
     connection_config:
         subdomain:
             type: string
@@ -38123,8 +38123,8 @@ salesforce-cdp:
         token: access_token
         token_expiration: expires_in
         token_expiration_strategy: expireIn
-    docs: https://nango.dev/docs/integrations/all/salesforce-cdp
-    docs_connect: https://nango.dev/docs/integrations/all/salesforce-cdp/connect
+    docs: https://nango.dev/docs/api-integrations/salesforce-cdp
+    docs_connect: https://nango.dev/docs/api-integrations/salesforce-cdp/connect
     credentials:
         jwt:
             type: string
@@ -38234,8 +38234,8 @@ sap-fieldglass:
         token: access_token
         token_expiration: expires_in
         token_expiration_strategy: expireIn
-    docs: https://nango.dev/docs/integrations/all/sap-fieldglass
-    docs_connect: https://nango.dev/docs/integrations/all/sap-fieldglass/connect
+    docs: https://nango.dev/docs/api-integrations/sap-fieldglass
+    docs_connect: https://nango.dev/docs/api-integrations/sap-fieldglass/connect
     credentials:
         clientId:
             type: string
@@ -38276,8 +38276,8 @@ sap-concur:
         grant_type: client_credentials
     proxy:
         base_url: https://${connectionConfig.region}.api.concursolutions.com
-    docs: https://nango.dev/docs/integrations/all/sap-concur
-    docs_connect: https://nango.dev/docs/integrations/all/sap-concur/connect
+    docs: https://nango.dev/docs/api-integrations/sap-concur
+    docs_connect: https://nango.dev/docs/api-integrations/sap-concur/connect
     connection_config:
         companyUUID:
             type: string
@@ -38377,8 +38377,8 @@ sap-business-one:
         token: SessionId
     token_response_headers:
         - set-cookie
-    docs: https://nango.dev/docs/integrations/all/sap-business-one
-    docs_connect: https://nango.dev/docs/integrations/all/sap-business-one/connect
+    docs: https://nango.dev/docs/api-integrations/sap-business-one
+    docs_connect: https://nango.dev/docs/api-integrations/sap-business-one/connect
     connection_config:
         domain:
             type: string
@@ -38628,8 +38628,8 @@ scrapedo:
         base_url: https://api.scrape.do
         query:
             token: ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/scrapedo
-    docs_connect: https://nango.dev/docs/integrations/all/scrapedo/connect
+    docs: https://nango.dev/docs/api-integrations/scrapedo
+    docs_connect: https://nango.dev/docs/api-integrations/scrapedo/connect
     credentials:
         apiKey:
             type: string
@@ -38702,7 +38702,7 @@ salesloft:
     token_url: https://accounts.salesloft.com/oauth/token
     proxy:
         base_url: https://api.salesloft.com
-    docs: https://nango.dev/docs/integrations/all/salesloft
+    docs: https://nango.dev/docs/api-integrations/salesloft
 
 search-api:
     display_name: SearchApi
@@ -38856,8 +38856,8 @@ sendgrid:
         headers:
             authorization: Bearer ${apiKey}
         base_url: https://api.sendgrid.com
-    docs: https://nango.dev/docs/integrations/all/sendgrid
-    docs_connect: https://nango.dev/docs/integrations/all/sendgrid/connect
+    docs: https://nango.dev/docs/api-integrations/sendgrid
+    docs_connect: https://nango.dev/docs/api-integrations/sendgrid/connect
     credentials:
         apiKey:
             type: string
@@ -38922,8 +38922,8 @@ semrush:
                 content-type: application/json
             endpoints:
                 - /management/v1/projects
-    docs: https://nango.dev/docs/integrations/all/semrush
-    docs_connect: https://nango.dev/docs/integrations/all/semrush/connect
+    docs: https://nango.dev/docs/api-integrations/semrush
+    docs_connect: https://nango.dev/docs/api-integrations/semrush/connect
     credentials:
         apiKey:
             type: string
@@ -38975,8 +38975,8 @@ sentry:
         base_url: https://${connectionConfig.hostname}/api
         headers:
             authorization: Bearer ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/sentry
-    docs_connect: https://nango.dev/docs/integrations/all/sentry/connect
+    docs: https://nango.dev/docs/api-integrations/sentry
+    docs_connect: https://nango.dev/docs/api-integrations/sentry/connect
     connection_config:
         hostname:
             type: string
@@ -39045,8 +39045,8 @@ sentry-oauth:
         base_url: https://${connectionConfig.hostname}/api
         connection_config:
             actor: ${connectionConfig.actor}
-    docs: https://nango.dev/docs/integrations/all/sentry-oauth
-    docs_connect: https://nango.dev/docs/integrations/all/sentry-oauth/connect
+    docs: https://nango.dev/docs/api-integrations/sentry-oauth
+    docs_connect: https://nango.dev/docs/api-integrations/sentry-oauth/connect
     connection_config:
         hostname:
             type: string
@@ -39127,7 +39127,7 @@ sedna:
     token_params:
         grant_type: client_credentials
     scope_separator: ','
-    docs: https://nango.dev/docs/integrations/all/sedna
+    docs: https://nango.dev/docs/api-integrations/sedna
     connection_config:
         tenant:
             type: string
@@ -39141,7 +39141,7 @@ sedna-basic:
         - communication
     proxy:
         base_url: https://${connectionConfig.tenant}.sednanetwork.com/platform
-    docs: https://nango.dev/docs/integrations/all/sedna-basic
+    docs: https://nango.dev/docs/api-integrations/sedna-basic
     connection_config:
         tenant:
             type: string
@@ -39236,8 +39236,8 @@ setmore:
         token: data.token.access_token
         token_expiration: data.token.expires_in
         token_expiration_strategy: expireIn
-    docs: https://nango.dev/docs/integrations/all/setmore
-    docs_connect: https://nango.dev/docs/integrations/all/setmore/connect
+    docs: https://nango.dev/docs/api-integrations/setmore
+    docs_connect: https://nango.dev/docs/api-integrations/setmore/connect
     credentials:
         refreshToken:
             type: string
@@ -39315,7 +39315,7 @@ sellsy:
     webhook_routing_script: sellsyWebhookRouting
     webhook_user_defined_secret: true
     post_connection_script: sellsyPostConnection
-    docs: https://nango.dev/docs/integrations/all/sellsy
+    docs: https://nango.dev/docs/api-integrations/sellsy
 
 sellsy-oauth2-cc:
     display_name: Sellsy (Client Credentials)
@@ -39332,8 +39332,8 @@ sellsy-oauth2-cc:
     webhook_routing_script: sellsyWebhookRouting
     webhook_user_defined_secret: true
     post_connection_script: sellsyPostConnection
-    docs: https://nango.dev/docs/integrations/all/sellsy-oauth2-cc
-    docs_connect: https://nango.dev/docs/integrations/all/sellsy-oauth2-cc/connect
+    docs: https://nango.dev/docs/api-integrations/sellsy-oauth2-cc
+    docs_connect: https://nango.dev/docs/api-integrations/sellsy-oauth2-cc/connect
     credentials:
         client_id:
             type: string
@@ -39360,7 +39360,7 @@ servicem8:
         grant_type: authorization_code
     refresh_params:
         grant_type: refresh_token
-    docs: https://nango.dev/docs/integrations/all/servicem8
+    docs: https://nango.dev/docs/api-integrations/servicem8
 
 shopmy:
     display_name: ShopMy
@@ -39524,7 +39524,7 @@ signnow:
         grant_type: refresh_token
     proxy:
         base_url: https://api.signnow.com
-    docs: https://nango.dev/docs/integrations/all/signnow
+    docs: https://nango.dev/docs/api-integrations/signnow
 
 signnow-sandbox:
     display_name: SignNow (Sandbox)
@@ -39543,7 +39543,7 @@ signnow-sandbox:
         grant_type: refresh_token
     proxy:
         base_url: https://api-eval.signnow.com
-    docs: https://nango.dev/docs/integrations/all/signnow-sandbox
+    docs: https://nango.dev/docs/api-integrations/signnow-sandbox
 
 servicenow:
     display_name: ServiceNow
@@ -39782,8 +39782,8 @@ skio:
             authorization: API ${apiKey}
         base_url: https://graphql.skio.com
     credentials_verification_script: skioCredentialsVerification
-    docs: https://nango.dev/docs/integrations/all/skio
-    docs_connect: https://nango.dev/docs/integrations/all/skio/connect
+    docs: https://nango.dev/docs/api-integrations/skio
+    docs_connect: https://nango.dev/docs/api-integrations/skio/connect
     credentials:
         apiKey:
             type: string
@@ -39850,8 +39850,8 @@ sharepoint-online-oauth2-cc:
         grant_type: client_credentials
     proxy:
         base_url: https://graph.microsoft.com
-    docs: https://nango.dev/docs/integrations/all/sharepoint-online-oauth2-cc
-    docs_connect: https://nango.dev/docs/integrations/all/sharepoint-online-oauth2-cc/connect
+    docs: https://nango.dev/docs/api-integrations/sharepoint-online-oauth2-cc
+    docs_connect: https://nango.dev/docs/api-integrations/sharepoint-online-oauth2-cc/connect
     connection_config:
         tenantId:
             type: string
@@ -39886,8 +39886,8 @@ sharepoint-online-v1:
         token: access_token
         token_expiration: expires_in
         token_expiration_strategy: expireIn
-    docs: https://nango.dev/docs/integrations/all/sharepoint-online-v1
-    docs_connect: https://nango.dev/docs/integrations/all/sharepoint-online-v1/connect
+    docs: https://nango.dev/docs/api-integrations/sharepoint-online-v1
+    docs_connect: https://nango.dev/docs/api-integrations/sharepoint-online-v1/connect
     connection_config:
         tenantId:
             type: string
@@ -40026,8 +40026,8 @@ shipstation:
     webhook_signature_enforced: true
     webhook_allowed_query_params:
         - nangoWebhookSecret
-    docs: https://nango.dev/docs/integrations/all/shipstation
-    docs_connect: https://nango.dev/docs/integrations/all/shipstation/connect
+    docs: https://nango.dev/docs/api-integrations/shipstation
+    docs_connect: https://nango.dev/docs/api-integrations/shipstation/connect
     credentials:
         username:
             type: string
@@ -40066,8 +40066,8 @@ shipstation-v2:
     webhook_signature_enforced: true
     webhook_allowed_query_params:
         - nangoWebhookSecret
-    docs: https://nango.dev/docs/integrations/all/shipstation-v2
-    docs_connect: https://nango.dev/docs/integrations/all/shipstation-v2/connect
+    docs: https://nango.dev/docs/api-integrations/shipstation-v2
+    docs_connect: https://nango.dev/docs/api-integrations/shipstation-v2/connect
     credentials:
         apiKey:
             type: string
@@ -40162,8 +40162,8 @@ shopify-api-key:
                 - /admin/api/2024-10/graphql.json?query=%7B__schema%7Btypes%7Bname%2Ckind%2Cfields%7Bname%7D%7D%7D%7D
     webhook_routing_script: shopifyWebhookRouting
     webhook_user_defined_secret: true
-    docs: https://nango.dev/docs/integrations/all/shopify-api-key
-    docs_connect: https://nango.dev/docs/integrations/all/shopify-api-key/connect
+    docs: https://nango.dev/docs/api-integrations/shopify-api-key
+    docs_connect: https://nango.dev/docs/api-integrations/shopify-api-key/connect
     connection_config:
         subdomain:
             type: string
@@ -40200,8 +40200,8 @@ shopify-partner:
                 content-type: application/json
             endpoints:
                 - 2026-04/graphql.json
-    docs: https://nango.dev/docs/integrations/all/shopify-partner
-    docs_connect: https://nango.dev/docs/integrations/all/shopify-partner/connect
+    docs: https://nango.dev/docs/api-integrations/shopify-partner
+    docs_connect: https://nango.dev/docs/api-integrations/shopify-partner/connect
     credentials:
         apiKey:
             type: string
@@ -40233,8 +40233,8 @@ shopify-scim:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/shopify-scim
-    docs_connect: https://nango.dev/docs/integrations/all/shopify-scim/connect
+    docs: https://nango.dev/docs/api-integrations/shopify-scim
+    docs_connect: https://nango.dev/docs/api-integrations/shopify-scim/connect
     credentials:
         apiKey:
             type: string
@@ -40502,7 +40502,7 @@ shortcut:
                 content-type: application/json
             endpoints:
                 - /api/v3/member
-    docs: https://nango.dev/docs/integrations/all/shortcut
+    docs: https://nango.dev/docs/api-integrations/shortcut
     credentials:
         apiKey:
             type: string
@@ -40719,8 +40719,8 @@ smartlead-ai:
                 content-type: application/json
             endpoints:
                 - /v1/client
-    docs: https://nango.dev/docs/integrations/all/smartlead-ai
-    docs_connect: https://nango.dev/docs/integrations/all/smartlead-ai/connect
+    docs: https://nango.dev/docs/api-integrations/smartlead-ai
+    docs_connect: https://nango.dev/docs/api-integrations/smartlead-ai/connect
     credentials:
         apiKey:
             type: string
@@ -40806,7 +40806,7 @@ smartrecruiters-api-key:
                 content-type: application/json
             endpoints:
                 - /feed/publications
-    docs: https://nango.dev/docs/integrations/all/smartrecruiters-api-key
+    docs: https://nango.dev/docs/api-integrations/smartrecruiters-api-key
     credentials:
         apiKey:
             type: string
@@ -40909,7 +40909,7 @@ smugmug:
     signature_method: 'PLAINTEXT'
     proxy:
         base_url: https://www.smugmug.com
-    docs: https://nango.dev/docs/integrations/all/smugmug
+    docs: https://nango.dev/docs/api-integrations/smugmug
 
 snapchat:
     display_name: Snapchat (Ads API)
@@ -40928,7 +40928,7 @@ snapchat:
         grant_type: refresh_token
     proxy:
         base_url: https://adsapi.snapchat.com
-    docs: https://nango.dev/docs/integrations/all/snapchat
+    docs: https://nango.dev/docs/api-integrations/snapchat
 
 snowflake:
     display_name: Snowflake
@@ -40988,8 +40988,8 @@ snowflake-jwt:
             headers:
                 x-snowflake-authorization-token-type: KEYPAIR_JWT
                 content-type: application/json
-    docs: https://nango.dev/docs/integrations/all/snowflake-jwt
-    docs_connect: https://nango.dev/docs/integrations/all/snowflake-jwt/connect
+    docs: https://nango.dev/docs/api-integrations/snowflake-jwt
+    docs_connect: https://nango.dev/docs/api-integrations/snowflake-jwt/connect
     connection_config:
         subdomain:
             type: string
@@ -41048,7 +41048,7 @@ splitwise:
     token_url: https://secure.splitwise.com/oauth/token
     proxy:
         base_url: https://secure.splitwise.com
-    docs: https://nango.dev/docs/integrations/all/splitwise
+    docs: https://nango.dev/docs/api-integrations/splitwise
 
 splunk:
     display_name: Splunk
@@ -41124,7 +41124,7 @@ spotify:
         grant_type: refresh_token
     proxy:
         base_url: https://api.spotify.com
-    docs: https://nango.dev/docs/integrations/all/spotify
+    docs: https://nango.dev/docs/api-integrations/spotify
 
 spotify-oauth2-cc:
     display_name: Spotify (Client Credentials)
@@ -41138,7 +41138,7 @@ spotify-oauth2-cc:
         grant_type: client_credentials
     proxy:
         base_url: https://api.spotify.com
-    docs: https://nango.dev/docs/integrations/all/spotify-oauth2-cc
+    docs: https://nango.dev/docs/api-integrations/spotify-oauth2-cc
 
 spotlightr:
     display_name: Spotlightr
@@ -41184,7 +41184,7 @@ squarespace:
         base_url: https://api.squarespace.com
         headers:
             user-agent: ${connectionConfig.customappDescription}
-    docs: https://nango.dev/docs/integrations/all/squarespace
+    docs: https://nango.dev/docs/api-integrations/squarespace
     connection_config:
         customappDescription:
             type: string
@@ -41269,7 +41269,7 @@ stackexchange:
         - no_expiry
     proxy:
         base_url: https://api.stackexchange.com
-    docs: https://nango.dev/docs/integrations/all/stackexchange
+    docs: https://nango.dev/docs/api-integrations/stackexchange
 
 stannp:
     display_name: Stannp
@@ -41352,8 +41352,8 @@ statista:
             method: GET
             endpoints:
                 - /v1/statistics?q=*
-    docs: https://nango.dev/docs/integrations/all/statista
-    docs_connect: https://nango.dev/docs/integrations/all/statista/connect
+    docs: https://nango.dev/docs/api-integrations/statista
+    docs_connect: https://nango.dev/docs/api-integrations/statista/connect
     credentials:
         apiKey:
             type: string
@@ -41602,7 +41602,7 @@ strava:
         grant_type: refresh_token
     proxy:
         base_url: https://www.strava.com
-    docs: https://nango.dev/docs/integrations/all/strava
+    docs: https://nango.dev/docs/api-integrations/strava
 
 strava-web:
     display_name: Strava (Web)
@@ -41622,7 +41622,7 @@ strava-web:
         grant_type: refresh_token
     proxy:
         base_url: https://www.strava.com
-    docs: https://nango.dev/docs/integrations/all/strava-web
+    docs: https://nango.dev/docs/api-integrations/strava-web
 
 streak:
     display_name: Streak
@@ -41736,7 +41736,7 @@ stripe-express:
         - stripe_user_id
     proxy:
         base_url: https://api.stripe.com
-    docs: https://nango.dev/docs/integrations/all/stripe-express
+    docs: https://nango.dev/docs/api-integrations/stripe-express
 
 stripe-app:
     display_name: Stripe App
@@ -41751,7 +41751,7 @@ stripe-app:
         base_url: https://api.stripe.com
     refresh_params:
         grant_type: refresh_token
-    docs: https://nango.dev/docs/integrations/all/stripe-app
+    docs: https://nango.dev/docs/api-integrations/stripe-app
 
 stripe-app-sandbox:
     display_name: Stripe App (Sandbox)
@@ -42095,7 +42095,7 @@ survey-monkey:
         grant_type: authorization_code
     proxy:
         base_url: https://api.surveymonkey.com
-    docs: https://nango.dev/docs/integrations/all/survey-monkey
+    docs: https://nango.dev/docs/api-integrations/survey-monkey
 
 svix:
     display_name: Svix
@@ -42265,8 +42265,8 @@ tailscale:
         token: access_token
         token_expiration: expires_in
         token_expiration_strategy: expireIn
-    docs: https://nango.dev/docs/integrations/all/tailscale
-    docs_connect: https://nango.dev/docs/integrations/all/tailscale/connect
+    docs: https://nango.dev/docs/api-integrations/tailscale
+    docs_connect: https://nango.dev/docs/api-integrations/tailscale/connect
     connection_config:
         organizationName:
             type: string
@@ -42306,8 +42306,8 @@ tailscale-api-key:
             method: GET
             endpoints:
                 - /v2/tailnet/${connectionConfig.organizationName}/users
-    docs: https://nango.dev/docs/integrations/all/tailscale-api-key
-    docs_connect: https://nango.dev/docs/integrations/all/tailscale-api-key/connect
+    docs: https://nango.dev/docs/api-integrations/tailscale-api-key
+    docs_connect: https://nango.dev/docs/api-integrations/tailscale-api-key/connect
     connection_config:
         organizationName:
             type: string
@@ -42400,8 +42400,8 @@ tapclicks:
         grant_type: client_credentials
     proxy:
         base_url: https://api.tapclicks.com/v2
-    docs: https://nango.dev/docs/integrations/all/tapclicks
-    docs_connect: https://nango.dev/docs/integrations/all/tapclicks/connect
+    docs: https://nango.dev/docs/api-integrations/tapclicks
+    docs_connect: https://nango.dev/docs/api-integrations/tapclicks/connect
 
 tableau:
     display_name: Tableau (PAT)
@@ -42428,8 +42428,8 @@ tableau:
         token: credentials.token
         token_expiration: credentials.estimatedTimeToExpiration
         token_expiration_strategy: expireAt
-    docs: https://nango.dev/docs/integrations/all/tableau
-    docs_connect: https://nango.dev/docs/integrations/all/tableau/connect
+    docs: https://nango.dev/docs/api-integrations/tableau
+    docs_connect: https://nango.dev/docs/api-integrations/tableau/connect
     credentials:
         pat:
             type: string
@@ -42633,7 +42633,7 @@ teamtailor:
                 content-type: application/json
             endpoints:
                 - /v1/users
-    docs: https://nango.dev/docs/integrations/all/teamtailor
+    docs: https://nango.dev/docs/api-integrations/teamtailor
     connection_config:
         extension:
             type: string
@@ -42669,7 +42669,7 @@ teamleader:
             at:
                 - 'x-ratelimit-reset'
         base_url: https://api.focus.teamleader.eu
-    docs: https://nango.dev/docs/integrations/all/teamleader
+    docs: https://nango.dev/docs/api-integrations/teamleader
 
 teamviewer:
     display_name: TeamViewer
@@ -42703,7 +42703,7 @@ teamwork:
         - installation.apiEndPoint
     proxy:
         base_url: ${connectionConfig.installation.apiEndPoint}
-    docs: https://nango.dev/docs/integrations/all/teamwork
+    docs: https://nango.dev/docs/api-integrations/teamwork
 
 telegram:
     display_name: Telegram
@@ -43139,8 +43139,8 @@ terraform:
                 content-type: application/json
             endpoints:
                 - /api/v2/organizations
-    docs: https://nango.dev/docs/integrations/all/terraform
-    docs_connect: https://nango.dev/docs/integrations/all/terraform/connect
+    docs: https://nango.dev/docs/api-integrations/terraform
+    docs_connect: https://nango.dev/docs/api-integrations/terraform/connect
     credentials:
         apiKey:
             type: string
@@ -43231,7 +43231,7 @@ ticktick:
     scope_separator: ' '
     proxy:
         base_url: https://api.ticktick.com
-    docs: https://nango.dev/docs/integrations/all/ticktick
+    docs: https://nango.dev/docs/api-integrations/ticktick
 
 timecamp:
     display_name: TimeCamp
@@ -43301,7 +43301,7 @@ tiktok-accounts:
     refresh_params:
         grant_type: refresh_token
     scope_separator: ','
-    docs: https://nango.dev/docs/integrations/all/tiktok-accounts
+    docs: https://nango.dev/docs/api-integrations/tiktok-accounts
 
 tiktok-ads:
     display_name: TikTok Ads
@@ -43318,7 +43318,7 @@ tiktok-ads:
         grant_type: authorization_code
     authorization_url_replacements:
         client_id: app_id
-    docs: https://nango.dev/docs/integrations/all/tiktok-ads
+    docs: https://nango.dev/docs/api-integrations/tiktok-ads
 
 tiktok-personal:
     display_name: TikTok Personal
@@ -43342,7 +43342,7 @@ tiktok-personal:
     scope_separator: ','
     authorization_url_replacements:
         client_id: client_key
-    docs: https://nango.dev/docs/integrations/all/tiktok-personal
+    docs: https://nango.dev/docs/api-integrations/tiktok-personal
 
 timely:
     display_name: Timely
@@ -43358,7 +43358,7 @@ timely:
         grant_type: authorization_code
     proxy:
         base_url: https://api.timelyapp.com
-    docs: https://nango.dev/docs/integrations/all/timely
+    docs: https://nango.dev/docs/api-integrations/timely
 
 timetastic:
     display_name: Timetastic
@@ -43467,7 +43467,7 @@ thrivecart-oauth:
     scope_separator: ' '
     proxy:
         base_url: https://thrivecart.com/api/external
-    docs: https://nango.dev/docs/integrations/all/thrivecart-oauth
+    docs: https://nango.dev/docs/api-integrations/thrivecart-oauth
 
 thrivecart-api-key:
     display_name: ThriveCart (API Key)
@@ -43485,7 +43485,7 @@ thrivecart-api-key:
                 content-type: application/json
             endpoints:
                 - /ping
-    docs: https://nango.dev/docs/integrations/all/thrivecart-api-key
+    docs: https://nango.dev/docs/api-integrations/thrivecart-api-key
     credentials:
         apiKey:
             type: string
@@ -43605,8 +43605,8 @@ trakstar-hire:
                 - /v2/openings
             headers:
                 content-type: application/json
-    docs: https://nango.dev/docs/integrations/all/trakstar-hire
-    docs_connect: https://nango.dev/docs/integrations/all/trakstar-hire/connect
+    docs: https://nango.dev/docs/api-integrations/trakstar-hire
+    docs_connect: https://nango.dev/docs/api-integrations/trakstar-hire/connect
     credentials:
         username:
             type: string
@@ -43674,8 +43674,8 @@ trafft:
         grant_type: client_credentials
     proxy:
         base_url: https://${connectionConfig.subdomain}.admin.trafft.com/api
-    docs: https://nango.dev/docs/integrations/all/trafft
-    docs_connect: https://nango.dev/docs/integrations/all/trafft/connect
+    docs: https://nango.dev/docs/api-integrations/trafft
+    docs_connect: https://nango.dev/docs/api-integrations/trafft/connect
     connection_config:
         subdomain:
             type: string
@@ -43861,7 +43861,7 @@ tremendous:
         grant_type: refresh_token
     proxy:
         base_url: https://api.tremendous.com/api/v2
-    docs: https://nango.dev/docs/integrations/all/tremendous
+    docs: https://nango.dev/docs/api-integrations/tremendous
 
 tremendous-sandbox:
     display_name: Tremendous (Sandbox)
@@ -43879,7 +43879,7 @@ tremendous-sandbox:
         grant_type: refresh_token
     proxy:
         base_url: https://testflight.tremendous.com/api/v2
-    docs: https://nango.dev/docs/integrations/all/tremendous-sandbox
+    docs: https://nango.dev/docs/api-integrations/tremendous-sandbox
 
 perk:
     display_name: Perk
@@ -43999,7 +43999,7 @@ trello:
         expiration: never
     proxy:
         base_url: https://api.trello.com
-    docs: https://nango.dev/docs/integrations/all/trello
+    docs: https://nango.dev/docs/api-integrations/trello
 
 trello-scim:
     display_name: Trello (SCIM API)
@@ -44017,8 +44017,8 @@ trello-scim:
                 content-type: application/json
             endpoints:
                 - /v2/users?sortBy=displayName&count=10
-    docs: https://nango.dev/docs/integrations/all/trello-scim
-    docs_connect: https://nango.dev/docs/integrations/all/trello-scim/connect
+    docs: https://nango.dev/docs/api-integrations/trello-scim
+    docs_connect: https://nango.dev/docs/api-integrations/trello-scim/connect
     credentials:
         apiKey:
             type: string
@@ -44035,8 +44035,8 @@ tldv:
         base_url: https://pasta.tldv.io
         headers:
             x-api-key: ${apiKey}
-    docs: https://nango.dev/docs/integrations/all/tldv
-    docs_connect: https://nango.dev/docs/integrations/all/tldv/connect
+    docs: https://nango.dev/docs/api-integrations/tldv
+    docs_connect: https://nango.dev/docs/api-integrations/tldv/connect
     credentials:
         apiKey:
             type: string
@@ -44218,7 +44218,7 @@ tsheetsteam:
         grant_type: refresh_token
     proxy:
         base_url: https://rest.tsheets.com/api/v1
-    docs: https://nango.dev/docs/integrations/all/tsheetsteam
+    docs: https://nango.dev/docs/api-integrations/tsheetsteam
 
 timify:
     display_name: Timify
@@ -44332,7 +44332,7 @@ todoist:
     scope_separator: ','
     proxy:
         base_url: https://api.todoist.com
-    docs: https://nango.dev/docs/integrations/all/todoist
+    docs: https://nango.dev/docs/api-integrations/todoist
 
 toggl:
     display_name: Toggl Track
@@ -44407,7 +44407,7 @@ tumblr:
         grant_type: refresh_token
     proxy:
         base_url: https://api.tumblr.com/v2
-    docs: https://nango.dev/docs/integrations/all/tumblr
+    docs: https://nango.dev/docs/api-integrations/tumblr
 
 turbot-pipes:
     display_name: Turbot Pipes
@@ -44478,7 +44478,7 @@ twitch:
         grant_type: refresh_token
     proxy:
         base_url: https://api.twitch.tv
-    docs: https://nango.dev/docs/integrations/all/twitch
+    docs: https://nango.dev/docs/api-integrations/twitch
 
 twitter:
     display_name: Twitter (v1)
@@ -44494,7 +44494,7 @@ twitter:
         x_auth_access_type: write
     proxy:
         base_url: https://api.twitter.com
-    docs: https://nango.dev/docs/integrations/all/twitter
+    docs: https://nango.dev/docs/api-integrations/twitter
 
 twitter-v2:
     display_name: Twitter (v2)
@@ -44532,7 +44532,7 @@ twitter-oauth2-cc:
         grant_type: client_credentials
     proxy:
         base_url: https://api.twitter.com
-    docs: https://nango.dev/docs/integrations/all/twitter-oauth2-cc
+    docs: https://nango.dev/docs/api-integrations/twitter-oauth2-cc
 
 twinfield:
     display_name: Twinfield
@@ -44556,7 +44556,7 @@ twinfield:
     disable_pkce: true
     proxy:
         base_url: https://${connectionConfig.cluster}.twinfield.com
-    docs: https://nango.dev/docs/integrations/all/twinfield
+    docs: https://nango.dev/docs/api-integrations/twinfield
     connection_config:
         cluster:
             type: string
@@ -44585,7 +44585,7 @@ twenty-crm:
                 content-type: application/json
             endpoints:
                 - /companies
-    docs: https://nango.dev/docs/integrations/all/twenty-crm
+    docs: https://nango.dev/docs/api-integrations/twenty-crm
     credentials:
         apiKey:
             type: string
@@ -44612,7 +44612,7 @@ twenty-crm-self-hosted:
                 content-type: application/json
             endpoints:
                 - /companies
-    docs: https://nango.dev/docs/integrations/all/twenty-crm-self-hosted
+    docs: https://nango.dev/docs/api-integrations/twenty-crm-self-hosted
     credentials:
         apiKey:
             type: string
@@ -44642,8 +44642,8 @@ twilio:
                 content-type: application/json
             endpoints:
                 - /2010-04-01/Accounts/${credentials.username}/Messages.json
-    docs: https://nango.dev/docs/integrations/all/twilio
-    docs_connect: https://nango.dev/docs/integrations/all/twilio/connect
+    docs: https://nango.dev/docs/api-integrations/twilio
+    docs_connect: https://nango.dev/docs/api-integrations/twilio/connect
     credentials:
         username:
             type: string
@@ -44718,7 +44718,7 @@ typefully:
                 content-type: application/json
             endpoints:
                 - /v1/notifications/
-    docs: https://nango.dev/docs/integrations/all/typefully
+    docs: https://nango.dev/docs/api-integrations/typefully
     credentials:
         apiKey:
             type: string
@@ -44770,7 +44770,7 @@ uber:
         grant_type: refresh_token
     proxy:
         base_url: https://api.uber.com
-    docs: https://nango.dev/docs/integrations/all/uber
+    docs: https://nango.dev/docs/api-integrations/uber
 
 ukg-pro-wfm:
     display_name: UKG Pro (Workforce Management)
@@ -44790,8 +44790,8 @@ ukg-pro-wfm:
         grant_type: refresh_token
     proxy:
         base_url: https://${connectionConfig.hostname}/api
-    docs: https://nango.dev/docs/integrations/all/ukg-pro-wfm
-    docs_connect: https://nango.dev/docs/integrations/all/ukg-pro-wfm/connect
+    docs: https://nango.dev/docs/api-integrations/ukg-pro-wfm
+    docs_connect: https://nango.dev/docs/api-integrations/ukg-pro-wfm/connect
     connection_config:
         hostname:
             type: string
@@ -44935,8 +44935,8 @@ ukg-pro:
         headers:
             content-type: application/json
             us-customer-api-key: ${connectionConfig.customerApiKey}
-    docs: https://nango.dev/docs/integrations/all/ukg-pro
-    docs_connect: https://nango.dev/docs/integrations/all/ukg-pro/connect
+    docs: https://nango.dev/docs/api-integrations/ukg-pro
+    docs_connect: https://nango.dev/docs/api-integrations/ukg-pro/connect
     credentials:
         username:
             type: string
@@ -45035,8 +45035,8 @@ ukg-ready:
         grant_type: client_credentials
     proxy:
         base_url: https://${connectionConfig.hostname}
-    docs: https://nango.dev/docs/integrations/all/ukg-ready
-    docs_connect: https://nango.dev/docs/integrations/all/ukg-ready/connect
+    docs: https://nango.dev/docs/api-integrations/ukg-ready
+    docs_connect: https://nango.dev/docs/api-integrations/ukg-ready/connect
     connection_config:
         realmId:
             type: string
@@ -45072,8 +45072,8 @@ unanet:
                 content-type: application/json
             endpoints:
                 - /api/projects
-    docs: https://nango.dev/docs/integrations/all/unanet
-    docs_connect: https://nango.dev/docs/integrations/all/unanet/connect
+    docs: https://nango.dev/docs/api-integrations/unanet
+    docs_connect: https://nango.dev/docs/api-integrations/unanet/connect
     connection_config:
         firmId:
             type: string
@@ -45105,7 +45105,7 @@ unauthenticated:
         - other
     auth_mode: NONE
     webhook_routing_script: unauthenticatedWebhookRouting
-    docs: https://nango.dev/docs/integrations/all/unauthenticated
+    docs: https://nango.dev/docs/api-integrations/unauthenticated
 
 unione:
     display_name: UniOne
@@ -45161,7 +45161,7 @@ unipile:
                 content-type: application/json
             endpoints:
                 - /api/v1/accounts
-    docs: https://nango.dev/docs/integrations/all/unipile
+    docs: https://nango.dev/docs/api-integrations/unipile
     credentials:
         apiKey:
             type: string
@@ -45462,7 +45462,7 @@ vimeo:
         grant_type: authorization_code
     proxy:
         base_url: https://api.vimeo.com
-    docs: https://nango.dev/docs/integrations/all/vimeo
+    docs: https://nango.dev/docs/api-integrations/vimeo
 
 vimeo-basic:
     display_name: Vimeo (Basic Auth)
@@ -45477,7 +45477,7 @@ vimeo-basic:
                 content-type: application/json
             endpoints:
                 - /
-    docs: https://nango.dev/docs/integrations/all/vimeo-basic
+    docs: https://nango.dev/docs/api-integrations/vimeo-basic
 
 valley-api-key:
     display_name: Valley (API Key)
@@ -45495,8 +45495,8 @@ valley-api-key:
         retry:
             at:
                 - 'x-ratelimit-reset'
-    docs: https://nango.dev/docs/integrations/all/valley-api-key
-    docs_connect: https://nango.dev/docs/integrations/all/valley-api-key/connect
+    docs: https://nango.dev/docs/api-integrations/valley-api-key
+    docs_connect: https://nango.dev/docs/api-integrations/valley-api-key/connect
     credentials:
         apiKey:
             type: string
@@ -45533,8 +45533,8 @@ valley:
         token_expiration: expires_in
         token_expiration_strategy: expireIn
         refresh_token: refresh_token
-    docs: https://nango.dev/docs/integrations/all/valley
-    docs_connect: https://nango.dev/docs/integrations/all/valley/connect
+    docs: https://nango.dev/docs/api-integrations/valley
+    docs_connect: https://nango.dev/docs/api-integrations/valley/connect
     credentials:
         email:
             type: string
@@ -46098,7 +46098,7 @@ wakatime:
     token_url: https://wakatime.com/oauth/token
     proxy:
         base_url: https://wakatime.com
-    docs: https://nango.dev/docs/integrations/all/wakatime
+    docs: https://nango.dev/docs/api-integrations/wakatime
 
 walmart:
     display_name: Walmart Marketplace
@@ -46141,7 +46141,7 @@ wave-accounting:
     token_url: https://api.waveapps.com/oauth2/token/
     proxy:
         base_url: https://gql.waveapps.com
-    docs: https://nango.dev/docs/integrations/all/wave-accounting
+    docs: https://nango.dev/docs/api-integrations/wave-accounting
 
 wealthbox:
     display_name: Wealthbox
@@ -46158,7 +46158,7 @@ wealthbox:
         grant_type: refresh_token
     proxy:
         base_url: https://api.crmworkspace.com
-    docs: https://nango.dev/docs/integrations/all/wealthbox
+    docs: https://nango.dev/docs/api-integrations/wealthbox
 
 weatherapi:
     display_name: WeatherAPI.com
@@ -46272,7 +46272,7 @@ webex:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/webex
+    docs: https://nango.dev/docs/api-integrations/webex
 
 webinarjam:
     display_name: WebinarJam
@@ -46442,7 +46442,7 @@ whoop:
             type: cursor
             offset_name_in_request: nextToken
             limit_name_in_request: limit
-    docs: https://nango.dev/docs/integrations/all/whoop
+    docs: https://nango.dev/docs/api-integrations/whoop
 
 wildix-pbx:
     display_name: Wildix PBX
@@ -46455,7 +46455,7 @@ wildix-pbx:
         response_type: code
     redirect_uri_metadata:
         - subdomain
-    docs: https://nango.dev/docs/integrations/all/wildix-pbx
+    docs: https://nango.dev/docs/api-integrations/wildix-pbx
     proxy:
         base_url: https://${connectionConfig.subdomain}.wildixin.com
     connection_config:
@@ -46621,8 +46621,8 @@ wiza:
                 content-type: application/json
             endpoints:
                 - /meta/credits
-    docs: https://nango.dev/docs/integrations/all/wiza
-    docs_connect: https://nango.dev/docs/integrations/all/wiza/connect
+    docs: https://nango.dev/docs/api-integrations/wiza
+    docs_connect: https://nango.dev/docs/api-integrations/wiza/connect
     credentials:
         apiKey:
             type: string
@@ -46672,7 +46672,7 @@ wordpress:
         grant_type: authorization_code
     proxy:
         base_url: https://public-api.wordpress.com/rest/v1
-    docs: https://nango.dev/docs/integrations/all/wordpress
+    docs: https://nango.dev/docs/api-integrations/wordpress
 
 wordpress-mcp:
     display_name: WordPress.com (MCP)
@@ -46736,8 +46736,8 @@ woocommerce:
     webhook_routing_script: woocommerceWebhookRouting
     webhook_allowed_query_params:
         - nangoConnectionId
-    docs: https://nango.dev/docs/integrations/all/woocommerce
-    docs_connect: https://nango.dev/docs/integrations/all/woocommerce/connect
+    docs: https://nango.dev/docs/api-integrations/woocommerce
+    docs_connect: https://nango.dev/docs/api-integrations/woocommerce/connect
     connection_config:
         storeURL:
             type: string
@@ -46769,8 +46769,8 @@ workable:
             at:
                 - 'x-rate-limit-reset'
     post_connection_script: workablePostConnection
-    docs: https://nango.dev/docs/integrations/all/workable
-    docs_connect: https://nango.dev/docs/integrations/all/workable/connect
+    docs: https://nango.dev/docs/api-integrations/workable
+    docs_connect: https://nango.dev/docs/api-integrations/workable/connect
     connection_config:
         subdomain:
             type: string
@@ -46807,7 +46807,7 @@ workable-oauth:
         retry:
             at:
                 - 'x-rate-limit-reset'
-    docs: https://nango.dev/docs/integrations/all/workable-oauth
+    docs: https://nango.dev/docs/api-integrations/workable-oauth
     connection_config:
         subdomain:
             type: string
@@ -46826,8 +46826,8 @@ workday:
     auth_mode: BASIC
     proxy:
         base_url: https://${connectionConfig.hostname}/ccx/service/${connectionConfig.tenant}
-    docs: https://nango.dev/docs/integrations/all/workday
-    docs_connect: https://nango.dev/docs/integrations/all/workday/connect
+    docs: https://nango.dev/docs/api-integrations/workday
+    docs_connect: https://nango.dev/docs/api-integrations/workday/connect
     connection_config:
         hostname:
             type: string
@@ -47282,7 +47282,7 @@ wrike:
         - host
     proxy:
         base_url: https://${connectionConfig.host}/api/v4
-    docs: https://nango.dev/docs/integrations/all/wrike
+    docs: https://nango.dev/docs/api-integrations/wrike
     connection_config:
         host:
             type: string
@@ -47373,8 +47373,8 @@ xai:
                 content-type: application/json
             endpoints:
                 - /v1/api-key
-    docs: https://nango.dev/docs/integrations/all/xai
-    docs_connect: https://nango.dev/docs/integrations/all/xai/connect
+    docs: https://nango.dev/docs/api-integrations/xai
+    docs_connect: https://nango.dev/docs/api-integrations/xai/connect
     credentials:
         apiKey:
             type: string
@@ -47452,8 +47452,8 @@ xero-oauth2-cc:
         retry:
             after:
                 - 'retry-after'
-    docs: https://nango.dev/docs/integrations/all/xero-oauth2-cc
-    docs_connect: https://nango.dev/docs/integrations/all/xero-oauth2-cc/connect
+    docs: https://nango.dev/docs/api-integrations/xero-oauth2-cc
+    docs_connect: https://nango.dev/docs/api-integrations/xero-oauth2-cc/connect
 
 xray:
     display_name: Xray
@@ -47514,7 +47514,7 @@ yahoo:
     token_url: https://api.login.yahoo.com/oauth2/get_token
     proxy:
         base_url: https://${connectionConfig.apiDomain}
-    docs: https://nango.dev/docs/integrations/all/yahoo
+    docs: https://nango.dev/docs/api-integrations/yahoo
     connection_config:
         apiDomain:
             type: string
@@ -47540,8 +47540,8 @@ yotpo:
         content-type: application/json
     token_response:
         token: access_token
-    docs: https://nango.dev/docs/integrations/all/yotpo
-    docs_connect: https://nango.dev/docs/integrations/all/yotpo/connect
+    docs: https://nango.dev/docs/api-integrations/yotpo
+    docs_connect: https://nango.dev/docs/api-integrations/yotpo/connect
     connection_config:
         storeId:
             type: string
@@ -47634,7 +47634,7 @@ yandex:
         grant_type: refresh_token
     proxy:
         base_url: https://translate.yandex.net
-    docs: https://nango.dev/docs/integrations/all/yandex
+    docs: https://nango.dev/docs/api-integrations/yandex
 
 youtube:
     display_name: YouTube
@@ -47722,7 +47722,7 @@ zapier-nla:
     token_url: https://nla.zapier.com/oauth/token/
     proxy:
         base_url: https://nla.zapier.com
-    docs: https://nango.dev/docs/integrations/all/zapier-nla
+    docs: https://nango.dev/docs/api-integrations/zapier-nla
 
 zapier-scim:
     display_name: Zapier (SCIM API)
@@ -47744,8 +47744,8 @@ zapier-scim:
                 content-type: application/json
             endpoints:
                 - /Users
-    docs: https://nango.dev/docs/integrations/all/zapier-scim
-    docs_connect: https://nango.dev/docs/integrations/all/zapier-scim/connect
+    docs: https://nango.dev/docs/api-integrations/zapier-scim
+    docs_connect: https://nango.dev/docs/api-integrations/zapier-scim/connect
     credentials:
         apiKey:
             type: string
@@ -47854,7 +47854,7 @@ zendesk-sell:
         grant_type: refresh_token
     proxy:
         base_url: https://api.getbase.com
-    docs: https://nango.dev/docs/integrations/all/zendesk-sell
+    docs: https://nango.dev/docs/api-integrations/zendesk-sell
 
 zenefits:
     display_name: Zenefits
@@ -47871,7 +47871,7 @@ zenefits:
         grant_type: refresh_token
     proxy:
         base_url: https://api.zenefits.com
-    docs: https://nango.dev/docs/integrations/all/zenefits
+    docs: https://nango.dev/docs/api-integrations/zenefits
 
 zenrows:
     display_name: Zenrows
@@ -48105,7 +48105,7 @@ zoho:
             offset_name_in_request: page
             limit_name_in_request: per_page
     post_connection_script: zohoPostConnection
-    docs: https://nango.dev/docs/integrations/all/zoho
+    docs: https://nango.dev/docs/api-integrations/zoho
     connection_config:
         extension:
             type: string
@@ -48134,8 +48134,8 @@ zoho-books:
     categories:
         - accounting
     alias: zoho
-    docs: https://nango.dev/docs/integrations/all/zoho-books
-    docs_connect: https://nango.dev/docs/integrations/all/zoho-books/connect
+    docs: https://nango.dev/docs/api-integrations/zoho-books
+    docs_connect: https://nango.dev/docs/api-integrations/zoho-books/connect
     connection_config:
         extension:
             type: string
@@ -48190,8 +48190,8 @@ zoho-calendar:
     alias: zoho
     proxy:
         base_url: https://calendar.zoho.com/api
-    docs: https://nango.dev/docs/integrations/all/zoho-calendar
-    docs_connect: https://nango.dev/docs/integrations/all/zoho-calendar/connect
+    docs: https://nango.dev/docs/api-integrations/zoho-calendar
+    docs_connect: https://nango.dev/docs/api-integrations/zoho-calendar/connect
     connection_config:
         extension:
             type: string
@@ -48217,8 +48217,8 @@ zoho-desk:
     alias: zoho
     proxy:
         base_url: https://desk.zoho.com/api
-    docs: https://nango.dev/docs/integrations/all/zoho-desk
-    docs_connect: https://nango.dev/docs/integrations/all/zoho-desk/connect
+    docs: https://nango.dev/docs/api-integrations/zoho-desk
+    docs_connect: https://nango.dev/docs/api-integrations/zoho-desk/connect
     connection_config:
         extension:
             type: string
@@ -48241,8 +48241,8 @@ zoho-inventory:
     categories:
         - e-commerce
     alias: zoho
-    docs: https://nango.dev/docs/integrations/all/zoho-inventory
-    docs_connect: https://nango.dev/docs/integrations/all/zoho-inventory/connect
+    docs: https://nango.dev/docs/api-integrations/zoho-inventory
+    docs_connect: https://nango.dev/docs/api-integrations/zoho-inventory/connect
     connection_config:
         extension:
             type: string
@@ -48266,8 +48266,8 @@ zoho-invoice:
     categories:
         - invoicing
     alias: zoho
-    docs: https://nango.dev/docs/integrations/all/zoho-invoice
-    docs_connect: https://nango.dev/docs/integrations/all/zoho-invoice/connect
+    docs: https://nango.dev/docs/api-integrations/zoho-invoice
+    docs_connect: https://nango.dev/docs/api-integrations/zoho-invoice/connect
     connection_config:
         extension:
             type: string
@@ -48294,8 +48294,8 @@ zoho-mail:
     alias: zoho
     proxy:
         base_url: https://mail.zoho.${connectionConfig.extension}
-    docs: https://nango.dev/docs/integrations/all/zoho-mail
-    docs_connect: https://nango.dev/docs/integrations/all/zoho-mail/connect
+    docs: https://nango.dev/docs/api-integrations/zoho-mail
+    docs_connect: https://nango.dev/docs/api-integrations/zoho-mail/connect
     connection_config:
         extension:
             type: string
@@ -48319,8 +48319,8 @@ zoho-bigin:
     categories:
         - crm
     alias: zoho
-    docs: https://nango.dev/docs/integrations/all/zoho-bigin
-    docs_connect: https://nango.dev/docs/integrations/all/zoho-bigin/connect
+    docs: https://nango.dev/docs/api-integrations/zoho-bigin
+    docs_connect: https://nango.dev/docs/api-integrations/zoho-bigin/connect
     connection_config:
         extension:
             type: string
@@ -48346,8 +48346,8 @@ zoho-people:
     alias: zoho
     proxy:
         base_url: https://people.zoho.com
-    docs: https://nango.dev/docs/integrations/all/zoho-people
-    docs_connect: https://nango.dev/docs/integrations/all/zoho-people/connect
+    docs: https://nango.dev/docs/api-integrations/zoho-people
+    docs_connect: https://nango.dev/docs/api-integrations/zoho-people/connect
     connection_config:
         extension:
             type: string
@@ -48372,8 +48372,8 @@ zoho-recruit:
         - ats
     proxy:
         base_url: https://recruit.zoho.${connectionConfig.extension}/recruit
-    docs: https://nango.dev/docs/integrations/all/zoho-recruit
-    docs_connect: https://nango.dev/docs/integrations/all/zoho-recruit/connect
+    docs: https://nango.dev/docs/api-integrations/zoho-recruit
+    docs_connect: https://nango.dev/docs/api-integrations/zoho-recruit/connect
     connection_config:
         extension:
             type: string
@@ -48465,8 +48465,8 @@ zoominfo:
     token_url: https://api.zoominfo.com/authenticate
     token_request_auth_method: custom
     body_format: json
-    docs: https://nango.dev/docs/integrations/all/zoominfo
-    docs_connect: https://nango.dev/docs/integrations/all/zoominfo/connect
+    docs: https://nango.dev/docs/api-integrations/zoominfo
+    docs_connect: https://nango.dev/docs/api-integrations/zoominfo/connect
 
 snipe-it:
     display_name: Snipe-IT
@@ -48481,8 +48481,8 @@ snipe-it:
             accept: application/json
             content-type: application/json
     credentials_verification_script: snipeItCredentialsVerification
-    docs: https://nango.dev/docs/integrations/all/snipe-it
-    docs_connect: https://nango.dev/docs/integrations/all/snipe-it/connect
+    docs: https://nango.dev/docs/api-integrations/snipe-it
+    docs_connect: https://nango.dev/docs/api-integrations/snipe-it/connect
     credentials:
         apiKey:
             type: string
@@ -48614,8 +48614,8 @@ zuora:
         retry:
             after:
                 - 'ratelimit-reset'
-    docs: https://nango.dev/docs/integrations/all/zuora
-    docs_connect: https://nango.dev/docs/integrations/all/zuora/connect
+    docs: https://nango.dev/docs/api-integrations/zuora
+    docs_connect: https://nango.dev/docs/api-integrations/zuora/connect
     connection_config:
         subdomain:
             type: string
