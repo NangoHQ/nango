@@ -1,5 +1,7 @@
+import { PRIVATE_SCOPES, PUBLIC_ENVIRONMENT_SCOPES } from './scopes.js';
+
 import type { Grant } from './authorize.js';
-import type { ScopeSelector } from './scopes.js';
+import type { Scope, ScopeSelector } from './scopes.js';
 import type { Role } from '@nangohq/types';
 
 /**
@@ -31,6 +33,14 @@ const SECRET_SCOPES: ScopeSelector[] = [
 ];
 
 /**
+ * Everything in an environment except deleting it, which is environment management and stays with account admins.
+ * Listed rather than `environment:*`, which would match `environment:delete`.
+ */
+const ENVIRONMENT_ADMIN_SCOPES: Scope[] = [...PUBLIC_ENVIRONMENT_SCOPES, ...PRIVATE_SCOPES].filter(
+    (scope) => scope.startsWith('environment:') && scope !== 'environment:delete'
+);
+
+/**
  * Roles that apply only in the environments listed on the member, and must have that list.
  * They hold nothing on the account, so nothing that could widen their own reach.
  * They ignore whether an environment is production: the list alone decides where they apply.
@@ -51,7 +61,7 @@ export const ROLES: Record<Role, Grant[]> = {
     ],
 
     // Environment roles reach every environment here, and are narrowed to the member's list (see ENVIRONMENT_ROLES).
-    environment_admin: [{ can: ['environment:*'], where: ['env:*'] }],
+    environment_admin: [{ can: ENVIRONMENT_ADMIN_SCOPES, where: ['env:*'] }],
     environment_reader: [{ can: [...VIEW_SCOPES, ...SECRET_SCOPES], where: ['env:*'] }],
     environment_viewer: [{ can: VIEW_SCOPES, where: ['env:*'] }],
 

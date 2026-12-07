@@ -1,14 +1,24 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { roles } from '@nangohq/utils';
+import { Ok, roles } from '@nangohq/utils';
 
 import { postInvite } from './postInvite.js';
 
 import type * as NangoUtils from '@nangohq/utils';
 import type { Request, Response } from 'express';
 
-const { mockTransaction, mockExpirePreviousInvitations, mockInviteEmail, mockGetUserByEmail, mockSendInviteEmail } = vi.hoisted(() => {
+const {
+    mockTransaction,
+    mockExpirePreviousInvitations,
+    mockInviteEmail,
+    mockGetUserByEmail,
+    mockSendInviteEmail,
+    mockGetEnvironmentsByAccountId,
+    mockHasEnvironmentRoles
+} = vi.hoisted(() => {
     return {
+        mockGetEnvironmentsByAccountId: vi.fn(),
+        mockHasEnvironmentRoles: vi.fn(),
         mockTransaction: vi.fn(),
         mockExpirePreviousInvitations: vi.fn(),
         mockInviteEmail: vi.fn(),
@@ -25,9 +35,14 @@ vi.mock('@nangohq/shared', () => ({
     expirePreviousInvitations: mockExpirePreviousInvitations,
     inviteEmail: mockInviteEmail,
     productTracking: { track: vi.fn() },
+    environmentService: { getEnvironmentsByAccountId: mockGetEnvironmentsByAccountId },
     userService: {
         getUserByEmail: mockGetUserByEmail
     }
+}));
+
+vi.mock('@nangohq/feature-flags', () => ({
+    getFlags: () => ({ hasEnvironmentRoles: mockHasEnvironmentRoles })
 }));
 
 vi.mock('@nangohq/utils', async () => {
@@ -55,7 +70,7 @@ function createResponse() {
     const json = vi.fn().mockReturnThis();
     const res = {
         locals: {
-            account: { id: 1 },
+            account: { id: 1, uuid: 'account-uuid' },
             user: { id: 2 },
             plan: null
         },
@@ -77,6 +92,58 @@ describe('postInvite', () => {
         mockExpirePreviousInvitations.mockResolvedValue(undefined);
         mockInviteEmail.mockResolvedValue({ token: 'invite-token' });
         mockSendInviteEmail.mockResolvedValue(undefined);
+        mockHasEnvironmentRoles.mockResolvedValue(false);
+        mockGetEnvironmentsByAccountId.mockResolvedValue(Ok([{ id: 10 }, { id: 11 }]));
+    });
+
+    function inviteRequest(body: Record<string, unknown>) {
+        return {
+            body: { emails: ['invitee@example.com'], ...body },
+            query: { env: 'dev' },
+            route: { path: '/api/v1/invite' },
+            originalUrl: '/api/v1/invite',
+            header: vi.fn()
+        } as unknown as Request;
+    }
+
+    it('rejects an environment role while environment roles are off for the account', async () => {
+        const { res, send, status } = createResponse();
+
+        await postInvite(inviteRequest({ role: 'environment_admin', environment_ids: [10] }), res, vi.fn());
+
+        expect(status).toHaveBeenCalledWith(403);
+        expect(send).toHaveBeenCalledWith({ error: expect.objectContaining({ code: 'feature_disabled' }) });
+        expect(mockInviteEmail).not.toHaveBeenCalled();
+    });
+
+    it('stores the environments of an environment role invite', async () => {
+        mockHasEnvironmentRoles.mockResolvedValue(true);
+        const { res, status } = createResponse();
+
+        await postInvite(inviteRequest({ role: 'environment_viewer', environment_ids: [11, 10, 11] }), res, vi.fn());
+
+        expect(mockInviteEmail).toHaveBeenCalledWith(expect.objectContaining({ role: 'environment_viewer', environmentIds: [10, 11] }));
+        expect(status).toHaveBeenCalledWith(200);
+    });
+
+    it('rejects an environment role invite without environments', async () => {
+        mockHasEnvironmentRoles.mockResolvedValue(true);
+        const { res, send, status } = createResponse();
+
+        await postInvite(inviteRequest({ role: 'environment_reader' }), res, vi.fn());
+
+        expect(status).toHaveBeenCalledWith(400);
+        expect(send).toHaveBeenCalledWith({ error: expect.objectContaining({ code: 'environment_ids_required' }) });
+        expect(mockInviteEmail).not.toHaveBeenCalled();
+    });
+
+    it('rejects environments on a role that cannot hold them', async () => {
+        const { res, send, status } = createResponse();
+
+        await postInvite(inviteRequest({ role: 'administrator', environment_ids: [10] }), res, vi.fn());
+
+        expect(status).toHaveBeenCalledWith(400);
+        expect(send).toHaveBeenCalledWith({ error: expect.objectContaining({ code: 'environment_ids_not_allowed' }) });
     });
 
     it('allows non-administrator invite roles when plan mode is disabled', async () => {

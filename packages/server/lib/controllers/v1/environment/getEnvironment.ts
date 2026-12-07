@@ -60,11 +60,15 @@ export const getEnvironment = asyncWrapperWithEnvironment<GetEnvironment>(async 
     }
 
     const environmentVariables = await environmentService.getEnvironmentVariables(environment.id);
+    // Variable values and the managed key are secrets: without the scope to read them, show them masked, as listApiKeys does.
+    const canReadVariables = principalCan(res.locals, 'environment:variables:read');
+    const canReadSecret = principalCan(res.locals, 'environment:settings:read_secret');
+    const managedSecretKey = !isCloud ? (process.env[`NANGO_SECRET_KEY_${environment.name.toUpperCase()}`] ?? null) : null;
 
     const webhookSettings = await externalWebhookService.get(environment.id);
 
     let webhookSigningKey: string | null = null;
-    if (principalCan(res.locals, 'environment:settings:read_secret')) {
+    if (canReadSecret) {
         // The cache can hold a rotated-out key for up to 5 minutes, and the dashboard must show the current one.
         const signingKeyResult = await customerKeyService.getUncachedWebhookSigningKeyForEnv(db.knex, environment.id);
         if (signingKeyResult.isOk()) {
@@ -78,7 +82,7 @@ export const getEnvironment = asyncWrapperWithEnvironment<GetEnvironment>(async 
             environment: environmentToApi(environment),
             env_variables:
                 environmentVariables?.map((envVar) => {
-                    return { name: envVar.name, value: envVar.value };
+                    return { name: envVar.name, value: canReadVariables ? envVar.value : '****' };
                 }) || [],
             webhook_settings: webhooksToApi(
                 webhookSettings || {
@@ -101,7 +105,7 @@ export const getEnvironment = asyncWrapperWithEnvironment<GetEnvironment>(async 
             email: user.email,
             slack_notifications_channel,
             webhook_signing_key: webhookSigningKey,
-            managed_secret_key: !isCloud ? (process.env[`NANGO_SECRET_KEY_${environment.name.toUpperCase()}`] ?? null) : null
+            managed_secret_key: managedSecretKey && !canReadSecret ? `****${managedSecretKey.slice(-4)}` : managedSecretKey
         }
     });
 });

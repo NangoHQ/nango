@@ -1,7 +1,7 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import db from '@nangohq/database';
-import { seeders } from '@nangohq/shared';
+import { environmentService, seeders } from '@nangohq/shared';
 
 import { envs } from '../../../env.js';
 import { authenticateUser, isSuccess, runServer, shouldBeProtected, shouldRequireSessionEnv } from '../../../utils/tests.js';
@@ -84,6 +84,49 @@ describe(`GET ${route}`, () => {
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
         expect(res.json.environmentAndAccount.webhook_signing_key).toBeNull();
+    });
+
+    it('should mask variable values for a role that cannot read them', async () => {
+        const { env, user } = await seeders.seedAccountEnvAndUser({ plan: { has_rbac: true } });
+        await environmentService.editEnvironmentVariable(env.id, [{ name: 'API_TOKEN', value: 'super-secret' }]);
+        await db
+            .knex('_nango_users')
+            .where({ id: user.id })
+            .update({ role: 'environment_viewer', environment_ids: [env.id] });
+
+        const session = await authenticateUser(api, user);
+        const res = await api.fetch(route, {
+            method: 'GET',
+            // @ts-expect-error query params are required
+            query: { env: env.name },
+            session
+        });
+
+        expect(res.res.status).toBe(200);
+        isSuccess(res.json);
+        expect(res.json.environmentAndAccount.env_variables).toStrictEqual([{ name: 'API_TOKEN', value: '****' }]);
+        expect(res.json.environmentAndAccount.webhook_signing_key).toBeNull();
+    });
+
+    it('should return variable values for a role that can read them', async () => {
+        const { env, user } = await seeders.seedAccountEnvAndUser({ plan: { has_rbac: true } });
+        await environmentService.editEnvironmentVariable(env.id, [{ name: 'API_TOKEN', value: 'super-secret' }]);
+        await db
+            .knex('_nango_users')
+            .where({ id: user.id })
+            .update({ role: 'environment_reader', environment_ids: [env.id] });
+
+        const session = await authenticateUser(api, user);
+        const res = await api.fetch(route, {
+            method: 'GET',
+            // @ts-expect-error query params are required
+            query: { env: env.name },
+            session
+        });
+
+        expect(res.res.status).toBe(200);
+        isSuccess(res.json);
+        expect(res.json.environmentAndAccount.env_variables).toStrictEqual([{ name: 'API_TOKEN', value: 'super-secret' }]);
     });
 
     describe('slack_notifications_channel', () => {

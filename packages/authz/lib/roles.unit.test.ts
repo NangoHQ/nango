@@ -30,9 +30,9 @@ describe('administrator', () => {
 });
 
 describe('environment_admin', () => {
-    it('reaches every environment scope, production included', () => {
-        expect(denied('environment_admin', ENVIRONMENT_SCOPES, prod)).toEqual([]);
-        expect(denied('environment_admin', ENVIRONMENT_SCOPES, dev)).toEqual([]);
+    it('reaches every environment scope but deleting it, production included', () => {
+        expect(denied('environment_admin', ENVIRONMENT_SCOPES, prod)).toEqual(['environment:delete']);
+        expect(denied('environment_admin', ENVIRONMENT_SCOPES, dev)).toEqual(['environment:delete']);
     });
 
     // Anything on the account could widen its own reach: inviting members, creating environments, account keys.

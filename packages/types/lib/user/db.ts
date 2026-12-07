@@ -27,6 +27,9 @@ export interface DBUser extends Timestamps {
     account_discovery_pending: boolean;
     account_invitation_requested_at: Date | null;
     role: Role;
-    /** Environments the role applies in. Null means no limit. Never set for administrators. */
+    /**
+     * The environments an environment role applies in. Required for those roles: null or empty means no access.
+     * Always null for other roles, which apply by production and non-production instead.
+     */
     environment_ids: number[] | null;
 }
