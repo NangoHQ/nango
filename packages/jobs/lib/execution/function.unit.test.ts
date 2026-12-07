@@ -100,6 +100,11 @@ function task(functionUuid = deployedFunction().uuid, input: Record<string, stri
     });
 }
 
+const AGENT_SESSION = {
+    id: '7c8e1f2a-3b4d-4e5f-8a9b-0c1d2e3f4a5b',
+    storeResult: { recordId: '1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d', toolName: 'read_doc', inlineMaxBytes: 8192, maxBytes: 75 * 1024 * 1024 }
+};
+
 function inlineTask(code: string): TaskFunction {
     const fn: ResolvedInlineFunction = {
         kind: 'inline',
@@ -160,7 +165,7 @@ describe('startFunction', () => {
         if (!args) throw new Error('Missing script invocation');
         expect(args.arg).toEqual(execution.trigger);
         expect(args.nangoProps.scriptType).toBe('function');
-        expect(args.nangoProps.agentSessionResult).toBeUndefined();
+        expect(args.nangoProps.agentSession).toBeUndefined();
         expect(args.nangoProps.syncConfig).toMatchObject({
             id: 0,
             nango_config_id: 9,
@@ -188,6 +193,19 @@ describe('startFunction', () => {
             created_at: now,
             updated_at: now
         });
+    });
+
+    it('passes on the request to store an agent session result', async () => {
+        const fn = deployedFunction();
+        vi.mocked(shared.functionLookupService.resolveFunctionByUuid).mockResolvedValue(Ok(fn));
+
+        expect((await startFunction({ ...task(fn.uuid), agentSession: AGENT_SESSION })).isOk()).toBe(true);
+        expect(startScript.mock.calls[0]?.[0].nangoProps.agentSession).toStrictEqual(AGENT_SESSION);
+    });
+
+    it('never asks query code to store its result', async () => {
+        expect((await startFunction({ ...inlineTask('return result;'), agentSession: AGENT_SESSION })).isOk()).toBe(true);
+        expect(startScript.mock.calls[0]?.[0].nangoProps.agentSession).not.toHaveProperty('storeResult');
     });
 
     it.skip('rejects a provider mismatch', async () => {
@@ -237,9 +255,9 @@ describe('startFunction', () => {
         expect(args.nangoProps.scriptType).toBe('function');
         expect(args.nangoProps.execMode).toBe('transform');
         expect(args.nangoProps.lifecycle).toEqual({ interruptAfterMs: 10_000, killAfterMs: 10_000 });
-        expect(args.nangoProps.agentSessionResult).toStrictEqual({
-            sessionId: '7c8e1f2a-3b4d-4e5f-8a9b-0c1d2e3f4a5b',
-            recordId: '9d0e1f2a-3b4c-4d5e-9f6a-7b8c9d0e1f2a'
+        expect(args.nangoProps.agentSession).toStrictEqual({
+            id: '7c8e1f2a-3b4d-4e5f-8a9b-0c1d2e3f4a5b',
+            input: { recordId: '9d0e1f2a-3b4c-4d5e-9f6a-7b8c9d0e1f2a' }
         });
         expect(args.nangoProps.syncConfig).toMatchObject({ id: 0, sync_name: 'inline', nango_config_id: 9, file_location: '', source: 'standalone' });
         expect(logCtx.info).toHaveBeenCalledWith(
