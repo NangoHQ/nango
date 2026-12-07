@@ -1,0 +1,35 @@
+---
+title: 'SocialTap - How do I link my account?'
+sidebarTitle: 'SocialTap'
+---
+
+## Overview
+
+To authenticate with SocialTap, you need:
+
+1. **API Key** - A SocialTap API key that lets Nango call the SocialTap API on behalf of your account.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A SocialTap account. You can [sign up](https://socialtap.dev/signup/?ref=oss-nango) for free; new accounts start with free credits.
+
+### Step 1: Create an API key
+
+1. Sign in to the [SocialTap dashboard](https://socialtap.dev/dashboard/) and click **API keys** in the sidebar.
+2. Click **Create key**, enter a name (for example `nango`), keep the default scopes and click **Create key**.
+
+<img src="/api-integrations/socialtap/create_api_key.png" alt="The Create an API key form in the SocialTap dashboard"/>
+
+3. Copy the new key. SocialTap shows it only once: if you lose it, create a new key. The key starts with `st_live_`.
+
+<img src="/api-integrations/socialtap/api_key_created.png" alt="New SocialTap API key with its copy button"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with SocialTap.
+2. Paste the key you copied in Step 1 into the **API Key** field.
+3. Submit the form. Nango checks the key with SocialTap and rejects it if it is wrong.
+
+You are now connected to SocialTap.
