@@ -41,6 +41,8 @@ const deleteHardAllRecordsTerminalLineSchema = z.discriminatedUnion('status', [
     z.object({ status: z.literal('error'), error: z.looseObject({ message: z.string() }) })
 ]);
 
+export const SYNC_CONFLICT_ERROR_MESSAGE = 'Conflicting sync detected';
+
 export class PersistClient {
     private baseUrl: string;
     private bearer: string;
@@ -103,7 +105,12 @@ export class PersistClient {
 
         if (!response.ok) {
             const responseData = await response.text();
-            logger.error(`${method} ${path} failed: status=${response.status} response='${responseData}'`);
+            // 409 is an expected outcome (e.g. a sync conflict), callers decide how to handle it
+            if (response.status === 409) {
+                logger.warning(`${method} ${path} failed: status=${response.status} response='${responseData}'`);
+            } else {
+                logger.error(`${method} ${path} failed: status=${response.status} response='${responseData}'`);
+            }
             return Err(new Error(responseData || 'Request failed with status ' + response.status));
         }
 
@@ -572,7 +579,7 @@ export class PersistClient {
         });
         if (res.isErr()) {
             if (isPersistErrorCode(res.error.message, 'sync_conflict')) {
-                return Err(new Error('Conflicting sync detected'));
+                return Err(new Error(SYNC_CONFLICT_ERROR_MESSAGE));
             }
             return Err(new Error(`Failed to acquire sync conflict lock: ${res.error.message}`));
         }

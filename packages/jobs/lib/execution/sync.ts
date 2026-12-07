@@ -29,12 +29,13 @@ import {
     updateSyncJobResult,
     updateSyncJobStatus
 } from '@nangohq/shared';
-import { Err, getFrequencyMs, Ok, tagTraceUser } from '@nangohq/utils';
+import { Err, getFrequencyMs, metrics, Ok, tagTraceUser } from '@nangohq/utils';
 import { sendSync as sendSyncWebhook } from '@nangohq/webhooks';
 
 import { bigQueryClient, orchestratorClient, slackService } from '../clients.js';
 import { envs } from '../env.js';
 import { logger } from '../logger.js';
+import { SyncConflictError } from '../runtime/adapter.js';
 import { capping } from '../utils/capping.js';
 import { getRunnerFlags } from '../utils/flags.js';
 import { pubsub } from '../utils/pubsub.js';
@@ -243,6 +244,14 @@ export async function startSync(task: TaskSync, startScriptFn = startScript): Pr
         });
 
         if (res.isErr()) {
+            if (res.error instanceof SyncConflictError) {
+                metrics.increment(metrics.Types.JOBS_SYNC_SKIPPED_CONFLICT, 1, { accountId: team.id, environmentId: environment.id });
+                await updateSyncJobStatus(syncJob.id, SyncStatus.STOPPED);
+                void logCtx.warn('Skipped: another run of this sync is still in progress on this connection.', { taskId: task.id });
+                await logCtx.cancel();
+                await setTaskSuccess({ taskId: task.id, output: { skipped: 'sync_conflict' } });
+                return Ok(nangoProps);
+            }
             throw res.error;
         }
         return Ok(nangoProps);

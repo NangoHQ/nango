@@ -1,7 +1,9 @@
+import { isSyncConflictError } from '@nangohq/nango-runner';
 import { Err, getLogger, Ok } from '@nangohq/utils';
 
 import { mintRunnerDispatchToken, runnerAuth } from '../internal-auth.js';
 import { getRunner, getRunners } from '../runner/runner.js';
+import { SyncConflictError } from './adapter.js';
 
 import type { RuntimeAdapter } from './adapter.js';
 import type { NangoProps } from '@nangohq/types';
@@ -47,6 +49,15 @@ export class RunnerRuntimeAdapter implements RuntimeAdapter {
 
             return Ok(res);
         } catch (err) {
+            if (isSyncConflictError(err)) {
+                logger.warning('Runner refused to start sync, another run is still in progress', {
+                    taskId: params.taskId,
+                    syncId: params.nangoProps.syncId,
+                    connectionId: params.nangoProps.connectionId,
+                    runnerUrl: runner.value.url
+                });
+                return Err(new SyncConflictError());
+            }
             logger.error('Nango runner was unable to execute the function', {
                 error: err,
                 taskId: params.taskId,

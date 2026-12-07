@@ -15,7 +15,7 @@ import {
 
 import { abort } from './abort.js';
 import { jobsClient } from './clients/jobs.js';
-import { PersistClient } from './clients/persist.js';
+import { PersistClient, SYNC_CONFLICT_ERROR_MESSAGE } from './clients/persist.js';
 import { abortCheckIntervalMs, envs, heartbeatIntervalMs } from './env.js';
 import { exec } from './exec.js';
 import { logger } from './logger.js';
@@ -108,7 +108,14 @@ function startProcedure() {
             const persistClient = distributedCoordination ? new PersistClient(nangoProps) : undefined;
 
             // The update to sync tracking is atomic, so we can safely try to track and if it fails, we know there is a conflicting sync
-            await usage.track(nangoProps, taskId, persistClient ? { persistClient } : undefined);
+            try {
+                await usage.track(nangoProps, taskId, persistClient ? { persistClient } : undefined);
+            } catch (err) {
+                if (err instanceof Error && err.message === SYNC_CONFLICT_ERROR_MESSAGE) {
+                    throw new TRPCError({ code: 'CONFLICT', message: SYNC_CONFLICT_ERROR_MESSAGE });
+                }
+                throw err;
+            }
 
             // executing in the background and returning immediately
             // sending the result to the jobs service when done

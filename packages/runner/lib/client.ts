@@ -1,4 +1,4 @@
-import { createTRPCProxyClient, httpBatchLink } from '@trpc/client';
+import { createTRPCProxyClient, httpBatchLink, TRPCClientError } from '@trpc/client';
 import superjson from 'superjson';
 import { Agent, fetch } from 'undici';
 
@@ -59,4 +59,9 @@ export function getRunnerClient(url: string, httpOpts: RunnerHttpOpts, auth?: Ru
             })
         ]
     });
+}
+
+// The runner refuses to start a sync with CONFLICT when another run of the same sync holds the conflict lock
+export function isSyncConflictError(err: unknown): boolean {
+    return err instanceof TRPCClientError && (err.data as { code?: string } | undefined)?.code === 'CONFLICT';
 }

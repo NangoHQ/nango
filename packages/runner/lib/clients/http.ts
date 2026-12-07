@@ -71,7 +71,9 @@ export async function httpFetch(url: string | URL, options?: HttpFetchOptions, b
                 });
             }
 
-            if (!res.ok) {
+            if (res.status === 409) {
+                logger.warning(`${method} ${url.toString()} -> ${res.status} ${res.statusText}`);
+            } else if (!res.ok) {
                 logger.error(`${method} ${url.toString()} -> ${res.status} ${res.statusText}`);
             }
 

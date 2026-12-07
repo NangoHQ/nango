@@ -1,6 +1,7 @@
+import { TRPCClientError } from '@trpc/client';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { getRunnerClient } from './client.js';
+import { getRunnerClient, isSyncConflictError } from './client.js';
 import { server } from './server.js';
 
 import type { DBSyncConfig, NangoProps } from '@nangohq/types';
@@ -68,6 +69,15 @@ describe('Runner client', () => {
         await expect(start).resolves.toEqual(true);
     });
 
+    it('should refuse a second start of the same sync with CONFLICT', async () => {
+        const jsCode = `exports.default = async (nango) => [1, 2, 3]`;
+        const props = { ...nangoProps, syncId: 'conflict-sync-id' };
+        await expect(client.start.mutate({ taskId: 'conflict-task-1', nangoProps: props, code: jsCode })).resolves.toEqual(true);
+
+        const second = await client.start.mutate({ taskId: 'conflict-task-2', nangoProps: props, code: jsCode }).catch((err: unknown) => err);
+        expect(isSyncConflictError(second)).toBe(true);
+    });
+
     it('should reuse connections across clients', async () => {
         const before = connectionCount;
 
@@ -77,5 +87,26 @@ describe('Runner client', () => {
         await second.health.query();
 
         expect(connectionCount).toBe(before);
+    });
+});
+
+type TRPCClientErrorOpts = NonNullable<ConstructorParameters<typeof TRPCClientError>[1]>;
+
+function trpcError(message: string, code: string): Error {
+    const opts = { result: { error: { code: -32000, message, data: { code } } } } as unknown as TRPCClientErrorOpts;
+    return new TRPCClientError(message, opts);
+}
+
+describe('isSyncConflictError', () => {
+    it('is true for a tRPC CONFLICT error', () => {
+        expect(isSyncConflictError(trpcError('Conflicting sync detected', 'CONFLICT'))).toBe(true);
+    });
+
+    it('is false for other tRPC errors', () => {
+        expect(isSyncConflictError(trpcError('boom', 'INTERNAL_SERVER_ERROR'))).toBe(false);
+    });
+
+    it('is false for plain errors', () => {
+        expect(isSyncConflictError(new Error('Conflicting sync detected'))).toBe(false);
     });
 });

@@ -3,7 +3,7 @@ import os from 'os';
 
 import { metrics } from '@nangohq/utils';
 
-import { PersistClient } from './clients/persist.js';
+import { PersistClient, SYNC_CONFLICT_ERROR_MESSAGE } from './clients/persist.js';
 import { envs, syncConflictTtlMs } from './env.js';
 import { idle } from './idle.js';
 import { logger } from './logger.js';
@@ -70,7 +70,7 @@ export class RunnerMonitor {
             this.localConflicts.set(key, { timestamp: Date.now(), ttlMs: this.conflictTtlMs() });
             return;
         }
-        throw new Error('Conflicting sync detected');
+        throw new Error(SYNC_CONFLICT_ERROR_MESSAGE);
     }
 
     private releaseLocalConflict(nangoProps: NangoProps): void {
@@ -101,10 +101,19 @@ export class RunnerMonitor {
                 ttlMs: this.conflictTtlMs()
             });
             if (res.isErr()) {
-                logger.error('Failed to track sync for conflicts', { error: res.error });
-                if (res.error.message === 'Conflicting sync detected') {
-                    throw new Error('Conflicting sync detected');
+                const context = {
+                    taskId,
+                    environmentId: nangoProps.environmentId,
+                    connectionId: nangoProps.connectionId,
+                    syncId: nangoProps.syncId,
+                    syncName: nangoProps.syncConfig.sync_name,
+                    refresh: opts.refresh
+                };
+                if (res.error.message === SYNC_CONFLICT_ERROR_MESSAGE) {
+                    logger.warning('Sync is already running, conflict detected', context);
+                    throw new Error(SYNC_CONFLICT_ERROR_MESSAGE);
                 }
+                logger.error('Failed to track sync for conflicts', { ...context, error: res.error });
                 throw res.error;
             }
             return;
