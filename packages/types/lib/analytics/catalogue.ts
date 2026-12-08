@@ -532,7 +532,10 @@ export const analyticsEventCatalogue = defineCatalogue({
             advertising_consent_timestamp: z.string().optional(),
             advertising_oppref_click_timestamp: z.string().optional(),
             advertising_fbc: z.string().optional(),
-            advertising_oppref: z.string().optional()
+            advertising_oppref: z.string().optional(),
+            advertising_google_click_type: z.enum(['gclid', 'gbraid', 'wbraid']).optional(),
+            advertising_google_click_id: z.string().optional(),
+            advertising_google_click_timestamp: z.string().optional()
         })
     },
     'auth:user_create': {
