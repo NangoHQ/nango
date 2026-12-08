@@ -148,6 +148,37 @@ describe('Go', () => {
 
             expect(await invalidFieldEvents()).toHaveLength(0);
         });
+
+        it('does not report an emptied format field, which has no required check before its format', async () => {
+            const hostnameProvider = {
+                ...patternProvider,
+                credentials: {
+                    ...patternProvider.credentials,
+                    host: {
+                        type: 'string',
+                        title: 'Host',
+                        description: 'Host',
+                        example: 'Your Host',
+                        format: 'hostname',
+                        automated: false,
+                        order: 2
+                    }
+                }
+            } satisfies typeof apiKeyProvider & { credentials: Record<string, SimplifiedJSONSchema> };
+            await renderApp({ route: '/go', seedStore: { ...seedStore, provider: hostnameProvider } });
+            const host = page.getByPlaceholder('Your Host');
+
+            await userEvent.type(host, 'x');
+            await userEvent.clear(host);
+            await userEvent.tab();
+
+            expect(await invalidFieldEvents()).toHaveLength(0);
+
+            await userEvent.type(host, 'not a host!');
+            await userEvent.tab();
+            await vi.waitFor(async () => expect(await invalidFieldEvents()).toHaveLength(1));
+            expect((await invalidFieldEvents())[0]?.dimensions).toEqual({ integration: 'github', field: 'credentials.host' });
+        });
     });
 
     describe('success screen', () => {

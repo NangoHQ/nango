@@ -16,8 +16,9 @@ export function isTrackedAuthMode(authMode: string): boolean {
     return !UNTRACKED_AUTH_MODES.has(authMode);
 }
 
-export function trackConnectionAuthorize(authMode?: AuthModeType) {
+export function trackConnectionAuthorize(authMode: AuthModeType) {
     return (req: Request, res: Response<any, Partial<RequestLocals>>, next: NextFunction) => {
+        const providerConfigKey = typeof req.params['providerConfigKey'] === 'string' ? req.params['providerConfigKey'] : undefined;
         let errorCode: string | undefined;
         const originalJson = res.json.bind(res);
         res.json = ((body: unknown) => {
@@ -26,7 +27,7 @@ export function trackConnectionAuthorize(authMode?: AuthModeType) {
         }) as typeof res.json;
 
         res.on('finish', () => {
-            void record({ req, res, authMode, errorCode }).catch((err: unknown) => {
+            void record({ res, authMode, providerConfigKey, errorCode }).catch((err: unknown) => {
                 logger.error('Failed to record connection authorize outcome', { error: err });
             });
         });
@@ -36,14 +37,14 @@ export function trackConnectionAuthorize(authMode?: AuthModeType) {
 }
 
 async function record({
-    req,
     res,
     authMode,
+    providerConfigKey,
     errorCode
 }: {
-    req: Request;
     res: Response<any, Partial<RequestLocals>>;
-    authMode: AuthModeType | undefined;
+    authMode: AuthModeType;
+    providerConfigKey: string | undefined;
     errorCode: string | undefined;
 }): Promise<void> {
     const outcome = outcomeOf(res, errorCode);
@@ -51,14 +52,14 @@ async function record({
         return;
     }
 
-    const subject = subjectOf(req, res);
+    const subject = subjectOf(res, providerConfigKey);
     if (!subject) {
         return;
     }
 
     const config = subject.providerConfigKey ? await configService.getProviderConfig(subject.providerConfigKey, subject.environment.id) : null;
     const provider = config ? getProvider(config.provider) : null;
-    const resolvedAuthMode = provider?.auth_mode ?? subject.authMode ?? authMode ?? 'unknown';
+    const resolvedAuthMode = provider?.auth_mode ?? subject.authMode ?? authMode;
     if (!isTrackedAuthMode(resolvedAuthMode)) {
         return;
     }
@@ -92,8 +93,8 @@ function outcomeOf(res: Response<any, Partial<RequestLocals>>, errorCode: string
 }
 
 function subjectOf(
-    req: Request,
-    res: Response<any, Partial<RequestLocals>>
+    res: Response<any, Partial<RequestLocals>>,
+    providerConfigKey: string | undefined
 ):
     | {
           account: NonNullable<RequestLocals['account']>;
@@ -119,24 +120,14 @@ function subjectOf(
     if (!account || !environment) {
         return undefined;
     }
+    const isConnectSession = res.locals.authType === 'connectSession';
     return {
         account,
         environment,
-        providerConfigKey: providerConfigKeyOf(req),
-        isConnectSession: res.locals.authType === 'connectSession',
-        isReconnect: Boolean(connectSession?.connectionId)
+        providerConfigKey,
+        isConnectSession,
+        ...(isConnectSession ? { isReconnect: Boolean(connectSession?.connectionId) } : {})
     };
-}
-
-function providerConfigKeyOf(req: Request): string | undefined {
-    if (typeof req.params['providerConfigKey'] === 'string') {
-        return req.params['providerConfigKey'];
-    }
-    const body: unknown = req.body;
-    if (body && typeof body === 'object' && 'provider_config_key' in body && typeof body.provider_config_key === 'string') {
-        return body.provider_config_key;
-    }
-    return undefined;
 }
 
 function errorCodeOf(body: unknown): string | undefined {
@@ -148,7 +139,7 @@ function errorCodeOf(body: unknown): string | undefined {
         return undefined;
     }
     const code = (error as { code?: unknown }).code;
-    return typeof code === 'string' ? code : undefined;
+    return typeof code === 'string' && /^[a-z0-9_]{1,64}$/.test(code) ? code : undefined;
 }
 
 export function verificationMethodOf(provider: Provider | null): VerificationMethod {

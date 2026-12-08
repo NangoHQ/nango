@@ -279,9 +279,7 @@ publicAPI
 publicAPI
     .route('/oauth2/auth/:providerConfigKey')
     .post(connectSessionOrPublicAuth, auditConnectionCreated, trackConnectionAuthorize('OAUTH2_CC'), oauthController.oauth2RequestCC.bind(oauthController));
-publicAPI
-    .route('/auth/oauth-outbound/:providerConfigKey')
-    .post(connectSessionOrPublicAuth, auditConnectionCreated, trackConnectionAuthorize('OAUTH2'), postPublicOauthOutboundAuthorization);
+publicAPI.route('/auth/oauth-outbound/:providerConfigKey').post(connectSessionOrPublicAuth, auditConnectionCreated, postPublicOauthOutboundAuthorization);
 publicAPI.use('/api-auth', jsonContentTypeMiddleware);
 publicAPI
     .route('/api-auth/api-key/:providerConfigKey')
@@ -437,13 +435,12 @@ publicAPI
         auditConnectionCreated,
         can('environment:connections:create'),
         trackDeprecatedPublicEndpoint('POST /connection'),
-        trackConnectionAuthorize(),
         connectionController.createConnection.bind(connectionController)
     );
 
 // Connections
 publicAPI.use('/connections', jsonContentTypeMiddleware);
-publicAPI.route('/connections').post(envAuth, auditConnectionCreated, can('environment:connections:create'), trackConnectionAuthorize(), postPublicConnection);
+publicAPI.route('/connections').post(envAuth, auditConnectionCreated, can('environment:connections:create'), postPublicConnection);
 publicAPI.route('/connections').get(envAuth, can('environment:connections:list', 'environment:connections:list_credentials'), getPublicConnections);
 publicAPI.route('/connections/metadata').post(...withTaskCapability('api:metadata:write'), postPublicMetadata);
 publicAPI.route('/connections/metadata').patch(...withTaskCapability('api:metadata:write'), patchPublicMetadata);

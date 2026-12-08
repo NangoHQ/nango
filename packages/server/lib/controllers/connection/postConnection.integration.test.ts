@@ -1,6 +1,6 @@
-import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { productTracking, seeders } from '@nangohq/shared';
+import { seeders } from '@nangohq/shared';
 
 import { isError, isSuccess, runServer, shouldBeProtected } from '../../utils/tests.js';
 
@@ -434,70 +434,6 @@ describe(`POST ${endpoint}`, () => {
                     display_name: 'Test User'
                 }
             });
-        });
-    });
-
-    describe('connections:connection_authorize', () => {
-        afterEach(() => {
-            vi.restoreAllMocks();
-        });
-
-        function authorizeEvents(track: { mock: { calls: unknown[][] } }) {
-            return track.mock.calls
-                .map(([event]) => event as { name: string; eventProperties: Record<string, unknown> })
-                .filter((event) => event.name === 'connections:connection_authorize');
-        }
-
-        it('counts an imported connection, naming the integration from the body', async () => {
-            const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-            const config = await seeders.createConfigSeed(env, 'asana-import', 'asana');
-            const track = vi.spyOn(productTracking, 'track');
-
-            const res = await api.fetch(endpoint, {
-                method: 'POST',
-                token: apiKey.secret,
-                body: { provider_config_key: config.unique_key, credentials: { type: 'OAUTH2', access_token: 'imported-token' } }
-            });
-
-            expect(res.res.status).toBe(201);
-            await vi.waitFor(() => expect(authorizeEvents(track)).toHaveLength(1));
-            expect(authorizeEvents(track)[0]?.eventProperties).toMatchObject({
-                is_success: true,
-                provider: 'asana',
-                auth_mode: 'OAUTH2',
-                is_connect_session: false
-            });
-        });
-
-        it('counts a rejected import with its error code', async () => {
-            const { env, apiKey } = await seeders.seedAccountEnvAndUser({ plan: { connections_max: 0 } });
-            const config = await seeders.createConfigSeed(env, 'asana-capped', 'asana');
-            const track = vi.spyOn(productTracking, 'track');
-
-            await api.fetch(endpoint, {
-                method: 'POST',
-                token: apiKey.secret,
-                body: { provider_config_key: config.unique_key, credentials: { type: 'OAUTH2', access_token: 'imported-token' } }
-            });
-
-            await vi.waitFor(() => expect(authorizeEvents(track)).toHaveLength(1));
-            expect(authorizeEvents(track)[0]?.eventProperties).toMatchObject({ is_success: false, error_code: 'resource_capped', provider: 'asana' });
-        });
-
-        it('does not count an import for an auth mode the pipeline does not add', async () => {
-            const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-            const config = await seeders.createConfigSeed(env, 'unauthenticated-import', 'unauthenticated');
-            const track = vi.spyOn(productTracking, 'track');
-
-            const res = await api.fetch(endpoint, {
-                method: 'POST',
-                token: apiKey.secret,
-                body: { provider_config_key: config.unique_key, credentials: { type: 'NONE' } }
-            });
-
-            expect(res.res.status).toBe(201);
-            await new Promise((resolve) => setTimeout(resolve, 200));
-            expect(authorizeEvents(track)).toHaveLength(0);
         });
     });
 });

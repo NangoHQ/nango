@@ -103,6 +103,25 @@ describe(`POST ${endpoint}`, () => {
             });
         });
 
+        it.each([
+            ['a field the provider does not define', 'neon-telemetry', 'credentials.notAField'],
+            ['an unknown integration', 'missing-integration', 'credentials.apiKey']
+        ])('does not count %s', async (_, integration, field) => {
+            const { env, apiKey } = await seeders.seedAccountEnvAndUser();
+            await seeders.createConfigSeed(env, 'neon-telemetry', 'neon');
+            const token = await getConnectSessionToken(api, apiKey.secret);
+            const track = vi.spyOn(productTracking, 'track');
+
+            const res = await api.fetch(endpoint, {
+                method: 'POST',
+                body: { token, event: 'view:invalid_field', timestamp: new Date(), dimensions: { integration, field } }
+            });
+
+            expect(res.res.status).toBe(204);
+            await new Promise((resolve) => setTimeout(resolve, 200));
+            expect(track.mock.calls.filter(([event]) => event.name === 'connections:connection_authorize')).toHaveLength(0);
+        });
+
         it('rejects a field that looks like a value rather than a field name', async () => {
             const res = await api.fetch(endpoint, {
                 method: 'POST',

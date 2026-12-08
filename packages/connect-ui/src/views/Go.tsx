@@ -330,6 +330,10 @@ export const Go: React.FC = () => {
             if (!integration || reportedInvalidFields.current.has(name)) {
                 return;
             }
+            const value: unknown = form.getValues(name as Parameters<typeof form.getValues>[0]);
+            if (value === undefined || value === '') {
+                return;
+            }
             if (form.getFieldState(name as Parameters<typeof form.getFieldState>[0]).error?.type !== 'invalid_format') {
                 return;
             }

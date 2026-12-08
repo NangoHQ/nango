@@ -10,7 +10,7 @@ import { isTrackedAuthMode, verificationMethodOf } from '../../middleware/connec
 import { asyncWrapper } from '../../utils/asyncWrapper.js';
 
 import type { RequestLocals } from '../../utils/express.js';
-import type { PostPublicConnectTelemetry } from '@nangohq/types';
+import type { PostPublicConnectTelemetry, Provider } from '@nangohq/types';
 
 const logger = getLogger('connectTelemetry');
 
@@ -106,7 +106,6 @@ export const postConnectTelemetry = asyncWrapper<PostPublicConnectTelemetry>(asy
         case 'view:credentials_error':
         case 'popup:blocked_by_browser':
         case 'popup:closed_early':
-        case 'view:invalid_field':
             await logCtx.log({
                 type: 'log',
                 level: 'error',
@@ -144,7 +143,7 @@ async function trackInvalidField({ locals, integration, field }: { locals: Reque
 
     const config = await configService.getProviderConfig(integration, environment.id);
     const provider = config ? getProvider(config.provider) : null;
-    if (provider && !isTrackedAuthMode(provider.auth_mode)) {
+    if (!config || !provider || !isTrackedAuthMode(provider.auth_mode) || !formFieldsOf(provider).has(field)) {
         return;
     }
 
@@ -155,12 +154,20 @@ async function trackInvalidField({ locals, integration, field }: { locals: Reque
         eventProperties: {
             is_success: false,
             error_code: 'invalid_field_format',
-            provider: config?.provider ?? 'unknown',
-            auth_mode: provider?.auth_mode ?? 'unknown',
+            provider: config.provider,
+            auth_mode: provider.auth_mode,
             is_connect_session: true,
             is_reconnect: Boolean(connectSession.connectionId),
             verification_method: verificationMethodOf(provider),
             field_name: field
         }
     });
+}
+
+function formFieldsOf(provider: Provider): Set<string> {
+    return new Set([
+        ...Object.keys({ ...provider.credentials, ...provider.integration_config }).map((key) => `credentials.${key}`),
+        ...Object.keys(provider.connection_config ?? {}).map((key) => `params.${key}`),
+        ...Object.keys(provider.assertion_option ?? {}).map((key) => `assertion_option.${key}`)
+    ]);
 }

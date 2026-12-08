@@ -87,7 +87,6 @@ describe('trackConnectionAuthorize', () => {
                 auth_mode: 'API_KEY',
                 http_status: 200,
                 is_connect_session: false,
-                is_reconnect: false,
                 verification_method: 'endpoint'
             }
         });
@@ -137,28 +136,34 @@ describe('trackConnectionAuthorize', () => {
         });
     });
 
-    it('reads the integration from the body when importing a connection', async () => {
-        const res = fakeRes({ account, environment, authType: 'secretKey' });
-        trackConnectionAuthorize()({ params: {}, body: { provider_config_key: 'my-api' } } as never, res as never, vi.fn());
-        res.statusCode = 201;
-        res.json({});
+    it('keeps the integration when Express resets req.params before an error handler answers', async () => {
+        const req = { params: { providerConfigKey: 'my-api' } as Record<string, string> };
+        const res = fakeRes({ account, environment, authType: 'publicKey' });
+        trackConnectionAuthorize('API_KEY')(req as never, res as never, vi.fn());
+        req.params = {};
+        res.statusCode = 500;
+        res.json({ error: { code: 'generic_error_support' } });
         res.emit('finish');
         await vi.waitFor(() => expect(mocks.track).toHaveBeenCalled());
 
         expect(mocks.getProviderConfig).toHaveBeenCalledWith('my-api', environment.id);
-        expect(trackedEvent().eventProperties).toMatchObject({ is_success: true, provider: 'acme', auth_mode: 'API_KEY', is_connect_session: false });
+        expect(trackedEvent().eventProperties).toMatchObject({ provider: 'acme', error_code: 'generic_error_support' });
     });
 
-    it('records an unknown auth mode when the route fixes none and the integration does not exist', async () => {
-        mocks.getProviderConfig.mockResolvedValue(null);
-        const res = fakeRes({ account, environment, authType: 'secretKey' });
-        trackConnectionAuthorize()({ params: {}, body: { provider_config_key: 'missing' } } as never, res as never, vi.fn());
-        res.statusCode = 404;
-        res.json({ error: { code: 'unknown_provider_config' } });
-        res.emit('finish');
-        await vi.waitFor(() => expect(mocks.track).toHaveBeenCalled());
+    it('drops an error code that is not code-like, as it can hold caller data', async () => {
+        const event = await respond({
+            status: 500,
+            body: { error: { code: 'unhandled_Missing Connection Config param(s) in token URL. Provided Connection Config: {"subdomain":"acme"}' } }
+        });
 
-        expect(trackedEvent().eventProperties).toMatchObject({ provider: 'unknown', auth_mode: 'unknown', error_code: 'unknown_provider_config' });
+        expect(event.eventProperties).toMatchObject({ is_success: false, error_code: 'server_error' });
+    });
+
+    it('leaves out is_reconnect outside a connect session, as it cannot tell', async () => {
+        const event = await respond({ status: 200, body: {} });
+
+        expect(event.eventProperties.is_connect_session).toBe(false);
+        expect(event.eventProperties).not.toHaveProperty('is_reconnect');
     });
 
     it.each(['TBA', 'BILL', 'AWS_SIGV4', 'NONE', 'CUSTOM', 'INSTALL_PLUGIN', 'MCP_OAUTH2_GENERIC', 'APP'])(
@@ -166,7 +171,7 @@ describe('trackConnectionAuthorize', () => {
         async (authMode) => {
             mocks.getProvider.mockReturnValue({ auth_mode: authMode });
             const res = fakeRes({ account, environment, authType: 'publicKey' });
-            trackConnectionAuthorize()({ params: { providerConfigKey: 'my-api' } } as never, res as never, vi.fn());
+            trackConnectionAuthorize('API_KEY')({ params: { providerConfigKey: 'my-api' } } as never, res as never, vi.fn());
             res.statusCode = 200;
             res.json({});
             res.emit('finish');
