@@ -86,18 +86,20 @@ const Integrations: React.FC = () => {
 
     return (
         <Screen fill description={t('integrationsList.description')} title={t('integrationsList.title')}>
-            <InputGroup>
-                <InputGroupAddon>
-                    <Search aria-hidden="true" />
-                </InputGroupAddon>
-                <InputGroupInput
-                    aria-label={t('integrationsList.search')}
-                    placeholder={t('integrationsList.search')}
-                    type="search"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                />
-            </InputGroup>
+            <div className="shrink-0">
+                <InputGroup>
+                    <InputGroupAddon>
+                        <Search aria-hidden="true" />
+                    </InputGroupAddon>
+                    <InputGroupInput
+                        aria-label={t('integrationsList.search')}
+                        placeholder={t('integrationsList.search')}
+                        type="search"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                    />
+                </InputGroup>
+            </div>
             {filtered.length > 0 ? (
                 <ul className="min-h-0 flex flex-col rounded-ds-xs border-ds-hairline border-border-default divide-y-[0.5px] divide-border-default overflow-y-auto">
                     {filtered.map((integration) => (
