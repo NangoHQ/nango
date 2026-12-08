@@ -45,8 +45,8 @@ export function parseCustomHeaders(raw: string[] | undefined): Result<Record<str
         if (!HEADER_NAME.test(name)) {
             return Err(new Error(`Invalid --header name "${name}".`));
         }
-        if (hasControlCharacter(value)) {
-            return Err(new Error(`Invalid --header value for "${name}": it must not contain control characters or line breaks.`));
+        if (!isPrintableAscii(value)) {
+            return Err(new Error(`Invalid --header value for "${name}": use printable ASCII only, with no control characters or line breaks.`));
         }
         if (!value) {
             return Err(new Error(`Invalid --header value for "${name}": it must not be empty.`));
@@ -74,17 +74,18 @@ export function setCustomHeaders(headers: Record<string, string>): void {
 }
 
 export function getCustomHeaders(): Record<string, string> {
-    return customHeaders;
+    return { ...customHeaders };
 }
 
-// RFC 9110 field values allow tab but no other control character. Undici and Node reject them only
-// when the request is sent, so catch them while parsing the flag.
-function hasControlCharacter(value: string): boolean {
+// Allow tab and visible ASCII only. Undici throws on control characters and on anything above 0xFF
+// only when the request is built, so catch them while parsing the flag. Latin-1 (0x80-0xFF) is
+// legal but sent as raw bytes that proxies read differently, so it is rejected too.
+function isPrintableAscii(value: string): boolean {
     for (let i = 0; i < value.length; i++) {
         const code = value.charCodeAt(i);
-        if ((code < 0x20 && code !== 0x09) || code === 0x7f) {
-            return true;
+        if (code !== 0x09 && (code < 0x20 || code > 0x7e)) {
+            return false;
         }
     }
-    return false;
+    return true;
 }

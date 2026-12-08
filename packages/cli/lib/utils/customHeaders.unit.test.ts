@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { getCliHeaders } from '../utils.js';
-import { parseCustomHeaders, setCustomHeaders } from './customHeaders.js';
+import { getCustomHeaders, parseCustomHeaders, setCustomHeaders } from './customHeaders.js';
 
 describe('parseCustomHeaders', () => {
     it('returns nothing when no flag is passed', () => {
@@ -30,8 +30,8 @@ describe('parseCustomHeaders', () => {
         expect(parseCustomHeaders(['X-Empty:   ']).isErr()).toBe(true);
     });
 
-    it.each(['X-Inject: a\r\nHost: evil', 'X-Ctrl: a\u0001b', 'X-Null: a\u0000b', 'X-Del: a\u007fb'])(
-        'rejects control characters in the value: %j',
+    it.each(['X-Inject: a\r\nHost: evil', 'X-Ctrl: a\u0001b', 'X-Null: a\u0000b', 'X-Del: a\u007fb', 'price: 20€', 'X-Latin1: café'])(
+        'rejects control and non-ASCII characters in the value: %j',
         (entry) => {
             expect(parseCustomHeaders([entry]).isErr()).toBe(true);
         }
@@ -60,6 +60,12 @@ describe('getCliHeaders', () => {
         const headers = getCliHeaders();
         expect(headers['CF-Access-Client-Id']).toBe('abc.access');
         expect(headers['User-Agent']).toMatch(/^nango-cli\//);
+    });
+
+    it('does not let callers mutate the stored headers', () => {
+        setCustomHeaders({ 'X-A': '1' });
+        getCustomHeaders()['X-A'] = 'changed';
+        expect(getCustomHeaders()).toStrictEqual({ 'X-A': '1' });
     });
 
     it('sends only the user agent by default', () => {
