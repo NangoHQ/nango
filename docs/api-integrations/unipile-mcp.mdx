@@ -1,0 +1,99 @@
+---
+title: 'Unipile (MCP)'
+sidebarTitle: 'Unipile (MCP)'
+description: 'Connect your application to LinkedIn, WhatsApp, Instagram, Telegram, email and calendar accounts through the Unipile MCP server'
+---
+
+## Quickstart
+
+Connect to Unipile's hosted MCP server with Nango and give your agent the messaging, email, calendar and LinkedIn API tools of the accounts a user can access in Unipile. Unipile uses OAuth 2.1 with dynamic client registration and PKCE, so no app registration is required.
+
+<Steps>
+    <Step id="grant-access" title="Grant MCP access">
+        In the [Unipile Dashboard](https://dashboardv2.unipile.com/login), an organization Owner or Admin opens the Application, goes to **MCP Access**, and grants access to the person who will authorize Nango. The grant selects the Scope of accounts the MCP client can use.
+    </Step>
+    <Step id="create-integration" title="Create the integration">
+        In Nango, open **Integrations**, select **Configure New Integration**, then choose **Unipile (MCP)**.
+    </Step>
+    <Step id="authorize-unipile" title="Authorize Unipile">
+        Open **Connections**, select **Add Test Connection**, then sign in with the Unipile user who was granted MCP access, select the Application, and approve the requested permissions.
+    </Step>
+    <Step id="call-mcp" title="Call the Unipile MCP API">
+        Make an MCP initialization request. Replace the placeholders with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID.
+
+        <Tabs>
+            <Tab title="cURL">
+
+                ```bash
+                curl "https://api.nango.dev/proxy/mcp" \
+                  -X POST \
+                  -H "Authorization: Bearer <NANGO-API-KEY>" \
+                  -H "Provider-Config-Key: <INTEGRATION-ID>" \
+                  -H "Connection-Id: <CONNECTION-ID>" \
+                  -H "Content-Type: application/json" \
+                  -d '{
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "initialize",
+                    "params": {
+                        "protocolVersion": "2025-06-18",
+                        "capabilities": {},
+                        "clientInfo": {
+                            "name": "nango-client",
+                            "version": "1.0.0"
+                        }
+                    }
+                }'
+                ```
+
+            </Tab>
+            <Tab title="Node">
+
+                Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+                ```typescript
+                import { Nango } from '@nangohq/node';
+
+                const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+                const response = await nango.post({
+                    endpoint: '/mcp',
+                    providerConfigKey: '<INTEGRATION-ID>',
+                    connectionId: '<CONNECTION-ID>',
+                    data: {
+                        jsonrpc: '2.0',
+                        id: 1,
+                        method: 'initialize',
+                        params: {
+                            protocolVersion: '2025-06-18',
+                            capabilities: {},
+                            clientInfo: {
+                                name: 'nango-client',
+                                version: '1.0.0'
+                            }
+                        }
+                    }
+                });
+
+                console.log(response.data);
+                ```
+
+            </Tab>
+        </Tabs>
+
+        Start with the `listAccounts` tool to pick an account, then use the messaging, email, calendar, posts and LinkedIn tools on it.
+    </Step>
+    <Step id="implement-auth" title="Implement Nango in your app">
+        Follow the [Auth implementation guide](/guides/auth/auth-guide) to let your users connect their Unipile accounts.
+    </Step>
+</Steps>
+
+## Unipile MCP authorization
+
+Nango discovers Unipile's authorization server from `https://api.unipile.com/mcp`, registers an OAuth client dynamically and uses PKCE. Unipile supports the `mcp:read` and `mcp:write` scopes and enforces read and write permissions separately. Authorizations last up to 30 days and users can revoke them under **Connected apps** in **My MCP accounts**.
+
+The MCP server only exposes accounts from the Scope granted to the signing-in user. Accounts added to that Scope later become available without a new authorization.
+
+To call the Unipile REST API with an API key instead of MCP, use the [Unipile (API v2)](/api-integrations/unipile-v2) provider.
+
+Official resources: [Unipile User MCP](https://developer.unipile.com/v2.0/docs/user-mcp)

@@ -1,0 +1,87 @@
+---
+title: 'Unipile (API v2)'
+sidebarTitle: 'Unipile (API v2)'
+description: 'Integrate your application with the Unipile API v2 for LinkedIn, WhatsApp, Instagram, Telegram, email and calendar'
+---
+
+## 🚀 Quickstart
+
+Connect to Unipile with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _Unipile (API v2)_.
+    </Step>
+    <Step id="authorize-unipile" title="Authorize Unipile">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter a Unipile v2 API key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-unipile-api" title="Call the Unipile API">
+    Let's make your first request to the Unipile API to list the accounts your key can access. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/v2/accounts" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/v2/accounts',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Unipile (API v2) integration guides
+
+- [How do I link my account?](/api-integrations/unipile-v2/connect)  
+Create a Unipile v2 API key in the Unipile Dashboard to connect your account.
+
+Official docs: [Unipile API v2 documentation](https://developer.unipile.com/v2.0/docs/welcome) and [API reference](https://developer.unipile.com/v2.0/reference/api-usage)
+
+## API gotchas
+
+- Unipile is a unified API: one key gives access to the LinkedIn (Classic, Sales Navigator and Recruiter), WhatsApp, Instagram, Facebook Messenger, Telegram, Gmail, Outlook, IMAP and calendar accounts connected to a Unipile Application.
+- This provider targets the Unipile API v2 at `https://api.unipile.com`. Accounts created on Unipile v1 use a per-customer DSN and the [Unipile](/integrations/all/unipile) provider instead. See the [v1 to v2 migration guide](https://developer.unipile.com/v2.0/docs/migration-from-v1).
+- Most routes are account-scoped and start with `/v2/{account_id}/`, for example `GET /v2/{account_id}/chats`. Call `GET /v2/accounts` first to get the account IDs your key can use.
+- An API key belongs to one Unipile Application. A scoped Account API Key can only reach the accounts assigned to its [Scope](https://developer.unipile.com/v2.0/docs/scopes), which lets you give each of your customers access to their own accounts only. Service Keys can also manage webhooks, Scopes and API keys; keep them on your backend.
+- Your users connect their LinkedIn, WhatsApp or email accounts to Unipile itself, for example with a link from `POST /v2/auth/link` ([Hosted Auth](https://developer.unipile.com/v2.0/docs/authenticate-with-hosted-auth)). Nango stores the Unipile API key, not the credentials of each messaging account.
+- Real-time events (new messages, emails, account status changes) are delivered by Unipile [webhooks](https://developer.unipile.com/v2.0/docs/webhooks-introduction), configured with `POST /v2/webhooks/endpoints`.
+- LinkedIn and other providers apply their own usage limits per account (invitations, profile views, searches). Pace automated actions; see Unipile's [provider limits](https://developer.unipile.com/v2.0/docs/provider-limits-and-restrictions).
+
+## 🧩 Pre-built syncs & tools for Unipile (API v2)
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/unipile-v2/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---

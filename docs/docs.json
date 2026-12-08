@@ -2227,6 +2227,8 @@
               "integrations/all/unauthenticated",
               "api-integrations/unione",
               "integrations/all/unipile",
+              "api-integrations/unipile-mcp",
+              "api-integrations/unipile-v2",
               "api-integrations/updown-io",
               "api-integrations/uploadcare",
               "api-integrations/upsales",

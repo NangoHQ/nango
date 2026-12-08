@@ -1,0 +1,36 @@
+---
+title: 'Unipile (API v2) - How do I link my account?'
+sidebarTitle: 'Unipile (API v2)'
+---
+
+## Overview
+
+To authenticate with the Unipile API v2, you need:
+
+1. **API Key** - an Account API Key or a Service Key from one of your Unipile Applications.
+
+This guide shows you how to create one.
+
+### Prerequisites
+
+- A Unipile v2 account. [Sign up for the Unipile Dashboard](https://dashboardv2.unipile.com/register); a free trial is available.
+- An Application in your organization. To create a Service Key, you need the Owner or Admin role.
+
+### Step 1: Create an API key
+
+1. Sign in to the [Unipile Dashboard](https://dashboardv2.unipile.com/login) and open your Application.
+2. Go to **API Keys**.
+3. To access connected accounts, open the **Account API Keys** tab and click **Create API Key**. Leave **Limit to a scope (advanced)** unchecked to reach every account in the Application, or enable it to restrict the key to the accounts of one [Scope](https://developer.unipile.com/v2.0/docs/scopes).
+4. To also manage webhooks, Scopes and API keys, open the **Service Keys** tab and click **Create Service Key** instead.
+5. Enter a name, choose an expiration, and confirm.
+6. Copy the key right away. Unipile shows the complete key only once.
+
+See [Authenticate Requests](https://developer.unipile.com/v2.0/docs/api-keys) for the difference between key types.
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Unipile.
+2. Enter your **API Key** in the designated field.
+3. Submit the form. Nango checks the key by listing the accounts it can access, and rejects it if Unipile refuses it.
+
+You are now connected to Unipile.

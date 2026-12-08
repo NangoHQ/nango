@@ -45183,6 +45183,47 @@ unipile:
             pattern: '^[0-9]+$'
             example: '13113'
 
+unipile-mcp:
+    display_name: Unipile (MCP)
+    categories:
+        - mcp
+        - communication
+        - social
+    auth_mode: MCP_OAUTH2_GENERIC
+    mcp_server_url: https://api.unipile.com/mcp
+    mcp_endpoint: /mcp
+    proxy:
+        base_url: https://api.unipile.com
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/unipile-mcp
+
+unipile-v2:
+    display_name: Unipile (API v2)
+    categories:
+        - communication
+        - social
+        - crm
+        - ats
+        - marketing
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.unipile.com
+        headers:
+            x-api-key: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v2/accounts
+    docs: https://nango.dev/docs/api-integrations/unipile-v2
+    docs_connect: https://nango.dev/docs/api-integrations/unipile-v2/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: A Unipile v2 Account API Key or Service Key
+            doc_section: '#step-1-create-an-api-key'
+
 updown-io:
     display_name: updown.io
     categories:
