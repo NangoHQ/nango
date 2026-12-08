@@ -86,9 +86,16 @@ describe(`GET ${route}`, () => {
         expect(res.json.environmentAndAccount.webhook_signing_key).toBeNull();
     });
 
-    it('should mask variable values for a role that cannot read them', async () => {
+    it('should mask variable values, the HMAC key and OTLP headers for a role that cannot read them', async () => {
         const { env, user } = await seeders.seedAccountEnvAndUser({ plan: { has_rbac: true } });
         await environmentService.editEnvironmentVariable(env.id, [{ name: 'API_TOKEN', value: 'super-secret' }]);
+        await db
+            .knex('_nango_environments')
+            .where({ id: env.id })
+            .update({
+                hmac_key: 'hmac-secret-1234',
+                otlp_settings: { endpoint: 'https://otel.example.com', headers: { Authorization: 'Bearer otel-secret' } }
+            });
         await db
             .knex('_nango_users')
             .where({ id: user.id })
@@ -106,11 +113,23 @@ describe(`GET ${route}`, () => {
         isSuccess(res.json);
         expect(res.json.environmentAndAccount.env_variables).toStrictEqual([{ name: 'API_TOKEN', value: '****' }]);
         expect(res.json.environmentAndAccount.webhook_signing_key).toBeNull();
+        expect(res.json.environmentAndAccount.environment.hmac_key).toBe('****1234');
+        expect(res.json.environmentAndAccount.environment.otlp_settings).toStrictEqual({
+            endpoint: 'https://otel.example.com',
+            headers: { Authorization: '****' }
+        });
     });
 
-    it('should return variable values for a role that can read them', async () => {
+    it('should return variable values, the HMAC key and OTLP headers for a role that can read them', async () => {
         const { env, user } = await seeders.seedAccountEnvAndUser({ plan: { has_rbac: true } });
         await environmentService.editEnvironmentVariable(env.id, [{ name: 'API_TOKEN', value: 'super-secret' }]);
+        await db
+            .knex('_nango_environments')
+            .where({ id: env.id })
+            .update({
+                hmac_key: 'hmac-secret-1234',
+                otlp_settings: { endpoint: 'https://otel.example.com', headers: { Authorization: 'Bearer otel-secret' } }
+            });
         await db
             .knex('_nango_users')
             .where({ id: user.id })
@@ -127,6 +146,8 @@ describe(`GET ${route}`, () => {
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
         expect(res.json.environmentAndAccount.env_variables).toStrictEqual([{ name: 'API_TOKEN', value: 'super-secret' }]);
+        expect(res.json.environmentAndAccount.environment.hmac_key).toBe('hmac-secret-1234');
+        expect(res.json.environmentAndAccount.environment.otlp_settings?.headers).toStrictEqual({ Authorization: 'Bearer otel-secret' });
     });
 
     describe('slack_notifications_channel', () => {
