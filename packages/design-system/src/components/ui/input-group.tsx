@@ -48,7 +48,12 @@ const inputGroupVariants = cva(
                     'not-has-[[data-slot=input-group-control]:read-only]:hover:border-border-input-hover',
                     'has-[[data-slot=input-group-control]:read-only:not(:disabled)]:bg-surface-input-muted has-[[data-slot=input-group-control]:read-only:not(:disabled)]:border-border-default'
                 ],
-                editable: 'not-has-[[data-slot=input-group-control]:disabled]:hover:border-border-input-hover'
+                editable: [
+                    // A field that reads as editable but isn't must not react to hover, or show a caret or the focus border on click.
+                    'not-has-[[data-slot=input-group-control]:read-only]:hover:border-border-input-hover',
+                    '[&_[data-slot=input-group-control]:read-only]:caret-transparent',
+                    'has-[[data-slot=input-group-control]:read-only:focus]:border-border-input! has-[[data-slot=input-group-control]:read-only:focus]:shadow-none'
+                ]
             }
         },
         defaultVariants: {
