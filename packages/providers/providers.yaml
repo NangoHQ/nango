@@ -40750,6 +40750,7 @@ socialtap:
         - social
         - analytics
     auth_mode: API_KEY
+    mcp_endpoint: /mcp
     proxy:
         base_url: https://socialtap.dev
         headers:
