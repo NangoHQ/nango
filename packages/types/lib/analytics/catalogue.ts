@@ -216,6 +216,18 @@ export const analyticsEventCatalogue = defineCatalogue({
         fires: 'When someone clicks Approve or Deny on a tool call in the Agent Playground',
         properties: z.object({ ...playgroundApproval, is_approved: z.boolean() })
     },
+    'playground:getting_started_link_view': {
+        surface: 'app',
+        insight: 'How many Agent Playground chats reach a working tool call and are shown the way to add Nango to their own agent, counted by distinct chat_id',
+        fires: 'When the Getting Started link appears above the Agent Playground composer, again each time a chat that shows it is reopened',
+        properties: z.object({ chat_id: z.string(), agent_session_id: z.string().optional() })
+    },
+    'playground:getting_started_link_click': {
+        surface: 'app',
+        insight: 'How many people go from a working Agent Playground tool call to the install prompt on Getting Started, counted by distinct chat_id',
+        fires: 'When someone follows the Getting Started link in the Agent Playground',
+        properties: z.object({ chat_id: z.string(), agent_session_id: z.string().optional() })
+    },
     'playground:integration_create': {
         surface: 'server',
         insight: "How often the Agent Playground sets up an integration for a starter or a typed request, and how often it can't, for which provider",
