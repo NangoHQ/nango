@@ -17335,6 +17335,8 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `unauthenticated` | Unauthenticated | NONE | [docs](https://nango.dev/docs/integrations/all/unauthenticated.md) |  |  | other |
 | `unione` | UniOne | API_KEY | [docs](https://nango.dev/docs/api-integrations/unione.md) | [connect](https://nango.dev/docs/api-integrations/unione/connect.md) |  | communication |
 | `unipile` | Unipile | API_KEY | [docs](https://nango.dev/docs/integrations/all/unipile.md) |  |  | crm, marketing |
+| `unipile-mcp` | Unipile (MCP) | MCP_OAUTH2_GENERIC | [docs](https://nango.dev/docs/api-integrations/unipile-mcp.md) |  |  | mcp, communication, social |
+| `unipile-v2` | Unipile (API v2) | API_KEY | [docs](https://nango.dev/docs/api-integrations/unipile-v2.md) | [connect](https://nango.dev/docs/api-integrations/unipile-v2/connect.md) |  | communication, social, crm, ats, marketing |
 | `updown-io` | updown.io | API_KEY | [docs](https://nango.dev/docs/api-integrations/updown-io.md) | [connect](https://nango.dev/docs/api-integrations/updown-io/connect.md) |  | analytics |
 | `uploadcare` | Uploadcare | API_KEY | [docs](https://nango.dev/docs/api-integrations/uploadcare.md) | [connect](https://nango.dev/docs/api-integrations/uploadcare/connect.md) |  | storage |
 | `upsales` | Upsales | API_KEY | [docs](https://nango.dev/docs/api-integrations/upsales.md) | [connect](https://nango.dev/docs/api-integrations/upsales/connect.md) |  | crm |
