@@ -34,6 +34,7 @@ import { globalEnv } from '@/utils/env';
 import { cn } from '@/utils/utils';
 import { approvalProperties, pendingApprovals } from './approvalTracking';
 import { describeChatError } from './chatError';
+import { GettingStartedLink, useCanShowGettingStartedLink } from './components/GettingStartedLink';
 import { HeroIllustration } from './components/HeroIllustration';
 import { IntegrationSetupNotice } from './components/IntegrationSetupNotice';
 import { Markdown } from './components/Markdown';
@@ -42,6 +43,7 @@ import { SessionNotice } from './components/SessionNotice';
 import { ToolCallCard } from './components/ToolCallCard';
 import { ToolCallGroup } from './components/ToolCallGroup';
 import { readPlaygroundDraft } from './draft';
+import { playgroundChatProperties, reachedIntegration } from './gettingStartedLink';
 import { hasReplyContent, hasVisibleContent, markStopped, outcomeDisplay, setReplyOutcome } from './replyOutcome';
 import { continueOncePerSetUp, createdIntegrationIds, isSetUpPart, providersToAdd, setUpApps, setUpResults } from './setUpTool';
 import { providerName, STARTER_PROMPTS } from './starterPrompts';
@@ -196,6 +198,13 @@ const Chat: React.FC<{ env: string; draft: PlaygroundDraft | undefined; toolbarS
     const awaitingApproval = lastMessage?.role === 'assistant' && pendingApprovals(lastMessage).length > 0;
     const answeredApprovalPending =
         lastMessage?.role === 'assistant' && lastMessage.parts.some((part) => part.type === 'dynamic-tool' && part.state === 'approval-responded');
+    const canShowGettingStartedLink = useCanShowGettingStartedLink(env);
+    const showGettingStartedLink = canShowGettingStartedLink && reachedIntegration(messages, !busy && !awaitingApproval && !answeredApprovalPending);
+    useEffect(() => {
+        if (showGettingStartedLink) {
+            track('playground:getting_started_link_view', playgroundChatProperties(chatId, sessionId.current));
+        }
+    }, [showGettingStartedLink, chatId]);
     const send = (text: string, starterProvider?: string): boolean => {
         const trimmed = text.trim();
         if (!trimmed || busy || awaitingApproval) {
@@ -327,7 +336,7 @@ const Chat: React.FC<{ env: string; draft: PlaygroundDraft | undefined; toolbarS
         if (pinnedToBottom.current) {
             bottom.current?.scrollIntoView({ block: 'end' });
         }
-    }, [messages]);
+    }, [messages, showGettingStartedLink]);
 
     const firstSession = messages.flatMap((message) => [
         ...(message.metadata?.sessionCreated ? [message.metadata.sessionCreated] : []),
@@ -476,6 +485,12 @@ const Chat: React.FC<{ env: string; draft: PlaygroundDraft | undefined; toolbarS
                 <div ref={bottom} />
             </div>
 
+            {showGettingStartedLink && (
+                <GettingStartedLink
+                    env={env}
+                    onClick={() => track('playground:getting_started_link_click', playgroundChatProperties(chatId, sessionId.current))}
+                />
+            )}
             {composer}
         </div>
     );
