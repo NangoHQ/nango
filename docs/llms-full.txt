@@ -17246,6 +17246,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `tempo` | Tempo | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/tempo.md) | [connect](https://nango.dev/docs/api-integrations/tempo/connect.md) | [setup](https://nango.dev/docs/api-integrations/tempo/how-to-register-your-own-tempo-api-oauth-app.md) | productivity |
 | `tenable` | Tenable | BASIC | [docs](https://nango.dev/docs/api-integrations/tenable.md) | [connect](https://nango.dev/docs/api-integrations/tenable/connect.md) |  | other |
 | `terraform` | Terraform | API_KEY | [docs](https://nango.dev/docs/integrations/all/terraform.md) | [connect](https://nango.dev/docs/integrations/all/terraform/connect.md) |  | dev-tools |
+| `testingbot` | TestingBot | BASIC | [docs](https://nango.dev/docs/api-integrations/testingbot.md) | [connect](https://nango.dev/docs/api-integrations/testingbot/connect.md) |  | dev-tools |
 | `testmu-ai` | TestMu AI | BASIC | [docs](https://nango.dev/docs/api-integrations/testmu-ai.md) | [connect](https://nango.dev/docs/api-integrations/testmu-ai/connect.md) |  | dev-tools |
 | `testrail` | TestRail | BASIC | [docs](https://nango.dev/docs/api-integrations/testrail.md) | [connect](https://nango.dev/docs/api-integrations/testrail/connect.md) |  | dev-tools, productivity |
 | `textrazor` | TextRazor | API_KEY | [docs](https://nango.dev/docs/api-integrations/textrazor.md) | [connect](https://nango.dev/docs/api-integrations/textrazor/connect.md) |  | analytics |

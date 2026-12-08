@@ -42880,6 +42880,35 @@ tenable:
             pattern: '^[a-f0-9]{64}$'
             doc_section: '#step-1-generating-your-api-keys'
 
+testingbot:
+    display_name: TestingBot
+    categories:
+        - dev-tools
+    auth_mode: BASIC
+    proxy:
+        base_url: https://api.testingbot.com
+        verification:
+            method: GET
+            endpoints:
+                - /v1/user
+    docs: https://nango.dev/docs/api-integrations/testingbot
+    docs_connect: https://nango.dev/docs/api-integrations/testingbot/connect
+    credentials:
+        username:
+            type: string
+            title: Key
+            description: Your TestingBot API key.
+            secret: true
+            example: 3f9a************************7c2e
+            doc_section: '#step-1-copy-your-key-and-secret'
+        password:
+            type: string
+            title: Secret
+            description: Your TestingBot API secret.
+            secret: true
+            example: 8d41************************b06a
+            doc_section: '#step-1-copy-your-key-and-secret'
+
 testmu-ai:
     display_name: TestMu AI
     categories:
