@@ -417,8 +417,8 @@ async function inlineSnippets(content: string): Promise<string> {
 
         const snippetContent = await inlineSnippets(await fs.readFile(path.join(docsRoot, snippet), 'utf-8'));
         const replaced = inlined.replace(new RegExp(`<${name}\\s*/>`, 'g'), () => snippetContent.trim());
-        if (replaced === inlined) {
-            throw new Error(`${snippet} is imported as ${name}, but <${name} /> is used with props or not at all, so it can't be inlined in llms-full.txt`);
+        if (replaced === inlined || new RegExp(`<${name}\\b(?!\\s*/>)`).test(replaced)) {
+            throw new Error(`${snippet} is imported as ${name}. To inline it in llms-full.txt, every use must be <${name} /> with no props or children.`);
         }
         inlined = replaced;
     }
