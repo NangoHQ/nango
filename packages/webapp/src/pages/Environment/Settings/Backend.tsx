@@ -22,7 +22,7 @@ export const BackendSettings: React.FC = () => {
     const env = useStore((state) => state.env);
     const { data } = useEnvironment(env);
     const environmentAndAccount = data?.environmentAndAccount;
-    const { mutateAsync: patchEnvironmentAsync } = usePatchEnvironment(env);
+    const { mutateAsync: patchEnvironmentAsync, isPending } = usePatchEnvironment(env);
 
     const { can } = usePermissions();
     const canEditEnvironment = can('environment:settings:update');
@@ -75,7 +75,7 @@ export const BackendSettings: React.FC = () => {
                     {isCustom && !isEditing && (
                         <PermissionGate condition={canEditEnvironment}>
                             {(allowed) => (
-                                <Button variant="ghost" size="sm" disabled={!allowed} onClick={() => void onResetClicked()}>
+                                <Button variant="ghost" size="sm" disabled={!allowed || isPending} onClick={() => void onResetClicked()}>
                                     <RotateCcw />
                                     Reset to default
                                 </Button>
