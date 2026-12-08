@@ -1,35 +1,37 @@
 import { useQueryState } from 'nuqs';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 
 import { DockedPanelLayout, DockedPanelMain } from '@nangohq/design-system';
 
+import { useListKeyboardNavigation } from '../../hooks/useListKeyboardNavigation';
 import DashboardLayout from '../../layout/DashboardLayout';
 import { useStore } from '../../store';
 import { track } from '../../utils/analytics';
 import { globalEnv } from '../../utils/env';
+import { neighbourId } from '../../utils/listNavigation';
 import { formatQuantity } from '../../utils/utils';
 import { McpBanner } from './components/McpBanner';
 import { OperationPanel } from './components/OperationPanel';
 import { OperationsToolbar } from './components/OperationsToolbar';
 import { SearchAllOperations } from './components/SearchAllOperations';
-import { navigationDirection, neighbourId } from './operationNavigation';
 
 import type { LogsListState } from './listState';
 
-function toolbarCount(state: LogsListState, total: number): string | null {
+function toolbarCount(state: LogsListState, total: number): React.ReactNode {
     if (state === 'loading') {
         return 'Loading…';
     }
     if (state !== 'rows') {
         return null;
     }
-    return `${formatQuantity(total)} ${total === 1 ? 'operation' : 'operations'} found`;
-}
-
-function focusedRowId(target: EventTarget | null): string | null {
-    return target instanceof HTMLElement ? (target.closest<HTMLElement>('tr[data-operation-id]')?.dataset['operationId'] ?? null) : null;
+    return (
+        <span>
+            {formatQuantity(total)}
+            <span className="sr-only"> {total === 1 ? 'operation' : 'operations'}</span> found
+        </span>
+    );
 }
 
 export const LogsShow: React.FC = () => {
@@ -49,13 +51,6 @@ export const LogsShow: React.FC = () => {
 
     const [total, setTotal] = useState(0);
     const [listState, setListState] = useState<LogsListState>('loading');
-    const [lastOperationId, setLastOperationId] = useState<string | null>(null);
-    useEffect(() => {
-        if (operationId) {
-            setLastOperationId(operationId);
-        }
-    }, [operationId]);
-    const cursorId = operationId ?? (lastOperationId && loadedIds.includes(lastOperationId) ? lastOperationId : null);
     const previousId = operationId ? neighbourId(loadedIds, operationId, 'previous') : null;
     const nextId = operationId ? neighbourId(loadedIds, operationId, 'next') : null;
     const goTo = useCallback(
@@ -67,37 +62,13 @@ export const LogsShow: React.FC = () => {
         [setOperationId]
     );
 
-    useEffect(() => {
-        const onKeyDown = (event: KeyboardEvent) => {
-            const rowId = focusedRowId(event.target);
-            if (event.key === 'Enter' && rowId) {
-                event.preventDefault();
-                onSelectOperation(rowId !== operationId, rowId);
-                return;
-            }
-            if (event.key === 'Enter' && !operationId && cursorId && event.target === document.body) {
-                event.preventDefault();
-                onSelectOperation(true, cursorId);
-                return;
-            }
-            const direction = navigationDirection(event);
-            if (!direction || (!operationId && !rowId && event.target !== document.body)) {
-                return;
-            }
-            const id = neighbourId(loadedIds, operationId ?? rowId ?? cursorId, direction);
-            if (!id) {
-                return;
-            }
-            event.preventDefault();
-            if (operationId) {
-                goTo(id);
-            } else {
-                onSelectOperation(true, id);
-            }
-        };
-        window.addEventListener('keydown', onKeyDown);
-        return () => window.removeEventListener('keydown', onKeyDown);
-    }, [operationId, cursorId, loadedIds, goTo, onSelectOperation]);
+    const { cursorId } = useListKeyboardNavigation({
+        ids: loadedIds,
+        selectedId: operationId,
+        rowAttribute: 'data-operation-id',
+        onSelect: onSelectOperation,
+        onGoTo: goTo
+    });
 
     if (!globalEnv.features.logs) {
         return (
@@ -127,7 +98,7 @@ export const LogsShow: React.FC = () => {
 
             <div key={env} className="flex h-full min-h-0 flex-col gap-3 pt-5">
                 {listState !== 'empty' && (
-                    <div className="px-5">
+                    <div className="px-5 empty:hidden">
                         <McpBanner />
                     </div>
                 )}

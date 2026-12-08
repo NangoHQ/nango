@@ -18,7 +18,6 @@ Create and maintain Nango integration documentation following the established st
 
 ## When NOT to Use
 
-- Migrating existing docs (use nango-docs-migrator agent instead)
 - General documentation changes
 
 ## Docs Conventions

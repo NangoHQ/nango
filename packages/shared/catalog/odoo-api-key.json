@@ -769,7 +769,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/odoo-api-key/syncs/contacts/1502b45f44a0e9c49b144f8522b239a9bc63c3b0f4ef65fbac9c62c589cb02cf.cjs",
+                "ts": "templates-zero/odoo-api-key/syncs/contacts/1502b45f44a0e9c49b144f8522b239a9bc63c3b0f4ef65fbac9c62c589cb02cf.ts"
+            }
         },
         {
             "type": "sync",
@@ -839,7 +843,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/odoo-api-key/syncs/crm-leads/4166e4224f0abd430ee84157588b65df379f9ddd555eab15363041a7bab10c88.cjs",
+                "ts": "templates-zero/odoo-api-key/syncs/crm-leads/4166e4224f0abd430ee84157588b65df379f9ddd555eab15363041a7bab10c88.ts"
+            }
         },
         {
             "type": "sync",
@@ -907,7 +915,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/odoo-api-key/syncs/invoices/783ad54404df7eb03043ee633e45f69bb3e4c9d02f61a00440e872df44a49f23.cjs",
+                "ts": "templates-zero/odoo-api-key/syncs/invoices/783ad54404df7eb03043ee633e45f69bb3e4c9d02f61a00440e872df44a49f23.ts"
+            }
         },
         {
             "type": "sync",
@@ -973,7 +985,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/odoo-api-key/syncs/payments/dadcbc6f4ac3319daccf4232a6cef251a9ee2cae3d236e1b43bfc547b704aa60.cjs",
+                "ts": "templates-zero/odoo-api-key/syncs/payments/dadcbc6f4ac3319daccf4232a6cef251a9ee2cae3d236e1b43bfc547b704aa60.ts"
+            }
         },
         {
             "type": "sync",
@@ -1051,7 +1067,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/odoo-api-key/syncs/products/c6fcdec5754c4f435082f8aac354f275f06d774f8473643133f02ad41dd07536.cjs",
+                "ts": "templates-zero/odoo-api-key/syncs/products/c6fcdec5754c4f435082f8aac354f275f06d774f8473643133f02ad41dd07536.ts"
+            }
         },
         {
             "type": "sync",
@@ -1131,7 +1151,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/odoo-api-key/syncs/project-tasks/1ded46efec0d19c73cf63455a8715ea2e406d2bc69ea14f6bee4b6e04013e154.cjs",
+                "ts": "templates-zero/odoo-api-key/syncs/project-tasks/1ded46efec0d19c73cf63455a8715ea2e406d2bc69ea14f6bee4b6e04013e154.ts"
+            }
         },
         {
             "type": "sync",
@@ -1273,7 +1297,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/odoo-api-key/syncs/sale-orders/24cab9c7bdcbc9f23e4af87122b65c7884766213d988c2420877e4c806307425.cjs",
+                "ts": "templates-zero/odoo-api-key/syncs/sale-orders/24cab9c7bdcbc9f23e4af87122b65c7884766213d988c2420877e4c806307425.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -20,36 +20,34 @@ interface FunctionListProps {
 }
 
 export const FunctionList: React.FC<FunctionListProps> = ({ title, columns = [], footer, empty, children }) => (
-    <div className="overflow-hidden rounded-ds-md border-ds-hairline border-border-default bg-surface-panel">
-        <table role="grid" className="w-full">
-            <thead>
-                <tr className="border-b-ds-hairline border-border-default bg-surface-canvas">
-                    <ColumnHead>{title}</ColumnHead>
-                    {columns.map((column) => (
-                        <ColumnHead key={column.header} className={column.className}>
-                            {column.header}
-                        </ColumnHead>
-                    ))}
+    <table role="grid" className="w-full">
+        <thead className="sticky top-0 z-10">
+            <tr className="bg-surface-canvas shadow-[inset_0_-1px_0_var(--color-border-default)]">
+                <ColumnHead>{title}</ColumnHead>
+                {columns.map((column) => (
+                    <ColumnHead key={column.header} className={column.className}>
+                        {column.header}
+                    </ColumnHead>
+                ))}
+            </tr>
+        </thead>
+        <tbody>
+            {empty ? (
+                <tr>
+                    <td colSpan={columns.length + 1}>{empty}</td>
                 </tr>
-            </thead>
-            <tbody>
-                {empty ? (
-                    <tr>
-                        <td colSpan={columns.length + 1}>{empty}</td>
-                    </tr>
-                ) : (
-                    children
-                )}
-            </tbody>
-            <tfoot>
-                <tr className="border-t-ds-hairline border-border-default">
-                    <td colSpan={columns.length + 1} className="px-3 py-2 type-text-regular-xs text-text-muted">
-                        {footer}
-                    </td>
-                </tr>
-            </tfoot>
-        </table>
-    </div>
+            ) : (
+                children
+            )}
+        </tbody>
+        <tfoot>
+            <tr className="border-t-ds-hairline border-border-default">
+                <td colSpan={columns.length + 1} className="px-3 py-2 type-text-regular-xs text-text-muted">
+                    {footer}
+                </td>
+            </tr>
+        </tfoot>
+    </table>
 );
 
 const ColumnHead: React.FC<{ className?: string | undefined; children: string }> = ({ className, children }) => (

@@ -96,7 +96,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/peopledatalabs/syncs/sync-companies/c49ab3b813acc6d6bb298cfa7cc9ea8acf247f2f46210aea34959da78ff1d4e4.cjs",
+                "ts": "templates-zero/peopledatalabs/syncs/sync-companies/c49ab3b813acc6d6bb298cfa7cc9ea8acf247f2f46210aea34959da78ff1d4e4.ts"
+            }
         },
         {
             "type": "sync",
@@ -218,7 +222,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/peopledatalabs/syncs/sync-job-postings/e2743c14313e16650a377566e0686b3925f09c76c500680f0f1003f6b9c54e0d.cjs",
+                "ts": "templates-zero/peopledatalabs/syncs/sync-job-postings/e2743c14313e16650a377566e0686b3925f09c76c500680f0f1003f6b9c54e0d.ts"
+            }
         },
         {
             "type": "sync",
@@ -347,7 +355,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/peopledatalabs/syncs/sync-people/24936fd70555240765c469e58fc8027016e1ff23bac9e2940a308857337996af.cjs",
+                "ts": "templates-zero/peopledatalabs/syncs/sync-people/24936fd70555240765c469e58fc8027016e1ff23bac9e2940a308857337996af.ts"
+            }
         }
     ],
     "onEventScripts": {

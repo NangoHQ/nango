@@ -299,7 +299,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/clicksend/syncs/sms-history/3c8ec6f5cba5c05c4e3b3dc9969fcf9f3b93fe09a833ac4a0356540603bb8c36.cjs",
+                "ts": "templates-zero/clicksend/syncs/sms-history/3c8ec6f5cba5c05c4e3b3dc9969fcf9f3b93fe09a833ac4a0356540603bb8c36.ts"
+            }
         }
     ],
     "onEventScripts": {

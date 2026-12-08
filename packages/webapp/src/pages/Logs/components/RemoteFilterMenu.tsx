@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-import { FilterMenu } from '@/components/ui/FilterMenu';
+import { FilterMenu, toggled } from '@/components/ui/FilterMenu';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useSearchFilters } from '../../../hooks/useLogs';
 import { useStore } from '../../../store';
@@ -11,9 +11,6 @@ import type { SearchFiltersCategory } from '@nangohq/types';
 const MAX_VALUES = 20;
 // The `limit` in the server's searchFilters controller; it returns no more than this and doesn't page.
 const SERVER_OPTIONS_LIMIT = 20;
-
-export const toggled = <T extends string>(selected: T[], value: T): T[] =>
-    selected.includes(value) ? selected.filter((v) => v !== value) : [...selected, value];
 
 export type RemoteFilterMenuProps = Pick<FilterMenuProps, 'trigger' | 'anchor' | 'open' | 'onOpenChange' | 'side' | 'focusSearchOnOpen' | 'onBack'> & {
     label: string;

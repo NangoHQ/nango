@@ -22,7 +22,7 @@ export interface ApiCatalogProvider {
 export type GetPublicCatalogProviders = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
     Method: 'GET';
-    Path: '/catalog/providers';
+    Path: '/catalog';
     Querystring: { search?: string; page?: number; limit?: number };
     Success: {
         data: ApiCatalogProvider[];
@@ -33,7 +33,7 @@ export type GetPublicCatalogProviders = ApiEndpoint<{
 export type GetPublicCatalogProvider = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
     Method: 'GET';
-    Path: '/catalog/providers/:provider';
+    Path: '/catalog/:provider';
     Params: { provider: string };
     Success: {
         data: ApiCatalogProvider;
@@ -71,7 +71,7 @@ export type ApiCatalogFunctionDetail = ApiCatalogSyncFunction | ApiCatalogToolFu
 export type GetPublicCatalogFunctions = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
     Method: 'GET';
-    Path: '/catalog/providers/:provider/functions';
+    Path: '/catalog/:provider/functions';
     Params: { provider: string };
     Querystring: { type?: ApiCatalogFunctionType; search?: string; page?: number; limit?: number };
     Success: {
@@ -83,7 +83,7 @@ export type GetPublicCatalogFunctions = ApiEndpoint<{
 export type GetPublicCatalogFunction = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
     Method: 'GET';
-    Path: '/catalog/providers/:provider/functions/:name';
+    Path: '/catalog/:provider/functions/:name';
     Params: { provider: string; name: string };
     Querystring: { type?: ApiCatalogFunctionType };
     Success: {

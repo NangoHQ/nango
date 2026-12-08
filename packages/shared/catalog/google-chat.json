@@ -57,7 +57,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-chat/syncs/sync-custom-emojis/c6c161ed3a392e2c9cd56de8b7c31c1a8e4aeca87d44a3dd47b7b020a5c1acbd.cjs",
+                "ts": "templates-zero/google-chat/syncs/sync-custom-emojis/c6c161ed3a392e2c9cd56de8b7c31c1a8e4aeca87d44a3dd47b7b020a5c1acbd.ts"
+            }
         },
         {
             "type": "sync",
@@ -150,7 +154,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-chat/syncs/sync-memberships/2f19bf8aa75b5ed2dc140175b25a56f4217ae75e0b008807696bc733961c6a47.cjs",
+                "ts": "templates-zero/google-chat/syncs/sync-memberships/2f19bf8aa75b5ed2dc140175b25a56f4217ae75e0b008807696bc733961c6a47.ts"
+            }
         },
         {
             "type": "sync",
@@ -204,7 +212,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-chat/syncs/sync-message-pins/3ed3b2bbdefbf9de4b812e1dd17d8524ffe4d8c7224a9e5aaeca250e88a48eb6.cjs",
+                "ts": "templates-zero/google-chat/syncs/sync-message-pins/3ed3b2bbdefbf9de4b812e1dd17d8524ffe4d8c7224a9e5aaeca250e88a48eb6.ts"
+            }
         },
         {
             "type": "sync",
@@ -306,7 +318,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-chat/syncs/sync-message-reactions/693986771db09d1d2a5c91b155d57fe50922afb4650ec9717828eb3caf8a6275.cjs",
+                "ts": "templates-zero/google-chat/syncs/sync-message-reactions/693986771db09d1d2a5c91b155d57fe50922afb4650ec9717828eb3caf8a6275.ts"
+            }
         },
         {
             "type": "sync",
@@ -449,7 +465,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-chat/syncs/sync-messages/a702c59ba45cb0606c669d9320b7fd1782ff779155c23433fe63eeb57ea9fca1.cjs",
+                "ts": "templates-zero/google-chat/syncs/sync-messages/a702c59ba45cb0606c669d9320b7fd1782ff779155c23433fe63eeb57ea9fca1.ts"
+            }
         },
         {
             "type": "sync",
@@ -501,7 +521,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-chat/syncs/sync-section-items/063557d379229ba1bd968b7b75e7cdb1c07380b99b99605bc3ab140cfac5c545.cjs",
+                "ts": "templates-zero/google-chat/syncs/sync-section-items/063557d379229ba1bd968b7b75e7cdb1c07380b99b99605bc3ab140cfac5c545.ts"
+            }
         },
         {
             "type": "sync",
@@ -558,7 +582,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-chat/syncs/sync-sections/46802492182c82e3303c7ac07060c1a4d6c0653710e83775342df9191f883d49.cjs",
+                "ts": "templates-zero/google-chat/syncs/sync-sections/46802492182c82e3303c7ac07060c1a4d6c0653710e83775342df9191f883d49.ts"
+            }
         },
         {
             "type": "sync",
@@ -657,7 +685,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-chat/syncs/sync-space-events/e0ad10f834f6af07eab27ca77f3ce81578a1ef7adfce73fd2ca612ae1ea604bf.cjs",
+                "ts": "templates-zero/google-chat/syncs/sync-space-events/e0ad10f834f6af07eab27ca77f3ce81578a1ef7adfce73fd2ca612ae1ea604bf.ts"
+            }
         },
         {
             "type": "sync",
@@ -746,7 +778,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-chat/syncs/sync-spaces/68b89b7f3d874ddd6de684cf9bb3efcf0e02b9f0eb5a14ce4fa90c718374c2fb.cjs",
+                "ts": "templates-zero/google-chat/syncs/sync-spaces/68b89b7f3d874ddd6de684cf9bb3efcf0e02b9f0eb5a14ce4fa90c718374c2fb.ts"
+            }
         }
     ],
     "onEventScripts": {

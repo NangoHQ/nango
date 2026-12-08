@@ -1,3 +1,65 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-articles` | Make community article records available with opening content, publication state, category, tags, images and moderation flags as exposed by the article collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-categories` | Make flat category and optional group-entry records available with names and display order for public visibility or a configured user's visibility. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversation-replies` | Make reply records for community conversations available, retaining parent identity, content, author, permalink and moderation states. Optional moderator visibility includes accessible trashed replies. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversations` | Make community conversation records available with opening content, category, author, activity and moderation metadata exposed by the conversation collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-idea-statuses` | Make configured idea status records available with type, default and visibility flags, display order and provider color values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ideas` | Make community idea records available with opening content, votes, assigned status, product-area values and moderation metadata exposed by the idea collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-updates` | Make product update records available with content, publication state, authorship, tags, media, and product area associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-public-tags` | Make the community's public tag dictionary available as identifier and name records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-question-replies` | Make replies to accessible community questions available with parent references, content, authorship, and moderation state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-questions` | Make community questions available with opening content, author and category references, accepted answer, and moderation state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-topics` | Make unified topic projections available with source content identity, content, authorship, category, product areas, engagement and moderation state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make community users available with identity, profile values, assigned role names and engagement information. | [Sync](/guides/syncs/sync-functions) |
+| `add-idea-vote` | Cast a vote for a community idea as an identified user. | [Tool](/guides/tools/customize-tools) |
+| `add-role-to-user` | Assign one existing community role to an existing user. | [Tool](/guides/tools/customize-tools) |
+| `create-article` | Create a draft article in a category, including optional poll, tags, featured image, and moderator settings. | [Tool](/guides/tools/customize-tools) |
+| `create-conversation` | Start a community conversation in a category with optional tags, poll and moderator settings. | [Tool](/guides/tools/customize-tools) |
+| `create-idea` | Submit a community idea as an author, with optional category, public tags, product areas and moderator settings. | [Tool](/guides/tools/customize-tools) |
+| `create-product-update` | Create a product update draft with content, optional media, labels, product areas, poll, and moderation settings. Publication is a separate action. | [Tool](/guides/tools/customize-tools) |
+| `create-question` | Ask a new community question in a category, optionally including tags, a poll, and moderator-only settings. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Register a community user with credentials and optional roles, SSO identities, and registration profile fields. | [Tool](/guides/tools/customize-tools) |
+| `delete-article` | Move an article into recoverable trash as a moderator. | [Tool](/guides/tools/customize-tools) |
+| `delete-conversation` | Place a community conversation in recoverable trash as a moderator. | [Tool](/guides/tools/customize-tools) |
+| `delete-question` | Place a question in trash as a moderator, removing its public visibility without requesting permanent deletion. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Delete an existing community user and anonymize content created by that user. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `get-article` | Get an article by private ID, optionally with moderator visibility and resolved embeds. | [Tool](/guides/tools/customize-tools) |
+| `get-category` | Get a category's name and display order by its known ID. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation` | Get a community conversation by private ID, optionally with moderator visibility or resolved embeds. | [Tool](/guides/tools/customize-tools) |
+| `get-idea` | Get an idea by private ID, optionally with moderator trash visibility and resolved embeds. | [Tool](/guides/tools/customize-tools) |
+| `get-product-update` | Get a product update by private ID, optionally resolving embeds or reading trashed content as a moderator. | [Tool](/guides/tools/customize-tools) |
+| `get-question` | Get a question and its moderation and answer state by private ID, with optional moderator context and embed rendering. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a community user by ID with profile, role and engagement information. | [Tool](/guides/tools/customize-tools) |
+| `get-user-by-identity` | Find one community user by an exact email, username, user ID or supported SSO identity field. | [Tool](/guides/tools/customize-tools) |
+| `list-articles` | Browse one page of community articles, ordered by most recent reply activity. | [Tool](/guides/tools/customize-tools) |
+| `list-categories` | Browse categories and optionally group entries visible to a community user, in display order. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-replies` | Browse one page of replies to a community conversation, optionally with moderator visibility and reply ordering. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | Browse one page of community conversations in descending last-reply activity order. | [Tool](/guides/tools/customize-tools) |
+| `list-idea-statuses` | Browse configured idea statuses in descending creation order. | [Tool](/guides/tools/customize-tools) |
+| `list-ideas` | Browse one page of community ideas in descending last-reply activity order. | [Tool](/guides/tools/customize-tools) |
+| `list-product-updates` | Browse one page of product updates, ordered by most recent reply activity. | [Tool](/guides/tools/customize-tools) |
+| `list-public-tags` | Browse one page of public tags, optionally matching a tag name. | [Tool](/guides/tools/customize-tools) |
+| `list-question-replies` | Browse one page of replies to a question, with sorting and optional moderator visibility. | [Tool](/guides/tools/customize-tools) |
+| `list-questions` | Browse one page of community questions ordered by most recent reply activity. | [Tool](/guides/tools/customize-tools) |
+| `list-topics` | Browse one page of unified community topics with category, product area, tag, type, identity, date and ordering filters. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | Browse one page of community users with role, badge, identity, join-date and activity-date filters. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-conversation` | Post a reply to a community conversation as an identified author, optionally highlighted by a moderator. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-idea` | Post a community reply to an idea as an author, optionally highlighted by a moderator. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-question` | Post a new reply to an existing question as a specified author, optionally highlighted by a moderator. | [Tool](/guides/tools/customize-tools) |
+| `restore-article` | Restore a trashed article using a moderator identity. | [Tool](/guides/tools/customize-tools) |
+| `restore-conversation` | Restore a community conversation from trash using a moderator identity. | [Tool](/guides/tools/customize-tools) |
+| `restore-question` | Restore a question from trash as a moderator without creating a replacement question. | [Tool](/guides/tools/customize-tools) |
+| `search-topics` | Search topic titles and content across the community, optionally restricting to trashed topics, categories, content types or tags. | [Tool](/guides/tools/customize-tools) |
+| `update-article-content` | Replace an article's opening post content without changing its title or other fields. Requires moderator authority. | [Tool](/guides/tools/customize-tools) |
+| `update-article-publication` | Publish a draft article using a moderator identity. | [Tool](/guides/tools/customize-tools) |
+| `update-article-title` | Replace an article title as a moderator without replacing its opening content. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation-content` | Replace a conversation's opening content as its author within the edit window, or as a moderator. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation-title` | Replace a conversation title using a moderator identity. | [Tool](/guides/tools/customize-tools) |
+| `update-idea-status` | Replace an idea's assigned status as a moderator. | [Tool](/guides/tools/customize-tools) |
+| `update-product-update-publication` | Publish an existing product update using a moderator identity. | [Tool](/guides/tools/customize-tools) |
+| `update-question-answer` | Select a reply as a question's accepted answer, replacing any previously selected answer. | [Tool](/guides/tools/customize-tools) |
+| `update-question-content` | Replace a question's opening content as its author within the edit window, or as a moderator. | [Tool](/guides/tools/customize-tools) |
+| `update-user-field` | Replace one supported community user identity or avatar field without replacing the rest of the profile. | [Tool](/guides/tools/customize-tools) |

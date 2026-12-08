@@ -176,8 +176,8 @@ async function renderLlmsTxt(documentation: NavGroup, apiOverview: NavGroup, cha
         `API and integration catalog: ${baseUrl}/api-catalog.txt`,
         '',
         'Use provider URLs by replacing `{slug}` with a slug from the API catalog:',
-        `- Main provider page: ${baseUrl}/integrations/all/{slug}.md or ${baseUrl}/api-integrations/{slug}.md`,
-        `- Connect guide when available: ${baseUrl}/integrations/all/{slug}/connect.md or ${baseUrl}/api-integrations/{slug}/connect.md`,
+        `- Main provider page: ${baseUrl}/api-integrations/{slug}.md`,
+        `- Connect guide when available: ${baseUrl}/api-integrations/{slug}/connect.md`,
         ''
     ];
 
@@ -295,7 +295,7 @@ async function buildCatalog(routes: string[]): Promise<CatalogEntry[]> {
         const providerConfig = resolveProviderCatalogConfig(provider);
         const providerDocsRoute = provider?.docs ? urlToDocsRoute(provider.docs) : undefined;
         const navRoute = navRoutesBySlug.get(slug);
-        const routeWithFile = routeForExistingProviderPage(providerDocsRoute ?? navRoute ?? `integrations/all/${slug}`, slug);
+        const routeWithFile = routeForExistingProviderPage(providerDocsRoute ?? navRoute ?? `api-integrations/${slug}`, slug);
         const meta = await readPageMeta(routeWithFile);
         const existingConnectRoute = routeForExistingOptionalPage(routeWithFile, 'connect');
         const providerConnectRoute = provider?.docs_connect ? urlToDocsRoute(provider.docs_connect) : undefined;
@@ -356,8 +356,8 @@ function renderApiCatalog(catalog: CatalogEntry[]): string {
         `Provider count: ${catalog.length}`,
         '',
         'URL patterns:',
-        `- Main provider page: ${baseUrl}/integrations/all/{slug}.md or ${baseUrl}/api-integrations/{slug}.md`,
-        `- Connect guide when available: ${baseUrl}/integrations/all/{slug}/connect.md or ${baseUrl}/api-integrations/{slug}/connect.md`,
+        `- Main provider page: ${baseUrl}/api-integrations/{slug}.md`,
+        `- Connect guide when available: ${baseUrl}/api-integrations/{slug}/connect.md`,
         '',
         renderCatalogTable(catalog),
         ''
@@ -444,10 +444,6 @@ function urlToDocsRoute(url: string): string | undefined {
 }
 
 function providerSlugFromRoute(route: string): string | undefined {
-    if (route.startsWith('integrations/all/')) {
-        return route.split('/')[2];
-    }
-
     if (route.startsWith('api-integrations/')) {
         return route.split('/')[1];
     }
@@ -461,7 +457,7 @@ function isProviderRoute(route: string): boolean {
 
 function routeForExistingProviderPage(route: string, slug: string): string {
     const directRoute = stripKnownExtension(route);
-    const fallbackRoutes = [`integrations/all/${slug}`, `api-integrations/${slug}`];
+    const fallbackRoutes = [`api-integrations/${slug}`];
 
     for (const candidate of unique([directRoute, ...fallbackRoutes])) {
         if (fileExistsSync(routeToFilePath(candidate))) {

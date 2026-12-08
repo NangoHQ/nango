@@ -366,7 +366,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ukg-pro/syncs/unified-employees/92b55432885f06234a346c14e092f2eeffd0c612a3519ea41648e047e3aa09ff.cjs",
+                "ts": "templates-zero/ukg-pro/syncs/unified-employees/92b55432885f06234a346c14e092f2eeffd0c612a3519ea41648e047e3aa09ff.ts"
+            }
         }
     ],
     "onEventScripts": {

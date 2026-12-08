@@ -167,7 +167,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/circleback/syncs/sync-action-items/961adadd62460bc09ff9cc6d472cd66fdf02741bf43975ce73e2d743e1ead032.cjs",
+                "ts": "templates-zero/circleback/syncs/sync-action-items/961adadd62460bc09ff9cc6d472cd66fdf02741bf43975ce73e2d743e1ead032.ts"
+            }
         },
         {
             "type": "sync",
@@ -334,7 +338,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/circleback/syncs/sync-calendar-events/7d417381130ec12942dc6efc49d69e9a9f55b143351b9963c486bba992c1648b.cjs",
+                "ts": "templates-zero/circleback/syncs/sync-calendar-events/7d417381130ec12942dc6efc49d69e9a9f55b143351b9963c486bba992c1648b.ts"
+            }
         },
         {
             "type": "sync",
@@ -412,7 +420,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/circleback/syncs/sync-meeting-transcripts/6ce6699e48659a5ebe18ae4c54ecfdd2c1eeb5fe3cfc65c158995e31b38b62b6.cjs",
+                "ts": "templates-zero/circleback/syncs/sync-meeting-transcripts/6ce6699e48659a5ebe18ae4c54ecfdd2c1eeb5fe3cfc65c158995e31b38b62b6.ts"
+            }
         },
         {
             "type": "sync",
@@ -922,7 +934,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/circleback/syncs/sync-meetings/97e6978e39e40d61445e31704bb0522453d763bec49d31d3bceec4b00c9aa1d1.cjs",
+                "ts": "templates-zero/circleback/syncs/sync-meetings/97e6978e39e40d61445e31704bb0522453d763bec49d31d3bceec4b00c9aa1d1.ts"
+            }
         },
         {
             "type": "sync",
@@ -1056,7 +1072,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/circleback/syncs/sync-people/64898c2e88aa89240f7e8c8b5044eed071a927a1e29e9e28ffcf0230b475509f.cjs",
+                "ts": "templates-zero/circleback/syncs/sync-people/64898c2e88aa89240f7e8c8b5044eed071a927a1e29e9e28ffcf0230b475509f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1108,7 +1128,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/circleback/syncs/sync-tags/41148cec7ed8a0de0018f390a9d44169f262c3a478561bb9042b179d61f506f0.cjs",
+                "ts": "templates-zero/circleback/syncs/sync-tags/41148cec7ed8a0de0018f390a9d44169f262c3a478561bb9042b179d61f506f0.ts"
+            }
         }
     ],
     "onEventScripts": {

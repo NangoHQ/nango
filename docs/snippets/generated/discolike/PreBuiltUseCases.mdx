@@ -1,3 +1,63 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-companies` | Make indexed company intelligence available as domain-keyed records with modeled classification, contact channels and date-only observations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make indexed professional contacts available with employer context, professional attributes, channels and existing verification state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-llm-integrations` | Make organization LLM integration configuration and model capabilities available as non-secret records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-prospecting-runs` | Make organization prospecting run summaries, lifecycle state, targets and high-level outcome counts available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-saved-queries` | Make saved queries that have domains available as records, including names, tags, source parameters, domain values and provider counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-search-providers` | Make the organization's search-provider integration configurations available as records, excluding plaintext and encrypted credentials. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-email-finding-jobs` | Submit up to 500 email-finding jobs, optionally writing verdicts to saved-query contact rows. | [Tool](/guides/tools/customize-tools) |
+| `batch-enrich-companies` | Append selected datasets to up to 100 explicit company domains. | [Tool](/guides/tools/customize-tools) |
+| `batch-match-contacts` | Submit up to 10000 identities for asynchronous contact matching, with optional credit-bearing enrichment. | [Tool](/guides/tools/customize-tools) |
+| `batch-validate-domains-against-icp` | Submit up to 10,000 domains in one asynchronous ICP-validation task with shared profile, context, and provider choices. | [Tool](/guides/tools/customize-tools) |
+| `cancel-prospecting-run` | Stop scheduling new work for a prospecting run while retaining completed results and incurred charges. | [Tool](/guides/tools/customize-tools) |
+| `cancel-task` | Attempt to stop an ongoing matching, segmentation or DiscoGen task without promising rollback of completed work or charges. | [Tool](/guides/tools/customize-tools) |
+| `count-companies` | Estimate the number of companies matching website and firmographic filters without retrieving profiles. | [Tool](/guides/tools/customize-tools) |
+| `count-contacts` | Estimate the contact audience matching semantic and structured professional criteria. | [Tool](/guides/tools/customize-tools) |
+| `create-account` | Create a DiscoLike account for a human using their work email, creating or joining an organization and sending the owner a confirmation email. | [Tool](/guides/tools/customize-tools) |
+| `create-company-research-task` | Submit a prompt against company context for one to 1000 domains and return a research task descriptor. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-discovery-task` | Submit generated contact discovery at up to 1000 domains using native extraction or configured LLM/search integrations. Candidate identities may be hallucinated. | [Tool](/guides/tools/customize-tools) |
+| `create-crm-contact-exclusion-task` | Queue CRM email-to-contact-ID resolution and write matched contacts to a saved exclusion list. | [Tool](/guides/tools/customize-tools) |
+| `create-domain-segmentation` | Submit domains and/or saved-query domains for asynchronous similarity clustering into topic segments. | [Tool](/guides/tools/customize-tools) |
+| `create-domain-segmentation-from-file` | Submit a CSV or Excel company-domain file for asynchronous similarity clustering into up to 100 topic segments. | [Tool](/guides/tools/customize-tools) |
+| `create-exclusion-list` | Create a named exclusion-list saved query containing domains, persona identifiers, and optional organization tags. | [Tool](/guides/tools/customize-tools) |
+| `create-llm-integration` | Create an organization LLM provider integration using a provider credential and default model. | [Tool](/guides/tools/customize-tools) |
+| `create-saved-query` | Save result rows and their custom columns as a named reusable query with its originating action and optional reconstruction parameters. | [Tool](/guides/tools/customize-tools) |
+| `delete-llm-integration` | Delete one organization LLM provider integration. | [Tool](/guides/tools/customize-tools) |
+| `delete-prospecting-run` | Delete a prospecting run's chat, cancelling unfinished work first and removing the run from list and get. | [Tool](/guides/tools/customize-tools) |
+| `delete-saved-query` | Delete a saved query or exclusion list identified by its query ID within the caller's client domain. | [Tool](/guides/tools/customize-tools) |
+| `delete-search-provider` | Delete one organization search-provider integration. No restoration operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `extract-web-page` | Extract ordinary readable text and detected language from a page URL or domain's HTTPS homepage. | [Tool](/guides/tools/customize-tools) |
+| `get-api-usage` | Get current and historical API usage, spending limits, credit balances, and recent billable events, keeping estimated third-party spend separate from DiscoLike charges. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a company's firmographic profile by domain, preserving modeled classifications and calendar-date meanings. | [Tool](/guides/tools/customize-tools) |
+| `get-company-growth` | Get a company's quarterly digital footprint scores, subdomain counts, and recent growth rates. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Look up one contact by exact contact ID, email, or LinkedIn profile identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-crm-authorization-link` | Obtain a URL for user authorization of a CRM connection; this does not complete authorization. | [Tool](/guides/tools/customize-tools) |
+| `get-domain-score` | Get a domain's digital-footprint score, calculation parameters, and first certificate-registration date. | [Tool](/guides/tools/customize-tools) |
+| `get-email-job` | Inspect one email finding or verification job; polling can finalize its batch and billing. | [Tool](/guides/tools/customize-tools) |
+| `get-llm-integration` | Get one organization LLM integration's non-secret configuration and model capabilities. | [Tool](/guides/tools/customize-tools) |
+| `get-search-provider` | Get one organization search-provider configuration by its integration ID, excluding credentials. | [Tool](/guides/tools/customize-tools) |
+| `get-task-status` | Get the current status, progress, and available results of a segmentation, company-match, contact-match, or DiscoGen task. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | Browse one page of indexed companies without semantic lookalike criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | Browse one page of indexed contact summaries, optionally limited to employers. | [Tool](/guides/tools/customize-tools) |
+| `list-domain-redirects` | List recorded domain redirects to or from a specified domain, including source and destination hostnames. | [Tool](/guides/tools/customize-tools) |
+| `list-llm-integrations` | List organization LLM integrations, their default selection, model capabilities, and available cost estimates without exposing credentials. | [Tool](/guides/tools/customize-tools) |
+| `list-prospecting-runs` | List one page of the organization's recent prospecting runs, newest first. | [Tool](/guides/tools/customize-tools) |
+| `list-public-domain-links` | Find domains related to a domain through shared public email, social, or phone information. | [Tool](/guides/tools/customize-tools) |
+| `list-saved-queries` | List one page of saved queries that have domains, optionally filtered by action and any matching tag. | [Tool](/guides/tools/customize-tools) |
+| `list-search-models` | List available search models with their provider keys and per-query USD costs. | [Tool](/guides/tools/customize-tools) |
+| `list-subsidiary-relationships` | List certificate-derived parent and subsidiary relationships for a domain, including linkage evidence and scores. | [Tool](/guides/tools/customize-tools) |
+| `list-vendor-relationships` | List vendor/client domain relationships and implementation FQDN evidence from the Vendor Integration Dataset. | [Tool](/guides/tools/customize-tools) |
+| `match-company` | Find business domain profiles matching a company name, optionally using phone and location context, ranked by relevance. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Find relevance-ranked company profiles by semantic descriptions, lookalike domains, website text and firmographic criteria; return one page. | [Tool](/guides/tools/customize-tools) |
+| `search-contacts` | Find one page of professional contacts by semantic descriptions, roles, person/employer filters and channel requirements. | [Tool](/guides/tools/customize-tools) |
+| `search-contacts-by-company` | Find contacts grouped with employer information; net-new contacts and company profiles are billed. | [Tool](/guides/tools/customize-tools) |
+| `send-prospecting-message` | Send text or structured intake answers to a prospecting run, optionally targeting a specific question. | [Tool](/guides/tools/customize-tools) |
+| `update-default-llm-integration` | Select the organization's default LLM integration. | [Tool](/guides/tools/customize-tools) |
+| `update-llm-integration` | Partially update an organization LLM integration, preserving omitted configuration and optionally replacing its credential. | [Tool](/guides/tools/customize-tools) |
+| `update-prospecting-run` | Rename a prospecting chat or change its manual/automatic checkpoint mode in an active status. | [Tool](/guides/tools/customize-tools) |
+| `update-search-provider` | Modify selected configuration fields of an existing search-provider integration while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-search-provider-default` | Make a configured search provider the organization default, or clear its default flag without deleting the integration. | [Tool](/guides/tools/customize-tools) |
+| `validate-domain-against-icp` | Submit one domain for asynchronous validation against an ideal customer profile, using an organization LLM integration or the native ICP-fit model. | [Tool](/guides/tools/customize-tools) |

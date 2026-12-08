@@ -24,10 +24,10 @@ import { postPublicSignatureAuthorization } from './controllers/auth/postSignatu
 import { postPublicTbaAuthorization } from './controllers/auth/postTba.js';
 import { postPublicTwoStepAuthorization } from './controllers/auth/postTwoStep.js';
 import { postPublicUnauthenticated } from './controllers/auth/postUnauthenticated.js';
-import { getPublicCatalogProvider } from './controllers/catalog/providers/getProvider.js';
-import { getPublicCatalogProviders } from './controllers/catalog/providers/getProviders.js';
-import { getPublicCatalogFunction } from './controllers/catalog/providers/provider/functions/getFunction.js';
-import { getPublicCatalogFunctions } from './controllers/catalog/providers/provider/functions/getFunctions.js';
+import { getPublicCatalogProviders } from './controllers/catalog/getProviders.js';
+import { getPublicCatalogFunction } from './controllers/catalog/provider/functions/getFunction.js';
+import { getPublicCatalogFunctions } from './controllers/catalog/provider/functions/getFunctions.js';
+import { getPublicCatalogProvider } from './controllers/catalog/provider/getProvider.js';
 import { postCliTelemetry } from './controllers/cli/postTelemetry.js';
 import { getClientMetadata } from './controllers/clientMetadata/environmentUuid/getClientMetadata.js';
 import configController from './controllers/config.controller.js';
@@ -185,6 +185,22 @@ const sandboxTokenOnly: RequestHandler = (_req, res, next) => {
     next();
 };
 
+const connectUiOrigin = new URL(connectUrl).origin;
+
+function getRequestSource(req: Request): 'connect_ui' | 'cli' | 'node_client' | 'unknown' {
+    if (req.get('origin') === connectUiOrigin) {
+        return 'connect_ui';
+    }
+    const userAgent = req.get('user-agent') ?? '';
+    if (userAgent.startsWith('nango-cli/')) {
+        return 'cli';
+    }
+    if (userAgent.startsWith('nango-node-client/')) {
+        return 'node_client';
+    }
+    return 'unknown';
+}
+
 function trackDeprecatedPublicEndpoint(endpoint: string, isInternal?: (req: Request) => boolean): RequestHandler {
     return (req, res, next) => {
         const { account, environment } = res.locals as RequestLocals;
@@ -193,6 +209,7 @@ function trackDeprecatedPublicEndpoint(endpoint: string, isInternal?: (req: Requ
                 accountId: account.id,
                 environmentId: environment.id,
                 endpoint,
+                source: getRequestSource(req),
                 ...(isInternal && { internal: isInternal(req) ? 'true' : 'false' })
             });
         }
@@ -305,16 +322,36 @@ publicAPI.route('/auth/unauthenticated/:providerConfigKey').post(connectSessionO
 publicAPI.route('/webhook/:environmentUuid/:providerConfigKey').post(webhookIngressRateLimit, postWebhook).get(webhookIngressRateLimit, postWebhook);
 
 publicAPI.use('/catalog', jsonContentTypeMiddleware);
-publicAPI.route('/catalog/providers').get(envAuth, withEnvironmentTarget, getPublicCatalogProviders);
-publicAPI.route('/catalog/providers/:provider').get(envAuth, withEnvironmentTarget, getPublicCatalogProvider);
-publicAPI.route('/catalog/providers/:provider/functions').get(envAuth, withEnvironmentTarget, getPublicCatalogFunctions);
-publicAPI.route('/catalog/providers/:provider/functions/:name').get(envAuth, withEnvironmentTarget, getPublicCatalogFunction);
+publicAPI.route('/catalog').get(envAuth, withEnvironmentTarget, getPublicCatalogProviders);
+publicAPI.route('/catalog/:provider').get(envAuth, withEnvironmentTarget, getPublicCatalogProvider);
+publicAPI.route('/catalog/:provider/functions').get(envAuth, withEnvironmentTarget, getPublicCatalogFunctions);
+publicAPI.route('/catalog/:provider/functions/:name').get(envAuth, withEnvironmentTarget, getPublicCatalogFunction);
 
 publicAPI.use('/providers', jsonContentTypeMiddleware);
-publicAPI.route('/providers').get(connectSessionOrEnvAuth, withEnvironmentTarget, acceptLanguageMiddleware, getPublicProviders);
-publicAPI.route('/providers/:provider').get(connectSessionOrEnvAuth, withEnvironmentTarget, acceptLanguageMiddleware, getPublicProvider);
-publicAPI.route('/providers/:provider/templates').get(envAuth, withEnvironmentTarget, getPublicProviderTemplates);
-publicAPI.route('/providers/:provider/templates/:name/code').get(envAuth, withEnvironmentTarget, catalogCodeRateLimit, getPublicProviderTemplateCode);
+publicAPI
+    .route('/providers')
+    .get(connectSessionOrEnvAuth, withEnvironmentTarget, acceptLanguageMiddleware, trackDeprecatedPublicEndpoint('GET /providers'), getPublicProviders);
+publicAPI
+    .route('/providers/:provider')
+    .get(
+        connectSessionOrEnvAuth,
+        withEnvironmentTarget,
+        acceptLanguageMiddleware,
+        trackDeprecatedPublicEndpoint('GET /providers/:provider'),
+        getPublicProvider
+    );
+publicAPI
+    .route('/providers/:provider/templates')
+    .get(envAuth, withEnvironmentTarget, trackDeprecatedPublicEndpoint('GET /providers/:provider/templates'), getPublicProviderTemplates);
+publicAPI
+    .route('/providers/:provider/templates/:name/code')
+    .get(
+        envAuth,
+        withEnvironmentTarget,
+        trackDeprecatedPublicEndpoint('GET /providers/:provider/templates/:name/code'),
+        catalogCodeRateLimit,
+        getPublicProviderTemplateCode
+    );
 
 publicAPI.use('/environments', jsonContentTypeMiddleware);
 publicAPI.route('/environments').get(apiAuth, can('account:environments:list'), getPublicEnvironments);

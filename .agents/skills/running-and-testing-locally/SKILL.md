@@ -130,6 +130,21 @@ The env var is the flag key uppercased with dashes as underscores. Keys live in 
 
 **`NANGO_CLOUD=true` silently disables all of this** — `buildProvider` falls back to noop, so every flag reads its default. The only sign is one startup line: `NANGO_FLAG_PROVIDER=env is not supported on cloud; using noop provider`. Leave `NANGO_CLOUD` unset locally (it defaults to false); setting it true also flips CORS, admin routes, secret-key lookup, file storage and log format. The unset default shows the classic getting-started dashboard ([NAN-6919](https://linear.app/nango/issue/NAN-6919)).
 
+### Free self-hosted mode locally
+
+To check what a free self-hosted instance sees (`isHosted`, no plan), start the server with:
+
+```bash
+set -a; source .env; set +a
+SERVER_RUN_MODE=DOCKERIZED NANGO_DB_HOST=localhost NANGO_PUBLIC_SERVER_URL=http://localhost:3000 npm run dev:watch:web
+```
+
+- `SERVER_RUN_MODE=DOCKERIZED` turns off `isLocal`, which makes the server free self-hosted.
+- It also points the database at the `nango-db` hostname, so `NANGO_DB_HOST=localhost` points it back.
+- Without `.env` exported into the shell, the server dies at boot with `A previously set NANGO_ENCRYPTION_KEY has been removed`.
+- CORS only trusts any localhost port in local mode. `NANGO_PUBLIC_SERVER_URL` adds the dashboard's origin to the allowlist.
+- Confirm it took: `curl -s localhost:3003/env.js | grep isHosted` prints `true`.
+
 ### PostHog locally
 
 A local stack sends no analytics. To test an event, point the server and dashboard at the **Nango Dev** PostHog project, restart the server, and hard-refresh the dashboard (`/env.js` is cached for an hour):

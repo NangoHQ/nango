@@ -1,3 +1,75 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-applicants` | Make applicant profiles and their recruitment-position and stage references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-document-categories` | Make company document categories and provider-reported category document counts available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employee-compensations` | Make active employees' compensation information available as employee-keyed bundles, preserving effective dates, monetary quantities and pay periods. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employee-custom-fields` | Make each active employee's custom-field definitions, choices and values available as an employee-keyed dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employee-time-off-balances` | Replicate policy-level time off balances for a configured employee. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employees` | Make current active and terminated employee profiles available as a replicated employee dataset, retaining company-scoped identity and lifecycle status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-individual-time-off-allowances` | Replicate employee-level time off allowance reports with each policy's quantity, unit and carryover. | [Sync](/guides/syncs/sync-functions) |
+| `sync-kit-days` | Replicate KIT day records for a configured employee and time off policy. | [Sync](/guides/syncs/sync-functions) |
+| `sync-offboarding-task-categories` | Replicate the company's offboarding task categories. | [Sync](/guides/syncs/sync-functions) |
+| `sync-onboarding-task-categories` | Replicate the company's onboarding task categories. | [Sync](/guides/syncs/sync-functions) |
+| `sync-positions` | Replicate company job positions with titles, descriptions and codes, separately from recruitment vacancies. | [Sync](/guides/syncs/sync-functions) |
+| `sync-quarterly-goal-progress` | Replicate the provider-selected quarterly goal progress report as one company report record containing overall metrics and company, team and individual detail sections. | [Sync](/guides/syncs/sync-functions) |
+| `sync-recruitment-positions` | Make company recruitment positions and their detailed lifecycle and organizational references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Make company teams and any supplied management and membership references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-termination-reasons` | Make the company's configured employee termination reasons available as replicated reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-time-off-policies` | Replicate company time off policies, including their exact allowance quantities and detailed boolean request configuration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-time-off-requests` | Replicate time off requests with employee and policy references, statuses, date-only leave boundaries, partial-day indicators and additional answers. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-clocked-time` | Record clock-in and clock-out entries for up to 20 employee-days in one native clocking request, optionally overriding existing entries for those days. | [Tool](/guides/tools/customize-tools) |
+| `cancel-kit-day` | Cancel an existing KIT day record without representing the action as deletion of the associated leave. | [Tool](/guides/tools/customize-tools) |
+| `create-applicant` | Create an applicant for a recruitment position, optionally recording a referral, uploading an attachment and requesting a thank-you email. | [Tool](/guides/tools/customize-tools) |
+| `create-clocked-time` | Record clock-in and clock-out entries for one employee on one timesheet day, optionally replacing that day's existing clocked entries. | [Tool](/guides/tools/customize-tools) |
+| `create-employee` | Create an employee with an email address, name, optional work start date, and optional welcome email. | [Tool](/guides/tools/customize-tools) |
+| `create-kit-day` | Create a KIT day record in an employee's leave, for one date or a date range. | [Tool](/guides/tools/customize-tools) |
+| `create-offboarding-task` | Create an offboarding task configuration in a category, with a due-day offset before an employee's last working day and default assignment. Configuration authority may be required. | [Tool](/guides/tools/customize-tools) |
+| `create-onboarding-task` | Create an onboarding task configuration in a category, with relative start/due days and default assignment. This is configuration, not assignment to a specified new starter; configuration authority may be required. | [Tool](/guides/tools/customize-tools) |
+| `create-time-off-request` | Create an employee's full-day, partial-day, timed or multi-day time off request under a selected policy. | [Tool](/guides/tools/customize-tools) |
+| `export-appointments-to-vikarina` | Request the configured Sage HR-to-Vikarina transfer of employee appointment and position-change information, optionally restricted by dates. | [Tool](/guides/tools/customize-tools) |
+| `export-bank-accounts-to-vikarina` | Request the configured transfer of employee bank-account custom-field information from Sage HR to Vikarina. | [Tool](/guides/tools/customize-tools) |
+| `export-bonuses-to-vikarina` | Request the configured transfer of one-time bonus information from Sage HR to Vikarina, optionally selected by dates. | [Tool](/guides/tools/customize-tools) |
+| `export-contract-information-to-vikarina` | Request the configured transfer of employee contract and related custom-field information from Sage HR to Vikarina. | [Tool](/guides/tools/customize-tools) |
+| `export-employee-terminations-to-vikarina` | Request the configured transfer of employee termination information from Sage HR to Vikarina, optionally selected by dates. | [Tool](/guides/tools/customize-tools) |
+| `export-leaves-to-vikarina` | Request the configured transfer of employee leave information from Sage HR to Vikarina, optionally selected by dates. | [Tool](/guides/tools/customize-tools) |
+| `export-new-starters-to-vikarina` | Request the configured transfer of new-starter employee information from Sage HR to Vikarina, optionally selected by dates. | [Tool](/guides/tools/customize-tools) |
+| `export-organization-structure-to-vikarina` | Request the configured transfer of employee organizational structure and cost-center custom-field information from Sage HR to Vikarina. | [Tool](/guides/tools/customize-tools) |
+| `export-positions-to-vikarina` | Request the configured transfer of job-position information from Sage HR to Vikarina. | [Tool](/guides/tools/customize-tools) |
+| `export-salaries-to-vikarina` | Request the configured transfer of salary information from Sage HR to Vikarina, optionally selected by dates. | [Tool](/guides/tools/customize-tools) |
+| `export-timesheets-to-vikarina` | Request the configured transfer of employee time-schedule and timesheet information from Sage HR to Vikarina, optionally selected by dates. | [Tool](/guides/tools/customize-tools) |
+| `export-unused-vacation-days-to-vikarina` | Request the configured transfer of employee unused-vacation-day information from Sage HR to Vikarina. | [Tool](/guides/tools/customize-tools) |
+| `get-applicant` | Get a recruitment applicant's profile and current recruitment references. | [Tool](/guides/tools/customize-tools) |
+| `get-employee` | Get one active or terminated employee's profile, including available contact information and optional active-employee assignment histories. | [Tool](/guides/tools/customize-tools) |
+| `get-employee-time-off-balances` | Get used and available time off amounts for each policy assigned to an employee. | [Tool](/guides/tools/customize-tools) |
+| `get-quarterly-goal-progress` | Get the overall quarterly performance summary for company, individual and team goals. | [Tool](/guides/tools/customize-tools) |
+| `get-recruitment-position` | Get the details and lifecycle state of one recruitment position. | [Tool](/guides/tools/customize-tools) |
+| `get-time-off-policy` | Get a time off policy's allowance, accrual and request configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-applicant-actions` | List one page of an applicant's recruitment-pipeline history, newest first. | [Tool](/guides/tools/customize-tools) |
+| `list-applicants` | List one page of applicants for a recruitment position, optionally restricted to a pipeline stage. | [Tool](/guides/tools/customize-tools) |
+| `list-document-categories` | List company document categories and their provider-reported document counts. | [Tool](/guides/tools/customize-tools) |
+| `list-employee-compensations` | Read one provider page of compensation entries for an employee, including dates, amount, currency, period, category and comments. | [Tool](/guides/tools/customize-tools) |
+| `list-employee-custom-fields` | List an employee's custom-field definitions, available choices, and current values. | [Tool](/guides/tools/customize-tools) |
+| `list-employees` | List one page of active or terminated employees in the connected company. | [Tool](/guides/tools/customize-tools) |
+| `list-individual-time-off-allowances` | Get one page of employee allowance report rows, optionally filtered by employees, locations or teams. | [Tool](/guides/tools/customize-tools) |
+| `list-kit-days` | List keeping-in-touch (KIT) day records for one employee and time off policy. | [Tool](/guides/tools/customize-tools) |
+| `list-offboarding-task-categories` | List the categories available for offboarding task configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-onboarding-task-categories` | List the categories available for onboarding task configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-out-of-office-employees` | List employee absence entries for a calendar date, defaulting to the provider's today. | [Tool](/guides/tools/customize-tools) |
+| `list-positions` | List one page of company job positions with titles, descriptions and codes. These are not recruitment vacancies. | [Tool](/guides/tools/customize-tools) |
+| `list-quarterly-company-goals` | List the provider's quarterly company-goal progress report with goal titles and actual/to-date metrics. | [Tool](/guides/tools/customize-tools) |
+| `list-quarterly-individual-goals` | List quarterly goal progress grouped by individual, preserving group metrics and nested goal rows. | [Tool](/guides/tools/customize-tools) |
+| `list-quarterly-team-goals` | List quarterly goal progress grouped by team, including group metrics and goal rows. | [Tool](/guides/tools/customize-tools) |
+| `list-recruitment-positions` | Browse one page of recruitment positions, optionally filtered by status, hiring managers, groups and locations. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List one provider-sized page of teams in the connected company. | [Tool](/guides/tools/customize-tools) |
+| `list-termination-reasons` | List one provider-sized page of the company's configured employee termination reasons. | [Tool](/guides/tools/customize-tools) |
+| `list-time-off-policies` | List time off policies with their units, allowance values and accrual settings. | [Tool](/guides/tools/customize-tools) |
+| `list-time-off-requests` | List one page of time off requests for a calendar-date window, defaulting to the provider's current month. | [Tool](/guides/tools/customize-tools) |
+| `update-employee` | Modify selected employee profile fields, reporting and assignment references, approvers, or assigned leave types. | [Tool](/guides/tools/customize-tools) |
+| `update-employee-custom-field` | Replace one employee's custom-field value with ordinary text or a complete list of tags. | [Tool](/guides/tools/customize-tools) |
+| `update-employee-to-terminated` | Record an employee termination with a last working day, termination reason, and optional comments. | [Tool](/guides/tools/customize-tools) |
+| `update-kit-day-to-approved` | Approve an existing KIT day record using the connection's approval authority. | [Tool](/guides/tools/customize-tools) |
+| `update-kit-day-to-declined` | Decline an existing KIT day record using the connection's decision authority. | [Tool](/guides/tools/customize-tools) |
+| `update-time-off-policy-kit-configuration` | Replace the KIT-enabled flag and maximum KIT-day quantity for an event-based time off policy. Requires policy-configuration authority. | [Tool](/guides/tools/customize-tools) |
+| `upload-document` | Upload a document visible only to the designated employee, optionally assigning a category and requesting an email notification. | [Tool](/guides/tools/customize-tools) |

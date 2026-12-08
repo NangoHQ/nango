@@ -1,3 +1,22 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-call-tags` | Make organization call tags available as records with their display names, descriptions and groups. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calls` | Make public organization calls available with their transcript, summary, ungrouped insight moments, participants, CRM references, tags and saved snippets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-forecast-submissions` | Make historic forecast submissions available as frozen records, retaining resubmissions, monetary categories and opted-in deal snapshots. | [Sync](/guides/syncs/sync-functions) |
+| `sync-playbook-versions` | Make organization playbook versions available as records containing their parent playbook, creation time, content and returned metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-playbooks` | Make non-deleted organization playbooks available with their latest content when a version exists. | [Sync](/guides/syncs/sync-functions) |
+| `get-call` | Get one call's details, transcript, summary, insights, participants, CRM references and temporary media link. | [Tool](/guides/tools/customize-tools) |
+| `get-call-media` | Get a call's temporary recording URL and whether it is audio or video. | [Tool](/guides/tools/customize-tools) |
+| `get-forecasting-config` | Get the organization's forecasting periods, visible categories, active boards and current-period live quotas. | [Tool](/guides/tools/customize-tools) |
+| `get-playbook` | Get a playbook with its latest version's content and version identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-playbook-version` | Get the content and playbook metadata returned for one specified playbook version. | [Tool](/guides/tools/customize-tools) |
+| `join-call` | Request a recording bot to join a meeting URL. Recording and subsequent processing continue after this tool returns. | [Tool](/guides/tools/customize-tools) |
+| `list-call-snippets` | List a call's saved snippets, with time ranges, temporary media links and range-filtered transcript turns. | [Tool](/guides/tools/customize-tools) |
+| `list-call-tags` | List all call tags for the organization, oldest first. | [Tool](/guides/tools/customize-tools) |
+| `list-calls` | List one page of the organization's public calls, with optional participant, title, time and tag filters. Private calls are excluded. | [Tool](/guides/tools/customize-tools) |
+| `list-forecast-submissions` | List one page of historic forecast submissions, including resubmissions, with optional frozen deal snapshots. | [Tool](/guides/tools/customize-tools) |
+| `list-playbook-versions` | List all versions of one playbook, newest version creation first. | [Tool](/guides/tools/customize-tools) |
+| `list-playbooks` | List one page of non-deleted organization playbooks, newest playbook creation first. | [Tool](/guides/tools/customize-tools) |
+| `test-connection` | Check whether the configured API key can access Glyphic's authenticated ping endpoint. | [Tool](/guides/tools/customize-tools) |

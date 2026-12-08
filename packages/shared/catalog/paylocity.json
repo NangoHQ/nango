@@ -67,7 +67,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/paylocity/syncs/users/0e888872b67296d6c7ba1e1d06ac5f856b3dafc9d065842eb4dd429cf7597e8f.cjs",
+                "ts": "templates-zero/paylocity/syncs/users/0e888872b67296d6c7ba1e1d06ac5f856b3dafc9d065842eb4dd429cf7597e8f.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -13,7 +13,7 @@ import { useCurrentPlan } from '@/hooks/usePlan';
 import { useToast } from '@/hooks/useToast';
 import { useStore } from '@/store';
 import { globalEnv } from '@/utils/env';
-import { GrowthFooter, SettingsCard, SettingsCardSkeleton } from '../components/SettingsCard';
+import { SettingsCard, SettingsCardSkeleton, UpgradeFooter } from '../components/SettingsCard';
 import { ConnectUIPreview } from './components/ConnectUIPreview';
 
 import type { SkeletonRow } from '../components/SettingsCard';
@@ -23,9 +23,16 @@ import type { ReactNode } from 'react';
 
 type PreviewTheme = 'light' | 'dark';
 
-const GrowthNote: React.FC = () => <span className="type-text-regular-xs text-text-secondary">Available with the Growth add-on.</span>;
+const UpgradeNote: React.FC = () => (
+    <span className="type-text-regular-xs text-text-secondary">
+        {globalEnv.isHosted ? 'Available on Enterprise or Nango Cloud.' : 'Available with the Growth add-on.'}
+    </span>
+);
 
 const OS_DARK_QUERY = '(prefers-color-scheme: dark)';
+
+// Must match the token Connect UI falls back to when no brand color is saved.
+const NANGO_DEFAULT_COLOR = 'var(--interactive-primary)';
 
 function previewThemeFor(theme: Theme | undefined): PreviewTheme {
     if (theme === 'light' || theme === 'dark') {
@@ -91,8 +98,8 @@ const ConnectUISettingsForm: React.FC<{ saved: ConnectUISettingsValues }> = ({ s
     const separateDark = separateDarkChoice ?? saved.theme.dark.primary !== saved.theme.light.primary;
 
     const noPlanAvailable = !globalEnv.features.plan || !plan;
-    const canCustomizeTheme = noPlanAvailable ? globalEnv.isHosted || globalEnv.isEnterprise : (plan?.can_customize_connect_ui_theme ?? false);
-    const canDisableWatermark = noPlanAvailable ? globalEnv.isHosted || globalEnv.isEnterprise : (plan?.can_disable_connect_ui_watermark ?? false);
+    const canCustomizeTheme = noPlanAvailable ? globalEnv.isEnterprise : (plan?.can_customize_connect_ui_theme ?? false);
+    const canDisableWatermark = noPlanAvailable ? globalEnv.isEnterprise : (plan?.can_disable_connect_ui_watermark ?? false);
 
     const sendToPreview = (values: ConnectUISettingsValues | undefined) => {
         if (values) {
@@ -161,7 +168,13 @@ const ConnectUISettingsForm: React.FC<{ saved: ConnectUISettingsValues }> = ({ s
                         invalid={!canSubmit}
                         saving={isPending}
                         canEdit={canManageConnectUI}
-                        footer={(!canCustomizeTheme || !canDisableWatermark) && <GrowthFooter>Some appearance options need the Growth add-on.</GrowthFooter>}
+                        footer={
+                            (!canCustomizeTheme || !canDisableWatermark) && (
+                                <UpgradeFooter>
+                                    Some appearance options need {globalEnv.isHosted ? 'Enterprise or Nango Cloud' : 'the Growth add-on'}.
+                                </UpgradeFooter>
+                            )
+                        }
                         onSave={() => form.handleSubmit()}
                         onDiscard={() => {
                             form.reset();
@@ -205,11 +218,14 @@ const ConnectUISettingsForm: React.FC<{ saved: ConnectUISettingsValues }> = ({ s
                                             <ColorInput
                                                 id={field.name}
                                                 aria-label={separateDark ? 'Light mode brand color' : undefined}
-                                                value={field.state.value}
+                                                emptyColor={NANGO_DEFAULT_COLOR}
+                                                placeholder="Nango default"
+                                                value={field.state.value ?? ''}
                                                 onChange={(e) => {
-                                                    field.handleChange(e.target.value);
+                                                    const value = e.target.value || undefined;
+                                                    field.handleChange(value);
                                                     if (!separateDark) {
-                                                        form.setFieldValue('theme.dark.primary', e.target.value);
+                                                        form.setFieldValue('theme.dark.primary', value);
                                                     }
                                                 }}
                                                 onBlur={field.handleBlur}
@@ -242,8 +258,10 @@ const ConnectUISettingsForm: React.FC<{ saved: ConnectUISettingsValues }> = ({ s
                                                 <ColorInput
                                                     id={field.name}
                                                     aria-label="Dark mode brand color"
-                                                    value={field.state.value}
-                                                    onChange={(e) => field.handleChange(e.target.value)}
+                                                    emptyColor={NANGO_DEFAULT_COLOR}
+                                                    placeholder="Nango default"
+                                                    value={field.state.value ?? ''}
+                                                    onChange={(e) => field.handleChange(e.target.value || undefined)}
                                                     onBlur={field.handleBlur}
                                                     disabled={themeLocked}
                                                 />
@@ -253,7 +271,7 @@ const ConnectUISettingsForm: React.FC<{ saved: ConnectUISettingsValues }> = ({ s
                                     )}
                                 </form.Field>
                             )}
-                            {!canCustomizeTheme && <GrowthNote />}
+                            {!canCustomizeTheme && <UpgradeNote />}
                         </StackedRow>
 
                         <form.Field name="showWatermark">
@@ -269,7 +287,7 @@ const ConnectUISettingsForm: React.FC<{ saved: ConnectUISettingsValues }> = ({ s
                                         />
                                         Show footer badge
                                     </label>
-                                    {!canDisableWatermark && <GrowthNote />}
+                                    {!canDisableWatermark && <UpgradeNote />}
                                 </StackedRow>
                             )}
                         </form.Field>
