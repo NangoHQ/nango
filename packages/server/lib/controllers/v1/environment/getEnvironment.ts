@@ -60,9 +60,20 @@ export const getEnvironment = asyncWrapperWithEnvironment<GetEnvironment>(async 
     }
 
     const environmentVariables = await environmentService.getEnvironmentVariables(environment.id);
-    // Variable values and the managed key are secrets: without the scope to read them, show them masked, as listApiKeys does.
+    // Variable values, the HMAC key, OTLP header values and the managed key are secrets: without the scope to read them, show them masked, as listApiKeys does.
     const canReadVariables = principalCan(res.locals, 'environment:variables:read');
     const canReadSecret = principalCan(res.locals, 'environment:settings:read_secret');
+    if (!canReadSecret) {
+        if (environment.hmac_key) {
+            environment.hmac_key = `****${environment.hmac_key.slice(-4)}`;
+        }
+        if (environment.otlp_settings) {
+            environment.otlp_settings = {
+                ...environment.otlp_settings,
+                headers: Object.fromEntries(Object.keys(environment.otlp_settings.headers).map((name) => [name, '****']))
+            };
+        }
+    }
     const managedSecretKey = !isCloud ? (process.env[`NANGO_SECRET_KEY_${environment.name.toUpperCase()}`] ?? null) : null;
 
     const webhookSettings = await externalWebhookService.get(environment.id);
