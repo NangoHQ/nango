@@ -17,16 +17,21 @@ You then sign in with your Microsoft account and grant access.
 
 ### Step 1: Finding your organization URL
 
-1. Sign in to [Azure DevOps](https://dev.azure.com) and open your organization.
-2. The URL in the address bar is in one of these formats:
-   - `https://dev.azure.com/{your-organization}`
-   - `https://{your-organization}.visualstudio.com`
-3. Copy everything after `https://`, for example `dev.azure.com/contoso`. Leave out any project name and the trailing slash.
+1. Sign in to your [Azure DevOps profile page](https://aex.dev.azure.com/me).
+2. Under **Azure DevOps Organizations**, find the organization you want to connect. Its URL is in one of these formats:
+   - `dev.azure.com/{your-organization}`
+   - `{your-organization}.visualstudio.com`
+
+<img src="/api-integrations/azure-devops-oauth/organization-url.png" />
+
+3. Copy the URL, for example `dev.azure.com/contoso`. Leave out `https://`, any project name, and the trailing slash.
 
 ### Step 2: Authorize the connection
 
 1. Open the form where you need to authenticate with Azure DevOps.
 2. Enter your **Organization URL**.
 3. Submit the form, then log in with your Microsoft account and grant the requested permissions.
+
+<img src="/api-integrations/azure-devops-oauth/form.png" style={{maxWidth: "450px" }}/>
 
 You are now connected to Azure DevOps.

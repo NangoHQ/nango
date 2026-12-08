@@ -1442,6 +1442,7 @@ azure-blob-storage:
 
 # source: https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/oauth#available-scopes
 # source: https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration (scopes_supported)
+# (499b84ac-1321-427f-aa17-267ca6975798 is the Azure DevOps resource ID, the same in every tenant: https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/entra-oauth)
 azure-devops-oauth:
     - 499b84ac-1321-427f-aa17-267ca6975798/.default
     - 499b84ac-1321-427f-aa17-267ca6975798/user_impersonation
