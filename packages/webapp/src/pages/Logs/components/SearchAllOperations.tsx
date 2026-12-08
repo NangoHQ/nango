@@ -59,6 +59,27 @@ const columns: {
 ];
 
 const ROW_HEIGHT_PX = 36;
+const SCROLL_TO_TOP_MS = 250;
+
+function scrollToTopQuickly(el: HTMLElement) {
+    const start = el.scrollTop;
+    if (start === 0) {
+        return;
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.scrollTop = 0;
+        return;
+    }
+    const startedAt = performance.now();
+    const step = (now: number) => {
+        const progress = Math.min((now - startedAt) / SCROLL_TO_TOP_MS, 1);
+        el.scrollTop = start * (1 - progress) ** 3;
+        if (progress < 1) {
+            requestAnimationFrame(step);
+        }
+    };
+    requestAnimationFrame(step);
+}
 
 async function searchOperations(env: string, body: SearchOperations['Body'], signal: AbortSignal): Promise<SearchOperations['Success']> {
     const res = await apiFetch(`/api/v1/logs/operations?env=${env}`, { method: 'POST', body: JSON.stringify(body), signal });
@@ -243,7 +264,9 @@ export const SearchAllOperations: React.FC<Props> = ({
     }, [refreshed, queryKey]);
 
     const scrollToTop = useCallback(() => {
-        tableContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+        if (tableContainerRef.current) {
+            scrollToTopQuickly(tableContainerRef.current);
+        }
     }, []);
 
     const totalOperations = data?.pages?.[0]?.pagination.total ?? 0;
