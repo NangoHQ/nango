@@ -17,14 +17,14 @@ function withStatus(data: OperationsPages, operations: OperationRow[]): Operatio
     let changed = false;
     const pages = data.pages.map((page) => {
         let rows: OperationRow[] | null = null;
-        page.data.forEach((row, index) => {
+        for (const [index, row] of page.data.entries()) {
             const operation = byId.get(row.id);
             if (!operation || (row.state === operation.state && row.endedAt === operation.endedAt)) {
-                return;
+                continue;
             }
             rows ??= [...page.data];
             rows[index] = { ...row, state: operation.state, startedAt: operation.startedAt, endedAt: operation.endedAt };
-        });
+        }
         if (!rows) {
             return page;
         }
