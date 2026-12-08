@@ -1,3 +1,83 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-candidate-activities` | Make the permission-visible activity events for one candidate on one position available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidate-assessments` | Make assessment identity, lifecycle, provider branding, timestamps, and ordered result content available as records for one configured candidate application. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidate-background-checks` | Make GoodHire and Checkr background-check results available as records for one configured candidate application. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidate-conversation-activities` | Make a configured candidate's accessible conversation activities available as records, including messages and meeting-time proposal events. Other accessible applications for the same person may contribute records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidate-custom-fields` | Make configured candidate-application custom-field values and their field metadata available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidate-documents` | Make metadata for a configured candidate application's resumes and other documents available as records, including provider-secured download URLs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidate-questionnaires` | Make attached questionnaires and candidate answers for one candidate on one position available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidates` | Make position-scoped candidate records available with identity, contact details, stage, source, tags, summaries, and record timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-categories` | Make a company's available position-category definitions available as records, including built-in categories and custom categories returned by the provider. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Make the connected user's company membership summaries available as company records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-field-definitions` | Make company-level typed custom field metadata and allowed choices available as reference records for candidates or positions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-departments` | Make a company's configured department definitions available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-message-templates` | Make saved company message templates available with their labels and authored bodies. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pipelines` | Make configured company hiring pipelines and their ordered stage definitions available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-position-activities` | Make provider-accessible position activity records available with event time, acting user, state transitions and historical snapshots. Candidate activity is a distinct dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-position-custom-fields` | Make position custom field definitions and stored values available, including allowed choices and attachment metadata. Attachment URLs are temporary, not durable file copies. | [Sync](/guides/syncs/sync-functions) |
+| `sync-position-team-members` | Make position-to-user team assignments available with position-specific roles and member profile labels. | [Sync](/guides/syncs/sync-functions) |
+| `sync-positions` | Make company position and candidate-pool records available with lifecycle, recruiting references, job content, salary and update dates, including archived records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-questionnaires` | Make company questionnaire definitions available with sections, questions, associated message content and routing options, not candidate answers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhook-endpoints` | Make the company's actor-visible webhook endpoint configuration, delivery statistics, and automatic-disable information available as records. Full signing secrets are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `create-candidate` | Create a candidate on a position, either directly sourced or through the public-application workflow. An incomplete application can be accepted with an email requesting completion. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate-education-entry` | Append a new education entry to a candidate's education history without replacing existing entries. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate-note` | Create a team-internal note on the candidate's activity stream without sending it to the candidate. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate-scorecard` | Record a candidate's scorecard rating and optional note on a position, attributed to the authenticated user. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate-work-history-entry` | Append one employment entry to a candidate's work history and return the resulting work-history collection. | [Tool](/guides/tools/customize-tools) |
+| `create-position` | Create a company position with job content, location, compensation, recruiting references and application requirements. | [Tool](/guides/tools/customize-tools) |
+| `delete-candidate-assessment` | Delete one assessment result by its Breezy ID. Partner credentials may delete only assessments owned by that partner. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook-endpoint` | Permanently delete an existing webhook endpoint and stop further event deliveries to it. This removes the endpoint rather than merely pausing delivery. | [Tool](/guides/tools/customize-tools) |
+| `disable-webhook-endpoint` | Stop event delivery to an existing webhook endpoint while retaining its identity and configuration. The endpoint is paused, not deleted. | [Tool](/guides/tools/customize-tools) |
+| `download-candidate-resume` | Download the candidate's stored resume with its exact original bytes and filename. | [Tool](/guides/tools/customize-tools) |
+| `get-api-health` | Check whether the API liveness handler responds, without checking downstream services or account access. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate` | Retrieve a candidate's profile within a known company and position, including contact details, history, source, stage, and custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate-content` | Get the provider's aggregated activity and content bundle for a candidate application, subject to the acting user's permissions. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a company's public profile, subject to membership and Developer API plan access. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Retrieve the profile of the user associated with the connection. | [Tool](/guides/tools/customize-tools) |
+| `get-message-template` | Retrieve a saved company message template by ID without rendering or sending it. | [Tool](/guides/tools/customize-tools) |
+| `get-position` | Retrieve a position's job details, recruiting references, application configuration and pending approval information. | [Tool](/guides/tools/customize-tools) |
+| `get-questionnaire` | Retrieve one company questionnaire definition, including its sections, questions, message template and routing options. | [Tool](/guides/tools/customize-tools) |
+| `get-recruiting-context` | Retrieve a bootstrap catalog of the authenticated user's companies and recruiting resource references, including company roles and pipeline stages. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-endpoint` | Retrieve an existing webhook endpoint's configuration, delivery statistics, and automatic-disable state without changing delivery. | [Tool](/guides/tools/customize-tools) |
+| `import-candidate-from-resume` | Parse an existing resume file and create a candidate from its extracted profile on a position. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-activities` | List one page of a candidate's position activity, preserving event type, event time and event-specific data visible to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-assessments` | List assessment results available for a candidate on a position, including lifecycle state and ordered result blocks. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-background-checks` | List GoodHire and Checkr background-check results for a candidate application. Other background-check providers are omitted by Breezy. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-conversation-activities` | Read one newest-first page of a candidate's message and meeting-proposal thread. Accessible applications for the same person may be merged across positions. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-custom-fields` | List custom-field values and configuration recorded for one candidate application. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-documents` | List resumes and other documents stored for a candidate application, newest uploaded first, with secured download URLs. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-questionnaires` | List questionnaires attached to a candidate on a position, including their questions and submitted answers. | [Tool](/guides/tools/customize-tools) |
+| `list-candidates` | List one page of candidate summaries on a position, optionally restricted to a pipeline stage. | [Tool](/guides/tools/customize-tools) |
+| `list-categories` | List built-in and company-defined position categories. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | List the companies the connected user belongs to. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-attribute-definitions` | List company custom attribute definitions for candidates or positions, including secure flags. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-field-definitions` | List company-level candidate or position custom field metadata and allowed choices, not values on individual records. | [Tool](/guides/tools/customize-tools) |
+| `list-departments` | List department definitions configured for a company. | [Tool](/guides/tools/customize-tools) |
+| `list-message-templates` | List all saved company message templates with directly usable names and body content. | [Tool](/guides/tools/customize-tools) |
+| `list-pipeline-stages` | List the ordered stages resolved for a known pipeline, default position pipeline, or default talent-pool pipeline. | [Tool](/guides/tools/customize-tools) |
+| `list-pipelines` | List configured company hiring pipelines with ordered stages and available stage-automation metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-position-activities` | Return one newest-first page of position activity, including lifecycle transitions and acting users. This is position activity, not candidate activity. | [Tool](/guides/tools/customize-tools) |
+| `list-position-custom-fields` | Return configured position custom fields, their values, requirements and allowed choices. Attachment URLs contain temporary tokens valid for one hour. | [Tool](/guides/tools/customize-tools) |
+| `list-position-team-members` | List users assigned to a position, including their profiles and position-specific roles. | [Tool](/guides/tools/customize-tools) |
+| `list-positions` | Return one page of company positions, optionally restricted to a lifecycle state. Without a state filter, archived positions are excluded. | [Tool](/guides/tools/customize-tools) |
+| `list-questionnaires` | List company questionnaires with structured sections, questions, message content and routing options. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-endpoints` | List the company's webhook endpoints visible to the connection, with delivery statistics and provider-reported quota usage. | [Tool](/guides/tools/customize-tools) |
+| `move-candidate` | Move a candidate record from its current position to a target position and pipeline stage, optionally running target-stage actions. | [Tool](/guides/tools/customize-tools) |
+| `move-candidate-to-stage` | Move a candidate to a stage of the current position's pipeline, triggering the provider's stage-change activities and configured actions. | [Tool](/guides/tools/customize-tools) |
+| `search-candidates` | Search candidate records across the company using free text, phrases, and boolean operators. Results follow the caller's position visibility and are eventually consistent. | [Tool](/guides/tools/customize-tools) |
+| `search-candidates-by-email` | Find company-wide candidate records matching an exact normalized email address. | [Tool](/guides/tools/customize-tools) |
+| `send-candidate-message` | Send a new plain-text or HTML message to a candidate in the position conversation, optionally including a subject and one file attachment. | [Tool](/guides/tools/customize-tools) |
+| `send-candidate-questionnaire` | Attach an existing questionnaire template to a candidate on a position, optionally emailing the candidate a completion link. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate` | Partially modify editable candidate profile fields without changing their position or pipeline stage. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate-custom-field` | Replace one candidate custom-field value using the company field-definition ID, with data-type-aware validation. Attachment fields are not supported by this operation. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate-questionnaire-answers` | Submit answers to an attached candidate questionnaire and mark it completed after provider validation. | [Tool](/guides/tools/customize-tools) |
+| `update-position` | Partially modify a position's editable job content, recruiting references, salary and AI scoring switch. Turning AI scoring off also disables automatic movement based on AI scores. | [Tool](/guides/tools/customize-tools) |
+| `update-position-custom-field` | Replace the value of one non-attachment position custom field, validating its configured type and choices. | [Tool](/guides/tools/customize-tools) |
+| `update-position-state` | Move an existing position between published, draft, archived and closed lifecycle states without creating a new position. | [Tool](/guides/tools/customize-tools) |
+| `upload-candidate-document` | Upload exact file bytes and attach the file as a new candidate document. This also records company activity and updates the candidate's update timestamp. | [Tool](/guides/tools/customize-tools) |
+| `upload-candidate-resume` | Upload a resume file, replacing the candidate's existing stored resume without reparsing other profile fields. | [Tool](/guides/tools/customize-tools) |
+| `upsert-candidate-assessment` | Create or update a candidate assessment using the authenticated provider identity and an external assessment ID. Each write replaces all result blocks. | [Tool](/guides/tools/customize-tools) |
+| `upsert-candidate-custom-attribute` | Create or replace a candidate custom attribute matched by name and encryption flag. | [Tool](/guides/tools/customize-tools) |

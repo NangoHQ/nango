@@ -1,3 +1,37 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-bookings` | Make facility-scoped booking records available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-checkins` | Make facility checkin and checkout records available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customers` | Make customer identity, membership, contact, waiver, consent, and custom-text data available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-daily-numbers` | Make facility daily-number reporting records available as a replicated dataset, preserving provider metric names and calendar dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-event-widgets` | Make a facility's event widget identifiers available as replicated records, optionally including inactive widgets. Each record identifies the widget and the facility collection from which it is available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-facilities` | Make available facility identities and names available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Make facility invoice records, including void status and available line details, available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-staff` | Make staff identities and available contact and active-status fields available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-timeclock-entries` | Make facility timeclock records and available person references, clock times, and notes available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `batch-get-customers` | Retrieve customer records for up to 50 known customer GUIDs in one native multiple-target request. | [Tool](/guides/tools/customize-tools) |
+| `get-active-checkin-count` | Get the number of customers checked in but not checked out during the provider's current day at a facility. | [Tool](/guides/tools/customize-tools) |
+| `get-booking` | Get a booking by its facility-scoped identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-checkin` | Get one facility checkin by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Get a customer's details by GUID. | [Tool](/guides/tools/customize-tools) |
+| `get-facility-settings` | Read the settings result exposed by the facility-specific settings lookup. | [Tool](/guides/tools/customize-tools) |
+| `get-facility-version` | Get the last-run application version reported for one facility. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Get one facility invoice by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-service-status` | Check application reachability, with an optional authenticated API check. | [Tool](/guides/tools/customize-tools) |
+| `get-setting` | Get a named setting's values for all available facilities or an explicit facility selection. | [Tool](/guides/tools/customize-tools) |
+| `get-timeclock-entry` | Get one facility timeclock entry by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-token-info` | Get non-secret information about the authentication token used by this connection. | [Tool](/guides/tools/customize-tools) |
+| `list-bookings` | List one page of a facility's bookings, optionally restricted to a customer or time range. | [Tool](/guides/tools/customize-tools) |
+| `list-checkins` | List one page of checkins at a facility, with customer, time, and remote-checkin filters. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | List one page of customers at a facility using membership, demographic, contact, consent, and date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-daily-numbers` | List one page of facility daily-number reporting records for a date range and optional tag. | [Tool](/guides/tools/customize-tools) |
+| `list-event-widgets` | List one page of event widget identifiers for a facility, optionally including inactive widgets. | [Tool](/guides/tools/customize-tools) |
+| `list-facilities` | List all facilities available to the connection in the provider's unpaginated facility response. | [Tool](/guides/tools/customize-tools) |
+| `list-facility-versions` | List the last-run application version reported for each selected or provider-default facility. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List one page of facility invoices with customer, time-range, and void-invoice choices. | [Tool](/guides/tools/customize-tools) |
+| `list-sales` | List one page of facility sales-by-product records, optionally filtered by product and time. | [Tool](/guides/tools/customize-tools) |
+| `list-staff` | List one page of staff records available to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-timeclock-entries` | List one page of facility timeclock entries with optional customer and time-range filters. | [Tool](/guides/tools/customize-tools) |
+| `list-widget-events` | List the events exposed by an event widget, optionally within a specified facility and date-time range. Facility-scoped requests require both date-time bounds. | [Tool](/guides/tools/customize-tools) |

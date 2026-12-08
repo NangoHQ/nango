@@ -1,0 +1,102 @@
+---
+title: 'monday.com MCP'
+sidebarTitle: 'monday.com MCP'
+description: 'Connect AI tools to monday.com via the Model Context Protocol (MCP)'
+---
+
+## 🚀 Quickstart
+
+Connect to the monday.com MCP server with Nango and call MCP tools in minutes. monday.com MCP uses OAuth 2.0 with PKCE and **dynamic client registration**, so no app registration is required.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+        In Nango ([free signup](https://app.nango.dev)), go to **Integrations** → _Configure New Integration_ → _monday.com MCP_.
+    </Step>
+    <Step id="authorize-monday" title="Authorize monday.com">
+        Go to **Connections** → _Add Test Connection_ → _Authorize_, then log in to your monday.com account. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-monday-mcp" title="Call the monday.com MCP API">
+        Make your first MCP request (initialize handshake). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+        <Tabs>
+            <Tab title="cURL">
+
+                ```bash
+                curl "https://api.nango.dev/proxy/mcp" \
+                  -X POST \
+                  -H "Authorization: Bearer <NANGO-API-KEY>" \
+                  -H "Provider-Config-Key: <INTEGRATION-ID>" \
+                  -H "Connection-Id: <CONNECTION-ID>" \
+                  -H "Content-Type: application/json" \
+                  -d '{
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "initialize",
+                    "params": {
+                        "protocolVersion": "2024-11-05",
+                        "capabilities": {},
+                        "clientInfo": {
+                            "name": "nango-client",
+                            "version": "1.0.0"
+                        }
+                    }
+                }'
+                ```
+
+            </Tab>
+
+            <Tab title="Node">
+
+                Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+                ```typescript
+                import { Nango } from '@nangohq/node';
+
+                const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+                const res = await nango.post({
+                    endpoint: '/mcp',
+                    providerConfigKey: '<INTEGRATION-ID>',
+                    connectionId: '<CONNECTION-ID>',
+                    data: {
+                        jsonrpc: '2.0',
+                        id: 1,
+                        method: 'initialize',
+                        params: {
+                            protocolVersion: '2024-11-05',
+                            capabilities: {},
+                            clientInfo: {
+                                name: 'nango-client',
+                                version: '1.0.0'
+                            }
+                        }
+                    }
+                });
+
+                console.log(res.data);
+                ```
+            </Tab>
+
+        </Tabs>
+        ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-nango" title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/auth-guide) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 monday.com MCP guides
+
+Nango registers its own client with monday.com's OAuth server through **dynamic client registration**, so you do not need to register an app. Nango requests no scopes by default.
+
+Users sign in with their monday.com account. For clients other than monday.com's pre-approved agents, the account admin approves the connection and its redirect URIs through dynamic connectors before it is created. MCP tool calls count against the account's daily API call limit, like direct API requests.
+
+This integration connects to monday.com's hosted MCP server at `https://mcp.monday.com/mcp`.
+
+Official resources: [monday.com MCP](https://developer.monday.com/api-reference/docs/mondaycom-mcp), [Integrate with the monday MCP](https://developer.monday.com/api-reference/docs/integrate-with-monday-mcp), [Dynamic client registration](https://developer.monday.com/api-reference/docs/mcp-dynamic-client-registration)
+
+## API gotchas
+
+- This connection only reaches the MCP server. To call the monday.com GraphQL API, use the `monday` integration, which connects with monday.com OAuth 2.0.
+
+---

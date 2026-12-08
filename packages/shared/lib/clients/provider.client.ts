@@ -3,10 +3,12 @@ import { createHash, createHmac, createSign, randomUUID, X509Certificate } from 
 import braintree from 'braintree';
 import qs from 'qs';
 
+import { getProvider } from '@nangohq/providers';
 import { axiosInstance, getLogger, stringifyError } from '@nangohq/utils';
 
 import { signJWT } from '../auth/jwt.js';
 import { assertSafeOAuthUrl, getOAuthAxiosRequestConfig } from '../services/proxy/outbound-policy.js';
+import { assertOAuthUrlAllowed } from '../utils/connectionConfigValidation.js';
 import { NangoError } from '../utils/error.js';
 import { formatPem, getGlobalOAuthCallbackUrl, isTokenExpired, makeUrl, parseTokenExpirationDate } from '../utils/utils.js';
 
@@ -74,12 +76,12 @@ class ProviderClient {
             case 'workday-oauth':
             case 'fanvue':
             case 'heygen':
-            case 'mercury':
             case 'clover':
             case 'absorb-lms':
             case 'posthog-oauth':
             case 'walmart':
             case 'slack':
+            case 'slack-mcp':
             case 'attio-mcp':
             case 'revolut-business':
             case 'scrollstash-mcp':
@@ -188,8 +190,6 @@ class ProviderClient {
                 return this.createFanvueToken(tokenUrl, code, config.oauth_client_id, config.oauth_client_secret, callBackUrl, codeVerifier);
             case 'heygen':
                 return this.createHeyGenToken(tokenUrl, code, config.oauth_client_id, callBackUrl, codeVerifier);
-            case 'mercury':
-                return this.createMercuryToken(tokenUrl, code, callBackUrl, codeVerifier);
             case 'clover':
                 return this.createCloverToken(tokenUrl, code, config.oauth_client_id, config.oauth_client_secret);
             case 'absorb-lms':
@@ -210,13 +210,15 @@ class ProviderClient {
                 return this.createWalmartToken(tokenUrl, code, config.oauth_client_id, config.oauth_client_secret, callBackUrl, sellerId);
             }
             case 'slack':
+            case 'slack-mcp':
                 return this.createSlackToken(
                     tokenUrl,
                     code,
                     config.oauth_client_id,
                     config.oauth_client_secret,
                     callBackUrl,
-                    provider.alternate_access_token_response_path
+                    provider.alternate_access_token_response_path,
+                    provider.disable_pkce ? undefined : codeVerifier
                 );
             case 'revolut-business':
                 return this.createRevolutToken(tokenUrl, code, config.oauth_client_id, config.oauth_client_secret, callBackUrl);
@@ -248,6 +250,10 @@ class ProviderClient {
         const credentials = connection.credentials;
         const interpolatedTokenUrl = makeUrl(provider.token_url as string, connection.connection_config);
         const interpolatedRefreshUrl = provider.refresh_url ? makeUrl(provider.refresh_url, connection.connection_config) : null;
+        assertOAuthUrlAllowed(provider, config, interpolatedTokenUrl, { connectionId: connection.connection_id });
+        if (interpolatedRefreshUrl) {
+            assertOAuthUrlAllowed(provider, config, interpolatedRefreshUrl, { connectionId: connection.connection_id });
+        }
 
         try {
             await assertSafeOAuthUrl(interpolatedTokenUrl.href);
@@ -398,8 +404,6 @@ class ProviderClient {
                 );
             case 'fanvue':
                 return this.refreshFanvueToken(interpolatedTokenUrl.href, credentials.refresh_token!, config.oauth_client_id, config.oauth_client_secret);
-            case 'mercury':
-                return this.refreshMercuryToken(interpolatedTokenUrl.href, credentials.refresh_token!);
             case 'clover':
                 return this.refreshCloverToken(interpolatedRefreshUrl!.href, credentials.refresh_token!, config.oauth_client_id);
             case 'heygen':
@@ -428,6 +432,7 @@ class ProviderClient {
                 );
             }
             case 'slack':
+            case 'slack-mcp':
                 return this.refreshSlackToken(
                     interpolatedTokenUrl.href,
                     config.oauth_client_id,
@@ -491,7 +496,7 @@ class ProviderClient {
             case 'salesforce-sandbox':
             case 'salesforce-experience-cloud':
             case 'salesforce-jwt':
-                return this.introspectedSalesforceTokenExpired(accessToken, clientId, clientSecret, connectionConfig);
+                return this.introspectedSalesforceTokenExpired(config, connection, accessToken, clientId, clientSecret, connectionConfig);
             default:
                 throw new NangoError('unknown_provider_client');
         }
@@ -1601,57 +1606,6 @@ class ProviderClient {
         }
     }
 
-    private async createMercuryToken(tokenUrl: string, code: string, redirect_uri: string, code_verifier: string): Promise<AuthorizationTokenResponse> {
-        try {
-            const body = new URLSearchParams({
-                code,
-                grant_type: 'authorization_code',
-                redirect_uri,
-                code_verifier
-            });
-
-            const headers = {
-                'Content-Type': 'application/x-www-form-urlencoded'
-            };
-
-            const response = await axios.post(tokenUrl, body.toString(), { headers });
-
-            if (response.status === 200 && response.data) {
-                return {
-                    ...response.data
-                };
-            }
-
-            throw new NangoError('mercury_token_request_error');
-        } catch (err: any) {
-            throw new NangoError('mercury_token_request_error', stringifyError(err));
-        }
-    }
-
-    private async refreshMercuryToken(tokenUrl: string, refreshToken: string): Promise<RefreshTokenResponse> {
-        try {
-            const body = new URLSearchParams({
-                grant_type: 'refresh_token',
-                refresh_token: refreshToken
-            });
-
-            const headers = {
-                'Content-Type': 'application/x-www-form-urlencoded'
-            };
-
-            const response = await axios.post(tokenUrl, body.toString(), { headers });
-
-            if (response.status === 200 && response.data) {
-                return {
-                    ...response.data
-                };
-            }
-            throw new NangoError('mercury_refresh_token_request_error');
-        } catch (err: any) {
-            throw new NangoError('mercury_refresh_token_request_error', stringifyError(err));
-        }
-    }
-
     private async createCloverToken(tokenUrl: string, code: string, client_id: string, client_secret: string): Promise<AuthorizationTokenResponse> {
         try {
             const response = await axios.post(tokenUrl, { client_id, client_secret, code }, { headers: { 'Content-Type': 'application/json' } });
@@ -1955,6 +1909,8 @@ class ProviderClient {
     }
 
     private async introspectedSalesforceTokenExpired(
+        config: ProviderConfig,
+        connection: DBConnectionDecrypted,
         accessToken: string,
         clientId: string,
         clientSecret: string,
@@ -1965,6 +1921,13 @@ class ProviderClient {
         }
 
         const url = `${connectionConfig['instance_url']}/services/oauth2/introspect`;
+
+        // The client secret is sent here, and instance_url can be set on import or through connect session defaults.
+        const provider = getProvider(config.provider);
+        if (!provider) {
+            throw new NangoError('unknown_provider_template');
+        }
+        assertOAuthUrlAllowed(provider, config, url, { connectionId: connection.connection_id });
 
         const headers = {
             'Content-Type': 'application/x-www-form-urlencoded',
@@ -2263,7 +2226,8 @@ class ProviderClient {
         clientId: string,
         clientSecret: string,
         redirectUri: string,
-        alternateTokenPath?: string
+        alternateTokenPath?: string,
+        codeVerifier?: string
     ): Promise<object> {
         try {
             const body = new URLSearchParams({
@@ -2271,7 +2235,8 @@ class ProviderClient {
                 client_secret: clientSecret,
                 code,
                 redirect_uri: redirectUri,
-                grant_type: 'authorization_code'
+                grant_type: 'authorization_code',
+                ...(codeVerifier && { code_verifier: codeVerifier })
             });
             const response = await axios.post(tokenUrl, body.toString(), { headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
             if (response.status === 200 && response.data) {
@@ -2285,6 +2250,9 @@ class ProviderClient {
             }
             throw new NangoError('slack_token_request_error', response.data);
         } catch (err: any) {
+            if (err instanceof NangoError) {
+                throw err;
+            }
             throw new NangoError('slack_token_request_error', err.message);
         }
     }
@@ -2361,6 +2329,9 @@ class ProviderClient {
                 ...(minExpiresIn !== undefined && { expires_in: minExpiresIn })
             };
         } catch (err: any) {
+            if (err instanceof NangoError) {
+                throw err;
+            }
             throw new NangoError('slack_refresh_token_request_error', err.message);
         }
     }

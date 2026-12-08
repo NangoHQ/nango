@@ -16,9 +16,10 @@
         "directory": "packages/self-hosting"
     },
     "dependencies": {
-        "@aws-sdk/client-kms": "3.1069.0",
+        "@aws-sdk/client-kms": "3.1175.0",
         "@clickhouse/client": "1.18.2",
         "@nangohq/clickhouse-migrations": "file:../clickhouse-migrations",
+        "@nangohq/database": "file:../database",
         "@nangohq/hosted-telemetry": "file:../hosted-telemetry",
         "@nangohq/license": "file:../license",
         "@nangohq/migrations": "file:../migrations",

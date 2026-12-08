@@ -1,3 +1,103 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-board-epics` | Make the visible epics associated with one configured board available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-board-sprints` | Make visible sprints associated with a selected Jira board available as records, including lifecycle, goal and scheduling information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-boards` | Make visible Jira boards available as records containing their identity, display name, and type. | [Sync](/guides/syncs/sync-functions) |
+| `sync-favourite-filters` | Make the connected user's favourite saved filters available as records of their queries, owners and sharing grants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-memberships` | Make effective user membership in one configured group, including its subgroups, available as records. Requires an administrator or system administrator connection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-issue-comments` | Make visible issue comments available as replicated records with their containing issue, original text, authors and visibility. | [Sync](/guides/syncs/sync-functions) |
+| `sync-issue-worklogs` | Make Jira worklogs visible to the connection available as replicated records, including issue association, author details, comment, logged duration and visibility restrictions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-issues` | Make visible Jira issues available as replicated records with identity, common values and all returned instance-defined fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make visible Jira project records available as a replicated dataset, including identity, description and archive state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make Jira directory user identities, visible profile details and account-state flags available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-versions` | Make the versions of a configured Jira project available as replicated records, including release/archive state and visible version dates. | [Sync](/guides/syncs/sync-functions) |
+| `add-user-to-group` | As an administrator, add an existing Jira user to a group. | [Tool](/guides/tools/customize-tools) |
+| `add-watcher-to-issue` | Add a Jira user to an issue's watcher membership. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-worklogs` | Get up to 1000 Jira worklogs by ID, returning only worklogs visible to the connection and identifying requested IDs not returned without guessing why. | [Tool](/guides/tools/customize-tools) |
+| `batch-move-issues-to-epic` | Move up to 50 issues to one epic, replacing each issue's previous epic association. | [Tool](/guides/tools/customize-tools) |
+| `batch-move-issues-to-sprint` | Move up to 50 existing issues into one open or active sprint using Jira's native multiple-issue operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-upload-issue-attachments` | Upload up to ten files to one issue in a single multipart request and return the attachment records Jira reports. | [Tool](/guides/tools/customize-tools) |
+| `create-component` | Create a component in a project, including its description, lead, and default assignee policy. | [Tool](/guides/tools/customize-tools) |
+| `create-filter` | Create a named JQL filter using the connected user's default sharing permissions. | [Tool](/guides/tools/customize-tools) |
+| `create-issue` | Create an issue or subtask with ordinary text and project-specific field values. | [Tool](/guides/tools/customize-tools) |
+| `create-issue-comment` | Create a comment on an issue with optional group or role visibility. | [Tool](/guides/tools/customize-tools) |
+| `create-issue-link` | Create a directed relationship between two existing issues, optionally adding a comment with a visibility restriction. | [Tool](/guides/tools/customize-tools) |
+| `create-issue-worklog` | Record time worked on an issue, with explicit control over the issue's remaining estimate. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a Jira project with its lead, project type, template and optional administrative schemes. Requires authority to create projects. | [Tool](/guides/tools/customize-tools) |
+| `create-sprint` | Create a future sprint on a board, optionally configuring dates, goal and automatic start/stop settings. Creating a synced sprint requires Jira administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a Jira user account with profile, optional initial password and application access choices. Requires authority to create users. | [Tool](/guides/tools/customize-tools) |
+| `create-version` | Create a named version in a Jira project with optional description, lifecycle flags and version dates. | [Tool](/guides/tools/customize-tools) |
+| `delete-attachment` | Delete an attachment from its issue. No restoration capability is established. | [Tool](/guides/tools/customize-tools) |
+| `delete-component` | Delete a project component, optionally assigning its associated issues to a replacement component. | [Tool](/guides/tools/customize-tools) |
+| `delete-issue` | Delete an issue, optionally including its subtasks. No recovery operation is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-issue-comment` | Delete an existing issue comment. No restore operation is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-issue-link` | Remove a relationship between two issues without deleting either issue. | [Tool](/guides/tools/customize-tools) |
+| `delete-issue-worklog` | Delete a worklog entry and choose how Jira adjusts the issue's remaining estimate. | [Tool](/guides/tools/customize-tools) |
+| `delete-sprint` | Delete an eligible future sprint and move its issues to the backlog. Active, completed and synced sprints are not eligible as-is. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Remove a Jira user and its references, subject to Jira's same-name user-directory shadowing exception. Requires permission to remove users. | [Tool](/guides/tools/customize-tools) |
+| `get-attachment` | Get attachment metadata and its content URL, without downloading the file. | [Tool](/guides/tools/customize-tools) |
+| `get-board` | Get a board's identity, name, and type by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-component` | Get a project component's metadata, lifecycle flags, lead, and assignee policy. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Identify the user associated with the connection and retrieve their profile. | [Tool](/guides/tools/customize-tools) |
+| `get-epic` | Get an epic's Agile metadata using its issue ID or key. | [Tool](/guides/tools/customize-tools) |
+| `get-filter` | Get a saved filter's JQL, owner, accessibility flags and sharing grants by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-issue` | Get an issue's identity, common fields and instance-specific field values without changing browsing history. | [Tool](/guides/tools/customize-tools) |
+| `get-issue-comment` | Get one comment's text, authorship, edit times and visibility. | [Tool](/guides/tools/customize-tools) |
+| `get-issue-edit-fields` | Get field requirements, types, operations and available values for an issue's edit screen. | [Tool](/guides/tools/customize-tools) |
+| `get-issue-link` | Get an existing issue relationship, including its direction, type and both issue references. | [Tool](/guides/tools/customize-tools) |
+| `get-issue-type` | Get an issue type by its opaque identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-issue-worklog` | Get a worklog's duration, start time, text and visibility by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Get a visible project by ID or key, including its associated project keys. | [Tool](/guides/tools/customize-tools) |
+| `get-sprint` | Get a sprint's lifecycle, goal, scheduling and origin board information. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a Jira user by user key or username, optionally including deleted users when the caller has global ADMIN rights. | [Tool](/guides/tools/customize-tools) |
+| `get-version` | Get the details and lifecycle flags of a Jira project version. | [Tool](/guides/tools/customize-tools) |
+| `list-board-backlog-issues` | List one page of issues in a board's backlog, optionally narrowed by JQL. | [Tool](/guides/tools/customize-tools) |
+| `list-board-epics` | List one page of visible epics from a board, optionally by completion state. | [Tool](/guides/tools/customize-tools) |
+| `list-board-issues` | List one page of visible issues belonging to a board, optionally filtered with JQL. | [Tool](/guides/tools/customize-tools) |
+| `list-board-sprints` | List one page of visible sprints from a board, optionally by lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `list-boards` | List one page of visible boards, optionally narrowed by name, project, and board type. | [Tool](/guides/tools/customize-tools) |
+| `list-deleted-worklogs` | List one page of deleted worklog IDs and deletion times since an instant, excluding deletions from Jira's last minute. | [Tool](/guides/tools/customize-tools) |
+| `list-epic-issues` | List one page of visible issues belonging to an epic, with optional JQL and field selection. | [Tool](/guides/tools/customize-tools) |
+| `list-favourite-filters` | List the connected user's favourite saved filters, including their queries and sharing metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-group-members` | As an administrator or system administrator, list one page of users in a group and its subgroups. | [Tool](/guides/tools/customize-tools) |
+| `list-issue-comments` | Return one page of comments visible to the caller on an issue. | [Tool](/guides/tools/customize-tools) |
+| `list-issue-create-fields` | List one page of field requirements and allowed values for creating a selected issue type in a project. | [Tool](/guides/tools/customize-tools) |
+| `list-issue-link-types` | List available relationship types and their directional labels. | [Tool](/guides/tools/customize-tools) |
+| `list-issue-transitions` | List workflow transitions currently available to the caller, including required transition-screen fields. | [Tool](/guides/tools/customize-tools) |
+| `list-issue-types` | List issue types visible to the connection. Some deployments may require administrator permission as documented by Jira. | [Tool](/guides/tools/customize-tools) |
+| `list-issue-watchers` | List the users watching an issue and the caller's watching state when available. | [Tool](/guides/tools/customize-tools) |
+| `list-issue-worklogs` | Return the provider's worklog collection for one issue, with durations in seconds and normalized instants. | [Tool](/guides/tools/customize-tools) |
+| `list-priorities` | List the Jira issue priority catalog. | [Tool](/guides/tools/customize-tools) |
+| `list-project-components` | List a project's components and their ownership and assignment settings. | [Tool](/guides/tools/customize-tools) |
+| `list-project-issue-types-for-creation` | List one page of issue types available for creating issues in a project, including subtask distinctions. | [Tool](/guides/tools/customize-tools) |
+| `list-project-statuses` | List a project's valid statuses grouped by issue type. This is workflow configuration, not a list of transitions currently available to an issue. | [Tool](/guides/tools/customize-tools) |
+| `list-project-versions` | List a project's versions, release state and available scheduling information. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List visible projects, optionally including archived projects or restricting to recently accessed projects. | [Tool](/guides/tools/customize-tools) |
+| `list-resolutions` | List Jira's issue resolution catalog. | [Tool](/guides/tools/customize-tools) |
+| `list-sprint-issues` | List one page of visible issues in a sprint, optionally filtering and ordering them with JQL. | [Tool](/guides/tools/customize-tools) |
+| `list-statuses` | List the global issue status catalog and status categories. | [Tool](/guides/tools/customize-tools) |
+| `list-updated-worklogs` | List one page of worklog IDs and update times since an instant. Changes from the last minute are excluded by Jira. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | Browse one page of the Jira user directory in provider-defined order. | [Tool](/guides/tools/customize-tools) |
+| `move-issue-to-epic` | Assign one issue to an epic, replacing any previous epic association. | [Tool](/guides/tools/customize-tools) |
+| `move-issue-to-sprint` | Move one existing issue into an open or active sprint, changing its sprint assignment without creating a new issue. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-group` | As an administrator, remove a user's membership association with a group without deleting either resource. | [Tool](/guides/tools/customize-tools) |
+| `search-assignable-users` | Find users eligible to be assigned an existing issue, or a new issue in a specified project, optionally in a workflow action context. | [Tool](/guides/tools/customize-tools) |
+| `search-groups` | Find group names containing a query substring, with optional exclusions and username context. | [Tool](/guides/tools/customize-tools) |
+| `search-issues` | Find visible Jira issues using JQL and return one page with normalized core issue fields and optional custom-field values. | [Tool](/guides/tools/customize-tools) |
+| `search-users` | Find users matching a username, display name, or email query, with active and inactive account choices. | [Tool](/guides/tools/customize-tools) |
+| `update-component` | Partially update a component's name, description, lead, assignee policy, or archived state. | [Tool](/guides/tools/customize-tools) |
+| `update-filter` | Partially update a filter's query, name or description. Administrators may also transfer its ownership. | [Tool](/guides/tools/customize-tools) |
+| `update-issue` | Modify selected fields of an issue while preserving omitted fields, with explicit control over watcher notifications. | [Tool](/guides/tools/customize-tools) |
+| `update-issue-assignee` | Replace an issue's assignee with a specified Jira user. | [Tool](/guides/tools/customize-tools) |
+| `update-issue-comment` | Partially modify a comment's body or visibility while retaining omitted values. | [Tool](/guides/tools/customize-tools) |
+| `update-issue-workflow-state` | Execute an available issue workflow action and set transition-screen fields in the same request. | [Tool](/guides/tools/customize-tools) |
+| `update-issue-worklog` | Partially modify an existing worklog and optionally adjust the issue's remaining estimate. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Partially update a project's identity, description, lead and administrative configuration. Requires project-update authority. | [Tool](/guides/tools/customize-tools) |
+| `update-sprint` | Partially change a non-closed sprint's name, goal, dates and scheduling settings. Editing dates on a synced sprint requires Jira administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `update-sprint-to-active` | Start a future sprint, using its existing dates or replacement start/end instants. | [Tool](/guides/tools/customize-tools) |
+| `update-sprint-to-closed` | Complete an active sprint, optionally specifying the destination for incomplete issues. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Modify selected profile, login, credential, active-state or application-access details of a Jira user. Requires permission to edit that account. | [Tool](/guides/tools/customize-tools) |
+| `update-version` | Partially modify a Jira version's name, description, release/archive state and dates, including clearing dates. | [Tool](/guides/tools/customize-tools) |
+| `upload-issue-attachment` | Upload exact file bytes as a new attachment to an issue. | [Tool](/guides/tools/customize-tools) |

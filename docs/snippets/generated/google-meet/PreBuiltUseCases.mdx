@@ -1,3 +1,37 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-conference-records` | Make accessible conference record metadata available as records containing meeting-space references, conference timing, and server expiration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-participant-sessions` | Make individual participant device join/leave sessions available as separate records for accessible conferences. | [Sync](/guides/syncs/sync-functions) |
+| `sync-participants` | Make accessible conference participants available with their identity variants and aggregate first-join and last-leave times. | [Sync](/guides/syncs/sync-functions) |
+| `sync-recordings` | Make accessible recording-session metadata available, including lifecycle, timing, MP4 Drive file IDs and browser playback links. | [Sync](/guides/syncs/sync-functions) |
+| `sync-smart-notes` | Make accessible smart-note generation-session metadata available, including lifecycle, timing, and Google Docs destinations, not document text. | [Sync](/guides/syncs/sync-functions) |
+| `sync-space-members` | Make configured membership and meeting-role records available for an explicitly selected set of meeting spaces. | [Sync](/guides/syncs/sync-functions) |
+| `sync-spaces` | Make an explicitly selected set of meeting spaces available with their joining methods, configuration, and active conference references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transcript-entries` | Make accessible structured transcript speech entries available with original text, speaker references, language, and speech timing. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transcripts` | Make accessible transcription-session metadata available, including lifecycle, timing, and Google Docs destinations. | [Sync](/guides/syncs/sync-functions) |
+| `add-member-to-space` | Add a configured member to a meeting space by email, optionally assigning the cohost role. Configured members can join without knocking. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-space-members` | Update up to 100 configured members of one meeting space using the same selected member fields in one native batch. | [Tool](/guides/tools/customize-tools) |
+| `create-space` | Create a meeting space with optional access, moderation, attendance-report, and automatic-artifact settings. | [Tool](/guides/tools/customize-tools) |
+| `end-active-conference` | End the active conference in a meeting space, if one exists, without deleting the space. | [Tool](/guides/tools/customize-tools) |
+| `get-conference-record` | Get the timing, meeting-space reference, and expiration of one conference record. | [Tool](/guides/tools/customize-tools) |
+| `get-participant` | Get one conference participant's identity and aggregate attendance times. | [Tool](/guides/tools/customize-tools) |
+| `get-participant-session` | Get the join and leave times of one participant device session. | [Tool](/guides/tools/customize-tools) |
+| `get-recording` | Get one recording session's lifecycle, timing, and available MP4 Drive destination. | [Tool](/guides/tools/customize-tools) |
+| `get-smart-note` | Get one smart-note session's lifecycle, timing, and Google Docs destination. | [Tool](/guides/tools/customize-tools) |
+| `get-space` | Get a meeting space's joining methods, settings, and active conference reference by canonical ID, meeting code, or Meet URL. | [Tool](/guides/tools/customize-tools) |
+| `get-space-member` | Get one configured space member's email and meeting role. | [Tool](/guides/tools/customize-tools) |
+| `get-transcript` | Get one transcription session's lifecycle, timing, and Google Docs destination. | [Tool](/guides/tools/customize-tools) |
+| `get-transcript-entry` | Get the speech text, speaker reference, language, and timing of one transcript entry. | [Tool](/guides/tools/customize-tools) |
+| `list-conference-records` | List one page of accessible conference records, optionally restricted to a meeting space, meeting code, time window, or ongoing conferences. | [Tool](/guides/tools/customize-tools) |
+| `list-participant-sessions` | List one page of individual device join sessions for a participant, with optional activity and time criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-participants` | List one page of participants in a conference, optionally limited to active participants or first-join and last-leave time bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-recordings` | List one page of recording sessions and available Drive playback destinations for a conference. | [Tool](/guides/tools/customize-tools) |
+| `list-smart-notes` | List one page of Gemini smart-note sessions and their available Google Docs destinations. | [Tool](/guides/tools/customize-tools) |
+| `list-space-members` | List one page of configured members and meeting roles in a space. | [Tool](/guides/tools/customize-tools) |
+| `list-transcript-entries` | List one page of structured speech text, speakers, languages, and timing within a transcript. | [Tool](/guides/tools/customize-tools) |
+| `list-transcripts` | List one page of speech-transcription sessions and their available Google Docs destinations. | [Tool](/guides/tools/customize-tools) |
+| `remove-member-from-space` | Remove a configured member and their assigned space roles without deleting the person's account or meeting history. | [Tool](/guides/tools/customize-tools) |
+| `update-space` | Partially update a meeting space's access, moderation, attendance-report, and automatic-artifact settings. | [Tool](/guides/tools/customize-tools) |
+| `update-space-member` | Partially update a configured space member's email or meeting role. | [Tool](/guides/tools/customize-tools) |

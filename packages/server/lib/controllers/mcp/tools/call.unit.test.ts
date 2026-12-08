@@ -272,5 +272,6 @@ const functionFixture = {
     kind: 'function',
     uuid: '11111111-1111-4111-8111-111111111111',
     source: 'repo',
+    version: '9f86d081884c7d65',
     inputSchemaRef: '#/definitions/Input'
 } satisfies ResolvedTool;

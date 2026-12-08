@@ -10,6 +10,7 @@ import { can, resolveEnvironment } from './authz/middleware.js';
 import { getAsyncActionResult } from './controllers/action/getAsyncActionResult.js';
 import { postPublicTriggerAction } from './controllers/action/postTriggerAction.js';
 import { deleteAgentSession } from './controllers/agent/deleteSession.js';
+import { getAgentSessionTools } from './controllers/agent/getTools.js';
 import { getAgentSessionMcp, postAgentSessionMcp } from './controllers/agent/mcp/sessionMcp.js';
 import { postAgentSessions } from './controllers/agent/postSessions.js';
 import appAuthController from './controllers/appAuth.controller.js';
@@ -23,6 +24,10 @@ import { postPublicSignatureAuthorization } from './controllers/auth/postSignatu
 import { postPublicTbaAuthorization } from './controllers/auth/postTba.js';
 import { postPublicTwoStepAuthorization } from './controllers/auth/postTwoStep.js';
 import { postPublicUnauthenticated } from './controllers/auth/postUnauthenticated.js';
+import { getPublicCatalogProviders } from './controllers/catalog/getProviders.js';
+import { getPublicCatalogFunction } from './controllers/catalog/provider/functions/getFunction.js';
+import { getPublicCatalogFunctions } from './controllers/catalog/provider/functions/getFunctions.js';
+import { getPublicCatalogProvider } from './controllers/catalog/provider/getProvider.js';
 import { postCliTelemetry } from './controllers/cli/postTelemetry.js';
 import { getClientMetadata } from './controllers/clientMetadata/environmentUuid/getClientMetadata.js';
 import configController from './controllers/config.controller.js';
@@ -140,6 +145,7 @@ import {
 } from './middleware/audit/index.js';
 import { catalogCodeRateLimit } from './middleware/catalogCodeRateLimit.middleware.js';
 import { cliMaxVersion, cliMinVersion } from './middleware/cliVersionCheck.js';
+import { connectSessionBrowserBinding } from './middleware/connectSessionBinding.middleware.js';
 import { egressMeterMiddleware } from './middleware/egress-meter.middleware.js';
 import { apiAuth, envAuth } from './middleware/env-auth.js';
 import { withEnvironmentTarget } from './middleware/environment-target.middleware.js';
@@ -262,7 +268,11 @@ publicAPI.route('/oauth/client-metadata/:environmentUuid/:providerConfigKey').ge
 publicAPI.route('/app-auth/connect').get(auditConnectionCreated, appAuthController.connect.bind(appAuthController));
 
 publicAPI.use('/oauth', jsonContentTypeMiddleware);
-publicAPI.route('/oauth/connect/:providerConfigKey').get(connectSessionOrPublicAuth, oauthController.oauthRequest.bind(oauthController));
+// Top-level browser navigation: the browser-binding cookie is always sent here, so this is where a
+// connect session is checked against the browser it was issued to (flag `connect-session-browser-binding`).
+publicAPI
+    .route('/oauth/connect/:providerConfigKey')
+    .get(connectSessionOrPublicAuth, connectSessionBrowserBinding, oauthController.oauthRequest.bind(oauthController));
 publicAPI
     .route('/oauth2/auth/:providerConfigKey')
     .post(connectSessionOrPublicAuth, auditConnectionCreated, oauthController.oauth2RequestCC.bind(oauthController));
@@ -280,6 +290,12 @@ publicAPI.route('/auth/signature/:providerConfigKey').post(connectSessionOrPubli
 publicAPI.route('/auth/unauthenticated/:providerConfigKey').post(connectSessionOrPublicAuth, auditConnectionCreated, postPublicUnauthenticated);
 
 publicAPI.route('/webhook/:environmentUuid/:providerConfigKey').post(webhookIngressRateLimit, postWebhook).get(webhookIngressRateLimit, postWebhook);
+
+publicAPI.use('/catalog', jsonContentTypeMiddleware);
+publicAPI.route('/catalog').get(envAuth, withEnvironmentTarget, getPublicCatalogProviders);
+publicAPI.route('/catalog/:provider').get(envAuth, withEnvironmentTarget, getPublicCatalogProvider);
+publicAPI.route('/catalog/:provider/functions').get(envAuth, withEnvironmentTarget, getPublicCatalogFunctions);
+publicAPI.route('/catalog/:provider/functions/:name').get(envAuth, withEnvironmentTarget, getPublicCatalogFunction);
 
 publicAPI.use('/providers', jsonContentTypeMiddleware);
 publicAPI.route('/providers').get(connectSessionOrEnvAuth, withEnvironmentTarget, acceptLanguageMiddleware, getPublicProviders);
@@ -521,6 +537,7 @@ publicAPI.route('/connect/telemetry').post(connectSessionAuthBody, postConnectTe
 publicAPI.use('/sessions', jsonContentTypeMiddleware);
 publicAPI.route('/sessions').post(envAuth, can('environment:agent_sessions:write'), postAgentSessions);
 publicAPI.route('/sessions/:sessionId').delete(envAuth, can('environment:agent_sessions:write'), deleteAgentSession);
+publicAPI.route('/sessions/:sessionId/tools').get(agentSessionAuth, getAgentSessionTools);
 publicAPI.use('/session/:sessionId/mcp', jsonContentTypeMiddleware);
 publicAPI.route('/session/:sessionId/mcp').post(agentSessionAuth, postAgentSessionMcp);
 publicAPI.route('/session/:sessionId/mcp').get(agentSessionAuth, getAgentSessionMcp);

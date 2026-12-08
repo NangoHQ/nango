@@ -1,3 +1,101 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-calendar-event-types` | Make the provider's recurring economic calendar event definitions available as a catalog, separate from individual dated release occurrences. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calendar-events` | Sync calendar events: economic release occurrences with latest reported, previous, consensus, and Trading Economics forecast values. Reconcile the past 365 and next 90 days, then hydrate the latest update IDs. Provider deletions are not inferred. | [Sync](/guides/syncs/sync-functions) |
+| `sync-economic-changes` | Make records from the economic changes feed available as a replicated dataset, retaining series references and change timestamps when supplied. | [Sync](/guides/syncs/sync-functions) |
+| `sync-economic-updates` | Make economic update-feed records available as a replicated dataset, optionally scoped to one country or geographic aggregate. | [Sync](/guides/syncs/sync-functions) |
+| `sync-eurostat-observations` | Make Eurostat historical observation records available with their series identity and calendar date. | [Sync](/guides/syncs/sync-functions) |
+| `sync-eurostat-series` | Make Eurostat series metadata and available latest observations available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-financial-observations` | Make historical company financial metric observations available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-fred-observations` | Make historical FRED observations available for a configured set of series symbols. | [Sync](/guides/syncs/sync-functions) |
+| `sync-gis-collections` | Make GIS collection identifiers, titles, and descriptions available as a replicated catalog. | [Sync](/guides/syncs/sync-functions) |
+| `sync-historical-observations` | Make historical observations for a selected country and indicator available as records, preserving reporting dates, native-unit values, and series metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-indicator-descriptions` | Make economic indicator definitions and explanatory text available as records, optionally requested in a selected language. | [Sync](/guides/syncs/sync-functions) |
+| `sync-indicators` | Make the global economic indicator catalog available as records containing indicator names and provider groups. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ipos` | Make IPO calendar records available as a dataset containing company, date, exchange, price display information and status where supplied. | [Sync](/guides/syncs/sync-functions) |
+| `sync-market-forecasts` | Make market-series forecast records available for one configured market category, retaining native forecast horizon labels and quote units. | [Sync](/guides/syncs/sync-functions) |
+| `sync-market-observations` | Make historical or intraday observations available for configured market symbols, preserving date versus instant semantics and native quote units. | [Sync](/guides/syncs/sync-functions) |
+| `sync-market-symbology` | Make country-scoped market identifier crosswalks available as records, preserving ticker, ISIN, and exchange distinctions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-news` | Make economic news items available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-stock-descriptions` | Make country-scoped stock company descriptions and classification labels available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-world-bank-categories` | Make the available World Bank category names available as a replicated reference dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-world-bank-indicators` | Make World Bank indicator-series metadata for one category or country available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-world-bank-observations` | Make historical observations for one World Bank series available as a replicated dataset, preserving source period labels and values in source units. | [Sync](/guides/syncs/sync-functions) |
+| `batch-get-calendar-events` | Retrieve the calendar occurrences returned by one native multiple-ID request for up to 50 distinct calendar event IDs. Results are matched by ID; omitted IDs are reported as unreturned, not assumed deleted. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar-event` | Get the current details and reported values for one economic calendar release occurrence by its calendar ID. | [Tool](/guides/tools/customize-tools) |
+| `get-country-indicator` | Get the current value and available metadata for one indicator in one country. | [Tool](/guides/tools/customize-tools) |
+| `get-economic-forecast` | Get the current economic forecast series for one ticker. | [Tool](/guides/tools/customize-tools) |
+| `get-eurostat-series` | Get a Eurostat series and its available latest observation by symbol. | [Tool](/guides/tools/customize-tools) |
+| `get-financial-series` | Get one company financial series and its available latest value by metric symbol. | [Tool](/guides/tools/customize-tools) |
+| `get-fred-series` | Get one FRED series snapshot, including its available latest observation. | [Tool](/guides/tools/customize-tools) |
+| `get-gis-conformance` | Get the GIS service's declared standards-conformance classes for interoperability checks. | [Tool](/guides/tools/customize-tools) |
+| `get-gis-health` | Check whether the GIS health endpoint reports successful availability. | [Tool](/guides/tools/customize-tools) |
+| `get-market-forecast` | Get the available forecast horizons for one known market series. | [Tool](/guides/tools/customize-tools) |
+| `get-market-series` | Get the current record for one known market symbol or series code. | [Tool](/guides/tools/customize-tools) |
+| `get-market-symbology` | Get the market identifier crosswalk for one known Trading Economics market symbol. | [Tool](/guides/tools/customize-tools) |
+| `get-stock-description` | Get descriptive company information for one stock identified by its market symbol. | [Tool](/guides/tools/customize-tools) |
+| `get-world-bank-indicator` | Get metadata for one World Bank indicator series by symbol or provider page locator. | [Tool](/guides/tools/customize-tools) |
+| `list-bilateral-trade-series` | List Comtrade series for an ordered pair of countries, optionally selecting export or import flow. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-event-types` | Discover recurring economic calendar event definitions, optionally for one country or one indicator. These are event types used to choose release filters, not individual dated release occurrences. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-events` | List economic calendar release occurrences, optionally restricted by country, date range, event name, indicator, group, or ticker. Returns one provider result set, not an exhaustive historical export. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-updates` | List the provider's recent calendar update references so callers can identify occurrences whose details may have changed. This is not a complete change history or a notification subscription. | [Tool](/guides/tools/customize-tools) |
+| `list-comtrade-categories` | List the commodity or product categories available for Comtrade series selection. | [Tool](/guides/tools/customize-tools) |
+| `list-comtrade-countries` | List countries and geographic aggregates available in the Comtrade trade dataset. | [Tool](/guides/tools/customize-tools) |
+| `list-comtrade-observations` | List historical observations for one known Comtrade series symbol. | [Tool](/guides/tools/customize-tools) |
+| `list-comtrade-series` | List available Comtrade series and their latest reported statistics, optionally narrowed to a country's import or export flow and category. | [Tool](/guides/tools/customize-tools) |
+| `list-comtrade-updates` | List provider-reported Comtrade updates, optionally for one country and from a calendar date. | [Tool](/guides/tools/customize-tools) |
+| `list-countries` | List the countries and geographic aggregates available for economic indicator lookups. | [Tool](/guides/tools/customize-tools) |
+| `list-country-indicators` | List current economic indicators for one country, or compare one named indicator across all available countries. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-rating-history` | List historical credit-rating records, optionally filtered by country and calendar-date bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-rating-updates` | List records from the provider's credit-rating update feed, optionally filtered by country and dates. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-ratings` | List current credit ratings across countries or for one country from the credit-ratings dataset. | [Tool](/guides/tools/customize-tools) |
+| `list-dividends` | List dividend events, optionally for one security symbol and a calendar-date range. | [Tool](/guides/tools/customize-tools) |
+| `list-earnings` | List earnings events, optionally for one country or security symbol, with calendar-date and provider event-type filters. | [Tool](/guides/tools/customize-tools) |
+| `list-earnings-revenues` | List combined earnings and revenue reports, optionally selected by country, stock index, sector, or security symbol and a calendar-date range. | [Tool](/guides/tools/customize-tools) |
+| `list-economic-changes` | List records from the economic changes feed, optionally using a provider date boundary. | [Tool](/guides/tools/customize-tools) |
+| `list-economic-forecast-updates` | List the provider's economic forecast update feed, optionally selected by country and calendar date. | [Tool](/guides/tools/customize-tools) |
+| `list-economic-forecasts` | List economic forecasts by country, indicator, or their intersection, with projected values organized by provider horizon. | [Tool](/guides/tools/customize-tools) |
+| `list-economic-updates` | List economic update records, optionally scoped to a country and a provider date boundary. | [Tool](/guides/tools/customize-tools) |
+| `list-eurostat-categories` | List the categories available for Eurostat series discovery. | [Tool](/guides/tools/customize-tools) |
+| `list-eurostat-countries` | List country and regional aggregate names available in Eurostat data. | [Tool](/guides/tools/customize-tools) |
+| `list-eurostat-observations` | List historical observations for one Eurostat series over an optional calendar-date range. | [Tool](/guides/tools/customize-tools) |
+| `list-eurostat-series` | List Eurostat series, optionally restricted by country, category, and category group, including available latest values. | [Tool](/guides/tools/customize-tools) |
+| `list-financial-categories` | List categories of company financial series. | [Tool](/guides/tools/customize-tools) |
+| `list-financial-companies` | List companies covered by company financial data, optionally filtered by country. | [Tool](/guides/tools/customize-tools) |
+| `list-financial-observations` | List historical observations for one company financial metric, optionally bounded by calendar dates. | [Tool](/guides/tools/customize-tools) |
+| `list-financial-series` | List company financial series for a category, including available latest values. | [Tool](/guides/tools/customize-tools) |
+| `list-fred-counties` | List FRED counties available within a US state. | [Tool](/guides/tools/customize-tools) |
+| `list-fred-observations` | List historical observations for one FRED series over optional calendar-date bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-fred-states` | List US states available for FRED series discovery. | [Tool](/guides/tools/customize-tools) |
+| `list-gis-collections` | List the geographic datasets available from the GIS service. | [Tool](/guides/tools/customize-tools) |
+| `list-historical-observations` | List historical economic observations for a country, a country and indicator, a ticker, or a symbol, optionally restricted by observation dates and last update date. | [Tool](/guides/tools/customize-tools) |
+| `list-historical-updates` | List the provider's current historical-series update records so callers can identify changed economic series. | [Tool](/guides/tools/customize-tools) |
+| `list-indicator-descriptions` | List explanatory text for economic indicators, optionally filtered by country and category and requested in a language. | [Tool](/guides/tools/customize-tools) |
+| `list-indicators` | List available economic indicators globally or for a country, with an option to restrict discovery to calendar indicators. | [Tool](/guides/tools/customize-tools) |
+| `list-ipos` | List initial public offering calendar records globally, for a country, or for a ticker, optionally restricted to a date range. | [Tool](/guides/tools/customize-tools) |
+| `list-latest-historical-observations` | List the provider's latest historical observations, optionally filtered by country and its date parameter. | [Tool](/guides/tools/customize-tools) |
+| `list-market-forecasts` | List market-series forecasts for one provider market category, preserving the forecast horizon labels. | [Tool](/guides/tools/customize-tools) |
+| `list-market-observations` | List observations for one market series and a bounded date range, choosing historical or intraday data. | [Tool](/guides/tools/customize-tools) |
+| `list-market-series` | List market series, optionally restricted to a known symbol or series code. | [Tool](/guides/tools/customize-tools) |
+| `list-market-series-components` | List the constituent market series of a known index or other supported composite series. | [Tool](/guides/tools/customize-tools) |
+| `list-market-series-peers` | List the provider's comparable market series for a known symbol. | [Tool](/guides/tools/customize-tools) |
+| `list-market-symbology` | List market identifier crosswalks for one country, including available Trading Economics symbols, tickers, and ISINs. | [Tool](/guides/tools/customize-tools) |
+| `list-new-indicators` | List newly introduced economic indicators, optionally using a start calendar date. | [Tool](/guides/tools/customize-tools) |
+| `list-news` | List economic news for all coverage, a country, an indicator, a country and indicator, or a ticker, with optional calendar-date bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-peers` | List comparison peers for a ticker or a country-and-category pair. | [Tool](/guides/tools/customize-tools) |
+| `list-rating-history` | List historical ratings for one country, optionally within a pair of calendar-date bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-ratings` | List current country ratings from the provider's ratings dataset, globally or for one country. | [Tool](/guides/tools/customize-tools) |
+| `list-ratings-at-date` | List the provider's global historical ratings collection selected by a calendar date. | [Tool](/guides/tools/customize-tools) |
+| `list-search-categories` | List the category labels available for provider search. | [Tool](/guides/tools/customize-tools) |
+| `list-sectors` | List sectors published by the provider. | [Tool](/guides/tools/customize-tools) |
+| `list-stock-descriptions` | List descriptive company information for stocks associated with one country. | [Tool](/guides/tools/customize-tools) |
+| `list-stock-splits` | List stock-split records globally, for one country, or for one ticker, with optional calendar-date bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-upcoming-calendar-events` | List the provider-selected upcoming economic calendar release occurrences for one country or region. The provider controls the upcoming horizon and selection. | [Tool](/guides/tools/customize-tools) |
+| `list-world-bank-categories` | List the World Bank category names available for browsing indicators. | [Tool](/guides/tools/customize-tools) |
+| `list-world-bank-indicators` | List one page of World Bank indicator series for a category or a country. | [Tool](/guides/tools/customize-tools) |
+| `list-world-bank-observations` | List the historical observations returned for one World Bank series. | [Tool](/guides/tools/customize-tools) |
+| `search-market-series` | Find market series matching a text term, optionally restricted to a market category. | [Tool](/guides/tools/customize-tools) |
+| `search-market-symbology` | Find market identifier crosswalks matching a ticker or ISIN, retaining multiple matching listings. | [Tool](/guides/tools/customize-tools) |
+| `search-series` | Find provider series and market identifiers matching a text term, optionally within a search category. | [Tool](/guides/tools/customize-tools) |

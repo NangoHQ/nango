@@ -26,7 +26,7 @@ export const NANGO_WEBHOOK_SECRET_QUERY_PARAM = 'nangoWebhookSecret';
 export { NANGO_WEBHOOK_SECRET_HEADER, TELEGRAM_SECRET_TOKEN_HEADER, WEBHOOK_SECRET_HEADERS } from '@nangohq/webhooks';
 
 // Customer chosen, so a short one would be guessable from the public webhook URL.
-const MIN_SECRET_LENGTH = 16;
+export const MIN_SECRET_LENGTH = 16;
 
 export function verifyNangoWebhookSecret({
     secret,

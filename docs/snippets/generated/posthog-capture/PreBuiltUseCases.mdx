@@ -1,3 +1,12 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `batch-capture-events` | Submit up to 100 analytics events in one native batch, optionally using historical-migration processing for imported events. Returns an aggregate reception receipt, not per-event ingestion outcomes. | [Tool](/guides/tools/customize-tools) |
+| `capture-event` | Submit an analytics event for a distinct user or anonymous session, with optional properties, group associations, and occurrence time. A receipt confirms payload reception, not completed ingestion or person processing. | [Tool](/guides/tools/customize-tools) |
+| `capture-pageview` | Submit a web pageview with its URL or path, user identity, optional session context, and event properties. This records navigation telemetry; it does not navigate a browser or guarantee complete Web Analytics instrumentation. | [Tool](/guides/tools/customize-tools) |
+| `capture-screen-view` | Submit mobile screen-view telemetry using a screen name, distinct ID, optional occurrence time, and event properties. A receipt confirms reception rather than storage or mobile app navigation. | [Tool](/guides/tools/customize-tools) |
+| `capture-survey-event` | Record that a survey was shown or dismissed, or submit partial/final answers from a custom survey implementation. Handles question-based response fields, rating conversion and person-targeting markers without sending or displaying a survey. | [Tool](/guides/tools/customize-tools) |
+| `create-person-alias` | Submit an identity-alias instruction connecting two distinct IDs to the same person and associating their past and future events, subject to PostHog merge restrictions. The receipt does not confirm that the merge was permitted or completed. | [Tool](/guides/tools/customize-tools) |
+| `update-person-properties` | Submit partial person-profile changes by distinct ID: overwrite selected properties, set properties only when absent, or remove selected properties. PostHog can create a missing profile during ingestion; the result confirms reception rather than an applied profile snapshot. | [Tool](/guides/tools/customize-tools) |
+| `upsert-group` | Submit group information matched by group type and group key in the connected project, creating the group if absent or updating its supplied properties if present. Returns a reception receipt rather than a verified group snapshot. | [Tool](/guides/tools/customize-tools) |

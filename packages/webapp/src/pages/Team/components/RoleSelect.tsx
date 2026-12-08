@@ -1,6 +1,9 @@
+import { ArrowUpRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger, SelectValue } from '@/components/ui/Select';
+import { SELF_HOSTED_UPGRADE_URL } from '@/hooks/usePlan';
+import { globalEnv } from '@/utils/env';
 
 import type { Role } from '@nangohq/types';
 
@@ -27,7 +30,11 @@ export const RoleSelect: React.FC<{
             value={value}
             onValueChange={(nextValue) => {
                 if (nextValue === 'upgrade-rbac') {
-                    void navigate('/team/billing#plans');
+                    if (globalEnv.isHosted) {
+                        window.open(SELF_HOSTED_UPGRADE_URL, '_blank', 'noopener,noreferrer');
+                    } else {
+                        void navigate('/team/billing#plans');
+                    }
                     return;
                 }
 
@@ -54,7 +61,19 @@ export const RoleSelect: React.FC<{
                         <SelectSeparator />
                         <SelectItem value="upgrade-rbac" className="h-fit p-2 pr-6">
                             <span className="text-text-secondary text-body-small-regular whitespace-normal">
-                                Add the <span className="text-text-link">Growth add-on</span> to use Support and Contributor roles.
+                                {globalEnv.isHosted ? (
+                                    <>
+                                        Support and Contributor roles need Enterprise or Nango Cloud.{' '}
+                                        <span className="text-text-link inline-flex items-center gap-0.5">
+                                            Contact us
+                                            <ArrowUpRight className="size-3.5" />
+                                        </span>
+                                    </>
+                                ) : (
+                                    <>
+                                        Add the <span className="text-text-link">Growth add-on</span> to use Support and Contributor roles.
+                                    </>
+                                )}
                             </span>
                         </SelectItem>
                     </>

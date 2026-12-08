@@ -1,3 +1,51 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-accounts` | Make accessible account identities, ownership, plan access and usage available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-emails` | Make collected-email records and their account, poll, slide and participant relationships available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-insights` | Make automated insight records and AI topic summaries available with their resource references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-participants` | Make participant identity, answer context and recorded device/location information available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-poll-patterns` | Make provider-exposed strongest live patterns available as records. This capped live view does not promise every historical finding. | [Sync](/guides/syncs/sync-functions) |
+| `sync-polls` | Make accessible polls available with lifecycle, slide relationships and distinct response counters. | [Sync](/guides/syncs/sync-functions) |
+| `sync-responses` | A dataset of individual question response records for one configured account, poll, or slide, including answer components, attribution, and attachment URLs when available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-slides` | A dataset of a configured poll's slides, retaining content, settings, and available lifetime answer distributions. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-synthetic-research` | Cancel a running synthetic research job while retaining responses already generated. | [Tool](/guides/tools/customize-tools) |
+| `copy-poll` | Create a clean copy of a poll and its slides without copying response data. | [Tool](/guides/tools/customize-tools) |
+| `create-poll` | Create a hidden poll without slides, with optional display, behavior, targeting, schedule and synthetic-research settings. | [Tool](/guides/tools/customize-tools) |
+| `create-poll-from-preview` | Save exactly a staged poll preview without reapplying defaults. | [Tool](/guides/tools/customize-tools) |
+| `create-poll-link` | Create a unique trackable respondent link, optionally with metadata and an expiration instant. | [Tool](/guides/tools/customize-tools) |
+| `create-slide` | Create a question or other survey slide in a poll, including choices, matrix rows, form fields, actions, and advanced presentation rules. | [Tool](/guides/tools/customize-tools) |
+| `create-slide-from-preview` | Save an exact dry-run slide preview at its staged insertion position. | [Tool](/guides/tools/customize-tools) |
+| `create-synthetic-research` | Start asynchronous AI-generated responses to a synthetic poll using weighted demographic profiles. | [Tool](/guides/tools/customize-tools) |
+| `delete-poll-translation` | Remove one poll language layer without deleting source content or other languages. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete one signed webhook registration from a poll, stopping its deliveries. Requires administrator access. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get an account's identity, ownership, plan and survey usage. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Identify the user represented by the connection. | [Tool](/guides/tools/customize-tools) |
+| `get-poll` | Get a poll's lifecycle, ordered slides, configuration when available, and key response counters. | [Tool](/guides/tools/customize-tools) |
+| `get-poll-action-logic` | Inspect existing Action Logic, available actions, integration requirements and valid rule vocabulary without changing notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `get-poll-attribution-report` | Get attributed revenue, orders, answer/source breakdowns, previous-window comparisons and qualified projections for one question. | [Tool](/guides/tools/customize-tools) |
+| `get-poll-device-report` | Get respondent distributions by device, browser and operating system. | [Tool](/guides/tools/customize-tools) |
+| `get-poll-location-report` | Get top countries, regions and cities from respondent IP geolocation. | [Tool](/guides/tools/customize-tools) |
+| `get-poll-metadata-report` | Discover response metadata keys or inspect one key's top values and optional per-answer cross-tab. | [Tool](/guides/tools/customize-tools) |
+| `get-poll-preview` | Build a basic poll with provider defaults and sanitization without saving it, returning readable defaults and a lossless staged artifact. | [Tool](/guides/tools/customize-tools) |
+| `get-poll-translations` | Get translation coverage, translatable source content and optionally one existing language layer. | [Tool](/guides/tools/customize-tools) |
+| `get-poll-trends` | Get daily response volume or slide-level per-answer trends. | [Tool](/guides/tools/customize-tools) |
+| `get-slide` | Get a slide's content, configuration, and available lifetime vote counts, including per-row matrix distributions. | [Tool](/guides/tools/customize-tools) |
+| `get-slide-preview` | Build an unsaved slide with Zigpoll defaults and sanitization, without database lookups or persistence. | [Tool](/guides/tools/customize-tools) |
+| `get-synthetic-research-status` | Get the current state, progress, timing, and available failure information for research on a poll. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List the authenticated user's accessible accounts. | [Tool](/guides/tools/customize-tools) |
+| `list-emails` | List one page of collected email records within an account, poll or slide and optional creation-time window. | [Tool](/guides/tools/customize-tools) |
+| `list-insights` | List one page of automated AI insights for an account, poll or slide. | [Tool](/guides/tools/customize-tools) |
+| `list-participants` | List one participant page with response, device and location context. | [Tool](/guides/tools/customize-tools) |
+| `list-poll-patterns` | List strongest precomputed statistical patterns and their processing-run context. | [Tool](/guides/tools/customize-tools) |
+| `list-polls` | List an account's polls with lifecycle, ordered slide references and response counters. | [Tool](/guides/tools/customize-tools) |
+| `list-responses` | List one page of question response records scoped to an account, poll, or slide, with optional answer-kind and creation-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-slides` | List a poll's slides in survey order, optionally recomputing answer votes and totalOrderValue from responses within a time window. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List the signed webhook registrations on a poll, without returning signing secrets. | [Tool](/guides/tools/customize-tools) |
+| `send-email-campaign` | Queue an email survey invitation to one or more recipients, with optional email display overrides. | [Tool](/guides/tools/customize-tools) |
+| `send-sms-campaign` | Queue an SMS survey invitation to one or more phone numbers, optionally overriding its message. | [Tool](/guides/tools/customize-tools) |
+| `update-poll` | Modify selected poll properties, including lifecycle, display, behavior, targeting and schedule. | [Tool](/guides/tools/customize-tools) |
+| `update-poll-slide-order` | Replace the presentation order of all existing slides without adding or removing slides. | [Tool](/guides/tools/customize-tools) |
+| `update-poll-translations` | Merge or replace one language layer without modifying other languages. | [Tool](/guides/tools/customize-tools) |
+| `update-slide` | Partially modify slide content, choices, rules, and settings, including hiding or showing it without deletion. | [Tool](/guides/tools/customize-tools) |

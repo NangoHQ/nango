@@ -1,3 +1,95 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-apps` | Make organization app metadata available as a replicated collection for organizations using built-in device management. | [Sync](/guides/syncs/sync-functions) |
+| `sync-audit-events` | Make provider-available organization audit events available as a replicated collection, including actors, subjects, outcomes, and structured event-specific data. | [Sync](/guides/syncs/sync-functions) |
+| `sync-blueprint-memberships` | Make Blueprint-to-app, configuration, device, package, user and user group associations available as individual replicated membership records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-blueprints` | Make organizational Blueprint identities, descriptions, statuses, app-license deficiency indicators and creation/update instants available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-configurations` | A replicated collection of organization configurations, including available custom profile XML. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-applecare-coverage` | Make warranty and AppleCare coverage records for the organization's Automated Device Enrollment devices available as a replicated collection, with each coverage record linked to its device. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-management-services` | A replicated collection of device management services and their settings and reported connection state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-enrolled-devices` | A replicated inventory of devices enrolled in Apple's built-in device management service. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-devices` | A replicated inventory of Automated Device Enrollment organization devices, procurement attributes, lifecycle instants, and available assigned-service IDs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organizational-units` | A replicated collection of organizational units and their descriptive attributes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-packages` | A replicated collection of software package metadata for organizations using Apple's built-in device management. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-group-memberships` | Make organization user-group memberships available as one record per group-and-user association, joinable to user and user-group datasets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-groups` | Make organization user-group metadata available as records, including organizational units, categories, statuses, and reported member counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make organization user profiles available as records, including contact, employment, role, and account information supplied by Apple. | [Sync](/guides/syncs/sync-functions) |
+| `add-app-to-blueprint` | Associate one app with a Blueprint without replacing its other app associations. | [Tool](/guides/tools/customize-tools) |
+| `add-configuration-to-blueprint` | Associate one configuration with a Blueprint. | [Tool](/guides/tools/customize-tools) |
+| `add-device-to-blueprint` | Associate one organization device with a Blueprint. | [Tool](/guides/tools/customize-tools) |
+| `add-organization-device-to-device-management-service` | Submit assignment of one organization device to a device management service, optionally scheduling migration by a deadline. | [Tool](/guides/tools/customize-tools) |
+| `add-package-to-blueprint` | Associate one existing package with a Blueprint. | [Tool](/guides/tools/customize-tools) |
+| `add-user-group-to-blueprint` | Associate one existing user group with a Blueprint. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-blueprint` | Associate one existing user with a Blueprint. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-apps-to-blueprint` | Associate up to 100 apps with one Blueprint using a native multiple-linkage request. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-configurations-to-blueprint` | Associate up to 100 configurations with one Blueprint in a native multiple-linkage request. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-devices-to-blueprint` | Associate up to 100 organization devices with one Blueprint using a native multiple-linkage request. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-organization-devices-to-device-management-service` | Submit assignment of up to 100 organization devices to one service, optionally scheduling migration by a common deadline. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-packages-to-blueprint` | Associate up to 100 packages with one Blueprint using a native linkage request. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-user-groups-to-blueprint` | Associate up to 100 user groups with one Blueprint using a native multiple-linkage request. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-users-to-blueprint` | Associate up to 100 users with one Blueprint in a native multiple-linkage request. | [Tool](/guides/tools/customize-tools) |
+| `batch-cancel-device-migrations` | Submit cancellation of in-progress device management service migrations for up to 100 organization devices. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-apps-from-blueprint` | Remove up to 100 app associations from one Blueprint using a native linkage request. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-configurations-from-blueprint` | Detach up to 100 configuration associations from one Blueprint in a native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-devices-from-blueprint` | Detach up to 100 organization devices from one Blueprint using a native linkage request. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-organization-devices-from-device-management-service` | Submit removal of service assignments for up to 100 organization devices, retaining organization registration. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-organization-devices-from-organization` | Submit release of up to 100 devices from the organization, removing registration, enrollment assignments, built-in management enrollment, and Blueprint membership. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-packages-from-blueprint` | Detach up to 100 package associations from one Blueprint using a native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-user-groups-from-blueprint` | Detach up to 100 user group associations from one Blueprint in a native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-users-from-blueprint` | Detach up to 100 user associations from one Blueprint in a native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-device-migration-deadlines` | Submit a common replacement migration deadline for up to 100 organization devices. | [Tool](/guides/tools/customize-tools) |
+| `cancel-device-migration` | Submit cancellation of an in-progress device management service migration for one organization device. | [Tool](/guides/tools/customize-tools) |
+| `create-blueprint` | Create a named Blueprint with an optional description and initial resource associations. Apple drops invalid resource IDs rather than failing creation. | [Tool](/guides/tools/customize-tools) |
+| `create-configuration` | Create a custom configuration from an Apple property-list configuration profile. | [Tool](/guides/tools/customize-tools) |
+| `create-device-management-service` | Register a new device management service using its public certificate. | [Tool](/guides/tools/customize-tools) |
+| `delete-blueprint` | Delete a Blueprint from the organization. Recovery and effects on already-applied device state are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-configuration` | Delete a configuration from the organization; no restore capability is exposed. | [Tool](/guides/tools/customize-tools) |
+| `delete-device-management-service` | Delete an empty device management service from the organization. | [Tool](/guides/tools/customize-tools) |
+| `get-app` | Get an organization's app by its resource ID. Built-in device management must be enabled. | [Tool](/guides/tools/customize-tools) |
+| `get-blueprint` | Get a Blueprint's identity, descriptive attributes, status, license-deficiency indicator, and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `get-configuration` | Get a configuration and, for custom configurations, its profile XML. | [Tool](/guides/tools/customize-tools) |
+| `get-device-activation-lock-status` | Get the reported Activation Lock state and lock type for an organization device. | [Tool](/guides/tools/customize-tools) |
+| `get-device-assigned-service` | Get the device management service currently assigned to an organization device. | [Tool](/guides/tools/customize-tools) |
+| `get-device-management-service` | Get the settings and reported connection state of a device management service. | [Tool](/guides/tools/customize-tools) |
+| `get-enrolled-device` | Get hardware, OS, security, and management-state details for one enrolled device. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-device` | Get hardware, procurement, and organization lifecycle information for one organization device. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-device-activity` | Get status and an available activity-log URL for a device management action created within the past 30 days. | [Tool](/guides/tools/customize-tools) |
+| `get-organizational-unit` | Get an organizational unit's name, description, and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `get-package` | Get metadata for one software package in Apple's built-in device management. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get the profile, employment, contact, and role information available for one organization user. | [Tool](/guides/tools/customize-tools) |
+| `get-user-group` | Get one organization user group's metadata and provider-reported member count. | [Tool](/guides/tools/customize-tools) |
+| `list-apps` | List one page of apps available to the organization through built-in device management. | [Tool](/guides/tools/customize-tools) |
+| `list-audit-events` | List one page of organization audit events in a required time range, optionally restricted to one actor, subject, and event type. | [Tool](/guides/tools/customize-tools) |
+| `list-blueprint-app-ids` | List one page of app IDs associated with a Blueprint. | [Tool](/guides/tools/customize-tools) |
+| `list-blueprint-configuration-ids` | List one page of configuration IDs associated with a Blueprint. | [Tool](/guides/tools/customize-tools) |
+| `list-blueprint-device-ids` | List one page of organization device IDs associated with a Blueprint. | [Tool](/guides/tools/customize-tools) |
+| `list-blueprint-package-ids` | List one page of package IDs associated with a Blueprint. | [Tool](/guides/tools/customize-tools) |
+| `list-blueprint-user-group-ids` | List one page of user group IDs associated with a Blueprint. | [Tool](/guides/tools/customize-tools) |
+| `list-blueprint-user-ids` | List one page of user IDs associated with a Blueprint. | [Tool](/guides/tools/customize-tools) |
+| `list-blueprints` | Browse one page of Blueprints in the connected organization. | [Tool](/guides/tools/customize-tools) |
+| `list-configurations` | List one page of configuration summaries in the organization, without profile content. | [Tool](/guides/tools/customize-tools) |
+| `list-device-applecare-coverage` | List one page of warranty and AppleCare coverage records for an organization device, including payment, renewal, cancellation, and coverage dates. | [Tool](/guides/tools/customize-tools) |
+| `list-device-management-service-devices` | List one page of device serial numbers assigned to a device management service. | [Tool](/guides/tools/customize-tools) |
+| `list-device-management-services` | List one page of device management services in the organization. | [Tool](/guides/tools/customize-tools) |
+| `list-enrolled-devices` | List one page of devices enrolled in Apple's built-in device management service. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-devices` | List one page of organization devices that enroll using Automated Device Enrollment. | [Tool](/guides/tools/customize-tools) |
+| `list-organizational-unit-users` | List one page of user identifiers belonging to an organizational unit. | [Tool](/guides/tools/customize-tools) |
+| `list-organizational-units` | List one page of organizational units in the organization. | [Tool](/guides/tools/customize-tools) |
+| `list-packages` | List one page of software packages for an organization using Apple's built-in device management. | [Tool](/guides/tools/customize-tools) |
+| `list-user-group-user-ids` | List one page of user IDs belonging to a specified organization user group. | [Tool](/guides/tools/customize-tools) |
+| `list-user-groups` | List one page of organization user groups with their names, organizational units, types, statuses, and reported member counts. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of users in the connected organization, including profile, employment, contact, and role information when available. | [Tool](/guides/tools/customize-tools) |
+| `remove-app-from-blueprint` | Remove one app association from a Blueprint, not the app resource itself. | [Tool](/guides/tools/customize-tools) |
+| `remove-configuration-from-blueprint` | Detach one configuration from a Blueprint without deleting the configuration resource. | [Tool](/guides/tools/customize-tools) |
+| `remove-device-from-blueprint` | Detach one organization device from a Blueprint without deleting or releasing the device. | [Tool](/guides/tools/customize-tools) |
+| `remove-organization-device-from-device-management-service` | Submit removal of one organization's device management service assignment without releasing organizational ownership. | [Tool](/guides/tools/customize-tools) |
+| `remove-organization-device-from-organization` | Submit release of a device from the organization, removing enrollment assignments, built-in management enrollment, and Blueprint membership. | [Tool](/guides/tools/customize-tools) |
+| `remove-package-from-blueprint` | Detach one package from a Blueprint without deleting the package resource. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-blueprint` | Detach one user from a Blueprint without deleting the user's account. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-group-from-blueprint` | Detach one user group from a Blueprint without deleting the group or changing its members. | [Tool](/guides/tools/customize-tools) |
+| `update-blueprint` | Partially update a Blueprint's descriptive fields or replace selected resource associations. Omitted fields retain their values; invalid association IDs may be dropped. | [Tool](/guides/tools/customize-tools) |
+| `update-configuration` | Partially update a custom configuration's name, profile, filename, or target platforms. | [Tool](/guides/tools/customize-tools) |
+| `update-device-management-service` | Partially update a service's name, certificate, release authority, or default product-family assignments. | [Tool](/guides/tools/customize-tools) |
+| `update-device-migration-deadline` | Submit a new deadline for an organization device's in-progress device management service migration. | [Tool](/guides/tools/customize-tools) |
