@@ -123,7 +123,7 @@ export const FunctionDetailsPanel: React.FC<FunctionDetailsPanelProps> = ({ fn: 
                                 {fn.implementation === 'action' && isOwn && (
                                     <LinkButton asChild size="sm">
                                         <a href={MIGRATE_FROM_ACTIONS_URL} target="_blank" rel="noreferrer">
-                                            Migrate to a tool <ArrowUpRight />
+                                            Deprecated, migrate to a tool <ArrowUpRight />
                                         </a>
                                     </LinkButton>
                                 )}
