@@ -144,6 +144,16 @@ describe('Go', () => {
         });
     });
 
+    describe('field documentation link', () => {
+        it('links to the connect guide without a section when the field has no doc_section', async () => {
+            await renderApp({ route: '/go', seedStore });
+            await expect.element(page.getByRole('heading', { name: 'Link GitHub Account' })).toBeInTheDocument();
+
+            const link = page.getByRole('link', { name: /^View documentation for / });
+            await expect.element(link).toHaveAttribute('href', apiKeyProvider.docs_connect);
+        });
+    });
+
     describe('preconfigured credentials (integration_config)', () => {
         it('hides a credential field already set at the integration level, but still asks for the rest', async () => {
             await renderApp({ route: '/go', seedStore: { provider: twoStepProvider, integration: twoStepIntegrationFixture } });
