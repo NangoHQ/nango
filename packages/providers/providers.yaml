@@ -22646,19 +22646,35 @@ hibob-oauth:
     categories:
         - hr
     auth_mode: OAUTH2
-    authorization_url: https://auth.app.hibob.com/oauth2/v1/apps/authorize
+    disable_pkce: true
+    authorization_url: https://app.hibob.com/api/marketplace/apps/install
     token_url: https://auth.app.hibob.com/oauth2/v1/apps/token
     token_request_auth_method: basic
     authorization_params:
         response_type: code
+        app_id: ${connectionConfig.appId}
     token_params:
         grant_type: authorization_code
     refresh_params:
         grant_type: refresh_token
+    token_expiration_buffer: 60
     scope_separator: ' '
     proxy:
         base_url: https://api.hibob.com
     docs: https://nango.dev/docs/api-integrations/hibob-oauth
+    setup_guide_url: https://nango.dev/docs/api-integrations/hibob-oauth/how-to-register-your-own-hibob-oauth-app
+    integration_config:
+        appId:
+            type: string
+            title: App ID
+            description: The app_id of your HiBob app, from the App installation URL in the HiBob Developer Portal.
+            pattern: '^[A-Za-z0-9]+$'
+    connection_config:
+        appId:
+            type: string
+            title: ''
+            description: ''
+            automated: true
 
 heygen:
     display_name: HeyGen
@@ -32045,18 +32061,20 @@ openai-admin:
             headers:
                 content-type: application/json
             endpoints:
-                - /v1/organization/users
+                - /v1/me
         retry:
             after:
                 - 'x-ratelimit-reset-requests'
-    docs: https://nango.dev/docs/integrations/all/openai-admin
-    docs_connect: https://nango.dev/docs/integrations/all/openai-admin/connect
+    docs: https://nango.dev/docs/api-integrations/openai-admin
+    docs_connect: https://nango.dev/docs/api-integrations/openai-admin/connect
     credentials:
         apiKey:
             type: string
             title: Admin Key
             description: The Admin API key for your OpenAI account
-            doc_section: '#step-1-retrieve-your-openai-admin-key'
+            pattern: '^sk-admin-[A-Za-z0-9_-]+$'
+            example: sk-admin-RQaj*****************************j8A
+            doc_section: '#step-1-create-your-admin-key'
 
 open-hands:
     display_name: Open Hands

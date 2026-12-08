@@ -102,6 +102,14 @@
       "destination": "/updates/changelog"
     },
     {
+      "source": "/integrations/all/openai-admin",
+      "destination": "/api-integrations/openai-admin"
+    },
+    {
+      "source": "/integrations/all/openai-admin/connect",
+      "destination": "/api-integrations/openai-admin/connect"
+    },
+    {
       "source": "/integrations/all/freshdesk/connect",
       "destination": "/api-integrations/freshdesk/connect"
     },
@@ -1761,7 +1769,7 @@
               "api-integrations/oomnitza",
               "integrations/all/open-hands",
               "integrations/all/openai",
-              "integrations/all/openai-admin",
+              "api-integrations/openai-admin",
               "api-integrations/opencage",
               "api-integrations/opengraph-io",
               "api-integrations/openrouter",
