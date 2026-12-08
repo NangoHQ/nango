@@ -5,19 +5,27 @@ import { toCustomTags, toHintBadges } from './toolTags';
 
 import type { ListedNangoToolFunction } from '@nangohq/types';
 
+type ToolTags = ListedNangoToolFunction['meta']['tags'];
+
+export const ToolHintBadges: React.FC<{ tags: ToolTags }> = ({ tags }) => (
+    <>
+        {toHintBadges(tags).map((badge) => (
+            <Badge key={badge.key} variant={badge.variant}>
+                {badge.label}
+            </Badge>
+        ))}
+    </>
+);
+
 export const ToolMetaItems: React.FC<{ meta: Pick<ListedNangoToolFunction['meta'], 'tags' | 'instructions'> }> = ({ meta }) => {
-    const hints = toHintBadges(meta.tags);
+    const hasHints = toHintBadges(meta.tags).length > 0;
     const customTags = toCustomTags(meta.tags);
     return (
         <>
-            {hints.length > 0 && (
+            {hasHints && (
                 <FunctionMetadataItem label="Tags">
                     <div className="flex flex-wrap gap-1.5">
-                        {hints.map((badge) => (
-                            <Badge key={badge.key} variant={badge.variant}>
-                                {badge.label}
-                            </Badge>
-                        ))}
+                        <ToolHintBadges tags={meta.tags} />
                     </div>
                 </FunctionMetadataItem>
             )}

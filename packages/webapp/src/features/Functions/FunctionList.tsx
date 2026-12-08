@@ -59,10 +59,11 @@ interface FunctionListRowProps {
     description?: string | undefined;
     selected: boolean;
     onSelect: () => void;
+    badges?: React.ReactNode;
     children?: React.ReactNode;
 }
 
-export const FunctionListRow: React.FC<FunctionListRowProps> = ({ name, description, selected, onSelect, children }) => (
+export const FunctionListRow: React.FC<FunctionListRowProps> = ({ name, description, selected, onSelect, badges, children }) => (
     <tr
         tabIndex={0}
         aria-selected={selected}
@@ -84,6 +85,7 @@ export const FunctionListRow: React.FC<FunctionListRowProps> = ({ name, descript
             <div className="flex min-w-0 flex-col gap-0.5">
                 <div className="flex min-w-0 items-center gap-1">
                     <span className="truncate type-code-medium-md text-text-strong">{name}</span>
+                    {badges && <span className="flex shrink-0 items-center gap-1 pl-1 empty:hidden">{badges}</span>}
                     <span className="flex shrink-0 opacity-0 transition-opacity group-focus-within/function-row:opacity-100 group-hover/function-row:opacity-100">
                         <CopyButton size="sm" inline value={name} />
                     </span>

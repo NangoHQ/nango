@@ -9,6 +9,7 @@ import { EmptyCard } from '@/components/ui/EmptyCard';
 import { DockedFunctionLayout } from '@/features/Functions/DockedFunctionLayout';
 import { FunctionList, FunctionListNoMatches, FunctionListRow } from '@/features/Functions/FunctionList';
 import { FunctionTypeTabs } from '@/features/Functions/FunctionTypeTabs';
+import { ToolHintBadges } from '@/features/Functions/ToolMetaItems';
 import { CatalogFunctionPanel } from './CatalogFunctionPanel';
 
 import type { DashboardProviderTemplatesSuccess } from '@nangohq/types';
@@ -84,6 +85,7 @@ export const CatalogFunctions: React.FC<CatalogFunctionsProps> = ({ templates, p
                             name={fn.name}
                             description={fn.description}
                             selected={fn.name === selected?.name}
+                            badges={fn.type === 'tool' && fn.meta && <ToolHintBadges tags={fn.meta.tags} />}
                             onSelect={() => void setSelectedName(fn.name === selectedName ? null : fn.name)}
                         />
                     ))}
