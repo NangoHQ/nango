@@ -22,7 +22,7 @@ import { defaultLimit, LOGS_DOCS_URL, refreshInterval, STATUS_PAGE_URL } from '.
 import { useLogsFilterReset, useLogsFilters, useLogsTimeRange } from '../filters';
 import { logsListState } from '../listState';
 import { ConnectionCell, DurationCell, FunctionCell, IntegrationCell, StatusCell, TimestampCell, TypeCell } from '../OperationCells';
-import { countNewer, operationsListKey, syncOperationsIntoList, unfinishedIds } from '../operationSync';
+import { countNewer, operationsListKey, syncOperationsIntoList, unfinished } from '../operationSync';
 
 import type { LogsListState } from '../listState';
 import type { GetOperation, SearchOperations, SearchOperationsData } from '@nangohq/types';
@@ -61,13 +61,11 @@ const columns: {
 const ROW_HEIGHT_PX = 36;
 const SCROLL_TO_TOP_MS = 250;
 
-function scrollToTopQuickly(el: HTMLElement) {
+function scrollToTopQuickly(el: HTMLElement, onDone: () => void) {
     const start = el.scrollTop;
-    if (start === 0) {
-        return;
-    }
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (start === 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         el.scrollTop = 0;
+        onDone();
         return;
     }
     const startedAt = performance.now();
@@ -76,6 +74,8 @@ function scrollToTopQuickly(el: HTMLElement) {
         el.scrollTop = start * (1 - progress) ** 3;
         if (progress < 1) {
             requestAnimationFrame(step);
+        } else {
+            onDone();
         }
     };
     requestAnimationFrame(step);
@@ -224,7 +224,7 @@ export const SearchAllOperations: React.FC<Props> = ({
         onLoadedIdsChange?.(flatData.map((op) => op.id));
     }, [flatData, onLoadedIdsChange]);
 
-    const scrolledLive = isLive && !isScrollTop && !debouncedSearch && pageVisible && flatData.length > 0;
+    const scrolledLive = isLive && !isScrollTop && !manualLoadMore && !debouncedSearch && pageVisible && !isPlaceholderData && flatData.length > 0;
     const { data: head } = useQuery({
         queryKey: [env, 'logs:operations:head', ...queryKey.slice(operationsListKey(env).length)],
         enabled: scrolledLive,
@@ -241,7 +241,7 @@ export const SearchAllOperations: React.FC<Props> = ({
                     syncs: nonEmpty(syncs),
                     agentSessions: nonEmpty(agentSessions),
                     period: { from: resolved.from.toISOString(), to: resolved.to.toISOString() },
-                    limit: defaultLimit
+                    limit: 1
                 },
                 signal
             );
@@ -255,24 +255,35 @@ export const SearchAllOperations: React.FC<Props> = ({
     }, [isScrollTop, isLive]);
     const hasNewer = !jumpingToTop && scrolledLive && head ? countNewer(head.data, flatData) > 0 : false;
 
-    const pendingIds = useMemo(() => unfinishedIds(flatData).slice(0, 500), [flatData]);
+    const unfinishedRows = useMemo(() => unfinished(flatData).slice(0, 500), [flatData]);
+    const oldestUnfinished = unfinishedRows.at(-1);
     const { data: refreshed } = useQuery({
-        queryKey: [env, 'logs:operations:status', pendingIds],
-        enabled: scrolledLive && pendingIds.length > 0,
+        queryKey: [env, 'logs:operations:status', unfinishedRows.map((o) => o.id)],
+        enabled: scrolledLive && oldestUnfinished !== undefined,
         refetchInterval: refreshInterval,
         gcTime: 0,
-        queryFn: async ({ signal }) => await searchOperations(env, { ids: pendingIds, limit: pendingIds.length }, signal)
+        queryFn: async ({ signal }) =>
+            await searchOperations(
+                env,
+                {
+                    ids: unfinishedRows.map((o) => o.id),
+                    period: { from: oldestUnfinished?.createdAt ?? new Date().toISOString(), to: new Date().toISOString() },
+                    limit: unfinishedRows.length
+                },
+                signal
+            )
     });
     useEffect(() => {
-        if (refreshed) {
+        // A page fetched meanwhile is built from the cache as it was when the fetch started, and would overwrite these statuses.
+        if (refreshed && !isFetchingNextPage) {
             syncOperationsIntoList(queryClient, queryKey, refreshed.data);
         }
-    }, [refreshed, queryKey]);
+    }, [refreshed, queryKey, isFetchingNextPage]);
 
     const scrollToTop = useCallback(() => {
         if (tableContainerRef.current) {
             setJumpingToTop(true);
-            scrollToTopQuickly(tableContainerRef.current);
+            scrollToTopQuickly(tableContainerRef.current, () => requestAnimationFrame(() => setJumpingToTop(false)));
         }
     }, []);
 
@@ -388,7 +399,10 @@ export const SearchAllOperations: React.FC<Props> = ({
     return (
         <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto" ref={tableContainerRef} onScroll={(e) => fetchMoreOnBottomReached(e.currentTarget)}>
             {showMessage && <ListStateMessage state={listState} onRetry={() => void refetch()} />}
-            <div className="sticky top-12 z-20 flex h-0 justify-center" aria-live="polite">
+            <span className="sr-only" aria-live="polite">
+                {hasNewer ? 'New operations' : ''}
+            </span>
+            <div className="sticky top-12 z-20 flex h-0 justify-center">
                 <div className={`h-fit transition-[opacity,visibility] duration-200 ease-in-out ${hasNewer ? 'visible opacity-100' : 'invisible opacity-0'}`}>
                     <Button size="sm" variant="outline-filled" onClick={scrollToTop}>
                         <ArrowUp />

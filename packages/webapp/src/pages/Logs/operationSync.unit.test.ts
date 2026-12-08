@@ -1,7 +1,7 @@
 import { QueryClient } from '@tanstack/react-query';
 import { describe, expect, it } from 'vitest';
 
-import { countNewer, operationsListKey, syncOperationIntoLists, syncOperationsIntoList, unfinishedIds } from './operationSync.js';
+import { countNewer, operationsListKey, syncOperationIntoLists, syncOperationsIntoList, unfinished } from './operationSync.js';
 
 import type { OperationRow } from '@nangohq/types';
 
@@ -27,9 +27,9 @@ describe('countNewer', () => {
     });
 });
 
-describe('unfinishedIds', () => {
+describe('unfinished', () => {
     it('keeps waiting and running rows', () => {
-        expect(unfinishedIds([op('a', 'waiting'), op('b', 'running'), op('c', 'failed'), op('d', 'success')])).toEqual(['a', 'b']);
+        expect(unfinished([op('a', 'waiting'), op('b', 'running'), op('c', 'failed'), op('d', 'success')]).map((o) => o.id)).toEqual(['a', 'b']);
     });
 });
 

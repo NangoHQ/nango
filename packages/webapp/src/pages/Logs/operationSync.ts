@@ -43,8 +43,8 @@ export function syncOperationsIntoList(queryClient: QueryClient, key: QueryKey, 
     }
 }
 
-export function unfinishedIds(operations: OperationRow[]): string[] {
-    return operations.filter((operation) => operation.state === 'waiting' || operation.state === 'running').map((operation) => operation.id);
+export function unfinished(operations: OperationRow[]): OperationRow[] {
+    return operations.filter((operation) => operation.state === 'waiting' || operation.state === 'running');
 }
 
 // Compares by time, because the newest loaded row can drop out of the head when it stops matching the status filter.
