@@ -12,7 +12,7 @@ description: 'Learn how to receive real-time SendGrid email events in your app u
 
 SendGrid payloads don't say which account they come from, so each connection needs its own Event Webhook in SendGrid and its own verification key in Nango. Deliveries without a valid signature are rejected.
 
-SendGrid retries each failed event for up to 24 hours after it occurred, and a retry keeps the first attempt's signature, so Nango accepts a signature for 24 hours (plus a few minutes of clock skew) and rejects older ones. A delivery can arrive more than once within that time, so Nango handles each event once per `sg_event_id`: an event that arrives again after being handled is accepted, so SendGrid stops retrying, but isn't forwarded or run through your webhook functions again. If handling an event fails, SendGrid's retry handles it again.
+SendGrid retries each failed event for up to 24 hours after it occurred, and a retry keeps the first attempt's signature, so Nango accepts a signature for 24 hours (plus a few minutes of clock skew) and rejects older ones. A delivery can arrive more than once within that time, so Nango handles each event once per `sg_event_id`: an event that arrives again after being handled is accepted, so SendGrid stops retrying, but isn't forwarded or run through your webhook functions again. If Nango can't accept a batch, it answers with an error and SendGrid retries it; the retry runs again any of the batch's events Nango had already run, so your webhook functions can see an event more than once. Once Nango has accepted an event, SendGrid doesn't retry it, so a failure in your webhook function or the forward isn't retried by SendGrid.
 
 ## Setup
 
@@ -55,7 +55,7 @@ The webhook secret on the integration's Settings page is not used for SendGrid. 
 
 Once routed, you have two options:
 
-- **Forward it to your app**: Nango forwards the whole batch to your webhook URL with connection attribution. See [External webhook forwarding](/guides/triggers/webhook-forwarding).
+- **Forward it to your app**: Nango forwards the batch's events it hasn't handled before to your webhook URL with connection attribution. See [External webhook forwarding](/guides/triggers/webhook-forwarding).
 - **Process it in a sync**: run a sync when the webhook arrives using `webhookSubscriptions` and `onWebhook`. Each event runs the syncs subscribed to its type, like `delivered`. See [Real-time syncs](/guides/syncs/realtime-syncs).
 
 ## Rollback strategy
