@@ -8,6 +8,7 @@ import { Helmet } from 'react-helmet';
 import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@nangohq/design-system';
 
 import { ErrorPageComponent } from '@/components/patterns/ErrorComponent';
+import { SearchField } from '@/components/patterns/SearchField';
 import { CountBadge } from '@/components/ui/CountBadge';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/DropdownMenu';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -20,11 +21,18 @@ import { useSearchQueryState } from '@/hooks/useSearchQueryState';
 import DashboardLayout from '@/layout/DashboardLayout';
 import { useStore } from '@/store';
 import { trackCatalogFilter } from './analytics';
-import { countIntegrationsByProvider, filterProviders, getCategoryLabel, listCategories, sortProviders } from './catalog.utils';
+import {
+    countCatalogFunctions,
+    countIntegrationsByProvider,
+    filterProviders,
+    getCategoryLabel,
+    listCategories,
+    pluralize,
+    sortProviders
+} from './catalog.utils';
 import { CatalogCard } from './components/CatalogCard';
 import { CategoryRail } from './components/CategoryRail';
 import { NoMatchesState } from './components/NoMatchesState';
-import { SearchField } from './components/SearchField';
 import { useCatalogPlace } from './useCatalogPlace';
 
 import type { CatalogFilter } from './analytics';
@@ -65,6 +73,7 @@ export const CatalogShow: React.FC = () => {
 
     const providers = useMemo(() => providersData?.data ?? [], [providersData]);
     const integrationCounts = useMemo(() => countIntegrationsByProvider(integrationsData?.data ?? []), [integrationsData]);
+    const functionCount = useMemo(() => countCatalogFunctions(providers), [providers]);
 
     const categories = useMemo(() => listCategories(filterProviders(providers, { category: null, instantOnly })), [providers, instantOnly]);
     const instantCount = useMemo(() => filterProviders(providers, { category: null, instantOnly }).length, [providers, instantOnly]);
@@ -140,7 +149,7 @@ export const CatalogShow: React.FC = () => {
             secondaryNav={
                 <CategoryRail
                     categories={categories}
-                    totalCount={instantCount}
+                    totalCount={isPending ? undefined : instantCount}
                     selected={category}
                     onSelect={(next) => {
                         void setCategory(next);
@@ -154,7 +163,9 @@ export const CatalogShow: React.FC = () => {
             </Helmet>
             <SearchField
                 value={search}
-                placeholder={`Search ${providers.length.toLocaleString('en-US')} APIs, like GitHub or Salesforce`}
+                placeholder={
+                    isPending ? 'Search APIs, like GitHub or Salesforce' : `Search ${providers.length.toLocaleString('en-US')} APIs, like GitHub or Salesforce`
+                }
                 onChange={(value) => {
                     setSearch(value);
                     if (value.trim()) {
@@ -170,6 +181,9 @@ export const CatalogShow: React.FC = () => {
                     <div className="flex items-center gap-2">
                         <h2 className="type-text-medium-md text-text-strong">{getResultsTitle(query, category)}</h2>
                         {!isPending && <CountBadge count={results.length} total={results.length === scopeCount ? undefined : scopeCount} />}
+                        {!isPending && activeFilters.length === 0 && functionCount > 0 && (
+                            <span className="type-text-regular-sm text-text-muted">· {pluralize(functionCount, 'tool')}</span>
+                        )}
                     </div>
                     <div className="flex items-center gap-4">
                         {isSearching ? (
@@ -187,7 +201,7 @@ export const CatalogShow: React.FC = () => {
                                     {(Object.keys(SORT_LABELS) as CatalogSort[]).map((option) => (
                                         <DropdownMenuItem
                                             key={option}
-                                            className="h-7 gap-2 text-body-medium-regular text-text-secondary"
+                                            className="h-7 min-h-7 gap-2 text-body-medium-regular text-text-secondary"
                                             onSelect={() => {
                                                 if (option === sort) {
                                                     return;

@@ -150,9 +150,6 @@ function planFromRow(plan: DBPlan): DBPlan {
         ...plan,
         created_at: new Date(plan.created_at),
         updated_at: new Date(plan.updated_at),
-        trial_start_at: plan.trial_start_at ? new Date(plan.trial_start_at) : plan.trial_start_at,
-        trial_end_at: plan.trial_end_at ? new Date(plan.trial_end_at) : plan.trial_end_at,
-        trial_end_notified_at: plan.trial_end_notified_at ? new Date(plan.trial_end_notified_at) : plan.trial_end_notified_at,
         orb_subscribed_at: plan.orb_subscribed_at ? new Date(plan.orb_subscribed_at) : plan.orb_subscribed_at,
         orb_future_plan_at: plan.orb_future_plan_at ? new Date(plan.orb_future_plan_at) : plan.orb_future_plan_at,
         growth_features_starts_at: plan.growth_features_starts_at ? new Date(plan.growth_features_starts_at) : plan.growth_features_starts_at,
@@ -329,21 +326,6 @@ class AccountService {
         }
 
         return account[0].uuid;
-    }
-
-    async getOrCreateAccount(
-        name: string,
-        acquisition?: SignupAcquisition,
-        advertising?: SignupAdvertising
-    ): Promise<{ account: DBTeam; created: boolean } | null> {
-        const account = await db.knex.select('*').from<DBTeam>(`_nango_accounts`).where({ name });
-
-        if (account == null || account.length == 0 || !account[0]) {
-            const created = await this.createAccount({ name, acquisition, advertising });
-            return created ? { account: created, created: true } : null;
-        }
-
-        return { account: account[0], created: false };
     }
 
     /**

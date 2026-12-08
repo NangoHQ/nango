@@ -6,12 +6,12 @@ import db from '@nangohq/database';
 import { getFlags } from '@nangohq/feature-flags';
 import { productTracking, seeders } from '@nangohq/shared';
 
-import { playgroundConnectionTags } from '../../../services/agentPlayground.service.js';
+import { playgroundConnectionTags } from '../../../services/agentPlayground/service.js';
 import * as agentSessionService from '../../../services/agentSession.service.js';
 import { AGENT_SESSION_TAG_KEY } from '../../../services/agentSessionConnections.service.js';
 import { authenticateUser, isError, runServer, shouldBeProtected } from '../../../utils/tests.js';
 
-import type * as ModelService from '../../../services/agentPlaygroundModel.service.js';
+import type * as ModelService from '../../../services/agentPlayground/model.service.js';
 import type { LanguageModelV4StreamPart } from '@ai-sdk/provider';
 import type { AgentPlaygroundIntegrationSetup, AgentPlaygroundMessageMetadata, AgentPlaygroundSessionCreated } from '@nangohq/types';
 import type { LanguageModel } from 'ai';
@@ -20,7 +20,7 @@ import type { MockInstance } from 'vitest';
 const modelOverride = vi.hoisted(() => ({ current: undefined as (() => LanguageModel) | undefined }));
 
 // A developer's OPENAI_API_KEY would otherwise send these tests to the real model.
-vi.mock('../../../services/agentPlaygroundModel.service.js', async (importOriginal) => {
+vi.mock('../../../services/agentPlayground/model.service.js', async (importOriginal) => {
     const original = await importOriginal<typeof ModelService>();
     return { ...original, createPlaygroundModel: () => (modelOverride.current ?? original.createStreamingMockModel)() };
 });
@@ -104,9 +104,17 @@ async function chat(
     const chunks = text
         .split('\n')
         .filter((line) => line.startsWith('data: {'))
-        .map((line) => JSON.parse(line.slice('data: '.length)) as { type: string; messageMetadata?: AgentPlaygroundMessageMetadata });
+        .map(
+            (line) =>
+                JSON.parse(line.slice('data: '.length)) as {
+                    type: string;
+                    messageMetadata?: AgentPlaygroundMessageMetadata;
+                    data?: AgentPlaygroundSessionCreated;
+                }
+        );
     const start = chunks.find((chunk) => chunk.type === 'start')?.messageMetadata;
-    return { status: res.status, sessionId: start?.sessionId, integrationSetup: start?.integrationSetup, sessionCreated: start?.sessionCreated, text };
+    const sessionCreated = chunks.find((chunk) => chunk.type === 'data-session')?.data;
+    return { status: res.status, sessionId: start?.sessionId, integrationSetup: start?.integrationSetup, sessionCreated, text };
 }
 
 async function integrationsIn(environmentId: number): Promise<{ unique_key: string; shared_credentials_id: number | null }[]> {
@@ -422,12 +430,21 @@ describe('POST /api/v1/agent-playground/chat', () => {
         const turn = await chat(session, { messages: [userMessage("What's on my Google Calendar today?", { starterProvider: 'google-calendar' })] });
 
         expect(turn.status).toBe(200);
-        expect(turn.integrationSetup).toEqual({ provider: 'google-calendar', integrationId: 'pg-google-calendar', outcome: 'created' });
-        expect(eventsNamed(track, 'playground:integration_create')).toEqual([{ provider: 'google-calendar', is_success: true, is_existing: false }]);
+        expect(turn.integrationSetup).toEqual({
+            provider: 'google-calendar',
+            displayName: 'Google Calendar',
+            integrationId: 'google-calendar',
+            outcome: 'created',
+            usesSharedCredentials: true
+        });
+        expect(eventsNamed(track, 'playground:integration_create')).toEqual([
+            { provider: 'google-calendar', is_success: true, is_existing: false, trigger: 'starter' }
+        ]);
+        expect(eventsNamed(track, 'integrations:integration_create')).toEqual([expect.objectContaining({ is_shared_credentials: true })]);
         expect(turn.text).toContain('Mock reply');
         expect(turn.sessionCreated?.request.toolset).toBe('*');
         const integrations = await integrationsIn(env.id);
-        expect(integrations.map(({ unique_key }) => unique_key)).toEqual(['pg-google-calendar']);
+        expect(integrations.map(({ unique_key }) => unique_key)).toEqual(['google-calendar']);
         expect(integrations[0]?.shared_credentials_id).not.toBeNull();
     });
 
@@ -440,30 +457,35 @@ describe('POST /api/v1/agent-playground/chat', () => {
         const turn = await chat(session, { messages: [userMessage("What's on my Google Calendar today?", { starterProvider: 'google-calendar' })] });
 
         expect(turn.status).toBe(200);
-        expect(turn.integrationSetup).toEqual({ provider: 'google-calendar', integrationId: 'my-calendar', outcome: 'missing_credentials' });
+        expect(turn.integrationSetup).toEqual({
+            provider: 'google-calendar',
+            displayName: 'Google Calendar',
+            integrationId: 'my-calendar',
+            outcome: 'missing_credentials'
+        });
         expect(turn.sessionId).toBeUndefined();
         expect(turn.sessionCreated).toBeUndefined();
         expect(turn.text).not.toContain('Mock reply');
         expect((await integrationsIn(env.id)).map(({ unique_key }) => unique_key)).toEqual(['my-calendar']);
     });
 
-    it("stops without creating anything when Nango has no OAuth app for the prompt's provider", async () => {
+    it("stops without creating anything when the prompt's provider needs the user's own OAuth app", async () => {
         vi.spyOn(getFlags(), 'isAgentPlaygroundEnabled').mockResolvedValue(true);
         const { user, env } = await seeders.seedAccountEnvAndUser();
         const session = await authenticateUser(api, user);
 
         const track = vi.spyOn(productTracking, 'track');
 
-        const turn = await chat(session, { messages: [userMessage('Show my 5 newest HubSpot contacts', { starterProvider: 'hubspot' })] });
+        const turn = await chat(session, { messages: [userMessage('What Linear issues are assigned to me?', { starterProvider: 'linear' })] });
 
         expect(turn.status).toBe(200);
-        expect(turn.integrationSetup).toEqual({ provider: 'hubspot', outcome: 'not_created' });
+        expect(turn.integrationSetup).toEqual({ provider: 'linear', displayName: 'Linear', outcome: 'needs_developer_app' });
         expect(turn.sessionId).toBeUndefined();
         expect(turn.sessionCreated).toBeUndefined();
         expect(turn.text).not.toContain('Mock reply');
         expect(await integrationsIn(env.id)).toEqual([]);
         expect(eventsNamed(track, 'playground:integration_create')).toEqual([
-            { provider: 'hubspot', is_success: false, error_code: 'not_created', is_existing: false }
+            { provider: 'linear', is_success: false, error_code: 'needs_developer_app', is_existing: false, trigger: 'starter' }
         ]);
         expect(playgroundTurnEvents(track)).toEqual([]);
     });

@@ -1,3 +1,26 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-active-unblock-requests` | Make the provider's active unblock-request records available with customer and policy context, blocked website, reasons, categories, and submission time. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customers` | Make customer summaries available as records, including enabled state, creation time, deployment counts, and integrations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-endpoints` | Make endpoint inventory records available with customer, group, policy, operating-system, last-seen, and feature-state information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make group summary records available with customer and policy references and member-setting synchronization flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-policies` | Make customer policy summary records available with group ownership and creation time, excluding undocumented policy configuration. | [Sync](/guides/syncs/sync-functions) |
+| `create-customer` | Create a customer and receive the IDs of its default group and default-group policy. Optionally copy settings from an existing policy. | [Tool](/guides/tools/customize-tools) |
+| `create-deployment-token` | Create a deployment token for a group and return the token value with its customer and group context. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a customer group, optionally copying settings from an existing policy into its generated policy. | [Tool](/guides/tools/customize-tools) |
+| `disable-endpoint` | Request disabling of one endpoint, potentially reducing its protection or activity. | [Tool](/guides/tools/customize-tools) |
+| `enable-endpoint` | Request enabling of one endpoint. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Get one customer's summary, deployment counts, and integrations by customer ID. | [Tool](/guides/tools/customize-tools) |
+| `get-endpoint` | Get an endpoint record and its current reported agent, filtering, feature, and ownership fields by endpoint ID. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get a group's summary, assigned policy, owning customer, and member-setting flags by group ID. | [Tool](/guides/tools/customize-tools) |
+| `get-policy` | Get a policy summary by policy ID, including its group, customer, and creation time; this does not retrieve policy settings. | [Tool](/guides/tools/customize-tools) |
+| `isolate-endpoint` | Request isolation of an endpoint that is not already isolated, recording a reason and isolation-session passphrase. | [Tool](/guides/tools/customize-tools) |
+| `list-active-unblock-requests` | List one page of active website unblock requests with optional customer, policy, submitter, and submission-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | List one page of customers, optionally filtering by name, enabled state, or creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-endpoints` | List one page of endpoint records, filtering by identity, ownership, license, agent state, last-seen time, or enabled features. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of groups with optional customer, policy, name, and member-setting filters. | [Tool](/guides/tools/customize-tools) |
+| `list-policies` | List one page of customer policy summaries by customer, group, name criteria, or creation time. | [Tool](/guides/tools/customize-tools) |
+| `release-endpoint` | Request release of an endpoint from isolation if it is isolated. | [Tool](/guides/tools/customize-tools) |
+| `restart-endpoint-service` | Send a command to restart the filtering service on one endpoint's remote agent. | [Tool](/guides/tools/customize-tools) |

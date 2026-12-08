@@ -5,7 +5,7 @@ description: 'Register an OAuth app with HiBob and connect it to Nango'
 ---
 
 <Note>
-OAuth 2.0 app integrations are available only for approved HiBob Marketplace and technology partners building apps that connect multiple customer tenants to Bob. For a single customer's own integration, use [HiBob (Service User)](/integrations/all/hibob-service-user) instead — it doesn't require partner approval.
+OAuth 2.0 app integrations are available only for approved HiBob Marketplace and technology partners building apps that connect multiple customer tenants to Bob. For a single customer's own integration, use [HiBob (Service User)](/api-integrations/hibob-service-user) instead — it doesn't require partner approval.
 </Note>
 
 This guide shows you how to register your own app with HiBob to obtain your OAuth credentials (client ID & secret). These are required to let your customers install your app from the Bob Marketplace and grant it access to their HiBob account.
@@ -26,8 +26,19 @@ This guide shows you how to register your own app with HiBob to obtain your OAut
 
     HiBob will provide you with a **client ID**, **client secret**, and an **App installation URL for testing**.
   </Step>
+  <Step id="find-app-id" title="Find your App ID">
+    Your App ID is the `app_id` value in the App installation URL. For example, in:
+
+    ```
+    https://app.hibob.com/api/marketplace/apps/install?mode=dev&app_id=ABC123XYZ&scope=...
+    ```
+
+    the App ID is `ABC123XYZ`.
+  </Step>
   <Step id="configure-in-nango" title="Configure the integration in Nango">
-    In Nango, go to [Integrations](https://app.nango.dev/dev/integrations) -> _Configure New Integration_ -> _HiBob (OAuth)_, and enter the **client ID** and **client secret** you received.
+    In Nango, go to [Integrations](https://app.nango.dev/dev/integrations) -> _Configure New Integration_ -> _HiBob (OAuth)_, and enter the **client ID**, **client secret**, and **App ID**.
+
+    Nango builds the installation URL from your App ID, so you don't need to paste the full URL. If you're using HiBob's development credentials, pass `mode=dev` as an authorization parameter in your connect session (see [HiBob (OAuth)](/api-integrations/hibob-oauth)).
   </Step>
   <Step id="quickstart-next" title="Next">
     Follow the [_Quickstart_](/getting-started/quickstart) to connect your first test company.

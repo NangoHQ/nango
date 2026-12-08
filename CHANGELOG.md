@@ -2,6 +2,264 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v0.72.8] - 2026-12-08
+
+### Added
+
+- *(agent)* Turn stored session results on by default (NAN-8776) (#8617) by @agusayerza
+- *(webapp)* Add the total tool count to the catalog header (#8640) by @gabrielle-svg
+- *(server)* Drop the default brand colour, return auth_mode (#8612) by @macko911
+- *(connect-ui)* Redesign Connect UI on the design system (#8613) by @macko911
+- *(cli)* Add --header flag to nango deploy (#8581) by @rossmcewan
+
+### Changed
+
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/7e3bbf3c74adb4f134fc2fc83c1d81ef61e81beb by Victor Lang'at by @github-actions[bot]
+- Update version in manifest by @actions-user
+
+### Fixed
+
+- *(webapp)* Tidy how the logs toolbar wraps (#8636) by @macko911
+- *(integrations)* Fix HiBob OAuth flow and Mercury token auth (#8646) by @hassan254-prog
+- *(logs)* Return no results when every log index has expired (#8567) by @hassan254-prog
+- *(connect-ui)* Keep the search field full height (#8651) by @macko911
+- *(oauth)* Log the provider's status when a token refresh returns a non-JSON error (#8594) by @hassan254-prog
+- *(lambda)* Time out the providers fetch and refresh it at most once a min (#8592) by @hassan254-prog
+- *(auth)* Expire verification emails after 2 days (#8654) by @rossmcewan
+
+## [v0.72.7] - 2026-12-07
+
+### Added
+
+- *(agent-sessions)* Add endpoint and invalid arguments to proxy request events (NAN-8247) (#8301) by @agusayerza
+- *(design-system)* Add CopyButton (#8175) by @gabrielle-svg
+- *(playground)* Record what typed Agent Playground first messages ask for (#8293) by @macko911
+- *(design-system)* Add SplitButton (#8176) by @gabrielle-svg
+- *(server)* Accept task capability tokens on script routes (#7983) by @rossmcewan
+- *(webapp)* Rename team and profile settings URLs (#8307) by @macko911
+- *(webapp)* Add an explore-first onboarding flow (#8315) by @macko911
+- *(integrations)* Add support for new providers (#8324) by @hassan254-prog
+- *(integrations)* Add support for microsoft admin with certificate credentials (#8328) by @hassan254-prog
+- *(design-system)* Restyle Input Group, Input and Field to Dharma (#8246) by @gabrielle-svg
+- *(design-system)* Checkbox + Switch refresh (#8248) by @gabrielle-svg
+- *(self-hosting)* Upload the telemetry of past days from the installation (#8244) by @pfreixes
+- *(self-hosting)* Export endpoint on the installation for the manual path (#8308) by @pfreixes
+- *(metering)* Batch audit events across SQS receives before writing to ClickHouse (#8319) by @pfreixes
+- *(agent-sessions)* Serve the 2026-07-28 MCP revision (NAN-8304) (#8316) by @agusayerza
+- *(integrations)* Add support for epicor prophet 21 (#8359) by @hassan254-prog
+- *(design-system)* Lift SecretInput into the design system (#8325) by @macko911
+- *(design-system)* Remove the 2xs icon button size (#8348) by @macko911
+- *(shared)* Read integration templates from a separate bucket when configured (#8347) by @marcindobry
+- *(integrations)* Add support for new providers (#8369) by @hassan254-prog
+- *(integrations)* Add support for new providers (#8387) by @hassan254-prog
+- *(integrations)* Add support for new providers (#8376) by @hassan254-prog
+- *(audit)* Record data-plane credential reads on self-hosted deployments (#8372) by @pfreixes
+- *(integrations)* Add support for new providers (#8390) by @hassan254-prog
+- Add OpenCode and Antigravity MCP setup (#8391) by @rguldener
+- Support createTool in catalog  definitions (#8354) by @TBonnin
+- *(webhooks)* Route Gmail Pub/Sub pushes on the google integration (#8352) by @hassan254-prog
+- *(integrations)* Allow presetting scopes on the integration for google service account (#8294) by @hassan254-prog
+- *(integrations)* Add support for new providers (#8407) by @hassan254-prog
+- *(integrations)* Add support for deputy (#8310) by @hassan254-prog
+- *(integrations)* Add support for new providers (#8421) by @hassan254-prog
+- *(integrations)* Add support for fuentio mcp (#8411) by @hassan254-prog
+- *(webhooks)* Add support for bamboohr webhooks (#8345) by @hassan254-prog
+- *(self-hosting)* Report license expiry and last seen per installation (#8392) by @pfreixes
+- *(oauth)* Support public OAuth clients and bracketed scopes (#8313) by @hassan254-prog
+- *(integrations)* Add support for new providers (#8312) by @hassan254-prog
+- *(providers)* Add doc_section to Fathom apiKey field (#8429) by @hassan254-prog
+- *(integrations)* Add support for new providers (#8434) by @hassan254-prog
+- *(webapp)* Point Getting Started to the catalog (#8428) by @macko911
+- *(design-system)* Sync design tokens to Figma with an agent (#8276) by @macko911
+- *(design-system)* Settle token differences with Figma (#8441) by @macko911
+- *(agent)* Set up playground integrations from typed prompts (#8339) by @macko911
+- *(server)* Check the license at boot by default on managed images (#8444) by @pfreixes
+- *(integrations)* Add support for LINE Yahoo Ads (#8122) by @ikeyu0806
+- *(integrations)* Add Facebook and Instagram Login for Business (#8303) by @gablemire-layerai
+- *(integrations)* Add support for new providers (#8447) by @hassan254-prog
+- *(agent-sessions)* Return tool tags when listing and searching tools (NAN-8497) (#8452) by @agusayerza
+- *(agent)* Store large agent session tool results as records (NAN-8349) (#8357) by @agusayerza
+- *(agent)* Hide agent session results from the records API (NAN-8350) (#8358) by @agusayerza
+- *(integrations)* Add support for adobe analytics (#8453) by @hassan254-prog
+- *(webapp)* Group a turn's tool calls into one collapsed row (#8341) by @macko911
+- *(webapp)* Open the integration page on Settings and make the catalog's added state clearer (#8451) by @macko911
+- *(webapp)* Distinguish playground messages from agent session output (#8365) by @macko911
+- Add the license and usage reporting section to the Self-Managed guide (#8374) by @pfreixes
+- *(webhooks)* Add support for okta event hooks (#8344) by @hassan254-prog
+- *(integrations)* Add support for SpotDraft MCP (#8463) by @hassan254-prog
+- *(integrations)* Add support for Carta (#8299) by @arazorda
+- *(integrations)* Add support for new providers (#8461) by @hassan254-prog
+- *(webapp)* Align the function lists on the catalog and integration pages (#8459) by @macko911
+- *(webapp)* Show your existing test connection on the integration page (#8335) by @macko911
+- Load the template catalog one provider at a time (#8386) by @marcindobry
+- *(webhooks)* Add Microsoft Graph webhook routing to the microsoft provider (#8353) by @hassan254-prog
+- *(server)* Agent-session REST endpoint for tool listing (#8384) by @ErickRDev
+- *(integrations)* Add support for new providers (#8490) by @hassan254-prog
+- *(integrations)* Add support for new providers (#8494) by @hassan254-prog
+- *(self-hosting)* Report active connections for billing (NAN-8467) (#8442) by @pfreixes
+- *(integrations)* Add support for new providers (#8498) by @hassan254-prog
+- *(self-hosting)* Report the total number of connections (NAN-8467) (#8443) by @pfreixes
+- *(integrations)* Add support for new providers (#8497) by @hassan254-prog
+- *(jobs)* Run functions from inline source (NAN-8351) (#8413) by @agusayerza
+- *(agent)* Add the nango_query_result meta tool (NAN-8353) (#8455) by @agusayerza
+- *(runner)* Load a stored agent session result as a function input (NAN-8352) (#8378) by @agusayerza
+- *(email)* Support sending through AWS SES (#8491) by @rossmcewan
+- *(jobs)* Mint task tokens and let runners use them (#7993) by @rossmcewan
+- *(shared)* Add a switch back to the old URL interpolation (#8531) by @rossmcewan
+- *(agent)* Store every tool result and return its id (NAN-8560) (#8492) by @agusayerza
+- *(self-hosting)* Send the managed version with telemetry uploads and exports (NAN-8584) (#8524) by @pfreixes
+- *(webapp)* Replace the logs drawer with a docked operation panel (#8468) by @macko911
+- *(webapp)* Show operation properties and payload in the panel (#8480) by @macko911
+- *(logs)* Filter an operation's log lines by level and return level counts (#8474) by @macko911
+- *(webapp)* Restyle an operation's log lines (#8495) by @macko911
+- *(webapp)* List operations in the new data table (#8501) by @macko911
+- *(webapp)* Redesign the logs filter toolbar (#8505) by @macko911
+- *(webapp)* Redesign the logs empty and error states and add the MCP banner (#8526) by @macko911
+- *(agent)* Delete stored agent session data when the session ends (NAN-8354) (#8483) by @agusayerza
+- *(server)* Move environment deletion teardown to @nangohq/tasks (#8450) by @kaposke
+- *(connect)* Bind connect sessions to the browser they were issued to (NAN-7515) (#8532) by @agusayerza
+- Add provider and function version to agent tool call events (#8545) by @marcindobry
+- *(webapp)* Implement the environment settings v2 redesign (#8467) by @macko911
+- *(integrations)* Add sandbox environment support for Visions Awards (#8551) by @hassan254-prog
+- *(server)* Add public catalog providers API (#8503) by @kaposke
+- *(server)* Add public catalog functions API (#8506) by @kaposke
+- *(server)* Send first paid plan and first integration to ad conversion destinations (#8547) by @Benraham5
+- *(webapp)* Redesign the logs time range picker (#8553) by @macko911
+- *(webapp)* Move an operation's log lines onto the Table (#8537) by @macko911
+- *(dev)* Add port slots for running several local stacks (#8336) by @macko911
+- *(webhooks)* Add support for zoho crm webhooks (#8488) by @hassan254-prog
+- *(metering)* Upload the billing S3 export from the cron instead of ClickHouse (#8568) by @pfreixes
+- *(webapp)* Move the Audit page to the new logs components (#8569) by @macko911
+- *(webapp)* Show the Agent Playground to accounts that can't use it (#8572) by @macko911
+- *(agent-sessions)* Run query code on its own Lambda tenant (NAN-8690) (#8578) by @agusayerza
+- *(integrations)* Add support for BytePlus ModelArk (#8558) by @ikeyu0806
+- *(self-hosting)* Billable connections in the license and the registry (NAN-8613) (#8574) by @pfreixes
+- *(self-hosting)* Record billable connections when the license names them (NAN-8613) (#8575) by @pfreixes
+- Read templates only from catalog.json and remove flows.zero.json (#8479) by @marcindobry
+- *(integrations)* Add support for new providers (#8609) by @hassan254-prog
+- *(integrations)* Add support for new providers (#8608) by @hassan254-prog
+- *(integrations)* Add support for new providers (#8591) by @hassan254-prog
+- *(integrations)* Add support for new providers (#8549) by @hassan254-prog
+- *(integrations)* Add support for new providers (#8600) by @hassan254-prog
+- *(webapp)* Move the function panel to the Logs docked layout (#8616) by @macko911
+- Add 14 APIs to the Nango-managed OAuth apps list (#8627) by @viictoo
+- *(webhooks)* Add support for incident.io, Clerk, Resend, OpenAI and PostHog webhooks (#8437) by @arctic-char
+
+### Changed
+
+- Remove agent sessions experimental note from API key scopes (#8318) by @rguldener
+- Auto-approve PRs that only add new providers (#8291) by @hassan254-prog
+- Hold provider auto-approval until Cubic has reviewed (#8321) by @hassan254-prog
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/5ca5bcf3ef4c6d8e64e1de1bbf2be46fbcf93083 by Victor Lang'at by @github-actions[bot]
+- Changelog entries for November 17 (#8337) by @sapnesh-nango
+- Reposition intro page around agent tool calling (#8342) by @rguldener
+- *(managed-release)* Publish the managed image for arm64 (#8296) by @AClarkie
+- *(docker-compose)* Run nango-server on the host's platform (#8355) by @AClarkie
+- *(design-system)* Make the repo the only source of design tokens (#8256) by @macko911
+- Restructure guides around use cases (pass 1: moves & redirects) (#8351) by @rguldener
+- *(audit)* Document connection credential reads through the API (#8368) by @pfreixes
+- *(managed-release)* Sign the managed image with cosign (#8371) by @AClarkie
+- Revamp part two (#8370) by @rguldener
+- Revamp Auth and Tools guides (#8415) by @rguldener
+- Show tool annotation hints (#8418) by @rguldener
+- Validate json input on MCP interfaces (NAN-8405) (#8423) by @agusayerza
+- Update version in manifest by @actions-user
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/1e281e917aac9a7b98349405f92fbb981135cb8a by Marcin Dobrowolski by @github-actions[bot]
+- *(managed-release)* Stamp the managed version into the released image (#8373) by @pfreixes
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/4e531b18313351b2f3c12ca00a6e83bc6c224c81 by Marcin Dobrowolski by @github-actions[bot]
+- *(audit)* Remove the data-plane credential reads rollout flag (#8433) by @pfreixes
+- Remove function idling on free plan (#8416) by @rbwest
+- Update version in manifest by @actions-user
+- Clarify OAuth client overrides for headless auth (#8207) by @hassan254-prog
+- Document nango.auth credentials for every auth mode (#8346) by @hassan254-prog
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/8e3a15206016ad0cba462c49fe8f4dbf26183075 by Marcin Dobrowolski by @github-actions[bot]
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/754beaf001e1a0657e45f85defdbd33829c80a62 by Marcin Dobrowolski by @github-actions[bot]
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/db7ede1a7ac91b8c902d0eb6f76bd32f8ddd6728 by Marcin Dobrowolski by @github-actions[bot]
+- Update pre-built tool count to 27,000+ (#8489) by @rguldener
+- Agent session tool catalog -> shared service (#8381) by @ErickRDev
+- Move agent session preparation to shared services (#8382) by @ErickRDev
+- Changelog entries for November 26 (#8493) by @sapnesh-nango
+- Remove the template sync to Sanity (#8496) by @macko911
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/e02ae3132cca357f0ad454f2561255a6bd1731e6 by Victor Lang'at by @github-actions[bot]
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/922d0417cce859f23e3612511689e31d5aef9171 by Victor Lang'at by @github-actions[bot]
+- *(integrations)* Say where to set the key instead of "as the docs show" (#8502) by @hassan254-prog
+- *(server)* Move agent playground services into a folder (#8446) by @macko911
+- Update API count to 1,500+ (#8504) by @sapnesh-nango
+- *(agent)* Rename nango_run_code to nango_query_result (NAN-8353) (#8454) by @agusayerza
+- Changelog entry for December 1 (#8530) by @sapnesh-nango
+- Update version in manifest by @actions-user
+- *(deps)* Github.com/aws/aws-sdk-js-v3 (#8512) by @dependency-upgrader-writer[bot]
+- *(deps)* Github.com/googleapis/google-cloud-node (#8514) by @dependency-upgrader-writer[bot]
+- *(deps)* Github.com/dcastil/tailwind-merge (#8516) by @dependency-upgrader-writer[bot]
+- *(deps)* Github.com/definitelytyped/definitelytyped (#8515) by @dependency-upgrader-writer[bot]
+- Expand free self-hosting feature comparison (#8562) by @rguldener
+- Document log retention for self-hosted logs (#8570) by @hassan254-prog
+- *(server)* Serve the catalog endpoints under /catalog (#8557) by @kaposke
+- Stop publishing the self-hosted image from merge-queue builds (#8541) by @macko911
+- Document NANGO_URL_INTERPOLATION and secret key omission (#8566) by @mintlify[bot]
+- *(deps)* Github.com/babel/babel (#8513) by @dependency-upgrader-writer[bot]
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/5b712bc76fb4e55120c357a01c055eaf542a9fb7 by Victor Lang'at by @github-actions[bot]
+- Redirect old URLs readers still hit (#8556) by @mintlify[bot]
+- *(webapp)* Apply design system decisions to the catalog (#8548) by @macko911
+- Explain how to add an integration with your own app (#8606) by @mintlify[bot]
+- *(server)* Remove ad conversion tracking while preserving migration history (#8598) by @OmMistry25
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/98b1e559255a57a559dfb80b153b12b8f397e63c by Marcin Dobrowolski by @github-actions[bot]
+
+### Fixed
+
+- *(webapp)* Polish the agent-first Getting started page (#8278) by @macko911
+- *(analytics)* Rename the dashboard analytics surface to `app` (#8214) by @macko911
+- *(providers)* Update 1password-user token url (#8322) by @hassan254-prog
+- *(agent)* Tell the agent a new session is needed when its connection was deleted (NAN-7503) (#8333) by @agusayerza
+- *(pubsub)* Raise the SNS publish retry count (#8350) by @agusayerza
+- *(connect)* Keep connection metadata on reconnect (NAN-7686) (#8332) by @agusayerza
+- *(agent)* Slim tool search responses (NAN-8308, NAN-7652) (#8317) by @agusayerza
+- *(webapp)* Align Select and Combobox focus with inputs (#8340) by @macko911
+- *(integration-tests)* Use pg.getHost to reach pg test containers (#8363) by @TBonnin
+- *(records)* Drive the delete size lookup from the batch subquery (#8349) by @hassan254-prog
+- *(providers)* Fix redo api key regex pattern (#8366) by @hassan254-prog
+- Collapse self managed impact section in PR template (#8364) by @TBonnin
+- *(integrations)* Update conta azul oauth hosts (#8356) by @kraskoff
+- *(agent)* Stop promoting tied tool search results (NAN-8307) (#8327) by @agusayerza
+- Accont for native tools in dashboard /catalog page (#8400) by @TBonnin
+- *(actions)* Validate json input on MCP interfaces (NAN-8405) (#8380) by @agusayerza
+- *(mcp)* Return provider failure details (NAN-8406) (#8379) by @agusayerza
+- *(webapp)* Lighten code block backgrounds across the webapp (#8362) by @macko911
+- Version bumps for vuln fixes (#8414) by @rossmcewan
+- *(providers)* Stop sending sunset google ads developer token (#8329) by @hassan254-prog
+- *(webapp)* Fix scrolling in the Test run function picker (#8432) by @macko911
+- *(webapp)* Fix the breadcrumbs on the add-integration page (#8448) by @macko911
+- *(webapp)* Fix Getting Started explore tiles to match Figma (#8445) by @macko911
+- Functions file location (#8469) by @TBonnin
+- *(integrations)* Accept grok_ API keys for cursor and cursor-admin (#8466) by @dudupopkhadze
+- *(orchestrator)* Return 429 when task cap is exceeded (#8462) by @TBonnin
+- *(webapp,database)* Index _nango_sync_configs.nango_config_id and add pending state to DestructiveActionModal (#8449) by @kaposke
+- *(connect-ui)* Stop search engines indexing Connect UI (#8484) by @macko911
+- Function filelocation in db (#8470) by @TBonnin
+- *(agent)* Match the closest of tied tool search results (NAN-8566) (#8486) by @agusayerza
+- *(webapp)* Fix code blocks ignoring the system theme change (#8472) by @macko911
+- *(self-hosting)* Count connections without loading shared (NAN-8467) (#8521) by @pfreixes
+- *(sso)* Use external id (#8487) by @rossmcewan
+- *(logs)* Attach OpenSearch retention policies through ism_template (#8485) by @hassan254-prog
+- *(slack-mcp)* Surface Slack refresh errors and keep PKCE on code exchange (#8471) by @hassan254-prog
+- *(shared)* Keep a path in a URL value that is the whole host (#8529) by @rossmcewan
+- *(shared)* Normalise whole-host values in OAuth URLs (#8539) by @rossmcewan
+- *(deps)* Upgrade cross-spawn and react-router-dom (#8546) by @rossmcewan
+- *(mcp)* Clear query result errors for timeouts and unsettled promises (NAN-8640) (#8542) by @agusayerza
+- *(server)* Drain in-flight lambda keep-warm run on shutdown (#8540) by @AClarkie
+- Lock paid features on free self-hosted (#8571) by @macko911
+- *(catalog)* Asign provider-specific UUIDs to aliases  (#8561) by @TBonnin
+- *(persist)* Bind the agent session id to the task token (NAN-8559) (#8550) by @agusayerza
+- *(integrations)* Loosen facebook-system-user token pattern and support neon org keys (#8583) by @hassan254-prog
+- *(webapp)* Restore the empty card border and padding (#8584) by @gabrielle-svg
+- *(webapp)* Rename the catalog "Advanced…" setup option (#8582) by @macko911
+- *(webapp)* Polish the new logs page (#8555) by @gabrielle-svg
+- *(integrations)* Retry Hunter rate limits and tighten its key pattern (#7762) by @TonyWu2333
+- *(deps)* Pin ws to 8.23.1 (#8595) by @rossmcewan
+- *(webapp)* Match the dropdown menu size to the design-system buttons (#8590) by @macko911
+- *(vulns)* Upgrade dompurify (#8615) by @rossmcewan
+- *(types)* Declare error responses for public endpoints (NAN-7700) (#8580) by @kaposke
+
 ## [v0.72.6] - 2026-11-16
 
 ### Added
@@ -8798,6 +9056,8 @@ All notable changes to this project will be documented in this file.
 - Update Zendesk Chat configuration file (#161) by @Frenchcooc
 - APIs using client_credentials as grant type (#165) by @Frenchcooc
 
+[v0.72.8]: https://github.com/NangoHQ/nango/compare/v0.72.7..v0.72.8
+[v0.72.7]: https://github.com/NangoHQ/nango/compare/v0.72.6..v0.72.7
 [v0.72.6]: https://github.com/NangoHQ/nango/compare/v0.72.5..v0.72.6
 [v0.72.5]: https://github.com/NangoHQ/nango/compare/v0.72.4..v0.72.5
 [v0.72.4]: https://github.com/NangoHQ/nango/compare/v0.72.3..v0.72.4

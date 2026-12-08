@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { productTracking, withProductTrackingContext } from '@nangohq/shared';
 
-import { PLAYGROUND_USER_TAG_KEY } from './agentPlaygroundTags.js';
+import { PLAYGROUND_USER_TAG_KEY } from './agentPlayground/tags.js';
 import {
     measureAgentSessionToolCall,
     trackAgentSessionCreated,
@@ -81,7 +81,8 @@ describe('trackAgentSessionCreated', () => {
             is_tool_search_enabled: true,
             is_execute_enabled: true,
             is_proxy_enabled: false,
-            is_create_connection_enabled: false
+            is_create_connection_enabled: false,
+            is_query_result_enabled: false
         });
     });
 
@@ -152,7 +153,8 @@ describe('trackAgentSessionCreated', () => {
                 meta_tools: {
                     nango_proxy: true,
                     nango_execute: { enabled: false },
-                    nango_create_connection: { enabled: true, tags: { end_user_id: 'user-1' } }
+                    nango_create_connection: { enabled: true, tags: { end_user_id: 'user-1' } },
+                    nango_query_result: true
                 },
                 expires_in: '1h'
             })
@@ -164,7 +166,12 @@ describe('trackAgentSessionCreated', () => {
                 tenant: { connections: { any: [{ tags: ['end_user_id', 'end_user_email'] }], pinned: [{ integration_id: 'notion' }] } },
                 toolset: { notion: { allow: { tools: ['create-page'] } }, slack: { deny: { tools: ['delete-message'] } }, github: '*' },
                 pinned_tools: { notion: ['create-page'] },
-                meta_tools: { nango_proxy: true, nango_execute: { enabled: false }, nango_create_connection: { enabled: true, tags: ['end_user_id'] } },
+                meta_tools: {
+                    nango_proxy: true,
+                    nango_execute: { enabled: false },
+                    nango_create_connection: { enabled: true, tags: ['end_user_id'] },
+                    nango_query_result: true
+                },
                 expires_in: '1h'
             }
         });
@@ -296,8 +303,32 @@ describe('trackAgentSessionToolCall', () => {
 
         const { properties } = onlyEvent();
         expect(properties).not.toHaveProperty('integration_id');
+        expect(properties).not.toHaveProperty('provider');
         expect(properties).not.toHaveProperty('log_operation_id');
         expect(properties).toMatchObject({ tool_name: 'made_up', error_code: 'tool_not_in_session' });
+    });
+
+    it('reports the provider behind the integration, whatever the customer named it', () => {
+        const named = { ...session, compiledToolset: { 'crm-apollo-prod': { provider: 'apollo', pinned: [], searchable: [] } } };
+        inRequest(() => trackAgentSessionToolCall({ metaTool: 'nango_execute', session: named, integrationId: 'crm-apollo-prod', toolName: 'list-contacts' }));
+
+        expect(onlyEvent().properties).toMatchObject({ integration_id: 'crm-apollo-prod', provider: 'apollo' });
+    });
+
+    it('leaves the provider out for an integration the session does not have', () => {
+        inRequest(() =>
+            trackAgentSessionToolCall({
+                metaTool: 'nango_execute',
+                session,
+                integrationId: 'github',
+                toolName: 'list-issues',
+                errorCode: 'unknown_integration'
+            })
+        );
+
+        const { properties } = onlyEvent();
+        expect(properties).toMatchObject({ integration_id: 'github', error_code: 'unknown_integration' });
+        expect(properties).not.toHaveProperty('provider');
     });
 
     it.each([true, false])('separates a pinned tool from a searchable one called by its own name (pinned: %s)', (pinned) => {
@@ -326,6 +357,20 @@ describe('trackAgentSessionToolCall', () => {
         inRequest(() => trackAgentSessionToolCall({ session, integrationId: 'notion', toolName: 'read_doc', functionSource }));
 
         expect(onlyEvent().properties).toMatchObject({ function_source: expected });
+    });
+
+    it('reports the version of the function that ran', () => {
+        inRequest(() =>
+            trackAgentSessionToolCall({ session, integrationId: 'notion', toolName: 'read_doc', functionSource: 'catalog', functionVersion: '1.0.1' })
+        );
+
+        expect(onlyEvent().properties).toMatchObject({ function_source: 'catalog', function_version: '1.0.1' });
+    });
+
+    it('leaves the version out when the call failed before the function resolved', () => {
+        inRequest(() => trackAgentSessionToolCall({ metaTool: 'nango_execute', session, toolName: 'made_up', errorCode: 'tool_not_in_session' }));
+
+        expect(onlyEvent().properties).not.toHaveProperty('function_version');
     });
 
     it('leaves the function source off for an MCP tool', () => {

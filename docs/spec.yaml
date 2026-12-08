@@ -14,6 +14,220 @@ servers:
 security:
     - bearerAuth: []
 paths:
+    /catalog:
+        get:
+            summary: Search the catalog providers
+            description: Returns the APIs Nango supports, with what an agent needs to pick one and set it up. Requires an environment API key.
+            parameters:
+                - name: search
+                  in: query
+                  required: false
+                  schema:
+                      type: string
+                      minLength: 1
+                      maxLength: 255
+                  description: Matches the provider slug and display name, ignoring case, accents, spaces, and punctuation. A search with no letters (A-Z) or digits returns 400. Results are ranked exact slug, exact display name, slug prefix, display name prefix, then substring. Without a search, providers are sorted by slug.
+                - name: page
+                  in: query
+                  required: false
+                  schema:
+                      type: integer
+                      minimum: 0
+                      default: 0
+                - name: limit
+                  in: query
+                  required: false
+                  schema:
+                      type: integer
+                      minimum: 1
+                      maximum: 100
+                      default: 20
+            responses:
+                '200':
+                    description: Successfully returned the matching providers
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - data
+                                    - pagination
+                                properties:
+                                    data:
+                                        type: array
+                                        items:
+                                            $ref: '#/components/schemas/CatalogProvider'
+                                    pagination:
+                                        type: object
+                                        required:
+                                            - total
+                                            - page
+                                            - limit
+                                        properties:
+                                            total:
+                                                type: integer
+                                            page:
+                                                type: integer
+                                            limit:
+                                                type: integer
+                '400':
+                    $ref: '#/components/responses/BadRequest'
+                '401':
+                    $ref: '#/components/responses/Unauthorized'
+                '403':
+                    $ref: '#/components/responses/Forbidden'
+    /catalog/{provider}:
+        get:
+            summary: Get a catalog provider
+            description: Returns one provider from the catalog by its slug. Requires an environment API key.
+            parameters:
+                - name: provider
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+                  description: The provider slug, for example `google-calendar`
+            responses:
+                '200':
+                    description: Successfully returned the provider
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - data
+                                properties:
+                                    data:
+                                        $ref: '#/components/schemas/CatalogProvider'
+                '400':
+                    $ref: '#/components/responses/BadRequest'
+                '401':
+                    $ref: '#/components/responses/Unauthorized'
+                '403':
+                    $ref: '#/components/responses/Forbidden'
+                '404':
+                    $ref: '#/components/responses/NotFound'
+    /catalog/{provider}/functions:
+        get:
+            summary: List a catalog provider's functions
+            description: Returns the prebuilt functions Nango offers for a provider. Requires an environment API key.
+            parameters:
+                - name: provider
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+                  description: The provider slug, for example `google-calendar`
+                - name: type
+                  in: query
+                  required: false
+                  schema:
+                      type: string
+                      enum: [sync, tool]
+                  description: Filter by function type.
+                - name: search
+                  in: query
+                  required: false
+                  schema:
+                      type: string
+                      minLength: 1
+                      maxLength: 255
+                  description: Matches the function name and description, ignoring case, accents, spaces, and punctuation. A search with no letters (A-Z) or digits returns 400.
+                - name: page
+                  in: query
+                  required: false
+                  schema:
+                      type: integer
+                      minimum: 0
+                      default: 0
+                - name: limit
+                  in: query
+                  required: false
+                  schema:
+                      type: integer
+                      minimum: 1
+                      maximum: 100
+                      default: 20
+            responses:
+                '200':
+                    description: Successfully returned the provider's functions, sorted by name
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - data
+                                    - pagination
+                                properties:
+                                    data:
+                                        type: array
+                                        items:
+                                            $ref: '#/components/schemas/CatalogFunction'
+                                    pagination:
+                                        type: object
+                                        required:
+                                            - total
+                                            - page
+                                            - limit
+                                        properties:
+                                            total:
+                                                type: integer
+                                            page:
+                                                type: integer
+                                            limit:
+                                                type: integer
+                '400':
+                    $ref: '#/components/responses/BadRequest'
+                '401':
+                    $ref: '#/components/responses/Unauthorized'
+                '403':
+                    $ref: '#/components/responses/Forbidden'
+                '404':
+                    $ref: '#/components/responses/NotFound'
+    /catalog/{provider}/functions/{name}:
+        get:
+            summary: Get a catalog function
+            description: Returns one prebuilt function with its input and output schemas. Requires an environment API key.
+            parameters:
+                - name: provider
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+                  description: The provider slug, for example `google-calendar`
+                - name: name
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+                  description: The function name
+                - name: type
+                  in: query
+                  required: false
+                  schema:
+                      type: string
+                      enum: [sync, tool]
+                  description: Filter by function type. When omitted and a tool and a sync share the name, the tool is returned.
+            responses:
+                '200':
+                    description: Successfully returned the function
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - data
+                                properties:
+                                    data:
+                                        $ref: '#/components/schemas/CatalogFunctionDetail'
+                '400':
+                    $ref: '#/components/responses/BadRequest'
+                '401':
+                    $ref: '#/components/responses/Unauthorized'
+                '403':
+                    $ref: '#/components/responses/Forbidden'
+                '404':
+                    $ref: '#/components/responses/NotFound'
     /providers:
         get:
             summary: List all providers
@@ -2556,35 +2770,24 @@ paths:
                                         type: string
                                         description: The data returned by the action
                                         example: 'The data returned by the action'
+                '400':
+                    $ref: '#/components/responses/ActionBadRequest'
                 '404':
-                    description: No results. The action has not completed yet
+                    description: The action was not found, or has not completed yet
                     content:
                         application/json:
                             schema:
-                                type: object
-                                properties:
-                                    error:
-                                        type: object
-                                        properties:
-                                            message:
-                                                type: string
-                                                example: 'Action not completed yet'
+                                $ref: '#/components/schemas/StdError'
+                            example:
+                                error:
+                                    code: not_found
+                                    message: "No action '35f461d4-e681-4957-ab14-c0ae1609431d' found"
+                '410':
+                    $ref: '#/components/responses/ActionAborted'
+                '424':
+                    $ref: '#/components/responses/ActionUpstreamError'
                 '500':
-                    description: The action has completed with an error
-                    content:
-                        application/json:
-                            schema:
-                                type: object
-                                properties:
-                                    error:
-                                        type: object
-                                        properties:
-                                            message:
-                                                type: string
-                                            code:
-                                                type: string
-                                            payload:
-                                                type: object
+                    $ref: '#/components/responses/ActionServerError'
 
     /sync/update-connection-frequency:
         put:
@@ -2775,75 +2978,15 @@ paths:
                                               example: '35f461d4-e681-4957-ab14-c0ae1609431d'
 
                 '400':
-                    description: Invalid request
-                    content:
-                        application/json:
-                            schema:
-                                type: object
-                                properties:
-                                    message:
-                                        type: string
-
+                    $ref: '#/components/responses/ActionBadRequest'
+                '404':
+                    $ref: '#/components/responses/NotFound'
+                '410':
+                    $ref: '#/components/responses/ActionAborted'
                 '424':
-                    description: Action http error
-                    content:
-                        application/json:
-                            schema:
-                                type: object
-                                required:
-                                    - error
-                                properties:
-                                    error:
-                                        type: object
-                                        required:
-                                            - message
-                                            - code
-                                            - payload
-                                        properties:
-                                            message:
-                                                type: string
-                                            code:
-                                                type: string
-                                            payload:
-                                                type: object
-                                            upstream:
-                                                type: object
-                                                properties:
-                                                    status:
-                                                        type: integer
-                                                    headers:
-                                                        type: object
-                                                        properties:
-                                                            content-type:
-                                                                type: string
-                                                        patternProperties:
-                                                            '^x-rate':
-                                                                type: string
-                                                    body:
-                                                        type: object
-                                                        additionalProperties: true
+                    $ref: '#/components/responses/ActionUpstreamError'
                 '500':
-                    description: Action error
-                    content:
-                        application/json:
-                            schema:
-                                type: object
-                                required:
-                                    - error
-                                properties:
-                                    error:
-                                        type: object
-                                        required:
-                                            - message
-                                            - code
-                                            - payload
-                                        properties:
-                                            message:
-                                                type: string
-                                            code:
-                                                type: string
-                                            payload:
-                                                type: object
+                    $ref: '#/components/responses/ActionServerError'
 
     /environments:
         get:
@@ -3897,6 +4040,16 @@ paths:
             responses:
                 '200':
                     description: The response exactly as returned by the external API
+                '400':
+                    $ref: '#/components/responses/ProxyError'
+                '404':
+                    $ref: '#/components/responses/ProxyError'
+                '402':
+                    $ref: '#/components/responses/ProxyError'
+                '424':
+                    $ref: '#/components/responses/ProxyError'
+                '500':
+                    $ref: '#/components/responses/ProxyError'
         post:
             summary: Proxy POST request
             description: Make a POST request with the Proxy.
@@ -3949,6 +4102,16 @@ paths:
             responses:
                 '200':
                     description: The response exactly as returned by the external API
+                '400':
+                    $ref: '#/components/responses/ProxyError'
+                '404':
+                    $ref: '#/components/responses/ProxyError'
+                '402':
+                    $ref: '#/components/responses/ProxyError'
+                '424':
+                    $ref: '#/components/responses/ProxyError'
+                '500':
+                    $ref: '#/components/responses/ProxyError'
         put:
             summary: Proxy PUT request
             description: Make a PUT request with the Proxy.
@@ -4001,6 +4164,16 @@ paths:
             responses:
                 '200':
                     description: The response exactly as returned by the external API
+                '400':
+                    $ref: '#/components/responses/ProxyError'
+                '404':
+                    $ref: '#/components/responses/ProxyError'
+                '402':
+                    $ref: '#/components/responses/ProxyError'
+                '424':
+                    $ref: '#/components/responses/ProxyError'
+                '500':
+                    $ref: '#/components/responses/ProxyError'
         patch:
             summary: Proxy PATCH request
             description: Make a PATCH request with the Proxy.
@@ -4053,6 +4226,16 @@ paths:
             responses:
                 '200':
                     description: The response exactly as returned by the external API
+                '400':
+                    $ref: '#/components/responses/ProxyError'
+                '404':
+                    $ref: '#/components/responses/ProxyError'
+                '402':
+                    $ref: '#/components/responses/ProxyError'
+                '424':
+                    $ref: '#/components/responses/ProxyError'
+                '500':
+                    $ref: '#/components/responses/ProxyError'
         delete:
             summary: Proxy DELETE request
             description: Make a DELETE request with the Proxy.
@@ -4102,6 +4285,16 @@ paths:
             responses:
                 '200':
                     description: The response exactly as returned by the external API
+                '400':
+                    $ref: '#/components/responses/ProxyError'
+                '404':
+                    $ref: '#/components/responses/ProxyError'
+                '402':
+                    $ref: '#/components/responses/ProxyError'
+                '424':
+                    $ref: '#/components/responses/ProxyError'
+                '500':
+                    $ref: '#/components/responses/ProxyError'
     /connect/sessions:
         post:
             summary: Create connect session
@@ -4242,6 +4435,47 @@ components:
                 application/json:
                     schema:
                         $ref: '#/components/schemas/StdError'
+        ProxyError:
+            description: |
+                An error from Nango or from the external API.
+                Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.
+                Errors from the external API keep the external API's status and body.
+            content:
+                application/json:
+                    schema:
+                        anyOf:
+                            - $ref: '#/components/schemas/StdError'
+                            - description: The external API's response body
+        ActionBadRequest:
+            description: Invalid request, or the action function failed, for example with `invalid_action_input`
+            content:
+                application/json:
+                    schema:
+                        anyOf:
+                            - $ref: '#/components/schemas/StdError'
+                            - $ref: '#/components/schemas/ActionError'
+        ActionAborted:
+            description: The action was cancelled before it finished
+            content:
+                application/json:
+                    schema:
+                        $ref: '#/components/schemas/ActionError'
+        ActionUpstreamError:
+            description: The action function made an HTTP call that failed, or exceeded the Nango API rate limit
+            content:
+                application/json:
+                    schema:
+                        anyOf:
+                            - $ref: '#/components/schemas/ActionHttpError'
+                            - $ref: '#/components/schemas/ActionApiRateLimitError'
+        ActionServerError:
+            description: The action function failed, or a server error occurred
+            content:
+                application/json:
+                    schema:
+                        anyOf:
+                            - $ref: '#/components/schemas/StdError'
+                            - $ref: '#/components/schemas/ActionError'
 
     schemas:
         StdError:
@@ -4262,6 +4496,84 @@ components:
                             type: array
                             items:
                                 type: object
+
+        ActionError:
+            type: object
+            description: The action function failed.
+            required:
+                - error
+            properties:
+                error:
+                    type: object
+                    required:
+                        - code
+                    properties:
+                        code:
+                            type: string
+                            example: action_script_runtime_error
+                        message:
+                            type: string
+                        payload:
+                            description: Details about the error, such as the data the action threw.
+                        additional_properties:
+                            description: Extra details about the error, when available.
+
+        ActionUpstreamResponse:
+            type: object
+            description: The external API's response.
+            properties:
+                status:
+                    type: integer
+                headers:
+                    type: object
+                    description: Only `content-type` and `x-rate*` headers are included.
+                    additionalProperties:
+                        type: string
+                body: {}
+
+        ActionHttpError:
+            type: object
+            description: An HTTP call made by the action function failed.
+            required:
+                - error
+            properties:
+                error:
+                    type: object
+                    required:
+                        - code
+                    properties:
+                        code:
+                            type: string
+                            enum:
+                                - script_http_error
+                        payload:
+                            description: The external API's response body.
+                        upstream:
+                            $ref: '#/components/schemas/ActionUpstreamResponse'
+
+        ActionApiRateLimitError:
+            type: object
+            description: The action function made too many calls to the Nango API.
+            required:
+                - error
+            properties:
+                error:
+                    type: object
+                    required:
+                        - code
+                    properties:
+                        code:
+                            type: string
+                            enum:
+                                - script_api_rate_limit_error
+                        message:
+                            type: string
+                        payload: {}
+                        additional_properties:
+                            type: object
+                            properties:
+                                upstream_response:
+                                    $ref: '#/components/schemas/ActionUpstreamResponse'
 
         RunnableFunctionType:
             type: string
@@ -4417,50 +4729,7 @@ components:
                     type: [object, 'null']
                     description: Output JSON Schema with its referenced definitions, or null when absent or unresolved.
                 meta:
-                    type: object
-                    required: [tags]
-                    properties:
-                        instructions:
-                            type: string
-                        required_scopes:
-                            description: Provider scopes the tool needs. Absent when unknown.
-                            oneOf:
-                                - type: object
-                                  description: Every listed scope is required.
-                                  required: [all]
-                                  additionalProperties: false
-                                  properties:
-                                      all:
-                                          type: array
-                                          minItems: 1
-                                          items:
-                                              type: string
-                                - type: object
-                                  description: At least one listed scope is required.
-                                  required: [any]
-                                  additionalProperties: false
-                                  properties:
-                                      any:
-                                          type: array
-                                          minItems: 1
-                                          items:
-                                              type: string
-                                - type: object
-                                  description: No scopes are required.
-                                  required: [none]
-                                  additionalProperties: false
-                                  properties:
-                                      none:
-                                          type: boolean
-                                          enum: [true]
-                        tags:
-                            type: object
-                            additionalProperties:
-                                oneOf:
-                                    - type: string
-                                    - type: array
-                                      items:
-                                          type: string
+                    $ref: '#/components/schemas/FunctionMeta'
 
         ProviderTemplateToolFunction:
             type: object
@@ -4489,6 +4758,215 @@ components:
                 output_json_schema:
                     type: [object, 'null']
                     description: Output JSON Schema with its referenced definitions, or null when absent or unresolved.
+
+        CatalogProvider:
+            type: object
+            required:
+                - name
+                - display_name
+                - categories
+                - auth_mode
+                - logo_url
+                - docs
+                - docs_connect
+                - setup_guide_url
+                - default_scopes
+                - setup
+                - function_counts
+            properties:
+                name:
+                    type: string
+                    description: The provider slug. Pass it as `provider` when you create an integration.
+                display_name:
+                    type: string
+                categories:
+                    type: array
+                    items:
+                        type: string
+                auth_mode:
+                    type: string
+                    description: How end users authenticate with this API, for example `OAUTH2` or `API_KEY`
+                logo_url:
+                    type: string
+                docs:
+                    type: string
+                    description: The provider's page in the Nango docs
+                docs_connect:
+                    type: [string, 'null']
+                    description: The guide for end users connecting their account
+                setup_guide_url:
+                    type: [string, 'null']
+                    description: The guide for registering your own OAuth app with this API
+                default_scopes:
+                    type: array
+                    items:
+                        type: string
+                setup:
+                    description: What you need to do before you create the integration. `type` says which case applies.
+                    oneOf:
+                        - type: object
+                          description: >
+                              You can create the integration right away with Nango's managed OAuth app, by passing
+                              `credentials: { "type": "NANGO_MANAGED" }` to `POST /integrations`. Registering your own
+                              OAuth app is optional.
+                          required: [type, scopes]
+                          properties:
+                              type:
+                                  type: string
+                                  enum: [nango-managed-app]
+                              scopes:
+                                  type: array
+                                  items:
+                                      type: string
+                                  description: The scopes Nango's managed app requests. Compare them with a function's `meta.required_scopes`.
+                        - type: object
+                          description: Nothing to set up. End users authorize or enter their own credentials in Connect.
+                          required: [type]
+                          properties:
+                              type:
+                                  type: string
+                                  enum: [none]
+                        - type: object
+                          description: Register your own OAuth app or fill in required integration settings first. See `setup_guide_url` and `docs`.
+                          required: [type]
+                          properties:
+                              type:
+                                  type: string
+                                  enum: [required]
+                function_counts:
+                    type: object
+                    required:
+                        - tool
+                        - sync
+                    properties:
+                        tool:
+                            type: integer
+                            description: Prebuilt tools
+                        sync:
+                            type: integer
+                            description: Prebuilt sync functions
+        FunctionMeta:
+            type: object
+            required: [tags]
+            properties:
+                instructions:
+                    type: string
+                    description: Guidance on when and how to call the tool. Tools only.
+                required_scopes:
+                    $ref: '#/components/schemas/RequiredScopes'
+                    description: The provider scopes the function needs. Indicative; Nango doesn't enforce them. Absent when unknown.
+                tags:
+                    type: object
+                    description: Other tool tags, such as `read_only_hint`, `destructive_hint` and `idempotent_hint`. Empty for actions and syncs.
+                    additionalProperties:
+                        oneOf:
+                            - type: string
+                            - type: array
+                              items:
+                                  type: string
+
+        RequiredScopes:
+            oneOf:
+                - type: object
+                  description: Every listed scope is required.
+                  required: [all]
+                  additionalProperties: false
+                  properties:
+                      all:
+                          type: array
+                          minItems: 1
+                          items:
+                              type: string
+                - type: object
+                  description: At least one listed scope is required.
+                  required: [any]
+                  additionalProperties: false
+                  properties:
+                      any:
+                          type: array
+                          minItems: 1
+                          items:
+                              type: string
+                - type: object
+                  description: No scopes are required.
+                  required: [none]
+                  additionalProperties: false
+                  properties:
+                      none:
+                          type: boolean
+                          enum: [true]
+
+        CatalogFunction:
+            type: object
+            required:
+                - name
+                - type
+                - description
+                - meta
+            properties:
+                name:
+                    type: string
+                type:
+                    type: string
+                    enum: [sync, tool]
+                    description: >
+                        The function type. Tools are available on an integration as soon as you create it. Syncs run
+                        only after you deploy them with `POST /functions/deployments` (`type: template`).
+                description:
+                    type: [string, 'null']
+                meta:
+                    $ref: '#/components/schemas/FunctionMeta'
+
+        CatalogFunctionDetail:
+            description: A catalog function with its schemas. The extra fields depend on `type`.
+            oneOf:
+                - allOf:
+                      - $ref: '#/components/schemas/CatalogFunction'
+                      - type: object
+                        required:
+                            - type
+                            - input_json_schema
+                            - output_json_schema
+                        properties:
+                            type:
+                                type: string
+                                enum: [tool]
+                            input_json_schema:
+                                type: [object, 'null']
+                                description: Input JSON Schema with its referenced definitions, or null when absent.
+                            output_json_schema:
+                                type: [object, 'null']
+                                description: Output JSON Schema with its referenced definitions, or null when absent.
+                - allOf:
+                      - $ref: '#/components/schemas/CatalogFunction'
+                      - type: object
+                        required:
+                            - type
+                            - input
+                            - returns
+                            - json_schema
+                            - runs
+                            - auto_start
+                        properties:
+                            type:
+                                type: string
+                                enum: [sync]
+                            input:
+                                type: [string, 'null']
+                                description: The metadata model name
+                            returns:
+                                type: array
+                                items:
+                                    type: string
+                                description: The record model names
+                            json_schema:
+                                type: [object, 'null']
+                                description: JSON Schema for the models
+                            runs:
+                                type: [string, 'null']
+                                description: Schedule expression, e.g. `every day`.
+                            auto_start:
+                                type: boolean
 
         ProviderTemplateFunction:
             description: A sync template or catalog tool definition (no deployment metadata).
@@ -5153,6 +5631,7 @@ components:
                 - unique_key
                 - display_name
                 - provider
+                - auth_mode
                 - created_at
                 - updated_at
             properties:
@@ -5168,6 +5647,9 @@ components:
                 logo:
                     type: string
                     description: Absolute path to the logo of this integration (svg)
+                auth_mode:
+                    type: string
+                    description: How end users authenticate with the provider, e.g. `OAUTH2` or `API_KEY`.
                 created_at:
                     type: string
                     format: date-time
@@ -5311,6 +5793,9 @@ components:
                     type: string
                     description: When the token expires
                     format: date-time
+                browser_binding_token:
+                    type: string
+                    description: Value for the `nango_connect_session_binding` cookie. Returned only by `POST /connect/sessions` and `POST /connect/sessions/reconnect`, and absent when the instance has no signing key. Set it as an HttpOnly cookie on the Nango host so the session is bound to that browser. Only enforced on self-hosted instances that enable connect session browser binding.
 
         AllAuthCredentials:
             anyOf:

@@ -50,6 +50,20 @@
 
     --animate-accordion-down: accordion-down 0.2s ease-out;
     --animate-accordion-up: accordion-up 0.2s ease-out;
+    --animate-row-flash: row-flash 1.6s ease-out;
+    --animate-status-halo: status-halo 1.4s ease-in-out infinite;
+
+    @keyframes status-halo {
+        50% {
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-dot) 25%, transparent);
+        }
+    }
+
+    @keyframes row-flash {
+        from {
+            background-color: var(--color-status-info-bg);
+        }
+    }
 
     @keyframes accordion-down {
         from {
@@ -312,4 +326,8 @@
 .mantine-Prism-code {
     font-family: 'Geist Mono';
     background-color: var(--surface-code) !important;
+}
+
+.muted-code {
+    --surface-code: var(--surface-panel-muted);
 }

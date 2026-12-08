@@ -249,7 +249,7 @@ src/
     ui/                    all components (flat, shadcn convention)
       button.tsx           exports Button and IconButton
       button.stories.tsx   co-located story, titled "Design System/Components/…"
-      spinner.tsx          internal — used by Button for loading state
+      spinner.tsx          loading indicator, also used by Button for its loading state
       …                    add new components here
   lib/
     cn.ts                  cn() helper: twMerge + clsx
@@ -264,7 +264,9 @@ components.json            shadcn CLI config
 
 ## Changing a token
 
-The repo is the only place tokens change: edit `tokens/tokens.json`, never `tokens.generated.css`. Figma pulls from `master`, and nothing flows back from it. For the build and commit steps, see [Changing a token](README.md#changing-a-token) in the README.
+The repo is the only place tokens change: edit `tokens/tokens.json`, never `tokens.generated.css`. Nothing flows back from Figma. For the build and commit steps, see [Changing a token](README.md#changing-a-token) in the README.
+
+After changing `tokens.json`, sync Dharma with the `syncing-tokens-to-figma` skill. If you can't reach Figma, tell the user the tokens still need syncing.
 
 ## cn() helper
 

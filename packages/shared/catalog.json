@@ -1,0 +1,4992 @@
+{
+    "formatVersion": 1,
+    "providers": {
+        "1password-events": {
+            "file": "catalog/1password-events.json",
+            "sha256": "ceaea8f55fba684c4916884ac1818d47168a3cc99bbde11dcdff9c4aef536517",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 4,
+                "tools": 4
+            }
+        },
+        "1password-scim": {
+            "file": "catalog/1password-scim.json",
+            "sha256": "1d716c202f73dc547a8066d81cc324c7d682c624f9cee5ec1621ae342261b216",
+            "counts": {
+                "actions": 15,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "3cx": {
+            "file": "catalog/3cx.json",
+            "sha256": "50114b9d29dcc4d6c7f3ae57e036e173252f7f1b9894643260149c0224b9e294",
+            "counts": {
+                "actions": 0,
+                "syncs": 14,
+                "functions": 58,
+                "tools": 58
+            }
+        },
+        "8x8": {
+            "file": "catalog/8x8.json",
+            "sha256": "5b8171e7fd5c4ad6a214cd38f6a97bd96951817cc67ca48a550f67b07bb8d831",
+            "counts": {
+                "actions": 0,
+                "syncs": 6,
+                "functions": 29,
+                "tools": 29
+            }
+        },
+        "a-leads": {
+            "file": "catalog/a-leads.json",
+            "sha256": "076bcce34feec9687cfb0a7d00ec91125ec9f15dbf9732524e44db15c5b776ab",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 12,
+                "tools": 12
+            }
+        },
+        "accelo": {
+            "file": "catalog/accelo.json",
+            "sha256": "72968ca1c161bef23375d7c2cd5bd5424b4808529df2431d4f6c2268a09c3833",
+            "counts": {
+                "actions": 0,
+                "syncs": 19,
+                "functions": 76,
+                "tools": 76
+            }
+        },
+        "active-campaign": {
+            "file": "catalog/active-campaign.json",
+            "sha256": "8a43e82802269c7f56a9831ed7aa061d379252bef91a18a682f597d109f2fb14",
+            "counts": {
+                "actions": 56,
+                "syncs": 11,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "acuity-scheduling": {
+            "file": "catalog/acuity-scheduling.json",
+            "sha256": "6e8cee5662a2ab0ac5f7d1fb237a0799b2f3fea28788e4fc99b5723096209bec",
+            "counts": {
+                "actions": 33,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "adobe": {
+            "file": "catalog/adobe.json",
+            "sha256": "dbefe65cf785c0b6e2ff11d20ab663b4fcd0d2f69dc243c0b2cc4b343adbf9f7",
+            "counts": {
+                "actions": 0,
+                "syncs": 0,
+                "functions": 4,
+                "tools": 4
+            }
+        },
+        "adobe-commerce": {
+            "file": "catalog/adobe-commerce.json",
+            "sha256": "c08387c33eb5168871e7dca08da4076be8624bdb5ba837f5153dcefb7137dc3f",
+            "counts": {
+                "actions": 0,
+                "syncs": 20,
+                "functions": 88,
+                "tools": 88
+            }
+        },
+        "adobe-umapi": {
+            "file": "catalog/adobe-umapi.json",
+            "sha256": "6304cad15d6cc76d97ee4a74f7f97ba7a35a1b9ba26f737bb08054fb7894c00c",
+            "counts": {
+                "actions": 0,
+                "syncs": 0,
+                "functions": 23,
+                "tools": 23
+            }
+        },
+        "adp": {
+            "file": "catalog/adp.json",
+            "sha256": "54b8db03e2a0b6b03a4390d0fa2686ebea51ac6dd9204f2ed9ca49d359d66a3b",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "adyen": {
+            "file": "catalog/adyen.json",
+            "sha256": "e105544704d7878c68ca9226c22b1034a0ebce1cb8307e652b53769c2c25e941",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 18,
+                "tools": 18
+            }
+        },
+        "adyntel": {
+            "file": "catalog/adyntel.json",
+            "sha256": "daad787b5b0f2a21a60682242c0688b87cfe15216426d29f3bd6f3de444172cf",
+            "counts": {
+                "actions": 0,
+                "syncs": 6,
+                "functions": 13,
+                "tools": 13
+            }
+        },
+        "affinity": {
+            "file": "catalog/affinity.json",
+            "sha256": "2e113934d9090648b03836d1013bace24330dd320687f983a37bab87d5c24eea",
+            "counts": {
+                "actions": 0,
+                "syncs": 13,
+                "functions": 60,
+                "tools": 60
+            }
+        },
+        "affinity-v2": {
+            "file": "catalog/affinity-v2.json",
+            "sha256": "ed54da7c1356f2d82d046d94452c0f94784594c393a147ac1915d4a3ce828995",
+            "counts": {
+                "actions": 0,
+                "syncs": 29,
+                "functions": 114,
+                "tools": 114
+            }
+        },
+        "agencyzoom": {
+            "file": "catalog/agencyzoom.json",
+            "sha256": "98350bd2bc24c68b12e96fd57a32c2a9323bbfa4d72513fed2ac6b8859f82438",
+            "counts": {
+                "actions": 0,
+                "syncs": 35,
+                "functions": 114,
+                "tools": 114
+            }
+        },
+        "agentcard": {
+            "file": "catalog/agentcard.json",
+            "sha256": "264601209cd5759fa4df148edb6b3aef0a6796f4bc847b5850d7cd457b0f51af",
+            "counts": {
+                "actions": 16,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "agentline": {
+            "file": "catalog/agentline.json",
+            "sha256": "6d8f8a8301fd5ea6f0d218268a3f082b6a5f5bc1736f408003d7a0a87f2ca61d",
+            "counts": {
+                "actions": 0,
+                "syncs": 10,
+                "functions": 43,
+                "tools": 43
+            }
+        },
+        "agiloft-cc": {
+            "file": "catalog/agiloft-cc.json",
+            "sha256": "782eace97721c9d1edd293fc1f4669d873100ed5d647dce061dbfb415979fafa",
+            "counts": {
+                "actions": 0,
+                "syncs": 4,
+                "functions": 23,
+                "tools": 23
+            }
+        },
+        "aimfox": {
+            "file": "catalog/aimfox.json",
+            "sha256": "86694780bd4d9bd8eac511676407684727db7303da276fef5046f9b74516cd29",
+            "counts": {
+                "actions": 0,
+                "syncs": 19,
+                "functions": 90,
+                "tools": 90
+            }
+        },
+        "aircall": {
+            "file": "catalog/aircall.json",
+            "sha256": "a363e160fd223411994b754d3da1ae642e04769d9618e5d5aa8b8a5509455624",
+            "counts": {
+                "actions": 33,
+                "syncs": 7,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "aircall-basic": {
+            "aliasOf": "aircall"
+        },
+        "airtable": {
+            "file": "catalog/airtable.json",
+            "sha256": "64a40e013c9cd3f8c8b6a86658238e41ae2d58337369be90b5e003c9684acad1",
+            "counts": {
+                "actions": 32,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "airtable-pat": {
+            "aliasOf": "airtable"
+        },
+        "algolia": {
+            "file": "catalog/algolia.json",
+            "sha256": "6e29eff7b051eb7b23af50cca9b405b91f3bca723cd21115d243b466b0754ac1",
+            "counts": {
+                "actions": 32,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "amazon": {
+            "file": "catalog/amazon.json",
+            "sha256": "9b1fd1806f500e3ad57fc3e8c924a2b9d0791789556274b5f7c9606dc00ee763",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 1,
+                "tools": 1
+            }
+        },
+        "amazon-selling-partner": {
+            "file": "catalog/amazon-selling-partner.json",
+            "sha256": "415b2d99db13b043217ed2e19e19ad201fed13d31d50fd90ba594bac6bab8cbb",
+            "counts": {
+                "actions": 0,
+                "syncs": 43,
+                "functions": 308,
+                "tools": 308
+            }
+        },
+        "amplemarket": {
+            "file": "catalog/amplemarket.json",
+            "sha256": "2a53b38aa35e8eaa0c375b421601be05ff98f364ff0d2334eb124326efcc2430",
+            "counts": {
+                "actions": 0,
+                "syncs": 14,
+                "functions": 56,
+                "tools": 56
+            }
+        },
+        "amplitude": {
+            "file": "catalog/amplitude.json",
+            "sha256": "672ffdce6b02c91ddc3e28769f8c4e68091bc55e348779bd631e177815f85941",
+            "counts": {
+                "actions": 63,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "anrok": {
+            "file": "catalog/anrok.json",
+            "sha256": "ada0110209f6977d416b240fa98964e45d07939e210ba7f2e59d6a224c7e8552",
+            "counts": {
+                "actions": 4,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "anthropic": {
+            "file": "catalog/anthropic.json",
+            "sha256": "2c63e8f6b443bb28e70cba0645378597dc71f52845f99d657a19309591c94eee",
+            "counts": {
+                "actions": 12,
+                "syncs": 3,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "anvil": {
+            "file": "catalog/anvil.json",
+            "sha256": "cde4a5f0115711feb3c474d3b78c6979cb569638dffcfa00e195e825b683d7a4",
+            "counts": {
+                "actions": 0,
+                "syncs": 0,
+                "functions": 8,
+                "tools": 8
+            }
+        },
+        "apollo": {
+            "file": "catalog/apollo.json",
+            "sha256": "8db02d620223ea796764cd016d5019cfee0755e5f0ca5c773676ad857b2c0742",
+            "counts": {
+                "actions": 26,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "apollo-oauth": {
+            "aliasOf": "apollo"
+        },
+        "apple-business-manager": {
+            "file": "catalog/apple-business-manager.json",
+            "sha256": "8a3d0c15eb916c2394e29d33b435a2c4105a2ab44ad797617c90cc13f72b64bd",
+            "counts": {
+                "actions": 0,
+                "syncs": 14,
+                "functions": 77,
+                "tools": 77
+            }
+        },
+        "appstle-subscriptions": {
+            "file": "catalog/appstle-subscriptions.json",
+            "sha256": "dcb07084e6250accb8291e95d2b55bbd451366ba95f3b9b2a191df8aef50a522",
+            "counts": {
+                "actions": 0,
+                "syncs": 10,
+                "functions": 109,
+                "tools": 109
+            }
+        },
+        "asana": {
+            "file": "catalog/asana.json",
+            "sha256": "f9169b2406ef2d063714bbf3554c280001774d5158a7b34a89fb0e983ba95024",
+            "counts": {
+                "actions": 42,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "asana-scim": {
+            "file": "catalog/asana-scim.json",
+            "sha256": "86f96ab49126cb2a548bf183f88a4c40ce38b627b9923216f5ed21dd1e3f3d21",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 18,
+                "tools": 18
+            }
+        },
+        "ashby": {
+            "file": "catalog/ashby.json",
+            "sha256": "d93a2cc3869b7d68f36e62ef6f142d9828e2e3487ca239ee1f5a1bf65abd1118",
+            "counts": {
+                "actions": 23,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "atlas-so": {
+            "file": "catalog/atlas-so.json",
+            "sha256": "854d96ba1db96f03b223bffda0c6d0df4d572bc7b71f5c2012472f07ec03faa4",
+            "counts": {
+                "actions": 0,
+                "syncs": 19,
+                "functions": 63,
+                "tools": 63
+            }
+        },
+        "atlassian-admin": {
+            "file": "catalog/atlassian-admin.json",
+            "sha256": "997d2d626fd93f6809dd36a4875198b068857824e8ac16f7bf69e984c09252f2",
+            "counts": {
+                "actions": 0,
+                "syncs": 21,
+                "functions": 118,
+                "tools": 118
+            }
+        },
+        "attention": {
+            "file": "catalog/attention.json",
+            "sha256": "6141d0a3dba363d9b35ead0cec9eee72b93bbc71e82096ec833bebbf89ab9598",
+            "counts": {
+                "actions": 0,
+                "syncs": 24,
+                "functions": 92,
+                "tools": 92
+            }
+        },
+        "attentive-api-key": {
+            "file": "catalog/attentive-api-key.json",
+            "sha256": "1d381b52455d5af0cba8ff67ea3e377463519588311b45c39350518a7c86f112",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 33,
+                "tools": 33
+            }
+        },
+        "attio": {
+            "file": "catalog/attio.json",
+            "sha256": "af7d64840d0ca530b3f29267f3f133e32fba207022cbefe52b28fcdc049a9cbb",
+            "counts": {
+                "actions": 39,
+                "syncs": 12,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "auth0": {
+            "aliasOf": "auth0-cc"
+        },
+        "auth0-cc": {
+            "file": "catalog/auth0-cc.json",
+            "sha256": "25e200594bb852a02eae7eeec8647a0be03b0da74eb353f123c08cb0a6e6fc07",
+            "counts": {
+                "actions": 72,
+                "syncs": 11,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "autodesk": {
+            "file": "catalog/autodesk.json",
+            "sha256": "1a28e6d1d95d9b86b7dce7f1ce3906e752573a45ddcbf00b3668491ca8a93895",
+            "counts": {
+                "actions": 0,
+                "syncs": 28,
+                "functions": 114,
+                "tools": 114
+            }
+        },
+        "autosana": {
+            "file": "catalog/autosana.json",
+            "sha256": "945efe4b06b7818c69e0548e39fb99b02a8250136279e5b1dd43357ac76ef3ef",
+            "counts": {
+                "actions": 0,
+                "syncs": 13,
+                "functions": 53,
+                "tools": 53
+            }
+        },
+        "auvik": {
+            "file": "catalog/auvik.json",
+            "sha256": "88fa9bf088aea86f51434dc24e56c5ccd27db47fac2185ae635988eaa5d32889",
+            "counts": {
+                "actions": 0,
+                "syncs": 19,
+                "functions": 44,
+                "tools": 44
+            }
+        },
+        "avalara": {
+            "file": "catalog/avalara.json",
+            "sha256": "cf507e4b999b0c9dcef5dcbb6e09d339b4a152b1f3425f0feeea11d92a8bb38e",
+            "counts": {
+                "actions": 3,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "avalara-sandbox": {
+            "aliasOf": "avalara"
+        },
+        "avoma": {
+            "file": "catalog/avoma.json",
+            "sha256": "eab8a6348d73765d6b320fc9828697cde242168298a6f482427c02303fd54579",
+            "counts": {
+                "actions": 0,
+                "syncs": 15,
+                "functions": 46,
+                "tools": 46
+            }
+        },
+        "aws-iam": {
+            "file": "catalog/aws-iam.json",
+            "sha256": "c2aefbd2fc571a67f71f939cea892d309c8960d875eacb1a561f78632bb163a4",
+            "counts": {
+                "actions": 2,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "aws-inspector2": {
+            "file": "catalog/aws-inspector2.json",
+            "sha256": "9cc2890ab48bcb4ef2df36d6f7e64593c04f4a1802254d73091e59fafb6b07a2",
+            "counts": {
+                "actions": 0,
+                "syncs": 13,
+                "functions": 91,
+                "tools": 91
+            }
+        },
+        "aws-scim": {
+            "file": "catalog/aws-scim.json",
+            "sha256": "d6cfa7d047011dbfd199eb285ad6e2690c653f647423c809a23d0e0ee17791f1",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 18,
+                "tools": 18
+            }
+        },
+        "axiom": {
+            "file": "catalog/axiom.json",
+            "sha256": "4c993b9e3623d483643c2e6693ddade80acb512689ea3f6145ec72a5b752685f",
+            "counts": {
+                "actions": 0,
+                "syncs": 16,
+                "functions": 90,
+                "tools": 90
+            }
+        },
+        "azure-devops": {
+            "file": "catalog/azure-devops.json",
+            "sha256": "fa14d14849641eab0dd6b8c8a700284873c9e8750600cb23df21963003103d90",
+            "counts": {
+                "actions": 29,
+                "syncs": 12,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "back-market": {
+            "file": "catalog/back-market.json",
+            "sha256": "f98a914935203621b9f117bbfb0d7c606e57657f0a16d063830c12b537ca78a0",
+            "counts": {
+                "actions": 0,
+                "syncs": 10,
+                "functions": 42,
+                "tools": 42
+            }
+        },
+        "bamboohr": {
+            "aliasOf": "bamboohr-basic"
+        },
+        "bamboohr-basic": {
+            "file": "catalog/bamboohr-basic.json",
+            "sha256": "d094e109a80470c84d65d1008396b001f66c80280c94bd9505156cb7e8fb8bac",
+            "counts": {
+                "actions": 50,
+                "syncs": 15,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "bandwidth": {
+            "file": "catalog/bandwidth.json",
+            "sha256": "1c6f9a12557bc5da00acc344874c85f0d4d9614a9b3d6e59d3655aa27d2d1392",
+            "counts": {
+                "actions": 0,
+                "syncs": 12,
+                "functions": 65,
+                "tools": 65
+            }
+        },
+        "basecamp": {
+            "file": "catalog/basecamp.json",
+            "sha256": "861e1cc60d9f0e202a5bd41b3c42c3db1a31ed50800d57a1a20032a330f4e86f",
+            "counts": {
+                "actions": 102,
+                "syncs": 11,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "baserow": {
+            "file": "catalog/baserow.json",
+            "sha256": "146b76d2fbc953eee2cbcfeabea3d257029dee63a82501ffa465d0ed4915fa07",
+            "counts": {
+                "actions": 14,
+                "syncs": 3,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "basin": {
+            "file": "catalog/basin.json",
+            "sha256": "5e295920a33b011aa378de50a2a0348b5a608f03a48f905676c77fabf9aec97a",
+            "counts": {
+                "actions": 22,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "bettercontact": {
+            "file": "catalog/bettercontact.json",
+            "sha256": "cd3d6a899b973bfb59cfca2df6e8721c88f45ce958aef561f03052dc02dd3e3f",
+            "counts": {
+                "actions": 0,
+                "syncs": 0,
+                "functions": 9,
+                "tools": 9
+            }
+        },
+        "bigcommerce": {
+            "file": "catalog/bigcommerce.json",
+            "sha256": "415ec96e0e51c149ec81c1bc31e423b056dc5ccc7407c37ed73a93b4eadbb2cd",
+            "counts": {
+                "actions": 46,
+                "syncs": 11,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "bill": {
+            "file": "catalog/bill.json",
+            "sha256": "cd54ddc68274e71f3983142911dd405f6e9bd5da6b4782151a2de80f95beae5a",
+            "counts": {
+                "actions": 2,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "bill-sandbox": {
+            "aliasOf": "bill"
+        },
+        "bing-webmasters": {
+            "file": "catalog/bing-webmasters.json",
+            "sha256": "a093bd1079f37ee6d289ff342baa33008209902783fd7a6a855fba9aa266e2ef",
+            "counts": {
+                "actions": 0,
+                "syncs": 20,
+                "functions": 37,
+                "tools": 37
+            }
+        },
+        "bitbucket": {
+            "file": "catalog/bitbucket.json",
+            "sha256": "527ca84cf815e7e5bc2031191edcc25b3dc49e86bcc3810f18275f4b17f17bd1",
+            "counts": {
+                "actions": 34,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "bitdefender": {
+            "file": "catalog/bitdefender.json",
+            "sha256": "e5aa8fadbdc4971398880d7192dd0ac0b602866dc81fbe8f7b6ffcbbecbe1ad4",
+            "counts": {
+                "actions": 1,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "bitly": {
+            "file": "catalog/bitly.json",
+            "sha256": "11dd37506245695f2ab86e696b25db0bb41d819e3e6385f0a4f0897cee293c1e",
+            "counts": {
+                "actions": 0,
+                "syncs": 11,
+                "functions": 117,
+                "tools": 117
+            }
+        },
+        "bliro": {
+            "file": "catalog/bliro.json",
+            "sha256": "17eb1ad760a6fd70d6f890ef66abed65e2f81ab1211d7dfb03f433d9b7b81f6c",
+            "counts": {
+                "actions": 0,
+                "syncs": 12,
+                "functions": 92,
+                "tools": 92
+            }
+        },
+        "bol-com": {
+            "file": "catalog/bol-com.json",
+            "sha256": "5c9c001f6e84bc8128d6e5459ce95e17051c2f9faf473010411b5946c246ece8",
+            "counts": {
+                "actions": 0,
+                "syncs": 13,
+                "functions": 81,
+                "tools": 81
+            }
+        },
+        "boldsign": {
+            "file": "catalog/boldsign.json",
+            "sha256": "7daaecd153f771174e9b320e6f992b1897c3e3f825f31afd3604d2ff1747c089",
+            "counts": {
+                "actions": 0,
+                "syncs": 10,
+                "functions": 93,
+                "tools": 93
+            }
+        },
+        "boondmanager": {
+            "file": "catalog/boondmanager.json",
+            "sha256": "75107d7f04a0fbdc67a2c0b69a4d0492631bd64c023e18b4ee54592e1a4fc4ef",
+            "counts": {
+                "actions": 0,
+                "syncs": 6,
+                "functions": 127,
+                "tools": 127
+            }
+        },
+        "box": {
+            "file": "catalog/box.json",
+            "sha256": "8dbe5b904a56a4c207b3ed3bdbf80121629c549a223dcc12c9145d16d0ec6548",
+            "counts": {
+                "actions": 28,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "breezy-hr": {
+            "file": "catalog/breezy-hr.json",
+            "sha256": "ebaee644b011954ae08337d17d336fa8dfa2386cdd69ce4c8ca8b092785cd604",
+            "counts": {
+                "actions": 0,
+                "syncs": 20,
+                "functions": 59,
+                "tools": 59
+            }
+        },
+        "brevo-api-key": {
+            "file": "catalog/brevo-api-key.json",
+            "sha256": "60342685f7e34aefd687321241d1374ae212400275673c3e45047971a36c266e",
+            "counts": {
+                "actions": 59,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "brex-api-key": {
+            "file": "catalog/brex-api-key.json",
+            "sha256": "9fbffb31e216e206dfeb52d6bda47e97342131102605df5dcc865bb53b7be5f3",
+            "counts": {
+                "actions": 0,
+                "syncs": 27,
+                "functions": 116,
+                "tools": 116
+            }
+        },
+        "brightcrowd": {
+            "file": "catalog/brightcrowd.json",
+            "sha256": "1cab1ef66e43b37593b1cb433afdf3da4afcfad6f937c8b16dd850217fcb8b2e",
+            "counts": {
+                "actions": 0,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "cal-com-oauth": {
+            "aliasOf": "cal-com-v2"
+        },
+        "cal-com-v2": {
+            "file": "catalog/cal-com-v2.json",
+            "sha256": "a3491b0884819ccf1b62f8994004d386af2551628b103f52379ded1bd6530140",
+            "counts": {
+                "actions": 28,
+                "syncs": 7,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "calendly": {
+            "file": "catalog/calendly.json",
+            "sha256": "61c93159cd7e9b572427980e6ac05643b797fe491c43a927670ba96d7c27d103",
+            "counts": {
+                "actions": 18,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "callrail": {
+            "file": "catalog/callrail.json",
+            "sha256": "bbf0f4a061a03a942c4ce7414e5bd43c5582f766a1d0c89bedc0a93757978e2c",
+            "counts": {
+                "actions": 0,
+                "syncs": 16,
+                "functions": 63,
+                "tools": 63
+            }
+        },
+        "candis": {
+            "file": "catalog/candis.json",
+            "sha256": "7580fffd4d67ebc0c68fde4deb840e07c6c26c0a5d97d4ab61233402c8264e86",
+            "counts": {
+                "actions": 0,
+                "syncs": 5,
+                "functions": 35,
+                "tools": 35
+            }
+        },
+        "canny": {
+            "file": "catalog/canny.json",
+            "sha256": "924e0efccd957bd3e68ec0c8637e4199ffa817735937e827396090b9c15e065e",
+            "counts": {
+                "actions": 0,
+                "syncs": 14,
+                "functions": 54,
+                "tools": 54
+            }
+        },
+        "canva": {
+            "file": "catalog/canva.json",
+            "sha256": "877d1e4c2a5e314de9cc550771eeea81d03573c90de8cbc4f9fb8a4698c469fd",
+            "counts": {
+                "actions": 36,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "canva-scim": {
+            "file": "catalog/canva-scim.json",
+            "sha256": "867209973ae88174a3c4386d7a33a0def1cfd4fb36980f673acf212f0e6e2e2c",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 18,
+                "tools": 18
+            }
+        },
+        "cerby": {
+            "file": "catalog/cerby.json",
+            "sha256": "d2334871c286f892044955fa9d4ab16c87b67fbece12f03d77b083c6be6e60fc",
+            "counts": {
+                "actions": 0,
+                "syncs": 14,
+                "functions": 79,
+                "tools": 79
+            }
+        },
+        "chameleoni": {
+            "file": "catalog/chameleoni.json",
+            "sha256": "5f0778f80973209d71864720ceb2f67351bf0f35e86ead38edf92f139853c1ab",
+            "counts": {
+                "actions": 0,
+                "syncs": 9,
+                "functions": 43,
+                "tools": 43
+            }
+        },
+        "chargebee": {
+            "file": "catalog/chargebee.json",
+            "sha256": "2b71408186fafd7f09399728844620bcf2bfac3cbf3f9c358a2a14da03b6f96a",
+            "counts": {
+                "actions": 32,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "chattermill": {
+            "file": "catalog/chattermill.json",
+            "sha256": "82e9aefd5b305fa1fd83f96b1482f8ee836964acaf3b3400be2030f187c79279",
+            "counts": {
+                "actions": 0,
+                "syncs": 9,
+                "functions": 21,
+                "tools": 21
+            }
+        },
+        "checkr-partner": {
+            "file": "catalog/checkr-partner.json",
+            "sha256": "ae6b50245db012e8e85b31c51fa7b78ba6dadd5341a4cccac2e9110340df6f27",
+            "counts": {
+                "actions": 4,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "checkr-partner-staging": {
+            "file": "catalog/checkr-partner-staging.json",
+            "sha256": "c9eabcd75277388f1816075fed848ae153def59dbc726cdf79b70f9ea0fe818a",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "chorus": {
+            "file": "catalog/chorus.json",
+            "sha256": "bed7a46ca551cfdc121b2244bb16fa6eaa2968ce2b6c7215dab7d331b64ddd60",
+            "counts": {
+                "actions": 0,
+                "syncs": 11,
+                "functions": 66,
+                "tools": 66
+            }
+        },
+        "circleback": {
+            "file": "catalog/circleback.json",
+            "sha256": "2649789d768cddba1e8d25c9889742bab0333eb21384c44dc2454049c5e78c7c",
+            "counts": {
+                "actions": 0,
+                "syncs": 6,
+                "functions": 23,
+                "tools": 23
+            }
+        },
+        "clari-copilot": {
+            "file": "catalog/clari-copilot.json",
+            "sha256": "649ab42b1983eae2b0a6e3c64c8f4314dfe8e7550bb2245c529be6e49761c812",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "clarify": {
+            "file": "catalog/clarify.json",
+            "sha256": "c4dfa828e375c511a41f943056b69e09a6ee3cb6725e14f0602a1a28034c7906",
+            "counts": {
+                "actions": 3,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "clerk": {
+            "file": "catalog/clerk.json",
+            "sha256": "d889eb593f64fee3361d569b2b8edd534a548d84ed80fecd720bb69b586fe15e",
+            "counts": {
+                "actions": 42,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "cleverreach": {
+            "file": "catalog/cleverreach.json",
+            "sha256": "6a5ff80e36b7b1453ff6ad5a6e21b5ebd75bc806d4deb5531a359db697e58aa8",
+            "counts": {
+                "actions": 0,
+                "syncs": 17,
+                "functions": 114,
+                "tools": 114
+            }
+        },
+        "clicksend": {
+            "file": "catalog/clicksend.json",
+            "sha256": "a5d480d3c391aff2913474bf6469bf057fd62ad07afeec4e9dc98c0117fbd211",
+            "counts": {
+                "actions": 2,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "clickup": {
+            "file": "catalog/clickup.json",
+            "sha256": "2056699b5de86ef6461693d41d8569cfcb831da3a147516c0b8afa73cff44f19",
+            "counts": {
+                "actions": 36,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "clio": {
+            "file": "catalog/clio.json",
+            "sha256": "318517b56d57aaf9a93663def405ac32b4df108fc4af7805a79b2e5db6cb6e72",
+            "counts": {
+                "actions": 0,
+                "syncs": 22,
+                "functions": 87,
+                "tools": 87
+            }
+        },
+        "close": {
+            "file": "catalog/close.json",
+            "sha256": "49fddfacd1f14fe63def125faac273019d0ef84850814071dd7ef9cce5d50adb",
+            "counts": {
+                "actions": 30,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "cloudtalk": {
+            "file": "catalog/cloudtalk.json",
+            "sha256": "f149de3ea9061c4f9355e413ad0ccd84dafe0a5411b1fa8fbc18e1e260cf8209",
+            "counts": {
+                "actions": 0,
+                "syncs": 22,
+                "functions": 126,
+                "tools": 126
+            }
+        },
+        "coda": {
+            "file": "catalog/coda.json",
+            "sha256": "fb05f3d2dd53b2752a4aeca9220a847291d1d7392f889779be03f3d52dbd68f0",
+            "counts": {
+                "actions": 30,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "codegen": {
+            "file": "catalog/codegen.json",
+            "sha256": "146ea676fe215abf9179340d0d68972e17c62df003b8cff7f4706149a27fa43a",
+            "counts": {
+                "actions": 0,
+                "syncs": 4,
+                "functions": 23,
+                "tools": 23
+            }
+        },
+        "companycam": {
+            "file": "catalog/companycam.json",
+            "sha256": "35f5dbbcccadf4dd02a4cc61dc6f4ef5d6f2f17e16b8cc25441900c47e94bd7c",
+            "counts": {
+                "actions": 0,
+                "syncs": 17,
+                "functions": 58,
+                "tools": 58
+            }
+        },
+        "conductorone": {
+            "file": "catalog/conductorone.json",
+            "sha256": "c433e0151e519bc064c07c0404cb83d3792866ac666ea69d508c6e25380a17b2",
+            "counts": {
+                "actions": 0,
+                "syncs": 14,
+                "functions": 75,
+                "tools": 75
+            }
+        },
+        "confluence": {
+            "file": "catalog/confluence.json",
+            "sha256": "5cac59d2e573a15c5acd3094b34dfb7046f14a4170d55dbe52b53416293537d4",
+            "counts": {
+                "actions": 36,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "connectsecure": {
+            "file": "catalog/connectsecure.json",
+            "sha256": "f2b88d3e7fba93236ad9ce318dff2102c31968d44fda8bc2f7b1fc4b6fb837f2",
+            "counts": {
+                "actions": 20,
+                "syncs": 7,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "constant-contact": {
+            "file": "catalog/constant-contact.json",
+            "sha256": "e4737412cb0c0e7e277d51164dc29aafdaa0585d62e5b2f2e27a8c073f292cc0",
+            "counts": {
+                "actions": 38,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "conta-azul": {
+            "file": "catalog/conta-azul.json",
+            "sha256": "ef29d08ec80bba4a4d22808e090387a924532de0595675fb88055e9efca9e8e3",
+            "counts": {
+                "actions": 0,
+                "syncs": 19,
+                "functions": 94,
+                "tools": 94
+            }
+        },
+        "contactout": {
+            "file": "catalog/contactout.json",
+            "sha256": "b88aaeca85fed6475d960eba4464400288a95fc0a6c67290ae890ab17f29b587",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 30,
+                "tools": 30
+            }
+        },
+        "coupa-compass": {
+            "file": "catalog/coupa-compass.json",
+            "sha256": "ecbeb7fc36d9a20a079d80c9d5860c710d42efed097c326f139e249b407837e5",
+            "counts": {
+                "actions": 0,
+                "syncs": 19,
+                "functions": 82,
+                "tools": 82
+            }
+        },
+        "customer-io": {
+            "file": "catalog/customer-io.json",
+            "sha256": "579eeb2d147d098b34e92d0de3cb64dbacaaaa17dca6bac7a8dbfae776d4509e",
+            "counts": {
+                "actions": 0,
+                "syncs": 0,
+                "functions": 3,
+                "tools": 3
+            }
+        },
+        "cyberimpact": {
+            "file": "catalog/cyberimpact.json",
+            "sha256": "dd3746c17ee9a57299a99da4d46b084f0f123ef6f79f070f788ffed4d58c566f",
+            "counts": {
+                "actions": 0,
+                "syncs": 7,
+                "functions": 44,
+                "tools": 44
+            }
+        },
+        "databricks-workspace": {
+            "file": "catalog/databricks-workspace.json",
+            "sha256": "59b186a792be3746e90a5d722f031d9ec4556b03122f9f2db83fd2f4baa7c294",
+            "counts": {
+                "actions": 1,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "datadog": {
+            "file": "catalog/datadog.json",
+            "sha256": "e3020dbc2d2aef43b454490f3c83bdbc923d9b32deb52414813216498d8a9a0f",
+            "counts": {
+                "actions": 122,
+                "syncs": 13,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "datadog-oauth": {
+            "aliasOf": "datadog"
+        },
+        "datto-rmm-password-grant": {
+            "file": "catalog/datto-rmm-password-grant.json",
+            "sha256": "87231876a523fc03892b08aeec13e09a6358a27834645fc440711258b0d5e01e",
+            "counts": {
+                "actions": 0,
+                "syncs": 22,
+                "functions": 52,
+                "tools": 52
+            }
+        },
+        "demodesk": {
+            "file": "catalog/demodesk.json",
+            "sha256": "1e3ca7214645dff5a801f51e737e7729859758a3b17f74a8f34c98abb5217bcb",
+            "counts": {
+                "actions": 0,
+                "syncs": 5,
+                "functions": 35,
+                "tools": 35
+            }
+        },
+        "dialpad": {
+            "file": "catalog/dialpad.json",
+            "sha256": "aeef81899a6e52b803078e11acea069900deb3d96b669262c03d53947fb2e468",
+            "counts": {
+                "actions": 2,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "dialpad-sandbox": {
+            "aliasOf": "dialpad"
+        },
+        "dialpad-wfm": {
+            "file": "catalog/dialpad-wfm.json",
+            "sha256": "d87faa91870da4923060be877e3841be9133dc003b975e1d8016dee82027c250",
+            "counts": {
+                "actions": 0,
+                "syncs": 0,
+                "functions": 5,
+                "tools": 5
+            }
+        },
+        "diffbot": {
+            "file": "catalog/diffbot.json",
+            "sha256": "c54b0479e5663c15c5e8b1d476642b8f21a923cd95b2106e0a775a02a5670c9c",
+            "counts": {
+                "actions": 0,
+                "syncs": 6,
+                "functions": 39,
+                "tools": 39
+            }
+        },
+        "digitalocean": {
+            "file": "catalog/digitalocean.json",
+            "sha256": "85845aea5ee44860e81b675604fe1df249b367c2df5bb306db6d53eba31d1305",
+            "counts": {
+                "actions": 0,
+                "syncs": 15,
+                "functions": 60,
+                "tools": 60
+            }
+        },
+        "discogs": {
+            "file": "catalog/discogs.json",
+            "sha256": "055abd8c5c0e4240988332bda90f6984bcbeaca7271a7ec04df93c232e29268c",
+            "counts": {
+                "actions": 26,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "discogs-token": {
+            "file": "catalog/discogs-token.json",
+            "sha256": "3a0695fcf743f13ea683bb7be0af34c12f6510964d4506327438215570ed44a8",
+            "counts": {
+                "actions": 26,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "discolike": {
+            "file": "catalog/discolike.json",
+            "sha256": "10c7525a4cfbd8a4867ee8d82c27485c21e0b39edcf128cbad473bb26e4755c5",
+            "counts": {
+                "actions": 0,
+                "syncs": 6,
+                "functions": 53,
+                "tools": 53
+            }
+        },
+        "discord": {
+            "file": "catalog/discord.json",
+            "sha256": "16d4092f20f10014815448aeb7f142302982f3a2ab1030135ab0a591a88655b5",
+            "counts": {
+                "actions": 33,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "discourse": {
+            "file": "catalog/discourse.json",
+            "sha256": "e7428285bcd5859f824d84867e81d5a9dc5a97e40c768520f1d50d8aa0de6d32",
+            "counts": {
+                "actions": 3,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "document360": {
+            "file": "catalog/document360.json",
+            "sha256": "2293cc244cfc87c03496c29c25087d2e3e68d5da1fb62fad0d916359ad54790f",
+            "counts": {
+                "actions": 0,
+                "syncs": 0,
+                "functions": 6,
+                "tools": 6
+            }
+        },
+        "docusign": {
+            "file": "catalog/docusign.json",
+            "sha256": "95f4abd04016d40acb17b44f5fdbaf9e4773993604f13006a759a71213cdb776",
+            "counts": {
+                "actions": 47,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "docusign-sandbox": {
+            "aliasOf": "docusign"
+        },
+        "domo": {
+            "file": "catalog/domo.json",
+            "sha256": "3f145f26bcd8d16e10defefe6e01527181506cfe8bb1bda847adeee44800d647",
+            "counts": {
+                "actions": 0,
+                "syncs": 17,
+                "functions": 88,
+                "tools": 88
+            }
+        },
+        "dope-security": {
+            "file": "catalog/dope-security.json",
+            "sha256": "675c844ca24959ddb436a5f70c45b0489ead4089b59ff52b6b82e27b81045378",
+            "counts": {
+                "actions": 25,
+                "syncs": 3,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "dropbox": {
+            "file": "catalog/dropbox.json",
+            "sha256": "2ce4e39ae5fb9bf9537ecab61c6f20b861cc3c56bf859fb10f17f256d862788d",
+            "counts": {
+                "actions": 32,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "dropbox-sign": {
+            "file": "catalog/dropbox-sign.json",
+            "sha256": "10b29bd9fbe8ff45e63028e4df4d28b3062f201425ff62f378e1b918f683811b",
+            "counts": {
+                "actions": 0,
+                "syncs": 8,
+                "functions": 67,
+                "tools": 67
+            }
+        },
+        "dynamic-mockups": {
+            "file": "catalog/dynamic-mockups.json",
+            "sha256": "2bd1b8884676ae11008b6699fdb5017929f397ec7e32381ca4b985cbf173cc45",
+            "counts": {
+                "actions": 13,
+                "syncs": 3,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "dynatrace": {
+            "file": "catalog/dynatrace.json",
+            "sha256": "184f175a5fd7286d84c25b97a14e8956b77ccddb48a8de1ab27b4fe1ddcc3439",
+            "counts": {
+                "actions": 23,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "dynatrace-oauth": {
+            "file": "catalog/dynatrace-oauth.json",
+            "sha256": "8999c87ea60b248e1e67737f9eae342a578c5aac0e3f2be493eeb4555f613544",
+            "counts": {
+                "actions": 42,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "ebay": {
+            "file": "catalog/ebay.json",
+            "sha256": "fa9d0018a303c44fe7c03d13a02e434afd34a635eef48b6811cf2987e37a7e92",
+            "counts": {
+                "actions": 0,
+                "syncs": 10,
+                "functions": 27,
+                "tools": 27
+            }
+        },
+        "elevenlabs": {
+            "file": "catalog/elevenlabs.json",
+            "sha256": "dbd582e0990e00d91f46b31d59b943c108545c0fc09622facb5bfde708d3f0cd",
+            "counts": {
+                "actions": 29,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "embat": {
+            "file": "catalog/embat.json",
+            "sha256": "083371e948c19fd59174b44952dca93592e907fbf55921f79472da8ec0baf933",
+            "counts": {
+                "actions": 0,
+                "syncs": 18,
+                "functions": 108,
+                "tools": 108
+            }
+        },
+        "etsy": {
+            "file": "catalog/etsy.json",
+            "sha256": "2a5fc3ee216c64d19c4d7fb1f1a437ba48a0c4f7a73f4c1e4499190bb17f792b",
+            "counts": {
+                "actions": 0,
+                "syncs": 27,
+                "functions": 106,
+                "tools": 106
+            }
+        },
+        "evaluagent": {
+            "file": "catalog/evaluagent.json",
+            "sha256": "4a7ddb5dd3fc1d7b6f8b2e11501007f3c0d4b6c3660636aca971d6eef6640b3e",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "eventbrite": {
+            "file": "catalog/eventbrite.json",
+            "sha256": "f05b477f2bcd24cc7ac03c9d6ed13e643877a5a370aeedfa996f17b177ae780f",
+            "counts": {
+                "actions": 0,
+                "syncs": 20,
+                "functions": 95,
+                "tools": 95
+            }
+        },
+        "everflow": {
+            "file": "catalog/everflow.json",
+            "sha256": "3b85e1933c20f3fdefb14d7dc92c11649d425f0e552c2cdc9cf73d16d798c7dd",
+            "counts": {
+                "actions": 0,
+                "syncs": 22,
+                "functions": 112,
+                "tools": 112
+            }
+        },
+        "exa": {
+            "file": "catalog/exa.json",
+            "sha256": "753db34687fba24c2f615696a3cdfc9e73378409f07f8fccce514099700cd193",
+            "counts": {
+                "actions": 4,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "exact-online": {
+            "file": "catalog/exact-online.json",
+            "sha256": "8b7a4f42da445e3baba6c1d67e69f7274d017926aa9406835a66e0180abec2c4",
+            "counts": {
+                "actions": 34,
+                "syncs": 16,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "exist": {
+            "file": "catalog/exist.json",
+            "sha256": "1b741a90a5342b8a4088903e1fab3e18092088d2216313d4b64851e76323d5fb",
+            "counts": {
+                "actions": 17,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "expensify": {
+            "file": "catalog/expensify.json",
+            "sha256": "4bff096c376104674626fdb73e1c74c7fdc1d995c42b9f3a405c412a8d2a60cb",
+            "counts": {
+                "actions": 3,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "facebook": {
+            "file": "catalog/facebook.json",
+            "sha256": "5f14c96fb28bf52dc75d07b54c49710868b73607a54bf96a182addd30ae202e8",
+            "counts": {
+                "actions": 19,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "factorial-api-key": {
+            "file": "catalog/factorial-api-key.json",
+            "sha256": "0c388866b1eb8485001ffd84dffd7b2d2f46eb5884054eb2b20555a456d53121",
+            "counts": {
+                "actions": 0,
+                "syncs": 23,
+                "functions": 92,
+                "tools": 92
+            }
+        },
+        "fairing": {
+            "file": "catalog/fairing.json",
+            "sha256": "4c38040c619ecea11405bf5d327ee0359d8566e0da94b0ff84c25f9bb2104050",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 4,
+                "tools": 4
+            }
+        },
+        "falai": {
+            "file": "catalog/falai.json",
+            "sha256": "f2b3f098da2e04ab4e1978194175a5e525a571bb28536093724d8706c656c793",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 6,
+                "tools": 6
+            }
+        },
+        "fathom": {
+            "file": "catalog/fathom.json",
+            "sha256": "d73a2ac9d7de0d8d0b932c8ed3f296cf213b9abb72f771506e080770c12dbcb7",
+            "counts": {
+                "actions": 0,
+                "syncs": 5,
+                "functions": 12,
+                "tools": 12
+            }
+        },
+        "fellow": {
+            "file": "catalog/fellow.json",
+            "sha256": "e34a3f2ea2211e6c44970fda85321bc4a7f5e2fa07f8ca181ce5286f6e01cb5e",
+            "counts": {
+                "actions": 0,
+                "syncs": 5,
+                "functions": 21,
+                "tools": 21
+            }
+        },
+        "figma": {
+            "file": "catalog/figma.json",
+            "sha256": "bf672badeab6324c8bea3e064ae3ae7b11837c34ef5555927a9a115de192f57f",
+            "counts": {
+                "actions": 36,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "fillout": {
+            "file": "catalog/fillout.json",
+            "sha256": "db2917182d8554ff38b2626b46cb2d82ef8d4bbdb0ff52fab8b1286ed19a21f7",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 8,
+                "tools": 8
+            }
+        },
+        "findymail": {
+            "file": "catalog/findymail.json",
+            "sha256": "bba7ec9e2b04672af515734336a2de65ee7520c5ee2f38b879b7c6c1cb250583",
+            "counts": {
+                "actions": 0,
+                "syncs": 7,
+                "functions": 37,
+                "tools": 37
+            }
+        },
+        "finta": {
+            "file": "catalog/finta.json",
+            "sha256": "0766fd35059353ac801efc9ab7e113cdc1e7538ac1bceeeee5843a5e1126084e",
+            "counts": {
+                "actions": 0,
+                "syncs": 10,
+                "functions": 30,
+                "tools": 30
+            }
+        },
+        "firecrawl": {
+            "file": "catalog/firecrawl.json",
+            "sha256": "a3a3a5c8df2c4705bd278704c2326fcb927450cab06a284701eb077e3a4a0ce4",
+            "counts": {
+                "actions": 0,
+                "syncs": 9,
+                "functions": 61,
+                "tools": 61
+            }
+        },
+        "fireflies": {
+            "file": "catalog/fireflies.json",
+            "sha256": "c8445e4852df1f29a29466283fe899e189045ea20780e4e1a179f4232339dc75",
+            "counts": {
+                "actions": 29,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "firstbase": {
+            "file": "catalog/firstbase.json",
+            "sha256": "64d26f4cb754b89ca2d480a9bde62e07eae6209323250e853e7c54b846528a80",
+            "counts": {
+                "actions": 0,
+                "syncs": 17,
+                "functions": 79,
+                "tools": 79
+            }
+        },
+        "fiserv-api-key": {
+            "file": "catalog/fiserv-api-key.json",
+            "sha256": "6eddfe49c1bf22c237264a2d48e7051bbb4a1b5594cf140e247385b367a337fb",
+            "counts": {
+                "actions": 0,
+                "syncs": 5,
+                "functions": 62,
+                "tools": 62
+            }
+        },
+        "folk": {
+            "file": "catalog/folk.json",
+            "sha256": "a0175924166917de524076bfc8311e54bf9607eb55b9455440170583409eeb75",
+            "counts": {
+                "actions": 0,
+                "syncs": 14,
+                "functions": 75,
+                "tools": 75
+            }
+        },
+        "freepik": {
+            "file": "catalog/freepik.json",
+            "sha256": "04cf166c2ab8c631c33e3aa59bb58a6206670668e66f993092e3263cd4335604",
+            "counts": {
+                "actions": 0,
+                "syncs": 18,
+                "functions": 60,
+                "tools": 60
+            }
+        },
+        "freshbooks": {
+            "file": "catalog/freshbooks.json",
+            "sha256": "3b7ec09725825f5769f42c2c27aa7d15c3601f578981ebca148b300757e9f045",
+            "counts": {
+                "actions": 35,
+                "syncs": 7,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "freshdesk": {
+            "file": "catalog/freshdesk.json",
+            "sha256": "61c9436711c1820ba31fce310a0e179c6caa86a7cad59aa46d4f3c7ac9a922bc",
+            "counts": {
+                "actions": 80,
+                "syncs": 16,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "freshteam": {
+            "file": "catalog/freshteam.json",
+            "sha256": "6fd65477455de6f3d77b74f1d6f68f83b7c4c13eabb7b943f782f9f7660de146",
+            "counts": {
+                "actions": 0,
+                "syncs": 17,
+                "functions": 32,
+                "tools": 32
+            }
+        },
+        "front": {
+            "file": "catalog/front.json",
+            "sha256": "821bd31029987b6ee60a62e428d169d4235d4b0675db2dbcf2924d97ab253119",
+            "counts": {
+                "actions": 1,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "fullenrich": {
+            "file": "catalog/fullenrich.json",
+            "sha256": "7759cda8b09ee26aef64e147c7b409b4c992a532bd4a885a75f1e794f230667f",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 14,
+                "tools": 14
+            }
+        },
+        "gainsight-cc": {
+            "file": "catalog/gainsight-cc.json",
+            "sha256": "f0cbf93b7cdc0061e8de747ce6c3ce7bd9cef2f27ae5f2d25875579672680256",
+            "counts": {
+                "actions": 0,
+                "syncs": 12,
+                "functions": 49,
+                "tools": 49
+            }
+        },
+        "gamma": {
+            "file": "catalog/gamma.json",
+            "sha256": "ce3e34b659357caed691e49666c147756dd051a744f1f90be43f81c23ec92100",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 14,
+                "tools": 14
+            }
+        },
+        "gem": {
+            "file": "catalog/gem.json",
+            "sha256": "42e62eacb703f5e9036e098b387219ea7d7e0a4f16f44c92fbf5c84e9c9f114a",
+            "counts": {
+                "actions": 4,
+                "syncs": 7,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "gerrit": {
+            "file": "catalog/gerrit.json",
+            "sha256": "b895319c979783fdc63f9d706d3959cfe0be68d7f61c4a6a6ebd34af1a6dcfae",
+            "counts": {
+                "actions": 0,
+                "syncs": 12,
+                "functions": 71,
+                "tools": 71
+            }
+        },
+        "getty-images": {
+            "file": "catalog/getty-images.json",
+            "sha256": "978d9d3f29cc20425b5236447cd647de71ad0f17f1f501748e4c931b5806f027",
+            "counts": {
+                "actions": 0,
+                "syncs": 15,
+                "functions": 73,
+                "tools": 73
+            }
+        },
+        "ghost-content": {
+            "file": "catalog/ghost-content.json",
+            "sha256": "50c7398a90aa8e60f1a683d14e71352b0273ee084181cd25be6761137b8c5510",
+            "counts": {
+                "actions": 0,
+                "syncs": 5,
+                "functions": 10,
+                "tools": 10
+            }
+        },
+        "github": {
+            "file": "catalog/github.json",
+            "sha256": "a08c776572f8030e07f8665fe339e91c10d14ee05fa2737e35cb976621d646f8",
+            "counts": {
+                "actions": 53,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "github-app": {
+            "file": "catalog/github-app.json",
+            "sha256": "93ec7cbdd8774bafe388de7e365bb33309a71d5e2f2375d6a83846ba2639ec7b",
+            "counts": {
+                "actions": 8,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "github-app-oauth": {
+            "file": "catalog/github-app-oauth.json",
+            "sha256": "79018983a2726f1e708be818e78280a22b733b852b234811c2d5fa3b09d3ffa1",
+            "counts": {
+                "actions": 74,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "github-pat": {
+            "aliasOf": "github"
+        },
+        "gitlab": {
+            "file": "catalog/gitlab.json",
+            "sha256": "783685c2fc65c13aa31c4241d5fac0987656d77dd794f134400db1c4b7309cfd",
+            "counts": {
+                "actions": 44,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "glyphic": {
+            "file": "catalog/glyphic.json",
+            "sha256": "865b42197a47efe90f172d605092e97e0b2ba1107f6524d5d15f204034b40d81",
+            "counts": {
+                "actions": 0,
+                "syncs": 5,
+                "functions": 13,
+                "tools": 13
+            }
+        },
+        "gong": {
+            "file": "catalog/gong.json",
+            "sha256": "383025e827a9c33634a2595a0cc063ef1df55986bd8a2e5d70377ad3ffbb56b0",
+            "counts": {
+                "actions": 66,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "gong-oauth": {
+            "aliasOf": "gong"
+        },
+        "google": {
+            "file": "catalog/google.json",
+            "sha256": "c16b3f70b48722c40427aeb01669e52edd22b853053aad347ff351181ac0f7db",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "google-ads": {
+            "file": "catalog/google-ads.json",
+            "sha256": "051baea1b281338cb97f9446cd1675b5baedd89316365130eff51b8e29ece621",
+            "counts": {
+                "actions": 28,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "google-analytics": {
+            "file": "catalog/google-analytics.json",
+            "sha256": "b2284ef46bd90010a14289b90e269c7db76eb95921dfee802bd274122979878a",
+            "counts": {
+                "actions": 11,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "google-bigquery": {
+            "file": "catalog/google-bigquery.json",
+            "sha256": "81fca8aeada80daccca0304e7c0b795fb9e5f979a5ff88128e49d5be8a79a49f",
+            "counts": {
+                "actions": 0,
+                "syncs": 8,
+                "functions": 51,
+                "tools": 51
+            }
+        },
+        "google-calendar": {
+            "file": "catalog/google-calendar.json",
+            "sha256": "f00cb91ca1d1846dedf8375a1a23c07e45d3d86d43b73c28fa01f4278509dd8e",
+            "counts": {
+                "actions": 43,
+                "syncs": 3,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "google-chat": {
+            "file": "catalog/google-chat.json",
+            "sha256": "b9d6f22e5e6633d229cc0ea4a1e33a9a007569dd5dba2f93b6cc52925a5f6494",
+            "counts": {
+                "actions": 0,
+                "syncs": 9,
+                "functions": 57,
+                "tools": 57
+            }
+        },
+        "google-cloud-storage": {
+            "file": "catalog/google-cloud-storage.json",
+            "sha256": "e79e7209322f087674e6bf03b2775717c1c69b6639c8777e0ad0bf98b8dccb04",
+            "counts": {
+                "actions": 0,
+                "syncs": 15,
+                "functions": 82,
+                "tools": 82
+            }
+        },
+        "google-docs": {
+            "file": "catalog/google-docs.json",
+            "sha256": "be06fd823442129297a7bd0b13805d78fbbe0f177a5ef60317e4a2d264082279",
+            "counts": {
+                "actions": 38,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "google-drive": {
+            "file": "catalog/google-drive.json",
+            "sha256": "db2f96aa243f2610c44153f9ccf8fb0c7b6aaa9ca47470650b7d0abfd59450d1",
+            "counts": {
+                "actions": 30,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "google-forms": {
+            "file": "catalog/google-forms.json",
+            "sha256": "6e6f70062aca0ea76f11456078e2dba10f64ff669af2d179867308b58e066c11",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 14,
+                "tools": 14
+            }
+        },
+        "google-gemini": {
+            "file": "catalog/google-gemini.json",
+            "sha256": "6c102f0a08bd0e1fb24acecd25b4acd6225d69dbb30c6f3cdadc15b31d2ee77d",
+            "counts": {
+                "actions": 10,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "google-health": {
+            "file": "catalog/google-health.json",
+            "sha256": "43e6598c28952fc3429b56af9241aa8c1255597dc7a3e652cc5ae431edd6f930",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 24,
+                "tools": 24
+            }
+        },
+        "google-mail": {
+            "file": "catalog/google-mail.json",
+            "sha256": "af54f9348a8c227abc865c031451c514eaabba883cde775d9dd24833cd9f5577",
+            "counts": {
+                "actions": 54,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "google-maps": {
+            "file": "catalog/google-maps.json",
+            "sha256": "f3a316134908b4f6954ea5187a12360c855c1d74e4e9970947c966a32433c48a",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 51,
+                "tools": 51
+            }
+        },
+        "google-meet": {
+            "file": "catalog/google-meet.json",
+            "sha256": "8baad5b5fb17101c5e65f5b1f27cefb88d65c81150204d8bd9bd2cc8ea18b55d",
+            "counts": {
+                "actions": 0,
+                "syncs": 9,
+                "functions": 24,
+                "tools": 24
+            }
+        },
+        "google-search-console": {
+            "file": "catalog/google-search-console.json",
+            "sha256": "21dbc897d39ce75488be0ded99d529b86bbd0c08188b4a65a4f6e879524553cb",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 10,
+                "tools": 10
+            }
+        },
+        "google-sheet": {
+            "file": "catalog/google-sheet.json",
+            "sha256": "6e0725e9e9f12de7b07d63f5b74725d55b57b31e85b0f0d06aca93b7fa3ddd72",
+            "counts": {
+                "actions": 18,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "google-slides": {
+            "file": "catalog/google-slides.json",
+            "sha256": "d790fc5c1f1053b661ebbd1f1db807f3f204607ac44a5b662ece013e909f5ab1",
+            "counts": {
+                "actions": 27,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "google-tasks": {
+            "file": "catalog/google-tasks.json",
+            "sha256": "7dc2220a79f49722626856865ffea8a52d12bbd9408c457e5c9c071a14b643b2",
+            "counts": {
+                "actions": 17,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "google-workspace-admin": {
+            "file": "catalog/google-workspace-admin.json",
+            "sha256": "092347492d218ee702d0bf097c178183d4e7f3393948d2a2ef13f6bbd027c8c5",
+            "counts": {
+                "actions": 0,
+                "syncs": 25,
+                "functions": 122,
+                "tools": 122
+            }
+        },
+        "gorgias": {
+            "file": "catalog/gorgias.json",
+            "sha256": "b068d00bb9cebe518ac2307962815350ca2c63406f677aa0a4c85bf143da09e2",
+            "counts": {
+                "actions": 84,
+                "syncs": 13,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "gorgias-basic": {
+            "aliasOf": "gorgias"
+        },
+        "grain-api-key": {
+            "file": "catalog/grain-api-key.json",
+            "sha256": "6105175a727e8a86acb32637be4c9a1f06a0321c1b2a7467f24c47333feef9ac",
+            "counts": {
+                "actions": 0,
+                "syncs": 5,
+                "functions": 22,
+                "tools": 22
+            }
+        },
+        "grammarly": {
+            "file": "catalog/grammarly.json",
+            "sha256": "87522c92a1e522722e91db87e7447551bde53972f233e0be7d6f0a4c4ee77aa2",
+            "counts": {
+                "actions": 1,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "granola": {
+            "file": "catalog/granola.json",
+            "sha256": "09d9f41314527c21ec319326c30350efd3a8c8676db0af2822a0512b80d328d0",
+            "counts": {
+                "actions": 4,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "greenhouse": {
+            "aliasOf": "greenhouse-basic"
+        },
+        "greenhouse-basic": {
+            "file": "catalog/greenhouse-basic.json",
+            "sha256": "e0f70bdf0fe97ecc84e8158fdfe8999e67be6adce8afdd725cda797cf69f74bc",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "greenhouse-job-board": {
+            "file": "catalog/greenhouse-job-board.json",
+            "sha256": "00053ccd2259bdcc11f09a76469c8f1886339372dc34a1265aabd0de3e3b6b8b",
+            "counts": {
+                "actions": 0,
+                "syncs": 7,
+                "functions": 9,
+                "tools": 9
+            }
+        },
+        "greenhouse-onboarding": {
+            "file": "catalog/greenhouse-onboarding.json",
+            "sha256": "f6cfda9e93b48646583b63f55f101da7bfcb522643ebefd1139672541bb80d7e",
+            "counts": {
+                "actions": 0,
+                "syncs": 13,
+                "functions": 45,
+                "tools": 45
+            }
+        },
+        "gumroad": {
+            "file": "catalog/gumroad.json",
+            "sha256": "35f7eccfa74066cf539d62003a04e2b426e43cd4b055135b8404163ee03f8286",
+            "counts": {
+                "actions": 0,
+                "syncs": 16,
+                "functions": 84,
+                "tools": 84
+            }
+        },
+        "gusto": {
+            "file": "catalog/gusto.json",
+            "sha256": "7bd9b95584620397852a1bef7ca7eb9d58772e3b75d6a37fcbdcaa86ebd059c3",
+            "counts": {
+                "actions": 3,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "gusto-demo": {
+            "aliasOf": "gusto"
+        },
+        "hackerrank-work": {
+            "file": "catalog/hackerrank-work.json",
+            "sha256": "8c5e152cd74a73986683df910635c709a45a182652a1906122a379a23e73dd54",
+            "counts": {
+                "actions": 2,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "hail": {
+            "file": "catalog/hail.json",
+            "sha256": "74432e4a9fe3c0f24af8bc4e90a7a8dbbe6d5b0dd7f2528a67f0816953acc5ad",
+            "counts": {
+                "actions": 0,
+                "syncs": 14,
+                "functions": 68,
+                "tools": 68
+            }
+        },
+        "haileyhr": {
+            "file": "catalog/haileyhr.json",
+            "sha256": "e858d9c902c8a664be1164766ef9061d633c704b95f5b36511f329b601025199",
+            "counts": {
+                "actions": 0,
+                "syncs": 16,
+                "functions": 39,
+                "tools": 39
+            }
+        },
+        "harvest": {
+            "file": "catalog/harvest.json",
+            "sha256": "cc340efaeadd9730e0207f03a394cbbc4b9e2a86f1f73606708630bab588a020",
+            "counts": {
+                "actions": 2,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "helpscout-docs": {
+            "file": "catalog/helpscout-docs.json",
+            "sha256": "f79dac7b8b9f2ec570176d74a969eb93459ad27beee4f87097679c9372ce25c9",
+            "counts": {
+                "actions": 0,
+                "syncs": 6,
+                "functions": 40,
+                "tools": 40
+            }
+        },
+        "hex": {
+            "file": "catalog/hex.json",
+            "sha256": "ed1498e13d19e9c85f62bdbc45f44405993eed6c343ae8e59fb040838a0d27e2",
+            "counts": {
+                "actions": 0,
+                "syncs": 14,
+                "functions": 78,
+                "tools": 78
+            }
+        },
+        "heymarket": {
+            "file": "catalog/heymarket.json",
+            "sha256": "579dbf5dff5459cf8c2dd2244f41902edd113168162d81dc885c79afdf632bfa",
+            "counts": {
+                "actions": 0,
+                "syncs": 14,
+                "functions": 86,
+                "tools": 86
+            }
+        },
+        "heyreach": {
+            "file": "catalog/heyreach.json",
+            "sha256": "69238d8ccd692a3235f0c92564246dfecec87d2f26887ce20e6cd37e87186591",
+            "counts": {
+                "actions": 0,
+                "syncs": 11,
+                "functions": 90,
+                "tools": 90
+            }
+        },
+        "hibob-service-user": {
+            "file": "catalog/hibob-service-user.json",
+            "sha256": "895a1f194e824bdb72cddbec2e02a01af7aa2a49b3796d502782018d886ac089",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "highlevel": {
+            "file": "catalog/highlevel.json",
+            "sha256": "876c7c700b6e969a55bb1f9656e5c646482594da07ec418666c69c9076649bb4",
+            "counts": {
+                "actions": 54,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "highq": {
+            "file": "catalog/highq.json",
+            "sha256": "f1d1463fca518de630ca620f29ef5e2bb98d213b9475c571367f0af4cde97a8b",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 22,
+                "tools": 22
+            }
+        },
+        "holded-v2": {
+            "file": "catalog/holded-v2.json",
+            "sha256": "8d290b736bc974f6da530262337941933a34e372b5033864626e6b4e48a4ced8",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 12,
+                "tools": 12
+            }
+        },
+        "hubspot": {
+            "file": "catalog/hubspot.json",
+            "sha256": "cc04531ad23b7a7332568f605e30bb2af592e8e780c3e65a3925c6668204d6de",
+            "counts": {
+                "actions": 49,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "hubstaff": {
+            "file": "catalog/hubstaff.json",
+            "sha256": "d60daff00e5240edf940a94cec4bedac7f256945f1854861a79db323fa1c6909",
+            "counts": {
+                "actions": 21,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "huntress": {
+            "file": "catalog/huntress.json",
+            "sha256": "63acdee049d289896c07297e5a23fee6cec337719e73878002e733e0b1b16627",
+            "counts": {
+                "actions": 0,
+                "syncs": 31,
+                "functions": 102,
+                "tools": 102
+            }
+        },
+        "icypeas": {
+            "file": "catalog/icypeas.json",
+            "sha256": "1adadeb9f3a1a74baa890860dce7f0eac6765ac3d1861db63cce90341095c3cd",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 24,
+                "tools": 24
+            }
+        },
+        "ids-fulfillment": {
+            "file": "catalog/ids-fulfillment.json",
+            "sha256": "754594165afe60328e517d026368a09c561c0edabdd34d0ee62a2a1794d93e64",
+            "counts": {
+                "actions": 0,
+                "syncs": 6,
+                "functions": 22,
+                "tools": 22
+            }
+        },
+        "incident-io": {
+            "file": "catalog/incident-io.json",
+            "sha256": "8d3eaff0a9854043fd2aad660ff26b39a91f9c6a9e2e2e80ffcea414df0ed29b",
+            "counts": {
+                "actions": 66,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "ingenious-build": {
+            "file": "catalog/ingenious-build.json",
+            "sha256": "20aadb47c0a3a70ae48389a5ead83ca99f239b01d7ecb4426a3cd6f55225c6e7",
+            "counts": {
+                "actions": 54,
+                "syncs": 12,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "ingenious-build-pat": {
+            "aliasOf": "ingenious-build"
+        },
+        "insightly": {
+            "file": "catalog/insightly.json",
+            "sha256": "dbfcadabd0781e93bca6d3a12d13d5d26301b752438623e5bf3f0c845718c71f",
+            "counts": {
+                "actions": 0,
+                "syncs": 15,
+                "functions": 75,
+                "tools": 75
+            }
+        },
+        "instagram": {
+            "file": "catalog/instagram.json",
+            "sha256": "3c9ba35914e48eb59db294756c27acb9f1cbc5165b5e4f5b1bec0dda3b3fbc09",
+            "counts": {
+                "actions": 15,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "instantly": {
+            "file": "catalog/instantly.json",
+            "sha256": "11d84cf9115c5b75d342bd6f65c5408bc12ba31df3e506cbd0d25f8a1342e97e",
+            "counts": {
+                "actions": 77,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "intercom": {
+            "file": "catalog/intercom.json",
+            "sha256": "3a2f24f0cc7517da7013db01ade78849cab65cada20dd13a033dd11872153295",
+            "counts": {
+                "actions": 42,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "ironclad": {
+            "file": "catalog/ironclad.json",
+            "sha256": "4260a183a7e1169a88f71f9103089d50ef7e11d78c22756b520bccf11826d6d2",
+            "counts": {
+                "actions": 46,
+                "syncs": 3,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "jamie": {
+            "file": "catalog/jamie.json",
+            "sha256": "f05c6eaa794cf3a5c3650f8de23167ad240bd6e79569ade728564b04f0f2ca1c",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 9,
+                "tools": 9
+            }
+        },
+        "jiminny": {
+            "file": "catalog/jiminny.json",
+            "sha256": "5529de7ecc104ca6837b4793689a4aa6b50dbd3fbadcd9860a5e52549a527d74",
+            "counts": {
+                "actions": 0,
+                "syncs": 10,
+                "functions": 25,
+                "tools": 25
+            }
+        },
+        "jira": {
+            "file": "catalog/jira.json",
+            "sha256": "c882939b2d0ac0d88c6124b05f687170e8d11de3bd9dbe362d57f0457a90c366",
+            "counts": {
+                "actions": 40,
+                "syncs": 7,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "jira-basic": {
+            "file": "catalog/jira-basic.json",
+            "sha256": "4842b0eace95f8e13bd35648b55ce1cf19d13ab063cb678db32a9b7350cb92ac",
+            "counts": {
+                "actions": 3,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "jira-data-center-api-key": {
+            "file": "catalog/jira-data-center-api-key.json",
+            "sha256": "5500ee217be8160908c7af781e178fe2554c156d08dc50939eb7464ee1bf85f1",
+            "counts": {
+                "actions": 0,
+                "syncs": 11,
+                "functions": 88,
+                "tools": 88
+            }
+        },
+        "jobdiva": {
+            "file": "catalog/jobdiva.json",
+            "sha256": "b1f473324ba3febf126f8d18e58a9f51563e71115def120bf0500918ca71a719",
+            "counts": {
+                "actions": 0,
+                "syncs": 23,
+                "functions": 92,
+                "tools": 92
+            }
+        },
+        "jobnimbus": {
+            "file": "catalog/jobnimbus.json",
+            "sha256": "6af19f315800dfe74d6ab351b1986ee2b69fa9b2a8adfb9a3e7de7025313b5a7",
+            "counts": {
+                "actions": 0,
+                "syncs": 18,
+                "functions": 83,
+                "tools": 83
+            }
+        },
+        "jotform": {
+            "file": "catalog/jotform.json",
+            "sha256": "658d2e80c228ef9e6a15c8c98689c48f332afd355c3f35349e1263c105e64707",
+            "counts": {
+                "actions": 27,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "judgeme-oauth": {
+            "file": "catalog/judgeme-oauth.json",
+            "sha256": "d0970cc1b545d3c94c3bdba51920f4bd66184e65ed8c3f7596c7f85f7ee0e035",
+            "counts": {
+                "actions": 18,
+                "syncs": 3,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "juniper-mist": {
+            "file": "catalog/juniper-mist.json",
+            "sha256": "62cef865b9b1ea7457057ae1f372beb2d2a6a9fb5b704de7f96ceb8332a0cd62",
+            "counts": {
+                "actions": 0,
+                "syncs": 24,
+                "functions": 64,
+                "tools": 64
+            }
+        },
+        "justworks": {
+            "file": "catalog/justworks.json",
+            "sha256": "8445b1a35b458f905347e2a4181f26edd5ffa502a0d6fb08e1da209d2a4ffa06",
+            "counts": {
+                "actions": 0,
+                "syncs": 7,
+                "functions": 26,
+                "tools": 26
+            }
+        },
+        "keeper-scim": {
+            "file": "catalog/keeper-scim.json",
+            "sha256": "859158fbef424be7a52221662773bdbd6b428665800b231aabf1a385966bd9f2",
+            "counts": {
+                "actions": 2,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "klaviyo": {
+            "file": "catalog/klaviyo.json",
+            "sha256": "afa5a2435b58112c9c147b4be6165be1eb7d2867005cead6f3053b96e2c10183",
+            "counts": {
+                "actions": 69,
+                "syncs": 16,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "klaviyo-oauth": {
+            "aliasOf": "klaviyo"
+        },
+        "klicktipp": {
+            "file": "catalog/klicktipp.json",
+            "sha256": "69736e97d584ff3d03c27359ef6d2071194ed86de461e1aaef5d4e9d0f82898f",
+            "counts": {
+                "actions": 0,
+                "syncs": 0,
+                "functions": 3,
+                "tools": 3
+            }
+        },
+        "kno-commerce": {
+            "file": "catalog/kno-commerce.json",
+            "sha256": "5dc636c625252d124b67ae44a2265074ec097c7c5bc2301171e4f310ca7ac81f",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 7,
+                "tools": 7
+            }
+        },
+        "knowbe4": {
+            "file": "catalog/knowbe4.json",
+            "sha256": "f086ac42efea47f39bd1d80c8aadc835302f2fad7c8f516a47647fb90a8a865a",
+            "counts": {
+                "actions": 0,
+                "syncs": 8,
+                "functions": 18,
+                "tools": 18
+            }
+        },
+        "kustomer": {
+            "file": "catalog/kustomer.json",
+            "sha256": "8ab3ed72792b588b6d9d44cd3222d842ef343b0784894260c16d51faa0e4cd1b",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "lagrowthmachine": {
+            "file": "catalog/lagrowthmachine.json",
+            "sha256": "5f292fc872f59f1cbb0b08511ba4f34cd3282d4f6776043fd248f32bd6847a8b",
+            "counts": {
+                "actions": 0,
+                "syncs": 9,
+                "functions": 60,
+                "tools": 60
+            }
+        },
+        "lastpass": {
+            "file": "catalog/lastpass.json",
+            "sha256": "f03d22f02d48576b7b08b9c8bacbcc696adee1d2a9fa9675c1d65d10f5420f21",
+            "counts": {
+                "actions": 2,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "lattice": {
+            "file": "catalog/lattice.json",
+            "sha256": "acf3fa010b945ea0e08740832ed0f87d1f0a0e90cf28a0846c65e50c5559ee9e",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "leadfeeder": {
+            "file": "catalog/leadfeeder.json",
+            "sha256": "ecc14991af147e3794fee0049566ebdf6fe74ead767a92de739a11aaf643c6fa",
+            "counts": {
+                "actions": 0,
+                "syncs": 19,
+                "functions": 101,
+                "tools": 101
+            }
+        },
+        "leadmagic": {
+            "file": "catalog/leadmagic.json",
+            "sha256": "30e121c7ff990dff76c18f12920aa6ca162134b08e4fcb7b2224c5029bf62f02",
+            "counts": {
+                "actions": 0,
+                "syncs": 12,
+                "functions": 92,
+                "tools": 92
+            }
+        },
+        "leapsome": {
+            "file": "catalog/leapsome.json",
+            "sha256": "029afbc1d1db0a8d51962aed1670bb1a8330244aed1f25218130872b6233c124",
+            "counts": {
+                "actions": 0,
+                "syncs": 16,
+                "functions": 23,
+                "tools": 23
+            }
+        },
+        "lemlist": {
+            "file": "catalog/lemlist.json",
+            "sha256": "1412bb94a3b934d107c7e2415d793192508528749a26d0b9db56f8266ac68469",
+            "counts": {
+                "actions": 21,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "lessonly": {
+            "file": "catalog/lessonly.json",
+            "sha256": "fb9ca7e7182c103e9f2d5d1dac67eb515a4c3d18c07d9224e8a602098352544f",
+            "counts": {
+                "actions": 0,
+                "syncs": 9,
+                "functions": 44,
+                "tools": 44
+            }
+        },
+        "lever": {
+            "file": "catalog/lever.json",
+            "sha256": "6c9b01beb6249a4f12a15bec731b4737d5701ea35146c735e6a2259f2567ff22",
+            "counts": {
+                "actions": 13,
+                "syncs": 17,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "lever-basic": {
+            "aliasOf": "lever"
+        },
+        "lever-basic-sandbox": {
+            "aliasOf": "lever"
+        },
+        "lever-sandbox": {
+            "aliasOf": "lever"
+        },
+        "lightfield": {
+            "file": "catalog/lightfield.json",
+            "sha256": "247404407519fea782bd875010fbfccd81ce76a28f2881bbb14864b04bb57c7d",
+            "counts": {
+                "actions": 0,
+                "syncs": 19,
+                "functions": 116,
+                "tools": 116
+            }
+        },
+        "linear": {
+            "file": "catalog/linear.json",
+            "sha256": "6a9eceb572ffaad5fe244dad687b27b3306dbbc4c160229ca5713a4e2472a015",
+            "counts": {
+                "actions": 46,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "linkedin": {
+            "file": "catalog/linkedin.json",
+            "sha256": "955af457712aa914f1779008e7bbf391e8654b87b7fd4b51877ab980273d4fc7",
+            "counts": {
+                "actions": 17,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "linkly": {
+            "file": "catalog/linkly.json",
+            "sha256": "ac55588f5a207624c3ba54b34450a768b8159aec145f6ebddd749fafc8a1bb0a",
+            "counts": {
+                "actions": 0,
+                "syncs": 4,
+                "functions": 23,
+                "tools": 23
+            }
+        },
+        "listmonk": {
+            "file": "catalog/listmonk.json",
+            "sha256": "f67104bc3e7a1abab52c9da206d6afe7d9d97ce91c666f955a2b725f5d5e2e4b",
+            "counts": {
+                "actions": 0,
+                "syncs": 6,
+                "functions": 75,
+                "tools": 75
+            }
+        },
+        "listrak": {
+            "file": "catalog/listrak.json",
+            "sha256": "68e66814b8a764f5df33aa0fb98dcbb945244f00d8d703b0bb1250d6cfe573f9",
+            "counts": {
+                "actions": 0,
+                "syncs": 22,
+                "functions": 86,
+                "tools": 86
+            }
+        },
+        "liveswitch": {
+            "file": "catalog/liveswitch.json",
+            "sha256": "63ccd51b883ed84030b64b758663c5fcb5c67e360854a4d5d8ecb1b061752c43",
+            "counts": {
+                "actions": 0,
+                "syncs": 17,
+                "functions": 61,
+                "tools": 61
+            }
+        },
+        "livetennisapi": {
+            "file": "catalog/livetennisapi.json",
+            "sha256": "86bd7055e9958ec004bfb2460416850ca4e1fabe6f9bc2b588bf40862e1bfbbb",
+            "counts": {
+                "actions": 0,
+                "syncs": 11,
+                "functions": 51,
+                "tools": 51
+            }
+        },
+        "lob": {
+            "file": "catalog/lob.json",
+            "sha256": "a1b5cf4a95754e1f1ade621e64ae38b1978c7a237d56689b9dddf5a2b26f25eb",
+            "counts": {
+                "actions": 0,
+                "syncs": 23,
+                "functions": 106,
+                "tools": 106
+            }
+        },
+        "looker": {
+            "file": "catalog/looker.json",
+            "sha256": "9724edea44a04635d13b2c1982f9bc16aba55fe04d4940161d3808e010f98266",
+            "counts": {
+                "actions": 0,
+                "syncs": 12,
+                "functions": 85,
+                "tools": 85
+            }
+        },
+        "loops-so": {
+            "file": "catalog/loops-so.json",
+            "sha256": "cd7661a557ec3f4bdd8d61a108376188671047b4a079c79dbc44b32e211edf9a",
+            "counts": {
+                "actions": 0,
+                "syncs": 12,
+                "functions": 73,
+                "tools": 73
+            }
+        },
+        "lucid-scim": {
+            "file": "catalog/lucid-scim.json",
+            "sha256": "eb724c1063e47a45e881efe36c37d112d566aac37ac0864d3d23a7f62b481b57",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 17,
+                "tools": 17
+            }
+        },
+        "luma": {
+            "file": "catalog/luma.json",
+            "sha256": "a17f19d1120cc012aadd61e6aac69a5c26f0e8e55040785a3a919328e62ce22c",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "lumos": {
+            "file": "catalog/lumos.json",
+            "sha256": "d72fd6acbb9095fb8eca4632a5dc043e6f4d13c019cb63a8224901af4529e310",
+            "counts": {
+                "actions": 0,
+                "syncs": 18,
+                "functions": 93,
+                "tools": 93
+            }
+        },
+        "mailchimp": {
+            "file": "catalog/mailchimp.json",
+            "sha256": "890e663e333a3c66f7175b19977f5003e9c8edaf136299e7189ec7e6af2a2022",
+            "counts": {
+                "actions": 34,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "mailgun": {
+            "file": "catalog/mailgun.json",
+            "sha256": "91264a3d9f0ab27872fcd6dc309ec13797f301dc7a58c992dffd2ea906741aac",
+            "counts": {
+                "actions": 37,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "make": {
+            "file": "catalog/make.json",
+            "sha256": "b180939ce1a56b2cfbfc88378446908f51e7d3022758efb8993cf54fc8987e88",
+            "counts": {
+                "actions": 52,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "malwarebytes": {
+            "file": "catalog/malwarebytes.json",
+            "sha256": "6a07d000290a3ed705fad64948ec3aabe4ab0293f3130136c710795a37e331d1",
+            "counts": {
+                "actions": 0,
+                "syncs": 17,
+                "functions": 82,
+                "tools": 82
+            }
+        },
+        "mandrill": {
+            "file": "catalog/mandrill.json",
+            "sha256": "f3c43ec6001577c0b1e967f6aa5d3aef61db55ab62cf0769aae98449750e1b4e",
+            "counts": {
+                "actions": 71,
+                "syncs": 17,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "meilisearch": {
+            "file": "catalog/meilisearch.json",
+            "sha256": "b59f0356f15fd7cf334199d5cb662f01f88a6af2fd8f1bc6ca8143b00dfb2464",
+            "counts": {
+                "actions": 7,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "metabase": {
+            "file": "catalog/metabase.json",
+            "sha256": "4562b8428330725b706c1b6d663ed668fdfb45e1216724937c6248c0aac9a19f",
+            "counts": {
+                "actions": 5,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "microsoft": {
+            "file": "catalog/microsoft.json",
+            "sha256": "f7631da027ea67fc51ce316433b5e111c5e276cfc38dcd34b6bd86f596e55dee",
+            "counts": {
+                "actions": 31,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "microsoft-dataverse": {
+            "file": "catalog/microsoft-dataverse.json",
+            "sha256": "d553b9260c030b2a2a9ad68b9eb5e1bede6552a83564b4eea3e8528a5e894006",
+            "counts": {
+                "actions": 55,
+                "syncs": 12,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "microsoft-dynamics-365-finance-and-operations": {
+            "aliasOf": "microsoft-dynamics-365-finance-and-operations-cc"
+        },
+        "microsoft-dynamics-365-finance-and-operations-cc": {
+            "file": "catalog/microsoft-dynamics-365-finance-and-operations-cc.json",
+            "sha256": "eb1c97ceebdf4c0fe2f2d479296b99a5bb11c07fa20f14bbabc668b5b6f7e47f",
+            "counts": {
+                "actions": 53,
+                "syncs": 16,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "microsoft-excel": {
+            "aliasOf": "microsoft-excel-oauth2-cc"
+        },
+        "microsoft-excel-oauth2-cc": {
+            "file": "catalog/microsoft-excel-oauth2-cc.json",
+            "sha256": "ec17132dd02987646a67910bafa9fdb633472ee6f05c2d42c9f8aa1f68f54502",
+            "counts": {
+                "actions": 27,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "microsoft-intune": {
+            "file": "catalog/microsoft-intune.json",
+            "sha256": "e606eafa3a4d2ed858e7d5ee820891533b8bd2e1bf28f6038b1a3e62e7c19917",
+            "counts": {
+                "actions": 0,
+                "syncs": 11,
+                "functions": 54,
+                "tools": 54
+            }
+        },
+        "microsoft-planner": {
+            "file": "catalog/microsoft-planner.json",
+            "sha256": "eea4b27da0a1ecda517fcd48dc08fe397210865b3d74a69736c225ec15225827",
+            "counts": {
+                "actions": 0,
+                "syncs": 10,
+                "functions": 52,
+                "tools": 52
+            }
+        },
+        "microsoft-power-bi-oauth2-cc": {
+            "file": "catalog/microsoft-power-bi-oauth2-cc.json",
+            "sha256": "0c16c3d172b9003705a2bd3ea0754eadc878fd6c573b2c877f50541acac492c3",
+            "counts": {
+                "actions": 28,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "microsoft-powerpoint-oauth2-cc": {
+            "file": "catalog/microsoft-powerpoint-oauth2-cc.json",
+            "sha256": "833b76502cebd207da8e4a81ab592b6a7be583e4261d8f8b4696442f5afb586f",
+            "counts": {
+                "actions": 18,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "microsoft-teams": {
+            "file": "catalog/microsoft-teams.json",
+            "sha256": "12fbae83f3fa0c990d09ef1e5173587a51a8af582b666eef5cc735261c800b4d",
+            "counts": {
+                "actions": 25,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "microsoft-teams-bot": {
+            "file": "catalog/microsoft-teams-bot.json",
+            "sha256": "e6967f70a8b4751123844a959b82b1846b21abcafaa2b3e9a60062af3d1a756b",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 17,
+                "tools": 17
+            }
+        },
+        "microsoft-word": {
+            "aliasOf": "microsoft-word-oauth2-cc"
+        },
+        "microsoft-word-oauth2-cc": {
+            "file": "catalog/microsoft-word-oauth2-cc.json",
+            "sha256": "b7d716004f199612a5472d828ea95c424a8c29faba91baad137fa1e3609dc3fd",
+            "counts": {
+                "actions": 18,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "millionverifier": {
+            "file": "catalog/millionverifier.json",
+            "sha256": "9195c83aca1a83efcfa4f11969d3b084102a22ae4ffd8a0128d3420c6fdc0d26",
+            "counts": {
+                "actions": 7,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "miro-scim": {
+            "file": "catalog/miro-scim.json",
+            "sha256": "c7dad68d4b43c5c5c8031c56e0dee84a7dcb1e4705ac318568cfba9231d3baa5",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 23,
+                "tools": 23
+            }
+        },
+        "missive": {
+            "file": "catalog/missive.json",
+            "sha256": "9a9b9735eda9e266bb6ced0b6381c37bafa3cc0487a2441af648295d0044297d",
+            "counts": {
+                "actions": 0,
+                "syncs": 13,
+                "functions": 52,
+                "tools": 52
+            }
+        },
+        "mixpanel": {
+            "file": "catalog/mixpanel.json",
+            "sha256": "a13e12f18ac0f3bbde42829b4c6fca2fa831785e0abe8771b53e31b2f26d2264",
+            "counts": {
+                "actions": 34,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "modmed": {
+            "file": "catalog/modmed.json",
+            "sha256": "9466c3d2534460d89b7c452de9d3fae95319d30d0c05910fd99dae37c93f6030",
+            "counts": {
+                "actions": 0,
+                "syncs": 22,
+                "functions": 65,
+                "tools": 65
+            }
+        },
+        "modmed-fhir": {
+            "file": "catalog/modmed-fhir.json",
+            "sha256": "964e4869fe8c5b84a03750a1ebdd57dcf5541666d5bcd0c306dbf674ab25bded",
+            "counts": {
+                "actions": 0,
+                "syncs": 28,
+                "functions": 62,
+                "tools": 62
+            }
+        },
+        "momentum-io": {
+            "file": "catalog/momentum-io.json",
+            "sha256": "7d52daaf14d455132698e495b40c8f77460eef4775102cb5ea29c63c157fcd80",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 8,
+                "tools": 8
+            }
+        },
+        "monday": {
+            "file": "catalog/monday.json",
+            "sha256": "97d34b17d5e3789d2438f87c81ebbf18adb19c9f9a4ee9444d48243c8f7a2061",
+            "counts": {
+                "actions": 38,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "mural": {
+            "file": "catalog/mural.json",
+            "sha256": "aaeb9199a91feeae73391781351ab0ab2bd1f2ec93d7f62a9bb3812b8b5baec4",
+            "counts": {
+                "actions": 51,
+                "syncs": 3,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "nable-ncentral": {
+            "file": "catalog/nable-ncentral.json",
+            "sha256": "b5d4c4003f5617e1888f8993927e7c829f7e8b26e3bb256fc67fad0cf58c5122",
+            "counts": {
+                "actions": 0,
+                "syncs": 15,
+                "functions": 65,
+                "tools": 65
+            }
+        },
+        "namely-pat": {
+            "file": "catalog/namely-pat.json",
+            "sha256": "a9f775170792d918927fa1d104ec4533ca27ac02ff495a6b1a893f8a6a36f0d9",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "netsuite-tba": {
+            "file": "catalog/netsuite-tba.json",
+            "sha256": "0391551c2f5ffba31b31de6aca9fadcbb8313a93c9271250ed255a45b6914741",
+            "counts": {
+                "actions": 13,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "next-cloud-ocs": {
+            "file": "catalog/next-cloud-ocs.json",
+            "sha256": "2e77d9a8c8b4ec4cd0d6a18f061c338110544c717dccfdaeb3bf42265e4b323b",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "nexthink": {
+            "file": "catalog/nexthink.json",
+            "sha256": "d0950ec301e2d9b94fd835b6985841d38fc61dde061496562b9ac0d1fb264dbe",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 18,
+                "tools": 18
+            }
+        },
+        "ninety-io": {
+            "file": "catalog/ninety-io.json",
+            "sha256": "84550bd095db2494244d2122255ffc3d1513c5b9d591305535cb74b66be85056",
+            "counts": {
+                "actions": 25,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "ninjaone-rmm-oauth2": {
+            "file": "catalog/ninjaone-rmm-oauth2.json",
+            "sha256": "f545e24b855778c959ad3f16a3c720da0f7729fc043dc372c279338769b395d5",
+            "counts": {
+                "actions": 0,
+                "syncs": 27,
+                "functions": 71,
+                "tools": 71
+            }
+        },
+        "nooks": {
+            "file": "catalog/nooks.json",
+            "sha256": "ee9091b0d463eec3f90873c551c49f53a2a3c421490e56603aa9b557873a5dcc",
+            "counts": {
+                "actions": 0,
+                "syncs": 13,
+                "functions": 52,
+                "tools": 52
+            }
+        },
+        "notion": {
+            "file": "catalog/notion.json",
+            "sha256": "f74d935233e275ac9a351795d2ed7fd4417223caf87825410ab326daa6538a54",
+            "counts": {
+                "actions": 44,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "notion-scim": {
+            "file": "catalog/notion-scim.json",
+            "sha256": "ff624e5b42ad90698afae0a0bacf59b0dedd47b67663d6e5a4b2f980a7860de9",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 14,
+                "tools": 14
+            }
+        },
+        "nyne-ai": {
+            "file": "catalog/nyne-ai.json",
+            "sha256": "8887b7f1aeaad30d120e656a298f28bd54f87bea71d92c6d28ec0fd72b8907a0",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 68,
+                "tools": 68
+            }
+        },
+        "ocean-io": {
+            "file": "catalog/ocean-io.json",
+            "sha256": "91aa9b18c580de83fd0b716e57908d42ddc17f607fbae57325fc02fcf9596fad",
+            "counts": {
+                "actions": 0,
+                "syncs": 5,
+                "functions": 39,
+                "tools": 39
+            }
+        },
+        "odoo-api-key": {
+            "file": "catalog/odoo-api-key.json",
+            "sha256": "48c5424e16343cad907f26a06999eb9ac7201bf10ca9700233cf62a6a1a4b055",
+            "counts": {
+                "actions": 11,
+                "syncs": 7,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "odoo-cc": {
+            "file": "catalog/odoo-cc.json",
+            "sha256": "039e4112a0da02e6f45a9cfa71e7c4da3a82b3ccb272aa250f2e5363871e72e7",
+            "counts": {
+                "actions": 6,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "okta": {
+            "file": "catalog/okta.json",
+            "sha256": "e527d382f0015fa695ea481495b438e5ba03d8128f06ee9fe6b6ed3e8970ca38",
+            "counts": {
+                "actions": 64,
+                "syncs": 11,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "okta-cc": {
+            "aliasOf": "okta"
+        },
+        "okta-preview": {
+            "aliasOf": "okta"
+        },
+        "omnisend": {
+            "file": "catalog/omnisend.json",
+            "sha256": "99e03e5339dbcd2b59319846237daecde9375ae1e94a44f20131822430f65d99",
+            "counts": {
+                "actions": 82,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "one-drive": {
+            "file": "catalog/one-drive.json",
+            "sha256": "f9f2362cbdc22317121d9d6457ff7fd1dbc3628307d3aae0d4154dec1586c2f1",
+            "counts": {
+                "actions": 20,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "one-drive-personal": {
+            "file": "catalog/one-drive-personal.json",
+            "sha256": "7bd31bf6114d5ac56d1d7250b03197b816500697d4ec9ed2a6c7faa8fd692dd8",
+            "counts": {
+                "actions": 17,
+                "syncs": 3,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "onlogist": {
+            "file": "catalog/onlogist.json",
+            "sha256": "5a075f33318c3322e3e9807642a9e7f5f4f36fbdde171dfc17172609af29aa2a",
+            "counts": {
+                "actions": 0,
+                "syncs": 4,
+                "functions": 39,
+                "tools": 39
+            }
+        },
+        "onshape": {
+            "file": "catalog/onshape.json",
+            "sha256": "7b9e2152fd1c4ff292db789c01f5411b00da1fa2b59b0ec84458733e90ef6a2a",
+            "counts": {
+                "actions": 0,
+                "syncs": 18,
+                "functions": 77,
+                "tools": 77
+            }
+        },
+        "openai": {
+            "file": "catalog/openai.json",
+            "sha256": "45eec30b5cf6269649accd3890ea00c7a437a69bc393cde4ecab0b2fba0d7760",
+            "counts": {
+                "actions": 29,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "optum-real": {
+            "file": "catalog/optum-real.json",
+            "sha256": "08042146a3c2621d5089c4a61086a1751c4ce0d546260e13a77f37832c1a8236",
+            "counts": {
+                "actions": 0,
+                "syncs": 5,
+                "functions": 27,
+                "tools": 27
+            }
+        },
+        "oracle-cloud-identity": {
+            "file": "catalog/oracle-cloud-identity.json",
+            "sha256": "860f029b70a0e2e94ad8921ac3f9042fd78cd837e7affdfbd30d9de286053477",
+            "counts": {
+                "actions": 0,
+                "syncs": 7,
+                "functions": 44,
+                "tools": 44
+            }
+        },
+        "oracle-hcm": {
+            "file": "catalog/oracle-hcm.json",
+            "sha256": "078d1cd4eab63f9ebbe9b25bfa10f30af64ae949457319358ffab9acb53705fb",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "ordinal": {
+            "file": "catalog/ordinal.json",
+            "sha256": "e4faa3bc95746988e87db20d2c5b254688cbf69170c73ee383f255c47fa3bc8b",
+            "counts": {
+                "actions": 0,
+                "syncs": 21,
+                "functions": 68,
+                "tools": 68
+            }
+        },
+        "oura": {
+            "file": "catalog/oura.json",
+            "sha256": "41a667932b0524a7183263df4c32b41fbbc4b975f2f4a264612af4cfdc9df5e3",
+            "counts": {
+                "actions": 0,
+                "syncs": 30,
+                "functions": 67,
+                "tools": 67
+            }
+        },
+        "outlook": {
+            "file": "catalog/outlook.json",
+            "sha256": "2007f0cf9eaf26e29c23acb70b53d2743c409f9c3ad492501127a0e00ed52531",
+            "counts": {
+                "actions": 30,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "pagerduty": {
+            "file": "catalog/pagerduty.json",
+            "sha256": "d1630ae59a84194736f748763ae554693673b1eb701a62881d27ae0b1d4da470",
+            "counts": {
+                "actions": 91,
+                "syncs": 12,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "paligo": {
+            "file": "catalog/paligo.json",
+            "sha256": "e690c145e6f67900ca7b45465fc00372ead2267aaa85f9853df2f4e643850e6c",
+            "counts": {
+                "actions": 0,
+                "syncs": 16,
+                "functions": 68,
+                "tools": 68
+            }
+        },
+        "pave": {
+            "file": "catalog/pave.json",
+            "sha256": "a5fcbca4761a6587269ece3ed08b7db1013345b8015053ceb95f85be0586a9c0",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 5,
+                "tools": 5
+            }
+        },
+        "pax8": {
+            "file": "catalog/pax8.json",
+            "sha256": "81c45d955836f7c5536a703a8c0904997fc621e9a4e768bbb3484c96baea7d1b",
+            "counts": {
+                "actions": 0,
+                "syncs": 21,
+                "functions": 110,
+                "tools": 110
+            }
+        },
+        "paycom": {
+            "file": "catalog/paycom.json",
+            "sha256": "5b637813391b51d82eb3a81b0a746782cb5bce5a1c97384c604eaf9977190ccb",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "payfit": {
+            "file": "catalog/payfit.json",
+            "sha256": "7465235a279bf432865018f5d1f7d17e9940eb2e0bac17bf9339b9aafe67d481",
+            "counts": {
+                "actions": 0,
+                "syncs": 10,
+                "functions": 29,
+                "tools": 29
+            }
+        },
+        "paylocity": {
+            "file": "catalog/paylocity.json",
+            "sha256": "413f035903fa6ff435d49993e57e6542c3606080b111fd38972ed48b78d5e285",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "paypal": {
+            "file": "catalog/paypal.json",
+            "sha256": "adfb8b6fc1caf444e8d1ed138d99532b551822047e8c28f3042b9875c84ed30c",
+            "counts": {
+                "actions": 34,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "paypal-sandbox": {
+            "aliasOf": "paypal"
+        },
+        "pennylane": {
+            "file": "catalog/pennylane.json",
+            "sha256": "80219c7db9ca882d9efa3c074bc0a9b0c90d7a56082bd415e292c78d73302c66",
+            "counts": {
+                "actions": 127,
+                "syncs": 25,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "peopledatalabs": {
+            "file": "catalog/peopledatalabs.json",
+            "sha256": "1f589983d750ce5cee430aae53f27794f4ae14db58bacdf52cd1954e6367fd48",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 22,
+                "tools": 22
+            }
+        },
+        "perimeter81": {
+            "file": "catalog/perimeter81.json",
+            "sha256": "59dea877958733c2306aead15cdc13f21a73930ae1f008ceda4296ed142c0295",
+            "counts": {
+                "actions": 2,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "perplexity": {
+            "file": "catalog/perplexity.json",
+            "sha256": "3cca6f8c1edcb3a1d9a18bada3ab2db78d7977f876ca696f05e2881c825e222c",
+            "counts": {
+                "actions": 0,
+                "syncs": 7,
+                "functions": 36,
+                "tools": 36
+            }
+        },
+        "personio-v2": {
+            "file": "catalog/personio-v2.json",
+            "sha256": "04728f4865b1a938edcb17cfc26584a4c1fb9e0819e29d23ca7df1f078b96ddc",
+            "counts": {
+                "actions": 0,
+                "syncs": 23,
+                "functions": 75,
+                "tools": 75
+            }
+        },
+        "phrase": {
+            "file": "catalog/phrase.json",
+            "sha256": "32de29f53171dd32fa3cac20653e9ebe5c2b16dd6fab29e1c1367a56f8069d67",
+            "counts": {
+                "actions": 0,
+                "syncs": 12,
+                "functions": 71,
+                "tools": 71
+            }
+        },
+        "pinterest": {
+            "file": "catalog/pinterest.json",
+            "sha256": "22aa99874736dca073d2da8a75d9ecb49bf52c2c0a8a172ba382bf55c6d197a2",
+            "counts": {
+                "actions": 106,
+                "syncs": 21,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "pipedrive": {
+            "file": "catalog/pipedrive.json",
+            "sha256": "4a260cabf10027c4360c88c634110519d5451a04fae05698c55b7b98d174ce11",
+            "counts": {
+                "actions": 47,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "pipelinecrm": {
+            "file": "catalog/pipelinecrm.json",
+            "sha256": "2b20b36abc415f1812db42d144a18c5bff2f2e0a7261bf01e853b42a0a117db9",
+            "counts": {
+                "actions": 78,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "podscribe": {
+            "file": "catalog/podscribe.json",
+            "sha256": "59be662184ea2ae4d4bde242cf8834662af7585b4e4d526614451e0a88ee287f",
+            "counts": {
+                "actions": 0,
+                "syncs": 4,
+                "functions": 32,
+                "tools": 32
+            }
+        },
+        "posthog": {
+            "file": "catalog/posthog.json",
+            "sha256": "5131d94bfbcf30eac53e52d4502af77aae3e75a364328a561e35893ae9245038",
+            "counts": {
+                "actions": 66,
+                "syncs": 14,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "posthog-capture": {
+            "file": "catalog/posthog-capture.json",
+            "sha256": "5d8746a1e7aeed54a03c85fb5df3e831c5464dcc9f5d8ac969bd74f5b83af64d",
+            "counts": {
+                "actions": 0,
+                "syncs": 0,
+                "functions": 8,
+                "tools": 8
+            }
+        },
+        "prive": {
+            "file": "catalog/prive.json",
+            "sha256": "d4ae6f4587499fc8f220a24d234a13195881aca4d5e567d5963c17059e62e86b",
+            "counts": {
+                "actions": 0,
+                "syncs": 16,
+                "functions": 54,
+                "tools": 54
+            }
+        },
+        "productboard": {
+            "file": "catalog/productboard.json",
+            "sha256": "02f7375ad963708c7556a4acd0027f63c0f16c895b51f033ec3893bdb21cf9fb",
+            "counts": {
+                "actions": 0,
+                "syncs": 11,
+                "functions": 64,
+                "tools": 64
+            }
+        },
+        "prospeo": {
+            "file": "catalog/prospeo.json",
+            "sha256": "b89b99213a1795aa8562d9a8bdf673bd36e41b4153487d74a5af8b0f96d49709",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 8,
+                "tools": 8
+            }
+        },
+        "provenexpert": {
+            "file": "catalog/provenexpert.json",
+            "sha256": "b8ad4eb355747f331e998e4af5b6c83f0c25860719462ab3ea8739b267f60cdf",
+            "counts": {
+                "actions": 0,
+                "syncs": 5,
+                "functions": 24,
+                "tools": 24
+            }
+        },
+        "prtg-classic": {
+            "file": "catalog/prtg-classic.json",
+            "sha256": "6747328e4e917bae09867f9d94bff0dfa814d183a44494c4983d3e9f9c0f0ce1",
+            "counts": {
+                "actions": 0,
+                "syncs": 7,
+                "functions": 41,
+                "tools": 41
+            }
+        },
+        "pverify": {
+            "file": "catalog/pverify.json",
+            "sha256": "29e7f04bb7e0f0fd256b69fd48b1114e96842f5418eedac89877d1023deb801d",
+            "counts": {
+                "actions": 0,
+                "syncs": 4,
+                "functions": 23,
+                "tools": 23
+            }
+        },
+        "quentn": {
+            "file": "catalog/quentn.json",
+            "sha256": "c41fe17bc30ab260360ac1d3551aeaec2fc0f99814cc13ce8a1172be5299cb77",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 26,
+                "tools": 26
+            }
+        },
+        "quickbase": {
+            "file": "catalog/quickbase.json",
+            "sha256": "a7ef0d9b154583b18d49d92923989d21bfddf986b04c9d31f8d0c827b05e1a62",
+            "counts": {
+                "actions": 0,
+                "syncs": 9,
+                "functions": 74,
+                "tools": 74
+            }
+        },
+        "quickbooks": {
+            "file": "catalog/quickbooks.json",
+            "sha256": "81cc572f5a91eea66ece0f7d929fe7663c8904418aae2612831f110ea6dd4d55",
+            "counts": {
+                "actions": 50,
+                "syncs": 14,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "quickbooks-sandbox": {
+            "aliasOf": "quickbooks"
+        },
+        "quipteams": {
+            "file": "catalog/quipteams.json",
+            "sha256": "06151f8a6e87918a4cbcd06866763cc29357895a2aca5f2b34550cf638a8c8f2",
+            "counts": {
+                "actions": 0,
+                "syncs": 8,
+                "functions": 26,
+                "tools": 26
+            }
+        },
+        "ramp": {
+            "file": "catalog/ramp.json",
+            "sha256": "991a1f85fc7f167e8f09c86fe5b7c5de329d3f7a87d7891f433b5320795eddeb",
+            "counts": {
+                "actions": 91,
+                "syncs": 11,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "ramp-sandbox": {
+            "aliasOf": "ramp"
+        },
+        "razorpay": {
+            "file": "catalog/razorpay.json",
+            "sha256": "aa0c0b0fe9500cf889ec7291b83e6811e451154b9a884a66690adc1eb1da8f72",
+            "counts": {
+                "actions": 0,
+                "syncs": 29,
+                "functions": 211,
+                "tools": 211
+            }
+        },
+        "read-ai": {
+            "file": "catalog/read-ai.json",
+            "sha256": "54b00878713d3a250339c27b9e7ffcb0b2c584ea2d08f474e3e5334d52f367bb",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 3,
+                "tools": 3
+            }
+        },
+        "readwise-reader": {
+            "file": "catalog/readwise-reader.json",
+            "sha256": "aa693e0ff2a5cf6a815df72ae627de0211d8b486567da460009c3cfb6e463295",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 11,
+                "tools": 11
+            }
+        },
+        "recall-ai": {
+            "file": "catalog/recall-ai.json",
+            "sha256": "52cda898d2718c6e5b7642c5fc5d2ccfd0a639c6b5f662675f186735b9e757f3",
+            "counts": {
+                "actions": 0,
+                "syncs": 18,
+                "functions": 99,
+                "tools": 99
+            }
+        },
+        "recharge": {
+            "file": "catalog/recharge.json",
+            "sha256": "8882da07bae7e90ae07f14197653c6ddb346a9bfa9410cf9c8381220854dd540",
+            "counts": {
+                "actions": 1,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "recruitee": {
+            "file": "catalog/recruitee.json",
+            "sha256": "d9af599481f1f3143b85f3f05298ee374a0bd6138846c9fbfe51f701f6509728",
+            "counts": {
+                "actions": 0,
+                "syncs": 6,
+                "functions": 25,
+                "tools": 25
+            }
+        },
+        "recruiterflow": {
+            "file": "catalog/recruiterflow.json",
+            "sha256": "e269d42fdc161a69e24bcd1179463218dadf8eee95cde54e02e6b3962cdc82c2",
+            "counts": {
+                "actions": 4,
+                "syncs": 11,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "redo": {
+            "file": "catalog/redo.json",
+            "sha256": "6f21e1f1b2795cbdd9e241cecce4f6fa808f3a7a4743a0e18c649396974fe0a7",
+            "counts": {
+                "actions": 0,
+                "syncs": 8,
+                "functions": 61,
+                "tools": 61
+            }
+        },
+        "replicate": {
+            "file": "catalog/replicate.json",
+            "sha256": "f6d5acf396a794bf16c5cb0419ce22019e2e19af63798f27c7d8fc4267a203d5",
+            "counts": {
+                "actions": 0,
+                "syncs": 9,
+                "functions": 35,
+                "tools": 35
+            }
+        },
+        "resend": {
+            "file": "catalog/resend.json",
+            "sha256": "ad5df1071654f67f1187a09bbc2e06730f1bcd25e6eddd46f2e240b9030fd3cf",
+            "counts": {
+                "actions": 80,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "resova": {
+            "file": "catalog/resova.json",
+            "sha256": "10d20dc027988da383a79199cde21466abffbffe259ea46f98cc5c85aa08b4e6",
+            "counts": {
+                "actions": 0,
+                "syncs": 11,
+                "functions": 51,
+                "tools": 51
+            }
+        },
+        "retell-ai": {
+            "file": "catalog/retell-ai.json",
+            "sha256": "a3d33e9de1c89af756277656b1723417608098809a7ead5352ed81191926f23b",
+            "counts": {
+                "actions": 0,
+                "syncs": 15,
+                "functions": 109,
+                "tools": 109
+            }
+        },
+        "ring-central": {
+            "file": "catalog/ring-central.json",
+            "sha256": "39f256de9915a02c8e7e76b4013757483a5197756ae131fa0d33f18912f2acb9",
+            "counts": {
+                "actions": 4,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "ring-central-sandbox": {
+            "aliasOf": "ring-central"
+        },
+        "roam-scim": {
+            "file": "catalog/roam-scim.json",
+            "sha256": "e2a2c9caa52d9290ffa2109a276ecb3f8aaeae1988524f5b59479f0ff3513760",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 21,
+                "tools": 21
+            }
+        },
+        "rock-gym-pro": {
+            "file": "catalog/rock-gym-pro.json",
+            "sha256": "0ce45dd1ffd3e3bbecc561b2448a04b483e0146dc87bb8cc0be6cce11d016414",
+            "counts": {
+                "actions": 0,
+                "syncs": 9,
+                "functions": 24,
+                "tools": 24
+            }
+        },
+        "rocketreach": {
+            "file": "catalog/rocketreach.json",
+            "sha256": "00b7cda6ca643e485def7f8387a2b8b2ba75886f48b15b295686a2544b2e79e0",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 11,
+                "tools": 11
+            }
+        },
+        "sage-hr": {
+            "file": "catalog/sage-hr.json",
+            "sha256": "6571d4d08b0a44323e1d907a2fbbea48e5dd6455f64af940b8ac198764fef7bd",
+            "counts": {
+                "actions": 0,
+                "syncs": 17,
+                "functions": 54,
+                "tools": 54
+            }
+        },
+        "sage-intacct-oauth": {
+            "file": "catalog/sage-intacct-oauth.json",
+            "sha256": "4c71b91b1d40efe058698cccd457f51428c8b9c834f8dc09503e1227a68d64a7",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "salescaptain": {
+            "file": "catalog/salescaptain.json",
+            "sha256": "0b065734bdb2d508a185697aa52a3b0817435d96da2ae9e38b42ff0379b34c3b",
+            "counts": {
+                "actions": 0,
+                "syncs": 9,
+                "functions": 27,
+                "tools": 27
+            }
+        },
+        "salesforce": {
+            "file": "catalog/salesforce.json",
+            "sha256": "6cce505d30dafa7e87d0f2ce316187e891ab9e401c17d187894d2ebae5db4902",
+            "counts": {
+                "actions": 28,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "salesforce-sandbox": {
+            "aliasOf": "salesforce"
+        },
+        "salesmsg": {
+            "file": "catalog/salesmsg.json",
+            "sha256": "30159300dc9a762fd93b63c5da14a3e5f19462d242cd37f93dcc3fdcc06729d2",
+            "counts": {
+                "actions": 0,
+                "syncs": 12,
+                "functions": 70,
+                "tools": 70
+            }
+        },
+        "sap-concur": {
+            "file": "catalog/sap-concur.json",
+            "sha256": "5fd12d5845cf20382e06b1d5a38efe2afff6ac67c350ef56d09a1f44837ec74f",
+            "counts": {
+                "actions": 0,
+                "syncs": 17,
+                "functions": 87,
+                "tools": 87
+            }
+        },
+        "sap-success-factors": {
+            "file": "catalog/sap-success-factors.json",
+            "sha256": "5d9eabcb43327050d9cd7e11f551a202f52739859a72af9d6b877046e8f1c7de",
+            "counts": {
+                "actions": 0,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "scrapedo": {
+            "file": "catalog/scrapedo.json",
+            "sha256": "8edb2f063498c1d5f48ec80ff6e30ff5c79eed74e38f97d7de405f0015edfb73",
+            "counts": {
+                "actions": 0,
+                "syncs": 9,
+                "functions": 43,
+                "tools": 43
+            }
+        },
+        "sellsy": {
+            "file": "catalog/sellsy.json",
+            "sha256": "a480593582f140ae37bdf48f583b60453ca0fef396d2194faeff88441096ffbd",
+            "counts": {
+                "actions": 0,
+                "syncs": 16,
+                "functions": 97,
+                "tools": 97
+            }
+        },
+        "sendgrid": {
+            "file": "catalog/sendgrid.json",
+            "sha256": "72f5c8658a3ebaf9a08be9b77ec620340a465898019ebe4c9ff183f8e18b927e",
+            "counts": {
+                "actions": 53,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "sentry": {
+            "file": "catalog/sentry.json",
+            "sha256": "d386b01ba0d933a03f6ae12ec8a6e9fed853e7d69674212906994f190801b994",
+            "counts": {
+                "actions": 69,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "sentry-oauth": {
+            "aliasOf": "sentry"
+        },
+        "servicenow": {
+            "file": "catalog/servicenow.json",
+            "sha256": "ed094cd3d1a60a6af0fd0b344a0e2fd0fc6e5e8617bb59359e32ac00eeac7077",
+            "counts": {
+                "actions": 40,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "setmore": {
+            "file": "catalog/setmore.json",
+            "sha256": "6d9262d1e5909af708d205b43d977fd6c74ca3e825bfed8b5df8da63034fe9e3",
+            "counts": {
+                "actions": 0,
+                "syncs": 4,
+                "functions": 9,
+                "tools": 9
+            }
+        },
+        "sharepoint-online": {
+            "file": "catalog/sharepoint-online.json",
+            "sha256": "282d2a010f40f6758634ecd21a4ecc79737cb3a0908f5e1d4b1da00f36a75eb8",
+            "counts": {
+                "actions": 53,
+                "syncs": 15,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "shipbob-pat": {
+            "file": "catalog/shipbob-pat.json",
+            "sha256": "902f5b25f578b5c4937a7162150ae3f4b1f61eafe1427b9f70800294142f25c2",
+            "counts": {
+                "actions": 0,
+                "syncs": 16,
+                "functions": 90,
+                "tools": 90
+            }
+        },
+        "shippo": {
+            "file": "catalog/shippo.json",
+            "sha256": "3c98d9e00023604cc60cbf0ad4903407494c90cb27e91c351a42c47a794a6122",
+            "counts": {
+                "actions": 0,
+                "syncs": 20,
+                "functions": 86,
+                "tools": 86
+            }
+        },
+        "shipstation": {
+            "file": "catalog/shipstation.json",
+            "sha256": "ec44c944da6f40d3f844be7b6da829bf4bd24a07dab1a6ba83f5698140549669",
+            "counts": {
+                "actions": 0,
+                "syncs": 10,
+                "functions": 52,
+                "tools": 52
+            }
+        },
+        "shopify": {
+            "file": "catalog/shopify.json",
+            "sha256": "3de33c0aa8e799d117f7f8495078c7d4b22acaa60e8de9b5afd1154fcee51449",
+            "counts": {
+                "actions": 133,
+                "syncs": 17,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "shopify-partner": {
+            "file": "catalog/shopify-partner.json",
+            "sha256": "82068d7fcabe3f1aec67d5748db120f7309ac4c5ef863e130b2f789ec5277114",
+            "counts": {
+                "actions": 6,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "shopline-oauth": {
+            "file": "catalog/shopline-oauth.json",
+            "sha256": "613ed5f5c540eb3b07ec01e0389e9adc3f8260d198270b876ec56bfb2f6d0f21",
+            "counts": {
+                "actions": 82,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "shopvox": {
+            "file": "catalog/shopvox.json",
+            "sha256": "f18e1b984a25f0a4928ce8b791a6d430f423546f1f9c8b976b457cdbfec2030e",
+            "counts": {
+                "actions": 0,
+                "syncs": 12,
+                "functions": 40,
+                "tools": 40
+            }
+        },
+        "shopware": {
+            "file": "catalog/shopware.json",
+            "sha256": "50580c6f1f33b8fd0f0f582d6a635e416f5e8bcce3df5f22ed3f4a220223a39d",
+            "counts": {
+                "actions": 0,
+                "syncs": 21,
+                "functions": 81,
+                "tools": 81
+            }
+        },
+        "shortcut": {
+            "file": "catalog/shortcut.json",
+            "sha256": "994be2fb1d943b7182d0b1e95599cbc497dfc8c3b902edd62a878aebb83c4563",
+            "counts": {
+                "actions": 45,
+                "syncs": 11,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "simpplr": {
+            "file": "catalog/simpplr.json",
+            "sha256": "d8c117fff1feb25a00d285a0bb651cce6ff65c95c8222ee482aa11fd4bd655c0",
+            "counts": {
+                "actions": 0,
+                "syncs": 21,
+                "functions": 83,
+                "tools": 83
+            }
+        },
+        "slack": {
+            "file": "catalog/slack.json",
+            "sha256": "69708d745f6dec054c8bccb79c70ab47f463405fb0907b42062e0963eaff87b7",
+            "counts": {
+                "actions": 53,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "slack-app-configuration": {
+            "file": "catalog/slack-app-configuration.json",
+            "sha256": "78b92f642d19172cb53eb32da2215a42df1bc4b1a5de149da0055843c7e1ec5c",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 12,
+                "tools": 12
+            }
+        },
+        "smartrecruiters-api-key": {
+            "file": "catalog/smartrecruiters-api-key.json",
+            "sha256": "6533363dd2924eb737e2fe0c684cbfcd259ca78631cbe4eb1c9c7927ba583710",
+            "counts": {
+                "actions": 0,
+                "syncs": 10,
+                "functions": 49,
+                "tools": 49
+            }
+        },
+        "smartsheet": {
+            "file": "catalog/smartsheet.json",
+            "sha256": "9e126f12f06228e5facddffa2732126c872e825d6716f3237d4b6e90073bf228",
+            "counts": {
+                "actions": 3,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "snowflake-jwt": {
+            "file": "catalog/snowflake-jwt.json",
+            "sha256": "fcf36dc49208ffdd4e634ed27bac79ccd616031904628bd0fdacc1640e63c0f4",
+            "counts": {
+                "actions": 15,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "splitwise": {
+            "file": "catalog/splitwise.json",
+            "sha256": "1621ae054e3571487dccad00ef26f7e3009be8ee20be59abb2f2ddd9fc2a7225",
+            "counts": {
+                "actions": 19,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "spotify": {
+            "file": "catalog/spotify.json",
+            "sha256": "b35943f1b2d1df023a6c5f3f47c3436c897d100a96f90d5c9006e918e8fdaaa7",
+            "counts": {
+                "actions": 41,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "squarespace": {
+            "file": "catalog/squarespace.json",
+            "sha256": "bfe6161552f65e7afe221cc9cc61cf5fe7154ddb48d17966bafe0a40a3a7b14c",
+            "counts": {
+                "actions": 0,
+                "syncs": 11,
+                "functions": 58,
+                "tools": 58
+            }
+        },
+        "squareup": {
+            "file": "catalog/squareup.json",
+            "sha256": "fb5cd421b569b5a3ecbbdd2c7e3b326a0a56103f5572847b4bc0ad0fd731730f",
+            "counts": {
+                "actions": 42,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "squareup-sandbox": {
+            "aliasOf": "squareup"
+        },
+        "statamic": {
+            "file": "catalog/statamic.json",
+            "sha256": "08b80b6258ed1ed573331be18b1f9be3a37443ba60cc4f0769ebd56103e4862b",
+            "counts": {
+                "actions": 0,
+                "syncs": 11,
+                "functions": 24,
+                "tools": 24
+            }
+        },
+        "statista": {
+            "file": "catalog/statista.json",
+            "sha256": "d2242fcad5708b13830312140a2d926fbacf46edaee0f912fa96d26f7c6ab194",
+            "counts": {
+                "actions": 0,
+                "syncs": 4,
+                "functions": 13,
+                "tools": 13
+            }
+        },
+        "statsig": {
+            "file": "catalog/statsig.json",
+            "sha256": "90d6aae836a37f1ea98bbe423f9a90cc1edf9ee73bee8ff0d67d0e695ff26fba",
+            "counts": {
+                "actions": 0,
+                "syncs": 11,
+                "functions": 76,
+                "tools": 76
+            }
+        },
+        "stedi": {
+            "file": "catalog/stedi.json",
+            "sha256": "a9c9165278ae2e3e337b1e3550b3bffe00516816c036b8615c2f11d14cab6a2e",
+            "counts": {
+                "actions": 0,
+                "syncs": 8,
+                "functions": 54,
+                "tools": 54
+            }
+        },
+        "store-census": {
+            "file": "catalog/store-census.json",
+            "sha256": "e06d7bd1026eb8c62abcd057bd96b1391a54a341c8368349d387c88e15eb87b0",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 7,
+                "tools": 7
+            }
+        },
+        "strava-web": {
+            "file": "catalog/strava-web.json",
+            "sha256": "648ad8ff95be8a57b329558f77c197bdcfba8996839e191a1f965dd7fb593308",
+            "counts": {
+                "actions": 27,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "stripe": {
+            "file": "catalog/stripe.json",
+            "sha256": "9256f5df8373a0a8173273ebe508670e054ed6a8dd529ce2464c84deb10bf3e4",
+            "counts": {
+                "actions": 59,
+                "syncs": 12,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "stripe-api-key": {
+            "aliasOf": "stripe"
+        },
+        "stripe-app": {
+            "aliasOf": "stripe"
+        },
+        "stripe-app-sandbox": {
+            "aliasOf": "stripe"
+        },
+        "stripe-express": {
+            "aliasOf": "stripe"
+        },
+        "supabase": {
+            "file": "catalog/supabase.json",
+            "sha256": "56e753f6fe8ee90f4a7a25c1e986162430094d333938ce3d6c688f01800f3915",
+            "counts": {
+                "actions": 27,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "tailscale": {
+            "file": "catalog/tailscale.json",
+            "sha256": "dac0dfe027e3e66f5d287aff6e52b5cdc1b746656028ff58ca6881a252abf9ba",
+            "counts": {
+                "actions": 0,
+                "syncs": 15,
+                "functions": 91,
+                "tools": 91
+            }
+        },
+        "tally": {
+            "file": "catalog/tally.json",
+            "sha256": "0e91f7e71ae81a02237c9f9f39bd14870d5033e8f995da04c151886557c7c80d",
+            "counts": {
+                "actions": 0,
+                "syncs": 9,
+                "functions": 35,
+                "tools": 35
+            }
+        },
+        "tapclicks": {
+            "file": "catalog/tapclicks.json",
+            "sha256": "59d7fa7dc9376f3d26ad7f022acc7e2371316f7aec835c8428ce68e00be83a2e",
+            "counts": {
+                "actions": 0,
+                "syncs": 12,
+                "functions": 54,
+                "tools": 54
+            }
+        },
+        "teamtailor": {
+            "file": "catalog/teamtailor.json",
+            "sha256": "a9bc8d5fe7d06f19a47a80f3f780d1919845a4281fdbc15c84aeca7adc93dd52",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "teamwork": {
+            "file": "catalog/teamwork.json",
+            "sha256": "07c903afb5897ff98e3c2148c5b112a787ae6230194e10bfa8316cf634a3a08d",
+            "counts": {
+                "actions": 0,
+                "syncs": 6,
+                "functions": 20,
+                "tools": 20
+            }
+        },
+        "the-swarm": {
+            "file": "catalog/the-swarm.json",
+            "sha256": "4558d3ecaaf7dbf8fb27315bc4d49556f6d920f9b005756275012ce593f9a860",
+            "counts": {
+                "actions": 0,
+                "syncs": 5,
+                "functions": 22,
+                "tools": 22
+            }
+        },
+        "theirstack": {
+            "file": "catalog/theirstack.json",
+            "sha256": "fe499acb2c453ee7c66598a3f44e4ee570e4c24895d636db3f049bc24c26a2e3",
+            "counts": {
+                "actions": 0,
+                "syncs": 14,
+                "functions": 65,
+                "tools": 65
+            }
+        },
+        "ticktick": {
+            "file": "catalog/ticktick.json",
+            "sha256": "bed153845c214974695185b00eceb7deb2f99b32932ca4f850d70ca26b4ec0dc",
+            "counts": {
+                "actions": 34,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "tiktok-accounts": {
+            "file": "catalog/tiktok-accounts.json",
+            "sha256": "4eb1854e9aaea3f10d56eae2703eeffeda381ac51c4f90fc90685ecf33b4d16c",
+            "counts": {
+                "actions": 6,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "tiktok-ads": {
+            "file": "catalog/tiktok-ads.json",
+            "sha256": "40fa84f839b31c1d8ca607a69e33dbb7d9b12c172ac2adc696762441171e0e24",
+            "counts": {
+                "actions": 57,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "tiktok-personal": {
+            "file": "catalog/tiktok-personal.json",
+            "sha256": "7227e95c5da624be720d70f26d9cc4f6d8a13e2a9a2d1197d9cc4ba8ae0dc28b",
+            "counts": {
+                "actions": 11,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "timely": {
+            "file": "catalog/timely.json",
+            "sha256": "557f73a928ba315b15bd9051df6ac53b3d19b4b5caa3aae211fa031baa495660",
+            "counts": {
+                "actions": 26,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "timetastic": {
+            "file": "catalog/timetastic.json",
+            "sha256": "0bcc958436fcff0844eed752526ca590e1dcb613dc245c50336d71b3ae8d9699",
+            "counts": {
+                "actions": 40,
+                "syncs": 7,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "tldv": {
+            "file": "catalog/tldv.json",
+            "sha256": "6626ffee9df5f0a6fd63e9865c4b3e9230cadf32910d0f3e1b07be4753f52e9c",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 11,
+                "tools": 11
+            }
+        },
+        "todoist": {
+            "file": "catalog/todoist.json",
+            "sha256": "7782cb28882ca4949bc980a2af0d53653f2499da8f6fc9d870c9521c062b07b1",
+            "counts": {
+                "actions": 37,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "toggl": {
+            "file": "catalog/toggl.json",
+            "sha256": "6f2b3dece9b58fe0fb09a478e1e57766274b3165d47e5bfcd683004149fa3396",
+            "counts": {
+                "actions": 0,
+                "syncs": 11,
+                "functions": 55,
+                "tools": 55
+            }
+        },
+        "tracify": {
+            "file": "catalog/tracify.json",
+            "sha256": "7db5bbffe93af792f0dbd782cbe45a584265f5ca390b9bebaf274f3d0a8d4ff6",
+            "counts": {
+                "actions": 8,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "trading-economics": {
+            "file": "catalog/trading-economics.json",
+            "sha256": "bfd64d01c876e75633a110e60c7e9e858619d5eeab18d99cee0c2ba915fd9a85",
+            "counts": {
+                "actions": 0,
+                "syncs": 21,
+                "functions": 76,
+                "tools": 76
+            }
+        },
+        "transporeon-carrier-basic": {
+            "file": "catalog/transporeon-carrier-basic.json",
+            "sha256": "e29ffadef97fc581dfb62eed4dcb9bfecc8b39db732caa17ded5ee94291775bc",
+            "counts": {
+                "actions": 0,
+                "syncs": 6,
+                "functions": 39,
+                "tools": 39
+            }
+        },
+        "trello": {
+            "file": "catalog/trello.json",
+            "sha256": "7e9e1d0997f2192ccc18ba6de8e361e6845ddcf750e06eaab31890ba77df36df",
+            "counts": {
+                "actions": 42,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "trigger-dev": {
+            "file": "catalog/trigger-dev.json",
+            "sha256": "3100b8cda142d754f51b7d06cd45fd1147dd0165f4d45b216e87260c8da37e3d",
+            "counts": {
+                "actions": 0,
+                "syncs": 13,
+                "functions": 86,
+                "tools": 86
+            }
+        },
+        "tripletex": {
+            "file": "catalog/tripletex.json",
+            "sha256": "3a1a9eedbb1fc85194273587b2ab9c105489c98816ef57469ffb463f45019cbf",
+            "counts": {
+                "actions": 45,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "twilio": {
+            "file": "catalog/twilio.json",
+            "sha256": "98ae4606e9df9c769c5dfe107ea450f5bda9a259b09f0e3bb1aed95cc2a497cf",
+            "counts": {
+                "actions": 52,
+                "syncs": 14,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "twitter-v2": {
+            "file": "catalog/twitter-v2.json",
+            "sha256": "99fb998a0edb879ca1577e633ff543be1c131eed9b81d367d3842eab45bb674a",
+            "counts": {
+                "actions": 25,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "typeform": {
+            "file": "catalog/typeform.json",
+            "sha256": "64e15ca7974b081cfc9acda796f53c6c454d505c7f7ea77fd9b301e4d6faa2b5",
+            "counts": {
+                "actions": 26,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "typefully-v2": {
+            "file": "catalog/typefully-v2.json",
+            "sha256": "71c80b4a57cef1e9b1f15d678667f9974cb03563715e4c449a546236beb872fa",
+            "counts": {
+                "actions": 0,
+                "syncs": 4,
+                "functions": 27,
+                "tools": 27
+            }
+        },
+        "ukg-pro": {
+            "file": "catalog/ukg-pro.json",
+            "sha256": "a55de31c6a86494376d2f500833ea8028db18ebe101b350f3e480ec804434f0f",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "ukg-ready": {
+            "file": "catalog/ukg-ready.json",
+            "sha256": "68e96797424cb55dc1564c8d9df9cc6412b2bc4a7f4b2ce52c83f3028a64d640",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "unanet": {
+            "file": "catalog/unanet.json",
+            "sha256": "8f9b44d1680c3b778102d120e7a1e37a830f4a09b1098969cf54d47670fb7fbd",
+            "counts": {
+                "actions": 9,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "unipile": {
+            "file": "catalog/unipile.json",
+            "sha256": "d4dd85d7d219f1bedec0d94bcfa5100f772c2f8bcf76cbf5c173a24e89a4bd78",
+            "counts": {
+                "actions": 0,
+                "syncs": 19,
+                "functions": 124,
+                "tools": 124
+            }
+        },
+        "valley-api-key": {
+            "file": "catalog/valley-api-key.json",
+            "sha256": "5cb4ca7a5f9d13b3d0484767cff79c438e9105563cabb827b51755063b82ba8f",
+            "counts": {
+                "actions": 0,
+                "syncs": 17,
+                "functions": 83,
+                "tools": 83
+            }
+        },
+        "vanta": {
+            "file": "catalog/vanta.json",
+            "sha256": "790213b2d09c7cf4c1b5fafcc6a6d96a2639245bbde902bdc837b836bc1ffe44",
+            "counts": {
+                "actions": 0,
+                "syncs": 28,
+                "functions": 82,
+                "tools": 82
+            }
+        },
+        "veed": {
+            "file": "catalog/veed.json",
+            "sha256": "59b4fd43449faa647d95475d012f60dbdee38cd99dfb16611b7bc9ea5554c5ac",
+            "counts": {
+                "actions": 0,
+                "syncs": 0,
+                "functions": 20,
+                "tools": 20
+            }
+        },
+        "veeva-vault": {
+            "file": "catalog/veeva-vault.json",
+            "sha256": "61334dce838fae1777dd63c25c0cccf77aea6af4f6d01248e6ca0db6518d905c",
+            "counts": {
+                "actions": 0,
+                "syncs": 14,
+                "functions": 84,
+                "tools": 84
+            }
+        },
+        "vimeo": {
+            "file": "catalog/vimeo.json",
+            "sha256": "a235282df0ca08589a3811b1f8bcec8ddc21efedc2f4ea1acd262a0d29cdf26f",
+            "counts": {
+                "actions": 0,
+                "syncs": 13,
+                "functions": 37,
+                "tools": 37
+            }
+        },
+        "vtex": {
+            "file": "catalog/vtex.json",
+            "sha256": "56e4c269919697782543fba433311f20c4595b3ee22cb10b2ad4cfb7603186e6",
+            "counts": {
+                "actions": 0,
+                "syncs": 14,
+                "functions": 90,
+                "tools": 90
+            }
+        },
+        "wakatime": {
+            "file": "catalog/wakatime.json",
+            "sha256": "9c7aa3cec126e45bcbdb0579d316b66b2f7b410822285804ddbf85cbbe49da7e",
+            "counts": {
+                "actions": 19,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "wappalyzer": {
+            "file": "catalog/wappalyzer.json",
+            "sha256": "d4ce63d125f72e449882226112ecb006c091d7db61ccc61b1b4ac07f98cabf95",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 15,
+                "tools": 15
+            }
+        },
+        "wealthbox": {
+            "file": "catalog/wealthbox.json",
+            "sha256": "2edfe0b48b8acc9edca1e1c0e5c39e0ab916b624c6bd3bcaa74e6c71767d1905",
+            "counts": {
+                "actions": 0,
+                "syncs": 13,
+                "functions": 50,
+                "tools": 50
+            }
+        },
+        "webinarjam": {
+            "file": "catalog/webinarjam.json",
+            "sha256": "38bc425b77e31e97c4fabd22c3bd600aecd1b8fe4553c15ecbca68b5a76099a6",
+            "counts": {
+                "actions": 0,
+                "syncs": 3,
+                "functions": 6,
+                "tools": 6
+            }
+        },
+        "weflow": {
+            "file": "catalog/weflow.json",
+            "sha256": "75191220542f2d53f6c19eaf1d31dad2c32bcd6e727d04e4ea1ccd8c166512cb",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 11,
+                "tools": 11
+            }
+        },
+        "wejam": {
+            "file": "catalog/wejam.json",
+            "sha256": "09f013c40c56cb661c75db69e8d8dcc1eb806903cdb998d54f4b864210d0c5ce",
+            "counts": {
+                "actions": 0,
+                "syncs": 10,
+                "functions": 13,
+                "tools": 13
+            }
+        },
+        "whatsapp-business": {
+            "file": "catalog/whatsapp-business.json",
+            "sha256": "e28fa5857bbd5f5698ab8281b4b9437953835cdef38c1f96cf290bb51ce28b0e",
+            "counts": {
+                "actions": 0,
+                "syncs": 28,
+                "functions": 188,
+                "tools": 188
+            }
+        },
+        "whoop": {
+            "file": "catalog/whoop.json",
+            "sha256": "a51c6216c10bc2a32d5b8481c1c4678e6f6c36f20fc92089ef7fc2b5af913312",
+            "counts": {
+                "actions": 0,
+                "syncs": 6,
+                "functions": 12,
+                "tools": 12
+            }
+        },
+        "wildix-pbx": {
+            "file": "catalog/wildix-pbx.json",
+            "sha256": "e072aaf1e9ff49c58f53be2a4b92af5d86ecfe931a87c582f713915b2f2045fd",
+            "counts": {
+                "actions": 0,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "wiza": {
+            "file": "catalog/wiza.json",
+            "sha256": "d3479623b8c1753089124a890af97605a65fc05fed02df5508d60d2d5fe1d775",
+            "counts": {
+                "actions": 0,
+                "syncs": 2,
+                "functions": 14,
+                "tools": 14
+            }
+        },
+        "woocommerce": {
+            "file": "catalog/woocommerce.json",
+            "sha256": "96f2b0f14d89effef7ed6c64f8672ecf39b3b11834e187b506bb22f31bfb4bef",
+            "counts": {
+                "actions": 54,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "workable": {
+            "file": "catalog/workable.json",
+            "sha256": "74f70ddadd95c764e5d9865c526c498ba9ae6ee774faf68ab3f0dae037a12c10",
+            "counts": {
+                "actions": 69,
+                "syncs": 24,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "workday": {
+            "file": "catalog/workday.json",
+            "sha256": "e89d95bc65fef277f204670ca66a5354fca4525bbc09aaed15f670263559f24d",
+            "counts": {
+                "actions": 10,
+                "syncs": 7,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "workday-cc": {
+            "aliasOf": "workday-refresh-token"
+        },
+        "workday-oauth": {
+            "aliasOf": "workday-refresh-token"
+        },
+        "workday-refresh-token": {
+            "file": "catalog/workday-refresh-token.json",
+            "sha256": "d77ed8dea8957fbfb316b7ab4dc44a64daee1bab37f609f1ae46dcef0e0c2ed7",
+            "counts": {
+                "actions": 15,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "workos": {
+            "file": "catalog/workos.json",
+            "sha256": "d876907e5fbead73cbf3b230b9b74d581fe606ecf8252990c121effe0d0aace1",
+            "counts": {
+                "actions": 40,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "workpath": {
+            "file": "catalog/workpath.json",
+            "sha256": "ed953de3fe572ae9c4f37ded54c28e6282cc7c36efadbd3b2dac752ac52379c8",
+            "counts": {
+                "actions": 0,
+                "syncs": 15,
+                "functions": 40,
+                "tools": 40
+            }
+        },
+        "wrike": {
+            "file": "catalog/wrike.json",
+            "sha256": "343e62d86deffaaf3dfdb7e88b37e75d50399290075c5bfd86102ae14bbb8278",
+            "counts": {
+                "actions": 39,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "xero": {
+            "file": "catalog/xero.json",
+            "sha256": "8ab647ac06a794fee5de6b62ea25614b7e30f06040c523721a08fba2fa7d6aad",
+            "counts": {
+                "actions": 33,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "yotpo": {
+            "file": "catalog/yotpo.json",
+            "sha256": "844fdc9ae2cf0c7d3dda281e28f9f54cfccebedd5fa3fdae20d1b317120a4674",
+            "counts": {
+                "actions": 0,
+                "syncs": 19,
+                "functions": 99,
+                "tools": 99
+            }
+        },
+        "youcanbook-me": {
+            "file": "catalog/youcanbook-me.json",
+            "sha256": "6ec697d409c05629ca711fcf6d2c09e44aa801f3776d71e52c87f6c49ea0dab9",
+            "counts": {
+                "actions": 8,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "youcanbook-me-public": {
+            "file": "catalog/youcanbook-me-public.json",
+            "sha256": "635c8e80ee1cfcebd18ffa2ee2ae6d9aaf2ce1604f0b367fcd2ba06c48139d30",
+            "counts": {
+                "actions": 5,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "youtube": {
+            "file": "catalog/youtube.json",
+            "sha256": "1f35f083d463a201ff0c28876b9f0780aeb8cce2f2ea69c2c34211985314551f",
+            "counts": {
+                "actions": 21,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "zendesk": {
+            "file": "catalog/zendesk.json",
+            "sha256": "f31b34c56588bf073632b85ebee180f8b789f534d55cde4b1049897fc2368c54",
+            "counts": {
+                "actions": 27,
+                "syncs": 12,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "zigpoll": {
+            "file": "catalog/zigpoll.json",
+            "sha256": "8ddc18dd707aa3d13b477f5bd2283f86c25fe1099e60d941a8c3cf05803e3aa9",
+            "counts": {
+                "actions": 0,
+                "syncs": 8,
+                "functions": 39,
+                "tools": 39
+            }
+        },
+        "zoho-bigin": {
+            "file": "catalog/zoho-bigin.json",
+            "sha256": "1ee3c9dd6fcf380a2b83e7d404b23502a55f43347b893ba323d700e8273dc1b2",
+            "counts": {
+                "actions": 36,
+                "syncs": 3,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "zoho-books": {
+            "file": "catalog/zoho-books.json",
+            "sha256": "c17a7e2201c727767b20c4f8bf202fe8cf250b1152051eb45bdf04c89d169b7b",
+            "counts": {
+                "actions": 71,
+                "syncs": 14,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "zoho-calendar": {
+            "file": "catalog/zoho-calendar.json",
+            "sha256": "6cb51a41538babfb460decc3f24d19d319111ed892e00f9ef051527fb2a88a9a",
+            "counts": {
+                "actions": 0,
+                "syncs": 9,
+                "functions": 73,
+                "tools": 73
+            }
+        },
+        "zoho-crm": {
+            "file": "catalog/zoho-crm.json",
+            "sha256": "d43448cf37014a628e276ce055e276b2f3eea28a7d57a70036363a5a10c0852a",
+            "counts": {
+                "actions": 50,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "zoho-desk": {
+            "file": "catalog/zoho-desk.json",
+            "sha256": "5b9926a7b804d6238013ca339c813d2b47d46614c2ee89e39089114ceaa7d672",
+            "counts": {
+                "actions": 14,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "zoho-inventory": {
+            "file": "catalog/zoho-inventory.json",
+            "sha256": "2f452a9a1641a1cd195829235994941d142921b289faaf0f47259b901c6e0d49",
+            "counts": {
+                "actions": 61,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "zoho-invoice": {
+            "file": "catalog/zoho-invoice.json",
+            "sha256": "c4b06a378a67656df519decdc4fe104fbca267df84c3f40473e9e11f6fadb786",
+            "counts": {
+                "actions": 51,
+                "syncs": 7,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "zoho-mail": {
+            "file": "catalog/zoho-mail.json",
+            "sha256": "fa65a78477525398e51760ee78827a1c553f597a4f3de6800503e67153cba37f",
+            "counts": {
+                "actions": 36,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "zoho-people": {
+            "file": "catalog/zoho-people.json",
+            "sha256": "def4ef26568d86a7b2ad7bd87d6bc32f4ece5f3448296557f8160e004edf925e",
+            "counts": {
+                "actions": 20,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "zoho-recruit": {
+            "file": "catalog/zoho-recruit.json",
+            "sha256": "11743414218431baebba0e4cd52e7e7eb7d0dac7c1de67bf6efbfdc97cdcbefe",
+            "counts": {
+                "actions": 0,
+                "syncs": 11,
+                "functions": 88,
+                "tools": 88
+            }
+        },
+        "zoom": {
+            "file": "catalog/zoom.json",
+            "sha256": "f4d4f2b308c8a39b987b4a9939f0424f0f7efb6d71322b31734370583665386f",
+            "counts": {
+                "actions": 24,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "zoom-cc": {
+            "file": "catalog/zoom-cc.json",
+            "sha256": "ba79b0cbdcae39bc95764b01a0d46e158b455256037e8a1fed3c2391a6475464",
+            "counts": {
+                "actions": 13,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "zoominfo": {
+            "file": "catalog/zoominfo.json",
+            "sha256": "040415aedcb1e40ed1e5a54dfef874dae81a8e49001e602e08ba3c40b983b884",
+            "counts": {
+                "actions": 0,
+                "syncs": 27,
+                "functions": 76,
+                "tools": 76
+            }
+        },
+        "zorus": {
+            "file": "catalog/zorus.json",
+            "sha256": "e459058c4db85e919a0241a5908aed365caa7d34c2188b6ff382b358abd4bdfb",
+            "counts": {
+                "actions": 0,
+                "syncs": 5,
+                "functions": 17,
+                "tools": 17
+            }
+        },
+        "zuora": {
+            "file": "catalog/zuora.json",
+            "sha256": "812621f21a8b23797d41bfc186448ef4f0340c8081f17a61aa0dc13433adf02e",
+            "counts": {
+                "actions": 0,
+                "syncs": 20,
+                "functions": 73,
+                "tools": 73
+            }
+        }
+    }
+}

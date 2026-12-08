@@ -1,3 +1,103 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-custom-views` | Make custom-view definitions for one configured module available as a metadata dataset, not the view's member records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-fields` | Make cross-layout field definitions for a configured module available as a metadata dataset. Layout-specific mandatory fields and picklist completeness are not guaranteed. | [Sync](/guides/syncs/sync-functions) |
+| `sync-modules` | Make account module identities, API names, labels, and record-action capabilities available as a replicated metadata dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-note-types` | Make the account's note types available as records with their names and default-type flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notes` | Make notes available as records with content, parent-record references, owners and audit instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-profiles` | Make user access-profile definitions available as records with their names, descriptions, custom flags and available audit metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-records` | Make records from a configured standard or custom module available as a replicated dataset, retaining module-specific values and available subform details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-roles` | Make organization roles, reporting hierarchy and peer-sharing settings available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-stages` | Make configured hiring stages and mapped statuses available as a dataset, including the provider's Others grouping. Application-enabled accounts expose the default pipeline. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Replicated tag definitions for a configured Recruit module, including colors, creator identities and creation/modification instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Replicated Recruit user directory, including user identity, lifecycle status, confirmation, assigned role/profile and useful locale/contact settings. | [Sync](/guides/syncs/sync-functions) |
+| `add-candidate-to-job-opening` | Associate an existing candidate with one existing job opening, optionally adding a comment. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-candidates-to-job-openings` | Associate every supplied candidate with every supplied job opening, up to 100 requested pairs, using native multiple-target association. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-assessments` | Create up to ten assessments in one native collection request, returning the provider's item outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-notes` | Create up to 10 linked notes in one native multi-note request, retaining actual provider outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-pipelines` | Create up to 5 hiring pipelines through the native pipeline array, with complete stage/status mappings. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-records` | Create up to 100 records in one supported module and return provider-reported outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-reviews` | Create up to 100 reviews with assessment answers and optional associated status effects using the native review data array. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-stages` | Create up to 10 hiring stages using the stages collection body, subject to remaining organization and plan capacity. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-records` | Delete up to 100 records and their subforms in one module, with reported per-record outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-tags-from-records` | Remove the same named tag associations from up to 500 records in one module, without deleting records or tag definitions. | [Tool](/guides/tools/customize-tools) |
+| `batch-submit-candidates` | Submit up to 100 candidate/application contexts to client contacts or hiring managers using native multiple-submission creation. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-assessments` | Update metadata for up to ten assessments through the native collection endpoint. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-notes` | Partially update text on up to 10 existing notes using the collection update operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-pipelines` | Update up to 5 hiring pipelines in one native request, with partial scalar edits and optional complete stage/status configurations. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-record-statuses` | Change the status of up to 100 Candidates, Applications or Job Openings in one module using the native status operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-records` | Partially modify up to 100 records in one module using a native batch request. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-records` | Create or update up to 100 module records using Recruit's ordered duplicate-check rules, without status changes. | [Tool](/guides/tools/customize-tools) |
+| `cancel-interview` | Cancel one scheduled interview with a cancellation reason and optional feedback. | [Tool](/guides/tools/customize-tools) |
+| `create-assessment` | Create a candidate, recruiter, or interviewer assessment with structured sections and questions. | [Tool](/guides/tools/customize-tools) |
+| `create-attachment-link` | Create a categorized link attachment on a module record without uploading file bytes. | [Tool](/guides/tools/customize-tools) |
+| `create-note` | Create a text note linked to a record in a supported Recruit module. | [Tool](/guides/tools/customize-tools) |
+| `create-pipeline` | Create a Job Openings hiring pipeline from existing stages and statuses. Requires pipeline customization permission. | [Tool](/guides/tools/customize-tools) |
+| `create-record` | Create one record in a supported module, optionally as a draft and with explicit automation selection. | [Tool](/guides/tools/customize-tools) |
+| `create-record-import-job` | Start one asynchronous CSV import job to create, update, or upsert module records. Returns a job ID rather than claiming that rows have completed. | [Tool](/guides/tools/customize-tools) |
+| `create-review` | Create a candidate, recruiter or interviewer review with rating, assessment answers and optional associated status effects. | [Tool](/guides/tools/customize-tools) |
+| `create-stage` | Create a hiring stage with a supported name/color combination. Requires Customize Zoho Recruit permission and available stage capacity. | [Tool](/guides/tools/customize-tools) |
+| `delete-attachment` | Delete one file attachment from a record. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-record` | Delete one module record and its subforms. Draft deletion is permanent; only Recruiter Submission reviews can be deleted through the generic record API. | [Tool](/guides/tools/customize-tools) |
+| `delete-record-photo` | Remove the photo from a Candidate or Contact without deleting the record. | [Tool](/guides/tools/customize-tools) |
+| `delete-stage` | Delete an existing hiring stage while retaining at least one stage in the organization. Requires Customize Zoho Recruit permission. | [Tool](/guides/tools/customize-tools) |
+| `delete-tag` | Delete a tag definition from its module. This is not merely removing that tag from one record; recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `download-attachment` | Download the exact binary content of one record attachment. | [Tool](/guides/tools/customize-tools) |
+| `download-record-export` | Download the original ZIP archive for one completed export segment, preserving its CSV or Events ICS file. | [Tool](/guides/tools/customize-tools) |
+| `download-record-photo` | Download the exact photo bytes associated with a Candidate or Contact record. | [Tool](/guides/tools/customize-tools) |
+| `generate-access-token` | Generate a fresh OAuth access token using the connection's refresh token for an administrative integration handoff. Returns a sensitive credential. | [Tool](/guides/tools/customize-tools) |
+| `get-application-hiring-pipeline` | Get an application's hiring transitions grouped chronologically by stage, including stage display duration and status history. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the Recruit directory identity and access context of the connected user. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-view` | Get metadata for one known custom view in its module. | [Tool](/guides/tools/customize-tools) |
+| `get-module` | Get one module's metadata, supported actions, and attachment category choices. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Get the connected organization's identity, currency configuration, contact information and license summary. | [Tool](/guides/tools/customize-tools) |
+| `get-profile` | Get one user access profile by its account-scoped ID. | [Tool](/guides/tools/customize-tools) |
+| `get-record` | Get a module record by ID, including subform details when available. | [Tool](/guides/tools/customize-tools) |
+| `get-record-export-job` | Get the current status, selection, and available result details of one asynchronous export job. | [Tool](/guides/tools/customize-tools) |
+| `get-record-import-job` | Get import job status, resource-level failures, and actual created/updated/skipped counts. | [Tool](/guides/tools/customize-tools) |
+| `get-role` | Get one role's name, reporting parent and peer-sharing setting. | [Tool](/guides/tools/customize-tools) |
+| `get-tag` | Get one tag definition by its known ID within a module. | [Tool](/guides/tools/customize-tools) |
+| `get-tag-record-count` | Get the total number of records associated with a tag and optionally the areas where the tag is configured. | [Tool](/guides/tools/customize-tools) |
+| `import-resume` | Import one resume document into the candidate parser without constructing provider document parameters. | [Tool](/guides/tools/customize-tools) |
+| `list-associated-candidates` | List one page of candidates associated with a job opening, optionally filtered by candidate status. | [Tool](/guides/tools/customize-tools) |
+| `list-associated-job-openings` | List one page of job openings associated with a candidate, optionally filtered by posting title. | [Tool](/guides/tools/customize-tools) |
+| `list-attachments` | List one provider page of attachment metadata for a module record. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-views` | List the custom-view metadata available for one module. | [Tool](/guides/tools/customize-tools) |
+| `list-deleted-records` | Browse one page of deleted-record metadata in a module, including recycle-bin or permanent deletions. | [Tool](/guides/tools/customize-tools) |
+| `list-fields` | List field metadata across all layouts of one module, including API names and read/write characteristics. Layout-specific mandatory fields and picklist values are not guaranteed. | [Tool](/guides/tools/customize-tools) |
+| `list-hiring-pipeline-history` | List one page of hiring stage/status history for a Candidate, Application, or Job Opening record. | [Tool](/guides/tools/customize-tools) |
+| `list-modules` | List available account modules and their API names, labels, and supported record actions. | [Tool](/guides/tools/customize-tools) |
+| `list-note-types` | List one page of the account's note types, including whether each is a default type. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | List one page of notes with their text, parent records, ownership and audit information. | [Tool](/guides/tools/customize-tools) |
+| `list-profiles` | List the available user access profiles and their descriptive metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-records` | Browse one page of records in a standard or custom module. Collection reads contain subform counts rather than complete subform records. | [Tool](/guides/tools/customize-tools) |
+| `list-related-lists` | Discover a module's related lists and whether each exposes an API-readable relation. | [Tool](/guides/tools/customize-tools) |
+| `list-related-records` | Browse one page of records from a named related list on a parent record, including custom related lists. | [Tool](/guides/tools/customize-tools) |
+| `list-roles` | List organization roles, reporting relationships and peer-sharing settings. | [Tool](/guides/tools/customize-tools) |
+| `list-stages` | List one page of configured hiring stages and mapped statuses, including the Others grouping for unmapped statuses. Application-enabled accounts expose the default pipeline. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List tag definitions for a module, optionally restricted to tags created by the connected user, including available capacity metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of Recruit users, including active, deactivated, confirmed, deleted or administrator categories. | [Tool](/guides/tools/customize-tools) |
+| `merge-tags` | Consolidate tag definitions and move their associated records under the merged tag. The result reports the provider's merged-tag identity rather than assuming an input ID survives. | [Tool](/guides/tools/customize-tools) |
+| `migrate-auth-token-to-oauth` | Migrate a legacy self-client auth token into OAuth access and refresh credentials for the connection's OAuth application. Zoho emails the user and deletes the old auth token after one day. | [Tool](/guides/tools/customize-tools) |
+| `remove-record-from-blueprint` | Remove one record from its current blueprint process without deleting the record. | [Tool](/guides/tools/customize-tools) |
+| `remove-tags-from-record` | Remove named tag associations from one record without deleting its tag definitions or record content. | [Tool](/guides/tools/customize-tools) |
+| `review-submission` | Review one candidate submission and approve or reject it with an edition-specific status, rating and reviewer comments. | [Tool](/guides/tools/customize-tools) |
+| `revoke-refresh-token` | Revoke the refresh token belonging to this connection, preventing it from generating future access tokens. This is a destructive credential-administration task. | [Tool](/guides/tools/customize-tools) |
+| `search-records` | Find one page of module records by email, phone, word, or structured field criteria. | [Tool](/guides/tools/customize-tools) |
+| `submit-candidate` | Submit a candidate or application to client contacts or a hiring manager by email or client-portal sharing, creating a submission record. | [Tool](/guides/tools/customize-tools) |
+| `transfer-and-delete-pipeline` | Request transfer of a pipeline's associated stages, statuses and records to another pipeline, then permanently delete the source. | [Tool](/guides/tools/customize-tools) |
+| `update-assessment` | Update an assessment's metadata and explicitly retain, edit, create, or delete questions and answer options. The existing category cannot be changed. | [Tool](/guides/tools/customize-tools) |
+| `update-note` | Partially modify the title or body of an existing note without changing its parent record. | [Tool](/guides/tools/customize-tools) |
+| `update-note-type` | Rename an existing note type. Requires Customize Zoho Recruit permission. | [Tool](/guides/tools/customize-tools) |
+| `update-offer-status` | Change the status of one offer, optionally recording a comment. | [Tool](/guides/tools/customize-tools) |
+| `update-pipeline` | Rename a pipeline, change its default setting, or replace its stage/status configuration using existing IDs. | [Tool](/guides/tools/customize-tools) |
+| `update-record` | Partially modify one module record, optionally saving a draft or selecting automation. | [Tool](/guides/tools/customize-tools) |
+| `update-record-status` | Change the status of one Candidate, Application or Job Opening, with optional comments and candidate-job context. | [Tool](/guides/tools/customize-tools) |
+| `update-review` | Modify an eligible review, including rating, comments, assessment evaluation and optional associated status/lock changes. | [Tool](/guides/tools/customize-tools) |
+| `update-stage` | Partially change an existing stage's name, color, or both, without changing its identity or mapped statuses. | [Tool](/guides/tools/customize-tools) |
+| `upload-attachment` | Upload one file to a record with one or more attachment categories. | [Tool](/guides/tools/customize-tools) |
+| `upload-record-import-file` | Upload a CSV file for later bulk import, accepting ordinary CSV text and producing the required ZIP internally. | [Tool](/guides/tools/customize-tools) |
+| `upload-record-photo` | Attach a binary photo to a Candidate or Contact record; may replace its existing photo. | [Tool](/guides/tools/customize-tools) |
+| `upsert-record` | Create or update one module record according to Recruit's ordered duplicate-check rules. Status changes are not supported. | [Tool](/guides/tools/customize-tools) |

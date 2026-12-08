@@ -1,13 +1,16 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { PutObjectCommand } from '@aws-sdk/client-s3';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { Clickhouse, clickhouseClient, migrate } from '@nangohq/usage';
 
-import { metricRowsSql, METRICS } from './billingEventsS3Export.js';
+import { exportMetric, metricRowsSql, METRICS } from './billingEventsS3Export.js';
 
 import type { MetricSpec } from './billingEventsS3Export.js';
+import type { S3Client } from '@aws-sdk/client-s3';
 import type { ClickhouseRawUsageEvent } from '@nangohq/usage';
 
 const database = `billing_events_s3_export_test`;
+const bucket = 'nango-billing-events-test';
 const targetDay = '2026-05-06'; // events seeded here are what the export SQL should pick up
 const otherDay = '2026-05-07'; // events seeded here must be excluded by WHERE day = ...
 const EXPORT_SOURCE_PROPERTY_PATTERN = /'([^']+)',\s+toFloat64\(SUMIf\(egressed_bytes, source = '([^']+)'\)\)/g;
@@ -243,7 +246,7 @@ describe('billingEventsS3Export', () => {
     // not (account, env, day). Account 999 has 3 events. 100 events on otherDay are excluded.
     describe('proxy', () => {
         it('emits one row per (account, day) with summed counts', async () => {
-            const rows = await runQuery('proxy');
+            const { rows } = await runExport('proxy');
 
             expect(rows).toHaveLength(2);
             expect(rows).toContainEqual({
@@ -268,7 +271,7 @@ describe('billingEventsS3Export', () => {
     // durationSeconds=8, customLogs=20, compute=4*1200*2=9600.
     describe('function_executions', () => {
         it('carries count + telemetry properties', async () => {
-            const rows = await runQuery('function_executions');
+            const { rows } = await runExport('function_executions');
 
             expect(rows).toHaveLength(1);
             expect(rows[0]!).toEqual({
@@ -290,7 +293,7 @@ describe('billingEventsS3Export', () => {
     // Counter. Account 1 has 8 events.
     describe('webhook_forwards', () => {
         it('emits summed counts', async () => {
-            const rows = await runQuery('webhook_forwards');
+            const { rows } = await runExport('webhook_forwards');
             expect(rows).toHaveLength(1);
             expect(rows[0]!.properties).toEqual({ count: 8 });
         });
@@ -299,7 +302,7 @@ describe('billingEventsS3Export', () => {
     // Counter. Account 1 has 2 events.
     describe('billable_actions', () => {
         it('emits summed counts', async () => {
-            const rows = await runQuery('billable_actions');
+            const { rows } = await runExport('billable_actions');
             expect(rows).toHaveLength(1);
             expect(rows[0]!.properties).toEqual({ count: 2 });
         });
@@ -308,7 +311,7 @@ describe('billingEventsS3Export', () => {
     // Counter. Account 1 has 3 events.
     describe('monthly_active_records', () => {
         it('emits summed counts', async () => {
-            const rows = await runQuery('monthly_active_records');
+            const { rows } = await runExport('monthly_active_records');
             expect(rows).toHaveLength(1);
             expect(rows[0]!.properties).toEqual({ count: 3 });
         });
@@ -320,7 +323,7 @@ describe('billingEventsS3Export', () => {
     // → AVG(300, 200) = 250. Matches Orb's average(count) semantic.
     describe('records', () => {
         it('emits sum-across-slices-per-batch then average-across-batches', async () => {
-            const rows = await runQuery('records');
+            const { rows } = await runExport('records');
             expect(rows).toHaveLength(1);
             expect(rows[0]!.properties).toEqual({ count: 250 });
         });
@@ -332,7 +335,7 @@ describe('billingEventsS3Export', () => {
     // → AVG(30, 20) = 25.
     describe('billable_connections_v2', () => {
         it('emits sum-across-slices-per-batch then average-across-batches', async () => {
-            const rows = await runQuery('billable_connections_v2');
+            const { rows } = await runExport('billable_connections_v2');
             expect(rows).toHaveLength(1);
             expect(rows[0]!.properties).toEqual({ count: 25 });
         });
@@ -344,7 +347,7 @@ describe('billingEventsS3Export', () => {
     // so contributes 0; otherDay row is excluded by WHERE day.
     describe('data_transfer', () => {
         it('sums egressed_bytes over billable pairs with per-pair breakdown', async () => {
-            const rows = await runQuery('data_transfer');
+            const { rows } = await runExport('data_transfer');
             expect(rows).toHaveLength(1);
             expect(rows[0]!.properties).toEqual({
                 count: 1950,
@@ -385,7 +388,7 @@ describe('billingEventsS3Export', () => {
 
     // Cross-cutting checks that exercise behaviour shared by every metric.
     it('derives idempotency_key and event_name from the metric spec', async () => {
-        const rows = await runQuery('proxy');
+        const { rows } = await runExport('proxy');
         expect(rows.find((r: { external_customer_id: string }) => r.external_customer_id === '1')).toMatchObject({
             idempotency_key: `proxy:1:${targetDay}`,
             event_name: 'proxy'
@@ -393,18 +396,19 @@ describe('billingEventsS3Export', () => {
     });
 
     it('excludes rows for other days via WHERE day = ...', async () => {
-        const metric = METRICS.find((m) => m.eventName === 'proxy');
-        if (!metric) throw new Error('proxy metric missing');
-        const sql = metricRowsSql({ metric, day: '2030-01-01', database });
-        const c = clickhouseClient();
-        if (!c) throw new Error('client not configured');
-        try {
-            const result = await c.query({ query: sql, format: 'JSONEachRow' });
-            const rows = await result.json();
-            expect(rows).toHaveLength(0);
-        } finally {
-            await c.close();
-        }
+        const { rows, upload } = await runExport('proxy', '2030-01-01');
+        expect(rows).toHaveLength(0);
+        expect(upload.input.Body).toBe('');
+    });
+
+    it('uploads the JSONEachRow response untouched and reports the row count', async () => {
+        const { rowCount, upload } = await runExport('proxy');
+
+        expect(rowCount).toBe(2);
+        expect(upload).toBeInstanceOf(PutObjectCommand);
+        expect(upload.input).toMatchObject({ Bucket: bucket, Key: `20260506/proxy.jsonl` });
+        expect(upload.input.Body).toBe(await queryText('proxy'));
+        expect(upload.input.Body).toMatch(/\n$/);
     });
 });
 
@@ -429,16 +433,43 @@ interface OrbRow {
     properties: Record<string, number>;
 }
 
-async function runQuery(eventName: string): Promise<OrbRow[]> {
-    const metric: MetricSpec | undefined = METRICS.find((m) => m.eventName === eventName);
+function findMetric(eventName: string): MetricSpec {
+    const metric = METRICS.find((m) => m.eventName === eventName);
     if (!metric) throw new Error(`metric ${eventName} not in METRICS`);
+    return metric;
+}
 
-    const sql = metricRowsSql({ metric, day: targetDay, database });
+async function runExport(eventName: string, day = targetDay): Promise<{ rows: OrbRow[]; rowCount: number; upload: PutObjectCommand }> {
+    const metric = findMetric(eventName);
+    const send = vi.fn().mockResolvedValue({});
+    const s3 = { send } as unknown as S3Client;
+    const key = `${day.replace(/-/g, '')}/${eventName}.jsonl`;
     const c = clickhouseClient();
     if (!c) throw new Error('CLICKHOUSE_URL not set');
     try {
-        const result = await c.query({ query: sql, format: 'JSONEachRow' });
-        return await result.json();
+        const rowCount = await exportMetric({ client: c, s3, bucket, metric, day, key, database });
+        expect(send).toHaveBeenCalledTimes(1);
+        const upload = send.mock.calls[0]?.[0] as PutObjectCommand;
+        const body = upload.input.Body as string;
+        const rows =
+            body === ''
+                ? []
+                : body
+                      .trimEnd()
+                      .split('\n')
+                      .map((line) => JSON.parse(line) as OrbRow);
+        return { rows, rowCount, upload };
+    } finally {
+        await c.close();
+    }
+}
+
+async function queryText(eventName: string): Promise<string> {
+    const c = clickhouseClient();
+    if (!c) throw new Error('CLICKHOUSE_URL not set');
+    try {
+        const result = await c.query({ query: metricRowsSql({ metric: findMetric(eventName), day: targetDay, database }), format: 'JSONEachRow' });
+        return await result.text();
     } finally {
         await c.close();
     }

@@ -1,3 +1,147 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-accounts` | A dataset of accounts linked to Unipile, including identity, groups, signatures and per-service connection states, excluding credentials. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calendars` | A dataset of accessible calendars across connected accounts, with account-scoped identity, ownership, access roles, timezone and display metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-chat-attendees` | Maintain a replicated collection of messaging attendee identities and profile links across accessible linked accounts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-chats` | Maintain a replicated collection of chats with account references, provider identities, lifecycle flags, and provider folder memberships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contracts` | Make available LinkedIn Recruiter and Sales Navigator contracts accessible as account-scoped records, including reported selection state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-email-contacts` | Make a Gmail Google OAuth or Microsoft Outlook account's address-book contacts available, including typed addresses, phone numbers, organizational details, and contact-group references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-email-folders` | Make visible email folders and labels available with their owning accounts, names, mailbox roles, provider identifiers, and optional provider-reported email counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-emails` | Make an account's email records available with identities, mailbox membership, addressing, content availability, available bodies, and attachment metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-followed-profiles` | A replicated collection of profiles followed by a configured Instagram target. | [Sync](/guides/syncs/sync-functions) |
+| `sync-followers` | A replicated collection of provider-visible follower identities for an account owner or configured target. Instagram verified-target results may be sample-only. | [Sync](/guides/syncs/sync-functions) |
+| `sync-hiring-projects` | Make the selected account's Recruiter hiring projects available with ownership, archive state, and associated job references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invitations` | A replicated collection of received invitations and still-pending sent invitations for a configured account. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-applicants` | Make applicants for a selected Classic or Recruiter job available as records with profile references, contact data, review state, and screening answers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-postings` | Make the selected account's owned LinkedIn job postings available as records, including draft, active, review, paused, and closed lifecycle values when supplied by the provider. | [Sync](/guides/syncs/sync-functions) |
+| `sync-messages` | Maintain a replicated collection of message content, chat and sender references, provider status flags, attachment metadata, and reactions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-posts` | A replicated collection of posts written by a configured user or LinkedIn company, with content and actionable social identifiers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-profile-comments` | A replicated collection of comments written by a configured profile. | [Sync](/guides/syncs/sync-functions) |
+| `sync-profile-reactions` | A replicated collection of a configured user's reactions to posts and comments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-relations` | A replicated collection of a configured account's relations and related member identities. | [Sync](/guides/syncs/sync-functions) |
+| `accept-invitation` | Accept a received LinkedIn or Instagram connection invitation. | [Tool](/guides/tools/customize-tools) |
+| `add-applicant-to-pipeline` | Add a Recruiter applicant to a hiring project's pipeline at a selected contact stage. | [Tool](/guides/tools/customize-tools) |
+| `add-attendee-to-chat` | Add a participant to a WhatsApp or Telegram group chat, using the linked account's group membership authority. | [Tool](/guides/tools/customize-tools) |
+| `add-candidate-to-pipeline` | Add a Recruiter candidate to a hiring project's pipeline at a chosen contact stage. | [Tool](/guides/tools/customize-tools) |
+| `add-comment-reaction` | React to a comment on a post. | [Tool](/guides/tools/customize-tools) |
+| `add-label-to-chat` | Add a label to a WhatsApp chat, creating the label if it does not exist. | [Tool](/guides/tools/customize-tools) |
+| `add-message-reaction` | React to a WhatsApp, LinkedIn, Telegram or Instagram message using a native emoji. | [Tool](/guides/tools/customize-tools) |
+| `add-post-reaction` | React to a post using an account or controlled LinkedIn organization. | [Tool](/guides/tools/customize-tools) |
+| `archive-chat` | Archive a WhatsApp chat without requesting its deletion. | [Tool](/guides/tools/customize-tools) |
+| `cancel-invitation` | Withdraw a pending sent invitation without removing an established connection. | [Tool](/guides/tools/customize-tools) |
+| `close-job-posting` | Close a LinkedIn job posting without deleting its identity or historical record. | [Tool](/guides/tools/customize-tools) |
+| `connect-account` | Begin linking an account using credentials, provider tokens, an existing browser session, QR pairing, or UniLogin. Return immediately with the connected account ID or the next authentication checkpoint. | [Tool](/guides/tools/customize-tools) |
+| `create-account-authentication-link` | Create a hosted authentication link for an owner to connect a new account or reconnect an existing one, without collecting their credentials in the caller. | [Tool](/guides/tools/customize-tools) |
+| `create-calendar-event` | Create a timed or all-day calendar event, optionally inviting attendees, applying recurrence and adding or generating a conference. | [Tool](/guides/tools/customize-tools) |
+| `create-chat` | Start a conversation with one or more recipients, optionally sending initial text or media and configuring LinkedIn Classic, Recruiter, or Sales Navigator options. | [Tool](/guides/tools/customize-tools) |
+| `create-email-draft` | Create an unsent email draft with recipients, content, attachments, optional reply context, headers, and tracking preferences. | [Tool](/guides/tools/customize-tools) |
+| `create-job-posting-draft` | Create a LinkedIn job draft with application and screening settings, including Recruiter-specific hiring settings. Returns publishing eligibility and budget recommendations without publishing. | [Tool](/guides/tools/customize-tools) |
+| `create-post` | Publish a LinkedIn or Instagram post, including media, organization publishing, Instagram stories, and LinkedIn audience targeting. | [Tool](/guides/tools/customize-tools) |
+| `create-post-comment` | Publish a comment on a LinkedIn or Instagram post. | [Tool](/guides/tools/customize-tools) |
+| `create-profile-education` | Create an education entry on the connected LinkedIn profile. | [Tool](/guides/tools/customize-tools) |
+| `create-profile-experience` | Create an employment experience entry on the connected LinkedIn profile. | [Tool](/guides/tools/customize-tools) |
+| `create-saved-search` | Save a named Sales Navigator people or company keyword search while executing its initial search request. | [Tool](/guides/tools/customize-tools) |
+| `decline-invitation` | Decline a received LinkedIn or Instagram connection invitation. | [Tool](/guides/tools/customize-tools) |
+| `delete-account` | Unlink an account and delete its local Unipile account data, optionally revoking the external provider session or authorization where supported. | [Tool](/guides/tools/customize-tools) |
+| `delete-calendar-event` | Delete an event from its calendar. Recovery and cancellation-notification behavior depend on the calendar provider and are not guaranteed. | [Tool](/guides/tools/customize-tools) |
+| `delete-chat` | Delete a WhatsApp or LinkedIn chat using the provider's deletion behavior. | [Tool](/guides/tools/customize-tools) |
+| `delete-message` | Delete a WhatsApp or LinkedIn message. LinkedIn permits deletion only within 60 minutes of sending. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an existing webhook registration, stopping future delivery through it. | [Tool](/guides/tools/customize-tools) |
+| `download-chat-attendee-picture` | Download the exact profile-picture bytes for a messaging attendee. | [Tool](/guides/tools/customize-tools) |
+| `download-chat-picture` | Download the exact picture bytes for a group chat. | [Tool](/guides/tools/customize-tools) |
+| `download-email-attachment` | Download the exact bytes of one attachment belonging to an email. | [Tool](/guides/tools/customize-tools) |
+| `download-job-applicant-resume` | Download an applicant's original resume from a Classic or Recruiter job without interpreting its contents. | [Tool](/guides/tools/customize-tools) |
+| `download-message-attachment` | Download the exact bytes of an attachment belonging to a message. | [Tool](/guides/tools/customize-tools) |
+| `endorse-profile-skill` | Endorse one specific LinkedIn skill on a user's profile from the selected account. | [Tool](/guides/tools/customize-tools) |
+| `estimate-post-target-audience` | Estimate the number of LinkedIn members matching audience filters for an organization post without publishing a post. | [Tool](/guides/tools/customize-tools) |
+| `execute-linkedin-request` | Execute one advanced LinkedIn request through a connected account when a dedicated tool does not support the task. The request may read or modify LinkedIn state. | [Tool](/guides/tools/customize-tools) |
+| `forward-email` | Send an existing email's content to new recipients, optionally including its attachments and a new introductory message. | [Tool](/guides/tools/customize-tools) |
+| `forward-message` | Forward an existing WhatsApp message to another chat using native forwarding. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get an account's identity, groups, signatures, and per-service connection states. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar` | Get a calendar's display, timezone, ownership and access metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar-event` | Get a calendar event with its schedule, attendees, recurrence, organizer, conference and lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `get-chat` | Get a chat by Unipile ID or by its underlying service ID and linked account. | [Tool](/guides/tools/customize-tools) |
+| `get-chat-attendee` | Get a messaging attendee's identity, profile links, and provider-specific relationship and contact details. | [Tool](/guides/tools/customize-tools) |
+| `get-chat-invite-link` | Get the full invite link for a WhatsApp or Telegram group chat, generating one if the provider requires it. | [Tool](/guides/tools/customize-tools) |
+| `get-company-profile` | Get a LinkedIn company profile by public identifier, provider ID, or URN, including location and viewer-access information. | [Tool](/guides/tools/customize-tools) |
+| `get-email` | Retrieve an email by Unipile or provider identifier, optionally including headers. | [Tool](/guides/tools/customize-tools) |
+| `get-email-folder` | Retrieve one email folder or label by its Unipile or provider identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-hiring-project` | Get a LinkedIn Recruiter hiring project by ID, including owner and linked job reference. | [Tool](/guides/tools/customize-tools) |
+| `get-inmail-balance` | Get available InMail credits for the account's Premium, Recruiter, and Sales Navigator products. | [Tool](/guides/tools/customize-tools) |
+| `get-job-applicant` | Get an individual applicant to a Classic LinkedIn job posting. The individual detail endpoint does not apply to Recruiter postings. | [Tool](/guides/tools/customize-tools) |
+| `get-job-posting` | Get one LinkedIn job posting from Classic or Recruiter. | [Tool](/guides/tools/customize-tools) |
+| `get-message` | Get message content, sender and chat references, status flags, attachments, and reactions by message ID. | [Tool](/guides/tools/customize-tools) |
+| `get-own-profile` | Get the connected account owner's identity, organizations, product sessions or email aliases as available. | [Tool](/guides/tools/customize-tools) |
+| `get-post` | Get a LinkedIn or Instagram post with content, actionable identifiers, author, engagement counts and available media. | [Tool](/guides/tools/customize-tools) |
+| `get-profile` | Look up a user's social profile, optionally selecting LinkedIn product and sections or notifying the viewed user. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List one page of accounts linked to Unipile, including their service connection states. | [Tool](/guides/tools/customize-tools) |
+| `list-attendee-chats` | List one page of one-to-one chats involving one or more attendees. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-events` | List one page of calendar events, optionally filtering by time, update time, attendees, event properties and cancellation state. | [Tool](/guides/tools/customize-tools) |
+| `list-calendars` | List one page of an account's calendars, including ownership, access and display metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-chat-attendees` | List one page of messaging attendees, optionally restricted to a linked account. | [Tool](/guides/tools/customize-tools) |
+| `list-chat-members` | List the messaging attendees belonging to a particular chat. | [Tool](/guides/tools/customize-tools) |
+| `list-chats` | List one page of chats across linked accounts, with optional provider, read-status, and time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-comment-reactions` | List one page of reactions to a particular post comment. | [Tool](/guides/tools/customize-tools) |
+| `list-contracts` | List the account's available LinkedIn Recruiter and Sales Navigator contracts and show which are selected. | [Tool](/guides/tools/customize-tools) |
+| `list-email-contacts` | Return one page of address-book contacts from a Gmail Google OAuth or Microsoft Outlook account. | [Tool](/guides/tools/customize-tools) |
+| `list-email-folders` | List email folders and labels, optionally restricted to one connected account. | [Tool](/guides/tools/customize-tools) |
+| `list-emails` | Return one page of emails from a connected account, with optional mailbox, participant, message, thread, time, and free-text filters. | [Tool](/guides/tools/customize-tools) |
+| `list-followed-profiles` | List one page of profiles followed by a selected Instagram user. | [Tool](/guides/tools/customize-tools) |
+| `list-followers` | List one page of followers of the account owner or another supported user/company. | [Tool](/guides/tools/customize-tools) |
+| `list-hiring-projects` | List one page of LinkedIn Recruiter hiring projects with owner, state, and sorting filters. | [Tool](/guides/tools/customize-tools) |
+| `list-job-applicants` | List one page of applicants for a Classic or Recruiter job, with product-specific review filters. | [Tool](/guides/tools/customize-tools) |
+| `list-job-postings` | List one page of the account's posted jobs, filtered to active, draft, or closed postings. | [Tool](/guides/tools/customize-tools) |
+| `list-messages` | List one page of messages across accounts, in one chat, or involving one attendee. | [Tool](/guides/tools/customize-tools) |
+| `list-post-comments` | List one page of comments on a post or replies under one of its comments. | [Tool](/guides/tools/customize-tools) |
+| `list-post-reactions` | List one page of reactions to a post. | [Tool](/guides/tools/customize-tools) |
+| `list-profile-comments` | List one page of comments written by a profile. | [Tool](/guides/tools/customize-tools) |
+| `list-profile-posts` | List one page of posts written by a user or LinkedIn company. | [Tool](/guides/tools/customize-tools) |
+| `list-profile-reactions` | List one page of a user's reactions to posts or comments. | [Tool](/guides/tools/customize-tools) |
+| `list-received-invitations` | List one page of invitations received by an account, with the token required to act on LinkedIn invitations. | [Tool](/guides/tools/customize-tools) |
+| `list-relations` | List one page of the connected account's relations, optionally filtered by user name. | [Tool](/guides/tools/customize-tools) |
+| `list-search-parameters` | Resolve human-readable keywords to LinkedIn parameter IDs used by searches, job settings, audiences, seats, lists, and saved searches. | [Tool](/guides/tools/customize-tools) |
+| `list-sent-invitations` | List one page of sent invitations that are still pending. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect one page of existing webhook registrations and their delivery configuration without registering or renewing delivery. | [Tool](/guides/tools/customize-tools) |
+| `move-email` | Move an email to named folders or labels. When the email belongs to a conversation, the provider applies the folder change to the entire thread. | [Tool](/guides/tools/customize-tools) |
+| `publish-job-posting` | Submit a job draft for free or paid publication, returning the reported job state or a verification checkpoint. | [Tool](/guides/tools/customize-tools) |
+| `reconnect-account` | Refresh an existing disconnected account using native authentication and return its next authentication state without waiting for human interaction. | [Tool](/guides/tools/customize-tools) |
+| `reject-job-applicant` | Reject a Recruiter applicant in a hiring project and optionally send or schedule a rejection notification. | [Tool](/guides/tools/customize-tools) |
+| `remove-attendee-from-chat` | Remove a participant's membership in a WhatsApp or Telegram group chat. | [Tool](/guides/tools/customize-tools) |
+| `reply-email` | Send a threaded reply to an existing email, deriving reply recipients unless explicitly overridden. | [Tool](/guides/tools/customize-tools) |
+| `reply-message` | Reply to an existing message in its chat using the provider's quoted-message context, with text or attached files. | [Tool](/guides/tools/customize-tools) |
+| `reply-post-comment` | Publish a threaded reply to a comment on a social post. | [Tool](/guides/tools/customize-tools) |
+| `repost-post` | Share an existing LinkedIn post, with optional commentary, personally or for a controlled organization. | [Tool](/guides/tools/customize-tools) |
+| `resend-account-checkpoint` | Request another code or in-app authentication notification for a supported account's active checkpoint. | [Tool](/guides/tools/customize-tools) |
+| `restart-account` | Restart the service sources of a frozen account and report whether Unipile says the restart succeeded. | [Tool](/guides/tools/customize-tools) |
+| `restore-chat` | Restore a WhatsApp chat from its archived state; this does not restore deleted chats. | [Tool](/guides/tools/customize-tools) |
+| `save-lead` | Save a Sales Navigator person as a lead, optionally to a specified lead list. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Search one page of companies using Classic or Sales Navigator keywords, parameter filters, an existing search URL, or saved-search context. | [Tool](/guides/tools/customize-tools) |
+| `search-jobs` | Search one page of public LinkedIn jobs using keywords and job criteria or an existing search URL. | [Tool](/guides/tools/customize-tools) |
+| `search-people` | Search one page of LinkedIn people using Classic, Sales Navigator, or Recruiter keywords, an existing search URL, or saved-search context. | [Tool](/guides/tools/customize-tools) |
+| `search-posts` | Search one page of LinkedIn posts using Classic keyword, date, content, author, or existing search-URL criteria. | [Tool](/guides/tools/customize-tools) |
+| `select-contract` | Select the Recruiter or Sales Navigator contract used by a LinkedIn account. | [Tool](/guides/tools/customize-tools) |
+| `send-email` | Send a new email from a connected account, including optional attachments, headers, sender alias, and tracking preferences. | [Tool](/guides/tools/customize-tools) |
+| `send-invitation` | Send an invitation to add a person to the account's contacts, with optional message and LinkedIn-required email. | [Tool](/guides/tools/customize-tools) |
+| `send-message` | Send text or files to the participants of an existing chat, with optional WhatsApp mentions or a Slack thread. | [Tool](/guides/tools/customize-tools) |
+| `solve-account-checkpoint` | Submit an authentication code, phone registration, CAPTCHA or contract answer, or request/select an alternative authentication channel for an active checkpoint. | [Tool](/guides/tools/customize-tools) |
+| `solve-job-publishing-checkpoint` | Submit user-provided verification input for a job publishing checkpoint and return the next checkpoint or publication result. | [Tool](/guides/tools/customize-tools) |
+| `sync-account-messaging` | Initiate or observe Unipile's messaging resynchronization for a LinkedIn or Telegram account, returning the current status without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `sync-attendee-chat-history` | Start or inspect provider-side refresh of chats involving an attendee, returning one current status rather than waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `sync-chat-history` | Start a provider-side chat history refresh, or obtain the current state if one is running, without waiting for history completion. | [Tool](/guides/tools/customize-tools) |
+| `trash-email` | Move an email to the provider's Trash folder rather than permanently deleting it. | [Tool](/guides/tools/customize-tools) |
+| `unfollow-profile` | Remove the account's established Instagram follow of a user. | [Tool](/guides/tools/customize-tools) |
+| `update-account-proxy` | Replace an account's proxy routing with a custom proxy or request a new Unipile proxy location. | [Tool](/guides/tools/customize-tools) |
+| `update-calendar-event` | Partially modify a calendar event's content, schedule, attendee list, recurrence, visibility and conference settings, optionally notifying attendees. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate-pipeline` | Change a Recruiter candidate's pipeline assignment and optionally its contact stage in a hiring project. | [Tool](/guides/tools/customize-tools) |
+| `update-chat-mute-status` | Mute or unmute a WhatsApp or LinkedIn chat. | [Tool](/guides/tools/customize-tools) |
+| `update-chat-pinned-status` | Pin or unpin a WhatsApp chat. | [Tool](/guides/tools/customize-tools) |
+| `update-chat-read-status` | Mark a WhatsApp or LinkedIn chat read or unread. | [Tool](/guides/tools/customize-tools) |
+| `update-email` | Change one email's read state or replace its Outlook categories. These are mutually exclusive updates so no requested field is silently ignored. | [Tool](/guides/tools/customize-tools) |
+| `update-job-posting` | Partially modify an existing LinkedIn job posting, including Recruiter hiring, compensation, application, and screening settings. | [Tool](/guides/tools/customize-tools) |
+| `update-message` | Replace the text or supported media caption of a WhatsApp or LinkedIn Classic message, subject to provider editing windows. | [Tool](/guides/tools/customize-tools) |
+| `update-own-profile` | Partially update supported LinkedIn, WhatsApp or Instagram profile fields, including LinkedIn skills, location, custom link and open-to-work preferences. | [Tool](/guides/tools/customize-tools) |
+| `update-profile-education` | Partially update an existing LinkedIn education entry. | [Tool](/guides/tools/customize-tools) |
+| `update-profile-experience` | Partially update an existing LinkedIn employment experience. | [Tool](/guides/tools/customize-tools) |
+| `update-profile-picture` | Replace a profile picture for LinkedIn, WhatsApp or Instagram, or a LinkedIn cover picture, with optional LinkedIn image adjustments. | [Tool](/guides/tools/customize-tools) |

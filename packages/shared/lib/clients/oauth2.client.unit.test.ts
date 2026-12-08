@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import { logContextGetter } from '@nangohq/logs';
 
+import { envs } from '../env.js';
 import { assertSafeOAuthUrl, getOAuthSafeHttpAgents } from '../services/proxy/outbound-policy.js';
 import { getFreshOAuth2Credentials, getSimpleOAuth2ClientConfig } from './oauth2.client.js';
 
@@ -117,6 +118,51 @@ describe('getSimpleOAuth2ClientConfig', () => {
         expect(cfg.client.secret).toBe('');
         const authorizeUrl = new AuthorizationCode(cfg).authorizeURL({ redirect_uri: 'https://cb', state: 's' });
         expect(authorizeUrl).not.toContain('MIIEvQIBADAN');
+    });
+
+    // simple-oauth2 joins host and path with `new URL(path, host)`, which can't round-trip a path starting with `//`.
+    describe('protocol-relative paths', () => {
+        const salesforce = makeProvider({
+            token_url: 'https://${connectionConfig.hostname}/services/oauth2/token || https://login.salesforce.com/services/oauth2/token',
+            authorization_url: 'https://${connectionConfig.hostname}/services/oauth2/authorize || https://login.salesforce.com/services/oauth2/authorize'
+        });
+
+        afterEach(() => {
+            envs.NANGO_URL_INTERPOLATION = 'strict';
+        });
+
+        it('rejects a whole-host value with an empty path segment', () => {
+            expect(() => getSimpleOAuth2ClientConfig(makeConfig(), salesforce, { hostname: 'acme.my.salesforce.com//other.example' })).toThrow(
+                'Invalid URL after interpolation'
+            );
+        });
+
+        it('rejects it under NANGO_URL_INTERPOLATION=legacy too', () => {
+            envs.NANGO_URL_INTERPOLATION = 'legacy';
+            expect(() => getSimpleOAuth2ClientConfig(makeConfig(), salesforce, { hostname: 'acme.my.salesforce.com//other.example' })).toThrow(
+                expect.objectContaining({ type: 'provider_host_not_allowed' })
+            );
+        });
+
+        it('rejects a whole URL value whose path starts with //', () => {
+            const zoho = makeProvider({
+                token_url: 'https://accounts.zoho.${connectionConfig.extension}/oauth/v2/token || ${connectionConfig.accounts-server}/oauth/v2/token'
+            });
+            expect(() => getSimpleOAuth2ClientConfig(makeConfig(), zoho, { 'accounts-server': 'https://accounts.zoho.eu//other.example' })).toThrow(
+                expect.objectContaining({ type: 'provider_host_not_allowed' })
+            );
+        });
+
+        it('builds the authorize URL from a whole-host value that carries a scheme', () => {
+            const amazon = makeProvider({
+                token_url: 'https://api.amazon.com/auth/o2/token',
+                authorization_url: 'https://${connectionConfig.domain}/apps/authorize/consent'
+            });
+            const cfg = getSimpleOAuth2ClientConfig(makeConfig(), amazon, { domain: 'https://sellercentral.amazon.com' });
+            const authorizeUrl = new AuthorizationCode(cfg).authorizeURL({ redirect_uri: 'https://cb', state: 's' });
+            expect(new URL(authorizeUrl).host).toBe('sellercentral.amazon.com');
+            expect(new URL(authorizeUrl).pathname).toBe('/apps/authorize/consent');
+        });
     });
 
     describe('zoho token host', () => {
@@ -345,6 +391,80 @@ describe('OAuth2 token generation and refresh', () => {
         const httpLog = (buffer.transport as BufferTransport).buffer.find((msg) => msg.type === 'http');
         expect(httpLog?.response?.code).toBe(504);
         expect(httpLog?.meta?.['body']).toBe('Client request timeout');
+    });
+
+    describe('when the token endpoint answers with an error', () => {
+        function staleConnection(): DBConnectionDecrypted {
+            return {
+                id: 1,
+                environment_id: 1,
+                connection_config: {},
+                credentials: {
+                    type: 'OAUTH2',
+                    access_token: 'stale-access-token',
+                    refresh_token: 'the-refresh-token',
+                    expires_at: new Date(Date.now() - 60_000)
+                }
+            } as unknown as DBConnectionDecrypted;
+        }
+
+        async function refreshAgainst(status: number, contentType: string, body: string) {
+            let result: Awaited<ReturnType<typeof getFreshOAuth2Credentials>> | undefined;
+            let buffer = logContextGetter.getBuffer({ accountId: 1 });
+            await withServer(
+                (_req, res) => {
+                    res.writeHead(status, { 'content-type': contentType });
+                    res.end(body);
+                },
+                async (baseUrl) => {
+                    buffer = logContextGetter.getBuffer({ accountId: 1 });
+                    result = await getFreshOAuth2Credentials({
+                        connection: staleConnection(),
+                        config: makeConfig(),
+                        provider: makeProvider({ token_url: `${baseUrl}/token` }),
+                        logCtx: buffer
+                    });
+                }
+            );
+            const httpLog = (buffer.transport as BufferTransport).buffer.find((msg) => msg.type === 'http');
+            return { result, httpLog };
+        }
+
+        it("logs the provider's own status when it answers with an HTML error page, instead of wreck's 406", async () => {
+            const { result, httpLog } = await refreshAgainst(502, 'text/html', '<html>Bad Gateway</html>');
+
+            expect(result?.success).toBe(false);
+            expect(result?.error?.payload).toStrictEqual({ dataMessage: 'The content-type is not JSON compatible (HTTP 502, text/html)' });
+            expect(httpLog?.response).toStrictEqual({ code: 502, headers: { 'content-type': 'text/html' } });
+        });
+
+        it("still reports a JSON error's body and status as before", async () => {
+            const { result, httpLog } = await refreshAgainst(400, 'application/json', JSON.stringify({ error: 'invalid_grant' }));
+
+            expect(result?.error?.payload).toStrictEqual({ dataMessage: { error: 'invalid_grant' } });
+            expect(httpLog?.response).toStrictEqual({ code: 400, headers: { 'content-type': 'application/json' } });
+        });
+
+        it("adds the provider's status when the error body is empty", async () => {
+            const emptyBody = new Boom.Boom('Response Error: 502 Bad Gateway', {
+                statusCode: 502,
+                data: { res: { statusCode: 502, headers: { 'content-type': 'text/plain' } }, payload: Buffer.alloc(0) }
+            });
+            const createToken = vi
+                .spyOn(AuthorizationCode.prototype, 'createToken')
+                .mockReturnValue({ refresh: () => Promise.reject(emptyBody) } as unknown as AccessToken);
+            onTestFinished(() => createToken.mockRestore());
+            const buffer = logContextGetter.getBuffer({ accountId: 1 });
+
+            const result = await getFreshOAuth2Credentials({
+                connection: staleConnection(),
+                config: makeConfig(),
+                provider: makeProvider({ token_url: 'https://api.example.com/token' }),
+                logCtx: buffer
+            });
+
+            expect(result.error?.payload).toStrictEqual({ dataMessage: 'Response Error: 502 Bad Gateway (HTTP 502, text/plain)' });
+        });
     });
 });
 

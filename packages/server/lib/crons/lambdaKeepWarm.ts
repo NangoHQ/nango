@@ -15,6 +15,9 @@ const logger = getLogger('cron.lambdaKeepWarm');
 
 const cronMinutes = envs.CRON_LAMBDA_KEEP_WARM_EVERY_MINUTES;
 
+// A run can outlast the cron interval, so more than one can be active at once on this pod.
+const inFlight = new Set<{ done: Promise<void>; controller: AbortController }>();
+
 export function lambdaKeepWarmCron(): void {
     if (!useLambdaKeepWarm) {
         logger.info('Lambda keep-warm cron skipped - lambda keep-warm not enabled');
@@ -26,24 +29,72 @@ export function lambdaKeepWarmCron(): void {
     }
 
     cron.schedule(`*/${cronMinutes} * * * *`, () => {
-        (async () => {
-            const start = Date.now();
-            try {
-                await exec();
-            } catch (err) {
-                report(new Error('cron_failed_lambda_keep_warm', { cause: err }));
-            } finally {
-                metrics.duration(metrics.Types.CRON_LAMBDA_KEEP_WARM, Date.now() - start);
-                logger.info('✅ done');
-            }
-        })().catch((err: unknown) => {
-            logger.error('Failed to execute lambdaKeepWarm cron job');
-            report(new Error('cron_failed_lambda_keep_warm', { cause: err }));
-        });
+        void startRun();
     });
 }
 
-export async function exec(): Promise<void> {
+/**
+ * Runs exec() and tracks it as an in-flight run so shutdown can drain it.
+ * Exported for tests; production runs go through the cron schedule.
+ */
+export function startRun(): Promise<void> {
+    const controller = new AbortController();
+    const done = (async () => {
+        const start = Date.now();
+        try {
+            await exec({ signal: controller.signal });
+        } catch (err) {
+            report(new Error('cron_failed_lambda_keep_warm', { cause: err }));
+        } finally {
+            metrics.duration(metrics.Types.CRON_LAMBDA_KEEP_WARM, Date.now() - start);
+            logger.info('✅ done');
+        }
+    })().catch((err: unknown) => {
+        logger.error('Failed to execute lambdaKeepWarm cron job');
+        report(new Error('cron_failed_lambda_keep_warm', { cause: err }));
+    });
+
+    const run = { done, controller };
+    inFlight.add(run);
+    void done.finally(() => inFlight.delete(run));
+    return done;
+}
+
+/**
+ * Called during shutdown, before the pubsub transport is disconnected.
+ * Waits up to `timeoutMs` for in-flight runs to finish, then aborts any still running so they stop publishing.
+ */
+export async function drainLambdaKeepWarm(timeoutMs: number): Promise<void> {
+    const runs = [...inFlight];
+    if (runs.length === 0) {
+        return;
+    }
+    const allDone = Promise.all(runs.map((run) => run.done)).then(() => undefined);
+
+    logger.info('Waiting for in-flight runs to finish', { runs: runs.length, timeoutMs });
+    if (await settlesWithin(allDone, timeoutMs)) {
+        return;
+    }
+
+    logger.warning('In-flight runs did not finish in time, aborting', { runs: runs.length, timeoutMs });
+    runs.forEach((run) => run.controller.abort());
+    // Each loop stops after its current publish; don't let a hung publish block shutdown.
+    await settlesWithin(allDone, 1000);
+}
+
+async function settlesWithin(promise: Promise<void>, ms: number): Promise<boolean> {
+    let timer: NodeJS.Timeout | undefined;
+    const timeout = new Promise<false>((resolve) => {
+        timer = setTimeout(() => resolve(false), ms);
+    });
+    try {
+        return await Promise.race([promise.then(() => true as const), timeout]);
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+export async function exec({ signal }: { signal?: AbortSignal } = {}): Promise<void> {
     const locking = await getLocking();
 
     await tracer.trace<Promise<void>>('nango.server.cron.lambdaKeepWarm', async (span) => {
@@ -51,7 +102,7 @@ export async function exec(): Promise<void> {
         try {
             logger.info('Starting');
 
-            const ttlMs = cronMinutes * 60 * 1000;
+            const ttlMs = envs.CRON_LAMBDA_KEEP_WARM_EVERY_MINUTES * 60 * 1000;
             const lockKey = 'lock:lambdaKeepWarm:cron';
 
             try {
@@ -60,6 +111,10 @@ export async function exec(): Promise<void> {
                 logger.info('Could not acquire lock, skipping');
                 return;
             }
+
+            // Free plans are only kept warm while the account is new, or while one of the environment's connections recently ran a function.
+            const createdAfter = new Date(Date.now() - envs.LAMBDA_KEEP_WARM_ACCOUNT_AGE_MS);
+            const executedAfter = new Date(Date.now() - envs.LAMBDA_KEEP_WARM_EXECUTION_WINDOW_MS);
 
             const rows = await db.readOnly
                 .select<{ account_id: number; id: number; plan_name: DBPlan['name']; is_production: DBEnvironment['is_production'] }[]>(
@@ -70,15 +125,30 @@ export async function exec(): Promise<void> {
                 )
                 .from<DBEnvironment>('_nango_environments')
                 .join('plans', 'plans.account_id', '_nango_environments.account_id')
+                .join('_nango_accounts', '_nango_accounts.id', '_nango_environments.account_id')
                 .where('_nango_environments.deleted', false)
                 .where('plans.lambda_tenant_isolation', true)
                 .where((b) => {
                     b.whereNot('plans.name', 'free').orWhere((b2) => {
-                        b2.where('plans.name', 'free').where('plans.trial_end_at', '>', db.readOnly.fn.now());
+                        b2.where('plans.name', 'free').where((b3) => {
+                            b3.where('_nango_accounts.created_at', '>', createdAfter).orWhereExists(
+                                db.readOnly
+                                    .select(db.readOnly.raw('1'))
+                                    .from('_nango_connections as c')
+                                    .whereRaw('c.environment_id = _nango_environments.id')
+                                    .whereNull('c.deleted_at')
+                                    .where('c.last_execution_at', '>', executedAfter)
+                            );
+                        });
                     });
                 });
 
-            for (const row of rows) {
+            for (const [i, row] of rows.entries()) {
+                if (signal?.aborted) {
+                    logger.warning('Aborted, skipping remaining environments', { published: i, skipped: rows.length - i });
+                    span.setTag('aborted', true);
+                    break;
+                }
                 const res = await pubsub.publisher.publish({
                     subject: 'lambda_keep_warm',
                     type: 'lambda_keep_warm.invoke',

@@ -1,3 +1,37 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-companies` | Make the connected company's identity, legal profile, departments, and offices available as a replicated company record. | [Sync](/guides/syncs/sync-functions) |
+| `sync-deductions` | Make connected-company deduction configurations available as replicated records with exact normalized amounts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-members` | Make connected-company member directory records, manager references, and employment dates available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payrolls` | Make company payroll identities, debit/payment dates, and monetary totals available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-paystubs` | Make company paystubs, payroll/member associations, earnings, deductions, contributions, and minute totals available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-time-off-policies` | Make connected-company time off policy definitions and lifecycle dates available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-time-off-requests` | Make company time off request records, lifecycle states, quantities, and review notes available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `batch-cancel-deductions` | Cancel up to 25 existing deductions in one native batch. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-deductions` | Create up to 25 member payroll deductions in one native batch and return the provider's item outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-deductions` | Replace editable configurations for up to 25 existing deductions in one native batch. | [Tool](/guides/tools/customize-tools) |
+| `cancel-deduction` | Cancel one existing payroll deduction in the connected company. | [Tool](/guides/tools/customize-tools) |
+| `create-deduction` | Create a payroll deduction for one connected-company member. | [Tool](/guides/tools/customize-tools) |
+| `create-time-off-balance-report` | Start generation of a time off balance report and return its report ID without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `download-oauth-application-image` | Download the exact bytes of a named OAuth application's image. | [Tool](/guides/tools/customize-tools) |
+| `exchange-oauth-token` | Exchange an authorization code, the configured application's client credentials, or an explicitly supplied refresh token for OAuth tokens. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get the connected company's identity, contact information, departments, and offices. | [Tool](/guides/tools/customize-tools) |
+| `get-company-bank-account` | Get the connected company's bank name, account type, account-number tail, and routing number. | [Tool](/guides/tools/customize-tools) |
+| `get-company-business-info` | Get the connected company's verified officers and business registration identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-member` | Get one connected-company member's profile, contact details, employment, and compensation fields available under the connection's grants. | [Tool](/guides/tools/customize-tools) |
+| `get-member-tax-id` | Get a domestic connected-company member's US Social Security number. International member types are not supported by this endpoint. | [Tool](/guides/tools/customize-tools) |
+| `get-paystub` | Get one paystub with earnings, employee deductions, employer contributions, and worked minutes. | [Tool](/guides/tools/customize-tools) |
+| `get-time-off-balance-report` | Get a time off balance report's current status and any available balance records. | [Tool](/guides/tools/customize-tools) |
+| `list-company-custom-fields` | List the connected company's custom field definitions, labels, cardinalities, and selection options. | [Tool](/guides/tools/customize-tools) |
+| `list-deductions` | List one page of company deductions, optionally filtered by member, type, frequency, or description. | [Tool](/guides/tools/customize-tools) |
+| `list-member-custom-field-values` | List recorded custom field values for one connected-company member. | [Tool](/guides/tools/customize-tools) |
+| `list-members` | List one page of connected-company members with optional lifecycle and update-date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-payroll-fees` | List one page of fees associated with a company payroll. | [Tool](/guides/tools/customize-tools) |
+| `list-payroll-paystubs` | List one page of paystub summaries for a connected-company payroll. | [Tool](/guides/tools/customize-tools) |
+| `list-payrolls` | List one page of company payrolls for a processing-date range, including financial totals. | [Tool](/guides/tools/customize-tools) |
+| `list-time-off-policies` | List one page of connected-company time off policies, optionally filtered by active or inactive status. | [Tool](/guides/tools/customize-tools) |
+| `list-time-off-requests` | List one page of time off requests by date range, optionally filtered by member, policy, or status. | [Tool](/guides/tools/customize-tools) |
+| `revoke-oauth-token` | Revoke a supplied access or refresh token issued to the configured OAuth application. | [Tool](/guides/tools/customize-tools) |
+| `update-deduction` | Replace one deduction's editable configuration while retaining its identity and member association. | [Tool](/guides/tools/customize-tools) |

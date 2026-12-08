@@ -33,8 +33,8 @@ describe('authHtml', () => {
             expect(res.status).toHaveBeenCalledWith(200);
             expect(res.set).toHaveBeenCalledWith('Content-Type', 'text/html');
             const html = getSentHtml();
-            expect(html).toContain('Successful connection');
-            expect(html).not.toContain('Connection failed');
+            expect(html).toContain('You’re signed in');
+            expect(html).not.toContain('Couldn’t finish signing in');
         });
 
         it('should include setTimeout self-close fallback on success', () => {
@@ -68,8 +68,8 @@ describe('authHtml', () => {
             authHtml({ res, error: 'token_exchange_failed' });
             expect(res.status).toHaveBeenCalledWith(400);
             const html = getSentHtml();
-            expect(html).toContain('Connection failed');
-            expect(html).not.toContain('Successful connection');
+            expect(html).toContain('Couldn’t finish signing in');
+            expect(html).not.toContain('You’re signed in');
         });
 
         it('should NOT include setTimeout self-close on error', () => {
@@ -105,7 +105,7 @@ describe('authHtml', () => {
             // Provider error in query → treated as error even without server error param
             expect(res.status).toHaveBeenCalledWith(200); // no server error → 200, but content shows error
             const html = getSentHtml();
-            expect(html).toContain('Connection failed');
+            expect(html).toContain('Couldn’t finish signing in');
             expect(html).toContain('access_denied');
             expect(html).toContain('User denied access');
         });
