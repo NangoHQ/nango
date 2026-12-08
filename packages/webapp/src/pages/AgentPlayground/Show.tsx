@@ -27,6 +27,7 @@ import { useMeta } from '@/hooks/useMeta';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useUser } from '@/hooks/useUser';
 import DashboardLayout from '@/layout/DashboardLayout';
+import { returnsToGettingStarted, returnToGettingStartedState } from '@/pages/GettingStarted/returnToGettingStarted';
 import { useStore } from '@/store';
 import { deleteAgentPlaygroundChat, openAgentPlaygroundChat, saveAgentPlaygroundChat } from '@/store/agentPlaygroundChat';
 import { analyticsSessionHeaders, track } from '@/utils/analytics';
@@ -71,7 +72,10 @@ export const AgentPlayground: React.FC = () => {
     useEffect(() => {
         if (readPlaygroundDraft(location.state) !== undefined) {
             // Clears the draft, so a reload doesn't open another new chat with it.
-            void navigate(location.pathname + location.search, { replace: true, state: null });
+            void navigate(location.pathname + location.search, {
+                replace: true,
+                state: returnsToGettingStarted(location.state) ? returnToGettingStartedState() : null
+            });
         }
     }, [location, navigate]);
 
