@@ -119,11 +119,14 @@ export const FunctionDetailsPanel: React.FC<FunctionDetailsPanelProps> = ({ fn: 
                     {fn.implementation && (
                         <FunctionMetadataItem label="Type">
                             <div className="flex items-center gap-2">
-                                <span className="type-label-sm text-text-default">{fn.implementation === 'tool' ? 'Tool' : 'Action'}</span>
+                                <span className="type-label-sm text-text-default">
+                                    {fn.implementation === 'tool' ? 'Tool' : 'Action'}
+                                    {fn.implementation === 'action' && isOwn && <span className="text-text-secondary"> (deprecated)</span>}
+                                </span>
                                 {fn.implementation === 'action' && isOwn && (
                                     <LinkButton asChild size="sm">
                                         <a href={MIGRATE_FROM_ACTIONS_URL} target="_blank" rel="noreferrer">
-                                            Deprecated, migrate to a tool <ArrowUpRight />
+                                            Migrate to a tool <ArrowUpRight />
                                         </a>
                                     </LinkButton>
                                 )}
