@@ -26713,6 +26713,31 @@ llmwhisperer:
             pattern: '^[A-Za-z0-9_-]+$'
             doc_section: '#step-2-copy-your-api-key'
 
+lobstr-io:
+    display_name: lobstr.io
+    categories:
+        - dev-tools
+        - search
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.lobstr.io
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v2/balance
+    docs: https://nango.dev/docs/api-integrations/lobstr-io
+    docs_connect: https://nango.dev/docs/api-integrations/lobstr-io/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your lobstr.io API key.
+            example: 1a2b********************************3c4d
+            pattern: '^[0-9a-f]{40}$'
+            doc_section: '#step-1-copy-your-api-key'
+
 logo-dev:
     display_name: Logo.dev
     categories:

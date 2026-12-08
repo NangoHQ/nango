@@ -1,0 +1,99 @@
+---
+title: 'lobstr.io'
+sidebarTitle: 'lobstr.io'
+description: 'Integrate your application with the lobstr.io API'
+---
+
+lobstr.io ([lobstr.io](https://www.lobstr.io/?utm_source=nango&utm_medium=integration)) is a web data API for AI agents and code. One call returns structured records from a website as JSON, with the same fields every time: places and reviews on Google Maps, hotels on Booking.com, homes, products, news, posts and profiles on X, and more.
+
+## 🚀 Quickstart
+
+Connect to lobstr.io with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to [Integrations](https://app.nango.dev/dev/integrations) -> _Configure New Integration_ -> _lobstr.io_.
+    </Step>
+    <Step id="authorize-lobstr-io" title="Authorize lobstr.io">
+    Go to [Connections](https://app.nango.dev/dev/connections) -> _Add Test Connection_ -> _lobstr.io_ -> enter your API key and click _Authorize_. See the [connect guide](/api-integrations/lobstr-io/connect) for how to obtain a key.
+    </Step>
+    <Step id="call-lobstr-io-api" title="Call the lobstr.io API">
+    Let's make your first request to the lobstr.io API (search places on Google Maps). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), [integration ID](https://app.nango.dev/dev/integrations), and [connection ID](https://app.nango.dev/dev/connections):
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl -X POST "https://api.nango.dev/proxy/v2/run" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>" \
+              -H "Content-Type: application/json" \
+              -d '{"source": "google_maps", "operation": "places/search", "options": {"query": "bakeries in Austin, TX"}, "limit": 3}'
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.post({
+            endpoint: '/v2/run',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>',
+            data: {
+                source: 'google_maps',
+                operation: 'places/search',
+                options: { query: 'bakeries in Austin, TX' },
+                limit: 3
+            }
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+
+
+    </Tabs>
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the [Logs](https://app.nango.dev/dev/logs) tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-nango" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+
+        To obtain your own credentials, follow the connect guide linked below.
+    </Step>
+</Steps>
+
+## 📚 lobstr.io integration guides
+
+Nango maintained guides for common use cases.
+
+- [How do I link my lobstr.io account?](/api-integrations/lobstr-io/connect)  
+Connect your lobstr.io account using your API key.
+
+Official docs: [lobstr.io API reference](https://docs.lobstr.io/?utm_source=nango&utm_medium=integration)
+
+## 🧩 Pre-built syncs & tools for lobstr.io
+
+Enable them in your dashboard. [Extend and customize](/guides/platform/functions/functions-guide#extend-a-template) to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/lobstr-io/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- Every operation runs through one route, `POST /v2/run`. `GET /v2/catalog?q=` lists the operations with their options and price, and needs no key.
+- A call returns one page of records. When the answer's `next` is not `null`, send it back as the body of the next `POST /v2/run` to get the following page.
+- Each page costs the credits its operation states. An empty page and a failed call cost nothing. `GET /v2/balance` returns the credits left.
+- Each plan runs a set number of calls at once, 1 on the free plan. One more returns `429` `concurrency_limit` with `retry_after`.
+
+---
