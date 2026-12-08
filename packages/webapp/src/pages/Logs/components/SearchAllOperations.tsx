@@ -247,7 +247,13 @@ export const SearchAllOperations: React.FC<Props> = ({
             );
         }
     });
-    const hasNewer = scrolledLive && head ? countNewer(head.data, flatData) > 0 : false;
+    const [jumpingToTop, setJumpingToTop] = useState(false);
+    useEffect(() => {
+        if (isScrollTop || !isLive) {
+            setJumpingToTop(false);
+        }
+    }, [isScrollTop, isLive]);
+    const hasNewer = !jumpingToTop && scrolledLive && head ? countNewer(head.data, flatData) > 0 : false;
 
     const pendingIds = useMemo(() => unfinishedIds(flatData).slice(0, 500), [flatData]);
     const { data: refreshed } = useQuery({
@@ -265,6 +271,7 @@ export const SearchAllOperations: React.FC<Props> = ({
 
     const scrollToTop = useCallback(() => {
         if (tableContainerRef.current) {
+            setJumpingToTop(true);
             scrollToTopQuickly(tableContainerRef.current);
         }
     }, []);
