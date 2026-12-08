@@ -243,7 +243,7 @@ export const SearchAllOperations: React.FC<Props> = ({
     }, [refreshed, queryKey]);
 
     const scrollToTop = useCallback(() => {
-        tableContainerRef.current?.scrollTo({ top: 0 });
+        tableContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
     }, []);
 
     const totalOperations = data?.pages?.[0]?.pagination.total ?? 0;
@@ -359,12 +359,12 @@ export const SearchAllOperations: React.FC<Props> = ({
         <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto" ref={tableContainerRef} onScroll={(e) => fetchMoreOnBottomReached(e.currentTarget)}>
             {showMessage && <ListStateMessage state={listState} onRetry={() => void refetch()} />}
             <div className="sticky top-12 z-20 flex h-0 justify-center" aria-live="polite">
-                {hasNewer && (
+                <div className={`h-fit transition-[opacity,visibility] duration-200 ease-in-out ${hasNewer ? 'visible opacity-100' : 'invisible opacity-0'}`}>
                     <Button size="sm" variant="outline-filled" onClick={scrollToTop}>
                         <ArrowUp />
                         New operations
                     </Button>
-                )}
+                </div>
             </div>
             {!showMessage && (
                 <Table columns={gridTemplate}>
