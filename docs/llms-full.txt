@@ -16653,6 +16653,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `konnektive` | Konnektive | BASIC | [docs](https://nango.dev/docs/api-integrations/konnektive.md) | [connect](https://nango.dev/docs/api-integrations/konnektive/connect.md) |  | crm, e-commerce |
 | `kraken-io` | Kraken.io | BASIC | [docs](https://nango.dev/docs/api-integrations/kraken-io.md) | [connect](https://nango.dev/docs/api-integrations/kraken-io/connect.md) |  | other |
 | `krea-ai` | Krea | API_KEY | [docs](https://nango.dev/docs/api-integrations/krea-ai.md) | [connect](https://nango.dev/docs/api-integrations/krea-ai/connect.md) |  | design |
+| `kudosity` | Kudosity | API_KEY | [docs](https://nango.dev/docs/api-integrations/kudosity.md) | [connect](https://nango.dev/docs/api-integrations/kudosity/connect.md) |  | communication, marketing |
 | `kustomer` | Kustomer | API_KEY | [docs](https://nango.dev/docs/integrations/all/kustomer.md) |  |  | crm |
 | `lagrowthmachine` | La Growth Machine | API_KEY | [docs](https://nango.dev/docs/integrations/all/lagrowthmachine.md) | [connect](https://nango.dev/docs/integrations/all/lagrowthmachine/connect.md) |  | marketing |
 | `langfuse` | Langfuse | BASIC | [docs](https://nango.dev/docs/api-integrations/langfuse.md) | [connect](https://nango.dev/docs/api-integrations/langfuse/connect.md) |  | analytics, dev-tools |
