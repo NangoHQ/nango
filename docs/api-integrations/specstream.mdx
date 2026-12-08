@@ -68,7 +68,7 @@ Official docs: [SpecStream API reference](https://specstream.ai/docs/api)
 
 ## API gotchas
 
-- Web search is `GET /v1/web-search?q=<QUERY>`. It returns up to 10 results, each with its source page. Add `speed=fast` for the fast tier.
+- Web search is `GET /v1/web-search?q=<QUERY>`. It returns 10 results by default (set `num` up to 100, or 200 with `images=true`), each with its source page. Add `speed=fast` for the fast tier.
 - Page reading is `POST /v1/extract` with a JSON body such as `{"urls": ["<URL>"], "format": "markdown"}`. It reads up to 20 URLs a call. A page with no text is not charged.
 - Searches and pages are charged to the SpecStream account of the API key. `GET /v1/me` is free.
 - A missing or rejected key returns `401` with an `error.code` such as `missing_api_key` or `invalid_token`.
