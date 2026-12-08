@@ -6,7 +6,6 @@ on:
             - master
         paths:
             - packages/providers/providers.yaml
-            - docs/integrations/all/*.mdx
             - docs/api-integrations/*.mdx
     workflow_dispatch:
         inputs:
