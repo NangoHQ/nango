@@ -32052,7 +32052,6 @@ openai-admin:
             headers:
                 content-type: application/json
             endpoints:
-                # Accepts any valid key, including admin keys restricted without api.management.read
                 - /v1/me
         retry:
             after:
@@ -32064,7 +32063,6 @@ openai-admin:
             type: string
             title: Admin Key
             description: The Admin API key for your OpenAI account
-            # /v1/me also accepts project keys, so only admin keys pass
             pattern: '^sk-admin-[A-Za-z0-9_-]+$'
             example: sk-admin-RQaj*****************************j8A
             doc_section: '#step-1-create-your-admin-key'
