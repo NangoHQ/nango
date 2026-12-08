@@ -97,6 +97,20 @@ describe('IntegrationsList', () => {
         await expect.element(page.getByText('Check the spelling, or clear the search to see every app.')).toBeInTheDocument();
     });
 
+    it('keeps the search field full height when the list scrolls', async () => {
+        const many = Array.from({ length: 30 }, (_, i) => ({
+            ...integrationsListResponse.data[i % integrationsListResponse.data.length],
+            unique_key: `app-${i}`,
+            display_name: `App ${i}`
+        }));
+        vi.mocked(getIntegrations).mockResolvedValue({ data: many } as typeof integrationsListResponse);
+        await renderApp({ route: '/integrations' });
+        await expect.element(page.getByRole('heading', { name: TITLE })).toBeInTheDocument();
+
+        const group = page.getByRole('searchbox', { name: 'Search apps' }).element().closest('[data-slot=input-group]');
+        expect(group?.getBoundingClientRect().height).toBe(32);
+    });
+
     it('shows the empty state when the environment has no integrations', async () => {
         vi.mocked(getIntegrations).mockResolvedValue({ data: [] });
         const { container } = await renderApp({ route: '/integrations' });
