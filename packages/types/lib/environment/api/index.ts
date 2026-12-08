@@ -7,7 +7,7 @@ import type { ApiEnvironmentVariable } from '../variable/api.js';
 import type { WebhookSettings } from './webhook.js';
 import type { Merge } from 'type-fest';
 
-export type ApiEnvironment = Merge<DBEnvironment, { callback_url: string } & ApiTimestamps>;
+export type ApiEnvironment = Merge<DBEnvironment, { callback_url: string; default_callback_url: string } & ApiTimestamps>;
 
 export type ApiWebhooks = Omit<DBExternalWebhook, 'id' | 'environment_id' | 'created_at' | 'updated_at'>;
 
@@ -149,7 +149,7 @@ export type PatchEnvironment = ApiEndpoint<{
     Body: {
         name?: string | undefined;
         is_production?: boolean | undefined;
-        callback_url?: string | undefined;
+        callback_url?: string | null | undefined;
         hmac_key?: string | undefined;
         hmac_enabled?: boolean | undefined;
         slack_notifications?: boolean | undefined;

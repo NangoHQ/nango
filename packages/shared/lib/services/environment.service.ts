@@ -60,7 +60,7 @@ export type UpdateEnvironmentSettings = {
     environmentUuid: string;
     name?: string;
     isProduction?: boolean;
-    callbackUrl?: string;
+    callbackUrl?: string | null;
     hmacKey?: string;
     hmacEnabled?: boolean;
     slackNotifications?: boolean;
