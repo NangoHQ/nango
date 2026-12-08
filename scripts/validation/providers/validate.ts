@@ -77,8 +77,7 @@ console.log('✅ JSON schema valid');
 
 // Check if files exist
 console.log('Checking values...');
-const docsPath = path.join(__dirname, '../../../docs/integrations/all');
-const updatedDocsPath = path.join(__dirname, '../../../docs/api-integrations');
+const docsPath = path.join(__dirname, '../../../docs/api-integrations');
 const svgPath = path.join(__dirname, '../../../packages/webapp/public/images/template-logos');
 
 // store a global flag so we don't stop at first error
@@ -102,18 +101,14 @@ console.log('✅ All providers are valid');
 function validateProvider(providerKey: string, provider: ExtendedProvider) {
     const filename = provider.docs?.split('/').slice(-1)[0]; // filename could be different from providerConfigKey
     const mdx = path.join(docsPath, `${filename}.mdx`);
-    const updatedMdx = path.join(updatedDocsPath, `${filename}.mdx`);
     const svg = path.join(svgPath, `${providerKey}.svg`);
     const connectMdx = path.join(docsPath, `${providerKey}/connect.mdx`);
-    const updatedConnectMdx = path.join(updatedDocsPath, `${filename}/connect.mdx`);
+    const filenameConnectMdx = path.join(docsPath, `${filename}/connect.mdx`);
     let hasValidConnect = false;
     const headers = new Set<string>();
 
-    // Check if provider exists in docs/integrations/all folder
-    const providerFolder = path.join(docsPath, providerKey);
-    const providerExistsInDocs = fs.existsSync(providerFolder);
+    const providerExistsInDocs = fs.existsSync(path.join(docsPath, providerKey, 'connect.mdx'));
 
-    // Only validate docs and docs_connect if provider exists in docs folder
     if (providerExistsInDocs && !['OAUTH1', 'OAUTH2', 'OAUTH2CC'].includes(provider.auth_mode)) {
         if (!provider.docs_connect) {
             console.error(chalk.red('error'), chalk.blue(providerKey), `does not have a "docs_connect" property defined`);
@@ -125,7 +120,7 @@ function validateProvider(providerKey: string, provider: ExtendedProvider) {
         }
     }
 
-    if (!fs.existsSync(mdx) && !fs.existsSync(updatedMdx)) {
+    if (!fs.existsSync(mdx)) {
         console.error(chalk.red('error'), chalk.blue(providerKey), `Documentation file not found`);
         console.error(`Expected file: ${mdx}`);
         error = true;
@@ -138,14 +133,14 @@ function validateProvider(providerKey: string, provider: ExtendedProvider) {
     let connectMdxPath: string | null = null;
     if (provider.docs_connect) {
         const connectMdxExists = fs.existsSync(connectMdx);
-        const updatedConnectMdxExists = fs.existsSync(updatedConnectMdx);
-        if (!connectMdxExists && !updatedConnectMdxExists) {
+        const filenameConnectMdxExists = fs.existsSync(filenameConnectMdx);
+        if (!connectMdxExists && !filenameConnectMdxExists) {
             console.error(chalk.red('error'), chalk.blue(providerKey), `Connect.mdx file not found`);
-            console.error(`Expected file: ${connectMdx} or ${updatedConnectMdx}`);
+            console.error(`Expected file: ${connectMdx} or ${filenameConnectMdx}`);
             error = true;
         } else {
             hasValidConnect = true;
-            connectMdxPath = connectMdxExists ? connectMdx : updatedConnectMdx;
+            connectMdxPath = connectMdxExists ? connectMdx : filenameConnectMdx;
             const content = fs.readFileSync(connectMdxPath).toString();
             const matched = content.matchAll(/^[#]+\sStep[a-zA-Z0-9:()._ -]+$/gim);
             for (const match of matched) {
