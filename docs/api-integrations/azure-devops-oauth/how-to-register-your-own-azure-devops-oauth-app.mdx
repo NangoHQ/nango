@@ -47,7 +47,7 @@ This guide shows you how to register an app with Microsoft Entra ID to obtain yo
 - This integration uses Microsoft Entra ID OAuth, not the deprecated Azure DevOps OAuth apps, which no longer accept new registrations.
 - The default scope `499b84ac-1321-427f-aa17-267ca6975798/.default` grants the delegated permissions configured on your app registration. To request specific scopes instead, prefix each one with the Azure DevOps resource ID, for example `499b84ac-1321-427f-aa17-267ca6975798/vso.work`.
 - A single token can't hold scopes for both Azure DevOps and another resource such as Microsoft Graph. Use a separate integration for Microsoft Graph.
-- Microsoft Entra apps don't support personal Microsoft accounts (MSA) for the Azure DevOps resource yet. To connect those users, use the [Azure DevOps](/integrations/all/azure-devops) integration with a personal access token.
+- Microsoft Entra apps don't support personal Microsoft accounts (MSA) for the Azure DevOps resource yet. To connect those users, use the [Azure DevOps](/api-integrations/azure-devops) integration with a personal access token.
 - OAuth works with Azure DevOps Services only, not Azure DevOps Server.
 
 For more details, see [Build Azure DevOps integrations with Microsoft Entra OAuth apps](https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/entra-oauth).
