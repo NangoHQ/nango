@@ -184,6 +184,22 @@ const sandboxTokenOnly: RequestHandler = (_req, res, next) => {
     next();
 };
 
+const connectUiOrigin = new URL(connectUrl).origin;
+
+function getRequestSource(req: Request): 'connect_ui' | 'cli' | 'node_sdk' | 'other' {
+    if (req.get('origin') === connectUiOrigin) {
+        return 'connect_ui';
+    }
+    const userAgent = req.get('user-agent') ?? '';
+    if (userAgent.startsWith('nango-cli/')) {
+        return 'cli';
+    }
+    if (userAgent.startsWith('nango-node-client/')) {
+        return 'node_sdk';
+    }
+    return 'other';
+}
+
 function trackDeprecatedPublicEndpoint(endpoint: string, isInternal?: (req: Request) => boolean): RequestHandler {
     return (req, res, next) => {
         const { account, environment } = res.locals as RequestLocals;
@@ -192,6 +208,7 @@ function trackDeprecatedPublicEndpoint(endpoint: string, isInternal?: (req: Requ
                 accountId: account.id,
                 environmentId: environment.id,
                 endpoint,
+                source: getRequestSource(req),
                 ...(isInternal && { internal: isInternal(req) ? 'true' : 'false' })
             });
         }
