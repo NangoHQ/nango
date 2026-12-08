@@ -14,7 +14,6 @@ export { getProvider, getProviders } from '@nangohq/providers';
 const logger = getLogger('providers');
 const envs = parseEnvs(ENVS);
 
-// Without a timeout, a stalled fetch held Lambda runs for ~5 minutes. Not applied to the runner's startup load.
 const PROVIDERS_FETCH_TIMEOUT_MS = 5_000;
 
 let polling = false;
