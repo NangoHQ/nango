@@ -32067,7 +32067,7 @@ one-drive-personal:
     docs: https://nango.dev/docs/api-integrations/one-drive-personal
 
 one-note:
-    display_name: One Note
+    display_name: OneNote
     nango_managed_app: true
     categories:
         - productivity

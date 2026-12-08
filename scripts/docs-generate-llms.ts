@@ -419,7 +419,7 @@ function stripMdxBoilerplate(content: string): string {
                 return true;
             }
 
-            return inCodeFence || !/^import\s/.test(line);
+            return inCodeFence || !(/^import\s/.test(line) || /^\s*\{\/\*((?!\*\/).)*\*\/\}\s*$/.test(line));
         })
         .join('\n')
         .trim();
