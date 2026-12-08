@@ -2355,7 +2355,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-ads/syncs/accessible-customers/c8a517cfcc63b4f7c2b17179101e2226da9cf63961bd16f6c65e048e0408e831.cjs",
+                "ts": "templates-zero/google-ads/syncs/accessible-customers/c8a517cfcc63b4f7c2b17179101e2226da9cf63961bd16f6c65e048e0408e831.ts"
+            }
         },
         {
             "type": "sync",
@@ -2436,7 +2440,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-ads/syncs/ad-group-ads/ba603faadbb445dda3f228cfb01771211c434db91095f0143fac01242eb3ccf5.cjs",
+                "ts": "templates-zero/google-ads/syncs/ad-group-ads/ba603faadbb445dda3f228cfb01771211c434db91095f0143fac01242eb3ccf5.ts"
+            }
         },
         {
             "type": "sync",
@@ -2530,7 +2538,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-ads/syncs/ad-groups/27b1f25f368809d76500c6e4d514514d2abea60f71c91436acf48b5616e48e8c.cjs",
+                "ts": "templates-zero/google-ads/syncs/ad-groups/27b1f25f368809d76500c6e4d514514d2abea60f71c91436acf48b5616e48e8c.ts"
+            }
         },
         {
             "type": "sync",
@@ -2615,7 +2627,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-ads/syncs/campaign-budgets/dc0b1043148303b198b4028f22e80046ce24254bcb246e845dd1e2ac39551a4f.cjs",
+                "ts": "templates-zero/google-ads/syncs/campaign-budgets/dc0b1043148303b198b4028f22e80046ce24254bcb246e845dd1e2ac39551a4f.ts"
+            }
         },
         {
             "type": "sync",
@@ -2698,7 +2714,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-ads/syncs/campaign-criteria/ca7271babfbcdd18bf74d9ce7ba40def6ac9d615821144c726c84b836f523beb.cjs",
+                "ts": "templates-zero/google-ads/syncs/campaign-criteria/ca7271babfbcdd18bf74d9ce7ba40def6ac9d615821144c726c84b836f523beb.ts"
+            }
         },
         {
             "type": "sync",
@@ -2790,7 +2810,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-ads/syncs/campaigns/01b9b361a6a2ddc40047e546118546dad8154515aa0f58f12b4dcb24c5aa4ced.cjs",
+                "ts": "templates-zero/google-ads/syncs/campaigns/01b9b361a6a2ddc40047e546118546dad8154515aa0f58f12b4dcb24c5aa4ced.ts"
+            }
         },
         {
             "type": "sync",
@@ -2900,7 +2924,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-ads/syncs/conversion-actions/af4eb57716949fb1c6bc9d6f16282f17057070a06b1311689d0bff1862b9364b.cjs",
+                "ts": "templates-zero/google-ads/syncs/conversion-actions/af4eb57716949fb1c6bc9d6f16282f17057070a06b1311689d0bff1862b9364b.ts"
+            }
         },
         {
             "type": "sync",
@@ -2989,7 +3017,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-ads/syncs/keyword-criteria/8dc9ea4f14d7552c947733b26a8ffe8248a26f6a6c0dcc1859b1a908a57f4467.cjs",
+                "ts": "templates-zero/google-ads/syncs/keyword-criteria/8dc9ea4f14d7552c947733b26a8ffe8248a26f6a6c0dcc1859b1a908a57f4467.ts"
+            }
         }
     ],
     "onEventScripts": {

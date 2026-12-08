@@ -191,7 +191,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fillout/syncs/sync-forms/eb4529ae6583db1c5a2f9319600770922bbf153f974d48dadd5d2b28db7c9886.cjs",
+                "ts": "templates-zero/fillout/syncs/sync-forms/eb4529ae6583db1c5a2f9319600770922bbf153f974d48dadd5d2b28db7c9886.ts"
+            }
         },
         {
             "type": "sync",
@@ -588,7 +592,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fillout/syncs/sync-submissions/8b2377315bfc4c3fa72503edae77d056c23ebf53a8efd2cfb9a788a4ca6fb6e1.cjs",
+                "ts": "templates-zero/fillout/syncs/sync-submissions/8b2377315bfc4c3fa72503edae77d056c23ebf53a8efd2cfb9a788a4ca6fb6e1.ts"
+            }
         }
     ],
     "onEventScripts": {

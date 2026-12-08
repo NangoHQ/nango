@@ -108,7 +108,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/rocketreach/syncs/sync-companies/e54f3eec3a88ccebf77e6140beaab740971051fbfe8a9b5df7848c2eb0ac4e32.cjs",
+                "ts": "templates-zero/rocketreach/syncs/sync-companies/e54f3eec3a88ccebf77e6140beaab740971051fbfe8a9b5df7848c2eb0ac4e32.ts"
+            }
         },
         {
             "type": "sync",
@@ -305,7 +309,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/rocketreach/syncs/sync-people/123c0dc774a22cf3b37a7a9942b483451353420b39d1e1dd175e5a84dabdd20c.cjs",
+                "ts": "templates-zero/rocketreach/syncs/sync-people/123c0dc774a22cf3b37a7a9942b483451353420b39d1e1dd175e5a84dabdd20c.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -9295,7 +9295,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/github/syncs/commits/a7cade0eb3b31b5e73fdaa64767baebd976c763b9313235bd74f41a7351672ab.cjs",
+                "ts": "templates-zero/github/syncs/commits/a7cade0eb3b31b5e73fdaa64767baebd976c763b9313235bd74f41a7351672ab.ts"
+            }
         },
         {
             "type": "sync",
@@ -9493,7 +9497,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/github/syncs/issues/5d0926d7960eecbc48b20813cf6d478f173e8b8a3705f360b62b9b53ad65eb85.cjs",
+                "ts": "templates-zero/github/syncs/issues/5d0926d7960eecbc48b20813cf6d478f173e8b8a3705f360b62b9b53ad65eb85.ts"
+            }
         },
         {
             "type": "sync",
@@ -9574,7 +9582,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/github/syncs/list-files/a0b94ee59e3788393d0d4f45dc85bb247f1e6a587d6ab1e07f51228fb247f35d.cjs",
+                "ts": "templates-zero/github/syncs/list-files/a0b94ee59e3788393d0d4f45dc85bb247f1e6a587d6ab1e07f51228fb247f35d.ts"
+            }
         },
         {
             "type": "sync",
@@ -9791,7 +9803,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/github/syncs/pull-requests/828a112752254e2a3f1bbd0bfebd3ef30a4f7fff14b35780f07eeabe474c6057.cjs",
+                "ts": "templates-zero/github/syncs/pull-requests/828a112752254e2a3f1bbd0bfebd3ef30a4f7fff14b35780f07eeabe474c6057.ts"
+            }
         },
         {
             "type": "sync",
@@ -9916,7 +9932,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/github/syncs/releases/fade3f5a0ca08417e913e8f4d40f3945d93778a1bd1ef146d4daac40a2c73da7.cjs",
+                "ts": "templates-zero/github/syncs/releases/fade3f5a0ca08417e913e8f4d40f3945d93778a1bd1ef146d4daac40a2c73da7.ts"
+            }
         },
         {
             "type": "sync",
@@ -10047,7 +10067,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/github/syncs/repositories/36df89150dd8fa23f885f5ef9e4e01de9f10a3a2d835661a823e1c78b9fba11f.cjs",
+                "ts": "templates-zero/github/syncs/repositories/36df89150dd8fa23f885f5ef9e4e01de9f10a3a2d835661a823e1c78b9fba11f.ts"
+            }
         },
         {
             "type": "sync",
@@ -10138,7 +10162,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/github/syncs/repository-files/05f552297d4c1f3931ea7f36c6c147e4bd82bbcd398276ffae30f7528f75fcd2.cjs",
+                "ts": "templates-zero/github/syncs/repository-files/05f552297d4c1f3931ea7f36c6c147e4bd82bbcd398276ffae30f7528f75fcd2.ts"
+            }
         },
         {
             "type": "sync",
@@ -10276,7 +10304,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/github/syncs/workflow-runs/fef5810f8afbe1ea12943eb1eac67aa1397a1aeaac06c47bd73a8e2de8d5f6cd.cjs",
+                "ts": "templates-zero/github/syncs/workflow-runs/fef5810f8afbe1ea12943eb1eac67aa1397a1aeaac06c47bd73a8e2de8d5f6cd.ts"
+            }
         }
     ],
     "onEventScripts": {

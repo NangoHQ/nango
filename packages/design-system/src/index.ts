@@ -98,6 +98,7 @@ export {
 } from './components/ui/inline-code';
 export { Input, type InputProps, inputVariants } from './components/ui/input';
 export { SecretInput, type SecretInputProps } from './components/ui/secret-input';
+export { Spinner, type SpinnerProps, type SpinnerSize } from './components/ui/spinner';
 export { LinkButton, type LinkButtonProps, linkButtonVariants } from './components/ui/link-button';
 export { Textarea, type TextareaProps } from './components/ui/textarea';
 export {

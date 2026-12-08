@@ -190,7 +190,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/lastpass/syncs/users/5df251750850ec79a97e81d71a764f902622bf6695b11d8719d846091740ff75.cjs",
+                "ts": "templates-zero/lastpass/syncs/users/5df251750850ec79a97e81d71a764f902622bf6695b11d8719d846091740ff75.ts"
+            }
         }
     ],
     "onEventScripts": {

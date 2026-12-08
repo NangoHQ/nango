@@ -363,6 +363,49 @@ describe(`POST ${endpoint}`, () => {
         expect(res.json.data.meta_tools).toMatchObject({ nango_query_result: true });
     });
 
+    it('turns nango_query_result on by default for an account with the feature', async () => {
+        const { token } = await seedTenant();
+        const runCodeFlag = vi.spyOn(getFlags(), 'isAgentSessionRunCodeEnabled').mockResolvedValue(true);
+
+        const res = await api.fetch(endpoint, {
+            method: 'POST',
+            token,
+            body: { tenant: { connections: { any: [{ tags: { tenant: 'acme', workspace: 'marketing' } }] } } }
+        });
+        runCodeFlag.mockRestore();
+
+        isSuccess(res.json);
+        expect(res.json.data.meta_tools).toMatchObject({ nango_query_result: true });
+    });
+
+    it('keeps nango_query_result off when an account with the feature turns it off', async () => {
+        const { token } = await seedTenant();
+        const runCodeFlag = vi.spyOn(getFlags(), 'isAgentSessionRunCodeEnabled').mockResolvedValue(true);
+
+        const res = await api.fetch(endpoint, {
+            method: 'POST',
+            token,
+            body: { tenant: { connections: { any: [{ tags: { tenant: 'acme', workspace: 'marketing' } }] } }, meta_tools: { nango_query_result: false } }
+        });
+        runCodeFlag.mockRestore();
+
+        isSuccess(res.json);
+        expect(res.json.data.meta_tools).toMatchObject({ nango_query_result: false });
+    });
+
+    it('leaves nango_query_result out of a session for an account without the feature', async () => {
+        const { token } = await seedTenant();
+
+        const res = await api.fetch(endpoint, {
+            method: 'POST',
+            token,
+            body: { tenant: { connections: { any: [{ tags: { tenant: 'acme', workspace: 'marketing' } }] } } }
+        });
+
+        isSuccess(res.json);
+        expect(res.json.data.meta_tools).not.toHaveProperty('nango_query_result');
+    });
+
     it('rejects a body with no connection selector at all', async () => {
         const { token } = await seedTenant();
 
