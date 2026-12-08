@@ -60,6 +60,7 @@ describe('toFunctionDetails', () => {
         expect(native.name).toBe(legacy.name);
         expect(native.description).toBe(legacy.description);
         expect(native.scopes).toEqual(legacy.scopes);
+        expect(legacy.scopesMatch).toBeNull();
         for (const details of [legacy, native]) {
             expect(details.inputSchema).toMatchObject({
                 type: 'object',
@@ -106,8 +107,8 @@ describe('toFunctionDetails', () => {
     it.each([
         { requiredScopes: { all: ['repo', 'read:org'] as [string, string] }, scopes: ['repo', 'read:org'], scopesMatch: 'all' },
         { requiredScopes: { any: ['repo', 'public_repo'] as [string, string] }, scopes: ['repo', 'public_repo'], scopesMatch: 'any' },
-        { requiredScopes: { none: true as const }, scopes: [], scopesMatch: 'all' },
-        { requiredScopes: undefined, scopes: [], scopesMatch: 'all' }
+        { requiredScopes: { none: true as const }, scopes: [], scopesMatch: null },
+        { requiredScopes: undefined, scopes: [], scopesMatch: null }
     ])('displays tool scope requirement $requiredScopes', ({ requiredScopes, scopes, scopesMatch }) => {
         const details = toFunctionDetails({ ...tool, meta: { tags: {}, ...(requiredScopes && { required_scopes: requiredScopes }) } }, context);
         expect(details).toMatchObject({ scopes, scopesMatch });

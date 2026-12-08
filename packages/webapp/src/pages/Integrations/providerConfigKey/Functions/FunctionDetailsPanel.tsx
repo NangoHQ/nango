@@ -1,11 +1,12 @@
 import { ArrowUpRight, Play, Trash2, X } from 'lucide-react';
 import { useCallback, useMemo } from 'react';
 
-import { Badge, CopyButton, IconButton, LinkButton } from '@nangohq/design-system';
+import { CopyButton, IconButton, LinkButton } from '@nangohq/design-system';
 
 import { Separator } from '@/components/ui/Separator';
 import { FunctionCodeBlock } from '@/features/Functions/FunctionCodeBlock';
 import { FunctionMetadataItem, FunctionMetadataList, FunctionPanel, FunctionPanelHeader, FunctionSchemaTabs } from '@/features/Functions/FunctionPanel';
+import { FunctionScopesItem } from '@/features/Functions/FunctionScopesItem';
 import { ToolMetaItems } from '@/features/Functions/ToolMetaItems';
 import { useConfirmDialog } from '@/hooks/useConfirmDialog';
 import { useDeleteIntegrationFunction } from '@/hooks/useIntegration';
@@ -134,22 +135,7 @@ export const FunctionDetailsPanel: React.FC<FunctionDetailsPanelProps> = ({ fn: 
                         </FunctionMetadataItem>
                     )}
                     {fn.frequency && <FunctionMetadataItem label="Frequency">{fn.frequency}</FunctionMetadataItem>}
-                    {fn.scopes && fn.scopes.length > 0 && (
-                        <FunctionMetadataItem label="Scopes">
-                            <div className="flex flex-col items-start gap-1.5">
-                                {fn.scopes.length > 1 && (
-                                    <span className="type-text-regular-xs text-text-secondary">
-                                        {fn.scopesMatch === 'any' ? 'Requires one of:' : 'Requires all of:'}
-                                    </span>
-                                )}
-                                {fn.scopes.map((scope) => (
-                                    <Badge key={scope} variant="secondary">
-                                        {scope}
-                                    </Badge>
-                                ))}
-                            </div>
-                        </FunctionMetadataItem>
-                    )}
+                    <FunctionScopesItem scopes={fn.scopes} match={fn.scopesMatch} />
                     {fn.toolMeta && <ToolMetaItems meta={fn.toolMeta} />}
                 </FunctionMetadataList>
 

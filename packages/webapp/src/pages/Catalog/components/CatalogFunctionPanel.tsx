@@ -5,6 +5,7 @@ import { IconButton } from '@nangohq/design-system';
 
 import { FunctionCodeBlock } from '@/features/Functions/FunctionCodeBlock';
 import { FunctionMetadataList, FunctionPanel, FunctionPanelHeader, FunctionSchemaTabs } from '@/features/Functions/FunctionPanel';
+import { FunctionScopesItem, toScopeRequirement } from '@/features/Functions/FunctionScopesItem';
 import { toFunctionSchemas } from '@/features/Functions/schemas';
 import { ToolMetaItems } from '@/features/Functions/ToolMetaItems';
 import { hasToolMeta } from '@/features/Functions/toolTags';
@@ -24,6 +25,8 @@ interface CatalogFunctionPanelProps {
 
 export const CatalogFunctionPanel: React.FC<CatalogFunctionPanelProps> = ({ fn, provider, setupButton, onClose }) => {
     const { inputSchema, outputSchemas } = useMemo(() => toFunctionSchemas(fn), [fn]);
+    const toolMeta = fn.type === 'tool' ? fn.meta : undefined;
+    const scopes = toScopeRequirement(fn.type === 'tool' ? { requiredScopes: fn.meta?.required_scopes } : { legacyScopes: fn.scopes });
 
     return (
         <FunctionPanel>
@@ -38,9 +41,10 @@ export const CatalogFunctionPanel: React.FC<CatalogFunctionPanelProps> = ({ fn, 
             >
                 <div>{setupButton}</div>
             </FunctionPanelHeader>
-            {fn.type === 'tool' && fn.meta && hasToolMeta(fn.meta) && (
+            {(scopes.scopes.length > 0 || (toolMeta && hasToolMeta(toolMeta))) && (
                 <FunctionMetadataList>
-                    <ToolMetaItems meta={fn.meta} />
+                    <FunctionScopesItem {...scopes} />
+                    {toolMeta && <ToolMetaItems meta={toolMeta} />}
                 </FunctionMetadataList>
             )}
             <div className="pb-6">
