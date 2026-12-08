@@ -20,6 +20,7 @@ export interface DeployOptions extends GlobalOptions {
     action?: string;
     allowDestructive?: boolean;
     integration?: string;
+    header?: string[];
 }
 
 export interface InternalDeployOptions {

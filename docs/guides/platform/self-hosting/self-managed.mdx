@@ -843,6 +843,18 @@ NANGO_CLI_TLS_KEY_PASSPHRASE=
 
 `NANGO_CLI_TLS_CA` is only needed when the public API uses a private CA. Set `NANGO_CLI_TLS_KEY_PASSPHRASE` if the private key is encrypted. These variables are independent of `NANGO_INTERNAL_TLS_*`.
 
+#### CLI access through an access proxy
+
+If the public API sits behind an access proxy that needs its own headers, like Cloudflare Access, pass them to `nango deploy` with `--header`. Repeat the flag for each header:
+
+```bash
+nango deploy prod \
+  --header "CF-Access-Client-Id: $CF_ACCESS_CLIENT_ID" \
+  --header "CF-Access-Client-Secret: $CF_ACCESS_CLIENT_SECRET"
+```
+
+Keep the values in your CI secret store rather than in the command or the repository. The shell still expands them into the command's arguments, which other processes on the same machine can read, so run deploys on a runner you don't share, such as GitHub-hosted runners.
+
 #### Internal service auth
 
 Orchestrator, jobs, and runner HTTP APIs accept an `Authorization: Bearer` credential except `GET /health`, which stays open for probes. Enforcement is off until you set `NANGO_INTERNAL_AUTH_REQUIRED=true`. Shipping the image with no new variables is a no-op.
