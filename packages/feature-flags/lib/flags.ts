@@ -27,6 +27,15 @@ export function buildFlags(client: FeatureFlagsClient) {
             // accountUuid is exposed as a property so strategies can allow/exclude specific accounts.
             return client.isEnabled('oauth-state-cookie-enforcement', { targetingKey: accountUuid, accountUuid }, false);
         },
+        /**
+         * Whether connect session tokens must be presented by the browser that received the
+         * `browser_binding_token` cookie, so a token leaked or shared by one user cannot be used
+         * by another browser to create a connection attributed to the first user.
+         * Default `false`
+         */
+        isConnectSessionBrowserBindingEnabled(accountUuid: string) {
+            return client.isEnabled('connect-session-browser-binding', { targetingKey: accountUuid, accountUuid }, false);
+        },
         isAttioWebhookDedupeEnabled(accountUuid: string) {
             return client.isEnabled('attio-webhook-dedupe', { targetingKey: accountUuid, accountUuid }, false);
         },
@@ -130,13 +139,6 @@ export function buildFlags(client: FeatureFlagsClient) {
          */
         isGithubAppConnectionCredentialsEnabled() {
             return client.isEnabled('github-app-connection-credentials', {}, false);
-        },
-        /**
-         * Whether the template catalog is read from `catalog.json` and one file per provider, loaded on demand,
-         * instead of loading all of `flows.zero.json`. Global. Default `false`.
-         */
-        isCatalogIndexFileEnabled() {
-            return client.isEnabled('catalog-index-file', {}, false);
         }
     };
 }

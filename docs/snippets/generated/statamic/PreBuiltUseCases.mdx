@@ -1,3 +1,39 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-asset-containers` | Make exposed asset-container metadata available as records keyed by container handle. | [Sync](/guides/syncs/sync-functions) |
+| `sync-assets` | Make metadata for exposed assets available with their container identity, URLs, alternative text, and augmented fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-collections` | Make exposed collection metadata, mount references, and structure settings available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-entries` | Make exposed collection entries available with their collection context and complete augmented content, including returned localization metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-forms` | Make exposed form definitions available with display metadata and blueprint field configuration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-global-sets` | Make exposed global-set variables available for one explicitly selected localization site, or the provider's default site selection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-navigations` | Make exposed navigation-structure metadata available, including configured depth and root settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sites` | Make configured localization sites available with their handles, names, locales, and base URLs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-taxonomies` | Make exposed taxonomy metadata available as records keyed by taxonomy handle. | [Sync](/guides/syncs/sync-functions) |
+| `sync-terms` | Make exposed taxonomy terms and their augmented fields available for a selected site context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make API-exposed user profiles available with email and augmented profile fields. | [Sync](/guides/syncs/sync-functions) |
+| `check-api-health` | Check whether the content REST API responds, independently of resource enablement. | [Tool](/guides/tools/customize-tools) |
+| `get-asset` | Get one asset's metadata by its container-relative path. | [Tool](/guides/tools/customize-tools) |
+| `get-asset-container` | Get the metadata of one exposed asset container. | [Tool](/guides/tools/customize-tools) |
+| `get-collection` | Get one collection's metadata, mount reference, and structure settings. | [Tool](/guides/tools/customize-tools) |
+| `get-collection-tree` | Get the ordered entry hierarchy for a structured collection, optionally limited by site, depth, and page fields. | [Tool](/guides/tools/customize-tools) |
+| `get-entry` | Get an entry by its ID or slug within a collection, preserving its augmented content. | [Tool](/guides/tools/customize-tools) |
+| `get-form` | Get one form's display metadata and blueprint field definitions. | [Tool](/guides/tools/customize-tools) |
+| `get-global-set` | Get one global set's exposed variables using the site's default single-set resolution. | [Tool](/guides/tools/customize-tools) |
+| `get-navigation` | Get one navigation structure's metadata and configuration settings. | [Tool](/guides/tools/customize-tools) |
+| `get-navigation-tree` | Get an ordered navigation hierarchy, including entry-backed pages and external links. | [Tool](/guides/tools/customize-tools) |
+| `get-taxonomy` | Get one taxonomy's display metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-term` | Get one taxonomy term by slug using the site's default single-term resolution. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get one exposed user profile by its opaque identifier. | [Tool](/guides/tools/customize-tools) |
+| `list-asset-containers` | Browse the asset containers exposed by the site's content API. | [Tool](/guides/tools/customize-tools) |
+| `list-assets` | Browse one page of asset metadata within a container, including custom augmented fields. | [Tool](/guides/tools/customize-tools) |
+| `list-collections` | Browse exposed content collections and their structure settings. | [Tool](/guides/tools/customize-tools) |
+| `list-entries` | Browse and filter one page of a collection's entries, retaining its site-defined augmented content. | [Tool](/guides/tools/customize-tools) |
+| `list-forms` | Browse exposed forms and their blueprint field definitions. | [Tool](/guides/tools/customize-tools) |
+| `list-global-sets` | Browse exposed global sets and their variables, optionally for a selected site. | [Tool](/guides/tools/customize-tools) |
+| `list-navigations` | List the exposed navigation structures and their configuration metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-sites` | Browse the site's configured localization sites and their locale and URL metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-taxonomies` | Browse the taxonomies exposed by the content API. | [Tool](/guides/tools/customize-tools) |
+| `list-terms` | Browse and filter taxonomy terms with their augmented fields, optionally selecting a site. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | Browse exposed user profiles and their augmented fields. | [Tool](/guides/tools/customize-tools) |

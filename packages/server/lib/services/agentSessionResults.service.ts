@@ -3,17 +3,23 @@ import { randomUUID } from 'node:crypto';
 import tracer from 'dd-trace';
 import * as z from 'zod/v4';
 
+import db from '@nangohq/database';
 import { logContextGetter } from '@nangohq/logs';
 import { records, format as recordsFormatter } from '@nangohq/records';
-import { agentSessionResultModel } from '@nangohq/shared';
-import { Err, Ok } from '@nangohq/utils';
+import { agentSessionResultModel, pubsub } from '@nangohq/shared';
+import { Err, Ok, report, useLambdaKeepWarm } from '@nangohq/utils';
 
 import { envs } from '../env.js';
+import { getAgentSession } from './agentSession.service.js';
 import { describeResult } from './agentSessionResultShape.js';
 
 import type { AgentSession, AgentSessionResolvedConnection, DBPlan, MessageMeta } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { Span } from 'dd-trace';
+
+// Stored results can each be megabytes, so batches stay small to keep every delete transaction short.
+const DELETE_BATCH_SIZE = 100;
+const ENDED_SESSION_DELETE_BUDGET_MS = 60 * 1000;
 
 const STORED_RESULT_HINT =
     'The result is too large to return in full. `shape` outlines its structure as TypeScript and `sample` shows the first items with long strings clipped. Call nango_query_result with this result_id and JavaScript that reads `result` and returns only what you need.';
@@ -104,8 +110,56 @@ export async function storeResult(params: ResultToStore): Promise<StoredResult> 
         return { kind: 'stored', result: { truncated: false, data } };
     }
 
+    void warmQueryLambda(params);
+
     const { shape, sample } = describeResult(data);
     return { kind: 'stored', result: { result_id: resultId, truncated: true, bytes, shape, sample, hint: STORED_RESULT_HINT } };
+}
+
+/**
+ * Sessions have no cap on what they store, so results are deleted in batches that each commit on their own.
+ * Returns `done: false` when the deadline stops it before everything is gone.
+ */
+export async function deleteSessionResults(
+    session: Pick<AgentSession, 'id' | 'environmentId' | 'resolvedConnections'>,
+    { deadline }: { deadline: Date }
+): Promise<Result<{ done: boolean }>> {
+    const model = agentSessionResultModel(session.id);
+
+    for (const connection of Object.values(session.resolvedConnections)) {
+        // Checked first because deleting routes the model, and routing records a store for every dataset it sees.
+        const counts = await records.getCountsByModel({ connectionId: connection.internalConnectionId, environmentId: session.environmentId, models: [model] });
+        if (counts.isErr()) {
+            return Err(counts.error);
+        }
+        if (!counts.value[model]) {
+            continue;
+        }
+
+        while (true) {
+            if (Date.now() >= deadline.getTime()) {
+                return Ok({ done: false });
+            }
+
+            const deleted = await records.deleteRecords({
+                connectionId: connection.internalConnectionId,
+                environmentId: session.environmentId,
+                model,
+                mode: 'hard',
+                limit: DELETE_BATCH_SIZE,
+                batchSize: DELETE_BATCH_SIZE,
+                plan: null
+            });
+            if (deleted.isErr()) {
+                return Err(deleted.error);
+            }
+            if (deleted.value.count < DELETE_BATCH_SIZE) {
+                break;
+            }
+        }
+    }
+
+    return Ok({ done: true });
 }
 
 /** Opaque to the agent. The connection is resolved through the calling session, so an id from another session finds nothing. */
@@ -126,6 +180,26 @@ export function decodeResultId(resultId: string): StoredResultRef | null {
     return null;
 }
 
+/**
+ * A truncated result is usually followed by a nango_query_result call, and query code runs on a Lambda
+ * tenant of its own session, so that tenant is warmed now to hide its cold start.
+ */
+async function warmQueryLambda({ plan, session, environmentId }: ResultToStore): Promise<void> {
+    if (!useLambdaKeepWarm || !plan?.lambda_tenant_isolation || plan.function_runtime !== 'lambda') {
+        return;
+    }
+    const res = await pubsub.publisher
+        .publish({
+            subject: 'lambda_keep_warm',
+            type: 'lambda_keep_warm.invoke',
+            payload: { accountId: plan.account_id, environmentId, provisionedConcurrency: 1, agentSessionId: session.id }
+        })
+        .catch((err: unknown): Result<void> => Err(err));
+    if (res.isErr()) {
+        report(new Error('lambda_keep_warm_publish_failed', { cause: res.error }), { environmentId, agentSessionId: session.id });
+    }
+}
+
 /** Never rejects: a failure is tagged on the span and reported on the tool run's log operation. */
 async function tracedStore(params: ResultToStore & { recordId: string; bytes: number }): Promise<Result<void>> {
     const { session, toolName, bytes } = params;
@@ -135,9 +209,52 @@ async function tracedStore(params: ResultToStore & { recordId: string; bytes: nu
         if (result.isErr()) {
             span.setTag('error', result.error);
             warnOnToolRun(params, 'Could not store the result, so nango_query_result cannot read it', { error: result.error });
+            return result;
+        }
+
+        const ended = await deleteIfSessionEnded(params);
+        if (ended.isErr()) {
+            span.setTag('error', ended.error);
+            return Err(ended.error);
+        }
+        if (ended.value) {
+            span.setTag('nango.sessionEnded', true);
+            return Err(new Error('agent_session_ended'));
         }
         return result;
     });
+}
+
+/**
+ * A tool call can outlast its session, so its result may be stored after the session's data was deleted.
+ * Checking after the write closes that gap: a session that ends later is cleaned up after this result exists.
+ */
+async function deleteIfSessionEnded({
+    session,
+    environmentId,
+    connection
+}: {
+    session: AgentSession;
+    environmentId: number;
+    connection: AgentSessionResolvedConnection;
+}): Promise<Result<boolean>> {
+    try {
+        const current = await getAgentSession(db.knex, { id: session.id, accountId: session.accountId, environmentId });
+        if (current.isOk() && current.value.endedAt === null) {
+            return Ok(false);
+        }
+
+        const deleted = await deleteSessionResults(
+            { id: session.id, environmentId, resolvedConnections: { [connection.integrationId]: connection } },
+            { deadline: new Date(Date.now() + ENDED_SESSION_DELETE_BUDGET_MS) }
+        );
+        if (deleted.isErr()) {
+            return Err(deleted.error);
+        }
+        return Ok(true);
+    } catch (err) {
+        return Err(new Error('failed_to_check_session_ended', { cause: err }));
+    }
 }
 
 async function insertResult({

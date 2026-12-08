@@ -55,7 +55,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/diffbot/syncs/sync-bulk-extract-jobs/823381e4e0d20ebcce1261798dd9e2a85b41da146cb2c547ee7cbd353956aa21.cjs",
+                "ts": "templates-zero/diffbot/syncs/sync-bulk-extract-jobs/823381e4e0d20ebcce1261798dd9e2a85b41da146cb2c547ee7cbd353956aa21.ts"
+            }
         },
         {
             "type": "sync",
@@ -145,7 +149,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/diffbot/syncs/sync-bulk-extract-results/7d6b2988d2346cde32bae42c19ae3cc5153dff51b43dd369a36e62557fde6f67.cjs",
+                "ts": "templates-zero/diffbot/syncs/sync-bulk-extract-results/7d6b2988d2346cde32bae42c19ae3cc5153dff51b43dd369a36e62557fde6f67.ts"
+            }
         },
         {
             "type": "sync",
@@ -200,7 +208,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/diffbot/syncs/sync-crawl-jobs/47cbea2f2fdfafeadf627327c8f9524b362e0b1cbd4484ec9e784a2c3ecb2227.cjs",
+                "ts": "templates-zero/diffbot/syncs/sync-crawl-jobs/47cbea2f2fdfafeadf627327c8f9524b362e0b1cbd4484ec9e784a2c3ecb2227.ts"
+            }
         },
         {
             "type": "sync",
@@ -292,7 +304,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/diffbot/syncs/sync-crawl-results/68219e32b1d287878a6fe9070dc6caf4916160569683bc1b7bb9aaae5f4ae1d6.cjs",
+                "ts": "templates-zero/diffbot/syncs/sync-crawl-results/68219e32b1d287878a6fe9070dc6caf4916160569683bc1b7bb9aaae5f4ae1d6.ts"
+            }
         },
         {
             "type": "sync",
@@ -409,7 +425,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/diffbot/syncs/sync-custom-apis/a5a44bd3511a68972286500118c18c2e45fd1f093381830a079086ec5df45d58.cjs",
+                "ts": "templates-zero/diffbot/syncs/sync-custom-apis/a5a44bd3511a68972286500118c18c2e45fd1f093381830a079086ec5df45d58.ts"
+            }
         },
         {
             "type": "sync",
@@ -496,7 +516,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/diffbot/syncs/sync-enhance-jobs/c186a82ef5f5e696a40cf58c74f08289f74732f9c1cbd422382ea752d54f03e9.cjs",
+                "ts": "templates-zero/diffbot/syncs/sync-enhance-jobs/c186a82ef5f5e696a40cf58c74f08289f74732f9c1cbd422382ea752d54f03e9.ts"
+            }
         }
     ],
     "onEventScripts": {

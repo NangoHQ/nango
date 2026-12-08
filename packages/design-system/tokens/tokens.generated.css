@@ -322,6 +322,7 @@
     --border-input-hover: #8b8c8f;
     --border-selected: #009cc8;
     --border-danger: #ee4242;
+    --border-danger-subtle: #f6c6c6;
     --border-input-danger: #ee4242;
     --border-input-danger-hover: #f27474;
     --border-disabled: #c4c4c8;
@@ -341,6 +342,7 @@
     --interactive-disabled: #ebebeb;
     --interactive-selected-fill: #007ca0;
     --state-hover: #0000000f;
+    --state-hover-subtle: #0000000a;
     --state-pressed: #0000001a;
     --state-selected: #ebebeb;
     --state-selected-muted: #0000000a;
@@ -470,6 +472,7 @@
     --border-input-hover: #ffffff66;
     --border-selected: #00b2e3;
     --border-danger: #ee4242;
+    --border-danger-subtle: #5a0f0f;
     --border-input-danger: #ee4242;
     --border-input-danger-hover: #f27474;
     --border-disabled: #ffffff1f;
@@ -489,6 +492,7 @@
     --interactive-disabled: #2a2b2f;
     --interactive-selected-fill: #007ca0;
     --state-hover: #ffffff14;
+    --state-hover-subtle: #ffffff0a;
     --state-pressed: #ffffff1f;
     --state-selected: #2a2b2f;
     --state-selected-muted: #ffffff0f;
@@ -622,6 +626,7 @@
     --color-border-input-hover: var(--border-input-hover);
     --color-border-selected: var(--border-selected);
     --color-border-danger: var(--border-danger);
+    --color-border-danger-subtle: var(--border-danger-subtle);
     --color-border-input-danger: var(--border-input-danger);
     --color-border-input-danger-hover: var(--border-input-danger-hover);
     --color-border-disabled: var(--border-disabled);
@@ -641,6 +646,7 @@
     --color-interactive-disabled: var(--interactive-disabled);
     --color-interactive-selected-fill: var(--interactive-selected-fill);
     --color-state-hover: var(--state-hover);
+    --color-state-hover-subtle: var(--state-hover-subtle);
     --color-state-pressed: var(--state-pressed);
     --color-state-selected: var(--state-selected);
     --color-state-selected-muted: var(--state-selected-muted);

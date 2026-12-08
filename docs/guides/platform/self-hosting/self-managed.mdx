@@ -262,6 +262,7 @@ Everything below is what you configure directly to run a production instance —
 | `NANGO_LOGS_ES_PREFIX` | `cust` | Index prefix |
 | `NANGO_LOGS_ES_INDEX_OPERATIONS` | `cust-operations` | Operations index name |
 | `NANGO_LOGS_ES_INDEX_MESSAGES` | `cust-messages` | Messages index name |
+| `NANGO_LOGS_ES_RETENTION_DAYS` | `15` | Days to keep logs. See [Data retention](#data-retention) |
 | `NANGO_ADMIN_UUID` | `3fa85f64-5717-4562-b3fc-2c963f66afa6` | A new UUID identifying your admin account |
 | `NANGO_CLOUD` | `false` | Marks this as a self-hosted instance |
 | `NANGO_ENTERPRISE` | `true` | Enables Enterprise features |
@@ -404,6 +405,8 @@ Credentials come from the environment (IAM role, workload identity or managed id
 
 The default retention period for deleted connections is 31 days. You can configure this via the `CRON_DELETE_OLD_CONNECTIONS_MAX_DAYS` environment variable.
 
+Logs are kept for 15 days by default. You can configure this via the `NANGO_LOGS_ES_RETENTION_DAYS` environment variable.
+
 ### Audit trail
 
 The audit trail records control-plane activity — who created a connection, changed an integration, rotated an API key or signed in, from which IP, and whether it succeeded. Self-hosted instances keep it in Postgres, and teammates read it from **Audit trail** in the dashboard.
@@ -460,6 +463,45 @@ With the flag on, a callback forwarded from your backend or sent by a `fetch` re
 
 The check covers OAuth 2 based flows, including MCP OAuth. It does not apply to App, OAuth 1, or plugin install flows.
 
+#### Connect session browser binding
+
+By default a connect session token is a bearer credential: any browser that opens a URL containing it can complete the authorization flow, and the resulting connection is attributed to the `end_user` / `tags` of whoever created the session. When your application and Nango are served from the same site, you can bind each session to the browser it was issued to with the `connect-session-browser-binding` flag:
+
+```bash
+NANGO_FLAG_PROVIDER=env
+NANGO_FEATURE_FLAG_CONNECT_SESSION_BROWSER_BINDING=true
+# Optional when NANGO_ENCRYPTION_KEY is set, the key is derived from it. Required otherwise,
+# or every connect session flow fails while the flag is on. At least 32 characters.
+NANGO_CONNECT_SESSION_BINDING_SECRET=<random-secret>
+```
+
+`POST /connect/sessions` and `POST /connect/sessions/reconnect` return a `browser_binding_token`. Your backend must set it as a cookie on the Nango host in the end user's browser before the frontend opens the flow, for example:
+
+```
+Set-Cookie: nango_connect_session_binding=<browser_binding_token>; Domain=example.com; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=1800
+```
+
+`Domain` must be the parent domain your application and Nango share. For example, use `example.com` when your application runs on `app.example.com` and Nango on `nango.example.com`. Browsers drop a cookie whose `Domain` is a different host than the one setting it.
+
+Sessions created from the Nango dashboard set the cookie themselves. If the dashboard and the public API are on different hosts (see `NANGO_DASHBOARD_API_URL` below), also set their shared parent domain:
+
+```bash
+NANGO_CONNECT_SESSION_BINDING_COOKIE_DOMAIN=example.com
+```
+
+If the two hosts share no parent domain, connections started from the dashboard fail while the flag is on. Create them from your application instead.
+
+With the flag on, a session can only be used from the browser that received the cookie. A browser holds one binding at a time, so creating a new session replaces the binding of an older one in the same browser. Connect links you share by email or chat, and connect links created by agents over MCP, stop working.
+
+The flag also enforces the OAuth state cookie check for flows started from a connect session, so the provider approval page cannot be handed to another browser either.
+
+Limits:
+
+- App, OAuth 1 and plugin install flows don't use the OAuth state cookie, so their provider approval page can still be completed in another browser
+- `/api-auth/*`, `/auth/*` and `/oauth2/auth/*` (API key, basic, client credentials and other non-redirect flows) are not bound
+
+The `env` flag provider applies the flag to every account.
+
 ### Server URL, callback URL, and custom domains
 
 Add server environment variables for the instance URL and port in the `.env` file or directly in your hosting provider:
@@ -512,7 +554,7 @@ NANGO_AGENT_PLAYGROUND_MODEL=<openai-model-id>
 
 Set `NANGO_FLAG_PROVIDER=env` and `NANGO_FEATURE_FLAG_TOOLS_CATALOG=true` on the jobs service as well, because jobs runs the catalog tools the agent calls.
 
-The `tools-catalog` flag lets the agent run Nango's pre-built tools without deploying them first. The agent runs on OpenAI, so `OPENAI_API_KEY` is required, and messages from the chat are sent to OpenAI with that key. Without the key, the dashboard shows the playground as unavailable.
+The `tools-catalog` flag lets the agent run Nango's pre-built tools without deploying them first. The agent runs on OpenAI, so `OPENAI_API_KEY` is required, and messages from the chat are sent to OpenAI with that key. Until `NANGO_FEATURE_FLAG_AGENT_PLAYGROUND` and `OPENAI_API_KEY` are both set, the Playground page in the dashboard links to this section.
 
 ### Connect UI
 
@@ -676,6 +718,8 @@ Some providers build their OAuth authorization, token and refresh URLs from conn
 
 If you connect to one of these providers on a custom domain, set `NANGO_OAUTH_HOST_CHECK=log` when you upgrade, look for `OAuth host check failed` warnings in the server logs, then switch back to `enforce`.
 
+Nango no longer decodes and retries a provider URL that comes out invalid after connection config values are inserted into it. If a provider URL that worked before upgrading now fails, set `NANGO_URL_INTERPOLATION=legacy` to restore the previous behavior, and restart the Nango services. The default is `strict`. Under `strict`, Nango logs the warning `URL template produced an invalid URL that NANGO_URL_INTERPOLATION=legacy would accept` with the URL template, but not the values, each time `legacy` would have accepted the URL. `NANGO_OAUTH_HOST_CHECK` still applies under `legacy`.
+
 #### Outbound URL policy (DNS rebinding, private IPs, redirects)
 
 Beyond the hostname denylist, Nango routes every outbound connection on the **proxy**, **customer webhook delivery**, and **`uncontrolledFetch`** paths through DNS-pinning agents that re-validate the *resolved* IP address — closing DNS-rebinding and redirect-to-internal-address SSRF holes. The behavior is controlled by `NANGO_OUTBOUND_URL_POLICY`, a JSON object (applied on top of the denylist). It propagates automatically to runners.
@@ -818,6 +862,8 @@ Set the new keys in this order so a rolling deploy keeps accepting in-flight tok
 3. Recycle runners so every live runner can verify both shapes.
 4. Set the server private key, then the jobs private key. Jobs then mints service and workload JWTs. In-flight HMAC task tokens (up to 25 hours) and node tokens on runners that have not been recycled still verify.
 
+Once the jobs private key is set, jobs mints one task token per run, bound to the run's environment, connection, and sync. Runners and Lambda use it to call persist and the API in place of the environment secret key. To stop sending the secret key to runners, set `NANGO_INTERNAL_AUTH_OMIT_SECRET_KEY=true` on jobs, but only after every runner and Lambda function runs a version that supports task tokens. Until then, runners on an older version still need the secret key.
+
 To rotate a key, append the new entry to the public-key JSON array and deploy the verifiers before you switch the minter's key id and private key.
 
 ```yaml
@@ -846,6 +892,7 @@ NANGO_INTERNAL_AUTH_JOBS_PUBLIC_KEYS: |
 | `NANGO_INTERNAL_AUTH_SERVER_PRIVATE_KEY` | server only | Unencrypted Ed25519 PKCS8 PEM. Mints tokens for orchestrator. |
 | `NANGO_INTERNAL_AUTH_SERVER_PUBLIC_KEYS` | server, orchestrator | Same JSON array. Must include the server key id on the server process before the private key is set. |
 | `NANGO_INTERNAL_AUTH_REQUIRED` | orchestrator, jobs, runners | Fail closed. Default `false`. Flip independently on orchestrator, then jobs. Runners inherit `REQUIRED` at node start. |
+| `NANGO_INTERNAL_AUTH_OMIT_SECRET_KEY` | jobs | Default `false`. When `true`, jobs removes the environment secret key from the runner payload, so runners use only the task token. Jobs refuses to dispatch a run if the jobs private key is not set. |
 
 #### Custom websockets path
 

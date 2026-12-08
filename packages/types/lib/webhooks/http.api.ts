@@ -8,6 +8,6 @@ export type PostPublicWebhook = ApiEndpoint<{
         environmentUuid: string;
         providerConfigKey: string;
     };
-    Error: ApiError<'unknown_environment'> | ApiError<'unknown_provider_config'>;
+    Error: ApiError<'unknown_environment'> | ApiError<'unknown_provider_config'> | ApiError<'unknown_plan'> | ApiError<'method_not_allowed'>;
     Success: any;
 }>;

@@ -148,7 +148,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-recruit/syncs/sync-custom-views/8741410b3f99728e602abab294ffa7b23e3fc652afd9e39f1b29adeeab8e87f9.cjs",
+                "ts": "templates-zero/zoho-recruit/syncs/sync-custom-views/8741410b3f99728e602abab294ffa7b23e3fc652afd9e39f1b29adeeab8e87f9.ts"
+            }
         },
         {
             "type": "sync",
@@ -302,7 +306,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-recruit/syncs/sync-fields/65f35ed2196d4028a67c6ccc250c021bf451ffd087b4e603728bba03cf9f811b.cjs",
+                "ts": "templates-zero/zoho-recruit/syncs/sync-fields/65f35ed2196d4028a67c6ccc250c021bf451ffd087b4e603728bba03cf9f811b.ts"
+            }
         },
         {
             "type": "sync",
@@ -414,7 +422,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoho-recruit/syncs/sync-modules/bb518f2008e8cc477f8e8957b12b124ec6860cee1bd54888c1906dcab2cc4dc9.cjs",
+                "ts": "templates-zero/zoho-recruit/syncs/sync-modules/bb518f2008e8cc477f8e8957b12b124ec6860cee1bd54888c1906dcab2cc4dc9.ts"
+            }
         },
         {
             "type": "sync",
@@ -465,7 +477,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-recruit/syncs/sync-note-types/38e6092d0852b49da3b351c41f537010dd660d1f281bb99f5ed240b7c88f61e1.cjs",
+                "ts": "templates-zero/zoho-recruit/syncs/sync-note-types/38e6092d0852b49da3b351c41f537010dd660d1f281bb99f5ed240b7c88f61e1.ts"
+            }
         },
         {
             "type": "sync",
@@ -618,7 +634,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-recruit/syncs/sync-notes/c9e284363a2593e12531f84012c829a451137a83f8ef95fa53b53744822ce54d.cjs",
+                "ts": "templates-zero/zoho-recruit/syncs/sync-notes/c9e284363a2593e12531f84012c829a451137a83f8ef95fa53b53744822ce54d.ts"
+            }
         },
         {
             "type": "sync",
@@ -760,7 +780,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoho-recruit/syncs/sync-profiles/3bc9c50c6ba6a9861422d0e4a3f34b17e272171fb64863d9dab8993c541522f8.cjs",
+                "ts": "templates-zero/zoho-recruit/syncs/sync-profiles/3bc9c50c6ba6a9861422d0e4a3f34b17e272171fb64863d9dab8993c541522f8.ts"
+            }
         },
         {
             "type": "sync",
@@ -847,7 +871,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-recruit/syncs/sync-records/54c1d0e253bf64bef4b5b92000dd69759b21fbfd957996d5d4937bdcc191c357.cjs",
+                "ts": "templates-zero/zoho-recruit/syncs/sync-records/54c1d0e253bf64bef4b5b92000dd69759b21fbfd957996d5d4937bdcc191c357.ts"
+            }
         },
         {
             "type": "sync",
@@ -924,7 +952,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-recruit/syncs/sync-roles/7bda5b87723994e758c7660b27c0ecff8c72396f08a0e361f54f43c53bc073da.cjs",
+                "ts": "templates-zero/zoho-recruit/syncs/sync-roles/7bda5b87723994e758c7660b27c0ecff8c72396f08a0e361f54f43c53bc073da.ts"
+            }
         },
         {
             "type": "sync",
@@ -1035,7 +1067,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-recruit/syncs/sync-stages/9777026bd37c1e64293ec209e2275ef1e5a493e2738858009282e10630bc44da.cjs",
+                "ts": "templates-zero/zoho-recruit/syncs/sync-stages/9777026bd37c1e64293ec209e2275ef1e5a493e2738858009282e10630bc44da.ts"
+            }
         },
         {
             "type": "sync",
@@ -1156,7 +1192,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoho-recruit/syncs/sync-tags/d472b71875ffda24d1ec60af3228ee9662c40acf0d46cab9acd06a826fd1df90.cjs",
+                "ts": "templates-zero/zoho-recruit/syncs/sync-tags/d472b71875ffda24d1ec60af3228ee9662c40acf0d46cab9acd06a826fd1df90.ts"
+            }
         },
         {
             "type": "sync",
@@ -1307,7 +1347,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-recruit/syncs/sync-users/18c033953ccfea23ceba4e3415cf17285d8606ccbbe9d84b85b7e77a6125f6cd.cjs",
+                "ts": "templates-zero/zoho-recruit/syncs/sync-users/18c033953ccfea23ceba4e3415cf17285d8606ccbbe9d84b85b7e77a6125f6cd.ts"
+            }
         }
     ],
     "onEventScripts": {

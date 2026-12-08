@@ -17,7 +17,7 @@ import type { UsageMetric } from '@nangohq/types';
 // caret (and the clear ✕ when a value is set), which SlotTrigger overlays.
 const TRIGGER =
     'flex h-7 w-fit items-center gap-1.5 rounded border border-border-muted bg-surface-overlay py-0.5 pl-1.5 text-s text-text-secondary whitespace-nowrap hover:bg-state-hover focus-default';
-const DIM_ITEM = 'h-7 gap-2 text-body-medium-regular text-text-secondary';
+const DIM_ITEM = 'h-7 min-h-7 gap-2 text-body-medium-regular text-text-secondary';
 
 /**
  * Wraps a slot's menu trigger as a pill: the trigger button fills the pill, and the open/close

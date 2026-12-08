@@ -399,7 +399,7 @@ export const analyticsEventCatalogue = defineCatalogue({
     'catalog:setup_button_click': {
         surface: 'app',
         insight: 'How many catalog detail visits lead to adding an integration, whether in one click or through the setup form, and which button people use',
-        fires: "When someone clicks Add integration, Advanced… or Add another on an API's catalog page",
+        fires: "When someone clicks Add integration, an Add with custom… option or Add another on an API's catalog page",
         properties: z.object({
             provider: z.string(),
             source: z.enum(['header', 'panel', 'callout']),
@@ -501,6 +501,18 @@ export const analyticsEventCatalogue = defineCatalogue({
         surface: 'app',
         insight: 'How many accounts open a log operation each week',
         fires: 'When someone opens an operation from the logs list',
+        properties: none
+    },
+    'logs:mcp_link_click': {
+        surface: 'app',
+        insight: 'How many accounts follow the Logs banner to set up the management MCP',
+        fires: 'When someone clicks Install management MCP in the Logs banner',
+        properties: none
+    },
+    'logs:mcp_dismiss_button_click': {
+        surface: 'app',
+        insight: 'How many accounts hide the management MCP banner on Logs without following it',
+        fires: 'When someone dismisses the management MCP banner on Logs',
         properties: none
     },
 
@@ -672,10 +684,12 @@ export const analyticsEventCatalogue = defineCatalogue({
             meta_tool: stringOf<AgentSessionMetaTool>().optional(),
             is_pinned: z.boolean().optional(),
             integration_id: z.string().optional(),
+            provider: z.string().optional(),
             underlying_error_code: z.string().optional(),
             is_mcp_tool: z.boolean().optional(),
             // Catalog is a function Nango ships, custom is one the customer wrote. Unset for MCP tools and calls that failed before the tool resolved.
             function_source: z.enum(['catalog', 'custom']).optional(),
+            function_version: z.string().optional(),
             invalid_arguments: z.string().optional(),
             goal: z.string().optional(),
             intent: z.string().optional()

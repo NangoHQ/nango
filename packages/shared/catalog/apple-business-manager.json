@@ -98,7 +98,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apple-business-manager/syncs/sync-apps/91992877fd3efa4dac324203acfbdeb3108264c5399bf7b16728f04bbcdd1979.cjs",
+                "ts": "templates-zero/apple-business-manager/syncs/sync-apps/91992877fd3efa4dac324203acfbdeb3108264c5399bf7b16728f04bbcdd1979.ts"
+            }
         },
         {
             "type": "sync",
@@ -237,7 +241,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apple-business-manager/syncs/sync-audit-events/6cf864fa27fd83a5dd7864da5982b2c4266b264ae42454dfd5760b06ded74789.cjs",
+                "ts": "templates-zero/apple-business-manager/syncs/sync-audit-events/6cf864fa27fd83a5dd7864da5982b2c4266b264ae42454dfd5760b06ded74789.ts"
+            }
         },
         {
             "type": "sync",
@@ -301,7 +309,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apple-business-manager/syncs/sync-blueprint-memberships/5753b68ceb444d227e728cb4ed873d12c88d632518f94971f0300662242dfb09.cjs",
+                "ts": "templates-zero/apple-business-manager/syncs/sync-blueprint-memberships/5753b68ceb444d227e728cb4ed873d12c88d632518f94971f0300662242dfb09.ts"
+            }
         },
         {
             "type": "sync",
@@ -373,7 +385,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apple-business-manager/syncs/sync-blueprints/98003515a202316cf1f8e8327681b926028891d4767e55d23c1cce5858f426aa.cjs",
+                "ts": "templates-zero/apple-business-manager/syncs/sync-blueprints/98003515a202316cf1f8e8327681b926028891d4767e55d23c1cce5858f426aa.ts"
+            }
         },
         {
             "type": "sync",
@@ -464,7 +480,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apple-business-manager/syncs/sync-configurations/26b565d37243f2db5ba9c6fd3d5fba51a437a7fa8de63d2914defc8b16078086.cjs",
+                "ts": "templates-zero/apple-business-manager/syncs/sync-configurations/26b565d37243f2db5ba9c6fd3d5fba51a437a7fa8de63d2914defc8b16078086.ts"
+            }
         },
         {
             "type": "sync",
@@ -596,7 +616,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apple-business-manager/syncs/sync-device-applecare-coverage/37acc70d4a5a3a520e1e0f097430e4d1919031a8f8a7ff26c430f3f9c41038f6.cjs",
+                "ts": "templates-zero/apple-business-manager/syncs/sync-device-applecare-coverage/37acc70d4a5a3a520e1e0f097430e4d1919031a8f8a7ff26c430f3f9c41038f6.ts"
+            }
         },
         {
             "type": "sync",
@@ -739,7 +763,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apple-business-manager/syncs/sync-device-management-services/d772d6d051c2fad8184e7832a7af64a90a6a1d5b180ab6c2f41b845778e71c6f.cjs",
+                "ts": "templates-zero/apple-business-manager/syncs/sync-device-management-services/d772d6d051c2fad8184e7832a7af64a90a6a1d5b180ab6c2f41b845778e71c6f.ts"
+            }
         },
         {
             "type": "sync",
@@ -808,7 +836,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apple-business-manager/syncs/sync-enrolled-devices/47033a99d9532b8c6181d454849eebd4c40d5b6a2ffc08bc704ce211c7116f0b.cjs",
+                "ts": "templates-zero/apple-business-manager/syncs/sync-enrolled-devices/47033a99d9532b8c6181d454849eebd4c40d5b6a2ffc08bc704ce211c7116f0b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1043,7 +1075,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apple-business-manager/syncs/sync-organization-devices/069f4ec7d0e5e96f575e0e7cb2fbd4086c2ba1072d9e4bc33e197958ceec9231.cjs",
+                "ts": "templates-zero/apple-business-manager/syncs/sync-organization-devices/069f4ec7d0e5e96f575e0e7cb2fbd4086c2ba1072d9e4bc33e197958ceec9231.ts"
+            }
         },
         {
             "type": "sync",
@@ -1124,7 +1160,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apple-business-manager/syncs/sync-organizational-units/8f1bd0d742ea4bf19fbba91ee4dcd6e0f4d9cdc12f10673fe895a74c9d034e9d.cjs",
+                "ts": "templates-zero/apple-business-manager/syncs/sync-organizational-units/8f1bd0d742ea4bf19fbba91ee4dcd6e0f4d9cdc12f10673fe895a74c9d034e9d.ts"
+            }
         },
         {
             "type": "sync",
@@ -1241,7 +1281,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apple-business-manager/syncs/sync-packages/647b568ddb7c988499a86952c9e75b45aabcad2d1ebd53512b7264f1d5a6eeeb.cjs",
+                "ts": "templates-zero/apple-business-manager/syncs/sync-packages/647b568ddb7c988499a86952c9e75b45aabcad2d1ebd53512b7264f1d5a6eeeb.ts"
+            }
         },
         {
             "type": "sync",
@@ -1292,7 +1336,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apple-business-manager/syncs/sync-user-group-memberships/6ac1017ef044f45036411d8a66d34ab594acaefb3e2236edcc08cf08c50bb22e.cjs",
+                "ts": "templates-zero/apple-business-manager/syncs/sync-user-group-memberships/6ac1017ef044f45036411d8a66d34ab594acaefb3e2236edcc08cf08c50bb22e.ts"
+            }
         },
         {
             "type": "sync",
@@ -1400,7 +1448,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apple-business-manager/syncs/sync-user-groups/806d103b1b280a154b06becd921028734cd6e3268388c7ebf727d62008093ef3.cjs",
+                "ts": "templates-zero/apple-business-manager/syncs/sync-user-groups/806d103b1b280a154b06becd921028734cd6e3268388c7ebf727d62008093ef3.ts"
+            }
         },
         {
             "type": "sync",
@@ -1628,7 +1680,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apple-business-manager/syncs/sync-users/4f5fc4737e32ad865601c5d4d808b956629de23de582cf4378b824ee5fd6cfe1.cjs",
+                "ts": "templates-zero/apple-business-manager/syncs/sync-users/4f5fc4737e32ad865601c5d4d808b956629de23de582cf4378b824ee5fd6cfe1.ts"
+            }
         }
     ],
     "onEventScripts": {

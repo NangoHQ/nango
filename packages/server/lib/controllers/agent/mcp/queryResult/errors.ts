@@ -48,6 +48,13 @@ export function queryRunErrorToMcp(error: unknown): Error {
                 { code: 'invalid_code' }
             );
         }
+        case 'inline_function_timeout':
+            return timeoutError();
+        case 'inline_function_unsettled':
+            return new PublicMcpError(
+                'The code awaited something that never resolves, such as a promise with no resolve call. Make sure everything it awaits finishes, and call nango_query_result again.',
+                { code: 'never_resolves' }
+            );
         case 'agent_session_result_not_found':
             return resultNotFoundError();
         case 'script_internal_error': {
@@ -63,18 +70,19 @@ export function queryRunErrorToMcp(error: unknown): Error {
         }
         case 'function_failure':
             if (TASK_EXPIRED.test(stringOf(payload['error']) ?? '')) {
-                return new PublicMcpError(
-                    'The code did not finish in time. Make it do less work, such as one pass over the data, and call nango_query_result again.',
-                    {
-                        code: 'timeout'
-                    }
-                );
+                return timeoutError();
             }
             break;
     }
 
     logger.error('Unexpected failure while running agent session code', { type: error.type });
     return new InternalMcpError();
+}
+
+function timeoutError(): PublicMcpError {
+    return new PublicMcpError('The code did not finish in time. Make it do less work, such as one pass over the data, and call nango_query_result again.', {
+        code: 'timeout'
+    });
 }
 
 function lineOf(stacktrace: unknown): number | undefined {

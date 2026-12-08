@@ -407,6 +407,9 @@ const ENVS_SHAPE = z.object({
     CRON_REFRESH_CONNECTIONS_LIMIT: z.coerce.number().optional().default(100),
     CRON_MANAGE_GROWTH_ADDONS_EVERY_MIN: z.coerce.number().optional().default(60),
     CRON_LAMBDA_KEEP_WARM_EVERY_MINUTES: z.coerce.number().optional().default(0),
+    // How long server shutdown waits for an in-flight keep-warm run before stopping it.
+    // Must fit in the pod's termination grace period, after the preStop hook and SERVER_SHUTDOWN_DELAY_MS.
+    CRON_LAMBDA_KEEP_WARM_SHUTDOWN_DRAIN_MS: z.coerce.number().int().nonnegative().optional().default(15_000),
     // Billing-events S3 export cron (hourly). Value is the minute-of-the-hour the
     // cron fires on (0–59). -1 (default) disables the cron entirely. 15 gives
     // ClickHouse a ~15min buffer to ingest the previous UTC day's tail before we
@@ -714,6 +717,7 @@ const ENVS_SHAPE = z.object({
     FLAG_HOSTED_TELEMETRY_ENABLED: z.stringbool().optional().default(true),
     FLAG_HOSTED_TELEMETRY_UPLOAD_ENABLED: z.stringbool().optional().default(false),
     FLAG_HOSTED_TELEMETRY_CONNECTIONS_ENABLED: z.stringbool().optional().default(true),
+    FLAG_HOSTED_TELEMETRY_BILLABLE_CONNECTIONS_ENABLED: z.stringbool().optional().default(true),
     FLAG_BIG_QUERY_EXPORT_ENABLED: z.stringbool().optional().default(false),
 
     // Datadog
@@ -1180,6 +1184,22 @@ const ENVS_SHAPE = z.object({
     NANGO_INTERNAL_TLS_CA: z.string().optional(),
     NANGO_INTERNAL_TLS_CA_FILE: z.string().optional(),
     NANGO_INTERNAL_TLS_KEY_PASSPHRASE: z.string().optional(),
+
+    // Secret used to derive connect session browser-binding tokens (flag `connect-session-browser-binding`).
+    // Falls back to a key derived from the data encryption key when unset.
+    NANGO_CONNECT_SESSION_BINDING_SECRET: z.string().trim().min(32).optional(),
+    // Domain for the binding cookie the dashboard sets, when the dashboard and public API are on different hosts.
+    NANGO_CONNECT_SESSION_BINDING_COOKIE_DOMAIN: z
+        .string()
+        .trim()
+        .transform((value) => value || undefined)
+        .pipe(
+            z
+                .string()
+                .regex(/^\.?(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i, 'must be a bare domain, like example.com')
+                .optional()
+        )
+        .optional(),
 
     // Feature Flags
     NANGO_FLAG_PROVIDER: z.enum(['noop', 'unleash', 'env']).optional().default('noop'),

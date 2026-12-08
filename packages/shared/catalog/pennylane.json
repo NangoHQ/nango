@@ -20378,7 +20378,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/bank-accounts/0c3dc9c4567b2b124145c208e7871da659cd4102847ed1cc5ae4655d05c92aa6.cjs",
+                "ts": "templates-zero/pennylane/syncs/bank-accounts/0c3dc9c4567b2b124145c208e7871da659cd4102847ed1cc5ae4655d05c92aa6.ts"
+            }
         },
         {
             "type": "sync",
@@ -20428,7 +20432,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/bank-establishments/c43ab0974c62318f7a981005c3981ff09281de86ff66014c208d2e7be2cd5d96.cjs",
+                "ts": "templates-zero/pennylane/syncs/bank-establishments/c43ab0974c62318f7a981005c3981ff09281de86ff66014c208d2e7be2cd5d96.ts"
+            }
         },
         {
             "type": "sync",
@@ -20773,7 +20781,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/billing-subscriptions/608432a0829d0623173c5ffc22cf4342dd35c941717094ca6d944195485fb935.cjs",
+                "ts": "templates-zero/pennylane/syncs/billing-subscriptions/608432a0829d0623173c5ffc22cf4342dd35c941717094ca6d944195485fb935.ts"
+            }
         },
         {
             "type": "sync",
@@ -20842,7 +20854,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/categories/8ee4a0dce231eabecb784b9499e9dd916064b68d2821a7bb6ddf5eb7b20b3490.cjs",
+                "ts": "templates-zero/pennylane/syncs/categories/8ee4a0dce231eabecb784b9499e9dd916064b68d2821a7bb6ddf5eb7b20b3490.ts"
+            }
         },
         {
             "type": "sync",
@@ -20895,7 +20911,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/category-groups/fd24ee4d8c57b8837d84b02df60e233fef162c760ce45d843ded4f10bc16ada1.cjs",
+                "ts": "templates-zero/pennylane/syncs/category-groups/fd24ee4d8c57b8837d84b02df60e233fef162c760ce45d843ded4f10bc16ada1.ts"
+            }
         },
         {
             "type": "sync",
@@ -20948,7 +20968,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/customer-invoice-templates/92acc80f51a64141d4efadaffaa27f6a0cc3006ae78356a0de31797460825edd.cjs",
+                "ts": "templates-zero/pennylane/syncs/customer-invoice-templates/92acc80f51a64141d4efadaffaa27f6a0cc3006ae78356a0de31797460825edd.ts"
+            }
         },
         {
             "type": "sync",
@@ -21098,7 +21122,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/customer-invoices/ef0746e0571fee785ddb393827332459ddaff6caf7c9b18de3527cbb4e87ca4a.cjs",
+                "ts": "templates-zero/pennylane/syncs/customer-invoices/ef0746e0571fee785ddb393827332459ddaff6caf7c9b18de3527cbb4e87ca4a.ts"
+            }
         },
         {
             "type": "sync",
@@ -21282,7 +21310,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/customers/933bbc856c6fbddcb24aa8938b44b5c7147e94ccafd13d0c8ddc413e19ab9ece.cjs",
+                "ts": "templates-zero/pennylane/syncs/customers/933bbc856c6fbddcb24aa8938b44b5c7147e94ccafd13d0c8ddc413e19ab9ece.ts"
+            }
         },
         {
             "type": "sync",
@@ -21343,7 +21375,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/fiscal-years/9287753fb50e06f632385e378f4d6c8e37a3f33a64c356ae95499961bf18d3d6.cjs",
+                "ts": "templates-zero/pennylane/syncs/fiscal-years/9287753fb50e06f632385e378f4d6c8e37a3f33a64c356ae95499961bf18d3d6.ts"
+            }
         },
         {
             "type": "sync",
@@ -21409,7 +21445,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/gocardless-mandates/f7fd7578197ee3dc3633232193c26318108c378d448d7fbc8d4d20ced96c3396.cjs",
+                "ts": "templates-zero/pennylane/syncs/gocardless-mandates/f7fd7578197ee3dc3633232193c26318108c378d448d7fbc8d4d20ced96c3396.ts"
+            }
         },
         {
             "type": "sync",
@@ -22108,7 +22148,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/invoices/5078fe8db92205bcadb0fa67c723a1668e5dc03c63413179465f7aa2e5ca3b67.cjs",
+                "ts": "templates-zero/pennylane/syncs/invoices/5078fe8db92205bcadb0fa67c723a1668e5dc03c63413179465f7aa2e5ca3b67.ts"
+            }
         },
         {
             "type": "sync",
@@ -22161,7 +22205,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/journals/4f23621bf30227bee886d6a9b5c05c13b75cf2187462d3d43331cdcbbd59f75a.cjs",
+                "ts": "templates-zero/pennylane/syncs/journals/4f23621bf30227bee886d6a9b5c05c13b75cf2187462d3d43331cdcbbd59f75a.ts"
+            }
         },
         {
             "type": "sync",
@@ -22231,7 +22279,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/ledger-accounts/63239e886b7b87ed4aece61ca02d1ddc4d966d462c73d471c0689419242887ed.cjs",
+                "ts": "templates-zero/pennylane/syncs/ledger-accounts/63239e886b7b87ed4aece61ca02d1ddc4d966d462c73d471c0689419242887ed.ts"
+            }
         },
         {
             "type": "sync",
@@ -22363,7 +22415,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/ledger-entries/a6677e2b62a68880105ac3e38a060fe62e8487a6ed8d19c6985cb33194992e91.cjs",
+                "ts": "templates-zero/pennylane/syncs/ledger-entries/a6677e2b62a68880105ac3e38a060fe62e8487a6ed8d19c6985cb33194992e91.ts"
+            }
         },
         {
             "type": "sync",
@@ -22444,7 +22500,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/ledger-entry-lines/20e3174dbdfb22f755f1dfbd4eeaa6b78d125998b2a9962efa676e9dce04505e.cjs",
+                "ts": "templates-zero/pennylane/syncs/ledger-entry-lines/20e3174dbdfb22f755f1dfbd4eeaa6b78d125998b2a9962efa676e9dce04505e.ts"
+            }
         },
         {
             "type": "sync",
@@ -22506,7 +22566,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/mandate-migration-candidates/00be791a3d91188759541e19687e881ec60e3a686e64794ed40787d0a5c305e8.cjs",
+                "ts": "templates-zero/pennylane/syncs/mandate-migration-candidates/00be791a3d91188759541e19687e881ec60e3a686e64794ed40787d0a5c305e8.ts"
+            }
         },
         {
             "type": "sync",
@@ -22565,7 +22629,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/pa-registrations/fbff5a8d4788b11237567739d203c27fe532aa6bfbe742e7431776c65aa982e2.cjs",
+                "ts": "templates-zero/pennylane/syncs/pa-registrations/fbff5a8d4788b11237567739d203c27fe532aa6bfbe742e7431776c65aa982e2.ts"
+            }
         },
         {
             "type": "sync",
@@ -22627,7 +22695,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/pro-account-mandates/dd5f13e461fcfb554da0eeabee787acf77f373ab41f6f8d88bc514fea30c1e51.cjs",
+                "ts": "templates-zero/pennylane/syncs/pro-account-mandates/dd5f13e461fcfb554da0eeabee787acf77f373ab41f6f8d88bc514fea30c1e51.ts"
+            }
         },
         {
             "type": "sync",
@@ -22704,7 +22776,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/products/338453503acff54f6db24a0371291eac29c51d1d54b7533a27cafa0256583ea1.cjs",
+                "ts": "templates-zero/pennylane/syncs/products/338453503acff54f6db24a0371291eac29c51d1d54b7533a27cafa0256583ea1.ts"
+            }
         },
         {
             "type": "sync",
@@ -22840,7 +22916,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/purchase-requests/4cf6cb67f8841f1144ddd11eb4c72f2f8bf664c9b601b3c2a3d66b7c76a272a0.cjs",
+                "ts": "templates-zero/pennylane/syncs/purchase-requests/4cf6cb67f8841f1144ddd11eb4c72f2f8bf664c9b601b3c2a3d66b7c76a272a0.ts"
+            }
         },
         {
             "type": "sync",
@@ -22993,7 +23073,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/quotes/cf1162db46c0d18656f13b45d2271608900e95fd7603e1188a2a93b6c4c6d3b9.cjs",
+                "ts": "templates-zero/pennylane/syncs/quotes/cf1162db46c0d18656f13b45d2271608900e95fd7603e1188a2a93b6c4c6d3b9.ts"
+            }
         },
         {
             "type": "sync",
@@ -23072,7 +23156,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/sepa-mandates/169a938b91c57a0efa3f1c7e6e448ef10e0fc45d8facd82736f3a90ffe64ad46.cjs",
+                "ts": "templates-zero/pennylane/syncs/sepa-mandates/169a938b91c57a0efa3f1c7e6e448ef10e0fc45d8facd82736f3a90ffe64ad46.ts"
+            }
         },
         {
             "type": "sync",
@@ -23146,7 +23234,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/supplier-invoices/2dd0c5b23b60a72cdd6c2f5d67eecccbf9f97ca0e4605ed7ad451eaec8962e0a.cjs",
+                "ts": "templates-zero/pennylane/syncs/supplier-invoices/2dd0c5b23b60a72cdd6c2f5d67eecccbf9f97ca0e4605ed7ad451eaec8962e0a.ts"
+            }
         },
         {
             "type": "sync",
@@ -23247,7 +23339,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/suppliers/343f68c4005178a7b671e90fdb586a3f6e5508193187ea744603629e6f67bf4e.cjs",
+                "ts": "templates-zero/pennylane/syncs/suppliers/343f68c4005178a7b671e90fdb586a3f6e5508193187ea744603629e6f67bf4e.ts"
+            }
         },
         {
             "type": "sync",
@@ -23360,7 +23456,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pennylane/syncs/transactions/311021b622b5390c0c0b3a7d49f764c639a795357838ba670c2ab870c86c0ddd.cjs",
+                "ts": "templates-zero/pennylane/syncs/transactions/311021b622b5390c0c0b3a7d49f764c639a795357838ba670c2ab870c86c0ddd.ts"
+            }
         }
     ],
     "onEventScripts": {

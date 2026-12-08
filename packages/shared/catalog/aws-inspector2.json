@@ -134,7 +134,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aws-inspector2/syncs/sync-cis-scan-configurations/f7ce4ccaccb50915637ab045caa1559c4750ad9144ea19d6ae740834310245e1.cjs",
+                "ts": "templates-zero/aws-inspector2/syncs/sync-cis-scan-configurations/f7ce4ccaccb50915637ab045caa1559c4750ad9144ea19d6ae740834310245e1.ts"
+            }
         },
         {
             "type": "sync",
@@ -227,7 +231,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aws-inspector2/syncs/sync-cis-scan-result-details/e18d81a929fb13a8fe2b0145fe2896f67448bef9d8d551da31931b27b61fc8f9.cjs",
+                "ts": "templates-zero/aws-inspector2/syncs/sync-cis-scan-result-details/e18d81a929fb13a8fe2b0145fe2896f67448bef9d8d551da31931b27b61fc8f9.ts"
+            }
         },
         {
             "type": "sync",
@@ -338,7 +346,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aws-inspector2/syncs/sync-cis-scans/2d39d42c8983fd6028cf0c2a2176fdef9bc5f4dba0f5d1afc0caa0b65760ee91.cjs",
+                "ts": "templates-zero/aws-inspector2/syncs/sync-cis-scans/2d39d42c8983fd6028cf0c2a2176fdef9bc5f4dba0f5d1afc0caa0b65760ee91.ts"
+            }
         },
         {
             "type": "sync",
@@ -425,7 +437,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aws-inspector2/syncs/sync-code-security-integrations/664f9815dbfca64aab6ec9994fdbfedb1c990bc5b4fc3aa99aca6f2b3f394913.cjs",
+                "ts": "templates-zero/aws-inspector2/syncs/sync-code-security-integrations/664f9815dbfca64aab6ec9994fdbfedb1c990bc5b4fc3aa99aca6f2b3f394913.ts"
+            }
         },
         {
             "type": "sync",
@@ -476,7 +492,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aws-inspector2/syncs/sync-code-security-scan-configuration-associations/2a2ce9abf0863266769b7b4a470812e221727d7beb8c011baa10d0b69a541ddf.cjs",
+                "ts": "templates-zero/aws-inspector2/syncs/sync-code-security-scan-configuration-associations/2a2ce9abf0863266769b7b4a470812e221727d7beb8c011baa10d0b69a541ddf.ts"
+            }
         },
         {
             "type": "sync",
@@ -580,7 +600,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aws-inspector2/syncs/sync-code-security-scan-configurations/27845e17a0c12a6525132c3c79ef73cdac3f7989d59099fbea6d099b33479f18.cjs",
+                "ts": "templates-zero/aws-inspector2/syncs/sync-code-security-scan-configurations/27845e17a0c12a6525132c3c79ef73cdac3f7989d59099fbea6d099b33479f18.ts"
+            }
         },
         {
             "type": "sync",
@@ -638,7 +662,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aws-inspector2/syncs/sync-connector-scan-configurations/b9f52c2b332e1970043a5c49fa58b96b8ebeb0556b05a760b14e79179c067929.cjs",
+                "ts": "templates-zero/aws-inspector2/syncs/sync-connector-scan-configurations/b9f52c2b332e1970043a5c49fa58b96b8ebeb0556b05a760b14e79179c067929.ts"
+            }
         },
         {
             "type": "sync",
@@ -850,7 +878,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aws-inspector2/syncs/sync-connectors/628951ba1b33203436f1e682966d3f5dcfab0966b982c6b7c2ca2320b9cae069.cjs",
+                "ts": "templates-zero/aws-inspector2/syncs/sync-connectors/628951ba1b33203436f1e682966d3f5dcfab0966b982c6b7c2ca2320b9cae069.ts"
+            }
         },
         {
             "type": "sync",
@@ -1026,7 +1058,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aws-inspector2/syncs/sync-coverage/5d700dcc022adcee7bd35c26b8740dc0623585deb396983f111fb30439cf645a.cjs",
+                "ts": "templates-zero/aws-inspector2/syncs/sync-coverage/5d700dcc022adcee7bd35c26b8740dc0623585deb396983f111fb30439cf645a.ts"
+            }
         },
         {
             "type": "sync",
@@ -1251,7 +1287,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aws-inspector2/syncs/sync-filters/a5b4c56c1bd5761dd76de36a13aed646e671b5ca009dfe5f978af0ef5e302d00.cjs",
+                "ts": "templates-zero/aws-inspector2/syncs/sync-filters/a5b4c56c1bd5761dd76de36a13aed646e671b5ca009dfe5f978af0ef5e302d00.ts"
+            }
         },
         {
             "type": "sync",
@@ -1450,7 +1490,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aws-inspector2/syncs/sync-findings/1d9ea06557041c8d83d3ea14bd6f535131959d41e6dcdd1671ab4dceb2313912.cjs",
+                "ts": "templates-zero/aws-inspector2/syncs/sync-findings/1d9ea06557041c8d83d3ea14bd6f535131959d41e6dcdd1671ab4dceb2313912.ts"
+            }
         },
         {
             "type": "sync",
@@ -1505,7 +1549,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aws-inspector2/syncs/sync-members/1921aae062993ffa3bfd2beaaab9c689adddc60daae530ad2d1fa205b2c3d497.cjs",
+                "ts": "templates-zero/aws-inspector2/syncs/sync-members/1921aae062993ffa3bfd2beaaab9c689adddc60daae530ad2d1fa205b2c3d497.ts"
+            }
         },
         {
             "type": "sync",
@@ -1579,7 +1627,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aws-inspector2/syncs/sync-usage-totals/0f219e082b681f55f2bd403d2434589cea1663184939dcc844f7807143b664e4.cjs",
+                "ts": "templates-zero/aws-inspector2/syncs/sync-usage-totals/0f219e082b681f55f2bd403d2434589cea1663184939dcc844f7807143b664e4.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -15,6 +15,12 @@ import type { AgentSession, AgentSessionResolvedConnection, DBEnvironment, DBTea
 import type { Result } from '@nangohq/utils';
 import type { MockInstance } from 'vitest';
 
+// Storing a result rereads the session to check it has not ended, and unit tests have no database.
+vi.mock('../../../../services/agentSession.service.js', async () => {
+    const { Ok } = await import('@nangohq/utils');
+    return { getAgentSession: () => Promise.resolve(Ok({ endedAt: null })) };
+});
+
 const invokeFunction = vi.hoisted(() => vi.fn());
 
 vi.mock('@nangohq/logs', async (importOriginal) => {

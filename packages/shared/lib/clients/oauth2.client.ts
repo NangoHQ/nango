@@ -37,6 +37,17 @@ const agentConfig = {
 // (accounts.zoho.ca doesn't exist), so refreshes for Canadian connections need the host swapped.
 const tokenHostOverrides = new Map([['accounts.zoho.ca', 'accounts.zohocloud.ca']]);
 
+/**
+ * Splits a URL into the host and path simple-oauth2 takes. simple-oauth2 joins them again with `new URL(path, host)`,
+ * which can't round-trip a path starting with `//`, so such a URL is refused.
+ */
+function toSimpleOAuth2Endpoint(url: URL): { host: string; path: string } {
+    if (url.pathname.startsWith('//')) {
+        throw new NangoError('provider_host_not_allowed', { host: url.host });
+    }
+    return { host: url.origin, path: url.pathname };
+}
+
 export function getSimpleOAuth2ClientConfig(
     providerConfig: ProviderConfig,
     provider: Provider,
@@ -69,16 +80,18 @@ export function getSimpleOAuth2ClientConfig(
 
     const authConfig = provider as ProviderOAuth2;
 
+    const tokenEndpoint = toSimpleOAuth2Endpoint(tokenUrl);
     const authSection: any = {
-        tokenHost: tokenUrl.origin,
-        tokenPath: tokenUrl.pathname
+        tokenHost: tokenEndpoint.host,
+        tokenPath: tokenEndpoint.path
     };
 
     if (provider.authorization_url) {
         const authorizeUrl = makeUrl(provider.authorization_url, connectionConfig, provider.authorization_url_skip_encode);
         assertOAuthUrlAllowed(provider, providerConfig, authorizeUrl);
-        authSection.authorizeHost = authorizeUrl.origin;
-        authSection.authorizePath = authorizeUrl.pathname;
+        const authorizeEndpoint = toSimpleOAuth2Endpoint(authorizeUrl);
+        authSection.authorizeHost = authorizeEndpoint.host;
+        authSection.authorizePath = authorizeEndpoint.path;
     }
 
     // public clients send no secret. simple-oauth2 always writes one in body mode, so it's written to client_id instead.

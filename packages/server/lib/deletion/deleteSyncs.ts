@@ -11,7 +11,7 @@ import type { ActiveLog } from '@nangohq/types';
 
 const orchestrator = getOrchestrator();
 
-const UNSCHEDULE_BATCH_SIZE = 1000;
+export const UNSCHEDULE_BATCH_SIZE = 1000;
 
 export interface DeleteSyncInput {
     id: string;

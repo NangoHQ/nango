@@ -18,7 +18,7 @@ export function createCloudServer({ db, clickhouse }: { db: RegistryDb; clickhou
     server.disable('x-powered-by');
 
     createRoute(server, getHealthHandler);
-    createRoute(server, postUploadsHandler(clickhouse), {
+    createRoute(server, postUploadsHandler({ db, clickhouse }), {
         middleware: [installationTokenMiddleware(db), readUploadBodyMiddleware, installationTokenBodyMiddleware]
     });
     server.use(notFound);

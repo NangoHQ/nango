@@ -1,3 +1,109 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-account-types` | Make the visible connector account type catalog and its configuration requirements available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-accounts` | Make visible connector account metadata, account type references, and provider-reported validity available as records. Credential properties are intentionally excluded from replication. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cards` | Make visible Domo card metadata, dashboard memberships, ownership, and modification times available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-dataset-pdp-policies` | Make DataSet-scoped PDP policy definitions and principal assignments available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-datasets` | Make DataSet metadata, ordered column schemas, and PDP-enabled settings available as replicated records. This dataset does not contain the DataSets' row content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-memberships` | Make group-to-user membership relationships available as replicated records, without duplicating full user profiles. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make group metadata, active status, default status and member counts available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-page-collections` | Make accessible page collections available with containing-page IDs, headings, descriptions, and card references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pages` | Make accessible page records available with hierarchy references, card and collection IDs, owners, editing restrictions, and viewing access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-project-lists` | Make project-list records available with their containing project, workflow type and ordered position. | [Sync](/guides/syncs/sync-functions) |
+| `sync-project-members` | Make project-to-user membership associations available as individual records, without inventing user profiles or member roles. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make accessible project records available with visibility, member IDs and creator metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-stream-executions` | Make execution state and timestamp records for viewable streams available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-streams` | Make viewable stream configurations and their associated DataSet references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-task-attachments` | Make attachment metadata records available with their task hierarchy, file name, media type and uploader. File bytes are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make accessible project task records available with location, ownership, contributors, archival state, tags and attachment counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make instance user profiles, role references, group memberships and lifecycle metadata available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `add-user-to-group` | Add an existing user to an existing group without creating either resource. | [Tool](/guides/tools/customize-tools) |
+| `archive-task` | Change an existing task to its archived lifecycle state without deleting its identity. | [Tool](/guides/tools/customize-tools) |
+| `cancel-stream-execution` | Abort an entire stream execution, preventing its staged import from being committed. Can target a known execution or the current execution. | [Tool](/guides/tools/customize-tools) |
+| `commit-stream-execution` | Commit an execution's successfully uploaded data parts for import into its DataSet. | [Tool](/guides/tools/customize-tools) |
+| `create-account` | Create a connector account with the configuration required by its account type. | [Tool](/guides/tools/customize-tools) |
+| `create-card-embed-token` | Create an authentication token for existing embedded card content, with optional row filters and a bounded session duration. | [Tool](/guides/tools/customize-tools) |
+| `create-chart-card` | Create a chart card from an existing DataSet, optionally placing it on a dashboard page. | [Tool](/guides/tools/customize-tools) |
+| `create-chart-card-drill-view` | Create a new drill-view definition attached to an existing chart card. | [Tool](/guides/tools/customize-tools) |
+| `create-dataset` | Create an empty DataSet with an explicit column schema or defer its schema to a later JSON data import. | [Tool](/guides/tools/customize-tools) |
+| `create-dataset-pdp-policy` | Create a DataSet PDP access policy for existing users or groups with explicit column-value filters. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a new Domo group by name. | [Tool](/guides/tools/customize-tools) |
+| `create-page` | Create a page, optionally under a parent page, with cards and user or group visibility. | [Tool](/guides/tools/customize-tools) |
+| `create-page-collection` | Create a collection of cards within an existing page, with a heading and optional description. | [Tool](/guides/tools/customize-tools) |
+| `create-page-embed-token` | Create authentication for embedded dashboard content with optional session duration and data filters. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a project with an explicit visibility setting and initial members. | [Tool](/guides/tools/customize-tools) |
+| `create-project-list` | Create a task list within a project, choosing its workflow type and optional position. | [Tool](/guides/tools/customize-tools) |
+| `create-stream` | Create a stream and its new DataSet, with column definitions and append, replace, or upsert import behavior. | [Tool](/guides/tools/customize-tools) |
+| `create-stream-execution` | Start a stream execution that can receive data parts for a later commit. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a task in a project list with optional ownership, contributors, tags, description and calendar due date. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a user with a built-in role and optional profile fields, optionally sending an email invitation. Requires user-provisioning authority. | [Tool](/guides/tools/customize-tools) |
+| `delete-account` | Irreversibly delete a connector account from the Domo instance. | [Tool](/guides/tools/customize-tools) |
+| `delete-dataset` | Permanently delete a DataSet, including DataSets not created through the API. This cannot be reversed. | [Tool](/guides/tools/customize-tools) |
+| `delete-dataset-pdp-policy` | Permanently delete a DataSet PDP policy. This irreversible access-policy change does not delete the DataSet. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Permanently delete a group. This cannot be reversed. | [Tool](/guides/tools/customize-tools) |
+| `delete-page` | Permanently delete a page from the Domo instance. This cannot be reversed. | [Tool](/guides/tools/customize-tools) |
+| `delete-page-collection` | Permanently delete a collection within a page. The deletion cannot be reversed. | [Tool](/guides/tools/customize-tools) |
+| `delete-project-list-permanently` | Permanently delete a project list. This cannot be reversed. | [Tool](/guides/tools/customize-tools) |
+| `delete-project-permanently` | Permanently delete a project. This destructive action cannot be reversed. | [Tool](/guides/tools/customize-tools) |
+| `delete-stream` | Irreversibly delete a stream while leaving its associated DataSet intact. | [Tool](/guides/tools/customize-tools) |
+| `delete-task-attachment` | Permanently delete an attachment from a task within a project. This cannot be reversed. | [Tool](/guides/tools/customize-tools) |
+| `download-task-attachment` | Download the exact bytes of one task attachment as base64, with available file metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get one connector account's metadata, type-specific properties, and reported validity. | [Tool](/guides/tools/customize-tools) |
+| `get-account-type` | Get a connector account type and the named configuration properties needed to create its accounts. | [Tool](/guides/tools/customize-tools) |
+| `get-card` | Get a Domo card's metadata, dashboard memberships, and ownership. | [Tool](/guides/tools/customize-tools) |
+| `get-chart-card-definition` | Get the chart definition for a card, including query columns, filters, formatting, calculated fields, and presentation options. | [Tool](/guides/tools/customize-tools) |
+| `get-chart-card-drill-properties` | Get a chart card's ordered drill-view references and table-drill setting. | [Tool](/guides/tools/customize-tools) |
+| `get-dataset` | Get one DataSet's metadata, column schema, and PDP-enabled setting without exporting its rows. | [Tool](/guides/tools/customize-tools) |
+| `get-dataset-pdp-policy` | Get one DataSet-scoped PDP policy with its filters and assigned principals. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get one group's name, active status and member count. | [Tool](/guides/tools/customize-tools) |
+| `get-page` | Get a page's name, hierarchy reference, cards, collections, owners, editing restrictions, and visibility. | [Tool](/guides/tools/customize-tools) |
+| `get-page-collection` | Get one known collection within a page, including its heading, description, and card IDs. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Get one project by ID, or the connection user's personal project using `me`. | [Tool](/guides/tools/customize-tools) |
+| `get-project-list` | Get the details of one task list within a project. | [Tool](/guides/tools/customize-tools) |
+| `get-stream` | Get a stream's configuration and associated DataSet metadata by stream ID. | [Tool](/guides/tools/customize-tools) |
+| `get-stream-execution` | Get the current reported state and timestamps of one stream execution. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get one task's metadata and collaboration state within its project and list. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get one user's profile, role references, group memberships and lifecycle metadata. | [Tool](/guides/tools/customize-tools) |
+| `import-dataset-data` | Import a bounded JSON-record collection or CSV document into one DataSet, explicitly choosing append or replacement. | [Tool](/guides/tools/customize-tools) |
+| `list-account-types` | List connector account types visible to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List connector accounts visible to the connection, including their type and validity. | [Tool](/guides/tools/customize-tools) |
+| `list-activity-log-entries` | List one page of Domo activity log entries for a time interval, optionally restricted to a user. | [Tool](/guides/tools/customize-tools) |
+| `list-cards` | List one page of Domo cards visible to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-dataset-pdp-policies` | List the Personalized Data Permission policies on one DataSet, including filters and assigned user and group IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-datasets` | List one page of DataSet metadata, optionally matching a case-insensitive name fragment. | [Tool](/guides/tools/customize-tools) |
+| `list-group-users` | List one page of user memberships in a group, returning user IDs rather than user profiles. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of groups with names, default status and member counts. | [Tool](/guides/tools/customize-tools) |
+| `list-page-collections` | List a page's collections with titles, descriptions, and card IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-pages` | Return one page of page summaries, preserving the nested child-page hierarchy returned by Domo. | [Tool](/guides/tools/customize-tools) |
+| `list-project-lists` | List the task lists belonging to a project, including their type and ordered index. | [Tool](/guides/tools/customize-tools) |
+| `list-project-members` | List Domo user IDs assigned as members of a project. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List the projects accessible to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-stream-executions` | List one page of import executions for a stream. | [Tool](/guides/tools/customize-tools) |
+| `list-streams` | List one page of streams the connected user can view. | [Tool](/guides/tools/customize-tools) |
+| `list-task-attachments` | List metadata for files attached to one task. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | Return one page of tasks in a project, optionally restricted to one project list. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of user profiles in the Domo instance. | [Tool](/guides/tools/customize-tools) |
+| `move-page` | Make a page a subpage of another page, or move a subpage to a different parent. Everyone with access to the moved page also gains access to its new parent. | [Tool](/guides/tools/customize-tools) |
+| `move-task` | Move a task to another project list in the same project while retaining its identity and content. | [Tool](/guides/tools/customize-tools) |
+| `query-dataset` | Run a bounded read-only SQL query against an existing DataSet and return directly usable columns and row values. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-group` | Remove one user's membership in a group without deleting the user or group. | [Tool](/guides/tools/customize-tools) |
+| `restore-task` | Return an archived task to a non-archived lifecycle state, retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `search-streams` | Find streams associated with a DataSet or owned by a specified user. | [Tool](/guides/tools/customize-tools) |
+| `share-account` | Grant a Domo user shared access to an existing connector account. | [Tool](/guides/tools/customize-tools) |
+| `update-account` | Partially modify a connector account's display name, account type, or selected type-specific configuration properties. | [Tool](/guides/tools/customize-tools) |
+| `update-chart-card-definition` | Partially modify an existing chart card definition while preserving omitted settings. | [Tool](/guides/tools/customize-tools) |
+| `update-dataset` | Partially update a DataSet's name, description, ordered schema, or Personalized Data Permissions setting. | [Tool](/guides/tools/customize-tools) |
+| `update-dataset-pdp-policy` | Partially update a PDP policy, replacing any supplied user assignments, group assignments, or filter collection. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Partially update a group's display name or active state without changing omitted attributes. | [Tool](/guides/tools/customize-tools) |
+| `update-page` | Partially update a page's name, editing restrictions, owners, direct cards, visibility, or collection order. Sharing a subpage also grants access to its parent. | [Tool](/guides/tools/customize-tools) |
+| `update-page-collection` | Partially update a collection's heading, description, or card memberships within a page. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Partially modify a project's name, visibility, description or due date without changing membership. | [Tool](/guides/tools/customize-tools) |
+| `update-project-list` | Partially change a project list's name, workflow type or ordered position. | [Tool](/guides/tools/customize-tools) |
+| `update-project-members` | Replace a project's member user IDs with an explicit complete membership list. | [Tool](/guides/tools/customize-tools) |
+| `update-stream` | Change a stream's append or replace import behavior for subsequent imports. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially modify a task's content, calendar due date, position, ownership, contributors or tags. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially update a user's profile or assign a built-in or identified system role. Requires authority to modify the user and grant any requested role. | [Tool](/guides/tools/customize-tools) |
+| `upload-stream-data-part` | Upload one ordered part of row data to a stream execution, handling CSV formatting internally. | [Tool](/guides/tools/customize-tools) |
+| `upload-task-attachment` | Upload file bytes as a new attachment to a task and return the attachment metadata. | [Tool](/guides/tools/customize-tools) |

@@ -121,7 +121,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/transporeon-carrier-basic/syncs/sync-attachments/d4a0e232175d97939aee7889396cb11e161655e604b7181602bd45dc790110cf.cjs",
+                "ts": "templates-zero/transporeon-carrier-basic/syncs/sync-attachments/d4a0e232175d97939aee7889396cb11e161655e604b7181602bd45dc790110cf.ts"
+            }
         },
         {
             "type": "sync",
@@ -554,7 +558,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/transporeon-carrier-basic/syncs/sync-deliveries/761eed5e47ba83b16098db34955031b4041e5eb61ed0a23a110bf58cbb2afaae.cjs",
+                "ts": "templates-zero/transporeon-carrier-basic/syncs/sync-deliveries/761eed5e47ba83b16098db34955031b4041e5eb61ed0a23a110bf58cbb2afaae.ts"
+            }
         },
         {
             "type": "sync",
@@ -616,7 +624,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/transporeon-carrier-basic/syncs/sync-no-touch-order-change-outcomes/993961b2df031cf2887030ea0991e9657c24403f90f729296deecf493cd1b1f1.cjs",
+                "ts": "templates-zero/transporeon-carrier-basic/syncs/sync-no-touch-order-change-outcomes/993961b2df031cf2887030ea0991e9657c24403f90f729296deecf493cd1b1f1.ts"
+            }
         },
         {
             "type": "sync",
@@ -726,7 +738,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/transporeon-carrier-basic/syncs/sync-settlements/b5d81974d4eb3c3ac49afeb1d89734b4752b950cad5f4d89be8e8574d48b58d3.cjs",
+                "ts": "templates-zero/transporeon-carrier-basic/syncs/sync-settlements/b5d81974d4eb3c3ac49afeb1d89734b4752b950cad5f4d89be8e8574d48b58d3.ts"
+            }
         },
         {
             "type": "sync",
@@ -812,7 +828,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/transporeon-carrier-basic/syncs/sync-shipment-confirmations/743a35abc889ef15fbf21b62709a4fb266e3a6560e2e6132f75c98ea308326f5.cjs",
+                "ts": "templates-zero/transporeon-carrier-basic/syncs/sync-shipment-confirmations/743a35abc889ef15fbf21b62709a4fb266e3a6560e2e6132f75c98ea308326f5.ts"
+            }
         },
         {
             "type": "sync",
@@ -1297,7 +1317,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/transporeon-carrier-basic/syncs/sync-transports/27276da05a3d6875f1c0ba8075357f86065126cf477936a25205c6e5b1ddaa2f.cjs",
+                "ts": "templates-zero/transporeon-carrier-basic/syncs/sync-transports/27276da05a3d6875f1c0ba8075357f86065126cf477936a25205c6e5b1ddaa2f.ts"
+            }
         }
     ],
     "onEventScripts": {

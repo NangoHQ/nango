@@ -3,15 +3,28 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Err, Ok } from '@nangohq/utils';
 
 import { envs } from '../env.js';
-import { decodeResultId, encodeResultId, formatMegabytes, storeResult, toolResultForAgent } from './agentSessionResults.service.js';
+import { decodeResultId, deleteSessionResults, encodeResultId, formatMegabytes, storeResult, toolResultForAgent } from './agentSessionResults.service.js';
 
-import type { AgentSession, AgentSessionResolvedConnection } from '@nangohq/types';
+import type * as sharedModule from '@nangohq/shared';
+import type { AgentSession, AgentSessionResolvedConnection, DBPlan } from '@nangohq/types';
+import type * as utilsModule from '@nangohq/utils';
 
 const mocks = vi.hoisted(() => ({
     upsert: vi.fn(),
+    getCountsByModel: vi.fn(),
+    deleteRecords: vi.fn(),
+    getAgentSession: vi.fn(),
     setTag: vi.fn(),
     warn: vi.fn(),
-    getLog: vi.fn()
+    getLog: vi.fn(),
+    publish: vi.fn()
+}));
+
+vi.mock('@nangohq/utils', async (importOriginal) => ({ ...(await importOriginal<typeof utilsModule>()), useLambdaKeepWarm: true }));
+
+vi.mock('@nangohq/shared', async (importOriginal) => ({
+    ...(await importOriginal<typeof sharedModule>()),
+    pubsub: { publisher: { publish: mocks.publish } }
 }));
 
 vi.mock('@nangohq/logs', () => ({
@@ -28,8 +41,10 @@ vi.mock('dd-trace', () => {
     return { default: { trace: (_name: string, fn: (s: typeof span) => unknown) => fn(span) } };
 });
 
+vi.mock('./agentSession.service.js', () => ({ getAgentSession: mocks.getAgentSession }));
+
 vi.mock('@nangohq/records', () => ({
-    records: { upsert: mocks.upsert },
+    records: { upsert: mocks.upsert, getCountsByModel: mocks.getCountsByModel, deleteRecords: mocks.deleteRecords },
     format: { formatRecords: ({ data }: { data: unknown[] }) => Ok(data) }
 }));
 
@@ -46,6 +61,7 @@ const CONNECTION: AgentSessionResolvedConnection = {
 const SESSION = {
     id: 'session-1',
     accountId: 7,
+    endedAt: null,
     metaTools: { nangoToolSearch: true, nangoExecute: true, nangoProxy: false, nangoCreateConnection: { enabled: false, tags: {} }, nangoQueryResult: true },
     resolvedConnections: { gmail: CONNECTION }
 } as unknown as AgentSession;
@@ -74,8 +90,12 @@ function storedRecordId(): string | undefined {
 beforeEach(() => {
     mocks.upsert.mockReset().mockResolvedValue(Ok({ addedKeys: [], updatedKeys: [], deletedKeys: [], nonUniqueKeys: [] }));
     mocks.setTag.mockReset();
+    mocks.getCountsByModel.mockReset();
+    mocks.deleteRecords.mockReset();
+    mocks.getAgentSession.mockReset().mockResolvedValue(Ok(SESSION));
     mocks.warn.mockReset().mockResolvedValue(true);
     mocks.getLog.mockReset().mockReturnValue({ warn: mocks.warn });
+    mocks.publish.mockReset().mockResolvedValue(Ok(undefined));
 });
 
 describe('toolResultForAgent', () => {
@@ -143,6 +163,26 @@ describe('toolResultForAgent', () => {
             hint: expect.stringContaining('nango_query_result')
         });
         expect(result).not.toHaveProperty('data');
+        expect(mocks.getAgentSession).toHaveBeenCalledWith(expect.anything(), { id: 'session-1', accountId: 7, environmentId: 1 });
+        expect(mocks.deleteRecords).not.toHaveBeenCalled();
+    });
+
+    it('deletes what it stored and returns the result in full when the session ended while the tool ran', async () => {
+        mocks.getAgentSession.mockResolvedValue(Ok({ ...SESSION, endedAt: new Date() }));
+        mocks.getCountsByModel.mockResolvedValue(Ok({ [MODEL]: { count: 1 } }));
+        mocks.deleteRecords.mockResolvedValue(Ok({ count: 1, lastCursor: null }));
+
+        await expect(resultFor(LARGE)).resolves.toEqual({ truncated: false, data: LARGE });
+        expect(mocks.upsert).toHaveBeenCalled();
+        expect(mocks.deleteRecords).toHaveBeenCalledWith(expect.objectContaining({ connectionId: 10, environmentId: 1, model: MODEL, mode: 'hard' }));
+        expect(mocks.warn).not.toHaveBeenCalled();
+    });
+
+    it('returns the result in full and tags the span with the error when checking the session throws', async () => {
+        mocks.getAgentSession.mockRejectedValue(new Error('db down'));
+
+        await expect(resultFor(LARGE)).resolves.toEqual({ truncated: false, data: LARGE });
+        expect(mocks.setTag).toHaveBeenCalledWith('error', expect.objectContaining({ message: 'failed_to_check_session_ended' }));
     });
 
     it.each([
@@ -194,8 +234,10 @@ describe('toolResultForAgent', () => {
 });
 
 describe('storeResult', () => {
-    const store = async (data: unknown) =>
-        await storeResult({ environmentId: 1, plan: null, session: SESSION, connection: CONNECTION, toolName: 'nango_proxy', data, logOperationId: 'op-1' });
+    const ISOLATED_LAMBDA_PLAN = { account_id: 7, lambda_tenant_isolation: true, function_runtime: 'lambda' } as DBPlan;
+
+    const store = async (data: unknown, plan: DBPlan | null = null) =>
+        await storeResult({ environmentId: 1, plan, session: SESSION, connection: CONNECTION, toolName: 'nango_proxy', data, logOperationId: 'op-1' });
 
     it('stores a result under the tool that returned it', async () => {
         await expect(store(LARGE)).resolves.toMatchObject({ kind: 'stored', result: { truncated: true } });
@@ -206,6 +248,77 @@ describe('storeResult', () => {
         await expect(store(HUGE)).resolves.toEqual({ kind: 'over_stored_limit' });
         expect(mocks.upsert).not.toHaveBeenCalled();
         expect(mocks.warn).not.toHaveBeenCalled();
+    });
+
+    it('warms the session Lambda tenant when it truncates a result, since a query usually follows', async () => {
+        await store(LARGE, ISOLATED_LAMBDA_PLAN);
+
+        expect(mocks.publish).toHaveBeenCalledWith({
+            subject: 'lambda_keep_warm',
+            type: 'lambda_keep_warm.invoke',
+            payload: { accountId: 7, environmentId: 1, provisionedConcurrency: 1, agentSessionId: 'session-1' }
+        });
+    });
+
+    it.each([
+        ['a result returned in full', SMALL, ISOLATED_LAMBDA_PLAN],
+        ['a plan without tenant isolation', LARGE, { ...ISOLATED_LAMBDA_PLAN, lambda_tenant_isolation: false }],
+        ['a plan that runs functions on the runner', LARGE, { ...ISOLATED_LAMBDA_PLAN, function_runtime: 'runner' }]
+    ])('does not warm a Lambda for %s', async (_, data, plan) => {
+        await store(data, plan as DBPlan);
+
+        expect(mocks.publish).not.toHaveBeenCalled();
+    });
+
+    it('still returns the result when warming fails', async () => {
+        mocks.publish.mockRejectedValue(new Error('pubsub down'));
+
+        await expect(store(LARGE, ISOLATED_LAMBDA_PLAN)).resolves.toMatchObject({ kind: 'stored', result: { truncated: true } });
+    });
+});
+
+describe('deleteSessionResults', () => {
+    const OTHER_CONNECTION: AgentSessionResolvedConnection = { ...CONNECTION, integrationId: 'slack', provider: 'slack', internalConnectionId: 11 };
+    const session = { id: 'session-1', environmentId: 1, resolvedConnections: { gmail: CONNECTION, slack: OTHER_CONNECTION } };
+
+    const later = () => new Date(Date.now() + 60_000);
+    const batch = (count: number) => Ok({ count, lastCursor: null });
+
+    it('deletes in batches on each connection that stored results until a batch comes back short', async () => {
+        mocks.getCountsByModel.mockImplementation(({ connectionId }: { connectionId: number }) =>
+            Promise.resolve(Ok(connectionId === CONNECTION.internalConnectionId ? { [MODEL]: { count: 150 } } : {}))
+        );
+        mocks.deleteRecords.mockResolvedValueOnce(batch(100)).mockResolvedValueOnce(batch(50));
+
+        expect((await deleteSessionResults(session, { deadline: later() })).unwrap()).toEqual({ done: true });
+
+        expect(mocks.getCountsByModel).toHaveBeenCalledTimes(2);
+        expect(mocks.getCountsByModel).toHaveBeenNthCalledWith(1, { connectionId: 10, environmentId: 1, models: [MODEL] });
+        expect(mocks.getCountsByModel).toHaveBeenNthCalledWith(2, { connectionId: 11, environmentId: 1, models: [MODEL] });
+        expect(mocks.deleteRecords).toHaveBeenCalledTimes(2);
+        expect(mocks.deleteRecords).toHaveBeenCalledWith({
+            connectionId: 10,
+            environmentId: 1,
+            model: MODEL,
+            mode: 'hard',
+            limit: 100,
+            batchSize: 100,
+            plan: null
+        });
+    });
+
+    it('stops at the deadline and reports it is not done', async () => {
+        mocks.getCountsByModel.mockResolvedValue(Ok({ [MODEL]: { count: 1 } }));
+
+        expect((await deleteSessionResults(session, { deadline: new Date(Date.now() - 1) })).unwrap()).toEqual({ done: false });
+        expect(mocks.deleteRecords).not.toHaveBeenCalled();
+    });
+
+    it('returns the error when a delete fails', async () => {
+        mocks.getCountsByModel.mockResolvedValue(Ok({ [MODEL]: { count: 1 } }));
+        mocks.deleteRecords.mockResolvedValue(Err(new Error('boom')));
+
+        expect((await deleteSessionResults(session, { deadline: later() })).isErr()).toBe(true);
     });
 });
 

@@ -17912,7 +17912,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/basecamp/syncs/campfire-lines/29d06434d943d1d0c0bbac49bc9c7a606c9f061bec29eab9e979bd8139cc4b99.cjs",
+                "ts": "templates-zero/basecamp/syncs/campfire-lines/29d06434d943d1d0c0bbac49bc9c7a606c9f061bec29eab9e979bd8139cc4b99.ts"
+            }
         },
         {
             "type": "sync",
@@ -18142,7 +18146,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/basecamp/syncs/card-table-cards/5b9dad424d397947c39d361f1b4d67f2de998fc31ba13c2f555847fb05da4f77.cjs",
+                "ts": "templates-zero/basecamp/syncs/card-table-cards/5b9dad424d397947c39d361f1b4d67f2de998fc31ba13c2f555847fb05da4f77.ts"
+            }
         },
         {
             "type": "sync",
@@ -18227,7 +18235,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/basecamp/syncs/comments/fe37b9bdbe1598b0080d5c7fa8b3412162429966b249524cbc58bde5444b78c1.cjs",
+                "ts": "templates-zero/basecamp/syncs/comments/fe37b9bdbe1598b0080d5c7fa8b3412162429966b249524cbc58bde5444b78c1.ts"
+            }
         },
         {
             "type": "sync",
@@ -18419,7 +18431,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/basecamp/syncs/documents/1086a53ee1c2c7c0d626434474319c73283f997267c7c452eee3453fbf413e1f.cjs",
+                "ts": "templates-zero/basecamp/syncs/documents/1086a53ee1c2c7c0d626434474319c73283f997267c7c452eee3453fbf413e1f.ts"
+            }
         },
         {
             "type": "sync",
@@ -18609,7 +18625,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/basecamp/syncs/messages/a67ab47ff6e0e75e74e0640abccac8d82e7e92f49a75b7ab3040537c10d0e787.cjs",
+                "ts": "templates-zero/basecamp/syncs/messages/a67ab47ff6e0e75e74e0640abccac8d82e7e92f49a75b7ab3040537c10d0e787.ts"
+            }
         },
         {
             "type": "sync",
@@ -18769,7 +18789,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/basecamp/syncs/people/2d59e23809e0fcd4e0d813363f966f664c1e7c3fbd98f7748a14b2881d3cc46d.cjs",
+                "ts": "templates-zero/basecamp/syncs/people/2d59e23809e0fcd4e0d813363f966f664c1e7c3fbd98f7748a14b2881d3cc46d.ts"
+            }
         },
         {
             "type": "sync",
@@ -18914,7 +18938,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/basecamp/syncs/projects/c137bf49e9bad350378388778fb38c39d7b97fcb1890ac7b5f67d89531c94986.cjs",
+                "ts": "templates-zero/basecamp/syncs/projects/c137bf49e9bad350378388778fb38c39d7b97fcb1890ac7b5f67d89531c94986.ts"
+            }
         },
         {
             "type": "sync",
@@ -19104,7 +19132,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/basecamp/syncs/schedule-entries/9fbb74e4a6387140e3163625c0bce6ef1e7ba6ba3548ec54331ba8374454016b.cjs",
+                "ts": "templates-zero/basecamp/syncs/schedule-entries/9fbb74e4a6387140e3163625c0bce6ef1e7ba6ba3548ec54331ba8374454016b.ts"
+            }
         },
         {
             "type": "sync",
@@ -19222,7 +19254,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/basecamp/syncs/todolists/96670fb2f285a6c546def8df02ffe2033618c39a10bfeb691dc346bfbd096984.cjs",
+                "ts": "templates-zero/basecamp/syncs/todolists/96670fb2f285a6c546def8df02ffe2033618c39a10bfeb691dc346bfbd096984.ts"
+            }
         },
         {
             "type": "sync",
@@ -19366,7 +19402,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/basecamp/syncs/todos/f92fd37ffdc65c70a76fc21fdbbda35657bf2d7afc5448394eaf48d47dc35857.cjs",
+                "ts": "templates-zero/basecamp/syncs/todos/f92fd37ffdc65c70a76fc21fdbbda35657bf2d7afc5448394eaf48d47dc35857.ts"
+            }
         },
         {
             "type": "sync",
@@ -19509,7 +19549,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/basecamp/syncs/uploads/25c73a75aed372378e920e9fd6dbfdf4c50bb2179f912411d61d914c2acf8827.cjs",
+                "ts": "templates-zero/basecamp/syncs/uploads/25c73a75aed372378e920e9fd6dbfdf4c50bb2179f912411d61d914c2acf8827.ts"
+            }
         }
     ],
     "onEventScripts": {

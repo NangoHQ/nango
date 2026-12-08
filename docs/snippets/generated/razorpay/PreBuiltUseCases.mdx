@@ -1,3 +1,244 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-add-ons` | Make subscription add-on records and their invoice associations available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-banking-balances` | Make RazorpayX banking account balances and provider refresh times available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make RazorpayX payout recipient contact records available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customer-tokens` | A customer-scoped dataset of recurring tokens exposed by Razorpay, including mandate state and bank details. Source visibility excludes expired and unused tokens; UPI visibility depends on save_vpa. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customer-wallet-transactions` | Make existing legacy customer wallet transaction records available as a replicated dataset. Wallet product onboarding ended in April 2023. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customers` | Make customer profiles, contact details, GSTIN and metadata available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-disputes` | A replicated collection of merchant payment disputes, financial exposure, response deadlines, and evidence. | [Sync](/guides/syncs/sync-functions) |
+| `sync-fund-accounts` | Make RazorpayX payout destinations, owning contact references and active states available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-instant-settlements` | A replicated collection of instant settlements, their financial breakdowns, and individual payout lifecycle records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | A replicated invoice collection containing invoice identity, lifecycle, customer/order/payment references, monetary balances, line items and payment metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-items` | A replicated collection of merchant-scoped reusable invoice catalog items, including prices, descriptions and availability. | [Sync](/guides/syncs/sync-functions) |
+| `sync-offers` | Make available the merchant's offer catalogue summaries, including lifecycle, customer-facing descriptions, terms, and validity windows. Catalogue presence is not customer-specific eligibility. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Make payment orders available with their financial state, lifecycle, merchant references, associated offers, and custom metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payment-downtimes` | Make payment downtime event records available with lifecycle, severity, affected instruments, and start and end instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payment-links` | Make payment link records available with requested and paid amounts, lifecycle, customer details, collection settings, and captured payment records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payments` | Merchant payment records with financial state, order and customer references, metadata, refunds and payment failure details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payout-links` | Make payout link records, recipient snapshots, payout references and lifecycle timestamps available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payouts` | Make RazorpayX payout records available for a selected business account, including recipient references, financial amounts and lifecycle explanations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-plans` | Make recurring billing plans and their prices available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-qr-codes` | Make QR collection resources, lifecycle state and aggregate receipts available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-refunds` | Make account refunds, processing states and bank references available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-settlement-reconciliation-entries` | Make transaction-level settlement accounting entries available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-settlements` | Make bank settlement transfer summaries and states available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-stakeholders` | Make stakeholders of one configured partner sub-merchant available with ownership, contact, residential address, roles and PAN metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscriptions` | A dataset of billing subscriptions with lifecycle, authorization, billing-cycle, and pending-change state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transactions` | Make a selected RazorpayX account's credit and debit transaction records available, with exact paise balances and typed originating payout or bank-transfer data. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transfer-reversals` | A dataset of Route reversal records, linked to their original transfers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transfers` | A dataset of Route transfers with funding source, recipient, monetary amounts, processing state, settlement state, and holds. | [Sync](/guides/syncs/sync-functions) |
+| `sync-virtual-accounts` | A dataset of Smart Collect virtual accounts/Customer Identifiers with receivers, linked customers, expected and received amounts, and closure state. | [Sync](/guides/syncs/sync-functions) |
+| `add-allowed-payer-to-virtual-account` | Allow a specific bank account or VPA to pay into a virtual account using Third Party Validation. | [Tool](/guides/tools/customize-tools) |
+| `add-bank-account-to-customer` | Associate a customer's existing bank account with their Razorpay customer profile. | [Tool](/guides/tools/customize-tools) |
+| `add-fundsource-lite-balance` | Add balance to an enrolled Fundsource Lite account using an authorized bank fundsource and encrypted MPIN/ARQC credentials. | [Tool](/guides/tools/customize-tools) |
+| `add-vpa-payment-sources` | Create a TPAP VPA if needed and link it to one or more customer payment sources, optionally selecting a primary source. | [Tool](/guides/tools/customize-tools) |
+| `add-vpa-receiver-to-virtual-account` | Provision and associate a VPA receiver with an existing Smart Collect virtual account. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-payment-transfers` | Split one captured INR payment into up to 20 allocations to Linked Accounts in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-offer-eligibility` | Check eligibility of up to 20 offers against the same order and payment instruments using native multiple-offer validation. | [Tool](/guides/tools/customize-tools) |
+| `cancel-invoice` | Cancel a draft or issued invoice so it cannot be paid. Cancellation cannot be reversed. | [Tool](/guides/tools/customize-tools) |
+| `cancel-payment-link` | Cancel a payment link that is still in created state, preventing further use as an active payment request without deleting its record. | [Tool](/guides/tools/customize-tools) |
+| `cancel-payout` | Cancel an existing RazorpayX payout while it is queued. This does not reverse a processed payout or delete its record. | [Tool](/guides/tools/customize-tools) |
+| `cancel-payout-link` | Cancel a payout link in pending or issued state. This cancels the link, not an already processed payout; reversal is not documented. | [Tool](/guides/tools/customize-tools) |
+| `cancel-subscription` | Cancel an active or authenticated billing subscription immediately or at the current cycle's end. | [Tool](/guides/tools/customize-tools) |
+| `cancel-subscription-scheduled-changes` | Discard pending plan or quantity changes scheduled for the next billing cycle, without cancelling billing itself. | [Tool](/guides/tools/customize-tools) |
+| `cancel-upi-mandate` | Initiate NPCI cancellation of a customer's UPI mandate using its recurring token. Acceptance is not completed cancellation. | [Tool](/guides/tools/customize-tools) |
+| `create-ach-payment` | Initiate ACH Direct Debit using customer bank account details with an order created through the Single Integration API. | [Tool](/guides/tools/customize-tools) |
+| `create-add-on` | Create an additional charge on a card-authorised subscription for its next generated invoice. | [Tool](/guides/tools/customize-tools) |
+| `create-bharatqr-test-payment` | Initiate a simulated card or UPI payment against a test-mode BharatQR code, including its test webhook notifications. | [Tool](/guides/tools/customize-tools) |
+| `create-bill` | Create a Billme digital bill or receipt for a customer, including line items, taxes, payments and delivery preference. | [Tool](/guides/tools/customize-tools) |
+| `create-card-token` | Create a card token on behalf of a sub-merchant in the enabled Partner Auth business-as-token-requestor flow. Requires applicable PCI compliance and completed customer consent/authentication. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a RazorpayX payout recipient contact, or return the existing contact when all provider identifying fields match. | [Tool](/guides/tools/customize-tools) |
+| `create-customer` | Create a customer profile with contact details, optional GSTIN and metadata. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-addresses` | Save a customer's billing and shipping address pair for Magic Checkout using their email and contact number. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-wallet-payout` | Initiate a transfer from an existing legacy customer wallet to that customer's linked fund account. Wallet onboarding ended in April 2023. | [Tool](/guides/tools/customize-tools) |
+| `create-device-binding` | Bind a TPAP customer's device using SMS-verification content and the same device details used to obtain the verification token. | [Tool](/guides/tools/customize-tools) |
+| `create-direct-transfer` | Transfer merchant-account funds to one Linked Account. Requires the Direct Transfer feature. | [Tool](/guides/tools/customize-tools) |
+| `create-emandate-registration-link` | Create a hosted emandate authorization link, optionally requesting an automatic first recurring payment. | [Tool](/guides/tools/customize-tools) |
+| `create-fund-account` | Create a RazorpayX payout destination linked to a contact, or return a matching existing destination. Bank account, VPA, card and Amazon Pay wallet destinations are supported; card use requires PCI DSS compliance. | [Tool](/guides/tools/customize-tools) |
+| `create-google-pay-payment` | Initiate an enabled Google Pay card checkout and return the card and UPI gateway configuration needed by the customer app. | [Tool](/guides/tools/customize-tools) |
+| `create-instant-settlement` | Request settlement of a specified amount or the full available Razorpay balance to the merchant's bank account. Fees apply. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice` | Create a draft formal invoice or invoice-based payment page with customer details and up to 50 lines. GST invoices must be created in the Dashboard. | [Tool](/guides/tools/customize-tools) |
+| `create-item` | Create a merchant-scoped reusable catalog item for invoice line references. | [Tool](/guides/tools/customize-tools) |
+| `create-mandate` | Request a UPI mandate from the switch as a payer using encrypted credentials from the authorized UPI client flow. Returns current request state, not a guarantee of activation. | [Tool](/guides/tools/customize-tools) |
+| `create-mobile-verification-token` | Create a TPAP mobile-verification request and return the SMS content and destination numbers needed by the customer's device. | [Tool](/guides/tools/customize-tools) |
+| `create-order` | Create a payment order and return its identifier and current financial state for checkout. | [Tool](/guides/tools/customize-tools) |
+| `create-payment` | Initiate an S2S card or netbanking payment for an existing order, optionally registering recurring-card authorization or using native OTP. Card flows require PCI-compliant handling and account enablement. | [Tool](/guides/tools/customize-tools) |
+| `create-payment-link` | Create a standard or UPI-only payment link, optionally with customer notifications, partial payments, localized checkout, offers, and automatic transfers to linked accounts. | [Tool](/guides/tools/customize-tools) |
+| `create-payment-otp` | Request an OTP for a card payment so the customer can authenticate on the merchant website. | [Tool](/guides/tools/customize-tools) |
+| `create-payment-source-otp` | Request a remitter-bank OTP for setting or resetting a payment source's UPI PIN. | [Tool](/guides/tools/customize-tools) |
+| `create-payment-source-upi-pin` | Set a customer's UPI PIN through bank-validated card and common-library authorization. | [Tool](/guides/tools/customize-tools) |
+| `create-payment-transfer` | Allocate part of a captured INR payment to one Linked Account. | [Tool](/guides/tools/customize-tools) |
+| `create-payout` | Create an INR payout to an existing fund account or directly to a bank account, VPA, mobile number, card or Amazon Pay wallet. Composite destinations can also create or reuse a contact and fund account; card payouts require PCI DSS compliance and feature enablement. | [Tool](/guides/tools/customize-tools) |
+| `create-plan` | Create an immutable, reusable recurring billing plan. | [Tool](/guides/tools/customize-tools) |
+| `create-product-activation-request` | Request Payment Gateway or Payment Links activation for a sub-merchant. | [Tool](/guides/tools/customize-tools) |
+| `create-qr-code` | Create a single-use or reusable UPI QR code for collecting payments. | [Tool](/guides/tools/customize-tools) |
+| `create-recurring-payment` | Initiate a subsequent debit using an existing order, customer and authorized instrument token, including eMandate, card and UPI recurring payments. | [Tool](/guides/tools/customize-tools) |
+| `create-refund` | Initiate a full or partial captured-payment refund with caller-controlled idempotency. | [Tool](/guides/tools/customize-tools) |
+| `create-reward-points-payment` | Initiate a Twid reward-points checkout for an order, returning the original HTML that the customer must open to continue. | [Tool](/guides/tools/customize-tools) |
+| `create-route-product-activation-request` | Request Route product activation and review for a Linked Account. Request acceptance does not mean the product is activated. | [Tool](/guides/tools/customize-tools) |
+| `create-stakeholder` | Create the business owner/director stakeholder for a Route Linked Account. Only one stakeholder is allowed per account. | [Tool](/guides/tools/customize-tools) |
+| `create-subscription` | Create a billing subscription for a plan, with optional first-cycle charges and customer notifications. Customer mandate authorization is required before charging. | [Tool](/guides/tools/customize-tools) |
+| `create-tpap-collect-request` | Send a TPAP Pro UPI collect request to a payer on behalf of the customer/payee without capturing the payer's credentials. | [Tool](/guides/tools/customize-tools) |
+| `create-tpap-collect-request-approval` | Approve an incoming TPAP Pro UPI collect request using customer-authorized encrypted NPCI credentials. | [Tool](/guides/tools/customize-tools) |
+| `create-tpap-collect-request-rejection` | Reject a pending incoming TPAP Pro UPI collect request without authorizing payment. | [Tool](/guides/tools/customize-tools) |
+| `create-transfer-reversal` | Move all remaining or part of a transfer's funds from the Linked Account back to the merchant. | [Tool](/guides/tools/customize-tools) |
+| `create-upi-number` | Register a customer's UPI number against a VPA with the customer's consent. | [Tool](/guides/tools/customize-tools) |
+| `create-upi-payment` | Initiate UPI intent or eligible collect checkout for an existing order, optionally authorizing a recurring UPI mandate including Import Flow TPV. | [Tool](/guides/tools/customize-tools) |
+| `create-virtual-account` | Create a Smart Collect virtual account with bank-account and/or VPA receivers. | [Tool](/guides/tools/customize-tools) |
+| `create-wallet-payment` | Charge a customer's existing Razorpay wallet balance against an order. This legacy product stopped onboarding new users in April 2023. | [Tool](/guides/tools/customize-tools) |
+| `delete-account-webhook` | Remove an existing partner sub-merchant webhook configuration, stopping its future configured event delivery. | [Tool](/guides/tools/customize-tools) |
+| `delete-add-on` | Delete an add-on before it is associated with an invoice. | [Tool](/guides/tools/customize-tools) |
+| `delete-bill` | Delete a Billme digital bill or receipt. Recovery or fiscal reversal is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer-bank-account` | Delete a saved bank account from a customer profile, without closing the underlying bank account. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer-token` | Delete a customer's recurring-payment token record from Razorpay. For UPI, deletion does not cancel the NPCI mandate. | [Tool](/guides/tools/customize-tools) |
+| `delete-device-binding` | Deregister a TPAP customer's device, deleting its binding, all VPAs, all fund sources and their mappings. | [Tool](/guides/tools/customize-tools) |
+| `delete-fundsource-lite-with-balance` | Return a Lite account's remaining funds to the user's bank payment source and deregister the Lite account. | [Tool](/guides/tools/customize-tools) |
+| `delete-fundsource-lite-with-zero-balance` | Deregister an active Fundsource Lite account whose balance is zero. | [Tool](/guides/tools/customize-tools) |
+| `delete-invoice` | Permanently delete a draft invoice. Issued and later-state invoices cannot be deleted by this task. | [Tool](/guides/tools/customize-tools) |
+| `delete-item` | Permanently delete an unrecoverable catalog item. | [Tool](/guides/tools/customize-tools) |
+| `delete-upi-number` | Request deregistration of an existing UPI number with customer consent. | [Tool](/guides/tools/customize-tools) |
+| `delete-vpa` | Delete a customer's TPAP VPA and return the payment source IDs unlinked by the provider. Recovery of the deleted VPA is not documented. | [Tool](/guides/tools/customize-tools) |
+| `disable-qr-code` | Irreversibly close a QR code to stop accepting new payments. | [Tool](/guides/tools/customize-tools) |
+| `disable-sub-merchant-account` | Suspend a sub-merchant account created through the Partners API without claiming permanent deletion. | [Tool](/guides/tools/customize-tools) |
+| `disable-subscription` | Pause an active subscription now or at current cycle end so charging stops while paused. | [Tool](/guides/tools/customize-tools) |
+| `disable-upi-number` | Request inactivation of an existing UPI number without requesting deregistration. | [Tool](/guides/tools/customize-tools) |
+| `disable-virtual-account` | Stop an active virtual account from accepting new payments. | [Tool](/guides/tools/customize-tools) |
+| `download-document` | Download the exact bytes of a previously uploaded document with its media type. | [Tool](/guides/tools/customize-tools) |
+| `enable-fundsource-lite` | Activate a customer's UPI Fundsource Lite account using a common-library challenge. | [Tool](/guides/tools/customize-tools) |
+| `enable-subscription` | Resume a paused subscription, with charging resuming on the next scheduled cycle. | [Tool](/guides/tools/customize-tools) |
+| `enable-upi-number` | Activate an existing customer UPI number with genuine customer consent. | [Tool](/guides/tools/customize-tools) |
+| `get-account-webhook` | Inspect one existing webhook configuration for a partner sub-merchant without changing notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `get-add-on` | Get a subscription add-on and its invoice association. | [Tool](/guides/tools/customize-tools) |
+| `get-card-iin` | Look up card or token IIN network, issuer, card type, and payment-flow eligibility before payment initiation. | [Tool](/guides/tools/customize-tools) |
+| `get-card-reference` | Get the network reference for a card using its number, Razorpay token, or tokenised card number. | [Tool](/guides/tools/customize-tools) |
+| `get-card-token` | Get status, expiry and card properties of an existing token in the Partner Auth business-as-token-requestor flow. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a RazorpayX payout recipient contact by its contact ID. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Retrieve one customer profile by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-token` | Get a customer-linked recurring-payment token, including card or UPI mandate details when available. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-wallet-balance` | Get the balance, monthly usage and maximum balance of an existing legacy customer wallet. Razorpay discontinued new-user onboarding for this product in April 2023. | [Tool](/guides/tools/customize-tools) |
+| `get-dispute` | Get a payment dispute, its response deadline, financial exposure, and saved or submitted evidence. | [Tool](/guides/tools/customize-tools) |
+| `get-document` | Get an uploaded document's filename, media type, size, purpose, and upload time. | [Tool](/guides/tools/customize-tools) |
+| `get-forex-quote` | Get real-time outward-remittance conversion amounts, fees, taxes, and quote expiry for one or all supported destination currencies. | [Tool](/guides/tools/customize-tools) |
+| `get-fund-account` | Get a RazorpayX payout destination and its available bank, UPI, card or wallet details. | [Tool](/guides/tools/customize-tools) |
+| `get-fund-account-validation` | Get the current state, bank or VPA verification results, and available customer-action URLs for a RazorpayX account validation. | [Tool](/guides/tools/customize-tools) |
+| `get-fundsource-lite` | Get a customer's Fundsource Lite account state and credentials needed by the common library. | [Tool](/guides/tools/customize-tools) |
+| `get-instant-settlement` | Get an on-demand instant settlement and optionally its individual payout records. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Get a known invoice's full commercial details, line items, customer snapshot, lifecycle, and payment information. | [Tool](/guides/tools/customize-tools) |
+| `get-item` | Get the price, description and availability of one reusable catalog item. | [Tool](/guides/tools/customize-tools) |
+| `get-linked-account` | Get a known Route Linked Account's identity, business profile, legal information, contact settings and apps. | [Tool](/guides/tools/customize-tools) |
+| `get-npci-token` | Obtain an NPCI token for a TPAP common-library challenge and customer device context. | [Tool](/guides/tools/customize-tools) |
+| `get-offer-eligibility` | Check one offer's eligibility for an order and payment instruments without applying or reserving the offer. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Get an order's current financial state, lifecycle, references, and metadata by identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-payment` | Get a merchant payment's current financial state, references, customer details and failure information. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-bank-transfer` | Retrieve the bank-transfer record, bank reference and payer bank details for a virtual-account payment. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-card` | Get non-secret card details associated with a merchant payment. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-downtime` | Get one payment downtime event by its known identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-fee-quote` | Calculate a customer-borne fee and tax quotation for UPI intent or recurring-card checkout without initiating a payment. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-link` | Get a payment link's payment status, shareable URL, customer details, captured payments, and collection settings. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-source-balance` | Check a customer's payment-source balance using authorized encrypted UPI credentials. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-upi-transfer` | Retrieve UPI payer details and the NPCI reference for a payment made to a Smart Collect virtual account. | [Tool](/guides/tools/customize-tools) |
+| `get-payout` | Get one RazorpayX payout's current lifecycle state, payment details and recipient references by its payout ID. | [Tool](/guides/tools/customize-tools) |
+| `get-payout-link` | Get a payout link, its recipient, lifecycle state, destination references and expiry/cancellation information. | [Tool](/guides/tools/customize-tools) |
+| `get-plan` | Get one recurring billing plan. | [Tool](/guides/tools/customize-tools) |
+| `get-product-configuration` | Inspect sub-merchant activation, terms acceptance, requirements and active versus requested product settings. | [Tool](/guides/tools/customize-tools) |
+| `get-product-terms` | Get terms, privacy policy and agreement URLs for the payments product family used in sub-merchant onboarding. | [Tool](/guides/tools/customize-tools) |
+| `get-qr-code` | Get a QR code's image, lifecycle and aggregate receipts. | [Tool](/guides/tools/customize-tools) |
+| `get-refund` | Get a refund's state and bank references, optionally verifying its payment association. | [Tool](/guides/tools/customize-tools) |
+| `get-route-product-configuration` | Get a Linked Account's Route activation status, outstanding requirements, terms and settlement configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-settlement` | Get a bank settlement transfer's amount, status and tracking reference. | [Tool](/guides/tools/customize-tools) |
+| `get-stakeholder` | Get a sub-merchant stakeholder's identity, ownership, relationships, contacts and KYC details. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription` | Get one subscription's current lifecycle, billing-cycle, authorization, and pending-change state. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription-scheduled-changes` | Get pending plan or quantity changes scheduled for the next billing cycle. | [Tool](/guides/tools/customize-tools) |
+| `get-token-payment-credentials` | Obtain network-token payment credentials for another payment aggregator or gateway using a service-provider token ID or, in the merchant-requestor flow, a token ID. Diners is excluded. | [Tool](/guides/tools/customize-tools) |
+| `get-transaction` | Get one RazorpayX account transaction, including its credit/debit amounts, resulting balance and source payout or bank transfer. | [Tool](/guides/tools/customize-tools) |
+| `get-transfer` | Retrieve a Route transfer, including its processing, settlement, hold, and reversal state. | [Tool](/guides/tools/customize-tools) |
+| `get-upi-number-availability` | Check whether a UPI number can be created or ported for a customer's VPA, using genuine customer consent. | [Tool](/guides/tools/customize-tools) |
+| `get-upi-number-details` | Resolve a UPI number to its VPA, account-holder details and available merchant information. | [Tool](/guides/tools/customize-tools) |
+| `get-virtual-account` | Retrieve a Smart Collect virtual account, also called a Customer Identifier, including its receivers and payment totals. | [Tool](/guides/tools/customize-tools) |
+| `get-vpa-availability` | Check whether a proposed TPAP VPA is available for a customer and return suggested alternatives. | [Tool](/guides/tools/customize-tools) |
+| `get-vpa-details` | Resolve a UPI address to account holder, payment source and verified merchant information available from TPAP. | [Tool](/guides/tools/customize-tools) |
+| `get-vpa-validation` | Check a customer's existing UPI ID and return the account holder name when available. This does not initiate a penny-drop validation. | [Tool](/guides/tools/customize-tools) |
+| `list-account-documents` | List KYC document references uploaded for a partner sub-merchant, retaining identification versus address-proof categories. | [Tool](/guides/tools/customize-tools) |
+| `list-account-webhooks` | Inspect webhook configurations already attached to a partner sub-merchant without registering or renewing notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `list-add-ons` | List one page of subscription add-ons, optionally restricted by creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-banking-balances` | Return RazorpayX account balances and their provider refresh times, optionally filtered by account category and bank code. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of RazorpayX payout contacts with optional name, email, phone, reference and creation-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-tokens` | List recurring-payment tokens exposed for one customer. Expired and unused tokens are excluded; UPI visibility requires save_vpa. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-wallet-transactions` | List one page of an existing customer's legacy wallet statement, optionally restricted by time. Wallet onboarding ended in April 2023. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | List one page of customer profiles. | [Tool](/guides/tools/customize-tools) |
+| `list-disputes` | Browse one page of the connected merchant's payment disputes. | [Tool](/guides/tools/customize-tools) |
+| `list-emandate-banks` | List banks supporting recurring eMandate payments and their supported authorisation methods. | [Tool](/guides/tools/customize-tools) |
+| `list-fpx-banks` | List FPX banks with the codes required for personal and corporate payment flows. | [Tool](/guides/tools/customize-tools) |
+| `list-fund-account-validations` | List one page of RazorpayX account validation transactions, optionally restricted by creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-fund-accounts` | List one page of RazorpayX payout destinations, optionally filtered by contact and destination category. | [Tool](/guides/tools/customize-tools) |
+| `list-instant-settlements` | Browse one page of instant settlements, optionally restricted by creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List one page of invoices or invoice-based payment pages, optionally restricted by customer, payment, subscription, type, or creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-items` | List one page of the merchant's reusable invoice catalog items. | [Tool](/guides/tools/customize-tools) |
+| `list-offers` | List one page of offers, optionally selected by IDs and matched to order, customer, or payment-instrument facts. | [Tool](/guides/tools/customize-tools) |
+| `list-order-payments` | List the payment attempts associated with one order, including successful and failed transaction state. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | List one page of orders with optional creation-time, receipt, and authorised-payment filters. | [Tool](/guides/tools/customize-tools) |
+| `list-payment-downtimes` | List current and upcoming payment-method downtime events and the affected payment instruments. | [Tool](/guides/tools/customize-tools) |
+| `list-payment-links` | List payment links, optionally restricted to an associated payment or merchant reference. | [Tool](/guides/tools/customize-tools) |
+| `list-payment-source-providers` | Browse banks and other regulated payment-source providers available to a TPAP customer. | [Tool](/guides/tools/customize-tools) |
+| `list-payment-sources` | Browse a customer's bank or other payment sources, optionally discovering them through NPCI or filtering VPA-linked sources. | [Tool](/guides/tools/customize-tools) |
+| `list-payments` | Browse one page of merchant payments, optionally restricted by creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-payout-links` | List one page of payout links, optionally filtered by recipient contact and creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-payouts` | Browse one page of payouts for a RazorpayX account, optionally limited to a recipient contact, fund account or creation-time range. | [Tool](/guides/tools/customize-tools) |
+| `list-plans` | Browse one page of recurring billing plans. | [Tool](/guides/tools/customize-tools) |
+| `list-qr-code-payments` | Browse one page of payments made against a QR code. | [Tool](/guides/tools/customize-tools) |
+| `list-qr-codes` | Browse QR codes by customer, payment or creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-refunds` | Browse one page of refunds across the account or for one payment. | [Tool](/guides/tools/customize-tools) |
+| `list-settlement-reconciliation-entries` | Get one page of transaction accounting entries for a settlement month or day. | [Tool](/guides/tools/customize-tools) |
+| `list-settlements` | Browse one page of settlement transfers by creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-stakeholder-documents` | List a partner stakeholder's personal KYC document references and any provider-returned links. | [Tool](/guides/tools/customize-tools) |
+| `list-stakeholders` | List all stakeholders associated with a partner sub-merchant, including ownership, role, contact and KYC metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-subscriptions` | List one page of subscriptions with optional plan and inclusive creation-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-transactions` | Browse one page of RazorpayX account credits and debits, with optional transaction-time bounds and typed originating payout or bank-transfer details. | [Tool](/guides/tools/customize-tools) |
+| `list-transfer-reversals` | Retrieve the reversal records for one Route transfer. | [Tool](/guides/tools/customize-tools) |
+| `list-transfers` | List Route transfers, optionally for one payment or one recipient settlement. | [Tool](/guides/tools/customize-tools) |
+| `list-upi-numbers` | List one TPAP customer's UPI numbers, their states, and remaining number slots. | [Tool](/guides/tools/customize-tools) |
+| `list-virtual-account-payments` | Retrieve the payment collection received by one virtual account. | [Tool](/guides/tools/customize-tools) |
+| `list-virtual-accounts` | Browse one page of Smart Collect virtual accounts, optionally bounded by creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-vpas` | Return one page of a TPAP customer's VPAs and linked payment sources, optionally filtered by linking status. | [Tool](/guides/tools/customize-tools) |
+| `move-upi-number` | Port an existing mobile UPI number to a new VPA with genuine customer consent. | [Tool](/guides/tools/customize-tools) |
+| `remove-allowed-payer-from-virtual-account` | Remove a payer's TPV whitelist association so it can no longer pay into that virtual account. | [Tool](/guides/tools/customize-tools) |
+| `remove-offer-from-subscription` | Remove an applied offer or coupon so it no longer applies from the subscription's next billing cycle. | [Tool](/guides/tools/customize-tools) |
+| `send-fundsource-lite-payment` | Send a TPAP Pro UPI payment from an enrolled Fundsource Lite account to a VPA. | [Tool](/guides/tools/customize-tools) |
+| `send-invoice` | Issue a draft invoice and send the customer a notification containing its payment link. Issued line items can no longer be changed. | [Tool](/guides/tools/customize-tools) |
+| `send-invoice-notification` | Send or resend an existing invoice's payment link to its customer by SMS or email. | [Tool](/guides/tools/customize-tools) |
+| `send-payment-authentication` | Submit EMV 3DS 2 SDK device data for an existing payment and return challenge instructions or a frictionless result. | [Tool](/guides/tools/customize-tools) |
+| `send-payment-link-notification` | Send or resend an existing payment link to its customer through SMS or email. | [Tool](/guides/tools/customize-tools) |
+| `send-tpap-payment` | Initiate a TPAP Pro UPI payment from a customer's fundsource to a payee using authorized encrypted NPCI credentials. | [Tool](/guides/tools/customize-tools) |
+| `update-bill` | Partially update an existing Billme receipt's business details, customer, lines, totals, payments and supporting metadata. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially update a RazorpayX payout contact's details or active state without replacing the contact identity. | [Tool](/guides/tools/customize-tools) |
+| `update-customer` | Partially update a customer's name, email or contact number without changing omitted profile fields. | [Tool](/guides/tools/customize-tools) |
+| `update-dispute-acceptance` | Irreversibly concede a dispute as lost and deduct the disputed amount from the merchant balance. | [Tool](/guides/tools/customize-tools) |
+| `update-dispute-evidence` | Save draft evidence or submit evidence for bank review, optionally contesting only part of a dispute. | [Tool](/guides/tools/customize-tools) |
+| `update-fund-account-status` | Activate or deactivate a RazorpayX payout destination without changing its immutable account details. | [Tool](/guides/tools/customize-tools) |
+| `update-fundsource-lite-keys` | Request the Fundsource Lite rotation operation for a customer's payment source using a fresh common-library challenge. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice` | Partially modify an invoice, subject to its lifecycle restrictions. Replacing line items is allowed only for drafts. | [Tool](/guides/tools/customize-tools) |
+| `update-item` | Partially update a catalog item's name, description, price, currency or availability for new invoices. | [Tool](/guides/tools/customize-tools) |
+| `update-linked-account` | Modify mutable Linked Account business, legal, contact, app and metadata settings. Email and business type cannot be changed. | [Tool](/guides/tools/customize-tools) |
+| `update-order-notes` | Modify selected custom metadata keys on an existing order without changing payment amounts or lifecycle. | [Tool](/guides/tools/customize-tools) |
+| `update-payment-capture` | Capture an authorized merchant payment to collect funds within its capture window. | [Tool](/guides/tools/customize-tools) |
+| `update-payment-link` | Modify a payment link's reference, expiry, partial-payment setting, automatic reminders, or metadata while its lifecycle allows updates. | [Tool](/guides/tools/customize-tools) |
+| `update-payment-notes` | Replace a payment's merchant notes without changing its amount or lifecycle. | [Tool](/guides/tools/customize-tools) |
+| `update-payment-source-upi-pin` | Change a customer's UPI PIN using common-library authorization authenticated by the remembered current PIN. | [Tool](/guides/tools/customize-tools) |
+| `update-payment-source-upi-pin-with-otp` | Reset a customer's UPI PIN using card details and a fresh bank OTP/common-library authorization. | [Tool](/guides/tools/customize-tools) |
+| `update-product-configuration` | Partially update permitted product settings, OTP audit details, terms acceptance or one payment method. | [Tool](/guides/tools/customize-tools) |
+| `update-qr-code` | Replace QR code notes; other QR settings cannot change. | [Tool](/guides/tools/customize-tools) |
+| `update-refund` | Replace refund notes without changing amount, speed or status. | [Tool](/guides/tools/customize-tools) |
+| `update-route-product-configuration` | Update Route settlement bank details or terms acceptance for a Linked Account's product configuration. | [Tool](/guides/tools/customize-tools) |
+| `update-stakeholder` | Modify an existing Linked Account stakeholder's name, ownership, roles, phones, residential address, PAN or metadata. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription` | Partially modify plan, quantity, remaining cycles, notifications or metadata now or at current cycle end. | [Tool](/guides/tools/customize-tools) |
+| `update-transfer-settlement-hold` | Hold or release settlement of an existing Route transfer, optionally scheduling automatic release. | [Tool](/guides/tools/customize-tools) |
+| `update-upi-number-vpa` | Change the VPA mapping for an existing UPI number with customer consent. | [Tool](/guides/tools/customize-tools) |
+| `update-vpa-primary-payment-source` | Select the primary TPAP payment source for a customer's existing VPA. | [Tool](/guides/tools/customize-tools) |
+| `upload-account-document` | Upload one business KYC document for a partner sub-merchant account and return its current document references. | [Tool](/guides/tools/customize-tools) |
+| `upload-document` | Upload a JPEG, PNG, or PDF and obtain a document ID usable as dispute evidence. | [Tool](/guides/tools/customize-tools) |
+| `upload-nach-form` | Submit a customer's signed NACH form image for mandate registration against an existing order. | [Tool](/guides/tools/customize-tools) |
+| `upload-order-document` | Upload one education or travel remittance document for an existing order. | [Tool](/guides/tools/customize-tools) |
+| `upload-stakeholder-document` | Upload one PAN, Aadhaar, passport, or voter-ID document for a partner stakeholder. | [Tool](/guides/tools/customize-tools) |

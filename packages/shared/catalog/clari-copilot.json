@@ -278,7 +278,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/clari-copilot/syncs/calls/d2c095600008ec684b9ac51415437056694bbe50f09a401f1a74315a6329121f.cjs",
+                "ts": "templates-zero/clari-copilot/syncs/calls/d2c095600008ec684b9ac51415437056694bbe50f09a401f1a74315a6329121f.ts"
+            }
         }
     ],
     "onEventScripts": {

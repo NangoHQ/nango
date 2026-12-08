@@ -1,4 +1,4 @@
-import { Ellipsis, ExternalLink, Trash2, TriangleAlert, X } from 'lucide-react';
+import { ArrowUpRight, Ellipsis, ExternalLink, Trash2, TriangleAlert, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -30,9 +30,10 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { useConfirmDialog } from '@/hooks/useConfirmDialog';
 import { useDeleteInvite } from '@/hooks/useInvite';
 import { usePermissions } from '@/hooks/usePermissions';
-import { planHasRbac, useApiGetCurrentPlan } from '@/hooks/usePlan';
+import { planHasRbac, SELF_HOSTED_UPGRADE_URL, useApiGetCurrentPlan } from '@/hooks/usePlan';
 import { useToast } from '@/hooks/useToast';
 import { useUser } from '@/hooks/useUser';
+import { globalEnv } from '@/utils/env';
 import { useDeleteTeamUser, usePatchTeamUser, useTeam } from '../../../hooks/useTeam';
 import { useStore } from '../../../store';
 import { RoleSelect } from './RoleSelect';
@@ -203,13 +204,25 @@ export const TeamMembers: React.FC = () => {
                                                         </IconButton>
                                                     </PopoverClose>
                                                 </div>
-                                                <p className="text-body-small-regular text-text-secondary">
-                                                    This role is treated as Full access.{' '}
-                                                    <LinkButton asChild size="sm">
-                                                        <Link to="/team/billing#plans">Add the Growth add-on</Link>
-                                                    </LinkButton>{' '}
-                                                    to apply this role.
-                                                </p>
+                                                {globalEnv.isHosted ? (
+                                                    <p className="text-body-small-regular text-text-secondary">
+                                                        This role is treated as Full access. Roles need Enterprise or Nango Cloud.{' '}
+                                                        <LinkButton asChild size="sm">
+                                                            <a href={SELF_HOSTED_UPGRADE_URL} target="_blank" rel="noopener noreferrer">
+                                                                Contact us
+                                                                <ArrowUpRight />
+                                                            </a>
+                                                        </LinkButton>
+                                                    </p>
+                                                ) : (
+                                                    <p className="text-body-small-regular text-text-secondary">
+                                                        This role is treated as Full access.{' '}
+                                                        <LinkButton asChild size="sm">
+                                                            <Link to="/team/billing#plans">Add the Growth add-on</Link>
+                                                        </LinkButton>{' '}
+                                                        to apply this role.
+                                                    </p>
+                                                )}
                                             </PopoverContent>
                                         </Popover>
                                     )}

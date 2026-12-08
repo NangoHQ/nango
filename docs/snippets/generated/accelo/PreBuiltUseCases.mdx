@@ -1,3 +1,99 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-activities` | Make activity content, business context, ownership and logged durations available as replicated records, preserving confidentiality masking. | [Sync](/guides/syncs/sync-functions) |
+| `sync-addresses` | Make address identifiers, address lines, geographic references and postal/physical designations available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-affiliations` | Make company-contact roles, role-specific communication details, address references and preferences available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-attachments` | Make attachment metadata, collection references, uploader identities, sizes and upload timestamps available as replicated records; file bytes are not included. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Make company identity, contact details, lifecycle state and main references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make contact identity, personal details, lifecycle status and default affiliation references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contracts` | Make contract identity, party references, renewal settings, exact value and lifecycle dates available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-expenses` | Expense records with costs, quantities, charges, billing flags, incurred instants, lifecycle standing, and object/attachment references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoice-line-items` | Beta invoice line records with quantities, unit prices, tax-inclusive totals, tax, descriptions, ordering, and references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Invoice records with amounts, notes, billing references, and raised/due/modification instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-issues` | Core issue records with content, standing, classification, assignment, contract/resolution references, due/modification instants, and billable duration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-jobs` | Job records with core relationships, management and billing references, pause duration, and scheduled/actual lifecycle instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-milestones` | Milestone records with hierarchy, ordering, assignment/billing references, and scheduled/actual lifecycle instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payments` | Beta payment records with amount, direction, currency/method/receipt references, paid object, and creation metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-prospects` | Make sales prospect identities, descriptions, values, assignments, statuses, and timestamps available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-quotes` | Make quote identities, related objects, commercial content, portal-link state, total prices and timestamps available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-requests` | Make client requests, body text, classification, claimant references and timestamps available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-staff` | Make staff directory identities, contact details, account standing, timezone and financial permission level available as replicated records; passwords and sensitive rates are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make task records available with their parent references, ownership, schedule, lifecycle dates, logged and budgeted work, and billing-rate information. | [Sync](/guides/syncs/sync-functions) |
+| `create-activity` | Create a note, call record, meeting or unsent email activity, optionally logging time or attaching a file. | [Tool](/guides/tools/customize-tools) |
+| `create-address` | Create an address for a company or contact, optionally allowing Accelo to overwrite an already existing matching address. | [Tool](/guides/tools/customize-tools) |
+| `create-affiliation` | Create a role-specific affiliation between an existing company and contact, including communication preferences. | [Tool](/guides/tools/customize-tools) |
+| `create-company` | Create a company with optional status, parent, contact details and profile field values. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact and its initial company affiliation, optionally configuring login credentials and role-specific details. | [Tool](/guides/tools/customize-tools) |
+| `create-expense` | Create an expense, optionally attaching an existing resource or uploading exact receipt bytes. | [Tool](/guides/tools/customize-tools) |
+| `create-issue` | Create an issue with related object, type, optional classification, assignment, status, and schedule. | [Tool](/guides/tools/customize-tools) |
+| `create-job` | Create a job against an existing object, optionally using a template and specifying management, billing, contract, status, and schedule. | [Tool](/guides/tools/customize-tools) |
+| `create-prospect` | Create a sales prospect with its affiliation, type, commercial details, and optional manager and status. | [Tool](/guides/tools/customize-tools) |
+| `create-quote` | Create a quote against an existing business object, with commercial text and optional portal access. | [Tool](/guides/tools/customize-tools) |
+| `create-request` | Create a client request using an existing affiliation or let Accelo link or create an affiliation from sender details. | [Tool](/guides/tools/customize-tools) |
+| `create-staff-member` | Create an Accelo staff account with initial credentials and contact details. Requires authority to create staff; administrator-equivalent authority may be needed. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a task attached to an existing Accelo object, with optional assignment, initial status, estimated work, and job or milestone billing settings. | [Tool](/guides/tools/customize-tools) |
+| `delete-activity` | Delete an identified activity. Recovery and effects on related records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-affiliation` | Delete a company-contact role affiliation, not the company or person. | [Tool](/guides/tools/customize-tools) |
+| `delete-company` | Remove a company from the Accelo deployment; recovery and dependent-record effects are undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-issue` | Remove an issue from the deployment. Recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-job` | Remove a job from the deployment. Recoverability and cascades are not established. | [Tool](/guides/tools/customize-tools) |
+| `delete-prospect` | Delete a prospect from Accelo. Recovery and effects on related records are not documented; do not assume it can be undone. | [Tool](/guides/tools/customize-tools) |
+| `disable-contact` | Set a contact's standing to inactive without deleting the person. | [Tool](/guides/tools/customize-tools) |
+| `download-attachment` | Download one attachment as exact file bytes, for files up to 10 MiB. | [Tool](/guides/tools/customize-tools) |
+| `get-activity` | Get activity content, ownership, context and logged time by identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-address` | Get a postal or physical address by identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-affiliation` | Get a company-contact affiliation and its role-specific communication and address details. | [Tool](/guides/tools/customize-tools) |
+| `get-attachment` | Get an attachment's metadata without downloading its content. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a company's identity, contact details, status and main references. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get one contact by identifier through the supported contact collection ID filter. | [Tool](/guides/tools/customize-tools) |
+| `get-contract` | Get one contract's business context, renewal settings, value and lifecycle dates. | [Tool](/guides/tools/customize-tools) |
+| `get-current-staff-member` | Get the staff member associated with the current Accelo connection. | [Tool](/guides/tools/customize-tools) |
+| `get-expense` | Get one expense's cost, charge, flags, incurred time, related object, and attachment reference. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Get an invoice's amounts, notes, billing references, and raised/due/modification instants. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice-line-item` | Get one invoice line item's quantity, pricing, tax, description, and references. This resource is Beta. | [Tool](/guides/tools/customize-tools) |
+| `get-issue` | Get an issue's content, standing, classification, assignment, contract, resolution, due time, and billable duration. | [Tool](/guides/tools/customize-tools) |
+| `get-job` | Get a job's status, related objects, management/billing references, pause duration, and scheduled/actual lifecycle instants. | [Tool](/guides/tools/customize-tools) |
+| `get-milestone` | Get a milestone's hierarchy, assignment, billing references, and scheduled/actual lifecycle instants. | [Tool](/guides/tools/customize-tools) |
+| `get-payment` | Get a payment's amount, direction, currency, receipt/method references, paid object, and creation metadata. This resource is Beta. | [Tool](/guides/tools/customize-tools) |
+| `get-prospect` | Get a sales prospect by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-quote` | Get quote details and published-content HTML by identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-request` | Get a client request, including body, classification, assignment and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `get-staff-member` | Get a staff member's directory and account details, optionally including billable and cost rates when permitted. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get a task's work details, scheduling, ownership, lifecycle, and billing information, including identifying breadcrumbs for its parent objects. | [Tool](/guides/tools/customize-tools) |
+| `list-activities` | Return one page of activities, optionally restricted to an object, owner, medium, or modification time. | [Tool](/guides/tools/customize-tools) |
+| `list-addresses` | Return one page of addresses, optionally restricted to an owner, country, state or postal code. | [Tool](/guides/tools/customize-tools) |
+| `list-affiliations` | Return one page of company-contact affiliations and role-specific contact details, optionally filtered or searched. | [Tool](/guides/tools/customize-tools) |
+| `list-attachments` | Browse attachment metadata, optionally matching title text, MIME type, collection or upload activity. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | Return one page of companies, optionally searched by company contact information or filtered by standing, status, manager or custom ID. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | Return one page of contacts, optionally searched by name or email and filtered by status, standing or username. | [Tool](/guides/tools/customize-tools) |
+| `list-contracts` | Return one page of contracts, optionally searched by title or filtered by business context, manager, type, status or standing. | [Tool](/guides/tools/customize-tools) |
+| `list-expenses` | Browse one page of expenses, optionally matching title text, standing, or a related object. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-line-items` | List one page of invoice line items with optional invoice, ledger, tax-code, and description criteria. This resource is Beta. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | Browse one page of invoices with optional subject/invoice-number search and date criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-issues` | List one page of issues with optional subject search, standing, assignee, or related-object criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-jobs` | Browse one page of jobs (projects), optionally matching title, standing, manager, or related object. | [Tool](/guides/tools/customize-tools) |
+| `list-milestones` | List one page of milestones with job, hierarchy, manager, status, standing, or title criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-payments` | List one page of payments with object, receipt, method, currency, creator, or creation-time criteria. This resource is Beta. | [Tool](/guides/tools/customize-tools) |
+| `list-prospects` | Browse sales prospects, optionally matching title text, standing, affiliation, or manager. | [Tool](/guides/tools/customize-tools) |
+| `list-quotes` | Browse quotes with optional title, standing, affiliation, manager, and related-object filters. | [Tool](/guides/tools/customize-tools) |
+| `list-requests` | Browse client requests with title, standing, affiliation, type, priority, or claimer filters. | [Tool](/guides/tools/customize-tools) |
+| `list-staff` | Browse staff members, optionally filtering by email, username or account standing. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | Browse one page of tasks, optionally matching text, assignment, status, parent work, or scheduling criteria. | [Tool](/guides/tools/customize-tools) |
+| `reply-activity` | Create an outgoing email response linked to an existing activity and its thread, with explicitly selected recipients. | [Tool](/guides/tools/customize-tools) |
+| `send-email` | Create and submit a new email activity against a business object, using staff, affiliation or direct email recipients. | [Tool](/guides/tools/customize-tools) |
+| `update-activity` | Partially modify an activity's content, classification, schedule or logged time subject to Accelo ownership and editing permissions. | [Tool](/guides/tools/customize-tools) |
+| `update-address` | Partially modify an existing address without changing its owner association. | [Tool](/guides/tools/customize-tools) |
+| `update-affiliation` | Partially update role-specific contact details, address references and preferences on an existing affiliation. | [Tool](/guides/tools/customize-tools) |
+| `update-company` | Partially update a company's name, website, phone, fax or notes. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially update a contact's personal details, status or Accelo login credentials. | [Tool](/guides/tools/customize-tools) |
+| `update-expense` | Partially edit an expense's title, quantity, flags, type, cost, incurred instant, or attached resource. | [Tool](/guides/tools/customize-tools) |
+| `update-issue` | Partially edit an issue, reassign staff, change status/resolution or related object, and link/unlink a contract. Direct status edits bypass progressions. | [Tool](/guides/tools/customize-tools) |
+| `update-job` | Partially edit job title, related object, management, status, contract, affiliation, billing rate, due instant, or recorded creation time. | [Tool](/guides/tools/customize-tools) |
+| `update-prospect` | Partially update a prospect, including assignment, sale details, affiliation, or an explicitly chosen status. | [Tool](/guides/tools/customize-tools) |
+| `update-quote` | Partially update quote details, HTML content, expiry, assignment, or client portal access. | [Tool](/guides/tools/customize-tools) |
+| `update-request` | Partially update a client request's content, classification, affiliation, claimant, source, or lifecycle standing. | [Tool](/guides/tools/customize-tools) |
+| `update-staff-member` | Partially update a staff member's name, honorific, position and contact details. Requires edit authority for that staff member. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially update a task's title, description, assignment, affiliation, priority, scheduled dates, or remaining work, returning the updated task. This does not move the task or progress its status. | [Tool](/guides/tools/customize-tools) |
+| `upload-attachment` | Upload one file to a known collection on a business object, up to 10 MiB per call. | [Tool](/guides/tools/customize-tools) |

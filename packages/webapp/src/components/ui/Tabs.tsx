@@ -19,7 +19,7 @@ export const TabsTrigger: React.FC<React.ComponentProps<typeof TabsPrimitive.Tri
 };
 
 export const TabsContent: React.FC<React.ComponentProps<typeof TabsPrimitive.Content>> = (props) => {
-    return <TabsPrimitive.Content {...props} className={cn('focus:outline-none', props.className)} />;
+    return <TabsPrimitive.Content tabIndex={-1} {...props} className={cn('focus:outline-none', props.className)} />;
 };
 
 export interface TabsProps extends Omit<React.ComponentProps<typeof TabsPrimitive.Root>, 'value' | 'onValueChange'> {
