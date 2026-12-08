@@ -1,5 +1,4 @@
-import { CopyButton, InputGroup, InputGroupAddon, InputGroupInput } from '@nangohq/design-system';
-
+import { CopyInput } from '@/components/patterns/CopyInput';
 import { EditableInput } from '@/components/patterns/EditableInput';
 import { ScopesInput } from '@/components/patterns/ScopesInput';
 import { usePatchIntegration } from '@/hooks/useIntegration';
@@ -65,12 +64,7 @@ export const McpGenericSettings: React.FC<{ data: GetIntegration['Success']['dat
     return (
         <div className="flex flex-col gap-6">
             <SettingsField label="Callback URL" htmlFor="callback_url">
-                <InputGroup>
-                    <InputGroupInput disabled value={callbackUrl} />
-                    <InputGroupAddon align="inline-end">
-                        <CopyButton value={callbackUrl} />
-                    </InputGroupAddon>
-                </InputGroup>
+                <CopyInput id="callback_url" value={callbackUrl} copyLabel="Copy callback URL" />
             </SettingsField>
 
             <SettingsField label="OAuth client name" htmlFor="client_name">
