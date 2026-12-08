@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { productTracking, seeders } from '@nangohq/shared';
+import { configService, productTracking, seeders } from '@nangohq/shared';
 
 import { getConnectSessionToken, isError, runServer } from '../../utils/tests.js';
 import { MAX_CLOCK_SKEW_MS } from './postTelemetry.js';
@@ -111,6 +111,7 @@ describe(`POST ${endpoint}`, () => {
             await seeders.createConfigSeed(env, 'neon-telemetry', 'neon');
             const token = await getConnectSessionToken(api, apiKey.secret);
             const track = vi.spyOn(productTracking, 'track');
+            const getConfig = vi.spyOn(configService, 'getProviderConfig');
 
             const res = await api.fetch(endpoint, {
                 method: 'POST',
@@ -118,7 +119,8 @@ describe(`POST ${endpoint}`, () => {
             });
 
             expect(res.res.status).toBe(204);
-            await new Promise((resolve) => setTimeout(resolve, 200));
+            await vi.waitFor(() => expect(getConfig).toHaveBeenCalled());
+            await getConfig.mock.results[0]?.value;
             expect(track.mock.calls.filter(([event]) => event.name === 'connections:connection_authorize')).toHaveLength(0);
         });
 
