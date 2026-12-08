@@ -137,8 +137,10 @@ export const FunctionDetailsPanel: React.FC<FunctionDetailsPanelProps> = ({ fn: 
                     {fn.scopes && fn.scopes.length > 0 && (
                         <FunctionMetadataItem label="Scopes">
                             <div className="flex flex-col items-start gap-1.5">
-                                {fn.scopesMatch === 'any' && fn.scopes.length > 1 && (
-                                    <span className="type-text-regular-xs text-text-secondary">Requires one of:</span>
+                                {fn.scopes.length > 1 && (
+                                    <span className="type-text-regular-xs text-text-secondary">
+                                        {fn.scopesMatch === 'any' ? 'Requires one of:' : 'Requires all of:'}
+                                    </span>
                                 )}
                                 {fn.scopes.map((scope) => (
                                     <Badge key={scope} variant="secondary">
