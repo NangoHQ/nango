@@ -55,22 +55,22 @@ const route: WebhookHandler<SendGridWebhookPayload> = async (nango, headers, bod
     // TODO: NAN-6927 move off metadata
     const verificationKey = connection?.metadata?.['webhookSecret'];
     const key = typeof verificationKey === 'string' && verificationKey ? readVerificationKey(verificationKey) : null;
-    if (typeof verificationKey === 'string' && verificationKey && !key) {
-        // Every delivery fails until the key is fixed, so say why. Never log the key itself.
-        logger.error('SendGrid verification key is not an EC public key', { configId: nango.integration.id, connectionId: nangoConnectionId });
-    }
     if (!key || !isFreshTimestamp(timestamp, TOLERANCE_SECONDS) || !verifySignature({ key, payload: `${timestamp}${rawBody}`, signature })) {
         return Err(new NangoError('webhook_invalid_signature'));
     }
 
-    // Each event in the batch runs the webhook functions subscribed to its own type. An event already handled, by an
-    // earlier delivery or a retry of a batch that failed partway, is skipped and not forwarded again.
+    // Each event in the batch runs the webhook functions subscribed to its own type. An event already handled by an
+    // earlier delivery is skipped and not forwarded again.
     const connectionIds = new Set<string>();
     const toForward: SendGridWebhookPayload = [];
+    const claims: EventClaim[] = [];
     for (const event of body) {
         const claim = await claimEvent(nango, nangoConnectionId, event.sg_event_id);
         if (claim === null) {
             continue;
+        }
+        if (claim) {
+            claims.push(claim);
         }
         let response;
         try {
@@ -81,8 +81,9 @@ const route: WebhookHandler<SendGridWebhookPayload> = async (nango, headers, bod
                 propName: 'connectionId'
             });
         } catch (err) {
-            // Let SendGrid's retry handle this event again.
-            await releaseClaim(claim);
+            // The failed delivery forwards nothing, so release every event this batch claimed, not only the failing one:
+            // SendGrid's retry then runs and forwards them all again, rather than skipping the ones that already ran.
+            await Promise.all(claims.map(releaseClaim));
             throw err;
         }
         for (const id of response?.connectionIds || []) {
@@ -131,10 +132,7 @@ async function claimEvent(nango: InternalNango, connectionId: string, eventId: u
     }
 }
 
-async function releaseClaim(claim: EventClaim | undefined): Promise<void> {
-    if (!claim) {
-        return;
-    }
+async function releaseClaim(claim: EventClaim): Promise<void> {
     try {
         const store = await getKVStore();
         await store.deleteIfValueEquals(claim.key, claim.token);

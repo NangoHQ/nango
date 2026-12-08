@@ -236,11 +236,18 @@ describe('SendGrid webhook routing', () => {
     });
 
     // An unknown connection, one without a key, a key that is not one and a wrong signature look the same, so
-    // the endpoint can't be used to tell which connections exist or have a key.
+    // the endpoint can't be used to tell which connections exist or have a key. None of them is logged, since a bad
+    // key would otherwise log on every delivery SendGrid sends until it's fixed.
     it.each([
         ['does not exist', { connectionExists: false }],
         ['has no verification key', { verificationKey: null }],
-        ['has a key that is not a string', { verificationKey: 1234567890123456 }]
+        ['has a key that is not a string', { verificationKey: 1234567890123456 }],
+        ['has a key that is not a public key', { verificationKey: Buffer.from('not-a-key').toString('base64') }],
+        ['has a PEM block that is not a public key', { verificationKey: '-----BEGIN PUBLIC KEY-----\nnot-a-key\n-----END PUBLIC KEY-----\n' }],
+        [
+            'has a public key that is not an EC key',
+            { verificationKey: crypto.generateKeyPairSync('ed25519').publicKey.export({ format: 'der', type: 'spki' }).toString('base64') }
+        ]
     ])('rejects when the connection %s, like a wrong signature, without logging', async (_case, options) => {
         logError.mockClear();
         const { nango, execute } = getNangoMock(options);
@@ -250,24 +257,6 @@ describe('SendGrid webhook routing', () => {
         expect(result.isErr() && result.error).toMatchObject({ type: 'webhook_invalid_signature' });
         expect(execute).not.toHaveBeenCalled();
         expect(logError).not.toHaveBeenCalled();
-    });
-
-    // These fail every delivery until someone fixes the key, so they are logged, by connection and without the key.
-    it.each([
-        ['is not a public key', Buffer.from('not-a-key').toString('base64')],
-        ['is a PEM block that is not a public key', '-----BEGIN PUBLIC KEY-----\nnot-a-key\n-----END PUBLIC KEY-----\n'],
-        ['is a public key that is not an EC key', crypto.generateKeyPairSync('ed25519').publicKey.export({ format: 'der', type: 'spki' }).toString('base64')]
-    ])('rejects like a wrong signature, and logs why, when the key %s', async (_case, verificationKey) => {
-        logError.mockClear();
-        const { nango, execute } = getNangoMock({ verificationKey });
-
-        const result = await route(nango, sign(RAW_BODY), BODY, RAW_BODY, QUERY);
-
-        expect(result.isErr() && result.error).toMatchObject({ type: 'webhook_invalid_signature' });
-        expect(execute).not.toHaveBeenCalled();
-        expect(logError).toHaveBeenCalledOnce();
-        expect(logError).toHaveBeenCalledWith(expect.any(String), { configId: nango.integration.id, connectionId: CONNECTION_ID });
-        expect(JSON.stringify(logError.mock.calls)).not.toContain(verificationKey.replace(/-----[A-Z ]+-----|\s/g, '').slice(0, 12));
     });
 
     it('does not log for a good key and a wrong signature', async () => {
@@ -307,7 +296,7 @@ describe('SendGrid webhook routing', () => {
             expect(result.isOk() && result.value).toMatchObject({ statusCode: 200, toForward: [fresh] });
         });
 
-        it('handles on retry the events of a batch that failed partway, and not the ones before', async () => {
+        it('runs and forwards on retry every event of a batch that failed partway, including the ones before', async () => {
             const { nango, execute } = getNangoMock();
             const headers = sign(RAW_BODY);
             execute.mockResolvedValueOnce({ connectionIds: [CONNECTION_ID], connectionMetadata: {} }).mockRejectedValueOnce(new Error('script failed'));
@@ -316,9 +305,25 @@ describe('SendGrid webhook routing', () => {
             execute.mockClear();
             const retry = await route(nango, headers, BODY, RAW_BODY, QUERY);
 
-            expect(execute).toHaveBeenCalledTimes(1);
-            expect(execute).toHaveBeenCalledWith(expect.objectContaining({ payload: BODY[1] }));
-            expect(retry.isOk() && retry.value).toMatchObject({ statusCode: 200, toForward: [BODY[1]] });
+            expect(execute.mock.calls.map(([args]) => args.payload)).toEqual(BODY);
+            expect(retry.isOk() && retry.value).toMatchObject({ statusCode: 200, toForward: BODY });
+        });
+
+        it('keeps skipping events an earlier delivery handled when a later batch fails partway', async () => {
+            const { nango, execute } = getNangoMock();
+            await route(nango, sign(RAW_BODY), BODY, RAW_BODY, QUERY);
+            const fresh = { email: 'c@example.com', timestamp: 1763900002, event: 'click', sg_event_id: 'evt_3' };
+            const next: SendGridWebhookPayload = [...BODY.slice(0, 1), fresh];
+            const raw = JSON.stringify(next);
+            const headers = sign(raw);
+            execute.mockClear().mockRejectedValueOnce(new Error('script failed'));
+
+            await expect(route(nango, headers, next, raw, QUERY)).rejects.toThrow('script failed');
+            execute.mockClear();
+            const retry = await route(nango, headers, next, raw, QUERY);
+
+            expect(execute.mock.calls.map(([args]) => args.payload)).toEqual([fresh]);
+            expect(retry.isOk() && retry.value).toMatchObject({ statusCode: 200, toForward: [fresh] });
         });
 
         it('keeps one connection from claiming events of the same id sent to another', async () => {
