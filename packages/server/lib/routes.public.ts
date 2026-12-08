@@ -186,7 +186,7 @@ const sandboxTokenOnly: RequestHandler = (_req, res, next) => {
 
 const connectUiOrigin = new URL(connectUrl).origin;
 
-function getRequestSource(req: Request): 'connect_ui' | 'cli' | 'node_sdk' | 'other' {
+function getRequestSource(req: Request): 'connect_ui' | 'cli' | 'node_client' | 'unknown' {
     if (req.get('origin') === connectUiOrigin) {
         return 'connect_ui';
     }
@@ -195,9 +195,9 @@ function getRequestSource(req: Request): 'connect_ui' | 'cli' | 'node_sdk' | 'ot
         return 'cli';
     }
     if (userAgent.startsWith('nango-node-client/')) {
-        return 'node_sdk';
+        return 'node_client';
     }
-    return 'other';
+    return 'unknown';
 }
 
 function trackDeprecatedPublicEndpoint(endpoint: string, isInternal?: (req: Request) => boolean): RequestHandler {
