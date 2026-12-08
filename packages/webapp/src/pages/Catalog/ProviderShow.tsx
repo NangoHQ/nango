@@ -165,7 +165,7 @@ export const CatalogProviderShow: React.FC = () => {
     const categories = getVisibleCategories(provider);
 
     return (
-        <DashboardLayout hasPageHeading breadcrumbLabel={provider.displayName} className="flex flex-col gap-6">
+        <DashboardLayout hasPageHeading breadcrumbLabel={provider.displayName} className="flex h-full flex-col gap-6">
             <Helmet>
                 <title>{provider.displayName} - Catalog - Nango</title>
             </Helmet>

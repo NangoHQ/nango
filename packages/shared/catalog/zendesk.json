@@ -3885,7 +3885,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zendesk/syncs/articles/4299599674c3caeac1031f863f6b75936ea41c731203ff224d11855239d9cf4c.cjs",
+                "ts": "templates-zero/zendesk/syncs/articles/4299599674c3caeac1031f863f6b75936ea41c731203ff224d11855239d9cf4c.ts"
+            }
         },
         {
             "type": "sync",
@@ -3967,7 +3971,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zendesk/syncs/categories/91b8f72d8d3fea8a53b3e6ecd6d80878955cdc1589e04231c232e7bcac5ad517.cjs",
+                "ts": "templates-zero/zendesk/syncs/categories/91b8f72d8d3fea8a53b3e6ecd6d80878955cdc1589e04231c232e7bcac5ad517.ts"
+            }
         },
         {
             "type": "sync",
@@ -4039,7 +4047,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zendesk/syncs/groups/f8da909915abd07da5175f5310461075a902a73c1cf3b30672a86478082eeff3.cjs",
+                "ts": "templates-zero/zendesk/syncs/groups/f8da909915abd07da5175f5310461075a902a73c1cf3b30672a86478082eeff3.ts"
+            }
         },
         {
             "type": "sync",
@@ -4125,7 +4137,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zendesk/syncs/macros/280d19ac596d30987686f6c26d4fe48fb3ed0c7a4bbb3e2760a9ac432aec05c4.cjs",
+                "ts": "templates-zero/zendesk/syncs/macros/280d19ac596d30987686f6c26d4fe48fb3ed0c7a4bbb3e2760a9ac432aec05c4.ts"
+            }
         },
         {
             "type": "sync",
@@ -4217,7 +4233,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zendesk/syncs/organizations/58c01b291f32156aab205c731e9ca157f6c1a5854457ba0884d11ef5de7f8605.cjs",
+                "ts": "templates-zero/zendesk/syncs/organizations/58c01b291f32156aab205c731e9ca157f6c1a5854457ba0884d11ef5de7f8605.ts"
+            }
         },
         {
             "type": "sync",
@@ -4306,7 +4326,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zendesk/syncs/sections/22a5c15e215a0c72a4da56c41b02fa2a8debf8dda6d6b6dd04916ae98615fafe.cjs",
+                "ts": "templates-zero/zendesk/syncs/sections/22a5c15e215a0c72a4da56c41b02fa2a8debf8dda6d6b6dd04916ae98615fafe.ts"
+            }
         },
         {
             "type": "sync",
@@ -4398,7 +4422,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zendesk/syncs/ticket-comments/db78b5ff310cf6da0abc3a0b46bcbf553987c1a1008243c78b40e5719ed5bbb1.cjs",
+                "ts": "templates-zero/zendesk/syncs/ticket-comments/db78b5ff310cf6da0abc3a0b46bcbf553987c1a1008243c78b40e5719ed5bbb1.ts"
+            }
         },
         {
             "type": "sync",
@@ -4547,7 +4575,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zendesk/syncs/ticket-fields/aafb038c0fde5df1037e8f14a447f49403c9eedb1ac4c15558ea3975e912b31e.cjs",
+                "ts": "templates-zero/zendesk/syncs/ticket-fields/aafb038c0fde5df1037e8f14a447f49403c9eedb1ac4c15558ea3975e912b31e.ts"
+            }
         },
         {
             "type": "sync",
@@ -4650,7 +4682,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zendesk/syncs/ticket-forms/62c13b29ac9e513fed797c96a93020d2eaf37b9bf570798487350d9c5763ef45.cjs",
+                "ts": "templates-zero/zendesk/syncs/ticket-forms/62c13b29ac9e513fed797c96a93020d2eaf37b9bf570798487350d9c5763ef45.ts"
+            }
         },
         {
             "type": "sync",
@@ -4795,7 +4831,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zendesk/syncs/tickets/cd86294dd1bac3b70cc634a7a6d2c0b82dd5572741b014cb7db6b60689302a28.cjs",
+                "ts": "templates-zero/zendesk/syncs/tickets/cd86294dd1bac3b70cc634a7a6d2c0b82dd5572741b014cb7db6b60689302a28.ts"
+            }
         },
         {
             "type": "sync",
@@ -4886,7 +4926,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zendesk/syncs/users/dfd25565adc8ee08dcbd9e5daf96fb8795e424f5b8dc6ec35a83a30eeb62f28c.cjs",
+                "ts": "templates-zero/zendesk/syncs/users/dfd25565adc8ee08dcbd9e5daf96fb8795e424f5b8dc6ec35a83a30eeb62f28c.ts"
+            }
         },
         {
             "type": "sync",
@@ -4965,7 +5009,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zendesk/syncs/views/1cd55cc3ca4be7e0e9b7aa03f81147e7e4734786e4922f2450656163ac672766.cjs",
+                "ts": "templates-zero/zendesk/syncs/views/1cd55cc3ca4be7e0e9b7aa03f81147e7e4734786e4922f2450656163ac672766.ts"
+            }
         }
     ],
     "onEventScripts": {

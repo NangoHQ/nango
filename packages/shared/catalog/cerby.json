@@ -95,7 +95,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cerby/syncs/sync-account-user-access/53c8b423c5c50cbcc5b4e1318c2a79b63dd1f7f0bdfd91a67de59594acb8d3b0.cjs",
+                "ts": "templates-zero/cerby/syncs/sync-account-user-access/53c8b423c5c50cbcc5b4e1318c2a79b63dd1f7f0bdfd91a67de59594acb8d3b0.ts"
+            }
         },
         {
             "type": "sync",
@@ -351,7 +355,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cerby/syncs/sync-accounts/22b488f711c74a23e94e0ba6208a287bbda0be1f014b0e74a8e49422328d0dc3.cjs",
+                "ts": "templates-zero/cerby/syncs/sync-accounts/22b488f711c74a23e94e0ba6208a287bbda0be1f014b0e74a8e49422328d0dc3.ts"
+            }
         },
         {
             "type": "sync",
@@ -435,7 +443,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cerby/syncs/sync-collections/5e9c719938f79ae90d1043a6431897e9eaf507effed2161f3a21666d3fe75d95.cjs",
+                "ts": "templates-zero/cerby/syncs/sync-collections/5e9c719938f79ae90d1043a6431897e9eaf507effed2161f3a21666d3fe75d95.ts"
+            }
         },
         {
             "type": "sync",
@@ -604,7 +616,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cerby/syncs/sync-integration-asset-unmatched-users/13c1bb512630ad15003f19c7ee64d80c5130a65a7876129325f9691e3ccdfff2.cjs",
+                "ts": "templates-zero/cerby/syncs/sync-integration-asset-unmatched-users/13c1bb512630ad15003f19c7ee64d80c5130a65a7876129325f9691e3ccdfff2.ts"
+            }
         },
         {
             "type": "sync",
@@ -741,7 +757,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cerby/syncs/sync-integration-asset-users/ac41e07d4847467b9fc6b2907357183bb7cf062028bdf9c9305c48bcb21e2d55.cjs",
+                "ts": "templates-zero/cerby/syncs/sync-integration-asset-users/ac41e07d4847467b9fc6b2907357183bb7cf062028bdf9c9305c48bcb21e2d55.ts"
+            }
         },
         {
             "type": "sync",
@@ -874,7 +894,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cerby/syncs/sync-integration-assets/71297c9b0cde53e364467648128219bcd6e7e8de7bbb6b3ecf1d2c2a9fbb0b64.cjs",
+                "ts": "templates-zero/cerby/syncs/sync-integration-assets/71297c9b0cde53e364467648128219bcd6e7e8de7bbb6b3ecf1d2c2a9fbb0b64.ts"
+            }
         },
         {
             "type": "sync",
@@ -941,7 +965,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cerby/syncs/sync-integration-entitlements/8025b03454f5c5e82982767004f56f1479197eb6c199be238c6c433bcc7899a3.cjs",
+                "ts": "templates-zero/cerby/syncs/sync-integration-entitlements/8025b03454f5c5e82982767004f56f1479197eb6c199be238c6c433bcc7899a3.ts"
+            }
         },
         {
             "type": "sync",
@@ -1083,7 +1111,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cerby/syncs/sync-integration-unmatched-users/aa900831bcd61390ac688024ea1e4cd5d71aaa35b55fa5901fc4a034e337187f.cjs",
+                "ts": "templates-zero/cerby/syncs/sync-integration-unmatched-users/aa900831bcd61390ac688024ea1e4cd5d71aaa35b55fa5901fc4a034e337187f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1202,7 +1234,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cerby/syncs/sync-integration-users/f3c56bf544c9a4b4a672a7728c24696026ecace827791eaf6383c5a760c7cf4d.cjs",
+                "ts": "templates-zero/cerby/syncs/sync-integration-users/f3c56bf544c9a4b4a672a7728c24696026ecace827791eaf6383c5a760c7cf4d.ts"
+            }
         },
         {
             "type": "sync",
@@ -1271,7 +1307,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cerby/syncs/sync-integrations/07b40e893ec92f85b05116fcc3d3155946e8d9a153a69fea8e7bd586e09a1d80.cjs",
+                "ts": "templates-zero/cerby/syncs/sync-integrations/07b40e893ec92f85b05116fcc3d3155946e8d9a153a69fea8e7bd586e09a1d80.ts"
+            }
         },
         {
             "type": "sync",
@@ -1381,7 +1421,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cerby/syncs/sync-secret-metadata/32f45334b05e8a15fcccbc1b45a2c8f99ab3e76176338b760b9601d4c7f9fe1f.cjs",
+                "ts": "templates-zero/cerby/syncs/sync-secret-metadata/32f45334b05e8a15fcccbc1b45a2c8f99ab3e76176338b760b9601d4c7f9fe1f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1446,7 +1490,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cerby/syncs/sync-teams/1af2aee6af6461c5d70e9de93e3c4f177f05102e7ce0e23b8586bbf8c5aa0623.cjs",
+                "ts": "templates-zero/cerby/syncs/sync-teams/1af2aee6af6461c5d70e9de93e3c4f177f05102e7ce0e23b8586bbf8c5aa0623.ts"
+            }
         },
         {
             "type": "sync",
@@ -1551,7 +1599,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cerby/syncs/sync-users/3883bd2f74f6b78e38a4521281c14cde3ca2180401c2993d9c05ca4167a84b54.cjs",
+                "ts": "templates-zero/cerby/syncs/sync-users/3883bd2f74f6b78e38a4521281c14cde3ca2180401c2993d9c05ca4167a84b54.ts"
+            }
         },
         {
             "type": "sync",
@@ -1628,7 +1680,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cerby/syncs/sync-vaults/1439bc7a9122f7caa31bbc9461317521e17acea4d9148f3c4dd167f7302f303e.cjs",
+                "ts": "templates-zero/cerby/syncs/sync-vaults/1439bc7a9122f7caa31bbc9461317521e17acea4d9148f3c4dd167f7302f303e.ts"
+            }
         }
     ],
     "onEventScripts": {

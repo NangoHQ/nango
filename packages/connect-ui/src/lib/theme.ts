@@ -1,7 +1,9 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 
+import { contrastRatio, MIN_NON_TEXT_CONTRAST, parseCssColor, pickTextColor, toHex, WHITE } from './color';
 import { useGlobal } from './store';
 
+import type { Rgb } from './color';
 import type { ConnectUIThemeSettings, Theme } from '@nangohq/types';
 
 const THEME_TIMEOUT_MS = 3000;
@@ -26,7 +28,7 @@ export function useAppliedTheme(): { appliedTheme: 'light' | 'dark'; isPending: 
     }, [theme]);
 
     useLayoutEffect(() => {
-        document.documentElement.classList.toggle('dark', appliedTheme === 'dark');
+        document.documentElement.dataset['theme'] = appliedTheme;
         if (settings) {
             setColors(settings.theme, appliedTheme);
         }
@@ -55,57 +57,30 @@ function getSystemTheme(): 'light' | 'dark' {
 function setColors(theme: ConnectUIThemeSettings, appliedTheme: 'light' | 'dark'): void {
     const root = document.documentElement;
     const primary = theme[appliedTheme].primary;
+    const rgb = primary ? parseCssColor(primary) : undefined;
 
-    if (!primary) {
-        root.style.removeProperty('--color-primary');
-        root.style.removeProperty('--color-on-primary');
+    if (!rgb) {
+        delete root.dataset['customerPrimary'];
+        delete root.dataset['customerFocusRing'];
+        root.style.removeProperty('--customer-primary');
+        root.style.removeProperty('--customer-on-primary');
         return;
     }
 
-    root.style.setProperty('--color-primary', primary);
-    root.style.setProperty('--color-on-primary', hexColorIsDark(cssColorToHex(primary)) ? '#ffffff' : '#000000');
+    root.dataset['customerPrimary'] = '';
+    root.style.setProperty('--customer-primary', toHex(rgb));
+    root.style.setProperty('--customer-on-primary', toHex(pickTextColor(rgb)));
+
+    if (focusRingNeighbours(appliedTheme).every((neighbour) => contrastRatio(rgb, neighbour) >= MIN_NON_TEXT_CONTRAST)) {
+        root.dataset['customerFocusRing'] = '';
+    } else {
+        delete root.dataset['customerFocusRing'];
+    }
 }
 
-/**
- * Converts any CSS color (hex, rgb, hsl, named colors, etc.) to hex format
- * @param cssColor - Any valid CSS color string
- * @returns Hex color string (e.g., "red" -> "#ff0000")
- */
-function cssColorToHex(cssColor: string): string {
-    if (cssColor.startsWith('#')) {
-        return cssColor;
-    }
-
-    // Create a temporary element to leverage browser's color parsing
-    const tempElement = document.createElement('div');
-    tempElement.style.color = cssColor;
-    document.body.appendChild(tempElement);
-
-    // Get the computed color value
-    const computedColor = window.getComputedStyle(tempElement).color;
-
-    // Clean up
-    document.body.removeChild(tempElement);
-
-    // Convert rgb(r,g,b) to hex
-    const rgbMatch = computedColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/);
-    if (rgbMatch) {
-        const r = parseInt(rgbMatch[1], 10);
-        const g = parseInt(rgbMatch[2], 10);
-        const b = parseInt(rgbMatch[3], 10);
-        return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
-    }
-
-    // Fallback: return the original color if parsing fails
-    return cssColor;
-}
-
-// From: https://stackoverflow.com/a/41491220
-
-function hexColorIsDark(bgColor: string) {
-    const color = bgColor.charAt(0) === '#' ? bgColor.substring(1, 7) : bgColor;
-    const r = parseInt(color.substring(0, 2), 16); // hexToR
-    const g = parseInt(color.substring(2, 4), 16); // hexToG
-    const b = parseInt(color.substring(4, 6), 16); // hexToB
-    return r * 0.299 + g * 0.587 + b * 0.114 <= 186;
+// The ring sits between the gap inside it and the panel outside it, and must contrast with both.
+function focusRingNeighbours(appliedTheme: 'light' | 'dark'): Rgb[] {
+    const styles = getComputedStyle(document.documentElement);
+    const gapToken = appliedTheme === 'dark' ? '--ds-color-neutral-975' : '--ds-color-neutral-50';
+    return [gapToken, '--surface-panel'].map((token) => parseCssColor(styles.getPropertyValue(token).trim()) ?? WHITE);
 }

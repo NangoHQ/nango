@@ -275,7 +275,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/readwise-reader/syncs/sync-documents/60b3c65e6f6af6aa9d78e87796a206057b8fd7b3741ad42f89f47d19bb4dd3f0.cjs",
+                "ts": "templates-zero/readwise-reader/syncs/sync-documents/60b3c65e6f6af6aa9d78e87796a206057b8fd7b3741ad42f89f47d19bb4dd3f0.ts"
+            }
         }
     ],
     "onEventScripts": {

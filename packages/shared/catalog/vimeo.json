@@ -103,7 +103,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vimeo/syncs/sync-categories/654d82c926d70492c1d3877d165145fb79b3177a98e5780c923d1fa120ab2abe.cjs",
+                "ts": "templates-zero/vimeo/syncs/sync-categories/654d82c926d70492c1d3877d165145fb79b3177a98e5780c923d1fa120ab2abe.ts"
+            }
         },
         {
             "type": "sync",
@@ -206,7 +210,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vimeo/syncs/sync-channels/62ad3ccf3743feda524455bd7cbccea040b974efef582cdd871817fe002a00bc.cjs",
+                "ts": "templates-zero/vimeo/syncs/sync-channels/62ad3ccf3743feda524455bd7cbccea040b974efef582cdd871817fe002a00bc.ts"
+            }
         },
         {
             "type": "sync",
@@ -301,7 +309,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/vimeo/syncs/sync-custom-logos/d66719b80387b2205042987806fb1a655fefb0927b2815fc2b35f3e9a9513051.cjs",
+                "ts": "templates-zero/vimeo/syncs/sync-custom-logos/d66719b80387b2205042987806fb1a655fefb0927b2815fc2b35f3e9a9513051.ts"
+            }
         },
         {
             "type": "sync",
@@ -511,7 +523,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vimeo/syncs/sync-embed-presets/5d63da6e2d72fb3b2cf9ae76bcb0c0fdf6f6a22ae2cd5b50aa2a680f102246c7.cjs",
+                "ts": "templates-zero/vimeo/syncs/sync-embed-presets/5d63da6e2d72fb3b2cf9ae76bcb0c0fdf6f6a22ae2cd5b50aa2a680f102246c7.ts"
+            }
         },
         {
             "type": "sync",
@@ -605,7 +621,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vimeo/syncs/sync-groups/b17216fd899001043af0d4fc4194a6b879c166275cfaf347aba821576d12c816.cjs",
+                "ts": "templates-zero/vimeo/syncs/sync-groups/b17216fd899001043af0d4fc4194a6b879c166275cfaf347aba821576d12c816.ts"
+            }
         },
         {
             "type": "sync",
@@ -668,7 +688,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/vimeo/syncs/sync-on-demand-genres/d1ae881321f33befc974756f02a92db8ec1913aeceaaa9c6540bc0fa1c58eb2e.cjs",
+                "ts": "templates-zero/vimeo/syncs/sync-on-demand-genres/d1ae881321f33befc974756f02a92db8ec1913aeceaaa9c6540bc0fa1c58eb2e.ts"
+            }
         },
         {
             "type": "sync",
@@ -719,7 +743,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/vimeo/syncs/sync-on-demand-regions/732f3e8a2e8c67b560b53ab31d085d9f6364a2c1442bcb52da11c64cb9f950de.cjs",
+                "ts": "templates-zero/vimeo/syncs/sync-on-demand-regions/732f3e8a2e8c67b560b53ab31d085d9f6364a2c1442bcb52da11c64cb9f950de.ts"
+            }
         },
         {
             "type": "sync",
@@ -825,7 +853,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vimeo/syncs/sync-on-demand-seasons/5984e0e531313870e266b5f6392937cae5c6f9716901fa2af4cda77bddafe272.cjs",
+                "ts": "templates-zero/vimeo/syncs/sync-on-demand-seasons/5984e0e531313870e266b5f6392937cae5c6f9716901fa2af4cda77bddafe272.ts"
+            }
         },
         {
             "type": "sync",
@@ -950,7 +982,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vimeo/syncs/sync-on-demand-videos/87d10c7902f684b5f8cd207d0baa71306bf085a85a8fadba6c40a214ff7e35ad.cjs",
+                "ts": "templates-zero/vimeo/syncs/sync-on-demand-videos/87d10c7902f684b5f8cd207d0baa71306bf085a85a8fadba6c40a214ff7e35ad.ts"
+            }
         },
         {
             "type": "sync",
@@ -1062,7 +1098,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vimeo/syncs/sync-portfolios/eb654f3e7288a71d94a5e37c398a8508d3b3b6fcec40080f4510631bf6e781df.cjs",
+                "ts": "templates-zero/vimeo/syncs/sync-portfolios/eb654f3e7288a71d94a5e37c398a8508d3b3b6fcec40080f4510631bf6e781df.ts"
+            }
         },
         {
             "type": "sync",
@@ -1152,7 +1192,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vimeo/syncs/sync-projects/f2dcbecbefd82b5cdf964e388616788bf935468c5419176aa45d37888dcca04b.cjs",
+                "ts": "templates-zero/vimeo/syncs/sync-projects/f2dcbecbefd82b5cdf964e388616788bf935468c5419176aa45d37888dcca04b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1261,7 +1305,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vimeo/syncs/sync-uploaded-videos/c4007204bfd297b4b9f766bc6bcd50f59ff7597373fed261941af767b02a57be.cjs",
+                "ts": "templates-zero/vimeo/syncs/sync-uploaded-videos/c4007204bfd297b4b9f766bc6bcd50f59ff7597373fed261941af767b02a57be.ts"
+            }
         },
         {
             "type": "sync",
@@ -1391,7 +1439,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vimeo/syncs/sync-watch-later-videos/c98fb69118352ba6730d823fdd194ab3864dfea1058e7535773debad119c2c38.cjs",
+                "ts": "templates-zero/vimeo/syncs/sync-watch-later-videos/c98fb69118352ba6730d823fdd194ab3864dfea1058e7535773debad119c2c38.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1502,7 +1502,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/facebook/syncs/page-posts/104e1cb776b7b94955951706ec6d6ddc4e9bb4e5b10957bee3ca4c080afdd49e.cjs",
+                "ts": "templates-zero/facebook/syncs/page-posts/104e1cb776b7b94955951706ec6d6ddc4e9bb4e5b10957bee3ca4c080afdd49e.ts"
+            }
         },
         {
             "type": "sync",
@@ -1583,7 +1587,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/facebook/syncs/page-scheduled-posts/f7b67262aa8a4b751167267ad19f3922b1cb235152c41024f5b8a1b190654cef.cjs",
+                "ts": "templates-zero/facebook/syncs/page-scheduled-posts/f7b67262aa8a4b751167267ad19f3922b1cb235152c41024f5b8a1b190654cef.ts"
+            }
         },
         {
             "type": "sync",
@@ -1662,7 +1670,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/facebook/syncs/page-videos/5476e042cecefa079c9472fcbcb5c9ebe62eda09a0a79dbe7a99254f1d0152a4.cjs",
+                "ts": "templates-zero/facebook/syncs/page-videos/5476e042cecefa079c9472fcbcb5c9ebe62eda09a0a79dbe7a99254f1d0152a4.ts"
+            }
         },
         {
             "type": "sync",
@@ -1719,7 +1731,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/facebook/syncs/pages/85acdc35984090cb41d3d8a345e9d54fcfb08f6ea3e827af864b08a11c632321.cjs",
+                "ts": "templates-zero/facebook/syncs/pages/85acdc35984090cb41d3d8a345e9d54fcfb08f6ea3e827af864b08a11c632321.ts"
+            }
         }
     ],
     "onEventScripts": {

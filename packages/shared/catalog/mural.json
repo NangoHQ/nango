@@ -10047,7 +10047,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/mural/syncs/mural-widgets/5fd0805b1854940a0dd5c839b574b7c37f37538beab598ffe92172ba28b35a1f.cjs",
+                "ts": "templates-zero/mural/syncs/mural-widgets/5fd0805b1854940a0dd5c839b574b7c37f37538beab598ffe92172ba28b35a1f.ts"
+            }
         },
         {
             "type": "sync",
@@ -10210,7 +10214,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mural/syncs/murals/608ba0578f4934a5fe22cc5e152041e24455eab1ebf04bfab48179d54a9d1fbe.cjs",
+                "ts": "templates-zero/mural/syncs/murals/608ba0578f4934a5fe22cc5e152041e24455eab1ebf04bfab48179d54a9d1fbe.ts"
+            }
         },
         {
             "type": "sync",
@@ -10342,7 +10350,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mural/syncs/rooms/938fe4e6294cb2d192d70c305a830d8b27f1767de44c5fca7906dc25b9f419c5.cjs",
+                "ts": "templates-zero/mural/syncs/rooms/938fe4e6294cb2d192d70c305a830d8b27f1767de44c5fca7906dc25b9f419c5.ts"
+            }
         }
     ],
     "onEventScripts": {

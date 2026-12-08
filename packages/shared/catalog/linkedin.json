@@ -3858,7 +3858,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/linkedin/syncs/organization-post-comments/7806b1d574dc4184a166472e8bf56dee912faa0cf0ca7d765ddb6ec44fbd78eb.cjs",
+                "ts": "templates-zero/linkedin/syncs/organization-post-comments/7806b1d574dc4184a166472e8bf56dee912faa0cf0ca7d765ddb6ec44fbd78eb.ts"
+            }
         },
         {
             "type": "sync",
@@ -3955,7 +3959,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/linkedin/syncs/organization-post-likes/19554c1f188cac79978739c83b72a1cad75b242ea6fd86954c92067415ae96a9.cjs",
+                "ts": "templates-zero/linkedin/syncs/organization-post-likes/19554c1f188cac79978739c83b72a1cad75b242ea6fd86954c92067415ae96a9.ts"
+            }
         },
         {
             "type": "sync",
@@ -4426,7 +4434,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/linkedin/syncs/organization-posts/28962130c6097c2b5e8bf412e1f02c7d4afbeec1fd823657b699987335f61026.cjs",
+                "ts": "templates-zero/linkedin/syncs/organization-posts/28962130c6097c2b5e8bf412e1f02c7d4afbeec1fd823657b699987335f61026.ts"
+            }
         },
         {
             "type": "sync",
@@ -4608,7 +4620,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/linkedin/syncs/organizations/d7a80226e17ecc5020539317ab16580e6768a91a0b39084c74948bc8943f1565.cjs",
+                "ts": "templates-zero/linkedin/syncs/organizations/d7a80226e17ecc5020539317ab16580e6768a91a0b39084c74948bc8943f1565.ts"
+            }
         }
     ],
     "onEventScripts": {

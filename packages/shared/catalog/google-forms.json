@@ -193,7 +193,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-forms/syncs/sync-form-responses/99d8e498755f50e84518e23fa60d1c70ba80e5d3b8af3a4e258873f7150a3f88.cjs",
+                "ts": "templates-zero/google-forms/syncs/sync-form-responses/99d8e498755f50e84518e23fa60d1c70ba80e5d3b8af3a4e258873f7150a3f88.ts"
+            }
         },
         {
             "type": "sync",
@@ -299,7 +303,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-forms/syncs/sync-forms/c002a723f5a88ce648058f4dc7ace2eb7bbd6f9130a1a1c46803ed27d6de8def.cjs",
+                "ts": "templates-zero/google-forms/syncs/sync-forms/c002a723f5a88ce648058f4dc7ace2eb7bbd6f9130a1a1c46803ed27d6de8def.ts"
+            }
         }
     ],
     "onEventScripts": {

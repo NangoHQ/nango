@@ -93,7 +93,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/listmonk/syncs/sync-bounces/4c70c7f8eb0ab2db94fc9bdca63c1ab5ca5f106c2d151ec0ec9b96d527fe8da9.cjs",
+                "ts": "templates-zero/listmonk/syncs/sync-bounces/4c70c7f8eb0ab2db94fc9bdca63c1ab5ca5f106c2d151ec0ec9b96d527fe8da9.ts"
+            }
         },
         {
             "type": "sync",
@@ -251,7 +255,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/listmonk/syncs/sync-campaigns/8db69dd9faf6f34a30754eba5bb790e50c20069a7091f7553b17b40ee7d76577.cjs",
+                "ts": "templates-zero/listmonk/syncs/sync-campaigns/8db69dd9faf6f34a30754eba5bb790e50c20069a7091f7553b17b40ee7d76577.ts"
+            }
         },
         {
             "type": "sync",
@@ -349,7 +357,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/listmonk/syncs/sync-lists/d3dcdd20b34327731c87a4f9466292058e761fcf6eb70baf6107e56408166193.cjs",
+                "ts": "templates-zero/listmonk/syncs/sync-lists/d3dcdd20b34327731c87a4f9466292058e761fcf6eb70baf6107e56408166193.ts"
+            }
         },
         {
             "type": "sync",
@@ -436,7 +448,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/listmonk/syncs/sync-media/676645356284377a16350d0b320e9e605c297147a70fdefaa5eb81025938c3d3.cjs",
+                "ts": "templates-zero/listmonk/syncs/sync-media/676645356284377a16350d0b320e9e605c297147a70fdefaa5eb81025938c3d3.ts"
+            }
         },
         {
             "type": "sync",
@@ -564,7 +580,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/listmonk/syncs/sync-subscribers/0f871d06a680b2538f9d0d049df84ebfb4c99e92b73ed4f19fbba49ba74054e7.cjs",
+                "ts": "templates-zero/listmonk/syncs/sync-subscribers/0f871d06a680b2538f9d0d049df84ebfb4c99e92b73ed4f19fbba49ba74054e7.ts"
+            }
         },
         {
             "type": "sync",
@@ -643,7 +663,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/listmonk/syncs/sync-templates/fac4e27c8098ffaa4f20b8a121fe3bb074e46cf2ab1db81d81899450b3d6063b.cjs",
+                "ts": "templates-zero/listmonk/syncs/sync-templates/fac4e27c8098ffaa4f20b8a121fe3bb074e46cf2ab1db81d81899450b3d6063b.ts"
+            }
         }
     ],
     "onEventScripts": {

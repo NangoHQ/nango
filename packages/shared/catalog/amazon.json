@@ -51,7 +51,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/amazon/syncs/sync-customer-profiles/b771c31b957689687d949417016cabae2236257f62a51ac12ffbba8c7d484b5a.cjs",
+                "ts": "templates-zero/amazon/syncs/sync-customer-profiles/b771c31b957689687d949417016cabae2236257f62a51ac12ffbba8c7d484b5a.ts"
+            }
         }
     ],
     "onEventScripts": {

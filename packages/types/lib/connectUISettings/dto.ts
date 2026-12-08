@@ -10,7 +10,7 @@ export interface ConnectUIThemeSettings {
 }
 
 export interface ConnectUIColorPalette {
-    primary: string;
+    primary?: string | undefined;
 }
 
 export type Theme = 'light' | 'dark' | 'system';

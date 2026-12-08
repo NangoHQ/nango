@@ -264,7 +264,7 @@
     --icon-inverse: #ffffff;
     --icon-on-accent: #ffffff;
     --icon-brand: #009cc8;
-    --icon-link: #0089b0;
+    --icon-link: #007ca0;
     --icon-link-active: #013747;
     --icon-link-neutral: #626366;
     --icon-link-neutral-active: #18191b;
@@ -301,7 +301,7 @@
     --text-on-accent: #ffffff;
     --text-on-brand: #ffffff;
     --text-brand: #016886;
-    --text-link: #0089b0;
+    --text-link: #007ca0;
     --text-link-active: #013747;
     --text-link-neutral: #626366;
     --text-link-neutral-active: #18191b;
@@ -318,6 +318,7 @@
     --border-default: #e0e0e0;
     --border-strong: #c4c4c8;
     --border-stronger: #a1a2a5;
+    --border-emphasis: #18191b;
     --border-input: #c4c4c8;
     --border-input-hover: #8b8c8f;
     --border-selected: #009cc8;
@@ -468,6 +469,7 @@
     --border-default: #ffffff1a;
     --border-strong: #ffffff29;
     --border-stronger: #ffffff3d;
+    --border-emphasis: #f5f5f5;
     --border-input: #ffffff29;
     --border-input-hover: #ffffff66;
     --border-selected: #00b2e3;
@@ -622,6 +624,7 @@
     --color-border-default: var(--border-default);
     --color-border-strong: var(--border-strong);
     --color-border-stronger: var(--border-stronger);
+    --color-border-emphasis: var(--border-emphasis);
     --color-border-input: var(--border-input);
     --color-border-input-hover: var(--border-input-hover);
     --color-border-selected: var(--border-selected);

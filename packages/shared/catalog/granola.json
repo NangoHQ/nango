@@ -769,7 +769,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/granola/syncs/folders/c477d09a3b7e8e4c42155fb1fb470bc1d6a884878ee20d0d440db47ec2faafba.cjs",
+                "ts": "templates-zero/granola/syncs/folders/c477d09a3b7e8e4c42155fb1fb470bc1d6a884878ee20d0d440db47ec2faafba.ts"
+            }
         },
         {
             "type": "sync",
@@ -1007,7 +1011,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/granola/syncs/notes/68d49bcde4d7e88f456250dbf74a460aa696103cc9d551e5bad695ea6f2cfac1.cjs",
+                "ts": "templates-zero/granola/syncs/notes/68d49bcde4d7e88f456250dbf74a460aa696103cc9d551e5bad695ea6f2cfac1.ts"
+            }
         }
     ],
     "onEventScripts": {
