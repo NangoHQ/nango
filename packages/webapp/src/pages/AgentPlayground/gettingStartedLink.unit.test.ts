@@ -12,6 +12,14 @@ const toolCall = (toolName: string, state: 'output-available' | 'output-error'):
     state === 'output-available'
         ? { type: 'dynamic-tool', toolName, toolCallId: toolName, state, input: {}, output: {} }
         : { type: 'dynamic-tool', toolName, toolCallId: toolName, state, input: {}, errorText: 'boom' };
+const proxyCall = (status: number): ToolPart => ({
+    type: 'dynamic-tool',
+    toolName: 'nango_proxy',
+    toolCallId: `proxy-${status}`,
+    state: 'output-available',
+    input: { method: 'GET', path: '/me' },
+    output: { status, body: {} }
+});
 
 describe('reachedIntegration', () => {
     it('is false until a reply has a completed integration call', () => {
@@ -42,7 +50,11 @@ describe('reachedIntegration', () => {
         };
 
         expect(reachedIntegration([user('u1'), reply('r1', executed)], true)).toBe(true);
-        expect(reachedIntegration([user('u1'), reply('r1', toolCall('nango_proxy', 'output-available'))], true)).toBe(true);
+        expect(reachedIntegration([user('u1'), reply('r1', proxyCall(200))], true)).toBe(true);
+    });
+
+    it('ignores a proxy request the provider answered with an error', () => {
+        expect(reachedIntegration([user('u1'), reply('r1', proxyCall(403))], true)).toBe(false);
     });
 
     it('waits for the last reply to settle', () => {
