@@ -1,6 +1,6 @@
 import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { ArrowUpRight, CircleAlert, History, List, LoaderCircle, RotateCcw, SearchX } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, CircleAlert, History, List, LoaderCircle, RotateCcw, SearchX } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDebounce, useInterval, useMount } from 'react-use';
 
@@ -22,7 +22,7 @@ import { defaultLimit, LOGS_DOCS_URL, refreshInterval, STATUS_PAGE_URL } from '.
 import { useLogsFilterReset, useLogsFilters, useLogsTimeRange } from '../filters';
 import { logsListState } from '../listState';
 import { ConnectionCell, DurationCell, FunctionCell, IntegrationCell, StatusCell, TimestampCell, TypeCell } from '../OperationCells';
-import { operationsListKey } from '../operationSync';
+import { countNewer, operationsListKey, syncOperationsIntoList, unfinishedIds } from '../operationSync';
 
 import type { LogsListState } from '../listState';
 import type { GetOperation, SearchOperations, SearchOperationsData } from '@nangohq/types';
@@ -59,6 +59,14 @@ const columns: {
 ];
 
 const ROW_HEIGHT_PX = 36;
+
+async function searchOperations(env: string, body: SearchOperations['Body'], signal: AbortSignal): Promise<SearchOperations['Success']> {
+    const res = await apiFetch(`/api/v1/logs/operations?env=${env}`, { method: 'POST', body: JSON.stringify(body), signal });
+    if (res.status !== 200) {
+        throw new APIError({ res, json: (await res.json()) as Record<string, unknown> });
+    }
+    return (await res.json()) as SearchOperations['Success'];
+}
 
 // The server skips a filter only when it's missing or `['all']`; an empty list still builds a clause.
 const nonEmpty = <T,>(values: T[]): T[] | undefined => (values.length > 0 ? values : undefined);
@@ -124,9 +132,9 @@ export const SearchAllOperations: React.FC<Props> = ({
             const resolved = resolveTimeRange(range);
             const periodCopy: SearchOperations['Body']['period'] = { from: resolved.from.toISOString(), to: resolved.to.toISOString() };
 
-            const res = await apiFetch(`/api/v1/logs/operations?env=${env}`, {
-                method: 'POST',
-                body: JSON.stringify({
+            return await searchOperations(
+                env,
+                {
                     states: nonEmpty(states),
                     types: nonEmpty(expandLogsTypes(types)),
                     integrations: nonEmpty(integrations),
@@ -134,20 +142,13 @@ export const SearchAllOperations: React.FC<Props> = ({
                     syncs: nonEmpty(syncs),
                     agentSessions: nonEmpty(agentSessions),
                     period: periodCopy,
-                    // Search is post-filtering the list of operations, it can change the actual number of returned operations
-                    // It's more efficient to increase the limit of pre-filtered operations we get, and do less round trip
-                    // The "drawbacks" is that if every operations are matching, it can be slower and return more rows that expected
+                    // Search filters after fetching, so a larger page saves round trips when few operations match.
                     limit: debouncedSearch ? defaultLimit * 10 : defaultLimit,
                     cursor: pageParam,
                     search: debouncedSearch
-                } satisfies SearchOperations['Body']),
+                },
                 signal
-            });
-            if (res.status !== 200) {
-                throw new APIError({ res, json: (await res.json()) as Record<string, unknown> });
-            }
-
-            return (await res.json()) as SearchOperations['Success'];
+            );
         },
         refetchInterval: false,
         initialPageParam: null,
@@ -201,6 +202,49 @@ export const SearchAllOperations: React.FC<Props> = ({
     useEffect(() => {
         onLoadedIdsChange?.(flatData.map((op) => op.id));
     }, [flatData, onLoadedIdsChange]);
+
+    const scrolledLive = isLive && !isScrollTop && !debouncedSearch && pageVisible && flatData.length > 0;
+    const { data: head } = useQuery({
+        queryKey: [env, 'logs:operations:head', ...queryKey.slice(operationsListKey(env).length)],
+        enabled: scrolledLive,
+        refetchInterval: refreshInterval,
+        queryFn: async ({ signal }) => {
+            const resolved = resolveTimeRange(range);
+            return await searchOperations(
+                env,
+                {
+                    states: nonEmpty(states),
+                    types: nonEmpty(expandLogsTypes(types)),
+                    integrations: nonEmpty(integrations),
+                    connections: nonEmpty(connections),
+                    syncs: nonEmpty(syncs),
+                    agentSessions: nonEmpty(agentSessions),
+                    period: { from: resolved.from.toISOString(), to: resolved.to.toISOString() },
+                    limit: defaultLimit
+                },
+                signal
+            );
+        }
+    });
+    const hasNewer = scrolledLive && head ? countNewer(head.data, flatData) > 0 : false;
+
+    const pendingIds = useMemo(() => unfinishedIds(flatData).slice(0, 500), [flatData]);
+    const { data: refreshed } = useQuery({
+        queryKey: [env, 'logs:operations:status', pendingIds],
+        enabled: scrolledLive && pendingIds.length > 0,
+        refetchInterval: refreshInterval,
+        gcTime: 0,
+        queryFn: async ({ signal }) => await searchOperations(env, { ids: pendingIds, limit: pendingIds.length }, signal)
+    });
+    useEffect(() => {
+        if (refreshed) {
+            syncOperationsIntoList(queryClient, queryKey, refreshed.data);
+        }
+    }, [refreshed, queryKey]);
+
+    const scrollToTop = useCallback(() => {
+        tableContainerRef.current?.scrollTo({ top: 0 });
+    }, []);
 
     const totalOperations = data?.pages?.[0]?.pagination.total ?? 0;
     useEffect(() => {
@@ -314,6 +358,14 @@ export const SearchAllOperations: React.FC<Props> = ({
     return (
         <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto" ref={tableContainerRef} onScroll={(e) => fetchMoreOnBottomReached(e.currentTarget)}>
             {showMessage && <ListStateMessage state={listState} onRetry={() => void refetch()} />}
+            <div className="sticky top-12 z-20 flex h-0 justify-center" aria-live="polite">
+                {hasNewer && (
+                    <Button size="sm" variant="outline-filled" onClick={scrollToTop}>
+                        <ArrowUp />
+                        New operations
+                    </Button>
+                )}
+            </div>
             {!showMessage && (
                 <Table columns={gridTemplate}>
                     <TableHeader>
