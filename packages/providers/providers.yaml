@@ -472,6 +472,9 @@ acumatica:
         - erp
         - accounting
     auth_mode: OAUTH2_CC
+    webhook_routing_script: acumaticaWebhookRouting
+    webhook_allowed_query_params:
+        - nangoConnectionId
     token_url: https://${connectionConfig.instanceUrl}/identity/connect/token
     token_params:
         grant_type: password
