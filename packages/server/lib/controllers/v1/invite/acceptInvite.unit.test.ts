@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { Ok, roles } from '@nangohq/utils';
+import { globalRoles, Ok } from '@nangohq/utils';
 
 import { envs } from '../../../env.js';
 import { acceptInvite } from './acceptInvite.js';
@@ -43,7 +43,7 @@ vi.mock('@nangohq/utils', async () => {
     };
 });
 
-const nonDefaultRole = roles.find((role) => role !== envs.DEFAULT_USER_ROLE);
+const nonDefaultRole = globalRoles.find((role) => role !== envs.DEFAULT_USER_ROLE);
 
 if (!nonDefaultRole) {
     throw new Error('Expected a non-default role for invite acceptance tests');
@@ -101,8 +101,8 @@ describe('acceptInvite', () => {
             token: invitationId,
             email: 'invitee@example.com',
             account_id: 3,
-            role: 'environment_viewer',
-            environment_ids: [9, 11]
+            role: null,
+            environment_roles: [{ role: 'environment_viewer', environments: [9, 11] }]
         });
 
         const req = {
@@ -124,6 +124,6 @@ describe('acceptInvite', () => {
 
         await acceptInvite(req, res, vi.fn());
 
-        expect(mockUpdateUser).toHaveBeenCalledWith({ id: 2, account_id: 3, role: 'environment_viewer', environment_ids: [9, 11] });
+        expect(mockUpdateUser).toHaveBeenCalledWith({ id: 2, account_id: 3, role: [{ role: 'environment_viewer', environments: [9, 11] }] });
     });
 });

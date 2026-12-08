@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { Err, Ok, roles } from '@nangohq/utils';
+import { Err, globalRoles, Ok } from '@nangohq/utils';
 
 import { envs } from '../../../env.js';
 import { signup } from './signup.js';
@@ -69,7 +69,7 @@ vi.mock('../../../helpers/email.js', () => ({
     sendVerificationEmail: mockSendVerificationEmail
 }));
 
-const nonDefaultRole = roles.find((role) => role !== envs.DEFAULT_USER_ROLE);
+const nonDefaultRole = globalRoles.find((role) => role !== envs.DEFAULT_USER_ROLE);
 
 if (!nonDefaultRole) {
     throw new Error('Expected a non-default role for signup tests');

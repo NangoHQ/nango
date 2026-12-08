@@ -2,16 +2,16 @@ import type { ApiEndpoint, ApiError } from '../api.js';
 import type { AuditPolicy } from '../audit-trail/event.js';
 import type { ApiInvitation, ApiTeam } from '../team/api.js';
 import type { ApiUser } from '../user/api.js';
-import type { Role } from '../user/db.js';
+import type { UserRole } from '../user/db.js';
 
 export type PostInvite = ApiEndpoint<{
     Audit: AuditPolicy<'member', 'invited', 'account'>;
     Method: 'POST';
     Path: '/api/v1/invite';
     Querystring: { env: string };
-    /** environment_ids: required, non-empty, for environment roles, and not allowed for other roles. */
-    Body: { emails: string[]; role?: Role; environment_ids?: number[] | undefined };
-    Error: ApiError<'environment_ids_required' | 'environment_ids_not_allowed' | 'unknown_environment'>;
+    /** role: an account-wide role, or a single environment role for now. Defaults to the instance's default role. */
+    Body: { emails: string[]; role?: UserRole | undefined };
+    Error: ApiError<'multiple_environment_roles_not_supported' | 'unknown_environment'>;
     Success: {
         data: { invited: string[] };
     };

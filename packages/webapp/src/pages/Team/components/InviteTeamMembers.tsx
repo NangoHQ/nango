@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { Controller, useFieldArray, useForm } from 'react-hook-form';
 import { useSearchParams } from 'react-router-dom';
 
-import { isEnvironmentRole } from '@nangohq/authz';
+import { fromSingleRole, isEnvironmentRole } from '@nangohq/authz';
 import {
     Button,
     Card,
@@ -70,13 +70,11 @@ export const InviteTeamMembers = () => {
         // call that fails midway would already have invited earlier emails — retrying would then re-invite
         // them (expiring their invite + sending a duplicate). Per-row lets us keep only the actual failures.
         const results = await Promise.allSettled(
-            invites.map((row) =>
-                inviteAsync({
-                    emails: [row.email],
-                    role: row.role,
-                    ...(isEnvironmentRole(row.role) ? { environment_ids: row.environmentIds } : {})
-                })
-            )
+            invites.map((row) => {
+                const role = fromSingleRole(row.role, row.environmentIds);
+                // The form requires environments for an environment role, so this only fails if validation was skipped.
+                return role ? inviteAsync({ emails: [row.email], role }) : Promise.reject(new Error('An environment role needs environments'));
+            })
         );
         const remaining = invites.filter((_, i) => results[i]?.status === 'rejected');
 

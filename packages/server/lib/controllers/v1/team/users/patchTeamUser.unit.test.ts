@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { Ok, roles } from '@nangohq/utils';
+import { globalRoles, Ok } from '@nangohq/utils';
 
 import { envs } from '../../../../env.js';
 import { patchTeamUser } from './patchTeamUser.js';
@@ -39,7 +39,7 @@ vi.mock('@nangohq/utils', async () => {
     };
 });
 
-const nonDefaultRole = roles.find((role) => role !== envs.DEFAULT_USER_ROLE);
+const nonDefaultRole = globalRoles.find((role) => role !== envs.DEFAULT_USER_ROLE);
 
 if (!nonDefaultRole) {
     throw new Error('Expected a non-default role for team user tests');
@@ -48,7 +48,7 @@ if (!nonDefaultRole) {
 describe('patchTeamUser', () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        mockGetUserByIdAndAccountId.mockResolvedValue({ id: 5, account_id: 1, role: envs.DEFAULT_USER_ROLE });
+        mockGetUserByIdAndAccountId.mockResolvedValue({ id: 5, account_id: 1, role: envs.DEFAULT_USER_ROLE, environment_roles: null });
         mockUpdateUser.mockResolvedValue({ id: 5, account_id: 1, role: nonDefaultRole });
     });
 
@@ -75,7 +75,7 @@ describe('patchTeamUser', () => {
 
         await patchTeamUser(req, res, vi.fn());
 
-        expect(mockUpdateUser).toHaveBeenCalledWith({ id: 5, role: nonDefaultRole, environment_ids: null });
+        expect(mockUpdateUser).toHaveBeenCalledWith({ id: 5, role: nonDefaultRole });
         expect(status).toHaveBeenCalledWith(200);
         expect(send).toHaveBeenCalledWith({ data: { success: true } });
     });
@@ -96,54 +96,61 @@ describe('patchTeamUser', () => {
             return { req, res, status, send };
         }
 
+        const roleIn = (role: string, environments: number[]) => [{ role, environments }];
+
         beforeEach(() => {
             mockHasEnvironmentRoles.mockResolvedValue(true);
             // Environment 7 was deleted: only 9 and 11 exist.
             mockGetEnvironmentsByAccountId.mockResolvedValue(Ok([{ id: 9 }, { id: 11 }]));
-            mockGetUserByIdAndAccountId.mockResolvedValue({ id: 5, account_id: 1, role: 'environment_admin', environment_ids: [7, 9] });
+            mockGetUserByIdAndAccountId.mockResolvedValue({ id: 5, account_id: 1, role: null, environment_roles: roleIn('environment_admin', [7, 9]) });
         });
 
-        it('keeps the list when it is not sent, deleted environments included', async () => {
-            const { req, res, status } = request({ role: 'environment_viewer' });
+        it('stores an environment role with its environments sorted and without duplicates', async () => {
+            const { req, res, status } = request({ role: roleIn('environment_viewer', [11, 9, 11]) });
             await patchTeamUser(req, res, vi.fn());
-            expect(mockUpdateUser).toHaveBeenCalledWith({ id: 5, role: 'environment_viewer', environment_ids: [7, 9] });
+            expect(mockUpdateUser).toHaveBeenCalledWith({ id: 5, role: roleIn('environment_viewer', [9, 11]) });
             expect(status).toHaveBeenCalledWith(200);
         });
 
         it('accepts a deleted environment the member already has, and rejects a new unknown one', async () => {
-            const kept = request({ role: 'environment_admin', environment_ids: [7, 11] });
+            const kept = request({ role: roleIn('environment_admin', [7, 11]) });
             await patchTeamUser(kept.req, kept.res, vi.fn());
-            expect(mockUpdateUser).toHaveBeenCalledWith({ id: 5, role: 'environment_admin', environment_ids: [7, 11] });
+            expect(mockUpdateUser).toHaveBeenCalledWith({ id: 5, role: roleIn('environment_admin', [7, 11]) });
 
             mockUpdateUser.mockClear();
-            const unknown = request({ role: 'environment_admin', environment_ids: [8] });
+            const unknown = request({ role: roleIn('environment_admin', [8]) });
             await patchTeamUser(unknown.req, unknown.res, vi.fn());
             expect(unknown.status).toHaveBeenCalledWith(400);
+            expect(unknown.send).toHaveBeenCalledWith(expect.objectContaining({ error: expect.objectContaining({ code: 'unknown_environment' }) }));
             expect(mockUpdateUser).not.toHaveBeenCalled();
         });
 
         it('requires at least one environment', async () => {
-            mockGetUserByIdAndAccountId.mockResolvedValue({ id: 5, account_id: 1, role: 'production_support', environment_ids: null });
-            const { req, res, status, send } = request({ role: 'environment_admin' });
+            const { req, res, status } = request({ role: roleIn('environment_admin', []) });
             await patchTeamUser(req, res, vi.fn());
             expect(status).toHaveBeenCalledWith(400);
-            expect(send).toHaveBeenCalledWith(expect.objectContaining({ error: expect.objectContaining({ code: 'environment_ids_required' }) }));
             expect(mockUpdateUser).not.toHaveBeenCalled();
         });
 
-        it('rejects a list on the other roles, and clears it when changing to them', async () => {
-            const listed = request({ role: 'development_full_access', environment_ids: [9] });
-            await patchTeamUser(listed.req, listed.res, vi.fn());
-            expect(listed.send).toHaveBeenCalledWith(expect.objectContaining({ error: expect.objectContaining({ code: 'environment_ids_not_allowed' }) }));
+        it('rejects more than one environment role for now', async () => {
+            const { req, res, send } = request({ role: [...roleIn('environment_admin', [9]), ...roleIn('environment_viewer', [11])] });
+            await patchTeamUser(req, res, vi.fn());
+            expect(send).toHaveBeenCalledWith(
+                expect.objectContaining({ error: expect.objectContaining({ code: 'multiple_environment_roles_not_supported' }) })
+            );
+            expect(mockUpdateUser).not.toHaveBeenCalled();
+        });
 
-            const cleared = request({ role: 'administrator' });
-            await patchTeamUser(cleared.req, cleared.res, vi.fn());
-            expect(mockUpdateUser).toHaveBeenCalledWith({ id: 5, role: 'administrator', environment_ids: null });
+        it('changes to an account-wide role', async () => {
+            const { req, res, status } = request({ role: 'administrator' });
+            await patchTeamUser(req, res, vi.fn());
+            expect(mockUpdateUser).toHaveBeenCalledWith({ id: 5, role: 'administrator' });
+            expect(status).toHaveBeenCalledWith(200);
         });
 
         it('refuses environment roles while the feature flag is off', async () => {
             mockHasEnvironmentRoles.mockResolvedValue(false);
-            const { req, res, status } = request({ role: 'environment_admin', environment_ids: [9] });
+            const { req, res, status } = request({ role: roleIn('environment_admin', [9]) });
             await patchTeamUser(req, res, vi.fn());
             expect(status).toHaveBeenCalledWith(403);
             expect(mockUpdateUser).not.toHaveBeenCalled();

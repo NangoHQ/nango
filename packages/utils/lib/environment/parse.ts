@@ -3,7 +3,7 @@ import { createPrivateKey, createPublicKey } from 'node:crypto';
 import * as z from 'zod';
 
 import { DEFAULT_NANGO_PROXY_BASE_URL_OVERRIDE_DENYLIST, mergeProxyBaseUrlOverrideDenylist } from '../proxy/baseUrlOverrideDenylist.js';
-import { defaultableRoles } from '../roles.js';
+import { globalRoles } from '../roles.js';
 import { highCardinalityDimensionsSchema } from '../telemetry/highCardinalityDimensions.js';
 
 import type { AuditTrailDataPlaneScope, InternalAuthPublicKey } from '@nangohq/types';
@@ -320,7 +320,7 @@ const ENVS_SHAPE = z.object({
             }
             return domains;
         }),
-    DEFAULT_USER_ROLE: z.enum(defaultableRoles).optional().default('administrator'),
+    DEFAULT_USER_ROLE: z.enum(globalRoles).optional().default('administrator'),
     AUTH_SHADOW_CACHE_TTL_MS: z.coerce.number().int().positive().optional().default(60_000), // 1 minute
     // In-process cache of the persist auth context (persist internal-secret route).
     AUTH_PERSIST_CONTEXT_CACHE_ENABLED: z.stringbool().optional().default(false),

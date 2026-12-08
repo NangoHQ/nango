@@ -1,4 +1,4 @@
-import { authorize, isEnvironmentRole, issuedGrant, limitToEnvironments, ROLES, targetForScope } from '@nangohq/authz';
+import { authorize, hasEnvironmentRoles, issuedGrant, limitToEnvironments, ROLES, targetForScope, userRoleFromColumns } from '@nangohq/authz';
 import { flagHasPlan, flags } from '@nangohq/utils';
 
 import type { RequestLocals } from '../utils/express.js';
@@ -74,19 +74,22 @@ export function grantsForRole(role: Role, plan?: { has_rbac: boolean } | null): 
 }
 
 /**
- * A user's grants. An environment role applies only in the user's listed environments, and in none without a list.
- * Other roles ignore the list. Nothing is limited when RBAC does not apply, because every user is then an administrator.
+ * A user's grants. Each environment role applies only in the environments it lists, and a member holds the union of them.
+ * Nothing is limited when RBAC does not apply, because every user is then an administrator.
  */
-export function grantsForUser(user: Pick<DBUser, 'role' | 'environment_ids'>, plan?: { has_rbac: boolean } | null): readonly Grant[] {
-    const grants = grantsForRole(user.role, plan);
-    if (!rbacApplies({ plan: plan ?? null }) || !isEnvironmentRole(user.role)) {
-        return grants;
+export function grantsForUser(user: Pick<DBUser, 'role' | 'environment_roles'>, plan?: { has_rbac: boolean } | null): readonly Grant[] {
+    if (!rbacApplies({ plan: plan ?? null })) {
+        return ROLES.administrator;
     }
-    // Fail closed: an empty list would otherwise mean no limit.
-    if (!user.environment_ids || user.environment_ids.length === 0) {
+    const role = userRoleFromColumns(user);
+    if (role === null) {
         return [];
     }
-    return limitToEnvironments(grants, user.environment_ids);
+    if (!hasEnvironmentRoles(role)) {
+        return ROLES[role];
+    }
+    // Fail closed: an entry with no environments would otherwise mean no limit.
+    return role.filter((entry) => entry.environments.length > 0).flatMap((entry) => limitToEnvironments(ROLES[entry.role], entry.environments));
 }
 
 /** `buildPrincipal`, computed once per request and kept on locals for later handlers. */
