@@ -138,6 +138,170 @@
       "destination": "/api-integrations/github"
     },
     {
+      "source": "/guides/platform/logs",
+      "destination": "/guides/platform/observability"
+    },
+    {
+      "source": "/implementation-guides/use-cases/unified-apis",
+      "destination": "/getting-started/use-cases/unified-apis"
+    },
+    {
+      "source": "/guides/use-cases/syncs",
+      "destination": "/guides/syncs/overview"
+    },
+    {
+      "source": "/reference/backend/http-api/sync/records",
+      "destination": "/reference/backend/http-api/sync/records-list"
+    },
+    {
+      "source": "/guides/platform/ai-integration-builder",
+      "destination": "/guides/platform/functions/functions-guide"
+    },
+    {
+      "source": "/implementation-guides/building-integrations/leverage-ai-agents",
+      "destination": "/guides/platform/functions/functions-guide"
+    },
+    {
+      "source": "/implementation-guides/platform/functions/leverage-ai-agents",
+      "destination": "/guides/platform/functions/functions-guide"
+    },
+    {
+      "source": "/guides/primitives/functions",
+      "destination": "/guides/platform/functions/functions-guide"
+    },
+    {
+      "source": "/implementation-guides/platform/auth/implement-api-auth",
+      "destination": "/guides/auth/overview"
+    },
+    {
+      "source": "/guides/primitives/auth",
+      "destination": "/guides/auth/overview"
+    },
+    {
+      "source": "/implementation-guides/use-cases/webhooks-from-external-apis",
+      "destination": "/guides/triggers/overview"
+    },
+    {
+      "source": "/implementation-guides/syncs/sync-partitioning",
+      "destination": "/guides/syncs/sync-partitioning"
+    },
+    {
+      "source": "/implementation-guides/syncs/deletion-detection",
+      "destination": "/guides/syncs/deletion-detection"
+    },
+    {
+      "source": "/implementation-guides/use-cases/syncs/realtime-syncs",
+      "destination": "/guides/syncs/realtime-syncs"
+    },
+    {
+      "source": "/implementation-guides/use-cases/syncs/checkpoints",
+      "destination": "/guides/syncs/checkpoints"
+    },
+    {
+      "source": "/implementation-guides/use-cases/syncs/implement-a-sync",
+      "destination": "/guides/syncs/sync-functions"
+    },
+    {
+      "source": "/implementation-guides/use-cases/actions/implement-an-action",
+      "destination": "/guides/platform/functions/action-functions"
+    },
+    {
+      "source": "/implementation-guides/actions/implement-an-action",
+      "destination": "/guides/platform/functions/action-functions"
+    },
+    {
+      "source": "/implementation-guides/actions/async-actions",
+      "destination": "/guides/platform/functions/action-functions#asynchronous-calls"
+    },
+    {
+      "source": "/implementation-guides/building-integrations/data-validation",
+      "destination": "/guides/platform/functions/data-validation"
+    },
+    {
+      "source": "/implementation-guides/building-integrations/customer-configuration",
+      "destination": "/getting-started/use-cases/customer-configuration"
+    },
+    {
+      "source": "/guides/platform/lifecycle-events",
+      "destination": "/guides/platform/functions/event-functions"
+    },
+    {
+      "source": "/implementation-guides/use-cases/tool-calling/implement-mcp-server",
+      "destination": "/guides/agent-sessions"
+    },
+    {
+      "source": "/implementation-guides/use-cases/tool-calling/llamaindex-sdk",
+      "destination": "/guides/agent-sessions"
+    },
+    {
+      "source": "/implementation-guides/use-cases/sample-app",
+      "destination": "/getting-started/quickstart"
+    },
+    {
+      "source": "/introduction",
+      "destination": "/getting-started/intro-to-nango"
+    },
+    {
+      "source": "/updates/product",
+      "destination": "/updates/changelog"
+    },
+    {
+      "source": "/self-hosting",
+      "destination": "/guides/platform/self-hosting/self-hosting"
+    },
+    {
+      "source": "/self-hosting/overview",
+      "destination": "/guides/platform/self-hosting/self-hosting"
+    },
+    {
+      "source": "/guides/platform/free-self-hosting/configuration",
+      "destination": "/guides/platform/self-hosting/self-hosting#free-self-hosting"
+    },
+    {
+      "source": "/reference/api/proxy/get",
+      "destination": "/reference/backend/http-api/proxy/get"
+    },
+    {
+      "source": "/reference/api/proxy/post",
+      "destination": "/reference/backend/http-api/proxy/post"
+    },
+    {
+      "source": "/reference/api/connect/sessions/create",
+      "destination": "/reference/backend/http-api/connect/sessions/create"
+    },
+    {
+      "source": "/reference/api/connection/get",
+      "destination": "/reference/backend/http-api/connections/get"
+    },
+    {
+      "source": "/reference/api/connections/list",
+      "destination": "/reference/backend/http-api/connections/list"
+    },
+    {
+      "source": "/api-reference/authentication",
+      "destination": "/reference/backend/http-api/authentication"
+    },
+    {
+      "source": "/reference/cli",
+      "destination": "/reference/functions/functions-cli"
+    },
+    {
+      "source": "/reference/sdks/frontend",
+      "destination": "/reference/frontend/frontend-sdk"
+    },
+    {
+      "source": "/integrations/all/github-app",
+      "destination": "/api-integrations/github-app"
+    },
+    {
+      "source": "/integrations/all/github-app-oauth",
+      "destination": "/api-integrations/github-app-oauth"
+    },
+    {
+      "source": "/integrations/all/supabase/connect",
+      "destination": "/api-integrations/supabase/connect"
+    },
+    {
       "source": "/integrations/all/grain-api-key",
       "destination": "/api-integrations/grain-api-key"
     },
