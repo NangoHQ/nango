@@ -403,7 +403,9 @@ export const SearchAllOperations: React.FC<Props> = ({
                 {hasNewer ? 'New operations' : ''}
             </span>
             <div className="sticky top-12 z-20 flex h-0 justify-center">
-                <div className={`h-fit transition-[opacity,visibility] duration-200 ease-in-out ${hasNewer ? 'visible opacity-100' : 'invisible opacity-0'}`}>
+                <div
+                    className={`h-fit rounded-ds-sm shadow-container-panel transition-[opacity,visibility] duration-200 ease-in-out ${hasNewer ? 'visible opacity-100' : 'invisible opacity-0'}`}
+                >
                     <Button size="sm" variant="outline-filled" onClick={scrollToTop}>
                         <ArrowUp />
                         New operations
