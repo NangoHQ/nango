@@ -44,10 +44,10 @@ export function usePutTeam(env: string) {
 export function usePatchTeamUser(env: string) {
     const queryClient = useQueryClient();
     return useMutation<PatchTeamUser['Success'], APIError, PatchTeamUser['Params'] & PatchTeamUser['Body']>({
-        mutationFn: async ({ id, role, environment_ids }) => {
+        mutationFn: async ({ id, role }) => {
             const res = await apiFetch(`/api/v1/team/users/${id}?env=${env}`, {
                 method: 'PATCH',
-                body: JSON.stringify({ role, ...(environment_ids !== undefined ? { environment_ids } : {}) })
+                body: JSON.stringify({ role })
             });
             const json = (await res.json()) as PatchTeamUser['Reply'];
             if (!res.ok || 'error' in json) {

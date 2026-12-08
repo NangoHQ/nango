@@ -2,7 +2,7 @@ import type { ApiEndpoint, ApiError, ApiTimestamps } from '../api.js';
 import type { AuditPolicy } from '../audit-trail/event.js';
 import type { DBInvitation } from '../invitations/db.js';
 import type { ApiUser } from '../user/api.js';
-import type { Role } from '../user/db.js';
+import type { UserRole } from '../user/db.js';
 import type { DBTeam, DBTeamInternalKeys } from './db.js';
 import type { Merge } from 'type-fest';
 
@@ -25,7 +25,7 @@ export interface ApiTeamUser extends ApiUser {
     mfaEnabled: boolean;
 }
 
-export type ApiInvitation = Merge<Omit<DBInvitation, 'token'>, ApiTimestamps>;
+export type ApiInvitation = Merge<Omit<DBInvitation, 'token' | 'role' | 'environment_roles'>, ApiTimestamps> & { role: UserRole };
 export type ApiTeam = Merge<Omit<DBTeam, DBTeamInternalKeys>, ApiTimestamps>;
 
 export type PutTeam = ApiEndpoint<{
@@ -57,15 +57,9 @@ export type PatchTeamUser = ApiEndpoint<{
     Path: '/api/v1/team/users/:id';
     Querystring: { env: string };
     Params: { id: number };
-    /**
-     * environment_ids: required, non-empty, for environment roles; omitted keeps the current list.
-     * Other roles can't have one: it is cleared when changing to them, and a non-empty list is rejected.
-     */
-    Body: { role: Role; environment_ids?: number[] | null | undefined };
-    Error:
-        | ApiError<'user_not_found'>
-        | ApiError<'forbidden_self_demotion'>
-        | ApiError<'environment_ids_required' | 'environment_ids_not_allowed' | 'unknown_environment'>;
+    /** role: an account-wide role, or a single environment role for now. */
+    Body: { role: UserRole };
+    Error: ApiError<'user_not_found'> | ApiError<'forbidden_self_demotion'> | ApiError<'multiple_environment_roles_not_supported' | 'unknown_environment'>;
     Success: {
         data: { success: true };
     };

@@ -33,7 +33,7 @@ export const patchUser = asyncWrapper<PatchUser, never>(async (req, res) => {
     const user = res.locals['user'] as DBUser; // type is slightly wrong because we are not in an endpoint with an ?env=
     const body: PatchUser['Body'] = val.data;
 
-    const update: Partial<DBUser> & Pick<DBUser, 'id'> = {
+    const update: Partial<Pick<DBUser, 'name' | 'getting_started_closed'>> & Pick<DBUser, 'id'> = {
         id: user.id
     };
 

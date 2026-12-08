@@ -3,6 +3,7 @@ import * as z from 'zod';
 import { acceptInvitation, getInvitation, userService, validateInvitation } from '@nangohq/shared';
 import { requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
+import { requireUserRole } from '../../../formatters/user.js';
 import { identifyAccountMembership } from '../../../services/accountAnalytics.service.js';
 import { asyncWrapper } from '../../../utils/asyncWrapper.js';
 
@@ -41,8 +42,7 @@ export const acceptInvite = asyncWrapper<AcceptInvite>(async (req, res) => {
     const updated = await userService.update({
         id: user.id,
         account_id: invitation.value.account_id,
-        role: invitation.value.role,
-        environment_ids: invitation.value.environment_ids
+        role: requireUserRole(invitation.value)
     });
     if (!updated) {
         res.status(500).send({ error: { code: 'server_error', message: 'failed to update user team' } });

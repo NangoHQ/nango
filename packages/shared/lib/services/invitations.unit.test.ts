@@ -18,7 +18,7 @@ function invitation(overrides: Partial<DBInvitation> = {}): DBInvitation {
         created_at: now,
         updated_at: now,
         role: 'administrator',
-        environment_ids: null,
+        environment_roles: null,
         ...overrides
     };
 }

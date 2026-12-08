@@ -2,7 +2,7 @@ import { ArrowUpRight, Ellipsis, ExternalLink, Trash2, TriangleAlert, X } from '
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import { isEnvironmentRole } from '@nangohq/authz';
+import { fromSingleRole, hasEnvironmentRoles, isEnvironmentRole, toSingleRole } from '@nangohq/authz';
 import {
     Badge,
     Button,
@@ -48,8 +48,9 @@ const ENVIRONMENT_ROLES_UNAVAILABLE = "Environment roles aren't available for yo
 const EditRoleDialog: React.FC<{ user: ApiUser; onClose: () => void }> = ({ user, onClose }) => {
     const env = useStore((state) => state.env);
     const { toast } = useToast();
-    const [role, setRole] = useState<Role>(user.role);
-    const [environmentIds, setEnvironmentIds] = useState<number[]>(user.environmentIds ?? []);
+    const current = toSingleRole(user.role);
+    const [role, setRole] = useState<Role>(current.role);
+    const [environmentIds, setEnvironmentIds] = useState<number[]>(current.environmentIds);
     const { mutateAsync: patchTeamUser, isPending } = usePatchTeamUser(env);
     const { data: currentPlan } = useApiGetCurrentPlan(env);
     const hasRBAC = planHasRbac(currentPlan?.data);
@@ -64,14 +65,28 @@ const EditRoleDialog: React.FC<{ user: ApiUser; onClose: () => void }> = ({ user
         if (needsEnvironments || environmentRolesBlocked) {
             return;
         }
-        const nextEnvironmentIds = isEnvironmentRole(role) ? [...environmentIds].sort((a, b) => a - b) : null;
-        const currentEnvironmentIds = user.environmentIds && user.environmentIds.length > 0 ? [...user.environmentIds].sort((a, b) => a - b) : null;
-        if (role === user.role && JSON.stringify(nextEnvironmentIds) === JSON.stringify(currentEnvironmentIds)) {
+        const nextRole = fromSingleRole(
+            role,
+            [...environmentIds].sort((a, b) => a - b)
+        );
+        if (!nextRole) {
+            return;
+        }
+        if (
+            role === current.role &&
+            JSON.stringify(nextRole) ===
+                JSON.stringify(
+                    fromSingleRole(
+                        current.role,
+                        [...current.environmentIds].sort((a, b) => a - b)
+                    )
+                )
+        ) {
             onClose();
             return;
         }
         try {
-            await patchTeamUser({ id: user.id, role, environment_ids: nextEnvironmentIds });
+            await patchTeamUser({ id: user.id, role: nextRole });
             toast({ title: `${user.name}'s role has been updated`, variant: 'success' });
             onClose();
         } catch {
@@ -224,9 +239,9 @@ export const TeamMembers: React.FC = () => {
 
                             <TableCell>
                                 <div className="inline-flex items-center gap-2">
-                                    <RoleBadge role={user.role} />
-                                    {hasRBAC && isEnvironmentRole(user.role) && (
-                                        <EnvironmentAccessBadge environmentIds={user.is_invitation ? user.environment_ids : user.environmentIds} />
+                                    <RoleBadge role={toSingleRole(user.role).role} />
+                                    {hasRBAC && hasEnvironmentRoles(user.role) && (
+                                        <EnvironmentAccessBadge environmentIds={toSingleRole(user.role).environmentIds} />
                                     )}
                                     {!hasRBAC && user.role !== 'administrator' && (
                                         <Popover>

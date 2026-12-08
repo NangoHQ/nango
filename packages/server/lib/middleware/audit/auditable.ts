@@ -155,7 +155,7 @@ export function auditEnrichmentFailed(field: 'target' | 'metadata' | 'display' |
 }
 
 // Low-RPS events only — never call this on a hot path (get-credentials derives displays from the request).
-export async function resolveDisplay(target: AuditTargetType, lookup: () => Promise<string | undefined>): Promise<string | undefined> {
+export async function resolveDisplay<T = string>(target: AuditTargetType, lookup: () => Promise<T | undefined>): Promise<T | undefined> {
     try {
         return await lookup();
     } catch (err) {

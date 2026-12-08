@@ -6,7 +6,7 @@ import { flags } from '@nangohq/utils';
 import { buildPrincipal, MissingPrincipalError, principalCan, principalFor } from './principal.js';
 
 import type { RequestLocals } from '../utils/express.js';
-import type { ApiKeyPrincipal, DBEnvironment, DBTeam, DBUser } from '@nangohq/types';
+import type { ApiKeyPrincipal, DBEnvironment, DBTeam, DBUser, EnvironmentRoleName, GlobalRole } from '@nangohq/types';
 import type * as NangoUtils from '@nangohq/utils';
 
 // `flagHasPlan` is a const export, so it can only be varied per test through the module mock.
@@ -221,11 +221,14 @@ describe('environment roles', () => {
     });
 
     const otherDevEnv = { id: 11, account_id: 1, is_production: false } as DBEnvironment;
-    const user = (role: DBUser['role'], environmentIds: number[] | null) => ({ id: 7, role, email: 'a@b.c', environment_ids: environmentIds }) as DBUser;
+    const user = (columns: Pick<DBUser, 'role' | 'environment_roles'>) => ({ id: 7, email: 'a@b.c', ...columns }) as DBUser;
+    const globalUser = (role: GlobalRole) => user({ role, environment_roles: null });
+    const environmentUser = (role: EnvironmentRoleName, environments: number[]) =>
+        user({ role: null, environment_roles: [{ role, environments: environments as [number, ...number[]] }] });
 
     // One environment per team, with a team admin limited to theirs.
     it('gives an environment admin full control of their environments, production included, and nothing else', () => {
-        const teamAdmin = user('environment_admin', [5]);
+        const teamAdmin = environmentUser('environment_admin', [5]);
         expect(principalCan(locals({ environment: prodEnv, user: teamAdmin }), 'environment:connections:delete')).toBe(true);
         expect(principalCan(locals({ environment: prodEnv, user: teamAdmin }), 'environment:settings:read_secret')).toBe(true);
         expect(principalCan(locals({ environment: devEnv, user: teamAdmin }), 'environment:connections:read')).toBe(false);
@@ -234,8 +237,8 @@ describe('environment roles', () => {
     });
 
     it('lets a reader see credentials and a viewer not, in their environments only', () => {
-        const reader = user('environment_reader', [9]);
-        const viewer = user('environment_viewer', [9]);
+        const reader = environmentUser('environment_reader', [9]);
+        const viewer = environmentUser('environment_viewer', [9]);
         expect(principalCan(locals({ environment: devEnv, user: reader }), 'environment:connections:read_credentials')).toBe(true);
         expect(principalCan(locals({ environment: devEnv, user: viewer }), 'environment:connections:read_credentials')).toBe(false);
         expect(principalCan(locals({ environment: devEnv, user: viewer }), 'environment:connections:read')).toBe(true);
@@ -243,23 +246,41 @@ describe('environment roles', () => {
         expect(principalCan(locals({ environment: otherDevEnv, user: reader }), 'environment:connections:read')).toBe(false);
     });
 
+    it('gives each environment role access in its own environments only', () => {
+        const member = user({
+            role: null,
+            environment_roles: [
+                { role: 'environment_admin', environments: [9] },
+                { role: 'environment_viewer', environments: [5] }
+            ]
+        });
+        expect(principalCan(locals({ environment: devEnv, user: member }), 'environment:connections:delete')).toBe(true);
+        expect(principalCan(locals({ environment: prodEnv, user: member }), 'environment:connections:read')).toBe(true);
+        expect(principalCan(locals({ environment: prodEnv, user: member }), 'environment:connections:delete')).toBe(false);
+        expect(principalCan(locals({ environment: otherDevEnv, user: member }), 'environment:connections:read')).toBe(false);
+    });
+
     // An empty list must never read as "every environment".
-    it('gives an environment role without a list no access', () => {
-        for (const environmentIds of [null, []]) {
-            const teamAdmin = user('environment_admin', environmentIds);
-            expect(principalCan(locals({ environment: devEnv, user: teamAdmin }), 'environment:connections:read')).toBe(false);
+    it('gives a member with no role, or an environment role without environments, no access', () => {
+        for (const columns of [
+            { role: null, environment_roles: null },
+            { role: null, environment_roles: [] },
+            { role: null, environment_roles: [{ role: 'environment_admin', environments: [] }] }
+        ]) {
+            const member = user(columns as unknown as Pick<DBUser, 'role' | 'environment_roles'>);
+            expect(principalCan(locals({ environment: devEnv, user: member }), 'environment:connections:read')).toBe(false);
         }
     });
 
-    it('leaves the other roles applying by production and non-production, whatever list they hold', () => {
-        const contributor = user('development_full_access', [9]);
+    it('leaves the account-wide roles applying by production and non-production', () => {
+        const contributor = globalUser('development_full_access');
         expect(principalCan(locals({ environment: otherDevEnv, user: contributor }), 'environment:connections:delete')).toBe(true);
         expect(principalCan(locals({ environment: prodEnv, user: contributor }), 'environment:connections:read')).toBe(false);
-        expect(principalCan(locals({ user: user('production_support', [5]) }), 'account:audit_trail:read')).toBe(true);
+        expect(principalCan(locals({ user: globalUser('production_support') }), 'account:audit_trail:read')).toBe(true);
     });
 
     it('makes everyone an administrator when RBAC does not apply', () => {
-        const teamAdmin = user('environment_admin', [9]);
+        const teamAdmin = environmentUser('environment_admin', [9]);
         expect(principalCan({ account, plan: null, environment: otherDevEnv, user: teamAdmin }, 'account:team:update')).toBe(true);
     });
 });

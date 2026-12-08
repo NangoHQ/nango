@@ -52,7 +52,7 @@ describe(`GET ${route}`, () => {
 
             expect(res.res.status).toBe(200);
             isSuccess(res.json);
-            expect(res.json.data.grants).toEqual(ROLES[user.role]);
+            expect(res.json.data.grants).toEqual(ROLES[user.role!]);
             expect(res.json.data).not.toHaveProperty('permissions');
         } finally {
             flags.hasAuthRoles = originalFlag;

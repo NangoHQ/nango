@@ -55,21 +55,23 @@ describe('member audit middleware (unit)', () => {
         expect(event?.metadata).toBeUndefined();
     });
 
-    it('member invited: records a valid environment list', async () => {
-        const req = fakeReq({ body: { emails: ['alice@example.com'], role: 'development_full_access', environment_ids: [9, 11] } });
+    it('member invited: records environment roles', async () => {
+        const role = [{ role: 'environment_viewer', environments: [9, 11] }];
+        const req = fakeReq({ body: { emails: ['alice@example.com'], role } });
         const event = await runAudit(auditMemberInvited, req, fakeRes(locals));
-        expect(event?.metadata).toEqual({ role: 'development_full_access', environmentIds: [9, 11] });
+        expect(event?.metadata).toEqual({ role });
     });
 
     it.each([
-        ['an empty list', []],
-        ['a decimal id', [9.5]],
-        ['a non-positive id', [0]],
-        ['more than 100 ids', Array.from({ length: 101 }, (_, i) => i + 1)]
-    ])('member invited: %s is not recorded', async (_name, environmentIds) => {
-        const req = fakeReq({ body: { emails: ['alice@example.com'], role: 'development_full_access', environment_ids: environmentIds } });
+        ['an empty list', [{ role: 'environment_viewer', environments: [] }]],
+        ['a decimal id', [{ role: 'environment_viewer', environments: [9.5] }]],
+        ['a non-positive id', [{ role: 'environment_viewer', environments: [0] }]],
+        ['an account-wide role name', [{ role: 'administrator', environments: [9] }]],
+        ['more than 100 ids', [{ role: 'environment_viewer', environments: Array.from({ length: 101 }, (_, i) => i + 1) }]]
+    ])('member invited: %s is not recorded', async (_name, role) => {
+        const req = fakeReq({ body: { emails: ['alice@example.com'], role } });
         const event = await runAudit(auditMemberInvited, req, fakeRes(locals));
-        expect(event?.metadata).toEqual({ role: 'development_full_access' });
+        expect(event?.metadata).toBeUndefined();
     });
 
     it('invite revoked: the revoked email is the target, account-scoped', async () => {

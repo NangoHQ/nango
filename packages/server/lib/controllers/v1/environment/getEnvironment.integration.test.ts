@@ -99,7 +99,7 @@ describe(`GET ${route}`, () => {
         await db
             .knex('_nango_users')
             .where({ id: user.id })
-            .update({ role: 'environment_viewer', environment_ids: [env.id] });
+            .update({ role: null, environment_roles: JSON.stringify([{ role: 'environment_viewer', environments: [env.id] }]) });
 
         const session = await authenticateUser(api, user);
         const res = await api.fetch(route, {
@@ -133,7 +133,7 @@ describe(`GET ${route}`, () => {
         await db
             .knex('_nango_users')
             .where({ id: user.id })
-            .update({ role: 'environment_reader', environment_ids: [env.id] });
+            .update({ role: null, environment_roles: JSON.stringify([{ role: 'environment_reader', environments: [env.id] }]) });
 
         const session = await authenticateUser(api, user);
         const res = await api.fetch(route, {

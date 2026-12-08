@@ -1,10 +1,12 @@
-import { isEnvironmentRole } from '@nangohq/authz';
+import * as z from 'zod';
+
+import { hasEnvironmentRoles } from '@nangohq/authz';
 import db from '@nangohq/database';
 import { getFlags } from '@nangohq/feature-flags';
 import { environmentService, getPlan } from '@nangohq/shared';
-import { Err, flagHasPlan, flags, Ok } from '@nangohq/utils';
+import { environmentRoleNames, Err, flagHasPlan, flags, globalRoles, Ok } from '@nangohq/utils';
 
-import type { DBPlan, EnvironmentRolesAvailability, Role } from '@nangohq/types';
+import type { DBPlan, EnvironmentRolesAvailability, UserRole } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 
 export async function hasRbac({ accountId, plan }: { accountId: DBPlan['account_id']; plan?: Pick<DBPlan, 'has_rbac'> | null }): Promise<Result<boolean>> {
@@ -24,13 +26,28 @@ export async function hasRbac({ accountId, plan }: { accountId: DBPlan['account_
     return Ok(planRes.value.has_rbac);
 }
 
-export type EnvironmentIdsError = 'environment_ids_required' | 'environment_ids_not_allowed' | 'unknown_environment';
+export type UserRoleError = 'multiple_environment_roles_not_supported' | 'unknown_environment';
 
-export const environmentIdsMessage: Record<EnvironmentIdsError, string> = {
-    environment_ids_required: 'Environment roles need at least one environment',
-    environment_ids_not_allowed: 'Only environment roles can be limited to environments',
+export const userRoleMessage: Record<UserRoleError, string> = {
+    multiple_environment_roles_not_supported: 'A member can only hold one environment role for now',
     unknown_environment: 'One or more environments do not exist in this team'
 };
+
+/** A role in a request body: an account-wide role, or environment roles that each list at least one environment. */
+export const userRoleSchema = z.union([
+    z.enum(globalRoles),
+    z
+        .array(
+            z
+                .object({
+                    role: z.enum(environmentRoleNames),
+                    environments: z.array(z.number().int().positive()).min(1).max(100)
+                })
+                .strict()
+        )
+        .min(1)
+        .max(20)
+]);
 
 /** Whether this account may assign environment roles: they are rolled out behind a feature flag. */
 export async function environmentRolesEnabled(account: { uuid: string }): Promise<boolean> {
@@ -43,31 +60,27 @@ export async function getEnvironmentRolesAvailability(account: { uuid: string })
 }
 
 /**
- * Checks the environments a member is given and normalizes them for storage.
- * Environment roles must have at least one. Other roles can't have any, and store null:
- * they keep applying by production and non-production.
+ * Checks a role given to a member or invitation, and normalizes it for storage: each entry's environments sorted, without duplicates.
+ * The dashboard assigns one environment role at a time, so more than one is refused for now.
  */
-export async function resolveEnvironmentIds({
+export async function resolveUserRole({
     accountId,
     role,
-    environmentIds,
     alreadyHeld
 }: {
     accountId: number;
-    role: Role;
-    environmentIds: number[] | null | undefined;
+    role: z.infer<typeof userRoleSchema>;
     /**
-     * Ids the member already has. They are accepted even if their environment was deleted since:
-     * a deleted environment's id never matches, and dropping it could empty the list and remove the limit.
+     * The member's current role. Environments it already lists are accepted even if they were deleted since:
+     * a deleted environment's id never matches, and dropping it could empty the list.
      */
-    alreadyHeld?: readonly number[] | null | undefined;
-}): Promise<{ ok: true; environmentIds: number[] | null } | { ok: false; error: EnvironmentIdsError }> {
-    const hasList = Boolean(environmentIds && environmentIds.length > 0);
-    if (!isEnvironmentRole(role)) {
-        return hasList ? { ok: false, error: 'environment_ids_not_allowed' } : { ok: true, environmentIds: null };
+    alreadyHeld?: UserRole | null | undefined;
+}): Promise<{ ok: true; role: UserRole } | { ok: false; error: UserRoleError }> {
+    if (!Array.isArray(role)) {
+        return { ok: true, role };
     }
-    if (!environmentIds || !hasList) {
-        return { ok: false, error: 'environment_ids_required' };
+    if (role.length > 1) {
+        return { ok: false, error: 'multiple_environment_roles_not_supported' };
     }
 
     const environmentsRes = await environmentService.getEnvironmentsByAccountId(accountId);
@@ -75,10 +88,12 @@ export async function resolveEnvironmentIds({
         throw environmentsRes.error;
     }
     const known = new Set(environmentsRes.value.map((env) => env.id));
-    const unique = [...new Set(environmentIds)].sort((a, b) => a - b);
-    const held = new Set(alreadyHeld ?? []);
-    if (unique.some((id) => !known.has(id) && !held.has(id))) {
+    const held = new Set(alreadyHeld && hasEnvironmentRoles(alreadyHeld) ? alreadyHeld.flatMap((entry) => entry.environments) : []);
+
+    const normalized = role.map((entry) => ({ role: entry.role, environments: [...new Set(entry.environments)].sort((a, b) => a - b) }));
+    if (normalized.some((entry) => entry.environments.some((id) => !known.has(id) && !held.has(id)))) {
         return { ok: false, error: 'unknown_environment' };
     }
-    return { ok: true, environmentIds: unique };
+    // The schema requires at least one entry, each with at least one environment.
+    return { ok: true, role: normalized as UserRole };
 }

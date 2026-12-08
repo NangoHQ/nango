@@ -5,6 +5,7 @@ import { acceptInvitation, accountService, expirePreviousInvitations, getInvitat
 import { basePublicUrl, Err, flagHasUsage, nanoid, Ok, report } from '@nangohq/utils';
 
 import { envs } from '../../../../env.js';
+import { requireUserRole } from '../../../../formatters/user.js';
 import { parseAnalyticsSessionId } from '../../../../middleware/productTracking.middleware.js';
 import { identifyAccountMembership } from '../../../../services/accountAnalytics.service.js';
 import { linkNewTeamToBilling } from '../../../../utils/billing.js';
@@ -272,8 +273,7 @@ export async function finalizeManagedAuthentication({
             account_id: account.id,
             email_verified: true,
             account_discovery_pending,
-            role: invitation ? invitation.role : envs.DEFAULT_USER_ROLE,
-            environment_ids: invitation ? invitation.environment_ids : null
+            role: invitation ? requireUserRole(invitation) : envs.DEFAULT_USER_ROLE
         });
         if (!user) {
             res.status(500).send({ error: { code: 'error_creating_user', message: 'There was a problem creating the user. Please reach out to support.' } });
