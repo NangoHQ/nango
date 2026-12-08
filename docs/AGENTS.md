@@ -65,7 +65,7 @@ Use **Environment API key** when you mean an environment-scoped key, and **Accou
 
 When asked to update docs links, only edit links. In application or package code, a docs-link change must be limited to replacing the URL string itself. Do not make type changes, formatting changes, lint fixes, refactors, or behavior changes while touching links.
 
-The only legitimate reason for a docs task to edit application or package code is to update docs URLs. When that happens, run `npx prettier --check <changed-code-files>` before pushing to catch formatting changes caused by longer or shorter URLs.
+The only legitimate reason for a docs task to edit application or package code is to update docs URLs, or to set `nango_managed_app` in `packages/providers/providers.yaml` when an API gets a Nango-managed OAuth app. When that happens, run `npx prettier --check <changed-code-files>` before pushing to catch formatting changes caused by longer or shorter URLs.
 
 Generated docs output must stay out of link-only PRs unless the user explicitly asks to include it. If a generator needs changes, update the generator or source metadata and leave the generated files for a separate generation PR.
 
