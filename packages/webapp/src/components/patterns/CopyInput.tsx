@@ -12,7 +12,7 @@ export interface CopyInputProps extends Omit<InputProps, 'type' | 'value' | 'def
 
 export const CopyInput = forwardRef<HTMLInputElement, CopyInputProps>(({ value, copyLabel, onCopy, disabled, ...props }, ref) => (
     <InputGroup>
-        <InputGroupInput ref={ref} readOnly value={value} disabled={disabled} {...props} />
+        <InputGroupInput ref={ref} tabIndex={-1} readOnly value={value} disabled={disabled} {...props} />
         <InputGroupAddon align="inline-end">
             <CopyButton value={value} label={copyLabel} onCopy={onCopy} disabled={disabled} />
         </InputGroupAddon>
