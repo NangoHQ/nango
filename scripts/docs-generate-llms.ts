@@ -251,7 +251,7 @@ async function renderLlmsFullTxt(routes: string[], catalog: CatalogEntry[]): Pro
     for (const route of routes) {
         const meta = await readPageMeta(route);
         const rawContent = await fs.readFile(meta.filePath, 'utf-8');
-        const content = stripMdxBoilerplate(rawContent).trim();
+        const content = stripMdxBoilerplate(await inlineSnippets(rawContent)).trim();
 
         lines.push(`## ${meta.title}`);
         lines.push('');
@@ -407,6 +407,24 @@ function parseFrontmatter(content: string): Frontmatter {
     return data ?? {};
 }
 
+async function inlineSnippets(content: string): Promise<string> {
+    let inlined = content;
+    for (const match of content.matchAll(/^import\s+(?<name>\w+)\s+from\s+['"](?<snippet>\/snippets\/[^'"]+\.mdx)['"];?\s*$/gm)) {
+        const { name, snippet } = match.groups ?? {};
+        if (!name || !snippet) {
+            continue;
+        }
+
+        const snippetContent = await inlineSnippets(await fs.readFile(path.join(docsRoot, snippet), 'utf-8'));
+        const replaced = inlined.replace(new RegExp(`<${name}\\s*/>`, 'g'), () => snippetContent.trim());
+        if (replaced === inlined) {
+            throw new Error(`${snippet} is imported as ${name}, but <${name} /> is used with props or not at all, so it can't be inlined in llms-full.txt`);
+        }
+        inlined = replaced;
+    }
+    return inlined;
+}
+
 function stripMdxBoilerplate(content: string): string {
     let inCodeFence = false;
 
@@ -419,7 +437,7 @@ function stripMdxBoilerplate(content: string): string {
                 return true;
             }
 
-            return inCodeFence || !(/^import\s/.test(line) || /^\s*\{\/\*((?!\*\/).)*\*\/\}\s*$/.test(line));
+            return inCodeFence || !/^import\s/.test(line);
         })
         .join('\n')
         .trim();

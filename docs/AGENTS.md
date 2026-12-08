@@ -36,7 +36,7 @@ npm run docs:generate:llms
 
 The generator reads `docs/docs.json`, page frontmatter, and `packages/providers/providers.yaml`. It keeps `llms.txt` focused on core docs, keeps provider-specific pages out of `llms-full.txt`, and exposes provider slugs through `api-catalog.txt`.
 
-The list of APIs with a Nango-managed OAuth app in `guides/auth/overview.mdx` is also generated, from `nango_managed_app` in `packages/providers/providers.yaml`. Don't edit it by hand. `npm run docs:generate:llms` regenerates it too, and CI does it on PRs.
+The list of APIs with a Nango-managed OAuth app in `guides/auth/overview.mdx` is the generated snippet `snippets/generated/managed-oauth-apps.mdx`, built from `nango_managed_app` in `packages/providers/providers.yaml`. Don't edit it by hand. `npm run docs:generate:llms` regenerates it too, and CI does it on PRs. `llms-full.txt` inlines snippets that core pages import, as long as they're used as `<Name />` with no props.
 
 ## Prefix docs PR titles with `docs:`
 

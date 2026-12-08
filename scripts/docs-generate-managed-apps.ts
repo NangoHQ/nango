@@ -9,10 +9,8 @@ interface ProviderEntry {
 }
 
 const providersPath = 'packages/providers/providers.yaml';
-const overviewPath = 'docs/guides/auth/overview.mdx';
+const snippetPath = 'docs/snippets/generated/managed-oauth-apps.mdx';
 const docsBaseUrl = 'https://nango.dev/docs';
-const startMarker = '{/* generated:managed-oauth-apps:start */}';
-const endMarker = '{/* generated:managed-oauth-apps:end */}';
 
 const providers = yaml.load(await fs.readFile(providersPath, 'utf-8')) as Record<string, ProviderEntry>;
 
@@ -22,23 +20,16 @@ const apps = Object.entries(providers)
     .map(([key, provider]) => ({ name: provider.display_name, route: toDocsRoute(key, provider.docs) }))
     .sort((a, b) => a.name.localeCompare(b.name, 'en'));
 
-const list = [
+const snippet = [
     `<Accordion title="List of APIs with a Nango-managed OAuth app (${apps.length})">`,
     ...apps.map((app) => `- [${app.name}](${app.route})`),
-    '</Accordion>'
+    '</Accordion>',
+    ''
 ].join('\n');
 
-const overview = await fs.readFile(overviewPath, 'utf-8');
-const start = overview.indexOf(startMarker);
-const end = overview.indexOf(endMarker);
-const hasDuplicateMarker = overview.indexOf(startMarker, start + 1) !== -1 || overview.indexOf(endMarker, end + 1) !== -1;
-if (start === -1 || end === -1 || end < start || hasDuplicateMarker) {
-    throw new Error(`Expected one "${startMarker}" followed by one "${endMarker}" in ${overviewPath}`);
-}
+await fs.writeFile(snippetPath, snippet, 'utf-8');
 
-await fs.writeFile(overviewPath, `${overview.slice(0, start + startMarker.length)}\n${list}\n${overview.slice(end)}`, 'utf-8');
-
-console.log(`Generated the list of ${apps.length} APIs with a Nango-managed OAuth app in ${overviewPath}`);
+console.log(`Generated the list of ${apps.length} APIs with a Nango-managed OAuth app in ${snippetPath}`);
 
 function toDocsRoute(key: string, docs: string): string {
     if (!docs.startsWith(`${docsBaseUrl}/`)) {
