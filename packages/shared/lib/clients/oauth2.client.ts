@@ -6,6 +6,7 @@ import { redactHeaders } from '@nangohq/utils';
 import { LogActionEnum } from '../models/Telemetry.js';
 import connectionsManager from '../services/connection.service.js';
 import { assertSafeOAuthUrl, getOAuthSafeHttpAgents } from '../services/proxy/outbound-policy.js';
+import { assertOAuthUrlAllowed } from '../utils/connectionConfigValidation.js';
 import { NangoError } from '../utils/error.js';
 import errorManager, { ErrorSourceEnum } from '../utils/error.manager.js';
 import { interpolateObjectValues, makeUrl } from '../utils/utils.js';
@@ -36,6 +37,17 @@ const agentConfig = {
 // (accounts.zoho.ca doesn't exist), so refreshes for Canadian connections need the host swapped.
 const tokenHostOverrides = new Map([['accounts.zoho.ca', 'accounts.zohocloud.ca']]);
 
+/**
+ * Splits a URL into the host and path simple-oauth2 takes. simple-oauth2 joins them again with `new URL(path, host)`,
+ * which can't round-trip a path starting with `//`, so such a URL is refused.
+ */
+function toSimpleOAuth2Endpoint(url: URL): { host: string; path: string } {
+    if (url.pathname.startsWith('//')) {
+        throw new NangoError('provider_host_not_allowed', { host: url.host });
+    }
+    return { host: url.origin, path: url.pathname };
+}
+
 export function getSimpleOAuth2ClientConfig(
     providerConfig: ProviderConfig,
     provider: Provider,
@@ -44,12 +56,14 @@ export function getSimpleOAuth2ClientConfig(
     const templateTokenUrl = typeof provider.token_url === 'string' ? provider.token_url : (provider.token_url!['OAUTH2'] as string);
 
     let tokenUrl: URL;
+    let isPlaceholderTokenUrl = false;
     try {
         tokenUrl = makeUrl(templateTokenUrl, connectionConfig, provider.token_url_skip_encode);
     } catch {
         // fallback to placeholder URL if interpolation fails
         // this can happen when token_url is not yet available (e.g., waiting for redirect_uri_metadata)
         tokenUrl = new URL('https://placeholder.invalid');
+        isPlaceholderTokenUrl = true;
     }
 
     const tokenHostOverride = tokenHostOverrides.get(tokenUrl.host);
@@ -57,19 +71,27 @@ export function getSimpleOAuth2ClientConfig(
         tokenUrl.host = tokenHostOverride;
     }
 
+    // The client secret is sent to the token URL, so it must be one of the provider's hosts.
+    if (!isPlaceholderTokenUrl) {
+        assertOAuthUrlAllowed(provider, providerConfig, tokenUrl);
+    }
+
     const headers = { 'User-Agent': 'Nango' };
 
     const authConfig = provider as ProviderOAuth2;
 
+    const tokenEndpoint = toSimpleOAuth2Endpoint(tokenUrl);
     const authSection: any = {
-        tokenHost: tokenUrl.origin,
-        tokenPath: tokenUrl.pathname
+        tokenHost: tokenEndpoint.host,
+        tokenPath: tokenEndpoint.path
     };
 
     if (provider.authorization_url) {
         const authorizeUrl = makeUrl(provider.authorization_url, connectionConfig, provider.authorization_url_skip_encode);
-        authSection.authorizeHost = authorizeUrl.origin;
-        authSection.authorizePath = authorizeUrl.pathname;
+        assertOAuthUrlAllowed(provider, providerConfig, authorizeUrl);
+        const authorizeEndpoint = toSimpleOAuth2Endpoint(authorizeUrl);
+        authSection.authorizeHost = authorizeEndpoint.host;
+        authSection.authorizePath = authorizeEndpoint.path;
     }
 
     // public clients send no secret. simple-oauth2 always writes one in body mode, so it's written to client_id instead.

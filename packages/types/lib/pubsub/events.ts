@@ -24,6 +24,7 @@ export type LambdaKeepWarmInvokeEvent = EventBase<
         accountId: number;
         environmentId: number;
         provisionedConcurrency: number;
+        agentSessionId?: string | undefined;
     }
 >;
 

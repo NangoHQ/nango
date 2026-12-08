@@ -1,0 +1,52 @@
+---
+title: 'Penpot - How do I link my account?'
+sidebarTitle: 'Penpot'
+---
+
+## Overview
+
+To authenticate with Penpot, you need:
+
+1. **Penpot Host** — the host of your Penpot instance.
+2. **Personal Access Token** — a token created in your Penpot account.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A Penpot account. Personal access tokens are available on the free plan.
+
+### Step 1: Find your Penpot host
+
+- If you use Penpot in the cloud, your host is `design.penpot.app`.
+- If you self-host Penpot, your host is the domain you open Penpot on, for example `penpot.example.com`.
+
+Enter only the host, without `https://` or a path.
+
+### Step 2: Create a personal access token
+
+1. Log in to Penpot, click your profile name in the bottom-left corner, then choose **Your account**.
+
+<img src="/api-integrations/penpot/open_your_account.png" alt="Your account option in the Penpot profile menu"/>
+
+2. In the left menu, open **Integrations**. Under **Personal access tokens**, click **Create new access token**.
+
+<img src="/api-integrations/penpot/integrations_create_token.png" alt="Create new access token button in the Personal access tokens section of Penpot's Integrations page"/>
+
+3. Enter a name, choose an expiration date (Never, 30, 60, 90 or 180 days), and click **Create access token**.
+
+<img src="/api-integrations/penpot/create_access_token_dialog.png" alt="Penpot dialog to name a new access token and choose its expiration date"/>
+
+4. Copy the token with the copy button. Penpot shows it only once, so store it somewhere safe.
+
+<img src="/api-integrations/penpot/access_token_created.png" alt="Copy button next to the new token in Penpot's Access token created dialog"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Penpot.
+2. Enter your **Penpot Host** and **Personal Access Token** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/penpot/form.png" alt="Penpot connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Penpot.

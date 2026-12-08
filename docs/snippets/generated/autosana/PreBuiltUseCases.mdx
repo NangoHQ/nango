@@ -1,3 +1,70 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-app-builds` | Make app build identities, parent app references, creation times, and git metadata available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-app-dependencies` | Make default web-app-to-extension associations available as records, including the extension's current active build reference. | [Sync](/guides/syncs/sync-functions) |
+| `sync-apps` | Make organization apps and their active-build references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-devices` | Make the supported cloud device catalog available as model/platform/hardware records with supported OS versions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-environment-variables` | Make environment variables available as individual records with plaintext values or secret masks, never decrypted secrets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-environments` | Make organization environment UUIDs and names available as records. Variable records are available separately through Sync environment variables. | [Sync](/guides/syncs/sync-functions) |
+| `sync-flows` | Make saved test-flow definitions available as records, including instructions, device count, cache inheritance and creator identity. | [Sync](/guides/syncs/sync-functions) |
+| `sync-hooks` | Make saved organization hook scripts, names, code-managed identities, descriptions, and modification timestamps available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-labels` | Make organization label identities, display names, colors, and active flow and suite counts available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-members` | Make company member identities, email addresses, full names, roles, and creation instants available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-run-usage` | Make per-run usage records available for workspace runs created in a configured inclusive-start, exclusive-end time range, including action counts, duration and lifecycle information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-runs` | Make the connected workspace's flow run records available with usage, result summaries, attribution, hook execution provenance, and artifact references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-suites` | Make organization test suites available as records containing descriptive context, authentication configuration and creator information. | [Sync](/guides/syncs/sync-functions) |
+| `add-app-dependency` | Attach an existing Chrome extension app as a web app's default dependency for future runs. | [Tool](/guides/tools/customize-tools) |
+| `add-flow-to-suite` | Attach an existing flow at the end of a suite, preserving the flow and its run history. | [Tool](/guides/tools/customize-tools) |
+| `add-label-to-flow` | Attach an existing organization label to one saved test flow. | [Tool](/guides/tools/customize-tools) |
+| `add-label-to-suite` | Attach one existing organization label to a suite without changing the label or suite identity. | [Tool](/guides/tools/customize-tools) |
+| `add-member` | Invite a member or administrator to the company. Existing Autosana users are added immediately; pending invitations are resent. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-flow-runs` | Start a native batch of up to 100 explicitly identified saved flows and return aggregate execution tracking information. | [Tool](/guides/tools/customize-tools) |
+| `cancel-run-group` | Terminate an entire flow run group using either the group UUID or any individual child run UUID. | [Tool](/guides/tools/customize-tools) |
+| `create-build-upload` | Prepare a mobile or extension build upload and return the short-lived URL for transferring the original file. | [Tool](/guides/tools/customize-tools) |
+| `create-environment-variable` | Create a plaintext or encrypted write-only variable in an existing environment. | [Tool](/guides/tools/customize-tools) |
+| `create-flow` | Create a natural-language test flow, optionally appending it to a suite with a selected device count and cache mode. | [Tool](/guides/tools/customize-tools) |
+| `create-flow-run` | Start one saved test flow against a web or mobile app and return a batch tracking link without waiting for test completion. | [Tool](/guides/tools/customize-tools) |
+| `create-hook` | Create a named runtime, setup, or teardown hook script. Creation does not attach the hook or execute it. | [Tool](/guides/tools/customize-tools) |
+| `create-hook-execution` | Execute a saved hook or unsaved source override against an environment and return captured output and execution outcome. | [Tool](/guides/tools/customize-tools) |
+| `create-label` | Create an organization label with an explicit color or the provider's stable name-derived color. | [Tool](/guides/tools/customize-tools) |
+| `create-run-batch` | Start asynchronous execution of selected flows or suites, including selections by labels or folders, and return the batch tracking information. | [Tool](/guides/tools/customize-tools) |
+| `create-suite` | Create a test suite with optional descriptive context and authentication instructions that run before each flow. | [Tool](/guides/tools/customize-tools) |
+| `create-web-build` | Register a web deployment URL as a new build, creating or updating its app in the chosen environment. Registration can trigger configured automations or GitHub checks. | [Tool](/guides/tools/customize-tools) |
+| `delete-environment-variable` | Delete a variable and clean up its encrypted vault entry if secret. References to the removed key can fail. | [Tool](/guides/tools/customize-tools) |
+| `delete-flow` | Delete a saved test flow while preserving past runs. | [Tool](/guides/tools/customize-tools) |
+| `delete-hook` | Delete a saved hook, optionally deactivating all of its setup and teardown attachments. Past run history is preserved. | [Tool](/guides/tools/customize-tools) |
+| `delete-label` | Delete a label and remove it from every flow and suite, without deleting those flows or suites. | [Tool](/guides/tools/customize-tools) |
+| `delete-suite` | Delete a test suite without deleting the flows it contains. Recovery of the deleted suite is not documented. | [Tool](/guides/tools/customize-tools) |
+| `get-environment-variable` | Get one environment variable by UUID, with a mask rather than decrypted secret content. | [Tool](/guides/tools/customize-tools) |
+| `get-flow` | Get one test flow's instructions, cache setting, device requirement and creator. | [Tool](/guides/tools/customize-tools) |
+| `get-hook` | Get a saved hook's source, identity, description, and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `get-label` | Get a label by UUID, including active flow and suite usage counts. | [Tool](/guides/tools/customize-tools) |
+| `get-run` | Get one flow run's status, summary, issues, actions, hook executions, attribution, device metadata, and artifact URLs. | [Tool](/guides/tools/customize-tools) |
+| `get-run-batch` | Get one current snapshot of a run batch, including completion, aggregate counts, execution groups and individual run IDs. | [Tool](/guides/tools/customize-tools) |
+| `get-suite` | Get one test suite, including its context, authentication configuration and creator. | [Tool](/guides/tools/customize-tools) |
+| `get-usage-totals` | Get flow-run, duration and AI-action totals for runs created in an inclusive-start, exclusive-end time range in the connected workspace. | [Tool](/guides/tools/customize-tools) |
+| `import-extension-build-from-store` | Request a build snapshot of a public Chrome Web Store extension without transferring a local archive. | [Tool](/guides/tools/customize-tools) |
+| `list-app-builds` | Find an app's builds newest first, optionally matching a commit and branch. | [Tool](/guides/tools/customize-tools) |
+| `list-app-dependencies` | List the default Chrome extension apps attached to a web app. | [Tool](/guides/tools/customize-tools) |
+| `list-apps` | List organization apps, optionally selecting a platform, bundle identifier, application identifier, or environment. | [Tool](/guides/tools/customize-tools) |
+| `list-devices` | Discover supported cloud device models and OS versions for mobile test execution. | [Tool](/guides/tools/customize-tools) |
+| `list-environments` | List organization environments and their environment variables, with secret values masked. | [Tool](/guides/tools/customize-tools) |
+| `list-flows` | List test flows, optionally restricted to a suite in suite-position order. | [Tool](/guides/tools/customize-tools) |
+| `list-hooks` | List saved hooks, optionally restricted to a flow's or suite's setup and teardown attachments. | [Tool](/guides/tools/customize-tools) |
+| `list-labels` | List every organization label in name order, with active flow and suite counts. | [Tool](/guides/tools/customize-tools) |
+| `list-members` | List everyone in the company, oldest first, including roles and member UUIDs. | [Tool](/guides/tools/customize-tools) |
+| `list-run-usage` | List one oldest-first page of flow runs and their usage for runs created in a selected time range. | [Tool](/guides/tools/customize-tools) |
+| `list-suites` | List all test suites in the connected organization with their context and authentication configuration. | [Tool](/guides/tools/customize-tools) |
+| `move-flow-between-suites` | Attach a flow to a destination suite and remove its source-suite membership while preserving its identity and run history. | [Tool](/guides/tools/customize-tools) |
+| `remove-app-dependency` | Detach a default Chrome extension association from a web app for future runs without deleting either app. | [Tool](/guides/tools/customize-tools) |
+| `remove-flow-from-suite` | Detach an existing flow from a suite without deleting the flow or its run history. | [Tool](/guides/tools/customize-tools) |
+| `remove-label-from-flow` | Detach one label from a flow without deleting the flow or label. | [Tool](/guides/tools/customize-tools) |
+| `remove-label-from-suite` | Remove one suite-label association without deleting the label, suite, or other label associations. | [Tool](/guides/tools/customize-tools) |
+| `remove-member` | Remove a member's company membership and access to all company workspaces. Owners and admins must be removed in the dashboard. | [Tool](/guides/tools/customize-tools) |
+| `update-environment-variable` | Partially update a variable, rotate a secret, or explicitly switch between plaintext and secret storage. | [Tool](/guides/tools/customize-tools) |
+| `update-flow` | Partially update a saved flow's name, instructions, or device count without changing omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-hook` | Partially update a hook's source, script type, or description without changing its name. | [Tool](/guides/tools/customize-tools) |
+| `update-label` | Partially update a label's name or display color. Renaming changes the name used by CI and runs-by-label. | [Tool](/guides/tools/customize-tools) |
+| `update-suite` | Partially update a suite's name, description, AI context or authentication steps. Removing authentication entirely requires the Autosana dashboard. | [Tool](/guides/tools/customize-tools) |

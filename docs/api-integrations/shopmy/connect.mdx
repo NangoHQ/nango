@@ -1,0 +1,39 @@
+---
+title: 'ShopMy - How do I link my account?'
+sidebarTitle: 'ShopMy'
+---
+
+## Overview
+
+To authenticate with ShopMy, you need:
+
+1. **Brand Domain** - The domain your brand is registered with on ShopMy.
+2. **Developer Key** - The key that lets Nango call the ShopMy API on behalf of your brand.
+
+This guide will show you where to find them.
+
+### Prerequisites
+
+- A ShopMy brand account. ShopMy's API access is not yet publicly available; if you have questions, contact ShopMy at the address on their [API documentation](https://docs.shopmy.us/reference/getting-started-with-your-api).
+
+### Step 1: Find your brand domain
+
+Your brand domain is the website domain registered in ShopMy as your brand's domain or alternate domain, for example `acme.com`. Enter it without `https://` or a path.
+
+### Step 2: Copy your Developer Key
+
+1. Log in to [ShopMy](https://shopmy.us) with your brand account.
+2. Open your brand's **Account Settings** and go to **Tokens**.
+3. Copy the **Developer Key**.
+
+Keep the key secret: it carries significant privileges on your brand account.
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with ShopMy.
+2. Enter your **Brand Domain** and **Developer Key** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/shopmy/form.png" alt="ShopMy connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to ShopMy.

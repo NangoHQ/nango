@@ -1,0 +1,41 @@
+---
+title: 'Cloudbrowser - How do I link my account?'
+sidebarTitle: 'Cloudbrowser'
+---
+
+## Overview
+
+To authenticate with Cloudbrowser, you need:
+
+1. **API Token** — a Cloudbrowser API token from the Console, or a workspace API key issued by the Cloudbrowser CLI.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Cloudbrowser account with a verified email. API tokens are available on the Free plan, with no payment required. [Sign up here](https://cloudbrowser.tv/browsers?view=create).
+
+### Step 1: Create an API token
+
+1. Sign in to the [Cloudbrowser Console](https://cloudbrowser.tv/browsers) and open [API Tokens](https://cloudbrowser.tv/browsers?view=api-tokens) in the left sidebar.
+2. Click **Create token**.
+
+<img src="/api-integrations/cloudbrowser/api_tokens_page.png" alt="Cloudbrowser Console API Tokens page with the Create token button"/>
+
+3. Enter a name, choose an expiry and select the permissions your integration needs: `rest:read` is required, add `rest:manage` or `rest:links` only if you need them. Then click **Create token**.
+
+<img src="/api-integrations/cloudbrowser/create_token_dialog.png" alt="Cloudbrowser Create token dialog with name, expiry and permission fields"/>
+
+4. Copy the token. The Console shows it only once.
+
+If you already use the Cloudbrowser CLI, the workspace API key it issues (from `cloudbrowser auth login`, or the key you set with `cloudbrowser auth set-key` or `CLOUDBROWSER_API_KEY`) also works in place of an API token.
+
+### Step 2: Enter your API token in the Connect UI
+
+1. Open the form where you need to authenticate with Cloudbrowser.
+2. Enter your **API Token** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/cloudbrowser/form.png" alt="Cloudbrowser Connect UI form with the API Token field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Cloudbrowser.

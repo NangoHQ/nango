@@ -1,3 +1,119 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-activities` | Make JobDiva activity summaries available as a replicated dataset with stable activity identifiers and reported candidate, job, type, description, and user-defined values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-billing-records` | Make JobDiva billing records, assignment references, rates, and custom fields available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidate-attachments` | Make candidate attachment metadata available as a replicated collection, without original file bytes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidate-notes` | Make candidate note records and their candidate, action and linked-resource references available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidate-resumes` | Make candidate resume metadata and extracted text available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidate-submittals` | Make candidate submittal records and their candidate/job references available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidates` | Make candidate profile records available as a replicated collection, including identity, contact details and requested user-defined values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Make JobDiva company profiles available as a replicated dataset, preserving company identity, contact information, parent references and returned custom fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contact-notes` | Make contact notes available as records with note and parent identity, text, action context, recruiter attribution, linked jobs/candidates and returned custom fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make contact profiles available as a replicated dataset with contact and company identity, contact information, reporting text, assistant details and returned custom fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employee-assignments` | Make employee assignments and their related job, billing, and salary-record references available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-hires` | Make hire records and their candidate/job associations available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-hiring-activities` | Make submittal, interview, and hire activity records available as a replicated dataset, retaining separate activity, interview schedule, and start references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Make JobDiva invoices and their customer, status, amount, and calendar-date information available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-applicants` | Make applicant associations and available application details for configured jobs available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-notes` | Make notes and action/link context for a configured set of JobDiva jobs available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-submittals` | Make submittals and their candidate, recruiter and submission context for configured jobs available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-jobs` | Make JobDiva jobs, company and division references, descriptions, status, location, and custom fields available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-leads` | Make JobDiva lead identity, company/contact summaries, assignments, notes, and lifecycle instants available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-salary-records` | Make JobDiva salary/pay records and their employee, assignment, rate, and custom-field information available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-starts` | Make candidate placement starts available with job/candidate identity, lifecycle, scheduling, compensation, ownership, and notes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-submittals` | Make candidate submittal records available with job/candidate identity, recipient context, status, scheduling, compensation, ownership, and internal notes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-timesheets` | Make JobDiva timesheets, approval state, assignment references, and recorded work entries available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `batch-get-candidate-notes` | Get note records for up to 20 candidates through the native multiple-candidate read. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-candidate-submittals` | Get submittal records for up to 20 known candidates. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-candidates` | Get profiles for up to 20 known candidates in one native multiple-candidate request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-companies` | Retrieve profiles for up to 50 known company IDs, optionally requesting named custom fields. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-contact-notes` | Get up to 50 known contact notes by ID, optionally including named custom fields. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-contacts` | Get profiles for up to 50 contacts, with named or all custom fields. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-employee-billing-records` | Retrieve billing records for up to 50 specified employees in one native multiple-employee lookup. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-employee-salary-records` | Retrieve salary/pay records for up to 50 employees using a native multiple-employee lookup. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-invoices` | Retrieve details for up to 50 known invoices. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-job-submittals` | Retrieve submittal details for up to 50 specified jobs using JobDiva's native multiple-job lookup. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-jobs` | Retrieve details for up to 50 jobs selected by internal IDs or JobDiva reference numbers. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-resume-texts` | Get extracted text for up to 20 known resumes using the native multiple-ID read. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-submittals` | Get submittal details for up to 100 interview schedule identifiers in one native multiple-detail request. | [Tool](/guides/tools/customize-tools) |
+| `cancel-start` | Cancel a candidate start and optionally change the candidate's employment classification and availability. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate` | Create a candidate profile with contact details, salary preferences, education, qualifications and user-defined values. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate-note` | Create a note for a candidate, optionally linked to an action, recruiter, contact or open job. | [Tool](/guides/tools/customize-tools) |
+| `create-company` | Create a company with contact information, ownership, custom fields, business unit, and sales pipeline assignments. | [Tool](/guides/tools/customize-tools) |
+| `create-company-note` | Create a note on a company, optionally associated with an opportunity and attributed to a user. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact with company association, contact details, ownership, custom fields, pipeline assignments and submission requirements. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-note` | Create a contact note with optional recruiter attribution, action context, custom fields, candidate linkage and open-job linkage. | [Tool](/guides/tools/customize-tools) |
+| `create-job` | Create a recruiting job with location, compensation, staffing, custom fields, role associations and optional healthcare assignment details. | [Tool](/guides/tools/customize-tools) |
+| `create-job-application-with-resume` | Create a job application by submitting resume text and optional original document content to a job. | [Tool](/guides/tools/customize-tools) |
+| `create-job-note` | Create a job note, optionally associating recruiter, contact, candidate and action context. | [Tool](/guides/tools/customize-tools) |
+| `create-lead` | Create a lead with company, contact, assignment, and note information. | [Tool](/guides/tools/customize-tools) |
+| `create-start` | Create a candidate placement start with job, scheduling, compensation, ownership, and custom-field details. | [Tool](/guides/tools/customize-tools) |
+| `create-start-from-submittal` | Record a placement start against an existing submittal, with schedule, recruiter, and notes. | [Tool](/guides/tools/customize-tools) |
+| `create-submittal` | Create a candidate submittal for a job, with recipient contact, rates, status, custom fields, and optional document content. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete one contact by ID. The documentation does not establish whether deletion is recoverable or what related records are retained. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate` | Get a candidate profile and optionally named user-defined fields. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get the profile of one company by its JobDiva identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get one contact's profile by JobDiva contact ID. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-note` | Get one contact note by its JobDiva note identifier, optionally including named custom fields. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Retrieve one invoice by its internal JobDiva ID. | [Tool](/guides/tools/customize-tools) |
+| `get-job` | Retrieve a job by internal ID or JobDiva reference number, optionally scoped to a division and selected custom fields. | [Tool](/guides/tools/customize-tools) |
+| `get-lead` | Get a lead's company, contact, assignment, and lifecycle information by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-resume` | Get metadata for one known resume. | [Tool](/guides/tools/customize-tools) |
+| `get-resume-text` | Get extracted readable text for one resume. | [Tool](/guides/tools/customize-tools) |
+| `get-submittal` | Get details for one submittal using its JobDiva interview schedule identifier, optionally including named user-defined fields. | [Tool](/guides/tools/customize-tools) |
+| `get-timesheet` | Retrieve a timesheet by internal or external timesheet ID. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a JobDiva user by internal employee ID, primary email, or alternate email. | [Tool](/guides/tools/customize-tools) |
+| `import-timesheet` | Import structured employee time records into JobDiva, including approval and optional leave or billable-rate entries. | [Tool](/guides/tools/customize-tools) |
+| `list-billing-records` | List billing records for one employee or records created or updated in a time interval. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-applications` | List a candidate's applications, or one page of application records within a date range. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-attachments` | List attachment metadata for one candidate. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-notes` | List notes for one candidate, or one page of new or updated candidate notes in a time range. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-resumes` | List resume metadata associated with one candidate. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-submittals` | List submittal details for one candidate. | [Tool](/guides/tools/customize-tools) |
+| `list-candidates` | List one page of candidates created or updated within a time range. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | List one page of companies, optionally filtering by company, ownership, location, pipeline, or custom-field criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-company-contacts` | List contacts linked to up to 50 known companies in one provider response. | [Tool](/guides/tools/customize-tools) |
+| `list-company-notes` | List notes belonging to up to 50 specified companies in one provider response. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-notes` | List notes for up to 50 specified contacts, optionally requesting named note custom fields. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of contacts, optionally filtered by identity, company, contact information, owner, location, status or custom fields. | [Tool](/guides/tools/customize-tools) |
+| `list-deleted-activities` | List activity deletion records in a specified date range for reconciliation and auditing. | [Tool](/guides/tools/customize-tools) |
+| `list-deleted-candidates` | List candidate deletion records within a time range, excluding candidates reinserted with the same IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-deleted-companies` | List company identifiers reported deleted in a time range. This reads deletion records and does not delete companies. | [Tool](/guides/tools/customize-tools) |
+| `list-deleted-contacts` | Read contact identifiers reported deleted during a time range; this does not delete contacts. | [Tool](/guides/tools/customize-tools) |
+| `list-deleted-jobs` | List job deletion records in a specified interval; this does not delete or restore jobs. | [Tool](/guides/tools/customize-tools) |
+| `list-employee-assignments` | List employee assignments and related billing/pay references using internal or external employee and assignment criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-hires` | List new hires or updated hire records within a time range. | [Tool](/guides/tools/customize-tools) |
+| `list-hiring-activities` | List submittal, interview, and hire activities from the date-range activity report, rather than the new/updated report. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List invoices created or updated in a specified time interval. | [Tool](/guides/tools/customize-tools) |
+| `list-job-applicants` | List applicants associated with one JobDiva job. | [Tool](/guides/tools/customize-tools) |
+| `list-job-notes` | List notes and associated action context for one job. | [Tool](/guides/tools/customize-tools) |
+| `list-job-submittals` | List recruiter submittals associated with one job. | [Tool](/guides/tools/customize-tools) |
+| `list-leads` | List one page of leads, optionally matching company, contact, and status filters. | [Tool](/guides/tools/customize-tools) |
+| `list-open-jobs` | List the provider's currently open jobs without requiring callers to know status codes. | [Tool](/guides/tools/customize-tools) |
+| `list-salary-records` | List salary/pay records for one employee or records created or updated in a time interval. | [Tool](/guides/tools/customize-tools) |
+| `list-start-cancellation-reasons` | List the tenant's configured reasons for cancelling a candidate start. | [Tool](/guides/tools/customize-tools) |
+| `list-submittals` | List candidate submittals matching optional candidate, company, job, and reference criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-timesheets` | List new or updated timesheets in an interval, optionally restricted to the provider's approved-timesheet feed. | [Tool](/guides/tools/customize-tools) |
+| `list-updated-activities` | Return one page of new or updated activity summaries in a reporting interval, optionally including selected user-defined fields. | [Tool](/guides/tools/customize-tools) |
+| `list-updated-companies` | Return one page of company profiles reported as new or updated in a specified time range. | [Tool](/guides/tools/customize-tools) |
+| `list-updated-contacts` | List one page of contact profiles reported as new or updated in a specified time range. | [Tool](/guides/tools/customize-tools) |
+| `list-updated-leads` | List leads reported by JobDiva as new or updated within a specified change-time window. | [Tool](/guides/tools/customize-tools) |
+| `list-updated-users` | List users reported by JobDiva as new or updated within a specified change-time window. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List JobDiva internal and external users, optionally restricted to internal users. | [Tool](/guides/tools/customize-tools) |
+| `search-candidates` | Find one page of candidates using contact, location, qualification, UDF and assignment criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-jobs` | Find jobs using title, location, company, division, ownership, dates, status, healthcare, portal and custom-field criteria. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate-application-to-rejected` | Reject a candidate's application for a specified job using an account rejection reason. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate-user-fields` | Update selected candidate UDF values with an explicit overwrite choice. | [Tool](/guides/tools/customize-tools) |
+| `update-company` | Partially update a company, including ownership, addresses, industries, submission requirements, billing settings, discounts, and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially update a contact, including company/reporting relationships, active state, ownership, addresses, phone entries, pipeline assignments and submission requirements. | [Tool](/guides/tools/customize-tools) |
+| `update-job` | Partially update an existing job's recruiting, posting, compensation, privacy, custom-field, role and healthcare settings. | [Tool](/guides/tools/customize-tools) |
+| `update-lead` | Partially modify a lead's company, contact, assignment, and note information. | [Tool](/guides/tools/customize-tools) |
+| `update-start` | Update an existing start's dates, pay and bill rates, position type, and user-defined fields without replacing unrelated details. | [Tool](/guides/tools/customize-tools) |
+| `update-start-status` | Update the activity status of an existing start using an account-supported status value. | [Tool](/guides/tools/customize-tools) |
+| `update-start-to-terminated` | Terminate a candidate placement start and optionally update candidate availability and past-employee classification. | [Tool](/guides/tools/customize-tools) |
+| `update-submittal` | Partially modify a submittal's status, compensation, interview/rejection context, notes, timezone, and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `update-timesheet-status` | Change an existing timesheet to pending approval, approved, or rejected, with optional approver comments and adjusted-timesheet context. | [Tool](/guides/tools/customize-tools) |
+| `upload-candidate-attachment` | Upload exact file content as a candidate attachment with a display name and attachment type. | [Tool](/guides/tools/customize-tools) |
+| `upload-resume` | Upload resume text and optional original file content, optionally associating it with an existing candidate. | [Tool](/guides/tools/customize-tools) |

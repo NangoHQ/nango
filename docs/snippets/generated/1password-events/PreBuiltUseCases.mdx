@@ -1,3 +1,11 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-audit-events` | Make account audit events available as records, including actors, affected objects, auxiliary information, sessions, and reported geolocation. | [Sync](/guides/syncs/sync-functions) |
+| `sync-item-usage-events` | Make shared-vault item usage events available as records with item and vault references, action, user, version, client metadata, and reported geolocation. Secret item contents are not included. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sign-in-attempts` | Make successful and failed account sign-in attempts available as records with result classifications, target-user context, client metadata, and reported geolocation. | [Sync](/guides/syncs/sync-functions) |
+| `get-events-token` | Get metadata for the connection's Events API token, including its reported identifier, issue instant, enabled event features, and account when available. Does not return the bearer token secret. | [Tool](/guides/tools/customize-tools) |
+| `list-audit-events` | List one page of account audit events describing actions performed by team members, optionally within a time range. | [Tool](/guides/tools/customize-tools) |
+| `list-item-usage-events` | List one page of events recording usage of items stored in shared vaults, optionally within a time range. This returns usage metadata, not secret item contents. | [Tool](/guides/tools/customize-tools) |
+| `list-sign-in-attempts` | List one page of successful and failed attempts to sign into the connected account, optionally within a time range. | [Tool](/guides/tools/customize-tools) |

@@ -1,0 +1,42 @@
+---
+title: 'How to register your own Lightspeed Retail (R-Series) OAuth app'
+sidebarTitle: 'Lightspeed Retail (R-Series) Setup'
+description: 'Register an API client with Lightspeed Retail (R-Series) and connect it to Nango'
+---
+
+This guide shows you how to register your own API client with Lightspeed Retail (R-Series) to obtain your OAuth credentials (client id & secret). These are required to let your users grant your app access to their Lightspeed Retail (R-Series) account.
+
+<Steps>
+  <Step id="open-registration-form" title="Open the API client registration form">
+    Open Lightspeed's [OAuth client registration page](https://cloud.lightspeedapp.com/oauth/register.php). You don't need a Lightspeed account to register an API client.
+  </Step>
+  <Step id="create-app" title="Create a new API client">
+    1. Enter your **Integration Name** and your **Website** (an `https://` URL).
+    2. Leave **Is Publicly Distributed** unchecked: Nango keeps the client secret on its servers.
+  </Step>
+  <Step id="configure-oauth" title="Configure OAuth settings">
+    Enter `https://api.nango.dev/oauth/callback` (or your own [custom callback URL](/guides/auth/setup#custom-oauth-callback-url-optional)) as the **Redirect URI**. Lightspeed only accepts redirect URIs that start with `https://`.
+  </Step>
+  <Step id="configure-scopes" title="Choose your scopes">
+    Lightspeed has no scope settings on the API client. Instead, add the [scopes](https://developers.lightspeedhq.com/retail/authentication/scopes/) your integration needs, such as `employee:inventory_read` or `employee:customers_read`, to your integration in Nango. Nango requests `employee:all_read` by default.
+  </Step>
+  <Step id="register-client" title="Register the API client">
+    1. Enter the **Contact Person** name and email.
+    2. Tick **I agree to the Terms of Service** and click **Register API Client**. In most cases, Lightspeed approves the client automatically.
+  </Step>
+  <Step id="copy-credentials" title="Copy your client ID and client secret">
+    Copy the **Client Key** (your client ID) and the **Client Secret**. Lightspeed doesn't display them again, so store them securely.
+
+    You'll need both when configuring your integration in Nango.
+  </Step>
+  <Step id="update-client" title="Update the API client later">
+    To change the redirect URI later, open the [API client update page](https://cloud.lightspeedapp.com/oauth/update.php), enter your **Client Key** and **Client Secret**, click **Login**, make your changes under **API Client Details** and click **Save**.
+  </Step>
+  <Step id="next" title="Next">
+    Follow the [_Quickstart_](/getting-started/quickstart).
+  </Step>
+</Steps>
+
+For more details on Lightspeed Retail (R-Series)'s OAuth implementation, see [Lightspeed's authentication overview](https://developers.lightspeedhq.com/retail/authentication/authentication-overview/).
+
+---
