@@ -8,7 +8,6 @@ import { useToast } from '@/hooks/useToast';
 import { validateNotEmpty, validateUrl } from '@/pages/Integrations/utils';
 import { useStore } from '@/store';
 import { APIError } from '@/utils/api';
-import { defaultCallback } from '@/utils/cloud';
 import { SettingsField } from './SettingsLayout';
 
 import type { ApiEnvironment, GetIntegration, PatchIntegration } from '@nangohq/types';
@@ -23,7 +22,7 @@ export const McpGenericSettings: React.FC<{ data: GetIntegration['Success']['dat
     const canEdit = can('environment:integrations:update', environment);
     const { mutateAsync: patchIntegration } = usePatchIntegration(env, integration.unique_key);
 
-    const callbackUrl = environment.callback_url || defaultCallback();
+    const callbackUrl = environment.callback_url;
 
     const onSave = async (field: Partial<PatchIntegration['Body']>) => {
         try {

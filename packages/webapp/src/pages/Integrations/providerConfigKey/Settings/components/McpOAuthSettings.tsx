@@ -7,7 +7,6 @@ import { useToast } from '@/hooks/useToast';
 import { validateNotEmpty } from '@/pages/Integrations/utils';
 import { useStore } from '@/store';
 import { APIError } from '@/utils/api';
-import { defaultCallback } from '@/utils/cloud';
 import { SettingsField } from './SettingsLayout';
 
 import type { ApiEnvironment, GetIntegration } from '@nangohq/types';
@@ -20,7 +19,7 @@ export const McpOAuthSettings: React.FC<{ data: GetIntegration['Success']['data'
     const { toast } = useToast();
     const { mutateAsync: patchIntegration } = usePatchIntegration(env, integration.unique_key);
 
-    const callbackUrl = environment.callback_url || defaultCallback();
+    const callbackUrl = environment.callback_url;
     const useUserCredentials = 'client_registration' in template && template.client_registration === 'static';
 
     const onSaveCredentials = async (field: { clientId?: string; clientSecret?: string }) => {
