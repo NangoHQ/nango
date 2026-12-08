@@ -820,7 +820,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/front/syncs/conversations/dfa96ca4a43f38b887b2a0bbcea084968871d757263d0f351368c215f5aed8f1.cjs",
+                "ts": "templates-zero/front/syncs/conversations/dfa96ca4a43f38b887b2a0bbcea084968871d757263d0f351368c215f5aed8f1.ts"
+            }
         }
     ],
     "onEventScripts": {

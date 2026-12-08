@@ -132,7 +132,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/veeva-vault/syncs/sync-binders/5f0cc20146ad57b3e3cc26d8b492c9fab5006f721c7fdbadc9b2b73b0165f914.cjs",
+                "ts": "templates-zero/veeva-vault/syncs/sync-binders/5f0cc20146ad57b3e3cc26d8b492c9fab5006f721c7fdbadc9b2b73b0165f914.ts"
+            }
         },
         {
             "type": "sync",
@@ -237,7 +241,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/veeva-vault/syncs/sync-document-attachments/10178c81cb59c3adb376e2e2038e4a677858ac02c23d4170b892ff4f31a1fb01.cjs",
+                "ts": "templates-zero/veeva-vault/syncs/sync-document-attachments/10178c81cb59c3adb376e2e2038e4a677858ac02c23d4170b892ff4f31a1fb01.ts"
+            }
         },
         {
             "type": "sync",
@@ -344,7 +352,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/veeva-vault/syncs/sync-document-deletions/aab0ea06f70c55bdeca5231a461cd712d07d187df5ef87172bf40cc855c884d7.cjs",
+                "ts": "templates-zero/veeva-vault/syncs/sync-document-deletions/aab0ea06f70c55bdeca5231a461cd712d07d187df5ef87172bf40cc855c884d7.ts"
+            }
         },
         {
             "type": "sync",
@@ -406,7 +418,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/veeva-vault/syncs/sync-document-types/e0550f48ef6e80783b4fad846d26e84a6c6ea6238ca74de4d3378ff49eabdcb6.cjs",
+                "ts": "templates-zero/veeva-vault/syncs/sync-document-types/e0550f48ef6e80783b4fad846d26e84a6c6ea6238ca74de4d3378ff49eabdcb6.ts"
+            }
         },
         {
             "type": "sync",
@@ -493,7 +509,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/veeva-vault/syncs/sync-document-versions/f8b3e06fcc58b2fabfdef3159568ae5f5eaf464ac5bc5f83a92942d432352c25.cjs",
+                "ts": "templates-zero/veeva-vault/syncs/sync-document-versions/f8b3e06fcc58b2fabfdef3159568ae5f5eaf464ac5bc5f83a92942d432352c25.ts"
+            }
         },
         {
             "type": "sync",
@@ -605,7 +625,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/veeva-vault/syncs/sync-documents/8dbc3c099df2c9511bb6038db19fa4e742461170bb8acec156f494a749ea55a0.cjs",
+                "ts": "templates-zero/veeva-vault/syncs/sync-documents/8dbc3c099df2c9511bb6038db19fa4e742461170bb8acec156f494a749ea55a0.ts"
+            }
         },
         {
             "type": "sync",
@@ -729,7 +753,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/veeva-vault/syncs/sync-groups/088178b864e492bb2beafb5c5831a529708968bfe56a5d306ee9720d0af8ec68.cjs",
+                "ts": "templates-zero/veeva-vault/syncs/sync-groups/088178b864e492bb2beafb5c5831a529708968bfe56a5d306ee9720d0af8ec68.ts"
+            }
         },
         {
             "type": "sync",
@@ -872,7 +900,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/veeva-vault/syncs/sync-object-record-attachments/7e3205650f8421746f631303f54f25dda5857ae93925ab9805cbc8918d2911bc.cjs",
+                "ts": "templates-zero/veeva-vault/syncs/sync-object-record-attachments/7e3205650f8421746f631303f54f25dda5857ae93925ab9805cbc8918d2911bc.ts"
+            }
         },
         {
             "type": "sync",
@@ -952,7 +984,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/veeva-vault/syncs/sync-object-record-deletions/7974289056df3d6559044b476f5d6d908d5dca8e79ab39fc32ba94e5704c1602.cjs",
+                "ts": "templates-zero/veeva-vault/syncs/sync-object-record-deletions/7974289056df3d6559044b476f5d6d908d5dca8e79ab39fc32ba94e5704c1602.ts"
+            }
         },
         {
             "type": "sync",
@@ -1069,7 +1105,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/veeva-vault/syncs/sync-object-records/93c1bd1deb1c8f513b89046548c2dd5f8674e1c5cbb57dfa829dc87804a80cb1.cjs",
+                "ts": "templates-zero/veeva-vault/syncs/sync-object-records/93c1bd1deb1c8f513b89046548c2dd5f8674e1c5cbb57dfa829dc87804a80cb1.ts"
+            }
         },
         {
             "type": "sync",
@@ -1150,7 +1190,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/veeva-vault/syncs/sync-objects/8cc8cc73b2ce8d44eb5eeaf0e360d9591d9d59e2573af6e8312d3c13cca878b9.cjs",
+                "ts": "templates-zero/veeva-vault/syncs/sync-objects/8cc8cc73b2ce8d44eb5eeaf0e360d9591d9d59e2573af6e8312d3c13cca878b9.ts"
+            }
         },
         {
             "type": "sync",
@@ -1311,7 +1355,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/veeva-vault/syncs/sync-users/754fde3aa08768b9d89420e2ffb2ded64327db12f88b1b164340fdd4103f7288.cjs",
+                "ts": "templates-zero/veeva-vault/syncs/sync-users/754fde3aa08768b9d89420e2ffb2ded64327db12f88b1b164340fdd4103f7288.ts"
+            }
         },
         {
             "type": "sync",
@@ -1406,7 +1454,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/veeva-vault/syncs/sync-workflow-tasks/cb412a8836b43dc86deea047cc651098935e0363ab58812bf50050f59453d5b3.cjs",
+                "ts": "templates-zero/veeva-vault/syncs/sync-workflow-tasks/cb412a8836b43dc86deea047cc651098935e0363ab58812bf50050f59453d5b3.ts"
+            }
         },
         {
             "type": "sync",
@@ -1488,7 +1540,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/veeva-vault/syncs/sync-workflows/7ba2d91ab227113c4adfd31c499dccbbf080204c1a12e24c4c778da6a567d4a7.cjs",
+                "ts": "templates-zero/veeva-vault/syncs/sync-workflows/7ba2d91ab227113c4adfd31c499dccbbf080204c1a12e24c4c778da6a567d4a7.ts"
+            }
         }
     ],
     "onEventScripts": {

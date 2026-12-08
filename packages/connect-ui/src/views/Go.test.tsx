@@ -6,6 +6,7 @@ import { AuthError } from '@nangohq/frontend';
 import { triggerClose } from '@/lib/events';
 import { useNango } from '@/lib/nango';
 import { expectAccessibleInBothThemes } from '@/test/a11y';
+import { expectFocusRingsContrast, expectIconContrast, inBothThemes } from '@/test/contrast';
 import {
     apiKeyProvider,
     authResultFixture,
@@ -23,10 +24,11 @@ import { renderApp } from '@/test/render';
 
 import type * as EventsModule from '@/lib/events';
 import type Nango from '@nangohq/frontend';
+import type { ConnectSessionOutput } from '@nangohq/types';
 
 vi.mock('@/lib/nango', () => ({ useNango: vi.fn() }));
 
-// Spy `triggerClose` so the Finish test can assert activation directly (it posts to the parent
+// Spy `triggerClose` so the Close test can assert activation directly (it posts to the parent
 // frame, which isn't observable from inside Vitest's test iframe). Other exports stay real.
 vi.mock('@/lib/events', async (importActual) => {
     const actual = await importActual<typeof EventsModule>();
@@ -42,7 +44,7 @@ const seedStore = { provider: apiKeyProvider, integration: integrationFixture };
 
 /** Fill the single API key field and submit, driving Go into its success or error state. */
 async function submitCredentials(): Promise<void> {
-    await expect.element(page.getByRole('heading', { name: 'Link GitHub Account' })).toBeInTheDocument();
+    await expect.element(page.getByRole('heading', { name: 'Connect GitHub' })).toBeInTheDocument();
     await userEvent.type(page.getByPlaceholder('Your API Key'), 'secret-key');
     await userEvent.click(page.getByRole('button', { name: 'Connect' }));
 }
@@ -62,14 +64,14 @@ describe('Go', () => {
     describe('credentials form', () => {
         it('has no accessibility violations in light or dark mode', async () => {
             const { container } = await renderApp({ route: '/go', seedStore });
-            await expect.element(page.getByRole('heading', { name: 'Link GitHub Account' })).toBeInTheDocument();
+            await expect.element(page.getByRole('heading', { name: 'Connect GitHub' })).toBeInTheDocument();
 
             await expectAccessibleInBothThemes(container);
         });
 
         it('is operable by keyboard (type credentials + submit with Enter)', async () => {
             await renderApp({ route: '/go', seedStore });
-            await expect.element(page.getByRole('heading', { name: 'Link GitHub Account' })).toBeInTheDocument();
+            await expect.element(page.getByRole('heading', { name: 'Connect GitHub' })).toBeInTheDocument();
 
             const apiKey = page.getByPlaceholder('Your API Key');
             apiKey.element().focus();
@@ -80,32 +82,157 @@ describe('Go', () => {
                 expect(auth).toHaveBeenCalled();
             });
         });
+
+        it('meets 3:1 non-text contrast for focus rings in light and dark mode', async () => {
+            const { container } = await renderApp({ route: '/go', seedStore });
+            await expect.element(page.getByRole('heading', { name: 'Connect GitHub' })).toBeInTheDocument();
+
+            await inBothThemes(async (theme) => {
+                await expectFocusRingsContrast(container, theme);
+            });
+        });
+
+        it('keeps Connect enabled in the dashboard preview without connecting', async () => {
+            await renderApp({ route: '/go', seedStore: { ...seedStore, isPreview: true } });
+            const connect = page.getByRole('button', { name: 'Connect', exact: true });
+            await expect.element(connect).toBeEnabled();
+
+            await userEvent.click(connect);
+            expect(auth).not.toHaveBeenCalled();
+        });
+
+        it('reveals a secret value on request', async () => {
+            await renderApp({ route: '/go', seedStore });
+            const apiKey = page.getByPlaceholder('Your API Key');
+            await expect.element(apiKey).toHaveAttribute('type', 'password');
+
+            await userEvent.click(page.getByRole('button', { name: 'Show value' }));
+
+            await expect.element(apiKey).toHaveAttribute('type', 'text');
+        });
+
+        it('warns when the browser blocks the pop-up and offers to try again', async () => {
+            auth.mockRejectedValue(new AuthError('blocked', 'blocked_by_browser'));
+            const { container } = await renderApp({ route: '/go', seedStore });
+            await submitCredentials();
+
+            await expect.element(page.getByRole('alert')).toHaveTextContent('Your browser blocked the pop-up');
+            await expect.element(page.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
+            await expectAccessibleInBothThemes(container);
+        });
+
+        it('explains that nothing was connected when the pop-up is closed early', async () => {
+            auth.mockRejectedValue(new AuthError('closed', 'window_closed'));
+            const { container } = await renderApp({ route: '/go', seedStore });
+            await submitCredentials();
+
+            await expect.element(page.getByText("The pop-up was closed. Sign-in to GitHub wasn't finished, so nothing was connected.")).toBeInTheDocument();
+            await expectAccessibleInBothThemes(container);
+        });
+    });
+
+    describe('OAuth pop-up', () => {
+        const oauthSeed = {
+            provider: {
+                auth_mode: 'OAUTH2' as const,
+                display_name: 'Salesforce',
+                name: 'salesforce',
+                docs: 'https://docs.example.com/salesforce',
+                logo_url: 'https://app.nango.dev/images/template-logos/salesforce.svg'
+            },
+            integration: { ...integrationFixture, unique_key: 'salesforce', provider: 'salesforce', display_name: 'Salesforce' }
+        };
+
+        it('says what it is waiting for while the pop-up is open', async () => {
+            auth.mockReturnValue(new Promise(() => {}));
+            await renderApp({ route: '/go', seedStore: oauthSeed });
+
+            await userEvent.click(page.getByRole('button', { name: 'Connect to Salesforce' }));
+
+            await expect.element(page.getByRole('button', { name: 'Waiting for Salesforce…' })).toBeDisabled();
+            await expect.element(page.getByRole('button', { name: 'Reopen pop-up' })).toBeInTheDocument();
+        });
+
+        it('offers to try again when Reopen finds the pop-up already closed', async () => {
+            auth.mockReturnValue(new Promise(() => {}));
+            vi.mocked(useNango).mockReturnValue({ auth, create, clear, win: { modal: { closed: true } } } as unknown as Nango);
+            await renderApp({ route: '/go', seedStore: oauthSeed });
+
+            await userEvent.click(page.getByRole('button', { name: 'Connect to Salesforce' }));
+            clear.mockClear();
+            await userEvent.click(page.getByRole('button', { name: 'Reopen pop-up' }));
+
+            await expect.element(page.getByRole('button', { name: 'Try again' })).toBeEnabled();
+            expect(clear).toHaveBeenCalledOnce();
+        });
+
+        it('keeps the pop-up wording when the only field is pre-filled by the session', async () => {
+            await renderApp({
+                route: '/go',
+                seedStore: {
+                    ...oauthSeed,
+                    provider: {
+                        ...oauthSeed.provider,
+                        connection_config: { subdomain: { type: 'string', title: 'Subdomain', description: 'Subdomain', order: 1, automated: false } }
+                    },
+                    session: { integrations_config_defaults: { salesforce: { connection_config: { subdomain: 'acme' } } } } as unknown as ConnectSessionOutput
+                }
+            });
+
+            await expect.element(page.getByRole('button', { name: 'Connect to Salesforce' })).toBeInTheDocument();
+            await expect.element(page.getByText(/A pop-up will open/)).toBeInTheDocument();
+            await expect.element(page.getByLabelText('Subdomain')).toHaveValue('acme');
+        });
+    });
+
+    describe('select field', () => {
+        it('picking an option keeps Connect UI open', async () => {
+            await renderApp({
+                route: '/go',
+                seedStore: {
+                    ...seedStore,
+                    provider: {
+                        ...apiKeyProvider,
+                        connection_config: {
+                            region: { type: 'string', title: 'Region', description: 'Region', order: 1, automated: false, enum: ['us', 'eu'] }
+                        }
+                    }
+                }
+            });
+
+            await userEvent.click(page.getByRole('combobox', { name: 'Region' }));
+            await userEvent.click(page.getByRole('option', { name: 'eu' }));
+
+            await expect.element(page.getByRole('combobox', { name: 'Region' })).toHaveTextContent('eu');
+            expect(triggerClose).not.toHaveBeenCalled();
+        });
     });
 
     describe('success screen', () => {
         async function renderSuccess(): Promise<HTMLElement> {
             const { container } = await renderApp({ route: '/go', seedStore });
             await submitCredentials();
-            await expect.element(page.getByRole('heading', { name: 'Success!' })).toBeInTheDocument();
+            await expect.element(page.getByRole('heading', { name: 'GitHub connected' })).toBeInTheDocument();
             return container;
         }
 
-        // Skipped pending NAN-6055: the primary button (.bg-primary) fails WCAG AA contrast
-        // (white #ffffff on brand #00b2e3 ≈ 2.5:1, needs 4.5:1). It's a design-system token fix;
-        // re-enable once https://linear.app/nango/issue/NAN-6055 lands.
-        it.skip('has no accessibility violations in light or dark mode', async () => {
+        it('has no accessibility violations in light or dark mode', async () => {
             await expectAccessibleInBothThemes(await renderSuccess());
         });
 
-        it('Finish button is keyboard operable', async () => {
+        it('meets 3:1 non-text contrast for focus rings in light and dark mode', async () => {
+            const container = await renderSuccess();
+            await inBothThemes((theme) => expectFocusRingsContrast(container, theme));
+        });
+
+        it('Close button is keyboard operable', async () => {
             await renderSuccess();
 
-            const finish = page.getByRole('button', { name: 'Finish' });
-            finish.element().focus();
-            await expect.element(finish).toHaveFocus();
+            const close = page.getByRole('button', { name: 'Close' }).last();
+            close.element().focus();
+            await expect.element(close).toHaveFocus();
             await userEvent.keyboard('{Enter}');
 
-            // Enter must actually activate Finish, which closes the dialog.
             await vi.waitFor(() => expect(triggerClose).toHaveBeenCalledWith('click:finish'));
         });
     });
@@ -115,15 +242,32 @@ describe('Go', () => {
             auth.mockRejectedValue(new AuthError('Invalid credentials', 'connection_test_failed'));
             const { container } = await renderApp({ route: '/go', seedStore });
             await submitCredentials();
-            await expect.element(page.getByRole('heading', { name: 'Connection failed' })).toBeInTheDocument();
+            await expect.element(page.getByRole('heading', { name: "Couldn't connect GitHub" })).toBeInTheDocument();
             return container;
         }
 
-        // Skipped pending NAN-6055: the primary button (.bg-primary) fails WCAG AA contrast
-        // (white #ffffff on brand #00b2e3 ≈ 2.5:1, needs 4.5:1). It's a design-system token fix;
-        // re-enable once https://linear.app/nango/issue/NAN-6055 lands.
-        it.skip('has no accessibility violations in light or dark mode', async () => {
+        it('has no accessibility violations in light or dark mode', async () => {
             await expectAccessibleInBothThemes(await renderError());
+        });
+
+        it('has no accessibility violations with the error details open', async () => {
+            const container = await renderError();
+            await userEvent.click(page.getByRole('button', { name: 'Show error details' }));
+            await expect.element(page.getByRole('button', { name: 'Copy error details' })).toBeInTheDocument();
+
+            await expectAccessibleInBothThemes(container);
+            await inBothThemes(async (theme) => {
+                await expectFocusRingsContrast(container, theme);
+                expectIconContrast([...container.querySelectorAll('svg.lucide-x, svg.lucide-copy')], `${theme} icons`);
+            });
+        });
+
+        it('Try again returns to the credentials form', async () => {
+            await renderError();
+
+            await userEvent.click(page.getByRole('button', { name: 'Try again' }));
+
+            await expect.element(page.getByRole('heading', { name: 'Connect GitHub' })).toBeInTheDocument();
         });
 
         it('error-details toggle and Back button are keyboard operable', async () => {
@@ -140,14 +284,39 @@ describe('Go', () => {
             await userEvent.keyboard('{Enter}');
 
             // Back returns to the credentials form.
-            await expect.element(page.getByRole('heading', { name: 'Link GitHub Account' })).toBeInTheDocument();
+            await expect.element(page.getByRole('heading', { name: 'Connect GitHub' })).toBeInTheDocument();
+        });
+
+        it('says the credentials were rejected', async () => {
+            await renderError();
+
+            await expect.element(page.getByText("GitHub didn't accept these credentials. Check them and try again.")).toBeInTheDocument();
+        });
+
+        it('offers Close instead of Try again when the connection limit is reached', async () => {
+            auth.mockRejectedValue(new AuthError('Resource capped', 'resource_capped'));
+            await renderApp({ route: '/go', seedStore });
+            await submitCredentials();
+
+            await expect.element(page.getByText("This app has reached its connection limit. Contact the app's support team.")).toBeInTheDocument();
+            expect(page.getByRole('button', { name: 'Try again' }).query()).toBeNull();
+            await userEvent.click(page.getByText('Close', { exact: true }));
+            await vi.waitFor(() => expect(triggerClose).toHaveBeenCalledWith('click:close'));
+        });
+
+        it('keeps the generic description for an unknown error', async () => {
+            auth.mockRejectedValue(new Error('Request failed with status code 504'));
+            await renderApp({ route: '/go', seedStore });
+            await submitCredentials();
+
+            await expect.element(page.getByText('Something went wrong while connecting to GitHub. Try again, or check the error details.')).toBeInTheDocument();
         });
     });
 
     describe('preconfigured credentials (integration_config)', () => {
         it('hides a credential field already set at the integration level, but still asks for the rest', async () => {
             await renderApp({ route: '/go', seedStore: { provider: twoStepProvider, integration: twoStepIntegrationFixture } });
-            await expect.element(page.getByRole('heading', { name: 'Link Sage Intacct Account' })).toBeInTheDocument();
+            await expect.element(page.getByRole('heading', { name: 'Connect Sage Intacct' })).toBeInTheDocument();
 
             await expect.element(page.getByPlaceholder('Username')).toBeInTheDocument();
             expect(page.getByPlaceholder('Client ID').query()).toBeNull();
@@ -155,7 +324,7 @@ describe('Go', () => {
 
         it('asks for the field when nothing is preconfigured at the integration level', async () => {
             await renderApp({ route: '/go', seedStore: { provider: twoStepProvider, integration: twoStepIntegrationFixtureNoPreconfig } });
-            await expect.element(page.getByRole('heading', { name: 'Link Sage Intacct Account' })).toBeInTheDocument();
+            await expect.element(page.getByRole('heading', { name: 'Connect Sage Intacct' })).toBeInTheDocument();
 
             await expect.element(page.getByPlaceholder('Client ID')).toBeInTheDocument();
             await expect.element(page.getByPlaceholder('Username')).toBeInTheDocument();
@@ -164,14 +333,14 @@ describe('Go', () => {
     describe('preconfigured connection_config', () => {
         it('does not show a connection_config field already set at the integration level', async () => {
             await renderApp({ route: '/go', seedStore: { provider: dualConfigProvider, integration: dualConfigIntegrationFixture } });
-            await expect.element(page.getByRole('heading', { name: 'Link Stripe App (Sandbox) Account' })).toBeInTheDocument();
+            await expect.element(page.getByRole('heading', { name: 'Connect Stripe App (Sandbox)' })).toBeInTheDocument();
 
             expect(page.getByPlaceholder('App Domain').query()).toBeNull();
         });
 
         it('asks for the field when nothing is preconfigured at the integration level', async () => {
             await renderApp({ route: '/go', seedStore: { provider: dualConfigProvider, integration: dualConfigIntegrationFixtureNoPreconfig } });
-            await expect.element(page.getByRole('heading', { name: 'Link Stripe App (Sandbox) Account' })).toBeInTheDocument();
+            await expect.element(page.getByRole('heading', { name: 'Connect Stripe App (Sandbox)' })).toBeInTheDocument();
 
             await expect.element(page.getByPlaceholder('App Domain')).toBeInTheDocument();
         });
@@ -180,13 +349,13 @@ describe('Go', () => {
     describe('cross-provider TWO_STEP schema isolation', () => {
         it('renders Sage Intacct with its own clientId fallback field', async () => {
             await renderApp({ route: '/go', seedStore: { provider: twoStepProvider, integration: twoStepIntegrationFixtureNoPreconfig } });
-            await expect.element(page.getByRole('heading', { name: 'Link Sage Intacct Account' })).toBeInTheDocument();
+            await expect.element(page.getByRole('heading', { name: 'Connect Sage Intacct' })).toBeInTheDocument();
             await expect.element(page.getByPlaceholder('Client ID')).toBeInTheDocument();
         });
 
         it('does not leak that fallback field into a later, unrelated TWO_STEP provider', async () => {
             await renderApp({ route: '/go', seedStore: { provider: twoStepOtherProvider, integration: twoStepOtherIntegrationFixture } });
-            await expect.element(page.getByRole('heading', { name: 'Link Tableau Account' })).toBeInTheDocument();
+            await expect.element(page.getByRole('heading', { name: 'Connect Tableau' })).toBeInTheDocument();
             await expect.element(page.getByPlaceholder('Personal App Token', { exact: true })).toBeInTheDocument();
             expect(page.getByPlaceholder('Client ID').query()).toBeNull();
         });

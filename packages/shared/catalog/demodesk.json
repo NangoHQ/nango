@@ -100,7 +100,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/demodesk/syncs/sync-groups/99a91f675273e4acd536ec5f45afcfe966ad28f968547ae12f2010e388717acf.cjs",
+                "ts": "templates-zero/demodesk/syncs/sync-groups/99a91f675273e4acd536ec5f45afcfe966ad28f968547ae12f2010e388717acf.ts"
+            }
         },
         {
             "type": "sync",
@@ -154,7 +158,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/demodesk/syncs/sync-meeting-types/aa96d66c1f93c2d8dac2ddce3825f78ac1e81da81065d8a4459d1fec8dcd40f2.cjs",
+                "ts": "templates-zero/demodesk/syncs/sync-meeting-types/aa96d66c1f93c2d8dac2ddce3825f78ac1e81da81065d8a4459d1fec8dcd40f2.ts"
+            }
         },
         {
             "type": "sync",
@@ -256,7 +264,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/demodesk/syncs/sync-meetings/05cd9e691fbd8582bedde72772b4fa679a32be326cc22a03328dec69343c59e4.cjs",
+                "ts": "templates-zero/demodesk/syncs/sync-meetings/05cd9e691fbd8582bedde72772b4fa679a32be326cc22a03328dec69343c59e4.ts"
+            }
         },
         {
             "type": "sync",
@@ -453,7 +465,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/demodesk/syncs/sync-recordings/1bd50fd0cd32767bf04bb9cdec9658dbbd689a0a50803a1870f1cca58aeb5e23.cjs",
+                "ts": "templates-zero/demodesk/syncs/sync-recordings/1bd50fd0cd32767bf04bb9cdec9658dbbd689a0a50803a1870f1cca58aeb5e23.ts"
+            }
         },
         {
             "type": "sync",
@@ -531,7 +547,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/demodesk/syncs/sync-users/91c4cef1ee21dd8666995b16cc9eb5c8c122a11947d1dc12cb7cd3825832c5a5.cjs",
+                "ts": "templates-zero/demodesk/syncs/sync-users/91c4cef1ee21dd8666995b16cc9eb5c8c122a11947d1dc12cb7cd3825832c5a5.ts"
+            }
         }
     ],
     "onEventScripts": {

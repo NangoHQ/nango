@@ -6269,7 +6269,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/twilio/syncs/api-keys/44b2806c303f528816927848980faf94d2efba359062873193cb869e235a7d58.cjs",
+                "ts": "templates-zero/twilio/syncs/api-keys/44b2806c303f528816927848980faf94d2efba359062873193cb869e235a7d58.ts"
+            }
         },
         {
             "type": "sync",
@@ -6394,7 +6398,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/twilio/syncs/calls/218f1503189fda0459653cff51363c4a4e21bb697a8c455dfbd0bc1bce59eea5.cjs",
+                "ts": "templates-zero/twilio/syncs/calls/218f1503189fda0459653cff51363c4a4e21bb697a8c455dfbd0bc1bce59eea5.ts"
+            }
         },
         {
             "type": "sync",
@@ -6474,7 +6482,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/twilio/syncs/conference-participants/f51677bc40190d5d74d372730ef759cdbd69a6e8f3c4906020e81af1c7d26ff7.cjs",
+                "ts": "templates-zero/twilio/syncs/conference-participants/f51677bc40190d5d74d372730ef759cdbd69a6e8f3c4906020e81af1c7d26ff7.ts"
+            }
         },
         {
             "type": "sync",
@@ -6561,7 +6573,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/twilio/syncs/conferences/6a55fe8714000d3295997d83476942afb3bfb0bad927b0e7eb86fbdab16f0f7b.cjs",
+                "ts": "templates-zero/twilio/syncs/conferences/6a55fe8714000d3295997d83476942afb3bfb0bad927b0e7eb86fbdab16f0f7b.ts"
+            }
         },
         {
             "type": "sync",
@@ -6644,7 +6660,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/twilio/syncs/conversations/bcad9cfc7720c195da79a766fe5eacd09464c7056f6043b38df58645ca3b906d.cjs",
+                "ts": "templates-zero/twilio/syncs/conversations/bcad9cfc7720c195da79a766fe5eacd09464c7056f6043b38df58645ca3b906d.ts"
+            }
         },
         {
             "type": "sync",
@@ -6808,7 +6828,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/twilio/syncs/incoming-phone-numbers/2605248ba2bc3511201a69b85294d667219b6aa32feb016ae78dc15ac8e9f30d.cjs",
+                "ts": "templates-zero/twilio/syncs/incoming-phone-numbers/2605248ba2bc3511201a69b85294d667219b6aa32feb016ae78dc15ac8e9f30d.ts"
+            }
         },
         {
             "type": "sync",
@@ -6937,7 +6961,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/twilio/syncs/messages/af7f875f920491e391e4811dfd097f684d249be641b8b3a75ba2294f302426a9.cjs",
+                "ts": "templates-zero/twilio/syncs/messages/af7f875f920491e391e4811dfd097f684d249be641b8b3a75ba2294f302426a9.ts"
+            }
         },
         {
             "type": "sync",
@@ -7022,7 +7050,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/twilio/syncs/participants/55a22be770ff2aa89d906981fe80da2aa95d99fcbfc06cd50ffc963f4e103497.cjs",
+                "ts": "templates-zero/twilio/syncs/participants/55a22be770ff2aa89d906981fe80da2aa95d99fcbfc06cd50ffc963f4e103497.ts"
+            }
         },
         {
             "type": "sync",
@@ -7103,7 +7135,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/twilio/syncs/queues/00f2c1f5fb47f652fe5ebcffc3338641b7925088e5a5855818162126a5f3eb96.cjs",
+                "ts": "templates-zero/twilio/syncs/queues/00f2c1f5fb47f652fe5ebcffc3338641b7925088e5a5855818162126a5f3eb96.ts"
+            }
         },
         {
             "type": "sync",
@@ -7233,7 +7269,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/twilio/syncs/recordings/48ddee2773eb9a7ae29aed1fa6adddb5c0a456137a761214ae20cd95f540b4a7.cjs",
+                "ts": "templates-zero/twilio/syncs/recordings/48ddee2773eb9a7ae29aed1fa6adddb5c0a456137a761214ae20cd95f540b4a7.ts"
+            }
         },
         {
             "type": "sync",
@@ -7313,7 +7353,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/twilio/syncs/transcriptions/a12797f47f2a22c4f3b745b06f802a2ce68a53267edd994f41ac709ca54b740a.cjs",
+                "ts": "templates-zero/twilio/syncs/transcriptions/a12797f47f2a22c4f3b745b06f802a2ce68a53267edd994f41ac709ca54b740a.ts"
+            }
         },
         {
             "type": "sync",
@@ -7422,7 +7466,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/twilio/syncs/twiml-apps/c74181d54f674ad07ffa9973807305c3b978bba65856e578722271a0d65c92df.cjs",
+                "ts": "templates-zero/twilio/syncs/twiml-apps/c74181d54f674ad07ffa9973807305c3b978bba65856e578722271a0d65c92df.ts"
+            }
         },
         {
             "type": "sync",
@@ -7508,7 +7556,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/twilio/syncs/usage-records/5c0b84f1947b9df59739c87d0e55a971e10f1ff231ee8bc5278a0b5e715b7e60.cjs",
+                "ts": "templates-zero/twilio/syncs/usage-records/5c0b84f1947b9df59739c87d0e55a971e10f1ff231ee8bc5278a0b5e715b7e60.ts"
+            }
         },
         {
             "type": "sync",
@@ -7689,7 +7741,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/twilio/syncs/verify-services/941558b57aa7d7e47be30aa279c5da3a3b70bed8094a6f46f04575127126d1fa.cjs",
+                "ts": "templates-zero/twilio/syncs/verify-services/941558b57aa7d7e47be30aa279c5da3a3b70bed8094a6f46f04575127126d1fa.ts"
+            }
         }
     ],
     "onEventScripts": {

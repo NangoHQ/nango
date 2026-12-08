@@ -13117,7 +13117,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/ad-accounts/30013bcd6c24a9f11c88607f4ce30e138443763be918cb115e71a6a46351e1b1.cjs",
+                "ts": "templates-zero/pinterest/syncs/ad-accounts/30013bcd6c24a9f11c88607f4ce30e138443763be918cb115e71a6a46351e1b1.ts"
+            }
         },
         {
             "type": "sync",
@@ -13233,7 +13237,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/ad-groups/6ce53c9d12dc2d8a4d2389e8218ac0ffcb7c659a84ed71491882974f3bd946a9.cjs",
+                "ts": "templates-zero/pinterest/syncs/ad-groups/6ce53c9d12dc2d8a4d2389e8218ac0ffcb7c659a84ed71491882974f3bd946a9.ts"
+            }
         },
         {
             "type": "sync",
@@ -13328,7 +13336,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/ads/8039237796c20428f437c1795bc9b7a515a882f602cc0995f25f1c6146dfdbc0.cjs",
+                "ts": "templates-zero/pinterest/syncs/ads/8039237796c20428f437c1795bc9b7a515a882f602cc0995f25f1c6146dfdbc0.ts"
+            }
         },
         {
             "type": "sync",
@@ -13380,7 +13392,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/analytics/70e0b554659055055ad11464187788508865730afd8c02197a394efd992c2db3.cjs",
+                "ts": "templates-zero/pinterest/syncs/analytics/70e0b554659055055ad11464187788508865730afd8c02197a394efd992c2db3.ts"
+            }
         },
         {
             "type": "sync",
@@ -13454,7 +13470,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/audiences/ddb8d4aa86cbc656b111c5a5b9577a26251822ef777b14a2fbbe277271c1a78b.cjs",
+                "ts": "templates-zero/pinterest/syncs/audiences/ddb8d4aa86cbc656b111c5a5b9577a26251822ef777b14a2fbbe277271c1a78b.ts"
+            }
         },
         {
             "type": "sync",
@@ -13503,7 +13523,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/board-sections/f3c59220fb74a9e313d764c1b7a881b9ceab9a22b81e6c29d28954479c38f2d1.cjs",
+                "ts": "templates-zero/pinterest/syncs/board-sections/f3c59220fb74a9e313d764c1b7a881b9ceab9a22b81e6c29d28954479c38f2d1.ts"
+            }
         },
         {
             "type": "sync",
@@ -13642,7 +13666,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/boards/6c42f9fc99057df8fa2c585fa4e258de0679b3e1ec1b6a8815bf9c6c306a496f.cjs",
+                "ts": "templates-zero/pinterest/syncs/boards/6c42f9fc99057df8fa2c585fa4e258de0679b3e1ec1b6a8815bf9c6c306a496f.ts"
+            }
         },
         {
             "type": "sync",
@@ -13809,7 +13837,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/campaigns/0fa9f0e2e12243cabc7ed6841ae19cdb8743798a5eb85d31346375bf0a36859b.cjs",
+                "ts": "templates-zero/pinterest/syncs/campaigns/0fa9f0e2e12243cabc7ed6841ae19cdb8743798a5eb85d31346375bf0a36859b.ts"
+            }
         },
         {
             "type": "sync",
@@ -13960,7 +13992,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/catalog-feeds/7cfe1e666ea206acdcf12a95099d2d3eae2eafca1c559a82413986808c02f009.cjs",
+                "ts": "templates-zero/pinterest/syncs/catalog-feeds/7cfe1e666ea206acdcf12a95099d2d3eae2eafca1c559a82413986808c02f009.ts"
+            }
         },
         {
             "type": "sync",
@@ -14037,7 +14073,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/catalog-product-groups/133ec08769ac6136da79084a9e252e5fb2537ea07c669b81c0a106d933b79176.cjs",
+                "ts": "templates-zero/pinterest/syncs/catalog-product-groups/133ec08769ac6136da79084a9e252e5fb2537ea07c669b81c0a106d933b79176.ts"
+            }
         },
         {
             "type": "sync",
@@ -14090,7 +14130,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/catalogs/f62d255998ff46aae450d19466db9d65c7565d064c0ce9d059a67be8685952db.cjs",
+                "ts": "templates-zero/pinterest/syncs/catalogs/f62d255998ff46aae450d19466db9d65c7565d064c0ce9d059a67be8685952db.ts"
+            }
         },
         {
             "type": "sync",
@@ -14220,7 +14264,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/conversion-tags/78d0f9adc37b086eeef71e162bab8c7ab2cea1b207d5e57952f5ff9bcd36e9f4.cjs",
+                "ts": "templates-zero/pinterest/syncs/conversion-tags/78d0f9adc37b086eeef71e162bab8c7ab2cea1b207d5e57952f5ff9bcd36e9f4.ts"
+            }
         },
         {
             "type": "sync",
@@ -14291,7 +14339,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/customer-lists/afa3cf19a4a2189e7f48e08ea67f66a250532f916877f8f5d175b50c5e22d94e.cjs",
+                "ts": "templates-zero/pinterest/syncs/customer-lists/afa3cf19a4a2189e7f48e08ea67f66a250532f916877f8f5d175b50c5e22d94e.ts"
+            }
         },
         {
             "type": "sync",
@@ -14353,7 +14405,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/customer-segments/c29ed2320ab0bd8a09335514f766d31919b33bd4c7653bd4ef6e489c806e642e.cjs",
+                "ts": "templates-zero/pinterest/syncs/customer-segments/c29ed2320ab0bd8a09335514f766d31919b33bd4c7653bd4ef6e489c806e642e.ts"
+            }
         },
         {
             "type": "sync",
@@ -14415,7 +14471,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/keywords/5946b26360890812fc66ec9963616265c96e586adf83abc5b2da5d08f3841ea3.cjs",
+                "ts": "templates-zero/pinterest/syncs/keywords/5946b26360890812fc66ec9963616265c96e586adf83abc5b2da5d08f3841ea3.ts"
+            }
         },
         {
             "type": "sync",
@@ -14527,7 +14587,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/lead-forms/115ff44d66e604c8a309efc752c1de2081716d6b159efeb1168af052ac1b38ef.cjs",
+                "ts": "templates-zero/pinterest/syncs/lead-forms/115ff44d66e604c8a309efc752c1de2081716d6b159efeb1168af052ac1b38ef.ts"
+            }
         },
         {
             "type": "sync",
@@ -14644,7 +14708,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/order-lines/28ced9594cced50913e0b5011eff9a33c852661b91b2c004bd18837d0fe41e55.cjs",
+                "ts": "templates-zero/pinterest/syncs/order-lines/28ced9594cced50913e0b5011eff9a33c852661b91b2c004bd18837d0fe41e55.ts"
+            }
         },
         {
             "type": "sync",
@@ -14732,7 +14800,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/pins/3a7e7e981263f5846c575dba6679f74f94ea562c5ef97873dac5c98ec9dc2483.cjs",
+                "ts": "templates-zero/pinterest/syncs/pins/3a7e7e981263f5846c575dba6679f74f94ea562c5ef97873dac5c98ec9dc2483.ts"
+            }
         },
         {
             "type": "sync",
@@ -14830,7 +14902,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/promotions/3f7e8b1e93761a3a5dfac0b04878aa8201a7d865b9829b0f5ff1b37cb9507007.cjs",
+                "ts": "templates-zero/pinterest/syncs/promotions/3f7e8b1e93761a3a5dfac0b04878aa8201a7d865b9829b0f5ff1b37cb9507007.ts"
+            }
         },
         {
             "type": "sync",
@@ -14949,7 +15025,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/targeting-templates/a6473acfd3fe1d1d106acc1f5779d98ba0dde16cec6d49ea878c70b1a336629e.cjs",
+                "ts": "templates-zero/pinterest/syncs/targeting-templates/a6473acfd3fe1d1d106acc1f5779d98ba0dde16cec6d49ea878c70b1a336629e.ts"
+            }
         },
         {
             "type": "sync",
@@ -15021,7 +15101,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/pinterest/syncs/user-account/278809ef08f70c2b80e193c0b4550015ca400af6b5fbb77c938efa32268a4609.cjs",
+                "ts": "templates-zero/pinterest/syncs/user-account/278809ef08f70c2b80e193c0b4550015ca400af6b5fbb77c938efa32268a4609.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1879,7 +1879,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/netsuite-tba/syncs/credit-notes/54534ffa45c6a02f6243d528adad42e39c873b6ed6bf290b90d76bdc5a349881.cjs",
+                "ts": "templates-zero/netsuite-tba/syncs/credit-notes/54534ffa45c6a02f6243d528adad42e39c873b6ed6bf290b90d76bdc5a349881.ts"
+            }
         },
         {
             "type": "sync",
@@ -2008,7 +2012,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/netsuite-tba/syncs/customers/d07e1be380fc06ddb720741f600c3605029032a421bf9481302e604f0e06b1f4.cjs",
+                "ts": "templates-zero/netsuite-tba/syncs/customers/d07e1be380fc06ddb720741f600c3605029032a421bf9481302e604f0e06b1f4.ts"
+            }
         },
         {
             "type": "sync",
@@ -2149,7 +2157,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/netsuite-tba/syncs/general-ledger/01a67b61778f93a66500cef487f1ea93f74737ab723330e5902fdb4297e676f6.cjs",
+                "ts": "templates-zero/netsuite-tba/syncs/general-ledger/01a67b61778f93a66500cef487f1ea93f74737ab723330e5902fdb4297e676f6.ts"
+            }
         },
         {
             "type": "sync",
@@ -2264,7 +2276,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/netsuite-tba/syncs/invoices/780025511888dd5838a3d678969c9d96d2603f7f2e9f663150145a040f990005.cjs",
+                "ts": "templates-zero/netsuite-tba/syncs/invoices/780025511888dd5838a3d678969c9d96d2603f7f2e9f663150145a040f990005.ts"
+            }
         },
         {
             "type": "sync",
@@ -2394,7 +2410,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/netsuite-tba/syncs/locations/403a8e40edb5cf2d60783a0a3be831fa9aa9bdf06117694503abc338ef8e02b9.cjs",
+                "ts": "templates-zero/netsuite-tba/syncs/locations/403a8e40edb5cf2d60783a0a3be831fa9aa9bdf06117694503abc338ef8e02b9.ts"
+            }
         },
         {
             "type": "sync",
@@ -2501,7 +2521,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/netsuite-tba/syncs/payments/458e805f55f97d79a3bbda95ba38068628e8729dbf8afaed0edecbfa4d5ec9d6.cjs",
+                "ts": "templates-zero/netsuite-tba/syncs/payments/458e805f55f97d79a3bbda95ba38068628e8729dbf8afaed0edecbfa4d5ec9d6.ts"
+            }
         }
     ],
     "onEventScripts": {

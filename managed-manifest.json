@@ -1,10 +1,10 @@
 {
   "latest": {
-    "imageVersion": "1.7.5",
+    "imageVersion": "1.7.6",
     "appVersion": "0.72.6",
-    "commitHash": "a4c755ee7e620ea8578826627a11994b374f3ff0",
-    "releaseDate": "2026-12-01T08:32:44.567Z",
-    "comparisonUrl": "https://github.com/NangoHQ/nango/compare/760ad16855ca84e3abf92a75ee77ed2f5aa27ba3...a4c755ee7e620ea8578826627a11994b374f3ff0"
+    "commitHash": "b1d4e59764f864c14f23ef28506dbd1739017717",
+    "releaseDate": "2026-12-08T10:10:49.137Z",
+    "comparisonUrl": "https://github.com/NangoHQ/nango/compare/a4c755ee7e620ea8578826627a11994b374f3ff0...b1d4e59764f864c14f23ef28506dbd1739017717"
   },
   "history": [
     {
@@ -489,6 +489,13 @@
       "commitHash": "760ad16855ca84e3abf92a75ee77ed2f5aa27ba3",
       "releaseDate": "2026-11-25T08:02:56.243Z",
       "comparisonUrl": "https://github.com/NangoHQ/nango/compare/b16be9c0aa0fe1040bf1e21b5310b8e54c6ca79f...760ad16855ca84e3abf92a75ee77ed2f5aa27ba3"
+    },
+    {
+      "imageVersion": "1.7.5",
+      "appVersion": "0.72.6",
+      "commitHash": "a4c755ee7e620ea8578826627a11994b374f3ff0",
+      "releaseDate": "2026-12-01T08:32:44.567Z",
+      "comparisonUrl": "https://github.com/NangoHQ/nango/compare/760ad16855ca84e3abf92a75ee77ed2f5aa27ba3...a4c755ee7e620ea8578826627a11994b374f3ff0"
     }
   ]
 }

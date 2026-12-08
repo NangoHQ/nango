@@ -107,7 +107,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-companies/138a3b601f123b9d97ed159f1e4b954663f14ceac5e0316ebfe497727aa67322.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-companies/138a3b601f123b9d97ed159f1e4b954663f14ceac5e0316ebfe497727aa67322.ts"
+            }
         },
         {
             "type": "sync",
@@ -160,7 +164,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-company-hierarchy-codes/3c3bb4c34e704628b4078586b2a04bafb5b6756a200a36fd8418bc7f351d10da.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-company-hierarchy-codes/3c3bb4c34e704628b4078586b2a04bafb5b6756a200a36fd8418bc7f351d10da.ts"
+            }
         },
         {
             "type": "sync",
@@ -263,7 +271,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-contacts/625f4a725402e2f8d7dd493408d5fb4794b041dcca4b3ac355c6d785645b136b.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-contacts/625f4a725402e2f8d7dd493408d5fb4794b041dcca4b3ac355c6d785645b136b.ts"
+            }
         },
         {
             "type": "sync",
@@ -316,7 +328,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-employee-count-values/7fa13ee09aed4cdf36f7a9fbaed3be3b7c7cba513acbc080cc3be877d1a55b02.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-employee-count-values/7fa13ee09aed4cdf36f7a9fbaed3be3b7c7cba513acbc080cc3be877d1a55b02.ts"
+            }
         },
         {
             "type": "sync",
@@ -390,7 +406,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-hashtags/2124ed1460e32429327b800672be33a595b73e1193b308601defadb104097dec.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-hashtags/2124ed1460e32429327b800672be33a595b73e1193b308601defadb104097dec.ts"
+            }
         },
         {
             "type": "sync",
@@ -450,7 +470,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-industry-codes/febef648beb578fc624bd59ccb178832f47b7b4e58e7fd969623b5b72691a571.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-industry-codes/febef648beb578fc624bd59ccb178832f47b7b4e58e7fd969623b5b72691a571.ts"
+            }
         },
         {
             "type": "sync",
@@ -543,7 +567,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-input-fields/928b4cd0ea788ec09bf1662a4a50bedb99841dbbdb5bae91415f12f383409b10.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-input-fields/928b4cd0ea788ec09bf1662a4a50bedb99841dbbdb5bae91415f12f383409b10.ts"
+            }
         },
         {
             "type": "sync",
@@ -703,7 +731,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-intent-signals/ad06bf5ad464446ecc0e3b4b1235e4ad242e43a2fd98c27ad8d93868bb89462b.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-intent-signals/ad06bf5ad464446ecc0e3b4b1235e4ad242e43a2fd98c27ad8d93868bb89462b.ts"
+            }
         },
         {
             "type": "sync",
@@ -775,7 +807,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-intent-topics/1587ad5b5173f90fae6732dc8bdebc15f6e907d08b00675b8098db7166dccd05.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-intent-topics/1587ad5b5173f90fae6732dc8bdebc15f6e907d08b00675b8098db7166dccd05.ts"
+            }
         },
         {
             "type": "sync",
@@ -835,7 +871,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-job-functions/043a4005dda5b3afe65988008217c091035c1372216e258de135dd7274de168a.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-job-functions/043a4005dda5b3afe65988008217c091035c1372216e258de135dd7274de168a.ts"
+            }
         },
         {
             "type": "sync",
@@ -895,7 +935,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-job-title-hierarchy-values/48e5095eb0e309d7c7b52a27bb5b6a32fd0b9839b6570a1cb737214b46072d15.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-job-title-hierarchy-values/48e5095eb0e309d7c7b52a27bb5b6a32fd0b9839b6570a1cb737214b46072d15.ts"
+            }
         },
         {
             "type": "sync",
@@ -948,7 +992,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-management-levels/570bb4309793f3ad06b92c0e1dbd613ce4e8d56957c49b1becfefdb2f7cf9490.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-management-levels/570bb4309793f3ad06b92c0e1dbd613ce4e8d56957c49b1becfefdb2f7cf9490.ts"
+            }
         },
         {
             "type": "sync",
@@ -1003,7 +1051,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-metro-areas/68bd753bf21924a485d84d320b52db2c6818ea8250467fa4c9fa41f2c7b1c07b.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-metro-areas/68bd753bf21924a485d84d320b52db2c6818ea8250467fa4c9fa41f2c7b1c07b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1049,7 +1101,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-naics-codes/c1248cd4beb84e0d2ac095af38413ac6a637a9c700bc24e35a3d7070924e4c4a.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-naics-codes/c1248cd4beb84e0d2ac095af38413ac6a637a9c700bc24e35a3d7070924e4c4a.ts"
+            }
         },
         {
             "type": "sync",
@@ -1214,7 +1270,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-news/bcb8d11592f90ff9342d3add8de043e2aacac88e0403c53461db436f734af953.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-news/bcb8d11592f90ff9342d3add8de043e2aacac88e0403c53461db436f734af953.ts"
+            }
         },
         {
             "type": "sync",
@@ -1253,7 +1313,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-news-categories/8e7ac712b242b1bc926e9e037429f4895620ba8d319360fb2e61650f688f11b0.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-news-categories/8e7ac712b242b1bc926e9e037429f4895620ba8d319360fb2e61650f688f11b0.ts"
+            }
         },
         {
             "type": "sync",
@@ -1341,7 +1405,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-output-fields/85a2838fe9fda5e1dc27dae1c39be15ca15d6be6475fdb1d63af458f7cef8705.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-output-fields/85a2838fe9fda5e1dc27dae1c39be15ca15d6be6475fdb1d63af458f7cef8705.ts"
+            }
         },
         {
             "type": "sync",
@@ -1387,7 +1455,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-revenue-category-bands/643810946e17c4e264a7cbb0b123b18bfcb142558b58bb9d4de48006c495717b.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-revenue-category-bands/643810946e17c4e264a7cbb0b123b18bfcb142558b58bb9d4de48006c495717b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1433,7 +1505,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-revenue-ranges/27f4708e2b96d20a49ce77f0aaea7c1d2830ec913f88da9a8d92eada7efb10e3.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-revenue-ranges/27f4708e2b96d20a49ce77f0aaea7c1d2830ec913f88da9a8d92eada7efb10e3.ts"
+            }
         },
         {
             "type": "sync",
@@ -1481,7 +1557,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-scoop-departments/b62aa70414677462af98f5481d8640915220b2b23a483c7a7a336b5e63b1b02f.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-scoop-departments/b62aa70414677462af98f5481d8640915220b2b23a483c7a7a336b5e63b1b02f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1527,7 +1607,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-scoop-topics/d90b2f3278c3702ccd964c83a0300f09efffafb14f50c16c2207b59d9c75fd5a.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-scoop-topics/d90b2f3278c3702ccd964c83a0300f09efffafb14f50c16c2207b59d9c75fd5a.ts"
+            }
         },
         {
             "type": "sync",
@@ -1573,7 +1657,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-scoop-types/750412470b9404c46152c986615104745c199b714ff457dced903480ae15be65.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-scoop-types/750412470b9404c46152c986615104745c199b714ff457dced903480ae15be65.ts"
+            }
         },
         {
             "type": "sync",
@@ -1669,7 +1757,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-scoops/95e72d9c5a874ae85610ca067575a2f9e5212970223952be80f731e7184c9967.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-scoops/95e72d9c5a874ae85610ca067575a2f9e5212970223952be80f731e7184c9967.ts"
+            }
         },
         {
             "type": "sync",
@@ -1715,7 +1807,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-sic-codes/96a167bf8b05070e7c06121ef64802c24cbcc622c75dbc36a1456825631ba034.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-sic-codes/96a167bf8b05070e7c06121ef64802c24cbcc622c75dbc36a1456825631ba034.ts"
+            }
         },
         {
             "type": "sync",
@@ -1773,7 +1869,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-states/3ef8d1b825721ee3802d90161b1c0c8e73367366128d3c694582ad603c8f2851.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-states/3ef8d1b825721ee3802d90161b1c0c8e73367366128d3c694582ad603c8f2851.ts"
+            }
         },
         {
             "type": "sync",
@@ -1819,7 +1919,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-subunit-types/84e66f7f93d0a164ff318bfc655bf4022c56854178fd31a643e623a87bfd3675.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-subunit-types/84e66f7f93d0a164ff318bfc655bf4022c56854178fd31a643e623a87bfd3675.ts"
+            }
         },
         {
             "type": "sync",
@@ -1865,7 +1969,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoominfo/syncs/sync-tech-skills/f0603fc8187851a1c0d55b4633e7605dbae1333d68302db21e3d521df418818f.cjs",
+                "ts": "templates-zero/zoominfo/syncs/sync-tech-skills/f0603fc8187851a1c0d55b4633e7605dbae1333d68302db21e3d521df418818f.ts"
+            }
         }
     ],
     "onEventScripts": {

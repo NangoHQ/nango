@@ -25,7 +25,7 @@ const prettyAuthModes: Record<string, string> = {
 
 const catalogPath = 'packages/shared';
 const providersPath = 'packages/providers/providers.yaml';
-const docsPaths = ['docs/integrations/all', 'docs/api-integrations'];
+const docsPaths = ['docs/api-integrations'];
 const snippetsPath = 'docs/snippets/generated';
 
 // TODO: remove once alias providers declare webhook support in providers.yaml explicitly.
