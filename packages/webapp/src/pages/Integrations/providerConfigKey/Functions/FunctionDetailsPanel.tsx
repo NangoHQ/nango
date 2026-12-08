@@ -15,7 +15,6 @@ import { useStore } from '@/store';
 import { APIError } from '@/utils/api';
 import { openPlaygroundWithContext, useCanRunFunctions } from '@/utils/playground';
 import { toFunctionDetails } from './functionDetails.utils';
-import { FunctionImplementationLabel } from './FunctionImplementationLabel';
 import { FunctionSourceLabel } from './FunctionSourceLabel';
 
 import type { DetailsFunction, FunctionDetails } from './functionDetails.utils';
@@ -120,7 +119,7 @@ export const FunctionDetailsPanel: React.FC<FunctionDetailsPanelProps> = ({ fn: 
                     {fn.implementation && (
                         <FunctionMetadataItem label="Type">
                             <div className="flex items-center gap-2">
-                                <FunctionImplementationLabel implementation={fn.implementation} own={isOwn} />
+                                <span className="type-label-sm text-text-default">{fn.implementation === 'tool' ? 'Tool' : 'Action'}</span>
                                 {fn.implementation === 'action' && isOwn && (
                                     <LinkButton asChild size="sm">
                                         <a href={MIGRATE_FROM_ACTIONS_URL} target="_blank" rel="noreferrer">
