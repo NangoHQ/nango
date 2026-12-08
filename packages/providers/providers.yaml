@@ -42898,6 +42898,7 @@ testingbot:
             type: string
             title: Key
             description: Your TestingBot API key.
+            secret: true
             example: 3f9a************************7c2e
             doc_section: '#step-1-copy-your-key-and-secret'
         password:
