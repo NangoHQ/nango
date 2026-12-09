@@ -1,7 +1,7 @@
 import db from '@nangohq/database';
 import { env, Err, Ok } from '@nangohq/utils';
 
-import { NangoError } from '../../utils/error.js';
+import { NangoError, TemplateFilesUnavailableError, TemplateNotInCatalogError } from '../../utils/error.js';
 import { getCatalogSyncLocation } from '../catalog/functions.js';
 import remoteFileService from '../file/remote.service.js';
 import { getSyncAndActionConfigByParams, getSyncAndActionConfigsBySyncNameAndConfigId } from '../sync/config/config.service.js';
@@ -75,9 +75,10 @@ export async function deployTemplate({
     void logCtx.info(`Uploading ${deployInfo.integrationId} -> ${template.name}@${version}`);
     const files = templateFiles(deployInfo.provider, template);
     if (!files) {
-        void logCtx.error(`${template.name} has no files in the catalog`);
+        const error = new TemplateNotInCatalogError(template.name);
+        void logCtx.error(error.message);
         await logCtx.failed();
-        return Err(new NangoError('file_upload_error'));
+        return Err(error);
     }
 
     // Copy the main js file
@@ -87,10 +88,10 @@ export async function deployTemplate({
         destinationLocalFileName: `build/${deployInfo.provider}-${template.type}s-${template.name}.cjs`
     });
     if (!copyJs) {
-        void logCtx.error('There was an error uploading the main js file');
+        const error = new TemplateFilesUnavailableError(files.js);
+        void logCtx.error(error.message);
         await logCtx.failed();
-
-        return Err(new NangoError('file_upload_error'));
+        return Err(error);
     }
 
     // Copy the typescript source file
@@ -100,9 +101,10 @@ export async function deployTemplate({
         destinationLocalFileName: `${deployInfo.integrationId}/${template.type}s/${template.name}.ts`
     });
     if (!copyTs) {
-        void logCtx.error('There was an error uploading the source file');
+        const error = new TemplateFilesUnavailableError(files.ts);
+        void logCtx.error(error.message);
         await logCtx.failed();
-        return Err(new NangoError('source_copy_error'));
+        return Err(error);
     }
 
     const modelsNames = [...template.returns, template.input].filter(Boolean) as string[];
@@ -232,9 +234,10 @@ export async function upgradeTemplate({
     void logCtx.info(`Upgrading ${syncConfig.type} -> ${syncConfig.sync_name} version ${syncConfig.version} to version ${template.version}`);
     const files = templateFiles(provider, template);
     if (!files) {
-        void logCtx.error(`${template.name} has no files in the catalog`);
+        const error = new TemplateNotInCatalogError(template.name);
+        void logCtx.error(error.message);
         await logCtx.failed();
-        return Err(new NangoError('file_upload_error'));
+        return Err(error);
     }
 
     // Copy the main js file
@@ -244,10 +247,10 @@ export async function upgradeTemplate({
         destinationLocalFileName: `build/${provider}-${template.type}s-${template.name}.cjs`
     });
     if (!copyJs) {
-        void logCtx.error('There was an error uploading the main js file');
+        const error = new TemplateFilesUnavailableError(files.js);
+        void logCtx.error(error.message);
         await logCtx.failed();
-
-        return Err(new NangoError('file_upload_error'));
+        return Err(error);
     }
 
     // Copy the typescript source file
@@ -257,9 +260,10 @@ export async function upgradeTemplate({
         destinationLocalFileName: `${provider_config_key}/${template.type}s/${template.name}.ts`
     });
     if (!copyTs) {
-        void logCtx.error('There was an error uploading the source file');
+        const error = new TemplateFilesUnavailableError(files.ts);
+        void logCtx.error(error.message);
         await logCtx.failed();
-        return Err(new NangoError('source_copy_error'));
+        return Err(error);
     }
 
     const now = new Date();

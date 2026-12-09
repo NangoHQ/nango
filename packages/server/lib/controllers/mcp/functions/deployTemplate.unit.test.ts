@@ -77,6 +77,21 @@ describe('deployTemplateTool', () => {
         }
     });
 
+    it("returns why a template's files couldn't be copied publicly", async () => {
+        const message = "Couldn't copy templates-zero/airtable/syncs/tables/abc.cjs from the templates bucket.";
+        vi.spyOn(functionDeploymentService, 'deployTemplate').mockResolvedValue(
+            Err(new functionDeploymentService.FunctionDeploymentServiceError({ code: 'template_files_unavailable', message }))
+        );
+
+        const result = await deployTemplateTool.handler({ integration_id: 'airtable', template: 'tables' }, context);
+
+        expect(result.isErr()).toBe(true);
+        if (result.isErr()) {
+            expect(result.error).toBeInstanceOf(PublicMcpError);
+            expect(result.error.message).toBe(message);
+        }
+    });
+
     it('maps infrastructure template failures to an internal MCP error', async () => {
         vi.spyOn(functionDeploymentService, 'deployTemplate').mockResolvedValue(
             Err(
