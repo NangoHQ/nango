@@ -152,7 +152,7 @@ const DimensionValueMenu: React.FC<DimensionValueMenuProps> = ({ metric, env, ti
             searchable={searchable}
             searchPlaceholder={`Search ${label.toLowerCase()}…`}
             onSearchChange={setSearch}
-            loading={query.isLoading || search.trim() !== debouncedSearch}
+            loading={query.isLoading || query.isPlaceholderData || search.trim() !== debouncedSearch}
             error={query.isError}
             onRetry={() => void query.refetch()}
             hasMore={query.hasNextPage}
