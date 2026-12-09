@@ -39540,6 +39540,7 @@ servicetitan:
             type: string
             title: App Key
             description: The App Key of the ServiceTitan app being connected. Usually preconfigured on the integration.
+            secret: true
             optional: true
             order: 3
             doc_section: '#step-3-get-the-app-key'
