@@ -8989,6 +8989,51 @@ chargebee:
             default_value: ''
             hidden: true
 
+charitylog:
+    display_name: Charitylog
+    categories:
+        - crm
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.dizions.co.uk
+        headers:
+            source: ${connectionConfig.source}
+            org: ${connectionConfig.org}
+            user: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v2/business/configuration
+    docs: https://nango.dev/docs/api-integrations/charitylog
+    docs_connect: https://nango.dev/docs/api-integrations/charitylog/connect
+    connection_config:
+        source:
+            type: string
+            title: Source Key
+            description: The key that identifies the software provider calling the API.
+            pattern: '^[a-f0-9]{64}$'
+            example: 9c41************************************************************
+            secret: true
+            doc_section: '#step-1-get-your-source-key'
+            order: 1
+        org:
+            type: string
+            title: Org Key
+            description: The key that identifies your Charitylog system.
+            pattern: '^[a-f0-9]{64}$'
+            example: e07b************************************************************
+            secret: true
+            doc_section: '#step-2-create-an-api-user-and-reveal-the-org-and-user-keys'
+            order: 2
+    credentials:
+        apiKey:
+            type: string
+            title: User Key
+            description: The key of the Charitylog user the API calls are made as.
+            pattern: '^\$2[aby]\$[0-9]{2}\$[./A-Za-z0-9]{53}$'
+            example: $2y$10$*****************************************************
+            doc_section: '#step-2-create-an-api-user-and-reveal-the-org-and-user-keys'
+
 charliehr:
     display_name: CharlieHR
     categories:
