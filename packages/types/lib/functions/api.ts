@@ -314,7 +314,6 @@ export type FunctionInvocationErrorCode =
 
 /** What Nango knows about the first call that used a dedup key. */
 export type DedupKeyOriginalCall =
-    | { status: 'running' }
     | { status: 'succeeded'; completed_at: string; output: unknown }
     | { status: 'failed'; completed_at?: string | undefined; error: unknown };
 
