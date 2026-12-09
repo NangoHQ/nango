@@ -377,6 +377,26 @@ export const analyticsEventCatalogue = defineCatalogue({
         ])
     },
 
+    'connections:connection_authorize': {
+        surface: 'server',
+        insight: 'Which integrations fail to connect and why, across every flow: Connect UI, the API and the dashboard',
+        fires: 'When a connection attempt ends, for the auth modes the onboarding pipeline adds (API key, basic, JWT, two-step, signature, OAuth 1/2, client credentials, MCP OAuth): a credentials request answers, an OAuth flow fails to start or its callback finishes, or Connect UI rejects a field for its format',
+        properties: z.object({
+            ...outcome,
+            provider: z.string(),
+            auth_mode: z.string(),
+            // Left out when Connect UI rejects a field, since no request was sent
+            http_status: z.number().optional(),
+            is_connect_session: z.boolean(),
+            // Left out on OAuth callbacks, which can't tell a reconnect from a new connection when they fail
+            is_reconnect: z.boolean().optional(),
+            // How the provider's credentials are checked, to tell a rejected verification script from a rejected verification endpoint
+            verification_method: z.enum(['script', 'endpoint', 'none']),
+            // The field Connect UI rejected for its format, such as `credentials.apiKey`. Never its value
+            field_name: z.string().optional()
+        })
+    },
+
     'connections:connection_delete': {
         surface: 'server',
         insight: 'How many accounts manage connections from the dashboard each week',

@@ -46,6 +46,7 @@ export interface AuthFormViewProps {
     loading: boolean;
     onSubmit: (values: Record<string, unknown>) => Promise<void>;
     onReopenPopup: () => void;
+    onFieldBlur?: (name: string) => void;
 }
 
 export const AuthFormView: React.FC<AuthFormViewProps> = ({
@@ -62,7 +63,8 @@ export const AuthFormView: React.FC<AuthFormViewProps> = ({
     popupIssue,
     loading,
     onSubmit,
-    onReopenPopup
+    onReopenPopup,
+    onFieldBlur
 }) => {
     const { t } = useI18n();
     const { session, isSingleIntegration, isPreview, setIsDirty } = useGlobal();
@@ -139,7 +141,7 @@ export const AuthFormView: React.FC<AuthFormViewProps> = ({
             {showExternalId && <ExternalIdField value={awsExternalId} />}
             <form className="flex flex-col gap-4" id={FORM_ID} onSubmit={(e) => void form.handleSubmit(onSubmit)(e)}>
                 {fields.map((field) => (
-                    <CredentialField key={field.name} control={form.control} field={field} />
+                    <CredentialField key={field.name} control={form.control} field={field} onBlur={onFieldBlur} />
                 ))}
             </form>
         </Screen>
