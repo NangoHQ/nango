@@ -296,6 +296,39 @@ describe('storeResult', () => {
         expect(mocks.upsert).toHaveBeenCalledWith(expect.objectContaining({ records: [expect.objectContaining({ tool: 'nango_proxy' })] }));
     });
 
+    it('returns a large result in full when the caller asks for it, and still stores it', async () => {
+        const stored = await storeResult({
+            environmentId: 1,
+            plan: ISOLATED_LAMBDA_PLAN,
+            session: SESSION,
+            connection: CONNECTION,
+            toolName: 'nango_query_result',
+            data: LARGE,
+            logOperationId: 'op-1',
+            returnInFull: true
+        });
+
+        expect(stored).toEqual({ kind: 'stored', result: { result_id: expect.any(String), truncated: false, data: LARGE } });
+        await vi.waitFor(() => expect(mocks.upsert).toHaveBeenCalledWith(expect.objectContaining({ records: [expect.objectContaining({ data: LARGE })] })));
+        expect(mocks.measure).toHaveBeenCalledWith(expect.objectContaining({ isTruncated: false }));
+        expect(mocks.publish).not.toHaveBeenCalled();
+    });
+
+    it('still rejects a result over the stored limit when the caller asks for it in full', async () => {
+        await expect(
+            storeResult({
+                environmentId: 1,
+                plan: null,
+                session: SESSION,
+                connection: CONNECTION,
+                toolName: 'nango_query_result',
+                data: HUGE,
+                logOperationId: 'op-1',
+                returnInFull: true
+            })
+        ).resolves.toEqual({ kind: 'over_stored_limit' });
+    });
+
     it('says when a result is over what can be stored, so the caller picks what to return', async () => {
         await expect(store(HUGE)).resolves.toEqual({ kind: 'over_stored_limit' });
         expect(mocks.upsert).not.toHaveBeenCalled();
