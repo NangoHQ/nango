@@ -10,20 +10,6 @@ import { asyncWrapper } from '../../../../utils/asyncWrapper.js';
 
 import type { DeleteStripePayment } from '@nangohq/types';
 
-async function isOwnedBy(stripe: ReturnType<typeof getStripe>, paymentMethodId: string, customerId: string): Promise<boolean> {
-    try {
-        const paymentMethod = await stripe.paymentMethods.retrieve(paymentMethodId);
-        const owner = typeof paymentMethod.customer === 'string' ? paymentMethod.customer : paymentMethod.customer?.id;
-        return owner === customerId;
-    } catch (err) {
-        // An unknown ID is treated as not owned. Any other Stripe failure is a real error.
-        if (err instanceof Error && 'code' in err && err.code === 'resource_missing') {
-            return false;
-        }
-        throw err;
-    }
-}
-
 const schemaQuery = z
     .object({
         env: z.string(),
@@ -60,11 +46,9 @@ export const deleteStripePaymentMethod = asyncWrapper<DeleteStripePayment>(async
 
     const query: DeleteStripePayment['Querystring'] = valQuery.data;
 
-    const stripe = getStripe();
-
-    // Only detach a payment method that belongs to this account's Stripe customer.
-    // An unknown ID and someone else's payment method get the same response.
-    if (!plan.stripe_customer_id || !(await isOwnedBy(stripe, query.payment_id, plan.stripe_customer_id))) {
+    // Only the account's own saved payment method can be detached. It is stored by the
+    // setup_intent.succeeded webhook, so it always belongs to this account's Stripe customer.
+    if (!plan.stripe_payment_id || plan.stripe_payment_id !== query.payment_id) {
         res.status(400).send({
             error: {
                 code: 'invalid_query_params',
@@ -74,6 +58,7 @@ export const deleteStripePaymentMethod = asyncWrapper<DeleteStripePayment>(async
         return;
     }
 
+    const stripe = getStripe();
     await stripe.paymentMethods.detach(query.payment_id);
 
     const updated = await updatePlan(db.knex, { id: plan.id, stripe_payment_id: null });
