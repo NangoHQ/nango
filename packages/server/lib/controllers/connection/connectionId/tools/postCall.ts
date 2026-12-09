@@ -9,12 +9,21 @@ import { connectionIdSchema, providerConfigKeySchema, scriptNameSchema } from '.
 import { executeAction } from '../../../../services/action.service.js';
 import { asyncWrapperWithEnvironment } from '../../../../utils/asyncWrapper.js';
 import { getOrchestrator } from '../../../../utils/utils.js';
-import { sendFunctionInvocationResult } from '../../../functions/invocation.js';
+import { sendDedupKeyAlreadyUsed, sendFunctionInvocationResult } from '../../../functions/invocation.js';
 
 import type { PostToolCall } from '@nangohq/types';
 
 const paramsSchema = z.object({ connectionId: connectionIdSchema, name: scriptNameSchema }).strict();
-const headersSchema = z.object({ 'provider-config-key': providerConfigKeySchema.optional() });
+const DEDUP_KEY_TTL_MS = 24 * 60 * 60 * 1000;
+const headersSchema = z.object({
+    'provider-config-key': providerConfigKeySchema.optional(),
+    'nango-dedup-key': z
+        .string()
+        .min(1)
+        .max(255)
+        .regex(/^[\x20-\x7E]+$/, 'Must be printable ASCII')
+        .optional()
+});
 const bodySchema = z.object({ input: z.unknown().optional() }).strict();
 
 export const postToolCall = asyncWrapperWithEnvironment<PostToolCall>(async (req, res) => {
@@ -43,6 +52,8 @@ export const postToolCall = asyncWrapperWithEnvironment<PostToolCall>(async (req
     const { account, environment } = res.locals;
     const { connectionId, name } = params.data;
     const providerConfigKey = headers.data['provider-config-key'];
+    const dedupKey = headers.data['nango-dedup-key'];
+    const debounce = dedupKey === undefined ? undefined : { key: dedupKey, ttlMs: DEDUP_KEY_TTL_MS };
 
     const connections = await connectionService.search(db.knex, {
         environmentId: environment.id,
@@ -100,6 +111,7 @@ export const postToolCall = asyncWrapperWithEnvironment<PostToolCall>(async (req
             input,
             request: { method: 'POST', path: req.path, headers: redactHeaders({ headers: getHeaders(req.headers) }), query: {} },
             invocationType: 'wait',
+            debounce,
             orchestrator: getOrchestrator()
         });
         sendFunctionInvocationResult({ res, result });
@@ -118,11 +130,14 @@ export const postToolCall = asyncWrapperWithEnvironment<PostToolCall>(async (req
             input,
             isAsync: false,
             retryMax: 0,
+            debounce,
             span
         });
         if (result.isOk()) {
             if ('data' in result.value) {
                 res.status(200).json(result.value.data);
+            } else if ('repeated' in result.value) {
+                sendDedupKeyAlreadyUsed({ res, repeated: result.value.repeated });
             } else {
                 res.status(500).send({ error: { code: 'server_error', message: 'Unexpected async action response' } });
             }

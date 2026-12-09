@@ -22,6 +22,7 @@ import type { NangoIntegrationData, Sync } from '../models/index.js';
 import type { Config as ProviderConfig } from '../models/Provider.js';
 import type { LogContext, LogContextGetter, LogContextOrigin } from '@nangohq/logs';
 import type {
+    ClientError,
     ExecuteActionProps,
     ExecuteActionReturn,
     ExecuteAsyncReturn,
@@ -54,6 +55,31 @@ import type {
 } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { JsonValue } from 'type-fest';
+
+/** The caller's part of a debounce key. The client adds the environment, the connection and the function in front of it. */
+export interface CallerDebounce {
+    key: string;
+    ttlMs: number;
+}
+
+/** The outcome of the earlier execution that holds a debounce key. */
+export type RepeatedExecution =
+    | { status: 'running' }
+    | { status: 'succeeded'; completedAt: string; output: JsonValue }
+    | { status: 'failed'; completedAt: string | undefined; error: JsonValue };
+
+const failedTaskErrors = new Set(['task_failed_error', 'task_expired_error', 'task_cancelled_error']);
+const runningTaskErrors = new Set(['task_in_progress_error', 'timeout']);
+
+function repeatedExecutionFromError(err: ClientError): RepeatedExecution | null {
+    if (!err.debounced) {
+        return null;
+    }
+    if (failedTaskErrors.has(err.name)) {
+        return { status: 'failed', completedAt: err.completedAt, error: err.payload };
+    }
+    return runningTaskErrors.has(err.name) ? { status: 'running' } : null;
+}
 
 export interface RecordsServiceInterface {
     deleteRecords({
@@ -166,6 +192,7 @@ export class Orchestrator {
         async,
         retryMax,
         maxConcurrency,
+        debounce,
         logCtx
     }: {
         environment: DBEnvironment;
@@ -175,8 +202,9 @@ export class Orchestrator {
         async: boolean;
         retryMax: number;
         maxConcurrency: number;
+        debounce?: CallerDebounce | undefined;
         logCtx: LogContext;
-    }): Promise<Result<AsyncFunctionResponse | { data: JsonValue }, NangoError>> {
+    }): Promise<Result<AsyncFunctionResponse | { data: JsonValue } | { repeated: RepeatedExecution }, NangoError>> {
         try {
             const groupKey = `function:environment:${environment.id}:connection:${connection.id}:function:${functionUuid}`;
             const executionId = `${groupKey}:at:${new Date().toISOString()}:${uuid()}`;
@@ -198,9 +226,19 @@ export class Orchestrator {
                 group: { key: groupKey, maxConcurrency },
                 retry: { count: 0, max: retryMax },
                 ownerKey: getEnvironmentOwnerKey(environment.id),
+                ...(debounce && {
+                    debounce: {
+                        key: `environment:${environment.id}:connection:${connection.id}:function:${functionUuid}:${debounce.key}`,
+                        ttlMs: debounce.ttlMs
+                    }
+                }),
                 args
             });
             if (res.isErr()) {
+                const repeated = repeatedExecutionFromError(res.error);
+                if (repeated) {
+                    return Ok({ repeated });
+                }
                 if (async) {
                     throw res.error;
                 }
@@ -224,6 +262,10 @@ export class Orchestrator {
                     id: res.value.retryKey,
                     statusUrl: `/connections/${encodeURIComponent(connection.connection_id)}/functions/${functionUuid}/invocations/${res.value.retryKey}`
                 });
+            }
+
+            if (res.value.debounced) {
+                return Ok({ repeated: { status: 'succeeded', completedAt: res.value.completedAt, output: res.value.output } });
             }
 
             void logCtx.enrichOperation({
@@ -251,6 +293,7 @@ export class Orchestrator {
         retryMax,
         async,
         maxConcurrency,
+        debounce,
         logCtx
     }: {
         accountId: number;
@@ -260,8 +303,9 @@ export class Orchestrator {
         retryMax: number;
         async: boolean;
         maxConcurrency: number;
+        debounce?: CallerDebounce | undefined;
         logCtx: LogContext;
-    }): Promise<Result<AsyncActionResponse | { data: T }, NangoError>> {
+    }): Promise<Result<AsyncActionResponse | { data: T } | { repeated: RepeatedExecution }, NangoError>> {
         const activeSpan = tracer.scope().active();
         const spanTags = {
             'account.id': accountId,
@@ -329,8 +373,22 @@ export class Orchestrator {
                 name: executionId,
                 group: { key: groupKey, maxConcurrency },
                 ownerKey: getEnvironmentOwnerKey(connection.environment_id),
+                ...(debounce && {
+                    debounce: {
+                        key: `environment:${connection.environment_id}:connection:${connection.id}:function:${actionName}:${debounce.key}`,
+                        ttlMs: debounce.ttlMs
+                    }
+                }),
                 args
             });
+            if (actionResult.isErr()) {
+                const repeated = repeatedExecutionFromError(actionResult.error);
+                if (repeated) {
+                    return Ok({ repeated });
+                }
+            } else if (actionResult.value.debounced) {
+                return Ok({ repeated: { status: 'succeeded', completedAt: actionResult.value.completedAt, output: actionResult.value.output } });
+            }
 
             const res = actionResult.mapError((err) => {
                 return (

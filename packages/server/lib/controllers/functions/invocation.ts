@@ -2,14 +2,36 @@ import { report } from '@nangohq/utils';
 
 import { sendFunctionFailure } from './errors.js';
 
-import type { FunctionInvocation } from '@nangohq/shared';
+import type { FunctionInvocation, RepeatedExecution } from '@nangohq/shared';
+import type { DedupKeyAlreadyUsedError, DedupKeyOriginalCall } from '@nangohq/types';
 import type { Response } from 'express';
+
+export function sendDedupKeyAlreadyUsed({ res, repeated }: { res: Response<DedupKeyAlreadyUsedError>; repeated: RepeatedExecution }): void {
+    res.status(409).send({
+        error: { code: 'dedup_key_already_used', message: 'This dedup key was already used.', original: originalCall(repeated) }
+    });
+}
+
+function originalCall(repeated: RepeatedExecution): DedupKeyOriginalCall {
+    switch (repeated.status) {
+        case 'running':
+            return { status: 'running' };
+        case 'succeeded':
+            return { status: 'succeeded', completed_at: repeated.completedAt, output: repeated.output };
+        case 'failed':
+            return { status: 'failed', completed_at: repeated.completedAt, error: repeated.error };
+    }
+}
 
 export function sendFunctionInvocationResult({ res, result }: { res: Response; result: FunctionInvocation['result'] }): void {
     if (result.isOk()) {
         if ('statusUrl' in result.value) {
             res.setHeader('X-Nango-Invocation-Id', result.value.id);
             res.status(202).location(result.value.statusUrl).json(result.value);
+            return;
+        }
+        if ('repeated' in result.value) {
+            sendDedupKeyAlreadyUsed({ res, repeated: result.value.repeated });
             return;
         }
         res.status(200).json(result.value.data);

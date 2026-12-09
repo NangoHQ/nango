@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { request } from 'node:http';
 
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -332,6 +333,118 @@ describe(`POST ${route}`, () => {
         expect(response.json.error.code).toBe('ambiguous_connection');
         expect(Orchestrator.prototype.triggerAction).not.toHaveBeenCalled();
         expect(connectionService.search).toHaveBeenCalledOnce();
+    });
+
+    it('sends the dedup key with a 24 hour TTL to a function', async () => {
+        const seed = await seedTool();
+        const response = await api.fetch(route, {
+            method: 'POST',
+            token: seed.apiKey.secret,
+            params: seed.params,
+            body: { input },
+            headers: { 'nango-dedup-key': 'order-123' }
+        });
+        expect(response.res.status).toBe(200);
+        expect(Orchestrator.prototype.invokeFunction).toHaveBeenCalledWith(
+            expect.objectContaining({ debounce: { key: 'order-123', ttlMs: 24 * 60 * 60 * 1000 } })
+        );
+    });
+
+    it('sends no debounce key without the dedup header', async () => {
+        const seed = await seedTool();
+        await api.fetch(route, { method: 'POST', token: seed.apiKey.secret, params: seed.params, body: { input } });
+        expect(Orchestrator.prototype.invokeFunction).toHaveBeenCalledWith(expect.objectContaining({ debounce: undefined }));
+    });
+
+    it.each([
+        {
+            outcome: 'succeeded',
+            repeated: { status: 'succeeded', completedAt: '2026-12-09T10:00:00.000Z', output: { deleted: true } },
+            original: { status: 'succeeded', completed_at: '2026-12-09T10:00:00.000Z', output: { deleted: true } }
+        },
+        {
+            outcome: 'failed',
+            repeated: { status: 'failed', completedAt: '2026-12-09T10:00:00.000Z', error: { message: 'boom' } },
+            original: { status: 'failed', completed_at: '2026-12-09T10:00:00.000Z', error: { message: 'boom' } }
+        },
+        { outcome: 'is still running', repeated: { status: 'running' }, original: { status: 'running' } }
+    ] as const)('returns 409 with the first call when it $outcome', async ({ repeated, original }) => {
+        const seed = await seedTool();
+        vi.mocked(Orchestrator.prototype.invokeFunction).mockResolvedValue(Ok({ repeated }));
+        const response = await api.fetch(route, {
+            method: 'POST',
+            token: seed.apiKey.secret,
+            params: seed.params,
+            body: { input },
+            headers: { 'nango-dedup-key': 'order-123' }
+        });
+        expect(response.res.status).toBe(409);
+        expect(response.json).toStrictEqual({
+            error: { code: 'dedup_key_already_used', message: 'This dedup key was already used.', original }
+        });
+    });
+
+    it('sends the dedup key to a fallback action and returns 409 on a repeat', async () => {
+        const seed = await seedTool();
+        vi.mocked(getFlags().hasCatalogTools).mockResolvedValue(true);
+        vi.mocked(Orchestrator.prototype.triggerAction).mockResolvedValue(
+            Ok({ repeated: { status: 'succeeded', completedAt: '2026-12-09T10:00:00.000Z', output: { deleted: true } } })
+        );
+        const tool = listCatalogTools('github')[0]!;
+        const response = await api.fetch(route, {
+            method: 'POST',
+            token: seed.apiKey.secret,
+            params: { ...seed.params, name: tool.name },
+            body: { input },
+            headers: { 'nango-dedup-key': 'order-123' }
+        });
+        expect(Orchestrator.prototype.triggerAction).toHaveBeenCalledWith(
+            expect.objectContaining({ debounce: { key: 'order-123', ttlMs: 24 * 60 * 60 * 1000 } })
+        );
+        expect(response.res.status).toBe(409);
+        expect(response.json).toStrictEqual({
+            error: {
+                code: 'dedup_key_already_used',
+                message: 'This dedup key was already used.',
+                original: { status: 'succeeded', completed_at: '2026-12-09T10:00:00.000Z', output: { deleted: true } }
+            }
+        });
+    });
+
+    it.each([
+        ['longer than 255 characters', 'a'.repeat(256)],
+        ['not printable ASCII', 'cl\u00e9']
+    ])('rejects a dedup key that is %s', async (_reason, key) => {
+        const seed = await seedTool();
+        const response = await api.fetch(route, {
+            method: 'POST',
+            token: seed.apiKey.secret,
+            params: seed.params,
+            body: { input },
+            headers: { 'nango-dedup-key': key }
+        });
+        expect(response.res.status).toBe(400);
+        isError(response.json);
+        expect(response.json.error.code).toBe('invalid_headers');
+        expect(Orchestrator.prototype.invokeFunction).not.toHaveBeenCalled();
+    });
+
+    it('rejects an empty dedup key', async () => {
+        const seed = await seedTool();
+        const status = await new Promise<number | undefined>((resolve, reject) => {
+            const req = request(
+                `${api.url}/connections/${seed.params.connectionId}/tools/${seed.params.name}/calls`,
+                { method: 'POST', headers: { authorization: `Bearer ${seed.apiKey.secret}`, 'content-type': 'application/json', 'nango-dedup-key': '' } },
+                (res) => {
+                    res.resume();
+                    resolve(res.statusCode);
+                }
+            );
+            req.on('error', reject);
+            req.end(JSON.stringify({ input }));
+        });
+        expect(status).toBe(400);
+        expect(Orchestrator.prototype.invokeFunction).not.toHaveBeenCalled();
     });
 
     it('returns 404 for an unknown tool', async () => {

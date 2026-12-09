@@ -312,6 +312,16 @@ export type FunctionInvocationErrorCode =
     | 'validation_error'
     | 'invalid_invocation';
 
+/** What Nango knows about the first call that used a dedup key. */
+export type DedupKeyOriginalCall =
+    | { status: 'running' }
+    | { status: 'succeeded'; completed_at: string; output: unknown }
+    | { status: 'failed'; completed_at?: string | undefined; error: unknown };
+
+export interface DedupKeyAlreadyUsedError {
+    error: { code: 'dedup_key_already_used'; message: string; original: DedupKeyOriginalCall };
+}
+
 // Function output can be any json value or `{ id, statusUrl }`.
 // ApiEndpoint definition is not flexible enough to support any json value.
 // TODO: fix ApiEndpoint definition to support any json value
@@ -503,11 +513,11 @@ export type PostToolCall = ApiEndpoint<{
     Method: 'POST';
     Path: '/connections/:connectionId/tools/:name/calls';
     Params: { connectionId: string; name: string };
-    Headers: { 'provider-config-key'?: string | undefined };
+    Headers: { 'provider-config-key'?: string | undefined; 'nango-dedup-key'?: string | undefined };
     Body: {
         input?: unknown | undefined;
     };
-    Error: ApiError<FunctionInvocationErrorCode | 'function_runtime_error' | 'ambiguous_connection'>;
+    Error: ApiError<FunctionInvocationErrorCode | 'function_runtime_error' | 'ambiguous_connection'> | DedupKeyAlreadyUsedError;
     Success: FunctionInvocationSuccess;
 }>;
 

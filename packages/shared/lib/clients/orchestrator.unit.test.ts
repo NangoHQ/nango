@@ -4,8 +4,10 @@ import { Err, Ok } from '@nangohq/utils';
 
 import { Orchestrator } from './orchestrator.js';
 
-import type { OrchestratorClientInterface } from './orchestrator.js';
+import type { CallerDebounce, OrchestratorClientInterface } from './orchestrator.js';
+import type { LogContext } from '@nangohq/logs';
 import type { OrchestratorSchedule, SchedulesReturn } from '@nangohq/nango-orchestrator';
+import type { ConnectionJobs, DBConnection, DBEnvironment } from '@nangohq/types';
 
 function schedule(name: string): OrchestratorSchedule {
     return { id: name, name, frequencyMs: 60_000, state: 'STARTED', nextDueDate: null };
@@ -68,5 +70,103 @@ describe('Orchestrator.searchSchedules', () => {
 
         expect(res.unwrap().size).toBe(0);
         expect(searchSchedules).not.toHaveBeenCalled();
+    });
+});
+
+describe('Orchestrator debounce', () => {
+    const functionUuid = '11111111-1111-4111-8111-111111111111';
+    const environment = { id: 7 } as DBEnvironment;
+    const connection = { id: 42, connection_id: 'conn', provider_config_key: 'github', environment_id: 7 } as ConnectionJobs;
+    const logCtx = { id: 'log-1', enrichOperation: vi.fn(), info: vi.fn() } as unknown as LogContext;
+    const completedAt = '2026-12-09T10:00:00.000Z';
+
+    function invoke(executeFunction: OrchestratorClientInterface['executeFunction'], debounce?: CallerDebounce) {
+        return new Orchestrator({ executeFunction } as unknown as OrchestratorClientInterface).invokeFunction({
+            environment,
+            connection,
+            functionUuid,
+            trigger: { kind: 'invoke', input: null, connection: { connectionId: 'conn', integrationId: 'github' } },
+            async: false,
+            retryMax: 0,
+            maxConcurrency: 0,
+            debounce,
+            logCtx
+        });
+    }
+
+    it('puts the environment, the connection and the function in front of the key of a function', async () => {
+        const executeFunction = vi.fn().mockResolvedValue(Ok({ kind: 'completed', output: { ok: true }, debounced: false, completedAt }));
+
+        await invoke(executeFunction, { key: 'caller-key', ttlMs: 60_000 });
+
+        expect(executeFunction).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({ debounce: { key: `environment:7:connection:42:function:${functionUuid}:caller-key`, ttlMs: 60_000 } })
+        );
+    });
+
+    it('sends no debounce key when the caller gives none', async () => {
+        const executeFunction = vi.fn().mockResolvedValue(Ok({ kind: 'completed', output: { ok: true }, debounced: false, completedAt }));
+
+        const res = await invoke(executeFunction);
+
+        expect(res.unwrap()).toStrictEqual({ data: { ok: true } });
+        expect(executeFunction.mock.calls[0]![0]).not.toHaveProperty('debounce');
+    });
+
+    it.each([
+        {
+            outcome: 'succeeded',
+            result: Ok({ kind: 'completed', output: { ok: true }, debounced: true, completedAt }),
+            repeated: { status: 'succeeded', completedAt, output: { ok: true } }
+        },
+        {
+            outcome: 'failed',
+            result: Err({ name: 'task_failed_error', message: 'failed', payload: { message: 'boom' }, debounced: true, completedAt }),
+            repeated: { status: 'failed', completedAt, error: { message: 'boom' } }
+        },
+        {
+            outcome: 'expired',
+            result: Err({ name: 'task_expired_error', message: 'expired', payload: null, debounced: true, completedAt }),
+            repeated: { status: 'failed', completedAt, error: null }
+        },
+        {
+            outcome: 'is still running',
+            result: Err({ name: 'timeout', message: 'Long polling timeout', payload: {}, debounced: true }),
+            repeated: { status: 'running' }
+        }
+    ])('reports the first call when it $outcome', async ({ result, repeated }) => {
+        const res = await invoke(vi.fn().mockResolvedValue(result), { key: 'caller-key', ttlMs: 60_000 });
+
+        expect(res.unwrap()).toStrictEqual({ repeated });
+    });
+
+    it.each([
+        { reason: 'the task of this call failed', error: { name: 'task_failed_error', message: 'failed', payload: { message: 'boom' }, debounced: false } },
+        { reason: 'the output of a reused task could not be read', error: { name: 'task_not_found', message: 'not found', payload: {}, debounced: true } }
+    ])('returns an error when $reason', async ({ error }) => {
+        const res = await invoke(vi.fn().mockResolvedValue(Err(error)), { key: 'caller-key', ttlMs: 60_000 });
+
+        expect(res.isErr()).toBe(true);
+    });
+
+    it('puts the environment, the connection and the action name in front of the key of an action', async () => {
+        const executeAction = vi.fn().mockResolvedValue(Ok({ output: { ok: true }, debounced: true, completedAt }));
+
+        const res = await new Orchestrator({ executeAction } as unknown as OrchestratorClientInterface).triggerAction({
+            accountId: 1,
+            connection: { id: 42, connection_id: 'conn', provider_config_key: 'github', environment_id: 7 } as DBConnection,
+            actionName: 'create-issue',
+            input: { title: 'x' },
+            retryMax: 0,
+            async: false,
+            maxConcurrency: 0,
+            debounce: { key: 'caller-key', ttlMs: 60_000 },
+            logCtx
+        });
+
+        expect(executeAction).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({ debounce: { key: 'environment:7:connection:42:function:create-issue:caller-key', ttlMs: 60_000 } })
+        );
+        expect(res.unwrap()).toStrictEqual({ repeated: { status: 'succeeded', completedAt, output: { ok: true } } });
     });
 });
