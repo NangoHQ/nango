@@ -140,6 +140,48 @@ describe('immediate routes', () => {
         expect(responses.map((response) => response.status)).toEqual([200, 200, 200]);
         expect(immediate).toHaveBeenCalledTimes(3);
     });
+
+    it('creates a task without debounce when none is sent', async () => {
+        const response = await post('/v1/immediate', buildTask('no-debounce'));
+
+        expect(response.status).toBe(200);
+        await expect(response.json()).resolves.toStrictEqual({ taskId: 'task-no-debounce', retryKey: 'retry-no-debounce', debounced: false });
+        expect(immediate).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ name: 'no-debounce' }), { debounce: undefined });
+    });
+
+    it('passes the debounce key to the scheduler and returns the task that holds it', async () => {
+        immediate.mockResolvedValueOnce(Ok({ task: { id: 'task-first', retryKey: 'retry-first' }, debounced: true }));
+        const debounce = { key: 'debounce-key', ttlMs: 60_000 };
+
+        const response = await post('/v1/immediate', { ...buildTask('repeat'), debounce });
+
+        expect(response.status).toBe(200);
+        await expect(response.json()).resolves.toStrictEqual({ taskId: 'task-first', retryKey: 'retry-first', debounced: true });
+        expect(immediate).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ name: 'repeat' }), { debounce });
+    });
+
+    it.each([
+        { reason: 'an empty key', body: { debounce: { key: '', ttlMs: 60_000 } } },
+        { reason: 'a key longer than 1024 characters', body: { debounce: { key: 'k'.repeat(1025), ttlMs: 60_000 } } },
+        { reason: 'a TTL of zero', body: { debounce: { key: 'debounce-key', ttlMs: 0 } } },
+        { reason: 'a fractional TTL', body: { debounce: { key: 'debounce-key', ttlMs: 1.5 } } },
+        { reason: 'no TTL', body: { debounce: { key: 'debounce-key' } } },
+        { reason: 'an unknown field', body: { debounce: { key: 'debounce-key', ttlMs: 60_000, fingerprint: 'abc' } } },
+        { reason: 'retries', body: { debounce: { key: 'debounce-key', ttlMs: 60_000 }, retry: { count: 0, max: 1 } } }
+    ])('rejects a debounce with $reason', async ({ body }) => {
+        const response = await post('/v1/immediate', { ...buildTask('invalid-debounce'), ...body });
+
+        expect(response.status).toBe(400);
+        await expect(response.json()).resolves.toMatchObject({ error: { code: 'invalid_request' } });
+        expect(immediate).not.toHaveBeenCalled();
+    });
+
+    it('rejects a debounce on the batch route', async () => {
+        const response = await post('/v1/immediate/batch', { tasks: [{ ...buildTask('batch-debounce'), debounce: { key: 'debounce-key', ttlMs: 60_000 } }] });
+
+        expect(response.status).toBe(400);
+        expect(immediateBatch).not.toHaveBeenCalled();
+    });
 });
 
 function buildTask(name: string, rateLimitKey?: string) {

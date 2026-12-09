@@ -148,11 +148,16 @@ export class OrchestratorClient {
                 });
             }
 
-            const { rateLimitKey, ...errorProps } = props;
+            const { rateLimitKey, debounce, ...errorProps } = props;
             return Err({
                 name: res.error.code,
                 message: res.error.message || `Error scheduling immediate task`,
-                payload: { ...errorProps, ...(rateLimitKey ? { rateLimitKey } : {}), response: res.error.payload as any }
+                payload: {
+                    ...errorProps,
+                    ...(rateLimitKey ? { rateLimitKey } : {}),
+                    ...(debounce ? { debounce: { ...debounce } } : {}),
+                    response: res.error.payload as any
+                }
             });
         } else {
             return Ok(res);

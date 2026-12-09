@@ -227,6 +227,33 @@ describe('OrchestratorClient', async () => {
                 expect(duplicate.error.payload).toEqual({});
             }
         });
+
+        it('should return the task that holds the debounce key instead of creating a new one', async () => {
+            const groupKey = nanoid();
+            const debounce = { key: nanoid(), ttlMs: 60_000 };
+            const request = () => ({
+                name: nanoid(),
+                group: { key: groupKey, maxConcurrency: 0 },
+                retry: { count: 0, max: 0 },
+                timeoutSettingsInSecs: { createdToStarted: 30, startedToCompleted: 30, heartbeat: 60 },
+                debounce,
+                args: {
+                    type: 'action' as const,
+                    actionName: nanoid(),
+                    connection: { id: 123, connection_id: 'C', provider_config_key: 'P', environment_id: 456 },
+                    activityLogId: '789',
+                    input: { foo: 'bar' }
+                }
+            });
+
+            const first = (await client.immediate(request())).unwrap();
+            const repeat = (await client.immediate(request())).unwrap();
+
+            expect(first.debounced).toBe(false);
+            expect(repeat).toStrictEqual({ taskId: first.taskId, retryKey: first.retryKey, debounced: true });
+            const tasks = (await scheduler.searchTasks({ groupKey })).unwrap();
+            expect(tasks.map((task) => task.id)).toStrictEqual([first.taskId]);
+        });
     });
 
     describe('executeAction', () => {

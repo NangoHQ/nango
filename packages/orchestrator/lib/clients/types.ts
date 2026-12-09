@@ -61,7 +61,7 @@ interface FunctionArgs {
 }
 export type SchedulesReturn = Result<OrchestratorSchedule[]>;
 export type VoidReturn = Result<void, ClientError>;
-export type ExecuteProps = SetOptional<ImmediateProps, 'retry' | 'timeoutSettingsInSecs'>;
+export type ExecuteProps = SetOptional<Omit<ImmediateProps, 'debounce'>, 'retry' | 'timeoutSettingsInSecs'>;
 export type ExecuteReturn = Result<JsonValue, ClientError>;
 export type TaskOutput = { state: 'not_found' | 'in_progress' } | { state: 'done'; output: JsonValue };
 export type GetOutputReturn = Result<TaskOutput, ClientError>;
