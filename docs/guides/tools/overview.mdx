@@ -69,6 +69,67 @@ Replace the placeholders below to return the labels in the connected mailbox.
 
 Before using a catalog tool in production backend code, [pull and deploy your own copy](/guides/tools/customize-tools#extend-a-catalog-tool) so you control when its version changes.
 
+### Avoid duplicate tool calls
+
+When a call times out or the connection drops, you cannot tell whether the tool ran. Retrying could create the same issue or send the same email twice. To retry safely, send a `Nango-Dedup-Key` header with a key of your choice, and reuse the same key on every retry of that call.
+
+For 24 hours, Nango runs the tool only once per key, connection and tool. A repeated call waits for the first call if it is still running, then gets a 409 `dedup_key_already_used` error whose `original` field holds the first call's result:
+
+```json
+{
+    "error": {
+        "code": "dedup_key_already_used",
+        "message": "This dedup key was already used.",
+        "original": {
+            "status": "succeeded",
+            "completed_at": "2026-12-09T10:00:00.000Z",
+            "output": { "id": 42 }
+        }
+    }
+}
+```
+
+`original.status` is `succeeded` (with `output`), `failed` (with `error`), or `running` when the first call had not finished by the end of the wait.
+
+<Tabs>
+  <Tab title="REST API">
+    ```bash
+    curl --request POST \
+      --url 'https://api.nango.dev/connections/<CONNECTION-ID>/tools/create-issue/calls' \
+      --header 'Authorization: Bearer <NANGO-API-KEY>' \
+      --header 'Nango-Dedup-Key: issue-for-ticket-123' \
+      --header 'Content-Type: application/json' \
+      --data '{"input":{"owner":"NangoHQ","repo":"interactive-demo","title":"Bug report"}}'
+    ```
+  </Tab>
+  <Tab title="Node SDK">
+    ```typescript
+    import { getDedupKeyOriginalCall } from '@nangohq/node';
+
+    try {
+        const result = await nango.callTool(
+            { connectionId: '<CONNECTION-ID>', name: 'create-issue' },
+            { input: { owner: 'NangoHQ', repo: 'interactive-demo', title: 'Bug report' } },
+            { 'nango-dedup-key': 'issue-for-ticket-123' }
+        );
+    } catch (err) {
+        const original = getDedupKeyOriginalCall(err);
+        if (original?.status === 'succeeded') {
+            // The tool already ran. original.output is its output.
+        } else {
+            throw err;
+        }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+Things to know:
+
+- The key is 1 to 255 printable ASCII characters. Derive it from what the call is for, such as an order or ticket ID, so a retry produces the same key.
+- Nango does not compare inputs. A call with the same key and a different input does not run.
+- A failed first call keeps the key. To run the tool again, use a new key or call without one.
+
 ## Catalog vs. custom tools
 
 **Catalog tools** are ready to call as soon as you enable an integration. Nango maintains and deploys them for you, so updates roll out automatically, new tools appear, and retired tools disappear. Agent sessions are optimized for catalog tools and let agents discover available tools and their current schemas on demand.

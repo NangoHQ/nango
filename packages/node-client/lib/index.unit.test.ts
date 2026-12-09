@@ -1,10 +1,12 @@
 import crypto from 'node:crypto';
 
+import { AxiosError } from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { Nango } from './index.js';
+import { getDedupKeyOriginalCall, Nango } from './index.js';
 
 import type { NangoProps } from './types.js';
+import type { AxiosResponse } from 'axios';
 
 describe('callTool', () => {
     it('passes input and returns the response directly', async () => {
@@ -20,6 +22,51 @@ describe('callTool', () => {
             expect.objectContaining({ headers: expect.objectContaining({ 'Content-Type': 'application/json' }) })
         );
         expect(output).toStrictEqual({ deleted: true });
+    });
+
+    it('sends the integration and dedup key headers', async () => {
+        const nango = new Nango({ secretKey: 'test' });
+        const post = vi.fn().mockResolvedValue({ data: {} });
+        // @ts-expect-error - mock the private HTTP client
+        nango.http = { post };
+        await nango.callTool({ connectionId: 'c', name: 'tool' }, { input: {} }, { 'provider-config-key': 'github', 'nango-dedup-key': 'order-123' });
+        expect(post).toHaveBeenCalledWith(
+            expect.any(String),
+            { input: {} },
+            expect.objectContaining({ headers: expect.objectContaining({ 'provider-config-key': 'github', 'nango-dedup-key': 'order-123' }) })
+        );
+    });
+
+    it('sends neither header when none is given', async () => {
+        const nango = new Nango({ secretKey: 'test' });
+        const post = vi.fn().mockResolvedValue({ data: {} });
+        // @ts-expect-error - mock the private HTTP client
+        nango.http = { post };
+        await nango.callTool({ connectionId: 'c', name: 'tool' }, { input: {} });
+        const { headers } = post.mock.calls[0]![2];
+        expect(headers).not.toHaveProperty('provider-config-key');
+        expect(headers).not.toHaveProperty('nango-dedup-key');
+    });
+});
+
+describe('getDedupKeyOriginalCall', () => {
+    function httpError(status: number, data: unknown) {
+        return new AxiosError('failed', undefined, undefined, undefined, { status, data } as AxiosResponse);
+    }
+    const original = { status: 'succeeded', completed_at: '2026-12-09T10:00:00.000Z', output: { id: 42 } };
+
+    it('returns the first call for the 409 of a repeated key', () => {
+        const err = httpError(409, { error: { code: 'dedup_key_already_used', message: 'This dedup key was already used.', original } });
+        expect(getDedupKeyOriginalCall(err)).toStrictEqual(original);
+    });
+
+    it.each([
+        ['a 409 with another code', httpError(409, { error: { code: 'conflict', original } })],
+        ['another status with the same code', httpError(500, { error: { code: 'dedup_key_already_used', original } })],
+        ['a response without a body', httpError(409, undefined)],
+        ['an error that is not an HTTP error', new Error('boom')]
+    ])('returns null for %s', (_name, err) => {
+        expect(getDedupKeyOriginalCall(err)).toBeNull();
     });
 });
 
