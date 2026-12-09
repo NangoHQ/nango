@@ -245,6 +245,7 @@ URL patterns:
 | `botpress` | Botpress | API_KEY | [docs](https://nango.dev/docs/api-integrations/botpress.md) | [connect](https://nango.dev/docs/api-integrations/botpress/connect.md) |  | dev-tools |
 | `botstar` | BotStar | API_KEY | [docs](https://nango.dev/docs/api-integrations/botstar.md) | [connect](https://nango.dev/docs/api-integrations/botstar/connect.md) |  | communication |
 | `bouncer` | Bouncer | API_KEY | [docs](https://nango.dev/docs/api-integrations/bouncer.md) | [connect](https://nango.dev/docs/api-integrations/bouncer/connect.md) |  | marketing |
+| `bowmark` | Bowmark | API_KEY | [docs](https://nango.dev/docs/api-integrations/bowmark.md) | [connect](https://nango.dev/docs/api-integrations/bowmark/connect.md) |  | dev-tools, e-commerce, social |
 | `box` | Box | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/box.md) |  | [setup](https://nango.dev/docs/api-integrations/box/how-to-register-your-own-box-api-oauth-app.md) | knowledge-base, storage |
 | `boxhero` | BoxHero | API_KEY | [docs](https://nango.dev/docs/api-integrations/boxhero.md) | [connect](https://nango.dev/docs/api-integrations/boxhero/connect.md) |  | erp |
 | `braintree` | Braintree | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/braintree.md) |  |  | payment |
