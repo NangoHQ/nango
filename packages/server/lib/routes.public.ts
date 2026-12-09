@@ -190,7 +190,7 @@ function trackDeprecatedPublicEndpoint(endpoint: string, isInternal?: (req: Requ
         if (environment) {
             metrics.increment(metrics.Types.DEPRECATED_PUBLIC_ENDPOINT_USED, 1, {
                 accountId: account.id,
-                environmentId: environment.id,
+                environmentId: metrics.alwaysSend(environment.id),
                 endpoint,
                 ...(isInternal && { internal: isInternal(req) ? 'true' : 'false' })
             });

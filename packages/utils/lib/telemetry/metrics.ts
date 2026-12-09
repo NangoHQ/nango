@@ -2,6 +2,8 @@ import { setTimeout } from 'node:timers/promises';
 
 import tracer from 'dd-trace';
 
+import { highCardinalityDimensionsSchema, resolveHighCardinalityDimensions } from './highCardinalityDimensions.js';
+
 export enum Types {
     ACCOUNT_CREATED = 'nango.account.created',
 
@@ -204,46 +206,77 @@ export enum Types {
     FEATURE_FLAGS_EVALUATED = 'nango.feature_flags.evaluated'
 }
 
-type Dimensions = Record<string, string | number> | undefined;
-
-function isFlagOn(name: string): boolean {
-    return process.env[name]?.toLowerCase() === 'true';
+class AlwaysSent {
+    constructor(readonly value: string | number) {}
 }
 
 /**
- * High-cardinality dimensions that only self-hosted deployments opt into, each behind its own env flag.
- * Spread the result into a metric's dimensions: a value is kept only when its flag is on.
- * Pass a dimension directly instead when it must always be sent.
+ * Sends a high-cardinality dimension on this metric whatever NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS says.
  */
-export function gatedDimensions({
-    providerConfigKey,
-    environmentId
-}: {
-    providerConfigKey?: string | undefined;
-    environmentId?: number | undefined;
-}): Record<string, string | number> {
-    return {
-        ...(providerConfigKey !== undefined && isFlagOn('NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY') ? { providerConfigKey } : {}),
-        ...(environmentId !== undefined && isFlagOn('NANGO_METRICS_INCLUDE_ENVIRONMENT_ID') ? { environmentId } : {})
-    };
+export function alwaysSend(value: string | number): AlwaysSent {
+    return new AlwaysSent(value);
+}
+
+type Dimensions = Record<string, string | number | AlwaysSent> | undefined;
+
+let cachedConfig: { raw: string | undefined; legacy: string | undefined; dimensions: ReadonlyMap<string, boolean> } | undefined;
+
+/**
+ * The high-cardinality dimensions and whether each is sent, recomputed only when the env vars change.
+ * An invalid value falls back to the defaults, which send none of them; startup validation reports it.
+ */
+function highCardinalityDimensions(): ReadonlyMap<string, boolean> {
+    const raw = process.env['NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS'];
+    const legacy = process.env['NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY'];
+    if (!cachedConfig || cachedConfig.raw !== raw || cachedConfig.legacy !== legacy) {
+        const parsed = highCardinalityDimensionsSchema.safeParse(raw);
+        cachedConfig = {
+            raw,
+            legacy,
+            dimensions: resolveHighCardinalityDimensions({
+                overrides: parsed.success ? parsed.data : {},
+                includeProviderConfigKey: legacy?.toLowerCase() === 'true'
+            })
+        };
+    }
+    return cachedConfig.dimensions;
+}
+
+/**
+ * Drops each high-cardinality dimension that is switched off, unless the caller wrapped it in alwaysSend().
+ */
+export function applyDimensionPolicy(dimensions?: Dimensions): Record<string, string | number> {
+    const out: Record<string, string | number> = {};
+    if (!dimensions) {
+        return out;
+    }
+    const config = highCardinalityDimensions();
+    for (const [key, value] of Object.entries(dimensions)) {
+        if (value instanceof AlwaysSent) {
+            out[key] = value.value;
+        } else if (config.get(key) !== false) {
+            out[key] = value;
+        }
+    }
+    return out;
 }
 
 export function increment(metricName: Types, value = 1, dimensions?: Dimensions): void {
     if (value === 0) {
         return;
     }
-    tracer.dogstatsd.increment(metricName, value, dimensions ?? {});
+    tracer.dogstatsd.increment(metricName, value, applyDimensionPolicy(dimensions));
 }
 
 export function decrement(metricName: Types, value = 1, dimensions?: Dimensions): void {
     if (value === 0) {
         return;
     }
-    tracer.dogstatsd.decrement(metricName, value, dimensions ?? {});
+    tracer.dogstatsd.decrement(metricName, value, applyDimensionPolicy(dimensions));
 }
 
 export function gauge(metricName: Types, value?: number, dimensions?: Dimensions): void {
-    tracer.dogstatsd.gauge(metricName, value ?? 1, dimensions ?? {});
+    tracer.dogstatsd.gauge(metricName, value ?? 1, applyDimensionPolicy(dimensions));
 }
 
 export function histogram(metricName: Types, value: number): void {
@@ -251,11 +284,11 @@ export function histogram(metricName: Types, value: number): void {
 }
 
 export function duration(metricName: Types, value: number, dimensions?: Dimensions): void {
-    tracer.dogstatsd.distribution(metricName, value, dimensions ?? {});
+    tracer.dogstatsd.distribution(metricName, value, applyDimensionPolicy(dimensions));
 }
 
 export function distribution(metricName: Types, value: number, dimensions?: Dimensions): void {
-    tracer.dogstatsd.distribution(metricName, value, dimensions ?? {});
+    tracer.dogstatsd.distribution(metricName, value, applyDimensionPolicy(dimensions));
 }
 
 const FLUSH_SETTLE_MS = 100;

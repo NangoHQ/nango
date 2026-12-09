@@ -1,4 +1,6 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { metrics } from '@nangohq/utils';
 
 import haloPsaRoute from './halo-psa-webhook-routing.js';
 import { InternalNango } from './internal-nango.js';
@@ -145,13 +147,7 @@ function nativeFunction({
 }
 
 describe('webhook dispatch', () => {
-    afterEach(() => {
-        vi.unstubAllEnvs();
-    });
-
     beforeEach(() => {
-        vi.stubEnv('NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY', 'true');
-        vi.stubEnv('NANGO_METRICS_INCLUDE_ENVIRONMENT_ID', 'true');
         vi.clearAllMocks();
         mocks.increment.mockClear();
         mocks.envs.WEBHOOK_INGRESS_USE_DISPATCH_QUEUE = true;
@@ -350,7 +346,7 @@ describe('webhook dispatch', () => {
         expect(mocks.increment).toHaveBeenCalledWith('nango.webhook.dispatch_queue.bypass_oversize', 2, {
             provider: 'github',
             accountId: 1,
-            environmentId: 2,
+            environmentId: metrics.alwaysSend(2),
             providerConfigKey: 'github-dev'
         });
         expect(logCtx1.warn).toHaveBeenCalledWith(

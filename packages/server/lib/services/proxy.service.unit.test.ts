@@ -28,14 +28,11 @@ describe('proxyService', () => {
         vi.spyOn(logContextGetter, 'create').mockResolvedValue(logCtx as unknown as LogContextOrigin);
         vi.spyOn(capping, 'getStatus').mockResolvedValue({ isCapped: false } as Awaited<ReturnType<typeof capping.getStatus>>);
         vi.spyOn(metrics, 'increment').mockImplementation(() => undefined);
-        vi.stubEnv('NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY', 'true');
-        vi.stubEnv('NANGO_METRICS_INCLUDE_ENVIRONMENT_ID', 'true');
         vi.spyOn(shared.pubsub.publisher, 'publish').mockResolvedValue(Ok(undefined));
     });
 
     afterEach(() => {
         vi.restoreAllMocks();
-        vi.unstubAllEnvs();
         vi.mocked(logCtx.enrichOperation).mockClear();
         vi.mocked(logCtx.error).mockClear();
         vi.mocked(logCtx.failed).mockClear();

@@ -1,12 +1,11 @@
 import { SendMessageBatchCommand } from '@aws-sdk/client-sqs';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DispatchQueuePublisher } from './publisher.js';
 
 import type { PreparedDispatchMessage } from './publisher.js';
 import type { SendMessageBatchCommandOutput, SQSClient } from '@aws-sdk/client-sqs';
 import type { LegacyDispatchMessage } from '@nangohq/types';
-import type * as NangoUtils from '@nangohq/utils';
 import type { Mock } from 'vitest';
 
 const tracerMocks = vi.hoisted(() => {
@@ -64,8 +63,7 @@ vi.mock('@nangohq/utils', async (importOriginal) => {
                 WEBHOOK_DISPATCH_PUBLISH_SUCCESS: 'nango.webhook.dispatch_queue.publish.success',
                 WEBHOOK_DISPATCH_PUBLISH_FAILURE: 'nango.webhook.dispatch_queue.publish.failure'
             },
-            increment: tracerMocks.dogstatsd.increment,
-            gatedDimensions: (actual as typeof NangoUtils).metrics.gatedDimensions
+            increment: tracerMocks.dogstatsd.increment
         }
     };
 });
@@ -138,13 +136,7 @@ function deferred<T>() {
 }
 
 describe('DispatchQueuePublisher', () => {
-    afterEach(() => {
-        vi.unstubAllEnvs();
-    });
-
     beforeEach(() => {
-        vi.stubEnv('NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY', 'true');
-        vi.stubEnv('NANGO_METRICS_INCLUDE_ENVIRONMENT_ID', 'true');
         vi.restoreAllMocks();
         utilsMocks.report.mockClear();
         tracerMocks.active.mockClear();

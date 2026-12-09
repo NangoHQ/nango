@@ -115,7 +115,8 @@ export class DispatchQueuePublisher {
                 if (enqueued > 0) {
                     metrics.increment(metrics.Types.WEBHOOK_DISPATCH_PUBLISH_SUCCESS, enqueued, {
                         provider,
-                        ...metrics.gatedDimensions({ providerConfigKey, environmentId })
+                        providerConfigKey,
+                        environmentId
                     });
                 }
                 if (failed > 0) {
@@ -125,7 +126,8 @@ export class DispatchQueuePublisher {
 
                     metrics.increment(metrics.Types.WEBHOOK_DISPATCH_PUBLISH_FAILURE, failed, {
                         provider,
-                        ...metrics.gatedDimensions({ providerConfigKey, environmentId })
+                        providerConfigKey,
+                        environmentId
                     });
                 }
 
