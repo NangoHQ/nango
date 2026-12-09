@@ -530,6 +530,7 @@ activetrail:
 
 acuity-scheduling:
     display_name: Acuity Scheduling
+    nango_managed_app: true
     categories:
         - productivity
     auth_mode: OAUTH2
@@ -1787,6 +1788,7 @@ airparser:
 
 airtable:
     display_name: Airtable
+    nango_managed_app: true
     categories:
         - popular
         - productivity
@@ -3843,6 +3845,7 @@ arcsite:
 
 asana:
     display_name: Asana
+    nango_managed_app: true
     categories:
         - productivity
         - ticketing
@@ -5357,6 +5360,7 @@ azure-blob-storage:
     categories:
         - storage
     display_name: Azure Blob Storage
+    nango_managed_app: true
     alias: microsoft
     webhook_routing_script: ''
     webhook_user_defined_secret: false
@@ -5639,6 +5643,7 @@ bart:
 
 basecamp:
     display_name: Basecamp
+    nango_managed_app: true
     categories:
         - productivity
     auth_mode: OAUTH2
@@ -6455,6 +6460,7 @@ billit:
 
 bing-webmasters:
     display_name: Bing Webmasters
+    nango_managed_app: true
     categories:
         - dev-tools
     auth_mode: OAUTH2
@@ -6474,6 +6480,7 @@ bing-webmasters:
 
 bitbucket:
     display_name: Bitbucket
+    nango_managed_app: true
     categories:
         - dev-tools
     auth_mode: OAUTH2
@@ -6647,6 +6654,7 @@ bird:
 
 boldsign:
     display_name: BoldSign
+    nango_managed_app: true
     categories:
         - legal
     auth_mode: OAUTH2
@@ -6959,6 +6967,7 @@ bouncer:
 
 box:
     display_name: Box
+    nango_managed_app: true
     categories:
         - knowledge-base
         - storage
@@ -8242,6 +8251,7 @@ cal-com-v2:
 
 cal-com-oauth:
     display_name: Cal.com (OAuth)
+    nango_managed_app: true
     categories:
         - productivity
     auth_mode: OAUTH2
@@ -8291,6 +8301,7 @@ calendarhero:
 
 calendly:
     display_name: Calendly
+    nango_managed_app: true
     categories:
         - productivity
     auth_mode: OAUTH2
@@ -10205,6 +10216,7 @@ clicksend:
 
 clickup:
     display_name: ClickUp
+    nango_managed_app: true
     categories:
         - productivity
         - ticketing
@@ -10780,6 +10792,7 @@ clover:
 
 close:
     display_name: Close
+    nango_managed_app: true
     categories:
         - crm
     auth_mode: OAUTH2
@@ -12036,6 +12049,7 @@ configcat:
 
 confluence:
     display_name: Confluence
+    nango_managed_app: true
     categories:
         - knowledge-base
         - popular
@@ -12111,6 +12125,7 @@ confluence-data-center:
 
 contentful:
     display_name: Contentful
+    nango_managed_app: true
     categories:
         - dev-tools
         - design
@@ -14105,6 +14120,7 @@ discolike:
 
 discord:
     display_name: Discord
+    nango_managed_app: true
     categories:
         - gaming
         - social
@@ -17094,6 +17110,7 @@ evenium:
 
 eventbrite:
     display_name: Eventbrite
+    nango_managed_app: true
     categories:
         - marketing
     auth_mode: OAUTH2
@@ -17350,6 +17367,7 @@ exchangerate-api:
 
 exist:
     display_name: Exist
+    nango_managed_app: true
     categories:
         - other
     auth_mode: OAUTH2
@@ -17674,6 +17692,7 @@ fairing:
 
 facebook:
     display_name: Facebook
+    nango_managed_app: true
     categories:
         - marketing
         - social
@@ -20806,6 +20825,7 @@ guru-scim:
 
 github:
     display_name: GitHub (User OAuth)
+    nango_managed_app: true
     categories:
         - dev-tools
         - support
@@ -20833,6 +20853,7 @@ github:
 
 github-app:
     display_name: GitHub (App)
+    nango_managed_app: true
     categories:
         - dev-tools
         - popular
@@ -20862,6 +20883,7 @@ github-app:
 
 github-app-oauth:
     display_name: GitHub (App OAuth)
+    nango_managed_app: false
     categories:
         - dev-tools
         - ticketing
@@ -20939,6 +20961,7 @@ github-pat:
 
 gitlab:
     display_name: GitLab
+    nango_managed_app: true
     categories:
         - dev-tools
         - ticketing
@@ -20999,6 +21022,7 @@ gitlab-pat:
 gitlab-group-token:
     alias: gitlab
     display_name: GitLab (Group Access Token)
+    nango_managed_app: false
     auth_mode: API_KEY
     proxy:
         base_url: https://${connectionConfig.hostname}
@@ -21427,6 +21451,7 @@ google-analytics:
 
 google-bigquery:
     display_name: Google BigQuery
+    nango_managed_app: true
     categories:
         - productivity
     alias: google
@@ -21437,6 +21462,7 @@ google-bigquery:
 
 google-calendar:
     display_name: Google Calendar
+    nango_managed_app: true
     categories:
         - popular
         - productivity
@@ -21463,6 +21489,7 @@ google-calendar:
 
 google-calendar-mcp:
     display_name: Google Calendar (MCP)
+    nango_managed_app: true
     categories:
         - popular
         - productivity
@@ -21478,6 +21505,7 @@ google-calendar-mcp:
 
 google-contacts:
     display_name: Google Contacts
+    nango_managed_app: true
     categories:
         - productivity
     alias: google
@@ -21508,6 +21536,7 @@ google-docs:
 
 google-mail:
     display_name: Gmail
+    nango_managed_app: true
     categories:
         - popular
         - productivity
@@ -21542,6 +21571,7 @@ google-maps:
 
 google-search-console:
     display_name: Google Search Console
+    nango_managed_app: true
     alias: google
     categories:
         - productivity
@@ -21552,6 +21582,7 @@ google-search-console:
 
 google-sheet:
     display_name: Google Sheets
+    nango_managed_app: true
     categories:
         - productivity
     alias: google
@@ -21562,6 +21593,7 @@ google-sheet:
 
 google-slides:
     display_name: Google Slides
+    nango_managed_app: true
     categories:
         - productivity
     alias: google
@@ -21572,6 +21604,7 @@ google-slides:
 
 google-drive:
     display_name: Google Drive
+    nango_managed_app: true
     categories:
         - knowledge-base
         - popular
@@ -21604,6 +21637,7 @@ google-health:
 
 google-tasks:
     display_name: Google Tasks
+    nango_managed_app: true
     categories:
         - productivity
     alias: google
@@ -21614,6 +21648,7 @@ google-tasks:
 
 google-meet:
     display_name: Google Meet
+    nango_managed_app: true
     categories:
         - communication
         - productivity
@@ -21625,6 +21660,7 @@ google-meet:
 
 google-ads:
     display_name: Google Ads
+    nango_managed_app: true
     categories:
         - marketing
     alias: google
@@ -21653,6 +21689,7 @@ google-ads:
 
 google-play:
     display_name: Google Play
+    nango_managed_app: true
     categories:
         - dev-tools
     auth_mode: OAUTH2
@@ -22324,6 +22361,7 @@ groqcloud:
 
 gumroad:
     display_name: Gumroad
+    nango_managed_app: true
     categories:
         - design
         - e-commerce
@@ -23530,6 +23568,7 @@ hub-planner:
 
 hubspot:
     display_name: HubSpot
+    nango_managed_app: true
     categories:
         - marketing
         - support
@@ -23582,6 +23621,7 @@ hubspot-mcp:
 
 hubstaff:
     display_name: Hubstaff
+    nango_managed_app: true
     categories:
         - hr
         - productivity
@@ -24659,6 +24699,7 @@ inteliquent:
 
 intercom:
     display_name: Intercom
+    nango_managed_app: true
     categories:
         - marketing
         - popular
@@ -25047,6 +25088,7 @@ jiminny:
 
 jira:
     display_name: Jira (OAuth)
+    nango_managed_app: true
     categories:
         - popular
         - productivity
@@ -25461,6 +25503,7 @@ judgeme:
 
 judgeme-oauth:
     display_name: Judge.me (OAuth)
+    nango_managed_app: true
     categories:
         - e-commerce
         - marketing
@@ -26712,6 +26755,7 @@ line-yahoo-ads:
 
 linear:
     display_name: Linear
+    nango_managed_app: true
     categories:
         - popular
         - productivity
@@ -26782,6 +26826,7 @@ linkedin:
 
 linkhut:
     display_name: LinkHut
+    nango_managed_app: true
     categories:
         - social
     auth_mode: OAUTH2
@@ -27609,6 +27654,7 @@ mailgun:
 
 mailchimp:
     display_name: Mailchimp
+    nango_managed_app: true
     categories:
         - marketing
         - surveys
@@ -28286,6 +28332,7 @@ mercury-api-key:
 
 meta-marketing-api:
     display_name: Meta Marketing API
+    nango_managed_app: false
     categories:
         - marketing
     alias: facebook
@@ -28339,6 +28386,7 @@ mezmo:
 
 microsoft:
     display_name: Microsoft
+    nango_managed_app: true
     auth_mode: OAUTH2
     categories:
         - communication
@@ -28507,6 +28555,7 @@ microsoft-teams-bot:
 
 microsoft-excel:
     display_name: Microsoft Excel
+    nango_managed_app: true
     categories:
         - productivity
         - analytics
@@ -28670,6 +28719,7 @@ microsoft-word-oauth2-cc:
 
 microsoft-planner:
     display_name: Microsoft Planner
+    nango_managed_app: true
     categories:
         - productivity
         - analytics
@@ -28681,6 +28731,7 @@ microsoft-planner:
 
 microsoft-powerpoint:
     display_name: Microsoft PowerPoint
+    nango_managed_app: true
     categories:
         - productivity
     alias: microsoft
@@ -28689,6 +28740,7 @@ microsoft-powerpoint:
 
 microsoft-teams:
     display_name: Microsoft Teams
+    nango_managed_app: true
     categories:
         - productivity
         - video
@@ -28703,6 +28755,7 @@ microsoft-teams:
 
 microsoft-people:
     display_name: Microsoft People
+    nango_managed_app: true
     categories:
         - productivity
     alias: microsoft
@@ -28711,6 +28764,7 @@ microsoft-people:
 
 microsoft-word:
     display_name: Microsoft Word
+    nango_managed_app: true
     categories:
         - productivity
     alias: microsoft
@@ -28919,6 +28973,7 @@ microsoft-dataverse:
 
 microsoft-ads:
     display_name: Microsoft Ads
+    nango_managed_app: false
     alias: microsoft
     webhook_routing_script: ''
     webhook_user_defined_secret: false
@@ -28936,6 +28991,7 @@ microsoft-ads:
 
 microsoft-entra-id:
     display_name: Microsoft Entra ID
+    nango_managed_app: true
     categories:
         - iam
     alias: microsoft
@@ -28943,6 +28999,7 @@ microsoft-entra-id:
 
 microsoft-power-bi:
     display_name: Microsoft Power BI
+    nango_managed_app: true
     categories:
         - productivity
     alias: microsoft
@@ -29335,6 +29392,7 @@ mimecast:
 
 miro:
     display_name: Miro
+    nango_managed_app: true
     categories:
         - design
         - productivity
@@ -29460,6 +29518,7 @@ juniper-mist:
 
 monday:
     display_name: Monday
+    nango_managed_app: true
     categories:
         - productivity
         - ticketing
@@ -29536,6 +29595,7 @@ monday-mcp:
 
 moneybird:
     display_name: Moneybird
+    nango_managed_app: true
     categories:
         - accounting
         - invoicing
@@ -29946,6 +30006,7 @@ motherduck-mcp:
 
 mural:
     display_name: Mural
+    nango_managed_app: true
     categories:
         - design
     auth_mode: OAUTH2
@@ -31294,6 +31355,7 @@ northbeam:
 
 notion:
     display_name: Notion
+    nango_managed_app: true
     categories:
         - knowledge-base
         - popular
@@ -31960,6 +32022,7 @@ omni:
 
 one-drive:
     display_name: OneDrive for Business
+    nango_managed_app: true
     categories:
         - knowledge-base
         - storage
@@ -31970,6 +32033,7 @@ one-drive:
 
 one-drive-personal:
     display_name: OneDrive Personal
+    nango_managed_app: true
     categories:
         - knowledge-base
         - storage
@@ -31996,6 +32060,7 @@ one-drive-personal:
 
 one-note:
     display_name: One Note
+    nango_managed_app: true
     categories:
         - productivity
     alias: microsoft
@@ -32641,6 +32706,7 @@ oura:
 
 outline:
     display_name: Outline
+    nango_managed_app: true
     categories:
         - knowledge-base
     auth_mode: OAUTH2
@@ -32660,6 +32726,7 @@ outline:
 
 outlook:
     display_name: Outlook
+    nango_managed_app: true
     categories:
         - communication
         - popular
@@ -34077,6 +34144,7 @@ pingone-cc:
 
 pinterest:
     display_name: Pinterest
+    nango_managed_app: true
     categories:
         - design
         - marketing
@@ -34645,6 +34713,7 @@ rocketlane:
 
 pipedrive:
     display_name: Pipedrive
+    nango_managed_app: true
     categories:
         - crm
     auth_mode: OAUTH2
@@ -36100,6 +36169,7 @@ qualia:
 
 quickbooks:
     display_name: Quickbooks
+    nango_managed_app: true
     categories:
         - accounting
         - popular
@@ -36128,6 +36198,7 @@ quickbooks:
 quickbooks-sandbox:
     alias: quickbooks
     display_name: Quickbooks (Sandbox)
+    nango_managed_app: true
     categories:
         - accounting
     proxy:
@@ -38091,6 +38162,7 @@ salescaptain:
 
 salesforce:
     display_name: Salesforce
+    nango_managed_app: true
     categories:
         - crm
         - popular
@@ -40152,6 +40224,7 @@ sharefile:
 
 sharepoint-online:
     display_name: SharePoint Online (v2)
+    nango_managed_app: true
     categories:
         - storage
         - communication
@@ -40929,6 +41002,7 @@ simpro:
 
 slack:
     display_name: Slack
+    nango_managed_app: true
     categories:
         - popular
         - productivity
@@ -41137,6 +41211,7 @@ smartrecruiters-api-key:
 
 smartsheet:
     display_name: Smartsheet
+    nango_managed_app: true
     categories:
         - productivity
     auth_mode: OAUTH2
@@ -41362,6 +41437,7 @@ spendesk:
 
 splitwise:
     display_name: Splitwise
+    nango_managed_app: true
     categories:
         - payment
         - social
@@ -41515,6 +41591,7 @@ squarespace:
 
 squareup:
     display_name: Squareup
+    nango_managed_app: true
     categories:
         - payment
     auth_mode: OAUTH2
@@ -41581,6 +41658,7 @@ stackby:
 
 stackexchange:
     display_name: Stack Exchange
+    nango_managed_app: true
     categories:
         - knowledge-base
         - support
@@ -41928,6 +42006,7 @@ strava:
 
 strava-web:
     display_name: Strava (Web)
+    nango_managed_app: true
     categories:
         - social
         - sports
@@ -42251,6 +42330,7 @@ supabase-mcp-oauth:
 
 supabase-oauth:
     display_name: Supabase (OAuth)
+    nango_managed_app: true
     categories:
         - dev-tools
         - storage
@@ -43600,6 +43680,7 @@ textus:
 
 ticktick:
     display_name: TickTick
+    nango_managed_app: true
     categories:
         - productivity
         - ticketing
@@ -43683,6 +43764,7 @@ tiktok-accounts:
 
 tiktok-ads:
     display_name: TikTok Ads
+    nango_managed_app: true
     categories:
         - social
     auth_mode: OAUTH2
@@ -43700,6 +43782,7 @@ tiktok-ads:
 
 tiktok-personal:
     display_name: TikTok Personal
+    nango_managed_app: true
     categories:
         - social
     auth_mode: OAUTH2
@@ -43724,6 +43807,7 @@ tiktok-personal:
 
 timely:
     display_name: Timely
+    nango_managed_app: true
     categories:
         - productivity
     auth_mode: OAUTH2
@@ -44701,6 +44785,7 @@ toast:
 
 todoist:
     display_name: Todoist
+    nango_managed_app: true
     categories:
         - productivity
         - ticketing
@@ -44839,6 +44924,7 @@ twelve-data:
 
 twitch:
     display_name: Twitch
+    nango_managed_app: true
     categories:
         - gaming
         - social
@@ -45038,6 +45124,7 @@ twilio:
 
 typeform:
     display_name: Typeform
+    nango_managed_app: true
     categories:
         - surveys
     auth_mode: OAUTH2
@@ -46468,6 +46555,7 @@ wappalyzer:
 
 wakatime:
     display_name: Wakatime
+    nango_managed_app: true
     categories:
         - analytics
         - dev-tools
@@ -46633,6 +46721,7 @@ webflow:
 
 webex:
     display_name: Webex
+    nango_managed_app: true
     categories:
         - communication
     auth_mode: OAUTH2
@@ -47683,6 +47772,7 @@ world-news-api:
 
 wrike:
     display_name: Wrike
+    nango_managed_app: true
     categories:
         - productivity
     auth_mode: OAUTH2
@@ -48055,6 +48145,7 @@ yandex:
 
 youtube:
     display_name: YouTube
+    nango_managed_app: true
     alias: google
     categories:
         - video
@@ -48172,6 +48263,7 @@ zapier-scim:
 
 zendesk:
     display_name: Zendesk
+    nango_managed_app: true
     categories:
         - popular
         - support
@@ -48480,6 +48572,7 @@ zip:
 
 zoho:
     display_name: Zoho
+    nango_managed_app: true
     categories:
         - accounting
     auth_mode: OAUTH2
@@ -48548,6 +48641,7 @@ zoho:
 
 zoho-books:
     display_name: Zoho Books
+    nango_managed_app: true
     categories:
         - accounting
     alias: zoho
@@ -48573,6 +48667,7 @@ zoho-books:
 
 zoho-crm:
     display_name: Zoho CRM
+    nango_managed_app: true
     categories:
         - crm
     alias: zoho
@@ -48602,6 +48697,7 @@ zoho-crm:
 
 zoho-calendar:
     display_name: Zoho Calendar
+    nango_managed_app: true
     categories:
         - productivity
     alias: zoho
@@ -48628,6 +48724,7 @@ zoho-calendar:
 
 zoho-desk:
     display_name: Zoho Desk
+    nango_managed_app: true
     categories:
         - support
         - ticketing
@@ -48655,6 +48752,7 @@ zoho-desk:
 
 zoho-inventory:
     display_name: Zoho Inventory
+    nango_managed_app: true
     categories:
         - e-commerce
     alias: zoho
@@ -48680,6 +48778,7 @@ zoho-inventory:
 
 zoho-invoice:
     display_name: Zoho Invoice
+    nango_managed_app: true
     categories:
         - invoicing
     alias: zoho
@@ -48705,6 +48804,7 @@ zoho-invoice:
 
 zoho-mail:
     display_name: Zoho Mail
+    nango_managed_app: true
     categories:
         - productivity
         - communication
@@ -48733,6 +48833,7 @@ zoho-mail:
 
 zoho-bigin:
     display_name: Zoho Bigin
+    nango_managed_app: true
     categories:
         - crm
     alias: zoho
@@ -48758,6 +48859,7 @@ zoho-bigin:
 
 zoho-people:
     display_name: Zoho People
+    nango_managed_app: true
     categories:
         - hr
     alias: zoho
@@ -48784,6 +48886,7 @@ zoho-people:
 
 zoho-recruit:
     display_name: Zoho Recruit
+    nango_managed_app: false
     alias: zoho
     categories:
         - ats

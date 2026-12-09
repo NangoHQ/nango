@@ -109,6 +109,16 @@ function validateProvider(providerKey: string, provider: ExtendedProvider) {
 
     const providerExistsInDocs = fs.existsSync(path.join(docsPath, providerKey, 'connect.mdx'));
 
+    const aliasTarget = provider.alias ? (providersJson[provider.alias] as { nango_managed_app?: boolean } | undefined) : undefined;
+    if (aliasTarget?.nango_managed_app && !('nango_managed_app' in provider)) {
+        console.error(
+            chalk.red('error'),
+            chalk.blue(providerKey),
+            `is an alias of "${provider.alias}", which has "nango_managed_app: true". Set "nango_managed_app" explicitly: an alias needs its own Nango-managed app`
+        );
+        error = true;
+    }
+
     if (providerExistsInDocs && !['OAUTH1', 'OAUTH2', 'OAUTH2CC'].includes(provider.auth_mode)) {
         if (!provider.docs_connect) {
             console.error(chalk.red('error'), chalk.blue(providerKey), `does not have a "docs_connect" property defined`);
