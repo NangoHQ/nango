@@ -35,8 +35,8 @@ export function getLambdaTenantIdForAgentSession(agentSessionId: string): string
 
 /** Stable `TenantId` for AWS Lambda invoke when the plan uses tenant-isolated functions (PER_TENANT). */
 export function getLambdaTenantId(nangoProps: NangoProps): string {
-    if (nangoProps.agentSessionResult) {
-        return getLambdaTenantIdForAgentSession(nangoProps.agentSessionResult.sessionId);
+    if (nangoProps.agentSession) {
+        return getLambdaTenantIdForAgentSession(nangoProps.agentSession.id);
     }
     return getLambdaTenantIdFromAccountEnv(nangoProps.team.id, nangoProps.environmentId);
 }

@@ -112,17 +112,19 @@ class AgentSessionResultNotFoundError extends SDKError {
 async function loadAgentSessionResult({
     persistClient,
     nangoProps,
-    ref
+    sessionId,
+    recordId
 }: {
     persistClient: PersistClient;
     nangoProps: NangoProps;
-    ref: NonNullable<NangoProps['agentSessionResult']>;
+    sessionId: string;
+    recordId: string;
 }): Promise<unknown> {
     const res = await persistClient.getAgentSessionResult({
         environmentId: nangoProps.environmentId,
         nangoConnectionId: nangoProps.nangoConnectionId,
-        sessionId: ref.sessionId,
-        recordId: ref.recordId
+        sessionId,
+        recordId
     });
     if (res.isErr()) {
         throw res.error;
@@ -242,8 +244,12 @@ export async function exec({
                     throw new Error('Missing exec function');
                 }
 
-                const trigger = nangoProps.agentSessionResult
-                    ? { ...codeParams, input: await loadAgentSessionResult({ persistClient, nangoProps, ref: nangoProps.agentSessionResult }) }
+                const session = nangoProps.agentSession;
+                const trigger = session?.input
+                    ? {
+                          ...codeParams,
+                          input: await loadAgentSessionResult({ persistClient, nangoProps, sessionId: session.id, recordId: session.input.recordId })
+                      }
                     : codeParams;
 
                 const output = await def.exec(functionNango as any, trigger as any);
