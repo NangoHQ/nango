@@ -380,7 +380,7 @@ export const analyticsEventCatalogue = defineCatalogue({
     'connections:connection_authorize': {
         surface: 'server',
         insight: 'Which integrations fail to connect and why, across every flow: Connect UI, the API and the dashboard',
-        fires: 'When a connection attempt ends, for the auth modes the onboarding pipeline adds (API key, basic, JWT, two-step, signature, OAuth 1/2, client credentials, MCP OAuth): a credentials request or import answers, an OAuth flow fails to start or its callback finishes, or Connect UI rejects a field for its format',
+        fires: 'When a connection attempt ends, for the auth modes the onboarding pipeline adds (API key, basic, JWT, two-step, signature, OAuth 1/2, client credentials, MCP OAuth): a credentials request answers, an OAuth flow fails to start or its callback finishes, or Connect UI rejects a field for its format',
         properties: z.object({
             ...outcome,
             provider: z.string(),

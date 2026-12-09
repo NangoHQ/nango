@@ -141,7 +141,7 @@ async function trackInvalidField({ locals, integration, field }: { locals: Reque
         return;
     }
 
-    const config = await configService.getProviderConfig(integration, environment.id);
+    const config = await configService.getIntegrationSummary(environment.id, integration);
     const provider = config ? getProvider(config.provider) : null;
     if (!config || !provider || !isTrackedAuthMode(provider.auth_mode) || !formFieldsOf(provider).has(field)) {
         return;

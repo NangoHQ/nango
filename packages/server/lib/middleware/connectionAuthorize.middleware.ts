@@ -57,7 +57,7 @@ async function record({
         return;
     }
 
-    const config = subject.providerConfigKey ? await configService.getProviderConfig(subject.providerConfigKey, subject.environment.id) : null;
+    const config = subject.providerConfigKey ? await configService.getIntegrationSummary(subject.environment.id, subject.providerConfigKey) : null;
     const provider = config ? getProvider(config.provider) : null;
     const resolvedAuthMode = provider?.auth_mode ?? subject.authMode ?? authMode;
     if (!isTrackedAuthMode(resolvedAuthMode)) {

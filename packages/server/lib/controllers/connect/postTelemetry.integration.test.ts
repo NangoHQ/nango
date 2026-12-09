@@ -111,7 +111,7 @@ describe(`POST ${endpoint}`, () => {
             await seeders.createConfigSeed(env, 'neon-telemetry', 'neon');
             const token = await getConnectSessionToken(api, apiKey.secret);
             const track = vi.spyOn(productTracking, 'track');
-            const getConfig = vi.spyOn(configService, 'getProviderConfig');
+            const getConfig = vi.spyOn(configService, 'getIntegrationSummary');
 
             const res = await api.fetch(endpoint, {
                 method: 'POST',

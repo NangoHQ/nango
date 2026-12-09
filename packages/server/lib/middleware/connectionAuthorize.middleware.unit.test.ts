@@ -14,13 +14,13 @@ interface TrackedEvent {
 }
 
 const mocks = vi.hoisted(() => ({
-    getProviderConfig: vi.fn(),
+    getIntegrationSummary: vi.fn(),
     getProvider: vi.fn(),
     track: vi.fn<(event: TrackedEvent) => void>()
 }));
 
 vi.mock('@nangohq/shared', () => ({
-    configService: { getProviderConfig: mocks.getProviderConfig },
+    configService: { getIntegrationSummary: mocks.getIntegrationSummary },
     getProvider: mocks.getProvider,
     productTracking: { track: mocks.track }
 }));
@@ -70,7 +70,7 @@ async function respond({
 describe('trackConnectionAuthorize', () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        mocks.getProviderConfig.mockResolvedValue({ provider: 'acme', unique_key: 'my-api' });
+        mocks.getIntegrationSummary.mockResolvedValue({ provider: 'acme', display_name: null });
         mocks.getProvider.mockReturnValue({ auth_mode: 'API_KEY', proxy: { verification: { method: 'GET', endpoints: ['/me'] } } });
     });
 
@@ -124,7 +124,7 @@ describe('trackConnectionAuthorize', () => {
     });
 
     it('still records an unknown integration, with the provider unknown', async () => {
-        mocks.getProviderConfig.mockResolvedValue(null);
+        mocks.getIntegrationSummary.mockResolvedValue(null);
 
         const event = await respond({ status: 404, body: { error: { code: 'unknown_provider_config' } } });
 
@@ -146,7 +146,7 @@ describe('trackConnectionAuthorize', () => {
         res.emit('finish');
         await vi.waitFor(() => expect(mocks.track).toHaveBeenCalled());
 
-        expect(mocks.getProviderConfig).toHaveBeenCalledWith('my-api', environment.id);
+        expect(mocks.getIntegrationSummary).toHaveBeenCalledWith(environment.id, 'my-api');
         expect(trackedEvent().eventProperties).toMatchObject({ provider: 'acme', error_code: 'generic_error_support' });
     });
 
@@ -196,7 +196,7 @@ describe('trackConnectionAuthorize', () => {
         const oauthAttempt = { account, environment, providerConfigKey: 'my-oauth', authMode: 'OAUTH2', isConnectSession: true };
 
         beforeEach(() => {
-            mocks.getProviderConfig.mockResolvedValue({ provider: 'acme-oauth', unique_key: 'my-oauth' });
+            mocks.getIntegrationSummary.mockResolvedValue({ provider: 'acme-oauth', display_name: null });
             mocks.getProvider.mockReturnValue({ auth_mode: 'OAUTH2' });
         });
 
@@ -213,7 +213,7 @@ describe('trackConnectionAuthorize', () => {
             await vi.waitFor(() => expect(mocks.track).toHaveBeenCalled());
 
             const event = trackedEvent();
-            expect(mocks.getProviderConfig).toHaveBeenCalledWith('my-oauth', environment.id);
+            expect(mocks.getIntegrationSummary).toHaveBeenCalledWith(environment.id, 'my-oauth');
             expect(event).toMatchObject({
                 team: account,
                 environment,
