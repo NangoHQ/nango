@@ -169,6 +169,38 @@ describe('exec in transform mode', () => {
         expect(error.payload).toEqual({ name: 'Error', message: 'boom' });
     });
 
+    it('does not let what the code throws describe itself', async () => {
+        const error = await failure(`
+            const forged = { split: () => forged, filter: () => forged, map: () => forged, slice: () => ['forged'] };
+            throw { message: 'boom', toJSON: () => ({ name: 'Forged', message: 'forged', stack: forged }) };
+        `);
+
+        expect(error.type).toBe('script_internal_error');
+        expect(error.payload).toEqual({ name: 'Error', message: 'boom' });
+    });
+
+    it('does not show the code a function or receiver from outside its context', async () => {
+        const res = await run(`
+            let frames = [];
+            Error.stackTraceLimit = 200;
+            Error.prepareStackTrace = (_error, sites) => {
+                frames = sites.map((site) => {
+                    const fn = site.getFunction();
+                    const self = site.getThis();
+                    const outside = (value) => (typeof value === 'function' || (typeof value === 'object' && value !== null)) && !(value instanceof Object);
+                    return outside(fn) || outside(self);
+                });
+                return '';
+            };
+            void new Error('probe').stack;
+            return { frames: frames.length, outside: frames.filter(Boolean).length };
+        `);
+
+        const output = res.unwrap().output as { frames: number; outside: number };
+        expect(output.frames).toBeGreaterThan(3);
+        expect(output.outside).toBe(0);
+    });
+
     it.each([
         ['thrown value', `throw { get message() { while (true) {} } };`],
         ['returned value', `return { toJSON() { while (true) {} } };`],
