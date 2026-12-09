@@ -407,6 +407,10 @@ function parseFrontmatter(content: string): Frontmatter {
     return data ?? {};
 }
 
+/**
+ * Replaces each `<Name />` tag of an imported `/snippets/*.mdx` file with that file's content, so the snippet's text shows up in llms-full.txt.
+ * Throws if a snippet is used with props or children, since those can't be inlined as plain text.
+ */
 async function inlineSnippets(content: string): Promise<string> {
     let inlined = content;
     for (const match of content.matchAll(/^import\s+(?<name>\w+)\s+from\s+['"](?<snippet>\/snippets\/[^'"]+\.mdx)['"];?\s*$/gm)) {
