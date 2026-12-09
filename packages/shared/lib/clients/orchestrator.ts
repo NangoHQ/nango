@@ -23,6 +23,7 @@ import type { Config as ProviderConfig } from '../models/Provider.js';
 import type { LogContext, LogContextGetter, LogContextOrigin } from '@nangohq/logs';
 import type {
     ExecuteActionProps,
+    ExecuteActionReturn,
     ExecuteAsyncReturn,
     ExecuteFunctionProps,
     ExecuteFunctionReturn,
@@ -82,7 +83,7 @@ export interface OrchestratorClientInterface {
     recurring(props: RecurringProps): Promise<Result<{ scheduleId: string }>>;
     recurring(props: RecurringProps[]): Promise<Result<{ scheduleIds: string[] }>>;
     deleteSchedules({ scheduleNames }: { scheduleNames: string[] }): Promise<VoidReturn>;
-    executeAction(props: ExecuteActionProps): Promise<ExecuteReturn>;
+    executeAction(props: ExecuteActionProps): Promise<ExecuteActionReturn>;
     executeActionAsync(props: ExecuteActionProps): Promise<ExecuteAsyncReturn>;
     executeFunction(props: ExecuteFunctionProps): Promise<ExecuteFunctionReturn>;
     executeWebhook(props: ExecuteWebhookProps): Promise<ExecuteReturn>;
@@ -346,10 +347,10 @@ export class Orchestrator {
             }
 
             void logCtx.enrichOperation({
-                meta: { truncated_response: envs.NANGO_LOG_FUNCTION_OUTPUT ? JSON.stringify(res.value)?.slice(0, 100) : 'REDACTED' }
+                meta: { truncated_response: envs.NANGO_LOG_FUNCTION_OUTPUT ? JSON.stringify(res.value.output)?.slice(0, 100) : 'REDACTED' }
             });
 
-            return Ok({ data: res.value as T });
+            return Ok({ data: res.value.output as T });
         } catch (err) {
             let formattedError: NangoError;
             if (err instanceof NangoError) {

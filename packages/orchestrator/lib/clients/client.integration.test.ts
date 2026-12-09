@@ -284,7 +284,51 @@ describe('OrchestratorClient', async () => {
                         async: false
                     }
                 });
-                expect(res.unwrap()).toEqual(output);
+                expect(res.unwrap()).toStrictEqual({ output, debounced: false });
+            } finally {
+                processor.stop();
+            }
+        });
+        it.each([
+            { outcome: 'output', succeeds: true },
+            { outcome: 'error', succeeds: false }
+        ])('should return the $outcome of the first call when the debounce key is repeated', async ({ succeeds }) => {
+            const groupKey = nanoid();
+            const debounce = { key: nanoid(), ttlMs: 60_000 };
+            const result = { count: 9 };
+            let processed = 0;
+            const processor = new MockProcessor({
+                groupKey,
+                process: async (task) => {
+                    processed++;
+                    await (succeeds ? scheduler.succeed({ taskId: task.id, output: result }) : scheduler.fail({ taskId: task.id, error: result }));
+                }
+            });
+            const execute = () =>
+                client.executeAction({
+                    name: nanoid(),
+                    group: { key: groupKey, maxConcurrency: 0 },
+                    debounce,
+                    args: {
+                        actionName: 'Action',
+                        connection: { id: 1234, connection_id: 'C', provider_config_key: 'P', environment_id: 5678 },
+                        activityLogId: '9876',
+                        input: { foo: 'bar' },
+                        async: false
+                    }
+                });
+            try {
+                const first = await execute();
+                const repeat = await execute();
+
+                if (succeeds) {
+                    expect(first.unwrap()).toStrictEqual({ output: result, debounced: false });
+                    expect(repeat.unwrap()).toStrictEqual({ output: result, debounced: true });
+                } else {
+                    expect(first.isErr() && first.error).toMatchObject({ name: 'task_failed_error', payload: result, debounced: false });
+                    expect(repeat.isErr() && repeat.error).toMatchObject({ name: 'task_failed_error', payload: result, debounced: true });
+                }
+                expect(processed).toBe(1);
             } finally {
                 processor.stop();
             }

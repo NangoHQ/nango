@@ -249,7 +249,10 @@ describe('OrchestratorClient executeFunction', () => {
         const fetchMock = vi
             .fn()
             .mockResolvedValueOnce(
-                new Response(JSON.stringify({ taskId: 'task-1', retryKey: 'retry-key-1' }), { status: 200, headers: { 'content-type': 'application/json' } })
+                new Response(JSON.stringify({ taskId: 'task-1', retryKey: 'retry-key-1', debounced: false }), {
+                    status: 200,
+                    headers: { 'content-type': 'application/json' }
+                })
             )
             .mockResolvedValueOnce(
                 new Response(JSON.stringify({ state: 'SUCCEEDED', output: { ok: true } }), { status: 200, headers: { 'content-type': 'application/json' } })
@@ -261,7 +264,7 @@ describe('OrchestratorClient executeFunction', () => {
 
         expect(res.isOk()).toBe(true);
         if (res.isOk()) {
-            expect(res.value).toEqual({ kind: 'completed', output: { ok: true } });
+            expect(res.value).toEqual({ kind: 'completed', output: { ok: true }, debounced: false });
         }
 
         const [url, init] = fetchMock.mock.calls[0] as [string, { body: string }];
@@ -296,6 +299,84 @@ describe('OrchestratorClient executeFunction', () => {
         expect(body.args).toMatchObject({ type: 'function', functionUuid: '11111111-1111-4111-8111-111111111111', async: true });
         expect(body.retry).toEqual({ count: 0, max: 2 });
         expect(body.timeoutSettingsInSecs).toEqual({ createdToStarted: 24 * 60 * 60, startedToCompleted: 15 * 60, heartbeat: 2 * 60 });
+    });
+
+    it.each([
+        { state: 'SUCCEEDED', expected: { isOk: true, value: { kind: 'completed', output: { ok: true }, debounced: true } } },
+        { state: 'FAILED', expected: { isOk: false, error: { name: 'task_failed_error', payload: { ok: true }, debounced: true } } }
+    ])('sends the debounce key and reports a reused task that $state', async ({ state, expected }) => {
+        const fetchMock = vi
+            .fn()
+            .mockResolvedValueOnce(jsonResponse({ taskId: 'task-1', retryKey: 'retry-key-1', debounced: true }))
+            .mockResolvedValueOnce(jsonResponse({ state, output: { ok: true } }));
+        vi.stubGlobal('fetch', fetchMock);
+        const debounce = { key: 'debounce-key', ttlMs: 60_000 };
+
+        const client = new OrchestratorClient({ baseUrl: 'http://orchestrator.test' });
+        const res = await client.executeFunction({ ...buildFunctionProps(false), retry: { count: 0, max: 0 }, debounce });
+
+        expect({ isOk: res.isOk(), ...(res.isOk() ? { value: res.value } : { error: res.error }) }).toMatchObject(expected);
+        const [, init] = fetchMock.mock.calls[0] as [string, { body: string }];
+        expect(JSON.parse(init.body).debounce).toStrictEqual(debounce);
+    });
+
+    it.each([
+        { reason: 'an asynchronous function', props: { ...buildFunctionProps(true), retry: { count: 0, max: 0 } } },
+        { reason: 'a function with retries', props: { ...buildFunctionProps(false), retry: { count: 0, max: 1 } } }
+    ])('does not create a task for $reason with a debounce key', async ({ props }) => {
+        const fetchMock = vi.fn();
+        vi.stubGlobal('fetch', fetchMock);
+
+        const client = new OrchestratorClient({ baseUrl: 'http://orchestrator.test' });
+        const res = await client.executeFunction({ ...props, debounce: { key: 'debounce-key', ttlMs: 60_000 } });
+
+        expect(res.isErr() && res.error.name).toBe('not_implemented');
+        expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('does not create a task for an action with retries and a debounce key', async () => {
+        const fetchMock = vi.fn();
+        vi.stubGlobal('fetch', fetchMock);
+
+        const client = new OrchestratorClient({ baseUrl: 'http://orchestrator.test' });
+        const res = await client.executeAction({
+            name: 'action-task-1',
+            group: { key: 'group', maxConcurrency: 0 },
+            retry: { count: 0, max: 1 },
+            debounce: { key: 'debounce-key', ttlMs: 60_000 },
+            args: {
+                actionName: 'action',
+                connection: { id: 123, connection_id: 'connection-1', provider_config_key: 'provider-config-key-1', environment_id: 456 },
+                activityLogId: 'activity-log-1',
+                input: {},
+                async: false
+            }
+        });
+
+        expect(res.isErr() && res.error.name).toBe('not_implemented');
+        expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('does not create a task for an asynchronous action with a debounce key', async () => {
+        const fetchMock = vi.fn();
+        vi.stubGlobal('fetch', fetchMock);
+
+        const client = new OrchestratorClient({ baseUrl: 'http://orchestrator.test' });
+        const res = await client.executeActionAsync({
+            name: 'action-task-1',
+            group: { key: 'group', maxConcurrency: 0 },
+            debounce: { key: 'debounce-key', ttlMs: 60_000 },
+            args: {
+                actionName: 'action',
+                connection: { id: 123, connection_id: 'connection-1', provider_config_key: 'provider-config-key-1', environment_id: 456 },
+                activityLogId: 'activity-log-1',
+                input: {},
+                async: true
+            }
+        });
+
+        expect(res.isErr() && res.error.name).toBe('not_implemented');
+        expect(fetchMock).not.toHaveBeenCalled();
     });
 });
 
@@ -485,3 +566,7 @@ describe('OrchestratorClient executeWebhook', () => {
         expect(fetchMock).toHaveBeenCalledOnce();
     });
 });
+
+function jsonResponse(body: unknown): Response {
+    return new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
+}

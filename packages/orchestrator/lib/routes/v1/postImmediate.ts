@@ -157,6 +157,9 @@ const handler = (scheduler: Scheduler, rateLimiter: SlidingWindowRateLimiter) =>
             res.status(500).json({ error: { code: 'immediate_failed', message: task.error.message } });
             return;
         }
+        if (task.value.debounced) {
+            metrics.increment(metrics.Types.ORCH_TASKS_DEBOUNCED, 1, { primitive: res.locals.parsedBody.args.type });
+        }
         res.status(200).json({ taskId: task.value.task.id, retryKey: task.value.task.retryKey!, debounced: task.value.debounced });
         return;
     };

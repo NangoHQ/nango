@@ -142,9 +142,12 @@ describe('immediate routes', () => {
     });
 
     it('creates a task without debounce when none is sent', async () => {
+        const spy = (metricsSpy = vi.spyOn(metrics, 'increment').mockImplementation(() => {}));
+
         const response = await post('/v1/immediate', buildTask('no-debounce'));
 
         expect(response.status).toBe(200);
+        expect(spy).not.toHaveBeenCalled();
         await expect(response.json()).resolves.toStrictEqual({ taskId: 'task-no-debounce', retryKey: 'retry-no-debounce', debounced: false });
         expect(immediate).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ name: 'no-debounce' }), { debounce: undefined });
     });
@@ -152,10 +155,12 @@ describe('immediate routes', () => {
     it('passes the debounce key to the scheduler and returns the task that holds it', async () => {
         immediate.mockResolvedValueOnce(Ok({ task: { id: 'task-first', retryKey: 'retry-first' }, debounced: true }));
         const debounce = { key: 'debounce-key', ttlMs: 60_000 };
+        const spy = (metricsSpy = vi.spyOn(metrics, 'increment').mockImplementation(() => {}));
 
         const response = await post('/v1/immediate', { ...buildTask('repeat'), debounce });
 
         expect(response.status).toBe(200);
+        expect(spy).toHaveBeenCalledExactlyOnceWith(metrics.Types.ORCH_TASKS_DEBOUNCED, 1, { primitive: 'action' });
         await expect(response.json()).resolves.toStrictEqual({ taskId: 'task-first', retryKey: 'retry-first', debounced: true });
         expect(immediate).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ name: 'repeat' }), { debounce });
     });

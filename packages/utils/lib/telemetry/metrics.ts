@@ -104,6 +104,7 @@ export enum Types {
     WEBHOOK_DISPATCH_THROTTLE_MS = 'nango.webhook.dispatch_queue.throttle_ms',
 
     ORCH_TASKS_CREATED = 'nango.orch.tasks.created',
+    ORCH_TASKS_DEBOUNCED = 'nango.orch.tasks.debounced',
     ORCH_TASKS_DROPPED = 'nango.orch.tasks.dropped',
     ORCH_TASKS_REJECTED = 'nango.orch.tasks.rejected',
     ORCH_TASKS_STARTED = 'nango.orch.tasks.started',
