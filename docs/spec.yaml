@@ -2924,9 +2924,11 @@ paths:
                         application/json:
                             schema:
                                 type: object
+                                required: [error]
                                 properties:
                                     error:
                                         type: object
+                                        required: [code, message, original]
                                         properties:
                                             code:
                                                 type: string
@@ -2936,6 +2938,7 @@ paths:
                                             original:
                                                 type: object
                                                 description: The first call that used the key.
+                                                required: [status]
                                                 properties:
                                                     status:
                                                         type: string
