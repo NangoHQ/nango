@@ -20,15 +20,17 @@ Each Teamcenter deployment has its own host, so every connection stores the host
     Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your Teamcenter host, username, and password. Later, you'll let your users do the same directly from your app.
     </Step>
     <Step title="Call the Siemens Teamcenter API" id="call-teamcenter-api">
-    Let's make your first request to the Teamcenter JSON REST services endpoint. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    Let's make your first request: fetch the current session's user and group. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
     <Tabs>
         <Tab title="cURL">
 
             ```bash
-            curl "https://api.nango.dev/proxy/tc/JsonRestServices" \
+            curl -X POST "https://api.nango.dev/proxy/tc/JsonRestServices/Core-2007-01-Session/getTCSessionInfo" \
               -H "Authorization: Bearer <NANGO-API-KEY>" \
               -H "Provider-Config-Key: <INTEGRATION-ID>" \
-              -H "Connection-Id: <CONNECTION-ID>"
+              -H "Connection-Id: <CONNECTION-ID>" \
+              -H "Content-Type: application/json" \
+              -d '{"header": {"state": {}, "policy": {}}, "body": {}}'
             ```
 
         </Tab>
@@ -42,10 +44,11 @@ Each Teamcenter deployment has its own host, so every connection stores the host
 
         const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
 
-        const res = await nango.get({
-            endpoint: '/tc/JsonRestServices',
+        const res = await nango.post({
+            endpoint: '/tc/JsonRestServices/Core-2007-01-Session/getTCSessionInfo',
             providerConfigKey: '<INTEGRATION-ID>',
-            connectionId: '<CONNECTION-ID>'
+            connectionId: '<CONNECTION-ID>',
+            data: { header: { state: {}, policy: {} }, body: {} }
         });
 
         console.log(res.data);
@@ -53,7 +56,7 @@ Each Teamcenter deployment has its own host, so every connection stores the host
         </Tab>
     </Tabs>
 
-    Paths are relative to `https://<TEAMCENTER-HOST>` and start with `/tc/JsonRestServices`, followed by the service and operation, as in `/tc/JsonRestServices/Core-2011-06-Session/login`.
+    Paths are relative to `https://<TEAMCENTER-HOST>` and start with `/tc/JsonRestServices`, followed by the service and operation. Operations are `POST` requests with a JSON body made of a `header` and a `body`.
 
     Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
 
