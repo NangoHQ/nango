@@ -5,10 +5,9 @@ import { Err, Ok } from '@nangohq/utils';
 
 import { ActionExecutionError } from '../../../../services/action.service.js';
 import { buildSessionTools, executeInputSchema } from '../../../../services/agentSessionToolCatalog.service/index.js';
-import { McpActionInputError } from '../../../mcp/actions/execute.js';
 import { InternalMcpError, PublicMcpError } from '../../../mcp/utils.js';
 
-import type * as actionService from '../../../mcp/actions/execute.js';
+import type * as actionService from '../../../../services/action.service.js';
 import type { AgentSessionMcpContext } from '../sessionTool.js';
 import type * as NangoShared from '@nangohq/shared';
 import type { FunctionInvokeError, ResolvedTool } from '@nangohq/shared';
@@ -25,9 +24,9 @@ import type {
 import type { Result } from '@nangohq/utils';
 
 const executeAction = vi.fn();
-vi.mock('../../../mcp/actions/execute.js', async (importOriginal) => ({
+vi.mock('../../../../services/action.service.js', async (importOriginal) => ({
     ...(await importOriginal<typeof actionService>()),
-    executeMcpAction: (...args: unknown[]) => executeAction(...args)
+    executeAction: (...args: unknown[]) => executeAction(...args)
 }));
 
 const invokeFunction = vi.fn();
@@ -532,7 +531,15 @@ describe('executeSessionTool', () => {
     });
 
     it('returns invalid action input as a correctable error', async () => {
-        executeAction.mockResolvedValue({ logCtx: undefined, result: Err(new McpActionInputError()) });
+        executeAction.mockResolvedValue({
+            logCtx: undefined,
+            result: Err(
+                new ActionExecutionError({
+                    code: 'invalid_input',
+                    message: 'Invalid input: input must not be a string. Pass a JSON value matching the input schema.'
+                })
+            )
+        });
         const result = await execute('read_doc', { input: '{"id":"1"}' });
         expect(codeOf(result)).toBe('invalid_input');
         expect(errorOf(result).message).toMatch(/rejected its input: input must not be a string\. Correct the input and call it again\.$/);

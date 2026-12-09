@@ -4,6 +4,7 @@ import { Err, Ok, truncateJson } from '@nangohq/utils';
 
 import { envs } from '../env.js';
 import { getOrchestrator } from '../utils/utils.js';
+import { expectsStructuredInput } from './actionInputSchema.js';
 
 import type { LogContextOrigin } from '@nangohq/logs';
 import type { NangoError } from '@nangohq/shared';
@@ -12,7 +13,14 @@ import type { Span } from 'dd-trace';
 
 export type ActionExecutionSuccess = AsyncActionResponse | { data: unknown };
 
-export type ActionExecutionErrorCode = 'unknown_connection' | 'unknown_provider' | 'unknown_action' | 'disabled_action' | 'action_failed' | 'internal_error';
+export type ActionExecutionErrorCode =
+    | 'unknown_connection'
+    | 'unknown_provider'
+    | 'unknown_action'
+    | 'disabled_action'
+    | 'invalid_input'
+    | 'action_failed'
+    | 'internal_error';
 
 export class ActionExecutionError extends Error {
     readonly code: ActionExecutionErrorCode;
@@ -48,6 +56,7 @@ export async function executeAction({
     providerConfigKey,
     actionName,
     input,
+    rejectStringInput,
     isAsync,
     retryMax,
     span,
@@ -60,6 +69,8 @@ export async function executeAction({
     providerConfigKey: string;
     actionName: string;
     input?: unknown;
+    /** For MCP callers, where a string sent to an action that takes an object or an array is a JSON-encoding mistake. */
+    rejectStringInput?: boolean | undefined;
     isAsync: boolean;
     retryMax: number;
     span: Span;
@@ -95,6 +106,20 @@ export async function executeAction({
                 functionSource,
                 functionVersion,
                 result: Err(new ActionExecutionError({ code: 'disabled_action', message: 'The action is disabled' }))
+            };
+        }
+
+        if (rejectStringInput && typeof input === 'string' && expectsStructuredInput(resolved)) {
+            return {
+                logCtx,
+                functionSource,
+                functionVersion,
+                result: Err(
+                    new ActionExecutionError({
+                        code: 'invalid_input',
+                        message: 'Invalid input: input must not be a string. Pass a JSON value matching the input schema.'
+                    })
+                )
             };
         }
 
