@@ -42946,6 +42946,7 @@ teamcenter:
                 group: ''
     token_headers:
         content-type: application/json
+    token_expires_in_ms: 1500000
     token_response:
         token: serverInfo.TcServerID
     token_response_headers:
