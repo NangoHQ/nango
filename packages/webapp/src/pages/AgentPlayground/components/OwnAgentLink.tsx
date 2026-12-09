@@ -50,23 +50,23 @@ export const OwnAgentLink: React.FC<{ env: string; destination: OwnAgentLinkDest
     onDismiss
 }) => {
     return (
-        <div className="flex min-h-7 shrink-0 items-center gap-2 px-1 pb-2 text-body-medium-regular text-text-secondary motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500">
+        <div className="flex min-h-8 shrink-0 items-center gap-2 px-1 pb-2 type-text-regular-sm text-text-secondary motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500">
             <SquareTerminal className="size-4 shrink-0" aria-hidden />
             <span className="min-w-0 truncate">Add Nango to your own agent</span>
             <span className="ml-auto shrink-0 pl-2">
                 {destination === 'getting_started' ? (
-                    <ButtonLink to={`/${env}/getting-started`} variant="ghost" size="sm" onClick={onClick}>
+                    <ButtonLink to={`/${env}/getting-started`} variant="ghost" size="md" onClick={onClick}>
                         Set it up
                         <ArrowRight />
                     </ButtonLink>
                 ) : (
                     <span className="flex items-center">
-                        <ButtonLink to={AGENT_SESSIONS_DOCS_URL} target="_blank" rel="noreferrer" variant="ghost" size="sm" onClick={onClick}>
+                        <ButtonLink to={AGENT_SESSIONS_DOCS_URL} target="_blank" rel="noreferrer" variant="ghost" size="md" onClick={onClick}>
                             Read the docs
                             <ArrowUpRight />
                         </ButtonLink>
-                        <span className="mr-1 ml-px h-4 w-px bg-border-default" aria-hidden />
-                        <IconButton variant="ghost" size="sm" label="Dismiss" onClick={onDismiss}>
+                        <span className="mr-1 h-4 w-px bg-border-default" aria-hidden />
+                        <IconButton variant="ghost" size="md" label="Dismiss" onClick={onDismiss}>
                             <X />
                         </IconButton>
                     </span>
