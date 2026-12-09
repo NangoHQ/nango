@@ -1,0 +1,85 @@
+---
+title: 'Siemens Teamcenter'
+sidebarTitle: 'Siemens Teamcenter'
+description: 'Integrate your application with the Siemens Teamcenter API'
+---
+
+## 🚀 Quickstart
+
+Connect to Siemens Teamcenter with Nango and see data flow in 2 minutes.
+
+<Note>
+Each Teamcenter deployment has its own host, so every connection stores the host of the customer's Teamcenter web tier. Nango logs in with the user's Teamcenter username and password and sends the session cookie on every request.
+</Note>
+
+<Steps>
+    <Step title="Create the integration" id="create-integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _Siemens Teamcenter_.
+    </Step>
+    <Step title="Authorize Siemens Teamcenter" id="authorize-teamcenter">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your Teamcenter host, username, and password. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step title="Call the Siemens Teamcenter API" id="call-teamcenter-api">
+    Let's make your first request to the Teamcenter JSON REST services endpoint. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/tc/JsonRestServices" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/tc/JsonRestServices',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Paths are relative to `https://<TEAMCENTER-HOST>` and start with `/tc/JsonRestServices`, followed by the service and operation, as in `/tc/JsonRestServices/Core-2011-06-Session/login`.
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step title="Implement Nango in your app" id="implement-nango">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Siemens Teamcenter integration guides
+
+Nango maintained guides for common use cases.
+
+- [How do I link my account?](/api-integrations/teamcenter/connect)  
+Find your Teamcenter host and connect with your Teamcenter username and password
+
+Official docs: [Teamcenter Services Reference](https://docs.plm.automation.siemens.com/data_services/resources/tc/12/tcrefs/custom/en_US/services_reference/Help.html)
+
+## 🧩 Pre-built syncs & tools for Siemens Teamcenter
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/teamcenter/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---

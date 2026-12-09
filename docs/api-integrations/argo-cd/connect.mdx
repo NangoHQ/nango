@@ -1,0 +1,59 @@
+---
+title: 'Argo CD - How do I link my account?'
+sidebarTitle: 'Argo CD'
+---
+
+## Overview
+
+To authenticate with Argo CD, you need:
+
+1. **Argo CD Server Host** — the hostname of your Argo CD server.
+2. **API Token** — a token generated for an Argo CD account or project role.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- An Argo CD server installed on your Kubernetes cluster. Argo CD is open source and self-hosted: see [Getting started](https://argo-cd.readthedocs.io/en/stable/getting_started/).
+- Admin access to the server: you need to edit the `argocd-cm` and `argocd-rbac-cm` ConfigMaps and run the [argocd CLI](https://argo-cd.readthedocs.io/en/stable/cli_installation/).
+
+### Step 1: Find your Argo CD server host
+
+Your server host is the hostname you open the Argo CD UI at, for example `argocd.example.com`. Enter it without `https://` or a path.
+
+### Step 2: Generate an API token
+
+The recommended token for API access belongs to a local account with the `apiKey` capability ([user management](https://argo-cd.readthedocs.io/en/stable/operator-manual/user-management/)).
+
+1. In the `argocd-cm` ConfigMap, add a local account with the `apiKey` capability, for example:
+
+    ```yaml
+    data:
+      accounts.nango: apiKey
+    ```
+
+2. In the `argocd-rbac-cm` ConfigMap, give the account the permissions your integration needs. For example, `g, nango, role:readonly` grants read-only access to all resources ([RBAC](https://argo-cd.readthedocs.io/en/stable/operator-manual/rbac/)).
+3. Log in with `argocd login <ARGOCD_SERVER>`, then generate the token:
+
+    ```bash
+    argocd account generate-token --account nango
+    ```
+
+    Without `--expires-in`, the token never expires. Add `--expires-in` (for example `--expires-in 24h`) for a token that expires.
+
+4. Copy the token the command prints.
+
+You can also use a project role token (`argocd proj role create-token <project> <role>`). It is scoped to that project's policies and cannot reach other projects.
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Argo CD.
+2. Enter your server host from Step 1 in the **Argo CD Server Host** field.
+3. Paste the token from Step 2 into the **API Token** field.
+4. Submit the form.
+
+Nango checks the token against your server when you submit the form and rejects a wrong one.
+
+<img src="/api-integrations/argo-cd/form.png" alt="Argo CD Connect UI form with the Argo CD Server Host and API Token fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to Argo CD.

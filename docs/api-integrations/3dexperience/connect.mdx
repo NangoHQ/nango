@@ -1,0 +1,48 @@
+---
+title: 'Dassault 3DEXPERIENCE - How do I link my account?'
+sidebarTitle: 'Dassault 3DEXPERIENCE'
+---
+
+## Overview
+
+To authenticate with Dassault 3DEXPERIENCE, you need:
+
+1. **Agent ID** — the ID of an integration agent created in the Agent Management widget.
+2. **Agent Password** — the password generated with that agent.
+3. **3DSpace Host** — the host of your tenant's 3DSpace service.
+4. **Tenant ID** — your 3DEXPERIENCE tenant ID.
+
+This guide will show you how to find each of them.
+
+### Prerequisites
+
+- A 3DEXPERIENCE platform on the cloud. Integration agents are only available on-cloud.
+- A user with the **Enterprise Integration Architect (PFI)** role, who creates the agent.
+- A non-administrator 3DEXPERIENCE user who holds the licenses for the web services you want to call. Calls made with the agent run as this user.
+
+### Step 1: Create an agent
+
+1. Sign in to your 3DEXPERIENCE platform as a user with the PFI role.
+2. Open the **Agent Management** widget and select **+** to create a new agent.
+3. Enter an **Agent Name** and the **Allowed Passport User**: the non-administrator user from the prerequisites. The username must match that user's login exactly.
+4. Click **Generate**.
+5. Copy the **Agent ID** and **Agent Password** and store them securely.
+
+<Tip>3DEXPERIENCE shows the Agent Password only once. If you lose it, regenerate it in the Agent Management widget.</Tip>
+
+### Step 2: Find your 3DSpace host and tenant ID
+
+1. In the **Agent Management** widget, open the **Available Services** tab. It lists the base URLs of the web services on the cloud instance where you created the agent.
+2. Find the 3DSpace URL and copy only its host, without `https://` or any path, for example `r1132100503382-eu1-space.3dexperience.3ds.com`. This is your **3DSpace Host**.
+3. Your **Tenant ID** is the platform ID at the start of that host, for example `R1132100503382`.
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Dassault 3DEXPERIENCE.
+2. Enter your **3DSpace Host** and **Tenant ID** from Step 2.
+3. Enter your **Agent ID** and **Agent Password** from Step 1.
+4. Submit the form.
+
+<img src="/api-integrations/3dexperience/form.png" alt="Nango Connect UI form for Dassault 3DEXPERIENCE with the 3DSpace Host, Tenant ID, Agent ID and Agent Password fields" style={{maxWidth: "450px" }}/>
+
+The connection is saved without checking the credentials. If the Agent ID or Agent Password is wrong, the first API request returns an authentication error.
