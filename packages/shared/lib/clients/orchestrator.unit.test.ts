@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { Err, Ok } from '@nangohq/utils';
 
-import { NangoError } from '../utils/error.js';
 import { Orchestrator } from './orchestrator.js';
 
 import type { CallerDebounce, OrchestratorClientInterface } from './orchestrator.js';
@@ -122,13 +121,19 @@ describe('Orchestrator debounce', () => {
         },
         {
             outcome: 'failed',
-            result: Err({ name: 'task_failed_error', message: 'failed', payload: { message: 'boom' }, debounced: true, completedAt }),
-            repeated: { status: 'failed', completedAt, error: expect.any(NangoError) }
+            result: Err({
+                name: 'task_failed_error',
+                message: 'failed',
+                payload: { type: 'function_execution_failure', payload: { reason: 'boom' } },
+                debounced: true,
+                completedAt
+            }),
+            repeated: { status: 'failed', completedAt, error: expect.objectContaining({ type: 'function_execution_failure', payload: { reason: 'boom' } }) }
         },
         {
             outcome: 'expired',
             result: Err({ name: 'task_expired_error', message: 'expired', payload: null, debounced: true, completedAt }),
-            repeated: { status: 'failed', completedAt, error: expect.any(NangoError) }
+            repeated: { status: 'failed', completedAt, error: expect.objectContaining({ type: 'function_failure', payload: { error: 'expired' } }) }
         }
     ])('reports the first call when it $outcome', async ({ result, repeated }) => {
         const res = await invoke(vi.fn().mockResolvedValue(result), { key: 'caller-key', ttlMs: 60_000 });
