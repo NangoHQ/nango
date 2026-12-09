@@ -15,9 +15,12 @@ async function isOwnedBy(stripe: ReturnType<typeof getStripe>, paymentMethodId: 
         const paymentMethod = await stripe.paymentMethods.retrieve(paymentMethodId);
         const owner = typeof paymentMethod.customer === 'string' ? paymentMethod.customer : paymentMethod.customer?.id;
         return owner === customerId;
-    } catch {
-        // Stripe throws for an unknown ID: treat it as not owned.
-        return false;
+    } catch (err) {
+        // An unknown ID is treated as not owned. Any other Stripe failure is a real error.
+        if (err instanceof Error && 'code' in err && err.code === 'resource_missing') {
+            return false;
+        }
+        throw err;
     }
 }
 
