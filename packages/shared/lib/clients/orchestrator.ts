@@ -71,14 +71,19 @@ export type RepeatedExecution =
 const failedTaskErrors = new Set(['task_failed_error', 'task_expired_error', 'task_cancelled_error']);
 const runningTaskErrors = new Set(['task_in_progress_error', 'timeout']);
 
-function repeatedExecutionFromError(err: ClientError): RepeatedExecution | null {
-    if (!err.debounced) {
+function repeatedExecution(
+    res: Result<{ output: JsonValue; debounced: boolean; completedAt: string } | { kind: 'scheduled' }, ClientError>
+): RepeatedExecution | null {
+    if (res.isOk()) {
+        return 'debounced' in res.value && res.value.debounced ? { status: 'succeeded', completedAt: res.value.completedAt, output: res.value.output } : null;
+    }
+    if (!res.error.debounced) {
         return null;
     }
-    if (failedTaskErrors.has(err.name)) {
-        return { status: 'failed', completedAt: err.completedAt, error: err.payload };
+    if (failedTaskErrors.has(res.error.name)) {
+        return { status: 'failed', completedAt: res.error.completedAt, error: res.error.payload };
     }
-    return runningTaskErrors.has(err.name) ? { status: 'running' } : null;
+    return runningTaskErrors.has(res.error.name) ? { status: 'running' } : null;
 }
 
 export interface RecordsServiceInterface {
@@ -234,11 +239,11 @@ export class Orchestrator {
                 }),
                 args
             });
+            const repeated = repeatedExecution(res);
+            if (repeated) {
+                return Ok({ repeated });
+            }
             if (res.isErr()) {
-                const repeated = repeatedExecutionFromError(res.error);
-                if (repeated) {
-                    return Ok({ repeated });
-                }
                 if (async) {
                     throw res.error;
                 }
@@ -262,10 +267,6 @@ export class Orchestrator {
                     id: res.value.retryKey,
                     statusUrl: `/connections/${encodeURIComponent(connection.connection_id)}/functions/${functionUuid}/invocations/${res.value.retryKey}`
                 });
-            }
-
-            if (res.value.debounced) {
-                return Ok({ repeated: { status: 'succeeded', completedAt: res.value.completedAt, output: res.value.output } });
             }
 
             void logCtx.enrichOperation({
@@ -381,13 +382,9 @@ export class Orchestrator {
                 }),
                 args
             });
-            if (actionResult.isErr()) {
-                const repeated = repeatedExecutionFromError(actionResult.error);
-                if (repeated) {
-                    return Ok({ repeated });
-                }
-            } else if (actionResult.value.debounced) {
-                return Ok({ repeated: { status: 'succeeded', completedAt: actionResult.value.completedAt, output: actionResult.value.output } });
+            const repeated = repeatedExecution(actionResult);
+            if (repeated) {
+                return Ok({ repeated });
             }
 
             const res = actionResult.mapError((err) => {
