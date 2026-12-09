@@ -97,6 +97,7 @@ For 24 hours, Nango runs the tool only once per key, connection and tool. A repe
     curl --request POST \
       --url 'https://api.nango.dev/connections/<CONNECTION-ID>/tools/create-issue/calls' \
       --header 'Authorization: Bearer <NANGO-API-KEY>' \
+      --header 'Provider-Config-Key: <INTEGRATION-ID>' \
       --header 'Nango-Dedup-Key: issue-for-ticket-123' \
       --header 'Content-Type: application/json' \
       --data '{"input":{"owner":"NangoHQ","repo":"interactive-demo","title":"Bug report"}}'
@@ -110,7 +111,7 @@ For 24 hours, Nango runs the tool only once per key, connection and tool. A repe
         const result = await nango.callTool(
             { connectionId: '<CONNECTION-ID>', name: 'create-issue' },
             { input: { owner: 'NangoHQ', repo: 'interactive-demo', title: 'Bug report' } },
-            { 'nango-dedup-key': 'issue-for-ticket-123' }
+            { 'provider-config-key': '<INTEGRATION-ID>', 'nango-dedup-key': 'issue-for-ticket-123' }
         );
     } catch (err) {
         const original = getDedupKeyOriginalCall(err);
