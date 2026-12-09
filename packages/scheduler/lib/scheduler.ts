@@ -226,6 +226,8 @@ export class Scheduler {
      * };
      * const scheduled = await scheduler.immediate(schedulingProps);
      */
+    public async immediate(props: ImmediateProps, opts?: { debounce?: TaskDebounceOptions | undefined }): Promise<Result<CreatedTask>>;
+    public async immediate(props: ImmediateProps | FromScheduleProps): Promise<Result<CreatedTask>>;
     public async immediate(props: ImmediateProps | FromScheduleProps, opts?: { debounce?: TaskDebounceOptions | undefined }): Promise<Result<CreatedTask>> {
         if (!('scheduleName' in props)) {
             return this.at({ ...props, startsAfter: new Date() }, opts);
@@ -242,24 +244,20 @@ export class Scheduler {
             if (!schedule) {
                 return Err(new Error(`Schedule '${props.scheduleName}' not found`));
             }
-            const inserted = await this.insertTask(
-                trx,
-                {
-                    name: `${schedule.name}:${uuidv7()}`,
-                    payload: { ...schedule.payload, ...props.extra },
-                    groupKey: schedule.groupKey,
-                    groupMaxConcurrency: 0,
-                    retryMax: schedule.retryMax,
-                    retryCount: 0,
-                    createdToStartedTimeoutSecs: schedule.createdToStartedTimeoutSecs,
-                    startedToCompletedTimeoutSecs: schedule.startedToCompletedTimeoutSecs,
-                    heartbeatTimeoutSecs: schedule.heartbeatTimeoutSecs,
-                    startsAfter: new Date(),
-                    scheduleId: schedule.id,
-                    ownerKey: null
-                },
-                opts
-            );
+            const inserted = await this.insertTask(trx, {
+                name: `${schedule.name}:${uuidv7()}`,
+                payload: { ...schedule.payload, ...props.extra },
+                groupKey: schedule.groupKey,
+                groupMaxConcurrency: 0,
+                retryMax: schedule.retryMax,
+                retryCount: 0,
+                createdToStartedTimeoutSecs: schedule.createdToStartedTimeoutSecs,
+                startedToCompletedTimeoutSecs: schedule.startedToCompletedTimeoutSecs,
+                heartbeatTimeoutSecs: schedule.heartbeatTimeoutSecs,
+                startsAfter: new Date(),
+                scheduleId: schedule.id,
+                ownerKey: null
+            });
             events.push(...inserted.events);
             return inserted.result;
         });
@@ -302,7 +300,7 @@ export class Scheduler {
         if (debounced) {
             return { result: Ok({ task: debounced, debounced: true }), events: [] };
         }
-        const task = createResult.value.created[0];
+        const task = createResult.value.created;
         if (!task) {
             const events = createResult.value.discarded
                 .filter((d) => d.reason === 'capped')
