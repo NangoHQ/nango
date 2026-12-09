@@ -2888,7 +2888,7 @@ paths:
                       maxLength: 255
                       pattern: '^[\x20-\x7E]+$'
                   description: |
-                      A key of your choice that identifies this call. For 24 hours, another call with the same key for the same connection and tool does not run the tool. It waits for the first call if that one is still running, then gets a 409 with the outcome of the first call. The input is not compared. See [Avoid duplicate tool calls](/guides/tools/overview#avoid-duplicate-tool-calls).
+                      A key of your choice that identifies this call. For 24 hours, another call with the same key for the same connection and tool does not run the tool. It waits for the first call if that one is still running, then gets a 409 with the outcome of the first call, if the first call ended within the wait. The input is not compared. See [Avoid duplicate tool calls](/guides/tools/overview#avoid-duplicate-tool-calls).
             requestBody:
                 required: true
                 content:
