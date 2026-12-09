@@ -1,7 +1,8 @@
 import type { InternalNango as Nango } from '../../credentials-verification-script.js';
 
-// Argo CD servers with anonymous access enabled (users.anonymous.enabled) answer 200 to any token,
-// so the token is valid only when the response says the user is logged in.
+// Argo CD's SessionService ignores authentication errors (AuthFuncOverride in server/session/session.go),
+// so userinfo answers 200 to any token on every server. The token is valid only when the response says loggedIn.
+// Do not replace this hook with a declarative proxy.verification: it would accept any token.
 export default async function execute(nango: Nango) {
     const { provider_config_key } = nango.getConnection();
 
@@ -9,9 +10,9 @@ export default async function execute(nango: Nango) {
     // https://cd.apps.argoproj.io/swagger-ui#/SessionService/SessionService_GetUserInfo
     // The argocd CLI command that calls it:
     // https://argo-cd.readthedocs.io/en/stable/user-guide/commands/argocd_account_get-user-info/
-    // Anonymous access (users.anonymous.enabled) is documented on the user management page
-    // https://argo-cd.readthedocs.io/en/stable/operator-manual/user-management/
-    // A wrong token gets 401 (403 is treated the same), or 200 {} when anonymous access is on.
+    // SessionService skips auth checks and drops the auth error:
+    // https://github.com/argoproj/argo-cd/blob/master/server/session/session.go
+    // A wrong token gets 200 without loggedIn on every server; 401/403 only come from a proxy in front of Argo CD.
     // Other errors (outages, network errors) are rethrown as they are.
     let response: unknown;
     try {
