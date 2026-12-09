@@ -71,7 +71,7 @@ export const InviteTeamMembers = () => {
         // them (expiring their invite + sending a duplicate). Per-row lets us keep only the actual failures.
         const results = await Promise.allSettled(
             invites.map((row) => {
-                const role = fromSingleRole(row.role, row.environmentIds);
+                const role = fromSingleRole(row.role, row.environments);
                 // The form requires environments for an environment role, so this only fails if validation was skipped.
                 return role ? inviteAsync({ emails: [row.email], role }) : Promise.reject(new Error('An environment role needs environments'));
             })
@@ -145,7 +145,7 @@ export const InviteTeamMembers = () => {
                                                         onChange={(nextRole) => {
                                                             field.onChange(nextRole);
                                                             // The environments error only applies to environment roles, and only re-checks on submit.
-                                                            form.clearErrors(`invites.${index}.environmentIds`);
+                                                            form.clearErrors(`invites.${index}.environments`);
                                                         }}
                                                         hasRBAC={hasRBAC}
                                                         triggerClassName="w-full"
@@ -154,7 +154,7 @@ export const InviteTeamMembers = () => {
                                             />
                                             <FormField
                                                 control={form.control}
-                                                name={`invites.${index}.environmentIds`}
+                                                name={`invites.${index}.environments`}
                                                 render={({ field }) => (
                                                     <FormItem>
                                                         <EnvironmentAccessSelect

@@ -100,7 +100,7 @@ describe('patchTeamUser', () => {
 
         beforeEach(() => {
             mockHasEnvironmentRoles.mockResolvedValue(true);
-            // Environment 7 was deleted: only 9 and 11 exist.
+            // Only environments 9 and 11 exist.
             mockGetEnvironmentsByAccountId.mockResolvedValue(Ok([{ id: 9 }, { id: 11 }]));
             mockGetUserByIdAndAccountId.mockResolvedValue({ id: 5, account_id: 1, role: null, environment_roles: roleIn('environment_admin', [7, 9]) });
         });
@@ -112,16 +112,26 @@ describe('patchTeamUser', () => {
             expect(status).toHaveBeenCalledWith(200);
         });
 
-        it('accepts a deleted environment the member already has, and rejects a new unknown one', async () => {
-            const kept = request({ role: roleIn('environment_admin', [7, 11]) });
-            await patchTeamUser(kept.req, kept.res, vi.fn());
-            expect(mockUpdateUser).toHaveBeenCalledWith({ id: 5, role: roleIn('environment_admin', [7, 11]) });
+        it('rejects an environment that is not in the team', async () => {
+            const { req, res, status, send } = request({ role: roleIn('environment_admin', [7, 11]) });
+            await patchTeamUser(req, res, vi.fn());
+            expect(status).toHaveBeenCalledWith(400);
+            expect(send).toHaveBeenCalledWith(expect.objectContaining({ error: expect.objectContaining({ code: 'unknown_environment' }) }));
+            expect(mockUpdateUser).not.toHaveBeenCalled();
+        });
 
-            mockUpdateUser.mockClear();
-            const unknown = request({ role: roleIn('environment_admin', [8]) });
-            await patchTeamUser(unknown.req, unknown.res, vi.fn());
-            expect(unknown.status).toHaveBeenCalledWith(400);
-            expect(unknown.send).toHaveBeenCalledWith(expect.objectContaining({ error: expect.objectContaining({ code: 'unknown_environment' }) }));
+        it('stores a group of environments as it is', async () => {
+            const { req, res, status } = request({ role: [{ role: 'environment_viewer', environments: 'non-production' }] });
+            await patchTeamUser(req, res, vi.fn());
+            expect(mockUpdateUser).toHaveBeenCalledWith({ id: 5, role: [{ role: 'environment_viewer', environments: 'non-production' }] });
+            expect(mockGetEnvironmentsByAccountId).not.toHaveBeenCalled();
+            expect(status).toHaveBeenCalledWith(200);
+        });
+
+        it('rejects an unknown group', async () => {
+            const { req, res, status } = request({ role: [{ role: 'environment_viewer', environments: 'staging' }] });
+            await patchTeamUser(req, res, vi.fn());
+            expect(status).toHaveBeenCalledWith(400);
             expect(mockUpdateUser).not.toHaveBeenCalled();
         });
 

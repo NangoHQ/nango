@@ -28,8 +28,8 @@ describe('inviteSchema', () => {
     it('accepts distinct emails', () => {
         const res = inviteSchema.safeParse({
             invites: [
-                { email: 'a@b.com', role: 'administrator', environmentIds: [] },
-                { email: 'c@d.com', role: 'production_support', environmentIds: [] }
+                { email: 'a@b.com', role: 'administrator', environments: [] },
+                { email: 'c@d.com', role: 'production_support', environments: [] }
             ]
         });
         expect(res.success).toBe(true);
@@ -38,20 +38,20 @@ describe('inviteSchema', () => {
     it('requires at least one environment for an environment role only', () => {
         const res = inviteSchema.safeParse({
             invites: [
-                { email: 'a@b.com', role: 'environment_admin', environmentIds: [] },
-                { email: 'c@d.com', role: 'production_support', environmentIds: [] },
-                { email: 'e@f.com', role: 'environment_viewer', environmentIds: [9] }
+                { email: 'a@b.com', role: 'environment_admin', environments: [] },
+                { email: 'c@d.com', role: 'production_support', environments: [] },
+                { email: 'e@f.com', role: 'environment_viewer', environments: [9] }
             ]
         });
         expect(res.success).toBe(false);
-        expect(res.error?.issues.map((issue) => issue.path)).toEqual([['invites', 0, 'environmentIds']]);
+        expect(res.error?.issues.map((issue) => issue.path)).toEqual([['invites', 0, 'environments']]);
     });
 
     it('flags a case-insensitive duplicate on the later row', () => {
         const res = inviteSchema.safeParse({
             invites: [
-                { email: 'a@b.com', role: 'administrator', environmentIds: [] },
-                { email: 'A@B.com', role: 'administrator', environmentIds: [] }
+                { email: 'a@b.com', role: 'administrator', environments: [] },
+                { email: 'A@B.com', role: 'administrator', environments: [] }
             ]
         });
         expect(res.success).toBe(false);
@@ -60,5 +60,12 @@ describe('inviteSchema', () => {
 
     it('rejects an empty invite list', () => {
         expect(inviteSchema.safeParse({ invites: [] }).success).toBe(false);
+    });
+});
+
+describe('inviteSchema environments', () => {
+    it('accepts a group of environments for an environment role', () => {
+        const res = inviteSchema.safeParse({ invites: [{ email: 'a@b.com', role: 'environment_viewer', environments: 'non-production' }] });
+        expect(res.success).toBe(true);
     });
 });

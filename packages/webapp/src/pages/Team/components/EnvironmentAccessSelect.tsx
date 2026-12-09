@@ -5,44 +5,71 @@ import { isEnvironmentRole } from '@nangohq/authz';
 import { MultiSelect } from '@/components/ui/MultiSelect';
 import { useMeta } from '@/hooks/useMeta';
 
-import type { Role } from '@nangohq/types';
+import type { EnvironmentGroup, EnvironmentScope, Role } from '@nangohq/types';
+
+export const ENVIRONMENT_GROUP_LABELS: Record<EnvironmentGroup, string> = {
+    all: 'All environments',
+    production: 'All production environments',
+    'non-production': 'All non-production environments'
+};
+
+const GROUPS = Object.keys(ENVIRONMENT_GROUP_LABELS) as EnvironmentGroup[];
+
+function isGroup(value: string): value is EnvironmentGroup {
+    return (GROUPS as string[]).includes(value);
+}
 
 /**
- * Picks the environments an environment role applies in. It needs at least one; other roles can't have any,
+ * Picks the environments an environment role covers: a group, which includes environments created later, or specific ones.
+ * Choosing a group clears specific environments, and the other way round. Other roles have no environments,
  * so the picker only renders for environment roles.
  */
 export const EnvironmentAccessSelect: React.FC<{
     role: Role;
-    value: number[];
-    onChange: (value: number[]) => void;
+    value: EnvironmentScope;
+    onChange: (value: EnvironmentScope) => void;
     disabled?: boolean;
 }> = ({ role, value, onChange, disabled = false }) => {
     const { data: meta } = useMeta();
     const environments = meta?.data.environments;
 
-    const options = useMemo(() => (environments ?? []).map((env) => ({ value: String(env.id), label: env.name })), [environments]);
+    const options = useMemo(
+        () => [
+            ...GROUPS.map((group) => ({ value: group as string, label: ENVIRONMENT_GROUP_LABELS[group] })),
+            ...(environments ?? []).map((env) => ({ value: String(env.id), label: env.name }))
+        ],
+        [environments]
+    );
 
-    // Only ids of existing environments are shown. Ids of deleted ones stay in `value` until the next change: they
-    // never match, so keeping them is harmless.
-    const selected = useMemo(() => value.map(String).filter((id) => options.some((option) => option.value === id)), [value, options]);
+    const selected = useMemo(() => (Array.isArray(value) ? value.map(String) : [value]), [value]);
 
     const label = useMemo(() => {
-        // Until the environments load, nothing can be matched, so don't claim "No environments".
-        if (!environments && value.length > 0) {
-            return 'Environments';
+        if (!Array.isArray(value)) {
+            return ENVIRONMENT_GROUP_LABELS[value];
         }
-        if (selected.length === 0) {
-            return value.length > 0 ? 'No environments' : 'Select environments';
+        if (value.length === 0) {
+            return 'Select environments';
         }
-        if (selected.length === 1) {
-            return options.find((option) => option.value === selected[0])?.label ?? '1 environment';
+        // Until the environments load, nothing can be named.
+        if (value.length === 1 && environments) {
+            return environments.find((env) => env.id === value[0])?.name ?? '1 environment';
         }
-        return 'Environments';
-    }, [environments, selected, options, value.length]);
+        return `${value.length} environments`;
+    }, [environments, value]);
 
     if (!isEnvironmentRole(role)) {
         return null;
     }
+
+    const onValueChange = (next: string[]) => {
+        const added = next.filter((option) => !selected.includes(option));
+        const addedGroup = added.find(isGroup);
+        if (addedGroup) {
+            onChange(addedGroup);
+            return;
+        }
+        onChange(next.filter((option) => !isGroup(option)).map(Number));
+    };
 
     return (
         <MultiSelect
@@ -53,7 +80,7 @@ export const EnvironmentAccessSelect: React.FC<{
             disabled={disabled}
             searchPlaceholder="Search environments"
             emptyText="No environments found."
-            onValueChange={(next) => onChange(next.map(Number))}
+            onValueChange={onValueChange}
         />
     );
 };

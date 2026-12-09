@@ -59,13 +59,27 @@ export function limitToEnvironments(grants: readonly Grant[], environmentIds: re
     if (!environmentIds || environmentIds.length === 0) {
         return grants;
     }
-    const within = environmentIds.map((id): WhereSelector => `env:${id}`);
+    return limitWithin(
+        grants,
+        environmentIds.map((id): WhereSelector => `env:${id}`)
+    );
+}
+
+/**
+ * Limits every environment grant to the given selectors, such as `env:9` or `env:production`. Account grants are left as they are.
+ * An empty list means no limit, so callers that mean "nowhere" must not call this.
+ * On a grant that is already limited, only selectors in both lists are kept, which can only narrow it.
+ */
+export function limitWithin(grants: readonly Grant[], within: readonly WhereSelector[]): readonly Grant[] {
+    if (within.length === 0) {
+        return grants;
+    }
     return grants.map((grant) => {
         if (grant.where.includes('account')) {
             return grant;
         }
         // Applied to a grant that is already limited, keep only what both lists allow.
-        return { ...grant, within: grant.within ? grant.within.filter((where) => within.includes(where)) : within };
+        return { ...grant, within: grant.within ? grant.within.filter((where) => within.includes(where)) : [...within] };
     });
 }
 

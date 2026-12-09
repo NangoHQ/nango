@@ -8,9 +8,18 @@ export type EnvironmentRoleName = 'environment_admin' | 'environment_reader' | '
 
 export type Role = GlobalRole | EnvironmentRoleName;
 
+/** Every environment, or every production or non-production one, including environments created later. */
+export type EnvironmentGroup = 'all' | 'production' | 'non-production';
+
+/**
+ * The environments an environment role covers: a group, or specific environments.
+ * A list is never empty when assigned, but deleting an environment removes it from lists, and an empty list grants nothing.
+ */
+export type EnvironmentScope = EnvironmentGroup | number[];
+
 export interface EnvironmentRole {
     role: EnvironmentRoleName;
-    environments: [number, ...number[]];
+    environments: EnvironmentScope;
 }
 
 /**

@@ -1,6 +1,7 @@
 import { isEnvironmentRole } from './roles.js';
 
-import type { EnvironmentRole, GlobalRole, Role, UserRole } from '@nangohq/types';
+import type { WhereSelector } from './where.js';
+import type { EnvironmentRole, EnvironmentScope, GlobalRole, Role, UserRole } from '@nangohq/types';
 
 export type EnvironmentRoles = Exclude<UserRole, GlobalRole>;
 
@@ -31,25 +32,39 @@ export function roleNames(role: UserRole): Role[] {
     return hasEnvironmentRoles(role) ? role.map((entry) => entry.role) : [role];
 }
 
+/** Where an environment role's environments are, as grant selectors. Empty when it covers none. */
+export function environmentScopeToWhere(environments: EnvironmentScope): WhereSelector[] {
+    switch (environments) {
+        case 'all':
+            return ['env:*'];
+        case 'production':
+            return ['env:production'];
+        case 'non-production':
+            return ['env:non-production'];
+        default:
+            return environments.map((id): WhereSelector => `env:${id}`);
+    }
+}
+
 /**
  * The dashboard assigns one role at a time: an account-wide role, or one environment role with its environments.
  * These convert between that and a UserRole. A member with several environment roles shows the first.
  */
-export function toSingleRole(role: UserRole): { role: Role; environmentIds: number[] } {
+export function toSingleRole(role: UserRole): { role: Role; environments: EnvironmentScope } {
     if (hasEnvironmentRoles(role)) {
-        return { role: role[0].role, environmentIds: [...role[0].environments] };
+        const environments = role[0].environments;
+        return { role: role[0].role, environments: Array.isArray(environments) ? [...environments] : environments };
     }
-    return { role, environmentIds: [] };
+    return { role, environments: [] };
 }
 
-/** Null when an environment role has no environments, which isn't a role a member can hold. */
-export function fromSingleRole(role: Role, environmentIds: readonly number[]): UserRole | null {
+/** Null when an environment role covers no environments, which isn't a role a member can be given. */
+export function fromSingleRole(role: Role, environments: EnvironmentScope): UserRole | null {
     if (!isEnvironmentRole(role)) {
         return role;
     }
-    const [first, ...rest] = environmentIds;
-    if (first === undefined) {
+    if (Array.isArray(environments) && environments.length === 0) {
         return null;
     }
-    return [{ role, environments: [first, ...rest] }];
+    return [{ role, environments: Array.isArray(environments) ? [...environments] : environments }];
 }

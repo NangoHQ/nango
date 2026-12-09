@@ -1,4 +1,4 @@
-import { authorize, hasEnvironmentRoles, issuedGrant, limitToEnvironments, ROLES, targetForScope, userRoleFromColumns } from '@nangohq/authz';
+import { authorize, environmentScopeToWhere, hasEnvironmentRoles, issuedGrant, limitWithin, ROLES, targetForScope, userRoleFromColumns } from '@nangohq/authz';
 import { flagHasPlan, flags } from '@nangohq/utils';
 
 import type { RequestLocals } from '../utils/express.js';
@@ -74,7 +74,7 @@ export function grantsForRole(role: Role, plan?: { has_rbac: boolean } | null): 
 }
 
 /**
- * A user's grants. Each environment role applies only in the environments it lists, and a member holds the union of them.
+ * A user's grants. Each environment role applies only in the environments it covers, and a member holds the union of them.
  * Nothing is limited when RBAC does not apply, because every user is then an administrator.
  */
 export function grantsForUser(user: Pick<DBUser, 'role' | 'environment_roles'>, plan?: { has_rbac: boolean } | null): readonly Grant[] {
@@ -88,8 +88,11 @@ export function grantsForUser(user: Pick<DBUser, 'role' | 'environment_roles'>, 
     if (!hasEnvironmentRoles(role)) {
         return ROLES[role];
     }
-    // Fail closed: an entry with no environments would otherwise mean no limit.
-    return role.filter((entry) => entry.environments.length > 0).flatMap((entry) => limitToEnvironments(ROLES[entry.role], entry.environments));
+    return role.flatMap((entry) => {
+        const within = environmentScopeToWhere(entry.environments);
+        // Fail closed: an entry with no environments would otherwise mean no limit.
+        return within.length > 0 ? limitWithin(ROLES[entry.role], within) : [];
+    });
 }
 
 /** `buildPrincipal`, computed once per request and kept on locals for later handlers. */

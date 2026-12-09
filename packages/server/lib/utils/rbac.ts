@@ -1,12 +1,11 @@
 import * as z from 'zod';
 
-import { hasEnvironmentRoles } from '@nangohq/authz';
 import db from '@nangohq/database';
 import { getFlags } from '@nangohq/feature-flags';
 import { environmentService, getPlan } from '@nangohq/shared';
 import { environmentRoleNames, Err, flagHasPlan, flags, globalRoles, Ok } from '@nangohq/utils';
 
-import type { DBPlan, EnvironmentRolesAvailability, UserRole } from '@nangohq/types';
+import type { DBPlan, EnvironmentRole, EnvironmentRolesAvailability, UserRole } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 
 export async function hasRbac({ accountId, plan }: { accountId: DBPlan['account_id']; plan?: Pick<DBPlan, 'has_rbac'> | null }): Promise<Result<boolean>> {
@@ -33,7 +32,7 @@ export const userRoleMessage: Record<UserRoleError, string> = {
     unknown_environment: 'One or more environments do not exist in this team'
 };
 
-/** A role in a request body: an account-wide role, or environment roles that each list at least one environment. */
+/** A role in a request body: an account-wide role, or environment roles that each cover a group of environments or at least one specific one. */
 export const userRoleSchema = z.union([
     z.enum(globalRoles),
     z
@@ -41,7 +40,7 @@ export const userRoleSchema = z.union([
             z
                 .object({
                     role: z.enum(environmentRoleNames),
-                    environments: z.array(z.number().int().positive()).min(1).max(100)
+                    environments: z.union([z.enum(['all', 'production', 'non-production']), z.array(z.number().int().positive()).min(1).max(100)])
                 })
                 .strict()
         )
@@ -60,21 +59,15 @@ export async function getEnvironmentRolesAvailability(account: { uuid: string })
 }
 
 /**
- * Checks a role given to a member or invitation, and normalizes it for storage: each entry's environments sorted, without duplicates.
+ * Checks a role given to a member or invitation, and normalizes it for storage: specific environments sorted, without duplicates.
  * The dashboard assigns one environment role at a time, so more than one is refused for now.
  */
 export async function resolveUserRole({
     accountId,
-    role,
-    alreadyHeld
+    role
 }: {
     accountId: number;
     role: z.infer<typeof userRoleSchema>;
-    /**
-     * The member's current role. Environments it already lists are accepted even if they were deleted since:
-     * a deleted environment's id never matches, and dropping it could empty the list.
-     */
-    alreadyHeld?: UserRole | null | undefined;
 }): Promise<{ ok: true; role: UserRole } | { ok: false; error: UserRoleError }> {
     if (!Array.isArray(role)) {
         return { ok: true, role };
@@ -83,17 +76,21 @@ export async function resolveUserRole({
         return { ok: false, error: 'multiple_environment_roles_not_supported' };
     }
 
-    const environmentsRes = await environmentService.getEnvironmentsByAccountId(accountId);
-    if (environmentsRes.isErr()) {
-        throw environmentsRes.error;
+    const normalized: EnvironmentRole[] = role.map((entry) => ({
+        role: entry.role,
+        environments: Array.isArray(entry.environments) ? [...new Set(entry.environments)].sort((a, b) => a - b) : entry.environments
+    }));
+    const ids = normalized.flatMap((entry) => (Array.isArray(entry.environments) ? entry.environments : []));
+    if (ids.length > 0) {
+        const environmentsRes = await environmentService.getEnvironmentsByAccountId(accountId);
+        if (environmentsRes.isErr()) {
+            throw environmentsRes.error;
+        }
+        const known = new Set(environmentsRes.value.map((env) => env.id));
+        if (ids.some((id) => !known.has(id))) {
+            return { ok: false, error: 'unknown_environment' };
+        }
     }
-    const known = new Set(environmentsRes.value.map((env) => env.id));
-    const held = new Set(alreadyHeld && hasEnvironmentRoles(alreadyHeld) ? alreadyHeld.flatMap((entry) => entry.environments) : []);
-
-    const normalized = role.map((entry) => ({ role: entry.role, environments: [...new Set(entry.environments)].sort((a, b) => a - b) }));
-    if (normalized.some((entry) => entry.environments.some((id) => !known.has(id) && !held.has(id)))) {
-        return { ok: false, error: 'unknown_environment' };
-    }
-    // The schema requires at least one entry, each with at least one environment.
+    // The schema requires at least one entry.
     return { ok: true, role: normalized as UserRole };
 }
