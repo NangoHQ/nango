@@ -431,19 +431,21 @@ describe(`POST ${route}`, () => {
 
     it('rejects an empty dedup key', async () => {
         const seed = await seedTool();
-        const status = await new Promise<number | undefined>((resolve, reject) => {
+        const response = await new Promise<{ status: number | undefined; body: string }>((resolve, reject) => {
             const req = request(
                 `${api.url}/connections/${seed.params.connectionId}/tools/${seed.params.name}/calls`,
                 { method: 'POST', headers: { authorization: `Bearer ${seed.apiKey.secret}`, 'content-type': 'application/json', 'nango-dedup-key': '' } },
                 (res) => {
-                    res.resume();
-                    resolve(res.statusCode);
+                    let body = '';
+                    res.on('data', (chunk: Buffer) => (body += chunk.toString()));
+                    res.on('end', () => resolve({ status: res.statusCode, body }));
                 }
             );
             req.on('error', reject);
             req.end(JSON.stringify({ input }));
         });
-        expect(status).toBe(400);
+        expect(response.status).toBe(400);
+        expect(JSON.parse(response.body)).toMatchObject({ error: { code: 'invalid_headers' } });
         expect(Orchestrator.prototype.invokeFunction).not.toHaveBeenCalled();
     });
 

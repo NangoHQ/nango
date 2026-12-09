@@ -204,7 +204,7 @@ export async function invokeFunction({
         if ('repeated' in invocation.value) {
             void logCtx.warn('The function did not run because its debounce key was already used', { status: invocation.value.repeated.status });
         }
-        if ('repeated' in invocation.value && invocation.value.repeated.status === 'failed') {
+        if ('repeated' in invocation.value && invocation.value.repeated.status !== 'succeeded') {
             void logCtx.failed();
         } else if (invocationType === 'wait') {
             void logCtx.success();

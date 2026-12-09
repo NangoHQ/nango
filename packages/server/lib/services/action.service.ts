@@ -151,7 +151,7 @@ export async function executeAction({
 
         if ('repeated' in actionResponse.value) {
             void logCtx.warn('The action did not run because its debounce key was already used', { status: actionResponse.value.repeated.status });
-            await (actionResponse.value.repeated.status === 'failed' ? logCtx.failed() : logCtx.success());
+            await (actionResponse.value.repeated.status === 'succeeded' ? logCtx.success() : logCtx.failed());
             return { logCtx, functionSource, functionVersion, result: Ok(actionResponse.value) };
         }
 
