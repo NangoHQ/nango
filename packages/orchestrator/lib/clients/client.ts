@@ -376,7 +376,7 @@ export class OrchestratorClient {
     }
 
     public async executeAction(props: ExecuteActionProps): Promise<ExecuteActionReturn> {
-        const notImplemented = debounceNotImplemented({ debounce: props.debounce, async: false, retryMax: props.retry?.max });
+        const notImplemented = debounceNotImplemented({ debounce: props.debounce, async: props.args.async, retryMax: props.retry?.max });
         if (notImplemented) {
             return Err(notImplemented);
         }

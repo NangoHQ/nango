@@ -168,6 +168,7 @@ describe('immediate routes', () => {
     it.each([
         { reason: 'an empty key', body: { debounce: { key: '', ttlMs: 60_000 } } },
         { reason: 'a key longer than 1024 characters', body: { debounce: { key: 'k'.repeat(1025), ttlMs: 60_000 } } },
+        { reason: 'a key that is not printable ASCII', body: { debounce: { key: 'cl\u00e9', ttlMs: 60_000 } } },
         { reason: 'a TTL of zero', body: { debounce: { key: 'debounce-key', ttlMs: 0 } } },
         { reason: 'a fractional TTL', body: { debounce: { key: 'debounce-key', ttlMs: 1.5 } } },
         { reason: 'no TTL', body: { debounce: { key: 'debounce-key' } } },
