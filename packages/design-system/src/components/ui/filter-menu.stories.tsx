@@ -103,7 +103,7 @@ export const LimitAndNote: Story = {
     render: () => <Multi label="Status" options={STATUSES} initial={['success', 'failed']} max={2} note="Showing the first 6. Search to find others." />
 };
 
-function Single({ withAction = false }: { withAction?: boolean }) {
+function Single({ withAction = false, clearable }: { withAction?: boolean; clearable?: boolean }) {
     const [openFacet, setOpenFacet] = useState<'menu' | 'custom' | null>('menu');
     const [value, setValue] = useState<string | null>('Last 24 hours');
     return (
@@ -117,6 +117,7 @@ function Single({ withAction = false }: { withAction?: boolean }) {
                 options={RANGES}
                 value={value}
                 onValueChange={setValue}
+                clearable={clearable}
                 actions={withAction ? [{ label: 'Custom range…', onSelect: () => setOpenFacet('custom') }] : undefined}
             />
             {openFacet === 'custom' && (
@@ -130,6 +131,10 @@ function Single({ withAction = false }: { withAction?: boolean }) {
 
 export const SingleSelectWithAction: Story = {
     render: () => <Single withAction />
+};
+
+export const SingleSelectNotClearable: Story = {
+    render: () => <Single clearable={false} />
 };
 
 const MANY: FilterMenuOption[] = Array.from({ length: 200 }, (_, i) => ({ value: `customer-${i + 1}`, label: `customer-${i + 1}`, mono: true }));
