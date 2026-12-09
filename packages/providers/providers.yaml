@@ -9010,14 +9010,18 @@ charitylog:
         source:
             type: string
             title: Source Key
-            description: The key that identifies the software provider calling the API. Dizions sends it by text message when the API module is purchased.
+            description: The key that identifies the software provider calling the API.
+            pattern: '^[a-f0-9]{64}$'
+            example: 9c41************************************************************
             secret: true
             doc_section: '#step-1-get-your-source-key'
             order: 1
         org:
             type: string
             title: Org Key
-            description: The key that identifies your organisation's Charitylog system. Live and replica systems have different Org keys.
+            description: The key that identifies your Charitylog system.
+            pattern: '^[a-f0-9]{64}$'
+            example: e07b************************************************************
             secret: true
             doc_section: '#step-2-create-an-api-user-and-reveal-the-org-and-user-keys'
             order: 2
@@ -9025,7 +9029,9 @@ charitylog:
         apiKey:
             type: string
             title: User Key
-            description: The key of the Charitylog user the API calls are made as
+            description: The key of the Charitylog user the API calls are made as.
+            pattern: '^\$2[aby]\$[0-9]{2}\$[./A-Za-z0-9]{53}$'
+            example: $2y$10$*****************************************************
             doc_section: '#step-2-create-an-api-user-and-reveal-the-org-and-user-keys'
 
 charliehr:
