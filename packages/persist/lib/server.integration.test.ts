@@ -692,6 +692,32 @@ describe('Persist API', () => {
             expect(await storedRecord()).toMatchObject({ id: recordId, data: 'a plain string result' });
         });
 
+        it('should store a null result', async () => {
+            const nullSessionId = await seedSession({ ended: false });
+
+            const response = await postResult('null', await taskToken({ sessionId: nullSessionId }), nullSessionId);
+
+            expect(response.status).toEqual(204);
+            expect(await storedRecord(nullSessionId)).toMatchObject({ id: recordId, data: null });
+        });
+
+        it('should 400 a body sent without a JSON Content-Type, and store nothing', async () => {
+            const textSessionId = await seedSession({ ended: false });
+
+            const response = await fetch(
+                `${serverUrl}/environment/${seed.env.id}/connection/${seed.connection.id}/agent-session-result/${textSessionId}?${query}`,
+                {
+                    method: 'POST',
+                    headers: { Authorization: `Bearer ${await taskToken({ sessionId: textSessionId })}`, 'Content-Type': 'text/plain' },
+                    body: JSON.stringify({ emails: ['a'] })
+                }
+            );
+
+            expect(response.status).toEqual(400);
+            expect(await response.json()).toMatchObject({ error: { code: 'invalid_request' } });
+            expect(await storedRecord(textSessionId)).toBeNull();
+        });
+
         it('should not keep a result written after its session ended', async () => {
             const endedSessionId = await seedSession({ ended: true });
 

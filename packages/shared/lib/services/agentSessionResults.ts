@@ -2,6 +2,7 @@ import { Err, Ok } from '@nangohq/utils';
 
 import type { Result } from '@nangohq/utils';
 import type { Knex } from 'knex';
+import type { JsonValue } from 'type-fest';
 
 const AGENT_SESSION_RESULT_MODEL_PREFIX = '_nango_agent_session_';
 
@@ -27,6 +28,6 @@ export async function isAgentSessionEnded(knex: Knex, { sessionId, environmentId
     }
 }
 
-export function agentSessionResultRecord({ recordId, toolName, data }: { recordId: string; toolName: string; data: unknown }) {
+export function agentSessionResultRecord({ recordId, toolName, data }: { recordId: string; toolName: string; data: JsonValue | undefined }) {
     return { id: recordId, tool: toolName, storedAt: new Date().toISOString(), data: data ?? null };
 }

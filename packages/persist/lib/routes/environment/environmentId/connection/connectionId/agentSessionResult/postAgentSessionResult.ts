@@ -23,7 +23,7 @@ type PostAgentSessionResult = Endpoint<{
     };
     // Any JSON value. Typed as an object only because an endpoint body has to be one.
     Body: Record<string, unknown>;
-    Error: ApiError<'post_agent_session_result_failed' | 'agent_session_ended'>;
+    Error: ApiError<'invalid_request' | 'post_agent_session_result_failed' | 'agent_session_ended'>;
     Success: never;
 }>;
 
@@ -39,9 +39,14 @@ const handler = async (req: EndpointRequest, res: EndpointResponse<PostAgentSess
         plan
     } = res.locals;
 
+    if (req.body === undefined) {
+        res.status(400).json({ error: { code: 'invalid_request', message: 'The body must be JSON, sent with a JSON Content-Type' } });
+        return;
+    }
+
     const model = agentSessionResultModel(sessionId);
     const formatted = recordsFormatter.formatRecords({
-        data: [agentSessionResultRecord({ recordId, toolName, data: req.body as unknown }) as never],
+        data: [agentSessionResultRecord({ recordId, toolName, data: req.body })],
         connectionId: nangoConnectionId,
         model,
         syncJobId: 0
@@ -55,6 +60,7 @@ const handler = async (req: EndpointRequest, res: EndpointResponse<PostAgentSess
 
     const upserted = await records.upsert({ records: formatted.value, connectionId: nangoConnectionId, environmentId, model, plan });
     if (upserted.isErr()) {
+        report(upserted.error, { agentSessionId: sessionId });
         res.status(500).json({
             error: { code: 'post_agent_session_result_failed', message: `Failed to store agent session result: ${upserted.error.message}` }
         });
@@ -64,7 +70,6 @@ const handler = async (req: EndpointRequest, res: EndpointResponse<PostAgentSess
     // Checked after the write: cleanup deletes after setting ended_at, so either it removes this record or this check does.
     const ended = await isAgentSessionEnded(db.knex, { sessionId, environmentId });
     if (ended.isErr()) {
-        // Nothing is deleted on a failed check: the session may be live, and its other results with it.
         report(ended.error, { agentSessionId: sessionId });
         res.status(500).json({
             error: { code: 'post_agent_session_result_failed', message: `Failed to store agent session result: ${ended.error.message}` }
