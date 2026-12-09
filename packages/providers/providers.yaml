@@ -9494,10 +9494,13 @@ checkbox:
         hostname:
             type: string
             title: Environment
-            description: The Checkbox environment to connect to. Production or sandbox.
+            description: The Checkbox region your account is in, or sandbox.
             format: hostname
             enum:
                 - app.checkbox.ai
+                - eu.checkbox.ai
+                - us.checkbox.ai
+                - sg.checkbox.ai
                 - sandbox.checkbox-app.com
             order: 1
             doc_section: '#step-1-choose-your-environment'
