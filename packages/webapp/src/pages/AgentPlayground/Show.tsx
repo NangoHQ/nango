@@ -34,10 +34,10 @@ import { globalEnv } from '@/utils/env';
 import { cn } from '@/utils/utils';
 import { approvalProperties, pendingApprovals } from './approvalTracking';
 import { describeChatError } from './chatError';
-import { GettingStartedLink, useCanShowGettingStartedLink } from './components/GettingStartedLink';
 import { HeroIllustration } from './components/HeroIllustration';
 import { IntegrationSetupNotice } from './components/IntegrationSetupNotice';
 import { Markdown } from './components/Markdown';
+import { OwnAgentLink, useOwnAgentLink } from './components/OwnAgentLink';
 import { PlaygroundBlocked } from './components/PlaygroundBlocked';
 import { SessionNotice } from './components/SessionNotice';
 import { ToolCallCard } from './components/ToolCallCard';
@@ -198,13 +198,14 @@ const Chat: React.FC<{ env: string; draft: PlaygroundDraft | undefined; toolbarS
     const awaitingApproval = lastMessage?.role === 'assistant' && pendingApprovals(lastMessage).length > 0;
     const answeredApprovalPending =
         lastMessage?.role === 'assistant' && lastMessage.parts.some((part) => part.type === 'dynamic-tool' && part.state === 'approval-responded');
-    const canShowGettingStartedLink = useCanShowGettingStartedLink(env);
-    const showGettingStartedLink = canShowGettingStartedLink && reachedIntegration(messages, !busy && !awaitingApproval && !answeredApprovalPending);
+    const ownAgentLink = useOwnAgentLink(env);
+    const ownAgentLinkDestination =
+        ownAgentLink.destination && reachedIntegration(messages, !busy && !awaitingApproval && !answeredApprovalPending) ? ownAgentLink.destination : undefined;
     useEffect(() => {
-        if (showGettingStartedLink) {
-            track('playground:getting_started_link_view', playgroundChatProperties(chatId, sessionId.current));
+        if (ownAgentLinkDestination) {
+            track('playground:own_agent_link_view', { ...playgroundChatProperties(chatId, sessionId.current), destination: ownAgentLinkDestination });
         }
-    }, [showGettingStartedLink, chatId]);
+    }, [ownAgentLinkDestination, chatId]);
     const send = (text: string, starterProvider?: string): boolean => {
         const trimmed = text.trim();
         if (!trimmed || busy || awaitingApproval) {
@@ -336,7 +337,7 @@ const Chat: React.FC<{ env: string; draft: PlaygroundDraft | undefined; toolbarS
         if (pinnedToBottom.current) {
             bottom.current?.scrollIntoView({ block: 'end' });
         }
-    }, [messages, showGettingStartedLink]);
+    }, [messages, ownAgentLinkDestination]);
 
     const firstSession = messages.flatMap((message) => [
         ...(message.metadata?.sessionCreated ? [message.metadata.sessionCreated] : []),
@@ -485,10 +486,17 @@ const Chat: React.FC<{ env: string; draft: PlaygroundDraft | undefined; toolbarS
                 <div ref={bottom} />
             </div>
 
-            {showGettingStartedLink && (
-                <GettingStartedLink
+            {ownAgentLinkDestination && (
+                <OwnAgentLink
                     env={env}
-                    onClick={() => track('playground:getting_started_link_click', playgroundChatProperties(chatId, sessionId.current))}
+                    destination={ownAgentLinkDestination}
+                    onClick={() =>
+                        track('playground:own_agent_link_click', {
+                            ...playgroundChatProperties(chatId, sessionId.current),
+                            destination: ownAgentLinkDestination
+                        })
+                    }
+                    onDismiss={ownAgentLink.dismissDocsLink}
                 />
             )}
             {composer}
