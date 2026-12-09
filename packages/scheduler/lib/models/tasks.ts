@@ -3,7 +3,7 @@ import { uuidv4, uuidv7 } from 'uuidv7';
 import { Err, Ok, stringifyError, stringToHash } from '@nangohq/utils';
 
 import { defaultSchedulerConfig } from '../config.js';
-import { DebounceKeyFingerprintMismatchError, DuplicateTaskNameError, ScheduleTaskAlreadyRunningError, TaskCapExceededError } from '../errors.js';
+import { DuplicateTaskNameError, ScheduleTaskAlreadyRunningError, TaskCapExceededError } from '../errors.js';
 import { taskStates } from '../types.js';
 import { DEBOUNCE_KEYS_TABLE } from './debounceKeys.js';
 import * as groupOverrides from './groupOverrides.js';
@@ -298,16 +298,13 @@ async function insertCandidates(
     }
 }
 
-const debounceKeyHoldingStates: ReadonlySet<TaskState> = new Set(['CREATED', 'STARTED', 'SUCCEEDED']);
-
 // The key's row stays locked until the surrounding transaction ends, so the caller must insert the task in that same transaction.
 async function claimDebounceKey(
     trx: knex.Knex,
     { debounce, taskId }: { debounce: TaskDebounceOptions; taskId: string }
 ): Promise<Result<{ claimed: true } | { claimed: false; holder: Task }>> {
     try {
-        const fingerprint = debounce.fingerprint ?? null;
-        const claim = { task_id: taskId, fingerprint, expires_at: trx.raw(`NOW() + ? * INTERVAL '1 millisecond'`, [debounce.ttlMs]) };
+        const claim = { task_id: taskId, expires_at: trx.raw(`NOW() + ? * INTERVAL '1 millisecond'`, [debounce.ttlMs]) };
 
         const inserted = await trx
             .from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE)
@@ -320,8 +317,8 @@ async function claimDebounceKey(
         }
 
         // The row lock serializes calls for the same key. The task is read afterwards, in its own statement, so that it sees what the previous call committed.
-        const { rows } = await trx.raw<{ rows: { task_id: string; fingerprint: string | null; expired: boolean }[] }>(
-            `SELECT task_id, fingerprint, expires_at < NOW() AS expired FROM ${DEBOUNCE_KEYS_TABLE} WHERE key = ? FOR UPDATE`,
+        const { rows } = await trx.raw<{ rows: { task_id: string; expired: boolean }[] }>(
+            `SELECT task_id, expires_at < NOW() AS expired FROM ${DEBOUNCE_KEYS_TABLE} WHERE key = ? FOR UPDATE`,
             [debounce.key]
         );
         const current = rows[0];
@@ -330,10 +327,7 @@ async function claimDebounceKey(
         }
 
         const [holder] = await trx.from<DBTask>(TASKS_TABLE).where('id', current.task_id).select<DBTask[]>('*');
-        if (holder && !current.expired && debounceKeyHoldingStates.has(holder.state)) {
-            if (current.fingerprint !== fingerprint) {
-                return Err(new DebounceKeyFingerprintMismatchError());
-            }
+        if (holder && !current.expired) {
             return Ok({ claimed: false, holder: DbTask.from(holder) });
         }
 

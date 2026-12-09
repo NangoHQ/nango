@@ -11,7 +11,6 @@ const HARD_DELETE_GRACE_PERIOD = '15 minutes';
 export interface DBDebounceKey {
     readonly key: string;
     task_id: string;
-    fingerprint: string | null;
     expires_at: Date;
 }
 

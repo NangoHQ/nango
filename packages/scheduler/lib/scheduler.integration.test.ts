@@ -4,16 +4,11 @@ import { nanoid } from '@nangohq/utils';
 
 import { defaultSchedulerConfig } from './config.js';
 import { getTestDbClient } from './db/helpers.test.js';
-import {
-    isDebounceKeyFingerprintMismatchError,
-    isDuplicateTaskNameError,
-    isScheduleLockedError,
-    isScheduleTaskAlreadyRunningError,
-    isTaskCapExceededError
-} from './errors.js';
+import { isDuplicateTaskNameError, isScheduleLockedError, isScheduleTaskAlreadyRunningError, isTaskCapExceededError } from './errors.js';
 import { DEBOUNCE_KEYS_TABLE } from './models/debounceKeys.js';
 import * as groupOverrides from './models/groupOverrides.js';
 import * as schedules from './models/schedules.js';
+import { TASKS_TABLE } from './models/tasks.js';
 import { Scheduler } from './scheduler.js';
 
 import type { DBDebounceKey } from './models/debounceKeys.js';
@@ -512,27 +507,38 @@ describe('Scheduler', () => {
             expect(remainingMs).toBeLessThanOrEqual(ttlMs + 10_000);
         });
 
-        it.each(['CREATED', 'STARTED', 'SUCCEEDED'] as const)('should return the existing task when it is %s', async (state) => {
-            const key = nanoid();
-            const groupKey = nanoid();
-            const first = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
-            if (state !== 'CREATED') {
-                (await scheduler.dequeue({ groupKeyPattern: groupKey, limit: 1 })).unwrap();
-            }
-            if (state === 'SUCCEEDED') {
-                (await scheduler.succeed({ taskId: first.task.id, output: { foo: 'bar' } })).unwrap();
-            }
-            const claimed = await debounceKey(key);
-            callbacks.CREATED.mockClear();
+        it.each(['CREATED', 'STARTED', 'SUCCEEDED', 'FAILED', 'CANCELLED', 'EXPIRED'] as const)(
+            'should return the existing task when it is %s',
+            async (state) => {
+                const key = nanoid();
+                const groupKey = nanoid();
+                const first = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
+                if (state !== 'CREATED') {
+                    (await scheduler.dequeue({ groupKeyPattern: groupKey, limit: 1 })).unwrap();
+                }
+                if (state === 'SUCCEEDED') {
+                    (await scheduler.succeed({ taskId: first.task.id, output: { foo: 'bar' } })).unwrap();
+                } else if (state === 'FAILED') {
+                    (await scheduler.fail({ taskId: first.task.id, error: { message: 'failure happened' } })).unwrap();
+                } else if (state === 'CANCELLED') {
+                    (await scheduler.cancel({ taskId: first.task.id, reason: { message: 'cancelled' } })).unwrap();
+                } else if (state === 'EXPIRED') {
+                    await dbClient.db.from(TASKS_TABLE).where('id', first.task.id).update({ state: 'EXPIRED' });
+                }
+                const claimed = await debounceKey(key);
+                // Cancelling a started task creates an abort task in the same group.
+                const tasksBefore = await tasksInGroup(groupKey);
+                callbacks.CREATED.mockClear();
 
-            const repeat = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
+                const repeat = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
 
-            expect(repeat.debounced).toBe(true);
-            expect(repeat.task).toMatchObject({ id: first.task.id, name: first.task.name, retryKey: first.task.retryKey, state });
-            expect(callbacks.CREATED).not.toHaveBeenCalled();
-            expect(await tasksInGroup(groupKey)).toHaveLength(1);
-            expect(await debounceKey(key)).toStrictEqual(claimed);
-        });
+                expect(repeat.debounced).toBe(true);
+                expect(repeat.task).toMatchObject({ id: first.task.id, name: first.task.name, retryKey: first.task.retryKey, state });
+                expect(callbacks.CREATED).not.toHaveBeenCalled();
+                expect(await tasksInGroup(groupKey)).toStrictEqual(tasksBefore);
+                expect(await debounceKey(key)).toStrictEqual(claimed);
+            }
+        );
 
         it('should create a new task and move the key once the TTL has passed', async () => {
             const key = nanoid();
@@ -550,25 +556,6 @@ describe('Scheduler', () => {
             expect(row?.expires_at.getTime() ?? 0).toBeGreaterThan(Date.now());
         });
 
-        it.each(['FAILED', 'CANCELLED'] as const)('should create a new task and move the key when the existing task is %s', async (state) => {
-            const key = nanoid();
-            const groupKey = nanoid();
-            const first = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
-            (await scheduler.dequeue({ groupKeyPattern: groupKey, limit: 1 })).unwrap();
-            if (state === 'FAILED') {
-                (await scheduler.fail({ taskId: first.task.id, error: { message: 'failure happened' } })).unwrap();
-            } else {
-                (await scheduler.cancel({ taskId: first.task.id, reason: { message: 'cancelled' } })).unwrap();
-            }
-
-            const repeat = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
-
-            expect(repeat.debounced).toBe(false);
-            expect(repeat.task.id).not.toBe(first.task.id);
-            expect(repeat.task.state).toBe('CREATED');
-            expect((await debounceKey(key))?.task_id).toBe(repeat.task.id);
-        });
-
         it('should create a new task and move the key when the existing task no longer exists', async () => {
             const key = nanoid();
             const groupKey = nanoid();
@@ -582,50 +569,6 @@ describe('Scheduler', () => {
             expect(res.task).toMatchObject({ groupKey, state: 'CREATED' });
             expect(await tasksInGroup(groupKey)).toHaveLength(1);
             expect((await debounceKey(key))?.task_id).toBe(res.task.id);
-        });
-
-        it('should return the existing task when the fingerprint is the same', async () => {
-            const key = nanoid();
-            const groupKey = nanoid();
-            const first = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs, fingerprint: 'a' } })).unwrap();
-
-            const repeat = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs, fingerprint: 'a' } })).unwrap();
-
-            expect(repeat.debounced).toBe(true);
-            expect(repeat.task.id).toBe(first.task.id);
-            expect((await debounceKey(key))?.fingerprint).toBe('a');
-        });
-
-        it.each([{ sent: 'b' }, { sent: undefined }])(
-            'should not create nor return a task when the key is held with another fingerprint ($sent)',
-            async ({ sent }) => {
-                const key = nanoid();
-                const groupKey = nanoid();
-                (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs, fingerprint: 'a' } })).unwrap();
-                const claimed = await debounceKey(key);
-                callbacks.CREATED.mockClear();
-
-                const result = await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs, fingerprint: sent } });
-
-                expect(result.isErr() && isDebounceKeyFingerprintMismatchError(result.error)).toBe(true);
-                expect(callbacks.CREATED).not.toHaveBeenCalled();
-                expect(await tasksInGroup(groupKey)).toHaveLength(1);
-                expect(await debounceKey(key)).toStrictEqual(claimed);
-            }
-        );
-
-        it('should create a new task with another fingerprint once the existing task has failed', async () => {
-            const key = nanoid();
-            const groupKey = nanoid();
-            const first = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs, fingerprint: 'a' } })).unwrap();
-            (await scheduler.dequeue({ groupKeyPattern: groupKey, limit: 1 })).unwrap();
-            (await scheduler.fail({ taskId: first.task.id, error: { message: 'failure happened' } })).unwrap();
-
-            const repeat = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs, fingerprint: 'b' } })).unwrap();
-
-            expect(repeat.debounced).toBe(false);
-            expect(repeat.task.id).not.toBe(first.task.id);
-            expect(await debounceKey(key)).toMatchObject({ task_id: repeat.task.id, fingerprint: 'b' });
         });
 
         it('should create one task per key', async () => {

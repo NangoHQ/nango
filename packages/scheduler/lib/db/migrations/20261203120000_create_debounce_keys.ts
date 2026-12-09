@@ -7,7 +7,6 @@ export async function up(knex: Knex): Promise<void> {
         CREATE TABLE IF NOT EXISTS ${DEBOUNCE_KEYS_TABLE} (
             key        TEXT PRIMARY KEY,
             task_id    UUID NOT NULL,
-            fingerprint TEXT,
             expires_at TIMESTAMPTZ NOT NULL
         )
     `);

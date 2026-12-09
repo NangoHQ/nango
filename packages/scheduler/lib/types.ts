@@ -32,7 +32,6 @@ export interface Task {
 export interface TaskDebounceOptions {
     key: string;
     ttlMs: number;
-    fingerprint?: string | undefined;
 }
 
 export interface CreatedTask {
