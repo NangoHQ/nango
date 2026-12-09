@@ -24,55 +24,60 @@ const outcomePrefix = { output: 'o', error: 'e' } as const;
 
 const AsyncFunction = vm.runInNewContext('(async function () {}).constructor') as new (...args: string[]) => unknown;
 
-// Only strings cross the boundary. The driver runs first, in a context the code has not touched yet,
-// and settles the outcome inside the context, under the timeout. The runner reads back one string.
-const driver = new vm.Script(`(() => {
-    'use strict';
+// Only strings cross the boundary. The driver settles the outcome inside the context, under the timeout, and the runner reads back one string.
+// It runs as source in a context the code has not touched yet, so it can only use its argument and that context's built-ins.
+function driver(prefix: typeof outcomePrefix): () => string | undefined {
     const { parse, stringify } = JSON;
     const { apply } = Reflect;
     const { then } = Promise.prototype;
-    const { run, input } = globalThis;
-    delete globalThis.run;
-    delete globalThis.input;
-    delete globalThis.FinalizationRegistry;
-    delete globalThis.WeakRef;
+    const scope = globalThis as Record<string, unknown>;
+    const run = scope['run'] as (input: unknown) => Promise<unknown>;
+    const input = scope['input'] as string;
+    delete scope['run'];
+    delete scope['input'];
+    delete scope['FinalizationRegistry'];
+    delete scope['WeakRef'];
 
-    let outcome;
-    const text = (value) => (typeof value === 'string' ? value : undefined);
-    const fail = (error) => {
+    let outcome: string | undefined;
+    const text = (value: unknown): string | undefined => (typeof value === 'string' ? value : undefined);
+    const fail = (error: unknown): void => {
         if (outcome !== undefined) {
             return;
         }
-        let described;
+        let described: string | undefined;
         try {
-            described =
-                error !== null && (typeof error === 'object' || typeof error === 'function')
-                    ? stringify({ name: text(error.name), message: text(error.message), stack: text(error.stack), code: text(error.code) })
-                    : stringify({ message: stringify(error) });
+            if (error !== null && (typeof error === 'object' || typeof error === 'function')) {
+                const { name, message, stack, code } = error as Record<string, unknown>;
+                described = stringify({ name: text(name), message: text(message), stack: text(stack), code: text(code) });
+            } else {
+                described = stringify({ message: stringify(error) });
+            }
         } catch {
             described = undefined;
         }
-        outcome = '${outcomePrefix.error}' + (typeof described === 'string' ? described : '{}');
+        outcome = prefix.error + (typeof described === 'string' ? described : '{}');
     };
-    const succeed = (output) => {
+    const succeed = (output: unknown): void => {
         if (outcome !== undefined) {
             return;
         }
         try {
-            const serialized = stringify(output);
-            outcome = '${outcomePrefix.output}' + (typeof serialized === 'string' ? serialized : 'null');
-        } catch (error) {
-            fail(error);
+            const serialized = stringify(output) as string | undefined;
+            outcome = prefix.output + (typeof serialized === 'string' ? serialized : 'null');
+        } catch (err) {
+            fail(err);
         }
     };
 
     try {
-        apply(then, run(parse(input)), [succeed, fail]);
-    } catch (error) {
-        fail(error);
+        void apply(then, run(parse(input)), [succeed, fail]);
+    } catch (err) {
+        fail(err);
     }
     return () => outcome;
-})()`);
+}
+
+const driverScript = new vm.Script(`'use strict';\n(${driver.toString()})(${JSON.stringify(outcomePrefix)})`);
 
 // The code is an async function body. It reads the invocation input as `result` and its return value is the output.
 export function compileTransform({
@@ -105,7 +110,7 @@ export function compileTransform({
         const startedAt = performance.now();
         let readOutcome: unknown;
         try {
-            readOutcome = driver.runInContext(context, { timeout: timeoutMs });
+            readOutcome = driverScript.runInContext(context, { timeout: timeoutMs });
         } catch (err) {
             if (!isTimeout(err)) {
                 recordDuration(startedAt, 'error');
