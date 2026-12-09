@@ -296,7 +296,7 @@ describe('storeResult', () => {
         expect(mocks.upsert).toHaveBeenCalledWith(expect.objectContaining({ records: [expect.objectContaining({ tool: 'nango_proxy' })] }));
     });
 
-    it('returns a large result in full when the caller asks for it, and still stores it', async () => {
+    it('returns a large result in full when the caller asks for it, once it is stored', async () => {
         const stored = await storeResult({
             environmentId: 1,
             plan: ISOLATED_LAMBDA_PLAN,
@@ -309,7 +309,7 @@ describe('storeResult', () => {
         });
 
         expect(stored).toEqual({ kind: 'stored', result: { result_id: expect.any(String), truncated: false, data: LARGE } });
-        await vi.waitFor(() => expect(mocks.upsert).toHaveBeenCalledWith(expect.objectContaining({ records: [expect.objectContaining({ data: LARGE })] })));
+        expect(mocks.upsert).toHaveBeenCalledWith(expect.objectContaining({ records: [expect.objectContaining({ data: LARGE })] }));
         expect(mocks.measure).toHaveBeenCalledWith(expect.objectContaining({ isTruncated: false }));
         expect(mocks.publish).not.toHaveBeenCalled();
     });

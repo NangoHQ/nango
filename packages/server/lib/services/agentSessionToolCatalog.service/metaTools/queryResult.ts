@@ -21,7 +21,7 @@ export const queryResultInputSchema = z
 export const queryResultToolDefinition = {
     name: 'nango_query_result',
     description:
-        'Run JavaScript over a stored tool result, and get back only what the code returns. Pass the result_id from that tool result. Use it for a truncated result, writing the code from its shape and sample, or to filter, count or combine a result instead of reading through it. What the code returns comes back in full, whatever its size, with a result_id of its own.',
+        'Run JavaScript over a stored tool result, and get back only what the code returns. Pass the result_id from that tool result. Use it for a truncated result, writing the code from its shape and sample, or to filter, count or combine a result instead of reading through it. What the code returns comes back in full, up to 2 MB, with a result_id of its own.',
     inputSchema: queryResultInputSchema,
     annotations: {
         readOnlyHint: true,

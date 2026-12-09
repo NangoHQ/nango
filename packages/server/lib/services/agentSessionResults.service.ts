@@ -97,7 +97,7 @@ export async function toolResultForAgent(params: ResultToStore): Promise<ToolRes
 /**
  * Stores a tool result under the session's model and returns its envelope. A result that fits inline
  * is returned with its id right away and stored in the background, since the agent already has it in
- * full. A larger one is replaced by its shape and a sample, so it is stored first, unless the caller
+ * full. A larger one is stored first, then replaced by its shape and a sample unless the caller
  * asks for it in full. The tool already ran, so a result that fails to store is still returned in
  * full rather than as an error the agent would read as "retry the tool". Each caller decides what to
  * return for one over the stored limit.
@@ -115,10 +115,16 @@ export async function storeResult(params: ResultToStore): Promise<StoredResult> 
     const { integrationId } = params.connection;
     const recordId = randomUUID();
 
-    if (params.returnInFull || bytes <= envs.AGENT_SESSION_RESULT_INLINE_MAX_BYTES) {
+    const fitsInline = bytes <= envs.AGENT_SESSION_RESULT_INLINE_MAX_BYTES;
+    if (fitsInline || params.returnInFull) {
         const envelope = { truncated: false as const, data };
         const resultId = encodeResultId({ integrationId, recordId, sizes: { fullSizeBytes: bytes, returnedSizeBytes: byteLength(envelope) } });
-        void tracedStore({ ...params, recordId, bytes, isTruncated: false });
+        const storing = tracedStore({ ...params, recordId, bytes, isTruncated: false });
+        // A large result takes longer to store, so its id is only returned once it can be read.
+        if (!fitsInline && (await storing).isErr()) {
+            measureAgentSessionStoredResult({ isTruncated: false, fullSizeBytes: bytes });
+            return { kind: 'stored', result: envelope };
+        }
         measureAgentSessionStoredResult({ resultId, isTruncated: false, fullSizeBytes: bytes });
         return { kind: 'stored', result: { result_id: resultId, ...envelope } };
     }

@@ -1030,7 +1030,7 @@ With `nango_query_result` enabled, results from `nango_execute`, pinned tools, [
 
 - A result up to 8 KB comes back in full.
 - A larger result comes back as its shape and a sample of its first items. The agent calls `nango_query_result` with the `result_id` and code that reads the result.
-- What `nango_query_result` returns always comes back in full, whatever its size. It also has a `result_id`, so the agent can query it again with the same tool. Over 2 MB the call fails, and the agent is told to return less.
+- What `nango_query_result` returns comes back in full, up to 2 MB. It also has a `result_id`, so the agent can query it again with the same tool. Over 2 MB the call fails, and the agent is told to return less.
 - Failed calls and results over 2 MB are not stored. They come back in full, as without `nango_query_result`.
 - For `nango_proxy`, only the response body is stored, and over 8 KB it comes back as its shape and a sample. The status and headers are always sent to the agent unmodified in the tool response.
 
@@ -1038,7 +1038,7 @@ The code runs with the JavaScript built-ins only: no network, no imports, and no
 
 | Limit | Value |
 | --- | --- |
-| Maximum result size returned in full | 8 KB |
+| Maximum tool result size returned in full | 8 KB |
 | Maximum stored result size | 2 MB |
 | Maximum code length | 8,192 characters |
 | Maximum JavaScript execution time | 2 minutes |

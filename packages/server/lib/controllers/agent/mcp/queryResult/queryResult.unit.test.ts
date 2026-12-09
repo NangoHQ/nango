@@ -105,7 +105,7 @@ describe('nango_query_result', () => {
         expect(result).toEqual({ result_id: expect.any(String), truncated: false, data: output });
         expect(result.result_id).not.toBe(RESULT_ID);
         expect(decodeResultId(result.result_id)).toMatchObject({ integrationId: 'gmail' });
-        await vi.waitFor(() => expect(upsert).toHaveBeenCalledWith(expect.objectContaining({ connectionId: 10, model: '_nango_agent_session_session-1' })));
+        expect(upsert).toHaveBeenCalledWith(expect.objectContaining({ connectionId: 10, model: '_nango_agent_session_session-1' }));
     });
 
     it('rejects an output over what can be stored', async () => {
@@ -122,6 +122,6 @@ describe('nango_query_result', () => {
         invokeFunction.mockResolvedValue(Ok({ data: output }));
         upsert.mockResolvedValue(Err(new Error('records down')));
 
-        expect((await query()).unwrap()).toMatchObject({ truncated: false, data: output });
+        expect((await query()).unwrap()).toEqual({ truncated: false, data: output });
     });
 });
