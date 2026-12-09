@@ -95,7 +95,7 @@ export const ExpandableGroups: Story = {
     render: () => <Groups />
 };
 
-export const NoMatch: Story = {
+export const NoValues: Story = {
     render: () => <Multi label="Integration" options={[]} initial={['slack', 'github']} searchable />
 };
 

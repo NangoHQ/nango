@@ -24,10 +24,11 @@ const LABELS: Record<string, string> = { connection: 'Connection', function: 'Fu
 function MultiPanes() {
     const [open, setOpen] = useState(false);
     const [selected, setSelected] = useState<Record<string, string[]>>({ function: ['sync-users'] });
-    const setCount = Object.values(selected).filter((v) => v.length > 0).length;
+    const setKeys = Object.keys(selected).filter((key) => (selected[key]?.length ?? 0) > 0);
+    const onlyKey = setKeys.length === 1 ? setKeys[0] : undefined;
     return (
         <FilterNavMenu
-            trigger={<FilterTrigger label="More filters" count={setCount} selectedLabel="Function" />}
+            trigger={<FilterTrigger label="More filters" count={setKeys.length} selectedLabel={onlyKey ? LABELS[onlyKey] : null} />}
             open={open}
             onOpenChange={setOpen}
             items={Object.keys(VALUES).map((key) => ({ value: key, label: LABELS[key] ?? key, selectedCount: selected[key]?.length ?? 0 }))}

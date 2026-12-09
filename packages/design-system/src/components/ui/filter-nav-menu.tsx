@@ -1,6 +1,6 @@
 import { Popover } from '@base-ui/react';
 import { ChevronRight } from 'lucide-react';
-import { Fragment, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 
 import { cn } from '../../lib/cn';
 
@@ -39,6 +39,12 @@ export const FilterNavMenu: React.FC<FilterNavMenuProps> = ({ trigger, open, onO
     const anchorRef = useRef<HTMLElement | null>(null);
     const firstRowRef = useRef<HTMLButtonElement>(null);
 
+    useEffect(() => {
+        if (!open) {
+            setOpenValue(null);
+        }
+    }, [open]);
+
     const openPane = (value: string, row: HTMLElement, keyboard: boolean) => {
         if (value === openValue && !keyboard) {
             return;
@@ -59,17 +65,10 @@ export const FilterNavMenu: React.FC<FilterNavMenuProps> = ({ trigger, open, onO
         rows[(rows.indexOf(row as HTMLButtonElement) + step + rows.length) % rows.length]?.focus();
     };
 
-    const handleOpenChange = (next: boolean) => {
-        onOpenChange(next);
-        if (!next) {
-            setOpenValue(null);
-        }
-    };
-
     return (
         <Popover.Root
             open={open}
-            onOpenChange={handleOpenChange}
+            onOpenChange={onOpenChange}
             // Non-modal so the side pane's search can take focus without the list trapping it.
             modal={false}
         >
@@ -78,7 +77,7 @@ export const FilterNavMenu: React.FC<FilterNavMenuProps> = ({ trigger, open, onO
                 onKeyDown={(e) => {
                     if (e.key === 'ArrowDown' && !open) {
                         e.preventDefault();
-                        handleOpenChange(true);
+                        onOpenChange(true);
                     }
                 }}
             />
