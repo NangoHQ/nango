@@ -20,19 +20,17 @@ describe('Debounce keys', () => {
         await dbClient.destroy();
     });
 
-    it('should hard delete only the keys whose TTL passed more than 15 minutes ago', async () => {
+    it('should hard delete only the keys whose TTL has passed', async () => {
         const taskId = '00000000-0000-0000-0000-000000000000';
-        const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000);
         await db.from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE).insert([
-            { key: 'expired 16 minutes ago', task_id: taskId, expires_at: minutesAgo(16) },
-            { key: 'expired 14 minutes ago', task_id: taskId, expires_at: minutesAgo(14) },
-            { key: 'live', task_id: taskId, expires_at: minutesAgo(-1) }
+            { key: 'expired', task_id: taskId, expires_at: new Date(Date.now() - 60_000) },
+            { key: 'live', task_id: taskId, expires_at: new Date(Date.now() + 60_000) }
         ]);
 
         const deleted = (await hardDeleteExpired(db)).unwrap();
 
         expect(deleted).toBe(1);
-        const remaining = await db.from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE).select('key').orderBy('key');
-        expect(remaining).toStrictEqual([{ key: 'expired 14 minutes ago' }, { key: 'live' }]);
+        const remaining = await db.from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE).select('key');
+        expect(remaining).toStrictEqual([{ key: 'live' }]);
     });
 });

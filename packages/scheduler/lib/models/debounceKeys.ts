@@ -5,8 +5,6 @@ import type knex from 'knex';
 
 export const DEBOUNCE_KEYS_TABLE = 'debounce_keys';
 const HARD_DELETE_BATCH_SIZE = 1000;
-// A key is kept for a while after its TTL so that a claim on an expired key does not find the row deleted between its insert and its locked read.
-const HARD_DELETE_GRACE_PERIOD = '15 minutes';
 
 export interface DBDebounceKey {
     readonly key: string;
@@ -25,12 +23,12 @@ export async function hardDeleteExpired(db: knex.Knex): Promise<Result<number>> 
                 db.raw(`ANY(ARRAY(
                     SELECT key
                     FROM ${DEBOUNCE_KEYS_TABLE}
-                    WHERE expires_at < NOW() - INTERVAL '${HARD_DELETE_GRACE_PERIOD}'
+                    WHERE expires_at < NOW()
                     ORDER BY expires_at ASC
                     LIMIT ${HARD_DELETE_BATCH_SIZE}
                   ))`)
             )
-            .where('expires_at', '<', db.raw(`NOW() - INTERVAL '${HARD_DELETE_GRACE_PERIOD}'`))
+            .where('expires_at', '<', db.fn.now())
             .del();
         return Ok(deleted);
     } catch (err) {

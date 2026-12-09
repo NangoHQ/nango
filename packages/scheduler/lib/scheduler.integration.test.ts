@@ -616,6 +616,46 @@ describe('Scheduler', () => {
             }
         });
 
+        it('should take the key when it is deleted between the ignored insert and the locked read', async () => {
+            const key = nanoid();
+            const groupKey = nanoid();
+            await dbClient.db
+                .from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE)
+                .insert({ key, task_id: '00000000-0000-0000-0000-000000000000', expires_at: new Date(Date.now() - 60_000) });
+            // The row lock makes the claim's locked read wait for the delete, whichever of the two reaches Postgres first.
+            const deleter = await dbClient.db.transaction();
+            await deleter.from(DEBOUNCE_KEYS_TABLE).where('key', key).forUpdate();
+            let deleted: Promise<void> | undefined;
+            const deleteOnLockedRead = ({ sql }: { sql: string }) => {
+                if (!deleted && sql.includes(DEBOUNCE_KEYS_TABLE) && sql.includes('FOR UPDATE')) {
+                    deleted = deleter
+                        .from(DEBOUNCE_KEYS_TABLE)
+                        .where('key', key)
+                        .del()
+                        .then(async () => {
+                            await deleter.commit();
+                        });
+                }
+            };
+            dbClient.db.on('query', deleteOnLockedRead);
+
+            try {
+                const res = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
+
+                expect(deleted).toBeDefined();
+                await deleted;
+                expect(res.debounced).toBe(false);
+                expect(res.task).toMatchObject({ groupKey, state: 'CREATED' });
+                expect(await tasksInGroup(groupKey)).toHaveLength(1);
+                expect((await debounceKey(key))?.task_id).toBe(res.task.id);
+            } finally {
+                dbClient.db.off('query', deleteOnLockedRead);
+                if (!deleted) {
+                    await deleter.rollback();
+                }
+            }
+        });
+
         it.each(['free', 'expired'] as const)('should create exactly one task for concurrent calls on a key that is %s', async (keyState) => {
             const key = nanoid();
             const groupKey = nanoid();
