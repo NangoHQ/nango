@@ -11,7 +11,6 @@ import { usePatchIntegration } from '@/hooks/useIntegration';
 import { useToast } from '@/hooks/useToast';
 import { validateNotEmpty, validateUrl } from '@/pages/Integrations/utils';
 import { useStore } from '@/store';
-import { defaultCallback } from '@/utils/cloud.js';
 import { AppPrivateKeyInput } from './AppPrivateKeyInput';
 import { SettingsField } from './SettingsLayout';
 
@@ -27,7 +26,7 @@ export const CustomAuthSettings: React.FC<{ data: GetIntegration['Success']['dat
     const { mutateAsync: patchIntegration } = usePatchIntegration(env, integration.unique_key);
     const [isEditingClientId, setIsEditingClientId] = useState(false);
 
-    const callbackUrl = environment.callback_url || defaultCallback();
+    const callbackUrl = environment.callback_url;
     const hasExistingClientId = Boolean(integration.oauth_client_id);
 
     const onSave = async (field: Partial<PatchIntegration['Body']>, supressToast = false) => {

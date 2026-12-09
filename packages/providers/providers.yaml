@@ -209,6 +209,81 @@
             order: 1
             doc_section: '#step-1-find-your-3cx-domain'
 
+3dexperience:
+    display_name: Dassault 3DEXPERIENCE
+    categories:
+        - other
+    auth_mode: BASIC
+    proxy:
+        base_url: https://${connectionConfig.hostname}
+        connection_config:
+            tenant: ${connectionConfig.tenant}
+    docs: https://nango.dev/docs/api-integrations/3dexperience
+    docs_connect: https://nango.dev/docs/api-integrations/3dexperience/connect
+    connection_config:
+        hostname:
+            type: string
+            title: 3DSpace Host
+            description: Your tenant's 3DSpace service host.
+            format: hostname
+            prefix: https://
+            example: r1234567890123-eu1-space.3dexperience.3ds.com
+            order: 1
+            doc_section: '#step-2-find-your-3dspace-host-and-tenant-id'
+        tenant:
+            type: string
+            title: Tenant ID
+            description: Your 3DEXPERIENCE tenant ID.
+            example: R1234567890123
+            order: 2
+            doc_section: '#step-2-find-your-3dspace-host-and-tenant-id'
+    credentials:
+        username:
+            type: string
+            title: Agent ID
+            description: The Agent ID generated in the Agent Management widget.
+            secret: true
+            example: 7b2e****************************c41a
+            doc_section: '#step-1-create-an-agent'
+        password:
+            type: string
+            title: Agent Password
+            description: The Agent Password shown once when the agent is generated.
+            secret: true
+            example: Qp4w****************Jm8z
+            doc_section: '#step-1-create-an-agent'
+
+7shifts:
+    display_name: 7shifts
+    categories:
+        - hr
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.7shifts.com
+        headers:
+            authorization: Bearer ${apiKey}
+            x-api-version: ${connectionConfig.version} || 2026-01-01
+        verification:
+            method: GET
+            endpoints:
+                - /v2/whoami
+    docs: https://nango.dev/docs/api-integrations/7shifts
+    docs_connect: https://nango.dev/docs/api-integrations/7shifts/connect
+    connection_config:
+        version:
+            type: string
+            title: ''
+            description: ''
+            automated: true
+    credentials:
+        apiKey:
+            type: string
+            title: Access Token
+            description: Your 7shifts access token
+            pattern: '^[0-9a-f]{72}$'
+            example: 4e1b****************9d03
+            doc_section: '#step-1-create-an-access-token'
+
 8x8:
     display_name: 8x8
     categories:
@@ -2110,6 +2185,37 @@ arcmira:
             example: arc_sk_odsm********************************************************8r0d
             doc_section: '#step-1-create-an-api-key'
 
+argo-cd:
+    display_name: Argo CD
+    categories:
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://${connectionConfig.hostname}/api
+        headers:
+            authorization: Bearer ${apiKey}
+    credentials_verification_script: argoCdCredentialsVerification
+    docs: https://nango.dev/docs/api-integrations/argo-cd
+    docs_connect: https://nango.dev/docs/api-integrations/argo-cd/connect
+    connection_config:
+        hostname:
+            type: string
+            title: Argo CD Server Host
+            description: The host of your Argo CD server, with the port and root path if it uses them.
+            pattern: '^[a-zA-Z0-9.-]+(:[0-9]+)?(/[A-Za-z0-9._~-]+)*$'
+            prefix: https://
+            example: argocd.example.com
+            doc_section: '#step-1-find-your-argo-cd-server-host'
+            order: 1
+    credentials:
+        apiKey:
+            type: string
+            title: API Token
+            description: An Argo CD account or project role token.
+            pattern: '^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$'
+            example: eyJh****************q7Zm
+            doc_section: '#step-2-generate-an-api-token'
+
 ascora:
     display_name: Ascora
     categories:
@@ -2230,6 +2336,30 @@ atlassian-mcp:
         headers:
             accept: application/json,text/event-stream
     docs: https://nango.dev/docs/api-integrations/atlassian-mcp
+
+augment-code:
+    display_name: Augment Code
+    categories:
+        - dev-tools
+        - analytics
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.augmentcode.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /analytics/v0/dau-count
+    docs: https://nango.dev/docs/api-integrations/augment-code
+    docs_connect: https://nango.dev/docs/api-integrations/augment-code/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Token
+            description: Your Augment service account API token.
+            example: a7Kq************************x2Wd
+            doc_section: '#step-1-create-a-service-account-api-token'
 
 autobound:
     display_name: Autobound
@@ -15111,6 +15241,36 @@ draftable:
             pattern: '^[A-Za-z0-9]{24,}$'
             example: r4ve************************8kw2
             doc_section: '#step-1-copy-your-auth-token'
+
+dream-workforce-mcp:
+    display_name: Dream Workforce (MCP)
+    categories:
+        - mcp
+    auth_mode: MCP_OAUTH2
+    client_registration: dynamic
+    authorization_url: https://apiv2.usedream.ai/authorize
+    token_url: https://apiv2.usedream.ai/token
+    registration_url: https://apiv2.usedream.ai/register
+    token_request_auth_method: none
+    authorization_params:
+        response_type: code
+        resource: https://apiv2.usedream.ai/mcp
+    registration_params:
+        response_types:
+            - code
+        grant_types:
+            - authorization_code
+            - refresh_token
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    mcp_endpoint: /mcp
+    proxy:
+        base_url: https://apiv2.usedream.ai
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/dream-workforce-mcp
 
 dreamstudio:
     display_name: DreamStudio (Stability AI)
@@ -29713,6 +29873,34 @@ moneyforward-cloud-invoice:
     docs: https://nango.dev/docs/api-integrations/moneyforward-cloud-invoice
     setup_guide_url: https://nango.dev/docs/api-integrations/moneyforward-cloud-invoice/how-to-register-your-own-money-forward-oauth-app
 
+monotype:
+    display_name: Monotype
+    categories:
+        - design
+    auth_mode: OAUTH2_CC
+    token_url: https://api.monotype.com/v2/oauth/token
+    token_request_auth_method: basic
+    token_params:
+        grant_type: client_credentials
+    proxy:
+        base_url: https://api.monotype.com
+    docs: https://nango.dev/docs/api-integrations/monotype
+    docs_connect: https://nango.dev/docs/api-integrations/monotype/connect
+    credentials:
+        client_id:
+            type: string
+            title: Client ID
+            description: Your Monotype application Client ID.
+            pattern: '^[a-zA-Z0-9]{32}$'
+            example: a1B2****************************
+            doc_section: '#step-1-get-your-client-id-and-client-secret'
+        client_secret:
+            type: string
+            title: Client Secret
+            description: Your Monotype application Client Secret.
+            secret: true
+            doc_section: '#step-1-get-your-client-id-and-client-secret'
+
 moosend:
     display_name: Moosend
     categories:
@@ -39279,6 +39467,95 @@ serpstack:
             example: 7f3k************************q9m2
             doc_section: '#step-1-copy-your-api-access-key'
 
+servicetitan:
+    display_name: ServiceTitan
+    categories:
+        - crm
+    auth_mode: TWO_STEP
+    body_format: form
+    token_url: https://${connectionConfig.authHost}/connect/token
+    allowed_hosts:
+        - servicetitan.io
+    token_params:
+        grant_type: client_credentials
+        client_id: ${credentials.clientId}
+        client_secret: ${credentials.clientSecret}
+    token_headers:
+        content-type: application/x-www-form-urlencoded
+    token_response:
+        token: access_token
+        token_expiration: expires_in
+        token_expiration_strategy: expireIn
+    token_expiration_buffer: 60
+    proxy:
+        base_url: https://${connectionConfig.environment}
+        headers:
+            st-app-key: ${credentials.appKey}
+        connection_config:
+            tenantId: ${connectionConfig.tenantId}
+    docs: https://nango.dev/docs/api-integrations/servicetitan
+    docs_connect: https://nango.dev/docs/api-integrations/servicetitan/connect
+    connection_config:
+        environment:
+            type: string
+            title: API Environment
+            description: ServiceTitan API host for your environment.
+            format: hostname
+            enum:
+                - api.servicetitan.io
+                - api-integration.servicetitan.io
+            prefix: https://
+            order: 1
+            doc_section: '#step-1-choose-your-environment'
+        authHost:
+            type: string
+            title: Auth Environment
+            description: ServiceTitan auth host matching your environment.
+            format: hostname
+            enum:
+                - auth.servicetitan.io
+                - auth-integration.servicetitan.io
+            prefix: https://
+            order: 2
+            doc_section: '#step-1-choose-your-environment'
+        tenantId:
+            type: string
+            title: Tenant ID
+            description: Your ServiceTitan tenant ID.
+            example: '1234567890'
+            pattern: '^[0-9]+$'
+            order: 3
+            doc_section: '#step-2-find-your-tenant-id'
+    integration_config:
+        appKey:
+            type: string
+            title: App Key
+            description: The App Key of your ServiceTitan app, from the ServiceTitan Developer Portal.
+            optional: true
+            doc_section: '#step-3-get-the-app-key'
+    credentials:
+        clientId:
+            type: string
+            title: Client ID
+            description: Your ServiceTitan app Client ID.
+            order: 1
+            doc_section: '#step-4-get-your-client-id-and-client-secret'
+        clientSecret:
+            type: string
+            title: Client Secret
+            description: Your ServiceTitan app Secret Key.
+            secret: true
+            order: 2
+            doc_section: '#step-4-get-your-client-id-and-client-secret'
+        appKey:
+            type: string
+            title: App Key
+            description: The App Key of the ServiceTitan app being connected. Usually preconfigured on the integration.
+            secret: true
+            optional: true
+            order: 3
+            doc_section: '#step-3-get-the-app-key'
+
 setmore:
     display_name: Setmore
     categories:
@@ -42669,6 +42946,62 @@ td-synnex-streamone-ion:
             secret: true
             order: 1
             doc_section: '#step-2-generate-a-refresh-token'
+
+teamcenter:
+    display_name: Siemens Teamcenter
+    categories:
+        - other
+    auth_mode: TWO_STEP
+    token_url: https://${connectionConfig.hostname}/tc/JsonRestServices/Core-2011-06-Session/login
+    token_params:
+        header:
+            state: {}
+            policy: {}
+        body:
+            credentials:
+                user: ${credentials.username}
+                password: ${credentials.password}
+                role: ''
+                descrimator: ''
+                locale: ''
+                group: ''
+    token_headers:
+        content-type: application/json
+    token_expires_in_ms: 1500000
+    token_response:
+        token: serverInfo.TcServerID
+    token_response_headers:
+        - set-cookie
+    proxy:
+        base_url: https://${connectionConfig.hostname}
+        headers:
+            cookie: ${credentials._cookies}
+    docs: https://nango.dev/docs/api-integrations/teamcenter
+    docs_connect: https://nango.dev/docs/api-integrations/teamcenter/connect
+    connection_config:
+        hostname:
+            type: string
+            title: Teamcenter Host
+            description: The host of your Teamcenter web tier, with the port if it is not 443.
+            example: teamcenter.example.com
+            pattern: '^[a-zA-Z0-9.-]+(:[0-9]+)?$'
+            prefix: https://
+            order: 1
+            doc_section: '#step-1-find-your-teamcenter-host'
+    credentials:
+        username:
+            type: string
+            title: Username
+            description: Your Teamcenter username.
+            order: 1
+            doc_section: '#step-2-get-your-teamcenter-username-and-password'
+        password:
+            type: string
+            title: Password
+            description: Your Teamcenter password.
+            secret: true
+            order: 2
+            doc_section: '#step-2-get-your-teamcenter-username-and-password'
 
 teamtailor:
     display_name: Teamtailor
@@ -46523,6 +46856,45 @@ wildix-pbx:
             example: domain
             suffix: .wildixin.com
             prefix: https://
+
+windchill:
+    display_name: PTC Windchill
+    categories:
+        - other
+    auth_mode: BASIC
+    proxy:
+        base_url: https://${connectionConfig.hostname}
+        verification:
+            method: GET
+            endpoints:
+                - /Windchill/servlet/odata
+    docs: https://nango.dev/docs/api-integrations/windchill
+    docs_connect: https://nango.dev/docs/api-integrations/windchill/connect
+    connection_config:
+        hostname:
+            type: string
+            title: Windchill Host
+            description: Host name of your Windchill server, with the port if it is not 443.
+            example: windchill.example.com
+            prefix: https://
+            pattern: '^[a-zA-Z0-9.-]+(:[0-9]+)?$'
+            order: 1
+            doc_section: '#step-1-find-your-windchill-host'
+    credentials:
+        username:
+            type: string
+            title: Username
+            description: Your Windchill user name.
+            order: 1
+            doc_section: '#step-2-find-your-username-and-password'
+        password:
+            type: string
+            title: Password
+            description: Your Windchill user password.
+            secret: true
+            example: Pq7w********Zk4m
+            order: 2
+            doc_section: '#step-2-find-your-username-and-password'
 
 winston-ai:
     display_name: Winston AI
