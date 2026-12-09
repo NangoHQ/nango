@@ -132,7 +132,12 @@ describe('Orchestrator debounce', () => {
         },
         {
             outcome: 'is still running',
-            result: Err({ name: 'timeout', message: 'Long polling timeout', payload: {}, debounced: true }),
+            result: Err({
+                name: 'fetch_failed',
+                message: 'GET /v1/tasks/task-1/output failed with status code 408',
+                payload: { response: { error: { code: 'timeout', message: 'Long polling timeout' } } },
+                debounced: true
+            }),
             repeated: { status: 'running' }
         }
     ])('reports the first call when it $outcome', async ({ result, repeated }) => {
@@ -143,7 +148,10 @@ describe('Orchestrator debounce', () => {
 
     it.each([
         { reason: 'the task of this call failed', error: { name: 'task_failed_error', message: 'failed', payload: { message: 'boom' }, debounced: false } },
-        { reason: 'the output of a reused task could not be read', error: { name: 'task_not_found', message: 'not found', payload: {}, debounced: true } }
+        {
+            reason: 'the output of a reused task could not be read',
+            error: { name: 'fetch_failed', message: 'failed', payload: { response: { error: { code: 'task_not_found' } } }, debounced: true }
+        }
     ])('returns an error when $reason', async ({ error }) => {
         const res = await invoke(vi.fn().mockResolvedValue(Err(error)), { key: 'caller-key', ttlMs: 60_000 });
 
