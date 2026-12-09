@@ -79,7 +79,7 @@ export async function getAgentSignupByClaimToken(db: Knex, claimToken: string): 
 }
 
 /**
- * Returns null when the token is unknown, already claimed or expired.
+ * Returns null when the token is unknown, already claimed or expired, or when the user doesn't belong to the agent's account.
  */
 export async function claimAgentSignup(trx: Knex, { claimToken, userId }: { claimToken: string; userId: number }): Promise<DBAgentSignup | null> {
     const [claimed] = await trx<DBAgentSignup>(TABLE)
@@ -87,6 +87,12 @@ export async function claimAgentSignup(trx: Knex, { claimToken, userId }: { clai
         .where({ claim_token_hash: hashClaimToken(claimToken) })
         .whereNull('claimed_at')
         .where('expires_at', '>', trx.fn.now())
+        .whereExists(
+            trx('_nango_users')
+                .select(trx.raw('1'))
+                .where('_nango_users.id', userId)
+                .where('_nango_users.account_id', trx.ref(`${TABLE}.account_id`))
+        )
         .returning('*');
     return claimed ?? null;
 }
