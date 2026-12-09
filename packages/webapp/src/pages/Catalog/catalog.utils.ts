@@ -139,6 +139,10 @@ export function formatFunctionCounts({ tools, syncs }: ApiProviderFunctionCounts
     return parts.length > 0 ? parts.join(' · ') : null;
 }
 
+export function countCatalogFunctions(providers: Pick<ApiProviderListItem, 'functionCounts'>[]): number {
+    return providers.reduce((total, { functionCounts }) => total + functionCounts.tools + functionCounts.syncs, 0);
+}
+
 export function getCardMeta(provider: Pick<ApiProviderListItem, 'functionCounts' | 'categories'>): string {
     const functions = formatFunctionCounts(provider.functionCounts);
     if (functions) {

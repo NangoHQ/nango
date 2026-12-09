@@ -79,6 +79,7 @@ See [Take ownership of a function](/guides/platform/functions/functions-guide#ta
 - `--integration <id>` selects all functions for that integration.
 - `--sync <name>` and `--action <name>` are deprecated. Pass the function file instead.
 - `--version <version>` overrides versions of legacy syncs and actions. Tools use automatically generated versions.
+- `--header "Name: value"` (or `-H`) adds a header to every request to the Nango API. Repeat it for several headers. Use it when a self-hosted instance sits behind an access proxy, like Cloudflare Access. It can't override headers the CLI sets, like `Authorization`.
 
 Deleting a sync function with existing connections, removing a sync or tool record model, or deleting any other function requires confirmation. In CI or with `--no-interactive`, approve these changes with both `--auto-confirm` and `--allow-destructive`. `NANGO_DEPLOY_AUTO_CONFIRM=true` can replace `--auto-confirm`.
 

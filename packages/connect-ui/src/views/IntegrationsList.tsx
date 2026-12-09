@@ -1,23 +1,23 @@
-/// <reference types="vite-plugin-svgr/client" />
 import { QueryErrorResetBoundary, useSuspenseQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
-import { ArrowRight, CircleAlert } from 'lucide-react';
+import { ArrowRight, CircleAlert, Inbox, Search, SearchX } from 'lucide-react';
 import { Suspense, useEffect, useMemo, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useEffectOnce } from 'react-use';
 
-import NoIntegrationGif from '@/assets/no-integrations.gif';
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@nangohq/design-system';
+
 import { ErrorFallback } from '@/components/ErrorFallback';
-import { HeaderButtons } from '@/components/HeaderButtons';
 import { LoadingView } from '@/components/LoadingView';
-import { Button } from '@/components/ui/button';
+import { Screen } from '@/components/Screen';
+import { IconTile } from '@/components/Tile';
 import { APIError, getIntegrations, getProvider } from '@/lib/api';
-import { triggerClose } from '@/lib/events';
 import { useI18n } from '@/lib/i18n';
 import { useGlobal } from '@/lib/store';
 import { telemetry } from '@/lib/telemetry';
 
-import type { ApiPublicIntegration, GetPublicProvider } from '@nangohq/types';
+import type { TranslationKey } from '@/lib/i18n/context';
+import type { ApiPublicIntegration, AuthModeType, GetPublicProvider } from '@nangohq/types';
 
 export const IntegrationsList: React.FC = () => {
     return (
@@ -38,6 +38,7 @@ const Integrations: React.FC = () => {
     const { t } = useI18n();
     const store = useGlobal();
     const { data } = useSuspenseQuery({ queryKey: ['integrations'], queryFn: getIntegrations });
+    const [query, setQuery] = useState('');
 
     const isSingleIntegration = data.data.length === 1 && store.session?.allowed_integrations?.length === 1;
     useEffect(() => {
@@ -60,35 +61,22 @@ const Integrations: React.FC = () => {
         telemetry('view:list');
     });
 
-    const integrations = useMemo<ApiPublicIntegration[]>(() => {
-        const list: ApiPublicIntegration[] = [];
-        for (const integration of data.data) {
-            list.push({
-                ...integration,
-                display_name: integration.display_name
-            });
+    const filtered = useMemo<ApiPublicIntegration[]>(() => {
+        const needle = query.trim().toLowerCase();
+        if (!needle) {
+            return data.data;
         }
-        return list;
-    }, [data]);
+        return data.data.filter((integration) => displayName(integration).toLowerCase().includes(needle));
+    }, [data, query]);
 
     if (data.data.length <= 0) {
         return (
-            <>
-                <HeaderButtons />
-                <main className="flex-1 flex flex-col gap-10 justify-center h-full">
-                    <div className="flex flex-col items-center gap-5 w-full text-center">
-                        <img alt="No integrations" className="w-[100px]" src={NoIntegrationGif} />
-                        <h1 className="text-xl font-semibold text-text-primary" id="connect-ui-title">
-                            {t('integrationsList.noIntegrations')}
-                        </h1>
-                        <p className="text-text-secondary">{t('integrationsList.noIntegrationsDescription')}</p>
-                    </div>
-
-                    <Button className="w-full" title={t('common.close')} onClick={() => triggerClose('click:close')}>
-                        {t('common.close')}
-                    </Button>
-                </main>
-            </>
+            <Screen
+                centered
+                description={t('integrationsList.noIntegrationsDescription')}
+                tile={<IconTile icon={Inbox} />}
+                title={t('integrationsList.noIntegrations')}
+            />
         );
     }
 
@@ -97,29 +85,81 @@ const Integrations: React.FC = () => {
     }
 
     return (
-        <>
-            <HeaderButtons className="mb-5" />
-            <main className="flex flex-col gap-7 h-full">
-                <div className="flex flex-col gap-7 text-center">
-                    <h1 className="font-semibold text-xl text-text-primary" id="connect-ui-title">
-                        {t('integrationsList.title')}
-                    </h1>
-                    <p className="text-text-secondary">{t('integrationsList.description')}</p>
+        <Screen fill description={t('integrationsList.description')} title={t('integrationsList.title')}>
+            <div className="shrink-0">
+                <InputGroup>
+                    <InputGroupAddon>
+                        <Search aria-hidden="true" />
+                    </InputGroupAddon>
+                    <InputGroupInput
+                        aria-label={t('integrationsList.search')}
+                        placeholder={t('integrationsList.search')}
+                        type="search"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                    />
+                </InputGroup>
+            </div>
+            {filtered.length > 0 ? (
+                <ul className="min-h-0 flex flex-col rounded-ds-xs border-ds-hairline border-border-default divide-y-[0.5px] divide-border-default overflow-y-auto">
+                    {filtered.map((integration) => (
+                        <li key={integration.unique_key}>
+                            <Integration integration={integration} />
+                        </li>
+                    ))}
+                </ul>
+            ) : (
+                <div className="flex-1 flex flex-col items-center justify-center gap-2 px-6 pb-16 text-center">
+                    <div className="pb-1.5">
+                        <div className="size-10 flex items-center justify-center rounded-ds-sm border-ds-hairline border-border-default bg-surface-panel">
+                            <SearchX aria-hidden="true" className="size-[18px] text-icon-secondary" />
+                        </div>
+                    </div>
+                    <p className="type-text-medium-md text-text-strong">{t('integrationsList.noResults', { query: query.trim() })}</p>
+                    <p className="type-text-regular-sm text-text-secondary">{t('integrationsList.noResultsDescription')}</p>
                 </div>
-                <div className="flex flex-col gap-1.5">
-                    {integrations.map((integration) => {
-                        return <Integration key={integration.unique_key} integration={integration} />;
-                    })}
-                </div>
-            </main>
-        </>
+            )}
+        </Screen>
     );
 };
+
+function displayName(integration: ApiPublicIntegration): string {
+    return integration.display_name || integration.provider;
+}
+
+function authModeLabelKey(authMode: AuthModeType | undefined): TranslationKey | null {
+    switch (authMode) {
+        case 'OAUTH1':
+        case 'OAUTH2':
+        case 'MCP_OAUTH2':
+        case 'MCP_OAUTH2_GENERIC':
+        case 'CUSTOM':
+            return 'integrationsList.authOAuth';
+        case 'API_KEY':
+            return 'integrationsList.authApiKey';
+        case 'BASIC':
+            return 'integrationsList.authBasic';
+        case 'APP':
+        case 'INSTALL_PLUGIN':
+            return 'integrationsList.authApp';
+        case 'OAUTH2_CC':
+        case 'TBA':
+        case 'JWT':
+        case 'BILL':
+        case 'TWO_STEP':
+        case 'SIGNATURE':
+        case 'AWS_SIGV4':
+            return 'integrationsList.authCredentials';
+        default:
+            return null;
+    }
+}
 
 const Integration: React.FC<{ integration: ApiPublicIntegration }> = ({ integration }) => {
     const store = useGlobal();
     const navigate = useNavigate();
     const { t } = useI18n();
+    const authModeKey = authModeLabelKey(integration.auth_mode);
 
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -159,27 +199,28 @@ const Integration: React.FC<{ integration: ApiPublicIntegration }> = ({ integrat
         void triggerAuth();
     };
 
-    const connectToLabel = t('integrationsList.connectTo', { provider: integration.provider });
-
     return (
         <button
-            aria-label={connectToLabel}
-            className="group w-full text-left flex flex-col gap-3 p-5 bg-elevated hover:bg-subtle focus-default cursor-pointer"
+            aria-label={t('integrationsList.connectTo', { provider: displayName(integration) })}
+            className="group w-full flex flex-col gap-2 py-2 pl-2 pr-4 text-left bg-surface-panel hover:bg-surface-panel-muted hover:shadow-container-panel hover:relative cursor-pointer outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--focus-ring-default)] focus-visible:relative"
             type="button"
             onClick={onClick}
         >
-            <div className=" flex justify-between items-center">
-                <div className="flex gap-3 items-center">
-                    <div className="w-12 h-12 bg-white transition-colors rounded-sm p-1.5">
-                        <img alt={`${integration.display_name} logo`} src={integration.logo} />
+            <div className="flex items-center gap-4 w-full">
+                <div className="flex items-center gap-2 flex-1 min-w-0">
+                    <div className="size-[38px] shrink-0 flex items-center justify-center rounded-ds-xs bg-white">
+                        <img alt="" className="size-6 object-contain" src={integration.logo} />
                     </div>
-                    <div className="text-text-primary">{integration.display_name}</div>
+                    <div className="flex flex-col min-w-0">
+                        <span className="text-ds-sm font-ds-medium text-text-strong truncate">{displayName(integration)}</span>
+                        {authModeKey && <span className="text-ds-xs text-text-secondary truncate">{t(authModeKey)}</span>}
+                    </div>
                 </div>
-                <ArrowRight className="w-5 h-5 text-text-tertiary group-hover:text-text-primary" />
+                <ArrowRight aria-hidden="true" className="size-3 shrink-0 text-icon-secondary group-hover:text-icon-default" />
             </div>
             {error && (
-                <div className="py-2 px-4 border border-error bg-red-100 text-error text-sm flex items-center rounded-sm gap-2">
-                    <CircleAlert className="w-5 h-5" strokeWidth={1.5} /> {error} Error obtaining the provider.
+                <div className="flex items-center gap-2 text-ds-xs text-text-danger">
+                    <CircleAlert aria-hidden="true" className="size-3.5 shrink-0" /> {error}
                 </div>
             )}
         </button>
