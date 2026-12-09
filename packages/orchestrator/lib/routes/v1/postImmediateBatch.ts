@@ -25,7 +25,7 @@ export type PostImmediateBatch = Endpoint<{
     Method: typeof method;
     Path: typeof path;
     Body: {
-        tasks: PostImmediate['Body'][];
+        tasks: Omit<PostImmediate['Body'], 'debounce'>[];
     };
     Error: ApiError<'immediate_batch_failed' | 'invalid_request'>;
     Success: { results: ImmediateBatchResult[] };

@@ -57,7 +57,7 @@ const debouncedImmediateTaskSchema = immediateTaskSchema
             .strict()
             .optional()
     })
-    .refine((task) => !task.debounce || task.retry.max === 0, { path: ['debounce'], message: 'Debounce is not supported for tasks with retries' });
+    .refine((task) => !task.debounce || task.retry.max <= 0, { path: ['debounce'], message: 'Debounce is not supported for tasks with retries' });
 
 export type PostImmediate = Endpoint<{
     Method: typeof method;

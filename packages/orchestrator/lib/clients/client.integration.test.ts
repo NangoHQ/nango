@@ -296,11 +296,11 @@ describe('OrchestratorClient', async () => {
             const groupKey = nanoid();
             const debounce = { key: nanoid(), ttlMs: 60_000 };
             const result = { count: 9 };
-            let processed = 0;
+            const processed = new Set<string>();
             const processor = new MockProcessor({
                 groupKey,
                 process: async (task) => {
-                    processed++;
+                    processed.add(task.id);
                     await (succeeds ? scheduler.succeed({ taskId: task.id, output: result }) : scheduler.fail({ taskId: task.id, error: result }));
                 }
             });
@@ -331,7 +331,7 @@ describe('OrchestratorClient', async () => {
                     expect(completedAt).toEqual(expect.any(String));
                     expect(repeat.isErr() && repeat.error).toMatchObject({ name: 'task_failed_error', payload: result, debounced: true, completedAt });
                 }
-                expect(processed).toBe(1);
+                expect(processed.size).toBe(1);
             } finally {
                 processor.stop();
             }

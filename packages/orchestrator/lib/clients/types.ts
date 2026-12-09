@@ -313,7 +313,7 @@ export interface ClientError extends Error {
     name: string;
     payload: JsonValue;
     additional_properties?: Record<string, JsonValue>;
-    // Set when the error is the outcome of a task that an earlier call created with the same debounce key.
+    // Set on the errors of a synchronous execution. True when the task was created by an earlier call with the same debounce key.
     debounced?: boolean;
     // When the task ended, for an error that is the outcome of a task.
     completedAt?: string;
