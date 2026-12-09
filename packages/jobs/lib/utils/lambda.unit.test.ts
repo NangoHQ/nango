@@ -158,8 +158,14 @@ describe('getLambdaTenantId', () => {
     });
 
     it('gives agent session query code a tenant of its own session', () => {
-        const nangoProps = { ...minimalNangoProps(), agentSessionResult: { sessionId: 'session-1', recordId: 'record-1' } };
+        const nangoProps = { ...minimalNangoProps(), agentSession: { id: 'session-1', input: { recordId: 'record-1' } } };
         expect(getLambdaTenantId(nangoProps)).toBe('agent-session-session-1');
+    });
+
+    it('keeps the account tenant for a tool a session runs', () => {
+        const storeResult = { recordId: 'record-1', toolName: 'list-emails', inlineMaxBytes: 8192, maxBytes: 1024 };
+        const nangoProps = { ...minimalNangoProps(), agentSession: { id: 'session-1', storeResult } };
+        expect(getLambdaTenantId(nangoProps)).toBe('account-1');
     });
 });
 

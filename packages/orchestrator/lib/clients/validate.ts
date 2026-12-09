@@ -48,14 +48,33 @@ export const syncAbortArgsSchema = z
     })
     .merge(abortArgsSchema);
 
-export const actionArgsSchema = z.object({
+const agentSessionTaskSchema = z
+    .object({
+        id: z.string().uuid(),
+        storeResult: z
+            .object({
+                recordId: z.string().uuid(),
+                toolName: z.string().min(1),
+                inlineMaxBytes: z.number().int().nonnegative(),
+                maxBytes: z.number().int().positive()
+            })
+            .optional()
+    })
+    .transform(({ storeResult, ...session }) => ({ ...session, ...(storeResult !== undefined && { storeResult }) }));
+
+const actionArgsObjectSchema = z.object({
     type: z.literal('action'),
     actionName: z.string().min(1),
     activityLogId: z.string(),
     input: jsonSchema,
     async: z.boolean().optional().default(false),
+    agentSession: agentSessionTaskSchema.optional(),
     ...commonSchemaArgsFields
 });
+export const actionArgsSchema = actionArgsObjectSchema.transform(({ agentSession, ...args }) => ({
+    ...args,
+    ...(agentSession !== undefined && { agentSession })
+}));
 export const webhookArgsSchema = z.object({
     type: z.literal('webhook'),
     webhookName: z.string().min(1),
@@ -124,14 +143,16 @@ const functionArgsObjectSchema = z
         variant: z.string().min(1).optional(),
         trigger: functionTriggerSchema,
         async: z.boolean().optional().default(false),
+        agentSession: agentSessionTaskSchema.optional(),
         ...commonSchemaArgsFields
     })
     .strict();
 
-export const functionArgsSchema = functionArgsObjectSchema.transform(({ activityLogId, variant, ...args }) => ({
+export const functionArgsSchema = functionArgsObjectSchema.transform(({ activityLogId, variant, agentSession, ...args }) => ({
     ...args,
     ...(activityLogId !== undefined && { activityLogId }),
-    ...(variant !== undefined && { variant })
+    ...(variant !== undefined && { variant }),
+    ...(agentSession !== undefined && { agentSession })
 }));
 
 const commonSchemaFields = {
@@ -241,6 +262,7 @@ export function validateTask(task: Task): Result<OrchestratorTask> {
                 retryKey: action.data.retryKey,
                 input: action.data.payload.input,
                 async: action.data.payload.async,
+                ...(action.data.payload.agentSession ? { agentSession: action.data.payload.agentSession } : {}),
                 heartbeatTimeoutSecs: action.data.heartbeatTimeoutSecs
             })
         );
@@ -305,6 +327,7 @@ export function validateTask(task: Task): Result<OrchestratorTask> {
                 ...(func.data.payload.activityLogId !== undefined && { activityLogId: func.data.payload.activityLogId }),
                 trigger: func.data.payload.trigger,
                 async: func.data.payload.async,
+                ...(func.data.payload.agentSession ? { agentSession: func.data.payload.agentSession } : {}),
                 groupKey: func.data.groupKey,
                 groupMaxConcurrency: func.data.groupMaxConcurrency,
                 ownerKey: func.data.ownerKey,

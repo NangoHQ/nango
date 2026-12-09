@@ -7,7 +7,7 @@ import { getOrchestrator } from '../utils/utils.js';
 
 import type { LogContextOrigin } from '@nangohq/logs';
 import type { NangoError } from '@nangohq/shared';
-import type { AsyncActionResponse, DBTeam, EnvironmentWithoutSecrets, FunctionSource, OperationActor, Result } from '@nangohq/types';
+import type { AgentSessionTask, AsyncActionResponse, DBTeam, EnvironmentWithoutSecrets, FunctionSource, OperationActor, Result } from '@nangohq/types';
 import type { Span } from 'dd-trace';
 
 export type ActionExecutionSuccess = AsyncActionResponse | { data: unknown };
@@ -52,7 +52,8 @@ export async function executeAction({
     retryMax,
     span,
     actor,
-    logMeta
+    logMeta,
+    agentSession
 }: {
     account: DBTeam;
     environment: EnvironmentWithoutSecrets;
@@ -66,6 +67,7 @@ export async function executeAction({
     actor?: OperationActor | undefined;
     /** Added to the operation's meta, next to the input. */
     logMeta?: Record<string, unknown> | undefined;
+    agentSession?: AgentSessionTask | undefined;
 }): Promise<ActionExecution> {
     let logCtx: LogContextOrigin | undefined;
     let functionSource: FunctionSource | undefined;
@@ -127,7 +129,8 @@ export async function executeAction({
             async: isAsync,
             retryMax,
             maxConcurrency: envs.ACTION_ENVIRONMENT_MAX_CONCURRENCY,
-            logCtx
+            logCtx,
+            agentSession
         });
 
         if (actionResponse.isErr()) {

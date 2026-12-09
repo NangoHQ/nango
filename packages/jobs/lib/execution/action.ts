@@ -182,7 +182,8 @@ export async function startAction(task: TaskAction): Promise<Result<void>> {
                 oauth_client_id: providerConfig.oauth_client_id,
                 oauth_client_secret: providerConfig.oauth_client_secret,
                 custom: providerConfig.custom
-            }
+            },
+            ...(task.agentSession ? { agentSession: task.agentSession } : {})
         };
 
         const routingContext: RoutingContext = {

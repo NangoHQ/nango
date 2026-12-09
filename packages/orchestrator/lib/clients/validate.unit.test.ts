@@ -166,4 +166,72 @@ describe('validateTask', () => {
             });
         }
     });
+
+    const connection = { id: 1, connection_id: 'C', provider_config_key: 'P', environment_id: 2 };
+    describe.each([
+        { type: 'action', payload: { type: 'action', actionName: 'list-emails', activityLogId: '1', input: null, connection } },
+        {
+            type: 'function',
+            payload: {
+                type: 'function',
+                functionUuid: '11111111-1111-4111-8111-111111111111',
+                activityLogId: '1',
+                trigger: {
+                    kind: 'http',
+                    input: {},
+                    request: { method: 'POST', path: '/mcp', headers: {}, query: {} },
+                    connection: { connectionId: 'C', integrationId: 'P' }
+                },
+                connection
+            }
+        }
+    ])('$type task', ({ type, payload: base }) => {
+        const agentSession = {
+            id: '0b5ff4f1-8d3b-4e0a-9d4c-3f0d6c1b2a10',
+            storeResult: { recordId: '5c1f7c0e-2f3a-4c59-8f0b-7a6f1d2e3b4c', toolName: 'list-emails', inlineMaxBytes: 8192, maxBytes: 1024 }
+        };
+        const task = (payload: Record<string, unknown>) =>
+            ({
+                id: '4a14038c-3a57-4a4d-bb9e-c8a5e85474ae',
+                name: `${type}-task`,
+                groupKey: `${type}:environment:2`,
+                groupMaxConcurrency: 1,
+                state: 'STARTED',
+                retryKey: null,
+                retryCount: 0,
+                retryMax: 0,
+                ownerKey: null,
+                heartbeatTimeoutSecs: 60,
+                startsAfter: new Date(),
+                createdToStartedTimeoutSecs: 30,
+                startedToCompletedTimeoutSecs: 120,
+                createdAt: new Date(),
+                lastStateTransitionAt: new Date(),
+                lastHeartbeatAt: new Date(),
+                output: null,
+                terminated: false,
+                scheduleId: null,
+                payload: { ...base, ...payload }
+            }) as Task;
+
+        it('carries the request to store an agent session result', () => {
+            const validated = validateTask(task({ agentSession })).unwrap();
+
+            expect(validated.isAction() ? 'action' : validated.isFunction() ? 'function' : null).toBe(type);
+            expect(validated).toMatchObject({ agentSession });
+        });
+
+        it('has no store request when the task carries none', () => {
+            const validated = validateTask(task({})).unwrap();
+
+            expect(validated.isAction() ? 'action' : validated.isFunction() ? 'function' : null).toBe(type);
+            expect(validated).not.toHaveProperty('agentSession');
+        });
+
+        it('rejects a store request whose session id is not a uuid', () => {
+            const result = validateTask(task({ agentSession: { ...agentSession, id: 'session-1' } }));
+
+            expect(result.isErr()).toBe(true);
+        });
+    });
 });

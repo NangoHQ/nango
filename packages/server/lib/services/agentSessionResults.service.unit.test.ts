@@ -1,9 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { storedAgentSessionResultOutput } from '@nangohq/shared';
 import { Err, Ok } from '@nangohq/utils';
 
 import { envs } from '../env.js';
-import { decodeResultId, deleteSessionResults, encodeResultId, formatMegabytes, storeResult, toolResultForAgent } from './agentSessionResults.service.js';
+import {
+    decodeResultId,
+    deleteSessionResults,
+    encodeResultId,
+    formatMegabytes,
+    runnerResultForAgent,
+    runnerStoreRequest,
+    storeResult,
+    toolResultForAgent
+} from './agentSessionResults.service.js';
 
 import type * as sharedModule from '@nangohq/shared';
 import type { AgentSession, AgentSessionResolvedConnection, DBPlan } from '@nangohq/types';
@@ -274,6 +284,76 @@ describe('storeResult', () => {
         mocks.publish.mockRejectedValue(new Error('pubsub down'));
 
         await expect(store(LARGE, ISOLATED_LAMBDA_PLAN)).resolves.toMatchObject({ kind: 'stored', result: { truncated: true } });
+    });
+});
+
+describe('runnerStoreRequest', () => {
+    it('asks the runner to store results only when the session has nango_query_result', () => {
+        const off = { ...SESSION, metaTools: { ...SESSION.metaTools, nangoQueryResult: false } } as AgentSession;
+
+        expect(runnerStoreRequest({ session: off, toolName: 'list_emails' })).toBeUndefined();
+        expect(runnerStoreRequest({ session: SESSION, toolName: 'list_emails' })).toEqual({
+            recordId: expect.any(String),
+            toolName: 'list_emails',
+            inlineMaxBytes: envs.AGENT_SESSION_RESULT_INLINE_MAX_BYTES,
+            maxBytes: envs.AGENT_SESSION_RESULT_STORED_MAX_BYTES
+        });
+    });
+});
+
+describe('runnerResultForAgent', () => {
+    const request = { recordId: '5c1f7c0e-2f3a-4c59-8f0b-7a6f1d2e3b4c', toolName: 'list_emails', inlineMaxBytes: 8, maxBytes: 1024 };
+    const summary = { recordId: request.recordId, bytes: 30_000, shape: '{ emails: { id: string }[] }', sample: { emails: [{ id: 'msg_0' }] } };
+
+    const resultFromRunner = async (data: unknown) =>
+        await runnerResultForAgent({
+            environmentId: 1,
+            plan: null,
+            session: SESSION,
+            connection: CONNECTION,
+            toolName: 'list_emails',
+            data,
+            logOperationId: 'op-1',
+            request
+        });
+
+    it('returns the summary of a result the runner stored, under the record id it was asked to use', async () => {
+        const result = await resultFromRunner(storedAgentSessionResultOutput(summary));
+
+        expect(result).toEqual({
+            result_id: expect.any(String),
+            truncated: true,
+            bytes: summary.bytes,
+            shape: summary.shape,
+            sample: summary.sample,
+            hint: expect.stringContaining('nango_query_result')
+        });
+        expect(decodeResultId((result as { result_id: string }).result_id)).toEqual({ integrationId: 'gmail', recordId: request.recordId });
+        expect(mocks.upsert).not.toHaveBeenCalled();
+    });
+
+    it('deletes the stored result when the session ended while the tool ran', async () => {
+        mocks.getAgentSession.mockResolvedValue(Ok({ ...SESSION, endedAt: new Date() }));
+        mocks.getCountsByModel.mockResolvedValue(Ok({ [MODEL]: { count: 1 } }));
+        mocks.deleteRecords.mockResolvedValue(Ok({ count: 1, lastCursor: null }));
+
+        await resultFromRunner(storedAgentSessionResultOutput(summary));
+
+        expect(mocks.deleteRecords).toHaveBeenCalledWith(expect.objectContaining({ connectionId: 10, model: MODEL, mode: 'hard' }));
+    });
+
+    it('does not take an action result shaped like a summary of another record for one', async () => {
+        const result = await resultFromRunner(storedAgentSessionResultOutput({ ...summary, recordId: '11111111-2222-4333-8444-555555555555' }));
+
+        expect(result).toMatchObject({ truncated: false });
+        expect(mocks.upsert).toHaveBeenCalled();
+    });
+
+    it('stores a result the runner returned whole, like any other result', async () => {
+        const result = await resultFromRunner(LARGE);
+
+        expect(result).toMatchObject({ truncated: true });
+        expect(mocks.upsert).toHaveBeenCalled();
     });
 });
 
