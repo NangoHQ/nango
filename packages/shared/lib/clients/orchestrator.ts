@@ -69,7 +69,15 @@ export type RepeatedExecution =
     | { status: 'failed'; completedAt: string | undefined; error: NangoError };
 
 const failedTaskErrors = new Set(['task_failed_error', 'task_expired_error', 'task_cancelled_error']);
-const runningTaskErrors = new Set(['task_in_progress_error', 'timeout']);
+
+// The output route answers 408 when its wait runs out, and the fetch wrapper reports it as fetch_failed with the response in the payload.
+function isStillRunning(err: ClientError): boolean {
+    if (err.name === 'task_in_progress_error') {
+        return true;
+    }
+    const response = (err.payload as { response?: { error?: { code?: unknown } } } | null)?.response;
+    return err.name === 'fetch_failed' && response?.error?.code === 'timeout';
+}
 
 function repeatedExecution(
     res: Result<{ output: JsonValue; debounced: boolean; completedAt: string } | { kind: 'scheduled' }, ClientError>,
@@ -84,7 +92,7 @@ function repeatedExecution(
     if (failedTaskErrors.has(res.error.name)) {
         return { status: 'failed', completedAt: res.error.completedAt, error: toNangoError(res.error) };
     }
-    return runningTaskErrors.has(res.error.name) ? { status: 'running' } : null;
+    return isStillRunning(res.error) ? { status: 'running' } : null;
 }
 
 function functionError(err: ClientError): NangoError {
