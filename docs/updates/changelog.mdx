@@ -10,21 +10,13 @@ description: "Important developer & product updates, including deprecations & br
   - Reopen the auth pop-up if they accidentally closed it
   - See detailed messages on failures: whether the credentials were rejected or the app hit its connection limit
 
+  See [customize Connect UI](/guides/auth/customize-connect-ui).
+
   ![The redesigned Connect UI, with app search and the sign-in method shown for each app](/images/changelog/connect-ui.gif)
 </Update>
 ---
 
-<Update label="More Webhooks" description="December 7, 2026">
-  Nango can now receive, verify, and forward webhooks from [Zoho CRM](/api-integrations/zoho-crm/webhooks), [incident.io](/api-integrations/incident-io/webhooks), [Clerk](/api-integrations/clerk/webhooks), [Resend](/api-integrations/resend/webhooks), [OpenAI](/api-integrations/openai/webhooks), and [PostHog](/api-integrations/posthog/webhooks).
-</Update>
----
-
-<Update label="New Nango-managed OAuth apps" description="December 7, 2026">
-  Azure Blob Storage, Bing Webmasters, Google BigQuery, Google Calendar (MCP), Google Contacts, Google Meet, Google Play, Google Search Console, Google Slides, Microsoft Planner, Squareup, Supabase (OAuth), TikTok Ads, and TikTok Personal now have Nango-managed OAuth apps, for 98 APIs in total. See the [full list](/guides/auth/overview#apis-with-a-nango-managed-oauth-app).
-</Update>
----
-
-<Update label="New Logs page" description="December 4, 2026">
+<Update label="New Logs page" description="December 7, 2026">
   The Logs page has been rebuilt to make debugging integrations faster.
 
   You can now:
@@ -39,7 +31,12 @@ description: "Important developer & product updates, including deprecations & br
 </Update>
 ---
 
-<Update label="Catalog API" description="December 2, 2026">
+<Update label="New Nango-managed OAuth apps" description="December 6, 2026">
+  Azure Blob Storage, Bing Webmasters, Google BigQuery, Google Calendar (MCP), Google Contacts, Google Meet, Google Play, Google Search Console, Google Slides, Microsoft Planner, Squareup, Supabase (OAuth), TikTok Ads, and TikTok Personal now have Nango-managed OAuth apps, for 98 APIs in total. See the [full list](/guides/auth/overview#apis-with-a-nango-managed-oauth-app).
+</Update>
+---
+
+<Update label="Catalog API" description="December 4, 2026">
   We have a new API that lists all Nango-supported APIs and their pre-built functions:
   - Search supported APIs by name or slug with [`GET /catalog`](/reference/backend/http-api/catalog/list-providers)
   - Get an API's details, such as its auth mode and function counts, with [`GET /catalog/{provider}`](/reference/backend/http-api/catalog/get-provider)
@@ -47,6 +44,11 @@ description: "Important developer & product updates, including deprecations & br
   - Get one function with its full input and output schema with [`GET /catalog/{provider}/functions/{name}`](/reference/backend/http-api/catalog/get-function)
 
   Results are paginated and searchable, so an agent can find the right API and function without grepping the docs.
+</Update>
+---
+
+<Update label="More Webhooks" description="December 3, 2026">
+  Nango can now receive, verify, and forward webhooks from [Zoho CRM](/api-integrations/zoho-crm/webhooks), [incident.io](/api-integrations/incident-io/webhooks), [Clerk](/api-integrations/clerk/webhooks), [Resend](/api-integrations/resend/webhooks), [OpenAI](/api-integrations/openai/webhooks), and [PostHog](/api-integrations/posthog/webhooks).
 </Update>
 ---
 
