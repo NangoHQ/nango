@@ -1130,9 +1130,9 @@ We add more OAuth apps every week. If an API you need is missing, please contact
 - [Moneybird](/api-integrations/moneybird)
 - [Mural](/api-integrations/mural)
 - [Notion](/api-integrations/notion)
+- [One Note](/api-integrations/one-note)
 - [OneDrive for Business](/api-integrations/one-drive)
 - [OneDrive Personal](/api-integrations/one-drive-personal)
-- [OneNote](/api-integrations/one-note)
 - [Outline](/api-integrations/outline)
 - [Outlook](/api-integrations/outlook)
 - [Pinterest](/api-integrations/pinterest)
@@ -16877,7 +16877,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `omnisend` | Omnisend | API_KEY | [docs](https://nango.dev/docs/api-integrations/omnisend.md) | [connect](https://nango.dev/docs/api-integrations/omnisend/connect.md) |  | marketing, e-commerce |
 | `one-drive` | OneDrive for Business | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/one-drive.md) |  | [setup](https://nango.dev/docs/api-integrations/one-drive/how-to-register-your-own-onedrive-for-business-api-oauth-app.md) | knowledge-base, storage |
 | `one-drive-personal` | OneDrive Personal | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/one-drive-personal.md) |  |  | knowledge-base, storage |
-| `one-note` | OneNote | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/one-note.md) |  | [setup](https://nango.dev/docs/api-integrations/microsoft/how-to-register-your-own-microsoft-api-oauth-app.md) | productivity |
+| `one-note` | One Note | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/one-note.md) |  | [setup](https://nango.dev/docs/api-integrations/microsoft/how-to-register-your-own-microsoft-api-oauth-app.md) | productivity |
 | `onelogin` | OneLogin | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/onelogin.md) | [connect](https://nango.dev/docs/api-integrations/onelogin/connect.md) |  | dev-tools, iam |
 | `onlogist` | Onlogist | API_KEY | [docs](https://nango.dev/docs/api-integrations/onlogist.md) | [connect](https://nango.dev/docs/api-integrations/onlogist/connect.md) |  | other |
 | `onshape` | Onshape | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/onshape.md) |  | [setup](https://nango.dev/docs/api-integrations/onshape/how-to-register-your-own-onshape-api-oauth-app.md) | design |
