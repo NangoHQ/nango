@@ -1,18 +1,19 @@
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table';
-import { ExternalLink, PauseCircle, Search, ShieldAlert, TriangleAlert } from 'lucide-react';
+import { ExternalLink, PauseCircle, Plus, Search, ShieldAlert, TriangleAlert } from 'lucide-react';
 import { parseAsArrayOf, parseAsString, useQueryState } from 'nuqs';
 import { useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { useNavigate } from 'react-router-dom';
 import { useDebounce } from 'react-use';
 
-import { Button, CopyButton, FilterMenu, FilterTrigger, InputGroup, InputGroupAddon, InputGroupInput, LinkButton, toggled } from '@nangohq/design-system';
+import { Button, CopyButton, InputGroup, InputGroupAddon, InputGroupInput, LinkButton } from '@nangohq/design-system';
 
 import { ErrorPageComponent } from '@/components/patterns/ErrorComponent';
 import { IntegrationLogo } from '@/components/patterns/IntegrationLogo';
 import { PermissionGate } from '@/components/patterns/PermissionGate';
 import { Avatar } from '@/components/ui/Avatar';
 import { ButtonLink } from '@/components/ui/ButtonLink';
+import { ComboboxSelect } from '@/components/ui/Combobox';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { StatusWithIcon } from '@/components/ui/StatusWithIcon';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/Table';
@@ -26,7 +27,7 @@ import { getConnectionDisplayName, getEndUserEmail } from '@/utils/endUser';
 import { formatDateToInternationalFormat } from '@/utils/utils';
 import { ConnectionCount } from './components/ConnectionCount';
 
-import type { FilterCheckState, FilterMenuOption } from '@nangohq/design-system';
+import type { ComboboxOption } from '@/components/ui/Combobox';
 import type { ApiConnectionSimple, ApiIntegrationList } from '@nangohq/types';
 import type { ColumnDef } from '@tanstack/react-table';
 
@@ -35,7 +36,7 @@ type ConnectionRow = ApiConnectionSimple & { integration?: ApiIntegrationList };
 type StatusFilterValue = 'ok' | 'error' | 'auth_error' | 'sync_error' | 'paused';
 const validStatusFilterValues = new Set<string>(['ok', 'error', 'auth_error', 'sync_error', 'paused']);
 
-const statusOptions: FilterMenuOption[] = [
+const statusOptions: ComboboxOption<StatusFilterValue>[] = [
     { label: 'OK', value: 'ok' },
     {
         label: 'Error',
@@ -47,57 +48,6 @@ const statusOptions: FilterMenuOption[] = [
     },
     { label: 'Paused syncs', value: 'paused' }
 ];
-
-function statusCheckState(selected: StatusFilterValue[], value: string): FilterCheckState {
-    const group = statusOptions.find((option) => option.value === value && option.children);
-    if (group?.children) {
-        const picked = group.children.filter((child) => selected.includes(child.value as StatusFilterValue)).length;
-        if (picked === group.children.length && selected.includes(value as StatusFilterValue)) {
-            return 'checked';
-        }
-        return picked > 0 || selected.includes(value as StatusFilterValue) ? 'indeterminate' : 'unchecked';
-    }
-    return selected.includes(value as StatusFilterValue) ? 'checked' : 'unchecked';
-}
-
-// A full group also stores its own value: `error` matches every error type, not only its children.
-function toggleStatus(selected: StatusFilterValue[], value: StatusFilterValue): StatusFilterValue[] {
-    const group = statusOptions.find((option) => option.value === value && option.children);
-    if (group?.children) {
-        const childValues = group.children.map((child) => child.value as StatusFilterValue);
-        if (statusCheckState(selected, value) === 'checked') {
-            return selected.filter((s) => s !== value && !childValues.includes(s));
-        }
-        return Array.from(new Set([...selected, value, ...childValues]));
-    }
-    const parent = statusOptions.find((option) => option.children?.some((child) => child.value === value));
-    if (!parent?.children) {
-        return toggled(selected, value);
-    }
-    if (selected.includes(value)) {
-        return selected.filter((s) => s !== value && s !== parent.value);
-    }
-    const next = [...selected, value];
-    const siblings = parent.children.map((child) => child.value as StatusFilterValue);
-    return siblings.every((sibling) => next.includes(sibling)) ? [...next, parent.value as StatusFilterValue] : next;
-}
-
-// Groups count once in the trigger, not once per stored value.
-function statusSummary(selected: StatusFilterValue[]): StatusFilterValue[] {
-    return selected.filter((value) => {
-        const parent = statusOptions.find((option) => option.children?.some((child) => child.value === value));
-        return !parent || !selected.includes(parent.value as StatusFilterValue);
-    });
-}
-
-function statusLabel(value: string): string | undefined {
-    for (const option of statusOptions) {
-        if (option.value === value) return option.label;
-        const child = option.children?.find((c) => c.value === value);
-        if (child) return child.label;
-    }
-    return undefined;
-}
 
 const parseIntegrations = parseAsArrayOf(parseAsString, ',').withDefault([]);
 const parseStatusFilters = parseAsArrayOf(parseAsString, ',').withDefault([]);
@@ -228,12 +178,6 @@ export const ConnectionList = () => {
         [rawStatusFilters]
     );
 
-    const [openFilter, setOpenFilter] = useState<'integration' | 'status' | null>(null);
-    const filterProps = (key: 'integration' | 'status') => ({
-        open: openFilter === key,
-        onOpenChange: (open: boolean) => setOpenFilter(open ? key : null)
-    });
-
     useDebounce(() => setDebouncedSearch(search || ''), 300, [search]);
 
     const { data: listIntegrationData, isLoading: integrationsLoading } = useListIntegrations(env);
@@ -323,7 +267,7 @@ export const ConnectionList = () => {
         return list.map((integration) => ({
             label: integration.display_name || integration.unique_key,
             value: integration.unique_key,
-            icon: <IntegrationLogo provider={integration.provider} className="size-4 rounded-none border-transparent bg-transparent p-0" />
+            icon: <IntegrationLogo provider={integration.provider} className="size-7 rounded-[3.7px] p-[3.48px] bg-transparent border-transparent" />
         }));
     }, [listIntegrationData?.data]);
 
@@ -355,40 +299,44 @@ export const ConnectionList = () => {
                                         <Search />
                                     </InputGroupAddon>
                                 </InputGroup>
-                                <FilterMenu
-                                    label="Integration"
-                                    trigger={
-                                        <FilterTrigger
-                                            label="Integration"
-                                            count={selectedIntegrations.length}
-                                            selectedLabel={integrationsOptions.find((option) => option.value === selectedIntegrations[0])?.label}
-                                        />
-                                    }
-                                    {...filterProps('integration')}
+                                <ComboboxSelect
+                                    allowMultiple
+                                    label={selectedIntegrations && selectedIntegrations.length > 0 ? `Integrations` : 'All integrations'}
+                                    dropdownTitle="All integrations"
+                                    onClearAll={() => setSelectedIntegrations([])}
                                     options={integrationsOptions}
                                     loading={integrationsLoading}
-                                    selected={selectedIntegrations}
-                                    onToggle={(value) => void setSelectedIntegrations(toggled(selectedIntegrations, value))}
-                                    onClear={() => void setSelectedIntegrations([])}
-                                    searchable
-                                    searchPlaceholder="Search integrations…"
-                                    actions={[{ label: 'Add integration', onSelect: () => void navigate(`/${env}/catalog`) }]}
-                                />
-                                <FilterMenu
-                                    label="Status"
-                                    trigger={
-                                        <FilterTrigger
-                                            label="Status"
-                                            count={statusSummary(selectedStatusFilters).length}
-                                            selectedLabel={statusLabel(statusSummary(selectedStatusFilters)[0] ?? '')}
-                                        />
+                                    selected={selectedIntegrations || []}
+                                    onSelectedChange={(selected) => setSelectedIntegrations(selected)}
+                                    emptyText="No integrations found"
+                                    footer={
+                                        <div className="flex items-center justify-between gap-3">
+                                            <span className="flex items-center justify-center gap-2 text-text-muted text-body-small-regular">
+                                                Need a new integration?
+                                            </span>
+                                            <Button
+                                                type="button"
+                                                variant="outline"
+                                                size="sm"
+                                                onClick={() => {
+                                                    navigate(`/${env}/catalog`);
+                                                }}
+                                            >
+                                                <Plus className="size-4" /> Add
+                                            </Button>
+                                        </div>
                                     }
-                                    {...filterProps('status')}
+                                />
+                                <ComboboxSelect
+                                    allowMultiple
+                                    label="Status"
+                                    dropdownTitle="Select statuses"
+                                    onClearAll={() => setSelectedStatusFilters([])}
                                     options={statusOptions}
-                                    selected={statusSummary(selectedStatusFilters)}
-                                    checkState={(value) => statusCheckState(selectedStatusFilters, value)}
-                                    onToggle={(value) => void setSelectedStatusFilters(toggleStatus(selectedStatusFilters, value as StatusFilterValue))}
-                                    onClear={() => void setSelectedStatusFilters([])}
+                                    selected={selectedStatusFilters}
+                                    onSelectedChange={setSelectedStatusFilters}
+                                    reorderOnSelect={false}
+                                    showSearch={false}
                                 />
                                 <PermissionGate condition={canCreateTestConnection}>
                                     {(allowed) => (
