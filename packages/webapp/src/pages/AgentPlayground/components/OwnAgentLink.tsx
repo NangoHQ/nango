@@ -19,7 +19,7 @@ const AGENT_SESSIONS_DOCS_URL = 'https://nango.dev/docs/guides/agent-sessions';
 function useDestination(env: string, isDocsLinkDismissed: boolean): OwnAgentLinkDestination | undefined {
     const showGettingStarted = useStore((state) => state.showGettingStarted);
     const { data: meta } = useMeta();
-    const isGettingStartedAvailable = showGettingStarted && meta?.data.gettingStartedDismissed === false;
+    const isGettingStartedAvailable = env === 'dev' && showGettingStarted && meta?.data.gettingStartedDismissed === false;
     const { data, isError } = useAgentGettingStarted({ enabled: isGettingStartedAvailable, poll: false });
     const [promptCopiedByEnv] = useLocalStorage<Record<string, boolean>>(LocalStorageKeys.GettingStartedPromptCopied, {});
     const docsDestination = isDocsLinkDismissed ? undefined : 'agent_sessions_docs';
