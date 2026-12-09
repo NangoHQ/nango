@@ -5,7 +5,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 
 import db from '@nangohq/database';
 import { getFlags } from '@nangohq/feature-flags';
-import { connectionService, functionConfigService, listCatalogTools, NangoError, Orchestrator, seeders } from '@nangohq/shared';
+import { connectionService, functionConfigService, listCatalogTools, NangoError, Orchestrator, pubsub, seeders } from '@nangohq/shared';
 import { Err, Ok } from '@nangohq/utils';
 
 import { isError, runServer, shouldBeProtected } from '../../../../utils/tests.js';
@@ -424,6 +424,32 @@ describe(`POST ${route}`, () => {
         expect(repeat.res.status).toBe(409);
         expect(repeat.json).toMatchObject({ error: { original: { status: 'failed', error: first.json.error } } });
         expect((repeat.json as { error: { original: { error: unknown } } }).error.original.error).toStrictEqual(first.json.error);
+    });
+
+    it('sends the usage event for a fallback action that ran, and none for a repeat', async () => {
+        const seed = await seedTool();
+        vi.mocked(getFlags().hasCatalogTools).mockResolvedValue(true);
+        const publish = vi.spyOn(pubsub.publisher, 'publish').mockResolvedValue(Ok(undefined));
+        const usageEvents = () => publish.mock.calls.filter(([event]) => event.type === 'usage.actions').length;
+        const tool = listCatalogTools('github')[0]!;
+        const call = () =>
+            api.fetch(route, {
+                method: 'POST',
+                token: seed.apiKey.secret,
+                params: { ...seed.params, name: tool.name },
+                body: { input },
+                headers: { 'nango-dedup-key': 'order-123' }
+            });
+
+        await call();
+        expect(usageEvents()).toBe(1);
+
+        vi.mocked(Orchestrator.prototype.triggerAction).mockResolvedValue(
+            Ok({ repeated: { status: 'succeeded', completedAt: '2026-12-09T10:00:00.000Z', output: { deleted: true } } })
+        );
+        const repeat = await call();
+        expect(repeat.res.status).toBe(409);
+        expect(usageEvents()).toBe(1);
     });
 
     it('sends the dedup key to a fallback action and returns 409 on a repeat', async () => {

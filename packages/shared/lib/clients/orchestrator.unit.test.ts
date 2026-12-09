@@ -148,6 +148,27 @@ describe('Orchestrator debounce', () => {
         expect(res.isErr()).toBe(true);
     });
 
+    it('sends the key of an asynchronous action to the client, which rejects it', async () => {
+        const executeActionAsync = vi.fn().mockResolvedValue(Err({ name: 'not_implemented', message: 'Debounce is not implemented', payload: {} }));
+
+        const res = await new Orchestrator({ executeActionAsync } as unknown as OrchestratorClientInterface).triggerAction({
+            accountId: 1,
+            connection: { id: 42, connection_id: 'conn', provider_config_key: 'github', environment_id: 7 } as DBConnection,
+            actionName: 'create-issue',
+            input: { title: 'x' },
+            retryMax: 0,
+            async: true,
+            maxConcurrency: 0,
+            debounce: { key: 'caller-key', ttlMs: 60_000 },
+            logCtx
+        });
+
+        expect(executeActionAsync).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({ debounce: { key: 'environment:7:connection:42:function:create-issue:caller-key', ttlMs: 60_000 } })
+        );
+        expect(res.isErr()).toBe(true);
+    });
+
     it('puts the environment, the connection and the action name in front of the key of an action', async () => {
         const executeAction = vi.fn().mockResolvedValue(Ok({ output: { ok: true }, debounced: true, completedAt }));
 

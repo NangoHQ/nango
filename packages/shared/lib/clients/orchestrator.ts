@@ -349,12 +349,20 @@ export class Orchestrator {
                 async
             };
 
+            const debounceProps = debounce && {
+                debounce: {
+                    key: `environment:${connection.environment_id}:connection:${connection.id}:function:${actionName}:${debounce.key}`,
+                    ttlMs: debounce.ttlMs
+                }
+            };
+
             if (async) {
                 const res = await this.client.executeActionAsync({
                     name: executionId,
                     group: { key: groupKey, maxConcurrency: 1 }, // async actions runs sequentially per environment
                     retry: { count: 0, max: retryMax },
                     ownerKey: getEnvironmentOwnerKey(connection.environment_id),
+                    ...debounceProps,
                     args
                 });
                 if (res.isErr()) {
@@ -373,12 +381,7 @@ export class Orchestrator {
                 name: executionId,
                 group: { key: groupKey, maxConcurrency },
                 ownerKey: getEnvironmentOwnerKey(connection.environment_id),
-                ...(debounce && {
-                    debounce: {
-                        key: `environment:${connection.environment_id}:connection:${connection.id}:function:${actionName}:${debounce.key}`,
-                        ttlMs: debounce.ttlMs
-                    }
-                }),
+                ...debounceProps,
                 args
             });
             const repeated = repeatedExecution(actionResult, actionError);
