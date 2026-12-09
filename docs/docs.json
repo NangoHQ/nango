@@ -1815,6 +1815,7 @@
               "api-integrations/olostep",
               "api-integrations/omni",
               "api-integrations/omnisend",
+              "api-integrations/omnisend-oauth",
               "api-integrations/one-drive",
               "api-integrations/one-drive-personal",
               "api-integrations/one-note",
