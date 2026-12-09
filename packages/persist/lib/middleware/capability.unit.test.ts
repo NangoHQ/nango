@@ -228,7 +228,7 @@ describe('persist task capability', () => {
         expect(secretLookup).not.toHaveBeenCalled();
     });
 
-    it('storing a session result needs a token bound to that session, with no fallback for a token without a session claim', async () => {
+    it('storing a session result needs a token bound to that session or the environment secret, with no fallback for a token without a session claim', async () => {
         const path = `${url}/environment/9/connection/1/agent-session-result/session-b?recordId=r&toolName=t`;
 
         const unbound = await token(['persist:agent-session-result']);
@@ -241,6 +241,17 @@ describe('persist task capability', () => {
         if (accepted.status === 401) {
             expect(await accepted.json()).not.toMatchObject({ error: { code: 'unauthorized' } });
         }
+        expect(secretLookup).not.toHaveBeenCalled();
+
+        const secret = await fetch(path, { method: 'POST', headers: { Authorization: 'Bearer secret-key' } });
+        if (secret.status === 401) {
+            expect(await secret.json()).not.toMatchObject({ error: { code: 'unauthorized' } });
+        }
+        expect(secretLookup).toHaveBeenCalledWith('secret-key');
+
+        const wrongSecret = await fetch(path, { method: 'POST', headers: { Authorization: 'Bearer wrong-secret' } });
+        expect(wrongSecret.status).toBe(401);
+        expect(await wrongSecret.json()).toMatchObject({ error: { code: 'unauthorized' } });
     });
 
     it('T7: a token with only persist:log gets a 401 on a records route', async () => {

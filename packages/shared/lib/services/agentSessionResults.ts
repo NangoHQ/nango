@@ -14,7 +14,6 @@ export function isAgentSessionResultModel(model: string): boolean {
     return model.startsWith(AGENT_SESSION_RESULT_MODEL_PREFIX);
 }
 
-/** Pass the primary: the write-then-check misses an `ended_at` a lagging replica has not seen. */
 export async function isAgentSessionEnded(knex: Knex, { sessionId, environmentId }: { sessionId: string; environmentId: number }): Promise<Result<boolean>> {
     try {
         const session = await knex

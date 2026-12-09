@@ -128,7 +128,6 @@ export const authorizeBodySyncId: RequestHandler = (req, res, next) => {
     next();
 };
 
-/** Writing a session's result needs a token bound to that session, without the unbound fallback reads still allow. */
 export const requireBoundSession: RequestHandler = (req, res, next) => {
     const credential = (res as Response<unknown, PersistLocals>).locals.credential;
     if (!credential) {

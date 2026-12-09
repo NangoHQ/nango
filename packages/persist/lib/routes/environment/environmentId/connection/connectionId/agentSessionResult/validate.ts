@@ -26,7 +26,6 @@ export const getAgentSessionResultRequestParser = {
     parseQuery: (data: unknown) => getQuerySchema.parse(data)
 };
 
-/** The body is the result itself, any JSON value, so it is not parsed here. */
 export const postAgentSessionResultRequestParser = {
     parseBody: (data: unknown) => data as Record<string, unknown>,
     parseParams: (data: unknown) => paramsSchema.parse(data),
