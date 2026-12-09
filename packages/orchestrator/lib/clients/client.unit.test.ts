@@ -255,7 +255,10 @@ describe('OrchestratorClient executeFunction', () => {
                 })
             )
             .mockResolvedValueOnce(
-                new Response(JSON.stringify({ state: 'SUCCEEDED', output: { ok: true } }), { status: 200, headers: { 'content-type': 'application/json' } })
+                new Response(JSON.stringify({ state: 'SUCCEEDED', output: { ok: true }, lastStateTransitionAt: '2026-12-09T10:00:00.000Z' }), {
+                    status: 200,
+                    headers: { 'content-type': 'application/json' }
+                })
             );
         vi.stubGlobal('fetch', fetchMock);
 
@@ -264,7 +267,7 @@ describe('OrchestratorClient executeFunction', () => {
 
         expect(res.isOk()).toBe(true);
         if (res.isOk()) {
-            expect(res.value).toEqual({ kind: 'completed', output: { ok: true }, debounced: false });
+            expect(res.value).toEqual({ kind: 'completed', output: { ok: true }, debounced: false, completedAt: '2026-12-09T10:00:00.000Z' });
         }
 
         const [url, init] = fetchMock.mock.calls[0] as [string, { body: string }];
@@ -302,13 +305,19 @@ describe('OrchestratorClient executeFunction', () => {
     });
 
     it.each([
-        { state: 'SUCCEEDED', expected: { isOk: true, value: { kind: 'completed', output: { ok: true }, debounced: true } } },
-        { state: 'FAILED', expected: { isOk: false, error: { name: 'task_failed_error', payload: { ok: true }, debounced: true } } }
+        {
+            state: 'SUCCEEDED',
+            expected: { isOk: true, value: { kind: 'completed', output: { ok: true }, debounced: true, completedAt: '2026-12-09T10:00:00.000Z' } }
+        },
+        {
+            state: 'FAILED',
+            expected: { isOk: false, error: { name: 'task_failed_error', payload: { ok: true }, debounced: true, completedAt: '2026-12-09T10:00:00.000Z' } }
+        }
     ])('sends the debounce key and reports a reused task that $state', async ({ state, expected }) => {
         const fetchMock = vi
             .fn()
             .mockResolvedValueOnce(jsonResponse({ taskId: 'task-1', retryKey: 'retry-key-1', debounced: true }))
-            .mockResolvedValueOnce(jsonResponse({ state, output: { ok: true } }));
+            .mockResolvedValueOnce(jsonResponse({ state, output: { ok: true }, lastStateTransitionAt: '2026-12-09T10:00:00.000Z' }));
         vi.stubGlobal('fetch', fetchMock);
         const debounce = { key: 'debounce-key', ttlMs: 60_000 };
 

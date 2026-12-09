@@ -346,27 +346,30 @@ export class OrchestratorClient {
                         debounced
                     });
                 case 'SUCCEEDED':
-                    return Ok({ output: getOutput.output, debounced });
+                    return Ok({ output: getOutput.output, debounced, completedAt: getOutput.lastStateTransitionAt });
                 case 'FAILED':
                     return Err({
                         name: 'task_failed_error',
                         message: `Task ${taskId} failed`,
                         payload: getOutput.output,
-                        debounced
+                        debounced,
+                        completedAt: getOutput.lastStateTransitionAt
                     });
                 case 'EXPIRED':
                     return Err({
                         name: 'task_expired_error',
                         message: `Task ${taskId} expired`,
                         payload: getOutput.output,
-                        debounced
+                        debounced,
+                        completedAt: getOutput.lastStateTransitionAt
                     });
                 case 'CANCELLED':
                     return Err({
                         name: 'task_cancelled_error',
                         message: `Task ${taskId} cancelled`,
                         payload: getOutput.output,
-                        debounced
+                        debounced,
+                        completedAt: getOutput.lastStateTransitionAt
                     });
             }
         }

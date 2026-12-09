@@ -284,7 +284,7 @@ describe('OrchestratorClient', async () => {
                         async: false
                     }
                 });
-                expect(res.unwrap()).toStrictEqual({ output, debounced: false });
+                expect(res.unwrap()).toStrictEqual({ output, debounced: false, completedAt: expect.any(String) });
             } finally {
                 processor.stop();
             }
@@ -322,11 +322,14 @@ describe('OrchestratorClient', async () => {
                 const repeat = await execute();
 
                 if (succeeds) {
-                    expect(first.unwrap()).toStrictEqual({ output: result, debounced: false });
-                    expect(repeat.unwrap()).toStrictEqual({ output: result, debounced: true });
+                    const { completedAt } = first.unwrap();
+                    expect(first.unwrap()).toStrictEqual({ output: result, debounced: false, completedAt: expect.any(String) });
+                    expect(repeat.unwrap()).toStrictEqual({ output: result, debounced: true, completedAt });
                 } else {
+                    const completedAt = first.isErr() && first.error.completedAt;
                     expect(first.isErr() && first.error).toMatchObject({ name: 'task_failed_error', payload: result, debounced: false });
-                    expect(repeat.isErr() && repeat.error).toMatchObject({ name: 'task_failed_error', payload: result, debounced: true });
+                    expect(completedAt).toEqual(expect.any(String));
+                    expect(repeat.isErr() && repeat.error).toMatchObject({ name: 'task_failed_error', payload: result, debounced: true, completedAt });
                 }
                 expect(processed).toBe(1);
             } finally {

@@ -67,14 +67,14 @@ export type TaskOutput = { state: 'not_found' | 'in_progress' } | { state: 'done
 export type GetOutputReturn = Result<TaskOutput, ClientError>;
 export type ExecuteAsyncReturn = Result<{ taskId: string; retryKey: string }, ClientError>;
 export type ExecuteActionProps = Omit<ExecuteProps, 'args'> & { args: ActionArgs; debounce?: TaskDebounceOptions | undefined };
-export type ExecuteAndWaitReturn = Result<{ output: JsonValue; debounced: boolean }, ClientError>;
+export type ExecuteAndWaitReturn = Result<{ output: JsonValue; debounced: boolean; completedAt: string }, ClientError>;
 export type ExecuteActionReturn = ExecuteAndWaitReturn;
 export type ExecuteWebhookProps = Omit<ExecuteProps, 'args'> & { args: WebhookArgs };
 export type ExecuteOnEventProps = Omit<ExecuteProps, 'args'> & { args: OnEventArgs };
 export type ExecuteFunctionProps = Omit<ExecuteProps, 'args'> & { args: FunctionArgs; debounce?: TaskDebounceOptions | undefined };
 export type ExecuteFunctionBatchProps = Omit<ExecuteFunctionProps, 'args' | 'debounce'> & { args: ExecuteFunctionProps['args'] & { async: true } }; // forcing async to true for batch execution
 export type ExecuteFunctionReturn = Result<
-    { kind: 'completed'; output: JsonValue; debounced: boolean } | { kind: 'scheduled'; taskId: string; retryKey: string },
+    { kind: 'completed'; output: JsonValue; debounced: boolean; completedAt: string } | { kind: 'scheduled'; taskId: string; retryKey: string },
     ClientError
 >;
 export type ExecuteSyncProps = PostScheduleRun['Body'];
@@ -315,4 +315,6 @@ export interface ClientError extends Error {
     additional_properties?: Record<string, JsonValue>;
     // Set when the error is the outcome of a task that an earlier call created with the same debounce key.
     debounced?: boolean;
+    // When the task ended, for an error that is the outcome of a task.
+    completedAt?: string;
 }
