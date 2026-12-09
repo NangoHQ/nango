@@ -64,6 +64,7 @@ describe('getDedupKeyOriginalCall', () => {
         ['a 409 with another code', httpError(409, { error: { code: 'conflict', original } })],
         ['another status with the same code', httpError(500, { error: { code: 'dedup_key_already_used', original } })],
         ['a response without a body', httpError(409, undefined)],
+        ['a 409 with the code but no first call', httpError(409, { error: { code: 'dedup_key_already_used' } })],
         ['an error that is not an HTTP error', new Error('boom')]
     ])('returns null for %s', (_name, err) => {
         expect(getDedupKeyOriginalCall(err)).toBeNull();

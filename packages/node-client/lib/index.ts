@@ -66,7 +66,7 @@ export function getDedupKeyOriginalCall(err: unknown): DedupKeyOriginalCall | nu
         return null;
     }
     const error = err.response.data?.error;
-    return error?.code === 'dedup_key_already_used' ? error.original : null;
+    return error?.code === 'dedup_key_already_used' ? (error.original ?? null) : null;
 }
 
 export * from './types.js';
