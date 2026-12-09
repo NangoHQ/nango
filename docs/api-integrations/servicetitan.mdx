@@ -10,13 +10,13 @@ Connect to ServiceTitan with Nango and see data flow in 2 minutes.
 
 <Steps>
     <Step id="create-integration" title="Create the integration">
-    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _ServiceTitan_.
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _ServiceTitan_, and enter your app's **App Key** from the ServiceTitan Developer Portal (**My Apps** > your app > **Keys** > **Application Key**). Every connection uses this key.
     </Step>
     <Step id="authorize-servicetitan" title="Authorize ServiceTitan">
-    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then select your API and auth environments and enter your tenant ID, client ID, client secret, and app key. Later, you'll let your users do the same directly from your app.
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then select your API and auth environments and enter the tenant ID, client ID, and client secret of a tenant that connected your app. Later, you'll let your users do the same directly from your app.
     </Step>
     <Step id="call-servicetitan-api" title="Call the ServiceTitan API">
-    Let's make your first request to the ServiceTitan API to list your business units. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, connection ID, and tenant ID:
+    Let's make your first request to the ServiceTitan API to list your business units (your app's **API Scope** must include the Settings API). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, connection ID, and tenant ID:
     <Tabs>
         <Tab title="cURL">
 

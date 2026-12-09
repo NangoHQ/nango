@@ -65,7 +65,7 @@ Connect to Dassault 3DEXPERIENCE with Nango and see data flow in 2 minutes.
 - [How do I link my account?](/api-integrations/3dexperience/connect)  
 Create an integration agent and find your 3DSpace host and tenant ID to connect your 3DEXPERIENCE platform.
 
-Official docs: [3DEXPERIENCE developer documentation](https://media.3ds.com/support/documentation/developer/cloud/R2027x/en/DSDoc.htm?show=CAADocQuickRefs/DSDocHome.htm)
+Official docs: [3DEXPERIENCE developer documentation](https://media.3ds.com/support/documentation/developer/cloud/R2027x/en/DSDoc.htm?show=CAADocQuickRefs/DSDocHome.htm) (requires a 3DEXPERIENCE login)
 
 ## 🧩 Pre-built syncs & tools for Dassault 3DEXPERIENCE
 
@@ -79,5 +79,7 @@ import PreBuiltUseCases from "/snippets/generated/3dexperience/PreBuiltUseCases.
 
 - Nango stores the tenant ID in the `tenant` connection config field but adds it to no request: read it from the connection's `connection_config` and send it as the `tenant` query parameter, for example `/enovia/resources/modeler/pno/person?current=true&tenant=<TENANT-ID>`.
 - Nango does not check the Agent ID and Agent Password when a connection is created, so a wrong or revoked agent still connects and fails on its first call.
+- Most 3DSpace web services need a `SecurityContext` header naming the role, organization and collaborative space to act in, for example `SecurityContext: ctx::VPLMProjectLeader.Company Name.Common Space`.
+- Requests that change data (POST, PUT, PATCH, DELETE) also need an `ENO_CSRF_TOKEN` header, fetched from `GET /enovia/resources/v1/application/CSRF`.
 
 ---

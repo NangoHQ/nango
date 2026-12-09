@@ -7,7 +7,7 @@ sidebarTitle: 'Argo CD'
 
 To authenticate with Argo CD, you need:
 
-1. **Argo CD Server Host** — the hostname of your Argo CD server.
+1. **Argo CD Server Host** — the host of your Argo CD server, with its port and root path if it uses them.
 2. **API Token** — a token generated for an Argo CD account or project role.
 
 This guide will show you how to get them.
@@ -15,11 +15,15 @@ This guide will show you how to get them.
 ### Prerequisites
 
 - An Argo CD server installed on your Kubernetes cluster. Argo CD is open source and self-hosted: see [Getting started](https://argo-cd.readthedocs.io/en/stable/getting_started/).
+- The server must be reachable from the internet over HTTPS with a publicly trusted TLS certificate. Argo CD uses a self-signed certificate by default, which Nango cannot connect to.
 - Admin access to the server: you need to edit the `argocd-cm` and `argocd-rbac-cm` ConfigMaps and run the [argocd CLI](https://argo-cd.readthedocs.io/en/stable/cli_installation/).
 
 ### Step 1: Find your Argo CD server host
 
-Your server host is the hostname you open the Argo CD UI at, for example `argocd.example.com`. Enter it without `https://` or a path.
+Your server host is the host you open the Argo CD UI at, for example `argocd.example.com`. Enter it without `https://`.
+
+- If the server runs on a port other than 443, add it: `argocd.example.com:8443`.
+- If the server is served under a root path (`--rootpath` / `server.rootpath`), add the path: `example.com/argo-cd`.
 
 ### Step 2: Generate an API token
 

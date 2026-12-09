@@ -7,7 +7,7 @@ sidebarTitle: 'PTC Windchill'
 
 To authenticate with PTC Windchill, you need:
 
-1. **Windchill Host** — the host name of your company's Windchill server.
+1. **Windchill Host** — the host name of your company's Windchill server, with its port if it is not 443.
 2. **Username** — the user name you log in to Windchill with.
 3. **Password** — the password of that Windchill user.
 
@@ -16,11 +16,12 @@ This guide will show you where to find each of them.
 ### Prerequisites
 
 - A Windchill user account on your company's Windchill server.
+- The server must accept HTTP Basic authentication for Windchill REST Services. Servers that only allow SAML or SSO logins are not supported by this connection.
 
 ### Step 1: Find your Windchill host
 
 1. Open Windchill in your browser and log in.
-2. Copy the host from the address bar, without `https://` or any path. For example, if your Windchill URL starts with `https://windchill.example.com/Windchill/`, enter `windchill.example.com` in the **Windchill Host** field.
+2. Copy the host from the address bar, without `https://` or any path. For example, if your Windchill URL starts with `https://windchill.example.com/Windchill/`, enter `windchill.example.com` in the **Windchill Host** field. If the URL has a port, keep it: `windchill.example.com:8443`.
 
 If you are not sure which host to use, ask your Windchill administrator.
 

@@ -227,14 +227,14 @@
             description: Your tenant's 3DSpace service host.
             format: hostname
             prefix: https://
-            example: r1132100503382-eu1-space.3dexperience.3ds.com
+            example: r1234567890123-eu1-space.3dexperience.3ds.com
             order: 1
             doc_section: '#step-2-find-your-3dspace-host-and-tenant-id'
         tenant:
             type: string
             title: Tenant ID
             description: Your 3DEXPERIENCE tenant ID.
-            example: R1132100503382
+            example: R1234567890123
             order: 2
             doc_section: '#step-2-find-your-3dspace-host-and-tenant-id'
     credentials:
@@ -2201,8 +2201,8 @@ argo-cd:
         hostname:
             type: string
             title: Argo CD Server Host
-            description: The hostname of your Argo CD server.
-            format: hostname
+            description: The host of your Argo CD server, with the port and root path if it uses them.
+            pattern: '^[a-zA-Z0-9.-]+(:[0-9]+)?(/[A-Za-z0-9._~-]+)*$'
             prefix: https://
             example: argocd.example.com
             doc_section: '#step-1-find-your-argo-cd-server-host'
@@ -29883,6 +29883,8 @@ monotype:
             type: string
             title: Client ID
             description: Your Monotype application Client ID.
+            pattern: '^[a-zA-Z0-9]{32}$'
+            example: a1B2****************************
             doc_section: '#step-1-get-your-client-id-and-client-secret'
         client_secret:
             type: string
@@ -39513,6 +39515,13 @@ servicetitan:
             pattern: '^[0-9]+$'
             order: 3
             doc_section: '#step-2-find-your-tenant-id'
+    integration_config:
+        appKey:
+            type: string
+            title: App Key
+            description: The App Key of your ServiceTitan app, from the ServiceTitan Developer Portal.
+            optional: true
+            doc_section: '#step-3-get-the-app-key'
     credentials:
         clientId:
             type: string
@@ -39530,10 +39539,10 @@ servicetitan:
         appKey:
             type: string
             title: App Key
-            description: Your ServiceTitan application key.
-            secret: true
+            description: The App Key of the ServiceTitan app being connected. Usually preconfigured on the integration.
+            optional: true
             order: 3
-            doc_section: '#step-3-create-an-app-and-copy-the-app-key'
+            doc_section: '#step-3-get-the-app-key'
 
 setmore:
     display_name: Setmore
@@ -42961,9 +42970,9 @@ teamcenter:
         hostname:
             type: string
             title: Teamcenter Host
-            description: The host of your Teamcenter web tier.
+            description: The host of your Teamcenter web tier, with the port if it is not 443.
             example: teamcenter.example.com
-            format: hostname
+            pattern: '^[a-zA-Z0-9.-]+(:[0-9]+)?$'
             prefix: https://
             order: 1
             doc_section: '#step-1-find-your-teamcenter-host'
@@ -46853,10 +46862,10 @@ windchill:
         hostname:
             type: string
             title: Windchill Host
-            description: Host name of your Windchill server.
+            description: Host name of your Windchill server, with the port if it is not 443.
             example: windchill.example.com
             prefix: https://
-            format: hostname
+            pattern: '^[a-zA-Z0-9.-]+(:[0-9]+)?$'
             order: 1
             doc_section: '#step-1-find-your-windchill-host'
     credentials:
@@ -46864,6 +46873,7 @@ windchill:
             type: string
             title: Username
             description: Your Windchill user name.
+            order: 1
             doc_section: '#step-2-find-your-username-and-password'
         password:
             type: string
@@ -46871,6 +46881,7 @@ windchill:
             description: Your Windchill user password.
             secret: true
             example: Pq7w********Zk4m
+            order: 2
             doc_section: '#step-2-find-your-username-and-password'
 
 winston-ai:

@@ -24,7 +24,9 @@ Connect to Monotype with Nango and see data flow in 2 minutes.
             curl -X POST "https://api.nango.dev/proxy/v1/fonts/search" \
               -H "Authorization: Bearer <NANGO-API-KEY>" \
               -H "Provider-Config-Key: <INTEGRATION-ID>" \
-              -H "Connection-Id: <CONNECTION-ID>"
+              -H "Connection-Id: <CONNECTION-ID>" \
+              -H "Content-Type: application/json" \
+              -d '{"pageSize": 10, "pageNumber": 1}'
             ```
 
         </Tab>
@@ -41,7 +43,8 @@ Connect to Monotype with Nango and see data flow in 2 minutes.
         const res = await nango.post({
             endpoint: '/v1/fonts/search',
             providerConfigKey: '<INTEGRATION-ID>',
-            connectionId: '<CONNECTION-ID>'
+            connectionId: '<CONNECTION-ID>',
+            data: { pageSize: 10, pageNumber: 1 }
         });
 
         console.log(res.data);

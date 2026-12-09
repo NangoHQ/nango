@@ -6,7 +6,7 @@ sidebarTitle: 'Siemens Teamcenter'
 ## Overview
 
 To connect with Siemens Teamcenter, you need:
-1. **Teamcenter Host** - The host of your Teamcenter web tier.
+1. **Teamcenter Host** - The host of your Teamcenter web tier, with its port if it is not 443.
 2. **Username** - The Teamcenter username the integration acts as.
 3. **Password** - That user's Teamcenter password.
 
@@ -19,8 +19,9 @@ To connect with Siemens Teamcenter, you need:
 ### Step 1: Find your Teamcenter host
 
 1. Find the URL of your Teamcenter web tier. It typically ends with `/tc`, for example `https://teamcenter.example.com/tc`. Ask your Teamcenter administrator if you don't know it.
-2. Copy the host part only, for example `teamcenter.example.com`. Leave out `https://` and the `/tc` path.
-3. To check the host, open `https://<host>/tc/JsonRestServices` in a browser. The page should answer "The request could not be understood by the server due to malformed syntax."
+2. Copy the host part only, for example `teamcenter.example.com`. Leave out `https://` and the `/tc` path. If the URL has a port, keep it: `teamcenter.example.com:7001`.
+3. Use the Teamcenter web tier (the `/tc` application), not the Active Workspace gateway URL. Calls through the Active Workspace gateway need an extra XSRF token that this connection does not send.
+4. To check the host, open `https://<host>/tc/JsonRestServices` in a browser. The web tier answers with an error page about a bad request, not a 404.
 
 ### Step 2: Get your Teamcenter username and password
 

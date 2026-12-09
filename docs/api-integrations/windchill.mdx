@@ -73,3 +73,8 @@ Explore Nango-provided tools in your dashboard. Extend and customize them to fit
 import PreBuiltUseCases from "/snippets/generated/windchill/PreBuiltUseCases.mdx"
 
 <PreBuiltUseCases />
+
+## API gotchas
+
+- Requests that create, modify or delete entities (POST, PUT, PATCH, DELETE) need a `CSRF_NONCE` header. Get its value from `NonceValue` in the response of `GET /Windchill/servlet/odata/PTC/GetCSRFToken()` ([PTC docs](https://support.ptc.com/help/windchill/r13.1.2.0/en/Windchill_Help_Center/WCRESTFramework/WCCG_RESTAccessExamplesFetchNONCE.html)).
+- Send `Accept: application/json` to get JSON responses.
