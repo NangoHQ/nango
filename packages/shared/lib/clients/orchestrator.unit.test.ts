@@ -153,6 +153,26 @@ describe('Orchestrator debounce', () => {
         expect(res.isErr()).toBe(true);
     });
 
+    it.each([false, true])('does not call the client for an action with retries and a debounce key (async: %s)', async (async) => {
+        const client = { executeAction: vi.fn(), executeActionAsync: vi.fn() };
+
+        const res = await new Orchestrator(client as unknown as OrchestratorClientInterface).triggerAction({
+            accountId: 1,
+            connection: { id: 42, connection_id: 'conn', provider_config_key: 'github', environment_id: 7 } as DBConnection,
+            actionName: 'create-issue',
+            input: { title: 'x' },
+            retryMax: 1,
+            async,
+            maxConcurrency: 0,
+            debounce: { key: 'caller-key', ttlMs: 60_000 },
+            logCtx
+        });
+
+        expect(res.isErr()).toBe(true);
+        expect(client.executeAction).not.toHaveBeenCalled();
+        expect(client.executeActionAsync).not.toHaveBeenCalled();
+    });
+
     it('sends the key of an asynchronous action to the client, which rejects it', async () => {
         const executeActionAsync = vi.fn().mockResolvedValue(Err({ name: 'not_implemented', message: 'Debounce is not implemented', payload: {} }));
 
