@@ -1009,6 +1009,7 @@
               "api-integrations/certn-partner",
               "api-integrations/chameleoni",
               "api-integrations/chargebee",
+              "api-integrations/charitylog",
               "api-integrations/charliehr",
               "api-integrations/chartboost",
               "api-integrations/chartly",
