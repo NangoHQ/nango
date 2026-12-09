@@ -50,7 +50,12 @@ const debouncedImmediateTaskSchema = immediateTaskSchema
     .extend({
         debounce: z
             .object({
-                key: z.string().min(1).max(1024),
+                // Printable ASCII, so the length in characters is the length in bytes that the key column indexes.
+                key: z
+                    .string()
+                    .min(1)
+                    .max(1024)
+                    .regex(/^[\x20-\x7E]+$/),
                 // Not checked against task retention: if the task is deleted before its key expires, the next call takes the key.
                 ttlMs: z.number().int().positive()
             })

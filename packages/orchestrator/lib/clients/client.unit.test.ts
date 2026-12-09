@@ -2,7 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { OrchestratorClient } from './client.js';
 
-import type { ExecuteFunctionBatchProps, ExecuteFunctionProps, ExecuteWebhookProps, ImmediateProps } from './types.js';
+import type { ClientError, ExecuteFunctionBatchProps, ExecuteFunctionProps, ExecuteWebhookProps, ImmediateProps } from './types.js';
+import type { Result } from '@nangohq/utils';
 
 function buildImmediateRequest(): ImmediateProps {
     return {
@@ -366,27 +367,31 @@ describe('OrchestratorClient executeFunction', () => {
         expect(fetchMock).not.toHaveBeenCalled();
     });
 
-    it('does not create a task for an asynchronous action with a debounce key', async () => {
-        const fetchMock = vi.fn();
-        vi.stubGlobal('fetch', fetchMock);
+    it.each(['executeAction', 'executeActionAsync'] as const)(
+        'does not create a task for an asynchronous action with a debounce key sent through %s',
+        async (method) => {
+            const fetchMock = vi.fn();
+            vi.stubGlobal('fetch', fetchMock);
 
-        const client = new OrchestratorClient({ baseUrl: 'http://orchestrator.test' });
-        const res = await client.executeActionAsync({
-            name: 'action-task-1',
-            group: { key: 'group', maxConcurrency: 0 },
-            debounce: { key: 'debounce-key', ttlMs: 60_000 },
-            args: {
-                actionName: 'action',
-                connection: { id: 123, connection_id: 'connection-1', provider_config_key: 'provider-config-key-1', environment_id: 456 },
-                activityLogId: 'activity-log-1',
-                input: {},
-                async: true
-            }
-        });
+            const client = new OrchestratorClient({ baseUrl: 'http://orchestrator.test' });
+            const result = await client[method]({
+                name: 'action-task-1',
+                group: { key: 'group', maxConcurrency: 0 },
+                debounce: { key: 'debounce-key', ttlMs: 60_000 },
+                args: {
+                    actionName: 'action',
+                    connection: { id: 123, connection_id: 'connection-1', provider_config_key: 'provider-config-key-1', environment_id: 456 },
+                    activityLogId: 'activity-log-1',
+                    input: {},
+                    async: true
+                }
+            });
 
-        expect(res.isErr() && res.error.name).toBe('not_implemented');
-        expect(fetchMock).not.toHaveBeenCalled();
-    });
+            const res: Result<unknown, ClientError> = result;
+            expect(res.isErr() && res.error.name).toBe('not_implemented');
+            expect(fetchMock).not.toHaveBeenCalled();
+        }
+    );
 });
 
 describe('OrchestratorClient executeFunctionBatch', () => {
