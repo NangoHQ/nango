@@ -80,7 +80,8 @@ export const postWebhook = asyncWrapper<PostPublicWebhook>(async (req, res) => {
             metrics.increment(metrics.Types.WEBHOOK_INCOMING_RECEIVED, 1, {
                 accountId: account.id,
                 provider: integration.provider,
-                ...metrics.gatedDimensions({ providerConfigKey: integration.unique_key, environmentId: environment.id })
+                providerConfigKey: integration.unique_key,
+                environmentId: environment.id
             });
 
             // Query params are blocked by default — providers may include unverifiable params

@@ -257,7 +257,8 @@ export const postPublicBasicAuthorization = asyncWrapperWithEnvironment<PostPubl
         metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {
             auth_mode: provider.auth_mode,
             provider: config.provider,
-            ...metrics.gatedDimensions({ providerConfigKey: config.unique_key, environmentId: environment.id })
+            providerConfigKey: config.unique_key,
+            environmentId: environment.id
         });
 
         res.status(200).send({ connectionId, providerConfigKey });
@@ -292,8 +293,8 @@ export const postPublicBasicAuthorization = asyncWrapperWithEnvironment<PostPubl
 
         metrics.increment(metrics.Types.AUTH_FAILURE, 1, {
             auth_mode: 'BASIC',
-            ...(config ? { provider: config.provider } : {}),
-            ...metrics.gatedDimensions({ providerConfigKey: config?.unique_key, environmentId: environment.id })
+            ...(config ? { provider: config.provider, providerConfigKey: config.unique_key } : {}),
+            environmentId: environment.id
         });
 
         if (err instanceof ConnectionCreationCappedError) {

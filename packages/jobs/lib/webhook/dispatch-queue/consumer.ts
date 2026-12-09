@@ -336,17 +336,16 @@ export class DispatchQueueConsumer {
                 const dwellMs = Date.now() - sentTimestampMs;
                 metrics.duration(metrics.Types.WEBHOOK_DISPATCH_DWELL_MS, dwellMs, {
                     provider: message.provider,
-                    ...metrics.gatedDimensions({ providerConfigKey: message.connection.provider_config_key, environmentId: message.connection.environment_id })
+                    providerConfigKey: message.connection.provider_config_key,
+                    environmentId: message.connection.environment_id
                 });
 
                 if (this.maxAgeMs > 0 && dwellMs > this.maxAgeMs) {
                     metrics.increment(metrics.Types.WEBHOOK_DISPATCH_DROPPED, 1, {
                         reason: 'stale',
                         accountId: message.accountId,
-                        ...metrics.gatedDimensions({
-                            providerConfigKey: message.connection.provider_config_key,
-                            environmentId: message.connection.environment_id
-                        })
+                        providerConfigKey: message.connection.provider_config_key,
+                        environmentId: message.connection.environment_id
                     });
                     const logCtx = logContextGetter.get({ id: message.activityLogId, accountId: message.accountId });
                     await logCtx.warn('Webhook was discarded: it spent too long in the queue and was not processed.', {
@@ -377,7 +376,8 @@ export class DispatchQueueConsumer {
                 metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, {
                     result: 'failure',
                     provider,
-                    ...metrics.gatedDimensions({ providerConfigKey, environmentId })
+                    providerConfigKey,
+                    environmentId
                 });
                 continue;
             }
@@ -386,7 +386,8 @@ export class DispatchQueueConsumer {
                 metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, {
                     result: 'success',
                     provider,
-                    ...metrics.gatedDimensions({ providerConfigKey, environmentId })
+                    providerConfigKey,
+                    environmentId
                 });
                 await this.deleteGroup(group);
                 continue;
@@ -401,7 +402,8 @@ export class DispatchQueueConsumer {
                 metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, {
                     result: 'success',
                     provider,
-                    ...metrics.gatedDimensions({ providerConfigKey, environmentId })
+                    providerConfigKey,
+                    environmentId
                 });
                 await this.deleteGroup(group);
             } else if (result.error.name === 'rate_limit_exceeded') {
@@ -410,7 +412,8 @@ export class DispatchQueueConsumer {
                 metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, {
                     result: 'rate_limited',
                     provider,
-                    ...metrics.gatedDimensions({ providerConfigKey, environmentId })
+                    providerConfigKey,
+                    environmentId
                 });
                 const remainingMs = this.throttles.remainingMs(groupKey);
                 if (remainingMs > 0) {
@@ -422,7 +425,8 @@ export class DispatchQueueConsumer {
                 metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, {
                     result: 'task_cap',
                     provider,
-                    ...metrics.gatedDimensions({ providerConfigKey, environmentId })
+                    providerConfigKey,
+                    environmentId
                 });
                 if (this.taskCapDeferMs > 0) {
                     await this.deferGroup(group, this.taskCapDeferMs, receivedAt);
@@ -431,7 +435,8 @@ export class DispatchQueueConsumer {
                 metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, {
                     result: 'failure',
                     provider,
-                    ...metrics.gatedDimensions({ providerConfigKey, environmentId })
+                    providerConfigKey,
+                    environmentId
                 });
             }
         }
@@ -442,7 +447,8 @@ export class DispatchQueueConsumer {
         metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, group.length, {
             result: 'throttle_deferred',
             provider,
-            ...metrics.gatedDimensions({ providerConfigKey: connection.provider_config_key, environmentId: connection.environment_id })
+            providerConfigKey: connection.provider_config_key,
+            environmentId: connection.environment_id
         });
         try {
             const logCtx = logContextGetter.get({ id: activityLogId, accountId });

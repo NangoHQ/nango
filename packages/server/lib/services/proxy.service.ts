@@ -155,7 +155,8 @@ export class ProxyService {
             if (!params.isSync) {
                 metrics.increment(metrics.Types.PROXY, 1, {
                     accountId: account.id,
-                    ...metrics.gatedDimensions({ providerConfigKey: params.integrationId, environmentId: environment.id })
+                    providerConfigKey: params.integrationId,
+                    environmentId: environment.id
                 });
             }
 
@@ -315,7 +316,8 @@ export class ProxyService {
 
                                   metrics.increment(metrics.Types.PROXY_BASE_URL_OVERRIDE_DENIED, 1, {
                                       accountId: account.id,
-                                      ...metrics.gatedDimensions({ providerConfigKey: params.integrationId, environmentId: environment.id })
+                                      providerConfigKey: params.integrationId,
+                                      environmentId: environment.id
                                   });
                                   this.logger.warning('Proxy redirect to denylisted host blocked', {
                                       accountId: account.id,
@@ -410,11 +412,7 @@ export class ProxyService {
             const upstreamResponse = axiosErrorResponse(proxyResult.error, proxy.axiosConfig);
             if (upstreamResponse) {
                 await logCtx.failed();
-                metrics.increment(
-                    metrics.Types.PROXY_FAILURE,
-                    1,
-                    metrics.gatedDimensions({ providerConfigKey: params.integrationId, environmentId: environment.id })
-                );
+                metrics.increment(metrics.Types.PROXY_FAILURE, 1, { providerConfigKey: params.integrationId, environmentId: environment.id });
                 const response = this.toServiceResponse({
                     response: upstreamResponse,
                     outcome: 'upstream_error',
@@ -436,11 +434,7 @@ export class ProxyService {
                 void logCtx.error('uncaught error', { error: err });
                 await logCtx.failed();
             }
-            metrics.increment(
-                metrics.Types.PROXY_FAILURE,
-                1,
-                metrics.gatedDimensions({ providerConfigKey: params.integrationId, environmentId: environment.id })
-            );
+            metrics.increment(metrics.Types.PROXY_FAILURE, 1, { providerConfigKey: params.integrationId, environmentId: environment.id });
             return {
                 logCtx,
                 result: Err(new ProxyServiceError({ code: 'internal_error', message: 'Proxy request failed', status: 500, cause: err }))
@@ -470,7 +464,7 @@ export class ProxyService {
             return new ProxyServiceError({ code: 'base_url_override_disabled', message: disabledMessage, status: 400 });
         }
         if (typeof baseUrl === 'string' && isBaseUrlOverrideDenied(baseUrl, baseUrlOverrideDenylist)) {
-            metrics.increment(metrics.Types.PROXY_BASE_URL_OVERRIDE_DENIED, 1, { accountId, ...metrics.gatedDimensions({ providerConfigKey, environmentId }) });
+            metrics.increment(metrics.Types.PROXY_BASE_URL_OVERRIDE_DENIED, 1, { accountId, providerConfigKey, environmentId });
             return new ProxyServiceError({ code: 'base_url_override_not_allowed', message: deniedMessage, status: 400 });
         }
         return undefined;
@@ -517,11 +511,7 @@ export class ProxyService {
         void logCtx.error(error.message, metadata ?? { error: error.cause });
         await logCtx.failed();
         if (shouldIncrementFailureMetric[error.code]) {
-            metrics.increment(
-                metrics.Types.PROXY_FAILURE,
-                1,
-                metrics.gatedDimensions({ providerConfigKey: params.integrationId, environmentId: params.environment.id })
-            );
+            metrics.increment(metrics.Types.PROXY_FAILURE, 1, { providerConfigKey: params.integrationId, environmentId: params.environment.id });
         }
         return { logCtx, result: Err(error) };
     }
@@ -563,12 +553,12 @@ function createResponseCompletion({
         completion ??= (async () => {
             if (error) {
                 await logCtx.failed();
-                metrics.increment(metrics.Types.PROXY_FAILURE, 1, metrics.gatedDimensions({ providerConfigKey, environmentId }));
+                metrics.increment(metrics.Types.PROXY_FAILURE, 1, { providerConfigKey, environmentId });
                 return;
             }
 
             await logCtx.success();
-            metrics.increment(metrics.Types.PROXY_SUCCESS, 1, metrics.gatedDimensions({ providerConfigKey, environmentId }));
+            metrics.increment(metrics.Types.PROXY_SUCCESS, 1, { providerConfigKey, environmentId });
         })();
         return completion;
     };

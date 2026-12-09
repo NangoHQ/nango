@@ -136,7 +136,8 @@ async function dispatchViaDirect({
             metrics.increment(metrics.Types.WEBHOOK_DIRECT_TRIGGER_SUCCESS, count, {
                 kind,
                 provider: context.integration.provider,
-                ...metrics.gatedDimensions({ providerConfigKey: context.integration.unique_key, environmentId: context.environment.id })
+                providerConfigKey: context.integration.unique_key,
+                environmentId: context.environment.id
             });
         }
     }
@@ -184,8 +185,8 @@ async function dispatchViaQueue({
         metrics.increment(metrics.Types.WEBHOOK_DISPATCH_LARGE_FANOUT, 1, {
             provider: context.integration.provider,
             accountId: context.team.id,
-            environmentId: context.environment.id,
-            ...metrics.gatedDimensions({ providerConfigKey: context.integration.unique_key })
+            environmentId: metrics.alwaysSend(context.environment.id),
+            providerConfigKey: context.integration.unique_key
         });
     }
 
@@ -211,8 +212,8 @@ async function dispatchViaQueue({
         metrics.increment(metrics.Types.WEBHOOK_DISPATCH_BYPASS_OVERSIZE, oversizedExecutions.length, {
             provider: context.integration.provider,
             accountId: context.team.id,
-            environmentId: context.environment.id,
-            ...metrics.gatedDimensions({ providerConfigKey: context.integration.unique_key })
+            environmentId: metrics.alwaysSend(context.environment.id),
+            providerConfigKey: context.integration.unique_key
         });
 
         for (const execution of oversizedExecutions) {
