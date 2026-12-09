@@ -82,7 +82,15 @@ export const SecretInput = forwardRef<HTMLInputElement, SecretInputProps>(
 
         return (
             <InputGroup>
-                <InputGroupInput ref={ref} mono={mono} readOnly value={isRevealed ? secret : maskSecret(secret, canReveal)} disabled={disabled} {...props} />
+                <InputGroupInput
+                    ref={ref}
+                    mono={mono}
+                    readOnly
+                    tabIndex={-1}
+                    value={isRevealed ? secret : maskSecret(secret, canReveal)}
+                    disabled={disabled}
+                    {...props}
+                />
                 <InputGroupAddon align="inline-end">
                     {!canReveal && disabledReason ? (
                         // disabled buttons get no pointer events, so the tooltip hangs on a wrapper
