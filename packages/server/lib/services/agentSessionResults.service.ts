@@ -15,6 +15,7 @@ import { getAgentSession } from './agentSession.service.js';
 import type { AgentSession, AgentSessionResolvedConnection, AgentSessionStoreResult, DBPlan, MessageMeta } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { Span } from 'dd-trace';
+import type { JsonValue } from 'type-fest';
 
 // Stored results can each be megabytes, so batches stay small to keep every delete transaction short.
 const DELETE_BATCH_SIZE = 100;
@@ -304,7 +305,7 @@ async function insertResult({
     const model = agentSessionResultModel(session.id);
 
     const formatted = recordsFormatter.formatRecords({
-        data: [agentSessionResultRecord({ recordId, toolName, data }) as never],
+        data: [agentSessionResultRecord({ recordId, toolName, data: data as JsonValue })],
         connectionId: connection.internalConnectionId,
         model,
         syncJobId: 0
