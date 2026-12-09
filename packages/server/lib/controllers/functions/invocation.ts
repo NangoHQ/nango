@@ -1,25 +1,34 @@
 import { report } from '@nangohq/utils';
 
-import { sendFunctionFailure } from './errors.js';
+import { publicFunctionFailure, sendFunctionFailure } from './errors.js';
 
-import type { FunctionInvocation, RepeatedExecution } from '@nangohq/shared';
+import type { FunctionInvocation, NangoError, RepeatedExecution } from '@nangohq/shared';
 import type { DedupKeyAlreadyUsedError, DedupKeyOriginalCall } from '@nangohq/types';
 import type { Response } from 'express';
 
-export function sendDedupKeyAlreadyUsed({ res, repeated }: { res: Response<DedupKeyAlreadyUsedError>; repeated: RepeatedExecution }): void {
+export function sendDedupKeyAlreadyUsed({
+    res,
+    repeated,
+    publicFailure
+}: {
+    res: Response<DedupKeyAlreadyUsedError>;
+    repeated: RepeatedExecution;
+    /** Builds the `error` object the first call got, so a repeat exposes nothing more. */
+    publicFailure: (err: NangoError) => unknown;
+}): void {
     res.status(409).send({
-        error: { code: 'dedup_key_already_used', message: 'This dedup key was already used.', original: originalCall(repeated) }
+        error: { code: 'dedup_key_already_used', message: 'This dedup key was already used.', original: originalCall(repeated, publicFailure) }
     });
 }
 
-function originalCall(repeated: RepeatedExecution): DedupKeyOriginalCall {
+function originalCall(repeated: RepeatedExecution, publicFailure: (err: NangoError) => unknown): DedupKeyOriginalCall {
     switch (repeated.status) {
         case 'running':
             return { status: 'running' };
         case 'succeeded':
             return { status: 'succeeded', completed_at: repeated.completedAt, output: repeated.output };
         case 'failed':
-            return { status: 'failed', completed_at: repeated.completedAt, error: repeated.error };
+            return { status: 'failed', completed_at: repeated.completedAt, error: publicFailure(repeated.error) };
     }
 }
 
@@ -31,7 +40,7 @@ export function sendFunctionInvocationResult({ res, result }: { res: Response; r
             return;
         }
         if ('repeated' in result.value) {
-            sendDedupKeyAlreadyUsed({ res, repeated: result.value.repeated });
+            sendDedupKeyAlreadyUsed({ res, repeated: result.value.repeated, publicFailure: publicFunctionFailure });
             return;
         }
         res.status(200).json(result.value.data);

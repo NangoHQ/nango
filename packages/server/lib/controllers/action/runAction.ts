@@ -63,7 +63,7 @@ export async function runAction({
         if ('statusUrl' in result.value) {
             res.status(202).location(result.value.statusUrl).json(result.value);
         } else if ('repeated' in result.value) {
-            sendDedupKeyAlreadyUsed({ res, repeated: result.value.repeated });
+            sendDedupKeyAlreadyUsed({ res, repeated: result.value.repeated, publicFailure: (err) => errorManager.nangoErrResponse(err).error });
         } else {
             res.status(200).json(result.value.data);
         }

@@ -362,11 +362,6 @@ describe(`POST ${route}`, () => {
             repeated: { status: 'succeeded', completedAt: '2026-12-09T10:00:00.000Z', output: { deleted: true } },
             original: { status: 'succeeded', completed_at: '2026-12-09T10:00:00.000Z', output: { deleted: true } }
         },
-        {
-            outcome: 'failed',
-            repeated: { status: 'failed', completedAt: '2026-12-09T10:00:00.000Z', error: { message: 'boom' } },
-            original: { status: 'failed', completed_at: '2026-12-09T10:00:00.000Z', error: { message: 'boom' } }
-        },
         { outcome: 'is still running', repeated: { status: 'running' }, original: { status: 'running' } }
     ] as const)('returns 409 with the first call when it $outcome', async ({ repeated, original }) => {
         const seed = await seedTool();
@@ -382,6 +377,54 @@ describe(`POST ${route}`, () => {
         expect(response.json).toStrictEqual({
             error: { code: 'dedup_key_already_used', message: 'This dedup key was already used.', original }
         });
+    });
+
+    it('returns for a repeat the same error as the failed first call of a function got', async () => {
+        const seed = await seedTool();
+        const failure = new NangoError('function_execution_failure', { upstream: 'provider response body' });
+        const call = () =>
+            api.fetch(route, { method: 'POST', token: seed.apiKey.secret, params: seed.params, body: { input }, headers: { 'nango-dedup-key': 'order-123' } });
+
+        vi.mocked(Orchestrator.prototype.invokeFunction).mockResolvedValue(Err(failure));
+        const first = await call();
+        vi.mocked(Orchestrator.prototype.invokeFunction).mockResolvedValue(
+            Ok({ repeated: { status: 'failed', completedAt: '2026-12-09T10:00:00.000Z', error: failure } })
+        );
+        const repeat = await call();
+
+        expect(first.res.status).toBe(500);
+        isError(first.json);
+        expect(first.json.error).not.toHaveProperty('payload');
+        expect(repeat.res.status).toBe(409);
+        expect(repeat.json).toStrictEqual({
+            error: {
+                code: 'dedup_key_already_used',
+                message: 'This dedup key was already used.',
+                original: { status: 'failed', completed_at: '2026-12-09T10:00:00.000Z', error: first.json.error }
+            }
+        });
+    });
+
+    it('returns for a repeat the same error as the failed first call of a fallback action got', async () => {
+        const seed = await seedTool();
+        await seedAction(seed);
+        await db.knex('function_configs').where({ id: seed.fn.config.id }).update({ deleted_at: new Date() });
+        const failure = new NangoError('action_script_failure', { error: 'boom', payload: { reason: 'invalid' } });
+        const call = () =>
+            api.fetch(route, { method: 'POST', token: seed.apiKey.secret, params: seed.params, body: { input }, headers: { 'nango-dedup-key': 'order-123' } });
+
+        vi.mocked(Orchestrator.prototype.triggerAction).mockResolvedValue(Err(failure));
+        const first = await call();
+        vi.mocked(Orchestrator.prototype.triggerAction).mockResolvedValue(
+            Ok({ repeated: { status: 'failed', completedAt: '2026-12-09T10:00:00.000Z', error: failure } })
+        );
+        const repeat = await call();
+
+        expect(first.res.status).toBe(500);
+        isError(first.json);
+        expect(repeat.res.status).toBe(409);
+        expect(repeat.json).toMatchObject({ error: { original: { status: 'failed', error: first.json.error } } });
+        expect((repeat.json as { error: { original: { error: unknown } } }).error.original.error).toStrictEqual(first.json.error);
     });
 
     it('sends the dedup key to a fallback action and returns 409 on a repeat', async () => {

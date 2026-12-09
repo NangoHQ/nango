@@ -66,13 +66,14 @@ export interface CallerDebounce {
 export type RepeatedExecution =
     | { status: 'running' }
     | { status: 'succeeded'; completedAt: string; output: JsonValue }
-    | { status: 'failed'; completedAt: string | undefined; error: JsonValue };
+    | { status: 'failed'; completedAt: string | undefined; error: NangoError };
 
 const failedTaskErrors = new Set(['task_failed_error', 'task_expired_error', 'task_cancelled_error']);
 const runningTaskErrors = new Set(['task_in_progress_error', 'timeout']);
 
 function repeatedExecution(
-    res: Result<{ output: JsonValue; debounced: boolean; completedAt: string } | { kind: 'scheduled' }, ClientError>
+    res: Result<{ output: JsonValue; debounced: boolean; completedAt: string } | { kind: 'scheduled' }, ClientError>,
+    toNangoError: (err: ClientError) => NangoError
 ): RepeatedExecution | null {
     if (res.isOk()) {
         return 'debounced' in res.value && res.value.debounced ? { status: 'succeeded', completedAt: res.value.completedAt, output: res.value.output } : null;
@@ -81,9 +82,19 @@ function repeatedExecution(
         return null;
     }
     if (failedTaskErrors.has(res.error.name)) {
-        return { status: 'failed', completedAt: res.error.completedAt, error: res.error.payload };
+        return { status: 'failed', completedAt: res.error.completedAt, error: toNangoError(res.error) };
     }
     return runningTaskErrors.has(res.error.name) ? { status: 'running' } : null;
+}
+
+function functionError(err: ClientError): NangoError {
+    return deserializeNangoError(err.payload) || new NangoError('function_failure', { error: err.message, ...(err.payload ? { payload: err.payload } : {}) });
+}
+
+function actionError(err: ClientError): NangoError {
+    return (
+        deserializeNangoError(err.payload) || new NangoError('action_script_failure', { error: err.message, ...(err.payload ? { payload: err.payload } : {}) })
+    );
 }
 
 export interface RecordsServiceInterface {
@@ -239,7 +250,7 @@ export class Orchestrator {
                 }),
                 args
             });
-            const repeated = repeatedExecution(res);
+            const repeated = repeatedExecution(res, functionError);
             if (repeated) {
                 return Ok({ repeated });
             }
@@ -248,13 +259,7 @@ export class Orchestrator {
                     throw res.error;
                 }
 
-                throw (
-                    deserializeNangoError(res.error.payload) ||
-                    new NangoError('function_failure', {
-                        error: res.error.message,
-                        ...(res.error.payload ? { payload: res.error.payload } : {})
-                    })
-                );
+                throw functionError(res.error);
             }
 
             if (res.value.kind === 'scheduled') {
@@ -382,20 +387,12 @@ export class Orchestrator {
                 }),
                 args
             });
-            const repeated = repeatedExecution(actionResult);
+            const repeated = repeatedExecution(actionResult, actionError);
             if (repeated) {
                 return Ok({ repeated });
             }
 
-            const res = actionResult.mapError((err) => {
-                return (
-                    deserializeNangoError(err.payload) ||
-                    new NangoError('action_script_failure', {
-                        error: err.message,
-                        ...(err.payload ? { payload: err.payload } : {})
-                    })
-                );
-            });
+            const res = actionResult.mapError(actionError);
 
             if (res.isErr()) {
                 throw res.error;

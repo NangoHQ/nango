@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { Err, Ok } from '@nangohq/utils';
 
+import { NangoError } from '../utils/error.js';
 import { Orchestrator } from './orchestrator.js';
 
 import type { CallerDebounce, OrchestratorClientInterface } from './orchestrator.js';
@@ -122,12 +123,12 @@ describe('Orchestrator debounce', () => {
         {
             outcome: 'failed',
             result: Err({ name: 'task_failed_error', message: 'failed', payload: { message: 'boom' }, debounced: true, completedAt }),
-            repeated: { status: 'failed', completedAt, error: { message: 'boom' } }
+            repeated: { status: 'failed', completedAt, error: expect.any(NangoError) }
         },
         {
             outcome: 'expired',
             result: Err({ name: 'task_expired_error', message: 'expired', payload: null, debounced: true, completedAt }),
-            repeated: { status: 'failed', completedAt, error: null }
+            repeated: { status: 'failed', completedAt, error: expect.any(NangoError) }
         },
         {
             outcome: 'is still running',
