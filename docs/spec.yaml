@@ -2942,11 +2942,11 @@ paths:
                                                 properties:
                                                     status:
                                                         type: string
-                                                        enum: [succeeded, failed, running]
+                                                        enum: [succeeded, failed]
                                                     completed_at:
                                                         type: string
                                                         format: date-time
-                                                        description: When the first call ended. Absent while it is running.
+                                                        description: When the first call ended.
                                                     output:
                                                         description: Output of the first call, when it succeeded.
                                                     error:
