@@ -2094,6 +2094,7 @@
               "api-integrations/shopify-scim",
               "api-integrations/shopline",
               "api-integrations/shopline-oauth",
+              "api-integrations/shoplist",
               "api-integrations/shopmy",
               "api-integrations/shopware",
               "api-integrations/shopworks",
