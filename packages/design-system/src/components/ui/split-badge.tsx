@@ -16,7 +16,7 @@ const SplitBadge = React.forwardRef<HTMLSpanElement, SplitBadgeProps>(({ classNa
         )}
         {...props}
     >
-        <span className="max-w-1/2 shrink-0 border-r-[0.5px] border-border-default bg-surface-panel-muted px-1 wrap-anywhere text-text-secondary">{label}</span>
+        <span className="shrink-0 border-r-[0.5px] border-border-default bg-surface-panel-muted px-1 whitespace-nowrap text-text-secondary">{label}</span>
         <span className="min-w-0 bg-surface-raised px-1 break-words text-text-default">{children}</span>
     </span>
 ));
