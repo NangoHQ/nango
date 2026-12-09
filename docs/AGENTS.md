@@ -36,6 +36,8 @@ npm run docs:generate:llms
 
 The generator reads `docs/docs.json`, page frontmatter, and `packages/providers/providers.yaml`. It keeps `llms.txt` focused on core docs, keeps provider-specific pages out of `llms-full.txt`, and exposes provider slugs through `api-catalog.txt`.
 
+The list of APIs with a Nango-managed OAuth app in `guides/auth/overview.mdx` is the generated snippet `snippets/generated/managed-oauth-apps.mdx`, built from `nango_managed_app` in `packages/providers/providers.yaml`. Don't edit it by hand. `npm run docs:generate:llms` regenerates it. CI also does this on PRs from branches in this repo, but not on PRs from forks. `llms-full.txt` inlines snippets that core pages import, as long as they're used as `<Name />` with no props.
+
 ## Prefix docs PR titles with `docs:`
 
 Pull requests that only change docs must have a PR title prefixed with `docs:`.
@@ -183,7 +185,7 @@ Keep this glossary current as docs terminology evolves.
 - **Catalog tool** — a Nango-maintained tool available out of the box and updated automatically. Prefer catalog tools for agentic workflows such as MCP, where the agent can discover the current schema. Do not treat them as stable contracts for deterministic application code; pull and deploy the tool when you need ownership and stability.
 - **Sync template** — a Nango-maintained sync function that must be enabled before it runs.
 - **Template use case** — marketing-facing term for the business need a template function solves. Use this before readers are familiar with Nango Functions.
-- **Nango-managed OAuth app** — a pre-approved OAuth app that Nango registers with a provider, selectable when creating an integration. Nango-managed OAuth apps are production-ready: never describe them as test-only or as something to replace before going live. Registering your own app is optional; [Nango-managed OAuth apps](/guides/auth/overview#nango-managed-oauth-apps) owns the tradeoffs. Avoid "test OAuth app", "Nango-provided credentials for testing", and "production credentials" (meaning your own app). Which APIs have one is listed in [APIs with a Nango-managed OAuth app](/guides/auth/overview#apis-with-a-nango-managed-oauth-app); update that list, the API's page and `nango_managed_app` in `packages/providers/providers.yaml` together.
+- **Nango-managed OAuth app** — a pre-approved OAuth app that Nango registers with a provider, selectable when creating an integration. Nango-managed OAuth apps are production-ready: never describe them as test-only or as something to replace before going live. Registering your own app is optional; [Nango-managed OAuth apps](/guides/auth/overview#nango-managed-oauth-apps) owns the tradeoffs. Avoid "test OAuth app", "Nango-provided credentials for testing", and "production credentials" (meaning your own app). Which APIs have one is listed in [APIs with a Nango-managed OAuth app](/guides/auth/overview#apis-with-a-nango-managed-oauth-app); that list is generated from `nango_managed_app` in `packages/providers/providers.yaml`, so set the flag and update the API's page together.
 
 ## Content style
 

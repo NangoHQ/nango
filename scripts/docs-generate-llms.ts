@@ -251,7 +251,7 @@ async function renderLlmsFullTxt(routes: string[], catalog: CatalogEntry[]): Pro
     for (const route of routes) {
         const meta = await readPageMeta(route);
         const rawContent = await fs.readFile(meta.filePath, 'utf-8');
-        const content = stripMdxBoilerplate(rawContent).trim();
+        const content = stripMdxBoilerplate(await inlineSnippets(rawContent)).trim();
 
         lines.push(`## ${meta.title}`);
         lines.push('');
@@ -405,6 +405,28 @@ function parseFrontmatter(content: string): Frontmatter {
 
     const data = yaml.load(match[1]) as Frontmatter | undefined;
     return data ?? {};
+}
+
+/**
+ * Replaces each `<Name />` tag of an imported `/snippets/*.mdx` file with that file's content, so the snippet's text shows up in llms-full.txt.
+ * Throws if a snippet is used with props or children, since those can't be inlined as plain text.
+ */
+async function inlineSnippets(content: string): Promise<string> {
+    let inlined = content;
+    for (const match of content.matchAll(/^import\s+(?<name>\w+)\s+from\s+['"](?<snippet>\/snippets\/[^'"]+\.mdx)['"];?\s*$/gm)) {
+        const { name, snippet } = match.groups ?? {};
+        if (!name || !snippet) {
+            continue;
+        }
+
+        const snippetContent = await inlineSnippets(await fs.readFile(path.join(docsRoot, snippet), 'utf-8'));
+        const replaced = inlined.replace(new RegExp(`<${name}\\s*/>`, 'g'), () => snippetContent.trim());
+        if (replaced === inlined || new RegExp(`<${name}\\b(?!\\s*/>)`).test(replaced)) {
+            throw new Error(`${snippet} is imported as ${name}. To inline it in llms-full.txt, every use must be <${name} /> with no props or children.`);
+        }
+        inlined = replaced;
+    }
+    return inlined;
 }
 
 function stripMdxBoilerplate(content: string): string {
