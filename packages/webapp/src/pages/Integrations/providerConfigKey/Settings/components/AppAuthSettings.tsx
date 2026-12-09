@@ -1,5 +1,4 @@
-import { CopyButton, InputGroup, InputGroupAddon, InputGroupInput } from '@nangohq/design-system';
-
+import { CopyInput } from '@/components/patterns/CopyInput';
 import { EditableInput } from '@/components/patterns/EditableInput';
 import { InfoTooltip } from '@/components/ui/InfoTooltip';
 import { usePatchIntegration } from '@/hooks/useIntegration';
@@ -50,12 +49,7 @@ export const AppAuthSettings: React.FC<{ data: GetIntegration['Success']['data']
                     </InfoTooltip>
                 }
             >
-                <InputGroup>
-                    <InputGroupInput disabled value={setupUrl} />
-                    <InputGroupAddon align="inline-end">
-                        <CopyButton value={setupUrl} />
-                    </InputGroupAddon>
-                </InputGroup>
+                <CopyInput id="setup_url" value={setupUrl} copyLabel="Copy setup URL" />
             </SettingsField>
 
             <SettingsField label="App ID" htmlFor="app_id" info={<InfoTooltip size="sm">Obtain the app id from the app page.</InfoTooltip>}>
