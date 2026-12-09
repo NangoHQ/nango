@@ -125,6 +125,28 @@ describe(`POST ${endpoint}`, () => {
         expect(copy.mock.calls.map(([args]) => args.sourcePath)).toStrictEqual([location?.js, location?.ts]);
     });
 
+    it("should say which file couldn't be copied from the templates bucket", async () => {
+        vi.spyOn(remoteFileService, 'copy').mockResolvedValue(null);
+        const { env, apiKey } = await seeders.seedAccountEnvAndUser();
+        await seeders.createConfigSeed(env, 'airtable', 'airtable');
+        const res = await api.fetch(endpoint, {
+            method: 'POST',
+            query: { env: 'dev' },
+            token: apiKey.secret,
+            body: { providerConfigKey: 'airtable', scriptName: 'tables', type: 'sync' }
+        });
+
+        const location = catalogStore.getEntry('airtable')?.syncs.find((sync) => sync.name === 'tables')?.location;
+        expect(res.res.status).toBe(503);
+        expect(res.json).toStrictEqual({
+            error: {
+                code: 'template_files_unavailable',
+                message: `Couldn't copy ${location?.js} from the templates bucket. On a self-managed instance, install the integration catalog that matches this version of Nango: https://nango.dev/docs/guides/platform/self-hosting/install-integration-catalog`
+            }
+        });
+        expect(await db.knex('_nango_sync_configs').where({ environment_id: env.id })).toHaveLength(0);
+    });
+
     it("should deploy an alias's template from its target's files", async () => {
         const copy = vi.spyOn(remoteFileService, 'copy').mockResolvedValue('_LOCAL_FILE_');
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
