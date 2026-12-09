@@ -19,16 +19,16 @@ export const inviteRowSchema = z.object({
     // max(255) mirrors the invite endpoint, so an over-long address fails here instead of as a 400.
     email: z.string().max(255).email('Please enter a valid email address'),
     role: z.enum(roleValues),
-    // Required for environment roles, ignored for the others. max(100) mirrors the invite endpoint.
-    environmentIds: z.array(z.number().int().positive()).max(100)
+    // Required for environment roles, ignored for the others: a group, or specific environments. max(100) mirrors the invite endpoint.
+    environments: z.union([z.enum(['all', 'production', 'non-production']), z.array(z.number().int().positive()).max(100)])
 });
 
 export const inviteSchema = z.object({ invites: z.array(inviteRowSchema).min(1) }).superRefine(({ invites }, ctx) => {
     // Reject duplicate emails (case-insensitive) so one address isn't invited twice / raced across role requests.
     const seen = new Set<string>();
     invites.forEach((row, index) => {
-        if (isEnvironmentRole(row.role) && row.environmentIds.length === 0) {
-            ctx.addIssue({ code: 'custom', message: 'Select at least one environment', path: ['invites', index, 'environmentIds'] });
+        if (isEnvironmentRole(row.role) && Array.isArray(row.environments) && row.environments.length === 0) {
+            ctx.addIssue({ code: 'custom', message: 'Select at least one environment', path: ['invites', index, 'environments'] });
         }
         const email = row.email.trim().toLowerCase();
         if (!email) {
@@ -44,7 +44,7 @@ export const inviteSchema = z.object({ invites: z.array(inviteRowSchema).min(1) 
 
 export type InviteFormData = z.infer<typeof inviteSchema>;
 
-export const emptyRow = (): InviteFormData['invites'][number] => ({ email: '', role: 'administrator', environmentIds: [] });
+export const emptyRow = (): InviteFormData['invites'][number] => ({ email: '', role: 'administrator', environments: [] });
 
 // The email comes from a link in a notification email, so treat it as untrusted. The form uses
 // mode: 'onTouched', so an invalid value would sit there looking fine and only fail on submit.

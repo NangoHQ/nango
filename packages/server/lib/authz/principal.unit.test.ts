@@ -223,8 +223,7 @@ describe('environment roles', () => {
     const otherDevEnv = { id: 11, account_id: 1, is_production: false } as DBEnvironment;
     const user = (columns: Pick<DBUser, 'role' | 'environment_roles'>) => ({ id: 7, email: 'a@b.c', ...columns }) as DBUser;
     const globalUser = (role: GlobalRole) => user({ role, environment_roles: null });
-    const environmentUser = (role: EnvironmentRoleName, environments: number[]) =>
-        user({ role: null, environment_roles: [{ role, environments: environments as [number, ...number[]] }] });
+    const environmentUser = (role: EnvironmentRoleName, environments: number[]) => user({ role: null, environment_roles: [{ role, environments }] });
 
     // One environment per team, with a team admin limited to theirs.
     it('gives an environment admin full control of their environments, production included, and nothing else', () => {
@@ -258,6 +257,18 @@ describe('environment roles', () => {
         expect(principalCan(locals({ environment: prodEnv, user: member }), 'environment:connections:read')).toBe(true);
         expect(principalCan(locals({ environment: prodEnv, user: member }), 'environment:connections:delete')).toBe(false);
         expect(principalCan(locals({ environment: otherDevEnv, user: member }), 'environment:connections:read')).toBe(false);
+    });
+
+    it('gives a role on a group of environments access to every environment in it, including ones created later', () => {
+        const member = user({ role: null, environment_roles: [{ role: 'environment_admin', environments: 'non-production' }] });
+        expect(principalCan(locals({ environment: devEnv, user: member }), 'environment:connections:delete')).toBe(true);
+        expect(principalCan(locals({ environment: otherDevEnv, user: member }), 'environment:connections:delete')).toBe(true);
+        expect(principalCan(locals({ environment: prodEnv, user: member }), 'environment:connections:read')).toBe(false);
+        expect(principalCan(locals({ user: member }), 'account:team:update')).toBe(false);
+
+        const everywhere = user({ role: null, environment_roles: [{ role: 'environment_viewer', environments: 'all' }] });
+        expect(principalCan(locals({ environment: prodEnv, user: everywhere }), 'environment:connections:read')).toBe(true);
+        expect(principalCan(locals({ environment: prodEnv, user: everywhere }), 'environment:connections:read_credentials')).toBe(false);
     });
 
     // An empty list must never read as "every environment".

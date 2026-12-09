@@ -75,7 +75,7 @@ export const patchTeamUser = asyncWrapper<PatchTeamUser>(async (req, res) => {
     }
 
     const currentRole = requireUserRole(user);
-    const roleRes = await resolveUserRole({ accountId: account.id, role: body.role, alreadyHeld: currentRole });
+    const roleRes = await resolveUserRole({ accountId: account.id, role: body.role });
     if (!roleRes.ok) {
         res.status(400).send({ error: { code: roleRes.error, message: userRoleMessage[roleRes.error] } });
         return;

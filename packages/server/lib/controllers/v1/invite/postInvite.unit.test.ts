@@ -158,6 +158,17 @@ describe('postInvite', () => {
         expect(send).toHaveBeenCalledWith({ error: expect.objectContaining({ code: 'multiple_environment_roles_not_supported' }) });
     });
 
+    it('stores a group of environments without looking up environments', async () => {
+        mockHasEnvironmentRoles.mockResolvedValue(true);
+        const { res, status } = createResponse();
+
+        await postInvite(inviteRequest({ role: [{ role: 'environment_reader', environments: 'production' }] }), res, vi.fn());
+
+        expect(mockInviteEmail).toHaveBeenCalledWith(expect.objectContaining({ role: [{ role: 'environment_reader', environments: 'production' }] }));
+        expect(mockGetEnvironmentsByAccountId).not.toHaveBeenCalled();
+        expect(status).toHaveBeenCalledWith(200);
+    });
+
     it('rejects an environment that is not in the team', async () => {
         mockHasEnvironmentRoles.mockResolvedValue(true);
         const { res, send, status } = createResponse();
