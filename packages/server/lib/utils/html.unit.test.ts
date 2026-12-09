@@ -152,8 +152,8 @@ describe('authHtml', () => {
         authHtml({ res: error.res, error: 'failed' });
 
         for (const html of [success.getSentHtml(), error.getSentHtml()]) {
-            expect(html).not.toContain('Secured by');
-            expect(html).not.toContain('<footer');
+            const markup = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)[\s\S]*?<\/\1>/g, '');
+            expect(markup).not.toMatch(/\bNango\b/);
         }
     });
 });
