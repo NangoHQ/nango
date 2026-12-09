@@ -11,6 +11,7 @@ import { asyncWrapperWithEnvironment } from '../../../../utils/asyncWrapper.js';
 import { getOrchestrator } from '../../../../utils/utils.js';
 import { sendDedupKeyAlreadyUsed, sendFunctionInvocationResult } from '../../../functions/invocation.js';
 
+import type { NangoError } from '@nangohq/shared';
 import type { PostToolCall } from '@nangohq/types';
 
 const paramsSchema = z.object({ connectionId: connectionIdSchema, name: scriptNameSchema }).strict();
@@ -25,6 +26,14 @@ const headersSchema = z.object({
         .optional()
 });
 const bodySchema = z.object({ input: z.unknown().optional() }).strict();
+
+/** The `error` object a caller gets when the fallback action fails with this error. */
+function publicActionFailure(err: NangoError): Record<string, unknown> {
+    if (err.type === 'action_script_failure') {
+        return { code: 'function_failed', message: err.message, payload: err.payload };
+    }
+    return err.type === 'action_failure' ? { code: 'function_failed', message: err.message } : errorManager.nangoErrResponse(err).error;
+}
 
 export const postToolCall = asyncWrapperWithEnvironment<PostToolCall>(async (req, res) => {
     const emptyQuery = requireEmptyQuery(req);
@@ -137,7 +146,7 @@ export const postToolCall = asyncWrapperWithEnvironment<PostToolCall>(async (req
             if ('data' in result.value) {
                 res.status(200).json(result.value.data);
             } else if ('repeated' in result.value) {
-                sendDedupKeyAlreadyUsed({ res, repeated: result.value.repeated });
+                sendDedupKeyAlreadyUsed({ res, repeated: result.value.repeated, publicFailure: publicActionFailure });
             } else {
                 res.status(500).send({ error: { code: 'server_error', message: 'Unexpected async action response' } });
             }
@@ -151,8 +160,11 @@ export const postToolCall = asyncWrapperWithEnvironment<PostToolCall>(async (req
                 res.status(403).send({ error: { code: 'function_disabled', message } });
             } else if (code === 'action_failed' && nangoError && nangoError.type !== 'action_script_failure' && nangoError.type !== 'action_failure') {
                 errorManager.errResFromNangoErr(res, nangoError);
-            } else if (code === 'action_failed' && nangoError?.type === 'action_script_failure') {
-                res.status(500).send({ error: { code: 'function_failed', message, payload: nangoError.payload } });
+            } else if (code === 'action_failed' && nangoError) {
+                if (nangoError.type === 'action_failure') {
+                    report(result.error);
+                }
+                res.status(500).send({ error: publicActionFailure(nangoError) });
             } else if (code === 'action_failed') {
                 report(result.error);
                 res.status(500).send({ error: { code: 'function_failed', message } });
