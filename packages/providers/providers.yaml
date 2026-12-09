@@ -40762,6 +40762,35 @@ sociality-mcp:
             accept: application/json,text/event-stream
     docs: https://nango.dev/docs/api-integrations/sociality-mcp
 
+socialtap:
+    display_name: SocialTap
+    categories:
+        - social
+        - analytics
+    auth_mode: API_KEY
+    mcp_endpoint: /mcp
+    proxy:
+        base_url: https://socialtap.dev
+        headers:
+            x-api-key: ${apiKey}
+        retry:
+            after:
+                - 'retry-after'
+        verification:
+            method: GET
+            endpoints:
+                - /v1/account
+    docs: https://nango.dev/docs/api-integrations/socialtap
+    docs_connect: https://nango.dev/docs/api-integrations/socialtap/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your SocialTap API key, starting with st_live_.
+            pattern: '^st_live_[A-Za-z0-9]{32}$'
+            example: st_live_Ab3d************************Wx9z
+            doc_section: '#step-1-create-an-api-key'
+
 sophos-central:
     display_name: Sophos Central
     categories:
