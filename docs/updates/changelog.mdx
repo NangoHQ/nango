@@ -4,17 +4,6 @@ sidebarTitle: "Changelog"
 description: "Important developer & product updates, including deprecations & breaking changes."
 ---
 
-<Update label="Small improvements" description="December 9, 2026">
-  - **Tool tags and instructions in the dashboard:** Tools now show tags (hints for read, write and destructive tools) as badges, along with their agent instructions and required scopes. See [customize tools](/guides/tools/customize-tools).
-
-    ![Tools list showing write, destructive, read-only, and idempotent badges next to each tool](/images/changelog/tool-hints.png)
-
-  - **Tool count in the Catalog:** The Catalog header now shows the total number of pre-built tools next to the API count.
-  - **`auth_mode` on integrations:** Responses from the [integrations API](/reference/backend/http-api/integration/get) now include the provider's `auth_mode`.
-  - **Custom headers on `nango deploy`:** Pass `--header "Name: value"` to send a header on every request the CLI makes during a deploy, for instances behind an access proxy. See the [CLI reference](/reference/functions/functions-cli).
-</Update>
----
-
 <Update label="Connect UI redesign" description="December 8, 2026">
   Connect UI has a new look. Your users can:
   - Search enabled integrations from the list
@@ -58,6 +47,17 @@ description: "Important developer & product updates, including deprecations & br
   - Get one function with its full input and output schema with [`GET /catalog/{provider}/functions/{name}`](/reference/backend/http-api/catalog/get-function)
 
   Results are paginated and searchable, so an agent can find the right API and function without grepping the docs.
+</Update>
+---
+
+<Update label="Small improvements" description="December 2, 2026">
+  - **Tool tags and instructions in the dashboard:** Tools now show tags (hints for read, write and destructive tools) as badges, along with their agent instructions and required scopes. See [customize tools](/guides/tools/customize-tools).
+
+    ![Tools list showing write, destructive, read-only, and idempotent badges next to each tool](/images/changelog/tool-hints.png)
+
+  - **Tool count in the Catalog:** The Catalog header now shows the total number of pre-built tools next to the API count.
+  - **`auth_mode` on integrations:** Responses from the [integrations API](/reference/backend/http-api/integration/get) now include the provider's `auth_mode`.
+  - **Custom headers on `nango deploy`:** Pass `--header "Name: value"` to send a header on every request the CLI makes during a deploy, for instances behind an access proxy. See the [CLI reference](/reference/functions/functions-cli).
 </Update>
 ---
 
