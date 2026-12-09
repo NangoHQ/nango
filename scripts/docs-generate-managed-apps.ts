@@ -4,7 +4,7 @@ import yaml from 'js-yaml';
 
 interface ProviderEntry {
     display_name: string;
-    docs: string;
+    docs?: string;
     nango_managed_app?: boolean;
 }
 
@@ -31,8 +31,8 @@ await fs.writeFile(snippetPath, snippet, 'utf-8');
 
 console.log(`Generated the list of ${apps.length} APIs with a Nango-managed OAuth app in ${snippetPath}`);
 
-function toDocsRoute(key: string, docs: string): string {
-    if (!docs.startsWith(`${docsBaseUrl}/`)) {
+function toDocsRoute(key: string, docs: string | undefined): string {
+    if (!docs?.startsWith(`${docsBaseUrl}/`)) {
         throw new Error(`${key}: expected "docs" to start with ${docsBaseUrl}/, got ${docs}`);
     }
     return docs.slice(docsBaseUrl.length);
