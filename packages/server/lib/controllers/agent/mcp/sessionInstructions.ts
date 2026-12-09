@@ -3,11 +3,11 @@ import type { AgentSession, AgentSessionResolvedConnection } from '@nangohq/type
 const MAX_ACCOUNT_LABEL_LENGTH = 100;
 
 /**
- * Sent once in the initialize result. Only what the session was created with goes in, so it says
+ * Sent in the initialize or server/discover result. Only what the session was created with goes in, so it says
  * nothing about a tool the session does not have.
  */
 export function buildSessionInstructions(session: AgentSession): string {
-    const { nangoToolSearch, nangoExecute, nangoProxy, nangoCreateConnection } = session.metaTools;
+    const { nangoToolSearch, nangoExecute, nangoProxy, nangoCreateConnection, nangoQueryResult } = session.metaTools;
 
     const sections = [
         `# Nango agent session
@@ -29,8 +29,9 @@ export function buildSessionInstructions(session: AgentSession): string {
         sections.push(`## Finding a tool
 - When no listed tool fits the task, use nango_tool_search to find one.
 - Search with a few keywords naming the action and what it acts on, such as "list calendar events", not a full sentence.
-- Leave the app's name out of the query, because every tool of that app matches it.
-- If a search finds nothing that fits, try again with other words for the action or the object, such as "create" instead of "add", before deciding no tool covers the task.
+- When the task needs several tools, search for all of them in one call, one query per tool, such as ["list calendar events", "send an email"]. Results come back grouped by query.
+- Leave the app's name out of each query, because every tool of that app matches it.
+- If a query finds nothing that fits, try again with other words for the action or the object, such as "create" instead of "add", before deciding no tool covers the task.
 - Matches usually come with their input schema. When a match's input.kind is unavailable, the input has to be guessed, so if the call fails, read the error and adjust the input.
 - Related results are weaker leads: when one of them fits, search again with its exact tool name to get its input.
 - If you already have a tool's input schema from earlier in this conversation, reuse it instead of searching again.`);
@@ -46,6 +47,22 @@ export function buildSessionInstructions(session: AgentSession): string {
     sections.push(`## Running a tool
 ${howToRun}
 - Ask tools for no more results than the task needs, and page through results rather than requesting everything at once.`);
+
+    if (nangoQueryResult) {
+        sections.push(`## Tool results
+- A tool result comes back with a result_id. When \`truncated\` is false, the tool's output is in \`data\`.
+- A result too large to return in full has \`truncated\` set to true, with its shape and a sample of the first items in place of \`data\`.
+- A result with no result_id could not be stored. Its output is in \`data\` in full, and nango_query_result cannot read it.
+- A failed tool call comes back as its error, with no result_id.${
+            nangoProxy
+                ? `
+- For nango_proxy, only the response body is stored. The status and headers stay as they are, and the output is in \`body.data\`. A response with a 4xx or 5xx status comes back as it is.`
+                : ''
+        }
+- Call nango_query_result with a result_id and JavaScript that reads the stored result from \`result\` and returns only what the task needs, such as the matching items or a count. It works on any result_id, but read \`data\` directly when it already has what you need.
+- The code is the body of an async function with only the language built-ins. It cannot call APIs or tools.
+- If the stored result is gone, call the tool that returned it again.`);
+    }
 
     if (nangoProxy) {
         sections.push(`## Calling an API directly

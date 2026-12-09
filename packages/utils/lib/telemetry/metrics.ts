@@ -28,8 +28,6 @@ export enum Types {
     JOBS_DELETE_SYNCS_DATA_RECORDS = 'nango.jobs.cron.deleteSyncsData.records',
     JOBS_DELETE_SYNCS_DATA_SCHEDULES = 'nango.jobs.cron.deleteSyncsData.schedules',
     JOBS_DELETE_OLD_DATA = 'nango.jobs.cron.deleteOldData',
-    CRON_TRIAL = 'nango.cron.trial',
-
     LOGS_LOG = 'nango.logs.log',
 
     MFA_VERIFY_SUCCESS = 'nango.mfa.verify.success',
@@ -71,6 +69,8 @@ export enum Types {
     RUNNER_SDK = 'nango.runner.sdk',
     RUNNER_INVALID_SYNCS_RECORDS = 'nango.runner.invalidSyncsRecords',
     RUNNER_MEMORY_USAGE = 'nango.runner.memoryUsage',
+    RUNNER_INLINE_FUNCTION_DURATION_MS = 'nango.runner.inlineFunction.duration_ms',
+    PROVIDERS_FETCH_DURATION_MS = 'nango.providers.fetch.duration_ms',
 
     FUNCTION_EXECUTIONS = 'nango.jobs.function.executions',
     FUNCTION_DURATION_MS = 'nango.jobs.function.duration_ms',
@@ -164,6 +164,9 @@ export enum Types {
 
     AGENT_PLAYGROUND_MODEL_ERROR = 'nango.agentPlayground.modelError',
 
+    AGENT_SESSION_RESULTS_STORED = 'nango.agentSession.results.stored',
+    AGENT_SESSION_RESULT_SIZE_BYTES = 'nango.agentSession.results.size_bytes',
+
     BILLING_USAGE_CACHE = 'nango.billing.usage.cache',
     BILLING_USAGE_ORB_MS = 'nango.billing.usage.orb.ms',
     BILLING_USAGE_ORB_ERRORS = 'nango.billing.usage.orb.errors',
@@ -186,6 +189,7 @@ export enum Types {
     PUBSUB_PUBLISH = 'nango.pubsub.publish',
 
     AUTH_CALLBACK_STATE_COOKIE = 'nango.server.auth.callback.state_cookie',
+    AUTH_CONNECT_SESSION_BROWSER_BINDING = 'nango.server.auth.connect_session.browser_binding',
 
     AUDIT_EVENT_ENRICHMENT_FAILED = 'nango.audit.event.enrichment.failed',
     AUDIT_EVENT_RECORDED = 'nango.audit.event.recorded',
@@ -193,6 +197,11 @@ export enum Types {
     AUDIT_CLICKHOUSE_INGEST_RESULT = 'nango.audit.clickhouse.ingest.result',
     AUDIT_CONSUMER_BATCH_SIZE = 'nango.audit.consumer.batch.size',
     AUDIT_CONSUMER_REJECTED = 'nango.audit.consumer.rejected',
+
+    SELF_HOSTING_CLICKHOUSE_INSERT_ROWS = 'nango.self_hosting.clickhouse.insert.rows',
+    SELF_HOSTING_INSTALLATIONS = 'nango.self_hosting.installations',
+    SELF_HOSTING_INSTALLATION_LAST_SEEN_HOURS = 'nango.self_hosting.installation.last_seen_hours',
+    SELF_HOSTING_LICENSE_EXPIRES_IN_DAYS = 'nango.self_hosting.license.expires_in_days',
 
     FEATURE_FLAGS_CLIENT_UNAVAILABLE = 'nango.feature_flags.client.unavailable',
     FEATURE_FLAGS_CLIENT_RECONNECTED = 'nango.feature_flags.client.reconnected',

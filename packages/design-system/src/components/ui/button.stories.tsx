@@ -5,25 +5,14 @@ import { Button } from './button';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta: Meta = {
-    title: 'Design System/Components/Button',
+    title: 'Design System/Components/Buttons/Button',
     parameters: { layout: 'padded' }
 };
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const VARIANTS = [
-    'primary',
-    'secondary',
-    'outline',
-    'ghost',
-    'danger-ghost',
-    'danger',
-    'link-accent',
-    'link-danger',
-    'link-neutral',
-    'link-neutral-danger'
-] as const;
+const VARIANTS = ['primary', 'secondary', 'outline', 'outline-filled', 'outline-filled-selected', 'ghost', 'danger-ghost', 'danger'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 
 type Variant = (typeof VARIANTS)[number];
@@ -80,10 +69,15 @@ const matrixStory = (variant: Variant): Story => ({
 export const Primary = matrixStory('primary');
 export const Secondary = matrixStory('secondary');
 export const Outline = matrixStory('outline');
+/** For a button floating over content, such as "Show all N lines" over a collapsed code block. */
+export const OutlineFilled: Story = {
+    name: 'outline-filled — sizes × states',
+    render: () => (
+        <div className="rounded-ds-sm bg-surface-panel-inset p-6">
+            <StateMatrix variant="outline-filled" />
+        </div>
+    )
+};
 export const Ghost = matrixStory('ghost');
 export const DangerGhost = matrixStory('danger-ghost');
 export const Danger = matrixStory('danger');
-export const LinkAccent = matrixStory('link-accent');
-export const LinkDanger = matrixStory('link-danger');
-export const LinkNeutral = matrixStory('link-neutral');
-export const LinkNeutralDanger = matrixStory('link-neutral-danger');

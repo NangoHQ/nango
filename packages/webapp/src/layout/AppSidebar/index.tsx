@@ -1,4 +1,4 @@
-import { ArrowUpRight, BarChart3, Blocks, BookOpen, Cog, LibraryBig, List, MessageSquareCode, MessagesSquare, Plug, Sprout, X } from 'lucide-react';
+import { ArrowUpRight, BarChart3, Blocks, BookOpen, Bot, Cog, LibraryBig, List, MessagesSquare, Plug, Sprout, X } from 'lucide-react';
 import { useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
@@ -47,19 +47,18 @@ export const AppSidebar: React.FC = () => {
     const { data: environmentData } = useCurrentPlan(env);
     const plan = environmentData?.plan;
     const { can } = usePermissions();
-    const showPlayground = Boolean(meta?.agentPlayground) && can('environment:agent_sessions:write');
 
     const items = useMemo<SidebarItem[]>(() => {
         return [
             { title: 'Catalog', url: `/${env}/catalog`, icon: LibraryBig },
-            showPlayground ? { title: 'Playground', url: `/${env}/playground`, icon: MessageSquareCode } : null,
+            { title: 'Playground', url: `/${env}/playground`, icon: Bot },
             { title: 'Integrations', url: `/${env}/integrations`, icon: Blocks },
             { title: 'Connections', url: `/${env}/connections`, icon: Plug },
             { title: 'Logs', url: `/${env}/logs`, icon: List },
             { title: 'Metrics', url: `/${env}`, icon: BarChart3, exact: true },
             { title: 'Environment settings', url: `/${env}/environment-settings`, icon: Cog }
-        ].filter((item) => item !== null);
-    }, [env, showPlayground]);
+        ];
+    }, [env]);
 
     const gettingStartedUrl = `/${env}/getting-started`;
     const showGettingStartedItem = Boolean(meta && showGettingStarted && !meta.gettingStartedDismissed);

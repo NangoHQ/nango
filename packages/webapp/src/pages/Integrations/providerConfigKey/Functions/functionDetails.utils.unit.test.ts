@@ -60,6 +60,7 @@ describe('toFunctionDetails', () => {
         expect(native.name).toBe(legacy.name);
         expect(native.description).toBe(legacy.description);
         expect(native.scopes).toEqual(legacy.scopes);
+        expect(legacy.scopesMatch).toBeNull();
         for (const details of [legacy, native]) {
             expect(details.inputSchema).toMatchObject({
                 type: 'object',
@@ -71,15 +72,13 @@ describe('toFunctionDetails', () => {
                 properties: { id: { type: 'integer' } }
             });
         }
-        expect(native.typeLabel).toBe('tool');
-        expect(legacy.typeLabel).toBe('tool');
     });
 
-    it('keeps native execution and source loading separate from unsupported legacy management operations', () => {
+    it('supports pulling native tools while keeping execution, source loading, and deletion type-specific', () => {
         expect(toFunctionDetails(tool, context)).toMatchObject({
             runType: 'tool',
             code: { kind: 'deployed', type: 'tool' },
-            pullCommand: null,
+            pullCommand: 'nango pull github create-issue --env dev',
             delete: undefined
         });
         expect(toFunctionDetails(action, context)).toMatchObject({
@@ -93,11 +92,23 @@ describe('toFunctionDetails', () => {
         expect(toFunctionDetails({ ...action, enabled: false }, context).runType).toBeNull();
     });
 
+    it('tells a tool apart from an action listed under tools, and carries only the tool its meta', () => {
+        const meta = { tags: { read_only_hint: 'true' }, instructions: 'Confirm the repository first.' };
+        expect(toFunctionDetails({ ...tool, meta }, context)).toMatchObject({ implementation: 'tool', toolMeta: meta });
+        expect(toFunctionDetails(action, context)).toMatchObject({ implementation: 'action', toolMeta: null });
+    });
+
+    it('pulls a native tool by public name from the selected integration and environment', () => {
+        expect(toFunctionDetails({ ...tool, name: 'get_issue' }, { ...context, integration: 'my-github', env: 'prod' }).pullCommand).toBe(
+            'nango pull my-github get_issue --env prod'
+        );
+    });
+
     it.each([
         { requiredScopes: { all: ['repo', 'read:org'] as [string, string] }, scopes: ['repo', 'read:org'], scopesMatch: 'all' },
         { requiredScopes: { any: ['repo', 'public_repo'] as [string, string] }, scopes: ['repo', 'public_repo'], scopesMatch: 'any' },
-        { requiredScopes: { none: true as const }, scopes: [], scopesMatch: 'all' },
-        { requiredScopes: undefined, scopes: [], scopesMatch: 'all' }
+        { requiredScopes: { none: true as const }, scopes: [], scopesMatch: null },
+        { requiredScopes: undefined, scopes: [], scopesMatch: null }
     ])('displays tool scope requirement $requiredScopes', ({ requiredScopes, scopes, scopesMatch }) => {
         const details = toFunctionDetails({ ...tool, meta: { tags: {}, ...(requiredScopes && { required_scopes: requiredScopes }) } }, context);
         expect(details).toMatchObject({ scopes, scopesMatch });

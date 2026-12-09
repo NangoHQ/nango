@@ -27,6 +27,15 @@ export function buildFlags(client: FeatureFlagsClient) {
             // accountUuid is exposed as a property so strategies can allow/exclude specific accounts.
             return client.isEnabled('oauth-state-cookie-enforcement', { targetingKey: accountUuid, accountUuid }, false);
         },
+        /**
+         * Whether connect session tokens must be presented by the browser that received the
+         * `browser_binding_token` cookie, so a token leaked or shared by one user cannot be used
+         * by another browser to create a connection attributed to the first user.
+         * Default `false`
+         */
+        isConnectSessionBrowserBindingEnabled(accountUuid: string) {
+            return client.isEnabled('connect-session-browser-binding', { targetingKey: accountUuid, accountUuid }, false);
+        },
         isAttioWebhookDedupeEnabled(accountUuid: string) {
             return client.isEnabled('attio-webhook-dedupe', { targetingKey: accountUuid, accountUuid }, false);
         },
@@ -95,6 +104,13 @@ export function buildFlags(client: FeatureFlagsClient) {
         },
         isAgentPlaygroundEnabled(accountUuid: string) {
             return client.isEnabled('agent-playground', { targetingKey: accountUuid, accountUuid }, false);
+        },
+        /**
+         * Whether this account can create agent sessions with `nango_query_result`. Without it the setting
+         * is rejected as an unknown meta tool. Default `false`.
+         */
+        isAgentSessionRunCodeEnabled(accountUuid: string) {
+            return client.isEnabled('agent-session-run-code', { targetingKey: accountUuid, accountUuid }, false);
         },
         /**
          * Whether the deprecated `search` query param on GET /connections is still honored for this

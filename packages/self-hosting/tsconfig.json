@@ -6,6 +6,15 @@
     },
     "references": [
         {
+            "path": "../clickhouse-migrations"
+        },
+        {
+            "path": "../database"
+        },
+        {
+            "path": "../hosted-telemetry"
+        },
+        {
             "path": "../license"
         },
         {

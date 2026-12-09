@@ -1,0 +1,60 @@
+---
+title: 'Auth'
+sidebarTitle: 'Overview'
+description: 'Let users connect their external accounts to your app or agent'
+---
+
+<a id="overview"></a>
+
+Nango gives you one interface for API authorization and handles each provider's quirks.
+
+- **1,600+ APIs** — From OAuth 2.0 and API keys to custom auth
+- **Add APIs on demand** — Ask Nango to add any API in &lt;48h, or [contribute it yourself](/integrations/contribute-or-request-api)
+- **Nango-managed OAuth apps** — Use our pre-approved OAuth apps, or bring your own
+- **Pre-built UI with your branding** — Provider-specific forms, end-user guides to find API keys, and built-in validation
+- **Secure credential management** — Encrypted at rest and in transit, refreshes OAuth tokens automatically, and is SOC 2 Type II certified
+- **Broken credentials detection** — Get notified by Nango and easily let users reconnect
+
+<a id="add-to-your-app-or-agent"></a>
+
+## Add auth to your app or agent
+
+| Where | How it works | Setup instructions |
+| --- | --- | --- |
+| **From your AI agent** | The agent asks the user to authorize an integration when it needs access. | [Set up auth from your AI agent](/guides/auth/setup#auth-from-your-ai-agent) |
+| **From your app** | A connect button opens Nango's pre-built Connect UI. | [Follow the setup guide](/guides/auth/setup#auth-from-your-app). To create your own UI, see [headless auth](/guides/auth/customize-connect-ui#build-your-own-auth-ui). |
+| **From a link you share** | Send a link by email or chat. The user opens Nango's hosted Connect UI to authorize. | [Generate and share a connect link](/guides/auth/setup#auth-from-a-link-you-share) |
+
+## Connections
+
+When a user authorizes an external account, such as their Gmail account, Nango creates a connection for it. Nango securely stores the credentials and automatically refreshes them as needed.
+
+Agent sessions, tools, and syncs use the connection to call the API, and triggers use it to identify which account an event belongs to. If your backend needs to call the API itself, it can [fetch the credentials from Nango](/reference/backend/http-api/connections/get).
+
+Use [connection tags](/guides/auth/connection-tags-configuration-metadata#connection-tags) to associate a connection with a user, organization, team, or department in your app. For shared connections, tag them with the group’s ID and use that tag to scope access.
+
+## Nango-managed OAuth apps
+
+When you set up an OAuth integration, you can register your own app or use a Nango-managed app where available.
+
+Nango-managed OAuth apps are pre-approved and ready for production. Nango registers and maintains them so you can launch faster across multiple APIs without waiting for provider approval for each app.
+
+Here are the tradeoffs between using a Nango-managed app and registering your own.
+
+- **White-label OAuth** — With your own app, you control the branding users see on the consent screen. With a Nango-managed app, users see Nango's branding.
+- **Scopes** — Nango-managed apps have fixed scopes. With your own app, you choose which permissions to request from the scopes the provider offers.
+- **Callback URL** — Nango-managed apps use Nango's callback URL. Your own app can use a [custom callback URL](/guides/auth/setup#custom-oauth-callback-url-optional) on your domain.
+- **Provider webhooks** — Receiving provider webhooks requires your own OAuth app. If you need webhooks with a Nango-managed app, reach out to support.
+- **Marketplace listings** — provider marketplaces require your own app.
+- **Revocation risk** — if a provider revokes a Nango-managed app, every connection using it stops working.
+- **Portability** — only with your own app can you export access and refresh tokens and move off Nango without users re-authorizing.
+
+To make registering your own app easier, Nango maintains step-by-step setup guides for most OAuth APIs in [APIs & Integrations](/integrations/overview), for example [Gmail](/api-integrations/google-mail/how-to-register-your-own-gmail-api-oauth-app).
+
+We add more OAuth apps every week. If an API you need is missing, please contact us and we will do our best to add it.
+
+<a id="apis-with-a-nango-managed-oauth-app"></a>
+
+import ManagedOAuthApps from "/snippets/generated/managed-oauth-apps.mdx"
+
+<ManagedOAuthApps />

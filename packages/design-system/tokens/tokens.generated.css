@@ -1,4 +1,4 @@
-/* AUTO-GENERATED — do not edit by hand. Run: npm run tokens:fetch */
+/* AUTO-GENERATED — do not edit by hand. Edit tokens.json, then run: npm run tokens:build */
 
 /*
  * Primitives: raw design scale values prefixed with --ds-.
@@ -264,7 +264,7 @@
     --icon-inverse: #ffffff;
     --icon-on-accent: #ffffff;
     --icon-brand: #009cc8;
-    --icon-link: #0089b0;
+    --icon-link: #007ca0;
     --icon-link-active: #013747;
     --icon-link-neutral: #626366;
     --icon-link-neutral-active: #18191b;
@@ -301,7 +301,7 @@
     --text-on-accent: #ffffff;
     --text-on-brand: #ffffff;
     --text-brand: #016886;
-    --text-link: #0089b0;
+    --text-link: #007ca0;
     --text-link-active: #013747;
     --text-link-neutral: #626366;
     --text-link-neutral-active: #18191b;
@@ -318,10 +318,12 @@
     --border-default: #e0e0e0;
     --border-strong: #c4c4c8;
     --border-stronger: #a1a2a5;
-    --border-input: #8b8c8f;
-    --border-input-hover: #505155;
+    --border-emphasis: #18191b;
+    --border-input: #c4c4c8;
+    --border-input-hover: #8b8c8f;
     --border-selected: #009cc8;
     --border-danger: #ee4242;
+    --border-danger-subtle: #f6c6c6;
     --border-input-danger: #ee4242;
     --border-input-danger-hover: #f27474;
     --border-disabled: #c4c4c8;
@@ -341,6 +343,7 @@
     --interactive-disabled: #ebebeb;
     --interactive-selected-fill: #007ca0;
     --state-hover: #0000000f;
+    --state-hover-subtle: #0000000a;
     --state-pressed: #0000001a;
     --state-selected: #ebebeb;
     --state-selected-muted: #0000000a;
@@ -397,6 +400,9 @@
     --control-switch-track-off: #a1a2a5;
     --control-switch-track-off-danger: #a1a2a5;
     --control-switch-thumb-off: #ffffff;
+    --control-switch-thumb-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    --control-checkbox-border: #8b8c8f;
+    --control-checkbox-border-hover: #505155;
     --dialog-footer-bg: #fafafa;
 }
 
@@ -463,10 +469,12 @@
     --border-default: #ffffff1a;
     --border-strong: #ffffff29;
     --border-stronger: #ffffff3d;
-    --border-input: #ffffff66;
-    --border-input-hover: #ffffffa3;
+    --border-emphasis: #f5f5f5;
+    --border-input: #ffffff29;
+    --border-input-hover: #ffffff66;
     --border-selected: #00b2e3;
     --border-danger: #ee4242;
+    --border-danger-subtle: #5a0f0f;
     --border-input-danger: #ee4242;
     --border-input-danger-hover: #f27474;
     --border-disabled: #ffffff1f;
@@ -486,6 +494,7 @@
     --interactive-disabled: #2a2b2f;
     --interactive-selected-fill: #007ca0;
     --state-hover: #ffffff14;
+    --state-hover-subtle: #ffffff0a;
     --state-pressed: #ffffff1f;
     --state-selected: #2a2b2f;
     --state-selected-muted: #ffffff0f;
@@ -542,6 +551,9 @@
     --control-switch-track-off: #18191b;
     --control-switch-track-off-danger: #18191b;
     --control-switch-thumb-off: #ffffff;
+    --control-switch-thumb-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    --control-checkbox-border: #ffffff66;
+    --control-checkbox-border-hover: #ffffffa3;
     --dialog-footer-bg: #121212;
 }
 
@@ -612,10 +624,12 @@
     --color-border-default: var(--border-default);
     --color-border-strong: var(--border-strong);
     --color-border-stronger: var(--border-stronger);
+    --color-border-emphasis: var(--border-emphasis);
     --color-border-input: var(--border-input);
     --color-border-input-hover: var(--border-input-hover);
     --color-border-selected: var(--border-selected);
     --color-border-danger: var(--border-danger);
+    --color-border-danger-subtle: var(--border-danger-subtle);
     --color-border-input-danger: var(--border-input-danger);
     --color-border-input-danger-hover: var(--border-input-danger-hover);
     --color-border-disabled: var(--border-disabled);
@@ -635,6 +649,7 @@
     --color-interactive-disabled: var(--interactive-disabled);
     --color-interactive-selected-fill: var(--interactive-selected-fill);
     --color-state-hover: var(--state-hover);
+    --color-state-hover-subtle: var(--state-hover-subtle);
     --color-state-pressed: var(--state-pressed);
     --color-state-selected: var(--state-selected);
     --color-state-selected-muted: var(--state-selected-muted);
@@ -686,6 +701,8 @@
     --color-control-switch-track-off: var(--control-switch-track-off);
     --color-control-switch-track-off-danger: var(--control-switch-track-off-danger);
     --color-control-switch-thumb-off: var(--control-switch-thumb-off);
+    --color-control-checkbox-border: var(--control-checkbox-border);
+    --color-control-checkbox-border-hover: var(--control-checkbox-border-hover);
     --color-dialog-footer-bg: var(--dialog-footer-bg);
 }
 @theme inline {
@@ -694,6 +711,7 @@
     --shadow-container-inset: var(--container-inset);
     --shadow-container-panel: var(--container-panel);
     --shadow-container-sheet: var(--container-sheet);
+    --shadow-control-switch-thumb-shadow: var(--control-switch-thumb-shadow);
 }
 
 /*
@@ -752,8 +770,8 @@
 
 .type-heading-md {
     font-family: Geist, ui-sans-serif, system-ui, sans-serif;
-    font-size: 20px;
-    font-weight: 400;
+    font-size: 18px;
+    font-weight: 500;
     line-height: 1.2;
     letter-spacing: -0.01em;
 }
@@ -886,22 +904,6 @@
     letter-spacing: 0em;
 }
 
-.type-code-regular-xxs {
-    font-family:
-        Geist Mono,
-        ui-monospace,
-        SFMono-Regular,
-        Menlo,
-        Monaco,
-        Consolas,
-        Liberation Mono,
-        monospace;
-    font-size: 10px;
-    font-weight: 400;
-    line-height: 1.5;
-    letter-spacing: -0.16em;
-}
-
 .type-code-medium-md {
     font-family:
         Geist Mono,
@@ -945,22 +947,6 @@
         Liberation Mono,
         monospace;
     font-size: 11px;
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: 0em;
-}
-
-.type-code-medium-xxs {
-    font-family:
-        Geist Mono,
-        ui-monospace,
-        SFMono-Regular,
-        Menlo,
-        Monaco,
-        Consolas,
-        Liberation Mono,
-        monospace;
-    font-size: 10px;
     font-weight: 500;
     line-height: 1.5;
     letter-spacing: 0em;

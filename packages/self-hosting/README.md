@@ -81,6 +81,15 @@ nango-registry installation update --installation <uuid> --no-telemetry
 nango-registry license create --installation <uuid> --expires-at 2027-11-05T00:00:00Z --grace-until 2028-02-03T00:00:00Z
 ```
 
+### Billing an installation per organization
+
+For a contract billed per organization. `--billable-connections-tag` is the connection tag key that holds the customer's organization ID. `--billable-connections-skip-tag`, with one `--billable-connections-skip-value` per tag value, names the connections the contract does not bill. Tag keys are stored in lowercase, as they are on a connection. The options replace what the installation had, so repeat the ones to keep; `--no-billable-connections` turns the billing off. As for any entitlement, renew right after.
+
+```bash
+nango-registry installation update --installation <uuid> --billable-connections-tag organization_id --billable-connections-skip-tag billing_status --billable-connections-skip-value dev --billable-connections-skip-value trial
+nango-registry license create --installation <uuid> --expires-at 2027-11-05T00:00:00Z --grace-until 2028-02-03T00:00:00Z
+```
+
 ### Moving an installation between BYOC and self-managed
 
 It has happened: a customer left BYOC for a cluster they run themselves. The installation keeps its identity, so the customer keeps `NANGO_LICENSE` and the installation key as they are; only the registry row changes. Alerts go `off` in the same command, since the new cluster is not in our Datadog.
@@ -93,11 +102,11 @@ The reverse move is `--mode byoc` with the `--alerts` value from the new tfvars.
 
 ### Rotating an installation key
 
-On the customer's request or a suspected leak. Both keys verify while the customer rolls the secret; delete the old one once they confirm. On a confirmed compromise delete first, uploads fail until the new key is in place.
+On the customer's request or a suspected leak. Both keys verify while the customer rolls the secret; delete the old one once they confirm, or once its `last_used_at`, stamped by every upload the key signs, stops moving. On a confirmed compromise delete first, uploads fail until the new key is in place.
 
 ```bash
 nango-registry key create --installation <uuid> | jq -r .privateKeyPem
-nango-registry key list --installation <uuid> | jq -c 'map({kid, created_at})'
+nango-registry key list --installation <uuid> | jq -c 'map({kid, created_at, last_used_at})'
 nango-registry key delete --kid <old kid> --yes
 ```
 
@@ -120,21 +129,21 @@ nango-registry customer delete --name acme --yes
 
 ### Command reference
 
-| Command               | Options                                                                                                                                                                    |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `customer create`     | `--name <name>`                                                                                                                                                            |
-| `customer list`       | `[--all]`                                                                                                                                                                  |
-| `customer delete`     | `--name <name> [--yes]`                                                                                                                                                    |
-| `installation create` | `--customer <name> --name <name> --mode byoc\|self_managed --stage production\|staging\|development [--no-telemetry] [--alerts off\|slack\|oncall]`                        |
-| `installation update` | `--installation <uuid> [--name <name>] [--mode byoc\|self_managed] [--stage production\|staging\|development] [--telemetry\|--no-telemetry] [--alerts off\|slack\|oncall]` |
-| `installation delete` | `--installation <uuid> [--yes]`                                                                                                                                            |
-| `installation list`   | `[--customer <name>] [--all]`                                                                                                                                              |
-| `key create`          | `--installation <uuid>`                                                                                                                                                    |
-| `key delete`          | `--kid <kid> [--yes]`                                                                                                                                                      |
-| `key list`            | `--installation <uuid> [--all]`                                                                                                                                            |
-| `license create`      | `--installation <uuid> --expires-at <iso date> --grace-until <iso date>`                                                                                                   |
-| `license disable`     | `--installation <uuid> [--yes]`                                                                                                                                            |
-| `license list`        | `--installation <uuid>`                                                                                                                                                    |
+| Command               | Options                                                                                                                                                                                                                                                                                  |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `customer create`     | `--name <name>`                                                                                                                                                                                                                                                                          |
+| `customer list`       | `[--all]`                                                                                                                                                                                                                                                                                |
+| `customer delete`     | `--name <name> [--yes]`                                                                                                                                                                                                                                                                  |
+| `installation create` | `--customer <name> --name <name> --mode byoc\|self_managed --stage production\|staging\|development [--no-telemetry] [--alerts off\|slack\|oncall] [--billable-connections-tag <tag key> [--billable-connections-skip-tag <tag key> --billable-connections-skip-value <tag value> ...]]` |
+| `installation update` | `--installation <uuid> [--name <name>] [--mode byoc\|self_managed] [--stage production\|staging\|development] [--telemetry\|--no-telemetry] [--alerts off\|slack\|oncall] [--billable-connections-tag ... as in create \| --no-billable-connections]`                                    |
+| `installation delete` | `--installation <uuid> [--yes]`                                                                                                                                                                                                                                                          |
+| `installation list`   | `[--customer <name>] [--all]`                                                                                                                                                                                                                                                            |
+| `key create`          | `--installation <uuid>`                                                                                                                                                                                                                                                                  |
+| `key delete`          | `--kid <kid> [--yes]`                                                                                                                                                                                                                                                                    |
+| `key list`            | `--installation <uuid> [--all]`                                                                                                                                                                                                                                                          |
+| `license create`      | `--installation <uuid> --expires-at <iso date> --grace-until <iso date>`                                                                                                                                                                                                                 |
+| `license disable`     | `--installation <uuid> [--yes]`                                                                                                                                                                                                                                                          |
+| `license list`        | `--installation <uuid>`                                                                                                                                                                                                                                                                  |
 
 The four commands with `[--yes]` apply the change only with it. Without it they exit 1 and print what they would touch: for `installation delete` the installation, its live keys and the active license, for `customer delete` that for each of its live installations, for `key delete` the key id, for `license disable` the installation and the active license.
 

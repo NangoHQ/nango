@@ -5,7 +5,7 @@ import * as z from 'zod';
 import { DEFAULT_NANGO_PROXY_BASE_URL_OVERRIDE_DENYLIST, mergeProxyBaseUrlOverrideDenylist } from '../proxy/baseUrlOverrideDenylist.js';
 import { roles } from '../roles.js';
 
-import type { InternalAuthPublicKey } from '@nangohq/types';
+import type { AuditTrailDataPlaneScope, InternalAuthPublicKey } from '@nangohq/types';
 
 const PUBSUB_SUBJECTS = ['user', 'usage', 'team', 'lambda_keep_warm', 'audit'] as const;
 
@@ -85,6 +85,36 @@ const runnerEgressNangoPortsSchema = z
             return z.NEVER;
         }
         return [...ports].sort((a, b) => a - b);
+    });
+
+// A Record, so adding a scope to the type fails to compile until it is listed here.
+const AUDIT_TRAIL_DATA_PLANE_SCOPES: Record<AuditTrailDataPlaneScope, true> = { read_credentials: true };
+
+function isAuditTrailDataPlaneScope(value: string): value is AuditTrailDataPlaneScope {
+    return Object.hasOwn(AUDIT_TRAIL_DATA_PLANE_SCOPES, value);
+}
+
+const auditTrailDataPlaneScopesSchema = z
+    .string()
+    .optional()
+    .transform((s, ctx): AuditTrailDataPlaneScope[] => {
+        const value = s?.trim() ?? '';
+        if (value === '' || value === 'all') {
+            return Object.keys(AUDIT_TRAIL_DATA_PLANE_SCOPES) as AuditTrailDataPlaneScope[];
+        }
+        if (value === 'none') {
+            return [];
+        }
+        const scopes = new Set<AuditTrailDataPlaneScope>();
+        for (const part of value.split(',')) {
+            const scope = part.trim();
+            if (!isAuditTrailDataPlaneScope(scope)) {
+                ctx.addIssue(`Invalid scope in FLAG_AUDIT_TRAIL_DATA_PLANE_SCOPES: ${part}`);
+                return z.NEVER;
+            }
+            scopes.add(scope);
+        }
+        return [...scopes];
     });
 
 const runnerEgressNangoPodSelectorSchema = z
@@ -221,6 +251,13 @@ function internalAuthPublicKeysSchema(varName: string) {
         );
 }
 
+// The audit consumer's ClickHouse write may use this share of the SQS visibility timeout; the rest covers the
+// batch window and the delete.
+export const AUDIT_CONSUMER_WRITE_TIMEOUT_FRACTION_OF_VISIBILITY = 2 / 3;
+
+export const EMAIL_PROVIDERS = ['mailgun', 'smtp', 'ses', 'http', 'none'] as const;
+export type EmailProviderName = (typeof EMAIL_PROVIDERS)[number];
+
 const ENVS_SHAPE = z.object({
     // Node ecosystem
     NODE_ENV: z.enum(['production', 'staging', 'development', 'test']).default('development'), // TODO: a better name would be NANGO_ENV
@@ -230,6 +267,8 @@ const ENVS_SHAPE = z.object({
 
     // Dockerfile
     GIT_HASH: z.string().optional(),
+    // Stamped by the managed release workflow
+    NANGO_MANAGED_VERSION: z.string().optional(),
 
     // Auth
     WORKOS_API_KEY: z.string().optional(),
@@ -246,11 +285,13 @@ const ENVS_SHAPE = z.object({
     // changes stay visible until it elapses. Avoid raising it beyond 1 minute unless strictly
     // necessary — a larger TTL widens that eventual-consistency window. Read once at startup.
     AUTH_PERSIST_CONTEXT_CACHE_TTL_MS: z.coerce.number().int().positive().max(60_000).optional().default(60_000), // 1 minute
+    // In-process cache of the account context loaded for a task capability token. Separate from the
+    // persist cache so the two lookups can be toggled independently. Uses the persist TTL.
+    AUTH_TASK_TOKEN_CONTEXT_CACHE_ENABLED: z.stringbool().optional().default(false),
 
     // License configuration options
     NANGO_LICENSE: z.string().optional(),
-    // Experimental, disabled by default for now
-    NANGO_LICENSE_CHECK: z.stringbool().optional().default(false),
+    NANGO_LICENSE_CHECK: z.stringbool().optional().default(true),
 
     // API
     NANGO_PORT: z.coerce.number().optional().default(3003), // Sync those two ports?
@@ -282,6 +323,10 @@ const ENVS_SHAPE = z.object({
     SERVER_EGRESS_TELEMETRY_FLUSH_INTERVAL_MS: z.coerce.number().int().nonnegative().default(60_000),
     SERVER_EGRESS_TELEMETRY_MAX_QUEUE_SIZE: z.coerce.number().int().positive().default(100_000),
     NANGO_PROXY_BASE_URL_OVERRIDE_ENABLED: z.stringbool().optional().default(true),
+    // OAuth URL host checks on integrations with the customer's own OAuth app. Nango-managed credentials always enforce.
+    NANGO_OAUTH_HOST_CHECK: z.enum(['enforce', 'log', 'off']).optional().default('enforce'),
+    // How config values are put into provider URL templates. "legacy" brings back the decode-and-retry for an invalid URL; emergency use only.
+    NANGO_URL_INTERPOLATION: z.enum(['strict', 'legacy']).optional().default('strict'),
     NANGO_PROXY_BASE_URL_OVERRIDE_DENYLIST: z
         .string()
         .optional()
@@ -362,6 +407,9 @@ const ENVS_SHAPE = z.object({
     CRON_REFRESH_CONNECTIONS_LIMIT: z.coerce.number().optional().default(100),
     CRON_MANAGE_GROWTH_ADDONS_EVERY_MIN: z.coerce.number().optional().default(60),
     CRON_LAMBDA_KEEP_WARM_EVERY_MINUTES: z.coerce.number().optional().default(0),
+    // How long server shutdown waits for an in-flight keep-warm run before stopping it.
+    // Must fit in the pod's termination grace period, after the preStop hook and SERVER_SHUTDOWN_DELAY_MS.
+    CRON_LAMBDA_KEEP_WARM_SHUTDOWN_DRAIN_MS: z.coerce.number().int().nonnegative().optional().default(15_000),
     // Billing-events S3 export cron (hourly). Value is the minute-of-the-hour the
     // cron fires on (0–59). -1 (default) disables the cron entirely. 15 gives
     // ClickHouse a ~15min buffer to ingest the previous UTC day's tail before we
@@ -491,6 +539,7 @@ const ENVS_SHAPE = z.object({
 
     // Self-hosting
     NANGO_SELF_HOSTING_PORT: z.coerce.number().optional().default(3010),
+    NANGO_SELF_HOSTING_KEEP_ALIVE_TIMEOUT_MS: z.coerce.number().int().positive().optional().default(61_000),
     NANGO_SELF_HOSTING_DATABASE_URL: z.url().optional(),
     NANGO_SELF_HOSTING_DATABASE_SSL: z.stringbool().optional().default(false),
     NANGO_SELF_HOSTING_DB_POOL_MAX: z.coerce.number().int().positive().optional().default(5),
@@ -639,6 +688,20 @@ const ENVS_SHAPE = z.object({
     AWS_INTEGRATIONS_REGION: z.string().optional(),
     AWS_INTEGRATIONS_BUCKET_NAME: z.string().optional(),
 
+    // Optional separate S3 bucket for integration templates (templates-zero/). Unset: templates are read from the integrations bucket.
+    AWS_TEMPLATES_BUCKET_NAME: z.string().trim().min(1).optional(),
+    AWS_TEMPLATES_REGION: z.string().trim().min(1).optional(),
+
+    // Catalog (packages/shared/catalog.json): how many providers' definitions stay in memory, by count and by total
+    // size of their (pretty-printed) files. Parsed, a provider takes ~0.8x its file size, so 150 MiB ≈ 115 MiB of heap.
+    NANGO_CATALOG_CACHE_MAX_PROVIDERS: z.coerce.number().int().positive().optional().default(200),
+    NANGO_CATALOG_CACHE_MAX_BYTES: z.coerce
+        .number()
+        .int()
+        .positive()
+        .optional()
+        .default(150 * 1024 * 1024),
+
     GCS_INTEGRATIONS_BUCKET_NAME: z.string().optional(),
 
     AZURE_INTEGRATIONS_ACCOUNT_NAME: z.string().optional(),
@@ -650,7 +713,11 @@ const ENVS_SHAPE = z.object({
     GOOGLE_APPLICATION_CREDENTIALS: z.string().optional(),
     FLAG_AUTH_ROLES_ENABLED: z.stringbool().optional().default(false),
     FLAG_AUDIT_TRAIL_ENABLED: z.stringbool().optional().default(false),
+    FLAG_AUDIT_TRAIL_DATA_PLANE_SCOPES: auditTrailDataPlaneScopesSchema,
     FLAG_HOSTED_TELEMETRY_ENABLED: z.stringbool().optional().default(true),
+    FLAG_HOSTED_TELEMETRY_UPLOAD_ENABLED: z.stringbool().optional().default(false),
+    FLAG_HOSTED_TELEMETRY_CONNECTIONS_ENABLED: z.stringbool().optional().default(true),
+    FLAG_HOSTED_TELEMETRY_BILLABLE_CONNECTIONS_ENABLED: z.stringbool().optional().default(true),
     FLAG_BIG_QUERY_EXPORT_ENABLED: z.stringbool().optional().default(false),
 
     // Datadog
@@ -684,6 +751,16 @@ const ENVS_SHAPE = z.object({
 
     // Logodev
     PUBLIC_LOGODEV_KEY: z.string().optional(),
+
+    // Email
+    // Picks the email provider explicitly. Left unset, the provider is inferred from which of
+    // MAILGUN_API_KEY, SMTP_URL and EMAIL_HTTP_URL is set, so existing deployments keep working.
+    EMAIL_PROVIDER: z.enum(EMAIL_PROVIDERS).optional(),
+
+    // AWS SES (EMAIL_PROVIDER=ses). Region comes from AWS_REGION, credentials from the default AWS credential chain.
+    EMAIL_SES_FROM: z.string().optional(), // sender address; must be a verified SES identity
+    EMAIL_SES_CONFIGURATION_SET: z.string().optional(),
+    EMAIL_SES_TIMEOUT_MS: z.coerce.number().int().positive().optional().default(10_000), // whole send, retries included
 
     // Mailgun
     MAILGUN_API_KEY: z.string().optional(),
@@ -842,6 +919,20 @@ const ENVS_SHAPE = z.object({
     PLAIN_APP_ID: z.string().optional(),
     PLAIN_HMAC_SECRET: z.string().optional(),
 
+    // Agent session tool results over the inline size are stored as records and returned as a reference. Results over the stored size are returned in full.
+    AGENT_SESSION_RESULT_INLINE_MAX_BYTES: z.coerce
+        .number()
+        .int()
+        .positive()
+        .optional()
+        .default(8 * 1024),
+    AGENT_SESSION_RESULT_STORED_MAX_BYTES: z.coerce
+        .number()
+        .int()
+        .positive()
+        .optional()
+        .default(2 * 1024 * 1024),
+
     NANGO_AGENT_PLAYGROUND_MODEL: z.string().optional().default('gpt-6-luna'),
     // Without it the Agent Playground answers from a mock model.
     OPENAI_API_KEY: z.string().optional(),
@@ -855,6 +946,11 @@ const ENVS_SHAPE = z.object({
     NANGO_INTERNAL_AUTH_RUNNER_NODE_TOKEN: z.string().optional(),
     NANGO_INTERNAL_AUTH_RUNNER_PUBLIC_KEY: z.string().optional(),
     NANGO_INTERNAL_AUTH_REQUIRED: z
+        .stringbool({ truthy: ['true'], falsy: ['false'] })
+        .optional()
+        .default(false),
+    // Jobs drops secretKey from the runner payload only after this is set. Default keeps the secret.
+    NANGO_INTERNAL_AUTH_OMIT_SECRET_KEY: z
         .stringbool({ truthy: ['true'], falsy: ['false'] })
         .optional()
         .default(false),
@@ -885,6 +981,13 @@ const ENVS_SHAPE = z.object({
         .positive()
         .max(6 * 3600 * 1000) // capped so tomorrow's partition is always created before midnight reaches it
         .default(1 * 3600 * 1000),
+    // Sending the stored telemetry to Nango.
+    NANGO_INSTALLATION_PRIVATE_KEY: z.string().optional(),
+    NANGO_INSTALLATIONS_API_URL: z.url().optional(),
+    // We only upload the most recent days. Older data has to be requested manually.
+    NANGO_HOSTED_TELEMETRY_UPLOAD_BACKFILL_DAYS: z.coerce.number().int().positive().optional().default(30),
+    // Internal auth key used for the manual export endpoint.
+    NANGO_HOSTED_TELEMETRY_MANUAL_EXPORT_KEY: z.string().optional(),
 
     // Audit
     NANGO_AUDIT_TRANSPORT: z.enum(['direct', 'pubsub']).optional().default('direct'),
@@ -907,9 +1010,12 @@ const ENVS_SHAPE = z.object({
     NANGO_AUDIT_CONSUMER_MAX_MESSAGES: z.coerce.number().int().min(1).max(10).optional().default(10),
     NANGO_AUDIT_CONSUMER_WAIT_TIME_SECONDS: z.coerce.number().int().min(0).max(20).optional().default(20),
     NANGO_AUDIT_CONSUMER_VISIBILITY_TIMEOUT_SECONDS: z.coerce.number().int().min(10).max(43200).optional().default(30),
+    NANGO_AUDIT_CONSUMER_BATCH_MAX_EVENTS: z.coerce.number().int().min(1).max(1000).optional().default(100),
+    NANGO_AUDIT_CONSUMER_BATCH_MAX_WAIT_MS: z.coerce.number().int().min(0).optional().default(5000),
 
     // PubSub
     NANGO_PUBSUB_TRANSPORT: z.enum(['activemq', 'sns-sqs', 'migration', 'none']).optional().default('none'),
+    NANGO_PUBSUB_SNS_PUBLISH_MAX_ATTEMPTS: z.coerce.number().int().min(1).max(10).optional().default(6),
     NANGO_PUBSUB_SNS_SQS_MAX_MESSAGES: z.coerce.number().min(1).max(10).optional().default(10),
     NANGO_PUBSUB_SNS_SQS_WAIT_TIME_SECONDS: z.coerce.number().min(0).max(20).optional().default(20),
     NANGO_PUBSUB_SNS_SQS_VISIBILITY_TIMEOUT_SECONDS: z.coerce.number().min(0).max(43200).optional().default(30),
@@ -972,7 +1078,8 @@ const ENVS_SHAPE = z.object({
 
     // Lambda
     LAMBDA_KEEP_WARM_ENABLED: z.stringbool().optional().default(false),
-    LAMBDA_KEEP_WARM_ACCOUNT_AGE_MS: z.coerce.number().default(24 * 60 * 60 * 1000),
+    LAMBDA_KEEP_WARM_ACCOUNT_AGE_MS: z.coerce.number().default(14 * 24 * 60 * 60 * 1000),
+    LAMBDA_KEEP_WARM_EXECUTION_WINDOW_MS: z.coerce.number().default(14 * 24 * 60 * 60 * 1000),
     LAMBDA_KEEP_WARM_SUBSCRIBE_CONCURRENCY: z.coerce.number().min(1).max(10).optional().default(1),
     LAMBDA_DEFAULT_TIMEOUT_BILLING_SECS: z.coerce.number().optional().default(10),
     LAMBDA_ENABLED: z.stringbool().optional().default(false),
@@ -1077,6 +1184,22 @@ const ENVS_SHAPE = z.object({
     NANGO_INTERNAL_TLS_CA: z.string().optional(),
     NANGO_INTERNAL_TLS_CA_FILE: z.string().optional(),
     NANGO_INTERNAL_TLS_KEY_PASSPHRASE: z.string().optional(),
+
+    // Secret used to derive connect session browser-binding tokens (flag `connect-session-browser-binding`).
+    // Falls back to a key derived from the data encryption key when unset.
+    NANGO_CONNECT_SESSION_BINDING_SECRET: z.string().trim().min(32).optional(),
+    // Domain for the binding cookie the dashboard sets, when the dashboard and public API are on different hosts.
+    NANGO_CONNECT_SESSION_BINDING_COOKIE_DOMAIN: z
+        .string()
+        .trim()
+        .transform((value) => value || undefined)
+        .pipe(
+            z
+                .string()
+                .regex(/^\.?(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i, 'must be a bare domain, like example.com')
+                .optional()
+        )
+        .optional(),
 
     // Feature Flags
     NANGO_FLAG_PROVIDER: z.enum(['noop', 'unleash', 'env']).optional().default('noop'),
@@ -1186,6 +1309,22 @@ function checkInternalAuthKeyPair(
     }
 }
 
+/**
+ * Env vars each email provider needs. Providers marked `inferred` are picked, in EMAIL_PROVIDERS
+ * order, when EMAIL_PROVIDER is unset and their required vars are present. SES is never inferred:
+ * AWS_REGION is set on most AWS deployments and must not silently switch their provider.
+ * EMAIL_HTTP_BODY is not listed for http: its own check requires it whenever EMAIL_HTTP_URL is set.
+ */
+export const EMAIL_PROVIDER_ENVS = {
+    mailgun: { required: ['MAILGUN_API_KEY'], inferred: true },
+    smtp: { required: ['SMTP_URL'], inferred: true },
+    ses: { required: ['AWS_REGION', 'EMAIL_SES_FROM'], inferred: false },
+    http: { required: ['EMAIL_HTTP_URL'], inferred: true },
+    none: { required: [], inferred: false }
+} as const satisfies Record<EmailProviderName, { required: readonly (keyof z.infer<typeof ENVS_SHAPE>)[]; inferred: boolean }>;
+
+export type EmailProviderRequiredEnv = (typeof EMAIL_PROVIDER_ENVS)[EmailProviderName]['required'][number];
+
 export const ENVS = ENVS_SHAPE.check((ctx) => {
     if (ctx.value.SIGNUP_AD_CONTEXT_ENABLED && !ctx.value.SIGNUP_AD_CONTEXT_COOKIE_NAME) {
         ctx.issues.push({
@@ -1198,13 +1337,41 @@ export const ENVS = ENVS_SHAPE.check((ctx) => {
 
     // EMAIL_HTTP_URL on its own selects the HTTP email provider, which cannot send without a body
     // template. Fail here so a half-configured provider surfaces at startup instead of on the
-    // first email, and keep the error pointed at the var that is actually missing.
-    if (ctx.value.EMAIL_HTTP_URL && ctx.value.EMAIL_HTTP_BODY === undefined) {
+    // first email, and keep the error pointed at the var that is actually missing. Skipped when
+    // EMAIL_PROVIDER picks another provider, since the HTTP settings are then unused.
+    const httpProviderInUse = ctx.value.EMAIL_PROVIDER === undefined || ctx.value.EMAIL_PROVIDER === 'http';
+    if (httpProviderInUse && ctx.value.EMAIL_HTTP_URL && ctx.value.EMAIL_HTTP_BODY === undefined) {
         ctx.issues.push({
             code: 'custom',
             message: 'EMAIL_HTTP_BODY is required when EMAIL_HTTP_URL is set',
             path: ['EMAIL_HTTP_BODY'],
             input: ctx.value.EMAIL_HTTP_BODY
+        });
+    }
+
+    // An explicitly chosen email provider must be fully configured, so a typo fails at startup
+    // rather than on a user's first signup email. Inferred providers are not checked here, to
+    // keep existing deployments booting exactly as before.
+    const requiredEmailEnvs: readonly EmailProviderRequiredEnv[] = ctx.value.EMAIL_PROVIDER ? EMAIL_PROVIDER_ENVS[ctx.value.EMAIL_PROVIDER].required : [];
+    for (const name of requiredEmailEnvs.filter((name) => !ctx.value[name])) {
+        ctx.issues.push({
+            code: 'custom',
+            message: `${name} is required when EMAIL_PROVIDER=${ctx.value.EMAIL_PROVIDER}`,
+            path: [name],
+            input: ctx.value[name]
+        });
+    }
+
+    // The oldest buffered audit event waits up to the batch window and then for the write, and must still be
+    // invisible when both are done. Half of what the write timeout leaves is kept for the delete.
+    const auditBatchWaitBudgetMs =
+        (ctx.value.NANGO_AUDIT_CONSUMER_VISIBILITY_TIMEOUT_SECONDS * 1000 * (1 - AUDIT_CONSUMER_WRITE_TIMEOUT_FRACTION_OF_VISIBILITY)) / 2;
+    if (ctx.value.NANGO_AUDIT_CONSUMER_BATCH_MAX_WAIT_MS > auditBatchWaitBudgetMs) {
+        ctx.issues.push({
+            code: 'custom',
+            message: `NANGO_AUDIT_CONSUMER_BATCH_MAX_WAIT_MS must be at most ${auditBatchWaitBudgetMs}ms with the current NANGO_AUDIT_CONSUMER_VISIBILITY_TIMEOUT_SECONDS`,
+            path: ['NANGO_AUDIT_CONSUMER_BATCH_MAX_WAIT_MS'],
+            input: ctx.value.NANGO_AUDIT_CONSUMER_BATCH_MAX_WAIT_MS
         });
     }
 

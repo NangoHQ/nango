@@ -3,32 +3,21 @@ import tracer from 'dd-trace';
 import { Err, Ok } from '@nangohq/utils';
 
 import { trackAgentSessionToolCall } from '../../../../services/agentSessionAnalytics.service.js';
-import { AGENT_SESSION_TAG_KEY } from '../../../../services/agentSessionConnections.service.js';
+import { AGENT_SESSION_TAG_KEY, resolveSessionConnection } from '../../../../services/agentSessionConnections.service.js';
+import { createConnectionToolDefinition } from '../../../../services/agentSessionToolCatalog.service/index.js';
 import * as connectSessionService from '../../../../services/connectSession.service.js';
 import { PublicMcpError } from '../../../mcp/utils.js';
-import { resolveSessionConnection } from '../sessionConnection.js';
-import { defineAgentSessionMcpTool } from '../sessionTool.js';
-import { createConnectionInputSchema, createConnectionOutputSchema } from './schema.js';
+import { connectionDeletedError } from '../sessionConnectionErrors.js';
+import { invalidArgumentsOf, makeAgentSessionMcpTool } from '../sessionTool.js';
 
-import type { CreateConnectionOutput } from './schema.js';
+import type { CreateConnectionOutput } from '../../../../services/agentSessionToolCatalog.service/index.js';
 import type { Result } from '@nangohq/utils';
 import type { Span } from 'dd-trace';
 
-export const createConnectionTool = defineAgentSessionMcpTool({
-    name: 'nango_create_connection',
-    description:
-        "Start the connect flow for one of this session's integrations that has no connection yet. Returns a link for the user to open and authorise, after which the integration's tools work for the rest of the session. The user has to open it, you cannot complete this yourself. Pass reconnect to have the user authorise an integration that is already connected again, for example when it is missing a permission, or its credentials expired or ran out of refresh attempts, and it keeps the same connection.",
-    inputSchema: createConnectionInputSchema,
-    outputSchema: createConnectionOutputSchema,
-    annotations: {
-        readOnlyHint: false,
-        destructiveHint: false,
-        idempotentHint: false,
-        openWorldHint: true
-    },
-    isEnabled: (metaTools) => metaTools.nangoCreateConnection.enabled,
-    onInvalidArguments: ({ session }) => {
-        trackAgentSessionToolCall({ metaTool: 'nango_create_connection', session, errorCode: 'invalid_input' });
+export const createConnectionTool = makeAgentSessionMcpTool({
+    ...createConnectionToolDefinition,
+    onInvalidArguments: ({ session }, { error }) => {
+        trackAgentSessionToolCall({ metaTool: 'nango_create_connection', session, errorCode: 'invalid_input', invalidArguments: invalidArgumentsOf(error) });
     },
     async handler({ args, account, environment, plan, session }) {
         const integrationId = args.integration;
@@ -86,10 +75,15 @@ export const createConnectionTool = defineAgentSessionMcpTool({
 
             if (created.isErr() && created.error.code === 'connection_not_found') {
                 track('connection_deleted');
+                return Err(connectionDeletedError(integrationId));
+            }
+
+            if (created.isErr() && created.error.code === 'resource_capped') {
+                track('resource_capped');
                 return Err(
                     new PublicMcpError(
-                        `The connection this session uses for '${integrationId}' was deleted, so it cannot be reconnected here. Tell the user a new session is needed to use it again.`,
-                        { code: 'connection_deleted', integrationId }
+                        `Integration '${integrationId}' cannot be connected because the account has reached the connection limit of its plan. Trying again will not help, so tell the user.`,
+                        { code: 'resource_capped', integrationId }
                     )
                 );
             }

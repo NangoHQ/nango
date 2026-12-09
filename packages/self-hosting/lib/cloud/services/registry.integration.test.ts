@@ -9,12 +9,12 @@ import { createCustomer, deleteCustomer, deleteCustomerPreview, getCustomerByNam
 import { createInstallationKey, deleteInstallationKey, getInstallationKey, listInstallationKeys, requireInstallationKey } from './installation-key.service.js';
 import { createInstallationLicense, deactivateLicense, getActiveLicense, listLicenses } from './installation-license.service.js';
 import {
+    billableConnectionsOf,
     createInstallation,
     deleteInstallation,
     deleteInstallationPreview,
-    getInstallationByUuid,
-    listInstallations,
     requireInstallation,
+    searchInstallations,
     updateInstallation
 } from './installation.service.js';
 
@@ -92,7 +92,7 @@ describe('installations', () => {
         expect(created).toMatchObject({ customer_id: customerId, name: 'eu-prod', mode: 'self_managed', stage: 'staging', telemetry: true, alerts: 'off' });
         expect(created.uuid).toBeUUID();
 
-        expect((await getInstallationByUuid(db, { uuid: created.uuid })).unwrap()).toStrictEqual(created);
+        expect((await searchInstallations(db, { uuid: created.uuid })).unwrap()).toStrictEqual([created]);
     });
 
     it('stores telemetry and alerts when given', async () => {
@@ -100,6 +100,60 @@ describe('installations', () => {
             await createInstallation(db, { customerId: await customer(), name: 'dev', mode: 'byoc', stage: 'development', telemetry: false, alerts: 'slack' })
         ).unwrap();
         expect(created).toMatchObject({ telemetry: false, alerts: 'slack' });
+    });
+
+    it('stores the billable connections when given, with the tag keys in lowercase', async () => {
+        const created = (
+            await createInstallation(db, {
+                customerId: await customer(),
+                name: 'billed',
+                mode: 'byoc',
+                stage: 'production',
+                billableConnections: { tag: 'Organization_ID', skip: { tag: 'Billing_Status', values: ['Dev', 'trial'] } }
+            })
+        ).unwrap();
+        expect(created).toMatchObject({
+            name: 'billed',
+            billable_connections_tag: 'organization_id',
+            billable_connections_skip_tag: 'billing_status',
+            billable_connections_skip_values: ['Dev', 'trial']
+        });
+        expect(billableConnectionsOf(created)).toStrictEqual({ tag: 'organization_id', skip: { tag: 'billing_status', values: ['Dev', 'trial'] } });
+    });
+
+    it('refuses billable connections whose tag keys or tag values a connection tag would not accept, on create and on update', async () => {
+        const base = { customerId: await customer(), name: 'unbilled', mode: 'byoc' as const, stage: 'production' as const };
+        const message = 'billable connections need a tag key, and a skip needs a tag key and at least one tag value, each as a connection tag accepts it';
+
+        for (const billableConnections of [
+            { tag: '' },
+            { tag: 'organization id' },
+            { tag: '1organization' },
+            { tag: 'o'.repeat(65) },
+            { tag: 'organization_id', skip: { tag: '', values: ['dev'] } },
+            { tag: 'organization_id', skip: { tag: 'billing status', values: ['dev'] } },
+            { tag: 'organization_id', skip: { tag: 'billing_status', values: [] } },
+            { tag: 'organization_id', skip: { tag: 'billing_status', values: [''] } },
+            { tag: 'organization_id', skip: { tag: 'billing_status', values: ['dev', 'x'.repeat(256)] } }
+        ]) {
+            const res = await createInstallation(db, { ...base, billableConnections });
+            expect(res.isErr() && res.error.message).toBe(message);
+        }
+        expect((await searchInstallations(db, { customerId: base.customerId })).unwrap()).toStrictEqual([]);
+
+        const updated = await updateInstallation(db, { id: await installation(), billableConnections: { tag: '' } });
+        expect(updated.isErr() && updated.error.message).toBe(message);
+    });
+
+    it('accepts a tag key and a tag value at the longest a connection tag allows', async () => {
+        const billableConnections = { tag: `o${'.-_/9'.repeat(12)}rgs`, skip: { tag: 'billing_status', values: ['x'.repeat(255)] } };
+        expect(billableConnections.tag).toHaveLength(64);
+
+        const created = (
+            await createInstallation(db, { customerId: await customer(), name: 'limits', mode: 'byoc', stage: 'production', billableConnections })
+        ).unwrap();
+
+        expect(billableConnectionsOf(created)).toStrictEqual(billableConnections);
     });
 
     it('returns a duplicate name under the same customer as an error', async () => {
@@ -240,7 +294,7 @@ describe('customer deletion', () => {
         expect((await deleteCustomer(db, { name: 'leaving' })).unwrap().deleted_at).toBeInstanceOf(Date);
 
         expect((await getCustomerByName(db, { name: 'leaving' })).unwrap()).toBeNull();
-        expect((await listInstallations(db, { customerId })).unwrap()).toStrictEqual([]);
+        expect((await searchInstallations(db, { customerId })).unwrap()).toStrictEqual([]);
         expect((await listInstallationKeys(db, { installationId })).unwrap()).toStrictEqual([]);
         expect((await getActiveLicense(db, { installationId })).unwrap()).toBeNull();
     });
@@ -277,6 +331,39 @@ describe('installation updates and deletion', () => {
         expect(updated.updated_at.getTime()).toBeGreaterThan(lastWeek.getTime());
     });
 
+    it('keeps the billable connections on an unrelated update, replaces them as a whole when given, and turns them off on null', async () => {
+        const created = (
+            await createInstallation(db, {
+                customerId: await customer(),
+                name: 'rebilled',
+                mode: 'byoc',
+                stage: 'production',
+                billableConnections: { tag: 'organization_id', skip: { tag: 'billing_status', values: ['dev'] } }
+            })
+        ).unwrap();
+
+        const renamed = (await updateInstallation(db, { id: created.id, name: 'rebilled-2' })).unwrap();
+        expect(billableConnectionsOf(renamed)).toStrictEqual({ tag: 'organization_id', skip: { tag: 'billing_status', values: ['dev'] } });
+
+        const replaced = (await updateInstallation(db, { id: created.id, billableConnections: { tag: 'tenant_id' } })).unwrap();
+        expect(replaced).toMatchObject({
+            id: created.id,
+            name: 'rebilled-2',
+            billable_connections_tag: 'tenant_id',
+            billable_connections_skip_tag: null,
+            billable_connections_skip_values: []
+        });
+
+        const off = (await updateInstallation(db, { id: created.id, billableConnections: null })).unwrap();
+        expect(off).toMatchObject({
+            id: created.id,
+            billable_connections_tag: null,
+            billable_connections_skip_tag: null,
+            billable_connections_skip_values: []
+        });
+        expect(billableConnectionsOf(off)).toBeNull();
+    });
+
     it('refuses a rename to a name the customer already uses', async () => {
         const customerId = await customer();
         await createInstallation(db, { customerId, name: 'taken', mode: 'byoc', stage: 'production' });
@@ -300,7 +387,7 @@ describe('installation updates and deletion', () => {
         const second = (await createInstallation(db, { customerId, name: 'b', mode: 'byoc', stage: 'production' })).unwrap();
         (await deleteInstallation(db, { id: second.id })).unwrap();
 
-        expect((await listInstallations(db, { customerId })).unwrap().map((i) => i.id)).toStrictEqual([first.id]);
+        expect((await searchInstallations(db, { customerId })).unwrap().map((i) => i.id)).toStrictEqual([first.id]);
     });
 
     it('deleting an installation deactivates its license, deletes its keys and frees its name', async () => {
@@ -312,8 +399,8 @@ describe('installation updates and deletion', () => {
         const deleted = (await deleteInstallation(db, { id: created.id })).unwrap();
 
         expect(deleted.deleted_at).toBeInstanceOf(Date);
-        expect((await getInstallationByUuid(db, { uuid: created.uuid })).unwrap()).toBeNull();
-        expect((await getInstallationByUuid(db, { uuid: created.uuid, includeDeleted: true })).unwrap()?.id).toBe(created.id);
+        expect((await searchInstallations(db, { uuid: created.uuid })).unwrap()).toStrictEqual([]);
+        expect((await searchInstallations(db, { uuid: created.uuid }, { includeDeleted: true })).unwrap().map((i) => i.id)).toStrictEqual([created.id]);
         expect((await getActiveLicense(db, { installationId: created.id })).unwrap()).toBeNull();
         expect((await listInstallationKeys(db, { installationId: created.id })).unwrap()).toStrictEqual([]);
         expect((await deleteInstallationKey(db, { kid: key.kid })).isErr()).toBe(true);
@@ -360,7 +447,7 @@ describe('installation updates and deletion', () => {
             keys: [key.kid],
             activeLicense: licenseInput(created.id).expiresAt
         });
-        expect((await getInstallationByUuid(db, { uuid: created.uuid })).unwrap()).not.toBeNull();
+        expect((await searchInstallations(db, { uuid: created.uuid })).unwrap()).toHaveLength(1);
     });
 });
 
@@ -384,7 +471,7 @@ describe('lists', () => {
             [first.id, false],
             [second.id, true]
         ]);
-        expect((await listInstallations(db, { customerId: dropped.id })).unwrap()).toStrictEqual([]);
+        expect((await searchInstallations(db, { customerId: dropped.id })).unwrap()).toStrictEqual([]);
     });
 
     it('list deleted installations with --all', async () => {
@@ -392,7 +479,7 @@ describe('lists', () => {
         const gone = (await createInstallation(db, { customerId, name: 'gone', mode: 'byoc', stage: 'production' })).unwrap();
         (await deleteInstallation(db, { id: gone.id })).unwrap();
 
-        expect((await listInstallations(db, { customerId })).unwrap()).toStrictEqual([]);
-        expect((await listInstallations(db, { customerId, includeDeleted: true })).unwrap().map((i) => i.id)).toStrictEqual([gone.id]);
+        expect((await searchInstallations(db, { customerId })).unwrap()).toStrictEqual([]);
+        expect((await searchInstallations(db, { customerId }, { includeDeleted: true })).unwrap().map((i) => i.id)).toStrictEqual([gone.id]);
     });
 });

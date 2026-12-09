@@ -1,11 +1,14 @@
-import { createHmac, createSign, randomUUID } from 'crypto';
+import { createHash, createHmac, createSign, randomUUID, X509Certificate } from 'crypto';
 
 import braintree from 'braintree';
 import qs from 'qs';
 
+import { getProvider } from '@nangohq/providers';
 import { axiosInstance, getLogger, stringifyError } from '@nangohq/utils';
 
+import { signJWT } from '../auth/jwt.js';
 import { assertSafeOAuthUrl, getOAuthAxiosRequestConfig } from '../services/proxy/outbound-policy.js';
+import { assertOAuthUrlAllowed } from '../utils/connectionConfigValidation.js';
 import { NangoError } from '../utils/error.js';
 import { formatPem, getGlobalOAuthCallbackUrl, isTokenExpired, makeUrl, parseTokenExpirationDate } from '../utils/utils.js';
 
@@ -50,6 +53,8 @@ class ProviderClient {
             case 'figma':
             case 'figjam':
             case 'facebook':
+            case 'facebook-login-for-business':
+            case 'instagram-login-for-business':
             case 'meta-mcp':
             case 'followupboss':
             case 'instagram':
@@ -57,6 +62,7 @@ class ProviderClient {
             case 'linear-mcp':
             case 'sentry-mcp':
             case 'microsoft-admin':
+            case 'microsoft-admin-cert':
             case 'microsoft-teams':
             case 'microsoft-teams-bot':
             case 'one-drive':
@@ -70,17 +76,18 @@ class ProviderClient {
             case 'workday-oauth':
             case 'fanvue':
             case 'heygen':
-            case 'mercury':
             case 'clover':
             case 'absorb-lms':
             case 'posthog-oauth':
             case 'walmart':
             case 'slack':
+            case 'slack-mcp':
             case 'attio-mcp':
             case 'revolut-business':
             case 'scrollstash-mcp':
             case 'shopline-oauth':
             case 'threads':
+            case 'deputy':
                 return true;
             default:
                 return false;
@@ -142,6 +149,8 @@ class ProviderClient {
             case 'sentry-mcp':
                 return this.createSentryMcpToken(tokenUrl, code, config.oauth_client_id, callBackUrl, codeVerifier);
             case 'facebook':
+            case 'facebook-login-for-business':
+            case 'instagram-login-for-business':
             case 'meta-mcp':
                 return this.createFacebookToken(tokenUrl, code, config.oauth_client_id, config.oauth_client_secret, callBackUrl, codeVerifier);
             case 'instagram':
@@ -158,7 +167,14 @@ class ProviderClient {
             case 'microsoft-teams-bot':
                 return this.createMicrosoftTeamsBotToken(tokenUrl, code, config.oauth_client_id, config.oauth_client_secret, callBackUrl);
             case 'microsoft-admin':
-                return this.createMicrosoftAdminToken(tokenUrl, config.oauth_client_id, config.oauth_client_secret, config.oauth_scopes);
+                return this.createMicrosoftAdminToken(tokenUrl, config.oauth_client_id, { client_secret: config.oauth_client_secret }, config.oauth_scopes);
+            case 'microsoft-admin-cert':
+                return this.createMicrosoftAdminToken(
+                    tokenUrl,
+                    config.oauth_client_id,
+                    this.microsoftCertificateAuth(tokenUrl, config.oauth_client_id, config.oauth_client_secret, config.custom?.['certificate']),
+                    config.oauth_scopes
+                );
             case 'sentry-oauth':
                 return this.createSentryOauthToken(tokenUrl, code, config.oauth_client_id, config.oauth_client_secret);
             case 'stripe-app':
@@ -174,8 +190,6 @@ class ProviderClient {
                 return this.createFanvueToken(tokenUrl, code, config.oauth_client_id, config.oauth_client_secret, callBackUrl, codeVerifier);
             case 'heygen':
                 return this.createHeyGenToken(tokenUrl, code, config.oauth_client_id, callBackUrl, codeVerifier);
-            case 'mercury':
-                return this.createMercuryToken(tokenUrl, code, callBackUrl, codeVerifier);
             case 'clover':
                 return this.createCloverToken(tokenUrl, code, config.oauth_client_id, config.oauth_client_secret);
             case 'absorb-lms':
@@ -196,18 +210,28 @@ class ProviderClient {
                 return this.createWalmartToken(tokenUrl, code, config.oauth_client_id, config.oauth_client_secret, callBackUrl, sellerId);
             }
             case 'slack':
+            case 'slack-mcp':
                 return this.createSlackToken(
                     tokenUrl,
                     code,
                     config.oauth_client_id,
                     config.oauth_client_secret,
                     callBackUrl,
-                    provider.alternate_access_token_response_path
+                    provider.alternate_access_token_response_path,
+                    provider.disable_pkce ? undefined : codeVerifier
                 );
             case 'revolut-business':
                 return this.createRevolutToken(tokenUrl, code, config.oauth_client_id, config.oauth_client_secret, callBackUrl);
             case 'shopline-oauth':
                 return this.createShoplineToken(tokenUrl, code, config.oauth_client_id, config.oauth_client_secret);
+            case 'deputy':
+                return this.deputyTokenRequest(tokenUrl, {
+                    ...(provider.token_params as Record<string, string>),
+                    client_id: config.oauth_client_id,
+                    client_secret: config.oauth_client_secret,
+                    redirect_uri: callBackUrl,
+                    code
+                });
             default:
                 throw new NangoError('unknown_provider_client');
         }
@@ -226,6 +250,10 @@ class ProviderClient {
         const credentials = connection.credentials;
         const interpolatedTokenUrl = makeUrl(provider.token_url as string, connection.connection_config);
         const interpolatedRefreshUrl = provider.refresh_url ? makeUrl(provider.refresh_url, connection.connection_config) : null;
+        assertOAuthUrlAllowed(provider, config, interpolatedTokenUrl, { connectionId: connection.connection_id });
+        if (interpolatedRefreshUrl) {
+            assertOAuthUrlAllowed(provider, config, interpolatedRefreshUrl, { connectionId: connection.connection_id });
+        }
 
         try {
             await assertSafeOAuthUrl(interpolatedTokenUrl.href);
@@ -241,6 +269,7 @@ class ProviderClient {
             config.provider !== 'meta-mcp' &&
             !credentials.refresh_token &&
             config.provider !== 'microsoft-admin' &&
+            config.provider !== 'microsoft-admin-cert' &&
             config.provider !== 'instagram' &&
             config.provider !== 'shopline-oauth' &&
             config.provider !== 'threads'
@@ -323,7 +352,24 @@ class ProviderClient {
             case 'microsoft-teams-bot':
                 return this.refreshMicrosoftTeamsBotToken(interpolatedTokenUrl.href, config.oauth_client_id, config.oauth_client_secret, connection);
             case 'microsoft-admin':
-                return this.refreshMicrosoftAdminToken(interpolatedTokenUrl.href, config.oauth_client_id, config.oauth_client_secret, config.oauth_scopes);
+                return this.refreshMicrosoftAdminToken(
+                    interpolatedTokenUrl.href,
+                    config.oauth_client_id,
+                    { client_secret: config.oauth_client_secret },
+                    config.oauth_scopes
+                );
+            case 'microsoft-admin-cert':
+                return this.refreshMicrosoftAdminToken(
+                    interpolatedTokenUrl.href,
+                    config.oauth_client_id,
+                    this.microsoftCertificateAuth(
+                        interpolatedTokenUrl.href,
+                        config.oauth_client_id,
+                        config.oauth_client_secret,
+                        config.custom?.['certificate']
+                    ),
+                    config.oauth_scopes
+                );
             case 'tiktok-accounts':
                 return this.refreshTiktokAccountsToken(
                     provider.refresh_url as string,
@@ -358,8 +404,6 @@ class ProviderClient {
                 );
             case 'fanvue':
                 return this.refreshFanvueToken(interpolatedTokenUrl.href, credentials.refresh_token!, config.oauth_client_id, config.oauth_client_secret);
-            case 'mercury':
-                return this.refreshMercuryToken(interpolatedTokenUrl.href, credentials.refresh_token!);
             case 'clover':
                 return this.refreshCloverToken(interpolatedRefreshUrl!.href, credentials.refresh_token!, config.oauth_client_id);
             case 'heygen':
@@ -388,6 +432,7 @@ class ProviderClient {
                 );
             }
             case 'slack':
+            case 'slack-mcp':
                 return this.refreshSlackToken(
                     interpolatedTokenUrl.href,
                     config.oauth_client_id,
@@ -399,6 +444,17 @@ class ProviderClient {
                 return this.refreshAttioMcpToken(interpolatedTokenUrl.href, credentials.refresh_token!, config.oauth_client_id);
             case 'scrollstash-mcp':
                 return this.refreshScrollstashMcpToken(interpolatedTokenUrl.href, credentials.refresh_token!, config.oauth_client_id);
+            case 'deputy':
+                if (!interpolatedRefreshUrl) {
+                    throw new NangoError('deputy_token_request_error', { message: 'Missing the Deputy install endpoint in the connection config' });
+                }
+                return this.deputyTokenRequest(interpolatedRefreshUrl.href, {
+                    ...(provider.refresh_params as Record<string, string>),
+                    client_id: config.oauth_client_id,
+                    client_secret: config.oauth_client_secret,
+                    redirect_uri: callbackUrl || getGlobalOAuthCallbackUrl(),
+                    refresh_token: credentials.refresh_token!
+                });
             default:
                 throw new NangoError('unknown_provider_client');
         }
@@ -440,7 +496,7 @@ class ProviderClient {
             case 'salesforce-sandbox':
             case 'salesforce-experience-cloud':
             case 'salesforce-jwt':
-                return this.introspectedSalesforceTokenExpired(accessToken, clientId, clientSecret, connectionConfig);
+                return this.introspectedSalesforceTokenExpired(config, connection, accessToken, clientId, clientSecret, connectionConfig);
             default:
                 throw new NangoError('unknown_provider_client');
         }
@@ -1550,57 +1606,6 @@ class ProviderClient {
         }
     }
 
-    private async createMercuryToken(tokenUrl: string, code: string, redirect_uri: string, code_verifier: string): Promise<AuthorizationTokenResponse> {
-        try {
-            const body = new URLSearchParams({
-                code,
-                grant_type: 'authorization_code',
-                redirect_uri,
-                code_verifier
-            });
-
-            const headers = {
-                'Content-Type': 'application/x-www-form-urlencoded'
-            };
-
-            const response = await axios.post(tokenUrl, body.toString(), { headers });
-
-            if (response.status === 200 && response.data) {
-                return {
-                    ...response.data
-                };
-            }
-
-            throw new NangoError('mercury_token_request_error');
-        } catch (err: any) {
-            throw new NangoError('mercury_token_request_error', stringifyError(err));
-        }
-    }
-
-    private async refreshMercuryToken(tokenUrl: string, refreshToken: string): Promise<RefreshTokenResponse> {
-        try {
-            const body = new URLSearchParams({
-                grant_type: 'refresh_token',
-                refresh_token: refreshToken
-            });
-
-            const headers = {
-                'Content-Type': 'application/x-www-form-urlencoded'
-            };
-
-            const response = await axios.post(tokenUrl, body.toString(), { headers });
-
-            if (response.status === 200 && response.data) {
-                return {
-                    ...response.data
-                };
-            }
-            throw new NangoError('mercury_refresh_token_request_error');
-        } catch (err: any) {
-            throw new NangoError('mercury_refresh_token_request_error', stringifyError(err));
-        }
-    }
-
     private async createCloverToken(tokenUrl: string, code: string, client_id: string, client_secret: string): Promise<AuthorizationTokenResponse> {
         try {
             const response = await axios.post(tokenUrl, { client_id, client_secret, code }, { headers: { 'Content-Type': 'application/json' } });
@@ -1797,6 +1802,27 @@ class ProviderClient {
         }
     }
 
+    private async deputyTokenRequest(url: string, params: Record<string, string>): Promise<RefreshTokenResponse> {
+        let response;
+        try {
+            response = await axios.post(url, new URLSearchParams(params).toString(), {
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+            });
+        } catch (err: any) {
+            throw new NangoError('deputy_token_request_error', stringifyError(err));
+        }
+
+        if (response.status !== 200 || !response.data?.access_token) {
+            throw new NangoError('deputy_token_request_error', stringifyError({ message: 'No access token in the Deputy response', response }));
+        }
+
+        const { endpoint } = response.data;
+        return {
+            ...response.data,
+            ...(typeof endpoint === 'string' ? { endpoint: endpoint.replace(/^https?:\/\//, '').replace(/\/+$/, '') } : {})
+        };
+    }
+
     private async refreshPosthogOauthToken(tokenUrl: string, refreshToken: string, client_id: string): Promise<RefreshTokenResponse> {
         try {
             const body = new URLSearchParams({
@@ -1883,6 +1909,8 @@ class ProviderClient {
     }
 
     private async introspectedSalesforceTokenExpired(
+        config: ProviderConfig,
+        connection: DBConnectionDecrypted,
         accessToken: string,
         clientId: string,
         clientSecret: string,
@@ -1893,6 +1921,13 @@ class ProviderClient {
         }
 
         const url = `${connectionConfig['instance_url']}/services/oauth2/introspect`;
+
+        // The client secret is sent here, and instance_url can be set on import or through connect session defaults.
+        const provider = getProvider(config.provider);
+        if (!provider) {
+            throw new NangoError('unknown_provider_template');
+        }
+        assertOAuthUrlAllowed(provider, config, url, { connectionId: connection.connection_id });
 
         const headers = {
             'Content-Type': 'application/x-www-form-urlencoded',
@@ -2191,7 +2226,8 @@ class ProviderClient {
         clientId: string,
         clientSecret: string,
         redirectUri: string,
-        alternateTokenPath?: string
+        alternateTokenPath?: string,
+        codeVerifier?: string
     ): Promise<object> {
         try {
             const body = new URLSearchParams({
@@ -2199,7 +2235,8 @@ class ProviderClient {
                 client_secret: clientSecret,
                 code,
                 redirect_uri: redirectUri,
-                grant_type: 'authorization_code'
+                grant_type: 'authorization_code',
+                ...(codeVerifier && { code_verifier: codeVerifier })
             });
             const response = await axios.post(tokenUrl, body.toString(), { headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
             if (response.status === 200 && response.data) {
@@ -2213,6 +2250,9 @@ class ProviderClient {
             }
             throw new NangoError('slack_token_request_error', response.data);
         } catch (err: any) {
+            if (err instanceof NangoError) {
+                throw err;
+            }
             throw new NangoError('slack_token_request_error', err.message);
         }
     }
@@ -2289,6 +2329,9 @@ class ProviderClient {
                 ...(minExpiresIn !== undefined && { expires_in: minExpiresIn })
             };
         } catch (err: any) {
+            if (err instanceof NangoError) {
+                throw err;
+            }
             throw new NangoError('slack_refresh_token_request_error', err.message);
         }
     }
@@ -2342,10 +2385,33 @@ class ProviderClient {
         }
     }
 
+    // Microsoft certificate credentials: a JWT signed with the app's private key, naming the certificate by its SHA-256 thumbprint.
+    // https://learn.microsoft.com/en-us/entra/identity-platform/certificate-credentials
+    private microsoftCertificateAuth(tokenUrl: string, clientId: string, privateKeyPem: string, certificatePem: string | undefined): Record<string, string> {
+        if (!privateKeyPem || !certificatePem) {
+            throw new NangoError('microsoft_admin_token_request_error', 'The integration needs both the private key and the certificate');
+        }
+        const thumbprint = createHash('sha256')
+            .update(new X509Certificate(formatPem(certificatePem, 'CERTIFICATE')).raw)
+            .digest();
+        const now = Math.floor(Date.now() / 1000);
+        const keyType = privateKeyPem.includes('RSA PRIVATE KEY') ? 'RSA PRIVATE KEY' : 'PRIVATE KEY';
+        const clientAssertion = signJWT({
+            payload: { aud: tokenUrl, iss: clientId, sub: clientId, jti: randomUUID(), nbf: now, iat: now, exp: now + 300 },
+            secretOrPrivateKey: formatPem(privateKeyPem, keyType),
+            options: { algorithm: 'PS256', header: { alg: 'PS256', typ: 'JWT', 'x5t#S256': this.base64url(thumbprint) } }
+        });
+
+        return {
+            client_assertion_type: 'urn:ietf:params:oauth:client-assertion-type:jwt-bearer',
+            client_assertion: clientAssertion
+        };
+    }
+
     private async createMicrosoftAdminToken(
         tokenUrl: string,
         clientId: string,
-        clientSecret: string,
+        clientAuth: Record<string, string>,
         oauthScopes?: string
     ): Promise<AuthorizationTokenResponse> {
         try {
@@ -2357,7 +2423,7 @@ class ProviderClient {
 
             const body = {
                 client_id: clientId,
-                client_secret: clientSecret,
+                ...clientAuth,
                 grant_type: 'client_credentials',
                 scope
             };
@@ -2382,7 +2448,7 @@ class ProviderClient {
     private async refreshMicrosoftAdminToken(
         tokenUrl: string,
         clientId: string,
-        clientSecret: string,
+        clientAuth: Record<string, string>,
         oauthScopes?: string
     ): Promise<AuthorizationTokenResponse> {
         try {
@@ -2394,7 +2460,7 @@ class ProviderClient {
 
             const body = {
                 client_id: clientId,
-                client_secret: clientSecret,
+                ...clientAuth,
                 grant_type: 'client_credentials',
                 scope
             };

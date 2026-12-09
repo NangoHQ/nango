@@ -1,4 +1,4 @@
-import { Ellipsis, ExternalLink, Trash2, TriangleAlert, X } from 'lucide-react';
+import { ArrowUpRight, Ellipsis, ExternalLink, Trash2, TriangleAlert, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -16,9 +16,11 @@ import {
     Field,
     FieldLabel,
     IconButton,
-    Input
+    Input,
+    LinkButton
 } from '@nangohq/design-system';
 
+import { DocsIconLink } from '@/components/patterns/DocsIconLink';
 import { PermissionGate } from '@/components/patterns/PermissionGate';
 import { Dot } from '@/components/ui/Dot';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/DropdownMenu';
@@ -28,9 +30,10 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { useConfirmDialog } from '@/hooks/useConfirmDialog';
 import { useDeleteInvite } from '@/hooks/useInvite';
 import { usePermissions } from '@/hooks/usePermissions';
-import { planHasRbac, useApiGetCurrentPlan } from '@/hooks/usePlan';
+import { planHasRbac, SELF_HOSTED_UPGRADE_URL, useApiGetCurrentPlan } from '@/hooks/usePlan';
 import { useToast } from '@/hooks/useToast';
 import { useUser } from '@/hooks/useUser';
+import { globalEnv } from '@/utils/env';
 import { useDeleteTeamUser, usePatchTeamUser, useTeam } from '../../../hooks/useTeam';
 import { useStore } from '../../../store';
 import { RoleSelect } from './RoleSelect';
@@ -66,12 +69,12 @@ const EditRoleDialog: React.FC<{ user: ApiUser; onClose: () => void }> = ({ user
                     <DialogTitle>Edit role</DialogTitle>
                     <DialogDescription>
                         Manage access level and permissions.{' '}
-                        <Button asChild variant="link-neutral">
+                        <LinkButton asChild tone="neutral" size="lg">
                             <a href="https://nango.dev/docs/guides/platform/security#team-and-roles" target="_blank" rel="noopener noreferrer">
                                 Learn more
                                 <ExternalLink />
                             </a>
-                        </Button>
+                        </LinkButton>
                     </DialogDescription>
                 </DialogHeader>
 
@@ -157,11 +160,10 @@ export const TeamMembers: React.FC = () => {
                         <TableHead>
                             <div className="inline-flex items-center gap-0.5">
                                 <span>Role</span>
-                                <IconButton asChild variant="link-accent" size="xs" label="Team roles and permissions documentation">
-                                    <a href="https://nango.dev/docs/guides/platform/security#team-and-roles" target="_blank" rel="noopener noreferrer">
-                                        <ExternalLink />
-                                    </a>
-                                </IconButton>
+                                <DocsIconLink
+                                    href="https://nango.dev/docs/guides/platform/security#team-and-roles"
+                                    label="Team roles and permissions documentation"
+                                />
                             </div>
                         </TableHead>
                         <TableHead>2FA</TableHead>
@@ -197,18 +199,30 @@ export const TeamMembers: React.FC = () => {
                                                 <div className="flex items-start justify-between gap-3">
                                                     <p className="text-body-medium-medium text-text-strong">Role access changed</p>
                                                     <PopoverClose asChild>
-                                                        <IconButton variant="ghost" size="2xs" label="Close role access warning">
+                                                        <IconButton variant="ghost" size="sm" inline label="Close role access warning">
                                                             <X />
                                                         </IconButton>
                                                     </PopoverClose>
                                                 </div>
-                                                <p className="text-body-small-regular text-text-secondary">
-                                                    This role is treated as Full access.{' '}
-                                                    <Button asChild variant="link-accent" size="xs">
-                                                        <Link to="/team/billing#plans">Add the Growth add-on</Link>
-                                                    </Button>{' '}
-                                                    to apply this role.
-                                                </p>
+                                                {globalEnv.isHosted ? (
+                                                    <p className="text-body-small-regular text-text-secondary">
+                                                        This role is treated as Full access. Roles need Enterprise or Nango Cloud.{' '}
+                                                        <LinkButton asChild size="sm">
+                                                            <a href={SELF_HOSTED_UPGRADE_URL} target="_blank" rel="noopener noreferrer">
+                                                                Contact us
+                                                                <ArrowUpRight />
+                                                            </a>
+                                                        </LinkButton>
+                                                    </p>
+                                                ) : (
+                                                    <p className="text-body-small-regular text-text-secondary">
+                                                        This role is treated as Full access.{' '}
+                                                        <LinkButton asChild size="sm">
+                                                            <Link to="/team/billing#plans">Add the Growth add-on</Link>
+                                                        </LinkButton>{' '}
+                                                        to apply this role.
+                                                    </p>
+                                                )}
                                             </PopoverContent>
                                         </Popover>
                                     )}
@@ -243,7 +257,7 @@ export const TeamMembers: React.FC = () => {
                                         <PermissionGate condition={canManageTeam}>
                                             {(allowed) => (
                                                 <DropdownMenuTrigger asChild disabled={!allowed}>
-                                                    <IconButton variant="ghost" size="2xs" disabled={!allowed} label="Member actions">
+                                                    <IconButton variant="ghost" size="sm" disabled={!allowed} label="Member actions">
                                                         <Ellipsis />
                                                     </IconButton>
                                                 </DropdownMenuTrigger>

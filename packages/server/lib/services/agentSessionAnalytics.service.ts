@@ -2,9 +2,9 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 
 import { productTracking } from '@nangohq/shared';
 
-import { isPlaygroundSession } from './agentPlaygroundTags.js';
+import { isPlaygroundSession } from './agentPlayground/tags.js';
 
-import type { CreateAgentSessionParams } from './agentSession.service.js';
+import type { CreateAgentSessionParams } from './agentSessionCreation.service.js';
 import type { CallToolResult } from '@modelcontextprotocol/server';
 import type {
     AgentSession,
@@ -17,9 +17,25 @@ import type {
     PostAgentSessionsBody
 } from '@nangohq/types';
 
-type ToolCallMeasurement = Pick<AnalyticsEventProperties<'agents:tool_call_complete'>, 'result_size_bytes' | 'result_token_estimate' | 'call_duration_ms'>;
+type ToolCallMeasurement = Pick<
+    AnalyticsEventProperties<'agents:tool_call_complete'>,
+    'result_size_bytes' | 'result_token_estimate' | 'call_duration_ms' | 'result_id' | 'is_result_truncated' | 'full_result_size_bytes'
+>;
 
 type MeasuredSend = (measurement: ToolCallMeasurement) => void;
+
+export interface StoredResultMeasurement {
+    /** Unset when the result could not be stored. */
+    resultId?: string | undefined;
+    isTruncated: boolean;
+    /** The result as the tool returned it, before it was replaced by its shape and a sample. */
+    fullSizeBytes: number;
+}
+
+interface PendingToolCall {
+    sends: MeasuredSend[];
+    storedResult?: StoredResultMeasurement;
+}
 
 type SessionRequest = Pick<CreateAgentSessionParams, 'connections' | 'toolset' | 'pinnedTools' | 'metaTools' | 'expiresInMs'>;
 type TrackedRequest = AnalyticsEventProperties<'agents:session_start'>['request'];
@@ -30,7 +46,7 @@ const BYTES_PER_TOKEN = 4;
 /** Integration ids and tool names together, so the request stays small whatever the caller sent. */
 const MAX_TRACKED_REQUEST_NAMES = 250;
 
-const pendingToolCallEvents = new AsyncLocalStorage<MeasuredSend[]>();
+const pendingToolCalls = new AsyncLocalStorage<PendingToolCall>();
 
 interface Outcome {
     logOperationId?: string | undefined;
@@ -52,14 +68,27 @@ interface ToolCallParams extends Outcome {
     /** Set when the tool ran on the integration's MCP server rather than as a deployed action. */
     mcpTool?: boolean | undefined;
     functionSource?: FunctionSource | undefined;
+    functionVersion?: string | undefined;
+    /** Each as `argument: reason`, when the call was rejected as invalid input. */
+    invalidArguments?: string[] | undefined;
     goal?: string | undefined;
     intent?: string | undefined;
+    /** The stored result a nango_query_result call ran its code over. */
+    queriedResultId?: string | undefined;
+    /** The queried result's sizes as its id carries them, so a query's event reads without a join back to the call that stored it. */
+    queriedResultSizes?: { fullSizeBytes: number; returnedSizeBytes: number } | undefined;
+    codeLength?: number | undefined;
+    runDurationMs?: number | undefined;
 }
 
 interface ToolSearchParams extends Outcome {
     session: AgentSession;
     query?: string | undefined;
+    /** How many queries the call carried. Each query sends its own event, and they share the log operation id. */
+    queryCount?: number | undefined;
     goal?: string | undefined;
+    /** Each as `argument: reason`, when the call was rejected as invalid input. */
+    invalidArguments?: string[] | undefined;
     matches: AgentSessionToolSearchHit[];
     related: AgentSessionToolSearchHit[];
 }
@@ -68,10 +97,14 @@ interface ProxyRequestParams extends Outcome {
     session: AgentSession;
     integrationId?: string | undefined;
     method?: HTTP_METHOD | undefined;
+    /** As the agent sent it. Tracked without its query string. */
+    path?: string | undefined;
     provider?: string | undefined;
     status?: number | undefined;
     /** The provider's own error code, when the failure carried one. */
     providerErrorCode?: string | undefined;
+    /** Each as `argument: reason`, when the request was rejected as invalid input. */
+    invalidArguments?: string[] | undefined;
     goal?: string | undefined;
     /** Why no tool fit and which one would have, so gaps in the catalog show up. */
     intent?: string | undefined;
@@ -95,6 +128,7 @@ export function trackAgentSessionCreated(session: AgentSession, requested: Sessi
             is_execute_enabled: session.metaTools.nangoExecute,
             is_proxy_enabled: session.metaTools.nangoProxy,
             is_create_connection_enabled: session.metaTools.nangoCreateConnection.enabled,
+            is_query_result_enabled: session.metaTools.nangoQueryResult ?? false,
             pinned_tool_count: sum(compiled.map((integration) => integration.pinned.length)),
             searchable_tool_count: sum(compiled.map((integration) => integration.searchable.length)),
             toolset_mode: toolsetMode(requested.toolset),
@@ -130,18 +164,30 @@ export function trackAgentSessionTerminated(session: AgentSession): void {
  */
 export async function measureAgentSessionToolCall(call: () => Promise<CallToolResult>): Promise<CallToolResult> {
     const startedAt = Date.now();
-    const pending: MeasuredSend[] = [];
+    const pending: PendingToolCall = { sends: [] };
     let result: CallToolResult | undefined;
 
     try {
-        result = await pendingToolCallEvents.run(pending, call);
+        result = await pendingToolCalls.run(pending, call);
         return result;
     } finally {
         const callDurationMs = Date.now() - startedAt;
-        const measurement: ToolCallMeasurement = { ...(result ? resultSize(result) : {}), call_duration_ms: callDurationMs };
-        for (const send of pending) {
+        const measurement: ToolCallMeasurement = {
+            ...(result ? resultSize(result) : {}),
+            call_duration_ms: callDurationMs,
+            ...(pending.storedResult ? storedResultProperties(pending.storedResult) : {})
+        };
+        for (const send of pending.sends) {
             send(measurement);
         }
+    }
+}
+
+/** Called where a tool result is stored, so the tool call event it belongs to says what was stored and what it saved. */
+export function measureAgentSessionStoredResult(stored: StoredResultMeasurement): void {
+    const pending = pendingToolCalls.getStore();
+    if (pending) {
+        pending.storedResult = stored;
     }
 }
 
@@ -154,8 +200,14 @@ export function trackAgentSessionToolCall({
     underlyingErrorCode,
     mcpTool,
     functionSource,
+    functionVersion,
+    invalidArguments,
     goal,
     intent,
+    queriedResultId,
+    queriedResultSizes,
+    codeLength,
+    runDurationMs,
     ...outcome
 }: ToolCallParams): void {
     sendMeasured((measurement) =>
@@ -168,12 +220,23 @@ export function trackAgentSessionToolCall({
                 ...(toolName ? { tool_name: toolName } : {}),
                 ...(metaTool ? { meta_tool: metaTool } : {}),
                 ...(pinned === undefined ? {} : { is_pinned: pinned }),
-                ...(integrationId ? { integration_id: integrationId } : {}),
+                ...(integrationId ? { integration_id: integrationId, ...providerProperty(session, integrationId) } : {}),
                 ...(underlyingErrorCode ? { underlying_error_code: underlyingErrorCode } : {}),
                 ...(mcpTool ? { is_mcp_tool: true } : {}),
                 ...(functionSource ? { function_source: functionSource === 'catalog' ? 'catalog' : 'custom' } : {}),
+                ...(functionVersion ? { function_version: functionVersion } : {}),
+                ...invalidArgumentsProperty(invalidArguments),
                 ...(goal ? { goal } : {}),
-                ...(intent ? { intent } : {})
+                ...(intent ? { intent } : {}),
+                ...(queriedResultId ? { queried_result_id: queriedResultId } : {}),
+                ...(queriedResultSizes
+                    ? {
+                          queried_result_full_size_bytes: queriedResultSizes.fullSizeBytes,
+                          queried_result_returned_size_bytes: queriedResultSizes.returnedSizeBytes
+                      }
+                    : {}),
+                ...(codeLength === undefined ? {} : { code_length: codeLength }),
+                ...(runDurationMs === undefined ? {} : { run_duration_ms: runDurationMs })
             }
         })
     );
@@ -184,8 +247,10 @@ export function trackAgentSessionProxyRequest({
     integrationId,
     provider,
     method,
+    path,
     status,
     providerErrorCode,
+    invalidArguments,
     goal,
     intent,
     ...outcome
@@ -200,9 +265,11 @@ export function trackAgentSessionProxyRequest({
                 ...measurement,
                 ...(integrationId ? { integration_id: integrationId } : {}),
                 ...(method ? { http_method: method } : {}),
+                ...(path ? { endpoint: path.split(/[?#]/)[0] } : {}),
                 ...(provider ? { provider } : {}),
                 ...(status === undefined ? {} : { http_status: status }),
                 ...(providerErrorCode ? { provider_error_code: providerErrorCode } : {}),
+                ...invalidArgumentsProperty(invalidArguments),
                 ...(goal ? { goal } : {}),
                 ...(intent ? { intent } : {})
             }
@@ -215,7 +282,7 @@ export function trackAgentSessionProxyRequest({
  * results ride along so a query can be read next to what it returned, which is the exception the
  * taxonomy grants this event: everywhere else a property is a primitive.
  */
-export function trackAgentSessionToolSearch({ session, query, goal, matches, related, ...outcome }: ToolSearchParams): void {
+export function trackAgentSessionToolSearch({ session, query, queryCount, goal, invalidArguments, matches, related, ...outcome }: ToolSearchParams): void {
     sendMeasured((measurement) =>
         productTracking.track({
             name: 'agents:tool_search_complete',
@@ -223,17 +290,28 @@ export function trackAgentSessionToolSearch({ session, query, goal, matches, rel
                 ...sessionProperties(session),
                 meta_tool: 'nango_tool_search',
                 ...(query === undefined ? {} : { query }),
+                ...(queryCount === undefined ? {} : { query_count: queryCount }),
                 ...(goal === undefined ? {} : { goal }),
                 match_count: matches.length,
                 related_count: related.length,
                 ...(matches[0] ? { top_match_confidence: matches[0].confidence } : {}),
                 ...outcomeProperties(outcome),
+                ...invalidArgumentsProperty(invalidArguments),
                 ...measurement,
                 matches,
                 related
             }
         })
     );
+}
+
+function providerProperty(session: AgentSession, integrationId: string): { provider?: string } {
+    const integration = Object.hasOwn(session.compiledToolset, integrationId) ? session.compiledToolset[integrationId] : undefined;
+    return integration ? { provider: integration.provider } : {};
+}
+
+function invalidArgumentsProperty(invalidArguments: string[] | undefined): { invalid_arguments?: string } {
+    return invalidArguments && invalidArguments.length > 0 ? { invalid_arguments: invalidArguments.join(', ') } : {};
 }
 
 function sanitizeRequest(body: PostAgentSessionsBody): { request: TrackedRequest; isTruncated: boolean } {
@@ -282,6 +360,7 @@ function sanitizeRequest(body: PostAgentSessionsBody): { request: TrackedRequest
                 ...(metaTools.nango_tool_search !== undefined && { nango_tool_search: metaTools.nango_tool_search }),
                 ...(metaTools.nango_execute !== undefined && { nango_execute: metaTools.nango_execute }),
                 ...(metaTools.nango_proxy !== undefined && { nango_proxy: metaTools.nango_proxy }),
+                ...(metaTools.nango_query_result !== undefined && { nango_query_result: metaTools.nango_query_result }),
                 ...(createConnection !== undefined && {
                     nango_create_connection:
                         typeof createConnection === 'boolean'
@@ -322,9 +401,9 @@ function outcomeProperties({ logOperationId, errorCode }: Outcome): { is_success
 
 /** Outside a measured tool call, nothing holds the event back and it goes out without a measurement. */
 function sendMeasured(send: MeasuredSend): void {
-    const pending = pendingToolCallEvents.getStore();
+    const pending = pendingToolCalls.getStore();
     if (pending) {
-        pending.push(send);
+        pending.sends.push(send);
         return;
     }
     send({});
@@ -336,4 +415,16 @@ function resultSize({ content, structuredContent }: CallToolResult): Pick<ToolCa
     const structuredBytes = structuredContent ? Buffer.byteLength(JSON.stringify(structuredContent)) : 0;
     const bytes = Math.max(contentBytes, structuredBytes);
     return { result_size_bytes: bytes, result_token_estimate: Math.ceil(bytes / BYTES_PER_TOKEN) };
+}
+
+function storedResultProperties({
+    resultId,
+    isTruncated,
+    fullSizeBytes
+}: StoredResultMeasurement): Pick<ToolCallMeasurement, 'result_id' | 'is_result_truncated' | 'full_result_size_bytes'> {
+    return {
+        ...(resultId ? { result_id: resultId } : {}),
+        is_result_truncated: isTruncated,
+        full_result_size_bytes: fullSizeBytes
+    };
 }

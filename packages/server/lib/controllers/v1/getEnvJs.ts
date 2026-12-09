@@ -1,3 +1,4 @@
+import { licensePublicKey } from '@nangohq/license';
 import { envs } from '@nangohq/logs';
 import {
     basePublicUrl,
@@ -37,6 +38,9 @@ export const getEnvJs: RequestHandler = (_, res) => {
         isCloud,
         isHosted,
         isEnterprise,
+        isManaged: Boolean(licensePublicKey),
+        logsRetentionDays: envs.NANGO_LOGS_ES_RETENTION_DAYS,
+        auditRetentionDays: envs.NANGO_AUDIT_POSTGRES_RETENTION_DAYS,
         features: {
             logs: envs.NANGO_LOGS_ENABLED,
             scripts: flagHasScripts,

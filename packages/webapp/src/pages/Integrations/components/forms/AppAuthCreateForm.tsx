@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { ExternalLinkIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { useSearchParams } from 'react-router-dom';
 import z from 'zod';
 
 import {
@@ -44,6 +45,7 @@ export const AppAuthCreateForm: React.FC<{ provider: ApiProviderListItem; onSubm
     });
 
     const [loading, setLoading] = useState(false);
+    const [searchParams] = useSearchParams();
 
     const onCreatePreProvisioned = async () => {
         setLoading(true);
@@ -77,7 +79,7 @@ export const AppAuthCreateForm: React.FC<{ provider: ApiProviderListItem; onSubm
     };
 
     return (
-        <Navigation defaultValue={provider.preConfigured ? 'template' : 'custom'} orientation="horizontal">
+        <Navigation defaultValue={provider.preConfigured && searchParams.get('app') !== 'custom' ? 'template' : 'custom'} orientation="horizontal">
             <NavigationList>
                 {provider.preConfigured ? (
                     <NavigationTrigger value="template">Nango-managed app</NavigationTrigger>
@@ -100,7 +102,7 @@ export const AppAuthCreateForm: React.FC<{ provider: ApiProviderListItem; onSubm
                     <Alert variant="info">
                         <AlertDescription>Pre-approved apps that work in production. Review the trade-offs before you go live.</AlertDescription>
                         <AlertActions>
-                            <AlertButtonLink to="https://nango.dev/docs/guides/auth/auth-guide#nango-managed-oauth-apps" target="_blank">
+                            <AlertButtonLink to="https://nango.dev/docs/guides/auth/overview#nango-managed-oauth-apps" target="_blank">
                                 Read the trade-offs <ExternalLinkIcon />
                             </AlertButtonLink>
                         </AlertActions>
@@ -125,7 +127,7 @@ export const AppAuthCreateForm: React.FC<{ provider: ApiProviderListItem; onSubm
 
                     <div>
                         <Button loading={loading} onClick={onCreatePreProvisioned}>
-                            Create
+                            Add integration
                         </Button>
                     </div>
                 </div>
@@ -208,7 +210,7 @@ export const AppAuthCreateForm: React.FC<{ provider: ApiProviderListItem; onSubm
 
                             <div>
                                 <Button type="submit" loading={loading}>
-                                    Create
+                                    Add integration
                                 </Button>
                             </div>
                         </form>

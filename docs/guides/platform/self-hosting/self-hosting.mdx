@@ -13,6 +13,8 @@ Both run the same Nango codebase you get on Cloud, with all paid Cloud features 
 
 ## Choose your path
 
+For Self-Managed instances, see the instructions to <a id="audit-trail" href="/guides/platform/self-hosting/self-managed#audit-trail">enable audit trail</a> or <a id="operating-your-instance" href="/guides/platform/self-hosting/self-managed#updates">update your instance</a>.
+
 | | **BYOC** (recommended) | **Self-Managed** |
 | --- | --- | --- |
 | Runs in | Your AWS account, GCP project or Azure subscription | Your infrastructure — any cloud or on-prem |
@@ -119,19 +121,21 @@ For more details, see the [pricing page](https://nango.dev/pricing) or [schedule
 | --- | --- | --- |
 | API Auth | Yes | Yes |
 | Proxy | Yes | Yes |
+| Nango-managed OAuth apps | No | Nango Cloud and BYOC |
 | Observability | Auth + proxy only | Full |
 | OpenTelemetry export | No | Yes |
-| Pre-built syncs, tools & triggers | No | Yes |
+| Pre-built syncs, tools & triggers | No | 27,000+ |
 | Syncs | No | Yes |
 | Tool calls | No | Yes |
 | Webhooks | No | Yes |
 | Triggers | No | Yes |
-| MCP server | No | Yes |
+| Agent sessions (MCP) | No | Yes |
 | Customize auth branding | No | Yes |
 | RBAC | No | Yes |
 | MFA | No | Yes |
 | SAML SSO | No | Nango Cloud and BYOC |
 | Audit trail | No | Yes |
+| Support for new APIs | 2–3 weeks | Less than 48 hours |
 
 ### Run and update Nango
 

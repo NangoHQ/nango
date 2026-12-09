@@ -1,0 +1,43 @@
+---
+title: 'Nutrient DWS - How do I link my account?'
+sidebarTitle: 'Nutrient DWS'
+---
+
+## Overview
+
+To authenticate with Nutrient Document Web Services (DWS), you need:
+
+1. **API Key** - A Nutrient DWS API key that lets Nango call the DWS API on behalf of your account.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A Nutrient account. You can [sign up](https://dashboard.nutrient.io/sign_up/?product=processor) for free; the free plan includes $5 of usage every month without a card. On the free plan, Processor API output is watermarked.
+
+### Step 1: Create an API key
+
+1. Sign in to the [Nutrient dashboard](https://dashboard.nutrient.io/sign_in/). If you're prompted to choose a product, click **Get Started** on the Processor API card.
+2. In the sidebar, under **Processor API**, click **API keys**, then click **Create API key**.
+
+<img src="/api-integrations/nutrient-dws/api_keys_page.png" alt="API keys page in the Nutrient dashboard with the Create API key button"/>
+
+3. Enter a **Name** (for example, `nango`), choose which products the key can access under **Product access** (all products by default), and click **Create key**.
+
+<img src="/api-integrations/nutrient-dws/create_api_key_dialog.png" alt="Create API key dialog with a name and the product access checkboxes"/>
+
+4. Click the key value in the new key's row to copy it. Live keys start with `pdf_live_`.
+
+<img src="/api-integrations/nutrient-dws/copy_api_key.png" alt="Copy button on the new key's row in the Nutrient API keys table"/>
+
+You can also use the **Default project API key** the account starts with. Test keys work the same way, but are only available after [Nutrient Support](https://www.nutrient.io/api/support/) enables them for your account.
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Nutrient DWS.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/nutrient-dws/form.png" alt="Nutrient DWS connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Nutrient DWS.

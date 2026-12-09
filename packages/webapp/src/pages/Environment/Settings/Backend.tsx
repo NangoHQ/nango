@@ -1,100 +1,121 @@
-import { ExternalLink, Info } from 'lucide-react';
+import { AlertTriangle, ArrowUpRight, Info, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 
-import { Alert, AlertActions, AlertButton, AlertDescription } from '@nangohq/design-system';
+import { Alert, AlertActions, AlertButton, AlertDescription, Button, InlineCode } from '@nangohq/design-system';
 
 import { EditableInput } from '@/components/patterns/EditableInput';
+import { PermissionGate } from '@/components/patterns/PermissionGate';
+import { useConfirmDialog } from '@/hooks/useConfirmDialog';
 import { usePermissions } from '@/hooks/usePermissions';
-import { APIError } from '@/utils/api';
 import { useEnvironment, usePatchEnvironment } from '../../../hooks/useEnvironment';
 import { useToast } from '../../../hooks/useToast';
 import { useStore } from '../../../store';
-import SettingsContent from './components/SettingsContent';
-import SettingsGroup from './components/SettingsGroup';
+import { SettingsCard, SettingsDocsLink } from './components/SettingsCard';
+import { apiErrorMessage } from './utils';
+
+const CALLBACK_DOCS_URL = 'https://nango.dev/docs/guides/auth/setup#custom-oauth-callback-url-optional';
 
 export const BackendSettings: React.FC = () => {
     const { toast } = useToast();
+    const { confirm, DialogComponent } = useConfirmDialog();
 
     const env = useStore((state) => state.env);
     const { data } = useEnvironment(env);
     const environmentAndAccount = data?.environmentAndAccount;
-    const { mutateAsync: patchEnvironmentAsync } = usePatchEnvironment(env);
+    const { mutateAsync: patchEnvironmentAsync, isPending } = usePatchEnvironment(env);
 
     const { can } = usePermissions();
     const canEditEnvironment = can('environment:settings:update');
 
-    const [isEditingCallbackUrl, setIsEditingCallbackUrl] = useState(false);
+    const [isEditing, setIsEditing] = useState(false);
+    const [resetKey, setResetKey] = useState(0);
 
     if (!environmentAndAccount) {
         return null;
     }
 
-    return (
-        <SettingsContent title="Auth callback">
-            <SettingsGroup
-                label={
-                    <>
-                        <div className="flex gap-1.5">
-                            Callback URL
-                            <Link
-                                className="flex gap-2 items-center"
-                                target="_blank"
-                                to="https://nango.dev/docs/guides/auth/auth-guide#custom-oauth-callback-url-optional"
-                            >
-                                <ExternalLink strokeWidth={1} size={18} />
-                            </Link>
-                        </div>
-                    </>
+    const { callback_url: callbackUrl, default_callback_url: defaultCallbackUrl } = environmentAndAccount.environment;
+    const isCustom = callbackUrl !== defaultCallbackUrl;
+
+    const saveCallbackUrl = async (value: string) => {
+        try {
+            await patchEnvironmentAsync({ callback_url: value });
+            toast({ title: 'Callback URL updated', variant: 'success' });
+        } catch (err) {
+            toast({ title: apiErrorMessage(err, 'Failed to update callback URL'), variant: 'error' });
+            throw err;
+        }
+    };
+
+    const onResetClicked = async () => {
+        await confirm({
+            icon: <AlertTriangle />,
+            title: 'Reset callback URL to default?',
+            description: `The callback URL will change to ${defaultCallbackUrl}. Update the registered callback URL with all OAuth API providers, or authorization attempts will fail.`,
+            confirmButtonText: 'Reset to default',
+            confirmVariant: 'danger',
+            onConfirm: async () => {
+                try {
+                    await patchEnvironmentAsync({ callback_url: null });
+                    setResetKey((k) => k + 1);
+                    toast({ title: 'Callback URL reset to default', variant: 'success' });
+                } catch (err) {
+                    toast({ title: apiErrorMessage(err, 'Failed to reset callback URL'), variant: 'error' });
+                    throw err;
                 }
-            >
-                <div className="flex flex-col gap-2">
-                    <EditableInput
-                        id="callback_url"
-                        placeholder="https://api.nango.dev/oauth/callback"
-                        initialValue={environmentAndAccount.environment.callback_url}
-                        onEditingChange={setIsEditingCallbackUrl}
-                        onSave={async (value) => {
-                            try {
-                                await patchEnvironmentAsync({ callback_url: value });
-                                toast({ title: 'Successfully updated', variant: 'success' });
-                            } catch (err) {
-                                if (err instanceof APIError) {
-                                    toast({ title: err.json.error?.message ?? 'Failed to update', variant: 'error' });
-                                } else {
-                                    toast({ title: 'Failed to update', variant: 'error' });
-                                }
-                                // Throw for EditableInput
-                                throw err;
-                            }
-                        }}
-                        canEdit={canEditEnvironment}
-                    />
-                    {isEditingCallbackUrl && (
-                        <Alert variant="info">
-                            <Info />
-                            <AlertDescription>
-                                <span>
-                                    Changing the callback URL requires an active 308 redirect and updating the registered callback URL with all OAuth API
-                                    providers. Otherwise authorization attempts will fail.
-                                </span>
-                            </AlertDescription>
-                            <AlertActions>
-                                <AlertButton asChild>
-                                    <a
-                                        href="https://nango.dev/docs/guides/auth/auth-guide#custom-oauth-callback-url-optional"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        View docs
-                                        <ExternalLink />
-                                    </a>
-                                </AlertButton>
-                            </AlertActions>
-                        </Alert>
+            }
+        });
+    };
+
+    return (
+        <SettingsCard
+            title="Callback URL"
+            action={
+                <div className="flex items-center gap-1">
+                    {isCustom && !isEditing && (
+                        <PermissionGate condition={canEditEnvironment}>
+                            {(allowed) => (
+                                <Button variant="ghost" size="sm" disabled={!allowed || isPending} onClick={() => void onResetClicked()}>
+                                    <RotateCcw />
+                                    Reset to default
+                                </Button>
+                            )}
+                        </PermissionGate>
                     )}
+                    <SettingsDocsLink href={CALLBACK_DOCS_URL}>Setup guide</SettingsDocsLink>
                 </div>
-            </SettingsGroup>
-        </SettingsContent>
+            }
+        >
+            {DialogComponent}
+            <EditableInput
+                // EditableInput reads initialValue only on mount, so remount it when a reset changes the URL.
+                key={resetKey}
+                id="callback_url"
+                mono
+                initialValue={callbackUrl}
+                onEditingChange={setIsEditing}
+                onSave={saveCallbackUrl}
+                canEdit={canEditEnvironment}
+            />
+            {isEditing && (
+                <Alert variant="info">
+                    <Info />
+                    <AlertDescription>
+                        <span>
+                            Changing the callback URL requires an active <InlineCode>308</InlineCode> redirect and updating the registered callback URL with all
+                            OAuth API providers. Otherwise authorization attempts will fail.
+                        </span>
+                    </AlertDescription>
+                    <AlertActions>
+                        <AlertButton asChild>
+                            <a href={CALLBACK_DOCS_URL} target="_blank" rel="noopener noreferrer">
+                                View docs
+                                <ArrowUpRight />
+                            </a>
+                        </AlertButton>
+                    </AlertActions>
+                </Alert>
+            )}
+        </SettingsCard>
     );
 };
