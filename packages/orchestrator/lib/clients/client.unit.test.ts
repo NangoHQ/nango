@@ -343,36 +343,6 @@ describe('OrchestratorClient executeFunction', () => {
         expect(fetchMock).not.toHaveBeenCalled();
     });
 
-    it('reports the timeout of the output route when a reused task is still running at the end of the wait', async () => {
-        const fetchMock = vi
-            .fn()
-            .mockResolvedValueOnce(jsonResponse({ taskId: 'task-1', retryKey: 'retry-key-1', debounced: true }))
-            .mockResolvedValue(
-                new Response(JSON.stringify({ error: { code: 'timeout', message: 'Long polling timeout' } }), {
-                    status: 408,
-                    headers: { 'content-type': 'application/json' }
-                })
-            );
-        vi.stubGlobal('fetch', fetchMock);
-        const now = Date.now();
-        vi.spyOn(Date, 'now')
-            .mockReturnValueOnce(now)
-            .mockReturnValue(now + 60 * 60 * 1000);
-
-        const client = new OrchestratorClient({ baseUrl: 'http://orchestrator.test' });
-        const res = await client.executeFunction({
-            ...buildFunctionProps(false),
-            retry: { count: 0, max: 0 },
-            debounce: { key: 'debounce-key', ttlMs: 60_000 }
-        });
-
-        expect(res.isErr() && res.error).toMatchObject({
-            name: 'fetch_failed',
-            debounced: true,
-            payload: { response: { error: { code: 'timeout' } } }
-        });
-    });
-
     it('does not create a task for an action with retries and a debounce key', async () => {
         const fetchMock = vi.fn();
         vi.stubGlobal('fetch', fetchMock);

@@ -361,8 +361,7 @@ describe(`POST ${route}`, () => {
             outcome: 'succeeded',
             repeated: { status: 'succeeded', completedAt: '2026-12-09T10:00:00.000Z', output: { deleted: true } },
             original: { status: 'succeeded', completed_at: '2026-12-09T10:00:00.000Z', output: { deleted: true } }
-        },
-        { outcome: 'is still running', repeated: { status: 'running' }, original: { status: 'running' } }
+        }
     ] as const)('returns 409 with the first call when it $outcome', async ({ repeated, original }) => {
         const seed = await seedTool();
         vi.mocked(Orchestrator.prototype.invokeFunction).mockResolvedValue(Ok({ repeated }));

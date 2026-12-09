@@ -129,16 +129,6 @@ describe('Orchestrator debounce', () => {
             outcome: 'expired',
             result: Err({ name: 'task_expired_error', message: 'expired', payload: null, debounced: true, completedAt }),
             repeated: { status: 'failed', completedAt, error: expect.any(NangoError) }
-        },
-        {
-            outcome: 'is still running',
-            result: Err({
-                name: 'fetch_failed',
-                message: 'GET /v1/tasks/task-1/output failed with status code 408',
-                payload: { response: { error: { code: 'timeout', message: 'Long polling timeout' } } },
-                debounced: true
-            }),
-            repeated: { status: 'running' }
         }
     ])('reports the first call when it $outcome', async ({ result, repeated }) => {
         const res = await invoke(vi.fn().mockResolvedValue(result), { key: 'caller-key', ttlMs: 60_000 });
@@ -149,8 +139,8 @@ describe('Orchestrator debounce', () => {
     it.each([
         { reason: 'the task of this call failed', error: { name: 'task_failed_error', message: 'failed', payload: { message: 'boom' }, debounced: false } },
         {
-            reason: 'the output of a reused task could not be read',
-            error: { name: 'fetch_failed', message: 'failed', payload: { response: { error: { code: 'task_not_found' } } }, debounced: true }
+            reason: 'the wait for a reused task ran out',
+            error: { name: 'fetch_failed', message: 'failed', payload: { response: { error: { code: 'timeout' } } }, debounced: true }
         }
     ])('returns an error when $reason', async ({ error }) => {
         const res = await invoke(vi.fn().mockResolvedValue(Err(error)), { key: 'caller-key', ttlMs: 60_000 });

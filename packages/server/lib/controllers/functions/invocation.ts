@@ -23,8 +23,6 @@ export function sendDedupKeyAlreadyUsed({
 
 function originalCall(repeated: RepeatedExecution, publicFailure: (err: NangoError) => unknown): DedupKeyOriginalCall {
     switch (repeated.status) {
-        case 'running':
-            return { status: 'running' };
         case 'succeeded':
             return { status: 'succeeded', completed_at: repeated.completedAt, output: repeated.output };
         case 'failed':

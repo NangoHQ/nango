@@ -64,20 +64,10 @@ export interface CallerDebounce {
 
 /** The outcome of the earlier execution that holds a debounce key. */
 export type RepeatedExecution =
-    | { status: 'running' }
     | { status: 'succeeded'; completedAt: string; output: JsonValue }
     | { status: 'failed'; completedAt: string | undefined; error: NangoError };
 
 const failedTaskErrors = new Set(['task_failed_error', 'task_expired_error', 'task_cancelled_error']);
-
-// The output route answers 408 when its wait runs out, and the fetch wrapper reports it as fetch_failed with the response in the payload.
-function isStillRunning(err: ClientError): boolean {
-    if (err.name === 'task_in_progress_error') {
-        return true;
-    }
-    const response = (err.payload as { response?: { error?: { code?: unknown } } } | null)?.response;
-    return err.name === 'fetch_failed' && response?.error?.code === 'timeout';
-}
 
 function repeatedExecution(
     res: Result<{ output: JsonValue; debounced: boolean; completedAt: string } | { kind: 'scheduled' }, ClientError>,
@@ -86,13 +76,9 @@ function repeatedExecution(
     if (res.isOk()) {
         return 'debounced' in res.value && res.value.debounced ? { status: 'succeeded', completedAt: res.value.completedAt, output: res.value.output } : null;
     }
-    if (!res.error.debounced) {
-        return null;
-    }
-    if (failedTaskErrors.has(res.error.name)) {
-        return { status: 'failed', completedAt: res.error.completedAt, error: toNangoError(res.error) };
-    }
-    return isStillRunning(res.error) ? { status: 'running' } : null;
+    return res.error.debounced && failedTaskErrors.has(res.error.name)
+        ? { status: 'failed', completedAt: res.error.completedAt, error: toNangoError(res.error) }
+        : null;
 }
 
 function functionError(err: ClientError): NangoError {
