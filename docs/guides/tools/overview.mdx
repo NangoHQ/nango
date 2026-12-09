@@ -89,7 +89,7 @@ For 24 hours, Nango runs the tool only once per key, connection and tool. A repe
 }
 ```
 
-`original.status` is `succeeded` (with `output`) or `failed` (with `error`).
+`original.status` is `succeeded` (with `output`) or `failed` (with `error`). If the wait ends before the first call does, the repeated call gets a 500 instead; retry it with the same key.
 
 <Tabs>
   <Tab title="REST API">
