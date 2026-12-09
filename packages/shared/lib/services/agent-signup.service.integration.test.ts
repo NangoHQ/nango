@@ -127,6 +127,15 @@ describe('Agent signup service', () => {
             expect(await claimAgentSignup(db.knex, { claimToken, userId: user.id })).toBeNull();
         });
 
+        it('refuses a user from another account', async () => {
+            const { claimToken } = await signUp();
+            const { account: otherAccount } = await signUp();
+            const outsider = await seedUser(otherAccount.id);
+
+            expect(await claimAgentSignup(db.knex, { claimToken, userId: outsider.id })).toBeNull();
+            expect(await getAgentSignupByClaimToken(db.knex, claimToken)).toMatchObject({ claimed_at: null });
+        });
+
         it('refuses an unknown token', async () => {
             const { account } = await signUp();
             const user = await seedUser(account.id);
