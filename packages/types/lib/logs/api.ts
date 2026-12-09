@@ -22,6 +22,7 @@ export type SearchOperations = ApiEndpoint<{
         syncs?: SearchOperationsSync[] | undefined;
         agentSessions?: SearchOperationsAgentSession[] | undefined;
         period?: SearchPeriod | undefined;
+        ids?: string[] | undefined;
         cursor?: string | null | undefined;
     };
     Success: {

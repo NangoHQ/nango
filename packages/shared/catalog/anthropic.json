@@ -1979,7 +1979,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/anthropic/syncs/files/59cf6dbc2e9610610e92a83d3251983b254b14665704d45861e863f4dba7dfee.cjs",
+                "ts": "templates-zero/anthropic/syncs/files/59cf6dbc2e9610610e92a83d3251983b254b14665704d45861e863f4dba7dfee.ts"
+            }
         },
         {
             "type": "sync",
@@ -2108,7 +2112,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/anthropic/syncs/message-batches/ded335ce9d6770c296bd4996d862a83daa713ebfc5fc9681092e93e1a3b280f7.cjs",
+                "ts": "templates-zero/anthropic/syncs/message-batches/ded335ce9d6770c296bd4996d862a83daa713ebfc5fc9681092e93e1a3b280f7.ts"
+            }
         },
         {
             "type": "sync",
@@ -2552,7 +2560,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/anthropic/syncs/models/276137879f64f4594ffccccdcfb4135ba8457e24639d393180cde1420a89c82a.cjs",
+                "ts": "templates-zero/anthropic/syncs/models/276137879f64f4594ffccccdcfb4135ba8457e24639d393180cde1420a89c82a.ts"
+            }
         }
     ],
     "onEventScripts": {

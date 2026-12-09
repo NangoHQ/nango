@@ -205,7 +205,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/avoma/syncs/sync-calls/65b34cf89232dee962a6d9feb7660aef7a3ebb641a828f6813e72e586965f35d.cjs",
+                "ts": "templates-zero/avoma/syncs/sync-calls/65b34cf89232dee962a6d9feb7660aef7a3ebb641a828f6813e72e586965f35d.ts"
+            }
         },
         {
             "type": "sync",
@@ -312,7 +316,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/avoma/syncs/sync-engagements/bbbcb00656524d8f83db1a0e999def0b8b12ea9f8a3d73f2051b2ef0fb1f668c.cjs",
+                "ts": "templates-zero/avoma/syncs/sync-engagements/bbbcb00656524d8f83db1a0e999def0b8b12ea9f8a3d73f2051b2ef0fb1f668c.ts"
+            }
         },
         {
             "type": "sync",
@@ -365,7 +373,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/avoma/syncs/sync-meeting-outcomes/abb15c8e4a189cecfd765d87b72d6d56b6ebed0fca2aa22fa0aaaaa8b0a933e1.cjs",
+                "ts": "templates-zero/avoma/syncs/sync-meeting-outcomes/abb15c8e4a189cecfd765d87b72d6d56b6ebed0fca2aa22fa0aaaaa8b0a933e1.ts"
+            }
         },
         {
             "type": "sync",
@@ -455,7 +467,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/avoma/syncs/sync-meeting-sentiments/249b2439423ed97ca80cd55170108a71d92eccf4550ef96c062fd8cb7cac547b.cjs",
+                "ts": "templates-zero/avoma/syncs/sync-meeting-sentiments/249b2439423ed97ca80cd55170108a71d92eccf4550ef96c062fd8cb7cac547b.ts"
+            }
         },
         {
             "type": "sync",
@@ -508,7 +524,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/avoma/syncs/sync-meeting-types/3b2679bf8c1feb2bc35bd663e43025b08ca477f8567c5def9902164b8f9c38f1.cjs",
+                "ts": "templates-zero/avoma/syncs/sync-meeting-types/3b2679bf8c1feb2bc35bd663e43025b08ca477f8567c5def9902164b8f9c38f1.ts"
+            }
         },
         {
             "type": "sync",
@@ -718,7 +738,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/avoma/syncs/sync-meetings/d63d776cff1f2d831c7906019c6864046bdafe8e52c62665c3774f7be0ed3836.cjs",
+                "ts": "templates-zero/avoma/syncs/sync-meetings/d63d776cff1f2d831c7906019c6864046bdafe8e52c62665c3774f7be0ed3836.ts"
+            }
         },
         {
             "type": "sync",
@@ -798,7 +822,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/avoma/syncs/sync-notes/9f5b5d8d46f1c54c4d53d01ecc290061b63b77940f5e2838666c81238aab26e1.cjs",
+                "ts": "templates-zero/avoma/syncs/sync-notes/9f5b5d8d46f1c54c4d53d01ecc290061b63b77940f5e2838666c81238aab26e1.ts"
+            }
         },
         {
             "type": "sync",
@@ -860,7 +888,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/avoma/syncs/sync-recordings/b9928d9bc2f1c7d1c6ecc601b1f2f570f41e61b867dd1cb85aa2a0a67e20306f.cjs",
+                "ts": "templates-zero/avoma/syncs/sync-recordings/b9928d9bc2f1c7d1c6ecc601b1f2f570f41e61b867dd1cb85aa2a0a67e20306f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1064,7 +1096,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/avoma/syncs/sync-scorecard-evaluations/2252cbf360426c2e4d0a4297d686662170f438abe1d387db9a9546d100b4f4e9.cjs",
+                "ts": "templates-zero/avoma/syncs/sync-scorecard-evaluations/2252cbf360426c2e4d0a4297d686662170f438abe1d387db9a9546d100b4f4e9.ts"
+            }
         },
         {
             "type": "sync",
@@ -1260,7 +1296,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/avoma/syncs/sync-scorecard-templates/41f0906b49e65ed6b97fa767dc66b83da794910fb879ccf353c6bde94e32c7e4.cjs",
+                "ts": "templates-zero/avoma/syncs/sync-scorecard-templates/41f0906b49e65ed6b97fa767dc66b83da794910fb879ccf353c6bde94e32c7e4.ts"
+            }
         },
         {
             "type": "sync",
@@ -1426,7 +1466,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/avoma/syncs/sync-smart-categories/4e15d6400212a4346f6253878b7412d96690fec45fcd5a031b85d5d4834756e3.cjs",
+                "ts": "templates-zero/avoma/syncs/sync-smart-categories/4e15d6400212a4346f6253878b7412d96690fec45fcd5a031b85d5d4834756e3.ts"
+            }
         },
         {
             "type": "sync",
@@ -1525,7 +1569,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/avoma/syncs/sync-templates/4e93b2f1859b78645ac1019510fd87d1ed768fbaa5f95d0c6210fe3402809892.cjs",
+                "ts": "templates-zero/avoma/syncs/sync-templates/4e93b2f1859b78645ac1019510fd87d1ed768fbaa5f95d0c6210fe3402809892.ts"
+            }
         },
         {
             "type": "sync",
@@ -1645,7 +1693,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/avoma/syncs/sync-transcriptions/e7aaca4debec8681ee3acfc5002c991e5ce4129193f9c8c2116b5c118ea2efa4.cjs",
+                "ts": "templates-zero/avoma/syncs/sync-transcriptions/e7aaca4debec8681ee3acfc5002c991e5ce4129193f9c8c2116b5c118ea2efa4.ts"
+            }
         },
         {
             "type": "sync",
@@ -1776,7 +1828,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/avoma/syncs/sync-users/1090e47ae9d5f64abafc45a0c92c08df327dcf538ed162184b9b9d93b224b78e.cjs",
+                "ts": "templates-zero/avoma/syncs/sync-users/1090e47ae9d5f64abafc45a0c92c08df327dcf538ed162184b9b9d93b224b78e.ts"
+            }
         },
         {
             "type": "sync",
@@ -1848,7 +1904,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/avoma/syncs/sync-webhook-subscriptions/5e74468a5b34efe3b26d609c3ee20c297fc3fd489d9429577a54908798e52f96.cjs",
+                "ts": "templates-zero/avoma/syncs/sync-webhook-subscriptions/5e74468a5b34efe3b26d609c3ee20c297fc3fd489d9429577a54908798e52f96.ts"
+            }
         }
     ],
     "onEventScripts": {

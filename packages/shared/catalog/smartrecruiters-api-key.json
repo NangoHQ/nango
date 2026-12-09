@@ -60,7 +60,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/smartrecruiters-api-key/syncs/sync-candidate-attachments/3c30d3a4eac85630abc40368f455ebb46cc26855f2c16d67f493dc09ee19fa31.cjs",
+                "ts": "templates-zero/smartrecruiters-api-key/syncs/sync-candidate-attachments/3c30d3a4eac85630abc40368f455ebb46cc26855f2c16d67f493dc09ee19fa31.ts"
+            }
         },
         {
             "type": "sync",
@@ -411,7 +415,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/smartrecruiters-api-key/syncs/sync-candidates/207d4ec8991a9ade193541a65122b60fa94803a78bfb262c951c64452d9b27da.cjs",
+                "ts": "templates-zero/smartrecruiters-api-key/syncs/sync-candidates/207d4ec8991a9ade193541a65122b60fa94803a78bfb262c951c64452d9b27da.ts"
+            }
         },
         {
             "type": "sync",
@@ -618,7 +626,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/smartrecruiters-api-key/syncs/sync-interviews/a317b4f5efca1a00a9fb5e8a2f7ec97b7c7441f7849ce18a20e12ea4107ceec4.cjs",
+                "ts": "templates-zero/smartrecruiters-api-key/syncs/sync-interviews/a317b4f5efca1a00a9fb5e8a2f7ec97b7c7441f7849ce18a20e12ea4107ceec4.ts"
+            }
         },
         {
             "type": "sync",
@@ -734,7 +746,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/smartrecruiters-api-key/syncs/sync-job-applications/437fc475336654bfdc5e5b8ac64ce55a8582a8b845bb792cd55007caa3c7aa76.cjs",
+                "ts": "templates-zero/smartrecruiters-api-key/syncs/sync-job-applications/437fc475336654bfdc5e5b8ac64ce55a8582a8b845bb792cd55007caa3c7aa76.ts"
+            }
         },
         {
             "type": "sync",
@@ -973,7 +989,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/smartrecruiters-api-key/syncs/sync-jobs/5d27c968bc99872fa51a22bd38499a41687fc01d5f762a3db520222fea87567d.cjs",
+                "ts": "templates-zero/smartrecruiters-api-key/syncs/sync-jobs/5d27c968bc99872fa51a22bd38499a41687fc01d5f762a3db520222fea87567d.ts"
+            }
         },
         {
             "type": "sync",
@@ -1112,7 +1132,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/smartrecruiters-api-key/syncs/sync-offers/865d8724547bd9d3a250967bfae1b94418c946f4989655e077124fc071043e52.cjs",
+                "ts": "templates-zero/smartrecruiters-api-key/syncs/sync-offers/865d8724547bd9d3a250967bfae1b94418c946f4989655e077124fc071043e52.ts"
+            }
         },
         {
             "type": "sync",
@@ -1252,7 +1276,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/smartrecruiters-api-key/syncs/sync-pending-approval-requests/83a7d55517f913160b4c68c38c06e2e64c35777b7a1f16fd93d84b51a3e42da7.cjs",
+                "ts": "templates-zero/smartrecruiters-api-key/syncs/sync-pending-approval-requests/83a7d55517f913160b4c68c38c06e2e64c35777b7a1f16fd93d84b51a3e42da7.ts"
+            }
         },
         {
             "type": "sync",
@@ -1474,7 +1502,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/smartrecruiters-api-key/syncs/sync-postings/c19e91d342e6cb5348310ccaec2f02faca1f449848b7abe15798432cd261a4b1.cjs",
+                "ts": "templates-zero/smartrecruiters-api-key/syncs/sync-postings/c19e91d342e6cb5348310ccaec2f02faca1f449848b7abe15798432cd261a4b1.ts"
+            }
         },
         {
             "type": "sync",
@@ -1573,7 +1605,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/smartrecruiters-api-key/syncs/sync-reviews/8525f2251c4b19667cf0ac0768c41064111b20542e8150d57268e45179d70079.cjs",
+                "ts": "templates-zero/smartrecruiters-api-key/syncs/sync-reviews/8525f2251c4b19667cf0ac0768c41064111b20542e8150d57268e45179d70079.ts"
+            }
         },
         {
             "type": "sync",
@@ -1748,7 +1784,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/smartrecruiters-api-key/syncs/sync-users/4f16c6718d501bf36f6ac871e65c1db74d56969765e54aa2ad1b0b09c56ca7e9.cjs",
+                "ts": "templates-zero/smartrecruiters-api-key/syncs/sync-users/4f16c6718d501bf36f6ac871e65c1db74d56969765e54aa2ad1b0b09c56ca7e9.ts"
+            }
         }
     ],
     "onEventScripts": {

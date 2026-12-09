@@ -8953,7 +8953,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/cal-com-v2/syncs/availability-schedules/89d7066a4264a900d6d24e1e89ab541bfb41ec17b73ba2b1ec7137b20fdc019a.cjs",
+                "ts": "templates-zero/cal-com-v2/syncs/availability-schedules/89d7066a4264a900d6d24e1e89ab541bfb41ec17b73ba2b1ec7137b20fdc019a.ts"
+            }
         },
         {
             "type": "sync",
@@ -9238,7 +9242,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cal-com-v2/syncs/bookings/f6b637d258ed293584cc8be77a8ab121398fb51fdcf497f467a430db0ea72cc9.cjs",
+                "ts": "templates-zero/cal-com-v2/syncs/bookings/f6b637d258ed293584cc8be77a8ab121398fb51fdcf497f467a430db0ea72cc9.ts"
+            }
         },
         {
             "type": "sync",
@@ -9317,7 +9325,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/cal-com-v2/syncs/calendars/51440482881b6ebd3d3170e29399cca0ca5fad8ba143beaf9f02d3c8c0bcc5ac.cjs",
+                "ts": "templates-zero/cal-com-v2/syncs/calendars/51440482881b6ebd3d3170e29399cca0ca5fad8ba143beaf9f02d3c8c0bcc5ac.ts"
+            }
         },
         {
             "type": "sync",
@@ -9502,7 +9514,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/cal-com-v2/syncs/event-types/3fb8fc69c7dc2884f6838760968d4ab19a4d4daeba79f8b73eeb669ee7aa405b.cjs",
+                "ts": "templates-zero/cal-com-v2/syncs/event-types/3fb8fc69c7dc2884f6838760968d4ab19a4d4daeba79f8b73eeb669ee7aa405b.ts"
+            }
         },
         {
             "type": "sync",
@@ -9698,7 +9714,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cal-com-v2/syncs/events/39c9dcc34abc1b5d6956454eeb8603dc2a614d5154e6f3fd8de4d7702a17b79c.cjs",
+                "ts": "templates-zero/cal-com-v2/syncs/events/39c9dcc34abc1b5d6956454eeb8603dc2a614d5154e6f3fd8de4d7702a17b79c.ts"
+            }
         },
         {
             "type": "sync",
@@ -9825,7 +9845,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cal-com-v2/syncs/teams/90dafd2d0c16057c616152f17915e5cb100da204efed64dfbb5da02699477290.cjs",
+                "ts": "templates-zero/cal-com-v2/syncs/teams/90dafd2d0c16057c616152f17915e5cb100da204efed64dfbb5da02699477290.ts"
+            }
         },
         {
             "type": "sync",
@@ -9909,7 +9933,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cal-com-v2/syncs/webhooks/d68e83109778c896340d1946a287e24e05b2fc41b25041bb82ed69dd09172235.cjs",
+                "ts": "templates-zero/cal-com-v2/syncs/webhooks/d68e83109778c896340d1946a287e24e05b2fc41b25041bb82ed69dd09172235.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -240,7 +240,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/jira-basic/syncs/users/52148e97a97aee00126c304c133c594cb43165dce736d404f2fe29709174a7b4.cjs",
+                "ts": "templates-zero/jira-basic/syncs/users/52148e97a97aee00126c304c133c594cb43165dce736d404f2fe29709174a7b4.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -286,7 +286,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/discourse/syncs/active-users/3243017bd5699ce66bdd9775e6b0dd6b66a9b847bcb35fb049d27be0cbf64a5b.cjs",
+                "ts": "templates-zero/discourse/syncs/active-users/3243017bd5699ce66bdd9775e6b0dd6b66a9b847bcb35fb049d27be0cbf64a5b.ts"
+            }
         },
         {
             "type": "sync",
@@ -354,7 +358,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/discourse/syncs/categories/ee3750e7d358557e65e500fa4ddf70c41c0e6f97744830dea47f6f80ac158b08.cjs",
+                "ts": "templates-zero/discourse/syncs/categories/ee3750e7d358557e65e500fa4ddf70c41c0e6f97744830dea47f6f80ac158b08.ts"
+            }
         }
     ],
     "onEventScripts": {

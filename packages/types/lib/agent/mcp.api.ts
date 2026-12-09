@@ -1,6 +1,8 @@
 import type { ApiEndpoint, ApiError } from '../api.js';
 
-export type AgentSessionMcpErrorCode = 'session_not_found';
+export type AgentSessionAuthErrorCode = 'invalid_agent_session_token_format' | 'unknown_agent_session_token' | 'agent_session_ended';
+
+export type AgentSessionMcpErrorCode = 'session_not_found' | AgentSessionAuthErrorCode;
 
 export type PostAgentSessionMcp = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'TODO: audit coverage pending' };
@@ -18,4 +20,5 @@ export type GetAgentSessionMcp = ApiEndpoint<{
     Path: '/session/:sessionId/mcp';
     Params: { sessionId: string };
     Success: Record<string, unknown>;
+    Error: ApiError<AgentSessionAuthErrorCode>;
 }>;

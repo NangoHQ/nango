@@ -117,7 +117,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/adyen/syncs/sync-stored-payment-methods/5007441581b3971eb205c1377255c1c791036b67f220c5d6fd08f81d49cbe87b.cjs",
+                "ts": "templates-zero/adyen/syncs/sync-stored-payment-methods/5007441581b3971eb205c1377255c1c791036b67f220c5d6fd08f81d49cbe87b.ts"
+            }
         }
     ],
     "onEventScripts": {
