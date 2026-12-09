@@ -10,7 +10,6 @@ export interface SdkLogger {
 }
 
 /** A result up to `inlineMaxBytes` is returned as is. A larger one, up to `maxBytes`, is stored under `recordId`. */
-// Types rather than interfaces, so they are assignable to the JSON that orchestrator task args must be.
 export type AgentSessionStoreResult = {
     recordId: string;
     toolName: string;
