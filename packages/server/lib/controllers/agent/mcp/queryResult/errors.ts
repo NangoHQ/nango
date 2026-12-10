@@ -8,7 +8,7 @@ const logger = getLogger('Server.MCP.AgentSession.QueryResult');
 const MAX_DETAIL_LENGTH = 500;
 
 const UNAVAILABLE_GLOBAL_HINT =
-    'Only the language built-ins are available, plus atob and btoa. To decode base64 UTF-8 text, use decodeURIComponent(escape(atob(data))).';
+    'Only the language built-ins are available, plus atob, btoa, TextEncoder, TextDecoder, URLSearchParams, structuredClone, queueMicrotask and a Buffer limited to utf8, base64 and base64url.';
 
 // The runner names an inline run's file inline-<integration>.cjs, and its frames carry the line in the agent's code.
 const INLINE_FRAME = /\binline-\S*?\.cjs:(\d+):\d+/;
@@ -16,11 +16,7 @@ const OUTPUT_TOO_LARGE = /^Output size is too large/;
 const TASK_EXPIRED = /^Task \S+ expired$/;
 const UNDEFINED_NAME = /^(\w+) is not defined$/;
 const HOST_GLOBALS = new Set([
-    'Buffer',
-    'TextEncoder',
-    'TextDecoder',
     'URL',
-    'URLSearchParams',
     'fetch',
     'require',
     'process',
@@ -29,14 +25,11 @@ const HOST_GLOBALS = new Set([
     'self',
     'document',
     'crypto',
-    'console',
     'setTimeout',
     'setInterval',
     'setImmediate',
     'clearTimeout',
     'clearInterval',
-    'queueMicrotask',
-    'structuredClone',
     'Blob',
     'FormData',
     'Headers',
