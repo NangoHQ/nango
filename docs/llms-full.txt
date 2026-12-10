@@ -2275,6 +2275,27 @@ Make sure you have a [configured integration](/guides/auth/setup#create-integrat
     </Tab>
 </Tabs>
 
+## Send raw request bodies
+
+To forward a body unchanged, call the [Proxy API](/reference/backend/http-api/proxy/post) over HTTP with the body as `application/octet-stream`, and set the type the API expects in `Nango-Proxy-Content-Type`. Nango forwards the bytes as they are and sends the `Nango-Proxy-Content-Type` value to the API as its `Content-Type`.
+
+This is how to send multipart bodies, such as `multipart/form-data` or `multipart/related`, when the API needs the exact bytes you built. Include the boundary in the header:
+
+```bash
+curl -X POST \
+  -H 'Authorization: Bearer <NANGO-API-KEY>' \
+  -H 'Provider-Config-Key: <INTEGRATION-ID>' \
+  -H 'Connection-Id: <CONNECTION-ID>' \
+  -H 'Content-Type: application/octet-stream' \
+  -H 'Nango-Proxy-Content-Type: multipart/related; boundary=nango-boundary' \
+  --data-binary @body \
+  'https://api.nango.dev/proxy/<API-ENDPOINT>'
+```
+
+In this example, `body` holds the full multipart body, with parts separated by `--nango-boundary` and closed by `--nango-boundary--`.
+
+If you send `multipart/form-data` to Nango directly, Nango decodes the form and encodes it again before forwarding it, which can reorder its fields. Use a raw body when the API depends on the exact bytes or field order, or expects another multipart type.
+
 ## Related guides
 
 - [Setup guide](/guides/auth/setup) - create the connection used by proxy requests
