@@ -16,6 +16,8 @@ const OUTPUT_TOO_LARGE = /^Output size is too large/;
 const TASK_EXPIRED = /^Task \S+ expired$/;
 const UNDEFINED_NAME = /^(\w+) is not defined$/;
 const HOST_GLOBALS = new Set([
+    'AbortController',
+    'AbortSignal',
     'Buffer',
     'URLSearchParams',
     'structuredClone',

@@ -126,9 +126,12 @@ describe('exec in transform mode', () => {
         });
 
         it('decodes a base64url Gmail message body with the recipe from the tool description', async () => {
-            const body = 'Hi Ana,\r\n\r\nThe invoice for Q3 is attached. Total: 1 250,00 € 日本語 🎉\r\n';
+            const body = 'Hi Ana,\r\n\r\nThe invoice for Q3 is attached. Total: 1 250,00 € 日本語 🎉 💩 ÿÿ?\r\n';
+            const data = Buffer.from(body).toString('base64url');
+            expect(data).toMatch(/-/);
+            expect(data).toMatch(/_/);
             const res = await run(`return new TextDecoder().decode(Uint8Array.from(atob(result.payload.body.data), (c) => c.charCodeAt(0)));`, {
-                payload: { body: { data: Buffer.from(body).toString('base64url') } }
+                payload: { body: { data } }
             });
 
             expect(res.unwrap().output).toBe(body);
@@ -143,13 +146,13 @@ describe('exec in transform mode', () => {
         it('rejects invalid input to atob and btoa', async () => {
             const res = await run(`
                 const errors = [];
-                for (const call of [() => atob('a'), () => atob('ab$c'), () => atob('a=bc'), () => btoa('日本')]) {
+                for (const call of [() => atob('a'), () => atob('ab$c'), () => atob('a=bc'), () => btoa('日本'), () => atob(), () => btoa()]) {
                     try { call(); errors.push(null); } catch (error) { errors.push(error.name); }
                 }
                 return errors;
             `);
 
-            expect(res.unwrap().output).toEqual(Array(4).fill('InvalidCharacterError'));
+            expect(res.unwrap().output).toEqual([...Array<string>(4).fill('InvalidCharacterError'), 'TypeError', 'TypeError']);
         });
 
         it('replaces invalid UTF-8 like the platform decoder, and throws when fatal', async () => {

@@ -158,6 +158,9 @@ export function installHelpers(): void {
 
     // Unlike the platform atob, it also accepts base64url, since provider APIs such as Gmail return it.
     function atob(data: unknown): string {
+        if (arguments.length === 0) {
+            throw new TypeError('The "data" argument must be specified');
+        }
         let str = String(data).replace(/[\t\n\f\r ]/g, '');
         if (str.length % 4 === 0) {
             str = str.replace(/={1,2}$/, '');
@@ -177,6 +180,9 @@ export function installHelpers(): void {
     }
 
     function btoa(data: unknown): string {
+        if (arguments.length === 0) {
+            throw new TypeError('The "data" argument must be specified');
+        }
         const str = String(data);
         const bytes = new Uint8Array(str.length);
         for (let i = 0; i < str.length; i++) {
