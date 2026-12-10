@@ -128,8 +128,9 @@ export const queryResultTool = makeAgentSessionMcpTool({
             }
             const output = 'data' in run.value ? run.value.data : null;
 
-            // The output is stored as a result of its own, so the agent can run code over it in turn. One over the
-            // stored limit is rejected, since returning it in full is what the agent asked nango_query_result to avoid.
+            // The output is what the agent asked for, so it is never truncated: a truncated one would only send the
+            // agent back here for the same output. It is stored as a result of its own, so the agent can run code
+            // over it in turn, and one over the stored limit is rejected.
             const stored = await storeResult({
                 environmentId: environment.id,
                 plan,
@@ -137,7 +138,8 @@ export const queryResultTool = makeAgentSessionMcpTool({
                 connection,
                 toolName: 'nango_query_result',
                 data: output,
-                logOperationId: logCtx.id
+                logOperationId: logCtx.id,
+                returnInFull: true
             });
             if (stored.kind === 'over_stored_limit') {
                 const limit = formatMegabytes(envs.AGENT_SESSION_RESULT_STORED_MAX_BYTES);
