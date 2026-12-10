@@ -1,0 +1,93 @@
+---
+title: 'Bundle'
+sidebarTitle: 'Bundle'
+description: 'Integrate your application with the Bundle API'
+---
+
+## 🚀 Quickstart
+
+Connect to Bundle with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to [Integrations](https://app.nango.dev/dev/integrations) -> _Configure New Integration_ -> _Bundle_.
+    </Step>
+    <Step title="Authorize Bundle">
+    Go to [Connections](https://app.nango.dev/dev/connections) -> _Add Test Connection_ -> _Authorize_, then log in to Bundle and choose the workspace to install your app in. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step title="Call the Bundle API">
+    Let's make your first request to the Bundle API (list the channels your app can see, which needs the `channels:read` scope). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), [integration ID](https://app.nango.dev/dev/integrations), and [connection ID](https://app.nango.dev/dev/connections):
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/api/conversations.list" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/api/conversations.list',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+
+    </Tabs>
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the [Logs](https://app.nango.dev/dev/logs) tab in Nango to inspect requests.
+    </Step>
+
+    <Step title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+
+        To obtain your own credentials, follow the setup guide linked below.
+    </Step>
+</Steps>
+
+## 📚 Bundle Integration Guides
+
+Nango-maintained guides for common use cases.
+
+- [How to register your own Bundle OAuth app](/api-integrations/bundle/how-to-register-your-own-bundle-oauth-app)  
+  Create an app in Bundle and obtain the client ID and secret to connect it to Nango
+
+Official docs: [Bundle API reference (OpenAPI)](https://app.bundle.direct/v1/openapi.json)
+
+## API gotchas
+
+- Bundle apps follow Slack's app model. Authorizing installs your app in one Bundle workspace and returns a bot token (`bxb-…`) for the app's bot user in that workspace. The token doesn't expire, so there is no refresh token. Nango stores the workspace ID as `team.id` and the bot user ID as `bot_user_id` in the connection metadata.
+- The bot token calls two APIs on the same host:
+  - The Web API at `/api/<method>`, with Slack's method names and shapes: `chat.postMessage`, `chat.update`, `conversations.list`, `conversations.history`, `users.info`, `reactions.add`, `views.*`, `auth.test` and `auth.revoke`. Arguments can be sent as JSON, form fields or query parameters.
+  - The Sales (CRM) REST API at `/v1/w/{workspace_id}/crm/...`, with the `crm:read` and `crm:write` scopes. Use the `team.id` from the connection metadata as `workspace_id`. Other `/v1` routes don't accept bot tokens.
+- Like Slack, the Web API answers HTTP 200 with `{ "ok": false, "error": "..." }` for most errors. Check `ok` in the response body, not only the status code. A missing scope returns `missing_scope` with `needed` and `provided`.
+- Scopes use Slack's names and are separated by commas: `chat:write`, `channels:read`, `channels:history`, `users:read`, `reactions:write`, `reactions:read`, `commands`, `groups:read`, `groups:history`, `im:history`, `mpim:history`, `app_mentions:read`, `crm:read` and `crm:write`. You can only request scopes that are enabled on your app in Bundle.
+- Only workspace owners and admins can install an app.
+- A bot joins a public channel the first time it posts there. Private conversations need the bot invited first, otherwise the answer is `not_in_channel`.
+- Each app has its own rate limits per method: writes allow a burst of 20, then 60 a minute; reads a burst of 50, then 100 a minute. Past that, Bundle answers HTTP 429 with a `Retry-After` header, which Nango respects.
+
+## 🧩 Pre-built syncs & tools for Bundle
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/bundle/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---

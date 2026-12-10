@@ -8085,6 +8085,29 @@ bullhorn:
             secret: true
             doc_section: '#step-1-obtain-your-api-credentials'
 
+bundle:
+    display_name: Bundle
+    categories:
+        - communication
+        - productivity
+        - crm
+    auth_mode: OAUTH2
+    authorization_url: https://app.bundle.direct/oauth/authorize
+    token_url: https://app.bundle.direct/api/oauth.v2.access
+    scope_separator: ','
+    disable_pkce: true
+    token_response_metadata:
+        - bot_user_id
+        - app_id
+        - team.id
+    proxy:
+        base_url: https://app.bundle.direct
+        retry:
+            after:
+                - 'retry-after'
+    docs: https://nango.dev/docs/api-integrations/bundle
+    setup_guide_url: https://nango.dev/docs/api-integrations/bundle/how-to-register-your-own-bundle-oauth-app
+
 bunnycdn:
     display_name: bunny.net
     categories:
