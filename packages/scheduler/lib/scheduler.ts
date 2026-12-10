@@ -296,17 +296,15 @@ export class Scheduler {
         if (createResult.isErr()) {
             return { result: Err(createResult.error), events: [] };
         }
-        const { debounced } = createResult.value;
-        if (debounced) {
-            return { result: Ok({ task: debounced, debounced: true }), events: [] };
-        }
-        const task = createResult.value.created;
+        const { task, debounced, discarded } = createResult.value;
         if (!task) {
-            const events = createResult.value.discarded
+            const events = discarded
                 .filter((d) => d.reason === 'capped')
                 .map((d): SchedulerEvent => ({ type: 'task_dropped', groupKey: d.props.groupKey, count: 1, reason: 'task_cap' }));
-            const discarded = createResult.value.discarded[0];
-            return { result: Err(discarded?.error ?? new Error(`Failed to create task '${taskProps.name}'`)), events };
+            return { result: Err(discarded[0]?.error ?? new Error(`Failed to create task '${taskProps.name}'`)), events };
+        }
+        if (debounced) {
+            return { result: Ok({ task, debounced: true }), events: [] };
         }
         if (task.scheduleId) {
             const scheduleRes = await schedules.setLastScheduledTask(trx, [{ id: task.scheduleId, taskId: task.id, taskState: task.state }]);
