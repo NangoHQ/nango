@@ -831,7 +831,7 @@ export function isDuplicateTaskNameClientError(err: unknown): boolean {
     return error.name === 'duplicate_task_name';
 }
 
-// A repeated call returns the result of the task that holds the key. An asynchronous execution has no result to return yet,
+// A debounced call returns the result of the task that holds the key. An asynchronous execution has no result to return yet,
 // and each retry is a new task that the key does not follow.
 function debounceNotSupported({
     debounce,

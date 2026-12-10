@@ -157,12 +157,12 @@ describe('immediate routes', () => {
         const debounce = { key: 'debounce-key', ttlMs: 60_000 };
         const spy = (metricsSpy = vi.spyOn(metrics, 'increment').mockImplementation(() => {}));
 
-        const response = await post('/v1/immediate', { ...buildTask('repeat'), debounce });
+        const response = await post('/v1/immediate', { ...buildTask('debounced'), debounce });
 
         expect(response.status).toBe(200);
         expect(spy).toHaveBeenCalledExactlyOnceWith(metrics.Types.ORCH_TASKS_DEBOUNCED, 1, { primitive: 'action' });
         await expect(response.json()).resolves.toStrictEqual({ taskId: 'task-first', retryKey: 'retry-first', debounced: true });
-        expect(immediate).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ name: 'repeat' }), { debounce });
+        expect(immediate).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ name: 'debounced' }), { debounce });
     });
 
     it.each([

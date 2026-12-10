@@ -247,10 +247,10 @@ describe('OrchestratorClient', async () => {
             });
 
             const first = (await client.immediate(request())).unwrap();
-            const repeat = (await client.immediate(request())).unwrap();
+            const second = (await client.immediate(request())).unwrap();
 
             expect(first.debounced).toBe(false);
-            expect(repeat).toStrictEqual({ taskId: first.taskId, retryKey: first.retryKey, debounced: true });
+            expect(second).toStrictEqual({ taskId: first.taskId, retryKey: first.retryKey, debounced: true });
             const tasks = (await scheduler.searchTasks({ groupKey })).unwrap();
             expect(tasks.map((task) => task.id)).toStrictEqual([first.taskId]);
         });
@@ -292,7 +292,7 @@ describe('OrchestratorClient', async () => {
         it.each([
             { outcome: 'output', succeeds: true },
             { outcome: 'error', succeeds: false }
-        ])('should return the $outcome of the first call when the debounce key is repeated', async ({ succeeds }) => {
+        ])('should return the $outcome of the first call when the debounce key was already used', async ({ succeeds }) => {
             const groupKey = nanoid();
             const debounce = { key: nanoid(), ttlMs: 60_000 };
             const result = { count: 9 };
@@ -319,17 +319,17 @@ describe('OrchestratorClient', async () => {
                 });
             try {
                 const first = await execute();
-                const repeat = await execute();
+                const second = await execute();
 
                 if (succeeds) {
                     const { completedAt } = first.unwrap();
                     expect(first.unwrap()).toStrictEqual({ output: result, debounced: false, completedAt: expect.any(String) });
-                    expect(repeat.unwrap()).toStrictEqual({ output: result, debounced: true, completedAt });
+                    expect(second.unwrap()).toStrictEqual({ output: result, debounced: true, completedAt });
                 } else {
                     const completedAt = first.isErr() && first.error.completedAt;
                     expect(first.isErr() && first.error).toMatchObject({ name: 'task_failed_error', payload: result, debounced: false });
                     expect(completedAt).toEqual(expect.any(String));
-                    expect(repeat.isErr() && repeat.error).toMatchObject({ name: 'task_failed_error', payload: result, debounced: true, completedAt });
+                    expect(second.isErr() && second.error).toMatchObject({ name: 'task_failed_error', payload: result, debounced: true, completedAt });
                 }
                 expect(processed.size).toBe(1);
             } finally {
