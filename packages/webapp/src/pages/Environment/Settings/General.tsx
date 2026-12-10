@@ -2,20 +2,10 @@ import { TriangleAlert } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import {
-    Alert,
-    AlertDescription,
-    CopyButton,
-    Field,
-    FieldError,
-    InlineCode,
-    Input,
-    InputGroup,
-    InputGroupAddon,
-    InputGroupInput
-} from '@nangohq/design-system';
+import { Alert, AlertDescription, Field, FieldError, InlineCode, Input } from '@nangohq/design-system';
 
 import { ConditionalTooltip } from '@/components/patterns/ConditionalTooltip';
+import { CopyInput } from '@/components/patterns/CopyInput';
 import { PermissionGate } from '@/components/patterns/PermissionGate';
 import { Switch } from '@/components/ui/Switch';
 import { useConfirmDialog } from '@/hooks/useConfirmDialog';
@@ -145,12 +135,7 @@ export const General: React.FC = () => {
                 </SettingsRow>
 
                 <SettingsRow label="Environment ID" htmlFor="env-id">
-                    <InputGroup>
-                        <InputGroupInput id="env-id" mono value={environment?.uuid ?? ''} readOnly />
-                        <InputGroupAddon align="inline-end">
-                            <CopyButton value={environment?.uuid ?? ''} />
-                        </InputGroupAddon>
-                    </InputGroup>
+                    <CopyInput id="env-id" mono value={environment?.uuid ?? ''} copyLabel="Copy environment ID" />
                 </SettingsRow>
 
                 <SettingsRow label="Production" description="Limits what non-admin roles can see and change.">

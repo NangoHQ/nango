@@ -2,23 +2,9 @@ import { ArrowRight, ChevronRight, CircleCheck, Copy, KeyRound, Plus, Trash2 } f
 import { useEffect, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 
-import {
-    Alert,
-    AlertDescription,
-    Button,
-    CopyButton,
-    copyText,
-    Field,
-    FieldError,
-    InlineCode,
-    Input,
-    InputGroup,
-    InputGroupAddon,
-    InputGroupInput,
-    LinkButton,
-    SecretInput
-} from '@nangohq/design-system';
+import { Alert, AlertDescription, Button, CopyButton, copyText, Field, FieldError, InlineCode, Input, LinkButton, SecretInput } from '@nangohq/design-system';
 
+import { CopyInput } from '@/components/patterns/CopyInput';
 import { DestructiveActionModal } from '@/components/patterns/DestructiveActionModal';
 import { PERMISSION_DENIED_REASON } from '@/components/patterns/PermissionGate';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/Select';
@@ -210,12 +196,7 @@ const KeyPage: React.FC<KeyPageProps> = ({ apiKey, env, onBack, canReadSecret, c
                     </Field>
                 </SettingsRow>
                 <SettingsRow label="Key ID" htmlFor="key-id">
-                    <InputGroup>
-                        <InputGroupInput id="key-id" mono value={apiKey.uuid} readOnly />
-                        <InputGroupAddon align="inline-end">
-                            <CopyButton value={apiKey.uuid} />
-                        </InputGroupAddon>
-                    </InputGroup>
+                    <CopyInput id="key-id" mono value={apiKey.uuid} copyLabel="Copy key ID" />
                 </SettingsRow>
                 <SettingsRow label="API key" htmlFor="key-secret">
                     <SecretInput id="key-secret" value={apiKey.secret} canReveal={canReadSecret} disabledReason={PERMISSION_DENIED_REASON} />
@@ -308,12 +289,7 @@ const CreatedKeyPage: React.FC<{ apiKey: ApiKeyListItem; env: string; onDone: ()
                     <label htmlFor="key-env-line" className="type-text-medium-sm text-text-default">
                         Add to your <InlineCode>.env</InlineCode>
                     </label>
-                    <InputGroup>
-                        <InputGroupInput id="key-env-line" mono value={envLine} readOnly />
-                        <InputGroupAddon align="inline-end">
-                            <CopyButton value={envLine} />
-                        </InputGroupAddon>
-                    </InputGroup>
+                    <CopyInput id="key-env-line" mono value={envLine} copyLabel="Copy .env line" />
                     <div>
                         <LinkButton
                             size="sm"

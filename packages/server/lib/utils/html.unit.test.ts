@@ -144,4 +144,16 @@ describe('authHtml', () => {
             expect(error.getSentHtml()).toContain('nango_oauth_callback_ack');
         });
     });
+
+    it('shows no Nango branding on success or error', () => {
+        const success = createMockRes();
+        authHtml({ res: success.res });
+        const error = createMockRes();
+        authHtml({ res: error.res, error: 'failed' });
+
+        for (const html of [success.getSentHtml(), error.getSentHtml()]) {
+            const markup = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)[\s\S]*?<\/\1>/g, '');
+            expect(markup).not.toMatch(/\bNango\b/);
+        }
+    });
 });
