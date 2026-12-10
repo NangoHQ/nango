@@ -303,7 +303,7 @@ interface LockedDebounceKey {
     expired: boolean;
 }
 
-// The key's row stays locked until the surrounding transaction ends, so the caller must insert the task in that same transaction.
+// The debounce key's row stays locked until the surrounding transaction ends, so the caller must insert the task in that same transaction.
 async function claimDebounceKey(
     trx: knex.Knex,
     { debounce, taskId }: { debounce: TaskDebounceOptions; taskId: string }
@@ -326,12 +326,13 @@ async function claimDebounceKey(
             `SELECT task_id, expires_at < NOW() AS expired FROM ${DEBOUNCE_KEYS_TABLE} WHERE key = ? FOR UPDATE`,
             [debounce.key]
         );
-        // No row means the cleaning daemon deleted the key after the ignored insert.
+        // No row means the cleaning daemon deleted the debounce key between the two statements above. This is rare, so the extra statement almost never runs.
         const current = rows[0] ?? (await insertOrLockDebounceKey(trx, { debounce, taskId }));
         if (current.task_id === taskId) {
             return Ok({ claimed: true });
         }
 
+        // The debounce key is taken over when its TTL has passed, or when its task was deleted and there is nothing left to return.
         const [holder] = await trx.from<DBTask>(TASKS_TABLE).where('id', current.task_id).select<DBTask[]>('*');
         if (holder && !current.expired) {
             return Ok({ claimed: false, holder: DbTask.from(holder) });
@@ -344,7 +345,7 @@ async function claimDebounceKey(
     }
 }
 
-// In one statement, either inserts the key for `taskId` or locks the row that already has the key, so the row cannot be deleted in between.
+// In one statement, either inserts the debounce key for `taskId` or locks the row that already has it, so the row cannot be deleted in between.
 async function insertOrLockDebounceKey(trx: knex.Knex, { debounce, taskId }: { debounce: TaskDebounceOptions; taskId: string }): Promise<LockedDebounceKey> {
     const { rows } = await trx.raw<{ rows: [LockedDebounceKey] }>(
         `INSERT INTO ${DEBOUNCE_KEYS_TABLE} (key, task_id, expires_at)
