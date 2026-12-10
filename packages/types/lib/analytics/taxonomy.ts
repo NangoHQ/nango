@@ -58,6 +58,7 @@ export interface AnalyticsActions {
     click: 'A UI element was clicked';
     submit: 'A form or request was sent';
     create: 'A new thing was created, or a creation attempt finished. Include `is_success` when failures are tracked';
+    authorize: "Someone's credentials were checked to connect them, by any flow. Always carries `is_success`";
     view: 'A page or item was seen';
     add: 'Something was added to an existing thing';
     invite: 'Someone was invited';

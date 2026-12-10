@@ -129,7 +129,8 @@ export const CredentialField: React.FC<{
     field: ResolvedField;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     control: Control<any>;
-}> = ({ field, control }) => {
+    onBlur?: (name: string) => void;
+}> = ({ field, control, onBlur }) => {
     const { t } = useI18n();
     const id = useId();
     const descriptionId = `${id}-description`;
@@ -154,7 +155,19 @@ export const CredentialField: React.FC<{
                             <FieldLabel htmlFor={id}>{field.label}</FieldLabel>
                             {field.optional && <span className="text-ds-xs leading-ds-normal text-text-secondary">{t('go.optional')}</span>}
                         </div>
-                        <FieldControl describedBy={describedBy} field={field} id={id} input={input} invalid={Boolean(fieldState.error)} />
+                        <FieldControl
+                            describedBy={describedBy}
+                            field={field}
+                            id={id}
+                            input={{
+                                ...input,
+                                onBlur: () => {
+                                    input.onBlur();
+                                    onBlur?.(field.name);
+                                }
+                            }}
+                            invalid={Boolean(fieldState.error)}
+                        />
                         {field.description && <FieldDescription id={descriptionId}>{field.description}</FieldDescription>}
                         {field.mode === 'readonly' && (
                             <span className="sr-only" id={readOnlyId}>

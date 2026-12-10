@@ -157,9 +157,10 @@ export type PostPublicConnectTelemetry = ApiEndpoint<{
             | 'click:finish'
             | 'click:outside'
             | 'popup:blocked_by_browser'
-            | 'popup:closed_early';
+            | 'popup:closed_early'
+            | 'view:invalid_field';
         timestamp: Date;
-        dimensions?: { integration?: string | undefined } | undefined;
+        dimensions?: { integration?: string | undefined; field?: string | undefined } | undefined;
     };
     // We use sendBeacon, it expects no response
     Success: never;

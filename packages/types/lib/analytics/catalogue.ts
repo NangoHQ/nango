@@ -41,6 +41,15 @@ const toolCallResult = {
     call_duration_ms: z.number().optional()
 };
 
+/** Only calls that can return a stored result carry these, so tool search does not. */
+const storedResult = {
+    // Set when the agent got an id for the result. A later nango_query_result call carries it as queried_result_id. A small result is
+    // written after the call returns, so its id does not confirm the write. nango.agentSession.results.stored counts failed writes.
+    result_id: z.string().optional(),
+    is_result_truncated: z.boolean().optional(),
+    full_result_size_bytes: z.number().optional()
+};
+
 const toolList = z.object({ tools: z.array(z.string()) });
 const integrationPolicy = z.union([z.literal('*'), z.object({ allow: z.union([z.literal('*'), toolList]).optional(), deny: toolList.optional() })]);
 const toolset = z.union([z.literal('*'), z.record(z.string(), integrationPolicy)]);
@@ -377,6 +386,26 @@ export const analyticsEventCatalogue = defineCatalogue({
         ])
     },
 
+    'connections:connection_authorize': {
+        surface: 'server',
+        insight: 'Which integrations fail to connect and why, across every flow: Connect UI, the API and the dashboard',
+        fires: 'When a connection attempt ends, for the auth modes the onboarding pipeline adds (API key, basic, JWT, two-step, signature, OAuth 1/2, client credentials, MCP OAuth): a credentials request answers, an OAuth flow fails to start or its callback finishes, or Connect UI rejects a field for its format',
+        properties: z.object({
+            ...outcome,
+            provider: z.string(),
+            auth_mode: z.string(),
+            // Left out when Connect UI rejects a field, since no request was sent
+            http_status: z.number().optional(),
+            is_connect_session: z.boolean(),
+            // Left out on OAuth callbacks, which can't tell a reconnect from a new connection when they fail
+            is_reconnect: z.boolean().optional(),
+            // How the provider's credentials are checked, to tell a rejected verification script from a rejected verification endpoint
+            verification_method: z.enum(['script', 'endpoint', 'none']),
+            // The field Connect UI rejected for its format, such as `credentials.apiKey`. Never its value
+            field_name: z.string().optional()
+        })
+    },
+
     'connections:connection_delete': {
         surface: 'server',
         insight: 'How many accounts manage connections from the dashboard each week',
@@ -677,12 +706,13 @@ export const analyticsEventCatalogue = defineCatalogue({
     'agents:tool_call_complete': {
         surface: 'server',
         insight:
-            'Which tools do agents call most, which fail most often and whether a failing function is ours or one the customer wrote, which return large results or run slowly, and what the agent was trying to get done with each call',
+            'Which tools do agents call most, which fail most often and whether a failing function is ours or one the customer wrote, which return large results or run slowly, what the agent was trying to get done with each call, and how often agents query the results that were too large to return',
         fires: 'When a tool call in an agent session returns',
         properties: z.object({
             ...agentSession,
             ...outcome,
             ...toolCallResult,
+            ...storedResult,
             tool_name: z.string().optional(),
             meta_tool: stringOf<AgentSessionMetaTool>().optional(),
             is_pinned: z.boolean().optional(),
@@ -695,7 +725,14 @@ export const analyticsEventCatalogue = defineCatalogue({
             function_version: z.string().optional(),
             invalid_arguments: z.string().optional(),
             goal: z.string().optional(),
-            intent: z.string().optional()
+            intent: z.string().optional(),
+            // nango_query_result only. The code itself is never sent.
+            queried_result_id: z.string().optional(),
+            // The queried result's full size and what its call returned in its place, so a query's saving reads off its own event.
+            queried_result_full_size_bytes: z.number().optional(),
+            queried_result_returned_size_bytes: z.number().optional(),
+            code_length: z.number().optional(),
+            run_duration_ms: z.number().optional()
         })
     },
     'agents:proxy_request_complete': {
@@ -707,6 +744,7 @@ export const analyticsEventCatalogue = defineCatalogue({
             meta_tool: z.literal('nango_proxy'),
             ...outcome,
             ...toolCallResult,
+            ...storedResult,
             integration_id: z.string().optional(),
             http_method: stringOf<HTTP_METHOD>().optional(),
             endpoint: z.string().optional(),

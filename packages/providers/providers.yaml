@@ -209,6 +209,81 @@
             order: 1
             doc_section: '#step-1-find-your-3cx-domain'
 
+3dexperience:
+    display_name: Dassault 3DEXPERIENCE
+    categories:
+        - other
+    auth_mode: BASIC
+    proxy:
+        base_url: https://${connectionConfig.hostname}
+        connection_config:
+            tenant: ${connectionConfig.tenant}
+    docs: https://nango.dev/docs/api-integrations/3dexperience
+    docs_connect: https://nango.dev/docs/api-integrations/3dexperience/connect
+    connection_config:
+        hostname:
+            type: string
+            title: 3DSpace Host
+            description: Your tenant's 3DSpace service host.
+            format: hostname
+            prefix: https://
+            example: r1234567890123-eu1-space.3dexperience.3ds.com
+            order: 1
+            doc_section: '#step-2-find-your-3dspace-host-and-tenant-id'
+        tenant:
+            type: string
+            title: Tenant ID
+            description: Your 3DEXPERIENCE tenant ID.
+            example: R1234567890123
+            order: 2
+            doc_section: '#step-2-find-your-3dspace-host-and-tenant-id'
+    credentials:
+        username:
+            type: string
+            title: Agent ID
+            description: The Agent ID generated in the Agent Management widget.
+            secret: true
+            example: 7b2e****************************c41a
+            doc_section: '#step-1-create-an-agent'
+        password:
+            type: string
+            title: Agent Password
+            description: The Agent Password shown once when the agent is generated.
+            secret: true
+            example: Qp4w****************Jm8z
+            doc_section: '#step-1-create-an-agent'
+
+7shifts:
+    display_name: 7shifts
+    categories:
+        - hr
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.7shifts.com
+        headers:
+            authorization: Bearer ${apiKey}
+            x-api-version: ${connectionConfig.version} || 2026-01-01
+        verification:
+            method: GET
+            endpoints:
+                - /v2/whoami
+    docs: https://nango.dev/docs/api-integrations/7shifts
+    docs_connect: https://nango.dev/docs/api-integrations/7shifts/connect
+    connection_config:
+        version:
+            type: string
+            title: ''
+            description: ''
+            automated: true
+    credentials:
+        apiKey:
+            type: string
+            title: Access Token
+            description: Your 7shifts access token
+            pattern: '^[0-9a-f]{72}$'
+            example: 4e1b****************9d03
+            doc_section: '#step-1-create-an-access-token'
+
 8x8:
     display_name: 8x8
     categories:
@@ -455,6 +530,7 @@ activetrail:
 
 acuity-scheduling:
     display_name: Acuity Scheduling
+    nango_managed_app: true
     categories:
         - productivity
     auth_mode: OAUTH2
@@ -1712,6 +1788,7 @@ airparser:
 
 airtable:
     display_name: Airtable
+    nango_managed_app: true
     categories:
         - popular
         - productivity
@@ -2110,6 +2187,37 @@ arcmira:
             example: arc_sk_odsm********************************************************8r0d
             doc_section: '#step-1-create-an-api-key'
 
+argo-cd:
+    display_name: Argo CD
+    categories:
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://${connectionConfig.hostname}/api
+        headers:
+            authorization: Bearer ${apiKey}
+    credentials_verification_script: argoCdCredentialsVerification
+    docs: https://nango.dev/docs/api-integrations/argo-cd
+    docs_connect: https://nango.dev/docs/api-integrations/argo-cd/connect
+    connection_config:
+        hostname:
+            type: string
+            title: Argo CD Server Host
+            description: The host of your Argo CD server, with the port and root path if it uses them.
+            pattern: '^[a-zA-Z0-9.-]+(:[0-9]+)?(/[A-Za-z0-9._~-]+)*$'
+            prefix: https://
+            example: argocd.example.com
+            doc_section: '#step-1-find-your-argo-cd-server-host'
+            order: 1
+    credentials:
+        apiKey:
+            type: string
+            title: API Token
+            description: An Argo CD account or project role token.
+            pattern: '^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$'
+            example: eyJh****************q7Zm
+            doc_section: '#step-2-generate-an-api-token'
+
 ascora:
     display_name: Ascora
     categories:
@@ -2230,6 +2338,30 @@ atlassian-mcp:
         headers:
             accept: application/json,text/event-stream
     docs: https://nango.dev/docs/api-integrations/atlassian-mcp
+
+augment-code:
+    display_name: Augment Code
+    categories:
+        - dev-tools
+        - analytics
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.augmentcode.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /analytics/v0/dau-count
+    docs: https://nango.dev/docs/api-integrations/augment-code
+    docs_connect: https://nango.dev/docs/api-integrations/augment-code/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Token
+            description: Your Augment service account API token.
+            example: a7Kq************************x2Wd
+            doc_section: '#step-1-create-a-service-account-api-token'
 
 autobound:
     display_name: Autobound
@@ -3713,6 +3845,7 @@ arcsite:
 
 asana:
     display_name: Asana
+    nango_managed_app: true
     categories:
         - productivity
         - ticketing
@@ -5227,6 +5360,7 @@ azure-blob-storage:
     categories:
         - storage
     display_name: Azure Blob Storage
+    nango_managed_app: true
     alias: microsoft
     webhook_routing_script: ''
     webhook_user_defined_secret: false
@@ -5509,6 +5643,7 @@ bart:
 
 basecamp:
     display_name: Basecamp
+    nango_managed_app: true
     categories:
         - productivity
     auth_mode: OAUTH2
@@ -6325,6 +6460,7 @@ billit:
 
 bing-webmasters:
     display_name: Bing Webmasters
+    nango_managed_app: true
     categories:
         - dev-tools
     auth_mode: OAUTH2
@@ -6344,6 +6480,7 @@ bing-webmasters:
 
 bitbucket:
     display_name: Bitbucket
+    nango_managed_app: true
     categories:
         - dev-tools
     auth_mode: OAUTH2
@@ -6517,6 +6654,7 @@ bird:
 
 boldsign:
     display_name: BoldSign
+    nango_managed_app: true
     categories:
         - legal
     auth_mode: OAUTH2
@@ -6829,6 +6967,7 @@ bouncer:
 
 box:
     display_name: Box
+    nango_managed_app: true
     categories:
         - knowledge-base
         - storage
@@ -8112,6 +8251,7 @@ cal-com-v2:
 
 cal-com-oauth:
     display_name: Cal.com (OAuth)
+    nango_managed_app: true
     categories:
         - productivity
     auth_mode: OAUTH2
@@ -8161,6 +8301,7 @@ calendarhero:
 
 calendly:
     display_name: Calendly
+    nango_managed_app: true
     categories:
         - productivity
     auth_mode: OAUTH2
@@ -9353,10 +9494,13 @@ checkbox:
         hostname:
             type: string
             title: Environment
-            description: The Checkbox environment to connect to. Production or sandbox.
+            description: The Checkbox region your account is in, or sandbox.
             format: hostname
             enum:
                 - app.checkbox.ai
+                - eu.checkbox.ai
+                - us.checkbox.ai
+                - sg.checkbox.ai
                 - sandbox.checkbox-app.com
             order: 1
             doc_section: '#step-1-choose-your-environment'
@@ -10075,6 +10219,7 @@ clicksend:
 
 clickup:
     display_name: ClickUp
+    nango_managed_app: true
     categories:
         - productivity
         - ticketing
@@ -10650,6 +10795,7 @@ clover:
 
 close:
     display_name: Close
+    nango_managed_app: true
     categories:
         - crm
     auth_mode: OAUTH2
@@ -11906,6 +12052,7 @@ configcat:
 
 confluence:
     display_name: Confluence
+    nango_managed_app: true
     categories:
         - knowledge-base
         - popular
@@ -11981,6 +12128,7 @@ confluence-data-center:
 
 contentful:
     display_name: Contentful
+    nango_managed_app: true
     categories:
         - dev-tools
         - design
@@ -13975,6 +14123,7 @@ discolike:
 
 discord:
     display_name: Discord
+    nango_managed_app: true
     categories:
         - gaming
         - social
@@ -15112,6 +15261,36 @@ draftable:
             example: r4ve************************8kw2
             doc_section: '#step-1-copy-your-auth-token'
 
+dream-workforce-mcp:
+    display_name: Dream Workforce (MCP)
+    categories:
+        - mcp
+    auth_mode: MCP_OAUTH2
+    client_registration: dynamic
+    authorization_url: https://apiv2.usedream.ai/authorize
+    token_url: https://apiv2.usedream.ai/token
+    registration_url: https://apiv2.usedream.ai/register
+    token_request_auth_method: none
+    authorization_params:
+        response_type: code
+        resource: https://apiv2.usedream.ai/mcp
+    registration_params:
+        response_types:
+            - code
+        grant_types:
+            - authorization_code
+            - refresh_token
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    mcp_endpoint: /mcp
+    proxy:
+        base_url: https://apiv2.usedream.ai
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/dream-workforce-mcp
+
 dreamstudio:
     display_name: DreamStudio (Stability AI)
     categories:
@@ -16101,7 +16280,11 @@ elevenlabs:
                 content-type: application/json
             endpoints:
                 - /v1/user
+    webhook_routing_script: elevenLabsWebhookRouting
+    webhook_allowed_query_params:
+        - nangoConnectionId
     docs: https://nango.dev/docs/api-integrations/elevenlabs
+    docs_connect: https://nango.dev/docs/api-integrations/elevenlabs/connect
     credentials:
         apiKey:
             type: string
@@ -16957,6 +17140,7 @@ evenium:
 
 eventbrite:
     display_name: Eventbrite
+    nango_managed_app: true
     categories:
         - marketing
     auth_mode: OAUTH2
@@ -17213,6 +17397,7 @@ exchangerate-api:
 
 exist:
     display_name: Exist
+    nango_managed_app: true
     categories:
         - other
     auth_mode: OAUTH2
@@ -17537,6 +17722,7 @@ fairing:
 
 facebook:
     display_name: Facebook
+    nango_managed_app: true
     categories:
         - marketing
         - social
@@ -19104,7 +19290,11 @@ fireflies:
                 content-type: application/json
             endpoints:
                 - /graphql?query=%7B__schema%7Btypes%7Bname%7D%7D%7D
+    webhook_routing_script: firefliesWebhookRouting
+    webhook_allowed_query_params:
+        - nangoConnectionId
     docs: https://nango.dev/docs/api-integrations/fireflies
+    docs_connect: https://nango.dev/docs/api-integrations/fireflies/connect
     credentials:
         apiKey:
             type: string
@@ -20669,6 +20859,7 @@ guru-scim:
 
 github:
     display_name: GitHub (User OAuth)
+    nango_managed_app: true
     categories:
         - dev-tools
         - support
@@ -20696,6 +20887,7 @@ github:
 
 github-app:
     display_name: GitHub (App)
+    nango_managed_app: true
     categories:
         - dev-tools
         - popular
@@ -20725,6 +20917,7 @@ github-app:
 
 github-app-oauth:
     display_name: GitHub (App OAuth)
+    nango_managed_app: false
     categories:
         - dev-tools
         - ticketing
@@ -20802,6 +20995,7 @@ github-pat:
 
 gitlab:
     display_name: GitLab
+    nango_managed_app: true
     categories:
         - dev-tools
         - ticketing
@@ -20862,6 +21056,7 @@ gitlab-pat:
 gitlab-group-token:
     alias: gitlab
     display_name: GitLab (Group Access Token)
+    nango_managed_app: false
     auth_mode: API_KEY
     proxy:
         base_url: https://${connectionConfig.hostname}
@@ -21290,6 +21485,7 @@ google-analytics:
 
 google-bigquery:
     display_name: Google BigQuery
+    nango_managed_app: true
     categories:
         - productivity
     alias: google
@@ -21300,6 +21496,7 @@ google-bigquery:
 
 google-calendar:
     display_name: Google Calendar
+    nango_managed_app: true
     categories:
         - popular
         - productivity
@@ -21326,6 +21523,7 @@ google-calendar:
 
 google-calendar-mcp:
     display_name: Google Calendar (MCP)
+    nango_managed_app: true
     categories:
         - popular
         - productivity
@@ -21341,6 +21539,7 @@ google-calendar-mcp:
 
 google-contacts:
     display_name: Google Contacts
+    nango_managed_app: true
     categories:
         - productivity
     alias: google
@@ -21371,6 +21570,7 @@ google-docs:
 
 google-mail:
     display_name: Gmail
+    nango_managed_app: true
     categories:
         - popular
         - productivity
@@ -21405,6 +21605,7 @@ google-maps:
 
 google-search-console:
     display_name: Google Search Console
+    nango_managed_app: true
     alias: google
     categories:
         - productivity
@@ -21415,6 +21616,7 @@ google-search-console:
 
 google-sheet:
     display_name: Google Sheets
+    nango_managed_app: true
     categories:
         - productivity
     alias: google
@@ -21425,6 +21627,7 @@ google-sheet:
 
 google-slides:
     display_name: Google Slides
+    nango_managed_app: true
     categories:
         - productivity
     alias: google
@@ -21435,6 +21638,7 @@ google-slides:
 
 google-drive:
     display_name: Google Drive
+    nango_managed_app: true
     categories:
         - knowledge-base
         - popular
@@ -21467,6 +21671,7 @@ google-health:
 
 google-tasks:
     display_name: Google Tasks
+    nango_managed_app: true
     categories:
         - productivity
     alias: google
@@ -21477,6 +21682,7 @@ google-tasks:
 
 google-meet:
     display_name: Google Meet
+    nango_managed_app: true
     categories:
         - communication
         - productivity
@@ -21488,6 +21694,7 @@ google-meet:
 
 google-ads:
     display_name: Google Ads
+    nango_managed_app: true
     categories:
         - marketing
     alias: google
@@ -21516,6 +21723,7 @@ google-ads:
 
 google-play:
     display_name: Google Play
+    nango_managed_app: true
     categories:
         - dev-tools
     auth_mode: OAUTH2
@@ -22187,6 +22395,7 @@ groqcloud:
 
 gumroad:
     display_name: Gumroad
+    nango_managed_app: true
     categories:
         - design
         - e-commerce
@@ -23393,6 +23602,7 @@ hub-planner:
 
 hubspot:
     display_name: HubSpot
+    nango_managed_app: true
     categories:
         - marketing
         - support
@@ -23445,6 +23655,7 @@ hubspot-mcp:
 
 hubstaff:
     display_name: Hubstaff
+    nango_managed_app: true
     categories:
         - hr
         - productivity
@@ -24522,6 +24733,7 @@ inteliquent:
 
 intercom:
     display_name: Intercom
+    nango_managed_app: true
     categories:
         - marketing
         - popular
@@ -24910,6 +25122,7 @@ jiminny:
 
 jira:
     display_name: Jira (OAuth)
+    nango_managed_app: true
     categories:
         - popular
         - productivity
@@ -25324,6 +25537,7 @@ judgeme:
 
 judgeme-oauth:
     display_name: Judge.me (OAuth)
+    nango_managed_app: true
     categories:
         - e-commerce
         - marketing
@@ -26575,6 +26789,7 @@ line-yahoo-ads:
 
 linear:
     display_name: Linear
+    nango_managed_app: true
     categories:
         - popular
         - productivity
@@ -26645,6 +26860,7 @@ linkedin:
 
 linkhut:
     display_name: LinkHut
+    nango_managed_app: true
     categories:
         - social
     auth_mode: OAUTH2
@@ -27472,6 +27688,7 @@ mailgun:
 
 mailchimp:
     display_name: Mailchimp
+    nango_managed_app: true
     categories:
         - marketing
         - surveys
@@ -28149,6 +28366,7 @@ mercury-api-key:
 
 meta-marketing-api:
     display_name: Meta Marketing API
+    nango_managed_app: false
     categories:
         - marketing
     alias: facebook
@@ -28202,6 +28420,7 @@ mezmo:
 
 microsoft:
     display_name: Microsoft
+    nango_managed_app: true
     auth_mode: OAUTH2
     categories:
         - communication
@@ -28370,6 +28589,7 @@ microsoft-teams-bot:
 
 microsoft-excel:
     display_name: Microsoft Excel
+    nango_managed_app: true
     categories:
         - productivity
         - analytics
@@ -28533,6 +28753,7 @@ microsoft-word-oauth2-cc:
 
 microsoft-planner:
     display_name: Microsoft Planner
+    nango_managed_app: true
     categories:
         - productivity
         - analytics
@@ -28544,6 +28765,7 @@ microsoft-planner:
 
 microsoft-powerpoint:
     display_name: Microsoft PowerPoint
+    nango_managed_app: true
     categories:
         - productivity
     alias: microsoft
@@ -28552,6 +28774,7 @@ microsoft-powerpoint:
 
 microsoft-teams:
     display_name: Microsoft Teams
+    nango_managed_app: true
     categories:
         - productivity
         - video
@@ -28566,6 +28789,7 @@ microsoft-teams:
 
 microsoft-people:
     display_name: Microsoft People
+    nango_managed_app: true
     categories:
         - productivity
     alias: microsoft
@@ -28574,6 +28798,7 @@ microsoft-people:
 
 microsoft-word:
     display_name: Microsoft Word
+    nango_managed_app: true
     categories:
         - productivity
     alias: microsoft
@@ -28782,6 +29007,7 @@ microsoft-dataverse:
 
 microsoft-ads:
     display_name: Microsoft Ads
+    nango_managed_app: false
     alias: microsoft
     webhook_routing_script: ''
     webhook_user_defined_secret: false
@@ -28799,6 +29025,7 @@ microsoft-ads:
 
 microsoft-entra-id:
     display_name: Microsoft Entra ID
+    nango_managed_app: true
     categories:
         - iam
     alias: microsoft
@@ -28806,6 +29033,7 @@ microsoft-entra-id:
 
 microsoft-power-bi:
     display_name: Microsoft Power BI
+    nango_managed_app: true
     categories:
         - productivity
     alias: microsoft
@@ -29198,6 +29426,7 @@ mimecast:
 
 miro:
     display_name: Miro
+    nango_managed_app: true
     categories:
         - design
         - productivity
@@ -29323,6 +29552,7 @@ juniper-mist:
 
 monday:
     display_name: Monday
+    nango_managed_app: true
     categories:
         - productivity
         - ticketing
@@ -29399,6 +29629,7 @@ monday-mcp:
 
 moneybird:
     display_name: Moneybird
+    nango_managed_app: true
     categories:
         - accounting
         - invoicing
@@ -29728,6 +29959,34 @@ moneyforward-cloud-invoice:
     docs: https://nango.dev/docs/api-integrations/moneyforward-cloud-invoice
     setup_guide_url: https://nango.dev/docs/api-integrations/moneyforward-cloud-invoice/how-to-register-your-own-money-forward-oauth-app
 
+monotype:
+    display_name: Monotype
+    categories:
+        - design
+    auth_mode: OAUTH2_CC
+    token_url: https://api.monotype.com/v2/oauth/token
+    token_request_auth_method: basic
+    token_params:
+        grant_type: client_credentials
+    proxy:
+        base_url: https://api.monotype.com
+    docs: https://nango.dev/docs/api-integrations/monotype
+    docs_connect: https://nango.dev/docs/api-integrations/monotype/connect
+    credentials:
+        client_id:
+            type: string
+            title: Client ID
+            description: Your Monotype application Client ID.
+            pattern: '^[a-zA-Z0-9]{32}$'
+            example: a1B2****************************
+            doc_section: '#step-1-get-your-client-id-and-client-secret'
+        client_secret:
+            type: string
+            title: Client Secret
+            description: Your Monotype application Client Secret.
+            secret: true
+            doc_section: '#step-1-get-your-client-id-and-client-secret'
+
 moosend:
     display_name: Moosend
     categories:
@@ -29781,6 +30040,7 @@ motherduck-mcp:
 
 mural:
     display_name: Mural
+    nango_managed_app: true
     categories:
         - design
     auth_mode: OAUTH2
@@ -31129,6 +31389,7 @@ northbeam:
 
 notion:
     display_name: Notion
+    nango_managed_app: true
     categories:
         - knowledge-base
         - popular
@@ -31795,6 +32056,7 @@ omni:
 
 one-drive:
     display_name: OneDrive for Business
+    nango_managed_app: true
     categories:
         - knowledge-base
         - storage
@@ -31805,6 +32067,7 @@ one-drive:
 
 one-drive-personal:
     display_name: OneDrive Personal
+    nango_managed_app: true
     categories:
         - knowledge-base
         - storage
@@ -31831,6 +32094,7 @@ one-drive-personal:
 
 one-note:
     display_name: One Note
+    nango_managed_app: true
     categories:
         - productivity
     alias: microsoft
@@ -32476,6 +32740,7 @@ oura:
 
 outline:
     display_name: Outline
+    nango_managed_app: true
     categories:
         - knowledge-base
     auth_mode: OAUTH2
@@ -32495,6 +32760,7 @@ outline:
 
 outlook:
     display_name: Outlook
+    nango_managed_app: true
     categories:
         - communication
         - popular
@@ -33912,6 +34178,7 @@ pingone-cc:
 
 pinterest:
     display_name: Pinterest
+    nango_managed_app: true
     categories:
         - design
         - marketing
@@ -34480,6 +34747,7 @@ rocketlane:
 
 pipedrive:
     display_name: Pipedrive
+    nango_managed_app: true
     categories:
         - crm
     auth_mode: OAUTH2
@@ -34523,6 +34791,9 @@ pylon:
             method: GET
             endpoints:
                 - /me
+    webhook_routing_script: pylonWebhookRouting
+    webhook_allowed_query_params:
+        - nangoConnectionId
     docs: https://nango.dev/docs/api-integrations/pylon
     docs_connect: https://nango.dev/docs/api-integrations/pylon/connect
     credentials:
@@ -35935,6 +36206,7 @@ qualia:
 
 quickbooks:
     display_name: Quickbooks
+    nango_managed_app: true
     categories:
         - accounting
         - popular
@@ -35963,6 +36235,7 @@ quickbooks:
 quickbooks-sandbox:
     alias: quickbooks
     display_name: Quickbooks (Sandbox)
+    nango_managed_app: true
     categories:
         - accounting
     proxy:
@@ -37926,6 +38199,7 @@ salescaptain:
 
 salesforce:
     display_name: Salesforce
+    nango_managed_app: true
     categories:
         - crm
         - popular
@@ -39291,6 +39565,95 @@ serpstack:
             example: 7f3k************************q9m2
             doc_section: '#step-1-copy-your-api-access-key'
 
+servicetitan:
+    display_name: ServiceTitan
+    categories:
+        - crm
+    auth_mode: TWO_STEP
+    body_format: form
+    token_url: https://${connectionConfig.authHost}/connect/token
+    allowed_hosts:
+        - servicetitan.io
+    token_params:
+        grant_type: client_credentials
+        client_id: ${credentials.clientId}
+        client_secret: ${credentials.clientSecret}
+    token_headers:
+        content-type: application/x-www-form-urlencoded
+    token_response:
+        token: access_token
+        token_expiration: expires_in
+        token_expiration_strategy: expireIn
+    token_expiration_buffer: 60
+    proxy:
+        base_url: https://${connectionConfig.environment}
+        headers:
+            st-app-key: ${credentials.appKey}
+        connection_config:
+            tenantId: ${connectionConfig.tenantId}
+    docs: https://nango.dev/docs/api-integrations/servicetitan
+    docs_connect: https://nango.dev/docs/api-integrations/servicetitan/connect
+    connection_config:
+        environment:
+            type: string
+            title: API Environment
+            description: ServiceTitan API host for your environment.
+            format: hostname
+            enum:
+                - api.servicetitan.io
+                - api-integration.servicetitan.io
+            prefix: https://
+            order: 1
+            doc_section: '#step-1-choose-your-environment'
+        authHost:
+            type: string
+            title: Auth Environment
+            description: ServiceTitan auth host matching your environment.
+            format: hostname
+            enum:
+                - auth.servicetitan.io
+                - auth-integration.servicetitan.io
+            prefix: https://
+            order: 2
+            doc_section: '#step-1-choose-your-environment'
+        tenantId:
+            type: string
+            title: Tenant ID
+            description: Your ServiceTitan tenant ID.
+            example: '1234567890'
+            pattern: '^[0-9]+$'
+            order: 3
+            doc_section: '#step-2-find-your-tenant-id'
+    integration_config:
+        appKey:
+            type: string
+            title: App Key
+            description: The App Key of your ServiceTitan app, from the ServiceTitan Developer Portal.
+            optional: true
+            doc_section: '#step-3-get-the-app-key'
+    credentials:
+        clientId:
+            type: string
+            title: Client ID
+            description: Your ServiceTitan app Client ID.
+            order: 1
+            doc_section: '#step-4-get-your-client-id-and-client-secret'
+        clientSecret:
+            type: string
+            title: Client Secret
+            description: Your ServiceTitan app Secret Key.
+            secret: true
+            order: 2
+            doc_section: '#step-4-get-your-client-id-and-client-secret'
+        appKey:
+            type: string
+            title: App Key
+            description: The App Key of the ServiceTitan app being connected. Usually preconfigured on the integration.
+            secret: true
+            optional: true
+            order: 3
+            doc_section: '#step-3-get-the-app-key'
+
 setmore:
     display_name: Setmore
     categories:
@@ -39898,6 +40261,7 @@ sharefile:
 
 sharepoint-online:
     display_name: SharePoint Online (v2)
+    nango_managed_app: true
     categories:
         - storage
         - communication
@@ -40675,6 +41039,7 @@ simpro:
 
 slack:
     display_name: Slack
+    nango_managed_app: true
     categories:
         - popular
         - productivity
@@ -40883,6 +41248,7 @@ smartrecruiters-api-key:
 
 smartsheet:
     display_name: Smartsheet
+    nango_managed_app: true
     categories:
         - productivity
     auth_mode: OAUTH2
@@ -41108,6 +41474,7 @@ spendesk:
 
 splitwise:
     display_name: Splitwise
+    nango_managed_app: true
     categories:
         - payment
         - social
@@ -41261,6 +41628,7 @@ squarespace:
 
 squareup:
     display_name: Squareup
+    nango_managed_app: true
     categories:
         - payment
     auth_mode: OAUTH2
@@ -41327,6 +41695,7 @@ stackby:
 
 stackexchange:
     display_name: Stack Exchange
+    nango_managed_app: true
     categories:
         - knowledge-base
         - support
@@ -41674,6 +42043,7 @@ strava:
 
 strava-web:
     display_name: Strava (Web)
+    nango_managed_app: true
     categories:
         - social
         - sports
@@ -41997,6 +42367,7 @@ supabase-mcp-oauth:
 
 supabase-oauth:
     display_name: Supabase (OAuth)
+    nango_managed_app: true
     categories:
         - dev-tools
         - storage
@@ -42682,6 +43053,62 @@ td-synnex-streamone-ion:
             order: 1
             doc_section: '#step-2-generate-a-refresh-token'
 
+teamcenter:
+    display_name: Siemens Teamcenter
+    categories:
+        - other
+    auth_mode: TWO_STEP
+    token_url: https://${connectionConfig.hostname}/tc/JsonRestServices/Core-2011-06-Session/login
+    token_params:
+        header:
+            state: {}
+            policy: {}
+        body:
+            credentials:
+                user: ${credentials.username}
+                password: ${credentials.password}
+                role: ''
+                descrimator: ''
+                locale: ''
+                group: ''
+    token_headers:
+        content-type: application/json
+    token_expires_in_ms: 1500000
+    token_response:
+        token: serverInfo.TcServerID
+    token_response_headers:
+        - set-cookie
+    proxy:
+        base_url: https://${connectionConfig.hostname}
+        headers:
+            cookie: ${credentials._cookies}
+    docs: https://nango.dev/docs/api-integrations/teamcenter
+    docs_connect: https://nango.dev/docs/api-integrations/teamcenter/connect
+    connection_config:
+        hostname:
+            type: string
+            title: Teamcenter Host
+            description: The host of your Teamcenter web tier, with the port if it is not 443.
+            example: teamcenter.example.com
+            pattern: '^[a-zA-Z0-9.-]+(:[0-9]+)?$'
+            prefix: https://
+            order: 1
+            doc_section: '#step-1-find-your-teamcenter-host'
+    credentials:
+        username:
+            type: string
+            title: Username
+            description: Your Teamcenter username.
+            order: 1
+            doc_section: '#step-2-get-your-teamcenter-username-and-password'
+        password:
+            type: string
+            title: Password
+            description: Your Teamcenter password.
+            secret: true
+            order: 2
+            doc_section: '#step-2-get-your-teamcenter-username-and-password'
+
 teamtailor:
     display_name: Teamtailor
     categories:
@@ -43290,6 +43717,7 @@ textus:
 
 ticktick:
     display_name: TickTick
+    nango_managed_app: true
     categories:
         - productivity
         - ticketing
@@ -43373,6 +43801,7 @@ tiktok-accounts:
 
 tiktok-ads:
     display_name: TikTok Ads
+    nango_managed_app: true
     categories:
         - social
     auth_mode: OAUTH2
@@ -43390,6 +43819,7 @@ tiktok-ads:
 
 tiktok-personal:
     display_name: TikTok Personal
+    nango_managed_app: true
     categories:
         - social
     auth_mode: OAUTH2
@@ -43414,6 +43844,7 @@ tiktok-personal:
 
 timely:
     display_name: Timely
+    nango_managed_app: true
     categories:
         - productivity
     auth_mode: OAUTH2
@@ -44391,6 +44822,7 @@ toast:
 
 todoist:
     display_name: Todoist
+    nango_managed_app: true
     categories:
         - productivity
         - ticketing
@@ -44529,6 +44961,7 @@ twelve-data:
 
 twitch:
     display_name: Twitch
+    nango_managed_app: true
     categories:
         - gaming
         - social
@@ -44728,6 +45161,7 @@ twilio:
 
 typeform:
     display_name: Typeform
+    nango_managed_app: true
     categories:
         - surveys
     auth_mode: OAUTH2
@@ -46158,6 +46592,7 @@ wappalyzer:
 
 wakatime:
     display_name: Wakatime
+    nango_managed_app: true
     categories:
         - analytics
         - dev-tools
@@ -46323,6 +46758,7 @@ webflow:
 
 webex:
     display_name: Webex
+    nango_managed_app: true
     categories:
         - communication
     auth_mode: OAUTH2
@@ -46535,6 +46971,45 @@ wildix-pbx:
             example: domain
             suffix: .wildixin.com
             prefix: https://
+
+windchill:
+    display_name: PTC Windchill
+    categories:
+        - other
+    auth_mode: BASIC
+    proxy:
+        base_url: https://${connectionConfig.hostname}
+        verification:
+            method: GET
+            endpoints:
+                - /Windchill/servlet/odata
+    docs: https://nango.dev/docs/api-integrations/windchill
+    docs_connect: https://nango.dev/docs/api-integrations/windchill/connect
+    connection_config:
+        hostname:
+            type: string
+            title: Windchill Host
+            description: Host name of your Windchill server, with the port if it is not 443.
+            example: windchill.example.com
+            prefix: https://
+            pattern: '^[a-zA-Z0-9.-]+(:[0-9]+)?$'
+            order: 1
+            doc_section: '#step-1-find-your-windchill-host'
+    credentials:
+        username:
+            type: string
+            title: Username
+            description: Your Windchill user name.
+            order: 1
+            doc_section: '#step-2-find-your-username-and-password'
+        password:
+            type: string
+            title: Password
+            description: Your Windchill user password.
+            secret: true
+            example: Pq7w********Zk4m
+            order: 2
+            doc_section: '#step-2-find-your-username-and-password'
 
 winston-ai:
     display_name: Winston AI
@@ -47035,6 +47510,9 @@ workos:
             method: GET
             endpoints:
                 - /organizations?limit=1
+    webhook_routing_script: workOSWebhookRouting
+    webhook_allowed_query_params:
+        - nangoConnectionId
     docs: https://nango.dev/docs/api-integrations/workos
     docs_connect: https://nango.dev/docs/api-integrations/workos/connect
     credentials:
@@ -47334,6 +47812,7 @@ world-news-api:
 
 wrike:
     display_name: Wrike
+    nango_managed_app: true
     categories:
         - productivity
     auth_mode: OAUTH2
@@ -47706,6 +48185,7 @@ yandex:
 
 youtube:
     display_name: YouTube
+    nango_managed_app: true
     alias: google
     categories:
         - video
@@ -47823,6 +48303,7 @@ zapier-scim:
 
 zendesk:
     display_name: Zendesk
+    nango_managed_app: true
     categories:
         - popular
         - support
@@ -47847,6 +48328,9 @@ zendesk:
             type: link
             limit_name_in_request: per_page
             link_path_in_response_body: next_page
+    webhook_routing_script: zendeskWebhookRouting
+    webhook_allowed_query_params:
+        - nangoConnectionId
     docs: https://nango.dev/docs/api-integrations/zendesk
     setup_guide_url: https://nango.dev/docs/api-integrations/zendesk/how-to-register-your-own-zendesk-api-oauth-app
     docs_connect: https://nango.dev/docs/api-integrations/zendesk/connect
@@ -48131,6 +48615,7 @@ zip:
 
 zoho:
     display_name: Zoho
+    nango_managed_app: true
     categories:
         - accounting
     auth_mode: OAUTH2
@@ -48199,6 +48684,7 @@ zoho:
 
 zoho-books:
     display_name: Zoho Books
+    nango_managed_app: true
     categories:
         - accounting
     alias: zoho
@@ -48224,6 +48710,7 @@ zoho-books:
 
 zoho-crm:
     display_name: Zoho CRM
+    nango_managed_app: true
     categories:
         - crm
     alias: zoho
@@ -48253,6 +48740,7 @@ zoho-crm:
 
 zoho-calendar:
     display_name: Zoho Calendar
+    nango_managed_app: true
     categories:
         - productivity
     alias: zoho
@@ -48279,6 +48767,7 @@ zoho-calendar:
 
 zoho-desk:
     display_name: Zoho Desk
+    nango_managed_app: true
     categories:
         - support
         - ticketing
@@ -48306,6 +48795,7 @@ zoho-desk:
 
 zoho-inventory:
     display_name: Zoho Inventory
+    nango_managed_app: true
     categories:
         - e-commerce
     alias: zoho
@@ -48331,6 +48821,7 @@ zoho-inventory:
 
 zoho-invoice:
     display_name: Zoho Invoice
+    nango_managed_app: true
     categories:
         - invoicing
     alias: zoho
@@ -48356,6 +48847,7 @@ zoho-invoice:
 
 zoho-mail:
     display_name: Zoho Mail
+    nango_managed_app: true
     categories:
         - productivity
         - communication
@@ -48384,6 +48876,7 @@ zoho-mail:
 
 zoho-bigin:
     display_name: Zoho Bigin
+    nango_managed_app: true
     categories:
         - crm
     alias: zoho
@@ -48409,6 +48902,7 @@ zoho-bigin:
 
 zoho-people:
     display_name: Zoho People
+    nango_managed_app: true
     categories:
         - hr
     alias: zoho
@@ -48435,6 +48929,7 @@ zoho-people:
 
 zoho-recruit:
     display_name: Zoho Recruit
+    nango_managed_app: false
     alias: zoho
     categories:
         - ats
