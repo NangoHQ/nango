@@ -1,0 +1,71 @@
+---
+title: 'ServiceTitan - How do I link my account?'
+sidebarTitle: 'ServiceTitan'
+---
+
+## Overview
+
+To authenticate with ServiceTitan, you need:
+
+1. **API Environment** and **Auth Environment**: the ServiceTitan hosts for production or the integration environment.
+2. **Tenant ID**: the ID of your ServiceTitan tenant.
+3. **Client ID** and **Client Secret**: the credentials ServiceTitan issues when you connect the app to your tenant.
+4. **App Key**: the application key of the ServiceTitan app you are connecting. It belongs to the app's developer and is usually preconfigured on the Nango integration, so most users won't see this field.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A ServiceTitan account with the **Generate API Application Key** and **Manage API Application Access** permissions, enabled by an administrator.
+- An app to connect: either an app from the ServiceTitan Marketplace, or an app your own company built in the ServiceTitan Developer Portal. Developers without ServiceTitan access can request the integration environment on the [Request Access](https://developer.servicetitan.io/request-access/) page.
+
+## Instructions
+
+### Step 1: Choose your environment
+
+Pick the environment your app and tenant are in, then select its hosts as the **API Environment** and the **Auth Environment**:
+
+| Environment | API Environment | Auth Environment |
+| --- | --- | --- |
+| Production | `api.servicetitan.io` | `auth.servicetitan.io` |
+| Integration (sandbox) | `api-integration.servicetitan.io` | `auth-integration.servicetitan.io` |
+
+Both must point to the same environment.
+
+### Step 2: Find your tenant ID
+
+1. In ServiceTitan, click **Settings** in the navigation bar.
+2. Select **Integrations** > **API Application Access**.
+3. Copy the **Tenant ID** shown in the top right corner of the page.
+
+### Step 3: Get the app key
+
+The App Key identifies the ServiceTitan app, not your tenant. It is created by whoever owns the app in the ServiceTitan Developer Portal, and the same key is used for every tenant that connects the app. Whoever set up ServiceTitan in Nango has usually already preconfigured it, so you can skip this step unless you are asked for an App Key.
+
+<Warning>
+ServiceTitan forbids creating an app and sharing its App Key with a third party ("tunneling"). Only enter an App Key for an app your own company owns.
+</Warning>
+
+If you own the app (a Customer-Built App):
+
+1. Go to the [ServiceTitan Developer Portal](https://developer.servicetitan.io/signin/) and sign in with the login option for your environment (integration or production).
+2. Open your app under **My Apps**. Under **API Scope**, make sure the endpoints your application needs are selected.
+3. Copy the key under **Keys** > **Application Key**. This is your **App Key**.
+
+### Step 4: Get your client ID and client secret
+
+1. In ServiceTitan, open **Settings** and select **Integrations** > **API Application Access**.
+2. Click **Connect New App**, choose your app, and click **Connect**.
+3. Review the access request and click **Allow Access**.
+4. In **Application Details**, copy the **Client ID**.
+5. Under **Client Secret**, click **Generate** and copy the secret key. This is your **Client Secret**.
+
+### Step 5: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with ServiceTitan.
+2. Select your **API Environment** and **Auth Environment**, then enter your **Tenant ID**, **Client ID**, and **Client Secret**. Only fill in **App Key** if the form asks for it (see step 3).
+3. Submit the form. Nango requests an access token from ServiceTitan, so a wrong client ID or client secret is rejected right away.
+
+<img src="/api-integrations/servicetitan/form.png" alt="Nango Connect UI form with API Environment, Auth Environment, Tenant ID, Client ID and Client Secret fields; an App Key field also appears if it isn't preconfigured on the integration" style={{maxWidth: "450px" }}/>
+
+You are now connected to ServiceTitan.

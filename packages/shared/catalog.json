@@ -1243,12 +1243,12 @@
         },
         "discolike": {
             "file": "catalog/discolike.json",
-            "sha256": "10c7525a4cfbd8a4867ee8d82c27485c21e0b39edcf128cbad473bb26e4755c5",
+            "sha256": "f1d709ada51add9e7815dd55271b2901c1b103d2d2952c01d484e728b2e9d69e",
             "counts": {
                 "actions": 0,
-                "syncs": 6,
-                "functions": 53,
-                "tools": 53
+                "syncs": 5,
+                "functions": 47,
+                "tools": 47
             }
         },
         "discord": {
@@ -1576,12 +1576,12 @@
         },
         "firecrawl": {
             "file": "catalog/firecrawl.json",
-            "sha256": "a3a3a5c8df2c4705bd278704c2326fcb927450cab06a284701eb077e3a4a0ce4",
+            "sha256": "3855ee654228d21a84ecc1a7716b8b90a9c96ba09260aceca16e52826fe898d1",
             "counts": {
                 "actions": 0,
-                "syncs": 9,
-                "functions": 61,
-                "tools": 61
+                "syncs": 8,
+                "functions": 59,
+                "tools": 59
             }
         },
         "fireflies": {

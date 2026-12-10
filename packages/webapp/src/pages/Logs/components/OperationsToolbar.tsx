@@ -226,7 +226,14 @@ export const OperationsToolbar: React.FC<{ count: React.ReactNode }> = ({ count 
                 )}
             </div>
             <div ref={controlsRef} className={cn('ml-auto flex shrink-0 items-center gap-1.5 pl-1.5', twoRows && 'order-2')}>
-                {count && <span className="whitespace-nowrap type-text-regular-xs text-text-secondary tabular-nums">{count}</span>}
+                {count && <span className="pr-1.5 whitespace-nowrap type-text-regular-xs text-text-secondary tabular-nums">{count}</span>}
+                <TimeRangePicker
+                    value={filters.range}
+                    onChange={onRangeChange}
+                    presets={logsTimeRangePresets}
+                    retentionDays={globalEnv.logsRetentionDays}
+                    noun="Logs"
+                />
                 {!search && (
                     <Button
                         variant="ghost"
@@ -241,13 +248,6 @@ export const OperationsToolbar: React.FC<{ count: React.ReactNode }> = ({ count 
                         </StatusIndicator>
                     </Button>
                 )}
-                <TimeRangePicker
-                    value={filters.range}
-                    onChange={onRangeChange}
-                    presets={logsTimeRangePresets}
-                    retentionDays={globalEnv.logsRetentionDays}
-                    noun="Logs"
-                />
                 <CopyRangeLink range={filters.range} presets={logsTimeRangePresets} />
             </div>
         </div>

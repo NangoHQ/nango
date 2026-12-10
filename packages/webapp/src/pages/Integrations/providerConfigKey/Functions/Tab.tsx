@@ -14,6 +14,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { DockedFunctionLayout } from '@/features/Functions/DockedFunctionLayout';
 import { FunctionList, FunctionListCell, FunctionListNoMatches, FunctionListRow } from '@/features/Functions/FunctionList';
 import { FunctionTypeTabs } from '@/features/Functions/FunctionTypeTabs';
+import { ToolHintBadges } from '@/features/Functions/ToolMetaItems';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useInfiniteScroll } from '@/hooks/useInfiniteScroll';
 import { useGetIntegrationFunction, useGetIntegrationFunctions, useGetIntegrationTemplates } from '@/hooks/useIntegrationFunctions';
@@ -383,6 +384,7 @@ export const FunctionsTab: React.FC<FunctionsTabProps> = ({ integration, onFunct
                                 name={row.fn.name}
                                 description={row.fn.description}
                                 selected={row.fn.name === selectedFunctionName}
+                                badges={row.fn.type === 'tool' && <ToolHintBadges tags={row.fn.meta.tags} />}
                                 onSelect={() => onRowClick(row.fn.name, row.fn.id !== null)}
                             >
                                 <FunctionListCell>
