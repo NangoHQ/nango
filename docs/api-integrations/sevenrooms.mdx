@@ -1,0 +1,46 @@
+---
+title: SevenRooms
+sidebarTitle: SevenRooms
+---
+
+import Overview from "/snippets/overview.mdx"
+import PreBuiltTooling from "/snippets/generated/sevenrooms/PreBuiltTooling.mdx"
+import PreBuiltUseCases from "/snippets/generated/sevenrooms/PreBuiltUseCases.mdx"
+
+<Overview />
+<PreBuiltTooling />
+<PreBuiltUseCases />
+
+## Access requirements
+| Pre-Requisites | Status | Comment|
+| - | - | - |
+| Paid dev account | ❓ |  |
+| Paid test account | ❓ |  |
+| Partnership | ✅ | API access is granted by SevenRooms on request. |
+| App review | ❓ |  |
+| Security audit | ❓ | |
+
+
+## Setup guide
+
+1. Ask SevenRooms for API access. They issue a client ID and client secret per venue group, plus demo credentials for testing.
+2. When connecting, pick the API URL for the venue group's region (US or EU), or the demo environment for testing.
+
+<Tip>Need help getting started? Get help in the [community](https://nango.dev/slack).</Tip>
+
+<Note>Contribute improvements to the setup guide by [editing this page](https://github.com/nangohq/nango/tree/master/docs/api-integrations/sevenrooms.mdx)</Note>
+
+
+## Useful links
+
+- [SevenRooms API documentation](https://api-docs.sevenrooms.com/)
+
+<Note>Contribute useful links by [editing this page](https://github.com/nangohq/nango/tree/master/docs/api-integrations/sevenrooms.mdx)</Note>
+
+## API gotchas
+
+- `POST /auth` takes `client_id` and `client_secret` in a form body, with no `grant_type`. The token comes back as `data.token`, with its expiry as a date in `data.token_expiration_datetime` (about 24 hours).
+- Send the token as the bare `Authorization` header, without `Bearer`.
+- The demo environment is under `/api-ext/2_4`; the US and EU production hosts are under `/2_4`.
+
+<Note>Contribute API gotchas by [editing this page](https://github.com/nangohq/nango/tree/master/docs/api-integrations/sevenrooms.mdx)</Note>

@@ -40104,6 +40104,47 @@ servicenow-oauth2-cc:
             secret: true
             doc_section: '#step-4-create-an-oauth-application'
 
+sevenrooms:
+    display_name: SevenRooms
+    categories:
+        - other
+    auth_mode: TWO_STEP
+    token_url: ${connectionConfig.api_url}/auth
+    body_format: form
+    token_params:
+        client_id: ${credentials.client_id}
+        client_secret: ${credentials.client_secret}
+    token_response:
+        token: data.token
+        token_expiration: data.token_expiration_datetime
+        token_expiration_strategy: expireAt
+    proxy:
+        base_url: ${connectionConfig.api_url}
+        headers:
+            authorization: ${accessToken}
+    docs: https://nango.dev/docs/api-integrations/sevenrooms
+    connection_config:
+        api_url:
+            type: string
+            title: API URL
+            description: The SevenRooms API URL for your region, or the demo environment
+            enum:
+                - https://api.sevenrooms.com/2_4
+                - https://api.eu.sevenrooms.com/2_4
+                - https://demo.sevenrooms.com/api-ext/2_4
+            default_value: https://api.sevenrooms.com/2_4
+            order: 1
+    credentials:
+        client_id:
+            type: string
+            title: Client ID
+            description: Your SevenRooms API client ID
+        client_secret:
+            type: string
+            title: Client Secret
+            description: Your SevenRooms API client secret
+            secret: true
+
 signwell:
     display_name: SignWell
     categories:
