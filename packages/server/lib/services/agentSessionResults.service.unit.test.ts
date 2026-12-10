@@ -225,6 +225,7 @@ describe('toolResultForAgent', () => {
 
         expect(withExecute?.['hint']).toContain('not through nango_execute');
         expect(withExecute?.['hint']).toContain('works for the rest of the session');
+        expect(withoutExecute).toMatchObject({ truncated: true, hint: expect.stringContaining('Call nango_query_result with') });
         expect(withoutExecute?.['hint']).not.toContain('nango_execute');
     });
 
