@@ -340,7 +340,7 @@ describe('OrchestratorClient executeFunction', () => {
         const client = new OrchestratorClient({ baseUrl: 'http://orchestrator.test' });
         const res = await client.executeFunction({ ...props, debounce: { key: 'debounce-key', ttlMs: 60_000 } });
 
-        expect(res.isErr() && res.error.name).toBe('not_implemented');
+        expect(res.isErr() && res.error.name).toBe('not_supported');
         expect(fetchMock).not.toHaveBeenCalled();
     });
 
@@ -363,7 +363,7 @@ describe('OrchestratorClient executeFunction', () => {
             }
         });
 
-        expect(res.isErr() && res.error.name).toBe('not_implemented');
+        expect(res.isErr() && res.error.name).toBe('not_supported');
         expect(fetchMock).not.toHaveBeenCalled();
     });
 
@@ -388,7 +388,7 @@ describe('OrchestratorClient executeFunction', () => {
             });
 
             const res: Result<unknown, ClientError> = result;
-            expect(res.isErr() && res.error.name).toBe('not_implemented');
+            expect(res.isErr() && res.error.name).toBe('not_supported');
             expect(fetchMock).not.toHaveBeenCalled();
         }
     );
