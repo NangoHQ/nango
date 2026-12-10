@@ -574,15 +574,24 @@ describe('parse', () => {
         expect(res.RUNNER_EGRESS_DNS_CIDRS).toEqual([]);
     });
 
-    it('should parse a comma-separated RUNNER_EGRESS_DNS_CIDRS list', () => {
-        const res = parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '172.20.0.10/32, fd00::a/128, 172.20.0.10/32' });
+    it('should parse a JSON array of RUNNER_EGRESS_DNS_CIDRS', () => {
+        const res = parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '["172.20.0.10/32", "fd00::a/128", "172.20.0.10/32"]' });
         expect(res.RUNNER_EGRESS_DNS_CIDRS).toEqual(['172.20.0.10/32', 'fd00::a/128']);
     });
 
     it('should throw on an invalid CIDR in RUNNER_EGRESS_DNS_CIDRS', () => {
         expect(() => {
-            parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '172.20.0.10' });
-        }).toThrow('Invalid CIDR in RUNNER_EGRESS_DNS_CIDRS');
+            parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '["172.20.0.10"]' });
+        }).toThrow('RUNNER_EGRESS_DNS_CIDRS contains an invalid CIDR');
+    });
+
+    it('should throw when RUNNER_EGRESS_DNS_CIDRS is not a JSON array', () => {
+        expect(() => {
+            parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '172.20.0.10/32' });
+        }).toThrow('Invalid JSON in RUNNER_EGRESS_DNS_CIDRS');
+        expect(() => {
+            parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '"172.20.0.10/32"' });
+        }).toThrow('RUNNER_EGRESS_DNS_CIDRS must be a JSON array of CIDRs');
     });
 
     it('should default NANGO_LOGS_PROVIDER to elasticsearch', () => {

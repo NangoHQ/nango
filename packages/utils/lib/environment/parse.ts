@@ -89,26 +89,31 @@ const runnerEgressNangoPortsSchema = z
         return [...ports].sort((a, b) => a - b);
     });
 
-// DNS servers runners may reach beyond CoreDNS pods and NodeLocal DNSCache, e.g. EKS Auto Mode, which serves
-// DNS on the node at the Service CIDR's .10 address.
+const cidrSchema = z.union([z.cidrv4(), z.cidrv6()]);
+
+// DNS servers runners may reach beyond CoreDNS pods and NodeLocal DNSCache, as a JSON array of
+// CIDRs. For clusters such as EKS Auto Mode, which serves DNS on the node at the Service CIDR's .10 address.
 const runnerEgressDnsCidrsSchema = z
     .string()
     .optional()
     .transform((s, ctx) => {
-        const cidrs = new Set<string>();
-        for (const part of (s ?? '').split(',')) {
-            const trimmed = part.trim();
-            if (trimmed === '') {
-                continue;
-            }
-            if (!z.union([z.cidrv4(), z.cidrv6()]).safeParse(trimmed).success) {
-                ctx.addIssue(`Invalid CIDR in RUNNER_EGRESS_DNS_CIDRS: ${part}`);
-                return z.NEVER;
-            }
-            cidrs.add(trimmed);
+        if (s === undefined || s.trim() === '') {
+            return [];
         }
-        return [...cidrs];
-    });
+        try {
+            return JSON.parse(s) as unknown;
+        } catch {
+            ctx.addIssue('Invalid JSON in RUNNER_EGRESS_DNS_CIDRS');
+            return z.NEVER;
+        }
+    })
+    .pipe(
+        z.array(
+            z.string().refine((cidr) => cidrSchema.safeParse(cidr).success, { message: 'RUNNER_EGRESS_DNS_CIDRS contains an invalid CIDR' }),
+            { error: 'RUNNER_EGRESS_DNS_CIDRS must be a JSON array of CIDRs' }
+        )
+    )
+    .transform((cidrs) => [...new Set(cidrs)]);
 
 // A Record, so adding a scope to the type fails to compile until it is listed here.
 const AUDIT_TRAIL_DATA_PLANE_SCOPES: Record<AuditTrailDataPlaneScope, true> = { read_credentials: true };
