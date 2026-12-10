@@ -324,6 +324,24 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
                                         onBack();
                                         return;
                                     }
+                                    // `autoHighlight` misses rows that arrive after typing stops, as server search results do.
+                                    if (e.key === 'Enter' && !highlighted.current && search.trim()) {
+                                        const first = rows.find((r) => !maxed || checkState(r.option.value) !== 'unchecked')?.option.value;
+                                        if (first || loading) {
+                                            e.preventDefault();
+                                            e.preventBaseUIHandler();
+                                        }
+                                        if (!first) {
+                                            return;
+                                        }
+                                        if (props.mode === 'single') {
+                                            props.onValueChange(first);
+                                            handleOpenChange(false);
+                                        } else {
+                                            props.onToggle(first);
+                                        }
+                                        return;
+                                    }
                                     const group = highlighted.current;
                                     if (!group || search || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) {
                                         return;
