@@ -303,23 +303,23 @@ describe('invokeFunction', () => {
     it('records the debounce key in the operation', async () => {
         await invoke(undefined, 'wait', undefined, undefined, { key: 'caller-key', ttlMs: 60_000 });
 
-        expect(createLog.mock.calls[0]?.[1].meta).toMatchObject({ debounce_key: 'caller-key' });
+        expect(createLog.mock.calls[0]?.[1].meta).toMatchObject({ dedup_key: 'caller-key' });
         expect(schedule.mock.calls[0]?.[0].debounce).toStrictEqual({ key: 'caller-key', ttlMs: 60_000 });
     });
 
     it.each([
-        { first: 'succeeded', repeated: { status: 'succeeded', completedAt: '2026-12-09T10:00:00.000Z', output: { title: 'Issue' } }, ends: 'success' },
+        { first: 'succeeded', debounced: { status: 'succeeded', completedAt: '2026-12-09T10:00:00.000Z', output: { title: 'Issue' } }, ends: 'success' },
         {
             first: 'failed',
-            repeated: { status: 'failed', completedAt: '2026-12-09T10:00:00.000Z', error: new NangoError('function_execution_failure') },
+            debounced: { status: 'failed', completedAt: '2026-12-09T10:00:00.000Z', error: new NangoError('function_execution_failure') },
             ends: 'failed'
         }
-    ] as const)('ends the operation of a repeated call as $ends when the first call $first', async ({ repeated, ends }) => {
-        schedule.mockResolvedValue(Ok({ repeated }));
+    ] as const)('ends the operation of a deduped call as $ends when the first call $first', async ({ debounced, ends }) => {
+        schedule.mockResolvedValue(Ok({ debounced }));
 
         const result = await invoke(undefined, 'wait', undefined, undefined, { key: 'caller-key', ttlMs: 60_000 });
 
-        expect(result.result.unwrap()).toStrictEqual({ repeated });
+        expect(result.result.unwrap()).toStrictEqual({ debounced });
         expect(logCtx.warn).toHaveBeenCalledOnce();
         expect(logCtx.success).toHaveBeenCalledTimes(ends === 'success' ? 1 : 0);
         expect(logCtx.failed).toHaveBeenCalledTimes(ends === 'failed' ? 1 : 0);

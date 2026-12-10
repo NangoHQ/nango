@@ -117,7 +117,7 @@ describe('Orchestrator debounce', () => {
         {
             outcome: 'succeeded',
             result: Ok({ kind: 'completed', output: { ok: true }, debounced: true, completedAt }),
-            repeated: { status: 'succeeded', completedAt, output: { ok: true } }
+            debounced: { status: 'succeeded', completedAt, output: { ok: true } }
         },
         {
             outcome: 'failed',
@@ -128,17 +128,17 @@ describe('Orchestrator debounce', () => {
                 debounced: true,
                 completedAt
             }),
-            repeated: { status: 'failed', completedAt, error: expect.objectContaining({ type: 'function_execution_failure', payload: { reason: 'boom' } }) }
+            debounced: { status: 'failed', completedAt, error: expect.objectContaining({ type: 'function_execution_failure', payload: { reason: 'boom' } }) }
         },
         {
             outcome: 'expired',
             result: Err({ name: 'task_expired_error', message: 'expired', payload: null, debounced: true, completedAt }),
-            repeated: { status: 'failed', completedAt, error: expect.objectContaining({ type: 'function_failure', payload: { error: 'expired' } }) }
+            debounced: { status: 'failed', completedAt, error: expect.objectContaining({ type: 'function_failure', payload: { error: 'expired' } }) }
         }
-    ])('reports the first call when it $outcome', async ({ result, repeated }) => {
+    ])('reports the first call when it $outcome', async ({ result, debounced }) => {
         const res = await invoke(vi.fn().mockResolvedValue(result), { key: 'caller-key', ttlMs: 60_000 });
 
-        expect(res.unwrap()).toStrictEqual({ repeated });
+        expect(res.unwrap()).toStrictEqual({ debounced });
     });
 
     it.each([
@@ -212,6 +212,6 @@ describe('Orchestrator debounce', () => {
         expect(executeAction).toHaveBeenCalledExactlyOnceWith(
             expect.objectContaining({ debounce: { key: 'environment:7:connection:42:function:create-issue:caller-key', ttlMs: 60_000 } })
         );
-        expect(res.unwrap()).toStrictEqual({ repeated: { status: 'succeeded', completedAt, output: { ok: true } } });
+        expect(res.unwrap()).toStrictEqual({ debounced: { status: 'succeeded', completedAt, output: { ok: true } } });
     });
 });

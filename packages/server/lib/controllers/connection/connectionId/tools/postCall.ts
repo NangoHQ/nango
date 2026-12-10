@@ -145,8 +145,8 @@ export const postToolCall = asyncWrapperWithEnvironment<PostToolCall>(async (req
         if (result.isOk()) {
             if ('data' in result.value) {
                 res.status(200).json(result.value.data);
-            } else if ('repeated' in result.value) {
-                sendDedupKeyAlreadyUsed({ res, repeated: result.value.repeated, publicFailure: publicActionFailure });
+            } else if ('debounced' in result.value) {
+                sendDedupKeyAlreadyUsed({ res, debounced: result.value.debounced, publicFailure: publicActionFailure });
             } else {
                 res.status(500).send({ error: { code: 'server_error', message: 'Unexpected async action response' } });
             }

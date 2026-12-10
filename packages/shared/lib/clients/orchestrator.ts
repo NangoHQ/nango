@@ -63,16 +63,16 @@ export interface CallerDebounce {
 }
 
 /** The outcome of the earlier execution that holds a debounce key. */
-export type RepeatedExecution =
+export type DebouncedExecution =
     | { status: 'succeeded'; completedAt: string; output: JsonValue }
     | { status: 'failed'; completedAt: string | undefined; error: NangoError };
 
 const failedTaskErrors = new Set(['task_failed_error', 'task_expired_error', 'task_cancelled_error']);
 
-function repeatedExecution(
+function debouncedExecution(
     res: Result<{ output: JsonValue; debounced: boolean; completedAt: string } | { kind: 'scheduled' }, ClientError>,
     toNangoError: (err: ClientError) => NangoError
-): RepeatedExecution | null {
+): DebouncedExecution | null {
     if (res.isOk()) {
         return 'debounced' in res.value && res.value.debounced ? { status: 'succeeded', completedAt: res.value.completedAt, output: res.value.output } : null;
     }
@@ -214,7 +214,7 @@ export class Orchestrator {
         maxConcurrency: number;
         debounce?: CallerDebounce | undefined;
         logCtx: LogContext;
-    }): Promise<Result<AsyncFunctionResponse | { data: JsonValue } | { repeated: RepeatedExecution }, NangoError>> {
+    }): Promise<Result<AsyncFunctionResponse | { data: JsonValue } | { debounced: DebouncedExecution }, NangoError>> {
         try {
             const groupKey = `function:environment:${environment.id}:connection:${connection.id}:function:${functionUuid}`;
             const executionId = `${groupKey}:at:${new Date().toISOString()}:${uuid()}`;
@@ -244,9 +244,9 @@ export class Orchestrator {
                 }),
                 args
             });
-            const repeated = repeatedExecution(res, functionError);
-            if (repeated) {
-                return Ok({ repeated });
+            const debounced = debouncedExecution(res, functionError);
+            if (debounced) {
+                return Ok({ debounced });
             }
             if (res.isErr()) {
                 if (async) {
@@ -305,7 +305,7 @@ export class Orchestrator {
         maxConcurrency: number;
         debounce?: CallerDebounce | undefined;
         logCtx: LogContext;
-    }): Promise<Result<AsyncActionResponse | { data: T } | { repeated: RepeatedExecution }, NangoError>> {
+    }): Promise<Result<AsyncActionResponse | { data: T } | { debounced: DebouncedExecution }, NangoError>> {
         const activeSpan = tracer.scope().active();
         const spanTags = {
             'account.id': accountId,
@@ -388,9 +388,9 @@ export class Orchestrator {
                 ...debounceProps,
                 args
             });
-            const repeated = repeatedExecution(actionResult, actionError);
-            if (repeated) {
-                return Ok({ repeated });
+            const debounced = debouncedExecution(actionResult, actionError);
+            if (debounced) {
+                return Ok({ debounced });
             }
 
             const res = actionResult.mapError(actionError);

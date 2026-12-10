@@ -10,7 +10,7 @@ import connectionService from '../connection.service.js';
 import * as functionLookupService from './lookup/index.js';
 import { validateFunctionInput } from './models/validate.js';
 
-import type { CallerDebounce, Orchestrator, RepeatedExecution } from '../../clients/orchestrator.js';
+import type { CallerDebounce, DebouncedExecution, Orchestrator } from '../../clients/orchestrator.js';
 import type { ResolvedFunction, ResolvedInlineFunction } from './lookup/service.js';
 import type { FunctionInputValidationError } from './models/validate.js';
 import type { LogContextOrigin } from '@nangohq/logs';
@@ -53,7 +53,7 @@ export class FunctionInvokeError extends Error {
     }
 }
 
-export type FunctionInvocationResult = AsyncFunctionResponse | { data: JsonValue } | { repeated: RepeatedExecution };
+export type FunctionInvocationResult = AsyncFunctionResponse | { data: JsonValue } | { debounced: DebouncedExecution };
 
 export interface FunctionInvocation {
     /** Created once the invocation is known to be valid, so callers can enrich the operation afterwards. */
@@ -166,7 +166,7 @@ export async function invokeFunction({
                 meta: {
                     ...logMeta,
                     invocation_type: invocationType,
-                    ...(debounce && { debounce_key: debounce.key }),
+                    ...(debounce && { dedup_key: debounce.key }),
                     ...(options ? { options } : {}),
                     ...(input !== undefined ? truncateJson({ input: envs.NANGO_LOG_FUNCTION_INPUT ? input : 'REDACTED' }) : {})
                 }
@@ -201,10 +201,10 @@ export async function invokeFunction({
             );
         }
 
-        if ('repeated' in invocation.value) {
-            void logCtx.warn('The function did not run because its debounce key was already used', { status: invocation.value.repeated.status });
+        if ('debounced' in invocation.value) {
+            void logCtx.warn('The function did not run because its dedup key was already used', { status: invocation.value.debounced.status });
         }
-        if ('repeated' in invocation.value && invocation.value.repeated.status !== 'succeeded') {
+        if ('debounced' in invocation.value && invocation.value.debounced.status !== 'succeeded') {
             void logCtx.failed();
         } else if (invocationType === 'wait') {
             void logCtx.success();
