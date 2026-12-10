@@ -90,7 +90,7 @@ export const FunctionSwitch: React.FC<{
                     toast({ title: 'Actions are deprecated and can no longer be enabled. Use tools instead.', variant: 'error' });
                     return;
                 }
-                if (code === 'resource_capped' || code === 'plan_limit') {
+                if (code === 'resource_capped' || code === 'plan_limit' || code === 'template_files_unavailable') {
                     toast({ title: message, variant: 'error' });
                     return;
                 }

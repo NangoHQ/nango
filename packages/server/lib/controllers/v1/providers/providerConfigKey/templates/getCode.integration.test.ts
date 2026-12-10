@@ -70,6 +70,6 @@ describe(`GET ${route}`, () => {
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
         expect(res.json).toStrictEqual({ type: 'sync', code: 'sync source' });
-        expect(getFileSpy).toHaveBeenCalledWith('templates-zero/github/syncs/issues.ts');
+        expect(getFileSpy).toHaveBeenCalledWith(expect.stringMatching(/^templates-zero\/github\/syncs\/issues\/[0-9a-f]{64}\.ts$/));
     });
 });

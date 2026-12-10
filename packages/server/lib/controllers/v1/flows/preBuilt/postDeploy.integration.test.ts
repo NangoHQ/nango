@@ -1,6 +1,6 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { getSyncConfigRaw, remoteFileService, seeders } from '@nangohq/shared';
+import { catalogStore, getSyncConfigRaw, remoteFileService, seeders } from '@nangohq/shared';
 
 import db from '../../../../../../database/lib/index.js';
 import flowService from '../../../../services/flow.service.js';
@@ -16,6 +16,9 @@ describe(`POST ${endpoint}`, () => {
     });
     afterAll(() => {
         api.server.close();
+    });
+    afterEach(() => {
+        vi.restoreAllMocks();
     });
 
     it('should be protected', async () => {
@@ -64,7 +67,7 @@ describe(`POST ${endpoint}`, () => {
     });
 
     it('should deploy a template', async () => {
-        vi.spyOn(remoteFileService, 'copy').mockResolvedValue('_LOCAL_FILE_');
+        const copy = vi.spyOn(remoteFileService, 'copy').mockResolvedValue('_LOCAL_FILE_');
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
         const integration = await seeders.createConfigSeed(env, 'airtable', 'airtable');
         const res = await api.fetch(endpoint, {
@@ -115,5 +118,48 @@ describe(`POST ${endpoint}`, () => {
             version: template.version,
             webhook_subscriptions: null
         });
+
+        // Copies the versioned files from the sync's catalog entry.
+        const location = catalogStore.getEntry('airtable')?.syncs.find((sync) => sync.name === 'tables')?.location;
+        expect(location?.js).toMatch(/^templates-zero\/airtable\/syncs\/tables\/[0-9a-f]{64}\.cjs$/);
+        expect(copy.mock.calls.map(([args]) => args.sourcePath)).toStrictEqual([location?.js, location?.ts]);
+    });
+
+    it("should say which file couldn't be copied from the templates bucket", async () => {
+        vi.spyOn(remoteFileService, 'copy').mockResolvedValue(null);
+        const { env, apiKey } = await seeders.seedAccountEnvAndUser();
+        await seeders.createConfigSeed(env, 'airtable', 'airtable');
+        const res = await api.fetch(endpoint, {
+            method: 'POST',
+            query: { env: 'dev' },
+            token: apiKey.secret,
+            body: { providerConfigKey: 'airtable', scriptName: 'tables', type: 'sync' }
+        });
+
+        const location = catalogStore.getEntry('airtable')?.syncs.find((sync) => sync.name === 'tables')?.location;
+        expect(res.res.status).toBe(503);
+        expect(res.json).toStrictEqual({
+            error: {
+                code: 'template_files_unavailable',
+                message: `Couldn't copy ${location?.js} from the templates bucket. On a self-managed instance, install the integration catalog that matches this version of Nango: https://nango.dev/docs/guides/platform/self-hosting/install-integration-catalog`
+            }
+        });
+        expect(await db.knex('_nango_sync_configs').where({ environment_id: env.id })).toHaveLength(0);
+    });
+
+    it("should deploy an alias's template from its target's files", async () => {
+        const copy = vi.spyOn(remoteFileService, 'copy').mockResolvedValue('_LOCAL_FILE_');
+        const { env, apiKey } = await seeders.seedAccountEnvAndUser();
+        await seeders.createConfigSeed(env, 'airtable-pat', 'airtable-pat');
+        const res = await api.fetch(endpoint, {
+            method: 'POST',
+            query: { env: 'dev' },
+            token: apiKey.secret,
+            body: { providerConfigKey: 'airtable-pat', scriptName: 'tables', type: 'sync' }
+        });
+
+        isSuccess(res.json);
+        const location = catalogStore.getEntry('airtable')?.syncs.find((sync) => sync.name === 'tables')?.location;
+        expect(copy.mock.calls.map(([args]) => args.sourcePath)).toStrictEqual([location?.js, location?.ts]);
     });
 });

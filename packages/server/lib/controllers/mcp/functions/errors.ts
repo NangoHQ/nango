@@ -54,6 +54,7 @@ export function deployTemplateServiceErrorToMcp(error: DeployTemplateServiceErro
         case 'template_not_found':
         case 'ambiguous_function':
         case 'template_already_deployed':
+        case 'template_files_unavailable':
             return new PublicMcpError(error.message);
         case 'non_runnable_template':
         case 'template_deployment_failed':

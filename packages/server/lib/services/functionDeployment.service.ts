@@ -48,6 +48,7 @@ export type DeployTemplateServiceErrorCode =
     | 'ambiguous_function'
     | 'template_already_deployed'
     | 'non_runnable_template'
+    | 'template_files_unavailable'
     | 'template_deployment_failed'
     | 'deployment_record_creation_failed';
 
@@ -299,6 +300,14 @@ export async function deployTemplate({
                     new FunctionDeploymentServiceError({
                         code: 'non_runnable_template',
                         message: `Template '${body.template}' cannot be deployed as a function`,
+                        cause: outcome.cause
+                    })
+                );
+            case 'template_files_unavailable':
+                return Err(
+                    new FunctionDeploymentServiceError({
+                        code: 'template_files_unavailable',
+                        message: outcome.cause?.message ?? `The files of '${body.template}' couldn't be copied from the templates bucket`,
                         cause: outcome.cause
                     })
                 );
