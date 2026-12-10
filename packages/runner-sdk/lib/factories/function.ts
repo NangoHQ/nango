@@ -1,19 +1,19 @@
-import type { ProxyConfiguration } from './action.js';
-import type { FunctionError } from './errors.js';
-import type { ZodCheckpoint, ZodMetadata, ZodModel } from './types.js';
-import type { UncontrolledFetchOptions } from './uncontrolledFetch.js';
+import type { ZodCheckpoint, ZodMetadata, ZodModel } from '../types.js';
 import type {
-    AllAuthCredentials,
+    CheckpointCapability,
+    ConnectionCapability,
+    ConnectionSearchCapability,
     EnvironmentVariable,
     FunctionCapabilities,
     FunctionConcurrencyLimit,
+    FunctionError,
     FunctionRequires,
     FunctionTags,
     FunctionTriggerDefinition,
-    GetPublicConnection,
-    GetPublicIntegration,
     MaybePromise,
-    MergingStrategy,
+    MetadataCapability,
+    ProxyCapability,
+    RecordCapability,
     SdkLogger,
     ToolTags,
     Trigger
@@ -21,7 +21,10 @@ import type {
 import type * as z from 'zod';
 
 export type {
+    CheckpointCapability,
     CoalescedInfo,
+    ConnectionCapability,
+    ConnectionSearchCapability,
     DebounceKeySource,
     DebounceOptions,
     EventTrigger,
@@ -29,12 +32,18 @@ export type {
     FunctionTriggerDefinition,
     HttpRequest,
     HttpTrigger,
+    HttpResponse,
     InvokeTrigger,
+    MetadataCapability,
+    ProxyCapability,
+    RecordCapability,
     ScheduleTrigger,
     Trigger
 } from '@nangohq/types';
 
 type InferZod<T> = T extends z.ZodTypeAny ? z.infer<T> : never;
+
+type InferModels<TModels extends Record<string, ZodModel>> = { [K in keyof TModels]: z.infer<TModels[K]> };
 
 // Capability-narrowed nango
 
@@ -44,67 +53,6 @@ export interface NangoBase {
     log(message: string, options?: unknown): Promise<void>;
     setLogger(logger: SdkLogger): void;
     getEnvironmentVariables(): Promise<EnvironmentVariable[] | null>;
-}
-// Present for connection-bound runs: the single connection the run executes against.
-export interface ConnectionCapability {
-    getConnection(): Promise<GetPublicConnection['Success']>;
-    getToken(): Promise<string | AllAuthCredentials>;
-    getIntegration(queries?: GetPublicIntegration['Querystring']): Promise<GetPublicIntegration['Success']['data']>;
-    getVariant(): string;
-}
-/**
- * Present for connection-less runs instead of `getConnection`.
- * Resolves the connection(s) an incoming event targets before fanning out work to them.
- */
-export interface ConnectionSearchCapability {
-    // TODO: add searchConnections to the sdk
-    searchConnections(filter: unknown): Promise<GetPublicConnection['Success'][]>;
-}
-
-export interface HttpResponse<T = unknown> {
-    data: T;
-    status: number;
-    headers: Record<string, unknown>;
-}
-
-/**
- * Present when `requires.outbound` is not `false`:
- * - outbound http via proxy
- * - or direct fetch via `uncontrolledFetch`.
- */
-export interface ProxyCapability {
-    proxy<T = unknown>(config: ProxyConfiguration): Promise<HttpResponse<T>>;
-    get<T = unknown>(config: Omit<ProxyConfiguration, 'method'>): Promise<HttpResponse<T>>;
-    post<T = unknown>(config: Omit<ProxyConfiguration, 'method'>): Promise<HttpResponse<T>>;
-    put<T = unknown>(config: Omit<ProxyConfiguration, 'method'>): Promise<HttpResponse<T>>;
-    patch<T = unknown>(config: Omit<ProxyConfiguration, 'method'>): Promise<HttpResponse<T>>;
-    delete<T = unknown>(config: Omit<ProxyConfiguration, 'method'>): Promise<HttpResponse<T>>;
-    paginate<T = unknown>(config: ProxyConfiguration): AsyncGenerator<T[]>;
-    uncontrolledFetch(options: UncontrolledFetchOptions): Promise<Response>;
-}
-
-// Present when `data.models` is declared.
-export interface RecordCapability<TModels extends Record<string, ZodModel>> {
-    batchSave<K extends keyof TModels>(records: z.infer<TModels[K]>[], model: K): Promise<void>;
-    batchUpdate<K extends keyof TModels>(records: z.infer<TModels[K]>[], model: K): Promise<void>;
-    batchDelete<K extends keyof TModels>(records: z.infer<TModels[K]>[], model: K): Promise<void>;
-    setMergingStrategy(merging: MergingStrategy, model: keyof TModels): Promise<void>;
-    trackDeletesStart(model: keyof TModels): Promise<void>;
-    trackDeletesEnd(model: keyof TModels): Promise<void>;
-}
-
-// Present when `data.checkpoint` is declared.
-export interface CheckpointCapability<TValue> {
-    getCheckpoint(): Promise<TValue | undefined>;
-    saveCheckpoint(checkpoint: TValue): Promise<void>;
-    clearCheckpoint(): Promise<void>;
-}
-
-// Present when `data.metadata` is declared.
-export interface MetadataCapability<TValue> {
-    getMetadata(): Promise<TValue>;
-    setMetadata(metadata: TValue): Promise<void>;
-    updateMetadata(metadata: Partial<TValue>): Promise<void>;
 }
 type InferInput<T> =
     T extends CreateFunctionResponse<infer _M, infer I extends z.ZodTypeAny, infer _O, infer _Me, infer _Cp, infer _Tr, infer _R> ? z.infer<I> : void;
@@ -137,7 +85,7 @@ export type Nango<
           ConnectionCapability &
           (TRequires extends { outbound: false } ? unknown : ProxyCapability) &
           (TRequires extends { invoke: true } ? InvokeCapability : unknown) &
-          ([keyof TModels] extends [never] ? unknown : RecordCapability<TModels>) &
+          ([keyof TModels] extends [never] ? unknown : RecordCapability<InferModels<TModels>>) &
           (TCheckpoint extends undefined ? unknown : CheckpointCapability<InferZod<TCheckpoint>>) &
           (TMetadata extends undefined ? unknown : MetadataCapability<InferZod<TMetadata>>);
 

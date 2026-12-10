@@ -1,12 +1,43 @@
-import type { LogLevel } from '../logs/messages.js';
+import type { CheckpointRange } from '../checkpoint/types.js';
 import type { IntegrationConfigForProxy } from '../proxy/api.js';
 import type { DBSyncConfig } from '../syncConfigs/db.js';
 import type { DBTeam } from '../team/db.js';
-import type { RunnerFlags } from './index.js';
+import type { SdkLogger } from './logging.js';
 import type { AxiosError, AxiosInterceptorManager, AxiosRequestConfig, AxiosResponse } from 'axios';
 
-export interface SdkLogger {
-    level: LogLevel | 'off';
+export type ConflictResolutionMode = 'IN_MEMORY' | 'DISTRIBUTED';
+
+export type ScriptType = 'function' | 'sync' | 'action' | 'webhook' | 'on-event';
+
+export interface RunnerOutputError {
+    type: string;
+    payload: Record<string, unknown> | unknown[];
+    /**
+     * @deprecated useless now
+     */
+    status: number;
+    additional_properties?: Record<string, unknown> | undefined;
+}
+
+export interface RunnerOutput {
+    output: unknown;
+    telemetryBag: TelemetryBag;
+    checkpoints?: CheckpointRange | undefined;
+}
+
+export interface RunnerFlags {
+    validateActionInput: boolean;
+    validateActionOutput: boolean;
+    validateSyncRecords: boolean;
+    validateSyncMetadata: boolean;
+    exportRunnerTelemetry: boolean;
+}
+
+export interface TelemetryBag extends Record<string, number> {
+    customLogs: number;
+    proxyCalls: number;
+    durationMs: number;
+    memoryGb: number;
 }
 
 export interface AgentSessionProps {
@@ -14,10 +45,6 @@ export interface AgentSessionProps {
     /** The stored result query code reads as its input. */
     input?: { recordId: string };
 }
-
-export type ConflictResolutionMode = 'IN_MEMORY' | 'DISTRIBUTED';
-
-export type ScriptType = 'function' | 'sync' | 'action' | 'webhook' | 'on-event';
 
 export interface NangoProps {
     scriptType: ScriptType;
@@ -71,16 +98,3 @@ export interface NangoProps {
         };
     };
 }
-
-export interface UserLogParameters {
-    level?: 'info' | 'debug' | 'error' | 'warn' | 'http' | 'verbose' | 'silly';
-}
-
-export interface TelemetryBag extends Record<string, number> {
-    customLogs: number;
-    proxyCalls: number;
-    durationMs: number;
-    memoryGb: number;
-}
-
-export type FunctionRuntime = 'runner' | 'lambda';

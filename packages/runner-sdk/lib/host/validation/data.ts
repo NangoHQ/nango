@@ -1,6 +1,7 @@
 import { Ajv } from 'ajv';
 import addFormats from 'ajv-formats';
 
+import type { ValidateDataError } from '@nangohq/types';
 import type { ErrorObject, ValidateFunction } from 'ajv';
 import type { JSONSchema7 } from 'json-schema';
 
@@ -17,8 +18,6 @@ const cache = new Map<string, ValidateFunction<any> | Error>(); // caching compi
 export function clearValidationCache() {
     cache.clear();
 }
-
-export type ValidateDataError = ErrorObject | Error;
 
 export function validateData({ version, input, modelName, jsonSchema }: ValidateProps): true | ValidateDataError[] {
     if (!jsonSchema) {

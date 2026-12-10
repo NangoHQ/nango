@@ -2,10 +2,8 @@ import { Agent } from 'undici';
 
 import { getRunnerPolicyFromEnv, getSafeLookup, validateOutboundUrlAsync } from '@nangohq/egress';
 
-import { ActionError } from './errors.js';
-
 import type { OutboundUrlPolicy } from '@nangohq/egress';
-import type { HTTP_METHOD } from '@nangohq/types';
+import type { HTTP_METHOD, UncontrolledFetchOptions } from '@nangohq/types';
 import type { LookupFunction } from 'node:net';
 import type { Dispatcher } from 'undici';
 
@@ -22,26 +20,16 @@ function getSafeDispatcher(policy: OutboundUrlPolicy): Dispatcher {
     return dispatcher;
 }
 
-export type UncontrolledFetchRedirect = 'follow' | 'error';
-
-export interface UncontrolledFetchOptions {
-    url: URL;
-    method?: HTTP_METHOD;
-    headers?: Record<string, string> | undefined;
-    body?: string | null;
-    redirect?: UncontrolledFetchRedirect | undefined;
-}
-
 export async function executeUncontrolledFetch(
     options: UncontrolledFetchOptions,
     {
         onBytes,
         outboundPolicy,
-        ErrorClass = ActionError
+        ErrorClass
     }: {
         onBytes: (params: { bytesSent: number; bytesReceived: number }) => void;
         outboundPolicy?: OutboundUrlPolicy | undefined;
-        ErrorClass?: typeof ActionError | undefined;
+        ErrorClass: new (payload: { code: string; message: string }) => Error;
     }
 ): Promise<Response> {
     const makeError = (code: string, message: string) => new ErrorClass({ code, message });

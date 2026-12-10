@@ -1,8 +1,8 @@
 import { createFunction } from './function.js';
 
+import type { ZodCheckpoint, ZodMetadata, ZodModel } from '../types.js';
 import type { CreateFunctionProps, CreateFunctionResponse } from './function.js';
-import type { ZodCheckpoint, ZodMetadata, ZodModel } from './types.js';
-import type { FunctionTags, RequiredScopes, ToolTags } from '@nangohq/types';
+import type { RequiredScopes, ToolMeta, ToolTags } from '@nangohq/types';
 import type * as z from 'zod';
 
 type ToolModels = Record<never, ZodModel>;
@@ -39,14 +39,7 @@ type ToolFunctionProps<
     TCheckpoint extends ZodCheckpoint
 > = CreateFunctionProps<ToolModels, TInput, TOutput, TMetadata, TCheckpoint, ToolTrigger, ToolRequires>;
 
-export interface ToolMeta {
-    // How and when an agent should use the tool. Can be long.
-    instructions?: string;
-    // Provider scopes the connection needs. Currently indicative only; not enforced.
-    // Use scopes.all(...) for AND, scopes.any(...) for OR, or scopes.none() for no scopes. Omit when unknown.
-    requiredScopes?: RequiredScopes;
-    tags?: FunctionTags;
-}
+export type { ToolMeta } from '@nangohq/types';
 
 export interface CreateToolProps<
     TInput extends z.ZodTypeAny = z.ZodTypeAny,

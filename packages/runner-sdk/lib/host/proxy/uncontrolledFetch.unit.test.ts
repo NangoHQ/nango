@@ -1,20 +1,21 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { UncontrolledFetchOptions } from './uncontrolledFetch.js';
-import type { HTTP_METHOD, NangoProps } from '@nangohq/types';
+import type { HTTP_METHOD, UncontrolledFetchOptions } from '@nangohq/types';
 
-function makeProps(scriptType: NangoProps['scriptType'] = 'action'): NangoProps {
-    // Only the fields used by the base constructor are required for these tests.
-    return {
-        connectionId: 'connection-id',
-        environmentId: 1,
-        team: { id: 1, name: 'test-team' },
-        providerConfigKey: 'provider-config-key',
-        activityLogId: 'activity-log-id',
-        runnerFlags: {},
-        scriptType,
-        isCLI: false
-    } as unknown as NangoProps;
+// Test-only constructors exercise the injected error policy without depending
+// on a runner-sdk implementation or its base classes.
+class TestFetchError extends Error {
+    type = 'action_script_runtime_error';
+    payload: { code: string; message: string };
+
+    constructor(payload: { code: string; message: string }) {
+        super(payload.message);
+        this.payload = payload;
+    }
+}
+
+class TestFunctionFetchError extends TestFetchError {
+    override type = 'function_runtime_error';
 }
 
 interface TransferRecord {
@@ -22,67 +23,19 @@ interface TransferRecord {
     bytesReceived: number;
 }
 
-async function makeActionInstance(scriptType: NangoProps['scriptType'] = 'action') {
-    const mod = await import('./action.js');
-    const uncontrolledFetchMod = await import('./uncontrolledFetch.js');
-    const { NangoActionBase } = mod;
-    const { executeUncontrolledFetch } = uncontrolledFetchMod;
-
+async function makeActionInstance(scriptType: 'action' | 'function' = 'action') {
+    const { executeUncontrolledFetch } = await import('./uncontrolledFetch.js');
     const transfers: TransferRecord[] = [];
-
-    class TestAction extends NangoActionBase {
-        // minimal shape for places that may touch user agent
-        nango = { userAgent: 'runner-sdk-test' } as any;
-
-        async uncontrolledFetch(options: UncontrolledFetchOptions): Promise<Response> {
+    const action = {
+        uncontrolledFetch(options: UncontrolledFetchOptions): Promise<Response> {
             return executeUncontrolledFetch(options, {
                 onBytes: (p) => transfers.push(p),
-                ErrorClass: this.scriptType === 'function' ? this.Error : this.ActionError
+                ErrorClass: scriptType === 'function' ? TestFunctionFetchError : TestFetchError
             });
         }
+    };
 
-        proxy(): Promise<any> {
-            throw new Error('not implemented');
-        }
-
-        log(): any {
-            return;
-        }
-
-        triggerSync(): Promise<any> {
-            throw new Error('not implemented');
-        }
-
-        startSync(): Promise<any> {
-            throw new Error('not implemented');
-        }
-
-        tryAcquireLock(): Promise<boolean> {
-            return Promise.resolve(false);
-        }
-
-        async releaseLock(): Promise<boolean> {
-            return Promise.resolve(false);
-        }
-
-        async releaseAllLocks(): Promise<void> {
-            return Promise.resolve();
-        }
-
-        async getCheckpoint(): Promise<any> {
-            return Promise.resolve(null);
-        }
-
-        async saveCheckpoint(): Promise<void> {
-            return Promise.resolve();
-        }
-
-        async clearCheckpoint(): Promise<void> {
-            return Promise.resolve();
-        }
-    }
-
-    return { action: new TestAction(makeProps(scriptType)), transfers };
+    return { action, transfers };
 }
 
 describe('uncontrolledFetch', () => {
@@ -109,15 +62,14 @@ describe('uncontrolledFetch', () => {
         });
     });
 
-    it('throws function errors when running a function', async () => {
+    it('uses the supplied function error constructor', async () => {
         const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 302, headers: { Location: 'data:text/plain,hello' } }));
         vi.stubGlobal('fetch', fetchMock as any);
 
-        const { FunctionError } = await import('./errors.js');
         const { action } = await makeActionInstance('function');
 
         const result = action.uncontrolledFetch({ url: new URL('https://example.com/start') });
-        await expect(result).rejects.toBeInstanceOf(FunctionError);
+        await expect(result).rejects.toBeInstanceOf(TestFunctionFetchError);
         await expect(result).rejects.toMatchObject({
             type: 'function_runtime_error',
             payload: { code: 'invalid_redirect' }
@@ -721,64 +673,14 @@ describe('uncontrolledFetch transfer metering', () => {
     });
 
     it('implementation with no-op telemetry callback does not throw and emits no transfers', async () => {
-        const mod = await import('./action.js');
-        const uncontrolledFetchMod = await import('./uncontrolledFetch.js');
-        const { NangoActionBase } = mod;
-        const { executeUncontrolledFetch } = uncontrolledFetchMod;
-
-        class NoOpTestAction extends NangoActionBase {
-            nango = { userAgent: 'test' } as any;
-            async uncontrolledFetch(options: UncontrolledFetchOptions): Promise<Response> {
-                return executeUncontrolledFetch(options, { onBytes: () => {} });
-            }
-            proxy(): Promise<any> {
-                throw new Error('not implemented');
-            }
-            log(): any {
-                return;
-            }
-            triggerSync(): Promise<any> {
-                throw new Error('not implemented');
-            }
-            startSync(): Promise<any> {
-                throw new Error('not implemented');
-            }
-            tryAcquireLock(): Promise<boolean> {
-                return Promise.resolve(false);
-            }
-            releaseLock(): Promise<boolean> {
-                return Promise.resolve(false);
-            }
-            releaseAllLocks(): Promise<void> {
-                return Promise.resolve();
-            }
-            getCheckpoint(): Promise<any> {
-                return Promise.resolve();
-            }
-            saveCheckpoint(): Promise<void> {
-                return Promise.resolve();
-            }
-            clearCheckpoint(): Promise<void> {
-                return Promise.resolve();
-            }
-        }
+        const { executeUncontrolledFetch } = await import('./uncontrolledFetch.js');
 
         const fetchMock = vi.fn().mockResolvedValue(new Response('ok', { status: 200, headers: { 'content-length': '2' } }));
         vi.stubGlobal('fetch', fetchMock as any);
 
-        const props = {
-            connectionId: 'c',
-            environmentId: 1,
-            team: { id: 1, name: 'test-team' },
-            providerConfigKey: 'p',
-            activityLogId: 'a',
-            runnerFlags: {},
-            scriptType: 'action' as const,
-            isCLI: false
-        } as unknown as NangoProps;
-
-        const action = new NoOpTestAction(props);
         // Should not throw even though hook is a no-op
-        await expect(action.uncontrolledFetch({ url: new URL('https://example.com/') })).resolves.toBeDefined();
+        await expect(
+            executeUncontrolledFetch({ url: new URL('https://example.com/') }, { onBytes: () => {}, ErrorClass: TestFetchError })
+        ).resolves.toBeDefined();
     });
 });

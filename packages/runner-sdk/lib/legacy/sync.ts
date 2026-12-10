@@ -1,9 +1,8 @@
+import { validateData } from '../host/validation/data.js';
 import { BASE_VARIANT, NangoActionBase } from './action.js';
-import { validateData } from './dataValidation.js';
 
-import type { ValidateDataError } from './dataValidation.js';
-import type { RawModel, ZodCheckpoint, ZodMetadata, ZodModel } from './types.js';
-import type { MaybePromise, NangoProps } from '@nangohq/types';
+import type { ZodCheckpoint, ZodMetadata, ZodModel } from '../types.js';
+import type { MaybePromise, NangoProps, RawModel, ValidateDataError } from '@nangohq/types';
 import type * as z from 'zod';
 
 export abstract class NangoSyncBase<
