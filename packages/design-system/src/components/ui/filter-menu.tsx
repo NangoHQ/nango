@@ -70,8 +70,9 @@ export interface FilterMenuSingleProps extends FilterMenuBaseProps {
 
 export type FilterMenuProps = FilterMenuMultipleProps | FilterMenuSingleProps;
 
-// Search bar height, its border and the list padding. Change them together, or a side pane's first row drifts off its row.
-const SIDE_PANE_ALIGN_OFFSET = 37;
+// The search bar's height, and the popup border plus list padding. Change them with those classes, or a side pane's first row drifts off its row.
+const SEARCH_BAR_PX = 32;
+const POPUP_INSET_PX = 5;
 const LOAD_MORE_THRESHOLD_PX = 48;
 // Action rows share the listbox with options so arrow keys reach them; this prefix keeps their values apart.
 const ACTION_PREFIX = '\u0000action:';
@@ -301,7 +302,7 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
                     side={side}
                     align={align}
                     sideOffset={4}
-                    alignOffset={side === 'right' ? -SIDE_PANE_ALIGN_OFFSET : 0}
+                    alignOffset={side === 'right' ? -(POPUP_INSET_PX + (searchable ? SEARCH_BAR_PX : 0)) : 0}
                     className="isolate z-50"
                 >
                     <Combobox.Popup

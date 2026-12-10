@@ -74,7 +74,7 @@ function SinglePanes() {
                         setFilter(value === null ? null : { key, value });
                         setOpen(false);
                     }}
-                    searchable
+                    searchable={key !== 'environment'}
                 />
             )}
         />
