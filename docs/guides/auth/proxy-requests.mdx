@@ -56,11 +56,13 @@ Make sure you have a [configured integration](/guides/auth/setup#create-integrat
     </Tab>
 </Tabs>
 
-## Send raw request bodies
+## Preserve a multipart request body
 
-To forward a body unchanged, call the [Proxy API](/reference/backend/http-api/proxy/post) over HTTP with the body as `application/octet-stream`, and set the type the API expects in `Nango-Proxy-Content-Type`. Nango forwards the bytes as they are and sends the `Nango-Proxy-Content-Type` value to the API as its `Content-Type`.
+The Nango Proxy handles most file uploads out of the box. You can send a standard `multipart/form-data` request to upload a document and include its title in the same request.
 
-This is how to send multipart bodies, such as `multipart/form-data` or `multipart/related`, when the API needs the exact bytes you built. Include the boundary in the header:
+As part of normal proxy processing, Nango decodes and re-encodes the form before forwarding it, which can change the order of the parts. If the provider needs the original body byte for byte, expects the parts in a specific order, or requires a different multipart type such as `multipart/related`, use raw forwarding.
+
+To use raw forwarding, send your request to the [Proxy API](/reference/backend/http-api/proxy/post) with `Content-Type: application/octet-stream`. Put the original multipart content type, including its boundary, in `Nango-Proxy-Content-Type`. Nango forwards the body unchanged and uses that value as the `Content-Type` on the request to the provider.
 
 ```bash
 curl -X POST \
@@ -69,13 +71,9 @@ curl -X POST \
   -H 'Connection-Id: <CONNECTION-ID>' \
   -H 'Content-Type: application/octet-stream' \
   -H 'Nango-Proxy-Content-Type: multipart/related; boundary=nango-boundary' \
-  --data-binary @body \
+  --data-binary @payload \
   'https://api.nango.dev/proxy/<API-ENDPOINT>'
 ```
-
-In this example, `body` holds the full multipart body, with parts separated by `--nango-boundary` and closed by `--nango-boundary--`.
-
-If you send `multipart/form-data` to Nango directly, Nango decodes the form and encodes it again before forwarding it, which can reorder its fields. Use a raw body when the API depends on the exact bytes or field order, or expects another multipart type.
 
 ## Related guides
 
