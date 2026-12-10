@@ -12,7 +12,7 @@ import { Err, metrics, Ok, report, useLambdaKeepWarm } from '@nangohq/utils';
 import { envs } from '../env.js';
 import { getAgentSession } from './agentSession.service.js';
 import { measureAgentSessionStoredResult } from './agentSessionAnalytics.service.js';
-import { describeResult } from './agentSessionResultShape.js';
+import { describeResult, exampleQuery } from './agentSessionResultShape.js';
 
 import type { AgentSession, AgentSessionMetaTools, AgentSessionResolvedConnection, DBPlan, MessageMeta } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
@@ -118,7 +118,7 @@ export async function storeResult(params: ResultToStore): Promise<StoredResult> 
     }
 
     const { shape, sample } = describeResult(data);
-    const envelope = { truncated: true as const, bytes, shape, sample, hint: storedResultHint(params.session.metaTools) };
+    const envelope = { truncated: true as const, bytes, shape, sample, hint: storedResultHint(params.session.metaTools, exampleQuery(data)) };
     const returnedSizeBytes = byteLength(envelope);
     const resultId = encodeResultId({ integrationId, recordId, sizes: { fullSizeBytes: bytes, returnedSizeBytes } });
 
@@ -354,10 +354,10 @@ export function formatMegabytes(bytes: number): string {
 /**
  * Sent with every truncated result, so it stays short. The session instructions say the same at more length.
  */
-function storedResultHint({ nangoExecute }: AgentSessionMetaTools): string {
+function storedResultHint({ nangoExecute }: AgentSessionMetaTools, example: string | null): string {
     return [
         'The result is too large to return in full. `shape` outlines it as TypeScript and `sample` shows the first items with long strings clipped.',
-        `Call nango_query_result${nangoExecute ? ' directly, not through nango_execute,' : ''} with a goal, an intent, this result_id exactly as given, and JavaScript that returns only what you need from \`result\`, the value \`shape\` describes.`,
+        `Call nango_query_result${nangoExecute ? ' directly, not through nango_execute,' : ''} with a goal, an intent, this result_id exactly as given, and JavaScript that returns only what you need from \`result\`, the value \`shape\` describes${example ? `, such as \`${example}\`` : ''}.`,
         'The result_id works for the rest of the session, so query it again for more instead of calling the tool again, even with a smaller page.'
     ].join(' ');
 }

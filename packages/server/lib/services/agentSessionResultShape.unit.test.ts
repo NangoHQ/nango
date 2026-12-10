@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { describeResult, describeShape } from './agentSessionResultShape.js';
+import { describeResult, describeShape, exampleQuery } from './agentSessionResultShape.js';
 
 describe('describeShape', () => {
     it('outlines arrays of objects with lengths, optional keys, dates and long strings', () => {
@@ -67,3 +67,25 @@ describe('describeResult', () => {
 function nested(levels: number, leaf: unknown): unknown {
     return levels === 0 ? leaf : { child: nested(levels - 1, leaf) };
 }
+
+describe('exampleQuery', () => {
+    it('slices a top-level array or string', () => {
+        expect(exampleQuery([1, 2, 3])).toBe('return result.slice(0, 20)');
+        expect(exampleQuery('a long body')).toBe('return result.slice(0, 4000)');
+    });
+
+    it('slices the largest top-level array or string of an object', () => {
+        expect(exampleQuery({ nextCursor: 'abc', emails: [{ subject: 'a long enough subject line' }] })).toBe('return result.emails.slice(0, 20)');
+        expect(exampleQuery({ id: 'thread-1', labels: ['inbox'], body: 'x'.repeat(5_000) })).toBe('return result.body.slice(0, 4000)');
+    });
+
+    it('uses bracket notation for a key that is not an identifier', () => {
+        expect(exampleQuery({ 'first-name': ['Ada'] })).toBe('return result["first-name"].slice(0, 20)');
+    });
+
+    it('gives no example when there is nothing to slice', () => {
+        expect(exampleQuery({ count: 3, nested: { items: [1, 2] } })).toBeNull();
+        expect(exampleQuery(42)).toBeNull();
+        expect(exampleQuery(null)).toBeNull();
+    });
+});
