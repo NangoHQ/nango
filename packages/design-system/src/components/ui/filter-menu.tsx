@@ -191,6 +191,8 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
     useEffect(() => {
         loadRequested.current = false;
     }, [options.length, loadingMore]);
+    // Base UI closes a single-select menu again after an action row's `onSelect`, which would undo whatever that opened.
+    const closedByAction = useRef(false);
     const [list, setList] = useState<HTMLDivElement | null>(null);
     // A failed page leaves `options` as they were; loading again at the same length would retry it in a loop.
     const requestedAtLength = useRef<number | null>(null);
@@ -214,7 +216,12 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
         if (!next && details?.reason === 'outside-press' && details.event.target instanceof Node && anchor?.current?.contains(details.event.target)) {
             return;
         }
+        if (!next && closedByAction.current) {
+            closedByAction.current = false;
+            return;
+        }
         if (next) {
+            closedByAction.current = false;
             loadRequested.current = false;
             requestedAtLength.current = null;
             setExpanded(new Set(options.filter((option) => checkState(option.value) === 'indeterminate').map((option) => option.value)));
@@ -228,6 +235,7 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
     const runAction = (value: string) => {
         const action = actions[Number(value.slice(ACTION_PREFIX.length))];
         handleOpenChange(false);
+        closedByAction.current = single;
         action?.onSelect();
     };
 

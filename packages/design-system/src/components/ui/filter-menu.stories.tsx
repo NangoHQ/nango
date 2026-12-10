@@ -112,20 +112,27 @@ export const LimitAndNote: Story = {
 };
 
 function Single({ withAction = false }: { withAction?: boolean }) {
-    const [open, setOpen] = useState(true);
+    const [openFacet, setOpenFacet] = useState<'menu' | 'custom' | null>('menu');
     const [value, setValue] = useState<string | null>('Last 24 hours');
     return (
-        <FilterMenu
-            mode="single"
-            label="Time range"
-            trigger={<FilterTrigger label="Time range" count={value ? 1 : 0} selectedLabel={value} />}
-            open={open}
-            onOpenChange={setOpen}
-            options={RANGES}
-            value={value}
-            onValueChange={setValue}
-            actions={withAction ? [{ label: 'Custom range…', onSelect: () => undefined }] : undefined}
-        />
+        <div className="flex flex-col items-start gap-2">
+            <FilterMenu
+                mode="single"
+                label="Time range"
+                trigger={<FilterTrigger label="Time range" count={value ? 1 : 0} selectedLabel={value} />}
+                open={openFacet === 'menu'}
+                onOpenChange={(open) => setOpenFacet(open ? 'menu' : null)}
+                options={RANGES}
+                value={value}
+                onValueChange={setValue}
+                actions={withAction ? [{ label: 'Custom range…', onSelect: () => setOpenFacet('custom') }] : undefined}
+            />
+            {openFacet === 'custom' && (
+                <div role="status" className="text-ds-sm text-text-secondary">
+                    Custom range picker open
+                </div>
+            )}
+        </div>
     );
 }
 
