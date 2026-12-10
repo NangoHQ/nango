@@ -95,6 +95,11 @@ describe('exampleQuery', () => {
         expect(exampleQuery({ 'first-name': ['Ada'] })).toBe('return result["first-name"].slice(0, 20)');
     });
 
+    it('skips a key too long for a query or with a backtick', () => {
+        expect(exampleQuery({ ['k'.repeat(65)]: ['a'.repeat(100)], items: ['b'] })).toBe('return result.items.slice(0, 20)');
+        expect(exampleQuery({ 'a`b': ['x'] })).toBeNull();
+    });
+
     it('gives no example when there is nothing to slice', () => {
         expect(exampleQuery({ count: 3, total: 10 })).toBeNull();
         expect(exampleQuery(42)).toBeNull();

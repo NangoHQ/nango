@@ -9,6 +9,7 @@ const MAX_SAMPLE_CHARS = 2_000;
 const EXAMPLE_ARRAY_ITEMS = 20;
 const EXAMPLE_STRING_CHARS = 4_000;
 const EXAMPLE_MAX_DEPTH = 3;
+const EXAMPLE_MAX_KEY_CHARS = 64;
 const IDENTIFIER = /^[A-Za-z_$][\w$]*$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/;
 
@@ -182,7 +183,10 @@ function sliceOf(value: unknown): string | null {
     return null;
 }
 
-/** Arrays are not searched, so every array or string is sized at most once. */
+/**
+ * Arrays are not searched, so every array or string is sized at most once. A long key or one with a
+ * backtick is skipped, since the example has to fit a query and sit in inline code.
+ */
 function largestSliceable(value: unknown, path: string, depth: number): { path: string; slice: string; size: number } | null {
     if (value === null || typeof value !== 'object' || Array.isArray(value) || depth > EXAMPLE_MAX_DEPTH) {
         return null;
@@ -190,6 +194,9 @@ function largestSliceable(value: unknown, path: string, depth: number): { path: 
 
     let largest: { path: string; slice: string; size: number } | null = null;
     for (const [key, child] of Object.entries(value)) {
+        if (key.length > EXAMPLE_MAX_KEY_CHARS || key.includes('`')) {
+            continue;
+        }
         const childPath = `${path}${IDENTIFIER.test(key) ? `.${key}` : `[${JSON.stringify(key)}]`}`;
         const slice = sliceOf(child);
         const found = slice
