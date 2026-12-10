@@ -22,6 +22,7 @@ import type { NangoIntegrationData, Sync } from '../models/index.js';
 import type { Config as ProviderConfig } from '../models/Provider.js';
 import type { LogContext, LogContextGetter, LogContextOrigin } from '@nangohq/logs';
 import type {
+    ExecuteActionAsyncProps,
     ExecuteActionProps,
     ExecuteActionReturn,
     ExecuteAsyncReturn,
@@ -84,7 +85,7 @@ export interface OrchestratorClientInterface {
     recurring(props: RecurringProps[]): Promise<Result<{ scheduleIds: string[] }>>;
     deleteSchedules({ scheduleNames }: { scheduleNames: string[] }): Promise<VoidReturn>;
     executeAction(props: ExecuteActionProps): Promise<ExecuteActionReturn>;
-    executeActionAsync(props: ExecuteActionProps): Promise<ExecuteAsyncReturn>;
+    executeActionAsync(props: ExecuteActionAsyncProps): Promise<ExecuteAsyncReturn>;
     executeFunction(props: ExecuteFunctionProps): Promise<ExecuteFunctionReturn>;
     executeWebhook(props: ExecuteWebhookProps): Promise<ExecuteReturn>;
     executeOnEvent(props: ExecuteOnEventProps & { async: boolean }): Promise<VoidReturn>;
