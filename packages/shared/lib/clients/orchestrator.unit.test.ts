@@ -174,7 +174,7 @@ describe('Orchestrator debounce', () => {
     });
 
     it('sends the key of an asynchronous action to the client, which rejects it', async () => {
-        const executeActionAsync = vi.fn().mockResolvedValue(Err({ name: 'not_implemented', message: 'Debounce is not implemented', payload: {} }));
+        const executeActionAsync = vi.fn().mockResolvedValue(Err({ name: 'not_supported', message: 'Debounce is not supported', payload: {} }));
 
         const res = await new Orchestrator({ executeActionAsync } as unknown as OrchestratorClientInterface).triggerAction({
             accountId: 1,

@@ -64,29 +64,30 @@ const debouncedImmediateTaskSchema = immediateTaskSchema
     })
     .refine((task) => !task.debounce || task.retry.max <= 0, { path: ['debounce'], message: 'Debounce is not supported for tasks with retries' });
 
+export interface ImmediateTaskBody {
+    name: string;
+    ownerKey?: string;
+    rateLimitKey?: string | undefined;
+    group: {
+        key: string;
+        maxConcurrency: number;
+    };
+    retry: {
+        count: number;
+        max: number;
+    };
+    timeoutSettingsInSecs: {
+        createdToStarted: number;
+        startedToCompleted: number;
+        heartbeat: number;
+    };
+    args: JsonObject & { type: TaskType };
+}
+
 export type PostImmediate = Endpoint<{
     Method: typeof method;
     Path: typeof path;
-    Body: {
-        name: string;
-        ownerKey?: string;
-        rateLimitKey?: string | undefined;
-        debounce?: TaskDebounceOptions | undefined;
-        group: {
-            key: string;
-            maxConcurrency: number;
-        };
-        retry: {
-            count: number;
-            max: number;
-        };
-        timeoutSettingsInSecs: {
-            createdToStarted: number;
-            startedToCompleted: number;
-            heartbeat: number;
-        };
-        args: JsonObject & { type: TaskType };
-    };
+    Body: ImmediateTaskBody & { debounce?: TaskDebounceOptions | undefined };
     Error:
         | ApiError<'immediate_failed' | 'duplicate_task_name' | 'task_cap_exceeded' | 'invalid_request'>
         | ApiError<'rate_limit_exceeded', undefined, RateLimitPayload>;

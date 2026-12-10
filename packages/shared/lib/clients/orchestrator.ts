@@ -351,7 +351,7 @@ export class Orchestrator {
 
             // The synchronous call below sends no retry count, so the client cannot reject this combination itself.
             if (debounce && retryMax > 0) {
-                throw new NangoError('action_failure', { error: 'Debounce is not implemented for executions with retries' });
+                throw new NangoError('action_failure', { error: 'Debounce is not supported for executions with retries' });
             }
             const debounceProps = debounce && {
                 debounce: {

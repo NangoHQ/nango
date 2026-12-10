@@ -376,9 +376,9 @@ export class OrchestratorClient {
     }
 
     public async executeAction(props: ExecuteActionProps): Promise<ExecuteActionReturn> {
-        const notImplemented = debounceNotImplemented({ debounce: props.debounce, async: props.args.async, retryMax: props.retry?.max });
-        if (notImplemented) {
-            return Err(notImplemented);
+        const notSupported = debounceNotSupported({ debounce: props.debounce, async: props.args.async, retryMax: props.retry?.max });
+        if (notSupported) {
+            return Err(notSupported);
         }
         const { args, ...rest } = props;
         const schedulingProps = {
@@ -397,9 +397,9 @@ export class OrchestratorClient {
     }
 
     public async executeActionAsync(props: ExecuteActionProps): Promise<ExecuteAsyncReturn> {
-        const notImplemented = debounceNotImplemented({ debounce: props.debounce, async: true, retryMax: props.retry?.max });
-        if (notImplemented) {
-            return Err(notImplemented);
+        const notSupported = debounceNotSupported({ debounce: props.debounce, async: true, retryMax: props.retry?.max });
+        if (notSupported) {
+            return Err(notSupported);
         }
         const { args, ...rest } = props;
         const schedulingProps: ImmediateProps = {
@@ -419,9 +419,9 @@ export class OrchestratorClient {
     }
 
     public async executeFunction(props: ExecuteFunctionProps): Promise<ExecuteFunctionReturn> {
-        const notImplemented = debounceNotImplemented({ debounce: props.debounce, async: props.args.async, retryMax: props.retry?.max });
-        if (notImplemented) {
-            return Err(notImplemented);
+        const notSupported = debounceNotSupported({ debounce: props.debounce, async: props.args.async, retryMax: props.retry?.max });
+        if (notSupported) {
+            return Err(notSupported);
         }
         const schedulingProps = this.buildFunctionSchedulingProps(props);
 
@@ -831,7 +831,9 @@ export function isDuplicateTaskNameClientError(err: unknown): boolean {
     return error.name === 'duplicate_task_name';
 }
 
-function debounceNotImplemented({
+// A repeated call returns the result of the task that holds the key. An asynchronous execution has no result to return yet,
+// and each retry is a new task that the key does not follow.
+function debounceNotSupported({
     debounce,
     async,
     retryMax = 0
@@ -844,10 +846,10 @@ function debounceNotImplemented({
         return null;
     }
     if (async) {
-        return { name: 'not_implemented', message: 'Debounce is not implemented for asynchronous executions', payload: {} };
+        return { name: 'not_supported', message: 'Debounce is not supported for asynchronous executions', payload: {} };
     }
     if (retryMax > 0) {
-        return { name: 'not_implemented', message: 'Debounce is not implemented for executions with retries', payload: {} };
+        return { name: 'not_supported', message: 'Debounce is not supported for executions with retries', payload: {} };
     }
     return null;
 }
