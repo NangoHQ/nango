@@ -226,11 +226,12 @@ export class Scheduler {
      * };
      * const scheduled = await scheduler.immediate(schedulingProps);
      */
-    public async immediate(props: ImmediateProps, opts?: { debounce?: TaskDebounceOptions | undefined }): Promise<Result<CreatedTask>>;
-    public async immediate(props: ImmediateProps | FromScheduleProps): Promise<Result<CreatedTask>>;
     public async immediate(props: ImmediateProps | FromScheduleProps, opts?: { debounce?: TaskDebounceOptions | undefined }): Promise<Result<CreatedTask>> {
         if (!('scheduleName' in props)) {
             return this.at({ ...props, startsAfter: new Date() }, opts);
+        }
+        if (opts?.debounce) {
+            return Err(new Error('Debounce is not supported for schedule runs'));
         }
         const events: SchedulerEvent[] = [];
         const result = await this.db.transaction<Result<CreatedTask>>(async (trx) => {
