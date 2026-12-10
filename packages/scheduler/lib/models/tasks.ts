@@ -303,7 +303,7 @@ async function insertCandidates(
  * - Concurrent calls for the same key wait on the key's row, so only one of them creates a task.
  *   The row stays locked until the surrounding transaction ends, so the caller must insert the task in that same transaction.
  * - The cleaning daemon cannot delete the key in the middle of a claim, because one statement inserts the key or locks its row.
- * - The key is taken over when its TTL has passed, or when its task was deleted and there is nothing left to return.
+ * - The key is taken over when its TTL has passed or its task no longer exists.
  */
 async function claimDebounceKey(
     trx: knex.Knex,
