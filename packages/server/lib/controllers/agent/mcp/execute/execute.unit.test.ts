@@ -45,6 +45,9 @@ vi.mock('../../../../services/agentGettingStarted.service.js', () => ({
 const { executeSessionTool, executeTool } = await import('./execute.js');
 const { executeDirectToolCall } = await import('../directCall.js');
 const { callAgentSessionTool } = await import('../sessionTool.js');
+const { createConnectionTool } = await import('../createConnection/createConnection.js');
+const { proxyTool } = await import('../proxy/proxy.js');
+const { toolSearchTool } = await import('../toolSearch/search.js');
 
 const TOOL = {
     kind: 'function',
@@ -758,13 +761,26 @@ describe('nango_execute naming a meta tool', () => {
         expect(codeOf(result)).toBe('tool_not_in_session');
     });
 
-    it.each([['nango_tool_search'], ['nango_execute'], ['nango_proxy'], ['nango_create_connection']])('tells the agent to call %s directly', async (name) => {
-        const result = await executeTool.handler(
-            { tool: name, input: {}, ...PURPOSE },
-            withMetaTools({ nangoProxy: true, nangoCreateConnection: { enabled: true, tags: {} } })
-        );
+    // Each meta tool's schema rejects keys it does not take, so only the purpose it takes is passed on.
+    it.each([
+        ['nango_tool_search', toolSearchTool, { queries: ['list calendar events'] }, { goal: PURPOSE.goal }],
+        ['nango_proxy', proxyTool, { integration: 'notion', method: 'GET', path: '/v1/pages' }, PURPOSE],
+        ['nango_create_connection', createConnectionTool, { integration: 'notion' }, {}]
+    ])('runs %s with the purpose it takes', async (_name, metaTool, input, purpose) => {
+        const handler = vi.spyOn(metaTool, 'handler').mockResolvedValue(Ok({ ok: true }));
+        const ctx = withMetaTools({ nangoProxy: true, nangoCreateConnection: { enabled: true, tags: {} } });
 
-        expect(errorOf(result).message).toBe(`'${name}' is not a tool nango_execute runs. Call ${name} directly, with its own arguments.`);
+        const result = await executeTool.handler({ tool: metaTool.name, input, ...PURPOSE }, ctx);
+
+        expect(result.unwrap()).toStrictEqual({ ok: true });
+        expect(handler).toHaveBeenCalledWith({ ...input, ...purpose }, expect.objectContaining({ session: ctx.session }));
+        expect(executeAction).not.toHaveBeenCalled();
+    });
+
+    it('tells the agent nango_execute cannot run itself', async () => {
+        const result = await executeTool.handler({ tool: 'nango_execute', input: { tool: 'notion__read_doc' }, ...PURPOSE }, context());
+
+        expect(errorOf(result).message).toBe('nango_execute cannot run itself. Call nango_execute with the name of the tool you want to run.');
         expect(codeOf(result)).toBe('meta_tool_not_executable');
         expect(executeAction).not.toHaveBeenCalled();
     });

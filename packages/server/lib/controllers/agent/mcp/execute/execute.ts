@@ -1,4 +1,5 @@
 import tracer from 'dd-trace';
+import * as z from 'zod/v4';
 
 import { invokeFunction, NangoError, toolService } from '@nangohq/shared';
 import { Err, Ok } from '@nangohq/utils';
@@ -8,18 +9,16 @@ import * as agentGettingStartedService from '../../../../services/agentGettingSt
 import { markAgentSessionToolCallCalledThrough, trackAgentSessionToolCall } from '../../../../services/agentSessionAnalytics.service.js';
 import { resolveSessionConnection } from '../../../../services/agentSessionConnections.service.js';
 import { toolResultForAgent } from '../../../../services/agentSessionResults.service.js';
-import {
-    createConnectionToolDefinition,
-    executeToolDefinition,
-    proxyToolDefinition,
-    toolSearchToolDefinition
-} from '../../../../services/agentSessionToolCatalog.service/index.js';
+import { executeToolDefinition } from '../../../../services/agentSessionToolCatalog.service/index.js';
 import { callRemoteTool, withRemoteMcpSession } from '../../../../services/remoteMcp.service.js';
 import { getOrchestrator } from '../../../../utils/utils.js';
 import { PublicMcpError } from '../../../mcp/utils.js';
+import { createConnectionTool } from '../createConnection/createConnection.js';
 import { notConnectedGuidance } from '../notConnectedGuidance.js';
+import { proxyTool } from '../proxy/proxy.js';
 import { queryResultTool } from '../queryResult/queryResult.js';
 import { invalidArgumentsOf, makeAgentSessionMcpTool, RemoteToolResult } from '../sessionTool.js';
+import { toolSearchTool } from '../toolSearch/search.js';
 import { actionExecutionErrorToMcp, functionInvokeErrorToMcp, remoteMcpErrorToMcp, toolUnavailableError } from './errors.js';
 
 import type { AgentSessionMcpContext } from '../sessionTool.js';
@@ -31,7 +30,7 @@ import type { Span } from 'dd-trace';
 // Same default as the public trigger endpoint.
 const RETRY_MAX = 0;
 
-const DIRECT_ONLY_META_TOOLS = [toolSearchToolDefinition, executeToolDefinition, proxyToolDefinition, createConnectionToolDefinition];
+const ROUTED_META_TOOLS = [toolSearchTool, proxyTool, createConnectionTool, queryResultTool];
 
 export const executeTool = makeAgentSessionMcpTool({
     ...executeToolDefinition,
@@ -43,15 +42,16 @@ export const executeTool = makeAgentSessionMcpTool({
 
         const tool = callable.get(args.tool);
 
-        // Agents mistake nango_query_result for an integration tool and run it through here. What they
-        // meant is unambiguous, and an error would cost them the follow-up query.
-        if (!tool && args.tool === queryResultTool.name && queryResultTool.isEnabled(session.metaTools)) {
+        // Agents mistake meta tools for integration tools and run them through here. What they meant is
+        // unambiguous, and an error would cost them a turn they often do not take.
+        const metaTool = tool ? undefined : ROUTED_META_TOOLS.find((candidate) => candidate.name === args.tool && candidate.isEnabled(session.metaTools));
+        if (metaTool) {
             markAgentSessionToolCallCalledThrough('nango_execute');
-            return await queryResultTool.handler(isPlainObject(args.input) ? { ...args.input, goal: args.goal, intent: args.intent } : args.input, context);
+            const input = isPlainObject(args.input) ? { ...args.input, ...purposeFor(metaTool.inputSchema, args) } : args.input;
+            return await metaTool.handler(input, context);
         }
 
-        const directOnly = DIRECT_ONLY_META_TOOLS.find((metaTool) => metaTool.name === args.tool && metaTool.isEnabled(session.metaTools));
-        if (!tool && directOnly) {
+        if (!tool && args.tool === executeToolDefinition.name) {
             trackAgentSessionToolCall({
                 metaTool: 'nango_execute',
                 session,
@@ -61,7 +61,7 @@ export const executeTool = makeAgentSessionMcpTool({
                 errorCode: 'meta_tool_not_executable'
             });
             return Err(
-                new PublicMcpError(`'${args.tool}' is not a tool nango_execute runs. Call ${args.tool} directly, with its own arguments.`, {
+                new PublicMcpError('nango_execute cannot run itself. Call nango_execute with the name of the tool you want to run.', {
                     code: 'meta_tool_not_executable'
                 })
             );
@@ -382,6 +382,12 @@ function parseJsonOrText(text: string): unknown {
     } catch {
         return text;
     }
+}
+
+/** Only the purpose fields the meta tool takes, since its schema rejects any other key. */
+function purposeFor(schema: z.ZodType, { goal, intent }: ToolCallPurpose): Partial<ToolCallPurpose> {
+    const keys = schema instanceof z.ZodObject ? Object.keys(schema.shape) : [];
+    return { ...(keys.includes('goal') ? { goal } : {}), ...(keys.includes('intent') ? { intent } : {}) };
 }
 
 function isPlainObject(input: unknown): input is Record<string, unknown> {
