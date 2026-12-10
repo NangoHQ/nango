@@ -101,6 +101,14 @@ class MalformedAuthorizationResponseIssuerError extends Error {
     }
 }
 
+/** Params Nango builds for MCP OAuth; extra authorization params can't replace them. */
+const RESERVED_OAUTH_KEYS = new Set(['response_type', 'code_challenge', 'code_challenge_method', 'state', 'redirect_uri', 'scope', 'client_id']);
+/**
+ * The generic MCP flow also keeps the discovered `resource`. `MCP_OAUTH2` templates set `resource` in their
+ * authorization params, so it can't be in RESERVED_OAUTH_KEYS.
+ */
+const RESERVED_MCP_GENERIC_KEYS = new Set([...RESERVED_OAUTH_KEYS, 'resource']);
+
 class OAuthController {
     public async oauthRequest(req: Request, res: Response<any, RequestLocals>, _next: NextFunction) {
         const { account, connectSession } = res.locals;
@@ -1004,9 +1012,8 @@ class OAuthController {
 
             const simpleOAuthClient = new simpleOauth2.AuthorizationCode(oauth2Client.getSimpleOAuth2ClientConfig(config, provider, connectionConfig));
 
-            const reservedOAuthKeys = new Set(['response_type', 'code_challenge', 'code_challenge_method', 'state', 'redirect_uri', 'scope', 'client_id']);
             const providerAuthParams = Object.fromEntries(
-                Object.entries(interpolateObjectValues(provider.authorization_params || {}, connectionConfig)).filter(([key]) => !reservedOAuthKeys.has(key))
+                Object.entries(interpolateObjectValues(provider.authorization_params || {}, connectionConfig)).filter(([key]) => !RESERVED_OAUTH_KEYS.has(key))
             );
             const authParams = {
                 ...providerAuthParams,
@@ -1175,20 +1182,9 @@ class OAuthController {
                 ...(resource && { resource })
             });
 
-            // Extra params (e.g. an organization hint) can't replace the ones that bind the code to this client, session and resource.
             const authorizationUrl = new URL(authResult.authorizationUrl.href);
-            const reservedMcpKeys = new Set([
-                'response_type',
-                'client_id',
-                'redirect_uri',
-                'state',
-                'scope',
-                'code_challenge',
-                'code_challenge_method',
-                'resource'
-            ]);
             for (const [key, value] of Object.entries(authorizationParams)) {
-                if (reservedMcpKeys.has(key)) {
+                if (RESERVED_MCP_GENERIC_KEYS.has(key)) {
                     continue;
                 }
                 if (value === undefined) {
