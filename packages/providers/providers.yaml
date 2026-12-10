@@ -5428,7 +5428,6 @@ azure-devops-oauth:
     webhook_user_defined_secret: false
     default_scopes:
         - offline_access
-        # Azure DevOps resource ID, the same in every tenant: https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/entra-oauth
         - 499b84ac-1321-427f-aa17-267ca6975798/.default
     proxy:
         base_url: https://${connectionConfig.organizationUrl}
