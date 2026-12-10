@@ -274,6 +274,7 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
     const sharedRootProps = {
         items: values,
         filter: null,
+        autoHighlight: searchable,
         itemToStringLabel: (value: string) => labels.get(value) ?? value,
         inputValue: search,
         onInputValueChange: (value: string, details: { reason: string }) => {
