@@ -36,6 +36,17 @@ export const FunctionPanelHeader: React.FC<FunctionPanelHeaderProps> = ({ name, 
     </div>
 );
 
+export const FunctionMetadataList: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+    <dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-start gap-x-4 gap-y-4 border-b border-border-default p-4">{children}</dl>
+);
+
+export const FunctionMetadataItem: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
+    <>
+        <dt className="flex h-5 items-center type-label-xxs uppercase text-text-secondary">{label}</dt>
+        <dd className="flex min-h-5 min-w-0 flex-col justify-center type-label-sm text-text-default">{children}</dd>
+    </>
+);
+
 interface ExtraTab {
     value: string;
     label: string;

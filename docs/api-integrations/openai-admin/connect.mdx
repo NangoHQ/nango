@@ -1,0 +1,37 @@
+---
+title: 'OpenAI (Admin) - How do I link my account?'
+sidebarTitle: 'OpenAI (Admin)'
+---
+
+## Overview
+
+To authenticate with OpenAI (Admin), you need:
+
+1. **Admin Key** — an Admin API key from your OpenAI organization settings. It starts with `sk-admin-`.
+
+This guide will show you how to create it.
+
+### Prerequisites
+
+- An [OpenAI](https://platform.openai.com/signup) account with the **Owner** role in the organization. Only organization owners can create Admin keys.
+
+### Step 1: Create your Admin key
+
+1. Sign in to the [OpenAI platform](https://platform.openai.com) and go to **Settings** -> **Organization** -> [**Admin keys**](https://platform.openai.com/settings/organization/admin-keys).
+2. Click **Create new admin key**, give it a name, and choose its permissions.
+
+<img src="/api-integrations/openai-admin/openai_admin.png" alt="OpenAI Admin keys page with the Create new admin key button"/>
+
+3. Copy the key, which starts with `sk-admin-`. OpenAI only shows it once.
+
+<Note>Admin keys only work on administration endpoints. A project API key (`sk-proj-...`) is rejected here, so use the [OpenAI](/integrations/all/openai) integration for it.</Note>
+
+### Step 2: Enter your Admin key in the Connect UI
+
+1. Open the form where you need to authenticate with OpenAI (Admin).
+2. Paste the key you copied in Step 1 into the **Admin Key** field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/openai-admin/form.png" alt="OpenAI (Admin) Connect UI form with the Admin Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to OpenAI (Admin).

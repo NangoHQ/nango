@@ -177,7 +177,7 @@ export const DockedPanel = forwardRef<HTMLElement, DockedPanelProps>(
                     onKeyDown={onKeyDown}
                     onDoubleClick={() => setWidth(null)}
                     className={cn(
-                        'absolute inset-y-0 -left-2.25 z-20 w-1.5 cursor-col-resize touch-none',
+                        'absolute inset-y-0 -left-3 z-20 w-1.5 cursor-col-resize touch-none',
                         'transition-[background-color,box-shadow] duration-100 ease-in-out',
                         'hover:bg-border-strong data-[dragging]:bg-border-strong',
                         'focus-visible:outline-none focus-visible:shadow-focus-outline-default'

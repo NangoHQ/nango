@@ -1,3 +1,4 @@
+export { default as argoCdCredentialsVerification } from './providers/argo-cd/credentials-verification.js';
 export { default as githubAppOauthPostConnection } from './providers/github-app-oauth/post-connection.js';
 export { default as googleMailPostConnection } from './providers/google-mail/post-connection.js';
 export { default as googleCalendarPostConnection } from './providers/google-calendar/post-connection.js';

@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v0.72.8] - 2026-12-08
+
+### Added
+
+- *(agent)* Turn stored session results on by default (NAN-8776) (#8617) by @agusayerza
+- *(webapp)* Add the total tool count to the catalog header (#8640) by @gabrielle-svg
+- *(server)* Drop the default brand colour, return auth_mode (#8612) by @macko911
+- *(connect-ui)* Redesign Connect UI on the design system (#8613) by @macko911
+- *(cli)* Add --header flag to nango deploy (#8581) by @rossmcewan
+
+### Changed
+
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/7e3bbf3c74adb4f134fc2fc83c1d81ef61e81beb by Victor Lang'at by @github-actions[bot]
+- Update version in manifest by @actions-user
+
+### Fixed
+
+- *(webapp)* Tidy how the logs toolbar wraps (#8636) by @macko911
+- *(integrations)* Fix HiBob OAuth flow and Mercury token auth (#8646) by @hassan254-prog
+- *(logs)* Return no results when every log index has expired (#8567) by @hassan254-prog
+- *(connect-ui)* Keep the search field full height (#8651) by @macko911
+- *(oauth)* Log the provider's status when a token refresh returns a non-JSON error (#8594) by @hassan254-prog
+- *(lambda)* Time out the providers fetch and refresh it at most once a min (#8592) by @hassan254-prog
+- *(auth)* Expire verification emails after 2 days (#8654) by @rossmcewan
+
 ## [v0.72.7] - 2026-12-07
 
 ### Added
@@ -9031,6 +9056,7 @@ All notable changes to this project will be documented in this file.
 - Update Zendesk Chat configuration file (#161) by @Frenchcooc
 - APIs using client_credentials as grant type (#165) by @Frenchcooc
 
+[v0.72.8]: https://github.com/NangoHQ/nango/compare/v0.72.7..v0.72.8
 [v0.72.7]: https://github.com/NangoHQ/nango/compare/v0.72.6..v0.72.7
 [v0.72.6]: https://github.com/NangoHQ/nango/compare/v0.72.5..v0.72.6
 [v0.72.5]: https://github.com/NangoHQ/nango/compare/v0.72.4..v0.72.5

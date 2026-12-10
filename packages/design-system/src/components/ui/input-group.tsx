@@ -43,12 +43,19 @@ const inputGroupVariants = cva(
                     'has-[textarea[data-slot=input-group-control]:focus]:border-border-stronger! has-[textarea[data-slot=input-group-control]:focus]:shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)]'
                 ]
             },
+            // A read-only field must not look typeable: no hover change, and no caret or focus border on click.
             readOnlyStyle: {
                 muted: [
                     'not-has-[[data-slot=input-group-control]:read-only]:hover:border-border-input-hover',
-                    'has-[[data-slot=input-group-control]:read-only:not(:disabled)]:bg-surface-input-muted has-[[data-slot=input-group-control]:read-only:not(:disabled)]:border-border-default'
+                    'has-[[data-slot=input-group-control]:read-only:not(:disabled)]:bg-surface-input-muted has-[[data-slot=input-group-control]:read-only:not(:disabled)]:border-border-default',
+                    '[&_[data-slot=input-group-control]:read-only]:caret-transparent',
+                    'has-[[data-slot=input-group-control]:read-only:focus]:border-border-default! has-[[data-slot=input-group-control]:read-only:focus]:shadow-none'
                 ],
-                editable: 'not-has-[[data-slot=input-group-control]:disabled]:hover:border-border-input-hover'
+                editable: [
+                    'not-has-[[data-slot=input-group-control]:read-only]:hover:border-border-input-hover',
+                    '[&_[data-slot=input-group-control]:read-only]:caret-transparent',
+                    'has-[[data-slot=input-group-control]:read-only:focus]:border-border-input! has-[[data-slot=input-group-control]:read-only:focus]:shadow-none'
+                ]
             }
         },
         defaultVariants: {
