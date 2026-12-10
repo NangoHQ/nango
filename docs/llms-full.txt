@@ -2309,7 +2309,7 @@ Before using a catalog tool in production backend code, [pull and deploy your ow
 
 When a call times out or the connection drops, you cannot tell whether the tool ran. Retrying could create the same issue or send the same email twice. To retry safely, send a `Nango-Dedup-Key` header with a key of your choice, and reuse the same key on every retry of that call.
 
-For 24 hours, Nango runs the tool only once per key, connection and tool. A repeated call waits for the first call if it is still running, then gets a 409 `dedup_key_already_used` error whose `original` field holds the first call's result:
+For 24 hours, Nango runs the tool only once per key, connection and tool. Another call with the same key waits for the first call if it is still running, then gets a 409 `dedup_key_already_used` error whose `original` field holds the first call's result:
 
 ```json
 {
@@ -2325,7 +2325,7 @@ For 24 hours, Nango runs the tool only once per key, connection and tool. A repe
 }
 ```
 
-`original.status` is `succeeded` (with `output`) or `failed` (with `error`). If the wait ends before the first call does, the repeated call gets a 500 instead; retry it with the same key.
+`original.status` is `succeeded` (with `output`) or `failed` (with `error`). If the wait ends before the first call does, the second call gets a 500 instead; retry it with the same key.
 
 <Tabs>
   <Tab title="REST API">
