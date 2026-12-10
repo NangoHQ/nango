@@ -33,6 +33,8 @@ jobs:
     sync-apis:
         concurrency:
             group: sanity-sync
+            # Every push's sync must run: a replaced one still sends its website deploy, ahead of the newer sync.
+            queue: max
         runs-on: ubuntu-latest
         environment: ${{ inputs.environment || 'prod-docs' }}
         steps:
