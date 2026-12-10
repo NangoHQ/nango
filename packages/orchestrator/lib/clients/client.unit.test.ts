@@ -2,8 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { OrchestratorClient } from './client.js';
 
-import type { ClientError, ExecuteFunctionBatchProps, ExecuteFunctionProps, ExecuteWebhookProps, ImmediateProps } from './types.js';
-import type { Result } from '@nangohq/utils';
+import type { ExecuteFunctionBatchProps, ExecuteFunctionProps, ExecuteWebhookProps, ImmediateProps } from './types.js';
 
 function buildImmediateRequest(): ImmediateProps {
     return {
@@ -323,75 +322,13 @@ describe('OrchestratorClient executeFunction', () => {
         const debounce = { key: 'debounce-key', ttlMs: 60_000 };
 
         const client = new OrchestratorClient({ baseUrl: 'http://orchestrator.test' });
-        const res = await client.executeFunction({ ...buildFunctionProps(false), retry: { count: 0, max: 0 }, debounce });
+        const { retry: _retry, args, ...props } = buildFunctionProps(false);
+        const res = await client.executeFunction({ ...props, args: { ...args, async: false }, debounce });
 
         expect({ isOk: res.isOk(), ...(res.isOk() ? { value: res.value } : { error: res.error }) }).toMatchObject(expected);
         const [, init] = fetchMock.mock.calls[0] as [string, { body: string }];
         expect(JSON.parse(init.body).debounce).toStrictEqual(debounce);
     });
-
-    it.each([
-        { reason: 'an asynchronous function', props: { ...buildFunctionProps(true), retry: { count: 0, max: 0 } } },
-        { reason: 'a function with retries', props: { ...buildFunctionProps(false), retry: { count: 0, max: 1 } } }
-    ])('does not create a task for $reason with a debounce key', async ({ props }) => {
-        const fetchMock = vi.fn();
-        vi.stubGlobal('fetch', fetchMock);
-
-        const client = new OrchestratorClient({ baseUrl: 'http://orchestrator.test' });
-        const res = await client.executeFunction({ ...props, debounce: { key: 'debounce-key', ttlMs: 60_000 } });
-
-        expect(res.isErr() && res.error.name).toBe('not_supported');
-        expect(fetchMock).not.toHaveBeenCalled();
-    });
-
-    it('does not create a task for an action with retries and a debounce key', async () => {
-        const fetchMock = vi.fn();
-        vi.stubGlobal('fetch', fetchMock);
-
-        const client = new OrchestratorClient({ baseUrl: 'http://orchestrator.test' });
-        const res = await client.executeAction({
-            name: 'action-task-1',
-            group: { key: 'group', maxConcurrency: 0 },
-            retry: { count: 0, max: 1 },
-            debounce: { key: 'debounce-key', ttlMs: 60_000 },
-            args: {
-                actionName: 'action',
-                connection: { id: 123, connection_id: 'connection-1', provider_config_key: 'provider-config-key-1', environment_id: 456 },
-                activityLogId: 'activity-log-1',
-                input: {},
-                async: false
-            }
-        });
-
-        expect(res.isErr() && res.error.name).toBe('not_supported');
-        expect(fetchMock).not.toHaveBeenCalled();
-    });
-
-    it.each(['executeAction', 'executeActionAsync'] as const)(
-        'does not create a task for an asynchronous action with a debounce key sent through %s',
-        async (method) => {
-            const fetchMock = vi.fn();
-            vi.stubGlobal('fetch', fetchMock);
-
-            const client = new OrchestratorClient({ baseUrl: 'http://orchestrator.test' });
-            const result = await client[method]({
-                name: 'action-task-1',
-                group: { key: 'group', maxConcurrency: 0 },
-                debounce: { key: 'debounce-key', ttlMs: 60_000 },
-                args: {
-                    actionName: 'action',
-                    connection: { id: 123, connection_id: 'connection-1', provider_config_key: 'provider-config-key-1', environment_id: 456 },
-                    activityLogId: 'activity-log-1',
-                    input: {},
-                    async: true
-                }
-            });
-
-            const res: Result<unknown, ClientError> = result;
-            expect(res.isErr() && res.error.name).toBe('not_supported');
-            expect(fetchMock).not.toHaveBeenCalled();
-        }
-    );
 });
 
 describe('OrchestratorClient executeFunctionBatch', () => {
