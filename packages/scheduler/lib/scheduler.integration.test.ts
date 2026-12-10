@@ -530,10 +530,10 @@ describe('Scheduler', () => {
                 const tasksBefore = await tasksInGroup(groupKey);
                 callbacks.CREATED.mockClear();
 
-                const repeat = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
+                const second = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
 
-                expect(repeat.debounced).toBe(true);
-                expect(repeat.task).toMatchObject({ id: first.task.id, name: first.task.name, retryKey: first.task.retryKey, state });
+                expect(second.debounced).toBe(true);
+                expect(second.task).toMatchObject({ id: first.task.id, name: first.task.name, retryKey: first.task.retryKey, state });
                 expect(callbacks.CREATED).not.toHaveBeenCalled();
                 expect(await tasksInGroup(groupKey)).toStrictEqual(tasksBefore);
                 expect(await debounceKey(key)).toStrictEqual(claimed);
@@ -546,13 +546,13 @@ describe('Scheduler', () => {
             const first = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs: 1 } })).unwrap();
             await new Promise((resolve) => setTimeout(resolve, 20));
 
-            const repeat = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
+            const second = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
 
-            expect(repeat.debounced).toBe(false);
-            expect(repeat.task.id).not.toBe(first.task.id);
+            expect(second.debounced).toBe(false);
+            expect(second.task.id).not.toBe(first.task.id);
             expect(await tasksInGroup(groupKey)).toHaveLength(2);
             const row = await debounceKey(key);
-            expect(row?.task_id).toBe(repeat.task.id);
+            expect(row?.task_id).toBe(second.task.id);
             expect(row?.expires_at.getTime() ?? 0).toBeGreaterThan(Date.now());
         });
 
