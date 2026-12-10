@@ -58,9 +58,9 @@ Make sure you have a [configured integration](/guides/auth/setup#create-integrat
 
 ## Preserve a multipart request body
 
-The Nango Proxy handles most file uploads out of the box. You can send a standard `multipart/form-data` request to upload a document and include its title in the same request.
+The Nango Proxy handles most file uploads out of the box. You can send a standard `multipart/form-data` request with a file and any additional form fields the provider accepts.
 
-As part of normal proxy processing, Nango decodes and re-encodes the form before forwarding it, which can change the order of the parts. If the provider needs the original body byte for byte, expects the parts in a specific order, or requires a different multipart type such as `multipart/related`, use raw forwarding.
+Before forwarding the request, Nango decodes and re-encodes the form, which can change the order of the parts. If the provider needs the original body byte for byte, expects the parts in a specific order, or requires a different multipart type such as `multipart/related`, use raw forwarding.
 
 To use raw forwarding, send your request to the [Proxy API](/reference/backend/http-api/proxy/post) with `Content-Type: application/octet-stream`. Put the original multipart content type, including its boundary, in `Nango-Proxy-Content-Type`. Nango forwards the body unchanged and uses that value as the `Content-Type` on the request to the provider.
 
