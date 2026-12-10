@@ -84,7 +84,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/nexthink/syncs/sync-nql-records/a74b837509fdac1a1d61f9b5d9e33aae30a1826c574f8d4e06c764482a57f6e3.cjs",
+                "ts": "templates-zero/nexthink/syncs/sync-nql-records/a74b837509fdac1a1d61f9b5d9e33aae30a1826c574f8d4e06c764482a57f6e3.ts"
+            }
         },
         {
             "type": "sync",
@@ -302,7 +306,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/nexthink/syncs/sync-remote-actions/4b3ac21f6b1c660cb23fef3afac32fb9c1d4440a1b93f3954e0f87b9a090c438.cjs",
+                "ts": "templates-zero/nexthink/syncs/sync-remote-actions/4b3ac21f6b1c660cb23fef3afac32fb9c1d4440a1b93f3954e0f87b9a090c438.ts"
+            }
         },
         {
             "type": "sync",
@@ -382,7 +390,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nexthink/syncs/sync-workflows/d97d15b46983f6dcf247e5461f96ee08d35e52025455a60258fb3455624e5b34.cjs",
+                "ts": "templates-zero/nexthink/syncs/sync-workflows/d97d15b46983f6dcf247e5461f96ee08d35e52025455a60258fb3455624e5b34.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -5,12 +5,14 @@ import { useState } from 'react';
 import { LinkButton } from '@nangohq/design-system';
 
 import { SearchField } from '@/components/patterns/SearchField';
+import { EmptyCard } from '@/components/ui/EmptyCard';
+import { DockedFunctionLayout } from '@/features/Functions/DockedFunctionLayout';
 import { FunctionList, FunctionListNoMatches, FunctionListRow } from '@/features/Functions/FunctionList';
 import { FunctionTypeTabs } from '@/features/Functions/FunctionTypeTabs';
-import { SlidingPanelLayout } from '@/features/Functions/SlidingPanelLayout';
+import { ToolHintBadges } from '@/features/Functions/ToolMetaItems';
 import { CatalogFunctionPanel } from './CatalogFunctionPanel';
 
-import type { ProviderTemplatesSuccess } from '@nangohq/types';
+import type { DashboardProviderTemplatesSuccess } from '@nangohq/types';
 
 const FUNCTIONS_GUIDE_URL = 'https://nango.dev/docs/guides/platform/functions/functions-guide';
 const PROXY_GUIDE_URL = 'https://nango.dev/docs/guides/auth/proxy-requests';
@@ -24,7 +26,7 @@ const TAB_LABELS: Record<FunctionTypeTab, { singular: string; plural: string }> 
 };
 
 interface CatalogFunctionsProps {
-    templates: ProviderTemplatesSuccess['data'];
+    templates: DashboardProviderTemplatesSuccess['data'];
     provider: string;
     displayName: string;
     isMcp: boolean;
@@ -52,19 +54,17 @@ export const CatalogFunctions: React.FC<CatalogFunctionsProps> = ({ templates, p
     const labels = TAB_LABELS[activeTab.type];
 
     return (
-        <div className="flex flex-col gap-3">
-            <FunctionTypeTabs
-                tabs={tabs.map((tab) => ({ value: tab.type, label: TAB_LABELS[tab.type].plural, count: tab.items.length }))}
-                value={activeTab.type}
-                onChange={(type) => {
-                    void setType(type);
-                    void setSelectedName(null);
-                }}
-            />
-
+        <FunctionTypeTabs
+            tabs={tabs.map((tab) => ({ value: tab.type, label: TAB_LABELS[tab.type].plural, count: tab.items.length }))}
+            value={activeTab.type}
+            onChange={(type) => {
+                void setType(type);
+                void setSelectedName(null);
+            }}
+        >
             <SearchField value={search} placeholder={`Search ${labels.plural.toLowerCase()}`} onChange={setSearch} />
 
-            <SlidingPanelLayout
+            <DockedFunctionLayout
                 selected={selected}
                 getKey={(fn) => `${fn.type}:${fn.name}`}
                 renderPanel={(fn) => (
@@ -85,20 +85,21 @@ export const CatalogFunctions: React.FC<CatalogFunctionsProps> = ({ templates, p
                             name={fn.name}
                             description={fn.description}
                             selected={fn.name === selected?.name}
+                            badges={fn.type === 'tool' && fn.meta && <ToolHintBadges tags={fn.meta.tags} />}
                             onSelect={() => void setSelectedName(fn.name === selectedName ? null : fn.name)}
                         />
                     ))}
                 </FunctionList>
-            </SlidingPanelLayout>
-        </div>
+            </DockedFunctionLayout>
+        </FunctionTypeTabs>
     );
 };
 
 const EmptyStateCard: React.FC<{ icon: React.ReactNode; children: React.ReactNode }> = ({ icon, children }) => (
-    <div className="flex flex-col items-center gap-2 rounded-ds-md border-ds-hairline border-border-default bg-surface-panel px-6 py-12 text-center">
-        <span className="mb-1 flex size-10 items-center justify-center rounded-ds-md border border-border-default bg-surface-canvas">{icon}</span>
+    <EmptyCard className="gap-2 text-center">
+        <span className="mb-1.5 flex size-10 items-center justify-center rounded-ds-md border border-border-default bg-surface-canvas">{icon}</span>
         {children}
-    </div>
+    </EmptyCard>
 );
 
 const NoFunctionsState: React.FC<{ displayName: string }> = ({ displayName }) => (
@@ -107,7 +108,7 @@ const NoFunctionsState: React.FC<{ displayName: string }> = ({ displayName }) =>
         <span className="type-text-regular-xs text-text-secondary">
             You can build your own, or call {displayName}&apos;s API directly through the Nango proxy.
         </span>
-        <div className="flex items-center gap-4 pt-1">
+        <div className="flex items-center gap-4 pt-2.5">
             <LinkButton asChild size="lg">
                 <a href={FUNCTIONS_GUIDE_URL} target="_blank" rel="noreferrer">
                     Build your own <ArrowUpRight />
@@ -128,7 +129,7 @@ const McpToolsState: React.FC = () => (
         <span className="max-w-md type-text-regular-xs text-text-secondary">
             Nango automatically makes all tools of this MCP server available. You can use it with Agent sessions, or any other Nango feature.
         </span>
-        <div className="flex items-center gap-4 pt-1">
+        <div className="flex items-center gap-4 pt-2.5">
             <LinkButton asChild size="lg">
                 <a href={MCP_TOOLS_GUIDE_URL} target="_blank" rel="noreferrer">
                     Docs <ArrowUpRight />

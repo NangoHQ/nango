@@ -4,6 +4,65 @@ sidebarTitle: "Changelog"
 description: "Important developer & product updates, including deprecations & breaking changes."
 ---
 
+<Update label="Connect UI redesign" description="December 8, 2026">
+  Connect UI has a new look. Your users can:
+  - Search enabled integrations from the list
+  - Reopen the auth pop-up if they accidentally closed it
+  - See detailed messages on failures: whether the credentials were rejected or the app hit its connection limit
+
+  See [customize Connect UI](/guides/auth/customize-connect-ui).
+
+  ![The redesigned Connect UI, with app search and the sign-in method shown for each app](/images/changelog/connect-ui.gif)
+</Update>
+---
+
+<Update label="New Logs page" description="December 7, 2026">
+  The Logs page has been rebuilt to make debugging integrations faster.
+
+  You can now:
+  - Open an operation's details in a panel beside the list
+  - Filter an operation's log lines by level (Error, Warn, Info, Debug)
+  - Pick a time range in fewer clicks with the new date picker
+  - See real-time updates as new operations arrive and running ones finish
+
+  See [observability](/guides/platform/observability).
+
+  ![The new Logs page, with the filter toolbar, the operations table, and a tool run open in the docked panel](/images/changelog/logs-page.png)
+</Update>
+---
+
+<Update label="New Nango-managed OAuth apps" description="December 6, 2026">
+  Azure Blob Storage, Bing Webmasters, Google BigQuery, Google Calendar (MCP), Google Contacts, Google Meet, Google Play, Google Search Console, Google Slides, Microsoft Planner, Squareup, Supabase (OAuth), TikTok Ads, and TikTok Personal now have Nango-managed OAuth apps, for 98 APIs in total. See the [full list](/guides/auth/overview#apis-with-a-nango-managed-oauth-app).
+</Update>
+---
+
+<Update label="Catalog API" description="December 4, 2026">
+  We have a new API that lists all Nango-supported APIs and their pre-built functions:
+  - Search supported APIs by name or slug with [`GET /catalog`](/reference/backend/http-api/catalog/list-providers)
+  - Get an API's details, such as its auth mode and function counts, with [`GET /catalog/{provider}`](/reference/backend/http-api/catalog/get-provider)
+  - List an API's pre-built tools and syncs with [`GET /catalog/{provider}/functions`](/reference/backend/http-api/catalog/list-functions)
+  - Get one function with its full input and output schema with [`GET /catalog/{provider}/functions/{name}`](/reference/backend/http-api/catalog/get-function)
+
+  Results are paginated and searchable, so an agent can find the right API and function without grepping the docs.
+</Update>
+---
+
+<Update label="More Webhooks" description="December 3, 2026">
+  Nango can now receive, verify, and forward webhooks from [Zoho CRM](/api-integrations/zoho-crm/webhooks), [incident.io](/api-integrations/incident-io/webhooks), [Clerk](/api-integrations/clerk/webhooks), [Resend](/api-integrations/resend/webhooks), [OpenAI](/api-integrations/openai/webhooks), and [PostHog](/api-integrations/posthog/webhooks).
+</Update>
+---
+
+<Update label="Small improvements" description="December 2, 2026">
+  - **Tool tags and instructions in the dashboard:** Tools now show tags (hints for read, write and destructive tools) as badges, along with their agent instructions and required scopes. See [customize tools](/guides/tools/customize-tools).
+
+    ![Tools list showing write, destructive, read-only, and idempotent badges next to each tool](/images/changelog/tool-hints.png)
+
+  - **Tool count in the Catalog:** The Catalog header now shows the total number of pre-built tools next to the API count.
+  - **`auth_mode` on integrations:** Responses from the [integrations API](/reference/backend/http-api/integration/get) now include the provider's `auth_mode`.
+  - **Custom headers on `nango deploy`:** Pass `--header "Name: value"` to send a header on every request the CLI makes during a deploy, for instances behind an access proxy. See the [CLI reference](/reference/functions/functions-cli).
+</Update>
+---
+
 <Update label="495 new APIs in November" description="December 1, 2026">
   We set a record for new APIs! 495 added in one month (8x from previous, 1,500+ supported APIs)
 

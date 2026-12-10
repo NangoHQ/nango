@@ -11,9 +11,10 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { EmptyCard } from '@/components/ui/EmptyCard';
 import { InfoTooltip } from '@/components/ui/InfoTooltip';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { DockedFunctionLayout } from '@/features/Functions/DockedFunctionLayout';
 import { FunctionList, FunctionListCell, FunctionListNoMatches, FunctionListRow } from '@/features/Functions/FunctionList';
 import { FunctionTypeTabs } from '@/features/Functions/FunctionTypeTabs';
-import { SlidingPanelLayout } from '@/features/Functions/SlidingPanelLayout';
+import { ToolHintBadges } from '@/features/Functions/ToolMetaItems';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useInfiniteScroll } from '@/hooks/useInfiniteScroll';
 import { useGetIntegrationFunction, useGetIntegrationFunctions, useGetIntegrationTemplates } from '@/hooks/useIntegrationFunctions';
@@ -340,7 +341,7 @@ export const FunctionsTab: React.FC<FunctionsTabProps> = ({ integration, onFunct
         );
     } else {
         listBody = (
-            <SlidingPanelLayout
+            <DockedFunctionLayout
                 selected={selectedFunction}
                 getKey={(fn) => ('enabled' in fn ? functionRowKey(fn) : templateRowKey(fn))}
                 renderPanel={(fn) => <FunctionDetailsPanel fn={fn} integration={integration} onClose={() => void setSelectedFunctionName(null)} />}
@@ -383,6 +384,7 @@ export const FunctionsTab: React.FC<FunctionsTabProps> = ({ integration, onFunct
                                 name={row.fn.name}
                                 description={row.fn.description}
                                 selected={row.fn.name === selectedFunctionName}
+                                badges={row.fn.type === 'tool' && <ToolHintBadges tags={row.fn.meta.tags} />}
                                 onSelect={() => onRowClick(row.fn.name, row.fn.id !== null)}
                             >
                                 <FunctionListCell>
@@ -397,21 +399,21 @@ export const FunctionsTab: React.FC<FunctionsTabProps> = ({ integration, onFunct
                         );
                     })}
                 </FunctionList>
-            </SlidingPanelLayout>
+                <div ref={sentinelRef} aria-hidden />
+                {isFetchingNextPage && <Skeleton className="h-13 w-full" />}
+            </DockedFunctionLayout>
         );
     }
 
     return (
-        <div className="flex flex-col gap-3 w-full">
-            <FunctionTypeTabs
-                tabs={visibleTabs.map((tab) => ({ value: tab.value, label: tab.label, count: counts[tab.value] }))}
-                value={typeFilter}
-                onChange={(type) => {
-                    void setSelectedFunctionName(null);
-                    void setType(type);
-                }}
-            />
-
+        <FunctionTypeTabs
+            tabs={visibleTabs.map((tab) => ({ value: tab.value, label: tab.label, count: counts[tab.value] }))}
+            value={typeFilter}
+            onChange={(type) => {
+                void setSelectedFunctionName(null);
+                void setType(type);
+            }}
+        >
             <div className="flex items-center gap-2">
                 <SearchField
                     value={search || ''}
@@ -449,9 +451,6 @@ export const FunctionsTab: React.FC<FunctionsTabProps> = ({ integration, onFunct
             </div>
 
             {listBody}
-
-            <div ref={sentinelRef} aria-hidden />
-            {isFetchingNextPage && <Skeleton className="h-13 w-full" />}
-        </div>
+        </FunctionTypeTabs>
     );
 };

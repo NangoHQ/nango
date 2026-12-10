@@ -194,7 +194,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/valley-api-key/syncs/sync-campaign-prospects/d181fe7bf6c2880d6c083dc8c639912f6dd2df9464dd9282f86362bf5de6b57b.cjs",
+                "ts": "templates-zero/valley-api-key/syncs/sync-campaign-prospects/d181fe7bf6c2880d6c083dc8c639912f6dd2df9464dd9282f86362bf5de6b57b.ts"
+            }
         },
         {
             "type": "sync",
@@ -385,7 +389,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/valley-api-key/syncs/sync-campaigns/8707bd49c1eed925f708aca6e9d0a696b2d927575f547e422df34b176c1d6190.cjs",
+                "ts": "templates-zero/valley-api-key/syncs/sync-campaigns/8707bd49c1eed925f708aca6e9d0a696b2d927575f547e422df34b176c1d6190.ts"
+            }
         },
         {
             "type": "sync",
@@ -628,7 +636,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/valley-api-key/syncs/sync-conversations/92ef6fc494136d63fcb5fdaaeec49e88fcf90ec9ad63c3d896572427f1b3b81e.cjs",
+                "ts": "templates-zero/valley-api-key/syncs/sync-conversations/92ef6fc494136d63fcb5fdaaeec49e88fcf90ec9ad63c3d896572427f1b3b81e.ts"
+            }
         },
         {
             "type": "sync",
@@ -761,7 +773,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/valley-api-key/syncs/sync-do-not-contact-entries/8431792aaa80bc698bfb26816934c333ca14cdbed347332d257de99018d47c97.cjs",
+                "ts": "templates-zero/valley-api-key/syncs/sync-do-not-contact-entries/8431792aaa80bc698bfb26816934c333ca14cdbed347332d257de99018d47c97.ts"
+            }
         },
         {
             "type": "sync",
@@ -824,7 +840,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/valley-api-key/syncs/sync-message-templates/676237be157cd078c66c276f2ff6ab36cfb69386eb250797f33c138610b78fcb.cjs",
+                "ts": "templates-zero/valley-api-key/syncs/sync-message-templates/676237be157cd078c66c276f2ff6ab36cfb69386eb250797f33c138610b78fcb.ts"
+            }
         },
         {
             "type": "sync",
@@ -906,7 +926,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/valley-api-key/syncs/sync-monitored-profile-posts/bd2da26f1a15ab650786d602d6dd2a1de808af7f30af3b9138a362c55395bc61.cjs",
+                "ts": "templates-zero/valley-api-key/syncs/sync-monitored-profile-posts/bd2da26f1a15ab650786d602d6dd2a1de808af7f30af3b9138a362c55395bc61.ts"
+            }
         },
         {
             "type": "sync",
@@ -996,7 +1020,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/valley-api-key/syncs/sync-monitored-profiles/2e98058f76e6fd6a607f68c6e214cf2e5da33a17f280ccf95dd5add648a29ea3.cjs",
+                "ts": "templates-zero/valley-api-key/syncs/sync-monitored-profiles/2e98058f76e6fd6a607f68c6e214cf2e5da33a17f280ccf95dd5add648a29ea3.ts"
+            }
         },
         {
             "type": "sync",
@@ -1206,7 +1234,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/valley-api-key/syncs/sync-outreach-messages/01e542a80dbf969658651b403282236bcea683f8c0fbf6e377bcf6aa4121c107.cjs",
+                "ts": "templates-zero/valley-api-key/syncs/sync-outreach-messages/01e542a80dbf969658651b403282236bcea683f8c0fbf6e377bcf6aa4121c107.ts"
+            }
         },
         {
             "type": "sync",
@@ -1393,7 +1425,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/valley-api-key/syncs/sync-prospect-list-memberships/07a8908951d1cc60a3e90cadea0ca85d4a320da66bc7d92fc57039861566ce62.cjs",
+                "ts": "templates-zero/valley-api-key/syncs/sync-prospect-list-memberships/07a8908951d1cc60a3e90cadea0ca85d4a320da66bc7d92fc57039861566ce62.ts"
+            }
         },
         {
             "type": "sync",
@@ -1536,7 +1572,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/valley-api-key/syncs/sync-prospect-lists/0c91a6efb67ec4fd80f0e578afe375fae888148c6934b7b6755df0d1580f5439.cjs",
+                "ts": "templates-zero/valley-api-key/syncs/sync-prospect-lists/0c91a6efb67ec4fd80f0e578afe375fae888148c6934b7b6755df0d1580f5439.ts"
+            }
         },
         {
             "type": "sync",
@@ -1759,7 +1799,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/valley-api-key/syncs/sync-response-drafts/7345d2f73cad44fc2a2d9cf8e22e8e303c7d54cace666ab2f636e841d7096db3.cjs",
+                "ts": "templates-zero/valley-api-key/syncs/sync-response-drafts/7345d2f73cad44fc2a2d9cf8e22e8e303c7d54cace666ab2f636e841d7096db3.ts"
+            }
         },
         {
             "type": "sync",
@@ -1949,7 +1993,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/valley-api-key/syncs/sync-warmlist-prospects/849bb7e2db340ac77004c7a0750a8046672375761e8c0a7dea537bd7f7109df1.cjs",
+                "ts": "templates-zero/valley-api-key/syncs/sync-warmlist-prospects/849bb7e2db340ac77004c7a0750a8046672375761e8c0a7dea537bd7f7109df1.ts"
+            }
         },
         {
             "type": "sync",
@@ -2028,7 +2076,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/valley-api-key/syncs/sync-workspace-grants/171c91fc4b57011cedff7d271176b03cd608e5db573f793527df80dea050d4d3.cjs",
+                "ts": "templates-zero/valley-api-key/syncs/sync-workspace-grants/171c91fc4b57011cedff7d271176b03cd608e5db573f793527df80dea050d4d3.ts"
+            }
         },
         {
             "type": "sync",
@@ -2130,7 +2182,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/valley-api-key/syncs/sync-workspace-members/923aac7df30cc693afcec80538bc8e74ad2d3e625eb308507762626b9a720f25.cjs",
+                "ts": "templates-zero/valley-api-key/syncs/sync-workspace-members/923aac7df30cc693afcec80538bc8e74ad2d3e625eb308507762626b9a720f25.ts"
+            }
         },
         {
             "type": "sync",
@@ -2329,7 +2385,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/valley-api-key/syncs/sync-workspace-products/468aa9384d5c5944fd5bd546f085e50a1dd4dd56db19087ffd27daa85fc29023.cjs",
+                "ts": "templates-zero/valley-api-key/syncs/sync-workspace-products/468aa9384d5c5944fd5bd546f085e50a1dd4dd56db19087ffd27daa85fc29023.ts"
+            }
         },
         {
             "type": "sync",
@@ -2392,7 +2452,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/valley-api-key/syncs/sync-workspaces/2da0be6508429e57bb666248a753ece895d23b7f99f00dfe707fde6912e8a11e.cjs",
+                "ts": "templates-zero/valley-api-key/syncs/sync-workspaces/2da0be6508429e57bb666248a753ece895d23b7f99f00dfe707fde6912e8a11e.ts"
+            }
         },
         {
             "type": "sync",
@@ -2586,7 +2650,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/valley-api-key/syncs/sync-writing-styles/335db95a48b445f41cde33ad0af63f936aa6a1e5adf0cc5c75a74ffda4099e98.cjs",
+                "ts": "templates-zero/valley-api-key/syncs/sync-writing-styles/335db95a48b445f41cde33ad0af63f936aa6a1e5adf0cc5c75a74ffda4099e98.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -65,7 +65,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/icypeas/syncs/sync-bulk-searches/cba44498e94d3ba09bc4e68039e58484aa0bf265582959c9faf51587ff825730.cjs",
+                "ts": "templates-zero/icypeas/syncs/sync-bulk-searches/cba44498e94d3ba09bc4e68039e58484aa0bf265582959c9faf51587ff825730.ts"
+            }
         },
         {
             "type": "sync",
@@ -187,7 +191,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/icypeas/syncs/sync-search-items/f0a5802ab860b240fc54bd40b33f40f834bc3d645cb2d6bd68630c7137a0bfaf.cjs",
+                "ts": "templates-zero/icypeas/syncs/sync-search-items/f0a5802ab860b240fc54bd40b33f40f834bc3d645cb2d6bd68630c7137a0bfaf.ts"
+            }
         }
     ],
     "onEventScripts": {

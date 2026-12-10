@@ -1,0 +1,41 @@
+---
+title: 'iLovePDF - How do I link my account?'
+sidebarTitle: 'iLovePDF'
+---
+
+## Overview
+
+To authenticate with iLovePDF, you need:
+
+1. **Public Key** - the public key (project ID) of an iLoveAPI project.
+2. **Secret Key** - the secret key of the same project.
+
+This guide shows you how to get them.
+
+### Prerequisites
+
+- An iLoveAPI developer account. You can [sign up](https://www.iloveapi.com/signup) for free, then confirm your email address.
+
+### Step 1: Copy your project public and secret keys
+
+1. Sign in and open the [API keys](https://www.iloveapi.com/user/projects) page of your console. A **Default Project** with its own public and secret key is already there. To use a separate key pair for this connection, click **New project**.
+
+<img src="/api-integrations/ilovepdf/api_keys_page.png" alt="iLoveAPI API keys page with the Default Project and the New project button"/>
+
+2. If you are creating a project, enter a **Project name**, for example `nango`, and click **Create project**.
+
+<img src="/api-integrations/ilovepdf/new_project_form.png" alt="iLoveAPI New project form with the Project name field and the Create project button"/>
+
+3. In your project's row, click the copy button next to the **Public key** (it starts with `project_public_`), then the copy button next to the **Secret key** (it starts with `secret_key_`). Both keys must come from the same project.
+
+<img src="/api-integrations/ilovepdf/copy_secret_key.png" alt="iLoveAPI API keys page with the project's public key and the copy button next to its secret key"/>
+
+### Step 2: Enter your keys in the Connect UI
+
+1. Open the form where you need to authenticate with iLovePDF.
+2. Enter your **Public Key** and **Secret Key** in their fields.
+3. Click **Connect**. Nango checks the keys with iLovePDF and rejects them if they are wrong.
+
+<img src="/api-integrations/ilovepdf/form.png" alt="Nango Connect UI form for entering the iLovePDF public key and secret key" style={{maxWidth: "450px" }}/>
+
+You are now connected to iLovePDF.

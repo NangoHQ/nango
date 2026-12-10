@@ -61,7 +61,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/lattice/syncs/users/2c833f7a5155b165a322eb44d9ff13b5edfa61c105e986bbff206a80a8b17373.cjs",
+                "ts": "templates-zero/lattice/syncs/users/2c833f7a5155b165a322eb44d9ff13b5edfa61c105e986bbff206a80a8b17373.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -108,7 +108,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/optum-real/syncs/sync-claim-tickets/dd0a27ed19280420d29ef6c965fab75f9011afffc9ac9949adced36a1888d95f.cjs",
+                "ts": "templates-zero/optum-real/syncs/sync-claim-tickets/dd0a27ed19280420d29ef6c965fab75f9011afffc9ac9949adced36a1888d95f.ts"
+            }
         },
         {
             "type": "sync",
@@ -227,7 +231,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/optum-real/syncs/sync-claims/35bb4984d3f6c5aa3f09532675f886398985ba3359c5e307d7eb21a2422e34a6.cjs",
+                "ts": "templates-zero/optum-real/syncs/sync-claims/35bb4984d3f6c5aa3f09532675f886398985ba3359c5e307d7eb21a2422e34a6.ts"
+            }
         },
         {
             "type": "sync",
@@ -364,7 +372,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/optum-real/syncs/sync-documents/4ad4d9007643d77bc9f2f57c9a7cc2b19b8f504c82fa81e628e042cdf1753c56.cjs",
+                "ts": "templates-zero/optum-real/syncs/sync-documents/4ad4d9007643d77bc9f2f57c9a7cc2b19b8f504c82fa81e628e042cdf1753c56.ts"
+            }
         },
         {
             "type": "sync",
@@ -575,7 +587,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/optum-real/syncs/sync-prior-authorizations/686830fc9b5380746947ffce017871baacb37a4b3e0b6cbefd73b0c095f50dca.cjs",
+                "ts": "templates-zero/optum-real/syncs/sync-prior-authorizations/686830fc9b5380746947ffce017871baacb37a4b3e0b6cbefd73b0c095f50dca.ts"
+            }
         },
         {
             "type": "sync",
@@ -751,7 +767,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/optum-real/syncs/sync-referrals/6fb919f8a14c1fe3abd369ebfbd4d8cf1488344c9039bc1db8ce174d1a99cf52.cjs",
+                "ts": "templates-zero/optum-real/syncs/sync-referrals/6fb919f8a14c1fe3abd369ebfbd4d8cf1488344c9039bc1db8ce174d1a99cf52.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1,3 +1,133 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-addresses` | Make saved US and international mailing addresses available as records, including contact information, labels and NCOALink results. | [Sync](/guides/syncs/sync-functions) |
+| `sync-bank-accounts` | Make registered check-funding bank accounts and their verification and printing configuration available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-billing-groups` | Make billing group identities, labels and available creation and modification instants available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-booklets` | Make booklet mailings available with render state, recipient references, production schedule, preview assets and postal tracking events. | [Sync](/guides/syncs/sync-functions) |
+| `sync-buckslip-orders` | Make buckslip inventory orders available as records with their parent design reference, physical quantity and available lifecycle fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-buckslips` | Make buckslip designs, asset references and available inventory and automatic-reorder settings available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-campaigns` | Replicated campaign records with identity, draft state, mail-use settings, custom tags, and creative and audience references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-card-orders` | Replicated card inventory order records with card references, quantities, and provider order states. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cards` | Replicated reusable card designs with dimensions, descriptions, and automatic reordering settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-checks` | Replicated check records with exact USD amounts, bank and address references, render state, scheduling and expected delivery dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-creatives` | Replicated campaign-associated creatives with mailpiece types, artwork references, tags, and campaign relationships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-domains` | Make registered URL-shortener domains available as records, including configuration status, fallback destination, and creation and update instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-informed-delivery-campaigns` | Replicated USPS Informed Delivery marketing campaigns with both identities, activation state, content links, serial capacity and campaign dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-letters` | A dataset of letters with render state, address references, production timing, artwork links, metadata, and postal tracking. | [Sync](/guides/syncs/sync-functions) |
+| `sync-links` | Make shortened links available as records with their destinations, short URLs, domain references, titles, metadata, and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-postcards` | Postcard records with render state, production timing, address references, artwork links, metadata, and carrier events. | [Sync](/guides/syncs/sync-functions) |
+| `sync-qr-code-analytics` | A dataset of QR-code engagement records linked to mailpieces, with provider-reported scan counts and scan timing when available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-self-mailers` | Folded self-mailer records with render state, address references, schedule, metadata, artwork links, and postal scans. | [Sync](/guides/syncs/sync-functions) |
+| `sync-snap-packs` | Snap-pack records with rendering, production timing, address references, metadata, artwork links, and postal events. | [Sync](/guides/syncs/sync-functions) |
+| `sync-template-versions` | Make saved template versions available as individual HTML records linked to parent templates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-templates` | Make saved templates available with metadata, published-version identity and non-deleted HTML versions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-upload-line-items` | Sync upload line items. Make feature-enabled upload CSV rows available with source values, processing state, mailpiece identity and failure explanation. Lob support must enable reporting. | [Sync](/guides/syncs/sync-functions) |
+| `sync-uploads` | Make campaign audience uploads available with mappings, processing states, counts and source-file information. | [Sync](/guides/syncs/sync-functions) |
+| `batch-get-international-address-verifications` | Verify 1–20 structured international addresses in one native batch and retain both assessments and individual failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-us-address-verifications` | Verify one to twenty structured US or US-territory addresses in one native request, retaining successful diagnostics and individual errors without claiming atomic success. | [Tool](/guides/tools/customize-tools) |
+| `cancel-booklet` | Remove a booklet from production before its send time. Successfully canceled booklets are not charged. | [Tool](/guides/tools/customize-tools) |
+| `cancel-check` | Remove an eligible check from production before its send time; a successfully canceled check is not charged. | [Tool](/guides/tools/customize-tools) |
+| `cancel-letter` | Remove an eligible pending letter from production before its send time; successfully canceled letters are not charged. | [Tool](/guides/tools/customize-tools) |
+| `cancel-postcard` | Remove a pending postcard from production before its send time; successfully canceled postcards are not charged. | [Tool](/guides/tools/customize-tools) |
+| `cancel-self-mailer` | Remove a pending self mailer from production before its send time, avoiding its charge on successful cancellation. | [Tool](/guides/tools/customize-tools) |
+| `cancel-snap-pack` | Remove a pending snap pack from production before its send time; successful cancellation avoids its charge. | [Tool](/guides/tools/customize-tools) |
+| `create-address` | Create a reusable US or international mailing address. | [Tool](/guides/tools/customize-tools) |
+| `create-bank-account` | Register a US bank account for checks, including common or JPM Positive Pay printing information. Live accounts require microdeposit verification. | [Tool](/guides/tools/customize-tools) |
+| `create-billing-group` | Create a named billing group for tagging and organizing mailing usage. | [Tool](/guides/tools/customize-tools) |
+| `create-buckslip` | Create a buckslip creative from a front asset and optional back asset for later inventory orders. | [Tool](/guides/tools/customize-tools) |
+| `create-buckslip-order` | Create a physical inventory order for an existing buckslip design. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign` | Create an immediate-schedule campaign for preparing a direct-mail audience and creative. | [Tool](/guides/tools/customize-tools) |
+| `create-card` | Create a reusable card design from front artwork and optional back artwork. | [Tool](/guides/tools/customize-tools) |
+| `create-card-order` | Place a production order for inventory of an existing reusable card. | [Tool](/guides/tools/customize-tools) |
+| `create-creative` | Create postcard, letter, or self-mailer artwork and print settings associated with a campaign. | [Tool](/guides/tools/customize-tools) |
+| `create-domain` | Register a custom URL-shortener hostname, optionally supplying a fallback URL for broken or inactive links. Registration does not itself establish DNS configuration. | [Tool](/guides/tools/customize-tools) |
+| `create-informed-delivery-campaign` | Create USPS Informed Delivery marketing content and serial capacity for a mailing, either active or editable pending approval. | [Tool](/guides/tools/customize-tools) |
+| `create-link` | Create a shortened URL using Lob's default domain or a registered custom domain, with an optional custom path, title, and metadata. | [Tool](/guides/tools/customize-tools) |
+| `create-resource-proof` | Generate a preview proof for a letter, postcard, or self mailer without submitting that mailpiece for postal production. | [Tool](/guides/tools/customize-tools) |
+| `create-template` | Create a reusable Print & Mail HTML template and its initial published version, with a chosen merge engine and optional required variables. | [Tool](/guides/tools/customize-tools) |
+| `create-template-version` | Create a new HTML version attached to an existing template. | [Tool](/guides/tools/customize-tools) |
+| `create-upload` | Create a campaign audience upload record with optional CSV address, merge-variable and metadata mappings. | [Tool](/guides/tools/customize-tools) |
+| `create-upload-export` | Start asynchronous export generation for all upload rows, failures or successes. | [Tool](/guides/tools/customize-tools) |
+| `delete-address` | Delete the saved details of a mailing address. No restoration capability is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-bank-account` | Permanently delete a registered bank account. This cannot be undone. | [Tool](/guides/tools/customize-tools) |
+| `delete-buckslip` | Delete an existing buckslip resource. Restoration and effects on existing physical inventory or orders are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-campaign` | Delete a campaign and any associated mailpieces created but not sent. | [Tool](/guides/tools/customize-tools) |
+| `delete-card` | Delete a reusable card resource. | [Tool](/guides/tools/customize-tools) |
+| `delete-domain` | Delete a registered URL-shortener domain after all of its associated links have been deleted. This does not delete DNS records and offers no restore guarantee. | [Tool](/guides/tools/customize-tools) |
+| `delete-link` | Delete one shortened link without deleting its destination content or registered domain. No restore path is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-template` | Permanently delete a template and all associated versions. | [Tool](/guides/tools/customize-tools) |
+| `delete-template-version` | Permanently delete one non-published template version. | [Tool](/guides/tools/customize-tools) |
+| `delete-upload` | Delete an audience upload record without promising cancellation of already-created mailpieces. | [Tool](/guides/tools/customize-tools) |
+| `enable-informed-delivery-campaign` | Activate a pending-approval Informed Delivery marketing campaign and lock further editing. | [Tool](/guides/tools/customize-tools) |
+| `get-address` | Get a saved mailing address, including its recipient information and change-of-address result when available. | [Tool](/guides/tools/customize-tools) |
+| `get-bank-account` | Get a registered bank account's check-printing information and required microdeposit verification method. | [Tool](/guides/tools/customize-tools) |
+| `get-billing-group` | Get a billing group's name, description and available timestamps. | [Tool](/guides/tools/customize-tools) |
+| `get-booklet` | Get a booklet's render state, production schedule, mailing references, preview and tracking events. | [Tool](/guides/tools/customize-tools) |
+| `get-buckslip` | Get a buckslip's design references, description and available replenishment settings and inventory information. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign` | Get campaign settings, draft state, and identifiers of associated creatives and audience uploads. | [Tool](/guides/tools/customize-tools) |
+| `get-card` | Get a reusable card design and its automatic reordering settings. | [Tool](/guides/tools/customize-tools) |
+| `get-check` | Get a printed check, its recipient and sender, rendered document URL, and mail tracking information. | [Tool](/guides/tools/customize-tools) |
+| `get-creative` | Get a campaign creative's mailpiece type, artwork references, print settings, and campaign associations. | [Tool](/guides/tools/customize-tools) |
+| `get-credits-balance` | Get the connected account's current Lob Credits balance. | [Tool](/guides/tools/customize-tools) |
+| `get-domain` | Retrieve a registered URL-shortener domain and its configuration status by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-identity-validation` | Assess whether a person's or company's name is associated with a US mailing address. | [Tool](/guides/tools/customize-tools) |
+| `get-informed-delivery-campaign` | Get USPS Informed Delivery marketing settings, image links, serial range, and activation state. | [Tool](/guides/tools/customize-tools) |
+| `get-international-address-verification` | Standardize and assess the deliverability of one address outside the US and its territories. | [Tool](/guides/tools/customize-tools) |
+| `get-letter` | Get one letter's rendering, production schedule, artwork link, and tracking details. | [Tool](/guides/tools/customize-tools) |
+| `get-link` | Retrieve a shortened link's destination, short URL, title, domain reference, metadata, and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `get-postcard` | Get one postcard's render state, production timing, artwork, and carrier events. | [Tool](/guides/tools/customize-tools) |
+| `get-resource-proof` | Inspect a known resource proof's rendering state, asset link, and template association. | [Tool](/guides/tools/customize-tools) |
+| `get-self-mailer` | Get a self mailer's render state, schedule, artwork link, and carrier events. | [Tool](/guides/tools/customize-tools) |
+| `get-snap-pack` | Get one snap pack's render state, schedule, artwork link, and carrier events. | [Tool](/guides/tools/customize-tools) |
+| `get-template` | Get a template, its published-version identity, and non-deleted HTML versions. | [Tool](/guides/tools/customize-tools) |
+| `get-template-version` | Get one version's HTML, merge engine and variable requirements. | [Tool](/guides/tools/customize-tools) |
+| `get-upload` | Get an audience upload's mappings, processing state and mailpiece counts. | [Tool](/guides/tools/customize-tools) |
+| `get-upload-export` | Get an export's generation state and generated-file URL when available. | [Tool](/guides/tools/customize-tools) |
+| `get-us-address-verification` | Standardize a US or US-territory address and return USPS deliverability, location validity, detailed postal components, diagnostic analysis, and Lob confidence data. Accept either a complete address string or structured address fields. | [Tool](/guides/tools/customize-tools) |
+| `get-us-zip-code` | Look up a five-digit US ZIP code and return its postal classification and valid cities, including the USPS-preferred city, state, county, and county FIPS identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-addresses` | List one page of saved mailing addresses, optionally restricted by creation time and metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-bank-accounts` | List one page of registered bank accounts and verification requirements. | [Tool](/guides/tools/customize-tools) |
+| `list-billing-groups` | List one page of billing groups with optional creation or modification filters and date ordering. | [Tool](/guides/tools/customize-tools) |
+| `list-booklets` | List one page of booklet mailings filtered by schedule, creation time, campaign, metadata, postage or render state. | [Tool](/guides/tools/customize-tools) |
+| `list-buckslip-orders` | List one page of inventory orders associated with a buckslip design. | [Tool](/guides/tools/customize-tools) |
+| `list-buckslips` | List one page of buckslip designs and available replenishment settings. | [Tool](/guides/tools/customize-tools) |
+| `list-campaigns` | List one page of campaigns, newest-created first. | [Tool](/guides/tools/customize-tools) |
+| `list-card-orders` | List one page of inventory orders for a reusable card. | [Tool](/guides/tools/customize-tools) |
+| `list-cards` | List one page of reusable card designs and inventory settings. | [Tool](/guides/tools/customize-tools) |
+| `list-checks` | List one page of printed checks, with optional creation, send-time, metadata, scheduling, and render-state filters. | [Tool](/guides/tools/customize-tools) |
+| `list-domains` | List one page of registered URL-shortener domains, optionally filtered by configuration status. | [Tool](/guides/tools/customize-tools) |
+| `list-informed-delivery-campaigns` | List one provider page of USPS Informed Delivery marketing campaigns. | [Tool](/guides/tools/customize-tools) |
+| `list-letters` | Browse one page of letters with creation, scheduling, metadata, campaign, rendering, and postage filters. | [Tool](/guides/tools/customize-tools) |
+| `list-links` | List one page of shortened links, newest first, optionally filtered by campaign or registered domain. | [Tool](/guides/tools/customize-tools) |
+| `list-postcards` | Browse one filtered page of postcard summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-qr-code-analytics` | Browse one page of QR-code engagement records, optionally limited to scanned codes or particular mailpieces. | [Tool](/guides/tools/customize-tools) |
+| `list-self-mailers` | Browse one filtered page of folded self-mailer summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-snap-packs` | Browse one filtered page of snap-pack summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-template-versions` | List one newest-first page of a template's saved versions and HTML. | [Tool](/guides/tools/customize-tools) |
+| `list-templates` | List one page of saved templates with their HTML versions and published-version identity. | [Tool](/guides/tools/customize-tools) |
+| `list-upload-line-items` | Inspect one page of CSV audience rows with status, generated mailpiece IDs and errors. Lob support must enable reporting. | [Tool](/guides/tools/customize-tools) |
+| `list-uploads` | List audience uploads and processing results, optionally restricted to a campaign. | [Tool](/guides/tools/customize-tools) |
+| `search-us-addresses` | Suggest up to ten US addresses from a partial street-address line, with optional locality filtering and proximity ranking. Suggestions are not a deliverability guarantee. | [Tool](/guides/tools/customize-tools) |
+| `search-us-locations` | Find up to 50 US ZIP+4 locations near a latitude and longitude, with distances in miles. | [Tool](/guides/tools/customize-tools) |
+| `send-booklet` | Create a printed booklet mailing from HTML, a saved template or a remote creative, optionally scheduling production and adding a QR code. | [Tool](/guides/tools/customize-tools) |
+| `send-campaign` | Launch a prepared campaign using its associated audience, artwork, and mail settings. | [Tool](/guides/tools/customize-tools) |
+| `send-check` | Create a physical USD check for printing and mailing, optionally scheduled and personalized. | [Tool](/guides/tools/customize-tools) |
+| `send-letter` | Submit one letter for printing and postal mailing, optionally scheduled. Live submissions incur charges; submission does not establish delivery. | [Tool](/guides/tools/customize-tools) |
+| `send-postcard` | Submit one postcard for printing and postal mailing with two-sided artwork and optional scheduling. | [Tool](/guides/tools/customize-tools) |
+| `send-self-mailer` | Submit one folded self mailer for printing and postal mailing, with inside/outside artwork and optional scheduling. | [Tool](/guides/tools/customize-tools) |
+| `send-snap-pack` | Submit one snap pack for printing and postal mailing with inside/outside artwork and optional scheduling. | [Tool](/guides/tools/customize-tools) |
+| `update-bank-account-verification` | Verify a registered bank account using either two microdeposit amounts or its statement descriptor code. | [Tool](/guides/tools/customize-tools) |
+| `update-billing-group` | Partially update a billing group's name or description while preserving other editable values. | [Tool](/guides/tools/customize-tools) |
+| `update-buckslip` | Partially update a buckslip description and automatic reorder settings. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign` | Partially update a campaign's descriptive, mail-use, and cancellation settings. | [Tool](/guides/tools/customize-tools) |
+| `update-card` | Update a card's description and automatic inventory reordering settings. | [Tool](/guides/tools/customize-tools) |
+| `update-creative` | Partially update a creative's sender address, internal description, and custom tags. | [Tool](/guides/tools/customize-tools) |
+| `update-informed-delivery-campaign` | Partially update marketing content and capacity of a pending-approval Informed Delivery campaign without activating it. | [Tool](/guides/tools/customize-tools) |
+| `update-link` | Partially modify a shortened link's destination, title, or metadata while retaining its identity and short URL. | [Tool](/guides/tools/customize-tools) |
+| `update-resource-proof` | Change or clear the template associated with an existing proof; this does not replace its artwork or send mail. | [Tool](/guides/tools/customize-tools) |
+| `update-template` | Partially update a template's description or select its published saved version. | [Tool](/guides/tools/customize-tools) |
+| `update-template-version` | Partially update a version's description, merge engine or required variables without changing HTML. | [Tool](/guides/tools/customize-tools) |
+| `update-upload` | Partially modify an audience upload's filename label and CSV mappings. | [Tool](/guides/tools/customize-tools) |
+| `upload-audience-file` | Upload CSV audience content and associate the resulting file with an existing upload record. Returns the filename acknowledged by Lob, not a claim that the audience has been processed or mailed. | [Tool](/guides/tools/customize-tools) |

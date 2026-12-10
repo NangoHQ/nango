@@ -1,0 +1,102 @@
+---
+title: 'Miro MCP'
+sidebarTitle: 'Miro MCP'
+description: 'Connect AI tools to Miro via the Model Context Protocol (MCP)'
+---
+
+## 🚀 Quickstart
+
+Connect to the Miro MCP server with Nango and call MCP tools in minutes. Miro MCP uses OAuth 2.1 with PKCE and **dynamic client registration**, so no app registration is required.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+        In Nango ([free signup](https://app.nango.dev)), go to **Integrations** → _Configure New Integration_ → _Miro MCP_.
+    </Step>
+    <Step id="authorize-miro" title="Authorize Miro">
+        Go to **Connections** → _Add Test Connection_ → _Authorize_, then log in to your Miro account and select a team. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-miro-mcp" title="Call the Miro MCP API">
+        Make your first MCP request (initialize handshake). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+        <Tabs>
+            <Tab title="cURL">
+
+                ```bash
+                curl "https://api.nango.dev/proxy/" \
+                  -X POST \
+                  -H "Authorization: Bearer <NANGO-API-KEY>" \
+                  -H "Provider-Config-Key: <INTEGRATION-ID>" \
+                  -H "Connection-Id: <CONNECTION-ID>" \
+                  -H "Content-Type: application/json" \
+                  -d '{
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "initialize",
+                    "params": {
+                        "protocolVersion": "2024-11-05",
+                        "capabilities": {},
+                        "clientInfo": {
+                            "name": "nango-client",
+                            "version": "1.0.0"
+                        }
+                    }
+                }'
+                ```
+
+            </Tab>
+
+            <Tab title="Node">
+
+                Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+                ```typescript
+                import { Nango } from '@nangohq/node';
+
+                const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+                const res = await nango.post({
+                    endpoint: '/',
+                    providerConfigKey: '<INTEGRATION-ID>',
+                    connectionId: '<CONNECTION-ID>',
+                    data: {
+                        jsonrpc: '2.0',
+                        id: 1,
+                        method: 'initialize',
+                        params: {
+                            protocolVersion: '2024-11-05',
+                            capabilities: {},
+                            clientInfo: {
+                                name: 'nango-client',
+                                version: '1.0.0'
+                            }
+                        }
+                    }
+                });
+
+                console.log(res.data);
+                ```
+            </Tab>
+
+        </Tabs>
+        ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-nango" title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/auth-guide) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Miro MCP guides
+
+Nango registers its own client with Miro's OAuth server through **dynamic client registration**, which scopes Nango's requests, so you do not need to register an app.
+
+Users sign in with their Miro account. The MCP server works on all Miro plans, including free teams. A connection is team-specific: users select the team that contains the boards they want to use. On Enterprise plans the MCP server may be disabled by default: a company admin enables it under **Admin settings** → **Apps & Integrations** → **MCP**, org-wide or for selected teams.
+
+This integration connects to Miro's hosted MCP server at `https://mcp.miro.com/`.
+
+Official resources: [Miro MCP Server](https://developers.miro.com/docs/miro-mcp), [Connecting to Miro MCP](https://developers.miro.com/docs/connecting-to-miro-mcp)
+
+## API gotchas
+
+- This connection only reaches the MCP server. To call the Miro REST API, use the `miro` integration, which connects with Miro OAuth 2.0.
+
+---

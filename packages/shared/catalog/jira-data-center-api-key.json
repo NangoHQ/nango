@@ -88,7 +88,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jira-data-center-api-key/syncs/sync-board-epics/989024afd0857bbd6835ddcd2602ca8a04a48b0adc265f89fdbc33fb358cb841.cjs",
+                "ts": "templates-zero/jira-data-center-api-key/syncs/sync-board-epics/989024afd0857bbd6835ddcd2602ca8a04a48b0adc265f89fdbc33fb358cb841.ts"
+            }
         },
         {
             "type": "sync",
@@ -199,7 +203,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jira-data-center-api-key/syncs/sync-board-sprints/5d85f37d9cbd48f0c70837e09aa13339c5c2d32927524536b91c25ed5dc51c76.cjs",
+                "ts": "templates-zero/jira-data-center-api-key/syncs/sync-board-sprints/5d85f37d9cbd48f0c70837e09aa13339c5c2d32927524536b91c25ed5dc51c76.ts"
+            }
         },
         {
             "type": "sync",
@@ -255,7 +263,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jira-data-center-api-key/syncs/sync-boards/b30761f373b2e60249d3e8f3fe194e4665034c8a3a73e08fba5070bb2949417d.cjs",
+                "ts": "templates-zero/jira-data-center-api-key/syncs/sync-boards/b30761f373b2e60249d3e8f3fe194e4665034c8a3a73e08fba5070bb2949417d.ts"
+            }
         },
         {
             "type": "sync",
@@ -373,7 +385,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/jira-data-center-api-key/syncs/sync-favourite-filters/0ab46aa9a8e902fe58f88c956df0c37b72835bf4a1a799b3a79c4ee945b2ad4b.cjs",
+                "ts": "templates-zero/jira-data-center-api-key/syncs/sync-favourite-filters/0ab46aa9a8e902fe58f88c956df0c37b72835bf4a1a799b3a79c4ee945b2ad4b.ts"
+            }
         },
         {
             "type": "sync",
@@ -472,7 +488,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jira-data-center-api-key/syncs/sync-group-memberships/0c7bd8b2f0ff4836f29ab3447b5f5a5ab4e95351204e480a09f6bd97b0045f85.cjs",
+                "ts": "templates-zero/jira-data-center-api-key/syncs/sync-group-memberships/0c7bd8b2f0ff4836f29ab3447b5f5a5ab4e95351204e480a09f6bd97b0045f85.ts"
+            }
         },
         {
             "type": "sync",
@@ -573,7 +593,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jira-data-center-api-key/syncs/sync-issue-comments/81b2b3ba01791a444841c79c557e8d783832ccbd263e7bc0fd97b22f3704b4e7.cjs",
+                "ts": "templates-zero/jira-data-center-api-key/syncs/sync-issue-comments/81b2b3ba01791a444841c79c557e8d783832ccbd263e7bc0fd97b22f3704b4e7.ts"
+            }
         },
         {
             "type": "sync",
@@ -760,7 +784,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jira-data-center-api-key/syncs/sync-issue-worklogs/7648e748cdcb09b3e707f854d1de18f19656dc6dbabb144849f38be59e2e921f.cjs",
+                "ts": "templates-zero/jira-data-center-api-key/syncs/sync-issue-worklogs/7648e748cdcb09b3e707f854d1de18f19656dc6dbabb144849f38be59e2e921f.ts"
+            }
         },
         {
             "type": "sync",
@@ -867,7 +895,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jira-data-center-api-key/syncs/sync-issues/5ac756a043bc63dd0f8ff1558a6f4dda7cbc1c0593288c3f1d8718636ff73693.cjs",
+                "ts": "templates-zero/jira-data-center-api-key/syncs/sync-issues/5ac756a043bc63dd0f8ff1558a6f4dda7cbc1c0593288c3f1d8718636ff73693.ts"
+            }
         },
         {
             "type": "sync",
@@ -937,7 +969,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/jira-data-center-api-key/syncs/sync-projects/8d1be2895ca15db2d725b11aca221afd04db0b46d489a07dedb2064b7f9f51f2.cjs",
+                "ts": "templates-zero/jira-data-center-api-key/syncs/sync-projects/8d1be2895ca15db2d725b11aca221afd04db0b46d489a07dedb2064b7f9f51f2.ts"
+            }
         },
         {
             "type": "sync",
@@ -999,7 +1035,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jira-data-center-api-key/syncs/sync-users/0fd5f1211328da2c7b3525f5f7fa10aeac1012747b48abf663c408fa33b02a39.cjs",
+                "ts": "templates-zero/jira-data-center-api-key/syncs/sync-users/0fd5f1211328da2c7b3525f5f7fa10aeac1012747b48abf663c408fa33b02a39.ts"
+            }
         },
         {
             "type": "sync",
@@ -1097,7 +1137,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/jira-data-center-api-key/syncs/sync-versions/f86ddccc9fc5761c80ac06d86b23f9493471db0738e60a82ac0188b5de09f8e7.cjs",
+                "ts": "templates-zero/jira-data-center-api-key/syncs/sync-versions/f86ddccc9fc5761c80ac06d86b23f9493471db0738e60a82ac0188b5de09f8e7.ts"
+            }
         }
     ],
     "onEventScripts": {

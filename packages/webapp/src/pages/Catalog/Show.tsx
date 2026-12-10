@@ -19,9 +19,18 @@ import { useListIntegrations } from '@/hooks/useIntegration';
 import { useProviders } from '@/hooks/useProviders';
 import { useSearchQueryState } from '@/hooks/useSearchQueryState';
 import DashboardLayout from '@/layout/DashboardLayout';
+import { useForwardGettingStarted } from '@/pages/GettingStarted/returnToGettingStarted';
 import { useStore } from '@/store';
 import { trackCatalogFilter } from './analytics';
-import { countIntegrationsByProvider, filterProviders, getCategoryLabel, listCategories, sortProviders } from './catalog.utils';
+import {
+    countCatalogFunctions,
+    countIntegrationsByProvider,
+    filterProviders,
+    getCategoryLabel,
+    listCategories,
+    pluralize,
+    sortProviders
+} from './catalog.utils';
 import { CatalogCard } from './components/CatalogCard';
 import { CategoryRail } from './components/CategoryRail';
 import { NoMatchesState } from './components/NoMatchesState';
@@ -54,6 +63,7 @@ export const CatalogShow: React.FC = () => {
     const env = useStore((state) => state.env);
     const { data: providersData, isPending, error } = useProviders(env);
     const { data: integrationsData } = useListIntegrations(env);
+    const forwardGettingStarted = useForwardGettingStarted();
 
     const [search, setSearch] = useSearchQueryState();
     const [category, setCategory] = useQueryState('category', parseAsString);
@@ -65,6 +75,7 @@ export const CatalogShow: React.FC = () => {
 
     const providers = useMemo(() => providersData?.data ?? [], [providersData]);
     const integrationCounts = useMemo(() => countIntegrationsByProvider(integrationsData?.data ?? []), [integrationsData]);
+    const functionCount = useMemo(() => countCatalogFunctions(providers), [providers]);
 
     const categories = useMemo(() => listCategories(filterProviders(providers, { category: null, instantOnly })), [providers, instantOnly]);
     const instantCount = useMemo(() => filterProviders(providers, { category: null, instantOnly }).length, [providers, instantOnly]);
@@ -172,6 +183,9 @@ export const CatalogShow: React.FC = () => {
                     <div className="flex items-center gap-2">
                         <h2 className="type-text-medium-md text-text-strong">{getResultsTitle(query, category)}</h2>
                         {!isPending && <CountBadge count={results.length} total={results.length === scopeCount ? undefined : scopeCount} />}
+                        {!isPending && activeFilters.length === 0 && functionCount > 0 && (
+                            <span className="type-text-regular-sm text-text-muted">· {pluralize(functionCount, 'tool')}</span>
+                        )}
                     </div>
                     <div className="flex items-center gap-4">
                         {isSearching ? (
@@ -189,7 +203,7 @@ export const CatalogShow: React.FC = () => {
                                     {(Object.keys(SORT_LABELS) as CatalogSort[]).map((option) => (
                                         <DropdownMenuItem
                                             key={option}
-                                            className="h-7 gap-2 text-body-medium-regular text-text-secondary"
+                                            className="h-7 min-h-7 gap-2 text-body-medium-regular text-text-secondary"
                                             onSelect={() => {
                                                 if (option === sort) {
                                                     return;
@@ -234,7 +248,13 @@ export const CatalogShow: React.FC = () => {
                 ) : (
                     <div className={GRID_CLASSES}>
                         {visible.map((provider) => (
-                            <CatalogCard key={provider.name} provider={provider} env={env} isConfigured={integrationCounts.has(provider.name)} />
+                            <CatalogCard
+                                key={provider.name}
+                                provider={provider}
+                                env={env}
+                                isConfigured={integrationCounts.has(provider.name)}
+                                linkState={forwardGettingStarted}
+                            />
                         ))}
                     </div>
                 )}

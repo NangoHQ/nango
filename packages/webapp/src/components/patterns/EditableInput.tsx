@@ -139,6 +139,8 @@ export const EditableInput: React.FC<EditableInputProps> = ({
                         rows={6}
                         // Read-only (not disabled) so the field still looks editable at rest; editing is gated by the pencil.
                         readOnly={!editing}
+                        // Keyboard users reach the pencil instead; a focused read-only field looks typeable.
+                        tabIndex={editing ? undefined : -1}
                         onKeyDown={(e) => {
                             if (!editing) return;
                             if (e.key === 'Escape') onCancelClicked();
@@ -156,6 +158,7 @@ export const EditableInput: React.FC<EditableInputProps> = ({
                         type={secret && !editing ? 'password' : 'text'}
                         // Read-only (not disabled) so the field still looks editable at rest; editing is gated by the pencil.
                         readOnly={!editing}
+                        tabIndex={editing ? undefined : -1}
                         onKeyDown={(e) => {
                             if (!editing) return;
                             if (e.key === 'Enter') void onSaveClicked();

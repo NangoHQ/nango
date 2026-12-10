@@ -1,3 +1,117 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-contracts` | A replicated collection of recurring sales contracts, their lifecycle, recurrence, monetary composition, customer references and upcoming billing dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cost-centers` | Make cost centers available as records with names, business codes, active states and versions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-dre-categories` | A replicated collection of DRE hierarchy nodes, parent relationships and financial-category associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-financial-accounts` | Make financial accounts available with bank details, account types, activity and boleto configuration indicators. | [Sync](/guides/syncs/sync-functions) |
+| `sync-financial-categories` | Make financial categories available as records with hierarchy, financial type and DRE classification. | [Sync](/guides/syncs/sync-functions) |
+| `sync-financial-transfers` | Financial-account transfer records, including both origin and destination settlement components. | [Sync](/guides/syncs/sync-functions) |
+| `sync-opening-balances` | Opening financial-account balances by account and competence date, preserving provider amount sign and financial direction. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payable-installments` | A replicated collection of expense installments with due and competence dates, supplier references, statuses, amounts and classifications. | [Sync](/guides/syncs/sync-functions) |
+| `sync-people` | Person and company summary records in a selected person-type and business-profile scope, including contact, address and audit fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | Make product catalog records available with identity, status, pricing, stock summaries, variant identities, and precise update times. | [Sync](/guides/syncs/sync-functions) |
+| `sync-quotes` | Commercial quote records with summaries, line items, validity, customer references and payment/delivery terms. | [Sync](/guides/syncs/sync-functions) |
+| `sync-receivable-installments` | A replicated collection of receivable installment summaries, including balances, customer references, accounting dates and lifecycle state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sale-items` | Make sold-item records available with their parent sale, separate item references, descriptions, quantities, unit prices, costs, and provider type classifications. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sales` | Make sale summaries available as records with customer identity, business situation, number, version, totals, and creation/modification instants. Detailed line records are a separate sale-item dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sellers` | Make registered sellers available as reference records for sale assignment and reporting. | [Sync](/guides/syncs/sync-functions) |
+| `sync-service-fiscal-invoices` | Service NFS-e invoice records, including accounting dates, transmission lifecycle, customer, and cancellation metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-services` | Make service catalog records available with current and legacy identities, pricing, lifecycle status, fiscal metadata, and tax scenarios. | [Sync](/guides/syncs/sync-functions) |
+| `sync-settlements` | Make installment payment and receipt settlements available as financial records with dates, account references and monetary components. | [Sync](/guides/syncs/sync-functions) |
+| `sync-statements` | Make the connected business's statement (declaração) records available as a replicated collection containing their identifiers, names, and provider-defined types. | [Sync](/guides/syncs/sync-functions) |
+| `add-fiscal-invoice-to-mdfe` | Associate one NF-e fiscal invoice with an existing MDF-e identifier, optionally recording its status. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-fiscal-invoices-to-mdfe` | Associate up to 10 NF-e fiscal invoices with one MDF-e identifier in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-people` | Request deletion of up to 10 person registrations in one native batch. Restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-quotes` | Delete between 1 and 10 commercial quotes in one native request; restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-sales` | Request deletion of up to ten sales and return the provider's aggregate deleted and ignored counts. Recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-services` | Request deletion of up to 10 service registrations using their legacy service IDs. | [Tool](/guides/tools/customize-tools) |
+| `batch-disable-people` | Make up to 10 person registrations inactive and return the provider's reported state groups. | [Tool](/guides/tools/customize-tools) |
+| `batch-disable-products` | Request inactive status for up to 10 products in a native batch and return the IDs reported deactivated. | [Tool](/guides/tools/customize-tools) |
+| `batch-enable-people` | Reactivate up to 10 existing person registrations and return the provider's reported active and inactive groups. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-capture-document-statuses` | Get one page of processing status and extraction IDs for up to 20 uploaded documents. | [Tool](/guides/tools/customize-tools) |
+| `cancel-capture` | Reject a suggested financial-event capture without creating the suggested entry. Rejected captures disappear from document-status results. | [Tool](/guides/tools/customize-tools) |
+| `cancel-charge` | Request cancellation of an existing charge. The immediate acknowledgment does not establish final cancellation or a refund. | [Tool](/guides/tools/customize-tools) |
+| `create-charge` | Create a boleto, payment link or Pix charge for an installment using an eligible bank account. | [Tool](/guides/tools/customize-tools) |
+| `create-contract` | Create a recurring sales contract with customer, line items, recurrence terms and payment conditions. | [Tool](/guides/tools/customize-tools) |
+| `create-cost-center` | Create a cost center for classifying financial activity. | [Tool](/guides/tools/customize-tools) |
+| `create-financial-event-from-capture` | Accept the capture preview and create the corresponding financial event. | [Tool](/guides/tools/customize-tools) |
+| `create-payable` | Create a payable financial event with supplier, category allocations and installment terms, returning the created identity and installments synchronously. | [Tool](/guides/tools/customize-tools) |
+| `create-person` | Create an individual, company or foreign person, including customer, supplier or carrier profiles and fiscal/contact details. | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create a catalog product, optionally including initial stock, fiscal classification, e-commerce data, variations, kit components, dimensions, and unit conversions. | [Tool](/guides/tools/customize-tools) |
+| `create-quote` | Create a commercial quote with products or services, customer, validity, freight and discount choices. | [Tool](/guides/tools/customize-tools) |
+| `create-receivable` | Create a receivable financial event with customer, category allocations and installments, returning the created identity synchronously. | [Tool](/guides/tools/customize-tools) |
+| `create-sale` | Create a sale with customer, catalog items, pricing, installments, and optional seller and accounting classifications. Optionally obtain the next sale number automatically. | [Tool](/guides/tools/customize-tools) |
+| `create-service` | Create a service catalog registration with description, internal code, pricing, status, and service type. | [Tool](/guides/tools/customize-tools) |
+| `create-settlement` | Record a payment or receipt against an installment as a settlement (baixa). This records financial activity; it does not initiate a bank transfer. | [Tool](/guides/tools/customize-tools) |
+| `create-statement` | Create a statement (declaração) with a name and provider-defined type in the connected business context. | [Tool](/guides/tools/customize-tools) |
+| `delete-contract-permanently` | Permanently delete a contract and cancel all associated scheduled and completed sales. Contracts in value adjustment cannot be removed. | [Tool](/guides/tools/customize-tools) |
+| `delete-person` | Delete one person registration. Recovery or restoration of deleted registrations is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-product` | Delete an existing product registration. Restoration and cascading effects are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-quote` | Delete one commercial quote; no restoration capability is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-sale` | Request deletion of one sale, returning whether the provider counted it as deleted or ignored. Recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-service` | Delete one service registration using its legacy service identifier. Restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-settlement` | Delete an existing settlement record. This changes recorded financial activity; it is not a bank refund. | [Tool](/guides/tools/customize-tools) |
+| `delete-statement` | Delete one statement (declaração) by identifier. The provider does not document whether deletion can be undone. | [Tool](/guides/tools/customize-tools) |
+| `disable-contract` | End an active recurring contract by deactivating it so it cannot generate new charges. Contracts undergoing a value adjustment cannot be ended. | [Tool](/guides/tools/customize-tools) |
+| `disable-person` | Make one person registration inactive without deleting its identity or registration data. | [Tool](/guides/tools/customize-tools) |
+| `disable-product` | Make one product inactive without deleting its registration. | [Tool](/guides/tools/customize-tools) |
+| `download-charge-pdf` | Download the original PDF bytes for a boleto charge. Pix and payment-link charges do not have a downloadable PDF. | [Tool](/guides/tools/customize-tools) |
+| `download-fiscal-invoice` | Download an original NF-e XML file, or the original ZIP containing NF-e and correction-letter XML files. | [Tool](/guides/tools/customize-tools) |
+| `download-sale-pdf` | Download the provider-generated printable PDF for one sale by UUID or legacy ID. | [Tool](/guides/tools/customize-tools) |
+| `enable-person` | Reactivate one existing inactive person registration without creating a new identity. | [Tool](/guides/tools/customize-tools) |
+| `get-capture` | Get a document capture and its extracted financial-event preview when available. | [Tool](/guides/tools/customize-tools) |
+| `get-capture-document-status` | Get processing status and capture IDs for one previously uploaded document. | [Tool](/guides/tools/customize-tools) |
+| `get-charge` | Get a charge's current lifecycle status and payment URL. | [Tool](/guides/tools/customize-tools) |
+| `get-connected-company` | Get the registered identity and contact details of the company associated with the connection. | [Tool](/guides/tools/customize-tools) |
+| `get-contract` | Get detailed recurrence, payment, monetary composition and linked-sale information for a recurring contract. | [Tool](/guides/tools/customize-tools) |
+| `get-default-category-mappings` | Get the account's operation-to-category configuration, optionally including default category suggestions. | [Tool](/guides/tools/customize-tools) |
+| `get-financial-account-balance` | Get the provider's current balance for a known financial account. | [Tool](/guides/tools/customize-tools) |
+| `get-financial-category` | Get a financial category, its parent relationship and income-statement classification. | [Tool](/guides/tools/customize-tools) |
+| `get-installment` | Get an installment's financial details, current version, notes, loss information, attachments, settlement references and charge references. | [Tool](/guides/tools/customize-tools) |
+| `get-next-contract-number` | Get the next currently available contract business number for creation. | [Tool](/guides/tools/customize-tools) |
+| `get-next-sale-number` | Get the next available business sale number from the connected ERP account, or null when the provider returns no number. | [Tool](/guides/tools/customize-tools) |
+| `get-person` | Get a person's registration, contact, address, fiscal, and legacy-identifier details using either their current ID or legacy ID. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Get a product's complete catalog details, including stock, fiscal references, e-commerce data, variations, kit composition, and dimensions. | [Tool](/guides/tools/customize-tools) |
+| `get-quote` | Get one commercial quote's line items, customer, validity and payment or delivery terms. | [Tool](/guides/tools/customize-tools) |
+| `get-sale` | Get a sale's current business state, version, customer, values, payment schedule, seller, contract, and related ERP references by UUID or legacy ID. | [Tool](/guides/tools/customize-tools) |
+| `get-service` | Get a service's catalog, pricing, classification, and tax-scenario details. | [Tool](/guides/tools/customize-tools) |
+| `get-settlement` | Get a settlement's payment details and current version by identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-statement` | Get one statement (declaração) by its opaque identifier in the connected business context. | [Tool](/guides/tools/customize-tools) |
+| `list-cest-codes` | List one page of CEST fiscal classifications, optionally matching description or classification code. | [Tool](/guides/tools/customize-tools) |
+| `list-changed-financial-events` | List one page of financial-event IDs saved during a modification-time interval, including saves without actual field changes. | [Tool](/guides/tools/customize-tools) |
+| `list-contracts` | List one page of recurring contracts within a required calendar-date search interval. | [Tool](/guides/tools/customize-tools) |
+| `list-cost-centers` | List one page of cost centers, optionally filtered by text and active state. | [Tool](/guides/tools/customize-tools) |
+| `list-dre-categories` | List the DRE hierarchy and its associated financial categories as directly usable parent-linked records. | [Tool](/guides/tools/customize-tools) |
+| `list-ecommerce-brands` | List one page of e-commerce brands with optional name filtering and ordering direction. | [Tool](/guides/tools/customize-tools) |
+| `list-financial-accounts` | List one page of financial accounts with banking details and optional type, name, active-state and visibility filters. | [Tool](/guides/tools/customize-tools) |
+| `list-financial-categories` | List one page of financial categories with optional name, text, hierarchy and financial-type filters. | [Tool](/guides/tools/customize-tools) |
+| `list-financial-transfers` | List one page of transfers between financial accounts, optionally filtered by date and either endpoint account. | [Tool](/guides/tools/customize-tools) |
+| `list-fiscal-invoices` | List one page of issued product NF-e fiscal invoices in a date range; only issued and successfully corrected statuses are available. | [Tool](/guides/tools/customize-tools) |
+| `list-installments` | List the installments belonging to one financial event. | [Tool](/guides/tools/customize-tools) |
+| `list-ncm-codes` | List one page of NCM fiscal classifications by optional description or classification-code text. | [Tool](/guides/tools/customize-tools) |
+| `list-opening-balances` | List one page of financial-account opening-balance events for a time range. | [Tool](/guides/tools/customize-tools) |
+| `list-payable-installments` | List one page of expense installments (accounts payable) for a required due-date range, with optional financial filters. | [Tool](/guides/tools/customize-tools) |
+| `list-people` | List one page of people or companies, including customers, suppliers or carriers, with name/document search and typed filters. | [Tool](/guides/tools/customize-tools) |
+| `list-product-categories` | List one page of internal product categories, optionally filtered by description. | [Tool](/guides/tools/customize-tools) |
+| `list-quotes` | List one page of commercial quotes with search, date, customer, seller and status filters. | [Tool](/guides/tools/customize-tools) |
+| `list-receivable-installments` | List one page of income installments (accounts receivable) for a required due-date range, optionally filtering customers and financial attributes. | [Tool](/guides/tools/customize-tools) |
+| `list-sale-items` | Return one page of a sale's sold items, including catalog references, quantities, unit prices, costs, and reported counts. | [Tool](/guides/tools/customize-tools) |
+| `list-sales` | Return one page of sales, optionally filtered by text, dates, customer, seller, classification, item, situation, origin, number, or pending state, with provider-reported aggregates. | [Tool](/guides/tools/customize-tools) |
+| `list-sellers` | List the sellers registered in the connected account for assigning sales or displaying seller choices. | [Tool](/guides/tools/customize-tools) |
+| `list-service-fiscal-invoices` | List one page of service NFS-e fiscal invoices, including issuance and cancellation states, for a period of at most 15 days. | [Tool](/guides/tools/customize-tools) |
+| `list-services` | List one page of service catalog records, including pricing, legacy IDs, fiscal metadata, and tax scenarios. | [Tool](/guides/tools/customize-tools) |
+| `list-settlements` | List the settlements recorded against one installment. | [Tool](/guides/tools/customize-tools) |
+| `list-statements` | List the statements (declarações) in the connected business context. | [Tool](/guides/tools/customize-tools) |
+| `list-units-of-measure` | List one page of product units of measure with descriptions, abbreviations, and usage flags. | [Tool](/guides/tools/customize-tools) |
+| `remove-company-connection` | Revoke this application's connection to the currently connected company. Refresh-token renewal stops immediately; already issued access tokens may remain valid for up to one hour. | [Tool](/guides/tools/customize-tools) |
+| `update-cost-center` | Rename, activate or deactivate an existing cost center without replacing unrelated fields. | [Tool](/guides/tools/customize-tools) |
+| `update-installment` | Partially modify an installment's due date, notes, payment settings, monetary components or loss information using its current version. | [Tool](/guides/tools/customize-tools) |
+| `update-person` | Modify selected person registration fields while preserving unspecified writable registration data. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Partially update a product's name, SKU, EAN, fiscal references, weights, sale price, or unit of measure. | [Tool](/guides/tools/customize-tools) |
+| `update-sale` | Replace the editable sale details, lines, and payment terms using a known sale version. Supports in-progress, approved, invoiced, and canceled situations. | [Tool](/guides/tools/customize-tools) |
+| `update-service` | Partially update a service's code, description, cost, selling price, or provided/received classification. | [Tool](/guides/tools/customize-tools) |
+| `update-settlement` | Partially modify a settlement using its current version, preserving fields and amount subfields that are not supplied. | [Tool](/guides/tools/customize-tools) |
+| `update-statement` | Replace the name and type of an existing statement (declaração) while retaining its identifier. | [Tool](/guides/tools/customize-tools) |
+| `upload-capture-document` | Upload a PDF or image for asynchronous financial-data extraction and return its document identity. | [Tool](/guides/tools/customize-tools) |

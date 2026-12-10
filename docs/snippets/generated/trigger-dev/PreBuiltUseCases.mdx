@@ -1,3 +1,103 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-bulk-actions` | Replicate environment bulk action identities, lifecycle states, timestamps and aggregate processing counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-concurrency-limits` | Replicate declared concurrency bounds, pause state and observed running/queued counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-dashboards` | Make built-in and organization custom dashboards available with their titles, descriptions, and widget query summaries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-deployments` | Replicate environment deployment versions, lifecycle states, runtime/source metadata and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-environment-variables` | Replicate names and exact values in a configured project environment. Values may contain secrets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-errors` | Make environment error groups available with lifetime counts, lifecycle metadata, and affected worker versions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-queues` | Make environment queues available with workload counts, pause state, queue version, and V1 concurrency configuration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-runs` | Make environment run summaries available as records, including lifecycle, task, timing, tags, usage, and cost. | [Sync](/guides/syncs/sync-functions) |
+| `sync-schedules` | Make schedule recurrence, origin, activation, environment associations and imposed plan policy available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sessions` | Make durable environment sessions available as records, including identity, task, row metadata, lifecycle, retention and trigger configuration when available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-waitpoint-tokens` | Make environment waitpoint tokens available as records with lifecycle status, deadlines, tags, deduplication metadata, completion data, and secret-bearing callback URLs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhook-deliveries` | Make verified webhook delivery summaries available as records, including endpoint references, routing status, external IDs, test flags, and processing instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhook-endpoints` | Make existing environment webhook endpoint summaries available as records with identity, source, ingestion URL, lifecycle state, signing-credential readiness and timestamps. Signing secrets are not included. | [Sync](/guides/syncs/sync-functions) |
+| `add-tags-to-run` | Add tags without replacing existing run tags. Duplicate tags are ignored. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-batch-items` | Submit up to 1,000 indexed task payloads to an existing batch and report aggregate acceptance and sealing state. | [Tool](/guides/tools/customize-tools) |
+| `batch-cancel-runs` | Start an asynchronous cancellation job for up to 500 explicit runs or a provider-managed filtered selection. | [Tool](/guides/tools/customize-tools) |
+| `batch-replay-runs` | Start an asynchronous replay job for up to 500 explicit runs or a filtered selection, optionally in another region. | [Tool](/guides/tools/customize-tools) |
+| `batch-trigger-tasks` | Submit up to 1,000 task invocations as a native batch, using a shared task identifier or a task identifier on each item. Returns the batch ID and the run IDs reported by Trigger.dev. | [Tool](/guides/tools/customize-tools) |
+| `cancel-bulk-action` | Stop a pending bulk action from processing additional runs without undoing processed work. | [Tool](/guides/tools/customize-tools) |
+| `cancel-run` | Cancel an in-progress run; already completed runs are unaffected. | [Tool](/guides/tools/customize-tools) |
+| `cancel-webhook-waiter` | Cancel an existing webhook waiter, stopping future matches, freeing its endpoint slot, and failing its run's wait. Reports when a delivery already claimed it and cancellation is too late. | [Tool](/guides/tools/customize-tools) |
+| `close-session` | Terminally close a durable session, optionally recording a reason; repeated closure returns the existing closed row unchanged. | [Tool](/guides/tools/customize-tools) |
+| `complete-waitpoint-token` | Complete a waitpoint token with optional JSON data, unblocking runs waiting for it. Completing an already completed token is a no-op. | [Tool](/guides/tools/customize-tools) |
+| `complete-waitpoint-token-via-callback` | Complete a workflow waitpoint using its pre-signed callback URL and an optional JSON object. Does not register or renew a notification listener. | [Tool](/guides/tools/customize-tools) |
+| `create-batch` | Reserve a batch with an expected item count, optionally coordinating a parent run. | [Tool](/guides/tools/customize-tools) |
+| `create-environment-variable` | Create a named variable in a selected project environment. | [Tool](/guides/tools/customize-tools) |
+| `create-schedule` | Create an imperative recurring task schedule with a cron expression and named timezone. | [Tool](/guides/tools/customize-tools) |
+| `create-session` | Create a durable session and atomically trigger its first run, or return the existing open session for the same environment-scoped external identity. | [Tool](/guides/tools/customize-tools) |
+| `create-waitpoint-token` | Create a workflow waitpoint token that a task can wait on until an external action completes it. Returns the token ID and its secret-bearing completion URL. | [Tool](/guides/tools/customize-tools) |
+| `delete-dashboard` | Delete a custom dashboard and its dashboard configuration. No restore operation is exposed. | [Tool](/guides/tools/customize-tools) |
+| `delete-dashboard-widget` | Delete a widget from a custom dashboard, optionally conditional on the dashboard revision. | [Tool](/guides/tools/customize-tools) |
+| `delete-environment-variable` | Remove a named variable from one project environment; no recovery mechanism is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-schedule` | Delete an imperative schedule rather than merely pausing its future triggering. | [Tool](/guides/tools/customize-tools) |
+| `disable-concurrency-limit` | Prevent new starts through a limit while retaining its bounds and allowing executing runs to finish. | [Tool](/guides/tools/customize-tools) |
+| `disable-queue` | Pause a queue so no new runs start, while currently executing runs continue to completion. | [Tool](/guides/tools/customize-tools) |
+| `disable-schedule` | Pause recurring triggering for an imperative schedule while retaining its identity and configuration. | [Tool](/guides/tools/customize-tools) |
+| `disable-webhook-endpoint` | Pause an existing webhook endpoint so its ingestion URL responds with 404. External providers may treat deliveries as failed and retry on their own schedules. | [Tool](/guides/tools/customize-tools) |
+| `enable-concurrency-limit` | Resume new admissions through a paused limit while retaining its configured bounds. | [Tool](/guides/tools/customize-tools) |
+| `enable-queue` | Resume a paused queue so waiting runs can start subject to applicable concurrency limits. | [Tool](/guides/tools/customize-tools) |
+| `enable-schedule` | Activate recurring triggering for an existing imperative schedule. | [Tool](/guides/tools/customize-tools) |
+| `enable-webhook-endpoint` | Resume an existing disabled webhook endpoint so its existing ingestion URL can accept deliveries again. Does not create, register, or renew an external subscription. | [Tool](/guides/tools/customize-tools) |
+| `execute-query` | Execute a bounded TRQL analytics query over run data and return structured rows or requested CSV text. | [Tool](/guides/tools/customize-tools) |
+| `get-batch` | Get batch status, run IDs, counts and item submission errors. | [Tool](/guides/tools/customize-tools) |
+| `get-bulk-action` | Get one cancellation or replay job's state and aggregate processing counts. | [Tool](/guides/tools/customize-tools) |
+| `get-concurrency-limit` | Get whole-limit bounds/counts or the per-key view for one specified concurrency key. | [Tool](/guides/tools/customize-tools) |
+| `get-dashboard` | Get a custom dashboard's complete widgets, display options, layout, and optimistic-concurrency revision. | [Tool](/guides/tools/customize-tools) |
+| `get-deployment` | Get deployment lifecycle, image/build details and worker task definitions. | [Tool](/guides/tools/customize-tools) |
+| `get-environment-variable` | Get the exact text value of a named project environment variable. | [Tool](/guides/tools/customize-tools) |
+| `get-error` | Get an error group's lifecycle, lifetime occurrence count, affected worker versions, and ignore or resolution metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-latest-unmanaged-deployment` | Get the latest unmanaged deployment for the authenticated project, not necessarily its active version. | [Tool](/guides/tools/customize-tools) |
+| `get-query-schema` | Get available TRQL tables, columns, ClickHouse types, descriptions, examples, and allowed values. | [Tool](/guides/tools/customize-tools) |
+| `get-queue` | Get an environment queue by queue ID, task identifier, or custom queue name. | [Tool](/guides/tools/customize-tools) |
+| `get-run` | Get a task run's status, timing, costs, attempts, payload/output availability, schedule, and related-run context. | [Tool](/guides/tools/customize-tools) |
+| `get-run-result` | Retrieve a completed run's success output or execution error without waiting for the run to finish. | [Tool](/guides/tools/customize-tools) |
+| `get-run-trace` | Retrieve the requested run's nested OTel trace subtree without enabling flat-span pagination. | [Tool](/guides/tools/customize-tools) |
+| `get-schedule` | Retrieve a schedule's recurrence, lifecycle, environment associations, and effective plan policy by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-session` | Retrieve one session, including trigger configuration and its current live run when available, by session ID or application external ID. | [Tool](/guides/tools/customize-tools) |
+| `get-waitpoint-token` | Get a waitpoint token's current status, completion data, timeout, tags, and callback URL. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-delivery` | Get a verified webhook delivery with its event, sanitized headers, routing diagnostics, and per-subscriber run, session, or waiting-run outcomes. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-endpoint` | Get an existing webhook endpoint's configuration, subscribers, filters, and provider-supplied setup text without performing registration or setup. | [Tool](/guides/tools/customize-tools) |
+| `ignore-error` | Ignore an error group indefinitely or until a duration or occurrence threshold re-surfaces it. | [Tool](/guides/tools/customize-tools) |
+| `import-environment-variables` | Import up to 100 external variable values into one environment with optional overwrite. | [Tool](/guides/tools/customize-tools) |
+| `list-batch-results` | List finished batch runs with JSON task outputs already parsed. | [Tool](/guides/tools/customize-tools) |
+| `list-bulk-actions` | List one newest-first page of bulk action jobs in the current environment. | [Tool](/guides/tools/customize-tools) |
+| `list-concurrency-limits` | List one page of declared concurrency limits with bounds, pause state and live run counts. | [Tool](/guides/tools/customize-tools) |
+| `list-dashboards` | List built-in and organization custom dashboards with widget summaries and TRQL queries. | [Tool](/guides/tools/customize-tools) |
+| `list-deployments` | List a newest-first deployment page, optionally filtered by state and creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-environment-variables` | List all variable names and exact values in one project environment. | [Tool](/guides/tools/customize-tools) |
+| `list-errors` | List one page of error groups in the connected environment, optionally filtered by task, version, lifecycle status, text, and time range. | [Tool](/guides/tools/customize-tools) |
+| `list-queues` | List one page of environment queues with running and queued counts, pause state, and version-specific concurrency information. | [Tool](/guides/tools/customize-tools) |
+| `list-run-events` | Return the run's OTel span events, logs, nested event records, and display metadata for debugging. | [Tool](/guides/tools/customize-tools) |
+| `list-run-spans` | Return one start-time-ordered page of flat spans and failed-attempt records for a trace-root run. | [Tool](/guides/tools/customize-tools) |
+| `list-runs` | Return one page of runs in the connected environment, or across a specified project when the connection uses a Personal Access Token. | [Tool](/guides/tools/customize-tools) |
+| `list-schedules` | Return one page of schedules and their recurrence, lifecycle, environment associations, and plan restrictions. | [Tool](/guides/tools/customize-tools) |
+| `list-sessions` | Return one newest-first page of durable sessions in the connected environment with optional filters. | [Tool](/guides/tools/customize-tools) |
+| `list-timezones` | List the timezone names supported for scheduled tasks. | [Tool](/guides/tools/customize-tools) |
+| `list-waitpoint-tokens` | List one newest-first page of waitpoint tokens in the current environment, optionally filtered by status, tags, creation time, or idempotency key. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-deliveries` | List one newest-first page of verified webhook deliveries, optionally filtered by endpoint, routing status, and creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-endpoints` | List existing hosted webhook endpoints in the environment, including their state, URLs, source, and signing-key readiness. Does not create or register endpoints. | [Tool](/guides/tools/customize-tools) |
+| `override-concurrency-limit` | Partially override whole-limit bounds or temporarily override one key's cap. | [Tool](/guides/tools/customize-tools) |
+| `override-queue-concurrency` | Override a V1 queue's code-defined concurrency limit without changing task code. | [Tool](/guides/tools/customize-tools) |
+| `promote-deployment` | Activate a previously deployed version for new task runs in the environment. | [Tool](/guides/tools/customize-tools) |
+| `replay-run` | Start a new run in the original environment, reusing the original payload and options unless overridden. | [Tool](/guides/tools/customize-tools) |
+| `replay-webhook-delivery` | Route a stored webhook event again as a new delivery, either through current subscriber filters or directly to one subscriber. Replays can start real task runs or write agent sessions, but never resume waiting runs. | [Tool](/guides/tools/customize-tools) |
+| `reschedule-run` | Change when an existing DELAYED run will be enqueued, using an absolute instant or relative duration. | [Tool](/guides/tools/customize-tools) |
+| `reset-concurrency-limit` | Restore whole-limit declared bounds or clear only one key's override. | [Tool](/guides/tools/customize-tools) |
+| `reset-queue-concurrency` | Remove a V1 queue concurrency override and return to the base limit defined in code. | [Tool](/guides/tools/customize-tools) |
+| `resolve-error` | Mark an error group resolved and optionally record the worker version containing the fix. | [Tool](/guides/tools/customize-tools) |
+| `rotate-webhook-endpoint-secret` | Generate and store a replacement signing secret for an existing webhook endpoint, returning the new secret once. Optionally retain the previous secret for up to seven days. | [Tool](/guides/tools/customize-tools) |
+| `send-event` | Send an event to Trigger.dev jobs using eventTrigger(), optionally scheduling delivery or associating an account. | [Tool](/guides/tools/customize-tools) |
+| `trigger-task` | Start a task run with JSON input and optional execution controls. Returns the run identifier without waiting for task execution. | [Tool](/guides/tools/customize-tools) |
+| `unresolve-error` | Return a resolved or ignored error group to the unresolved lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `update-dashboard` | Partially update a custom dashboard's title or description, optionally rejecting stale writes with a revision. | [Tool](/guides/tools/customize-tools) |
+| `update-dashboard-widget` | Partially update a widget's title, query, rendering configuration, gap filling, or position on a custom dashboard. | [Tool](/guides/tools/customize-tools) |
+| `update-environment-variable` | Replace one named variable's entire text value without renaming it or changing other variables. | [Tool](/guides/tools/customize-tools) |
+| `update-run-metadata` | Replace the metadata object on an existing run. | [Tool](/guides/tools/customize-tools) |
+| `update-schedule` | Modify an imperative schedule's task, recurrence, timezone or application reference while preserving omitted settings. | [Tool](/guides/tools/customize-tools) |
+| `update-session` | Partially modify a session by replacing its row tags and/or metadata, preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-webhook-endpoint-secret` | Replace an existing webhook endpoint's signing secret or public key with a supplied value, optionally retaining the previous credential for up to seven days. | [Tool](/guides/tools/customize-tools) |

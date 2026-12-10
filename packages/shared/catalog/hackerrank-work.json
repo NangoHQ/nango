@@ -687,7 +687,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/hackerrank-work/syncs/interviews/bed2492a9d6505f2d4f99699a64162a5712c9805e63cf0c2765f5293f113c1b8.cjs",
+                "ts": "templates-zero/hackerrank-work/syncs/interviews/bed2492a9d6505f2d4f99699a64162a5712c9805e63cf0c2765f5293f113c1b8.ts"
+            }
         },
         {
             "type": "sync",
@@ -798,7 +802,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/hackerrank-work/syncs/teams/607fbc485e361f786ede10611f8264bc8736cdc95d59c2747493618cba81071e.cjs",
+                "ts": "templates-zero/hackerrank-work/syncs/teams/607fbc485e361f786ede10611f8264bc8736cdc95d59c2747493618cba81071e.ts"
+            }
         },
         {
             "type": "sync",
@@ -926,7 +934,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/hackerrank-work/syncs/tests/8b5273cc4b979dea8626dc2362661b4e02711c061ca9ce6345ef3016da5373a4.cjs",
+                "ts": "templates-zero/hackerrank-work/syncs/tests/8b5273cc4b979dea8626dc2362661b4e02711c061ca9ce6345ef3016da5373a4.ts"
+            }
         },
         {
             "type": "sync",
@@ -1069,7 +1081,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/hackerrank-work/syncs/users/da045e3781963763bfa1e32e18ee2239d0d6f9013626331d8969a91e56da0f81.cjs",
+                "ts": "templates-zero/hackerrank-work/syncs/users/da045e3781963763bfa1e32e18ee2239d0d6f9013626331d8969a91e56da0f81.ts"
+            }
         }
     ],
     "onEventScripts": {

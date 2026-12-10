@@ -176,7 +176,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-alarms/eca9aa8943b2d2a72ecde212c02f7a91acb6d5ac829c44dfd4f3f74142af60a8.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-alarms/eca9aa8943b2d2a72ecde212c02f7a91acb6d5ac829c44dfd4f3f74142af60a8.ts"
+            }
         },
         {
             "type": "sync",
@@ -413,7 +417,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-device-statistics/af144ea50c3abfdd3883941fdc09d6cb63524e5eeef7582d5d7228c843ce0b84.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-device-statistics/af144ea50c3abfdd3883941fdc09d6cb63524e5eeef7582d5d7228c843ce0b84.ts"
+            }
         },
         {
             "type": "sync",
@@ -486,7 +494,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-devices/8aa6a0712358f52a72b5ed0e94dce570308161bf795890b05557f373ffc6276c.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-devices/8aa6a0712358f52a72b5ed0e94dce570308161bf795890b05557f373ffc6276c.ts"
+            }
         },
         {
             "type": "sync",
@@ -628,7 +640,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-guest-authorizations/f2e7d648e3a5fe5c46bc187d483e52bd560d2ee2ede67c9acb9c3a444458e565.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-guest-authorizations/f2e7d648e3a5fe5c46bc187d483e52bd560d2ee2ede67c9acb9c3a444458e565.ts"
+            }
         },
         {
             "type": "sync",
@@ -775,7 +791,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-inventory-devices/9d6867616bb16ec05bba4f331bb6235f16218468ba9e279370ce02b5e64ab62c.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-inventory-devices/9d6867616bb16ec05bba4f331bb6235f16218468ba9e279370ce02b5e64ab62c.ts"
+            }
         },
         {
             "type": "sync",
@@ -915,7 +935,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-nac-clients/ee27d44230cb3cf28461a5e0bc8d7833fa3a73043918a903309abb615899d91f.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-nac-clients/ee27d44230cb3cf28461a5e0bc8d7833fa3a73043918a903309abb615899d91f.ts"
+            }
         },
         {
             "type": "sync",
@@ -992,7 +1016,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-organization-events/d5c81f36c4e75ee3ff225ec488aedc836bb7efb1cbd819478e4ed299778420af.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-organization-events/d5c81f36c4e75ee3ff225ec488aedc836bb7efb1cbd819478e4ed299778420af.ts"
+            }
         },
         {
             "type": "sync",
@@ -1094,7 +1122,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-organizations/cfc1bffff840bb8e87581da6f34bff1989f4b89be2833052f7edd82ff4e5bff2.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-organizations/cfc1bffff840bb8e87581da6f34bff1989f4b89be2833052f7edd82ff4e5bff2.ts"
+            }
         },
         {
             "type": "sync",
@@ -1257,7 +1289,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-site-alarms/50282b31f1e16219b2a82ca34ee9c62d6b0a70f77927cfd9e496792b278082b1.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-site-alarms/50282b31f1e16219b2a82ca34ee9c62d6b0a70f77927cfd9e496792b278082b1.ts"
+            }
         },
         {
             "type": "sync",
@@ -1641,7 +1677,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-site-device-statistics/ee582f807ea0cb7ab431c89ac98540f637a10b227e4509d7c6a82ecae0ebae95.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-site-device-statistics/ee582f807ea0cb7ab431c89ac98540f637a10b227e4509d7c6a82ecae0ebae95.ts"
+            }
         },
         {
             "type": "sync",
@@ -1790,7 +1830,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-site-devices/20fdb705dfab4cee58c9bccab4c1c1bb14d07361b4738954917157e7a24040fe.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-site-devices/20fdb705dfab4cee58c9bccab4c1c1bb14d07361b4738954917157e7a24040fe.ts"
+            }
         },
         {
             "type": "sync",
@@ -1947,7 +1991,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-site-sle-scores/a0e4ac69ca927f17a3332feac90809217b77200cde155cec79d7d06adfb6d86a.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-site-sle-scores/a0e4ac69ca927f17a3332feac90809217b77200cde155cec79d7d06adfb6d86a.ts"
+            }
         },
         {
             "type": "sync",
@@ -2072,7 +2120,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-site-statistics/eea385b6244c429f8121f812da8d15e10eafaed2ca0cd1ddc9d57de44eefdba2.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-site-statistics/eea385b6244c429f8121f812da8d15e10eafaed2ca0cd1ddc9d57de44eefdba2.ts"
+            }
         },
         {
             "type": "sync",
@@ -2226,7 +2278,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-site-system-events/4abe8f49d44371412eab7fee04f318430e75202cd7a494b94369237010690a45.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-site-system-events/4abe8f49d44371412eab7fee04f318430e75202cd7a494b94369237010690a45.ts"
+            }
         },
         {
             "type": "sync",
@@ -2358,7 +2414,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-site-wireless-client-sessions/82fd1b1288cee884664c6f976183c783bd2b9fe7ba545dd884a270f4669c4d4e.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-site-wireless-client-sessions/82fd1b1288cee884664c6f976183c783bd2b9fe7ba545dd884a270f4669c4d4e.ts"
+            }
         },
         {
             "type": "sync",
@@ -2518,7 +2578,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-site-wireless-clients/e9c12282532513181424452701a22b00857f9eddd931a557f46ed7ecff17d4ee.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-site-wireless-clients/e9c12282532513181424452701a22b00857f9eddd931a557f46ed7ecff17d4ee.ts"
+            }
         },
         {
             "type": "sync",
@@ -2702,7 +2766,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-sites/ed6c5abb7246956060d60d4ec13495bef3c9e483e7dbf3cb00ffe5ec6cfe08d5.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-sites/ed6c5abb7246956060d60d4ec13495bef3c9e483e7dbf3cb00ffe5ec6cfe08d5.ts"
+            }
         },
         {
             "type": "sync",
@@ -2790,7 +2858,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-system-events/458ec90151c5c64d9c1f96c933ecf0a2a89572ed87bd6454364b91c7459dfe13.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-system-events/458ec90151c5c64d9c1f96c933ecf0a2a89572ed87bd6454364b91c7459dfe13.ts"
+            }
         },
         {
             "type": "sync",
@@ -2929,7 +3001,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-tickets/1c6ea3b093ef6bfe3dad7ad5abfbfc915bad69450a9ad77350f9dd17ab945562.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-tickets/1c6ea3b093ef6bfe3dad7ad5abfbfc915bad69450a9ad77350f9dd17ab945562.ts"
+            }
         },
         {
             "type": "sync",
@@ -3049,7 +3125,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-wan-clients/a0417b6ee05264ae1d4742f938bd6be3ec5a1fbd72e4463d8a15048a901befe8.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-wan-clients/a0417b6ee05264ae1d4742f938bd6be3ec5a1fbd72e4463d8a15048a901befe8.ts"
+            }
         },
         {
             "type": "sync",
@@ -3214,7 +3294,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-wired-clients/7afbeb3609942d117710222101bd9671198f639c5f95511039a9309f48c531fc.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-wired-clients/7afbeb3609942d117710222101bd9671198f639c5f95511039a9309f48c531fc.ts"
+            }
         },
         {
             "type": "sync",
@@ -3348,7 +3432,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-wireless-client-sessions/89f0754cd97cee66bfb7241f5fef81b2353059a6e47c27d169699f4d93046756.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-wireless-client-sessions/89f0754cd97cee66bfb7241f5fef81b2353059a6e47c27d169699f4d93046756.ts"
+            }
         },
         {
             "type": "sync",
@@ -3528,7 +3616,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-wireless-clients/219e22a0c3af566a54f4e96af7ab20933c2600e544b4ed972d36b85e770c2cbc.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-wireless-clients/219e22a0c3af566a54f4e96af7ab20933c2600e544b4ed972d36b85e770c2cbc.ts"
+            }
         },
         {
             "type": "sync",
@@ -3697,7 +3789,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/juniper-mist/syncs/sync-wlans/271b099b25e27d9a43315c35c4bd1e6414b17fa46c3f90f78ed9c93e2e335d06.cjs",
+                "ts": "templates-zero/juniper-mist/syncs/sync-wlans/271b099b25e27d9a43315c35c4bd1e6414b17fa46c3f90f78ed9c93e2e335d06.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1246,7 +1246,7 @@
                 "ActionInput_outlook_downloadmessageattachment",
                 "ActionOutput_outlook_downloadmessageattachment"
             ],
-            "version": "1.0.1",
+            "version": "1.0.2",
             "json_schema": {
                 "definitions": {
                     "ActionInput_outlook_downloadmessageattachment": {
@@ -3858,7 +3858,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/outlook/syncs/calendars/db827bc83ba54cd04959db42aaa1f9979c419987bf314f02bfdb86b62c0f510b.cjs",
+                "ts": "templates-zero/outlook/syncs/calendars/db827bc83ba54cd04959db42aaa1f9979c419987bf314f02bfdb86b62c0f510b.ts"
+            }
         },
         {
             "type": "sync",
@@ -4029,7 +4033,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/outlook/syncs/events/24c60485c94c54ad503d9e9866fe7533c75b9b66e6d26a236ad62019acfed264.cjs",
+                "ts": "templates-zero/outlook/syncs/events/24c60485c94c54ad503d9e9866fe7533c75b9b66e6d26a236ad62019acfed264.ts"
+            }
         },
         {
             "type": "sync",
@@ -4105,7 +4113,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/outlook/syncs/mail-folders/39acea6025d6ef8f5aafb8002d28de2c9d8563b5844e4dbe898c20bcfe665888.cjs",
+                "ts": "templates-zero/outlook/syncs/mail-folders/39acea6025d6ef8f5aafb8002d28de2c9d8563b5844e4dbe898c20bcfe665888.ts"
+            }
         },
         {
             "type": "sync",
@@ -4260,7 +4272,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/outlook/syncs/messages/eee481aee1580e2f2389aab927f970fc1ccc8a72e11529519e91c93f676f4647.cjs",
+                "ts": "templates-zero/outlook/syncs/messages/eee481aee1580e2f2389aab927f970fc1ccc8a72e11529519e91c93f676f4647.ts"
+            }
         }
     ],
     "onEventScripts": {

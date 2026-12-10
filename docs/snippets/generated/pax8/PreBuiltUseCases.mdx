@@ -1,3 +1,135 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-companies` | Replicate company profiles, postal addresses, billing/self-service settings, lifecycle status, and external references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Replicate company contacts, including ownership, contact information, creation dates, and primary responsibility assignments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-draft-invoice-items` | Replicate estimated draft invoice charges for the selected provider-relative month. These snapshots are not actual invoices and exclude usage products billed in arrears. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoice-items` | Replicate finalized invoice charges with parent invoice, company, product, subscription, period, fee, tax, and pricing details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Replicate finalized invoice headers, company references, calendar dates, currencies, and balances. | [Sync](/guides/syncs/sync-functions) |
+| `sync-library-attachments` | Replicate reusable quote-library attachment metadata, including creator, ordering, type labels, URLs, and creation/replacement instants. File content is not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Replicate nonscheduled orders with purchasing company, creator, calendar creation date, product lines, quantities, commitments, and original subscription-lineage references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | Make product catalog records, including their full descriptions, available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-provision-attempts` | Make vendor provision attempt records and their request/detail associations available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-provision-details` | Make submitted vendor provision detail records available as a replicated dataset with their parent requests. | [Sync](/guides/syncs/sync-functions) |
+| `sync-provision-requests` | Make vendor provision request business context available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-provision-results` | Make recorded vendor provisioning outcomes and external resource associations available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-provisioners` | Make vendor provisioner identities and creation metadata available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-quote-access-entries` | Make the access entries and sharing links for a configured quote available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-quote-attachments` | Make attachment metadata for a configured quote available as records, without file content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-quote-sections` | Make sections and their ordered line-item memberships for a configured quote available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-quotes` | Make quote summaries available as records, including client references, lifecycle, publication, totals, and creation/update instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscriptions` | Make current-state subscription lineage records available with stable original IDs, active-record references, commercial terms, and lifecycle information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-usage-summaries` | Make current-month subscription usage summaries available, including resource groups, customer charges, partner totals, currency and trial status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhook-logs` | Make delivery logs and attempt history for a configured existing webhook available as diagnostic records, without setting up notification delivery. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make webhook registration inventory available as records containing destination, state, topic memberships, filters, and registration timestamps. Destination authorization credentials are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `add-quote-access-entry` | Share a quote with one recipient by adding an access-list membership. | [Tool](/guides/tools/customize-tools) |
+| `add-quote-attachment-to-library` | Make one existing quote attachment available in the reusable attachment library. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-quote-access-entries` | Share one quote with up to 30 recipients in a native multiple-entry request. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-quote-attachments-to-library` | Make up to 50 existing quote attachments available in the reusable library using the native multiple-target operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-copy-library-attachments-to-quote` | Copy up to 30 library documents to one quote in a native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-copy-library-attachments-to-quote-preferences` | Reuse up to 20 existing library attachments in quote preferences in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-quote-line-items` | Create up to 30 standard, custom or usage-based lines together, including relationships among new lines. A quote may contain at most 30 lines in total. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-quote-line-items` | Delete up to 30 identified lines from one quote using the native multiple-target operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-send-usage-lines` | Submit up to 100 vendor usage lines in one native request for a subscription and billing month, with explicit same-day replacement or append and simulation choices. | [Tool](/guides/tools/customize-tools) |
+| `batch-send-usage-lines-with-aggregate` | Submit up to 100 usage measurements with partner aggregate quantities for one subscription and billing month. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-library-attachments` | Change names and ordering values for up to 50 library attachments using the native metadata update operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-quote-attachments` | Replace name and display order for up to 30 identified quote attachments in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-quote-line-items` | Update pricing, quantity and presentation of up to 30 existing quote lines together, without changing required relationships. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-quote-sections` | Partially modify up to 30 existing sections of one quote in a native layout update. | [Tool](/guides/tools/customize-tools) |
+| `batch-upload-library-attachments` | Upload up to 10 files to the reusable quote library in one native multiple-file request, with at most 10 MiB decoded content in total. | [Tool](/guides/tools/customize-tools) |
+| `batch-upload-quote-attachments` | Upload up to five files to one quote in a native multipart request, with a 5 MiB combined decoded-byte ceiling. | [Tool](/guides/tools/customize-tools) |
+| `cancel-subscription` | Request subscription cancellation, optionally on a specified instant. This changes the commercial subscription lifecycle rather than deleting its history. | [Tool](/guides/tools/customize-tools) |
+| `copy-library-attachment-to-quote` | Copy an existing library document onto a quote while preserving the library source. | [Tool](/guides/tools/customize-tools) |
+| `copy-library-attachment-to-quote-preferences` | Create a preference attachment from an existing library attachment, without uploading file bytes. | [Tool](/guides/tools/customize-tools) |
+| `create-company` | Create a customer company with explicit billing and self-service settings, optionally creating its contacts in the same request. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a company's contact with administrative, billing, or technical responsibilities. | [Tool](/guides/tools/customize-tools) |
+| `create-order` | Place one nonscheduled customer order with product quantities, billing terms, dependencies, and required provisioning answers. | [Tool](/guides/tools/customize-tools) |
+| `create-provision-attempt` | Create a new vendor provisioning attempt for a provision request and return the immediate attempt record. | [Tool](/guides/tools/customize-tools) |
+| `create-provision-result` | Report a successful or failed vendor provisioning outcome for a request, with optional attempt linkage and external resource IDs. | [Tool](/guides/tools/customize-tools) |
+| `create-quote` | Create a quote for a known client, optionally associated with a quote request. | [Tool](/guides/tools/customize-tools) |
+| `create-quote-line-item` | Create one standard, custom, or usage-based line item on a quote. Quotes are limited to 30 total line items. | [Tool](/guides/tools/customize-tools) |
+| `create-quote-section` | Create a new section to organize quote line items and return the provider's resulting section collection. | [Tool](/guides/tools/customize-tools) |
+| `create-simulated-order-event` | Create a provisioning simulation event from a typed provisioning request, detail, and attempt. This is a vendor testing task, not a production order-placement tool. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete one contact from a company. Recovery of the same contact identity is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-library-attachment` | Delete one reusable attachment from the quote library. Restoration and effects on existing quote copies are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-quote` | Delete a quote. Recovery or restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-quote-attachment` | Delete an attachment from a quote. No attachment restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-quote-line-item` | Delete one line item from a quote. No line restoration operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an existing webhook registration. Pax8 does not document a restore operation for this deletion. | [Tool](/guides/tools/customize-tools) |
+| `disable-webhook` | Mark an existing webhook inactive without deleting its registration. | [Tool](/guides/tools/customize-tools) |
+| `download-library-attachment` | Download the exact original bytes of one quote-library attachment. | [Tool](/guides/tools/customize-tools) |
+| `download-quote-attachment` | Download a quote attachment's original bytes without interpreting its content. | [Tool](/guides/tools/customize-tools) |
+| `download-quote-attachments` | Download the provider's ZIP containing all attachments of a known quote. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Retrieve a company's profile, billing and self-service settings, and any embedded contacts. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Retrieve a contact's details and primary responsibilities within its company. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Retrieve an invoice's dates, company reference, currency, and balances. | [Tool](/guides/tools/customize-tools) |
+| `get-latest-provisioner-webhook` | Inspect the provider-selected latest existing webhook configuration for a provisioner. | [Tool](/guides/tools/customize-tools) |
+| `get-library-attachment` | Get a library attachment's metadata without downloading its file content. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Retrieve one nonscheduled order and its returned product, quantity, commitment, and subscription-lineage references. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Get a product's catalog record and full description by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-product-dependencies` | Get the current product constraints, qualifying products, and commitment choices for a product. | [Tool](/guides/tools/customize-tools) |
+| `get-product-pricing` | Get current recommended retail prices and partner costs, optionally for a specified company. | [Tool](/guides/tools/customize-tools) |
+| `get-product-provisioning-requirements` | Get the current fields and allowed choices needed to provision a product. | [Tool](/guides/tools/customize-tools) |
+| `get-provision-attempt` | Get a specified attempt, or the provider-selected latest attempt, for a provision request. | [Tool](/guides/tools/customize-tools) |
+| `get-provision-detail` | Get one specified submitted provision detail, or the latest detail selected by Pax8, for a request. | [Tool](/guides/tools/customize-tools) |
+| `get-provision-request` | Get one vendor provision request including company, partner, product, trial, and commitment context. | [Tool](/guides/tools/customize-tools) |
+| `get-provision-result` | Get one recorded result by ID, or the provider-selected latest result, for a provision request. | [Tool](/guides/tools/customize-tools) |
+| `get-provisioner` | Get one vendor provisioner's identity and creation metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-provisioner-webhook` | Inspect an existing provisioner webhook configuration and its sensitive shared secret. | [Tool](/guides/tools/customize-tools) |
+| `get-quote` | Get a quote's content, commercial totals, line-item details, ownership, and lifecycle information. | [Tool](/guides/tools/customize-tools) |
+| `get-quote-attachment` | Get one quote attachment's metadata without downloading its bytes. | [Tool](/guides/tools/customize-tools) |
+| `get-quote-preferences` | Get quoting defaults and library attachment metadata for the current user's partner account. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription` | Resolve any subscription record ID to the most recent state of its lineage and return the stable original ID. | [Tool](/guides/tools/customize-tools) |
+| `get-usage-summary` | Read one usage summary's resource group, current-month customer charges, partner total, and trial status. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Get a webhook registration's destination, state, topic memberships, and event filters without exposing its authorization secret. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-log` | Read one webhook delivery log with its attempts, payloads, destination statuses and failure messages. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | Browse one page of companies with location, lifecycle, and billing/self-service filters. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | Browse one page of a company's contacts in descending creation order. | [Tool](/guides/tools/customize-tools) |
+| `list-draft-invoice-items` | Browse one page of current- or next-month estimated invoice charges. These are snapshots, not finalized invoices, and exclude arrears-billed usage products. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-item-facets` | Retrieve one page of grouped invoice-item counts and available monetary aggregates for a selected finance-report facet. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-items` | Retrieve one page of finalized itemized invoice charges, fees, taxes, and subscription references. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | Browse one page of invoices filtered by company, dates, status, or monetary values. | [Tool](/guides/tools/customize-tools) |
+| `list-library-attachments` | List the reusable quote-library attachment metadata returned by Pax8. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | Browse one page of nonscheduled orders, optionally restricted to a purchasing company. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | Browse one page of products, optionally matching product text or a vendor. | [Tool](/guides/tools/customize-tools) |
+| `list-provision-attempts` | List one page of attempts for a provision request, optionally restricted to a provision detail. | [Tool](/guides/tools/customize-tools) |
+| `list-provision-details` | List one page of submitted provision detail records for a vendor provision request. | [Tool](/guides/tools/customize-tools) |
+| `list-provision-requests` | List one page of vendor provision requests, optionally restricted to the provider's unfulfilled queue. | [Tool](/guides/tools/customize-tools) |
+| `list-provision-results` | List one page of recorded outcomes for a provision request, optionally filtered by attempt. | [Tool](/guides/tools/customize-tools) |
+| `list-provisioner-webhooks` | Inspect one page of existing webhook configurations for a provisioner, including sensitive shared-secret credentials. | [Tool](/guides/tools/customize-tools) |
+| `list-provisioners` | List one page of vendor provisioners available to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-quote-access-entries` | List the complete access list for a known quote, including recipient-specific sharing links. | [Tool](/guides/tools/customize-tools) |
+| `list-quote-attachments` | List attachment metadata for a known quote without downloading the archive. | [Tool](/guides/tools/customize-tools) |
+| `list-quote-sections` | List a quote's sections and ordered line-item memberships. | [Tool](/guides/tools/customize-tools) |
+| `list-quotes` | Browse one page of quotes, optionally matching text, lifecycle states, account scope, or quote intent. | [Tool](/guides/tools/customize-tools) |
+| `list-subscription-history` | List the individual historical records in a subscription lineage, most recently updated first. | [Tool](/guides/tools/customize-tools) |
+| `list-subscriptions` | Browse one page of current subscription lineages, optionally filtered by company, product, status, or billing term. | [Tool](/guides/tools/customize-tools) |
+| `list-usage-lines` | Read vendor-submitted usage lines for one subscription and billing month, optionally for a summary key or simulation data. | [Tool](/guides/tools/customize-tools) |
+| `list-usage-summaries` | Browse one page of current-month usage summaries for a subscription, including customer charges and partner totals. | [Tool](/guides/tools/customize-tools) |
+| `list-usage-summary-lines` | Read one page of a usage summary's charge lines recorded on one exact calendar date, optionally restricted to a product. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-logs` | Browse one page of delivery logs for an existing webhook, optionally filtered by topic, last delivery status or time interval. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-topic-definitions` | Inspect available webhook event topics, filterable conditions, and sample event payloads without creating a notification subscription. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List one page of webhook registrations and their topic filters, optionally filtered by account, activity, topic, or last delivery status. | [Tool](/guides/tools/customize-tools) |
+| `remove-attachment-from-quote-preferences` | Remove one attachment from quote preferences. Recovery of the preference attachment itself is not documented. | [Tool](/guides/tools/customize-tools) |
+| `remove-quote-access-entry` | Remove a recipient's access-list membership from a quote without deleting the recipient account or quote. | [Tool](/guides/tools/customize-tools) |
+| `remove-webhook-topic` | Remove one subscribed topic and its filter configuration from an existing webhook without deleting the webhook. | [Tool](/guides/tools/customize-tools) |
+| `retry-webhook-delivery` | Request another delivery attempt for a webhook event that previously failed. It does not create or renew a webhook registration. | [Tool](/guides/tools/customize-tools) |
+| `search-invoice-items` | Search one page of finance-report invoice items across an invoice, invoice month/date, or inclusive invoice date range, with detailed financial and product filters. | [Tool](/guides/tools/customize-tools) |
+| `send-usage-line` | Record one vendor usage line for a billing month, either replacing same-day usage for its key or appending it, with optional simulation. | [Tool](/guides/tools/customize-tools) |
+| `send-usage-line-with-aggregate` | Save one vendor usage measurement with a partner aggregate quantity for aggregate pricing. | [Tool](/guides/tools/customize-tools) |
+| `test-webhook-topic` | Ask Pax8 to send an example event for one topic to an existing webhook's configured receiver and return the destination and any reported sample payload. | [Tool](/guides/tools/customize-tools) |
+| `update-company` | Partially modify a company's profile or billing and self-service settings without editing its contacts or lifecycle status. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially modify contact information or replace its responsibility assignments while preserving omitted information. | [Tool](/guides/tools/customize-tools) |
+| `update-library-attachment` | Change one library attachment's display name or ordering value without replacing its file bytes. | [Tool](/guides/tools/customize-tools) |
+| `update-library-attachment-content` | Replace the file content of an existing reusable library attachment with a new original file. | [Tool](/guides/tools/customize-tools) |
+| `update-quote` | Partially change quote introduction, terms, expiry, lifecycle state, or publication state while retaining omitted editable values. | [Tool](/guides/tools/customize-tools) |
+| `update-quote-attachment` | Replace the display name and order of one quote attachment without changing its file bytes. | [Tool](/guides/tools/customize-tools) |
+| `update-quote-line-item` | Replace the editable pricing, quantity, effective instant and presentation of one existing quote line. Relationships cannot be changed by this operation. | [Tool](/guides/tools/customize-tools) |
+| `update-quote-ownership` | Assign ownership of a quote to the current partner user represented by the connection. | [Tool](/guides/tools/customize-tools) |
+| `update-quote-preferences` | Partially modify partner-level quote defaults, creating the preference state when the provider supports it. Attachments are not modified by this tool. | [Tool](/guides/tools/customize-tools) |
+| `update-quote-section` | Partially modify a section's name, ordering or complete line-item membership while preserving other sections. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription` | Partially change a subscription's quantity, price, billing term, timing, or related writable values. Pax8 does not support updating future-dated subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `upload-library-attachment` | Upload one original file to the reusable quote attachment library. | [Tool](/guides/tools/customize-tools) |
+| `upload-quote-attachment` | Upload one file's original bytes as an attachment to a quote. | [Tool](/guides/tools/customize-tools) |
+| `validate-order` | Validate a proposed nonscheduled order without creating it or interacting with the provider database. | [Tool](/guides/tools/customize-tools) |

@@ -49,7 +49,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/cyberimpact/syncs/sync-custom-fields/ddf336edd8fbbfe206167bf3a7fd27a4980bec843d05f09fa0a9814671a7345d.cjs",
+                "ts": "templates-zero/cyberimpact/syncs/sync-custom-fields/ddf336edd8fbbfe206167bf3a7fd27a4980bec843d05f09fa0a9814671a7345d.ts"
+            }
         },
         {
             "type": "sync",
@@ -112,7 +116,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cyberimpact/syncs/sync-group-members/9e38b257bab1dd8605b8c398a8343ce09d3dd4427f6f033e1b3c22fa29d543e2.cjs",
+                "ts": "templates-zero/cyberimpact/syncs/sync-group-members/9e38b257bab1dd8605b8c398a8343ce09d3dd4427f6f033e1b3c22fa29d543e2.ts"
+            }
         },
         {
             "type": "sync",
@@ -177,7 +185,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cyberimpact/syncs/sync-groups/696a10f0bb36ecd0a62bde6772db117b35e99926c9d4291e7ed0de9b6bb65555.cjs",
+                "ts": "templates-zero/cyberimpact/syncs/sync-groups/696a10f0bb36ecd0a62bde6772db117b35e99926c9d4291e7ed0de9b6bb65555.ts"
+            }
         },
         {
             "type": "sync",
@@ -265,7 +277,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cyberimpact/syncs/sync-mailing-recipients/11edd539821034d6b50d56c24342b01028abd23220b4f195264133c3c76b09be.cjs",
+                "ts": "templates-zero/cyberimpact/syncs/sync-mailing-recipients/11edd539821034d6b50d56c24342b01028abd23220b4f195264133c3c76b09be.ts"
+            }
         },
         {
             "type": "sync",
@@ -346,7 +362,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cyberimpact/syncs/sync-mailings/f2f07f8f6991b3bba425b1a15068f08729c9fa7a1d955e69a14dd32850077fec.cjs",
+                "ts": "templates-zero/cyberimpact/syncs/sync-mailings/f2f07f8f6991b3bba425b1a15068f08729c9fa7a1d955e69a14dd32850077fec.ts"
+            }
         },
         {
             "type": "sync",
@@ -498,7 +518,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cyberimpact/syncs/sync-members/eb3f857ab639fadbaa72e4e572f4d69533cd3a5b045064601854f2fd6ba41ca7.cjs",
+                "ts": "templates-zero/cyberimpact/syncs/sync-members/eb3f857ab639fadbaa72e4e572f4d69533cd3a5b045064601854f2fd6ba41ca7.ts"
+            }
         },
         {
             "type": "sync",
@@ -559,7 +583,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cyberimpact/syncs/sync-templates/b02faea405254a2a816a7cd5cd63ac0025ed541994f20fcf7caac5e2529f5c1c.cjs",
+                "ts": "templates-zero/cyberimpact/syncs/sync-templates/b02faea405254a2a816a7cd5cd63ac0025ed541994f20fcf7caac5e2529f5c1c.ts"
+            }
         }
     ],
     "onEventScripts": {
