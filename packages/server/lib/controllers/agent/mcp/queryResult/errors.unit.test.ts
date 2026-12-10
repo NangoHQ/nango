@@ -29,7 +29,7 @@ describe('queryRunErrorToMcp', () => {
         );
     });
 
-    it('tells the agent which globals exist when it uses a Node or browser one', () => {
+    it('tells the agent which globals exist when it reads an undefined name', () => {
         const { code, message } = mapped('script_internal_error', {
             name: 'ReferenceError',
             message: 'Buffer is not defined',
@@ -40,12 +40,6 @@ describe('queryRunErrorToMcp', () => {
         expect(message).toBe(
             'The code threw ReferenceError at line 2: Buffer is not defined. Only the language built-ins are available, plus atob, btoa, TextEncoder and TextDecoder. To decode base64 to UTF-8 text, use new TextDecoder().decode(Uint8Array.from(atob(data), (c) => c.charCodeAt(0))). Fix it and call nango_query_result again.'
         );
-    });
-
-    it('adds no hint when the code reads an undefined name of its own', () => {
-        const { message } = mapped('script_internal_error', { name: 'ReferenceError', message: 'items is not defined' });
-
-        expect(message).toBe('The code threw ReferenceError: items is not defined. Fix it and call nango_query_result again.');
     });
 
     it('leaves the line out when no frame is in the agent code', () => {

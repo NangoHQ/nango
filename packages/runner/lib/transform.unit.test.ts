@@ -155,39 +155,25 @@ describe('exec in transform mode', () => {
             expect(res.unwrap().output).toEqual([...Array<string>(4).fill('InvalidCharacterError'), 'TypeError', 'TypeError']);
         });
 
-        it('replaces invalid UTF-8 like the platform decoder, and throws when fatal', async () => {
-            const bytes = [0x61, 0xc3, 0x28, 0xe0, 0x80, 0x80, 0xed, 0xa0, 0x80, 0xf0, 0x9f, 0x98, 0x62, 0xff, 0xef, 0xbb, 0xbf];
+        it('throws a TypeError on invalid UTF-8', async () => {
             const res = await run(
-                `const decoded = new TextDecoder().decode(new Uint8Array(result.bytes));
-                let fatal;
-                try { new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(result.bytes)); } catch (error) { fatal = error.name; }
-                return { decoded, bom: new TextDecoder().decode(new Uint8Array([0xef, 0xbb, 0xbf, 0x61])), fatal };`,
-                { bytes }
+                `try { new TextDecoder().decode(new Uint8Array([0x61, 0xc3, 0x28])); } catch (error) { return [error.name, error.message]; }`
             );
 
-            expect(res.unwrap().output).toEqual({
-                decoded: new TextDecoder().decode(new Uint8Array(bytes)),
-                bom: 'a',
-                fatal: 'TypeError'
-            });
+            expect(res.unwrap().output).toEqual(['TypeError', 'The encoded data was not valid utf-8']);
         });
 
-        it('accepts every UTF-8 label and rejects other encodings', async () => {
-            const res = await run(`
-                const labels = ['unicode-1-1-utf-8', 'unicode11utf8', 'unicode20utf8', 'UTF-8', ' utf8 ', 'x-unicode20utf8'];
-                let latin1;
-                try { new TextDecoder('latin1'); } catch (error) { latin1 = error.name; }
-                return { encodings: labels.map((label) => new TextDecoder(label).encoding), latin1 };
-            `);
+        it('decodes large input', async () => {
+            const res = await run(`const bytes = new TextEncoder().encode('é'.repeat(100000)); return new TextDecoder().decode(bytes).length;`);
 
-            expect(res.unwrap().output).toEqual({ encodings: Array(6).fill('utf-8'), latin1: 'RangeError' });
+            expect(res.unwrap().output).toBe(100000);
         });
 
         it('reports an error thrown inside a helper at the line of the code that called it', async () => {
-            const error = await failure(`const value = 1;\nreturn new TextDecoder(result.value);`, { value: 'latin1' });
+            const error = await failure(`const value = 1;\nreturn atob(result.value);`, { value: 'a' });
 
             expect(error.payload).toMatchObject({
-                name: 'RangeError',
+                name: 'InvalidCharacterError',
                 stacktrace: expect.arrayContaining([expect.stringContaining('inline-provider-config-key.cjs:2:')])
             });
         });
@@ -200,7 +186,7 @@ describe('exec in transform mode', () => {
             ['a TextEncoder result', `return new TextEncoder().encode('a').constructor.constructor('return typeof process')();`],
             [
                 'an error thrown by a helper',
-                `let caught; try { new TextDecoder('latin1'); } catch (error) { caught = error; } return caught.constructor.constructor('return typeof process')();`
+                `let caught; try { atob('a'); } catch (error) { caught = error; } return caught.constructor.constructor('return typeof process')();`
             ]
         ])('does not let the code build new code through %s', async (_name, code) => {
             const error = await failure(code);

@@ -14,36 +14,6 @@ const UNAVAILABLE_GLOBAL_HINT =
 const INLINE_FRAME = /\binline-\S*?\.cjs:(\d+):\d+/;
 const OUTPUT_TOO_LARGE = /^Output size is too large/;
 const TASK_EXPIRED = /^Task \S+ expired$/;
-const UNDEFINED_NAME = /^(\w+) is not defined$/;
-const HOST_GLOBALS = new Set([
-    'AbortController',
-    'AbortSignal',
-    'Buffer',
-    'URLSearchParams',
-    'structuredClone',
-    'queueMicrotask',
-    'URL',
-    'fetch',
-    'require',
-    'process',
-    'global',
-    'window',
-    'self',
-    'document',
-    'crypto',
-    'setTimeout',
-    'setInterval',
-    'setImmediate',
-    'clearTimeout',
-    'clearInterval',
-    'Blob',
-    'FormData',
-    'Headers',
-    'Request',
-    'Response',
-    'DOMParser',
-    'performance'
-]);
 
 export function resultNotFoundError(): PublicMcpError {
     return new PublicMcpError(
@@ -97,7 +67,7 @@ export function queryRunErrorToMcp(error: unknown): Error {
             }
             const name = stringOf(payload['name']) ?? 'Error';
             const line = lineOf(payload['stacktrace']);
-            const hint = name === 'ReferenceError' && HOST_GLOBALS.has(UNDEFINED_NAME.exec(message)?.[1] ?? '') ? ` ${UNAVAILABLE_GLOBAL_HINT}` : '';
+            const hint = name === 'ReferenceError' ? ` ${UNAVAILABLE_GLOBAL_HINT}` : '';
             return new PublicMcpError(
                 `The code threw ${name}${line ? ` at line ${line}` : ''}: ${clip(message)}.${hint} Fix it and call nango_query_result again.`,
                 {
