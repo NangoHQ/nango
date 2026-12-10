@@ -19,6 +19,7 @@ import { useListIntegrations } from '@/hooks/useIntegration';
 import { useProviders } from '@/hooks/useProviders';
 import { useSearchQueryState } from '@/hooks/useSearchQueryState';
 import DashboardLayout from '@/layout/DashboardLayout';
+import { useForwardGettingStarted } from '@/pages/GettingStarted/returnToGettingStarted';
 import { useStore } from '@/store';
 import { trackCatalogFilter } from './analytics';
 import {
@@ -62,6 +63,7 @@ export const CatalogShow: React.FC = () => {
     const env = useStore((state) => state.env);
     const { data: providersData, isPending, error } = useProviders(env);
     const { data: integrationsData } = useListIntegrations(env);
+    const forwardGettingStarted = useForwardGettingStarted();
 
     const [search, setSearch] = useSearchQueryState();
     const [category, setCategory] = useQueryState('category', parseAsString);
@@ -246,7 +248,13 @@ export const CatalogShow: React.FC = () => {
                 ) : (
                     <div className={GRID_CLASSES}>
                         {visible.map((provider) => (
-                            <CatalogCard key={provider.name} provider={provider} env={env} isConfigured={integrationCounts.has(provider.name)} />
+                            <CatalogCard
+                                key={provider.name}
+                                provider={provider}
+                                env={env}
+                                isConfigured={integrationCounts.has(provider.name)}
+                                linkState={forwardGettingStarted}
+                            />
                         ))}
                     </div>
                 )}

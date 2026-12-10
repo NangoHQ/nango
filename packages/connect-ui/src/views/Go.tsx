@@ -1,5 +1,5 @@
 import { Navigate } from '@tanstack/react-router';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useMount } from 'react-use';
 
@@ -66,6 +66,25 @@ export const Go: React.FC = () => {
         reValidateMode: 'onChange'
     });
     const isDirty = Object.keys(form.formState.dirtyFields).length;
+
+    const reportedInvalidFields = useRef(new Set<string>());
+    const reportInvalidFormat = useCallback(
+        (name: string) => {
+            if (!integration || reportedInvalidFields.current.has(name)) {
+                return;
+            }
+            const value: unknown = form.getValues(name);
+            if (value === undefined || value === '') {
+                return;
+            }
+            if (form.getFieldState(name).error?.type !== 'invalid_format') {
+                return;
+            }
+            reportedInvalidFields.current.add(name);
+            telemetry('view:invalid_field', { integration: integration.unique_key, field: name });
+        },
+        [form, integration]
+    );
 
     useEffect(() => {
         if (isDirty) {
@@ -263,6 +282,7 @@ export const Go: React.FC = () => {
             preconfiguredParams={preconfiguredParams}
             provider={provider}
             shouldAutoTrigger={shouldAutoTrigger}
+            onFieldBlur={reportInvalidFormat}
             onReopenPopup={reopenPopup}
             onSubmit={onSubmit}
         />
