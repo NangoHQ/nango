@@ -728,6 +728,17 @@ describe('nango_execute naming a meta tool', () => {
         );
     });
 
+    it('keeps the goal and the intent given to nango_execute over any in the input', async () => {
+        const track = vi.spyOn(productTracking, 'track').mockImplementation(() => {});
+
+        await executeTool.handler(
+            { tool: 'nango_query_result', input: { result_id: 'not-a-result-id', code: 'return 1', goal: 'other goal', intent: 'other intent' }, ...PURPOSE },
+            withMetaTools({ nangoQueryResult: true })
+        );
+
+        expect(track).toHaveBeenCalledWith(expect.objectContaining({ eventProperties: expect.objectContaining(PURPOSE) }));
+    });
+
     it("reports nango_query_result's own arguments when the input does not fit them", async () => {
         const result = await executeTool.handler(
             { tool: 'nango_query_result', input: { result_id: 'r' }, ...PURPOSE },
@@ -747,8 +758,11 @@ describe('nango_execute naming a meta tool', () => {
         expect(codeOf(result)).toBe('tool_not_in_session');
     });
 
-    it.each([['nango_tool_search'], ['nango_execute']])('tells the agent to call %s directly', async (name) => {
-        const result = await executeTool.handler({ tool: name, input: {}, ...PURPOSE }, context());
+    it.each([['nango_tool_search'], ['nango_execute'], ['nango_proxy'], ['nango_create_connection']])('tells the agent to call %s directly', async (name) => {
+        const result = await executeTool.handler(
+            { tool: name, input: {}, ...PURPOSE },
+            withMetaTools({ nangoProxy: true, nangoCreateConnection: { enabled: true, tags: {} } })
+        );
 
         expect(errorOf(result).message).toBe(`'${name}' is not a tool nango_execute runs. Call ${name} directly, with its own arguments.`);
         expect(codeOf(result)).toBe('meta_tool_not_executable');

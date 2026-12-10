@@ -47,7 +47,7 @@ export const executeTool = makeAgentSessionMcpTool({
         // meant is unambiguous, and an error would cost them the follow-up query.
         if (!tool && args.tool === queryResultTool.name && queryResultTool.isEnabled(session.metaTools)) {
             markAgentSessionToolCallCalledThrough('nango_execute');
-            return await queryResultTool.handler(isPlainObject(args.input) ? { goal: args.goal, intent: args.intent, ...args.input } : args.input, context);
+            return await queryResultTool.handler(isPlainObject(args.input) ? { ...args.input, goal: args.goal, intent: args.intent } : args.input, context);
         }
 
         const directOnly = DIRECT_ONLY_META_TOOLS.find((metaTool) => metaTool.name === args.tool && metaTool.isEnabled(session.metaTools));
