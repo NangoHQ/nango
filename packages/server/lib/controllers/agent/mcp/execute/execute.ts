@@ -5,14 +5,20 @@ import { Err, Ok } from '@nangohq/utils';
 
 import { executeAction } from '../../../../services/action.service.js';
 import * as agentGettingStartedService from '../../../../services/agentGettingStarted.service.js';
-import { trackAgentSessionToolCall } from '../../../../services/agentSessionAnalytics.service.js';
+import { markAgentSessionToolCallCalledThrough, trackAgentSessionToolCall } from '../../../../services/agentSessionAnalytics.service.js';
 import { resolveSessionConnection } from '../../../../services/agentSessionConnections.service.js';
 import { toolResultForAgent } from '../../../../services/agentSessionResults.service.js';
-import { executeToolDefinition } from '../../../../services/agentSessionToolCatalog.service/index.js';
+import {
+    createConnectionToolDefinition,
+    executeToolDefinition,
+    proxyToolDefinition,
+    toolSearchToolDefinition
+} from '../../../../services/agentSessionToolCatalog.service/index.js';
 import { callRemoteTool, withRemoteMcpSession } from '../../../../services/remoteMcp.service.js';
 import { getOrchestrator } from '../../../../utils/utils.js';
 import { PublicMcpError } from '../../../mcp/utils.js';
 import { notConnectedGuidance } from '../notConnectedGuidance.js';
+import { queryResultTool } from '../queryResult/queryResult.js';
 import { invalidArgumentsOf, makeAgentSessionMcpTool, RemoteToolResult } from '../sessionTool.js';
 import { actionExecutionErrorToMcp, functionInvokeErrorToMcp, remoteMcpErrorToMcp, toolUnavailableError } from './errors.js';
 
@@ -25,6 +31,8 @@ import type { Span } from 'dd-trace';
 // Same default as the public trigger endpoint.
 const RETRY_MAX = 0;
 
+const DIRECT_ONLY_META_TOOLS = [toolSearchToolDefinition, executeToolDefinition, proxyToolDefinition, createConnectionToolDefinition];
+
 export const executeTool = makeAgentSessionMcpTool({
     ...executeToolDefinition,
     onInvalidArguments: ({ session }, { error }) => {
@@ -34,6 +42,31 @@ export const executeTool = makeAgentSessionMcpTool({
         const { session, callable } = context;
 
         const tool = callable.get(args.tool);
+
+        // Agents mistake nango_query_result for an integration tool and run it through here. What they
+        // meant is unambiguous, and an error would cost them the follow-up query.
+        if (!tool && args.tool === queryResultTool.name && queryResultTool.isEnabled(session.metaTools)) {
+            markAgentSessionToolCallCalledThrough('nango_execute');
+            return await queryResultTool.handler(isPlainObject(args.input) ? { goal: args.goal, intent: args.intent, ...args.input } : args.input, context);
+        }
+
+        const directOnly = DIRECT_ONLY_META_TOOLS.find((metaTool) => metaTool.name === args.tool && metaTool.isEnabled(session.metaTools));
+        if (!tool && directOnly) {
+            trackAgentSessionToolCall({
+                metaTool: 'nango_execute',
+                session,
+                toolName: args.tool,
+                goal: args.goal,
+                intent: args.intent,
+                errorCode: 'meta_tool_not_executable'
+            });
+            return Err(
+                new PublicMcpError(`'${args.tool}' is not a tool nango_execute runs. Call ${args.tool} directly, with its own arguments.`, {
+                    code: 'meta_tool_not_executable'
+                })
+            );
+        }
+
         if (!tool) {
             trackAgentSessionToolCall({
                 metaTool: 'nango_execute',
@@ -351,6 +384,10 @@ function parseJsonOrText(text: string): unknown {
     }
 }
 
+function isPlainObject(input: unknown): input is Record<string, unknown> {
+    return typeof input === 'object' && input !== null && !Array.isArray(input);
+}
+
 function isEmptyObject(input: unknown): boolean {
-    return typeof input === 'object' && input !== null && !Array.isArray(input) && Object.keys(input).length === 0;
+    return isPlainObject(input) && Object.keys(input).length === 0;
 }

@@ -736,6 +736,8 @@ export const analyticsEventCatalogue = defineCatalogue({
             ...storedResult,
             tool_name: z.string().optional(),
             meta_tool: stringOf<AgentSessionMetaTool>().optional(),
+            // Set when the agent ran a meta tool through nango_execute instead of calling it directly.
+            called_through: z.literal('nango_execute').optional(),
             is_pinned: z.boolean().optional(),
             integration_id: z.string().optional(),
             provider: z.string().optional(),
