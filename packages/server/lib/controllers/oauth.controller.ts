@@ -729,10 +729,7 @@ class OAuthController {
                 provider.token_params.grant_type == undefined ||
                 provider.token_params.grant_type == 'authorization_code'
             ) {
-                let allAuthParams: Record<string, string | boolean | undefined> = interpolateObjectValues(
-                    provider.authorization_params || {},
-                    connectionConfig
-                );
+                let allAuthParams: Record<string, string | undefined> = interpolateObjectValues(provider.authorization_params || {}, connectionConfig);
 
                 // We always implement PKCE, no matter whether the server requires it or not,
                 // unless it has been explicitly turned off for this template

@@ -98,7 +98,13 @@
                 },
                 "assertion": {
                     "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "properties": {
+                        "lifetimeInSeconds": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
                 },
                 "display_name": {
                     "type": "string"
@@ -144,7 +150,9 @@
                 },
                 "authorization_params": {
                     "type": "object",
-                    "additionalProperties": true,
+                    "additionalProperties": {
+                        "type": "string"
+                    },
                     "properties": {
                         "access_type": {
                             "type": "string",
@@ -163,7 +171,8 @@
                             "enum": ["never"]
                         },
                         "force_verify": {
-                            "type": "boolean"
+                            "type": "string",
+                            "enum": ["true", "false"]
                         },
                         "nonce": {
                             "type": "string"
@@ -411,7 +420,7 @@
                         "verification": {
                             "type": "object",
                             "additionalProperties": false,
-                            "required": ["endpoints"],
+                            "required": ["method", "endpoints"],
                             "properties": {
                                 "method": {
                                     "type": "string",

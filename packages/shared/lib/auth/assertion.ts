@@ -305,8 +305,8 @@ export function generateSamlAssertion({
                 if (handler) {
                     handler(value, samlOptions, interpolationValues);
                 }
-            } else if (typeof value === 'string') {
-                const interpolated = interpolateString(value, interpolationValues);
+            } else if (typeof value === 'string' || typeof value === 'number') {
+                const interpolated = interpolateString(String(value), interpolationValues);
                 const handler = STRING_FIELD_HANDLERS[key];
                 if (handler) {
                     handler(interpolated, samlOptions);
@@ -380,10 +380,7 @@ export function generateJwtAssertion({
         };
 
         const signingKey = interpolateString(providerAssertion.key, interpolationValues);
-        const lifetimeInSeconds = Number(providerAssertion.lifetimeInSeconds ?? 3600);
-        if (!Number.isFinite(lifetimeInSeconds)) {
-            return Err(new AuthCredentialsError('failed_to_generate_jwt_assertion'));
-        }
+        const lifetimeInSeconds = providerAssertion.lifetimeInSeconds ?? 3600;
         const now = Math.floor(Date.now() / 1000);
 
         const header: Record<string, any> = {};

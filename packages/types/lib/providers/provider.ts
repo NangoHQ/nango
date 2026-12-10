@@ -64,8 +64,7 @@ export interface BaseProvider {
         forward_headers_on_redirect?: boolean;
         paginate?: LinkPagination | CursorPagination | OffsetPagination;
         verification?: {
-            method?: EndpointMethod; // Defaults to GET
-
+            method: EndpointMethod;
             endpoints: string[];
             base_url_override?: string;
             headers?: Record<string, string>;
@@ -76,7 +75,7 @@ export interface BaseProvider {
     authorization_url_skip_encode?: string[];
     authorization_url_skip_empty?: boolean;
     access_token_url?: string;
-    authorization_params?: Record<string, string | boolean>;
+    authorization_params?: Record<string, string>;
     authorization_code_param_in_callback?: string;
     scope_separator?: string;
     default_scopes?: string[];
@@ -256,8 +255,7 @@ export interface ProviderTwoStep extends Omit<BaseProvider, 'body_format'> {
         type?: 'saml' | 'jwt';
         key?: string;
         issuer?: string;
-        // SAML assertions read this as a string (it's interpolated), JWT assertions as a number.
-        lifetimeInSeconds?: number | string;
+        lifetimeInSeconds?: number;
         audiences?: string | string[];
         attributes?: Record<string, string | number | boolean | (string | number | boolean)[]>;
         sessionIndex?: string;

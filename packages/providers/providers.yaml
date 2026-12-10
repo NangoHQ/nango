@@ -2327,6 +2327,7 @@ algolia:
             x-algolia-application-id: ${connectionConfig.APP_ID}
             x-algolia-api-key: ${apiKey}
         verification:
+            method: GET
             headers:
                 content-type: application/json
             endpoints:
@@ -18646,6 +18647,7 @@ freshdesk:
     proxy:
         base_url: https://${connectionConfig.subdomain}.freshdesk.com
         verification:
+            method: GET
             headers:
                 content-type: application/json
             endpoints:
@@ -20785,6 +20787,7 @@ greenhouse-basic:
             limit_name_in_request: per_page
             link_rel_in_response_header: next
         verification:
+            method: GET
             headers:
                 content-type: application/json
             endpoints:
@@ -20963,6 +20966,7 @@ greenhouse-assessment:
     proxy:
         base_url: https://${connectionConfig.baseUrl}
         verification:
+            method: GET
             headers:
                 content-type: application/json
             endpoints:
@@ -21016,6 +21020,7 @@ greenhouse-onboarding:
     proxy:
         base_url: https://onboarding-api.greenhouse.io
         verification:
+            method: GET
             headers:
                 content-type: application/json
             endpoints:
@@ -24444,6 +24449,7 @@ lemlist:
     proxy:
         base_url: https://api.lemlist.com
         verification:
+            method: GET
             headers:
                 content-type: application/json
             endpoints:
@@ -27068,7 +27074,7 @@ monday:
     token_url: https://auth.monday.com/oauth2/token
     disable_pkce: true
     authorization_params:
-        force_install_if_needed: true
+        force_install_if_needed: 'true'
     authorization_url_replacements:
         response_type: ''
     proxy:
@@ -34608,7 +34614,7 @@ sap-success-factors:
         type: saml
         key: ${assertionOption.privateKey}
         issuer: www.successfactors.com
-        lifetimeInSeconds: '315360000'
+        lifetimeInSeconds: 315360000
         audiences: www.successfactors.com
         attributes:
             api_key: ${credentials.apiKey}
@@ -37103,7 +37109,7 @@ squareup:
     disable_pkce: true
     authorization_params:
         response_type: code
-        session: false
+        session: 'false'
     token_params:
         grant_type: authorization_code
     refresh_params:
@@ -37123,7 +37129,7 @@ squareup-sandbox:
     disable_pkce: true
     authorization_params:
         response_type: code
-        session: false
+        session: 'false'
     token_params:
         grant_type: authorization_code
     refresh_params:
@@ -39842,7 +39848,7 @@ twitch:
     authorization_url: https://id.twitch.tv/oauth2/authorize
     token_url: https://id.twitch.tv/oauth2/token
     authorization_params:
-        force_verify: false
+        force_verify: 'false'
         response_type: code
     token_params:
         grant_type: authorization_code
