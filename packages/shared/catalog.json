@@ -2201,7 +2201,7 @@
         },
         "highlevel": {
             "file": "catalog/highlevel.json",
-            "sha256": "876c7c700b6e969a55bb1f9656e5c646482594da07ec418666c69c9076649bb4",
+            "sha256": "3fd57cb8ecff292ea69adddae4cea8ab92eb909b7ddff930614c63fe1b5ea162",
             "counts": {
                 "actions": 54,
                 "syncs": 8,
