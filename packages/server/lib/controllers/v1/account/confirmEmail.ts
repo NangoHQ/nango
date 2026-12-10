@@ -1,6 +1,7 @@
 import * as z from 'zod';
 
-import { userService } from '@nangohq/shared';
+import db from '@nangohq/database';
+import { agentSignupService, userService } from '@nangohq/shared';
 import { getLogger, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
 import { userToAPI } from '../../../formatters/user.js';
@@ -64,7 +65,9 @@ export const confirmEmail = asyncWrapper<ConfirmEmail>(async (req, res) => {
     }
 
     const user = tokenResponse.value;
-    await userService.verifyUserEmail(user.id, { markAccountDiscoveryPending: true });
+    // A user who claimed an agent's account already has the account they came for.
+    const claimedAgentSignup = await agentSignupService.hasClaimedAgentSignup(db.knex, user.id);
+    await userService.verifyUserEmail(user.id, { markAccountDiscoveryPending: !claimedAgentSignup });
 
     res.status(200).send({ user: userToAPI(user) });
 });

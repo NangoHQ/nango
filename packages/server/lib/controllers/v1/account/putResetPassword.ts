@@ -9,9 +9,9 @@ import { PBKDF2_ITERATIONS, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/u
 import { deleteUserSessions } from '../../../clients/auth.client.js';
 import { dek } from '../../../env.js';
 import { asyncWrapper } from '../../../utils/asyncWrapper.js';
+import { passwordSchema } from '../../../utils/password.js';
 import { resetPasswordSecret } from '../../../utils/utils.js';
 import { isStepUpRefused, isStepUpRequired, mfaCredentialSchema, verifyStepUpMfa } from './mfa/stepUp.js';
-import { passwordSchema } from './signup.js';
 
 import type { PutResetPassword } from '@nangohq/types';
 
