@@ -310,7 +310,7 @@ async function claimDebounceKey(
     { debounce, taskId }: { debounce: TaskDebounceOptions; taskId: string }
 ): Promise<Result<{ claimed: true } | { claimed: false; holder: Task }>> {
     try {
-        const expiresAt = trx.raw(`NOW() + ? * INTERVAL '1 millisecond'`, [debounce.ttlMs]);
+        const expiresAtSql = trx.raw(`NOW() + ? * INTERVAL '1 millisecond'`, [debounce.ttlMs]);
         const {
             rows: [current]
         } = await trx.raw<{ rows: [{ task_id: string; expired: boolean }] }>(
@@ -318,7 +318,7 @@ async function claimDebounceKey(
             VALUES (?, ?, ?)
             ON CONFLICT (key) DO UPDATE SET key = EXCLUDED.key
             RETURNING task_id, expires_at < NOW() AS expired`,
-            [debounce.key, taskId, expiresAt]
+            [debounce.key, taskId, expiresAtSql]
         );
         if (current.task_id === taskId) {
             return Ok({ claimed: true });
@@ -330,7 +330,7 @@ async function claimDebounceKey(
             return Ok({ claimed: false, holder: DbTask.from(holder) });
         }
 
-        await trx.from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE).where('key', debounce.key).update({ task_id: taskId, expires_at: expiresAt });
+        await trx.from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE).where('key', debounce.key).update({ task_id: taskId, expires_at: expiresAtSql });
         return Ok({ claimed: true });
     } catch (err) {
         return Err(new Error(`Error claiming debounce key '${debounce.key}': ${stringifyError(err)}`));
