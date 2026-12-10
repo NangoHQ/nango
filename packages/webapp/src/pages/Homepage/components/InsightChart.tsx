@@ -83,7 +83,7 @@ export const InsightChart: React.FC<{ title: string; desc: string; type: PostIns
         }
 
         let total = 0;
-        let startDate = addDays(new Date(), -14);
+        let startDate = addDays(new Date(), -13);
         const endDate = new Date();
 
         // Create date range
@@ -111,8 +111,8 @@ export const InsightChart: React.FC<{ title: string; desc: string; type: PostIns
                 date: utc,
                 total: entry?.total || 0,
                 success: entry?.success || 0,
-                failure: entry?.failure || 0,
-                expired: entry?.expired || 0,
+                failure: entry?.failed || 0,
+                expired: entry?.timeout || 0,
                 cancelled: entry?.cancelled || 0,
                 running: entry?.running || 0
             });

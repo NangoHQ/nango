@@ -97,7 +97,10 @@ export type PostInsights = ApiEndpoint<{
     Path: '/api/v1/logs/insights';
     Querystring: { env: string };
     Body: {
-        type: PickFromUnion<ConcatOperationListWithGroup, 'action' | 'tool' | 'sync:run' | 'proxy' | 'webhook:incoming' | 'auth:create_connection'>;
+        type: PickFromUnion<
+            ConcatOperationListWithGroup,
+            'action' | 'tool' | 'sync:run' | 'proxy' | 'webhook:incoming' | 'webhook:forward' | 'auth:create_connection'
+        >;
     };
     Success: {
         data: {
@@ -109,8 +112,9 @@ export interface InsightsHistogramEntry {
     key: string;
     total: number;
     success: number;
-    failure: number;
+    failed: number;
+    timeout: number;
     cancelled: number;
-    expired: number;
     running: number;
+    waiting: number;
 }
