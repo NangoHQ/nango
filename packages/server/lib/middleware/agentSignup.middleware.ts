@@ -1,5 +1,5 @@
 import { Address4, Address6 } from 'ip-address';
-import { RateLimiterMemory, RateLimiterRedis, RateLimiterRes } from 'rate-limiter-flexible';
+import { RateLimiterRedis, RateLimiterRes } from 'rate-limiter-flexible';
 
 import { getRedisUrl } from '@nangohq/kvstore';
 import { getLogger, isCloud, metrics } from '@nangohq/utils';
@@ -69,8 +69,9 @@ async function buildLimiter(): Promise<RateLimiterAbstract> {
     const opts = { keyPrefix: 'agent-signup', points: envs.AGENT_SIGNUP_RATE_LIMIT_PER_DAY, duration: ONE_DAY_IN_SECONDS, blockDuration: 0 };
 
     const url = getRedisUrl();
+    // Fail closed
     if (!url) {
-        return new RateLimiterMemory(opts);
+        throw new Error('Agent signup rate limit requires Redis: set NANGO_REDIS_URL or NANGO_REDIS_HOST');
     }
 
     const redisClient = await createRateLimiterRedisClient(url);
