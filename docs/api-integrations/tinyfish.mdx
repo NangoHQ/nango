@@ -1,0 +1,94 @@
+---
+title: 'TinyFish'
+sidebarTitle: 'TinyFish'
+description: 'Integrate your application with the TinyFish API'
+---
+
+TinyFish ([tinyfish.ai](https://www.tinyfish.ai/?utm_source=nango&utm_medium=integration)) is web infrastructure for AI agents: search the live web, fetch any page as clean Markdown, and run browser automations.
+
+## 🚀 Quickstart
+
+Connect to TinyFish with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to [Integrations](https://app.nango.dev/dev/integrations) -> _Configure New Integration_ -> _TinyFish_.
+    </Step>
+    <Step id="authorize-tinyfish" title="Authorize TinyFish">
+    Go to [Connections](https://app.nango.dev/dev/connections) -> _Add Test Connection_ -> _TinyFish_ -> enter your API key and click _Authorize_. See the [connect guide](/api-integrations/tinyfish/connect) for how to obtain a key.
+    </Step>
+    <Step id="call-tinyfish-api" title="Call the TinyFish API">
+    Let's make your first request to the TinyFish API (search the web). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), [integration ID](https://app.nango.dev/dev/integrations), and [connection ID](https://app.nango.dev/dev/connections):
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl -G "https://api.nango.dev/proxy/" \
+              --data-urlencode "query=web scraping for AI agents" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>',
+            params: {
+                query: 'web scraping for AI agents'
+            }
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+
+
+    </Tabs>
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the [Logs](https://app.nango.dev/dev/logs) tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-nango" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+
+        To obtain your own credentials, follow the connect guide linked below.
+    </Step>
+</Steps>
+
+## 📚 TinyFish integration guides
+
+Nango maintained guides for common use cases.
+
+- [How do I link my TinyFish account?](/api-integrations/tinyfish/connect)  
+Connect your TinyFish account using your API key.
+
+Official docs: [TinyFish API reference](https://docs.tinyfish.ai/?utm_source=nango&utm_medium=integration)
+
+## API gotchas
+
+- Each TinyFish product has its own host. The connection's base URL is Search (`https://api.search.tinyfish.ai`). Call Fetch with `baseUrlOverride` set to `https://api.fetch.tinyfish.ai` (`POST /` with `{"urls": [...]}`, up to 10 URLs) and the Agent API with `baseUrlOverride` set to `https://agent.tinyfish.ai` (for example `POST /v1/automation/run`). Nango keeps the connection's credentials and headers. See [TinyFish Fetch](https://docs.tinyfish.ai/api-reference/fetch-and-extract-content-from-urls).
+- Search takes filters as query parameters: `location`, `language`, `include_domains` and `exclude_domains` (comma-separated), `recency_minutes`, `after_date` and `before_date` (`YYYY-MM-DD`), `domain_type` (`web`, `news` or `research_paper`) and `page` (0 to 10). `recency_minutes` can't be combined with the date bounds. See [Search](https://docs.tinyfish.ai/tinysearch/api/search).
+- Fetch reports failures per URL in `errors[]` and returns `200` for the request as a whole, so check `errors[]` as well as the status code.
+
+## 🧩 Pre-built syncs & tools for TinyFish
+
+Enable them in your dashboard. [Extend and customize](/guides/platform/functions/functions-guide#extend-a-template) to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/tinyfish/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---
