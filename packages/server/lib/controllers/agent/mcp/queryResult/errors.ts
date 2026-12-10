@@ -7,10 +7,40 @@ const logger = getLogger('Server.MCP.AgentSession.QueryResult');
 
 const MAX_DETAIL_LENGTH = 500;
 
+const UNAVAILABLE_GLOBAL_HINT =
+    'Only the language built-ins are available, plus atob, btoa, TextEncoder, TextDecoder, URLSearchParams and a Buffer limited to utf8, base64 and base64url.';
+
 // The runner names an inline run's file inline-<integration>.cjs, and its frames carry the line in the agent's code.
 const INLINE_FRAME = /\binline-\S*?\.cjs:(\d+):\d+/;
 const OUTPUT_TOO_LARGE = /^Output size is too large/;
 const TASK_EXPIRED = /^Task \S+ expired$/;
+const UNDEFINED_NAME = /^(\w+) is not defined$/;
+const HOST_GLOBALS = new Set([
+    'URL',
+    'fetch',
+    'require',
+    'process',
+    'global',
+    'window',
+    'self',
+    'document',
+    'crypto',
+    'console',
+    'setTimeout',
+    'setInterval',
+    'setImmediate',
+    'clearTimeout',
+    'clearInterval',
+    'queueMicrotask',
+    'structuredClone',
+    'Blob',
+    'FormData',
+    'Headers',
+    'Request',
+    'Response',
+    'DOMParser',
+    'performance'
+]);
 
 export function resultNotFoundError(): PublicMcpError {
     return new PublicMcpError(
@@ -64,9 +94,13 @@ export function queryRunErrorToMcp(error: unknown): Error {
             }
             const name = stringOf(payload['name']) ?? 'Error';
             const line = lineOf(payload['stacktrace']);
-            return new PublicMcpError(`The code threw ${name}${line ? ` at line ${line}` : ''}: ${clip(message)}. Fix it and call nango_query_result again.`, {
-                code: 'code_failed'
-            });
+            const hint = name === 'ReferenceError' && HOST_GLOBALS.has(UNDEFINED_NAME.exec(message)?.[1] ?? '') ? ` ${UNAVAILABLE_GLOBAL_HINT}` : '';
+            return new PublicMcpError(
+                `The code threw ${name}${line ? ` at line ${line}` : ''}: ${clip(message)}.${hint} Fix it and call nango_query_result again.`,
+                {
+                    code: 'code_failed'
+                }
+            );
         }
         case 'function_failure':
             if (TASK_EXPIRED.test(stringOf(payload['error']) ?? '')) {

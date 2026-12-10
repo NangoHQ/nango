@@ -4,6 +4,8 @@ import * as vm from 'node:vm';
 import { SDKError } from '@nangohq/runner-sdk';
 import { metrics } from '@nangohq/utils';
 
+import { transformPrelude } from './transformPrelude.js';
+
 import type { CreateAnyResponse } from '@nangohq/runner-sdk';
 
 export class InvalidTransformError extends SDKError {
@@ -77,6 +79,8 @@ function driver(prefix: typeof outcomePrefix): () => string | undefined {
     return () => outcome;
 }
 
+const preludeScript = new vm.Script(transformPrelude, { filename: 'nango-query-helpers.js' });
+
 const driverScript = new vm.Script(`'use strict';\n(${driver.toString()})(${JSON.stringify(outcomePrefix)})`);
 
 // The code is an async function body. It reads the invocation input as `result` and its return value is the output.
@@ -104,6 +108,7 @@ export function compileTransform({
     const runOnce = (input: unknown): unknown => {
         const sandbox = Object.create(null) as Record<string, unknown>;
         const context = vm.createContext(sandbox, { codeGeneration: { strings: false, wasm: false }, microtaskMode: 'afterEvaluate' });
+        preludeScript.runInContext(context);
         sandbox['input'] = JSON.stringify(input ?? null);
         sandbox['run'] = script.runInContext(context);
 
