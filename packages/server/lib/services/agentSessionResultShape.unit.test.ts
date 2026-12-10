@@ -79,12 +79,24 @@ describe('exampleQuery', () => {
         expect(exampleQuery({ id: 'thread-1', labels: ['inbox'], body: 'x'.repeat(5_000) })).toBe('return result.body.slice(0, 4000)');
     });
 
+    it('finds the largest array or string inside wrapping objects', () => {
+        expect(exampleQuery({ data: { items: [{ id: 1 }, { id: 2 }] } })).toBe('return result.data.items.slice(0, 20)');
+        expect(exampleQuery({ cursor: 'next-page', response: { meta: { took: 3 }, messages: ['hello there'] } })).toBe(
+            'return result.response.messages.slice(0, 20)'
+        );
+    });
+
+    it('stops three objects down', () => {
+        expect(exampleQuery({ a: { b: { c: ['found'] } } })).toBe('return result.a.b.c.slice(0, 20)');
+        expect(exampleQuery({ a: { b: { c: { d: ['too deep'] } } } })).toBeNull();
+    });
+
     it('uses bracket notation for a key that is not an identifier', () => {
         expect(exampleQuery({ 'first-name': ['Ada'] })).toBe('return result["first-name"].slice(0, 20)');
     });
 
     it('gives no example when there is nothing to slice', () => {
-        expect(exampleQuery({ count: 3, nested: { items: [1, 2] } })).toBeNull();
+        expect(exampleQuery({ count: 3, total: 10 })).toBeNull();
         expect(exampleQuery(42)).toBeNull();
         expect(exampleQuery(null)).toBeNull();
     });

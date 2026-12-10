@@ -8,6 +8,7 @@ const SAMPLE_ARRAY_ITEMS = 2;
 const MAX_SAMPLE_CHARS = 2_000;
 const EXAMPLE_ARRAY_ITEMS = 20;
 const EXAMPLE_STRING_CHARS = 4_000;
+const EXAMPLE_MAX_DEPTH = 3;
 const IDENTIFIER = /^[A-Za-z_$][\w$]*$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/;
 
@@ -37,29 +38,16 @@ export function describeShape(value: unknown): string {
 
 /**
  * A query that reads part of the value, written against its real fields so it runs as is: a slice of
- * the value itself, or of its largest top-level array or string. Null when neither fits.
+ * the value itself, or of the largest array or string a few objects down. Null when neither fits.
  */
 export function exampleQuery(value: unknown): string | null {
     const slice = sliceOf(value);
     if (slice) {
         return `return result${slice}`;
     }
-    if (value === null || typeof value !== 'object') {
-        return null;
-    }
 
-    let largest: { key: string; slice: string; size: number } | null = null;
-    for (const [key, child] of Object.entries(value)) {
-        const childSlice = sliceOf(child);
-        if (!childSlice) {
-            continue;
-        }
-        const size = typeof child === 'string' ? child.length : (JSON.stringify(child)?.length ?? 0);
-        if (!largest || size > largest.size) {
-            largest = { key, slice: childSlice, size };
-        }
-    }
-    return largest ? `return result${IDENTIFIER.test(largest.key) ? `.${largest.key}` : `[${JSON.stringify(largest.key)}]`}${largest.slice}` : null;
+    const largest = largestSliceable(value, '', 1);
+    return largest ? `return result${largest.path}${largest.slice}` : null;
 }
 
 /** The same value with arrays cut to their first items and long strings clipped, to show real values and formats. */
@@ -192,4 +180,24 @@ function sliceOf(value: unknown): string | null {
         return `.slice(0, ${EXAMPLE_STRING_CHARS})`;
     }
     return null;
+}
+
+/** Arrays are not searched, so every array or string is sized at most once. */
+function largestSliceable(value: unknown, path: string, depth: number): { path: string; slice: string; size: number } | null {
+    if (value === null || typeof value !== 'object' || Array.isArray(value) || depth > EXAMPLE_MAX_DEPTH) {
+        return null;
+    }
+
+    let largest: { path: string; slice: string; size: number } | null = null;
+    for (const [key, child] of Object.entries(value)) {
+        const childPath = `${path}${IDENTIFIER.test(key) ? `.${key}` : `[${JSON.stringify(key)}]`}`;
+        const slice = sliceOf(child);
+        const found = slice
+            ? { path: childPath, slice, size: typeof child === 'string' ? child.length : (JSON.stringify(child)?.length ?? 0) }
+            : largestSliceable(child, childPath, depth + 1);
+        if (found && (!largest || found.size > largest.size)) {
+            largest = found;
+        }
+    }
+    return largest;
 }
