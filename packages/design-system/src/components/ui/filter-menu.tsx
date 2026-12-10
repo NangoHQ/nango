@@ -190,7 +190,10 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
     const loadRequested = useRef(false);
     useEffect(() => {
         loadRequested.current = false;
-    }, [options, loadingMore]);
+    }, [options.length, loadingMore]);
+    const [list, setList] = useState<HTMLDivElement | null>(null);
+    // A failed page leaves `options` as they were; loading again at the same length would retry it in a loop.
+    const requestedAtLength = useRef<number | null>(null);
     const [highlightedValue, setHighlightedValue] = useState<string | undefined>(undefined);
 
     const query = onSearchChange ? '' : search.trim().toLowerCase();
@@ -212,6 +215,8 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
             return;
         }
         if (next) {
+            loadRequested.current = false;
+            requestedAtLength.current = null;
             setExpanded(new Set(options.filter((option) => checkState(option.value) === 'indeterminate').map((option) => option.value)));
         } else {
             setSearch('');
@@ -238,19 +243,24 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
         });
     };
 
-    const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
-        const list = e.currentTarget;
-        if (
-            hasMore &&
-            !loadingMore &&
-            onLoadMore &&
-            !loadRequested.current &&
-            list.scrollHeight - list.scrollTop - list.clientHeight < LOAD_MORE_THRESHOLD_PX
-        ) {
+    const loadMoreNearEnd = (el: HTMLDivElement) => {
+        if (hasMore && !loadingMore && onLoadMore && !loadRequested.current && el.scrollHeight - el.scrollTop - el.clientHeight < LOAD_MORE_THRESHOLD_PX) {
             loadRequested.current = true;
+            requestedAtLength.current = options.length;
             onLoadMore();
         }
     };
+
+    // A list too short to scroll never fires `onScroll`, so check again whenever the rows change.
+    useEffect(() => {
+        if (!list || requestedAtLength.current === options.length) {
+            return;
+        }
+        // Rows have no height until the next frame, so an immediate measure loads a page on every open.
+        const frame = requestAnimationFrame(() => loadMoreNearEnd(list));
+        return () => cancelAnimationFrame(frame);
+        // oxlint-disable-next-line react/exhaustive-deps
+    }, [list, rows.length, options.length, hasMore, loadingMore]);
 
     const sharedRootProps = {
         items: values,
@@ -263,6 +273,7 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
                 return;
             }
             setSearch(value);
+            requestedAtLength.current = null;
             onSearchChange?.(value);
         },
         open,
@@ -317,7 +328,11 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
                             {loading && <Spinner size="sm" className="text-icon-secondary" />}
                         </div>
                         {maxed && <div className="px-3 py-1.5 text-ds-xs text-text-warning">Up to {max} values</div>}
-                        <Combobox.List className="min-h-0 flex-1 overflow-y-auto p-1" onScroll={onLoadMore ? handleScroll : undefined}>
+                        <Combobox.List
+                            ref={onLoadMore ? setList : undefined}
+                            className="min-h-0 flex-1 overflow-y-auto p-1"
+                            onScroll={onLoadMore ? (e) => loadMoreNearEnd(e.currentTarget) : undefined}
+                        >
                             {rows.map(({ option, depth, expandable }) => {
                                 const state = checkState(option.value);
                                 const groupOpen = expanded.has(option.value) || Boolean(query);
