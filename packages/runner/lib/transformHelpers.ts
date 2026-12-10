@@ -5,12 +5,10 @@ export function installHelpers(): void {
     const REPLACEMENT = 0xfffd;
     const BASE64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
     const BASE64URL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
-    const strictSextets = new Map<string, number>();
-    const looseSextets = new Map<string, number>();
+    const sextets = new Map<string, number>();
     for (let i = 0; i < 64; i++) {
-        strictSextets.set(BASE64.charAt(i), i);
-        looseSextets.set(BASE64.charAt(i), i);
-        looseSextets.set(BASE64URL.charAt(i), i);
+        sextets.set(BASE64.charAt(i), i);
+        sextets.set(BASE64URL.charAt(i), i);
     }
 
     const namedError = (name: string, message: string): Error => {
@@ -131,51 +129,34 @@ export function installHelpers(): void {
         return codeUnitsToString(units);
     };
 
-    const encodeBase64 = (bytes: ArrayLike<number>, alphabet: string, pad: boolean): string => {
+    const encodeBase64 = (bytes: ArrayLike<number>): string => {
         let out = '';
         for (let i = 0; i < bytes.length; i += 3) {
             const n = ((bytes[i] as number) << 16) | ((bytes[i + 1] ?? 0) << 8) | (bytes[i + 2] ?? 0);
-            out += alphabet.charAt((n >> 18) & 63) + alphabet.charAt((n >> 12) & 63);
-            out += i + 1 < bytes.length ? alphabet.charAt((n >> 6) & 63) : pad ? '=' : '';
-            out += i + 2 < bytes.length ? alphabet.charAt(n & 63) : pad ? '=' : '';
+            out += BASE64.charAt((n >> 18) & 63) + BASE64.charAt((n >> 12) & 63);
+            out += i + 1 < bytes.length ? BASE64.charAt((n >> 6) & 63) : '=';
+            out += i + 2 < bytes.length ? BASE64.charAt(n & 63) : '=';
         }
         return out;
     };
 
-    const sextetsToBytes = (sextets: number[]): Uint8Array => {
-        const bytes = new Uint8Array(Math.floor((sextets.length * 3) / 4));
+    const sextetsToBytes = (values: number[]): Uint8Array => {
+        const bytes = new Uint8Array(Math.floor((values.length * 3) / 4));
         let at = 0;
-        for (let i = 0; i < sextets.length; i += 4) {
-            const n = ((sextets[i] as number) << 18) | ((sextets[i + 1] as number) << 12) | ((sextets[i + 2] ?? 0) << 6) | (sextets[i + 3] ?? 0);
+        for (let i = 0; i < values.length; i += 4) {
+            const n = ((values[i] as number) << 18) | ((values[i + 1] as number) << 12) | ((values[i + 2] ?? 0) << 6) | (values[i + 3] ?? 0);
             bytes[at++] = n >> 16;
-            if (i + 2 < sextets.length) {
+            if (i + 2 < values.length) {
                 bytes[at++] = (n >> 8) & 255;
             }
-            if (i + 3 < sextets.length) {
+            if (i + 3 < values.length) {
                 bytes[at++] = n & 255;
             }
         }
         return bytes;
     };
 
-    // Like Node: either alphabet, anything else skipped, stops at the first '='.
-    const decodeBase64Loose = (str: string): Uint8Array => {
-        const sextets: number[] = [];
-        for (const char of str) {
-            if (char === '=') {
-                break;
-            }
-            const value = looseSextets.get(char);
-            if (value !== undefined) {
-                sextets.push(value);
-            }
-        }
-        if (sextets.length % 4 === 1) {
-            sextets.pop();
-        }
-        return sextetsToBytes(sextets);
-    };
-
+    // Unlike the platform atob, it also accepts base64url, since provider APIs such as Gmail return it.
     function atob(data: unknown): string {
         let str = String(data).replace(/[\t\n\f\r ]/g, '');
         if (str.length % 4 === 0) {
@@ -184,15 +165,15 @@ export function installHelpers(): void {
         if (str.length % 4 === 1) {
             throw namedError('InvalidCharacterError', 'The string to be decoded is not correctly encoded.');
         }
-        const sextets: number[] = [];
+        const values: number[] = [];
         for (const char of str) {
-            const value = strictSextets.get(char);
+            const value = sextets.get(char);
             if (value === undefined) {
                 throw namedError('InvalidCharacterError', 'The string to be decoded is not correctly encoded.');
             }
-            sextets.push(value);
+            values.push(value);
         }
-        return codeUnitsToString(sextetsToBytes(sextets));
+        return codeUnitsToString(sextetsToBytes(values));
     }
 
     function btoa(data: unknown): string {
@@ -205,7 +186,7 @@ export function installHelpers(): void {
             }
             bytes[i] = code;
         }
-        return encodeBase64(bytes, BASE64, true);
+        return encodeBase64(bytes);
     }
 
     const toBytes = (input: unknown): Uint8Array => {
@@ -256,241 +237,7 @@ export function installHelpers(): void {
         }
     }
 
-    const normalizeEncoding = (encoding: string = 'utf8'): 'utf8' | 'base64' | 'base64url' => {
-        const name = String(encoding).toLowerCase();
-        if (name === 'utf8' || name === 'utf-8') {
-            return 'utf8';
-        }
-        if (name === 'base64' || name === 'base64url') {
-            return name;
-        }
-        throw new TypeError(`Unknown encoding: ${encoding}. Only utf8, base64 and base64url are supported`);
-    };
-
-    class Buffer extends Uint8Array {
-        static override from(value: unknown, encoding?: unknown): Buffer {
-            if (encoding !== undefined && typeof encoding !== 'string') {
-                throw new TypeError('The encoding must be a string');
-            }
-            let bytes: ArrayLike<number>;
-            if (typeof value === 'string') {
-                bytes = normalizeEncoding(encoding) === 'utf8' ? encodeUtf8(value) : decodeBase64Loose(value);
-            } else if (Array.isArray(value)) {
-                bytes = value.map((byte) => Number(byte) & 255);
-            } else {
-                bytes = toBytes(value);
-            }
-            const buffer = new Buffer(bytes.length);
-            buffer.set(bytes);
-            return buffer;
-        }
-        static isBuffer(value: unknown): boolean {
-            return value instanceof Buffer;
-        }
-        override toString(encoding?: string): string {
-            const name = normalizeEncoding(encoding);
-            if (name === 'utf8') {
-                return decodeUtf8(this);
-            }
-            return encodeBase64(this, name === 'base64' ? BASE64 : BASE64URL, name === 'base64');
-        }
-    }
-
-    const isHexByte = (byte: number | undefined): boolean =>
-        byte !== undefined && ((byte >= 0x30 && byte <= 0x39) || (byte >= 0x41 && byte <= 0x46) || (byte >= 0x61 && byte <= 0x66));
-
-    const percentDecode = (str: string): string => {
-        const bytes = encodeUtf8(str);
-        const out: number[] = [];
-        for (let i = 0; i < bytes.length; i++) {
-            if (bytes[i] === 0x25 && isHexByte(bytes[i + 1]) && isHexByte(bytes[i + 2])) {
-                out.push(parseInt(String.fromCharCode(bytes[i + 1] as number, bytes[i + 2] as number), 16));
-                i += 2;
-            } else {
-                out.push(bytes[i] as number);
-            }
-        }
-        return decodeUtf8(out);
-    };
-
-    const formEncode = (str: string): string => {
-        let out = '';
-        for (const byte of encodeUtf8(str)) {
-            const unreserved =
-                (byte >= 0x30 && byte <= 0x39) || (byte >= 0x41 && byte <= 0x5a) || (byte >= 0x61 && byte <= 0x7a) || [0x2a, 0x2d, 0x2e, 0x5f].includes(byte);
-            if (unreserved) {
-                out += String.fromCharCode(byte);
-            } else if (byte === 0x20) {
-                out += '+';
-            } else {
-                out += `%${byte.toString(16).toUpperCase().padStart(2, '0')}`;
-            }
-        }
-        return out;
-    };
-
-    class URLSearchParams {
-        #list: [string, string][] = [];
-        constructor(init: unknown = '') {
-            if (typeof init === 'object' && init !== null) {
-                if (Symbol.iterator in init) {
-                    for (const pair of init as Iterable<Iterable<unknown>>) {
-                        const entry = Array.from(pair);
-                        if (entry.length !== 2) {
-                            throw new TypeError('Each pair must have exactly two items');
-                        }
-                        this.#list.push([String(entry[0]), String(entry[1])]);
-                    }
-                } else {
-                    for (const [key, value] of Object.entries(init)) {
-                        this.#list.push([key, String(value)]);
-                    }
-                }
-                return;
-            }
-            let str = String(init);
-            if (str.startsWith('?')) {
-                str = str.slice(1);
-            }
-            for (const part of str.split('&')) {
-                if (part === '') {
-                    continue;
-                }
-                const at = part.indexOf('=');
-                const name = at === -1 ? part : part.slice(0, at);
-                const value = at === -1 ? '' : part.slice(at + 1);
-                this.#list.push([percentDecode(name.replace(/\+/g, ' ')), percentDecode(value.replace(/\+/g, ' '))]);
-            }
-        }
-        get size(): number {
-            return this.#list.length;
-        }
-        append(name: unknown, value: unknown): void {
-            this.#list.push([String(name), String(value)]);
-        }
-        delete(name: unknown, value?: string): void {
-            const key = String(name);
-            this.#list = this.#list.filter(([n, v]) => n !== key || (value !== undefined && v !== String(value)));
-        }
-        get(name: unknown): string | null {
-            const key = String(name);
-            const entry = this.#list.find(([n]) => n === key);
-            return entry ? entry[1] : null;
-        }
-        getAll(name: unknown): string[] {
-            const key = String(name);
-            return this.#list.filter(([n]) => n === key).map(([, v]) => v);
-        }
-        has(name: unknown, value?: string): boolean {
-            const key = String(name);
-            return this.#list.some(([n, v]) => n === key && (value === undefined || v === String(value)));
-        }
-        set(name: unknown, value: unknown): void {
-            const key = String(name);
-            const entry: [string, string] = [key, String(value)];
-            const at = this.#list.findIndex(([n]) => n === key);
-            if (at === -1) {
-                this.#list.push(entry);
-                return;
-            }
-            this.#list = this.#list.filter(([n], i) => n !== key || i === at).map((pair, i) => (i === at ? entry : pair));
-        }
-        sort(): void {
-            this.#list.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-        }
-        forEach(callback: (value: string, name: string, params: URLSearchParams) => void, thisArg?: unknown): void {
-            for (const [name, value] of this.#list) {
-                callback.call(thisArg, value, name, this);
-            }
-        }
-        *entries(): Generator<[string, string]> {
-            for (const [name, value] of this.#list) {
-                yield [name, value];
-            }
-        }
-        *keys(): Generator<string> {
-            for (const [name] of this.#list) {
-                yield name;
-            }
-        }
-        *values(): Generator<string> {
-            for (const [, value] of this.#list) {
-                yield value;
-            }
-        }
-        [Symbol.iterator](): Generator<[string, string]> {
-            return this.entries();
-        }
-        toString(): string {
-            return this.#list.map(([name, value]) => `${formEncode(name)}=${formEncode(value)}`).join('&');
-        }
-    }
-
-    // Covers what query code holds: JSON values plus the built-in collections, dates and binary data.
-    function structuredClone<T>(value: T): T {
-        const seen = new Map<object, unknown>();
-        const clone = (input: unknown): unknown => {
-            if (typeof input === 'function' || typeof input === 'symbol') {
-                throw namedError('DataCloneError', `${String(input)} could not be cloned.`);
-            }
-            if (input === null || typeof input !== 'object') {
-                return input;
-            }
-            if (seen.has(input)) {
-                return seen.get(input);
-            }
-            if (input instanceof Date) {
-                return new Date(input.getTime());
-            }
-            if (input instanceof RegExp) {
-                return new RegExp(input.source, input.flags);
-            }
-            if (input instanceof ArrayBuffer) {
-                return input.slice(0);
-            }
-            if (ArrayBuffer.isView(input)) {
-                const view = input as unknown as { slice: () => unknown };
-                return view.slice();
-            }
-            if (input instanceof Map) {
-                const out = new Map<unknown, unknown>();
-                seen.set(input, out);
-                for (const [key, entry] of input) {
-                    out.set(clone(key), clone(entry));
-                }
-                return out;
-            }
-            if (input instanceof Set) {
-                const out = new Set<unknown>();
-                seen.set(input, out);
-                for (const entry of input) {
-                    out.add(clone(entry));
-                }
-                return out;
-            }
-            if (input instanceof Error) {
-                const out = new Error(input.message);
-                out.name = input.name;
-                return out;
-            }
-            const out = (Array.isArray(input) ? [] : {}) as Record<string, unknown>;
-            seen.set(input, out);
-            for (const [key, entry] of Object.entries(input)) {
-                out[key] = clone(entry);
-            }
-            return out;
-        };
-        return clone(value) as T;
-    }
-
-    function queueMicrotask(callback: () => void): void {
-        if (typeof callback !== 'function') {
-            throw new TypeError('The callback must be a function');
-        }
-        void Promise.resolve().then(callback);
-    }
-
-    for (const [name, value] of Object.entries({ atob, btoa, TextEncoder, TextDecoder, Buffer, URLSearchParams, structuredClone, queueMicrotask })) {
+    for (const [name, value] of Object.entries({ atob, btoa, TextEncoder, TextDecoder })) {
         Object.defineProperty(scope, name, { value, writable: true, configurable: true, enumerable: false });
     }
 }

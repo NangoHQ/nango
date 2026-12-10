@@ -11,7 +11,7 @@ export const queryResultInputSchema = z
             .string()
             .min(1)
             .describe(
-                'The body of an async JavaScript function. The stored result is in `result`, and what the code returns is sent back to you. Do not declare a variable named `result`. The code has only the language built-ins plus `atob`, `btoa`, UTF-8 `TextEncoder` and `TextDecoder`, `URLSearchParams`, `structuredClone`, `queueMicrotask`, and a `Buffer` limited to `Buffer.from(string, "utf8" | "base64" | "base64url")`, `Buffer.from(bytes)` and `.toString("utf8" | "base64" | "base64url")`. No network, no imports, no Nango SDK.'
+                'The body of an async JavaScript function. The stored result is in `result`, and what the code returns is sent back to you. Do not declare a variable named `result`. The code has only the language built-ins plus `atob`, `btoa` and UTF-8 `TextEncoder` and `TextDecoder`. There is no `Buffer`. `atob` also accepts base64url. To decode base64 to UTF-8 text, use `new TextDecoder().decode(Uint8Array.from(atob(data), (c) => c.charCodeAt(0)))`. No network, no imports, no Nango SDK.'
             ),
         goal: goalSchema,
         intent: intentSchema
