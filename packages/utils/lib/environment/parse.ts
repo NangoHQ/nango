@@ -13,8 +13,6 @@ export const DEFAULT_RUNNER_EGRESS_NANGO_POD_SELECTOR = {
     matchExpressions: [{ key: 'app.kubernetes.io/component', operator: 'In' as const, values: ['persist', 'jobs', 'server'] }]
 };
 
-// Network policies match the destination pod port, not the Service port (80), so these are the ports the
-// Helm chart runs jobs, persist and server on.
 export const DEFAULT_RUNNER_EGRESS_NANGO_PORTS = [3005, 3007, 8080];
 
 /** Kubernetes qualified name: 1–63 chars, alphanumeric, with `-`, `_`, `.` in the middle. */
@@ -91,8 +89,6 @@ const runnerEgressNangoPortsSchema = z
 
 const cidrSchema = z.union([z.cidrv4(), z.cidrv6()]);
 
-// DNS servers runners may reach beyond CoreDNS pods and NodeLocal DNSCache, as a JSON array of
-// CIDRs. For clusters such as EKS Auto Mode, which serves DNS on the node at the Service CIDR's .10 address.
 const runnerEgressDnsCidrsSchema = z
     .string()
     .optional()
