@@ -14,7 +14,6 @@ export interface DBDebounceKey {
 
 export async function hardDeleteExpired(db: knex.Knex): Promise<Result<number>> {
     try {
-        // The expiry is checked again on the row being deleted because a claim can renew a key after the subquery selected it.
         const deleted = await db
             .from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE)
             .where(
@@ -26,9 +25,9 @@ export async function hardDeleteExpired(db: knex.Knex): Promise<Result<number>> 
                     WHERE expires_at < NOW()
                     ORDER BY expires_at ASC
                     LIMIT ${HARD_DELETE_BATCH_SIZE}
+                    FOR UPDATE SKIP LOCKED
                   ))`)
             )
-            .where('expires_at', '<', db.fn.now())
             .del();
         return Ok(deleted);
     } catch (err) {

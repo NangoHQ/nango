@@ -82,6 +82,9 @@ export class Scheduler {
         this.onCallbacks = on;
         this.db = db;
         this.config = config;
+        if (config.limits.debounceKeyMaxTtlMs >= config.daemons.cleaningOlderThanDays * 24 * 60 * 60 * 1000) {
+            throw new Error('limits.debounceKeyMaxTtlMs must be shorter than daemons.cleaningOlderThanDays');
+        }
         setLogger(injectedLogger ?? noopLogger);
 
         const safeOnEvent = (event: SchedulerEvent): void => {
@@ -227,8 +230,13 @@ export class Scheduler {
      * const scheduled = await scheduler.immediate(schedulingProps);
      */
     public async immediate(props: ImmediateProps | FromScheduleProps, opts?: { debounce?: TaskDebounceOptions | undefined }): Promise<Result<CreatedTask>> {
+        if (opts?.debounce && opts.debounce.ttlMs > this.config.limits.debounceKeyMaxTtlMs) {
+            return Err(new Error(`Debounce TTL must be at most ${this.config.limits.debounceKeyMaxTtlMs} ms`));
+        }
         if (!('scheduleName' in props)) {
-            return this.at({ ...props, startsAfter: new Date() }, opts);
+            const { result, events } = await this.db.transaction((trx) => this.insertTask(trx, { ...props, startsAfter: new Date(), scheduleId: null }, opts));
+            events.forEach((event) => this.onEvent(event));
+            return result;
         }
         if (opts?.debounce) {
             return Err(new Error('Debounce is not supported for schedule runs'));
@@ -275,8 +283,8 @@ export class Scheduler {
      * @example
      * const scheduled = await scheduler.at({ ...props, startsAfter: addDays(new Date(), 30) });
      */
-    public async at(props: AtProps, opts?: { debounce?: TaskDebounceOptions | undefined }): Promise<Result<CreatedTask>> {
-        const { result, events } = await this.db.transaction((trx) => this.insertTask(trx, { ...props, scheduleId: null }, opts));
+    public async at(props: AtProps): Promise<Result<CreatedTask>> {
+        const { result, events } = await this.db.transaction((trx) => this.insertTask(trx, { ...props, scheduleId: null }));
         events.forEach((event) => this.onEvent(event));
         return result;
     }
