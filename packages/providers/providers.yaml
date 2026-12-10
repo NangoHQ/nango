@@ -39815,6 +39815,12 @@ sherpa:
     registration_url: https://www.withsherpa.ai/api/oauth/register
     authorization_params:
         response_type: code
+    registration_params:
+        response_types:
+            - code
+        grant_types:
+            - authorization_code
+            - refresh_token
     token_params:
         grant_type: authorization_code
     refresh_params:
