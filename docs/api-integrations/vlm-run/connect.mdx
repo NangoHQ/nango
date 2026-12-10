@@ -1,0 +1,41 @@
+---
+title: 'VLM Run - How do I link my account?'
+sidebarTitle: 'VLM Run'
+---
+
+## Overview
+
+To authenticate with VLM Run, you need:
+
+1. **API Key** — an API key created in your VLM Run dashboard.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A VLM Run account. You can [sign up](https://app.vlm.run) for free.
+
+### Step 1: Create an API key
+
+1. Log in to [VLM Run](https://app.vlm.run) and click **Keys** in the left sidebar, then click **Create API Key**.
+
+<img src="/api-integrations/vlm-run/api_keys_page.png" alt="VLM Run Keys page with the Create API Key button"/>
+
+2. Enter a name for the key, such as the name of your app, and click **Create API Key**.
+
+<img src="/api-integrations/vlm-run/create_api_key_dialog.png" alt="VLM Run Create New API Key dialog with a key name entered"/>
+
+3. Copy the key from the **API Key Created** dialog, then click **Done**. VLM Run shows the key only once: if you lose it, create a new key. The key starts with `sk-`.
+4. The new key is listed on the **Keys** page as **Active**.
+
+<img src="/api-integrations/vlm-run/api_key_listed.png" alt="VLM Run Keys page listing the new key as Active"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with VLM Run.
+2. Paste the key you copied in Step 1 into the **API Key** field.
+3. Submit the form. Nango checks the key with VLM Run and rejects it if it is wrong.
+
+<img src="/api-integrations/vlm-run/form.png" alt="VLM Run Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to VLM Run.

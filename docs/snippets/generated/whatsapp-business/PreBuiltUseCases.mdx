@@ -1,3 +1,220 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-account-activities` | Make a WhatsApp Business Account's audit activity records available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-account-and-application-multi-partner-solutions` | Make Multi-Partner Solution configuration and lifecycle status available for a selected account or application portfolio. | [Sync](/guides/syncs/sync-functions) |
+| `sync-account-users` | Make user assignments for a selected WhatsApp Business Account and business context available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-blocked-users` | Make the blocked WhatsApp user identities for a selected business phone number available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-business-accounts` | Make the WhatsApp Business Accounts assigned to a selected user available with their account configuration and status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-business-bots` | Make configuration records for an explicitly selected set of WhatsApp Business Bots available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-business-users` | Make business portfolio users and their roles available as replicated membership records for the connected portfolio. | [Sync](/guides/syncs/sync-functions) |
+| `sync-business-verification-submissions` | Make a partner portfolio's client verification submissions, statuses, submitted business verticals and rejection reasons available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-campaign-schedules` | Replicated campaign schedule metadata and provider lifecycle states under the connected WhatsApp Business Account. | [Sync](/guides/syncs/sync-functions) |
+| `sync-connected-client-businesses` | A dataset of business portfolios connected as clients to a configured Meta application. | [Sync](/guides/syncs/sync-functions) |
+| `sync-credit-allocation-configurations` | A dataset of a configured credit line's owned credit-sharing configurations and their available receiving-business, credential and request-status details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-credit-lines` | A dataset of a configured business portfolio's accessible extended credit lines, including balances, ownership, receiving allocations, billing liability and revocation flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-analytics` | Make daily group message and participant-event analytics records available for selected groups, subject to 90-day provider availability. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-join-requests` | Make open join-request records available for selected WhatsApp groups. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make active group records for a selected business phone number available as a replicated dataset, including group metadata, admission policy, suspension state, and participant identities. | [Sync](/guides/syncs/sync-functions) |
+| `sync-library-templates` | A dataset of reusable Template Library entries with language, categorization, fixed text, parameter metadata, and buttons, distinct from account-owned message templates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-message-history-events` | A dataset of delivery-status occurrences for explicitly selected message history entries, including status and occurrence instants, application details, and available webhook diagnostics. | [Sync](/guides/syncs/sync-functions) |
+| `sync-message-qr-codes` | Replicated message QR code records with their owning phone number, prefilled message and conversation deep link. | [Sync](/guides/syncs/sync-functions) |
+| `sync-message-templates` | A replicated dataset of message templates belonging to one Messaging account, including language, content, review status, source, quality assessment, and advertising entity links. | [Sync](/guides/syncs/sync-functions) |
+| `sync-multi-partner-solutions` | Make the selected Multi-Partner Solutions' status, pending request status, ownership, and owner permission records available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payment-configurations` | Make account-linked payment configurations available as records, including merchant classifications, gateway identifiers, and connection states. | [Sync](/guides/syncs/sync-functions) |
+| `sync-phone-numbers` | Make the phone number inventory of a configured WhatsApp Business Account available as records, including business display, connection, verification, quality, hosting and messaging-limit classifications. | [Sync](/guides/syncs/sync-functions) |
+| `sync-portfolio-business-accounts` | Make a portfolio's owned or shared messaging account records available, including account identity, currency, opaque timezone and template namespace, review information, and available service pricing policy. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pre-verified-phone-numbers` | Replicated temporary phone-number pool records with business ownership, verification state and expiry. | [Sync](/guides/syncs/sync-functions) |
+| `sync-signups` | Replicated In-App Signup configuration records, including complete messages, immutable privacy-policy URL, optional promo metadata and active/disabled state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscribed-apps` | Make existing app subscriptions for selected WhatsApp Business Accounts available as records containing account identity, application details, and reported callback overrides. | [Sync](/guides/syncs/sync-functions) |
+| `sync-template-group-analytics` | Make daily template group analytics for selected account groups available as records containing measured counts, typed cost/click metrics, bucket boundaries, and reported timezone/product context. Template analytics must already be enabled. | [Sync](/guides/syncs/sync-functions) |
+| `sync-welcome-message-sequences` | Replicate app-visible welcome message sequences, their structured content and ad-use indicators for connected business accounts. | [Sync](/guides/syncs/sync-functions) |
+| `accept-call` | Accept an incoming WhatsApp call using the call agent's SDP answer, optionally opting into recording and transcription. | [Tool](/guides/tools/customize-tools) |
+| `accept-multi-partner-solution` | Accept an invitation to participate in a Multi-Partner Solution as the invited partner app. | [Tool](/guides/tools/customize-tools) |
+| `accept-multi-partner-solution-deactivation` | Accept another solution partner's pending deactivation request, completing the approval workflow and deactivating the solution when provider prerequisites are satisfied. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-account` | Grant a user access to a WhatsApp Business Account with specified permission tasks. Requires authority to administer account access. | [Tool](/guides/tools/customize-tools) |
+| `approve-group-join-request` | Approve one request so its user can access the group through the invite link. | [Tool](/guides/tools/customize-tools) |
+| `attach-credit-line` | Attach an already shared credit line to a customer's Messaging account using the customer's business connection. | [Tool](/guides/tools/customize-tools) |
+| `batch-approve-group-join-requests` | Approve up to eight requests for one group, preserving explicit native successes and failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-block-users` | Block up to 100 WhatsApp users on one business phone number and return the provider's individual outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-copy-flows` | Copy up to 100 Flows between accounts owned by the same Meta business, retaining names and the documented published-versus-draft distinction. | [Tool](/guides/tools/customize-tools) |
+| `batch-copy-message-templates` | Recreate a bounded batch of eligible templates in another account, either by explicit template IDs or one source batch selection. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-message-templates` | Delete up to 100 selected message-template IDs using the native multiple-ID deletion selector. Returns the provider's aggregate acknowledgement, not fabricated per-item outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-reject-group-join-requests` | Decline up to eight requests for one group with honest native outcome reporting. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-group-participants` | Request removal of up to eight participants from one group, preserving aggregate processing and partial-failure information. | [Tool](/guides/tools/customize-tools) |
+| `batch-unblock-users` | Remove blocks for up to 100 WhatsApp users on one business phone number, retaining individual success and failure outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-authentication-message-templates` | Create or replace one shared authentication template definition across up to 10 language variants, matching each by name and language in one Messaging account. | [Tool](/guides/tools/customize-tools) |
+| `block-user` | Block a WhatsApp user on a business phone number, preventing communication in both directions until unblocked. | [Tool](/guides/tools/customize-tools) |
+| `cancel-official-business-account-application` | Withdraw a pending Official Business Account application without deleting the business phone number or its messages. | [Tool](/guides/tools/customize-tools) |
+| `compare-message-templates` | Compare two templates in the same Messaging account over a supported recent lookback window. Returns their relative block-rate ordering, send counts, and top block reasons, not invented numeric block rates. | [Tool](/guides/tools/customize-tools) |
+| `complete-billing-currency-migration` | Request the final billing switch for a ready migration, or retry a failed final completion step. The old Messaging account stops sending once completion succeeds. | [Tool](/guides/tools/customize-tools) |
+| `copy-flow` | Create a draft Flow by cloning an accessible source into a selected account with a chosen name and categories. | [Tool](/guides/tools/customize-tools) |
+| `copy-message-template` | Recreate one eligible template in another business account owned by the same Meta business, preserving the source. | [Tool](/guides/tools/customize-tools) |
+| `create-business-account` | Create a WhatsApp Business Account under a business portfolio with optional billing, funding and represented-business settings. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign-schedule` | Schedule a template campaign for an audience under a WhatsApp Business Account. | [Tool](/guides/tools/customize-tools) |
+| `create-flow` | Create a Flow, optionally supplying a structured definition and publishing immediately. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Submit a request to create a WhatsApp group with a subject, optional description, and join approval policy. Returns a creation request ID, not a completed group or an immediately available invite link. | [Tool](/guides/tools/customize-tools) |
+| `create-group-invite-link` | Create an invitation URL for a known group; the shared POST route can also replace an existing link. | [Tool](/guides/tools/customize-tools) |
+| `create-message-qr-code` | Create a customer conversation deep link with prefilled text and optionally a PNG or SVG QR image URL. | [Tool](/guides/tools/customize-tools) |
+| `create-message-template` | Create a language-specific message template and submit it for review. Supports custom text/media templates, authentication content, catalog and multi-product buttons, WhatsApp call buttons, product-card and media-card carousels, and utility templates based on Template Library. | [Tool](/guides/tools/customize-tools) |
+| `create-multi-partner-solution` | Create a Multi-Partner Solution between an owner app and a partner app, assigning configurable messaging permission to exactly one participant. Creation does not itself complete partner activation. | [Tool](/guides/tools/customize-tools) |
+| `create-payment-configuration` | Create an account-linked gateway or UPI VPA payment configuration. Gateway creation may return a merchant authorization link that must be completed separately. | [Tool](/guides/tools/customize-tools) |
+| `create-phone-number` | Create a business phone number record in a WhatsApp Business Account, optionally using a preverified number or indicating an on-premises migration. This does not by itself verify ownership or activate Cloud API messaging. | [Tool](/guides/tools/customize-tools) |
+| `create-pre-verified-phone-number` | Create a temporary phone-number entity in a business portfolio's pre-verification pool. Requires an approved Solution Partner and business administrator authority; creation does not itself verify the number. | [Tool](/guides/tools/customize-tools) |
+| `create-signup` | Create an In-App Signup link entity with pre-consent text, post-opt-in confirmation and an immutable privacy-policy URL. | [Tool](/guides/tools/customize-tools) |
+| `create-template-group` | Create a group of message templates for combined analytics in a business account. | [Tool](/guides/tools/customize-tools) |
+| `create-upload-session` | Allocate a resumable file upload session for PDF, JPEG, PNG or MP4 content. | [Tool](/guides/tools/customize-tools) |
+| `create-welcome-message-sequence` | Create a named welcome message sequence containing greeting text, an optional prefilled reply and FAQ prompts for Click-to-WhatsApp ads. | [Tool](/guides/tools/customize-tools) |
+| `delete-flow` | Delete a draft Flow; no restoration operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Delete a WhatsApp group and remove all participants, including the business. No restore operation or recovery guarantee is provided. | [Tool](/guides/tools/customize-tools) |
+| `delete-group-invite-link` | Delete an existing invitation link without deleting the group. | [Tool](/guides/tools/customize-tools) |
+| `delete-media` | Delete a known uploaded media asset, optionally only when it belongs to a specified business phone number. No restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-message-qr-code` | Permanently delete a message QR code and invalidate its customer deep link. | [Tool](/guides/tools/customize-tools) |
+| `delete-message-template` | Delete one template identified by its language-specific ID, leaving other language variants with the same name untouched. No recovery guarantee is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-message-templates-by-name` | Delete every language variant matching one template name in a Messaging account. No recovery guarantee is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-payment-configuration` | Remove an account-linked payment configuration by name. This affects future checkout use of that configuration; no restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-pre-verified-phone-number` | Irreversibly remove a temporary phone-number entity from the pre-verification pool. | [Tool](/guides/tools/customize-tools) |
+| `delete-template-group` | Delete a template grouping. Recovery and effects on historical group analytics are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-welcome-message-sequence` | Delete a welcome message sequence unless it is linked to an active ad. No restoration is documented. | [Tool](/guides/tools/customize-tools) |
+| `deprecate-flow` | Retire a published Flow, preventing it from being sent or opened; it cannot be restored. | [Tool](/guides/tools/customize-tools) |
+| `deregister-phone-number` | Deregister a business phone number from Cloud API and disable its local storage if enabled. This interrupts Cloud API use but does not delete the number or its message history. | [Tool](/guides/tools/customize-tools) |
+| `download-media` | Download the exact bytes of a known media asset, retrieving its temporary URL internally. | [Tool](/guides/tools/customize-tools) |
+| `enable-signup` | Reactivate an existing disabled In-App Signup link without recreating its identity or metadata. | [Tool](/guides/tools/customize-tools) |
+| `enable-template-analytics` | Irreversibly enable template and template-group analytics on a Messaging account, including Meta's documented insights, link tracking, and collection/anonymization of customer-chat data. | [Tool](/guides/tools/customize-tools) |
+| `get-access-token-info` | Inspect an access token's validity, app identity, permissions, expiry and diagnostic information without changing it. | [Tool](/guides/tools/customize-tools) |
+| `get-account-analytics` | Retrieve one page of a selected account analytics report with typed filters and directly usable time buckets. Supports messaging, conversation, pricing, template, template-group, call, and group reports. | [Tool](/guides/tools/customize-tools) |
+| `get-account-number` | Retrieve an account number's current status, verification, quality, display-name and hosting configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-account-number-status` | Look up a current WhatsApp Business Account-to-phone-number status object by its known status-object ID. | [Tool](/guides/tools/customize-tools) |
+| `get-billing-currency-migration` | Read the current state and available destination Messaging account details of a billing-currency migration. | [Tool](/guides/tools/customize-tools) |
+| `get-business-account` | Retrieve a WhatsApp Business Account's name, timezone identifier, verification and review status, and configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-business-account-owner` | Identify the business portfolio owning a customer's messaging account using that customer's business-token connection. | [Tool](/guides/tools/customize-tools) |
+| `get-business-bot` | Retrieve a WhatsApp Business Bot's prompts, commands, and welcome-message setting for configuration inspection or compliance auditing. | [Tool](/guides/tools/customize-tools) |
+| `get-business-compliance-info` | Get a business phone number's legal entity, registration, grievance officer, and customer care information. | [Tool](/guides/tools/customize-tools) |
+| `get-business-encryption-key` | Read the configured business public key and its signature verification status for one phone number. | [Tool](/guides/tools/customize-tools) |
+| `get-business-portfolio` | Get a portfolio's name, provider timezone identifier, business verification status, and shared WhatsApp messaging-limit tier. | [Tool](/guides/tools/customize-tools) |
+| `get-business-profile` | Get customer-facing business profile information using either a phone number ID or a known business profile ID. | [Tool](/guides/tools/customize-tools) |
+| `get-call-analytics` | Retrieve call counts, costs and average durations for a bounded time range, with optional phone, country and direction breakdowns. | [Tool](/guides/tools/customize-tools) |
+| `get-call-permission` | Check a user's calling permission and current action limits against a business phone number, using a WhatsApp user ID or BSUID. | [Tool](/guides/tools/customize-tools) |
+| `get-call-settings` | Get a business phone number's calling configuration, operating hours, SIP settings, codecs, voicemail and imposed restrictions. Optionally include sensitive SIP credentials. | [Tool](/guides/tools/customize-tools) |
+| `get-commerce-settings` | Get shopping-cart enablement and catalog visibility for one business phone number. | [Tool](/guides/tools/customize-tools) |
+| `get-conversational-automation` | Read configured conversation prompts and commands for a business phone number. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-allocation-configuration` | Read a credit-sharing allocation, including its receiving credential and available receiving-business or request-status information. Credit-line administration normally requires a system user with an Admin or Financial Editor role. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Retrieve a group's subject, description, creation time, suspension state, admission policy, and participant information by group ID. | [Tool](/guides/tools/customize-tools) |
+| `get-group-invite-link` | Get a group's existing invitation URL without resetting it. | [Tool](/guides/tools/customize-tools) |
+| `get-group-message-pricing-analytics` | Get delivered group-message volume and approximate charges for a bounded time range, with optional phone, country, pricing and dimensional breakdowns. | [Tool](/guides/tools/customize-tools) |
+| `get-health-status` | Diagnose messaging and SIP call-receiving availability for a Messaging account, business phone number, or message template, including related entity limitations and suggested remedies. | [Tool](/guides/tools/customize-tools) |
+| `get-max-price-visibility` | Read whether a Messaging account's max price experience is shown in WhatsApp Manager. This is a visibility setting, not max price eligibility, enrollment, or a price amount. | [Tool](/guides/tools/customize-tools) |
+| `get-media` | Get a known media asset's metadata and a temporary authenticated download URL. | [Tool](/guides/tools/customize-tools) |
+| `get-message-qr-code` | Retrieve one message QR code's text and customer link, optionally with a QR image URL. | [Tool](/guides/tools/customize-tools) |
+| `get-message-template` | Retrieve a message template by ID, including its content, review status, quality information, configuration, and automatic creative optimization enrollment. | [Tool](/guides/tools/customize-tools) |
+| `get-migration-intent` | Get a messaging account migration intent's current status and source, destination, and solution references. | [Tool](/guides/tools/customize-tools) |
+| `get-multi-partner-solution` | Get one Multi-Partner Solution's effective status, pending request status, ownership, and owner permissions. | [Tool](/guides/tools/customize-tools) |
+| `get-multi-partner-solution-customer-access-token` | Retrieve a sensitive granular Business Integration System User access token for a customer business that shared a WhatsApp Business Account with a Multi-Partner Solution. | [Tool](/guides/tools/customize-tools) |
+| `get-official-business-account-status` | Get a business phone number's Official Business Account application/verification state and explanatory status message. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-configuration` | Get a named payment configuration and its connection status for a WhatsApp Business account. | [Tool](/guides/tools/customize-tools) |
+| `get-phone-number` | Get a business phone number's display information, quality, verification and onboarding metadata, with optional display-name review information. | [Tool](/guides/tools/customize-tools) |
+| `get-phone-number-routing-roles` | Read the app-owning business's Conversation Routing roles and standby visibility on a phone number. | [Tool](/guides/tools/customize-tools) |
+| `get-phone-number-settings` | Get calling, payload encryption and storage settings for a phone number, optionally including sensitive SIP credentials with additional authority. | [Tool](/guides/tools/customize-tools) |
+| `get-portfolio-business-account` | Get a known messaging account's details within a business portfolio's owned or shared accounts. | [Tool](/guides/tools/customize-tools) |
+| `get-pre-verified-phone-number` | Retrieve a temporary pre-verified phone number's verification status, owner and verification expiry. | [Tool](/guides/tools/customize-tools) |
+| `get-signup` | Retrieve one In-App Signup entity's configuration, parent account and current active or disabled state. | [Tool](/guides/tools/customize-tools) |
+| `get-template-group` | Retrieve a template group's name and template membership by its ID. | [Tool](/guides/tools/customize-tools) |
+| `get-upload-session` | Read a resumable upload session's current byte offset. | [Tool](/guides/tools/customize-tools) |
+| `get-welcome-message-sequence` | Retrieve one welcome message sequence and decoded content from a business account. | [Tool](/guides/tools/customize-tools) |
+| `initiate-billing-currency-migration` | Start an asynchronous migration that clones a Messaging account into a target billing currency and migrates supported assets. Requires administrator access to the source account. | [Tool](/guides/tools/customize-tools) |
+| `initiate-call` | Initiate one outbound WhatsApp voice call using a recipient identity and WebRTC SDP offer, optionally enabling recording and transcription. | [Tool](/guides/tools/customize-tools) |
+| `initiate-mm-lite-onboarding` | Initiate a partner's MM Lite onboarding request for an end business, returning an existing pending request when applicable. Eligible BSP accounts can also receive OBO mobility intents. | [Tool](/guides/tools/customize-tools) |
+| `invite-business-to-marketing-onboarding` | Invite an eligible partner business to Marketing Messages API onboarding and establish applicable On-behalf-of account migration intents. Requires an app System User token with advanced messaging and management access; returns an invitation request ID, not completed onboarding. | [Tool](/guides/tools/customize-tools) |
+| `list-account-activities` | Browse one page of a WhatsApp Business Account's activity history, including the event, time, and actor information. | [Tool](/guides/tools/customize-tools) |
+| `list-account-multi-partner-solutions` | Browse Multi-Partner Solutions associated with a WhatsApp Business Account, including effective and pending status and owner permissions. | [Tool](/guides/tools/customize-tools) |
+| `list-account-users` | Browse users assigned to a WhatsApp Business Account within an explicit business context. | [Tool](/guides/tools/customize-tools) |
+| `list-application-multi-partner-solutions` | Browse an application's owned or partnered Multi-Partner Solutions for portfolio administration. | [Tool](/guides/tools/customize-tools) |
+| `list-blocked-users` | Browse one page of users blocked on a business phone number. | [Tool](/guides/tools/customize-tools) |
+| `list-business-accounts` | List one page of messaging accounts owned by, assigned to, or shared with a business portfolio, including available account details and service pricing policy. | [Tool](/guides/tools/customize-tools) |
+| `list-business-users` | List one page of business portfolio users, including their provider roles for identifying administrators. | [Tool](/guides/tools/customize-tools) |
+| `list-campaign-insights` | Get one page of marketing-message metrics for a linked advertising campaign, retaining reporting dates and exact provider metric values. | [Tool](/guides/tools/customize-tools) |
+| `list-campaign-schedules` | List one page of campaign schedules under a WhatsApp Business Account. | [Tool](/guides/tools/customize-tools) |
+| `list-connected-client-businesses` | List one page of client businesses connected to a Meta application. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-lines` | List one page of a business portfolio's extended credit lines, balances, ownership, allocation and billing information. Normally requires a system user with financial administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `list-group-analytics` | Get one page of daily message and participant-event counts for one group within the 90-day lookback. | [Tool](/guides/tools/customize-tools) |
+| `list-group-join-requests` | List one page of open requests to join a group. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | Return one page of active groups belonging to a business phone number, including their IDs, subjects, and creation times. | [Tool](/guides/tools/customize-tools) |
+| `list-library-templates` | Browse one page of reusable templates from the Template Library, optionally using substring, name, language, category, topic, use-case, or industry filters. This includes utility templates for group invite links. | [Tool](/guides/tools/customize-tools) |
+| `list-message-history-events` | List one page of delivery-status occurrences for a message history entry, optionally filtered by delivery status, with application and webhook diagnostics. | [Tool](/guides/tools/customize-tools) |
+| `list-message-qr-codes` | List one page of message QR codes for a business phone number, newest first. | [Tool](/guides/tools/customize-tools) |
+| `list-message-templates` | Browse one page of message templates on a Messaging account, optionally restricting the collection to Direct Send-generated templates. Includes template content, review and quality information, and linked advertising IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-payment-configurations` | List the payment configurations linked to a WhatsApp Business account, including their status and merchant classifications. | [Tool](/guides/tools/customize-tools) |
+| `list-phone-numbers` | List one page of phone numbers associated with a WhatsApp Business Account, including quality, verification, hosting and messaging-limit information. | [Tool](/guides/tools/customize-tools) |
+| `list-pre-verified-phone-number-partners` | List one page of partner businesses granted access to a temporary pre-verified phone number. | [Tool](/guides/tools/customize-tools) |
+| `list-pre-verified-phone-numbers` | List one page of the business portfolio's pre-verification pool, optionally matching a phone number and verification state. | [Tool](/guides/tools/customize-tools) |
+| `list-signups` | List one page of In-App Signup entity summaries for a Messaging account. | [Tool](/guides/tools/customize-tools) |
+| `list-subscribed-apps` | List applications currently subscribed to a WhatsApp Business Account's webhook events, including reported alternate callback URLs. This read does not create or renew subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `list-template-group-analytics` | Read one page of daily send, delivery, read, cost, and button-click analytics for up to ten template groups in a WhatsApp Business Account, using UTC days or the account's configured timezone. | [Tool](/guides/tools/customize-tools) |
+| `list-template-groups` | Browse one page of template groups owned by a business account. | [Tool](/guides/tools/customize-tools) |
+| `list-user-business-accounts` | Browse WhatsApp Business Accounts assigned to a specified user. | [Tool](/guides/tools/customize-tools) |
+| `list-welcome-message-sequences` | Return one provider response of welcome message sequences available to the app for a business account. | [Tool](/guides/tools/customize-tools) |
+| `pass-thread-control` | Transfer a messaging thread from the calling owner to the escalation partner or a selected routing role. | [Tool](/guides/tools/customize-tools) |
+| `pre-accept-call` | Prepare the media connection for an incoming WhatsApp call without yet allowing call media to flow. | [Tool](/guides/tools/customize-tools) |
+| `publish-flow` | Publish a draft Flow after validation and publishing requirements pass. | [Tool](/guides/tools/customize-tools) |
+| `react-message` | Apply an emoji reaction to a message received from a WhatsApp user. | [Tool](/guides/tools/customize-tools) |
+| `regenerate-payment-configuration-oauth-link` | Generate a fresh merchant authorization link for an existing gateway payment configuration. | [Tool](/guides/tools/customize-tools) |
+| `register-phone-number` | Register a verified business phone number for Cloud API use, or re-register it after display-name approval. Supports eligible local storage and optional migration backup data without claiming completion of an entire migration. | [Tool](/guides/tools/customize-tools) |
+| `reject-call` | Reject a pending incoming WhatsApp call rather than accepting it. Configured voicemail may handle a rejected call. | [Tool](/guides/tools/customize-tools) |
+| `reject-group-join-request` | Decline one open join request without permanently banning the requester. | [Tool](/guides/tools/customize-tools) |
+| `reject-multi-partner-solution` | Reject the pending partnership request selected by the provider for a Multi-Partner Solution. The reference requires solution-owner authority and says rejection cannot be undone through this API. | [Tool](/guides/tools/customize-tools) |
+| `reject-multi-partner-solution-deactivation` | Reject a pending solution deactivation request, keeping the solution ACTIVE and clearing the pending request while preserving its configuration and permissions. | [Tool](/guides/tools/customize-tools) |
+| `release-thread-control` | Return a messaging thread to idle so the next inbound user message is routed by entry point. | [Tool](/guides/tools/customize-tools) |
+| `remove-app-subscription` | Remove the connection's application subscription from a WhatsApp Business Account, immediately stopping that app's account webhook deliveries. This does not delete the app or business account. | [Tool](/guides/tools/customize-tools) |
+| `remove-group-participant` | Request removal of one participant; removed users cannot rejoin through an invite link. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-account` | Revoke all of a user's permissions and access to a WhatsApp Business Account without deleting the user itself. Requires account-access administration authority. | [Tool](/guides/tools/customize-tools) |
+| `reply-message` | Send a text, media, location, or interactive response quoting a known WhatsApp message. | [Tool](/guides/tools/customize-tools) |
+| `request-call-permission` | Send a user an interactive request for permission for the business to call them. | [Tool](/guides/tools/customize-tools) |
+| `request-multi-partner-solution-deactivation` | Submit an asynchronous request to deactivate a Multi-Partner Solution. This initiates approval rather than waiting for final deactivation. | [Tool](/guides/tools/customize-tools) |
+| `request-phone-number-verification-code` | Request an ownership verification code for a business phone number by SMS or voice call. The code is delivered to that number, not returned by the tool. | [Tool](/guides/tools/customize-tools) |
+| `request-pre-verified-phone-number-code` | Request an SMS or voice one-time verification code for a temporary pool number. Requires Solution Partner and business administrator eligibility. | [Tool](/guides/tools/customize-tools) |
+| `reset-group-invite-link` | Replace a group's invitation URL and invalidate all previous invite links. | [Tool](/guides/tools/customize-tools) |
+| `resubmit-official-business-account-application` | Resubmit an Official Business Account application after rejection with revised business evidence. | [Tool](/guides/tools/customize-tools) |
+| `revoke-credit-sharing` | Revoke a customer's shared credit allocation. Revocation applies to all of that customer's Messaging accounts shared with the Solution Partner, not just one account. | [Tool](/guides/tools/customize-tools) |
+| `send-group-message` | Send one text, media, or approved text/media template message to an existing WhatsApp group. | [Tool](/guides/tools/customize-tools) |
+| `send-interactive-message` | Send a user selectable buttons or list message, a product showcase, or an invitation to open a WhatsApp Flow. | [Tool](/guides/tools/customize-tools) |
+| `send-marketing-message` | Send an approved marketing template to one phone-number or business-scoped recipient, with explicit fallback and optional message-activity sharing choices. Returns message identifiers and immediate processing states, not proof of delivery. | [Tool](/guides/tools/customize-tools) |
+| `send-message` | Send one text, media, location, or contacts message to a WhatsApp user. | [Tool](/guides/tools/customize-tools) |
+| `send-template-message` | Send an approved message template with ordinary parameter values, including location headers, catalog or multi-product actions, and product or media carousels. | [Tool](/guides/tools/customize-tools) |
+| `share-and-attach-credit-line` | Share a Solution Partner credit line and attach it to an onboarded customer's Messaging account using the partner system-user connection. | [Tool](/guides/tools/customize-tools) |
+| `share-credit-line` | Declare intent to share a Solution Partner's credit line with a customer's business portfolio, returning an allocation configuration. This alternate sharing flow does not itself attach funding to a Messaging account. | [Tool](/guides/tools/customize-tools) |
+| `share-pre-verified-phone-number` | Grant a partner business access to a temporary pool number without transferring ownership. Requires appropriate business sharing rights. | [Tool](/guides/tools/customize-tools) |
+| `submit-official-business-account-application` | Submit an initial Official Business Account application for a business phone number when no active application exists. | [Tool](/guides/tools/customize-tools) |
+| `take-thread-control` | Take ownership of a user's messaging thread as the account's designated escalation partner. | [Tool](/guides/tools/customize-tools) |
+| `terminate-call` | End an active WhatsApp call through the Calling API, including when media has already sent RTCP BYE. | [Tool](/guides/tools/customize-tools) |
+| `unblock-user` | Remove a WhatsApp user's block on a business phone number so normal messaging rules can apply again. | [Tool](/guides/tools/customize-tools) |
+| `unshare-pre-verified-phone-number` | Revoke one partner business's access to a temporary pool number, keeping the number and its owner intact. | [Tool](/guides/tools/customize-tools) |
+| `update-business-account` | Partially modify a WhatsApp Business Account's name and/or provider timezone identifier. Requires account administration access. | [Tool](/guides/tools/customize-tools) |
+| `update-business-encryption-key` | Configure an RSA public key for business payload encryption, replacing any active key for the phone number. | [Tool](/guides/tools/customize-tools) |
+| `update-business-profile` | Partially update customer-facing profile text, contact details, industry, websites or a previously uploaded profile picture. | [Tool](/guides/tools/customize-tools) |
+| `update-call-media` | Submit a media-session update for an existing WhatsApp call using negotiated SDP. | [Tool](/guides/tools/customize-tools) |
+| `update-call-settings` | Update calling enablement, icon visibility and countries, callback prompts, complete local call-hour schedules, SIP, additional codecs or voicemail for a business phone number. | [Tool](/guides/tools/customize-tools) |
+| `update-commerce-settings` | Partially update shopping-cart enablement and catalog visibility for one business phone number. | [Tool](/guides/tools/customize-tools) |
+| `update-conversational-automation` | Partially update welcome-message enablement, ice-breaker prompts and slash commands for a business phone number. | [Tool](/guides/tools/customize-tools) |
+| `update-flow` | Partially update a draft Flow's name, categories, endpoint URL or connected application. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Request partial changes to a group's subject, description, or JPEG profile picture while leaving omitted settings unchanged. Acceptance does not guarantee all asynchronous setting changes have completed. | [Tool](/guides/tools/customize-tools) |
+| `update-max-price-visibility` | Show or hide a Messaging account's max price experience in WhatsApp Manager without changing max price eligibility or prices configured through the API. Requires business_management and account-specific management authority. | [Tool](/guides/tools/customize-tools) |
+| `update-message-qr-code` | Replace the prefilled message associated with an existing QR code while retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-message-template` | Modify an approved or rejected message template's content or supported configuration and submit it for review again. Direct Send-generated templates cannot be edited. | [Tool](/guides/tools/customize-tools) |
+| `update-message-template-click-tracking` | Enable or disable button click tracking on one template using its current category. | [Tool](/guides/tools/customize-tools) |
+| `update-official-business-account-application` | Replace the supplied business evidence for a pending Official Business Account application with a complete intended application evidence set. | [Tool](/guides/tools/customize-tools) |
+| `update-payment-configuration-data-endpoint` | Link, replace, or clear the HTTPS checkout data exchange endpoint on an existing payment configuration. This endpoint supports checkout data, not notification subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `update-phone-number-configuration` | Partially update a business phone number's connection status, account username, search visibility or security-notification preferences. Requires authority over the phone number and its linked account. | [Tool](/guides/tools/customize-tools) |
+| `update-phone-number-display-name` | Submit a new business phone number display name for provider review. Submission is not approval; an approved change must subsequently be applied by re-registering the number. | [Tool](/guides/tools/customize-tools) |
+| `update-phone-number-pin` | Set or replace a business phone number's six-digit two-step verification PIN where PIN management is still supported. This does not disable two-step verification. | [Tool](/guides/tools/customize-tools) |
+| `update-phone-number-settings` | Update exactly one phone number feature: calling, user identity change notifications, payload encryption, or data storage configuration. | [Tool](/guides/tools/customize-tools) |
+| `update-signup` | Partially update an In-App Signup entity's editable text and business metadata without changing its lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `update-template-group` | Change a template group's name or replace its template membership. | [Tool](/guides/tools/customize-tools) |
+| `update-welcome-message-sequence` | Rename a welcome message sequence or replace its welcome content, provided it is not linked to an active ad. | [Tool](/guides/tools/customize-tools) |
+| `upload-file` | Upload a PDF, JPEG, PNG or MP4 file up to 8 MiB and return its provider file handle, optionally resuming a known session. | [Tool](/guides/tools/customize-tools) |
+| `upload-flow-json` | Replace a Flow's JSON definition and return provider validation diagnostics. Upload success does not mean the Flow JSON is valid or published. | [Tool](/guides/tools/customize-tools) |
+| `upload-media` | Upload a media file and obtain its media ID for messaging, including carousel headers, or for a voicemail announcement. Voicemail announcements have different retention and cannot be used in regular messages. | [Tool](/guides/tools/customize-tools) |
+| `upsert-authentication-message-template` | Create or replace the supported authentication configuration of one template, matching by name and language within a Messaging account. Includes standard localized security/expiry wording and OTP interaction choices. | [Tool](/guides/tools/customize-tools) |
+| `upsert-business-compliance-info` | Establish or replace the legal entity and regulatory contacts for one business phone number. The phone number ID is the matching key. | [Tool](/guides/tools/customize-tools) |
+| `verify-phone-number` | Submit the SMS or voice verification code to verify ownership of a business phone number. Successful ownership verification is separate from Cloud API registration. | [Tool](/guides/tools/customize-tools) |
+| `verify-pre-verified-phone-number` | Use a received one-time code to verify a temporary pool number for use in Embedded Signup. | [Tool](/guides/tools/customize-tools) |

@@ -9520,7 +9520,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/quickbooks/syncs/accounts/38854174d249a701b2a19b25f683f687c58ee59cf1c7aa39c7bfe51a81d1427f.cjs",
+                "ts": "templates-zero/quickbooks/syncs/accounts/38854174d249a701b2a19b25f683f687c58ee59cf1c7aa39c7bfe51a81d1427f.ts"
+            }
         },
         {
             "type": "sync",
@@ -9657,7 +9661,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/quickbooks/syncs/bill-payments/e302e9b9cdbd7e815b290384f3ebf22426b1da5284d8138f346f2953be951f6c.cjs",
+                "ts": "templates-zero/quickbooks/syncs/bill-payments/e302e9b9cdbd7e815b290384f3ebf22426b1da5284d8138f346f2953be951f6c.ts"
+            }
         },
         {
             "type": "sync",
@@ -9772,7 +9780,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/quickbooks/syncs/bills/6ca2d6ef44652c892f404c4ef8a0e918ba56bfc558acbc16df981d87ac8840f0.cjs",
+                "ts": "templates-zero/quickbooks/syncs/bills/6ca2d6ef44652c892f404c4ef8a0e918ba56bfc558acbc16df981d87ac8840f0.ts"
+            }
         },
         {
             "type": "sync",
@@ -9852,7 +9864,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/quickbooks/syncs/credit-memos/bbdf6b1b5728df815dd6a0baceebeacaedc00c98a9fb5269b76d09be27f4171f.cjs",
+                "ts": "templates-zero/quickbooks/syncs/credit-memos/bbdf6b1b5728df815dd6a0baceebeacaedc00c98a9fb5269b76d09be27f4171f.ts"
+            }
         },
         {
             "type": "sync",
@@ -9942,7 +9958,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/quickbooks/syncs/customers/6bb7af49b433a4023207f2d97833c7c00c98dc4e6101729d448a4630915cdb4d.cjs",
+                "ts": "templates-zero/quickbooks/syncs/customers/6bb7af49b433a4023207f2d97833c7c00c98dc4e6101729d448a4630915cdb4d.ts"
+            }
         },
         {
             "type": "sync",
@@ -10035,7 +10055,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/quickbooks/syncs/deposits/2581b65625f81d5f274f5adb99e1a75f0164ae76cd8b2d1e8a753ed8e0180f0d.cjs",
+                "ts": "templates-zero/quickbooks/syncs/deposits/2581b65625f81d5f274f5adb99e1a75f0164ae76cd8b2d1e8a753ed8e0180f0d.ts"
+            }
         },
         {
             "type": "sync",
@@ -10164,7 +10188,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/quickbooks/syncs/estimates/4ad885721147215f0b94c8b0c9c4b2ef47d7812424f8b610bd04a137076317a6.cjs",
+                "ts": "templates-zero/quickbooks/syncs/estimates/4ad885721147215f0b94c8b0c9c4b2ef47d7812424f8b610bd04a137076317a6.ts"
+            }
         },
         {
             "type": "sync",
@@ -10258,7 +10286,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/quickbooks/syncs/invoices/06eb1b94c4634c2635c86172cc2cd64c6ee3fd7e9385c1f5f4a89190f1865d00.cjs",
+                "ts": "templates-zero/quickbooks/syncs/invoices/06eb1b94c4634c2635c86172cc2cd64c6ee3fd7e9385c1f5f4a89190f1865d00.ts"
+            }
         },
         {
             "type": "sync",
@@ -10377,7 +10409,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/quickbooks/syncs/items/70bae3d41feb8bcd63ab5a0617cf5f3b08be4c69a26224090540dbcc5aabf874.cjs",
+                "ts": "templates-zero/quickbooks/syncs/items/70bae3d41feb8bcd63ab5a0617cf5f3b08be4c69a26224090540dbcc5aabf874.ts"
+            }
         },
         {
             "type": "sync",
@@ -10590,7 +10626,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/quickbooks/syncs/journal-entries/df71537fdef3684210625051180c4adfcc731c17ca41ca6c1a469da12e57c7d2.cjs",
+                "ts": "templates-zero/quickbooks/syncs/journal-entries/df71537fdef3684210625051180c4adfcc731c17ca41ca6c1a469da12e57c7d2.ts"
+            }
         },
         {
             "type": "sync",
@@ -10708,7 +10748,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/quickbooks/syncs/payments/7027247486c671671900b4cee27bb31964b433d1fe30d1c4557939e515b9145e.cjs",
+                "ts": "templates-zero/quickbooks/syncs/payments/7027247486c671671900b4cee27bb31964b433d1fe30d1c4557939e515b9145e.ts"
+            }
         },
         {
             "type": "sync",
@@ -10850,7 +10894,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/quickbooks/syncs/purchases/3e9bbd0599cdd39a8279d3182f1e0a5cfe96c6e6ce493dba6d3875ec2d7a6e55.cjs",
+                "ts": "templates-zero/quickbooks/syncs/purchases/3e9bbd0599cdd39a8279d3182f1e0a5cfe96c6e6ce493dba6d3875ec2d7a6e55.ts"
+            }
         },
         {
             "type": "sync",
@@ -10947,7 +10995,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/quickbooks/syncs/transfers/49474d274c921f8d80af7a4e2848e10c6b37ee850060ba1c621b708618c22c29.cjs",
+                "ts": "templates-zero/quickbooks/syncs/transfers/49474d274c921f8d80af7a4e2848e10c6b37ee850060ba1c621b708618c22c29.ts"
+            }
         },
         {
             "type": "sync",
@@ -11029,7 +11081,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/quickbooks/syncs/vendors/6ddbf417b1849620b102de976cb9960e9e8079f12a0a440de7105ae5e7783c29.cjs",
+                "ts": "templates-zero/quickbooks/syncs/vendors/6ddbf417b1849620b102de976cb9960e9e8079f12a0a440de7105ae5e7783c29.ts"
+            }
         }
     ],
     "onEventScripts": {

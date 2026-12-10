@@ -1,3 +1,62 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-bulk-requests` | Asynchronous team-operation job records with status and provider-reported aggregate counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-countries` | A dataset of supported countries and their subdivisions, keyed by country code. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-fields` | Custom-field definitions with numeric/permanent identifiers, types, permissions and validation metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-departments` | Department records with names, external identifiers and creation/update instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-documents` | Document metadata records with ownership, filenames, signature flags and scan status; not file bytes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employees` | Employee directory records with names, contact details, employment status and organizational references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-locations` | Company location records with addresses and external identifiers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-other-criteria` | Company-defined employee classification criteria and their active state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pending-hires` | Pending-hire directory records with source-system identity and linked employment information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-signature-request-templates` | Signature-template records with public/admin names, active state and assignment configuration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-signature-requests` | Electronic-signature request records with lifecycle state, signer references and assignment/signing instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-team-categories` | Team category records including active state and internal category type. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Team records with category, lead, visibility, external identifiers and descriptive information. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-teams` | Submit up to 100 teams for asynchronous creation and return the provider's bulk-request acknowledgement, not completed item outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-teams` | Submit deletion of up to 100 teams and return a bulk-request acknowledgement. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-teams` | Submit partial modifications for up to 100 teams and return a bulk-request acknowledgement. | [Tool](/guides/tools/customize-tools) |
+| `create-department` | Create a company department with an optional external identifier. | [Tool](/guides/tools/customize-tools) |
+| `create-location` | Create a company location with optional address and external identifier. | [Tool](/guides/tools/customize-tools) |
+| `create-pending-hire` | Create a pending-hire record with source attribution, contact information and organizational references. | [Tool](/guides/tools/customize-tools) |
+| `create-team` | Create a team within a team category. | [Tool](/guides/tools/customize-tools) |
+| `delete-department` | Delete a department. Effects on employee assignments and recovery are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-location` | Delete a company location. Assignment effects and recovery are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-pending-hire` | Delete one pending-hire staging record. Recovery and linked-record effects are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-team` | Delete one team. Recovery and effects on existing references are not documented. | [Tool](/guides/tools/customize-tools) |
+| `get-api-quota` | Get current client request allowance and its reset instant. | [Tool](/guides/tools/customize-tools) |
+| `get-bulk-request` | Get one asynchronous job's status, aggregate outcomes and fresh short-lived result-file links. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-field` | Get a custom-field definition by its permanent identifier, including decoded choice options. | [Tool](/guides/tools/customize-tools) |
+| `get-department` | Get one department by identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-document` | Get one document's metadata and current provider download link. | [Tool](/guides/tools/customize-tools) |
+| `get-employee` | Get an employee's profile, organizational references and typed custom-field values. | [Tool](/guides/tools/customize-tools) |
+| `get-employee-field-options` | Get company-supported employment statuses and contact-relationship choices for employee and pending-hire fields. | [Tool](/guides/tools/customize-tools) |
+| `get-location` | Get one company location and its address. | [Tool](/guides/tools/customize-tools) |
+| `get-other-criterion` | Get one company-defined other criterion. | [Tool](/guides/tools/customize-tools) |
+| `get-pending-hire` | Get a pending hire's identity, source links, contact and organizational profile. | [Tool](/guides/tools/customize-tools) |
+| `get-signature-request` | Get one electronic-signature request's lifecycle and signer metadata, form values and document link. | [Tool](/guides/tools/customize-tools) |
+| `get-signature-request-template` | Get a signature template's names, assignment configuration and editing-link metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Get one team's details and category reference. | [Tool](/guides/tools/customize-tools) |
+| `get-team-category` | Get one team category by identifier. | [Tool](/guides/tools/customize-tools) |
+| `list-bulk-requests` | List a page of asynchronous team-operation jobs and aggregate progress. | [Tool](/guides/tools/customize-tools) |
+| `list-countries` | List supported countries and their subdivisions, optionally restricted to country codes. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-fields` | List a page of custom-field definitions with numeric and permanent identifiers, types, permissions and validation metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-departments` | List one page of company departments. | [Tool](/guides/tools/customize-tools) |
+| `list-documents` | List one page of document metadata and provider download links, filtered by ownership if needed. | [Tool](/guides/tools/customize-tools) |
+| `list-employees` | List one page of employee profiles with optional identifiers and employment filters. | [Tool](/guides/tools/customize-tools) |
+| `list-locations` | List one page of company locations and addresses. | [Tool](/guides/tools/customize-tools) |
+| `list-other-criteria` | List a page of company-defined other criteria used to classify employees. | [Tool](/guides/tools/customize-tools) |
+| `list-pending-hires` | List one page of pending hires, optionally filtered by source, email or linked recruiting records. | [Tool](/guides/tools/customize-tools) |
+| `list-signature-request-templates` | List a page of electronic-signature templates and assignment configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-signature-requests` | List one page of electronic-signature requests and their lifecycle, signer and document metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-team-categories` | List a page of team categories, optionally filtered by active state or internal type. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List a page of teams, optionally by category, lead, type or external identifier. | [Tool](/guides/tools/customize-tools) |
+| `search-employees` | Find employees by profile-value, presence, date-range and custom-field criteria. | [Tool](/guides/tools/customize-tools) |
+| `terminate-employee` | Set an employee's employment status to Terminated together with a termination calendar date, immediately or for a future date. | [Tool](/guides/tools/customize-tools) |
+| `update-department` | Partially change a department's name or external identifier. | [Tool](/guides/tools/customize-tools) |
+| `update-employee` | Partially modify an employee's profile and administrative employment fields. | [Tool](/guides/tools/customize-tools) |
+| `update-location` | Partially change a location's name, address or external identifier. | [Tool](/guides/tools/customize-tools) |
+| `update-pending-hire` | Partially modify pending-hire profile, source links and custom-field values. | [Tool](/guides/tools/customize-tools) |
+| `update-team` | Partially modify a team's category, lead, visibility or descriptive fields. | [Tool](/guides/tools/customize-tools) |

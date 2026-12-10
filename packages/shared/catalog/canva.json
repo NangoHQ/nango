@@ -4612,7 +4612,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/canva/syncs/brand-templates/61d71dfcf2c23f7ece690e97fe095aff91cdc0f8a8d79e5be16d0f883149a1f7.cjs",
+                "ts": "templates-zero/canva/syncs/brand-templates/61d71dfcf2c23f7ece690e97fe095aff91cdc0f8a8d79e5be16d0f883149a1f7.ts"
+            }
         },
         {
             "type": "sync",
@@ -4717,7 +4721,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/canva/syncs/design-pages/db62213bd9b78253689ddb339d591052d7aaba130e4b49c184ebb2ec2476c2dc.cjs",
+                "ts": "templates-zero/canva/syncs/design-pages/db62213bd9b78253689ddb339d591052d7aaba130e4b49c184ebb2ec2476c2dc.ts"
+            }
         },
         {
             "type": "sync",
@@ -4821,7 +4829,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/canva/syncs/designs/f2f92ce16fe09438468b9980b573d43c412597884d0970738046ab187a99d115.cjs",
+                "ts": "templates-zero/canva/syncs/designs/f2f92ce16fe09438468b9980b573d43c412597884d0970738046ab187a99d115.ts"
+            }
         },
         {
             "type": "sync",
@@ -4909,7 +4921,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/canva/syncs/folder-items/ccb501fdfaabf47e043e9a74238c7a3047299a292afb92719358afd530bf3d47.cjs",
+                "ts": "templates-zero/canva/syncs/folder-items/ccb501fdfaabf47e043e9a74238c7a3047299a292afb92719358afd530bf3d47.ts"
+            }
         }
     ],
     "onEventScripts": {

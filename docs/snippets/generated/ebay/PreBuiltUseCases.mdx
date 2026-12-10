@@ -1,3 +1,41 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-application-rate-limits` | Make application API quota and utilization groups available as replicated records, including resource time windows and reset instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-best-selling-products` | Make a replicated best-selling catalog product collection available for one selected marketplace and category, optionally refined by aspects. | [Sync](/guides/syncs/sync-functions) |
+| `sync-categories` | Usable category nodes in a selected tree with parent identity, leaf status and tree version. | [Sync](/guides/syncs/sync-functions) |
+| `sync-category-aspects` | Leaf-category aspect definitions with listing constraints, allowed values and conditional dependencies. | [Sync](/guides/syncs/sync-functions) |
+| `sync-charities` | Supported charities visible in a selected US/UK marketplace catalog. | [Sync](/guides/syncs/sync-functions) |
+| `sync-deal-items` | Marketplace deal records with item/group identity and promotional pricing. | [Sync](/guides/syncs/sync-functions) |
+| `sync-event-items` | Inventory participating in one promotional event with event-specific prices. | [Sync](/guides/syncs/sync-functions) |
+| `sync-events` | Promotional events in one marketplace with terms and coupons. | [Sync](/guides/syncs/sync-functions) |
+| `sync-feed-files` | Available file metadata for a selected feed type and marketplace, without content bytes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notification-topics` | Make the supported notification-topic catalog available as records containing business context, status, payload schemas, and authorization requirements. | [Sync](/guides/syncs/sync-functions) |
+| `check-item-compatibility` | Check a part listing against a car, truck or motorcycle. | [Tool](/guides/tools/customize-tools) |
+| `get-category-subtree` | Get one category and all descendants. | [Tool](/guides/tools/customize-tools) |
+| `get-category-tree` | Get a complete category hierarchy with tree version and applicable marketplaces. | [Tool](/guides/tools/customize-tools) |
+| `get-charity` | Get one supported charity by organization ID. | [Tool](/guides/tools/customize-tools) |
+| `get-event` | Get one event's dates, terms, coupons and images. | [Tool](/guides/tools/customize-tools) |
+| `get-item` | Get item content, pricing, seller feedback, shipping estimates and return terms. | [Tool](/guides/tools/customize-tools) |
+| `get-item-by-legacy-id` | Resolve a traditional listing or variation identifier to Buy API item details and REST identity. | [Tool](/guides/tools/customize-tools) |
+| `get-notification-public-key` | Retrieve the public key and associated digest and algorithm for validating an eBay notification. | [Tool](/guides/tools/customize-tools) |
+| `get-notification-topic` | Retrieve one supported notification topic's business context, status, payload schema options, and authorization metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-application-rate-limits` | Inspect the connected application's API quotas, current usage, remaining calls, and quota reset times, optionally filtered by API context and name. | [Tool](/guides/tools/customize-tools) |
+| `list-best-selling-products` | Return a bounded collection of best-selling catalog products in one marketplace category, optionally narrowed by product aspects. | [Tool](/guides/tools/customize-tools) |
+| `list-category-aspects` | List leaf-category aspect requirements, formats, allowed values and dependencies. | [Tool](/guides/tools/customize-tools) |
+| `list-charities` | Browse one page of supported charities in a US or UK marketplace. | [Tool](/guides/tools/customize-tools) |
+| `list-compatibility-properties` | List vehicle property names used for parts compatibility in a category. | [Tool](/guides/tools/customize-tools) |
+| `list-compatibility-property-values` | List values for one vehicle property, constrained by known vehicle attributes. | [Tool](/guides/tools/customize-tools) |
+| `list-deal-items` | Browse one page of deals, optionally filtered by category, destination and commission eligibility. | [Tool](/guides/tools/customize-tools) |
+| `list-event-items` | List one page of inventory participating in a promotional event. | [Tool](/guides/tools/customize-tools) |
+| `list-events` | List one page of marketplace promotional events with dates, terms and coupons. | [Tool](/guides/tools/customize-tools) |
+| `list-expired-category-mappings` | List known expired-leaf-category to active-category mappings. | [Tool](/guides/tools/customize-tools) |
+| `list-feed-files` | List one page of feed-file metadata with access, dimensions, format, size and creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-item-group-items` | List group variations with shared descriptions expanded onto each item. | [Tool](/guides/tools/customize-tools) |
+| `list-notification-topics` | Browse supported eBay notification topics and their payload formats, schema versions, status, and authorization metadata. | [Tool](/guides/tools/customize-tools) |
+| `search-charities` | Find supported charities by keywords or up to 20 registration IDs. | [Tool](/guides/tools/customize-tools) |
+| `search-items` | Search one page of item summaries by keywords, category, product identity, charities, aspects, vehicle compatibility and listing filters. | [Tool](/guides/tools/customize-tools) |
+| `search-items-by-image` | Search one page of visually matching items from image bytes with optional listing filters. | [Tool](/guides/tools/customize-tools) |
+| `suggest-categories` | Get likely leaf categories for item text, ordered by provider confidence. | [Tool](/guides/tools/customize-tools) |
+| `translate-listing-text` | Translate one listing title or description between supported languages without changing or publishing a listing. | [Tool](/guides/tools/customize-tools) |

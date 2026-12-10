@@ -140,6 +140,33 @@ describe('POST /logs/operations', () => {
         expect(res.json.data.map((op) => op.id)).toStrictEqual([logCtx.id]);
     });
 
+    it('should return only the requested ids, whatever their state', async () => {
+        const { env, account, apiKey } = await seeders.seedAccountEnvAndUser();
+
+        const running = await logContextGetter.create({ operation: { type: 'auth', action: 'create_connection' } }, { account, environment: env });
+        await running.start();
+        const finished = await logContextGetter.create({ operation: { type: 'auth', action: 'create_connection' } }, { account, environment: env });
+        await finished.failed();
+        const other = await logContextGetter.create({ operation: { type: 'auth', action: 'create_connection' } }, { account, environment: env });
+        await other.success();
+
+        const res = await api.fetch('/api/v1/logs/operations', {
+            method: 'POST',
+            query: { env: 'dev' },
+            token: apiKey.secret,
+            body: { limit: 10, ids: [running.id, finished.id] }
+        });
+
+        isSuccess(res.json);
+        expect(res.res.status).toBe(200);
+        expect(res.json.data.map((op) => [op.id, op.state]).sort()).toStrictEqual(
+            [
+                [running.id, 'running'],
+                [finished.id, 'failed']
+            ].sort()
+        );
+    });
+
     it('should accept every type it offers at once', async () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
         const res = await api.fetch('/api/v1/logs/operations', {

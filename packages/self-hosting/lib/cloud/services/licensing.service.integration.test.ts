@@ -77,6 +77,25 @@ describe('issueLicense', () => {
         expect((await getActiveLicense(db, { installationId: row.id })).unwrap()).toStrictEqual(license);
     });
 
+    it('puts the billable connections of the installation in the license, and leaves them out when it has none', async () => {
+        const customer = (await createCustomer(db, { name: 'customer-billed' })).unwrap();
+        const billableConnections = { tag: 'organization_id', skip: { tag: 'billing_status', values: ['dev', 'trial'] } };
+        const billed = (
+            await createInstallation(db, { customerId: customer.id, name: 'billed', mode: 'byoc', stage: 'production', billableConnections })
+        ).unwrap();
+        const unbilled = await installation('unbilled');
+
+        const { license: billedEnvelope } = (await issueLicense(db, { installation: billed, signer, expiresAt, graceUntil })).unwrap();
+        const { license: unbilledEnvelope } = (await issueLicense(db, { installation: unbilled, signer, expiresAt, graceUntil })).unwrap();
+
+        const billedLicense = (await verifyLicense(billedEnvelope, signer.publicKeyPem)).unwrap();
+        expect(billedLicense).toMatchObject({ installation_id: billed.uuid, name: 'billed', telemetry: true });
+        expect(billedLicense.billable_connections).toStrictEqual(billableConnections);
+        const unbilledLicense = (await verifyLicense(unbilledEnvelope, signer.publicKeyPem)).unwrap();
+        expect(unbilledLicense).toMatchObject({ installation_id: unbilled.uuid, name: 'unbilled' });
+        expect(unbilledLicense).not.toHaveProperty('billable_connections');
+    });
+
     it('issued again, replaces the active license and keeps the previous row inactive', async () => {
         const row = await installation('renew');
         const { license: first } = (await issueLicense(db, { installation: row, signer, expiresAt, graceUntil })).unwrap();

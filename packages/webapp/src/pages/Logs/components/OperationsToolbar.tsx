@@ -9,6 +9,7 @@ import { FilterTrigger } from '@/components/ui/FilterTrigger';
 import { useSearchQueryState } from '@/hooks/useSearchQueryState';
 import { globalEnv } from '@/utils/env';
 import { freeze, roundDuration } from '@/utils/timeRange';
+import { cn } from '@/utils/utils';
 import { usePrefetchSearchFilters } from '../../../hooks/useLogs';
 import { useStore } from '../../../store';
 import { track } from '../../../utils/analytics';
@@ -20,6 +21,7 @@ import { CopyRangeLink } from './CopyRangeLink';
 import { MoreFilters } from './MoreFilters';
 import { OperationStatus } from './OperationStatus';
 import { RemoteFilterMenu } from './RemoteFilterMenu';
+import { useToolbarRows } from './useToolbarRows';
 
 import type { LogsState, LogsType } from '../constants';
 import type { MoreFilter } from './MoreFilters';
@@ -38,7 +40,7 @@ const statusMenuOptions: FilterMenuOption[] = statusOptions.map((option) => ({
 
 const typeMenuOptions: FilterMenuOption[] = typesOptions.map((option) => ({ value: option.value, label: option.label, children: option.children }));
 
-const LogsSearch: React.FC = () => {
+const LogsSearch: React.FC<{ containerRef: React.Ref<HTMLDivElement>; fullWidth: boolean }> = ({ containerRef, fullWidth }) => {
     const [search, setSearch] = useSearchQueryState();
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -59,7 +61,7 @@ const LogsSearch: React.FC = () => {
     }, []);
 
     return (
-        <div className="max-w-64 min-w-40 grow basis-40">
+        <div ref={containerRef} className={cn('min-w-40 grow', fullWidth ? 'order-1' : 'w-40 max-w-64')}>
             <InputGroup size="sm">
                 <InputGroupAddon>
                     <Search />
@@ -96,6 +98,7 @@ export const OperationsToolbar: React.FC<{ count: React.ReactNode }> = ({ count 
     const filters = useLogsFilters();
     const prefetch = usePrefetchSearchFilters(useStore((state) => state.env));
     const [openFacet, setOpenFacet] = useState<FacetKey | null>(null);
+    const { twoRows, toolbarRef, searchRef, filtersRef, controlsRef } = useToolbarRows();
 
     const facetProps = (key: FacetKey) => ({
         open: openFacet === key,
@@ -163,87 +166,89 @@ export const OperationsToolbar: React.FC<{ count: React.ReactNode }> = ({ count 
     };
 
     return (
-        <div className="flex flex-wrap items-center gap-1.5">
-            <LogsSearch />
-            <FilterMenu
-                label="Status"
-                trigger={
-                    <FilterTrigger
-                        label="Status"
-                        count={filters.states.length}
-                        selectedLabel={statusOptions.find((option) => option.value === filters.states[0])?.label}
-                    />
-                }
-                {...facetProps('status')}
-                options={statusMenuOptions}
-                selected={filters.states}
-                onToggle={(value) => setStates(toggled(filters.states, value as LogsState))}
-                onClear={() => setStates([])}
-            />
-            <FilterMenu
-                label="Type"
-                trigger={
-                    <FilterTrigger label="Type" count={filters.types.length} selectedLabel={filters.types[0] && typeLabel(filters.types[0], typesOptions)} />
-                }
-                {...facetProps('type')}
-                options={typeMenuOptions}
-                selected={filters.types}
-                checkState={typeCheckState}
-                onToggle={toggleType}
-                onClear={() => setTypes([])}
-            />
-            <RemoteFilterMenu
-                label="Integration"
-                category="integration"
-                selected={filters.integrations}
-                onChange={tracked('integration', filters.setIntegrations)}
-                trigger={
-                    <FilterTrigger
-                        label="Integration"
-                        count={filters.integrations.length}
-                        selectedLabel={filters.integrations[0]}
-                        onPointerEnter={() => prefetch('integration')}
-                        onFocus={() => prefetch('integration')}
-                    />
-                }
-                {...facetProps('integration')}
-            />
-            <MoreFilters filters={moreFilters} />
-            <TimeRangePicker
-                value={filters.range}
-                onChange={onRangeChange}
-                presets={logsTimeRangePresets}
-                retentionDays={globalEnv.logsRetentionDays}
-                noun="Logs"
-            />
-            <CopyRangeLink range={filters.range} presets={logsTimeRangePresets} />
-            {anyFilter && (
-                <div className="px-1">
-                    <LinkButton tone="accent" size="sm" onClick={clearAll}>
-                        Clear filters
-                    </LinkButton>
-                </div>
-            )}
-            <div className="ml-auto flex items-center gap-2 whitespace-nowrap type-text-regular-xs text-text-secondary tabular-nums">
-                {!search && (
-                    <>
-                        <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={toggleLive}
-                            title={
-                                filters.isLive
-                                    ? 'Showing new operations as they arrive. Click to pause.'
-                                    : 'Paused. Click to show new operations as they arrive.'
-                            }
-                        >
-                            <StatusIndicator tone={filters.isLive ? 'success' : 'muted'} pulse={filters.isLive}>
-                                {filters.isLive ? 'Live' : 'Paused'}
-                            </StatusIndicator>
-                        </Button>
-                    </>
+        <div ref={toolbarRef} className="flex flex-wrap items-center gap-x-1.5 gap-y-2">
+            <LogsSearch containerRef={searchRef} fullWidth={twoRows} />
+            <div ref={filtersRef} className={cn('flex flex-wrap items-center gap-1.5', twoRows && 'order-3 basis-full')}>
+                <FilterMenu
+                    label="Status"
+                    trigger={
+                        <FilterTrigger
+                            label="Status"
+                            count={filters.states.length}
+                            selectedLabel={statusOptions.find((option) => option.value === filters.states[0])?.label}
+                        />
+                    }
+                    {...facetProps('status')}
+                    options={statusMenuOptions}
+                    selected={filters.states}
+                    onToggle={(value) => setStates(toggled(filters.states, value as LogsState))}
+                    onClear={() => setStates([])}
+                />
+                <FilterMenu
+                    label="Type"
+                    trigger={
+                        <FilterTrigger
+                            label="Type"
+                            count={filters.types.length}
+                            selectedLabel={filters.types[0] && typeLabel(filters.types[0], typesOptions)}
+                        />
+                    }
+                    {...facetProps('type')}
+                    options={typeMenuOptions}
+                    selected={filters.types}
+                    checkState={typeCheckState}
+                    onToggle={toggleType}
+                    onClear={() => setTypes([])}
+                />
+                <RemoteFilterMenu
+                    label="Integration"
+                    category="integration"
+                    selected={filters.integrations}
+                    onChange={tracked('integration', filters.setIntegrations)}
+                    trigger={
+                        <FilterTrigger
+                            label="Integration"
+                            count={filters.integrations.length}
+                            selectedLabel={filters.integrations[0]}
+                            onPointerEnter={() => prefetch('integration')}
+                            onFocus={() => prefetch('integration')}
+                        />
+                    }
+                    {...facetProps('integration')}
+                />
+                <MoreFilters filters={moreFilters} />
+                {anyFilter && (
+                    <div className="px-1">
+                        <LinkButton tone="accent" size="sm" onClick={clearAll}>
+                            Clear filters
+                        </LinkButton>
+                    </div>
                 )}
-                {count}
+            </div>
+            <div ref={controlsRef} className={cn('ml-auto flex shrink-0 items-center gap-1.5 pl-1.5', twoRows && 'order-2')}>
+                {count && <span className="pr-1.5 whitespace-nowrap type-text-regular-xs text-text-secondary tabular-nums">{count}</span>}
+                <TimeRangePicker
+                    value={filters.range}
+                    onChange={onRangeChange}
+                    presets={logsTimeRangePresets}
+                    retentionDays={globalEnv.logsRetentionDays}
+                    noun="Logs"
+                />
+                {!search && (
+                    <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={toggleLive}
+                        title={
+                            filters.isLive ? 'Showing new operations as they arrive. Click to pause.' : 'Paused. Click to show new operations as they arrive.'
+                        }
+                    >
+                        <StatusIndicator tone={filters.isLive ? 'success' : 'muted'} pulse={filters.isLive}>
+                            {filters.isLive ? 'Live' : 'Paused'}
+                        </StatusIndicator>
+                    </Button>
+                )}
+                <CopyRangeLink range={filters.range} presets={logsTimeRangePresets} />
             </div>
         </div>
     );

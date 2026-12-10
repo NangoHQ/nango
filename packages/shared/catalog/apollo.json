@@ -4129,7 +4129,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apollo/syncs/accounts/fb43171d61e367645ba6480840305da62dc716aab69d1e11e931d05e67af28f7.cjs",
+                "ts": "templates-zero/apollo/syncs/accounts/fb43171d61e367645ba6480840305da62dc716aab69d1e11e931d05e67af28f7.ts"
+            }
         },
         {
             "type": "sync",
@@ -4267,7 +4271,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apollo/syncs/contacts/9a9a72a71e88fb19bf80a31a498fe56d4b7359010377787197e9031f5bfabb21.cjs",
+                "ts": "templates-zero/apollo/syncs/contacts/9a9a72a71e88fb19bf80a31a498fe56d4b7359010377787197e9031f5bfabb21.ts"
+            }
         },
         {
             "type": "sync",
@@ -4329,7 +4337,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apollo/syncs/opportunities/2cce1d0ffac3c2ee91a9c80a211f6befb687fe9024d59fec291116169262dcd1.cjs",
+                "ts": "templates-zero/apollo/syncs/opportunities/2cce1d0ffac3c2ee91a9c80a211f6befb687fe9024d59fec291116169262dcd1.ts"
+            }
         },
         {
             "type": "sync",
@@ -4418,7 +4430,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apollo/syncs/organization-search/e90fb4f18fbc801cdc6d8e7c83bc05e982166a2da23f15aa470ecf2876a0b704.cjs",
+                "ts": "templates-zero/apollo/syncs/organization-search/e90fb4f18fbc801cdc6d8e7c83bc05e982166a2da23f15aa470ecf2876a0b704.ts"
+            }
         },
         {
             "type": "sync",
@@ -4525,7 +4541,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apollo/syncs/sequences/f349e3f7987d63a6e7e4fb8928e287049dd8cf6a82226b212061693f9afd1eb1.cjs",
+                "ts": "templates-zero/apollo/syncs/sequences/f349e3f7987d63a6e7e4fb8928e287049dd8cf6a82226b212061693f9afd1eb1.ts"
+            }
         },
         {
             "type": "sync",
@@ -4629,7 +4649,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/apollo/syncs/tasks/a37cd42b435cab669251eb4d96d141d353d576be0cc8c8041ceda9aa750af04d.cjs",
+                "ts": "templates-zero/apollo/syncs/tasks/a37cd42b435cab669251eb4d96d141d353d576be0cc8c8041ceda9aa750af04d.ts"
+            }
         }
     ],
     "onEventScripts": {

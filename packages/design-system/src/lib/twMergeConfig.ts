@@ -10,6 +10,7 @@
  * skipping dedup:
  *
  * - `text-ds-*`     → font-size       (not colour — avoids conflict with `text-*`)
+ * - `type-*`        → font-size       (unlayered, so without dedup they beat any later size override)
  * - `font-ds-*`     → font-weight     (not font-family — avoids conflict with `font-sans`)
  * - `border-ds-*`, `border-{side}-ds-*` → border-width
  * - `rounded-ds-*`, `rounded-{side}-ds-*`, `rounded-{corner}-ds-*` → border-radius
@@ -26,7 +27,19 @@ const RADII = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', 'full'];
 export const dsTwMergeConfig = {
     extend: {
         classGroups: {
-            'font-size': [{ 'text-ds': ['3xs', '2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] }],
+            'font-size': [
+                {
+                    'text-ds': ['3xs', '2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'],
+                    type: [
+                        {
+                            text: ['regular-xs', 'regular-sm', 'regular-md', 'medium-xs', 'medium-sm', 'medium-md'],
+                            label: ['xxs', 'xs', 'sm', 'md', 'lg'],
+                            heading: ['sm', 'md', 'lg'],
+                            code: ['regular-xs', 'regular-sm', 'medium-xs', 'medium-sm', 'medium-md']
+                        }
+                    ]
+                }
+            ],
             'font-weight': [{ 'font-ds': ['regular', 'medium', 'semibold', 'bold'] }],
             'border-w': [{ 'border-ds': BORDER_WIDTHS }],
             'border-w-x': [{ 'border-x-ds': BORDER_WIDTHS }],

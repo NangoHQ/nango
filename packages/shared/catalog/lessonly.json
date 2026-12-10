@@ -222,7 +222,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lessonly/syncs/sync-assignments/c7a3998b4d59e761b5f83d531bb5a6f0f6484e45b276ee54df9ccf61710a82e0.cjs",
+                "ts": "templates-zero/lessonly/syncs/sync-assignments/c7a3998b4d59e761b5f83d531bb5a6f0f6484e45b276ee54df9ccf61710a82e0.ts"
+            }
         },
         {
             "type": "sync",
@@ -278,7 +282,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lessonly/syncs/sync-group-assignments/e94c3dc529a5066f4fc20b998498799f22c273b4dc51e6d43c827a5f23d8d01a.cjs",
+                "ts": "templates-zero/lessonly/syncs/sync-group-assignments/e94c3dc529a5066f4fc20b998498799f22c273b4dc51e6d43c827a5f23d8d01a.ts"
+            }
         },
         {
             "type": "sync",
@@ -360,7 +368,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lessonly/syncs/sync-groups/28edc811de3526fc7969e79e31d7fdde49dc7c91d8d5e2de23535cd2bcb30078.cjs",
+                "ts": "templates-zero/lessonly/syncs/sync-groups/28edc811de3526fc7969e79e31d7fdde49dc7c91d8d5e2de23535cd2bcb30078.ts"
+            }
         },
         {
             "type": "sync",
@@ -493,7 +505,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lessonly/syncs/sync-lessons/f004c97d69197256f8ce1f875b7ad462aa0d63b2a0c247dba20c04f2932b0a4a.cjs",
+                "ts": "templates-zero/lessonly/syncs/sync-lessons/f004c97d69197256f8ce1f875b7ad462aa0d63b2a0c247dba20c04f2932b0a4a.ts"
+            }
         },
         {
             "type": "sync",
@@ -648,7 +664,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lessonly/syncs/sync-path-assignments/b1bc5663cf47c6a1996680be05860b539054f3f7e45b5d4428a6ad14105e9667.cjs",
+                "ts": "templates-zero/lessonly/syncs/sync-path-assignments/b1bc5663cf47c6a1996680be05860b539054f3f7e45b5d4428a6ad14105e9667.ts"
+            }
         },
         {
             "type": "sync",
@@ -802,7 +822,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/lessonly/syncs/sync-paths/8be249294b07ab217098749f8344274e1d61bf05240c9a239c85a5ecfd48e04e.cjs",
+                "ts": "templates-zero/lessonly/syncs/sync-paths/8be249294b07ab217098749f8344274e1d61bf05240c9a239c85a5ecfd48e04e.ts"
+            }
         },
         {
             "type": "sync",
@@ -846,7 +870,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/lessonly/syncs/sync-tags/42d3236cee70d3dce1ecf668d051096502d1359750eccde84909d923e84fa139.cjs",
+                "ts": "templates-zero/lessonly/syncs/sync-tags/42d3236cee70d3dce1ecf668d051096502d1359750eccde84909d923e84fa139.ts"
+            }
         },
         {
             "type": "sync",
@@ -913,7 +941,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lessonly/syncs/sync-user-learning-library-statistics/0849eeddce405bcb39bbe9a8d057e0675b7447bb3846f42061dfcacd877343a5.cjs",
+                "ts": "templates-zero/lessonly/syncs/sync-user-learning-library-statistics/0849eeddce405bcb39bbe9a8d057e0675b7447bb3846f42061dfcacd877343a5.ts"
+            }
         },
         {
             "type": "sync",
@@ -1123,7 +1155,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lessonly/syncs/sync-users/dc9bbfbfd73b5a7f340e0a02657128aae807080660bec5b8b6b18c8ca5f1b132.cjs",
+                "ts": "templates-zero/lessonly/syncs/sync-users/dc9bbfbfd73b5a7f340e0a02657128aae807080660bec5b8b6b18c8ca5f1b132.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -8549,7 +8549,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/tiktok-ads/syncs/ad-groups/8d6d2b676397817a86dc256695f27d0f7df188cab8023222d4491605e8ce8a23.cjs",
+                "ts": "templates-zero/tiktok-ads/syncs/ad-groups/8d6d2b676397817a86dc256695f27d0f7df188cab8023222d4491605e8ce8a23.ts"
+            }
         },
         {
             "type": "sync",
@@ -8630,7 +8634,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tiktok-ads/syncs/ads/1325c7c7179a83495cbfa5c21cb3da07bc7cda76e927b5e099a6dac38ff4cbad.cjs",
+                "ts": "templates-zero/tiktok-ads/syncs/ads/1325c7c7179a83495cbfa5c21cb3da07bc7cda76e927b5e099a6dac38ff4cbad.ts"
+            }
         },
         {
             "type": "sync",
@@ -8693,7 +8701,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/tiktok-ads/syncs/advertisers/89b41864729d6c2e48974bb32ed4f5042a8762e7586cbae78a03039ef9b03ab4.cjs",
+                "ts": "templates-zero/tiktok-ads/syncs/advertisers/89b41864729d6c2e48974bb32ed4f5042a8762e7586cbae78a03039ef9b03ab4.ts"
+            }
         },
         {
             "type": "sync",
@@ -8780,7 +8792,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tiktok-ads/syncs/audiences/4280912247c0604f9fcef919099cc892e09db3f8d02871c86f6c5d5d60a97511.cjs",
+                "ts": "templates-zero/tiktok-ads/syncs/audiences/4280912247c0604f9fcef919099cc892e09db3f8d02871c86f6c5d5d60a97511.ts"
+            }
         },
         {
             "type": "sync",
@@ -8894,7 +8910,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/tiktok-ads/syncs/automated-rules/d1bc81f5faaf28cff4aa8017da0355cb5847a16aa2562be04d0189b3d4e45222.cjs",
+                "ts": "templates-zero/tiktok-ads/syncs/automated-rules/d1bc81f5faaf28cff4aa8017da0355cb5847a16aa2562be04d0189b3d4e45222.ts"
+            }
         },
         {
             "type": "sync",
@@ -8989,7 +9009,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tiktok-ads/syncs/campaigns/95f514942428498fa8d41a37ae5396c7925a2b7e07b0bbbf3610310e97372197.cjs",
+                "ts": "templates-zero/tiktok-ads/syncs/campaigns/95f514942428498fa8d41a37ae5396c7925a2b7e07b0bbbf3610310e97372197.ts"
+            }
         },
         {
             "type": "sync",
@@ -9097,7 +9121,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/tiktok-ads/syncs/catalogs/3add3a650cbfb4481abc390515017e68d8856f1c723fe4655f59b10ac042f827.cjs",
+                "ts": "templates-zero/tiktok-ads/syncs/catalogs/3add3a650cbfb4481abc390515017e68d8856f1c723fe4655f59b10ac042f827.ts"
+            }
         },
         {
             "type": "sync",
@@ -9182,7 +9210,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tiktok-ads/syncs/creative-assets/cbfca77b4249b170bd4d055792b01f5d264f9350f1ecc0c95b56f37553a02a21.cjs",
+                "ts": "templates-zero/tiktok-ads/syncs/creative-assets/cbfca77b4249b170bd4d055792b01f5d264f9350f1ecc0c95b56f37553a02a21.ts"
+            }
         },
         {
             "type": "sync",
@@ -9248,7 +9280,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/tiktok-ads/syncs/pixels/7ecadee58d8bda6f1421dd032e4b04da50407c0e4c25e87623769127e8456ce2.cjs",
+                "ts": "templates-zero/tiktok-ads/syncs/pixels/7ecadee58d8bda6f1421dd032e4b04da50407c0e4c25e87623769127e8456ce2.ts"
+            }
         },
         {
             "type": "sync",
@@ -9344,7 +9380,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tiktok-ads/syncs/reports/6f7f44c859dd8884db7335cce6849f0d1a06ab8c39a6b7f3897854ebcdfe47ca.cjs",
+                "ts": "templates-zero/tiktok-ads/syncs/reports/6f7f44c859dd8884db7335cce6849f0d1a06ab8c39a6b7f3897854ebcdfe47ca.ts"
+            }
         }
     ],
     "onEventScripts": {

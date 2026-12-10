@@ -487,7 +487,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tiktok-accounts/syncs/comments/d720645790821ee3617c7615125782be78c003b4d2d32eb4bb4c8415abdff9be.cjs",
+                "ts": "templates-zero/tiktok-accounts/syncs/comments/d720645790821ee3617c7615125782be78c003b4d2d32eb4bb4c8415abdff9be.ts"
+            }
         },
         {
             "type": "sync",
@@ -564,7 +568,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tiktok-accounts/syncs/identities/753cebe5196e41f583e7fb51db50da5b4293e5c7405a19480712d23da87c5e8b.cjs",
+                "ts": "templates-zero/tiktok-accounts/syncs/identities/753cebe5196e41f583e7fb51db50da5b4293e5c7405a19480712d23da87c5e8b.ts"
+            }
         }
     ],
     "onEventScripts": {

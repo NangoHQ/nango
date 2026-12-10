@@ -1,0 +1,42 @@
+---
+title: 'Nicky - How do I link my account?'
+sidebarTitle: 'Nicky'
+---
+
+## Overview
+
+To authenticate with Nicky, you need:
+
+1. **API Key** — a Nicky API key.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Nicky account. You can create one for free at [pay.nicky.me](https://pay.nicky.me).
+- A confirmed email address and accepted Terms of Service and Privacy Policy. Until both are done, Nicky rejects the API key with `401 Unauthorized`.
+
+### Step 1: Generate an API key
+
+1. Sign in to [Nicky](https://pay.nicky.me) and go to **Settings** -> **API**.
+2. Click **Generate new API Key**.
+
+<img src="/api-integrations/nicky/api_settings_generate.png" alt="API tab in Nicky settings with the Generate new API Key button highlighted"/>
+
+3. In the **Generate New API KEY** dialog, review the **INTEGRATOR** key permissions and click **Generate**.
+
+<img src="/api-integrations/nicky/generate_api_key_dialog.png" alt="Generate New API KEY dialog in Nicky with the INTEGRATOR API type, its permissions and the Generate button"/>
+
+4. Click the copy button to copy the API key. Nicky shows it only once, so store it in a safe place.
+
+<img src="/api-integrations/nicky/api_key_created.png" alt="API KEY dialog in Nicky with the copy button highlighted"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Nicky.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/nicky/form.png" alt="Nicky connection form in the Nango Connect UI with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Nicky.

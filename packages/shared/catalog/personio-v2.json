@@ -136,7 +136,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-absence-periods/71afa91cbb7c29addd8e4ee6a5758ef1e947f7b4ce4a7d1b1c1e86c67529c750.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-absence-periods/71afa91cbb7c29addd8e4ee6a5758ef1e947f7b4ce4a7d1b1c1e86c67529c750.ts"
+            }
         },
         {
             "type": "sync",
@@ -193,7 +197,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-absence-types/5de138674c79ad1c43842fde7f01145c7ca4c9d4db1dc79b42eb46d1a87014d9.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-absence-types/5de138674c79ad1c43842fde7f01145c7ca4c9d4db1dc79b42eb46d1a87014d9.ts"
+            }
         },
         {
             "type": "sync",
@@ -412,7 +420,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-applications/8db766470cd311420528498b5b8b3a9c53efd081942cb54c5ec7bf9b9c133099.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-applications/8db766470cd311420528498b5b8b3a9c53efd081942cb54c5ec7bf9b9c133099.ts"
+            }
         },
         {
             "type": "sync",
@@ -552,7 +564,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-attendance-periods/1810a5415d9ecb6855fe1a94165b14414502c37f8245cdae88fae4ac9cebda0b.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-attendance-periods/1810a5415d9ecb6855fe1a94165b14414502c37f8245cdae88fae4ac9cebda0b.ts"
+            }
         },
         {
             "type": "sync",
@@ -683,7 +699,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-candidates/b72e2b0bbe046b97a5855740a6f5c4b48113dc33846ccaadb8114bdb79137682.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-candidates/b72e2b0bbe046b97a5855740a6f5c4b48113dc33846ccaadb8114bdb79137682.ts"
+            }
         },
         {
             "type": "sync",
@@ -740,7 +760,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-compensation-types/31890e8e25099b2f5a1829c17d4081bd88b789fba0198a01d3dfcd506900819b.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-compensation-types/31890e8e25099b2f5a1829c17d4081bd88b789fba0198a01d3dfcd506900819b.ts"
+            }
         },
         {
             "type": "sync",
@@ -838,7 +862,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-compensations/af294005cf2c0f5c1eca5d57dd039bdbde226f0e6d8e0264f5ee56f18fd32448.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-compensations/af294005cf2c0f5c1eca5d57dd039bdbde226f0e6d8e0264f5ee56f18fd32448.ts"
+            }
         },
         {
             "type": "sync",
@@ -884,7 +912,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-cost-centers/ceeea3921b57b552e49c49b7f7fdf45ee6b2da5fad0989d563f4363856aec776.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-cost-centers/ceeea3921b57b552e49c49b7f7fdf45ee6b2da5fad0989d563f4363856aec776.ts"
+            }
         },
         {
             "type": "sync",
@@ -979,7 +1011,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-documents/6d17210ee42ccce92ab96956b5ee5773bbda0a5974bc56d615754886adba820e.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-documents/6d17210ee42ccce92ab96956b5ee5773bbda0a5974bc56d615754886adba820e.ts"
+            }
         },
         {
             "type": "sync",
@@ -1170,7 +1206,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-employments/01c2b780b209d25c1f22a0df27ed1c51bc929e7bac17e92f9b45f28ef398e5aa.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-employments/01c2b780b209d25c1f22a0df27ed1c51bc929e7bac17e92f9b45f28ef398e5aa.ts"
+            }
         },
         {
             "type": "sync",
@@ -1269,7 +1309,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-job-categories/fe3f25f6ad15ecd4ca936c81cfb00440ee91bb3731bed60839df3937ca6df0d3.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-job-categories/fe3f25f6ad15ecd4ca936c81cfb00440ee91bb3731bed60839df3937ca6df0d3.ts"
+            }
         },
         {
             "type": "sync",
@@ -1402,7 +1446,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-jobs/4cc476a2d2fbda3f2bf1d67110338765aec7255aa595b60d98ebdc31cafb80c7.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-jobs/4cc476a2d2fbda3f2bf1d67110338765aec7255aa595b60d98ebdc31cafb80c7.ts"
+            }
         },
         {
             "type": "sync",
@@ -1731,7 +1779,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-legal-entities/f2cacfc8c0478bcd5eddf1258301f31c9d9a3ab19412becf49b2073d79d6bc6b.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-legal-entities/f2cacfc8c0478bcd5eddf1258301f31c9d9a3ab19412becf49b2073d79d6bc6b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1834,7 +1886,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-org-units/1bb88cce2a60e62f9c99eb4105dc6239e1c42dd8c55d25f4be8ba723dbca858e.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-org-units/1bb88cce2a60e62f9c99eb4105dc6239e1c42dd8c55d25f4be8ba723dbca858e.ts"
+            }
         },
         {
             "type": "sync",
@@ -1986,7 +2042,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-persons/f4e1aa930c477a1f67e8c6fe3886f99159161b2855d6affad243006706921716.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-persons/f4e1aa930c477a1f67e8c6fe3886f99159161b2855d6affad243006706921716.ts"
+            }
         },
         {
             "type": "sync",
@@ -2037,7 +2097,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-project-members/d431681c03ed5fd5afac39e04af3303db8ff01cef8a90a3454a863be869f804e.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-project-members/d431681c03ed5fd5afac39e04af3303db8ff01cef8a90a3454a863be869f804e.ts"
+            }
         },
         {
             "type": "sync",
@@ -2178,7 +2242,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-projects/39cb9d6d27147254112ffa7fbaa547a54ccd216c1fac9bb013beb264a7cda51b.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-projects/39cb9d6d27147254112ffa7fbaa547a54ccd216c1fac9bb013beb264a7cda51b.ts"
+            }
         },
         {
             "type": "sync",
@@ -2310,7 +2378,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-recruiting-jobs/39333e2d542d598b0729e816e9a98f239986c4afa6767dd6c36fd452d08e6384.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-recruiting-jobs/39333e2d542d598b0729e816e9a98f239986c4afa6767dd6c36fd452d08e6384.ts"
+            }
         },
         {
             "type": "sync",
@@ -2403,7 +2475,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-report-attributes/0cd3cf1bbffabde4fe5510f53e22d6a1046671e0cf5181069e1da44be554f153.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-report-attributes/0cd3cf1bbffabde4fe5510f53e22d6a1046671e0cf5181069e1da44be554f153.ts"
+            }
         },
         {
             "type": "sync",
@@ -2534,7 +2610,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-reports/a36154545eaed2cb3485bf1046c3bdc0770995d5bd9338020c1224121ef1c5e8.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-reports/a36154545eaed2cb3485bf1046c3bdc0770995d5bd9338020c1224121ef1c5e8.ts"
+            }
         },
         {
             "type": "sync",
@@ -2607,7 +2687,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-salary-bands/209c7c8e905f5e0bb1776e11f36d1c8c798bb95c18d072c97ca6fbf573987165.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-salary-bands/209c7c8e905f5e0bb1776e11f36d1c8c798bb95c18d072c97ca6fbf573987165.ts"
+            }
         },
         {
             "type": "sync",
@@ -2696,7 +2780,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-webhooks/18385bcb2b3fff810aebfad150d4748afb859a4857cb7bf99ef16be3ba8cda7d.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-webhooks/18385bcb2b3fff810aebfad150d4748afb859a4857cb7bf99ef16be3ba8cda7d.ts"
+            }
         },
         {
             "type": "sync",
@@ -2742,7 +2830,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/personio-v2/syncs/sync-workplaces/ff7df6424f75b25d4cb3a6f75d7fef1f9b7f2956bc8440927eb02ce101ac0d21.cjs",
+                "ts": "templates-zero/personio-v2/syncs/sync-workplaces/ff7df6424f75b25d4cb3a6f75d7fef1f9b7f2956bc8440927eb02ce101ac0d21.ts"
+            }
         }
     ],
     "onEventScripts": {

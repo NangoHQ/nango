@@ -21,11 +21,13 @@ import {
 
 import { OpenAIIcon } from '@/assets/OpenAIIcon';
 import { PromptCard } from '@/components/patterns/PromptCard';
+import { agentPlaygroundAvailability } from '@/hooks/useCanUseAgentPlayground';
 import { useListIntegrations } from '@/hooks/useIntegration';
 import { useMeta } from '@/hooks/useMeta';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useUser } from '@/hooks/useUser';
 import DashboardLayout from '@/layout/DashboardLayout';
+import { returnsToGettingStarted, returnToGettingStartedState } from '@/pages/GettingStarted/returnToGettingStarted';
 import { useStore } from '@/store';
 import { deleteAgentPlaygroundChat, openAgentPlaygroundChat, saveAgentPlaygroundChat } from '@/store/agentPlaygroundChat';
 import { analyticsSessionHeaders, track } from '@/utils/analytics';
@@ -36,6 +38,7 @@ import { describeChatError } from './chatError';
 import { HeroIllustration } from './components/HeroIllustration';
 import { IntegrationSetupNotice } from './components/IntegrationSetupNotice';
 import { Markdown } from './components/Markdown';
+import { PlaygroundBlocked } from './components/PlaygroundBlocked';
 import { SessionNotice } from './components/SessionNotice';
 import { ToolCallCard } from './components/ToolCallCard';
 import { ToolCallGroup } from './components/ToolCallGroup';
@@ -69,26 +72,22 @@ export const AgentPlayground: React.FC = () => {
     useEffect(() => {
         if (readPlaygroundDraft(location.state) !== undefined) {
             // Clears the draft, so a reload doesn't open another new chat with it.
-            void navigate(location.pathname + location.search, { replace: true, state: null });
+            void navigate(location.pathname + location.search, {
+                replace: true,
+                state: returnsToGettingStarted(location.state) ? returnToGettingStartedState() : null
+            });
         }
     }, [location, navigate]);
 
     if (!meta) {
         return null;
     }
-    if (!meta.data.agentPlayground) {
-        return (
-            <DashboardLayout>
-                <p className="text-text-secondary">The Agent Playground is not enabled for this account.</p>
-            </DashboardLayout>
-        );
+    const availability = agentPlaygroundAvailability(meta.data.agentPlayground);
+    if (availability !== 'enabled') {
+        return <PlaygroundBlocked reason={availability} />;
     }
     if (!can('environment:agent_sessions:write')) {
-        return (
-            <DashboardLayout>
-                <p className="text-text-secondary">{`Your role can't use the Agent Playground in this environment.`}</p>
-            </DashboardLayout>
-        );
+        return <PlaygroundBlocked reason="role" />;
     }
 
     return (

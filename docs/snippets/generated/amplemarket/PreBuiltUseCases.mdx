@@ -1,3 +1,74 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-accounts` | Make Prospect Hub account identities, websites, ownership, and latest contact and engagement instants available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calls` | Make call outcomes, contact and task references, recording references, and transcripts available as records. Excludes never-connected calls and dropped or canceled Parallel Dialer legs without logged outcomes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make contact identities, profiles, company information, phone metadata, ownership, and CRM references available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-domain-exclusions` | Make excluded domain records, their sources, added instants, and native exclusion reasons available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-email-exclusions` | Make excluded email records, their sources, added instants, and exclusion reasons available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-openings` | Job opening records for a configured company, including descriptions, original salary text, classifications and observation times. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lead-list-entries` | Lead-list membership records with person references, contact fields, custom lead data and validation results. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lead-lists` | Lead-list metadata available to the connected account, including ownership, sharing, visibility and processing status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-mailboxes` | Mailbox inventory with owner, provider, connection state and configured daily sending limit. | [Sync](/guides/syncs/sync-functions) |
+| `sync-personas` | Personas available to the connected account, with their names and enabled state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sequences` | Sales sequence metadata, including lifecycle state, priority, tags, creator and dynamic lead-data keys used by active stages. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Tasks assigned to users visible to the connection, including task state, due and finish instants, associated contact and sequence context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-territories` | Territory identifiers and names visible to the connected account. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Account-user inventory including role, active state, mailbox references and LinkedIn connection indicator. | [Sync](/guides/syncs/sync-functions) |
+| `add-lead-to-lead-list` | Add one lead to an existing lead list using the list's enrichment, validation and reveal settings. | [Tool](/guides/tools/customize-tools) |
+| `add-lead-to-sequence` | Enroll one lead into a sequence with optional dynamic data, safety-check overrides, mailbox distribution and Salesforce account routing. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-leads-to-lead-list` | Add up to 1,000 leads to one existing lead list and return honest aggregate processing and addition counts. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-leads-to-sequence` | Enroll up to 100 leads into one sequence, preserving sender distribution, per-lead safety overrides, dynamic data and Salesforce routing. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-domain-exclusions` | Create exclusions for up to 100 domains in one native request and return the provider's domain-keyed outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-email-exclusions` | Create exclusions for up to 100 email addresses in one native request and return actual address-keyed outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-domain-exclusions` | Delete removable exclusions for up to 100 domains in one native request, preserving the provider's per-domain outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-email-exclusions` | Delete removable exclusions for up to 100 email addresses in one native request and return actual address-keyed outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-enrich-companies` | Submit up to 100 company identifiers for asynchronous enrichment and return the request identity and current state, without waiting for every enrichment to finish. | [Tool](/guides/tools/customize-tools) |
+| `batch-enrich-people` | Submit up to 100 person identities for asynchronous enrichment and optional contact-data reveals. Return the request identity and state rather than waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-contacts` | Retrieve the contact profiles returned for up to 20 known contact IDs in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-validate-emails` | Submit up to 100 email addresses for asynchronous deliverability validation and return a request receipt. This can consume email-validation credits. | [Tool](/guides/tools/customize-tools) |
+| `cancel-company-enrichment-request` | Request cancellation of remaining work in a company enrichment request. Already-produced results are not rolled back by this tool. | [Tool](/guides/tools/customize-tools) |
+| `cancel-email-validation-request` | Request cancellation of unfinished email validation work without attempting to reverse completed verdicts or credit charges. | [Tool](/guides/tools/customize-tools) |
+| `cancel-person-enrichment-request` | Request cancellation of remaining work in a person enrichment request and return the provider's resulting state. | [Tool](/guides/tools/customize-tools) |
+| `complete-task` | Mark a task complete, optionally also marking its associated lead completed. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact with profile fields, optional user-uploaded phone numbers, ownership, and Prospect Hub account association hints. | [Tool](/guides/tools/customize-tools) |
+| `create-domain-exclusion` | Create an exclusion for one domain, returning the provider's creation outcome without modifying the underlying company or contact records. | [Tool](/guides/tools/customize-tools) |
+| `create-email-exclusion` | Create an exclusion for one email address and return its native outcome, without deleting or modifying the contact itself. | [Tool](/guides/tools/customize-tools) |
+| `create-lead-list` | Create a lead list with initial leads and explicit owner, sharing and enrichment choices. Return its identity and processing status without waiting for enrichment. | [Tool](/guides/tools/customize-tools) |
+| `delete-domain-exclusion` | Delete one domain exclusion where the provider permits removal. This removes exclusion protection, not the domain's account or contacts. | [Tool](/guides/tools/customize-tools) |
+| `delete-email-exclusion` | Delete a removable exclusion for one email address, leaving its contact record intact. Removing protection can permit future outreach where no other exclusions apply. | [Tool](/guides/tools/customize-tools) |
+| `download-call-recording` | Download an available native Amplemarket call recording as exact audio bytes encoded for JSON transport. | [Tool](/guides/tools/customize-tools) |
+| `enrich-company` | Find an enriched company profile using its domain, LinkedIn URL, or both. | [Tool](/guides/tools/customize-tools) |
+| `enrich-person` | Match and enrich one person by email, LinkedIn URL, or name plus company, optionally revealing email and phone numbers. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get a Prospect Hub account's profile, ownership, engagement, CRM references, insights, opportunities, and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `get-account-info` | Get the identity and name of the organization associated with the connection, not a Prospect Hub account. | [Tool](/guides/tools/customize-tools) |
+| `get-company-enrichment-request` | Get a company enrichment request's current state and one page of individual company results. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a contact's profile, phone and CRM data, and recent activity by a known contact ID or email address. | [Tool](/guides/tools/customize-tools) |
+| `get-email-validation-request` | Get an email-validation request's current state and one page of deliverability verdicts. | [Tool](/guides/tools/customize-tools) |
+| `get-job-opening` | Get a job opening's details, including original description, salary and location text. | [Tool](/guides/tools/customize-tools) |
+| `get-lead-list` | Get a lead list's metadata, processing diagnostics, settings and one page of its leads. | [Tool](/guides/tools/customize-tools) |
+| `get-person-enrichment-request` | Get an enrichment request's state and one page of its person outcomes. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List one page of Prospect Hub accounts, optionally filtered by name, domain, owner, or tags. | [Tool](/guides/tools/customize-tools) |
+| `list-call-dispositions` | List available call dispositions and their action values, including actions that can complete tasks when logging calls. | [Tool](/guides/tools/customize-tools) |
+| `list-calls` | List one page of calls newest first, optionally filtered by user, numbers, direction, or start-time bounds. Calls that never connected and dropped or canceled Parallel Dialer legs without a logged outcome are excluded. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List the contacts returned by a name and/or Prospect Hub account filter. The provider documents a single unpaginated collection response. | [Tool](/guides/tools/customize-tools) |
+| `list-domain-exclusions` | List one page of domain exclusions with source, added time, and exclusion reasons, optionally filtered by a domain keyword. | [Tool](/guides/tools/customize-tools) |
+| `list-email-exclusions` | List one page of email exclusions with source, added time, and reasons, optionally filtered by an email keyword. | [Tool](/guides/tools/customize-tools) |
+| `list-job-openings` | List one page of job openings for a company, optionally filtered by role and remote status. | [Tool](/guides/tools/customize-tools) |
+| `list-lead-lists` | List one page of lead-list metadata, optionally selected by owner and processing status. | [Tool](/guides/tools/customize-tools) |
+| `list-mailboxes` | List one page of mailboxes, including status, owner and daily sending limit. | [Tool](/guides/tools/customize-tools) |
+| `list-personas` | List one page of personas by optional name and enabled state. | [Tool](/guides/tools/customize-tools) |
+| `list-sequences` | List one page of sales sequences with sender-independent metadata and dynamic fields used by active stages. | [Tool](/guides/tools/customize-tools) |
+| `list-task-statuses` | Get the supported task status values for filtering tasks. | [Tool](/guides/tools/customize-tools) |
+| `list-task-types` | Get the supported task type values for filtering tasks. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List one page of tasks for an account user, with workflow, contact, sequence and contact-local-hour filters. | [Tool](/guides/tools/customize-tools) |
+| `list-territories` | List one page of territories, optionally matching part of a name. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of account users with role, active state, connected mailboxes and LinkedIn connection indicator. | [Tool](/guides/tools/customize-tools) |
+| `log-call` | Record a completed external call against a user and task. A disposition with action complete also completes the task and associated sequence lead; this does not place a phone call. | [Tool](/guides/tools/customize-tools) |
+| `review-phone-number` | Submit a wrong-number review for a known phone-number record, attributed to an account user. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Find one page of companies using firmographic, investor, funding, hiring, news, traffic and CRM-owner criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-people` | Find one page of people matching prospecting criteria, including employer, role, network, CRM and company-signal filters. | [Tool](/guides/tools/customize-tools) |
+| `skip-task` | Skip one task rather than recording it as completed. | [Tool](/guides/tools/customize-tools) |
+| `update-mailbox-daily-email-limit` | Replace one mailbox's configured daily sending limit without requesting changes to other mailbox properties. | [Tool](/guides/tools/customize-tools) |
+| `validate-email` | Start asynchronous deliverability validation for one email address and return the request ID for checking the result. This does not send email. | [Tool](/guides/tools/customize-tools) |

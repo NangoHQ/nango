@@ -24,12 +24,12 @@ async function expectNoAxeViolations(element: HTMLElement, label: string): Promi
 export async function expectAccessibleInBothThemes(element: HTMLElement): Promise<void> {
     try {
         for (const theme of ['light', 'dark'] as const) {
-            document.documentElement.classList.toggle('dark', theme === 'dark');
+            document.documentElement.dataset['theme'] = theme;
             await expectNoAxeViolations(element, `${theme} theme`);
         }
     } finally {
-        // Always reset the theme class, even if a theme's assertion throws, so the failure
-        // can't leak the `dark` class into later tests in the shared browser page.
-        document.documentElement.classList.remove('dark');
+        // Always reset the theme, even if a theme's assertion throws, so the failure
+        // can't leak dark mode into later tests in the shared browser page.
+        delete document.documentElement.dataset['theme'];
     }
 }

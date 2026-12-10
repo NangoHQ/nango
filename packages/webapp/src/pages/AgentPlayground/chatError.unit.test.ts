@@ -12,7 +12,7 @@ describe('describeChatError', () => {
     it('offers no retry when the feature is off', () => {
         const error = JSON.stringify({ error: { code: 'feature_disabled', message: 'Agent Playground is not enabled for this account' } });
 
-        expect(describeChatError(error)).toEqual({ title: 'The Agent Playground is not enabled for this account.', action: 'none' });
+        expect(describeChatError(error)).toEqual({ title: "The Agent Playground isn't available for your account.", action: 'none' });
     });
 
     it('sends a rejected chat to a new chat', () => {

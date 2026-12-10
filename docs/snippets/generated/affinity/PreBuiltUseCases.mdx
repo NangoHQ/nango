@@ -1,3 +1,77 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-entity-files` | Make account-visible entity file metadata and entity associations available as replicated records, without file bytes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-field-value-changes` | Replicate the historical change records available for one configured field, preserving action and old-versus-new value meaning. | [Sync](/guides/syncs/sync-functions) |
+| `sync-field-values` | Replicate the field value records attached to one configured entity or list entry, with normalized business values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-fields` | Replicate global and list-specific field definitions, value kinds and ranked dropdown choices visible to the connection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-interactions` | Replicate account-visible meetings, calls, chats and email interactions associated with one configured external entity. | [Sync](/guides/syncs/sync-functions) |
+| `sync-list-entries` | Replicate the membership rows and available embedded entity details of one configured list. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lists` | Replicate lists visible to the connection, including available ownership, account visibility and additional user grants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notes` | Make accessible entity-linked notes available as replicated records with content, author, associations, and timestamps. Reply coverage is limited to what the source exposes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-opportunities` | Make accessible opportunities available as replicated deal records with people, organizations, and their visible containing list entry. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organizations` | Make organizations available as replicated records with domains, global status, people, opportunities, and visible memberships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-persons` | Make people available as replicated records including names, email addresses, historical and current organization associations, opportunities, and visible list memberships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reminders` | Make Affinity reminders available as records with content, responsible people, linked entity IDs, due and completion instants, recurrence, and lifecycle state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhook-subscriptions` | Make existing organization webhook subscription configurations available as audit records without creating or renewing notification delivery. | [Sync](/guides/syncs/sync-functions) |
+| `batch-upload-entity-files` | Upload up to 10 files together and attach them to the same entity. | [Tool](/guides/tools/customize-tools) |
+| `create-field` | Create a global field or a field specific to one list. | [Tool](/guides/tools/customize-tools) |
+| `create-field-value` | Create one value record for a field and entity, optionally attached to a list entry. | [Tool](/guides/tools/customize-tools) |
+| `create-interaction` | Log a meeting, call or chat with participants and content; this does not send a message or calendar invitation. | [Tool](/guides/tools/customize-tools) |
+| `create-list` | Create a person, organization or opportunity list with explicit account visibility, ownership and optional user roles. | [Tool](/guides/tools/customize-tools) |
+| `create-list-entry` | Add an existing person or organization to a list by creating a list entry. | [Tool](/guides/tools/customize-tools) |
+| `create-note` | Create a plain-text or HTML note linked to people, organizations, or opportunities, optionally recording its original author and creation time. | [Tool](/guides/tools/customize-tools) |
+| `create-opportunity` | Create a potential deal or sale in one opportunity list, optionally associating people and organizations. | [Tool](/guides/tools/customize-tools) |
+| `create-organization` | Create an organization with a name, optional domain, and associated people. | [Tool](/guides/tools/customize-tools) |
+| `create-person` | Create a person with their name, email addresses, and optional organization associations. | [Tool](/guides/tools/customize-tools) |
+| `create-reminder` | Create a one-time or recurring reminder assigned to an internal person, optionally tagged to one person, organization, or opportunity. | [Tool](/guides/tools/customize-tools) |
+| `delete-field` | Delete a field definition. Associated data may be affected; no restoration guarantee is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-field-value` | Delete one field value record, leaving its field definition and entity intact. | [Tool](/guides/tools/customize-tools) |
+| `delete-interaction` | Delete a logged interaction identified by its ID and type; no restoration guarantee is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-list-entry` | Delete a list membership row without requesting deletion of the underlying entity. | [Tool](/guides/tools/customize-tools) |
+| `delete-note` | Delete one note or reply by ID. Recovery and effects on replies are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-opportunity` | Delete one opportunity by identifier. Recovery and related-record effects are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-organization` | Delete a non-global organization. Global organizations cannot be deleted; recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-person` | Delete a person from Affinity by identifier; recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-reminder` | Delete an existing reminder. No restoration operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook-subscription` | Delete an existing webhook subscription as its creator or an administrator. No restoration operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `disable-webhook-subscription` | Disable an existing webhook subscription as its creator without changing its destination or event selection. | [Tool](/guides/tools/customize-tools) |
+| `download-entity-file` | Download the exact original bytes of an attached file. | [Tool](/guides/tools/customize-tools) |
+| `get-authenticated-user` | Get the current user's identity, Affinity tenant, and authentication grant metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-entity-file` | Get metadata and associations for one file. | [Tool](/guides/tools/customize-tools) |
+| `get-interaction` | Get one meeting, call, chat or email interaction by its ID and type. | [Tool](/guides/tools/customize-tools) |
+| `get-list` | Get one list's details, access configuration and list-specific field definitions. | [Tool](/guides/tools/customize-tools) |
+| `get-list-entry` | Get one membership row in a specified list, with available entity details. | [Tool](/guides/tools/customize-tools) |
+| `get-note` | Get a note's content, authorship, entity links, interaction context, and parent relationship. | [Tool](/guides/tools/customize-tools) |
+| `get-opportunity` | Get an opportunity's name, associated people and organizations, and visible containing list entry. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Get an organization's domains, people, opportunities, visible list memberships, and optional interaction summaries. | [Tool](/guides/tools/customize-tools) |
+| `get-person` | Get a person, associated organizations and list entries, current organizations, opportunities, and optional interaction summaries. | [Tool](/guides/tools/customize-tools) |
+| `get-rate-limit` | Get current organization monthly and API-key per-minute API quota usage and reset durations. | [Tool](/guides/tools/customize-tools) |
+| `get-reminder` | Get a reminder's content, assignment, linked entity, recurrence, and completion state by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-subscription` | Inspect one existing webhook subscription's destination, event selection, creator, and disabled state. | [Tool](/guides/tools/customize-tools) |
+| `list-entity-files` | Browse file metadata across the account or for a particular entity. | [Tool](/guides/tools/customize-tools) |
+| `list-field-value-changes` | Browse historical changes to one field, optionally narrowed to an entity or list entry. | [Tool](/guides/tools/customize-tools) |
+| `list-field-values` | Get all field value records attached to one entity or list entry. | [Tool](/guides/tools/customize-tools) |
+| `list-fields` | List global and list-specific fields, including value types and dropdown choices. | [Tool](/guides/tools/customize-tools) |
+| `list-global-organization-fields` | List all global field definitions available on organizations, including value types and dropdown options. | [Tool](/guides/tools/customize-tools) |
+| `list-global-person-fields` | List all global field definitions available on people for the team, including value types and dropdown options. | [Tool](/guides/tools/customize-tools) |
+| `list-interactions` | Browse interactions of one kind involving an external entity within a time range of at most one year. | [Tool](/guides/tools/customize-tools) |
+| `list-list-entries` | Browse one page of membership rows in a list, including available entity details. | [Tool](/guides/tools/customize-tools) |
+| `list-lists` | List all lists visible to the authenticated Affinity user, including available ownership and visibility details. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | List one page of accessible entity-linked notes, optionally filtered by entity or creator. | [Tool](/guides/tools/customize-tools) |
+| `list-opportunities` | List one page of accessible opportunities, optionally matching part of their name. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List one page of organizations, optionally matching a name or domain and filtering by interaction dates. | [Tool](/guides/tools/customize-tools) |
+| `list-persons` | List one page of people, optionally matching part of a name or email and filtering by interaction dates. | [Tool](/guides/tools/customize-tools) |
+| `list-relationship-strengths` | List estimated relationship strengths between one external person and internal teammates, optionally restricted to one teammate. | [Tool](/guides/tools/customize-tools) |
+| `list-reminders` | List one page of reminders, optionally filtered by tagged entity, responsible people, reminder type, status, and due-time bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-subscriptions` | Inspect the organization's webhook subscription destinations, subscribed events, disabled state, and creators without registering notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-note` | Create a plain-text or HTML reply to a top-level note, optionally with historical authorship. | [Tool](/guides/tools/customize-tools) |
+| `update-field-value` | Replace the value of one existing field value record without changing its field or entity associations. | [Tool](/guides/tools/customize-tools) |
+| `update-interaction` | Partially modify a logged interaction's participants, content or occurrence instant without changing its ID or kind. | [Tool](/guides/tools/customize-tools) |
+| `update-note` | Replace the content of an existing note without changing its entity associations or note type. | [Tool](/guides/tools/customize-tools) |
+| `update-opportunity` | Partially modify an opportunity's name and associated people or organizations without changing its containing list. | [Tool](/guides/tools/customize-tools) |
+| `update-organization` | Partially modify an organization's name, primary domain, or person associations. Global organizations cannot have their name or domain changed. | [Tool](/guides/tools/customize-tools) |
+| `update-person` | Partially modify a person's names, email addresses, or organization associations. | [Tool](/guides/tools/customize-tools) |
+| `update-reminder` | Partially update a reminder's assignment, text, schedule, or completion state without changing its tagged entity. | [Tool](/guides/tools/customize-tools) |
+| `upload-entity-file` | Upload one binary file and attach it to a person, organization, or opportunity. | [Tool](/guides/tools/customize-tools) |

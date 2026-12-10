@@ -3314,7 +3314,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/algolia/syncs/api-keys/a5a6e405f18c37d9f72a985b4ef031aea8afa15cb2a3ce1fcadc1bfd8590152a.cjs",
+                "ts": "templates-zero/algolia/syncs/api-keys/a5a6e405f18c37d9f72a985b4ef031aea8afa15cb2a3ce1fcadc1bfd8590152a.ts"
+            }
         },
         {
             "type": "sync",
@@ -3386,7 +3390,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/algolia/syncs/indices/819e6b0543da6a9da5b86f5a94baaa752437e0547a6daa83e99c836dc8f85a0c.cjs",
+                "ts": "templates-zero/algolia/syncs/indices/819e6b0543da6a9da5b86f5a94baaa752437e0547a6daa83e99c836dc8f85a0c.ts"
+            }
         },
         {
             "type": "sync",
@@ -3443,7 +3451,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/algolia/syncs/objects/035c73f5798ee177c3798426a031957f172ba9ea193d607aca3fa6c48db782e3.cjs",
+                "ts": "templates-zero/algolia/syncs/objects/035c73f5798ee177c3798426a031957f172ba9ea193d607aca3fa6c48db782e3.ts"
+            }
         },
         {
             "type": "sync",
@@ -3537,7 +3549,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/algolia/syncs/rules/1b6dbc1dc9cb6be8fc0063720482ef8e44f602b1f1d2d1f8ecd2de824e963ea6.cjs",
+                "ts": "templates-zero/algolia/syncs/rules/1b6dbc1dc9cb6be8fc0063720482ef8e44f602b1f1d2d1f8ecd2de824e963ea6.ts"
+            }
         },
         {
             "type": "sync",
@@ -3629,7 +3645,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/algolia/syncs/synonyms/09d2810a0f84b0b4ccbe0bae0bffe970861be2bce0627d3056eb1acb6fb1555f.cjs",
+                "ts": "templates-zero/algolia/syncs/synonyms/09d2810a0f84b0b4ccbe0bae0bffe970861be2bce0627d3056eb1acb6fb1555f.ts"
+            }
         }
     ],
     "onEventScripts": {
