@@ -2134,6 +2134,7 @@
               "api-integrations/snowflake",
               "api-integrations/snowflake-jwt",
               "api-integrations/sociality-mcp",
+              "api-integrations/sofya",
               "api-integrations/sophos-central",
               "api-integrations/spendesk",
               "api-integrations/splitwise",

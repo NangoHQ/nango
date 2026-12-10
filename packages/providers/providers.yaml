@@ -41175,6 +41175,31 @@ sociality-mcp:
             accept: application/json,text/event-stream
     docs: https://nango.dev/docs/api-integrations/sociality-mcp
 
+sofya:
+    display_name: Sofya
+    categories:
+        - search
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://sofya.co
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/billing/balance
+    docs: https://nango.dev/docs/api-integrations/sofya
+    docs_connect: https://nango.dev/docs/api-integrations/sofya/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Sofya API key
+            pattern: '^(sofya|ay)_live_[A-Za-z0-9]+$'
+            example: sofya_live_4Kq9**************************x7Tb
+            doc_section: '#step-1-create-an-api-key'
+
 sophos-central:
     display_name: Sophos Central
     categories:
