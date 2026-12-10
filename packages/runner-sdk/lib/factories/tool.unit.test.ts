@@ -3,8 +3,8 @@ import * as z from 'zod';
 
 import { createTool, scopes, toolMetaToTags } from './tool.js';
 
-import type { FunctionError } from './errors.js';
 import type { HttpResponse } from './function.js';
+import type { FunctionError } from '@nangohq/types';
 
 type Has<T, K extends PropertyKey> = K extends keyof T ? true : false;
 

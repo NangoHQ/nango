@@ -1,27 +1,25 @@
 /**
- * Unit tests for the PaginationService class, specifically focusing on . notation in cursor pagination.
+ * Unit tests for pagination functions, specifically focusing on . notation in cursor pagination.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import PaginationService from './paginate.service.js';
+import * as paginate from './paginate.js';
 
-import type { CursorPagination, LinkPagination, UserProvidedProxyConfiguration } from '@nangohq/types';
-import type { AxiosResponse } from 'axios';
+import type { CursorPagination, HttpResponse, LinkPagination, UserProvidedProxyConfiguration } from '@nangohq/types';
 import type { Mock } from 'vitest';
 
-type ProxyFn = (config: UserProvidedProxyConfiguration) => Promise<AxiosResponse>;
+type ProxyFn = (config: UserProvidedProxyConfiguration) => Promise<HttpResponse<any>>;
 
-function asAxiosResponse(partial: Partial<AxiosResponse> & { data?: unknown }): AxiosResponse {
+function asHttpResponse(partial: Partial<HttpResponse<any>>): HttpResponse<any> {
     return {
         status: 200,
-        statusText: 'OK',
         headers: {},
-        config: {} as AxiosResponse['config'],
+        data: undefined,
         ...partial
-    } as AxiosResponse;
+    };
 }
 
-describe('PaginationService', () => {
+describe('paginate', () => {
     describe('cursor pagination', () => {
         let config: UserProvidedProxyConfiguration;
         let paginationConfig: CursorPagination;
@@ -44,7 +42,7 @@ describe('PaginationService', () => {
             };
 
             proxy = vi.fn<ProxyFn>().mockResolvedValue(
-                asAxiosResponse({
+                asHttpResponse({
                     data: {
                         data: [{ id: 1 }],
                         pages: {
@@ -57,7 +55,7 @@ describe('PaginationService', () => {
 
         describe('dot notation handling', () => {
             it('should expand dot notation in body parameters', async () => {
-                const generator = PaginationService.cursor(
+                const generator = paginate.cursor(
                     config,
                     paginationConfig,
                     { 'pagination.per_page': 150 },
@@ -79,7 +77,7 @@ describe('PaginationService', () => {
             });
 
             it('should handle multiple levels of dot notation', async () => {
-                const generator = PaginationService.cursor(
+                const generator = paginate.cursor(
                     config,
                     paginationConfig,
                     {
@@ -107,7 +105,7 @@ describe('PaginationService', () => {
             });
 
             it('should not expand parameters when passing in query params', async () => {
-                const generator = PaginationService.cursor(
+                const generator = paginate.cursor(
                     config,
                     paginationConfig,
                     { 'pagination.per_page': 150 },
@@ -127,7 +125,7 @@ describe('PaginationService', () => {
             });
 
             it('should handle mixed dot notation and regular keys', async () => {
-                const generator = PaginationService.cursor(
+                const generator = paginate.cursor(
                     config,
                     paginationConfig,
                     {
@@ -163,7 +161,7 @@ describe('PaginationService', () => {
             it('should handle updates to cursor with dot notation', async () => {
                 proxy
                     .mockResolvedValueOnce(
-                        asAxiosResponse({
+                        asHttpResponse({
                             data: {
                                 data: [{ id: 1 }],
                                 pages: {
@@ -173,7 +171,7 @@ describe('PaginationService', () => {
                         })
                     )
                     .mockResolvedValueOnce(
-                        asAxiosResponse({
+                        asHttpResponse({
                             data: {
                                 data: [{ id: 2 }],
                                 pages: {
@@ -183,7 +181,7 @@ describe('PaginationService', () => {
                         })
                     );
 
-                const generator = PaginationService.cursor(config, paginationConfig, { 'pagination.per_page': 150 }, true, proxy);
+                const generator = paginate.cursor(config, paginationConfig, { 'pagination.per_page': 150 }, true, proxy);
                 await generator.next(); // First page
                 await generator.next(); // Second page
 
@@ -202,9 +200,29 @@ describe('PaginationService', () => {
         });
 
         describe('response handling', () => {
+            it('passes the same HTTP-only response to on_page', async () => {
+                const response = asHttpResponse({
+                    data: {
+                        data: [{ id: 1 }],
+                        pages: { next: null }
+                    }
+                });
+                const onPage = vi.fn<NonNullable<CursorPagination['on_page']>>().mockResolvedValue(undefined);
+                paginationConfig.on_page = onPage;
+                proxy.mockResolvedValueOnce(response);
+
+                const generator = paginate.cursor(config, paginationConfig, {}, true, proxy);
+                expect((await generator.next()).value).toEqual([{ id: 1 }]);
+                expect((await generator.next()).done).toBe(true);
+
+                expect(onPage).toHaveBeenCalledExactlyOnceWith({ nextPageParam: undefined, response });
+                expect(onPage.mock.calls[0]![0].response).toBe(response);
+                expect(Object.keys(response).sort()).toEqual(['data', 'headers', 'status']);
+            });
+
             it('should stop pagination when no next cursor', async () => {
                 proxy.mockResolvedValueOnce(
-                    asAxiosResponse({
+                    asHttpResponse({
                         data: {
                             data: [{ id: 1 }],
                             pages: { next: null }
@@ -212,7 +230,7 @@ describe('PaginationService', () => {
                     })
                 );
 
-                const generator = PaginationService.cursor(config, paginationConfig, { 'pagination.per_page': 150 }, true, proxy);
+                const generator = paginate.cursor(config, paginationConfig, { 'pagination.per_page': 150 }, true, proxy);
 
                 const first = await generator.next();
                 expect(first.value).toEqual([{ id: 1 }]);
@@ -225,14 +243,14 @@ describe('PaginationService', () => {
         describe('error handling', () => {
             it('should handle undefined response data', async () => {
                 proxy.mockResolvedValueOnce(
-                    asAxiosResponse({
+                    asHttpResponse({
                         data: {
                             pages: { next: null }
                         }
                     })
                 );
 
-                const generator = PaginationService.cursor(config, paginationConfig, { 'pagination.per_page': 150 }, true, proxy);
+                const generator = paginate.cursor(config, paginationConfig, { 'pagination.per_page': 150 }, true, proxy);
 
                 const result = await generator.next();
                 expect(result.done).toBe(true);
@@ -240,7 +258,7 @@ describe('PaginationService', () => {
 
             it('should handle invalid cursor values', async () => {
                 proxy.mockResolvedValueOnce(
-                    asAxiosResponse({
+                    asHttpResponse({
                         data: {
                             data: [{ id: 1 }],
                             pages: {
@@ -250,7 +268,7 @@ describe('PaginationService', () => {
                     })
                 );
 
-                const generator = PaginationService.cursor(config, paginationConfig, { 'pagination.per_page': 150 }, true, proxy);
+                const generator = paginate.cursor(config, paginationConfig, { 'pagination.per_page': 150 }, true, proxy);
 
                 const first = await generator.next();
                 expect(first.value).toEqual([{ id: 1 }]);
@@ -287,7 +305,7 @@ describe('PaginationService', () => {
                 };
 
                 proxy.mockResolvedValueOnce(
-                    asAxiosResponse({
+                    asHttpResponse({
                         headers: {
                             link: '<https://api.example.com/next>; rel="next"'
                         },
@@ -300,7 +318,7 @@ describe('PaginationService', () => {
                     })
                 );
 
-                const generator = PaginationService.link(config, paginationConfig, {}, false, proxy);
+                const generator = paginate.link(config, paginationConfig, {}, false, proxy);
                 const firstPage = await generator.next();
 
                 expect(firstPage.value).toEqual([{ id: 1 }]);
@@ -321,7 +339,7 @@ describe('PaginationService', () => {
                 };
 
                 proxy.mockResolvedValueOnce(
-                    asAxiosResponse({
+                    asHttpResponse({
                         headers: {
                             link: undefined
                         },
@@ -334,7 +352,7 @@ describe('PaginationService', () => {
                     })
                 );
 
-                const generator = PaginationService.link(config, paginationConfig, {}, false, proxy);
+                const generator = paginate.link(config, paginationConfig, {}, false, proxy);
                 const firstPage = await generator.next();
 
                 expect(firstPage.value).toEqual([{ id: 1 }]);
@@ -355,7 +373,7 @@ describe('PaginationService', () => {
                 };
 
                 proxy.mockResolvedValueOnce(
-                    asAxiosResponse({
+                    asHttpResponse({
                         headers: {
                             link: ''
                         },
@@ -368,7 +386,7 @@ describe('PaginationService', () => {
                     })
                 );
 
-                const generator = PaginationService.link(config, paginationConfig, {}, false, proxy);
+                const generator = paginate.link(config, paginationConfig, {}, false, proxy);
                 const firstPage = await generator.next();
 
                 expect(firstPage.value).toEqual([{ id: 1 }]);

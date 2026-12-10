@@ -1,7 +1,7 @@
 import { types } from 'node:util';
 import * as vm from 'node:vm';
 
-import { SDKError } from '@nangohq/runner-sdk';
+import { SDKError } from '@nangohq/runner-sdk/errors';
 import { metrics } from '@nangohq/utils';
 
 import type { CreateAnyResponse } from '@nangohq/runner-sdk';

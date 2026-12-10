@@ -3,7 +3,7 @@ import { AxiosError } from 'axios';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Nango } from '@nangohq/node';
-import { ExecutionAbortedSDKError, ExecutionInterruptedSDKError, ExecutionTimeoutSDKError } from '@nangohq/runner-sdk';
+import { ExecutionAbortedSDKError, ExecutionInterruptedSDKError, ExecutionTimeoutSDKError } from '@nangohq/runner-sdk/errors';
 import { ProxyRequest } from '@nangohq/shared';
 import { Ok } from '@nangohq/utils';
 
@@ -1141,5 +1141,23 @@ describe('execution lifecycle', () => {
         const nango = buildSync();
         vi.spyOn(nango, 'getCheckpointRange').mockReturnValue({ from: null, to: { cursor: 'a' } });
         await expect(nango.proxy({ endpoint: '/issues' })).rejects.toThrow(ExecutionInterruptedSDKError);
+    });
+});
+
+describe('uncontrolledFetch', () => {
+    it.each([
+        ['action', 'action_script_runtime_error'],
+        ['function', 'function_runtime_error']
+    ] as const)('rejects a %s run with %s', async (scriptType, type) => {
+        const fetchMock = vi.fn();
+        vi.stubGlobal('fetch', fetchMock);
+        const nango = new NangoActionRunner({ ...nangoProps, scriptType }, { persistClient: new PersistClient({ secretKey: '***' }), locks });
+
+        await expect(nango.uncontrolledFetch({ url: new URL('https://does-not-resolve.invalid/secret') })).rejects.toMatchObject({
+            type,
+            payload: { code: 'url_not_allowed' }
+        });
+        expect(fetchMock).not.toHaveBeenCalled();
+        vi.unstubAllGlobals();
     });
 });
