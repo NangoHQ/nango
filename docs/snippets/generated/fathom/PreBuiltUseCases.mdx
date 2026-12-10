@@ -1,3 +1,21 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-meeting-types` | Make the organization's active and inactive meeting-type catalog available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-meetings` | Make accessible meeting metadata, calendar participants, recording summaries, and speaker-attributed transcripts available as meeting records. The dataset reflects the connection's access and the meeting listing's default organization visibility. | [Sync](/guides/syncs/sync-functions) |
+| `sync-team-members` | Make the visible team-member directory available as member records, without inferring team memberships absent from the source. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Make the visible team directory available as team records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make account users, lifecycle states, and available settings and meeting-view permissions available as records. Requires account administrator authority. | [Sync](/guides/syncs/sync-functions) |
+| `create-recording-download` | Start preparation of a downloadable recording file and return its download ID and current status. Audio-only recordings may already be complete; video is prepared asynchronously. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete a known webhook registration so it no longer remains registered for future meeting-content notifications. This does not delete meeting content. | [Tool](/guides/tools/customize-tools) |
+| `get-recording-download` | Get the current state of a previously created recording download and its signed media URL when complete. | [Tool](/guides/tools/customize-tools) |
+| `get-recording-summary` | Get the default English summary for a known recording as Markdown and its template name. | [Tool](/guides/tools/customize-tools) |
+| `get-recording-transcript` | Get a recording's transcript as ordered speaker-attributed text segments with meeting-relative positions in seconds. | [Tool](/guides/tools/customize-tools) |
+| `list-meeting-types` | List one page of the organization's active and inactive meeting types for discovery and meeting filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-meetings` | List one page of accessible meetings, optionally filtered by creation time, recorder, team, company domain, or meeting type, with optional action items, highlights, and CRM matches. | [Tool](/guides/tools/customize-tools) |
+| `list-team-members` | List one page of team members, optionally restricted to an exact team name. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List one page of teams available to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of account users, including lifecycle status and available meeting-view and settings permissions. Requires an account administrator. | [Tool](/guides/tools/customize-tools) |
+| `send-recording-summary` | Request one-time asynchronous delivery of an existing recording's English summary to a destination URL. This is not a recurring subscription. | [Tool](/guides/tools/customize-tools) |
+| `send-recording-transcript` | Request one-time asynchronous delivery of an existing recording's transcript to a destination URL, without registering a recurring notification subscription. | [Tool](/guides/tools/customize-tools) |

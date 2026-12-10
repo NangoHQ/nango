@@ -1,10 +1,8 @@
 import { Popover } from '@base-ui/react';
-import { ChevronDown, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { useRef, useState } from 'react';
 
-import { Button } from '@nangohq/design-system';
-
-import { CountBadge } from '@/components/ui/CountBadge';
+import { FilterTrigger } from '@/components/ui/FilterTrigger';
 import { cn } from '@/utils/utils';
 import { usePrefetchSearchFilters } from '../../../hooks/useLogs';
 import { useStore } from '../../../store';
@@ -72,13 +70,7 @@ export const MoreFilters: React.FC<{ filters: MoreFilter[] }> = ({ filters }) =>
             modal={false}
         >
             <Popover.Trigger
-                render={
-                    <Button variant="outline-filled" size="sm">
-                        More filters
-                        {setCount > 0 && <CountBadge count={setCount} />}
-                        <ChevronDown className="size-3 text-icon-secondary" />
-                    </Button>
-                }
+                render={<FilterTrigger label="More filters" count={setCount} selectedLabel={filters.find((filter) => filter.selected.length > 0)?.label} />}
                 onKeyDown={(e) => {
                     if (e.key === 'ArrowDown' && !open) {
                         e.preventDefault();

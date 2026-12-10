@@ -1,3 +1,48 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-contact-lists` | Make contact-list metadata available as replicated records, including ownership, sharing, and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make saved account contacts available as replicated contact records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-excluded-domains` | Make accessible global and named-list exclusion-domain records available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-exclusion-lists` | Make owned and team-shared exclusion-list metadata available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lead-search-results` | Make company and contact result records from one caller-selected completed Intellimatch search available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-monitors` | Make accessible owned and team-shared business signal monitors available as records with configuration, ownership, lifecycle status, and match counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-signals` | Make accessible signals available as records with contact and company context, monitor-specific relevance, and detection and expiration instants. | [Sync](/guides/syncs/sync-functions) |
+| `add-excluded-domain` | Add one domain as a global exclusion or to a specified exclusion list. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-excluded-domains` | Submit up to 10,000 domains for exclusion and return immediate-processing and queued counts. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-excluded-domains` | Remove up to 100 exclusion-domain records in one native request and return an aggregate removed count. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-list` | Create a named saved-contact list. | [Tool](/guides/tools/customize-tools) |
+| `create-exclusion-list` | Create a named exclusion list, optionally shared with the current team. | [Tool](/guides/tools/customize-tools) |
+| `create-lead-search` | Create an asynchronous Intellimatch company and contact search using a plain-language query and explicit enrichment and exclusion choices. | [Tool](/guides/tools/customize-tools) |
+| `create-monitor` | Create a signal-matching monitor with optional company and contact filters, enrichment, lead-list assignment, sharing, and a lifetime match cap. Creation is free, but future matched signals can consume finder credits. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact-list` | Delete a saved-contact list. Restoration and effects on saved contacts are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-exclusion-list` | Delete an owned exclusion list and all its associated exclusion-domain records. | [Tool](/guides/tools/customize-tools) |
+| `delete-monitor` | Soft-delete a signal monitor. This is not documented as permanent deletion, and no restore operation is established. | [Tool](/guides/tools/customize-tools) |
+| `find-business-profile` | Find a business profile from a work or personal email, optionally retrieving profile metadata. | [Tool](/guides/tools/customize-tools) |
+| `find-email` | Find a person's work email using either their business profile or their full name and company. | [Tool](/guides/tools/customize-tools) |
+| `find-phone` | Find a person's available US phone number using their business profile, with line type when known. Requests for EU citizens return no result. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Look up a company's information using its name, domain, or LinkedIn company URL. | [Tool](/guides/tools/customize-tools) |
+| `get-exclusion-list` | Get metadata for one owned or team-shared exclusion list, without its domains. | [Tool](/guides/tools/customize-tools) |
+| `get-lead-search-status` | Check an Intellimatch task's current lifecycle state and available processing progress. | [Tool](/guides/tools/customize-tools) |
+| `get-monitor` | Get one accessible signal monitor by ID, including its matching configuration, status, ownership, and match count. | [Tool](/guides/tools/customize-tools) |
+| `get-remaining-credits` | Get the team's remaining finder or verifier balance and, for usage-based plans, whether the team can still run requests. | [Tool](/guides/tools/customize-tools) |
+| `get-signal` | Get a signal with its associated contact, company, and the authenticated user's associated monitors. | [Tool](/guides/tools/customize-tools) |
+| `get-team-usage` | Get a team-wide credit-usage summary and per-member totals for an inclusive date range. Only a team owner can access this report. | [Tool](/guides/tools/customize-tools) |
+| `get-usage` | Get the authenticated user's credit-usage report for an inclusive calendar-date range, with daily or monthly buckets chosen by the provider. | [Tool](/guides/tools/customize-tools) |
+| `list-company-technologies` | Look up technologies detected for a company domain, optionally restricting the result to named technologies. A nonempty result costs one finder credit on credit-based plans. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-lists` | List available saved-contact lists, including ownership and sharing information. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List saved contacts, optionally restricted to a contact list. | [Tool](/guides/tools/customize-tools) |
+| `list-excluded-domains` | List one page of global exclusions or domains in an exclusion list, optionally filtered by text. | [Tool](/guides/tools/customize-tools) |
+| `list-exclusion-lists` | List owned and team-shared exclusion lists accessible to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-lead-search-results` | Read one page of company and optional contact results from a completed Intellimatch task. | [Tool](/guides/tools/customize-tools) |
+| `list-monitors` | List owned and team-shared signal monitors with matching configuration, ownership, lifecycle status, and match counts. | [Tool](/guides/tools/customize-tools) |
+| `list-signals` | List one page of signals from owned and team-shared monitors, optionally filtered by type, monitor, detection dates, and AI relevance. | [Tool](/guides/tools/customize-tools) |
+| `remove-excluded-domain` | Remove one exclusion-domain record, allowing its domain to be considered by searches that used that exclusion. | [Tool](/guides/tools/customize-tools) |
+| `search-employees` | Find up to three employees at a company matching supplied job titles; emails are not returned. | [Tool](/guides/tools/customize-tools) |
+| `search-lookalike-companies` | Find companies similar to a seed domain or URL, optionally restricted by size, country, and exclusion lists. | [Tool](/guides/tools/customize-tools) |
+| `search-technologies` | Search the technology catalog by name and return up to 25 matching technologies. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-list` | Partially update a contact list's name or team-sharing state. | [Tool](/guides/tools/customize-tools) |
+| `update-exclusion-list` | Partially update an owned exclusion list's name or team-sharing state. | [Tool](/guides/tools/customize-tools) |
+| `update-monitor` | Partially modify a signal monitor's matching criteria, cap, enrichment, lead-list assignment, or team sharing. Only the owner or a team administrator can change sharing; signal type cannot be changed. | [Tool](/guides/tools/customize-tools) |
+| `verify-email` | Check an email address with FindyMail's verifier and return its verification result and provider. | [Tool](/guides/tools/customize-tools) |

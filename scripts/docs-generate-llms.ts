@@ -176,8 +176,8 @@ async function renderLlmsTxt(documentation: NavGroup, apiOverview: NavGroup, cha
         `API and integration catalog: ${baseUrl}/api-catalog.txt`,
         '',
         'Use provider URLs by replacing `{slug}` with a slug from the API catalog:',
-        `- Main provider page: ${baseUrl}/integrations/all/{slug}.md or ${baseUrl}/api-integrations/{slug}.md`,
-        `- Connect guide when available: ${baseUrl}/integrations/all/{slug}/connect.md or ${baseUrl}/api-integrations/{slug}/connect.md`,
+        `- Main provider page: ${baseUrl}/api-integrations/{slug}.md`,
+        `- Connect guide when available: ${baseUrl}/api-integrations/{slug}/connect.md`,
         ''
     ];
 
@@ -251,7 +251,7 @@ async function renderLlmsFullTxt(routes: string[], catalog: CatalogEntry[]): Pro
     for (const route of routes) {
         const meta = await readPageMeta(route);
         const rawContent = await fs.readFile(meta.filePath, 'utf-8');
-        const content = stripMdxBoilerplate(rawContent).trim();
+        const content = stripMdxBoilerplate(await inlineSnippets(rawContent)).trim();
 
         lines.push(`## ${meta.title}`);
         lines.push('');
@@ -295,7 +295,7 @@ async function buildCatalog(routes: string[]): Promise<CatalogEntry[]> {
         const providerConfig = resolveProviderCatalogConfig(provider);
         const providerDocsRoute = provider?.docs ? urlToDocsRoute(provider.docs) : undefined;
         const navRoute = navRoutesBySlug.get(slug);
-        const routeWithFile = routeForExistingProviderPage(providerDocsRoute ?? navRoute ?? `integrations/all/${slug}`, slug);
+        const routeWithFile = routeForExistingProviderPage(providerDocsRoute ?? navRoute ?? `api-integrations/${slug}`, slug);
         const meta = await readPageMeta(routeWithFile);
         const existingConnectRoute = routeForExistingOptionalPage(routeWithFile, 'connect');
         const providerConnectRoute = provider?.docs_connect ? urlToDocsRoute(provider.docs_connect) : undefined;
@@ -356,8 +356,8 @@ function renderApiCatalog(catalog: CatalogEntry[]): string {
         `Provider count: ${catalog.length}`,
         '',
         'URL patterns:',
-        `- Main provider page: ${baseUrl}/integrations/all/{slug}.md or ${baseUrl}/api-integrations/{slug}.md`,
-        `- Connect guide when available: ${baseUrl}/integrations/all/{slug}/connect.md or ${baseUrl}/api-integrations/{slug}/connect.md`,
+        `- Main provider page: ${baseUrl}/api-integrations/{slug}.md`,
+        `- Connect guide when available: ${baseUrl}/api-integrations/{slug}/connect.md`,
         '',
         renderCatalogTable(catalog),
         ''
@@ -407,6 +407,28 @@ function parseFrontmatter(content: string): Frontmatter {
     return data ?? {};
 }
 
+/**
+ * Replaces each `<Name />` tag of an imported `/snippets/*.mdx` file with that file's content, so the snippet's text shows up in llms-full.txt.
+ * Throws if a snippet is used with props or children, since those can't be inlined as plain text.
+ */
+async function inlineSnippets(content: string): Promise<string> {
+    let inlined = content;
+    for (const match of content.matchAll(/^import\s+(?<name>\w+)\s+from\s+['"](?<snippet>\/snippets\/[^'"]+\.mdx)['"];?\s*$/gm)) {
+        const { name, snippet } = match.groups ?? {};
+        if (!name || !snippet) {
+            continue;
+        }
+
+        const snippetContent = await inlineSnippets(await fs.readFile(path.join(docsRoot, snippet), 'utf-8'));
+        const replaced = inlined.replace(new RegExp(`<${name}\\s*/>`, 'g'), () => snippetContent.trim());
+        if (replaced === inlined || new RegExp(`<${name}\\b(?!\\s*/>)`).test(replaced)) {
+            throw new Error(`${snippet} is imported as ${name}. To inline it in llms-full.txt, every use must be <${name} /> with no props or children.`);
+        }
+        inlined = replaced;
+    }
+    return inlined;
+}
+
 function stripMdxBoilerplate(content: string): string {
     let inCodeFence = false;
 
@@ -444,10 +466,6 @@ function urlToDocsRoute(url: string): string | undefined {
 }
 
 function providerSlugFromRoute(route: string): string | undefined {
-    if (route.startsWith('integrations/all/')) {
-        return route.split('/')[2];
-    }
-
     if (route.startsWith('api-integrations/')) {
         return route.split('/')[1];
     }
@@ -461,7 +479,7 @@ function isProviderRoute(route: string): boolean {
 
 function routeForExistingProviderPage(route: string, slug: string): string {
     const directRoute = stripKnownExtension(route);
-    const fallbackRoutes = [`integrations/all/${slug}`, `api-integrations/${slug}`];
+    const fallbackRoutes = [`api-integrations/${slug}`];
 
     for (const candidate of unique([directRoute, ...fallbackRoutes])) {
         if (fileExistsSync(routeToFilePath(candidate))) {

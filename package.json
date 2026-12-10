@@ -1,7 +1,7 @@
 {
     "name": "@nangohq/nango",
     "type": "module",
-    "version": "0.72.6",
+    "version": "0.72.8",
     "workspaces": [
         "packages/*",
         "scripts"
@@ -52,9 +52,9 @@
         "update:providers:scopes:new": "npx tsx scripts/validation/providers/sync-scopes.ts --from-diff --write --agent --session-timeout-minutes=0",
         "run:runner": "cd ./packages/runner && npm run dev",
         "test:providers": "npx tsx scripts/validation/providers/validate.ts",
-        "docs": "tsx scripts/docs-gen-snippets.ts && tsx scripts/docs-generate-llms.ts && cd ./docs && npx mintlify dev --port 3033",
-        "docs:generate": "tsx scripts/docs-gen-snippets.ts && tsx scripts/docs-generate-llms.ts",
-        "docs:generate:llms": "tsx scripts/docs-generate-llms.ts",
+        "docs": "tsx scripts/docs-gen-snippets.ts && npm run docs:generate:llms && cd ./docs && npx mintlify dev --port 3033",
+        "docs:generate": "tsx scripts/docs-gen-snippets.ts && npm run docs:generate:llms",
+        "docs:generate:llms": "tsx scripts/docs-generate-managed-apps.ts && tsx scripts/docs-generate-llms.ts",
         "storybook": "npm --prefix packages/design-system run storybook",
         "nango": "cd ./packages/server && npm run nango",
         "dev:docker": "docker compose --file dev/docker-compose.dev.yaml up -d",
@@ -130,6 +130,7 @@
         "valibot": "1.5.0",
         "follow-redirects": "1.16.2",
         "vite": "8.3.5",
+        "ws": "8.23.1",
         "zod": "4.6.7"
     }
 }

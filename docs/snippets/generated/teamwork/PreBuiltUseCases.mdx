@@ -1,3 +1,30 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-milestones` | Make accessible milestone records available with project association, calendar deadline, lifecycle, privacy, and linked task lists. | [Sync](/guides/syncs/sync-functions) |
+| `sync-people` | Make accessible person identities available, preserving person type, company association, administrative status, and special-resource flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make accessible Teamwork project records available with their identity, lifecycle, ownership, classification, and modification time. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Make accessible tags available with their names, colors, optional project association, and provider usage counts when available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make accessible task records available with project and task-list associations, lifecycle, effort estimates, dates, and assignment kinds. | [Sync](/guides/syncs/sync-functions) |
+| `sync-time-entries` | Make accessible logged time available with task/project attribution, duration, billing state, and dated or timed-work meaning. | [Sync](/guides/syncs/sync-functions) |
+| `complete-task` | Mark an existing task complete using Teamwork's task lifecycle rules. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a tag, or return the existing tag when Teamwork already has the same name in the installation. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a task in a known task list with ordinary text, calendar dates, assignments, tags, effort, and optional recurrence or custom-field values. | [Tool](/guides/tools/customize-tools) |
+| `create-time-entry` | Log a whole-minute duration on an existing task, either for a calendar work date or an explicit start instant, with billing and attribution choices. | [Tool](/guides/tools/customize-tools) |
+| `get-milestone` | Get an accessible milestone by identifier, including its status, deadline, privacy, and linked task lists. | [Tool](/guides/tools/customize-tools) |
+| `get-person` | Get one accessible person by installation identifier, including service-account or placeholder identities. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Get an accessible project by its installation identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-tag` | Get one accessible tag by installation identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get one accessible task by identifier with its task list, project, dates, assignments, and lifecycle. | [Tool](/guides/tools/customize-tools) |
+| `get-time-entry` | Get one accessible time entry by identifier, preserving its duration and date-only or timed-work meaning. | [Tool](/guides/tools/customize-tools) |
+| `list-milestones` | List one page of accessible milestones with project, due-date, status, and administrative filters. | [Tool](/guides/tools/customize-tools) |
+| `list-people` | List one page of accessible people, with membership, administrator, placeholder, client-portal eligibility, and skill filters. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List one page of accessible projects, including optional name, lifecycle, membership, and administrative filters. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List one page of accessible tags with name, project, recent-use, and item-type filters. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List one page of accessible tasks with project, task-list, assignment, date, status, and custom-field filters. | [Tool](/guides/tools/customize-tools) |
+| `list-time-entries` | List one page of accessible logged time, with task, project, billing, budget, date, and lifecycle filters. | [Tool](/guides/tools/customize-tools) |
+| `move-task` | Relocate an existing task to another task list while retaining its task identity. | [Tool](/guides/tools/customize-tools) |
+| `reopen-task` | Return a completed task to an active lifecycle state without creating a replacement task. | [Tool](/guides/tools/customize-tools) |
+| `search-items` | Search one page of accessible installation items across projects, tasks, task lists, milestones, messages, files, people and other supported types. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially modify an existing task's text, dates, assignments, tags, privacy, custom fields, recurrence, attachment associations, and workflow placement. | [Tool](/guides/tools/customize-tools) |

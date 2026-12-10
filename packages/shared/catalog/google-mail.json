@@ -4704,7 +4704,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/google-mail/syncs/filters/13550f4706228bea745956d92b2ab000b16cbc1b27f0a8329db6275f03a12aae.cjs",
+                "ts": "templates-zero/google-mail/syncs/filters/13550f4706228bea745956d92b2ab000b16cbc1b27f0a8329db6275f03a12aae.ts"
+            }
         },
         {
             "type": "sync",
@@ -4794,7 +4798,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/google-mail/syncs/labels/4a9ba64cae27a497828775cd0bd5df0c940a3bbac2c5b5e8ed153ff3730aaf56.cjs",
+                "ts": "templates-zero/google-mail/syncs/labels/4a9ba64cae27a497828775cd0bd5df0c940a3bbac2c5b5e8ed153ff3730aaf56.ts"
+            }
         },
         {
             "type": "sync",
@@ -4865,7 +4873,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-mail/syncs/messages/1abcca2237fcc58c3c73b91571e72c678ac890e61908552737296677d9bdbd0c.cjs",
+                "ts": "templates-zero/google-mail/syncs/messages/1abcca2237fcc58c3c73b91571e72c678ac890e61908552737296677d9bdbd0c.ts"
+            }
         },
         {
             "type": "sync",
@@ -4955,7 +4967,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/google-mail/syncs/send-as-aliases/99fc0afde50a2d4e5f5b38a905e717a8a25f81fa469de700e788665d12af8238.cjs",
+                "ts": "templates-zero/google-mail/syncs/send-as-aliases/99fc0afde50a2d4e5f5b38a905e717a8a25f81fa469de700e788665d12af8238.ts"
+            }
         },
         {
             "type": "sync",
@@ -5098,7 +5114,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-mail/syncs/threads/99591a605299fea8f0fb86aa33f57ee7dee5e4844243b4366d37f7e70b85a4c4.cjs",
+                "ts": "templates-zero/google-mail/syncs/threads/99591a605299fea8f0fb86aa33f57ee7dee5e4844243b4366d37f7e70b85a4c4.ts"
+            }
         }
     ],
     "onEventScripts": {

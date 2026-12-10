@@ -1,3 +1,79 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-apps` | Make App Platform app identities, URLs, lifecycle flags, and current deployment summaries available as replicated inventory records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-database-clusters` | Make managed database cluster identity, capacity, lifecycle and maintenance records available as a nonsecret replicated inventory. | [Sync](/guides/syncs/sync-functions) |
+| `sync-domain-records` | Make structured DNS records across the account's managed domains available with their parent domain and type-specific values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-droplet-sizes` | Make the Droplet size catalog available with capacity, prices, region availability, and disk and GPU specifications. | [Sync](/guides/syncs/sync-functions) |
+| `sync-droplets` | Make CPU and GPU Droplet inventory available as server records with capacity, placement, lifecycle, and network addresses. | [Sync](/guides/syncs/sync-functions) |
+| `sync-firewalls` | Make cloud firewall policy records available with rule definitions, target assignments and application state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-images` | Make image metadata available for public images visible to the account and private user images, including custom import state and region availability. | [Sync](/guides/syncs/sync-functions) |
+| `sync-kubernetes-clusters` | Make Kubernetes cluster inventory available with lifecycle, endpoint, network placement and worker pool capacity. | [Sync](/guides/syncs/sync-functions) |
+| `sync-load-balancers` | Make load balancer inventory available with identity, lifecycle, addresses, configured capacity, backend selection and forwarding rules. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reserved-ips` | Make account reserved IPv4 addresses, their regions, lock state, and available assignment references available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-snapshots` | Make account Droplet and volume snapshot metadata available, including source identity, creation time, billable size, regions, and visible tags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ssh-keys` | Make registered account SSH public keys available with their IDs, display names, full key text, and fingerprints. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Make account tags and their permission-visible resource statistics available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-volumes` | Make block storage volumes, capacity, filesystem information and Droplet attachments available as replicated inventory records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vpcs` | Maintain a replicated collection of the account's VPC networks, including names, descriptions, regions, private address ranges, regional-default status, URNs, and creation instants. Requires the token's vpc:read API permission. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-droplets` | Request two to ten billable Droplets using one shared configuration and a name for each server. Returns the provider's accepted resources and action references, not per-server completion guarantees. | [Tool](/guides/tools/customize-tools) |
+| `create-database` | Create a named database within an existing managed database cluster. Not supported for Caching or Valkey clusters. | [Tool](/guides/tools/customize-tools) |
+| `create-database-cluster` | Provision a managed database cluster, optionally forking a PostgreSQL or MySQL cluster from a backup. Returns the initial cluster, not a readiness guarantee. | [Tool](/guides/tools/customize-tools) |
+| `create-database-user` | Create a user in a managed database cluster with supported engine-specific access settings and return its generated credentials. Not supported for Caching or Valkey. | [Tool](/guides/tools/customize-tools) |
+| `create-domain` | Create a DNS domain in the account, optionally creating an apex A record. This does not register or purchase the domain. | [Tool](/guides/tools/customize-tools) |
+| `create-domain-record` | Create an A, AAAA, CAA, CNAME, MX, NS, SRV or TXT record in a managed DNS domain. | [Tool](/guides/tools/customize-tools) |
+| `create-droplet` | Request a new billable Droplet with its initial image, networking, boot configuration, and backup choices. Returns acceptance and action references rather than waiting for provisioning. | [Tool](/guides/tools/customize-tools) |
+| `create-firewall` | Create a cloud firewall with inbound/outbound access rules and optional Droplet or tag assignments. Existing servers' effective network access may change. | [Tool](/guides/tools/customize-tools) |
+| `create-kubernetes-cluster` | Request a new billable Kubernetes cluster with worker pools, network placement, maintenance and administrative security/add-on options. Returns initial provisioning state without waiting for a running cluster. | [Tool](/guides/tools/customize-tools) |
+| `create-load-balancer` | Request a billable regional HTTP, regional network, or global load balancer with backend selection, routing, TLS and network options. Returns initial provider state without waiting for activation. | [Tool](/guides/tools/customize-tools) |
+| `create-ssh-key` | Register an existing SSH public key with the account for use during Droplet creation. This does not generate a key pair. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create an account tag with a case-stable canonical name, without assigning resources. | [Tool](/guides/tools/customize-tools) |
+| `create-volume` | Create a block storage volume, optionally from a volume snapshot or preformatted with ext4 or xfs. | [Tool](/guides/tools/customize-tools) |
+| `create-vpc` | Create a VPC in a chosen region with either a caller-selected private IPv4 range or an automatically allocated non-overlapping range. The first VPC in a region becomes its default. | [Tool](/guides/tools/customize-tools) |
+| `delete-database-cluster` | Destroy a managed database cluster. This removes the cluster rather than just one database within it; no restore is performed by this tool. | [Tool](/guides/tools/customize-tools) |
+| `delete-domain` | Delete a domain from DigitalOcean DNS management. This is not cancellation of domain registration and may interrupt DNS service. | [Tool](/guides/tools/customize-tools) |
+| `delete-domain-record` | Delete one DNS record from a managed domain without deleting the domain itself. | [Tool](/guides/tools/customize-tools) |
+| `delete-droplet` | Delete a Droplet from the account. This is destructive server removal, not a shutdown or an association change. | [Tool](/guides/tools/customize-tools) |
+| `delete-firewall` | Remove a cloud firewall and its policy resource. Removing protection can change access to assigned servers; this is not deletion of the servers. | [Tool](/guides/tools/customize-tools) |
+| `delete-image` | Delete a snapshot or custom image by numeric image ID. This removes the image resource rather than a Droplet using it. | [Tool](/guides/tools/customize-tools) |
+| `delete-load-balancer` | Remove a load balancer from the account and disassociate its backend Droplets without deleting those Droplets. | [Tool](/guides/tools/customize-tools) |
+| `delete-ssh-key` | Delete a public SSH key registration from the account by its ID or fingerprint. | [Tool](/guides/tools/customize-tools) |
+| `delete-tag` | Delete an account tag and remove that tag from every resource previously tagged with it; the resources themselves are not deleted. | [Tool](/guides/tools/customize-tools) |
+| `delete-volume` | Delete a block storage volume from the account, destroying all data on that volume. | [Tool](/guides/tools/customize-tools) |
+| `delete-vpc` | Delete an empty, non-default VPC. DigitalOcean rejects deletion of a regional default or a VPC with member resources; no restore operation is provided by this tool. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get the current user's identity, account status, team context, and available resource limits. | [Tool](/guides/tools/customize-tools) |
+| `get-action` | Get the current status, timing, and resource reference for a known DigitalOcean action. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-balance` | Get the connected customer's account balance and month-to-date usage and balance, with their generation time. | [Tool](/guides/tools/customize-tools) |
+| `get-domain` | Get a managed DNS domain's TTL and available complete zone text. | [Tool](/guides/tools/customize-tools) |
+| `get-domain-record` | Get one DNS record by its parent domain and record identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-droplet` | Get a Droplet's lifecycle, allocated capacity, IP interfaces, and resource associations by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-droplet-action` | Get the current state of one operation on a Droplet without waiting for it to finish. | [Tool](/guides/tools/customize-tools) |
+| `get-droplet-metrics` | Get bandwidth, CPU, filesystem, load-average, or memory time series for one Droplet over a specified time window. | [Tool](/guides/tools/customize-tools) |
+| `get-image` | Get image metadata and import state using a numeric ID or public image slug. | [Tool](/guides/tools/customize-tools) |
+| `get-tag` | Get a tag by its canonical name, including permission-visible resource statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-volume` | Get one block storage volume by its unique combination of name and region. | [Tool](/guides/tools/customize-tools) |
+| `get-vpc` | Retrieve one VPC's network configuration and regional-default status by its ID. | [Tool](/guides/tools/customize-tools) |
+| `import-custom-image` | Request import of a Linux virtual machine image from a URL into an initial region. Returns the image record's initial import state rather than waiting for image transfer. | [Tool](/guides/tools/customize-tools) |
+| `list-apps` | List one page of App Platform apps with identity, live URL, and deployment status. | [Tool](/guides/tools/customize-tools) |
+| `list-database-clusters` | List the managed database clusters on the connected account with lifecycle, capacity and maintenance information. | [Tool](/guides/tools/customize-tools) |
+| `list-database-options` | List available database engines' regions, versions, node layouts and version availability timelines. | [Tool](/guides/tools/customize-tools) |
+| `list-domain-records` | List one page of DNS records for a managed domain, optionally filtered by fully qualified name and record type. | [Tool](/guides/tools/customize-tools) |
+| `list-domains` | List one page of DNS domains managed in the connected account, including available zone text. | [Tool](/guides/tools/customize-tools) |
+| `list-droplet-sizes` | List one page of Droplet plans with capacity, pricing, region availability, and disk or GPU specifications. | [Tool](/guides/tools/customize-tools) |
+| `list-droplets` | List one page of Droplets, optionally matching a name, tag, or CPU/GPU category. The provider's default category excludes GPU Droplets. | [Tool](/guides/tools/customize-tools) |
+| `list-firewalls` | List one page of cloud firewalls with their effective rule definitions, assigned targets and pending application changes. | [Tool](/guides/tools/customize-tools) |
+| `list-images` | List one page of public and account images, optionally restricted to distribution/application catalogs, private images, or a tag. | [Tool](/guides/tools/customize-tools) |
+| `list-kubernetes-clusters` | List one page of Kubernetes cluster inventory with lifecycle, API endpoint, networking and worker pool summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-load-balancers` | List one page of load balancers with addresses, type, network placement, backend selection and traffic-forwarding rules. | [Tool](/guides/tools/customize-tools) |
+| `list-reserved-ips` | List one page of the account's reserved IPv4 addresses, their region, and pending-action lock state. | [Tool](/guides/tools/customize-tools) |
+| `list-snapshots` | List one page of account snapshots, optionally restricted to Droplet or volume snapshots. | [Tool](/guides/tools/customize-tools) |
+| `list-ssh-keys` | List one page of public SSH keys registered with the account. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List one page of account tags with permission-visible resource usage statistics. | [Tool](/guides/tools/customize-tools) |
+| `list-volumes` | List one page of block storage volumes, optionally matching a name and region. | [Tool](/guides/tools/customize-tools) |
+| `list-vpcs` | List one page of the account's VPC networks, including their address ranges and regional-default status. | [Tool](/guides/tools/customize-tools) |
+| `update-database-cluster-eviction-policy` | Replace the eviction policy of a Caching or Valkey cluster, controlling which keys may be removed under memory pressure. | [Tool](/guides/tools/customize-tools) |
+| `update-database-cluster-maintenance-window` | Replace the weekday and UTC clock time for automatic maintenance on a managed database cluster. | [Tool](/guides/tools/customize-tools) |
+| `update-database-cluster-sql-modes` | Replace the configured SQL modes for a MySQL database cluster. | [Tool](/guides/tools/customize-tools) |
+| `update-domain-record` | Partially modify an existing DNS record while preserving omitted fields. Can change any supported writable record attribute. | [Tool](/guides/tools/customize-tools) |
+| `update-vpc` | Partially modify a VPC's name or description, or make it the default VPC for its region. Selecting a new default removes default status from the previous regional default; it does not move existing resources. | [Tool](/guides/tools/customize-tools) |

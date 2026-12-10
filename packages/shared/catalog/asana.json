@@ -5906,7 +5906,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/asana/syncs/projects/c7a222cb310e1c0b4cb1578933142f0cd25a9a987fa30ed1c5ea920bc3413fe4.cjs",
+                "ts": "templates-zero/asana/syncs/projects/c7a222cb310e1c0b4cb1578933142f0cd25a9a987fa30ed1c5ea920bc3413fe4.ts"
+            }
         },
         {
             "type": "sync",
@@ -6004,7 +6008,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/asana/syncs/sections/eba6dcae30229f35b2d7b72172c7b02fc75ae7363b0c58f574112daaead09bef.cjs",
+                "ts": "templates-zero/asana/syncs/sections/eba6dcae30229f35b2d7b72172c7b02fc75ae7363b0c58f574112daaead09bef.ts"
+            }
         },
         {
             "type": "sync",
@@ -6079,7 +6087,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/asana/syncs/subtasks/2c58b49af2f2bfebef2e3e70b7e762f525a2ab4592f85c2f29706326f198981f.cjs",
+                "ts": "templates-zero/asana/syncs/subtasks/2c58b49af2f2bfebef2e3e70b7e762f525a2ab4592f85c2f29706326f198981f.ts"
+            }
         },
         {
             "type": "sync",
@@ -6146,7 +6158,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/asana/syncs/tags/f6e31f3ee3c116c7a92712ea6d78fb2985a5bebf2ebb0bd9355f2fa0d99a82f8.cjs",
+                "ts": "templates-zero/asana/syncs/tags/f6e31f3ee3c116c7a92712ea6d78fb2985a5bebf2ebb0bd9355f2fa0d99a82f8.ts"
+            }
         },
         {
             "type": "sync",
@@ -6251,7 +6267,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/asana/syncs/tasks/6ecc3e13e0c808ef276d60b921b4267e79febda81045e2b35aaa5832bebc7026.cjs",
+                "ts": "templates-zero/asana/syncs/tasks/6ecc3e13e0c808ef276d60b921b4267e79febda81045e2b35aaa5832bebc7026.ts"
+            }
         },
         {
             "type": "sync",
@@ -6312,7 +6332,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/asana/syncs/teams/5b4684483ab36ae0d79e66fe9e1deaacba3a224f6abe87fdcc99a77c967f199b.cjs",
+                "ts": "templates-zero/asana/syncs/teams/5b4684483ab36ae0d79e66fe9e1deaacba3a224f6abe87fdcc99a77c967f199b.ts"
+            }
         },
         {
             "type": "sync",
@@ -6389,7 +6413,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/asana/syncs/users/3cd637a6b84118ed1521f7e8babc8b2b7638ed4fa99db8de494569f481d55d58.cjs",
+                "ts": "templates-zero/asana/syncs/users/3cd637a6b84118ed1521f7e8babc8b2b7638ed4fa99db8de494569f481d55d58.ts"
+            }
         },
         {
             "type": "sync",
@@ -6454,7 +6482,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/asana/syncs/workspaces/1ab63ab88d328e2c53c7e95501d88145cbd23d2028bfd69c13280b3de66f66ef.cjs",
+                "ts": "templates-zero/asana/syncs/workspaces/1ab63ab88d328e2c53c7e95501d88145cbd23d2028bfd69c13280b3de66f66ef.ts"
+            }
         }
     ],
     "onEventScripts": {

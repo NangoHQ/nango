@@ -95,7 +95,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amplemarket/syncs/sync-accounts/4725778d6bcbd07273354f4c574dc88136178718e9c4ea4baa54de52cdd26e15.cjs",
+                "ts": "templates-zero/amplemarket/syncs/sync-accounts/4725778d6bcbd07273354f4c574dc88136178718e9c4ea4baa54de52cdd26e15.ts"
+            }
         },
         {
             "type": "sync",
@@ -304,7 +308,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amplemarket/syncs/sync-calls/6c11a9dcd29bad5ed8df9f546d80954861332201c911bacb32f4161a65ac7e64.cjs",
+                "ts": "templates-zero/amplemarket/syncs/sync-calls/6c11a9dcd29bad5ed8df9f546d80954861332201c911bacb32f4161a65ac7e64.ts"
+            }
         },
         {
             "type": "sync",
@@ -543,7 +551,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/amplemarket/syncs/sync-contacts/304a4fc3ab8a99d9aa52553399bf70637007acbc4db6a6814ce6433aa97edd88.cjs",
+                "ts": "templates-zero/amplemarket/syncs/sync-contacts/304a4fc3ab8a99d9aa52553399bf70637007acbc4db6a6814ce6433aa97edd88.ts"
+            }
         },
         {
             "type": "sync",
@@ -611,7 +623,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amplemarket/syncs/sync-domain-exclusions/0a0447c4fd69b3c4449c30286848bf16725721741c5e9f2cee32b540197ad78d.cjs",
+                "ts": "templates-zero/amplemarket/syncs/sync-domain-exclusions/0a0447c4fd69b3c4449c30286848bf16725721741c5e9f2cee32b540197ad78d.ts"
+            }
         },
         {
             "type": "sync",
@@ -679,7 +695,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amplemarket/syncs/sync-email-exclusions/c880a3fea68fb1d4f0cbb968bf77401985921ece795ac29fb772e3091273c43d.cjs",
+                "ts": "templates-zero/amplemarket/syncs/sync-email-exclusions/c880a3fea68fb1d4f0cbb968bf77401985921ece795ac29fb772e3091273c43d.ts"
+            }
         },
         {
             "type": "sync",
@@ -841,7 +861,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amplemarket/syncs/sync-job-openings/c95b59d8176e26b8d1e186c1a79a0564fbf079aef8c4cc238f2e83491c31a50f.cjs",
+                "ts": "templates-zero/amplemarket/syncs/sync-job-openings/c95b59d8176e26b8d1e186c1a79a0564fbf079aef8c4cc238f2e83491c31a50f.ts"
+            }
         },
         {
             "type": "sync",
@@ -993,7 +1017,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amplemarket/syncs/sync-lead-list-entries/8dbba3718f6d8c621f5d26bb1b86eefc5092a435134c639b0290295a813abc3a.cjs",
+                "ts": "templates-zero/amplemarket/syncs/sync-lead-list-entries/8dbba3718f6d8c621f5d26bb1b86eefc5092a435134c639b0290295a813abc3a.ts"
+            }
         },
         {
             "type": "sync",
@@ -1074,7 +1102,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amplemarket/syncs/sync-lead-lists/8676b56e811dd24594d0bd16bdfd9dc5bc76ee45914ecf9967cc2ca283726bdf.cjs",
+                "ts": "templates-zero/amplemarket/syncs/sync-lead-lists/8676b56e811dd24594d0bd16bdfd9dc5bc76ee45914ecf9967cc2ca283726bdf.ts"
+            }
         },
         {
             "type": "sync",
@@ -1174,7 +1206,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amplemarket/syncs/sync-mailboxes/2b83becfb8b0ab8e57604f8b433f0a79db78d18ff01b72eedfdd922999de40ce.cjs",
+                "ts": "templates-zero/amplemarket/syncs/sync-mailboxes/2b83becfb8b0ab8e57604f8b433f0a79db78d18ff01b72eedfdd922999de40ce.ts"
+            }
         },
         {
             "type": "sync",
@@ -1223,7 +1259,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amplemarket/syncs/sync-personas/d705cd7ffbc96ae62e176ec4a1119c5bd117273aeeb9c44cd46706087cab90b5.cjs",
+                "ts": "templates-zero/amplemarket/syncs/sync-personas/d705cd7ffbc96ae62e176ec4a1119c5bd117273aeeb9c44cd46706087cab90b5.ts"
+            }
         },
         {
             "type": "sync",
@@ -1316,7 +1356,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amplemarket/syncs/sync-sequences/786ecf0ad750a737ff06c506cc63720bcf4bb07d60cfb8f0b7c8cded86067fee.cjs",
+                "ts": "templates-zero/amplemarket/syncs/sync-sequences/786ecf0ad750a737ff06c506cc63720bcf4bb07d60cfb8f0b7c8cded86067fee.ts"
+            }
         },
         {
             "type": "sync",
@@ -1452,7 +1496,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amplemarket/syncs/sync-tasks/e2e751ca6d56bcd783969b9be61f01c562770da152839bd51257dea68072d975.cjs",
+                "ts": "templates-zero/amplemarket/syncs/sync-tasks/e2e751ca6d56bcd783969b9be61f01c562770da152839bd51257dea68072d975.ts"
+            }
         },
         {
             "type": "sync",
@@ -1497,7 +1545,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amplemarket/syncs/sync-territories/38f3094fc67b728f64d10a7fe4b27e5b04619e9c41092dd5d7e838f43ebf1ff7.cjs",
+                "ts": "templates-zero/amplemarket/syncs/sync-territories/38f3094fc67b728f64d10a7fe4b27e5b04619e9c41092dd5d7e838f43ebf1ff7.ts"
+            }
         },
         {
             "type": "sync",
@@ -1584,7 +1636,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amplemarket/syncs/sync-users/1a233a32bffb8ea387e768f02acbc7ae6f9a8eeb5ee2fad8f904852d883ccb9b.cjs",
+                "ts": "templates-zero/amplemarket/syncs/sync-users/1a233a32bffb8ea387e768f02acbc7ae6f9a8eeb5ee2fad8f904852d883ccb9b.ts"
+            }
         }
     ],
     "onEventScripts": {

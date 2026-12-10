@@ -268,7 +268,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-daily-activities/6bba767c5427653fa9b454950b7d01162fd3110cbabdb435e6782b68c5edab69.cjs",
+                "ts": "templates-zero/oura/syncs/sync-daily-activities/6bba767c5427653fa9b454950b7d01162fd3110cbabdb435e6782b68c5edab69.ts"
+            }
         },
         {
             "type": "sync",
@@ -336,7 +340,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-daily-cardiovascular-ages/481752dc42486cb06f2f637ac92a39bd8d9a2f2318d035142314017909a5c8a7.cjs",
+                "ts": "templates-zero/oura/syncs/sync-daily-cardiovascular-ages/481752dc42486cb06f2f637ac92a39bd8d9a2f2318d035142314017909a5c8a7.ts"
+            }
         },
         {
             "type": "sync",
@@ -451,7 +459,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-daily-readiness-summaries/efc553fb753a8f52cc4df526317af78683b87701988ba274e0c96a6ffaafb1a7.cjs",
+                "ts": "templates-zero/oura/syncs/sync-daily-readiness-summaries/efc553fb753a8f52cc4df526317af78683b87701988ba274e0c96a6ffaafb1a7.ts"
+            }
         },
         {
             "type": "sync",
@@ -536,7 +548,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-daily-resilience-summaries/3c62794403c8c48db05139d83f3d7ab72f8c0dd548f0d2a677da2a10d7b6aab0.cjs",
+                "ts": "templates-zero/oura/syncs/sync-daily-resilience-summaries/3c62794403c8c48db05139d83f3d7ab72f8c0dd548f0d2a677da2a10d7b6aab0.ts"
+            }
         },
         {
             "type": "sync",
@@ -635,7 +651,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-daily-sleep-summaries/dbe0bca4a51672c952a898899e1a23c748fa516af4463861ba6d145b2e6afb34.cjs",
+                "ts": "templates-zero/oura/syncs/sync-daily-sleep-summaries/dbe0bca4a51672c952a898899e1a23c748fa516af4463861ba6d145b2e6afb34.ts"
+            }
         },
         {
             "type": "sync",
@@ -703,7 +723,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-daily-spo2-summaries/ee81885f8f0af6a145ac95e3ae410a2bc6c68b7d79593b030a51c82cee1c1534.cjs",
+                "ts": "templates-zero/oura/syncs/sync-daily-spo2-summaries/ee81885f8f0af6a145ac95e3ae410a2bc6c68b7d79593b030a51c82cee1c1534.ts"
+            }
         },
         {
             "type": "sync",
@@ -793,7 +817,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-daily-stress-summaries/bc014caec034efb97ea110e28aeb27be0ff019592f1ce6a010f88efcddb72b08.cjs",
+                "ts": "templates-zero/oura/syncs/sync-daily-stress-summaries/bc014caec034efb97ea110e28aeb27be0ff019592f1ce6a010f88efcddb72b08.ts"
+            }
         },
         {
             "type": "sync",
@@ -895,7 +923,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-enhanced-tags/7fc566de0eebd20024c0d28b8f654b6c727671da2b73b9a99b52176969a31e36.cjs",
+                "ts": "templates-zero/oura/syncs/sync-enhanced-tags/7fc566de0eebd20024c0d28b8f654b6c727671da2b73b9a99b52176969a31e36.ts"
+            }
         },
         {
             "type": "sync",
@@ -975,7 +1007,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-personal-info/dfd7d500fed8a3b466de4fbc0059035581d0ef97b798e5e98866fed371a80712.cjs",
+                "ts": "templates-zero/oura/syncs/sync-personal-info/dfd7d500fed8a3b466de4fbc0059035581d0ef97b798e5e98866fed371a80712.ts"
+            }
         },
         {
             "type": "sync",
@@ -1092,7 +1128,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-rest-mode-periods/df49abca39a176fee853f322df7f0ff9dfc153001a6c003356e0294efc9b5cd3.cjs",
+                "ts": "templates-zero/oura/syncs/sync-rest-mode-periods/df49abca39a176fee853f322df7f0ff9dfc153001a6c003356e0294efc9b5cd3.ts"
+            }
         },
         {
             "type": "sync",
@@ -1232,7 +1272,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-ring-configurations/4b83096fa53e743ffed4c84a729389632b86e2766dfc49a11ea5c216a490e1b1.cjs",
+                "ts": "templates-zero/oura/syncs/sync-ring-configurations/4b83096fa53e743ffed4c84a729389632b86e2766dfc49a11ea5c216a490e1b1.ts"
+            }
         },
         {
             "type": "sync",
@@ -1518,7 +1562,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-sandbox-daily-activities/e483cb6491cb5b46ace08d077a2d0000e43ce3c4c70f8cdd5b6b4e57588110f2.cjs",
+                "ts": "templates-zero/oura/syncs/sync-sandbox-daily-activities/e483cb6491cb5b46ace08d077a2d0000e43ce3c4c70f8cdd5b6b4e57588110f2.ts"
+            }
         },
         {
             "type": "sync",
@@ -1586,7 +1634,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-sandbox-daily-cardiovascular-ages/4f532590e30313a3e9105bfdb5364fe3cf9caf93433e9f705993c15df6dce92d.cjs",
+                "ts": "templates-zero/oura/syncs/sync-sandbox-daily-cardiovascular-ages/4f532590e30313a3e9105bfdb5364fe3cf9caf93433e9f705993c15df6dce92d.ts"
+            }
         },
         {
             "type": "sync",
@@ -1701,7 +1753,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-sandbox-daily-readiness-summaries/68b883a1589ae3994965daf422620cd7f8ce5f93ae06d671f8c524a5d21388fd.cjs",
+                "ts": "templates-zero/oura/syncs/sync-sandbox-daily-readiness-summaries/68b883a1589ae3994965daf422620cd7f8ce5f93ae06d671f8c524a5d21388fd.ts"
+            }
         },
         {
             "type": "sync",
@@ -1786,7 +1842,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-sandbox-daily-resilience-summaries/e122d257f29143bdff3f0c99a5e901c43c9c2793fa7892cc56b71ca079abd961.cjs",
+                "ts": "templates-zero/oura/syncs/sync-sandbox-daily-resilience-summaries/e122d257f29143bdff3f0c99a5e901c43c9c2793fa7892cc56b71ca079abd961.ts"
+            }
         },
         {
             "type": "sync",
@@ -1885,7 +1945,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-sandbox-daily-sleep-summaries/c72ea2ecae9cc29b304ebad6fd631e07d6f2d9ac791ce07b8660a2693c34af8b.cjs",
+                "ts": "templates-zero/oura/syncs/sync-sandbox-daily-sleep-summaries/c72ea2ecae9cc29b304ebad6fd631e07d6f2d9ac791ce07b8660a2693c34af8b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1953,7 +2017,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-sandbox-daily-spo2-summaries/2d9a54d1c83a2842a89b4a8aba3e65224611bdea651f4287e39b6ba49b374e54.cjs",
+                "ts": "templates-zero/oura/syncs/sync-sandbox-daily-spo2-summaries/2d9a54d1c83a2842a89b4a8aba3e65224611bdea651f4287e39b6ba49b374e54.ts"
+            }
         },
         {
             "type": "sync",
@@ -2043,7 +2111,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-sandbox-daily-stress-summaries/da9fa7c94dc0f7f10deb1e2c1be5df9c686d5446a511ebc2f54678aeda7740f1.cjs",
+                "ts": "templates-zero/oura/syncs/sync-sandbox-daily-stress-summaries/da9fa7c94dc0f7f10deb1e2c1be5df9c686d5446a511ebc2f54678aeda7740f1.ts"
+            }
         },
         {
             "type": "sync",
@@ -2145,7 +2217,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-sandbox-enhanced-tags/0098060370cde8e0a55e34960ec2411ba57bb9a68ec24afba8f0b2efff4be482.cjs",
+                "ts": "templates-zero/oura/syncs/sync-sandbox-enhanced-tags/0098060370cde8e0a55e34960ec2411ba57bb9a68ec24afba8f0b2efff4be482.ts"
+            }
         },
         {
             "type": "sync",
@@ -2262,7 +2338,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-sandbox-rest-mode-periods/11722183a579f29b2ac4fd0b6ccd7e118cc3d6c267cd4f3f3a98083882f1b0a3.cjs",
+                "ts": "templates-zero/oura/syncs/sync-sandbox-rest-mode-periods/11722183a579f29b2ac4fd0b6ccd7e118cc3d6c267cd4f3f3a98083882f1b0a3.ts"
+            }
         },
         {
             "type": "sync",
@@ -2357,7 +2437,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-sandbox-ring-configurations/3fd9591aa1c65b19e4add77dca0973451889351398106ea0d624a91a321cdbdf.cjs",
+                "ts": "templates-zero/oura/syncs/sync-sandbox-ring-configurations/3fd9591aa1c65b19e4add77dca0973451889351398106ea0d624a91a321cdbdf.ts"
+            }
         },
         {
             "type": "sync",
@@ -2573,7 +2657,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-sandbox-sessions/932685a2f12c4a540313c2f58816643a823a09a735cc520684007caa809cc8fd.cjs",
+                "ts": "templates-zero/oura/syncs/sync-sandbox-sessions/932685a2f12c4a540313c2f58816643a823a09a735cc520684007caa809cc8fd.ts"
+            }
         },
         {
             "type": "sync",
@@ -3104,7 +3192,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-sandbox-sleep-periods/76801f8443c56e7e8870f273620c914ef079ed17c5e907fa9b2b6cf6e2a500d2.cjs",
+                "ts": "templates-zero/oura/syncs/sync-sandbox-sleep-periods/76801f8443c56e7e8870f273620c914ef079ed17c5e907fa9b2b6cf6e2a500d2.ts"
+            }
         },
         {
             "type": "sync",
@@ -3215,7 +3307,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-sandbox-workouts/01026c7cd426e23ae7c905091639206167cdbb3a60534c58021847fe847e6b61.cjs",
+                "ts": "templates-zero/oura/syncs/sync-sandbox-workouts/01026c7cd426e23ae7c905091639206167cdbb3a60534c58021847fe847e6b61.ts"
+            }
         },
         {
             "type": "sync",
@@ -3431,7 +3527,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-sessions/3f7529691547e6924764c0e9f9b8bc6738761281811fe541a0fa90e32aaeef0c.cjs",
+                "ts": "templates-zero/oura/syncs/sync-sessions/3f7529691547e6924764c0e9f9b8bc6738761281811fe541a0fa90e32aaeef0c.ts"
+            }
         },
         {
             "type": "sync",
@@ -3954,7 +4054,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-sleep-periods/8e1c3d974b3950fe94408851fd74c2f8674bf34d9b24f4cdaf34212ff6dddeca.cjs",
+                "ts": "templates-zero/oura/syncs/sync-sleep-periods/8e1c3d974b3950fe94408851fd74c2f8674bf34d9b24f4cdaf34212ff6dddeca.ts"
+            }
         },
         {
             "type": "sync",
@@ -4092,7 +4196,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-sleep-times/b1b0c5736c2b3351f1a643f35b358778c038bbf06a00662d4909dbe1c8c49e96.cjs",
+                "ts": "templates-zero/oura/syncs/sync-sleep-times/b1b0c5736c2b3351f1a643f35b358778c038bbf06a00662d4909dbe1c8c49e96.ts"
+            }
         },
         {
             "type": "sync",
@@ -4180,7 +4288,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-tags/d65e18b4cef006d044e322bd3b8c98f520bcf8a4fe1162415be013dfaa0d4808.cjs",
+                "ts": "templates-zero/oura/syncs/sync-tags/d65e18b4cef006d044e322bd3b8c98f520bcf8a4fe1162415be013dfaa0d4808.ts"
+            }
         },
         {
             "type": "sync",
@@ -4258,7 +4370,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-vo2-max-estimates/45c468dfda98863ecba918e7dce0bd2b50d00c5f91df7339efa6d5dfc5cd89a8.cjs",
+                "ts": "templates-zero/oura/syncs/sync-vo2-max-estimates/45c468dfda98863ecba918e7dce0bd2b50d00c5f91df7339efa6d5dfc5cd89a8.ts"
+            }
         },
         {
             "type": "sync",
@@ -4370,7 +4486,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oura/syncs/sync-workouts/05368d8b44fcdee97bc457fa0ad887f77438359fb3a074ad0c836441bbb6c082.cjs",
+                "ts": "templates-zero/oura/syncs/sync-workouts/05368d8b44fcdee97bc457fa0ad887f77438359fb3a074ad0c836441bbb6c082.ts"
+            }
         }
     ],
     "onEventScripts": {

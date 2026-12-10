@@ -19,7 +19,7 @@ const validationBody = z
     .object({
         name: envSchema.optional(),
         is_production: z.boolean().optional(),
-        callback_url: z.string().url().optional(),
+        callback_url: z.string().url().nullable().optional(),
         hmac_key: z.string().min(0).max(1000).optional(),
         hmac_enabled: z.boolean().optional(),
         slack_notifications: z.boolean().optional(),

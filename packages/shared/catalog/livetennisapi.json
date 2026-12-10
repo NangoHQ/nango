@@ -357,7 +357,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/livetennisapi/syncs/sync-archive-matches/fd89d7af48e33738ce67e814d0afbebfab56e64e659bf3de33a5f93a1b18757d.cjs",
+                "ts": "templates-zero/livetennisapi/syncs/sync-archive-matches/fd89d7af48e33738ce67e814d0afbebfab56e64e659bf3de33a5f93a1b18757d.ts"
+            }
         },
         {
             "type": "sync",
@@ -480,7 +484,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/livetennisapi/syncs/sync-archive-players/456d5147484162982350c56ff5726c96d44e670f78f6d6531a470a33c44f1e68.cjs",
+                "ts": "templates-zero/livetennisapi/syncs/sync-archive-players/456d5147484162982350c56ff5726c96d44e670f78f6d6531a470a33c44f1e68.ts"
+            }
         },
         {
             "type": "sync",
@@ -716,7 +724,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/livetennisapi/syncs/sync-completed-matches/0f8a8e9389551ee06e6484c5469de952255fbca0719d4964d038ba1b2877174e.cjs",
+                "ts": "templates-zero/livetennisapi/syncs/sync-completed-matches/0f8a8e9389551ee06e6484c5469de952255fbca0719d4964d038ba1b2877174e.ts"
+            }
         },
         {
             "type": "sync",
@@ -868,7 +880,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/livetennisapi/syncs/sync-events/6cfe279208ae0c8fd35400818646597dd639cf45aede2b003a0af1886bde653d.cjs",
+                "ts": "templates-zero/livetennisapi/syncs/sync-events/6cfe279208ae0c8fd35400818646597dd639cf45aede2b003a0af1886bde653d.ts"
+            }
         },
         {
             "type": "sync",
@@ -1005,7 +1021,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/livetennisapi/syncs/sync-fixtures/fe071b671155694487e880076ca209b30c0f2eeec596330c459e75e55c099b92.cjs",
+                "ts": "templates-zero/livetennisapi/syncs/sync-fixtures/fe071b671155694487e880076ca209b30c0f2eeec596330c459e75e55c099b92.ts"
+            }
         },
         {
             "type": "sync",
@@ -1121,7 +1141,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/livetennisapi/syncs/sync-history-incidents/314d06e548daa0992c2ed69d12803a6cdb9d8382b159297734474870578796ef.cjs",
+                "ts": "templates-zero/livetennisapi/syncs/sync-history-incidents/314d06e548daa0992c2ed69d12803a6cdb9d8382b159297734474870578796ef.ts"
+            }
         },
         {
             "type": "sync",
@@ -1305,7 +1329,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/livetennisapi/syncs/sync-matches/e05cedc558021b5e3a25ef442e50f1ddeaa3e76a413400a7c21a151b7b732fa1.cjs",
+                "ts": "templates-zero/livetennisapi/syncs/sync-matches/e05cedc558021b5e3a25ef442e50f1ddeaa3e76a413400a7c21a151b7b732fa1.ts"
+            }
         },
         {
             "type": "sync",
@@ -1473,7 +1501,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/livetennisapi/syncs/sync-players/0fed98e93a1be6ce0d01b9abdc05d6e682addf48fbbaca7c2c31db4b36d33b39.cjs",
+                "ts": "templates-zero/livetennisapi/syncs/sync-players/0fed98e93a1be6ce0d01b9abdc05d6e682addf48fbbaca7c2c31db4b36d33b39.ts"
+            }
         },
         {
             "type": "sync",
@@ -1616,7 +1648,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/livetennisapi/syncs/sync-rally-matches/976a648f94713d6533efad035de1c31f9f166f9f41c3762db884f4930f6b1f28.cjs",
+                "ts": "templates-zero/livetennisapi/syncs/sync-rally-matches/976a648f94713d6533efad035de1c31f9f166f9f41c3762db884f4930f6b1f28.ts"
+            }
         },
         {
             "type": "sync",
@@ -1922,7 +1958,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/livetennisapi/syncs/sync-rankings/241e4651238586c01bc9d6673121eae811518b8ec1b81ee64012b075dd8bf6e7.cjs",
+                "ts": "templates-zero/livetennisapi/syncs/sync-rankings/241e4651238586c01bc9d6673121eae811518b8ec1b81ee64012b075dd8bf6e7.ts"
+            }
         },
         {
             "type": "sync",
@@ -2023,7 +2063,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/livetennisapi/syncs/sync-tournaments/1a9db5a049432e0d5393875bd777e42454db616a4a1f07293ae204963b507c99.cjs",
+                "ts": "templates-zero/livetennisapi/syncs/sync-tournaments/1a9db5a049432e0d5393875bd777e42454db616a4a1f07293ae204963b507c99.ts"
+            }
         }
     ],
     "onEventScripts": {

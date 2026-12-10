@@ -67,7 +67,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/pverify/syncs/sync-down-payers/3bbc362c4d518a19404cdfbe0c9a92707b4327bd7265c63a9a609962c5ae0407.cjs",
+                "ts": "templates-zero/pverify/syncs/sync-down-payers/3bbc362c4d518a19404cdfbe0c9a92707b4327bd7265c63a9a609962c5ae0407.ts"
+            }
         },
         {
             "type": "sync",
@@ -120,7 +124,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/pverify/syncs/sync-payer-statuses/0529e2284e410f0094fff2ea7f93116052db8b9d6e7ba9c042fb3de363f4322c.cjs",
+                "ts": "templates-zero/pverify/syncs/sync-payer-statuses/0529e2284e410f0094fff2ea7f93116052db8b9d6e7ba9c042fb3de363f4322c.ts"
+            }
         },
         {
             "type": "sync",
@@ -208,7 +216,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/pverify/syncs/sync-payers/630651e1ec409882a0bcd8ed01a11985c7cba8d686f8dad125d44d168935b9f9.cjs",
+                "ts": "templates-zero/pverify/syncs/sync-payers/630651e1ec409882a0bcd8ed01a11985c7cba8d686f8dad125d44d168935b9f9.ts"
+            }
         },
         {
             "type": "sync",
@@ -296,7 +308,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/pverify/syncs/sync-pending-eligibility-inquiries/dd182d2c4f318e09cfdf279f88afb49ade0cb14c4a1d64a8e0693c0b8ce9ca92.cjs",
+                "ts": "templates-zero/pverify/syncs/sync-pending-eligibility-inquiries/dd182d2c4f318e09cfdf279f88afb49ade0cb14c4a1d64a8e0693c0b8ce9ca92.ts"
+            }
         }
     ],
     "onEventScripts": {

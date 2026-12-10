@@ -72,7 +72,7 @@ export interface OperationDeploy {
 
 export interface OperationAgentSession {
     type: 'agent_session';
-    action: 'create' | 'terminate' | 'tool_search';
+    action: 'create' | 'terminate' | 'tool_search' | 'query_result';
 }
 
 export type OperationList =

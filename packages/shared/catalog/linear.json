@@ -4922,7 +4922,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/linear/syncs/cycles/ee34052f833e5ad826a1d443150e96fbcfb6b5f24c62cf4845ade484c47b4f33.cjs",
+                "ts": "templates-zero/linear/syncs/cycles/ee34052f833e5ad826a1d443150e96fbcfb6b5f24c62cf4845ade484c47b4f33.ts"
+            }
         },
         {
             "type": "sync",
@@ -4998,7 +5002,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/linear/syncs/issue-labels/aa6ef23cc07550df4e833c302963abf91d9a31bd614d569e7f6cd18a0ad57802.cjs",
+                "ts": "templates-zero/linear/syncs/issue-labels/aa6ef23cc07550df4e833c302963abf91d9a31bd614d569e7f6cd18a0ad57802.ts"
+            }
         },
         {
             "type": "sync",
@@ -5153,7 +5161,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/linear/syncs/issues/53e9574ca4ac945c84471da4174f93738adaf2319907e27bd8067b57a8f0efc6.cjs",
+                "ts": "templates-zero/linear/syncs/issues/53e9574ca4ac945c84471da4174f93738adaf2319907e27bd8067b57a8f0efc6.ts"
+            }
         },
         {
             "type": "sync",
@@ -5237,7 +5249,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/linear/syncs/milestones/bd12a7f5579c0855f76eaa68f59cb61cf7a29bca0f2826abb889bd96c4b629f3.cjs",
+                "ts": "templates-zero/linear/syncs/milestones/bd12a7f5579c0855f76eaa68f59cb61cf7a29bca0f2826abb889bd96c4b629f3.ts"
+            }
         },
         {
             "type": "sync",
@@ -5369,7 +5385,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/linear/syncs/projects/c565218a619806fb250ba286d409ccf2cbce294d16a4810f8aba3ec20c599f13.cjs",
+                "ts": "templates-zero/linear/syncs/projects/c565218a619806fb250ba286d409ccf2cbce294d16a4810f8aba3ec20c599f13.ts"
+            }
         },
         {
             "type": "sync",
@@ -5466,7 +5486,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/linear/syncs/roadmaps/080b74f1e22c1a4f3d2b8fe76c4817fd297ca9c78864f6b541d011da3277666a.cjs",
+                "ts": "templates-zero/linear/syncs/roadmaps/080b74f1e22c1a4f3d2b8fe76c4817fd297ca9c78864f6b541d011da3277666a.ts"
+            }
         },
         {
             "type": "sync",
@@ -5539,7 +5563,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/linear/syncs/teams/dbe7b44f06637afcb9e588b03e6cac0772ceae75e40493b240e3ba3c3560ec7f.cjs",
+                "ts": "templates-zero/linear/syncs/teams/dbe7b44f06637afcb9e588b03e6cac0772ceae75e40493b240e3ba3c3560ec7f.ts"
+            }
         },
         {
             "type": "sync",
@@ -5606,7 +5634,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/linear/syncs/users/a9af89a3c8446df2fba8137df6394559423040d4b95fc79139811ecd8346070e.cjs",
+                "ts": "templates-zero/linear/syncs/users/a9af89a3c8446df2fba8137df6394559423040d4b95fc79139811ecd8346070e.ts"
+            }
         },
         {
             "type": "sync",
@@ -5680,7 +5712,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/linear/syncs/workflow-states/f3204de50163acd7255aa6cd8929bce2bdf762290fbd0672b5eeb218fad6705f.cjs",
+                "ts": "templates-zero/linear/syncs/workflow-states/f3204de50163acd7255aa6cd8929bce2bdf762290fbd0672b5eeb218fad6705f.ts"
+            }
         }
     ],
     "onEventScripts": {

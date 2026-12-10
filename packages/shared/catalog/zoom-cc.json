@@ -1388,7 +1388,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoom-cc/syncs/data_requests/e8ffe751d8651e91cddc8b7b94f61df000e915ce2ccf263a5c4bb0f5055b5612.cjs",
+                "ts": "templates-zero/zoom-cc/syncs/data_requests/e8ffe751d8651e91cddc8b7b94f61df000e915ce2ccf263a5c4bb0f5055b5612.ts"
+            }
         },
         {
             "type": "sync",
@@ -1445,7 +1449,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoom-cc/syncs/sub_accounts/d5ed5b7ce92e89a4f1d7783266297d7c11177ec0421fe71da0c32d6d2a64e948.cjs",
+                "ts": "templates-zero/zoom-cc/syncs/sub_accounts/d5ed5b7ce92e89a4f1d7783266297d7c11177ec0421fe71da0c32d6d2a64e948.ts"
+            }
         }
     ],
     "onEventScripts": {

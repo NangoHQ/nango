@@ -1,3 +1,25 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-nql-records` | Make records selected by a saved NQL API query available as a dataset. Configuration identifies the query and a stable, unique identifier column so the dataset can represent devices, users, packages, executions or another query-defined record collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-remote-actions` | Make remote-action configurations available as records, including platform support, execution settings, input definitions and output definitions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workflows` | Make workflow configurations available as records, including activation state, internal identity and the provider's trigger-method and version configuration. | [Sync](/guides/syncs/sync-functions) |
+| `batch-schedule-device-deletions` | Schedule asynchronous inventory removal for up to 100 devices and return the ordered per-device scheduling outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-trigger-remote-actions` | Request the same remote action with shared parameters on up to 100 devices. Return the provider's aggregate request ID without inventing per-device execution outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-trigger-workflows` | Submit one configured workflow for multiple users and/or devices with shared parameters. Accept up to 100 users and 100 devices and return aggregate request and execution IDs. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-inventory-objects` | Apply partial enrichment updates to up to 100 inventory objects in one native request, preserving the provider's aggregate status and object-specific error reports. | [Tool](/guides/tools/customize-tools) |
+| `execute-nql-query` | Execute a saved, optionally parameterized NQL query and return directly usable result rows. Synchronous execution returns at most 1,000 rows and is not a complete inventory export. | [Tool](/guides/tools/customize-tools) |
+| `get-nql-export` | Get an export's current state and, when ready, its temporary result-file URL. Explicitly identify results truncated by the license limit. | [Tool](/guides/tools/customize-tools) |
+| `get-remote-action` | Get the configuration of a remote action by its NQL ID, including parameter definitions and API targeting settings. | [Tool](/guides/tools/customize-tools) |
+| `get-workflow` | Get one configured workflow by its NQL ID, including its internal UUID, activation state and version configuration. | [Tool](/guides/tools/customize-tools) |
+| `hand-off-conversation-to-spark` | Hand off a user's message, including ordered text and optional file parts, so responses are redirected to Spark in Microsoft Teams. | [Tool](/guides/tools/customize-tools) |
+| `list-remote-actions` | List remote actions and their execution, targeting, input and output configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-workflows` | List workflow configurations for a selected target dependency and trigger method, optionally restricting the result to active workflows. | [Tool](/guides/tools/customize-tools) |
+| `schedule-device-deletion` | Schedule one device for asynchronous removal from the Nexthink inventory using its Collector-reported UID and name. The result reports scheduling, not completed removal. | [Tool](/guides/tools/customize-tools) |
+| `send-campaign` | Trigger sending a configured campaign to selected users with shared question parameters and an explicit expiry duration. Report each distinct user's request ID or rejection message. | [Tool](/guides/tools/customize-tools) |
+| `start-nql-export` | Submit a saved NQL query for asynchronous export to a provider-managed S3 file. Return the export identifier without waiting for the export to finish. | [Tool](/guides/tools/customize-tools) |
+| `trigger-remote-action` | Request execution of a configured remote action on one device. A request ID establishes submission, not successful script completion. | [Tool](/guides/tools/customize-tools) |
+| `trigger-waiting-workflow-execution` | Trigger the wait-for-event step of an existing workflow execution, optionally passing event parameters. This does not start a new workflow. | [Tool](/guides/tools/customize-tools) |
+| `trigger-workflow` | Start a configured workflow for one user, one device, a user-device context, or no target when the workflow has no target dependency. User and device identifiers can be external identifiers. | [Tool](/guides/tools/customize-tools) |
+| `update-inventory-object` | Enrich selected supported fields on one device, user, binary or package. This is a partial field update, not replacement of the entire inventory object. | [Tool](/guides/tools/customize-tools) |

@@ -1,3 +1,74 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-agent-runs` | Make agent runs available as records with original task options, current state, completed results, and explicitly incomplete partial results. | [Sync](/guides/syncs/sync-functions) |
+| `sync-api-activity` | Make the team's recent API activity metadata available as records. The source exposes a rolling 24-hour view, not a complete historical audit log. | [Sync](/guides/syncs/sync-functions) |
+| `sync-crawls` | Make discoverable crawl jobs available as status and accounting records. Recent-job discovery is limited by the activity source's 24-hour view. | [Sync](/guides/syncs/sync-functions) |
+| `sync-credit-usage-periods` | Make team-wide historical credit consumption by billing period available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-extractions` | Sync extractions: discover recent extraction jobs and hydrate their structured results from the 24-hour activity view. | [Sync](/guides/syncs/sync-functions) |
+| `sync-interact-sessions` | Make browser-session identity, lifecycle, access URLs, and activity timestamps available as replicated session records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-monitor-checks` | Make monitor check identities, lifecycle, timing, trigger, page summary counts, and credit usage available as replicated check records across monitors. | [Sync](/guides/syncs/sync-functions) |
+| `sync-monitors` | Make monitor identity, lifecycle, local recurrence, relevance settings, targets, and credit estimates available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-token-usage-periods` | Make team-wide historical Extract token consumption by billing period available as records. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-catalogue-tool-executions` | Execute one native Alexandria request containing up to 10 provider-capability calls and return ordered outcomes. | [Tool](/guides/tools/customize-tools) |
+| `cancel-agent-run` | Request cancellation of an unfinished agent run. | [Tool](/guides/tools/customize-tools) |
+| `cancel-batch-scrape-job` | Cancel a batch scrape job's remaining work without undoing completed scrapes. | [Tool](/guides/tools/customize-tools) |
+| `cancel-crawl` | Cancel an ongoing crawl job. | [Tool](/guides/tools/customize-tools) |
+| `create-batch-scrape-job` | Submit up to 100 URLs as one batch scrape job and return its identifier without waiting for the batch to finish. | [Tool](/guides/tools/customize-tools) |
+| `create-catalogue-tool-execution` | Execute one Alexandria provider capability using its discovered typed JSON options and return its data and credit cost. | [Tool](/guides/tools/customize-tools) |
+| `create-crawl` | Start an asynchronous website crawl with explicit discovery, filtering, content, privacy and enterprise robots controls. | [Tool](/guides/tools/customize-tools) |
+| `create-extraction` | Start asynchronous LLM-based structured extraction from supplied URLs or URL globs. | [Tool](/guides/tools/customize-tools) |
+| `create-file-parse` | Upload document bytes and parse readable text, HTML, links, or structured extracted data. | [Tool](/guides/tools/customize-tools) |
+| `create-interact-session` | Create a browser sandbox with optional persistent browser storage and live viewing. | [Tool](/guides/tools/customize-tools) |
+| `create-monitor` | Create a scheduled scrape, crawl, or search monitor whose check records can be inspected on demand. Does not register notification delivery destinations. | [Tool](/guides/tools/customize-tools) |
+| `create-monitor-check` | Request one immediate monitor check and return its check identifier and initial state without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `create-scrape-job` | Scrape one URL into readable content, structured extracted data, screenshots, or media. | [Tool](/guides/tools/customize-tools) |
+| `delete-interact-session` | Close an interact browser session and return its duration and billed credits when available. | [Tool](/guides/tools/customize-tools) |
+| `delete-monitor` | Delete a monitor rather than temporarily pausing its scheduled checks. | [Tool](/guides/tools/customize-tools) |
+| `delete-scrape-browser-session` | Stop the interactive browser session associated with one scrape job. | [Tool](/guides/tools/customize-tools) |
+| `disable-monitor` | Pause an existing monitor's scheduled checks without deleting its configuration. | [Tool](/guides/tools/customize-tools) |
+| `enable-monitor` | Activate a paused monitor so its scheduled checks can run again. | [Tool](/guides/tools/customize-tools) |
+| `get-agent-run` | Get an agent run's current status, completed or partial data, thread context, and pending provider decisions. | [Tool](/guides/tools/customize-tools) |
+| `get-agent-snapshot` | Get an agent output artifact at a specific point in its run as decoded JSON. | [Tool](/guides/tools/customize-tools) |
+| `get-agent-trace` | Get current execution events and optionally active browser live-view sessions for a Spark 2 agent run. | [Tool](/guides/tools/customize-tools) |
+| `get-batch-scrape-job` | Get a batch scrape job's current progress, credit use, duration, and expiration. | [Tool](/guides/tools/customize-tools) |
+| `get-crawl` | Get a crawl's current state and one provider page of crawled content. | [Tool](/guides/tools/customize-tools) |
+| `get-crawl-errors` | Get failed page jobs and URLs blocked by robots.txt for a crawl. | [Tool](/guides/tools/customize-tools) |
+| `get-crawl-parameters-preview` | Preview how a natural-language instruction translates into crawl settings without starting a crawl. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-balance` | Get the connected team's remaining credits, plan allocation, and current billing period. | [Tool](/guides/tools/customize-tools) |
+| `get-extraction` | Get an extraction job's current state, structured data, expiry and completed token usage. | [Tool](/guides/tools/customize-tools) |
+| `get-monitor` | Get a monitor's stored targets, schedule, lifecycle, relevance goal, and credit estimate. | [Tool](/guides/tools/customize-tools) |
+| `get-monitor-check` | Inspect one monitor check and one page of its URL-level changes, diffs, extraction snapshots, and relevance judgments. | [Tool](/guides/tools/customize-tools) |
+| `get-paper` | Inspect metadata, abstract, source identifiers, and categories for a known research paper. | [Tool](/guides/tools/customize-tools) |
+| `get-scrape-job` | Read the available result of a known scrape job without starting another scrape. | [Tool](/guides/tools/customize-tools) |
+| `get-support-diagnosis` | Ask the Firecrawl support agent to diagnose job, account, or API usage issues and recommend a fix. | [Tool](/guides/tools/customize-tools) |
+| `get-team-queue-status` | Get current scrape-queue load and plan concurrency for the connected team. | [Tool](/guides/tools/customize-tools) |
+| `get-threat-protection-policy` | Get the current team's enterprise threat-protection policy, including allow/block rules and request-override settings. | [Tool](/guides/tools/customize-tools) |
+| `get-token-balance` | Get remaining Extract tokens, plan token allocation, and the connected team's current billing period. | [Tool](/guides/tools/customize-tools) |
+| `list-active-crawls` | List the connected team's currently active crawls and their origin URLs and options. | [Tool](/guides/tools/customize-tools) |
+| `list-agent-runs` | List one fixed-size page of agent runs with their original options and saved presentation settings. | [Tool](/guides/tools/customize-tools) |
+| `list-api-activity` | List one page of the team's API jobs from the last 24 hours, optionally restricted to an endpoint. | [Tool](/guides/tools/customize-tools) |
+| `list-batch-scrape-errors` | List scrape failures and URLs blocked by robots.txt for one batch scrape job. | [Tool](/guides/tools/customize-tools) |
+| `list-batch-scrape-pages` | Read one provider-sized page of documents produced by a batch scrape. | [Tool](/guides/tools/customize-tools) |
+| `list-catalogue-tools` | Browse or search one page of Alexandria providers, groups, or executable tool contracts without executing them. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-usage-periods` | List historical billing-period credit consumption, optionally broken down by API key name. | [Tool](/guides/tools/customize-tools) |
+| `list-interact-sessions` | List browser sessions visible to the connection, optionally filtered by active or destroyed status. | [Tool](/guides/tools/customize-tools) |
+| `list-monitor-checks` | Browse one page of a monitor's checks, including lifecycle, summary counts, errors, and billing information. | [Tool](/guides/tools/customize-tools) |
+| `list-monitors` | Browse one page of monitors and their schedule, lifecycle, and current-check information. | [Tool](/guides/tools/customize-tools) |
+| `list-parse-formats` | List document and image formats and whether the current team can parse them. | [Tool](/guides/tools/customize-tools) |
+| `list-token-usage-periods` | List historical Extract token consumption by billing period, optionally broken down by API key name. | [Tool](/guides/tools/customize-tools) |
+| `list-website-urls` | Discover a bounded set of website URLs using sitemap and other discovery methods, optionally ranking URLs by a search phrase. | [Tool](/guides/tools/customize-tools) |
+| `search-developer-index` | Search indexed documentation, repository issues, pull requests, README files, or agent-skill files and return ranked Markdown evidence with coverage diagnostics. | [Tool](/guides/tools/customize-tools) |
+| `search-government-index` | Search indexed government and legal sources using jurisdiction, court, citation and site filters. | [Tool](/guides/tools/customize-tools) |
+| `search-paper-passages` | Find the full-text passages in one indexed paper that best match a question. | [Tool](/guides/tools/customize-tools) |
+| `search-papers` | Find ranked research papers with optional author, category, and inclusive calendar-date filters. | [Tool](/guides/tools/customize-tools) |
+| `search-related-papers` | Find intent-ranked papers related to a seed through similarity, citing papers, or references, optionally using additional seeds. | [Tool](/guides/tools/customize-tools) |
+| `search-support-docs` | Answer a Firecrawl documentation question with supporting citations. | [Tool](/guides/tools/customize-tools) |
+| `search-web` | Search web pages, images, or news, optionally scraping result content in the same bounded request. | [Tool](/guides/tools/customize-tools) |
+| `send-interact-session-code` | Execute JavaScript, Python, or shell code in an existing interact browser sandbox and return process output. | [Tool](/guides/tools/customize-tools) |
+| `send-job-feedback` | Submit quality feedback for a supported v2 search, scrape, parse or map job and report any provider-granted credit refund. | [Tool](/guides/tools/customize-tools) |
+| `send-scrape-browser-code` | Execute JavaScript, Python, or shell code in the browser sandbox bound to a scrape job. | [Tool](/guides/tools/customize-tools) |
+| `update-monitor` | Partially update a monitor's name, schedule, relevance judging, or retention without changing its delivery destinations. | [Tool](/guides/tools/customize-tools) |
+| `update-monitor-targets` | Replace the complete target list of an existing monitor with explicit scrape URLs, a crawl URL, or web search queries. | [Tool](/guides/tools/customize-tools) |
+| `update-threat-protection-policy` | Replace the team's enterprise threat-protection policy. Requires team administrator authority; unspecified fields reset to provider defaults. | [Tool](/guides/tools/customize-tools) |

@@ -2652,6 +2652,57 @@ coros-sandbox: []
 # source: providers.yaml (no official scopes page or discovery endpoint found)
 coupa-compass: []
 
+# source: https://support.crowdin.com/developer/understanding-scopes/
+crowdin:
+    - '*'
+    - ai
+    - ai.fine-tuning
+    - ai.prompt
+    - ai.provider
+    - ai.proxy
+    - ai.request-log
+    - ai.translate
+    - application
+    - application.consent
+    - application.credits
+    - application.installation
+    - application.proxy
+    - application.storage
+    - application.transaction
+    - client
+    - custom-placeholder
+    - custom-spellchecker
+    - external-qa-check
+    - field
+    - glossary
+    - group
+    - language
+    - manager
+    - mt
+    - notification
+    - oauth-client
+    - organization
+    - project
+    - project.advisor
+    - project.discussion
+    - project.member
+    - project.placeholder
+    - project.report
+    - project.screenshot
+    - project.settings
+    - project.source
+    - project.status
+    - project.task
+    - project.translation
+    - project.webhook
+    - security-log
+    - style-guide
+    - team
+    - tm
+    - user
+    - vendor
+    - webhook
+
 # source: https://api-docs.dash.app/ (offline_access; subdomain:<subdomain> is built from the connection's subdomain field)
 dash:
     - offline_access
@@ -3868,6 +3919,33 @@ google-chat:
     - https://www.googleapis.com/auth/chat.users.spacesettings
     - openid
     - profile
+
+# source: https://developers.google.com/workspace/classroom/guides/auth + https://classroom.googleapis.com/$discovery/rest?version=v1
+google-classroom:
+    - https://www.googleapis.com/auth/classroom.addons.student
+    - https://www.googleapis.com/auth/classroom.addons.teacher
+    - https://www.googleapis.com/auth/classroom.announcements
+    - https://www.googleapis.com/auth/classroom.announcements.readonly
+    - https://www.googleapis.com/auth/classroom.courses
+    - https://www.googleapis.com/auth/classroom.courses.readonly
+    - https://www.googleapis.com/auth/classroom.coursework.me
+    - https://www.googleapis.com/auth/classroom.coursework.me.readonly
+    - https://www.googleapis.com/auth/classroom.coursework.students
+    - https://www.googleapis.com/auth/classroom.coursework.students.readonly
+    - https://www.googleapis.com/auth/classroom.courseworkmaterials
+    - https://www.googleapis.com/auth/classroom.courseworkmaterials.readonly
+    - https://www.googleapis.com/auth/classroom.guardianlinks.me.readonly
+    - https://www.googleapis.com/auth/classroom.guardianlinks.students
+    - https://www.googleapis.com/auth/classroom.guardianlinks.students.readonly
+    - https://www.googleapis.com/auth/classroom.profile.emails
+    - https://www.googleapis.com/auth/classroom.profile.photos
+    - https://www.googleapis.com/auth/classroom.push-notifications
+    - https://www.googleapis.com/auth/classroom.rosters
+    - https://www.googleapis.com/auth/classroom.rosters.readonly
+    - https://www.googleapis.com/auth/classroom.student-submissions.me.readonly
+    - https://www.googleapis.com/auth/classroom.student-submissions.students.readonly
+    - https://www.googleapis.com/auth/classroom.topics
+    - https://www.googleapis.com/auth/classroom.topics.readonly
 
 # source: https://accounts.google.com/.well-known/openid-configuration (scopes_supported) + https://developers.google.com/identity/protocols/oauth2/scopes#storage
 google-cloud-storage:
@@ -5349,6 +5427,17 @@ ironclad:
 # source: providers.yaml (no official scopes page or discovery endpoint found)
 jamf: []
 
+# source: https://identity.prod.jibble.io/.well-known/openid-configuration (scopes_supported)
+jibble:
+    - api1
+    - email
+    - jibble-mcp
+    - offline_access
+    - openid
+    - phone
+    - profile
+    - role
+
 # source: https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps/
 jira:
     - delete:async-task:jira
@@ -5982,6 +6071,56 @@ lever-sandbox:
     - users:write:admin
     - webhooks:read:admin
     - webhooks:write:admin
+
+# source: https://api-portal.lsk.lightspeed.app/quick-start/authentication/access-scopes
+lightspeed-k-series:
+    - financial-api
+    - id-cards
+    - items
+    - offline_access
+    - orders-api
+    - propertymanagement
+    - reservations-api
+    - staff-api
+
+# source: https://developers.lightspeedhq.com/retail/authentication/scopes/
+lightspeed-r-series:
+    - employee:admin
+    - employee:admin_employees
+    - employee:admin_inventory
+    - employee:admin_purchases
+    - employee:admin_shops
+    - employee:admin_void_sale
+    - employee:all
+    - employee:all_read
+    - employee:categories
+    - employee:customers
+    - employee:customers_read
+    - employee:customers_view_gift_card_numbers
+    - employee:inventory
+    - employee:inventory_base
+    - employee:inventory_counts
+    - employee:inventory_counts_reconcile
+    - employee:inventory_read
+    - employee:item_fees
+    - employee:manufacturers
+    - employee:product_cost
+    - employee:product_edit
+    - employee:purchase_orders
+    - employee:register
+    - employee:register_close
+    - employee:register_layaway
+    - employee:register_open
+    - employee:register_read
+    - employee:register_refund
+    - employee:register_withdraw
+    - employee:reports
+    - employee:special_orders
+    - employee:tags
+    - employee:transfers
+    - employee:vendor_returns
+    - employee:vendors
+    - employee:workbench
 
 # source: https://x-series-api.lightspeedhq.com/v1.0/docs/scopes
 lightspeed-retail:
@@ -10221,6 +10360,21 @@ quickbooks-sandbox:
     - profile
     - project-management.project
 
+# source: https://backboard.railway.com/oauth/.well-known/openid-configuration (scopes_supported) + https://docs.railway.com/integrations/oauth/scopes-and-user-consent
+railway:
+    - email
+    - notifications
+    - offline_access
+    - openid
+    - profile
+    - project:admin
+    - project:member
+    - project:viewer
+    - ssh_keys
+    - workspace:admin
+    - workspace:member
+    - workspace:viewer
+
 # source: https://app.ramp.com/.well-known/openid-configuration (scopes_supported)
 ramp:
     - accounting:read
@@ -10447,7 +10601,7 @@ ring-central-sandbox:
     - Voicemail
     - VoipCalling
 
-# source: https://nango.dev/docs/integrations/all/rippling-shop-app (no official OAuth2 scopes documentation found)
+# source: https://nango.dev/docs/api-integrations/rippling-shop-app (no official OAuth2 scopes documentation found)
 rippling-shop-app: []
 
 # source: providers.yaml (no official scopes page or discovery endpoint found)
@@ -11860,6 +12014,27 @@ todoist:
 
 # source: providers.yaml (no official scopes page or discovery endpoint found)
 trafft: []
+
+# source: https://transloadit.com/.well-known/oauth-authorization-server (scopes_supported)
+transloadit:
+    - assemblies:read
+    - assemblies:write
+    - assembly_notifications:write
+    - audit_log:read
+    - auth_keys:read
+    - auth_keys:write
+    - billing:read
+    - dam:read
+    - dam:write
+    - queues:read
+    - read
+    - smart_cdn:sign
+    - storage_grants:write
+    - template_credentials:read
+    - template_credentials:write
+    - templates:read
+    - templates:write
+    - write
 
 # source: https://developers.tremendous.com/docs/oauth-20
 tremendous:
