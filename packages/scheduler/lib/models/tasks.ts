@@ -10,7 +10,6 @@ import * as groupOverrides from './groupOverrides.js';
 import { SCHEDULES_TABLE } from './schedules.js';
 
 import type { Task, TaskDebounceOptions, TaskNonTerminalState, TaskState, TaskTerminalState } from '../types.js';
-import type { DBDebounceKey } from './debounceKeys.js';
 import type { Result } from '@nangohq/utils';
 import type knex from 'knex';
 import type { JsonObject, JsonValue, SetOptional } from 'type-fest';
@@ -151,15 +150,15 @@ export async function create(db: knex.Knex, taskProps: TaskProps[], opts: Create
     if (taskProps.length === 0) {
         return Ok({ created: [], discarded: [] });
     }
-    const underCap = await candidatesUnderCap(db, taskProps, opts.groupTaskCap);
-    if (underCap.isErr()) {
-        return Err(underCap.error);
+    const capped = await applyGroupTaskCap(db, taskProps, opts.groupTaskCap);
+    if (capped.isErr()) {
+        return Err(capped.error);
     }
-    const inserted = await insertCandidates(db, underCap.value.candidates, opts.onConflict);
+    const inserted = await insertCandidates(db, capped.value.candidates, opts.onConflict);
     if (inserted.isErr()) {
         return Err(inserted.error);
     }
-    return Ok({ created: inserted.value.created, discarded: [...underCap.value.discarded, ...inserted.value.discarded] });
+    return Ok({ created: inserted.value.created, discarded: [...capped.value.discarded, ...inserted.value.discarded] });
 }
 
 export async function createOne(
@@ -171,11 +170,11 @@ export async function createOne(
     if (debounce && taskProps.retryMax > 0) {
         return Err(new Error('Debounce is not supported for tasks with retries'));
     }
-    const underCap = await candidatesUnderCap(db, [taskProps], opts.groupTaskCap);
-    if (underCap.isErr()) {
-        return Err(underCap.error);
+    const capped = await applyGroupTaskCap(db, [taskProps], opts.groupTaskCap);
+    if (capped.isErr()) {
+        return Err(capped.error);
     }
-    const { candidates, discarded } = underCap.value;
+    const { candidates, discarded } = capped.value;
     const [candidate] = candidates;
     if (debounce && candidate) {
         const claim = await claimDebounceKey(db, { debounce, taskId: candidate.task.id });
@@ -193,7 +192,7 @@ export async function createOne(
     return Ok({ task: inserted.value.created[0] ?? null, debounced: false, discarded: [...discarded, ...inserted.value.discarded] });
 }
 
-async function candidatesUnderCap(
+async function applyGroupTaskCap(
     db: knex.Knex,
     taskProps: TaskProps[],
     groupTaskCap: number = defaultSchedulerConfig.limits.groupTaskCap
@@ -303,38 +302,37 @@ async function insertCandidates(
  * - Concurrent calls for the same key wait on the key's row, so only one of them creates a task.
  *   The row stays locked until the surrounding transaction ends, so the caller must insert the task in that same transaction.
  * - The cleaning daemon cannot delete the key in the middle of a claim, because one statement inserts the key or locks its row.
- * - The key is taken over when its TTL has passed or its task no longer exists.
+ * - A key whose TTL has passed is taken over.
  */
 async function claimDebounceKey(
     trx: knex.Knex,
     { debounce, taskId }: { debounce: TaskDebounceOptions; taskId: string }
 ): Promise<Result<{ claimed: true } | { claimed: false; holder: Task }>> {
     try {
-        const expiresAtSql = trx.raw(`NOW() + ? * INTERVAL '1 millisecond'`, [debounce.ttlMs]);
         const {
-            rows: [current]
-        } = await trx.raw<{ rows: [{ task_id: string; expired: boolean }] }>(
-            `INSERT INTO ${DEBOUNCE_KEYS_TABLE} (key, task_id, expires_at)
-            VALUES (?, ?, ?)
-            ON CONFLICT (key) DO UPDATE SET key = EXCLUDED.key
-            RETURNING task_id, expires_at < NOW() AS expired`,
-            [debounce.key, taskId, expiresAtSql]
+            rows: [claimed]
+        } = await trx.raw<{ rows: { task_id: string }[] }>(
+            `INSERT INTO ${DEBOUNCE_KEYS_TABLE} AS k (key, task_id, expires_at)
+            VALUES (?, ?, NOW() + ? * INTERVAL '1 millisecond')
+            ON CONFLICT (key) DO UPDATE SET task_id = EXCLUDED.task_id, expires_at = EXCLUDED.expires_at
+            WHERE k.expires_at < NOW()
+            RETURNING k.task_id`,
+            [debounce.key, taskId, debounce.ttlMs]
         );
-        if (current.task_id === taskId) {
+        if (claimed) {
             return Ok({ claimed: true });
         }
 
-        if (!current.expired) {
-            // Read in its own statement, after the wait on the row, so that it sees the task the previous call committed.
-            const [holder] = await trx.from<DBTask>(TASKS_TABLE).where('id', current.task_id).select<DBTask[]>('*');
-            if (holder) {
-                return Ok({ claimed: false, holder: DbTask.from(holder) });
-            }
-            // Unlikely but needed: the cleaning daemon deletes old tasks on its own retention, so a key can outlive its task. There is then nothing to return and the key is taken over.
+        // Read in its own statement, after the wait on the row, so that it sees the task the previous call committed.
+        const [holder] = await trx
+            .from<DBTask>(TASKS_TABLE)
+            .join(DEBOUNCE_KEYS_TABLE, `${DEBOUNCE_KEYS_TABLE}.task_id`, `${TASKS_TABLE}.id`)
+            .where(`${DEBOUNCE_KEYS_TABLE}.key`, debounce.key)
+            .select<DBTask[]>(`${TASKS_TABLE}.*`);
+        if (!holder) {
+            return Err(new Error(`Debounce key '${debounce.key}' is held by a task that no longer exists`));
         }
-
-        await trx.from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE).where('key', debounce.key).update({ task_id: taskId, expires_at: expiresAtSql });
-        return Ok({ claimed: true });
+        return Ok({ claimed: false, holder: DbTask.from(holder) });
     } catch (err) {
         return Err(new Error(`Error claiming debounce key '${debounce.key}': ${stringifyError(err)}`));
     }

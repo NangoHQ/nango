@@ -33,4 +33,24 @@ describe('Debounce keys', () => {
         const remaining = await db.from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE).select('key');
         expect(remaining).toStrictEqual([{ key: 'live' }]);
     });
+
+    it('should skip an expired key that a claim has locked', async () => {
+        const taskId = '00000000-0000-0000-0000-000000000000';
+        await db.from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE).insert([
+            { key: 'expired', task_id: taskId, expires_at: new Date(Date.now() - 60_000) },
+            { key: 'locked', task_id: taskId, expires_at: new Date(Date.now() - 60_000) }
+        ]);
+        const claim = await db.transaction();
+        try {
+            await claim.from(DEBOUNCE_KEYS_TABLE).where('key', 'locked').forUpdate();
+
+            const deleted = (await hardDeleteExpired(db)).unwrap();
+
+            expect(deleted).toBe(1);
+            const remaining = await db.from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE).select('key');
+            expect(remaining).toStrictEqual([{ key: 'locked' }]);
+        } finally {
+            await claim.rollback();
+        }
+    });
 });
