@@ -17,7 +17,7 @@ Create a separate push notification destination for each Nango connection. Use a
 Generate a random secret of at least 16 characters, for example with `openssl rand -hex 32`. Store it as `webhookSecret` in the connection's metadata:
 
 ```bash
-curl -X POST "https://api.nango.dev/connections/metadata" \
+curl -X PATCH "https://api.nango.dev/connections/metadata" \
   -H "Authorization: Bearer <NANGO-API-KEY>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -27,7 +27,7 @@ curl -X POST "https://api.nango.dev/connections/metadata" \
   }'
 ```
 
-This request replaces the connection metadata, so include any existing metadata fields you need to keep. See [Set connection metadata](/reference/backend/http-api/connections/set-metadata).
+This request merges `webhookSecret` into the connection's existing metadata. See [Update connection metadata](/reference/backend/http-api/connections/update-metadata).
 
 ### 2. Build the webhook URL
 
