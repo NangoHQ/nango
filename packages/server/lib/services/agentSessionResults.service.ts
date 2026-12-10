@@ -141,6 +141,33 @@ export async function storeResult(params: ResultToStore): Promise<StoredResult> 
     return { kind: 'stored', result: { result_id: resultId, ...envelope } };
 }
 
+/** Read from the primary, since the agent can query a result right after it is stored. */
+export async function storedResultExists({
+    session,
+    connection,
+    recordId,
+    plan
+}: {
+    session: Pick<AgentSession, 'id'>;
+    connection: AgentSessionResolvedConnection;
+    recordId: string;
+    plan: DBPlan | null;
+}): Promise<Result<boolean>> {
+    const found = await records.getRecords({
+        connectionId: connection.internalConnectionId,
+        model: agentSessionResultModel(session.id),
+        externalIds: [recordId],
+        limit: 1,
+        metadataOnly: true,
+        readFromPrimary: true,
+        plan
+    });
+    if (found.isErr()) {
+        return Err(found.error);
+    }
+    return Ok(found.value.records.length > 0);
+}
+
 /**
  * Sessions have no cap on what they store, so results are deleted in batches that each commit on their own.
  * Returns `done: false` when the deadline stops it before everything is gone.

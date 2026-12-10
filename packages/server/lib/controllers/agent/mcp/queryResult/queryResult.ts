@@ -8,7 +8,7 @@ import { Err, getLogger, Ok } from '@nangohq/utils';
 import { envs } from '../../../../env.js';
 import { trackAgentSessionToolCall } from '../../../../services/agentSessionAnalytics.service.js';
 import { resolveSessionConnection } from '../../../../services/agentSessionConnections.service.js';
-import { decodeResultId, formatMegabytes, storeResult } from '../../../../services/agentSessionResults.service.js';
+import { decodeResultId, formatMegabytes, storedResultExists, storeResult } from '../../../../services/agentSessionResults.service.js';
 import { queryResultToolDefinition } from '../../../../services/agentSessionToolCatalog.service/index.js';
 import { getOrchestrator } from '../../../../utils/utils.js';
 import { InternalMcpError, PublicMcpError } from '../../../mcp/utils.js';
@@ -62,6 +62,17 @@ export const queryResultTool = makeAgentSessionMcpTool({
             return Err(resultNotFoundError());
         }
         const { integrationId } = connection;
+
+        const exists = await storedResultExists({ session, connection, recordId: queried.recordId, plan });
+        if (exists.isErr()) {
+            logger.error('Failed to look up the stored result for an agent session query', { error: exists.error });
+            track({ integrationId, errorCode: 'internal_error' });
+            return Err(new InternalMcpError());
+        }
+        if (!exists.value) {
+            track({ integrationId, errorCode: 'result_not_found' });
+            return Err(resultNotFoundError());
+        }
 
         return await tracer.trace<Promise<Result<unknown>>>('server.mcp.agentSession.queryResult', async (span: Span) => {
             span.setTag('nango.agentSessionId', session.id)
