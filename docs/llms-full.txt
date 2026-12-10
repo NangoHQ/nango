@@ -17321,6 +17321,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `timify` | Timify | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/timify.md) | [connect](https://nango.dev/docs/api-integrations/timify/connect.md) |  | productivity |
 | `timocom` | TIMOCOM | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/timocom.md) |  | [setup](https://nango.dev/docs/api-integrations/timocom/how-to-register-your-own-timocom-oauth-app.md) | other |
 | `tiny-erp` | Tiny ERP | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/tiny-erp.md) |  | [setup](https://nango.dev/docs/api-integrations/tiny-erp/how-to-register-your-own-tiny-erp-oauth-app.md) | erp |
+| `tinyfish` | TinyFish | API_KEY | [docs](https://nango.dev/docs/api-integrations/tinyfish.md) | [connect](https://nango.dev/docs/api-integrations/tinyfish/connect.md) |  | search, dev-tools |
 | `tinypng` | TinyPNG | BASIC | [docs](https://nango.dev/docs/api-integrations/tinypng.md) | [connect](https://nango.dev/docs/api-integrations/tinypng/connect.md) |  | other |
 | `tinyurl` | TinyURL | API_KEY | [docs](https://nango.dev/docs/api-integrations/tinyurl.md) | [connect](https://nango.dev/docs/api-integrations/tinyurl/connect.md) |  | marketing |
 | `tisane-labs` | Tisane Labs | API_KEY | [docs](https://nango.dev/docs/api-integrations/tisane-labs.md) | [connect](https://nango.dev/docs/api-integrations/tisane-labs/connect.md) |  | other |

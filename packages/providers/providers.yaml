@@ -43882,6 +43882,30 @@ timocom:
     docs: https://nango.dev/docs/api-integrations/timocom
     setup_guide_url: https://nango.dev/docs/api-integrations/timocom/how-to-register-your-own-timocom-oauth-app
 
+tinyfish:
+    display_name: TinyFish
+    categories:
+        - search
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.search.tinyfish.ai
+        headers:
+            x-api-key: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /?query=nango
+    docs: https://nango.dev/docs/api-integrations/tinyfish
+    docs_connect: https://nango.dev/docs/api-integrations/tinyfish/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your TinyFish API key.
+            pattern: '^sk-tinyfish-[A-Za-z0-9_-]+$'
+            example: sk-tinyfish-1a2b************************3c4d
+
 tinypng:
     display_name: TinyPNG
     categories:
