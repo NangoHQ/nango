@@ -80,14 +80,18 @@ describe('Orchestrator debounce', () => {
     const logCtx = { id: 'log-1', enrichOperation: vi.fn(), info: vi.fn() } as unknown as LogContext;
     const completedAt = '2026-12-09T10:00:00.000Z';
 
-    function invoke(executeFunction: OrchestratorClientInterface['executeFunction'], debounce?: CallerDebounce) {
+    function invoke(
+        executeFunction: OrchestratorClientInterface['executeFunction'],
+        debounce?: CallerDebounce,
+        { async = false, retryMax = 0 }: { async?: boolean; retryMax?: number } = {}
+    ) {
         return new Orchestrator({ executeFunction } as unknown as OrchestratorClientInterface).invokeFunction({
             environment,
             connection,
             functionUuid,
             trigger: { kind: 'invoke', input: null, connection: { connectionId: 'conn', integrationId: 'github' } },
-            async: false,
-            retryMax: 0,
+            async,
+            retryMax,
             maxConcurrency: 0,
             debounce,
             logCtx
@@ -153,7 +157,23 @@ describe('Orchestrator debounce', () => {
         expect(res.isErr()).toBe(true);
     });
 
-    it.each([false, true])('does not call the client for an action with retries and a debounce key (async: %s)', async (async) => {
+    it.each([
+        { reason: 'an asynchronous function', async: true, retryMax: 0 },
+        { reason: 'a function with retries', async: false, retryMax: 1 }
+    ])('does not call the client for $reason with a debounce key', async ({ async, retryMax }) => {
+        const executeFunction = vi.fn();
+
+        const res = await invoke(executeFunction, { key: 'caller-key', ttlMs: 60_000 }, { async, retryMax });
+
+        expect(res.isErr() && res.error.type).toBe('function_failure');
+        expect(executeFunction).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        { reason: 'an asynchronous action', async: true, retryMax: 0 },
+        { reason: 'an action with retries', async: false, retryMax: 1 },
+        { reason: 'an asynchronous action with retries', async: true, retryMax: 1 }
+    ])('does not call the client for $reason with a debounce key', async ({ async, retryMax }) => {
         const client = { executeAction: vi.fn(), executeActionAsync: vi.fn() };
 
         const res = await new Orchestrator(client as unknown as OrchestratorClientInterface).triggerAction({
@@ -161,37 +181,16 @@ describe('Orchestrator debounce', () => {
             connection: { id: 42, connection_id: 'conn', provider_config_key: 'github', environment_id: 7 } as DBConnection,
             actionName: 'create-issue',
             input: { title: 'x' },
-            retryMax: 1,
+            retryMax,
             async,
             maxConcurrency: 0,
             debounce: { key: 'caller-key', ttlMs: 60_000 },
             logCtx
         });
 
-        expect(res.isErr()).toBe(true);
+        expect(res.isErr() && res.error.type).toBe('action_failure');
         expect(client.executeAction).not.toHaveBeenCalled();
         expect(client.executeActionAsync).not.toHaveBeenCalled();
-    });
-
-    it('sends the key of an asynchronous action to the client, which rejects it', async () => {
-        const executeActionAsync = vi.fn().mockResolvedValue(Err({ name: 'not_supported', message: 'Debounce is not supported', payload: {} }));
-
-        const res = await new Orchestrator({ executeActionAsync } as unknown as OrchestratorClientInterface).triggerAction({
-            accountId: 1,
-            connection: { id: 42, connection_id: 'conn', provider_config_key: 'github', environment_id: 7 } as DBConnection,
-            actionName: 'create-issue',
-            input: { title: 'x' },
-            retryMax: 0,
-            async: true,
-            maxConcurrency: 0,
-            debounce: { key: 'caller-key', ttlMs: 60_000 },
-            logCtx
-        });
-
-        expect(executeActionAsync).toHaveBeenCalledExactlyOnceWith(
-            expect.objectContaining({ debounce: { key: 'environment:7:connection:42:action:create-issue:caller-key', ttlMs: 60_000 } })
-        );
-        expect(res.isErr()).toBe(true);
     });
 
     it('puts the environment, the connection and the action name in front of the key of an action', async () => {

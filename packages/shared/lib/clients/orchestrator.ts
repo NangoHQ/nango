@@ -67,6 +67,8 @@ export type DebouncedExecution =
     | { status: 'succeeded'; completedAt: string; output: JsonValue }
     | { status: 'failed'; completedAt: string | undefined; error: NangoError };
 
+const debounceNotSupportedMessage = 'Debounce is not supported for asynchronous executions or executions with retries';
+
 const failedTaskErrors = new Set(['task_failed_error', 'task_expired_error', 'task_cancelled_error']);
 
 function debouncedExecution(
@@ -231,19 +233,20 @@ export class Orchestrator {
                 async
             };
 
-            const res = await this.client.executeFunction({
-                name: executionId,
-                group: { key: groupKey, maxConcurrency },
-                retry: { count: 0, max: retryMax },
-                ownerKey: getEnvironmentOwnerKey(environment.id),
-                ...(debounce && {
-                    debounce: {
-                        key: `environment:${environment.id}:connection:${connection.id}:function:${functionUuid}:${debounce.key}`,
-                        ttlMs: debounce.ttlMs
-                    }
-                }),
-                args
-            });
+            if (debounce && (async || retryMax > 0)) {
+                throw new NangoError('function_failure', { error: debounceNotSupportedMessage });
+            }
+            const props = { name: executionId, group: { key: groupKey, maxConcurrency }, ownerKey: getEnvironmentOwnerKey(environment.id) };
+            const res = debounce
+                ? await this.client.executeFunction({
+                      ...props,
+                      debounce: {
+                          key: `environment:${environment.id}:connection:${connection.id}:function:${functionUuid}:${debounce.key}`,
+                          ttlMs: debounce.ttlMs
+                      },
+                      args: { ...args, async: false }
+                  })
+                : await this.client.executeFunction({ ...props, retry: { count: 0, max: retryMax }, args });
             const debounced = debouncedExecution(res, functionError);
             if (debounced) {
                 return Ok({ debounced });
@@ -349,16 +352,9 @@ export class Orchestrator {
                 async
             };
 
-            // The synchronous call below sends no retry count, so the client cannot reject this combination itself.
-            if (debounce && retryMax > 0) {
-                throw new NangoError('action_failure', { error: 'Debounce is not supported for executions with retries' });
+            if (debounce && (async || retryMax > 0)) {
+                throw new NangoError('action_failure', { error: debounceNotSupportedMessage });
             }
-            const debounceProps = debounce && {
-                debounce: {
-                    key: `environment:${connection.environment_id}:connection:${connection.id}:action:${actionName}:${debounce.key}`,
-                    ttlMs: debounce.ttlMs
-                }
-            };
 
             if (async) {
                 const res = await this.client.executeActionAsync({
@@ -366,7 +362,6 @@ export class Orchestrator {
                     group: { key: groupKey, maxConcurrency: 1 }, // async actions runs sequentially per environment
                     retry: { count: 0, max: retryMax },
                     ownerKey: getEnvironmentOwnerKey(connection.environment_id),
-                    ...debounceProps,
                     args
                 });
                 if (res.isErr()) {
@@ -381,13 +376,17 @@ export class Orchestrator {
                 return Ok({ id: retryKey, statusUrl: `/action/${retryKey}` });
             }
 
-            const actionResult = await this.client.executeAction({
-                name: executionId,
-                group: { key: groupKey, maxConcurrency },
-                ownerKey: getEnvironmentOwnerKey(connection.environment_id),
-                ...debounceProps,
-                args
-            });
+            const props = { name: executionId, group: { key: groupKey, maxConcurrency }, ownerKey: getEnvironmentOwnerKey(connection.environment_id) };
+            const actionResult = debounce
+                ? await this.client.executeAction({
+                      ...props,
+                      debounce: {
+                          key: `environment:${connection.environment_id}:connection:${connection.id}:action:${actionName}:${debounce.key}`,
+                          ttlMs: debounce.ttlMs
+                      },
+                      args: { ...args, async: false }
+                  })
+                : await this.client.executeAction({ ...props, args });
             const debounced = debouncedExecution(actionResult, actionError);
             if (debounced) {
                 return Ok({ debounced });
