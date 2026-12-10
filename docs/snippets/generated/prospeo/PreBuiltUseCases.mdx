@@ -1,3 +1,14 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-companies` | Make a replicated dataset of company profiles matching a configured list of company root domains available. This is a scoped prospect dataset, not an account-owned company list or a copy of Prospeo's whole database; provider search charges and the API's result window apply. | [Sync](/guides/syncs/sync-functions) |
+| `sync-people` | Make a replicated dataset of people currently employed at selected Prospeo companies, with profile, employment history, contact-availability metadata and current-company context. Email addresses and mobile numbers are not revealed. Provider search charges and result-window limits apply. | [Sync](/guides/syncs/sync-functions) |
+| `batch-enrich-companies` | Enrich 1–50 companies in one native request and return input-correlated matches, no-matches, invalid-datapoint outcomes, and the reported credit cost. | [Tool](/guides/tools/customize-tools) |
+| `batch-enrich-people` | Enrich 1–50 people in one request, with shared mobile and verification choices, input-correlated outcomes, and the provider's total credit cost. | [Tool](/guides/tools/customize-tools) |
+| `enrich-company` | Match a company by its website, LinkedIn URL, name, or Prospeo ID and return its B2B profile. Matching can spend one credit. | [Tool](/guides/tools/customize-tools) |
+| `enrich-person` | Match a person and return their B2B profile, current company, and revealed email, with optional mobile enrichment and verified-contact requirements. This task can consume credits. | [Tool](/guides/tools/customize-tools) |
+| `get-account-information` | Get the connected account's plan, credit usage, team size, and next quota renewal. This lookup does not consume credits. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Find companies using standard or specialized business criteria and return one page of up to 25 profiles. Each nonempty page can consume one credit; some filters require a higher plan. | [Tool](/guides/tools/customize-tools) |
+| `search-filter-suggestions` | Find canonical values for one search-filter category, including locations, titles, technologies, industries, classification codes, and specialized company tags. Free of credit charges. | [Tool](/guides/tools/customize-tools) |
+| `search-people` | Find people using profile, employment, contact-availability, education, career-history, and company criteria. Return one page of up to 25 profiles with current-company context, without revealing email or mobile. | [Tool](/guides/tools/customize-tools) |

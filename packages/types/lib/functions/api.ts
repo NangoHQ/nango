@@ -7,6 +7,7 @@ import type {
     FunctionListType,
     FunctionType,
     ListedNangoFunction,
+    ListedNangoToolFunction,
     NangoActionFunction,
     NangoFunctionTemplate,
     NangoSyncFunction,
@@ -431,6 +432,13 @@ export interface ProviderTemplatesSuccess {
     data: (NangoSyncFunction | NangoActionFunction | NangoToolFunction)[];
 }
 
+// Optional: PR previews and REMOTE_API dashboards run against a separately deployed API that may not send it.
+export type NangoToolFunctionTemplate = NangoToolFunction & { meta?: ListedNangoToolFunction['meta'] };
+
+export interface DashboardProviderTemplatesSuccess {
+    data: (NangoSyncFunction | NangoActionFunction | NangoToolFunctionTemplate)[];
+}
+
 export type GetIntegrationFunctions = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
     Method: 'GET';
@@ -466,7 +474,7 @@ export type GetProviderTemplates = ApiEndpoint<{
     Path: '/api/v1/providers/:providerConfigKey/templates';
     Querystring: { env: string };
     Params: { providerConfigKey: string };
-    Success: ProviderTemplatesSuccess;
+    Success: DashboardProviderTemplatesSuccess;
 }>;
 
 export type GetPublicIntegrationFunctions = ApiEndpoint<{

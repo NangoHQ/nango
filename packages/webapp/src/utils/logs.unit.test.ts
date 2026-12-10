@@ -15,6 +15,25 @@ describe('expandLogsTypes', () => {
 });
 
 describe('getLogsUrl', () => {
+    it('links a day as a fixed range', () => {
+        const day = new Date(2026, 10, 14, 10, 23, 45);
+        const url = getLogsUrl({ env: 'dev', day });
+        expect(url).toContain(`from=${new Date(2026, 10, 14).getTime()}`);
+        expect(url).toContain(`to=${new Date(2026, 10, 15).getTime()}`);
+        expect(url).not.toContain('live=');
+    });
+
+    it('accepts a day serialized as a string', () => {
+        const day = new Date(2026, 10, 14, 10, 23, 45);
+        const url = getLogsUrl({ env: 'dev', day: day.toISOString() as unknown as Date });
+        expect(url).toContain(`from=${new Date(2026, 10, 14).getTime()}`);
+    });
+
+    it('marks a link without a day as paused unless live', () => {
+        expect(getLogsUrl({ env: 'dev' })).toContain('live=false');
+        expect(getLogsUrl({ env: 'dev', live: true })).not.toContain('live=');
+    });
+
     it('omits undefined and null filter values', () => {
         const url = getLogsUrl({ env: 'dev', connections: undefined, types: null as any });
         expect(url).not.toContain('connections=');
@@ -62,15 +81,5 @@ describe('getLogsUrl', () => {
     it('uses the correct env in the path', () => {
         const url = getLogsUrl({ env: 'staging' });
         expect(url).toMatch(/^\/staging\/logs\?/);
-    });
-
-    it('sets live=false by default', () => {
-        const url = getLogsUrl({ env: 'dev' });
-        expect(url).toContain('live=false');
-    });
-
-    it('sets live=true when requested', () => {
-        const url = getLogsUrl({ env: 'dev', live: true });
-        expect(url).toContain('live=true');
     });
 });

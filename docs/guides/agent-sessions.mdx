@@ -1,12 +1,12 @@
 ---
 title: 'Agent sessions'
 sidebarTitle: 'Overview'
-description: 'Connect your AI agent to 1,400+ APIs.'
+description: 'Connect your AI agent to 1,600+ APIs.'
 ---
 
-Agent sessions are an optimized interface for AI agents to use integrations. Connect your agent to Nango once through MCP to access 1,400+ APIs.
+Agent sessions are an optimized interface for AI agents to use integrations. Connect your agent to Nango once through MCP to access 1,600+ APIs.
 
-- **10,000+ ready-to-use tools.** Nango keeps them up to date and improves them using insights from hundreds of millions of production calls.
+- **27,000+ ready-to-use tools.** Nango keeps them up to date and improves them using insights from hundreds of millions of production calls.
 - **Fewer tokens.** On-demand tool search and concise tool responses keep the agent's context small.
 - **You control access.** Choose whose accounts the agent uses and what it can do. The agent never sees provider API credentials.
 - **Traceable calls.** See what the agent called and why in Nango Logs.
@@ -291,7 +291,7 @@ Requires an API key with the `environment:agent_sessions:write` scope, the same 
 }
 ```
 
-Termination revokes the session token. New MCP requests return `401`, and calls already in progress can finish.
+Termination revokes the session token. New MCP requests return `401`, and calls already in progress can finish. Tool results the session [stored](/guides/agent-sessions/meta-tools#nango_query_result) are deleted.
 
 Repeating the request returns the original `ended_at` and `reason`. An unknown session or a session in another environment returns `404`.
 

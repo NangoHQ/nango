@@ -1,3 +1,153 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-ams-policies` | Make customer AMS-synced policy records available separately from written policies, preserving annual premium, AMS lifecycle states and external references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-assign-groups` | Make the agency's assign group directory available as records, including each group's assignment role. | [Sync](/guides/syncs/sync-functions) |
+| `sync-business-classifications` | Make the connected agency's available business classification catalog available as records with codes and descriptions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-carriers` | Make agency carrier identifiers, names and standard industry codes available as a reference dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-csrs` | Make the agency's CSR assignment directory available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customers` | Make customer identity, contact details, addresses, custom fields, and external references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-email-threads` | Make email-thread summaries, contact links, unread state, and last-message metadata available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employees` | Make agency employee profiles, roles and external-system links available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-end-stages` | The catalog of pipeline end-stage definitions with their display names, sequence values and status codes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lead-files` | A replicated collection of lead file metadata, including file identity, title, media type, byte size, dates, authors, entity reference and document type. Does not contain file bytes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lead-opportunities` | A replicated collection of lead opportunities with parent lead identity, carrier and product references, premium, insured-item count, custom fields, and property addresses. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lead-quotes` | A replicated collection of lead quotes, with parent identity, carrier/product references, active and sold state, native amounts, custom fields, and property addresses. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lead-source-categories` | Make agency lead source category identifiers and names available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lead-sources` | Make lead sources available with category links and sales-counting exclusions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lead-tasks` | A replicated collection of tasks associated with leads, retaining parent identity, scheduling text, calendar dates, duration, assignees and completion context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-leads` | A replicated collection of personal and commercial lead records with contact details, workflow placement, financial summaries, custom fields, and lead note history. | [Sync](/guides/syncs/sync-functions) |
+| `sync-life-health-leads` | Life and health lead appointment records with customer identity, status, ownership, appointment dates, and sales metrics. | [Sync](/guides/syncs/sync-functions) |
+| `sync-life-professionals` | Make life-professional profiles, contact details and activity flags available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-locations` | Make agency location identifiers and names available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-loss-reasons` | Make configured loss reason IDs and labels available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-opportunities` | Insurance opportunity records for one configured lead, including carrier, product line, premium, active state, custom values and property addresses. | [Sync](/guides/syncs/sync-functions) |
+| `sync-opportunity-drivers` | Driver records associated with one configured opportunity, including names, birth dates, insured relationship and licensing details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-opportunity-vehicles` | Vehicle records associated with one configured opportunity, including VIN, make, model, model year and ownership. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pipelines` | Pipeline definitions with their complete nested stage records, sequence values and uninterpreted status codes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-policies` | Make customer written policies available as replicated records, retaining premium cents, coverage dates, ownership, status, tags, and external references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-categories` | Make product categories, also called policy categories, available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-lines` | Make product lines (policy types) available with category links and industry-standard codes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-service-categories` | Make service category identifiers and labels available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-service-priorities` | Make configured service priority identifiers and labels available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-service-resolutions` | Make service resolution definitions available with their labels and optional descriptions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-service-tickets` | Make service-ticket identity, lifecycle, customer contact, routing, classification, and resolution data available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sms-thread-producers` | Make the SMS-conversation producer reference collection available as replicated identifier and display-name records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sms-threads` | Make SMS-thread summaries, unread state, contact links and last-message metadata available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Make agency tag definitions available as reference records, not record-tag memberships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make task identity, status, notes, local scheduling, assignment, and customer or lead linkage available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `add-driver-to-opportunity` | Associate an existing driver record with an existing opportunity without creating a new driver. | [Tool](/guides/tools/customize-tools) |
+| `add-vehicle-to-opportunity` | Associate an existing vehicle record with an existing opportunity without creating another vehicle. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-contacts` | Create one to five contacts associated with leads or customers in one native batch request. The result is an aggregate provider acknowledgment, not individual created contact IDs. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-leads` | Create one to five personal leads in one native request and return AgencyZoom's aggregate result. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-tasks` | Request deletion of up to 50 tasks using the native batch operation and return its aggregate outcome. | [Tool](/guides/tools/customize-tools) |
+| `batch-upload-lead-files` | Upload up to five original files to one lead in a native multi-file request. | [Tool](/guides/tools/customize-tools) |
+| `create-customer` | Create a personal or commercial customer with contact details, ownership, optional tags, and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-note` | Append a text note to a customer. | [Tool](/guides/tools/customize-tools) |
+| `create-driver` | Create a driver associated with an opportunity, optionally also creating a contact from the driver information. | [Tool](/guides/tools/customize-tools) |
+| `create-lead` | Create a personal or commercial lead with contact information, assignments, workflow placement, and optional business information. | [Tool](/guides/tools/customize-tools) |
+| `create-lead-note` | Append an ordinary-text note to a lead's history. | [Tool](/guides/tools/customize-tools) |
+| `create-lead-quote` | Create a quote for a lead with carrier, product line, premium, insured-item count, and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `create-lead-sale` | Record sold products for a lead and return the resulting customer identity and opportunities, optionally keeping the lead open for unsold business. | [Tool](/guides/tools/customize-tools) |
+| `create-opportunity` | Create an insurance opportunity for a lead with policy type, premium, assignment, custom fields, and property details. | [Tool](/guides/tools/customize-tools) |
+| `create-policy` | Create a written insurance policy for a customer with producer, carrier, product, premium, coverage dates and optional organizational attribution. | [Tool](/guides/tools/customize-tools) |
+| `create-policy-endorsement` | Record an endorsement for a written policy, with an effective calendar date, endorsement number, description and premium change in cents. | [Tool](/guides/tools/customize-tools) |
+| `create-service-ticket` | Create a customer service ticket with its pipeline, classification, assignment, and linked policies. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a to-do, call, email, or meeting task with assignment, contact linkage, and an optional agency-local schedule. | [Tool](/guides/tools/customize-tools) |
+| `create-vehicle` | Create a vehicle associated with an opportunity using its make, model, model year, VIN and ownership. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer` | Delete a customer record. Recovery and effects on related records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer-file` | Delete a file belonging to a customer. Recovery and underlying storage retention are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer-policy` | Delete a written policy record from a customer. This is distinct from changing its lifecycle status to cancelled. | [Tool](/guides/tools/customize-tools) |
+| `delete-driver` | Delete a driver record itself, rather than removing only its association with one opportunity. Recovery is undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-email-message` | Delete one email message without requesting deletion of its entire thread. Recoverability and mailbox propagation are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-email-thread` | Delete an email conversation as a whole. The provider does not document recoverability or mailbox propagation. | [Tool](/guides/tools/customize-tools) |
+| `delete-lead` | Delete a lead, optionally deleting its associated contacts as well. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-lead-file` | Delete a file associated with a lead. Recovery and underlying storage retention are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-lead-quote` | Delete one quote associated with a lead. Recoverability and effects on sold policies are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-opportunity` | Delete an opportunity record, rather than merely detaching its drivers or vehicles. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-sms-thread` | Delete an SMS conversation as a whole; recoverability and messaging-provider propagation are undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-task` | Delete one task. Recovery or permanent-deletion semantics are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-vehicle` | Delete a vehicle record itself rather than only its opportunity association. Recovery is undocumented. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Get a known customer's identity, contact information, custom fields, and external references. | [Tool](/guides/tools/customize-tools) |
+| `get-driver` | Get a driver's identity, birth date, insured relationship, marital status, and licensing details. | [Tool](/guides/tools/customize-tools) |
+| `get-email-thread` | Get one email thread's identifier and one page of its messages, including content, participants, and attachment metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-lead` | Retrieve one personal or commercial lead, including its contact, workflow, financial summary, custom fields, and business details. | [Tool](/guides/tools/customize-tools) |
+| `get-lead-counts-by-stage` | Count leads matching supplied criteria, grouped by pipeline stage. | [Tool](/guides/tools/customize-tools) |
+| `get-lead-recycle-events` | Get a lead's existing smart-cycle X-Dates and the offered new recycle-event types. This is an option lookup, not a recycle action or an event-history export. | [Tool](/guides/tools/customize-tools) |
+| `get-opportunity` | Get an opportunity's policy type, carrier, premium, active state, custom values, and property addresses by identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-sales-dashboard` | Get agency and producer sales progress, goals, monthly metrics and daily series for a selected period and optional location, producer or carrier. | [Tool](/guides/tools/customize-tools) |
+| `get-service-ticket` | Look up one service ticket by its known identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-sms-thread` | Get one SMS thread's identifier and one page of its messages, content, contact links, and attachment metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get one task's details, status, dates, assignees, and linked customer or lead. | [Tool](/guides/tools/customize-tools) |
+| `get-v4sso-authorization-url` | Get the URL used to begin interactive V4SSO authorization in a webview. | [Tool](/guides/tools/customize-tools) |
+| `get-v4sso-credentials` | Exchange a V4SSO callback code for an access token and available refresh credentials. Returns credentials, not proof of any subsequent API access or a browser session being installed. | [Tool](/guides/tools/customize-tools) |
+| `get-vehicle` | Get a vehicle's VIN, make, model, model year, and ownership by identifier. | [Tool](/guides/tools/customize-tools) |
+| `list-assign-groups` | List the agency's producer and CSR assign groups. | [Tool](/guides/tools/customize-tools) |
+| `list-carriers` | List agency carriers and their standard industry codes. | [Tool](/guides/tools/customize-tools) |
+| `list-csrs` | List customer service representatives available in the agency directory. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-fields` | List custom-field definitions, supported value types, options and applicable lead or customer sections. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-ams-policies` | List a customer's AMS-synced policies with annual premium, lifecycle state, coverage dates, and external references. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-files` | List customer file metadata and identifiers, without downloading file bytes. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-notes` | List the notes returned in one customer detail response. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-policies` | List the written policies for a customer, including status, premium, dates, ownership, and tags. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-tasks` | List the tasks associated with a known customer. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | Browse one page of customers, optionally restricted to a location or active/inactive status. | [Tool](/guides/tools/customize-tools) |
+| `list-departments` | List agency departments and their codes, optionally for a location. | [Tool](/guides/tools/customize-tools) |
+| `list-email-threads` | Browse one page of email-thread summaries with optional search, sender, account, unread, and location filters. | [Tool](/guides/tools/customize-tools) |
+| `list-employees` | List employee profiles, activity and agency roles, and linked external-system identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-end-stages` | List the separate catalog of pipeline end stages, optionally restricted to lead or service pipelines. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List agency groups and their associated departments, optionally for a location. | [Tool](/guides/tools/customize-tools) |
+| `list-lead-files` | Browse one page of lead file metadata, optionally restricted to a customer-referral reference, quote files, or location. | [Tool](/guides/tools/customize-tools) |
+| `list-lead-notes` | Return the note history for one lead, including note type, title, text, author, and provider-local creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-lead-opportunities` | Retrieve the opportunities associated with one lead. | [Tool](/guides/tools/customize-tools) |
+| `list-lead-quotes` | Retrieve quotes associated with one lead, including carrier/product details, sold state, native amounts, custom fields, and property addresses. | [Tool](/guides/tools/customize-tools) |
+| `list-lead-source-categories` | List agency lead source categories and their identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-lead-sources` | List agency lead sources, category references and sales-counting exclusions. | [Tool](/guides/tools/customize-tools) |
+| `list-lead-tasks` | Retrieve tasks associated with one lead, including status, dates, duration, assigned users, completion, and customer context. | [Tool](/guides/tools/customize-tools) |
+| `list-leads` | Return one page of personal and commercial leads, optionally matching contact prefixes, exact phone numbers, assignments, dates, status, or workflow criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-life-professionals` | List life-professional profiles and their activity status. | [Tool](/guides/tools/customize-tools) |
+| `list-locations` | List agency locations and their opaque identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-loss-reasons` | List configured loss reasons and their identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-opportunity-drivers` | List the driver records associated with one opportunity. | [Tool](/guides/tools/customize-tools) |
+| `list-opportunity-vehicles` | List vehicle records associated with one opportunity. | [Tool](/guides/tools/customize-tools) |
+| `list-pipelines` | List pipelines by type, optionally including their stage definitions, sequence values, and status codes. | [Tool](/guides/tools/customize-tools) |
+| `list-product-categories` | List product categories, also known as policy categories. | [Tool](/guides/tools/customize-tools) |
+| `list-product-lines` | List product lines, also called policy types, with product category links and standard industry codes. | [Tool](/guides/tools/customize-tools) |
+| `list-service-categories` | List service categories used to classify service work. | [Tool](/guides/tools/customize-tools) |
+| `list-service-priorities` | List the agency's configured service priorities. | [Tool](/guides/tools/customize-tools) |
+| `list-service-resolutions` | List configured service resolutions, labels and optional descriptions. | [Tool](/guides/tools/customize-tools) |
+| `list-service-ticket-ams-policies` | List AMS-synced policies associated with one service ticket. | [Tool](/guides/tools/customize-tools) |
+| `list-service-ticket-policies` | List the written policies associated with one service ticket. | [Tool](/guides/tools/customize-tools) |
+| `list-service-tickets` | Browse one page of service tickets, optionally matching customer, lifecycle, routing, policy, or classification criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-sms-thread-producers` | List producers available for SMS-conversation filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-sms-threads` | Browse one page of SMS-thread summaries with optional text, producer, account, unread, sender, and location filters. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List the agency's tag definitions and identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | Browse one page of tasks matching optional lifecycle, assignment, date, workflow, and attribution filters. | [Tool](/guides/tools/customize-tools) |
+| `remove-driver-from-opportunity` | Remove a driver's association with one opportunity without deleting the driver record. | [Tool](/guides/tools/customize-tools) |
+| `remove-vehicle-from-opportunity` | Remove one vehicle-to-opportunity association without deleting the vehicle record. | [Tool](/guides/tools/customize-tools) |
+| `restore-task` | Reopen a task with optional comments. | [Tool](/guides/tools/customize-tools) |
+| `search-business-classifications` | Find business classifications by words, optionally scoped to a location, or browse them without a query. Return one page of identifiers, classification codes and descriptions. | [Tool](/guides/tools/customize-tools) |
+| `search-customers` | Find one page of customers matching names, contact information, policy information, location, ownership, or creation dates. | [Tool](/guides/tools/customize-tools) |
+| `search-life-health-leads` | Find one page of life and health lead appointment records using customer, professional, status, and date criteria. | [Tool](/guides/tools/customize-tools) |
+| `update-ams-policy-tags` | Replace the tags of one AMS policy in AgencyZoom, separately from written policy tags. | [Tool](/guides/tools/customize-tools) |
+| `update-customer` | Partially modify a customer's contact, ownership, commercial, tag, or custom-field information. | [Tool](/guides/tools/customize-tools) |
+| `update-driver` | Partially modify a driver record while preserving unspecified driver details. | [Tool](/guides/tools/customize-tools) |
+| `update-email-thread-unread-state` | Mark an email thread unread or read. | [Tool](/guides/tools/customize-tools) |
+| `update-lead` | Replace editable information on a personal or commercial lead. Omitted editable values are cleared by AgencyZoom; this is not a partial update. | [Tool](/guides/tools/customize-tools) |
+| `update-lead-file-name` | Change the name of an existing file associated with a lead without replacing its content. | [Tool](/guides/tools/customize-tools) |
+| `update-lead-quote` | Replace a quote's core carrier, product, premium and item-count values, with optional replacement custom fields. | [Tool](/guides/tools/customize-tools) |
+| `update-lead-stage` | Change a lead's workflow stage and associated transition state, with optional loss, recycling, source, and tag choices. | [Tool](/guides/tools/customize-tools) |
+| `update-lead-status` | Change a lead to active, won, lost, or x-dated, with optional dates, reasons, recycling destinations, source, tags, and workflow context. | [Tool](/guides/tools/customize-tools) |
+| `update-my-profile` | Update the connected user's first name, last name and email, with an optional phone change. This does not administer another user's profile. | [Tool](/guides/tools/customize-tools) |
+| `update-opportunity` | Partially modify an opportunity's insurance details, assignment, property location, or custom fields without intentionally replacing omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-policy` | Update a written policy's core underwriting and sales details, supplying the provider-required business fields together. | [Tool](/guides/tools/customize-tools) |
+| `update-policy-status` | Change a written policy's AgencyZoom status to cancelled, active, or a documented active subtype without deleting the record. | [Tool](/guides/tools/customize-tools) |
+| `update-policy-tags` | Replace the tags of one written policy without changing its other business fields. | [Tool](/guides/tools/customize-tools) |
+| `update-service-ticket` | Update an existing ticket's required routing and classification fields and any supplied optional details. | [Tool](/guides/tools/customize-tools) |
+| `update-service-ticket-resolution` | Resolve a service ticket and optionally cancel its related tasks. | [Tool](/guides/tools/customize-tools) |
+| `update-sms-thread-unread-state` | Mark an SMS conversation unread or read. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Modify supplied task details, assignment, contact linkage, schedule, or open/completed status. | [Tool](/guides/tools/customize-tools) |
+| `update-task-completion` | Mark one task completed without deleting it. | [Tool](/guides/tools/customize-tools) |
+| `update-vehicle` | Partially modify a vehicle while preserving unspecified details and ownership. | [Tool](/guides/tools/customize-tools) |
+| `upload-lead-file` | Upload original file bytes as an attachment to an existing lead. | [Tool](/guides/tools/customize-tools) |

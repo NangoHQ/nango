@@ -84,6 +84,15 @@ describe('buildPrincipal', () => {
             planFlag.enabled = true;
             expect(authorize(principal!, 'environment:settings:read_secret', environmentTarget(prodEnv))).toBe(false);
         });
+
+        it('reaches everything on free self-hosted', () => {
+            planFlag.enabled = false;
+            flags.hasPaidFeaturesWithoutPlan = false;
+            const principal = buildPrincipal({ account, plan: null, user: { id: 7, role: 'production_support', email: 'a@b.c' } as DBUser });
+            planFlag.enabled = true;
+            flags.hasPaidFeaturesWithoutPlan = true;
+            expect(principal?.grants).toEqual(ROLES.administrator);
+        });
     });
 
     describe('api keys', () => {

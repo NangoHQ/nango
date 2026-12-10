@@ -22,9 +22,7 @@ describe('providers.yaml', () => {
         const providers = loadProvidersYaml();
         expect(providers).toBeDefined();
 
-        // whoop's cursor paginator uses offset_name_in_request. Fixing it changes proxy pagination, so it's out of scope here.
-        const skipped = new Set(['whoop']);
-        const names = Object.keys(providers!).filter((name) => !skipped.has(name));
+        const names = Object.keys(providers!);
         const source = [
             `import type { Provider } from ${JSON.stringify(providerTypesPath)};`,
             ...names.map((name, i) => `export const p${i} = ${JSON.stringify(providers![name])} satisfies Provider;`)

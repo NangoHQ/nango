@@ -25,6 +25,7 @@ import { generateTests } from './services/test.service.js';
 import verificationService from './services/verification.service.js';
 import { SOURCEMAP_OPTIONS } from './types.js';
 import { getNangoRootPath, isCI, printDebug, upgradeAction } from './utils.js';
+import { parseCustomHeaders, setCustomHeaders } from './utils/customHeaders.js';
 import { MissingArgumentError } from './utils/errors.js';
 import { checkAndSyncPackageJson } from './zeroYaml/check.js';
 import { compileAllFunctions } from './zeroYaml/compile.js';
@@ -104,6 +105,13 @@ class NangoCommand extends Command {
             if (opts.debug) {
                 process.env['NANGO_CLI_DEBUG'] = 'true';
             }
+
+            // --header (only on deploy for now) must be set before the first API call, telemetry included.
+            const customHeaders = parseCustomHeaders(actionCommand.opts<{ header?: string[] }>().header);
+            if (customHeaders.isErr()) {
+                actionCommand.error(chalk.red(customHeaders.error.message), { exitCode: NangoCliExitCode.DeployError });
+            }
+            setCustomHeaders(customHeaders.unwrap());
 
             const commandName = actionCommand.name();
             if (isTelemetryCommand(commandName)) {
@@ -510,6 +518,11 @@ program
     .option('-a, --action [actionName]', 'Deprecated, pass the script file instead. Optional deploy only this action name.')
     .option('-i, --integration [integrationId]', 'Optional: Deploy all scripts related to a specific integration.')
     .option('--allow-destructive', 'Allow destructive changes to be deployed without confirmation. Requires --auto-confirm.', false)
+    .option(
+        '-H, --header <header>',
+        'Optional: Extra header sent with every request to the Nango API, as "Name: value". Repeatable. Use it to pass a proxy in front of a self-hosted instance, like Cloudflare Access.',
+        (value: string, previous: string[] = []) => [...previous, value]
+    )
     .addOption(new Option('--sourcemap <mode>', 'Source map mode for compiled function bundles.').choices(SOURCEMAP_OPTIONS).default('inline'))
     .action(async function (this: Command, environment?: string, file?: string) {
         const options = this.opts<DeployOptions>();

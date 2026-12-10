@@ -99,7 +99,6 @@ export const PRIVATE_SCOPES = [
     'account:connect_ui:update',
     'account:billing:payment_methods:list',
     'account:billing:payment_methods:create',
-    'account:billing:payment_methods:delete',
     'account:billing:spend_alert:read',
     'account:billing:spend_alert:update',
     'account:plan:update',

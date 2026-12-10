@@ -13,7 +13,9 @@ import { migrate as migrateClickhouse } from '../cloud/clickhouse/migrate.js';
 import { migrate as migrateRegistry } from '../cloud/db/migrate.js';
 import { seedInstallation, seedLicense } from '../cloud/seeders/installation.seeder.js';
 import { createCloudServer } from '../cloud/server.js';
+import { requireInstallation } from '../cloud/services/installation.service.js';
 import { TELEMETRY_UPLOAD_MAX_ROWS } from '../cloud/uploads/constants.js';
+import { envs } from '../env.js';
 import { fillUploadQueue, uploadNextPage, UploadRequestError } from './uploader.js';
 
 import type { TelemetryUploadHeader } from '../cloud/uploads/reader.js';
@@ -195,6 +197,21 @@ describe('uploader', () => {
             { ts: '2026-11-08 10:00:00.000', metric: connections, value: 40 }
         ]);
         expect(await queued()).toEqual([]);
+    });
+
+    it('tells Nango the managed version of the installation', async () => {
+        const config = { ...(await uploader('managed-version')), backfillDays: 1 };
+        await insert({ ts: '2026-11-09T10:00:00Z', metric: concurrency, value: 3 });
+
+        envs.NANGO_MANAGED_VERSION = '1.7.4';
+        try {
+            expect((await run(config)).unwrap()).toEqual({ succeeded: 1, rejected: 0 });
+        } finally {
+            delete envs.NANGO_MANAGED_VERSION;
+        }
+
+        const installation = (await requireInstallation({ knex, schema: registry }, { uuid: config.installationId })).unwrap();
+        expect(installation.managed_version).toBe('1.7.4');
     });
 
     it('uploads a metric that has no rows that day, so Nango knows nothing is missing', async () => {

@@ -1,3 +1,147 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-calls` | Make visible call metadata and attendee previews available as replicated records, without recordings or transcripts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-chat-messages` | Make visible chat message metadata and participant previews available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Make company directory identities available as replicated records. Requires Export All Organizations directory permission. | [Sync](/guides/syncs/sync-functions) |
+| `sync-company-duplicate-suggestions` | Make actionable company duplicate suggestions and both suggested profiles available as records. Requires organization admin role and Manage duplicates permission. | [Sync](/guides/syncs/sync-functions) |
+| `sync-company-merge-tasks` | Make organization merge task states and aggregate result counts available as records. Requires organization admin role and Manage duplicates permission. | [Sync](/guides/syncs/sync-functions) |
+| `sync-company-merges` | Make individual organization company merge states available as records. Requires organization admin role and Manage duplicates permission. | [Sync](/guides/syncs/sync-functions) |
+| `sync-coworker-inferred-connections` | Make company-scoped coworker inferred-connection groups available as replicated records. Each record represents a described target outside your Affinity data and its known-source shared-employment connections. | [Sync](/guides/syncs/sync-functions) |
+| `sync-emails` | Make visible email metadata and recipient previews available as replicated records, without email bodies. | [Sync](/guides/syncs/sync-functions) |
+| `sync-field-value-changes` | Make tracked field-value-change records available as a replicated history dataset, retaining typed changed values, field context, action semantics, and deleted-reference snapshots. | [Sync](/guides/syncs/sync-functions) |
+| `sync-files` | Make visible file metadata available as a replicated collection, including uploader, byte size, content type, and upload/update instants. File contents and expiring download URLs are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-investor-executive-inferred-connections` | Make company-scoped investor-executive inferred-connection groups available as replicated records, retaining potential executive targets, known investor sources, funding rounds, and historical roles. | [Sync](/guides/syncs/sync-functions) |
+| `sync-list-entries` | Make accessible list-entry records available, including membership metadata, associated entity data, and typed field data. | [Sync](/guides/syncs/sync-functions) |
+| `sync-list-entry-field-value-changes` | Make historical list-entry field-change records available, including actors, actions, values, and deleted-reference snapshots. | [Sync](/guides/syncs/sync-functions) |
+| `sync-list-field-dropdown-options` | Make dropdown option definitions available with their list and field context, including ranked and status configuration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-list-fields` | Make per-list field definitions available, including required-value flags and filter/sort capability metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lists` | Make accessible list metadata available as records, including ownership and visibility. | [Sync](/guides/syncs/sync-functions) |
+| `sync-meetings` | Make accessible meeting metadata available, including timing, creator, organizer, logging origin, and attendee previews. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notes` | Make accessible root notes and their replies available as note records, preserving HTML, author and mention references, context, and recorded timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-opportunities` | Make basic opportunity records available, including containing list and restriction/redaction state. Requires Export data from Lists permission; custom fields are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-person-duplicate-suggestions` | Make actionable person duplicate candidate pairs available as identity-focused review records with matching signal. Requires Manage duplicates permission, granted to organization admins. | [Sync](/guides/syncs/sync-functions) |
+| `sync-person-merge-tasks` | Make organization person merge task summaries available with aggregate state and merge counts. Requires organization admin role and Manage duplicates permission. | [Sync](/guides/syncs/sync-functions) |
+| `sync-person-merges` | Make organization individual person merge states available, including participant references, task linkage, start/completion instants and failure details. Requires organization admin role and Manage duplicates permission. | [Sync](/guides/syncs/sync-functions) |
+| `sync-persons` | Make Affinity directory identity records available, including names, email addresses and internal/external classification. Requires Export All People directory permission. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reminders` | Make caller-visible one-time and recurring reminder records available, including ownership, tagged entity references, due instants and lifecycle information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-saved-views` | Make accessible saved-view metadata available with parent list references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Make visible team metadata available as records, including privacy policies only when the connection may see them. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transcripts` | Make visible transcripts available as records containing metadata, AI Notetaker summary content, and dialogue fragments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make internal user directory records available, including account status and administrative fields where disclosed. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make existing visible webhook configurations available as audit records without setting up external notification delivery. | [Sync](/guides/syncs/sync-functions) |
+| `add-entity-to-list` | Add an existing company or person to a matching list as a new list entry. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-company-fields` | Replace up to 100 field values on one company in one native batch request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-list-entry-fields` | Replace up to 100 field values on one list entry using the native batch operation. Requires Export data from Lists permission. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-person-fields` | Replace or clear up to 100 fields on one person using Affinity's native batch operation. Returns an aggregate acknowledgement, not invented per-field outcomes. | [Tool](/guides/tools/customize-tools) |
+| `create-company-merge` | Initiate an asynchronous merge of a duplicate company into a surviving primary company. Requires organization admin role and Manage duplicates permission. | [Tool](/guides/tools/customize-tools) |
+| `create-list` | Create a company, person, or opportunity list, owned by the connected user. | [Tool](/guides/tools/customize-tools) |
+| `create-list-field-dropdown-option` | Create a standard, ranked, or status dropdown option for a list field. | [Tool](/guides/tools/customize-tools) |
+| `create-note` | Create a note attached to persons, companies, opportunities, or an existing interaction. Supports historical attribution and creation times. | [Tool](/guides/tools/customize-tools) |
+| `create-person` | Create a person from a name and email addresses. Optional field values can be assigned afterward with the person field tools. | [Tool](/guides/tools/customize-tools) |
+| `create-person-merge` | Start an asynchronous merge that transfers a duplicate person's data into a chosen primary profile and deletes the duplicate. Requires organization admin role and Manage duplicates permission. | [Tool](/guides/tools/customize-tools) |
+| `create-reminder` | Create a one-time or recurring follow-up reminder owned by an internal person and attached to one company, external person/collaborator, or opportunity. | [Tool](/guides/tools/customize-tools) |
+| `delete-list-field-dropdown-option` | Permanently delete a dropdown option and irrecoverably clear every list-entry field value set to it. | [Tool](/guides/tools/customize-tools) |
+| `delete-note` | Delete a note created by the calling user. Deleting a root note also deletes all of its user and AI Notetaker replies. | [Tool](/guides/tools/customize-tools) |
+| `delete-opportunity` | Delete an opportunity with Export data from Lists permission and manage access. The provider operation is beta; recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-person` | Delete an Affinity person. Internal and inferred-internal persons cannot be deleted; recovery and cascading effects are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-reminder` | Delete a reminder resource. Only the reminder's creator or owner may delete it; recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-transcript` | Delete a transcript belonging to a note the connected user created, while retaining the AI Notetaker summary note. No restore capability is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an existing webhook configuration and its future event delivery registration. Only its creator or an authorized organization webhook manager may do this. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a company identity by its known identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-company-field` | Get a company's field definition summary and current value, including any multi-value preview count. | [Tool](/guides/tools/customize-tools) |
+| `get-company-merge` | Get one individual company merge's status and details. Requires organization admin role and Manage duplicates permission. | [Tool](/guides/tools/customize-tools) |
+| `get-company-merge-task` | Get one merge task's current aggregate state and counts. Requires organization admin role and Manage duplicates permission. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the authenticated user, organization, and grant information for the connection. | [Tool](/guides/tools/customize-tools) |
+| `get-file` | Get a file's metadata and a temporary signed URL for downloading its original contents. | [Tool](/guides/tools/customize-tools) |
+| `get-list` | Get configuration and creation metadata for one accessible list. | [Tool](/guides/tools/customize-tools) |
+| `get-list-entry` | Get one list row and optionally selected entity and list-specific field data. | [Tool](/guides/tools/customize-tools) |
+| `get-list-entry-field` | Get one field's metadata and current value on a list entry. | [Tool](/guides/tools/customize-tools) |
+| `get-list-field-dropdown-option` | Get one list field dropdown option by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-meeting` | Get a meeting's timing, creator, organizer, and attendee preview. | [Tool](/guides/tools/customize-tools) |
+| `get-note` | Get a root note or reply, including saved HTML, author, mentions, timestamps, and applicable parent, interaction and transcript references. | [Tool](/guides/tools/customize-tools) |
+| `get-opportunity` | Get basic information for one opportunity, retaining its containing list and restricted/redacted state. | [Tool](/guides/tools/customize-tools) |
+| `get-person` | Get basic identity information for one Affinity person. | [Tool](/guides/tools/customize-tools) |
+| `get-person-field` | Get one field's identity, category and value on a person. | [Tool](/guides/tools/customize-tools) |
+| `get-person-merge` | Get the current state, participants, timestamps and failure information for one person merge. Requires organization admin role and Manage duplicates permission. | [Tool](/guides/tools/customize-tools) |
+| `get-person-merge-task` | Get one person merge task's current aggregate state and counts. Requires organization admin role and Manage duplicates permission. | [Tool](/guides/tools/customize-tools) |
+| `get-rate-limit-usage` | Get current per-caller minute usage and the organization monthly quota window when one applies. | [Tool](/guides/tools/customize-tools) |
+| `get-reminder` | Get a visible one-time or recurring reminder, including ownership, tagged entity, due instant and completion state. | [Tool](/guides/tools/customize-tools) |
+| `get-saved-view` | Get a saved view's name, kind, and creation metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Get a visible team's metadata and any disclosable interaction privacy policy. | [Tool](/guides/tools/customize-tools) |
+| `get-transcript` | Get transcript metadata, its associated note summary, and a preview of its first 100 dialogue fragments. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get an internal user's profile and account status, including administrative fields when permitted. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect one existing webhook configuration without sending a test or changing event delivery. | [Tool](/guides/tools/customize-tools) |
+| `list-calls` | List one page of visible call metadata and attendee previews. | [Tool](/guides/tools/customize-tools) |
+| `list-chat-messages` | List one page of visible chat message metadata, including direction, creator and participant previews. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | List one page of company identities from the directory. Requires Export All Organizations directory permission. | [Tool](/guides/tools/customize-tools) |
+| `list-company-duplicate-suggestions` | List one page of actionable duplicate-company suggestions for an organization administrator with Manage duplicates permission. | [Tool](/guides/tools/customize-tools) |
+| `list-company-field-dropdown-options` | List one page of options for a company dropdown field, including ranked or status attributes when supplied. | [Tool](/guides/tools/customize-tools) |
+| `list-company-field-metadata` | List one page of non-list-specific company field metadata, including filterability and sortability for search. | [Tool](/guides/tools/customize-tools) |
+| `list-company-field-value-items` | List one page of individual values within a supported company field, including values omitted from field previews. | [Tool](/guides/tools/customize-tools) |
+| `list-company-field-values` | List one page of non-list-specific fields and their values for a company. | [Tool](/guides/tools/customize-tools) |
+| `list-company-list-entries` | List one page of rows for a company across lists, including list-specific fields and row creation metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-company-lists` | List one page of accessible lists containing a company. | [Tool](/guides/tools/customize-tools) |
+| `list-company-merge-tasks` | List one page of aggregate merge tasks, newest first. Requires organization admin role and Manage duplicates permission. | [Tool](/guides/tools/customize-tools) |
+| `list-company-merges` | List one page of organization company merges, newest first. Requires organization admin role and Manage duplicates permission. | [Tool](/guides/tools/customize-tools) |
+| `list-company-notes` | List one page of relevant company notes, including directly attached notes and notes attached to people on the company. | [Tool](/guides/tools/customize-tools) |
+| `list-company-relationships` | List one page of person-to-person relationships relevant to a company, including interaction strength and known LinkedIn connection dates. | [Tool](/guides/tools/customize-tools) |
+| `list-coworker-inferred-connections` | List one page of potential contacts currently at one company, grouped with people you know who may know them through shared employment. | [Tool](/guides/tools/customize-tools) |
+| `list-emails` | List one page of visible email metadata, including subjects and recipient previews. Email bodies are unavailable. | [Tool](/guides/tools/customize-tools) |
+| `list-field-value-changes` | List one page of tracked field-value changes across the workspace, including change action, field and entity context, actor, and typed value. | [Tool](/guides/tools/customize-tools) |
+| `list-files` | List one page of visible file metadata, optionally filtered by uploader and upload time, newest uploads first. | [Tool](/guides/tools/customize-tools) |
+| `list-investor-executive-inferred-connections` | List one page of potential executive contacts currently at one company, grouped with known investor sources and the funding rounds and roles behind their inferred connections. | [Tool](/guides/tools/customize-tools) |
+| `list-list-entries` | Return one page of rows on a list, optionally using a sheet saved view's filters and selected columns. | [Tool](/guides/tools/customize-tools) |
+| `list-list-entry-field-value-changes` | Return one page of historical field changes for a list entry, oldest first. | [Tool](/guides/tools/customize-tools) |
+| `list-list-entry-field-values` | Return one page of individual values inside a supported list-entry field. | [Tool](/guides/tools/customize-tools) |
+| `list-list-entry-fields` | Return one page of field values on a list entry, optionally restricted to selected fields or categories. | [Tool](/guides/tools/customize-tools) |
+| `list-list-field-dropdown-options` | Return one page of options for a standard, ranked, or status dropdown field. | [Tool](/guides/tools/customize-tools) |
+| `list-list-fields` | Return one page of field definitions for a list, including supported filter and sort capabilities. | [Tool](/guides/tools/customize-tools) |
+| `list-lists` | Return one page of accessible lists, optionally matching part of a list name. | [Tool](/guides/tools/customize-tools) |
+| `list-meetings` | Return one page of accessible past and future meetings, with timing, attribution, and an attendee preview. | [Tool](/guides/tools/customize-tools) |
+| `list-note-companies` | List one page of companies directly attached to a note, excluding associations merely implied by an interaction. | [Tool](/guides/tools/customize-tools) |
+| `list-note-opportunities` | List one page of opportunities directly attached to a note, retaining restricted and redacted states. | [Tool](/guides/tools/customize-tools) |
+| `list-note-persons` | List one page of persons directly attached to a note, rather than people only implicitly associated through its interaction. | [Tool](/guides/tools/customize-tools) |
+| `list-note-replies` | List one page of user and AI Notetaker replies to a root note, optionally filtered by author and creation or update time. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | List one page of accessible root notes, excluding replies, with optional identifier, author and timestamp filters. | [Tool](/guides/tools/customize-tools) |
+| `list-opportunities` | List one page of basic opportunity records, optionally restricted to selected IDs. Requires Export data from Lists permission. | [Tool](/guides/tools/customize-tools) |
+| `list-opportunity-notes` | List one page of notes for an opportunity, including directly attached notes and notes attached to persons on that opportunity. | [Tool](/guides/tools/customize-tools) |
+| `list-person-duplicate-suggestions` | List one page of actionable person duplicate suggestions for administrator review, including matching signal and identity details for both sides. Requires Manage duplicates permission. | [Tool](/guides/tools/customize-tools) |
+| `list-person-field-dropdown-options` | Return one page of dropdown choices for a person field, including ranked or status metadata when returned. | [Tool](/guides/tools/customize-tools) |
+| `list-person-field-metadata` | Discover non-list-specific person fields, their value types, required status, and filtering and sorting capabilities. | [Tool](/guides/tools/customize-tools) |
+| `list-person-field-values` | Return one page of values for one person field, including values beyond a preview returned by field reads. | [Tool](/guides/tools/customize-tools) |
+| `list-person-fields` | Return one page of non-list-specific field values for a person, including enriched, global and relationship-intelligence fields. | [Tool](/guides/tools/customize-tools) |
+| `list-person-list-entries` | Return one page of a person's list-entry rows across lists, including list-specific field data and membership creation metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-person-lists` | Return one page of accessible lists containing a given person. | [Tool](/guides/tools/customize-tools) |
+| `list-person-merge-tasks` | List one page of organization person merge tasks, newest first, with aggregate result counts. Requires organization admin role and Manage duplicates permission. | [Tool](/guides/tools/customize-tools) |
+| `list-person-merges` | List one page of organization person merges, newest first, with optional status and task filters. Requires organization admin role and Manage duplicates permission. | [Tool](/guides/tools/customize-tools) |
+| `list-person-notes` | Return one page of notes related to a person, including attached notes, meeting notes and notes mentioning the person. | [Tool](/guides/tools/customize-tools) |
+| `list-person-relationships` | Return one page of relationships for a person, including interaction strength and LinkedIn connection dates. | [Tool](/guides/tools/customize-tools) |
+| `list-persons` | Return one page of people in the Affinity directory, optionally restricted to known person IDs. Requires Export All People directory permission. | [Tool](/guides/tools/customize-tools) |
+| `list-reminders` | Return one page of visible reminders, soonest due first, optionally filtered by lifecycle, ownership, tagged entities or timestamps. | [Tool](/guides/tools/customize-tools) |
+| `list-saved-views` | Return one page of saved-view metadata for a list. | [Tool](/guides/tools/customize-tools) |
+| `list-team-accessible-lists` | List one page of lists a specified team has been granted access to. | [Tool](/guides/tools/customize-tools) |
+| `list-team-members` | List one page of a team's memberships, including user details and disclosable per-member privacy overrides. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List one page of teams visible to the connected user, optionally matching a name. | [Tool](/guides/tools/customize-tools) |
+| `list-transcript-fragments` | Read one page of a transcript's dialogue, speaker labels, and relative time offsets. | [Tool](/guides/tools/customize-tools) |
+| `list-transcripts` | List one page of visible transcript metadata and associated AI Notetaker note summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of internal users, optionally matching a name or primary email substring and account status. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect one page of existing webhook configurations without creating or renewing notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-note` | Create a user-authored reply to an accessible root note, including an AI Notetaker root note. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Search one page of companies by keyword, nested field criteria and sorting. Requires Export All Organizations directory permission. | [Tool](/guides/tools/customize-tools) |
+| `search-companies-semantically` | Find companies using a natural-language prompt, optionally restricted to specific lists, and return relevance scores and the provider explanation. | [Tool](/guides/tools/customize-tools) |
+| `search-files` | Find files by keyword across the account, within specified files, or within one company's files, returning one representative matching passage per file. | [Tool](/guides/tools/customize-tools) |
+| `search-list-entries` | Find one page of list entries using keywords, nested field conditions, and ordered sort criteria. Requires Export data from Lists permission. | [Tool](/guides/tools/customize-tools) |
+| `search-notes` | Find relevance-ranked note matches across the account, within selected notes, or for one company. | [Tool](/guides/tools/customize-tools) |
+| `search-persons` | Find people using a keyword, nested field criteria and ordered sorts, returning one page of identity records. Requires Export All People directory permission. | [Tool](/guides/tools/customize-tools) |
+| `send-feedback` | Send feedback to Affinity about its API, MCP tools or another product area. | [Tool](/guides/tools/customize-tools) |
+| `update-company-field` | Replace one company field's value, or clear it with null, without intentionally changing other fields. | [Tool](/guides/tools/customize-tools) |
+| `update-list-entry-field` | Replace one writable field's current value on a list entry, or clear it. Requires Export data from Lists permission. | [Tool](/guides/tools/customize-tools) |
+| `update-list-field-dropdown-option` | Partially modify a dropdown option's label, ranking, color, or status configuration without changing its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-note` | Partially update a writable note's body and, for root notes, replace or clear selected direct entity associations. | [Tool](/guides/tools/customize-tools) |
+| `update-opportunity` | Update an opportunity's name. Requires Export data from Lists permission and manage access to the opportunity; the provider operation is beta. | [Tool](/guides/tools/customize-tools) |
+| `update-person-field` | Replace or clear one writable field value on a person without modifying other fields. | [Tool](/guides/tools/customize-tools) |
+| `update-reminder` | Partially update a reminder's content, due instant, internal owner or recurring configuration. Only its creator or owner may update it. | [Tool](/guides/tools/customize-tools) |
+| `update-reminder-completion` | Complete a one-time reminder or advance a recurring reminder's due instant by its recurrence period. Only the creator or owner may do this. | [Tool](/guides/tools/customize-tools) |
+| `update-reminder-to-incomplete` | Mark a one-time reminder incomplete by clearing its completion instant. Recurring reminders cannot be reopened this way. | [Tool](/guides/tools/customize-tools) |

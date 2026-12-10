@@ -84,6 +84,7 @@ export interface BaseProvider {
     token_params?: Record<string, TokenParamValue>;
     authorization_url_replacements?: Record<string, string>;
     redirect_uri_metadata?: string[];
+    allowed_hosts?: string[]; // hosts (and subdomains) the OAuth authorization, token and refresh URLs may use
     token_response_metadata?: string[];
     webhook_response_metadata?: string[];
     authorization_code_param_in_webhook?: string;
@@ -197,6 +198,7 @@ export interface ProviderJwt extends BaseProvider {
             aud?: string;
             iss?: string;
             sub?: string;
+            jti?: string;
             scope?: string | string[];
         };
     };
@@ -214,7 +216,7 @@ export interface ProviderGithubApp extends BaseProvider {
 export interface ProviderTwoStep extends Omit<BaseProvider, 'body_format'> {
     auth_mode: 'TWO_STEP';
     signature?: {
-        protocol: 'RSA';
+        protocol: 'RSA' | 'EC';
     };
     token?: {
         signing_key: string;

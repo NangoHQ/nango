@@ -1,0 +1,51 @@
+---
+title: 'BlazeMeter - How do I link my account?'
+sidebarTitle: 'BlazeMeter'
+---
+
+## Overview
+
+To authenticate with BlazeMeter, you need a BlazeMeter API key, made of two parts:
+
+1. **API Key ID** - The ID of your API key.
+2. **API Key Secret** - The secret of your API key, shown only once.
+
+This guide will show you how to create an API key in BlazeMeter.
+
+### Prerequisites
+
+- A BlazeMeter account. You can [sign up](https://www.blazemeter.com/signup) for free.
+
+### Step 1: Create an API key
+
+1. Log in to [BlazeMeter](https://a.blazemeter.com/app/) and click the **Settings** (cog) icon at the top right of the dashboard.
+
+<img src="/api-integrations/blazemeter/open_settings.png" alt="BlazeMeter dashboard with the Settings cog icon at the top right"/>
+
+2. In the left menu, under **Personal**, select **API Keys**, then click the **+** button to create a new API key.
+
+<img src="/api-integrations/blazemeter/api_keys_page.png" alt="API Keys page under Personal in BlazeMeter settings with the + button"/>
+
+3. Enter a **Name** for the key (for example, `nango`) and choose an **Expiry** period.
+4. Click **Generate**.
+
+<img src="/api-integrations/blazemeter/generate_api_key.png" alt="Generate API Key dialog in BlazeMeter with a name, a 1 Year expiry and the Generate button"/>
+
+### Step 2: Copy the API key ID and secret
+
+In the dialog, copy the **API Key Id** and the **API Key Secret**.
+
+<Tip>BlazeMeter shows the API Key Secret only once and cannot show it again. Store it before you close the dialog.</Tip>
+
+<img src="/api-integrations/blazemeter/copy_api_key.png" alt="Generate API Key dialog in BlazeMeter showing the API Key Id and API Key Secret with copy buttons"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with BlazeMeter.
+2. Enter the **API Key Id** in the **API Key ID** field.
+3. Enter the **API Key Secret** in the **API Key Secret** field.
+4. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/blazemeter/form.png" alt="BlazeMeter connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to BlazeMeter.

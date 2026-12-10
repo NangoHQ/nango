@@ -9,7 +9,6 @@ import { can } from './authz/middleware.js';
 import { setupAuth } from './clients/auth.client.js';
 import connectionController from './controllers/connection.controller.js';
 import environmentController from './controllers/environment.controller.js';
-import flowController from './controllers/flow.controller.js';
 import syncController from './controllers/sync.controller.js';
 import { createAccountApiKey } from './controllers/v1/account/apiKeys/createApiKey.js';
 import { deleteAccountApiKey } from './controllers/v1/account/apiKeys/deleteApiKey.js';
@@ -126,7 +125,6 @@ import { getProviderItem } from './controllers/v1/providers/getProvider.js';
 import { getProvidersList } from './controllers/v1/providers/getProviders.js';
 import { getProviderTemplateCode } from './controllers/v1/providers/providerConfigKey/templates/getCode.js';
 import { getProviderTemplates } from './controllers/v1/providers/providerConfigKey/templates/getTemplates.js';
-import { deleteStripePaymentMethod } from './controllers/v1/stripe/payment_methods/deletePaymentMethod.js';
 import { getStripePaymentMethods } from './controllers/v1/stripe/payment_methods/getPaymentMethods.js';
 import { postStripeCollectPayment } from './controllers/v1/stripe/payment_methods/postCollectPayment.js';
 import { postStripeWebhooks } from './controllers/v1/stripe/postWebhooks.js';
@@ -157,7 +155,6 @@ import {
     auditAuthSignup,
     auditBillingDetailsChanged,
     auditBillingPaymentMethodAdded,
-    auditBillingPaymentMethodRemoved,
     auditBillingPlanChanged,
     auditBillingSpendAlertChanged,
     auditBillingSpendAlertRemoved,
@@ -404,7 +401,6 @@ web.route('/flows/:id/disable').patch(webAuth, auditSyncDisabled, can('environme
 web.route('/flows/:id/enable').patch(webAuth, auditSyncEnabled, can('environment:syncs:update'), patchFlowEnable);
 web.route('/flows/:id/frequency').patch(webAuth, auditSyncFrequencyChanged, can('environment:syncs:update'), patchFlowFrequency);
 web.route('/flows/:id/download').get(webAuth, can('environment:functions:read'), getFlowDownload);
-web.route('/flow/:flowName').get(webAuth, can('environment:functions:read'), flowController.getFlow.bind(syncController));
 
 web.route('/functions/invoke').post(webAuth, can('environment:syncs:execute'), postInvokeFunction);
 
@@ -428,12 +424,6 @@ web.route('/logs/insights').post(webAuth, can('environment:logs:read'), postInsi
 if (flagHasUsage) {
     web.route('/stripe/payment_methods').get(webAuth, can('account:billing:payment_methods:list'), getStripePaymentMethods);
     web.route('/stripe/payment_methods').post(webAuth, auditBillingPaymentMethodAdded, can('account:billing:payment_methods:create'), postStripeCollectPayment);
-    web.route('/stripe/payment_methods').delete(
-        webAuth,
-        auditBillingPaymentMethodRemoved,
-        can('account:billing:payment_methods:delete'),
-        deleteStripePaymentMethod
-    );
     web.route('/stripe/webhooks').post(rateLimiterMiddleware, postStripeWebhooks);
 
     web.route('/orb/webhooks').post((_req, _res, next) => {

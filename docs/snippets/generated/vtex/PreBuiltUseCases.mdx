@@ -1,3 +1,108 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-addresses` | Masked Profile System address records for a configured client profile, including postal data and metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-brands` | Catalog brand summaries available from the brand-list source, which is limited to 20,000 results. | [Sync](/guides/syncs/sync-functions) |
+| `sync-categories` | Category-tree summary records for a configured maximum depth and optional locale, retaining parent relationships and provider child-existence flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-coupons` | Account coupon records with UTM attribution, archive state, usage settings, grouping, and last modification instants as returned by VTEX. | [Sync](/guides/syncs/sync-functions) |
+| `sync-documents` | Master Data v2 document records for a configured entity and schema, retaining structured custom fields and provider masking by default. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inventory` | Make SKU/warehouse balances available with reservations, unlimited availability and lead time. | [Sync](/guides/syncs/sync-functions) |
+| `sync-order-feed-items` | Order-event records made available by the connection's preconfigured appKey feed, including event identity, order reference, states, and change instants; not a complete order history. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Make current OMS orders, lifecycle, amounts, dates, customer references, line identities and invoice references available within VTEX's order-access window. | [Sync](/guides/syncs/sync-functions) |
+| `sync-prices` | Make one stored pricing configuration per SKU available, including complete scheduled fixed prices. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | Make product identities, SKU associations, descriptive fields and catalog settings available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-promotions` | Make account promotion summary records available, preserving activation, archival and scheduled validity separately. | [Sync](/guides/syncs/sync-functions) |
+| `sync-skus` | Make catalog SKU identity, activation, shipping values, image associations and specification associations available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscriptions` | Maintain a replicated collection of customer recurring purchase subscriptions, including lifecycle state, calendar recurrence, purchase settings, and item customizations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-warehouses` | Maintain a replicated collection of warehouse configuration records, including active state, priority, pickup point associations, and loading dock settings. | [Sync](/guides/syncs/sync-functions) |
+| `add-cart-item` | Add a quantity of one seller's SKU to a shopping cart, optionally requesting a manual price. | [Tool](/guides/tools/customize-tools) |
+| `add-specification-to-sku` | Associate a previously defined catalog specification field and, where applicable, an enumerated value with a SKU. | [Tool](/guides/tools/customize-tools) |
+| `archive-coupon` | Set an existing coupon's archive state without changing its code or other writable settings. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-cart-items` | Add up to 50 SKU/seller entries to one cart in a native multiple-item request. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-order-feed-items` | Acknowledge up to 10 processed feed receipts in one native commit request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-cart-items` | Set absolute quantities for up to 50 existing lines in one cart; zero quantities remove selected lines. | [Tool](/guides/tools/customize-tools) |
+| `cancel-order` | Request cancellation of an eligible order with an optional reason. | [Tool](/guides/tools/customize-tools) |
+| `cancel-subscription` | Cancel a customer's recurring purchase arrangement by putting the subscription into CANCELED state. | [Tool](/guides/tools/customize-tools) |
+| `create-address` | Create an address for a client profile in a store using the Data Protection Plus PII architecture. | [Tool](/guides/tools/customize-tools) |
+| `create-brand` | Create a catalog brand with a caller-assigned ID and optional storefront or Legacy CMS settings. | [Tool](/guides/tools/customize-tools) |
+| `create-cart` | Create a new empty shopping cart and return its identifier and initial totals. | [Tool](/guides/tools/customize-tools) |
+| `create-category` | Create a catalog category with explicit storefront, hierarchy, search, and SKU-selection settings. | [Tool](/guides/tools/customize-tools) |
+| `create-client-profile` | Create a client profile in a store using the Data Protection Plus PII architecture. | [Tool](/guides/tools/customize-tools) |
+| `create-document` | Create a Master Data v2 document with a VTEX-generated ID in a selected data entity. An unknown entity name can also create that entity. | [Tool](/guides/tools/customize-tools) |
+| `create-gift-card` | Create a zero-balance gift card for a customer, with an automatically generated redemption code and explicit usage options. | [Tool](/guides/tools/customize-tools) |
+| `create-order` | Place a purchase from items, shopper, shipping and payment choices without a preexisting cart. | [Tool](/guides/tools/customize-tools) |
+| `create-order-from-cart` | Start placement from an existing cart and return transaction references; payment submission and processing are separate. | [Tool](/guides/tools/customize-tools) |
+| `create-order-invoice` | Register a full or partial sale invoice or a return invoice against an order; return invoices can automatically trigger refunds. | [Tool](/guides/tools/customize-tools) |
+| `create-order-modification` | Submit additions, removals and replacements of order items, weights, customer/custom data and shipping, with request-specific calculation overrides. | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create a product using existing category/brand IDs or a category-name path and brand name that can create related resources. | [Tool](/guides/tools/customize-tools) |
+| `create-sku` | Create an initially inactive SKU under a product, with shipping measurements and optional automatic activation. | [Tool](/guides/tools/customize-tools) |
+| `create-sku-image` | Create a SKU image association from an external image URL and configure its display metadata. | [Tool](/guides/tools/customize-tools) |
+| `create-subscription` | Create a customer recurring purchase subscription with its items, calendar recurrence, shipping destination, and stored payment references. | [Tool](/guides/tools/customize-tools) |
+| `delete-address` | Delete one address from a client profile without deleting the profile. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-client-profile` | Delete one Profile System client profile. This is not a shopper right-to-erasure request. | [Tool](/guides/tools/customize-tools) |
+| `delete-document` | Delete one Master Data v2 document without deleting its entity. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-order-feed-item` | Acknowledge one processed feed receipt, removing its event from the appKey's shared feed. | [Tool](/guides/tools/customize-tools) |
+| `delete-price` | Delete a SKU's base price and every fixed price in all trade policies. | [Tool](/guides/tools/customize-tools) |
+| `delete-sku-image` | Delete a selected SKU image association and remove it from that SKU's image presentation. | [Tool](/guides/tools/customize-tools) |
+| `disable-subscription` | Put a recurring purchase subscription into the PAUSED lifecycle state without deleting its identity or configuration. | [Tool](/guides/tools/customize-tools) |
+| `enable-subscription` | Request that an existing recurring purchase subscription return to ACTIVE lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `get-address` | Get one masked client address and its metadata from Profile System. | [Tool](/guides/tools/customize-tools) |
+| `get-brand` | Get one catalog brand's storefront and legacy CMS management details. | [Tool](/guides/tools/customize-tools) |
+| `get-cart` | Get a cart's current lines, exact rounded totals, availability and shipping choices by cart ID. | [Tool](/guides/tools/customize-tools) |
+| `get-cart-simulation` | Estimate SKU prices, availability and delivery options for a hypothetical cart without creating an order. | [Tool](/guides/tools/customize-tools) |
+| `get-category` | Get category management settings and available category-tree ancestry. | [Tool](/guides/tools/customize-tools) |
+| `get-client-profile` | Get one protected client profile by ID, email, or identity document, preserving VTEX's masking. | [Tool](/guides/tools/customize-tools) |
+| `get-computed-price` | Evaluate pricing for a SKU and table/trade policy with optional quantity, category and brand context, before checkout coupons, promotions and taxes. | [Tool](/guides/tools/customize-tools) |
+| `get-coupon` | Get a coupon by its exact account-scoped code. | [Tool](/guides/tools/customize-tools) |
+| `get-current-cart` | Get the cart associated with the current shopper context, allowing VTEX to initialize one when absent. | [Tool](/guides/tools/customize-tools) |
+| `get-document` | Get selected fields or all fields of one Master Data v2 document, with masked personal data by default. | [Tool](/guides/tools/customize-tools) |
+| `get-gift-card` | Get a gift card's current balance, redemption credentials, expiration, and transaction link by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Get current order details by OMS ID or display sequence, including line identities, amounts, customer, fulfillment flags, transactions and invoice references. | [Tool](/guides/tools/customize-tools) |
+| `get-order-payment-transaction` | Get Marketplace payment transaction details, payment identifiers, methods, amounts and connector outcomes. | [Tool](/guides/tools/customize-tools) |
+| `get-price` | Get stored SKU base/cost/list values, markup and complete fixed-price schedules. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Get a catalog product by VTEX product ID or merchant reference ID. | [Tool](/guides/tools/customize-tools) |
+| `get-promotion-or-tax` | Get an identified promotion or tax, including its effect values and targeting choices. | [Tool](/guides/tools/customize-tools) |
+| `get-sku` | Get one SKU's catalog identity, activation, kit, shipping and sale-unit configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription` | Get the details, recurrence, payment references, and items of one recurring purchase subscription. | [Tool](/guides/tools/customize-tools) |
+| `get-warehouse` | Get one warehouse's configuration by ID, including active state, priority, pickup points, and loading dock associations. | [Tool](/guides/tools/customize-tools) |
+| `list-addresses` | List the masked addresses belonging to one client profile. Requires a compatible Data Protection Plus Profile System store. | [Tool](/guides/tools/customize-tools) |
+| `list-brands` | List catalog brand summaries in the provider's single response, limited to 20,000 results. | [Tool](/guides/tools/customize-tools) |
+| `list-categories` | List category-tree entries up to a selected depth, optionally localized, as directly usable flat records retaining hierarchy. | [Tool](/guides/tools/customize-tools) |
+| `list-coupons` | List the account's coupons with usage settings, archive state, and modification instants. | [Tool](/guides/tools/customize-tools) |
+| `list-documents` | Browse one page of Master Data v2 documents in a configured entity. | [Tool](/guides/tools/customize-tools) |
+| `list-gift-cards-for-cart` | List one page of gift-card references available for a specific customer and cart; not a store-wide gift-card inventory. | [Tool](/guides/tools/customize-tools) |
+| `list-inventory` | List inventory for a SKU across warehouses or within one selected warehouse. | [Tool](/guides/tools/customize-tools) |
+| `list-order-feed-items` | Retrieve one lot from the connection's configured order feed, temporarily hiding the returned events until their visibility timeout expires or they are committed. | [Tool](/guides/tools/customize-tools) |
+| `list-order-modifications` | List successful modification requests and previous actions for an order. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | List one page of indexed orders using business filters or full-text matching; not a live integration source. | [Tool](/guides/tools/customize-tools) |
+| `list-price-tables` | List all configured price-table names. | [Tool](/guides/tools/customize-tools) |
+| `list-product-skus` | List all SKU variants assigned to one catalog product. | [Tool](/guides/tools/customize-tools) |
+| `list-product-specifications` | List all specification values assigned to one product. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | List one page of product identifiers with their SKU identifiers, optionally within a category. | [Tool](/guides/tools/customize-tools) |
+| `list-promotions` | List the account's promotion summaries, including their lifecycle states and campaign attribution. | [Tool](/guides/tools/customize-tools) |
+| `list-sku-ids` | Browse one page of SKU identifiers in the store catalog. | [Tool](/guides/tools/customize-tools) |
+| `list-sku-images` | List image associations and storefront ordering for one SKU. | [Tool](/guides/tools/customize-tools) |
+| `list-sku-specifications` | List the specification associations assigned to a SKU. | [Tool](/guides/tools/customize-tools) |
+| `list-subscriptions` | List one page of customer recurring purchase subscriptions, optionally filtered by customer, status, purchase date, or associated resources. | [Tool](/guides/tools/customize-tools) |
+| `list-warehouses` | List the store's warehouse configurations, including active state, priority, associated pickup points, and loading dock costs and processing durations. | [Tool](/guides/tools/customize-tools) |
+| `remove-cart-item` | Remove one identified line from a shopping cart without deleting the catalog SKU. | [Tool](/guides/tools/customize-tools) |
+| `search-documents` | Find one page of Master Data v2 documents using a condition and optional field selection. | [Tool](/guides/tools/customize-tools) |
+| `send-payment-notification` | Send a business payment notification for an order and VTEX payment identifier. | [Tool](/guides/tools/customize-tools) |
+| `update-address` | Change selected fields of an existing client address in Profile System. | [Tool](/guides/tools/customize-tools) |
+| `update-brand` | Change selected brand settings while preserving settings not supplied by the caller. | [Tool](/guides/tools/customize-tools) |
+| `update-cart-item` | Set the absolute quantity of one existing cart line; zero removes it. | [Tool](/guides/tools/customize-tools) |
+| `update-category` | Change selected category management settings, including its parent, while preserving unspecified settings. | [Tool](/guides/tools/customize-tools) |
+| `update-client-profile` | Modify selected standard or custom fields of one Profile System client profile. | [Tool](/guides/tools/customize-tools) |
+| `update-document` | Partially modify an existing Master Data v2 document, optionally requiring a provider condition to hold. | [Tool](/guides/tools/customize-tools) |
+| `update-inventory` | Replace quantity, unlimited availability and lead time for one SKU in one warehouse. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice-tracking` | Supply the complete tracking tuple for an order's partial invoice. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice-tracking-status` | Submit tracking events and delivery state for an order invoice that already has a tracking number registered. Supports delivery and pickup orders. | [Tool](/guides/tools/customize-tools) |
+| `update-order-handling` | Advance an eligible order workflow into handling. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Modify selected product fields, preserving omitted values using an internal read-and-merge before the replacement update. | [Tool](/guides/tools/customize-tools) |
+| `update-product-specifications` | Change values of previously defined specification fields on one product. | [Tool](/guides/tools/customize-tools) |
+| `update-sku` | Modify selected SKU configuration, preserving omitted values, including activation, shipping measurements, kit behavior and sale units. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription` | Partially update an existing recurring purchase subscription's title, next purchase, skip setting, plan, destination, or purchase settings. | [Tool](/guides/tools/customize-tools) |
+| `upsert-coupon` | Create a coupon when its code is absent, or update the matching coupon while preserving omitted optional settings. | [Tool](/guides/tools/customize-tools) |
+| `upsert-price` | Create or replace pricing matched by account and SKU, including its complete fixed-price collection. | [Tool](/guides/tools/customize-tools) |
+| `upsert-promotion-or-tax` | Create a promotion or tax, or modify a configuration matched by its account-scoped ID, including activation, archival, targeting and effect settings. | [Tool](/guides/tools/customize-tools) |

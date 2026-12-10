@@ -5,8 +5,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { seeders, toolService } from '@nangohq/shared';
 import { Ok } from '@nangohq/utils';
 
-import { directCallInputSchema } from './directCallSchema.js';
-import { actionInputSchemaOf, buildSessionTools, createAgentSessionMcpServer, listSessionTools, TOOLS_PAGE_SIZE } from './sessionServer.js';
+import {
+    actionInputSchemaOf,
+    buildSessionTools,
+    directCallInputSchema,
+    listSessionTools,
+    TOOLS_PAGE_SIZE
+} from '../../../services/agentSessionToolCatalog.service/index.js';
+import { createAgentSessionMcpServer } from './sessionServer.js';
 
 import type * as ToolSearchService from '../../../services/agentSessionToolSearch.service.js';
 import type { AgentSession, AgentSessionCompiledToolset, AgentSessionMetaTools, AgentSessionToolInput, DBSyncConfig } from '@nangohq/types';
@@ -20,6 +26,8 @@ vi.mock('../../../services/agentSessionToolSearch.service.js', async (importOrig
     ...(await importOriginal<typeof ToolSearchService>()),
     findActionInputs
 }));
+
+vi.mock('../../../services/agentGettingStarted.service.js', () => ({ recordToolCall: () => Promise.resolve() }));
 
 const DRAFT_07 = 'http://json-schema.org/draft-07/schema#';
 
