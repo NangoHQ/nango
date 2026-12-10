@@ -9,6 +9,9 @@ export enum Types {
 
     CATALOG_CODE_RATE_LIMITED = 'nango.catalog.code.rateLimited',
 
+    AGENT_SIGNUP_CREATED = 'nango.agentSignup.created',
+    AGENT_SIGNUP_RATE_LIMITED = 'nango.agentSignup.rateLimited',
+
     AUTH_SECRET_KEY_HASH_CACHE = 'nango.auth.secretKeyHashCache',
     AUTH_SHADOW_CACHE = 'nango.auth.shadowCache',
     AUTH_CONTEXT_CACHE = 'nango.auth.contextCache',

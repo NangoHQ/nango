@@ -228,6 +228,119 @@ paths:
                     $ref: '#/components/responses/Forbidden'
                 '404':
                     $ref: '#/components/responses/NotFound'
+    /agent-signup:
+        post:
+            summary: Agent signup
+            description: Create a Nango account for an agent's user, with a dev Environment API key and a link for the user to claim the account. The key and the claim link expire 7 days after signup. Cloud only. Returns 404 where agent signup is not available.
+            security: []
+            requestBody:
+                required: false
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            additionalProperties: false
+                            properties:
+                                agent_name:
+                                    type: string
+                                    description: The agent's name, used only for tracking. Only letters, digits, spaces, dots, underscores, and hyphens. Max 64 characters.
+                                    pattern: '^[a-zA-Z0-9 ._-]+$'
+                                    minLength: 1
+                                    maxLength: 64
+                                    example: claude-code
+            responses:
+                '200':
+                    description: The account was created.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - data
+                                properties:
+                                    data:
+                                        type: object
+                                        required:
+                                            - account
+                                            - environment
+                                            - api_key
+                                            - claim
+                                            - instructions
+                                        properties:
+                                            account:
+                                                type: object
+                                                required:
+                                                    - uuid
+                                                properties:
+                                                    uuid:
+                                                        type: string
+                                                        format: uuid
+                                                        description: Give it to Nango support to find the account.
+                                            environment:
+                                                type: object
+                                                required:
+                                                    - name
+                                                    - uuid
+                                                properties:
+                                                    name:
+                                                        type: string
+                                                        example: dev
+                                                    uuid:
+                                                        type: string
+                                                        format: uuid
+                                            api_key:
+                                                type: object
+                                                required:
+                                                    - secret
+                                                    - expires_at
+                                                properties:
+                                                    secret:
+                                                        type: string
+                                                        description: The dev Environment API key.
+                                                    expires_at:
+                                                        type: string
+                                                        format: date-time
+                                            claim:
+                                                type: object
+                                                required:
+                                                    - url
+                                                    - expires_at
+                                                properties:
+                                                    url:
+                                                        type: string
+                                                        format: uri
+                                                        description: The link the user opens to claim the account. Whoever opens it first can claim the account.
+                                                    expires_at:
+                                                        type: string
+                                                        format: date-time
+                                            instructions:
+                                                type: string
+                                                description: Next steps written for the agent. The text can change at any time, so don't parse it.
+                '400':
+                    $ref: '#/components/responses/BadRequest'
+                '429':
+                    description: Too many agent signups from this IP address.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - error
+                                properties:
+                                    error:
+                                        type: object
+                                        required:
+                                            - code
+                                            - message
+                                        properties:
+                                            code:
+                                                type: string
+                                                enum:
+                                                    - too_many_request
+                                            message:
+                                                type: string
+                '500':
+                    $ref: '#/components/responses/ServerError'
     /providers:
         get:
             summary: List all providers
