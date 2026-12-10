@@ -1,6 +1,6 @@
 import * as z from 'zod';
 
-import { isDuplicateTaskNameError, isTaskCapExceededError } from '@nangohq/scheduler';
+import { defaultSchedulerConfig, isDuplicateTaskNameError, isTaskCapExceededError } from '@nangohq/scheduler';
 import { metrics, validateRequest } from '@nangohq/utils';
 
 import { actionArgsSchema, functionArgsSchema, onEventArgsSchema, syncAbortArgsSchema, syncArgsSchema, webhookArgsSchema } from '../../clients/validate.js';
@@ -56,8 +56,7 @@ const debouncedImmediateTaskSchema = immediateTaskSchema
                     .min(1)
                     .max(1024)
                     .regex(/^[\x20-\x7E]+$/),
-                // Not checked against task retention: if the task is deleted before its key expires, the next call takes the key.
-                ttlMs: z.number().int().positive()
+                ttlMs: z.number().int().positive().max(defaultSchedulerConfig.limits.debounceKeyMaxTtlMs)
             })
             .strict()
             .optional()

@@ -477,6 +477,11 @@ describe('Scheduler', () => {
             return rows[0];
         }
 
+        async function debounceKeyRowVersion(key: string): Promise<string | undefined> {
+            const rows = await dbClient.db.from(DEBOUNCE_KEYS_TABLE).where('key', key).select<{ ctid: string }[]>(dbClient.db.raw('ctid::text'));
+            return rows[0]?.ctid;
+        }
+
         async function tasksInGroup(groupKey: string): Promise<Task[]> {
             return (await scheduler.searchTasks({ groupKey })).unwrap();
         }
@@ -526,6 +531,7 @@ describe('Scheduler', () => {
                     await dbClient.db.from(TASKS_TABLE).where('id', first.task.id).update({ state: 'EXPIRED' });
                 }
                 const claimed = await debounceKey(key);
+                const rowVersion = await debounceKeyRowVersion(key);
                 // Cancelling a started task creates an abort task in the same group.
                 const tasksBefore = await tasksInGroup(groupKey);
                 callbacks.CREATED.mockClear();
@@ -537,6 +543,7 @@ describe('Scheduler', () => {
                 expect(callbacks.CREATED).not.toHaveBeenCalled();
                 expect(await tasksInGroup(groupKey)).toStrictEqual(tasksBefore);
                 expect(await debounceKey(key)).toStrictEqual(claimed);
+                expect(await debounceKeyRowVersion(key)).toBe(rowVersion);
             }
         );
 
@@ -556,19 +563,54 @@ describe('Scheduler', () => {
             expect(row?.expires_at.getTime() ?? 0).toBeGreaterThan(Date.now());
         });
 
-        it('should create a new task and move the key when the existing task no longer exists', async () => {
+        it('should fail when the task that holds a live key no longer exists', async () => {
             const key = nanoid();
             const groupKey = nanoid();
-            await dbClient.db
-                .from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE)
-                .insert({ key, task_id: '00000000-0000-0000-0000-000000000000', expires_at: new Date(Date.now() + ttlMs) });
+            const holderId = '00000000-0000-0000-0000-000000000000';
+            await dbClient.db.from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE).insert({ key, task_id: holderId, expires_at: new Date(Date.now() + ttlMs) });
 
-            const res = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
+            const result = await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } });
+
+            expect(result.isErr() && result.error.message).toBe(`Debounce key '${key}' is held by a task that no longer exists`);
+            expect(callbacks.CREATED).not.toHaveBeenCalled();
+            expect(await tasksInGroup(groupKey)).toHaveLength(0);
+            expect((await debounceKey(key))?.task_id).toBe(holderId);
+        });
+
+        it('should not create a task with a TTL above the limit', async () => {
+            const key = nanoid();
+            const groupKey = nanoid();
+            const maxTtlMs = defaultSchedulerConfig.limits.debounceKeyMaxTtlMs;
+
+            const result = await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs: maxTtlMs + 1 } });
+
+            expect(result.isErr() && result.error.message).toBe(`Debounce TTL must be at most ${maxTtlMs} ms`);
+            expect(callbacks.CREATED).not.toHaveBeenCalled();
+            expect(await tasksInGroup(groupKey)).toHaveLength(0);
+            expect(await debounceKey(key)).toBeUndefined();
+        });
+
+        it('should accept a TTL at the limit', async () => {
+            const key = nanoid();
+
+            const res = (await scheduler.immediate(batchProps(), { debounce: { key, ttlMs: defaultSchedulerConfig.limits.debounceKeyMaxTtlMs } })).unwrap();
 
             expect(res.debounced).toBe(false);
-            expect(res.task).toMatchObject({ groupKey, state: 'CREATED' });
-            expect(await tasksInGroup(groupKey)).toHaveLength(1);
             expect((await debounceKey(key))?.task_id).toBe(res.task.id);
+        });
+
+        it('should not start when a debounce key could outlive its task', () => {
+            const retentionMs = defaultSchedulerConfig.daemons.cleaningOlderThanDays * 24 * 60 * 60 * 1000;
+
+            expect(
+                () =>
+                    new Scheduler({
+                        db: dbClient.db,
+                        on: callbacks,
+                        onError: () => {},
+                        config: { ...defaultSchedulerConfig, limits: { ...defaultSchedulerConfig.limits, debounceKeyMaxTtlMs: retentionMs } }
+                    })
+            ).toThrow('limits.debounceKeyMaxTtlMs must be shorter than daemons.cleaningOlderThanDays');
         });
 
         it('should create one task per key', async () => {
