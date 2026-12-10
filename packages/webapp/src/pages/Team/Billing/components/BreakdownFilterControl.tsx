@@ -140,19 +140,20 @@ const DimensionValueMenu: React.FC<DimensionValueMenuProps> = ({ metric, env, ti
     const options = (query.data?.pages.flatMap((p) => p.data.values) ?? []).map((v) => ({ value: v.id, label: formatDimensionValue(dimension, v.label) }));
     const searchable = isSearchableDimension(dimension);
     const label = DIMENSION_LABELS[dimension];
+    const searchPending = query.isPlaceholderData || search.trim() !== debouncedSearch;
 
     return (
         <FilterMenu
             {...paneProps}
             mode="single"
             label={label}
-            options={options}
+            options={searchPending ? [] : options}
             value={value}
             onValueChange={onValueChange}
             searchable={searchable}
             searchPlaceholder={`Search ${label.toLowerCase()}…`}
             onSearchChange={setSearch}
-            loading={query.isLoading || query.isPlaceholderData || search.trim() !== debouncedSearch}
+            loading={query.isLoading || searchPending}
             error={query.isError}
             onRetry={() => void query.refetch()}
             hasMore={query.hasNextPage}
