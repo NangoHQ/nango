@@ -583,6 +583,17 @@ describe('Scheduler', () => {
             expect(await tasksInGroup(groupKey)).toHaveLength(2);
         });
 
+        it('should not run a schedule with a debounce key', async () => {
+            const key = nanoid();
+            const schedule = await recurring({ scheduler });
+
+            const result = await scheduler.immediate({ scheduleName: schedule.name, extra: {} }, { debounce: { key, ttlMs } });
+
+            expect(result.isErr() && result.error.message).toBe('Debounce is not supported for schedule runs');
+            expect(callbacks.CREATED).not.toHaveBeenCalled();
+            expect(await debounceKey(key)).toBeUndefined();
+        });
+
         it('should not create a task that has both a debounce key and retries', async () => {
             const key = nanoid();
             const groupKey = nanoid();
