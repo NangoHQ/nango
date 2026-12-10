@@ -154,7 +154,7 @@ describe('immediate routes', () => {
 
     it('passes the debounce key to the scheduler and returns the task that holds it', async () => {
         immediate.mockResolvedValueOnce(Ok({ task: { id: 'task-first', retryKey: 'retry-first' }, debounced: true }));
-        const debounce = { key: 'debounce-key', ttlMs: 60_000 };
+        const debounce = { key: 'debounce-key', ttlMs: 24 * 60 * 60 * 1000 };
         const spy = (metricsSpy = vi.spyOn(metrics, 'increment').mockImplementation(() => {}));
 
         const response = await post('/v1/immediate', { ...buildTask('debounced'), debounce });
@@ -171,6 +171,7 @@ describe('immediate routes', () => {
         { reason: 'a key that is not printable ASCII', body: { debounce: { key: 'cl\u00e9', ttlMs: 60_000 } } },
         { reason: 'a TTL of zero', body: { debounce: { key: 'debounce-key', ttlMs: 0 } } },
         { reason: 'a fractional TTL', body: { debounce: { key: 'debounce-key', ttlMs: 1.5 } } },
+        { reason: 'a TTL above the scheduler limit', body: { debounce: { key: 'debounce-key', ttlMs: 24 * 60 * 60 * 1000 + 1 } } },
         { reason: 'no TTL', body: { debounce: { key: 'debounce-key' } } },
         { reason: 'an unknown field', body: { debounce: { key: 'debounce-key', ttlMs: 60_000, fingerprint: 'abc' } } },
         { reason: 'retries', body: { debounce: { key: 'debounce-key', ttlMs: 60_000 }, retry: { count: 0, max: 1 } } }
