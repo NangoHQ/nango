@@ -15631,6 +15631,32 @@ dungeon-fighter-online:
             example: LsbY************************lnCd
             doc_section: '#step-1-register-an-application-and-copy-your-api-key'
 
+dutify:
+    display_name: Dutify
+    categories:
+        - productivity
+        - ticketing
+        - knowledge-base
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://dutify.ai
+        headers:
+            x-api-key: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /mp/api/v1/api-keys/current
+    docs: https://nango.dev/docs/api-integrations/dutify
+    docs_connect: https://nango.dev/docs/api-integrations/dutify/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Dutify workspace API key.
+            pattern: '^dk_live_[A-Za-z0-9]{20,}$'
+            example: dk_live_k7Qm************************2xVb
+            doc_section: '#step-1-create-an-api-key'
+
 dynamic-mockups:
     display_name: Dynamic Mockups
     categories:
