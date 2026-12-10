@@ -128,7 +128,7 @@ const handler = (scheduler: Scheduler, rateLimiter: SlidingWindowRateLimiter) =>
         }
 
         const { debounce } = res.locals.parsedBody;
-        const task = await scheduler.immediate(
+        const scheduled = await scheduler.immediate(
             {
                 name: res.locals.parsedBody.name,
                 payload: res.locals.parsedBody.args,
@@ -143,29 +143,29 @@ const handler = (scheduler: Scheduler, rateLimiter: SlidingWindowRateLimiter) =>
             },
             { debounce }
         );
-        if (task.isErr()) {
-            if (isTaskCapExceededError(task.error)) {
-                res.status(429).json({ error: { code: 'task_cap_exceeded', message: task.error.message } });
+        if (scheduled.isErr()) {
+            if (isTaskCapExceededError(scheduled.error)) {
+                res.status(429).json({ error: { code: 'task_cap_exceeded', message: scheduled.error.message } });
                 return;
             }
 
-            if (isDuplicateTaskNameError(task.error)) {
+            if (isDuplicateTaskNameError(scheduled.error)) {
                 res.status(409).json({
                     error: {
                         code: 'duplicate_task_name',
-                        message: task.error.message
+                        message: scheduled.error.message
                     }
                 });
                 return;
             }
 
-            res.status(500).json({ error: { code: 'immediate_failed', message: task.error.message } });
+            res.status(500).json({ error: { code: 'immediate_failed', message: scheduled.error.message } });
             return;
         }
-        if (task.value.debounced) {
+        if (scheduled.value.debounced) {
             metrics.increment(metrics.Types.ORCH_TASKS_DEBOUNCED, 1, { primitive: res.locals.parsedBody.args.type });
         }
-        res.status(200).json({ taskId: task.value.task.id, retryKey: task.value.task.retryKey!, debounced: task.value.debounced });
+        res.status(200).json({ taskId: scheduled.value.task.id, retryKey: scheduled.value.task.retryKey!, debounced: scheduled.value.debounced });
         return;
     };
 };
