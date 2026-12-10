@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CircleX, ExternalLink, Loader2, TriangleAlert } from 'lucide-react';
+import { CircleX, ExternalLink, Loader2, LogIn, TriangleAlert } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { useForm } from 'react-hook-form';
@@ -13,10 +13,11 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from '@/component
 import { useResendVerificationEmail, useSigninAPI } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/useToast';
 import DefaultLayout from '@/layout/DefaultLayout';
+import { apiFetch } from '@/utils/api';
 import { globalEnv } from '@/utils/env';
 import { useSignin } from '@/utils/user';
 
-import type { ApiUser } from '@nangohq/types';
+import type { ApiUser, PostManagedSignup } from '@nangohq/types';
 
 const signinSchema = z.object({
     email: z.string().email('Please enter a valid email address'),
@@ -61,6 +62,23 @@ export const Signin: React.FC = () => {
         return '';
     });
     const [showResendEmail, setShowResendEmail] = useState(false);
+    const ssoOrganization = searchParams.get('sso_organization');
+    const [isStartingSso, setIsStartingSso] = useState(false);
+
+    const continueWithSso = async () => {
+        setServerErrorMessage('');
+        setIsStartingSso(true);
+        const res = await apiFetch('/api/v1/account/managed/signup', {
+            method: 'POST',
+            body: JSON.stringify({ organizationId: ssoOrganization ?? undefined } satisfies PostManagedSignup['Body'])
+        }).catch(() => null);
+        if (res?.status === 200) {
+            window.location.href = ((await res.json()) as PostManagedSignup['Success']).data.url;
+            return;
+        }
+        setIsStartingSso(false);
+        setServerErrorMessage('Issue starting SSO sign-in. Please try again.');
+    };
 
     // Clear the error query param so it doesn't persist on refresh
     useEffect(() => {
@@ -155,6 +173,20 @@ export const Signin: React.FC = () => {
                     <Alert variant="danger">
                         <CircleX />
                         <AlertDescription>{errorMessage}</AlertDescription>
+                    </Alert>
+                )}
+
+                {ssoOrganization && (
+                    <Alert variant="warning">
+                        <TriangleAlert />
+                        <AlertTitle>Sign in with SSO?</AlertTitle>
+                        <AlertDescription>Your identity provider sent you here. Continue only if you started this sign-in yourself.</AlertDescription>
+                        <AlertActions>
+                            <AlertButton onClick={continueWithSso} disabled={isStartingSso}>
+                                Continue
+                                {isStartingSso ? <Loader2 className="animate-spin" /> : <LogIn />}
+                            </AlertButton>
+                        </AlertActions>
                     </Alert>
                 )}
 

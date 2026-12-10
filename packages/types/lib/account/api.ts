@@ -184,7 +184,8 @@ export type PostManagedSignup = ApiEndpoint<{
     Method: 'POST';
     Path: '/api/v1/account/managed/signup';
     Body: {
-        provider: 'GoogleOAuth';
+        provider?: 'GoogleOAuth' | undefined;
+        organizationId?: string | undefined;
         acquisition?: SignupAcquisition | undefined;
         token?: string | undefined;
         returnTo?: string | undefined;

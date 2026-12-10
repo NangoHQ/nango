@@ -59,7 +59,12 @@ declare module 'express-session' {
             email: string;
             emailVerificationId: string;
             pendingAuthenticationToken: string;
-            state?: string | undefined;
+            continuation?: import('./controllers/v1/account/managed/auth.js').ManagedAuthContinuation;
+        };
+        managedAuthLogin?: {
+            nonce: string;
+            createdAt: number;
+            continuation: import('./controllers/v1/account/managed/auth.js').ManagedAuthContinuation;
         };
         pendingMfaLogin?: {
             userId: number;
