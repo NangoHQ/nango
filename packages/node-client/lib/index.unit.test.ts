@@ -55,7 +55,7 @@ describe('getDedupKeyOriginalCall', () => {
     }
     const original = { status: 'succeeded', completed_at: '2026-12-09T10:00:00.000Z', output: { id: 42 } };
 
-    it('returns the first call for the 409 of a repeated key', () => {
+    it('returns the first call for the 409 of a dedup key that was already used', () => {
         const err = httpError(409, { error: { code: 'dedup_key_already_used', message: 'This dedup key was already used.', original } });
         expect(getDedupKeyOriginalCall(err)).toStrictEqual(original);
     });
