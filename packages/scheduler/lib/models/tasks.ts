@@ -166,7 +166,7 @@ export async function createOne(
     db: knex.Knex,
     taskProps: TaskProps,
     opts: CreateOneOpts = {}
-): Promise<Result<{ created: Task | null; discarded: DiscardedTask[]; debounced: Task | null }>> {
+): Promise<Result<{ task: Task | null; debounced: boolean; discarded: DiscardedTask[] }>> {
     const { debounce } = opts;
     if (debounce && taskProps.retryMax > 0) {
         return Err(new Error('Debounce is not supported for tasks with retries'));
@@ -183,14 +183,14 @@ export async function createOne(
             return Err(claim.error);
         }
         if (!claim.value.claimed) {
-            return Ok({ created: null, discarded, debounced: claim.value.holder });
+            return Ok({ task: claim.value.holder, debounced: true, discarded });
         }
     }
     const inserted = await insertCandidates(db, candidates);
     if (inserted.isErr()) {
         return Err(inserted.error);
     }
-    return Ok({ created: inserted.value.created[0] ?? null, discarded: [...discarded, ...inserted.value.discarded], debounced: null });
+    return Ok({ task: inserted.value.created[0] ?? null, debounced: false, discarded: [...discarded, ...inserted.value.discarded] });
 }
 
 async function candidatesUnderCap(
