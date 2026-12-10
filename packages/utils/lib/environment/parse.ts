@@ -13,7 +13,9 @@ export const DEFAULT_RUNNER_EGRESS_NANGO_POD_SELECTOR = {
     matchExpressions: [{ key: 'app.kubernetes.io/component', operator: 'In' as const, values: ['persist', 'jobs', 'server'] }]
 };
 
-export const DEFAULT_RUNNER_EGRESS_NANGO_PORTS = [80];
+// Network policies match the destination pod port, not the Service port (80), so these are the ports the
+// Helm chart runs jobs, persist and server on.
+export const DEFAULT_RUNNER_EGRESS_NANGO_PORTS = [3005, 3007, 8080];
 
 /** Kubernetes qualified name: 1–63 chars, alphanumeric, with `-`, `_`, `.` in the middle. */
 const K8S_LABEL_NAME = /^[A-Za-z0-9]([-A-Za-z0-9_.]*[A-Za-z0-9])?$/;
@@ -85,6 +87,27 @@ const runnerEgressNangoPortsSchema = z
             return z.NEVER;
         }
         return [...ports].sort((a, b) => a - b);
+    });
+
+// DNS servers runners may reach beyond CoreDNS pods and NodeLocal DNSCache, e.g. EKS Auto Mode, which serves
+// DNS on the node at the Service CIDR's .10 address.
+const runnerEgressDnsCidrsSchema = z
+    .string()
+    .optional()
+    .transform((s, ctx) => {
+        const cidrs = new Set<string>();
+        for (const part of (s ?? '').split(',')) {
+            const trimmed = part.trim();
+            if (trimmed === '') {
+                continue;
+            }
+            if (!z.union([z.cidrv4(), z.cidrv6()]).safeParse(trimmed).success) {
+                ctx.addIssue(`Invalid CIDR in RUNNER_EGRESS_DNS_CIDRS: ${part}`);
+                return z.NEVER;
+            }
+            cidrs.add(trimmed);
+        }
+        return [...cidrs];
     });
 
 // A Record, so adding a scope to the type fails to compile until it is listed here.
@@ -578,6 +601,7 @@ const ENVS_SHAPE = z.object({
     RUNNER_NAMESPACE: z.string().optional().default('nango'),
     RUNNER_EGRESS_NANGO_POD_SELECTOR: runnerEgressNangoPodSelectorSchema,
     RUNNER_EGRESS_NANGO_PORTS: runnerEgressNangoPortsSchema,
+    RUNNER_EGRESS_DNS_CIDRS: runnerEgressDnsCidrsSchema,
     RUNNER_HTTP_LOG_SAMPLE_PCT: z.coerce.number().optional(),
     NAMESPACE_PER_RUNNER: z.stringbool().optional().default(false),
     RUNNER_CLIENT_HEADERS_TIMEOUT_MS: z.coerce.number().optional().default(10_000),
