@@ -324,10 +324,12 @@ async function claimDebounceKey(
             return Ok({ claimed: true });
         }
 
-        // Read in its own statement, after the wait on the row, so that it sees the task the previous call committed.
-        const [holder] = await trx.from<DBTask>(TASKS_TABLE).where('id', current.task_id).select<DBTask[]>('*');
-        if (holder && !current.expired) {
-            return Ok({ claimed: false, holder: DbTask.from(holder) });
+        if (!current.expired) {
+            // Read in its own statement, after the wait on the row, so that it sees the task the previous call committed.
+            const [holder] = await trx.from<DBTask>(TASKS_TABLE).where('id', current.task_id).select<DBTask[]>('*');
+            if (holder) {
+                return Ok({ claimed: false, holder: DbTask.from(holder) });
+            }
         }
 
         await trx.from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE).where('key', debounce.key).update({ task_id: taskId, expires_at: expiresAtSql });
