@@ -12,18 +12,15 @@ import { Err, metrics, Ok, report, useLambdaKeepWarm } from '@nangohq/utils';
 import { envs } from '../env.js';
 import { getAgentSession } from './agentSession.service.js';
 import { measureAgentSessionStoredResult } from './agentSessionAnalytics.service.js';
-import { describeResult } from './agentSessionResultShape.js';
+import { describeResult, exampleQuery } from './agentSessionResultShape.js';
 
-import type { AgentSession, AgentSessionResolvedConnection, DBPlan, MessageMeta } from '@nangohq/types';
+import type { AgentSession, AgentSessionMetaTools, AgentSessionResolvedConnection, DBPlan, MessageMeta } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { Span } from 'dd-trace';
 
 // Stored results can each be megabytes, so batches stay small to keep every delete transaction short.
 const DELETE_BATCH_SIZE = 100;
 const ENDED_SESSION_DELETE_BUDGET_MS = 60 * 1000;
-
-const STORED_RESULT_HINT =
-    'The result is too large to return in full. `shape` outlines its structure as TypeScript and `sample` shows the first items with long strings clipped. Call nango_query_result with this result_id and JavaScript that reads `result` and returns only what you need.';
 
 export interface StoredResultRef {
     integrationId: string;
@@ -130,7 +127,7 @@ export async function storeResult(params: ResultToStore): Promise<StoredResult> 
     }
 
     const { shape, sample } = describeResult(data);
-    const envelope = { truncated: true as const, bytes, shape, sample, hint: STORED_RESULT_HINT };
+    const envelope = { truncated: true as const, bytes, shape, sample, hint: storedResultHint(params.session.metaTools, exampleQuery(data)) };
     const returnedSizeBytes = byteLength(envelope);
     const resultId = encodeResultId({ integrationId, recordId, sizes: { fullSizeBytes: bytes, returnedSizeBytes } });
 
@@ -361,6 +358,17 @@ function logOnToolRun({ logOperationId, session }: ResultToStore, level: 'info' 
 
 export function formatMegabytes(bytes: number): string {
     return `${Number((bytes / (1024 * 1024)).toFixed(2))} MB`;
+}
+
+/**
+ * Sent with every truncated result, so it stays short. The session instructions say the same at more length.
+ */
+function storedResultHint({ nangoExecute }: AgentSessionMetaTools, example: string | null): string {
+    return [
+        'The result is too large to return in full. `shape` outlines it as TypeScript and `sample` shows the first items with long strings clipped.',
+        `Call nango_query_result${nangoExecute ? ' directly, not through nango_execute,' : ''} with a goal, an intent, this result_id exactly as given, and JavaScript that returns only what you need from \`result\`, the value \`shape\` describes${example ? `, such as \`${example}\`` : ''}.`,
+        'The result_id works for the rest of the session, so query it again for more instead of calling the tool again, even with a smaller page.'
+    ].join(' ');
 }
 
 function byteLength(value: unknown): number {
