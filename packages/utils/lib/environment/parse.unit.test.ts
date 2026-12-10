@@ -547,9 +547,9 @@ describe('parse', () => {
         }).toThrow(/invalid Kubernetes label value/);
     });
 
-    it('should default RUNNER_EGRESS_NANGO_PORTS to 80', () => {
+    it('should default RUNNER_EGRESS_NANGO_PORTS to the jobs, persist, and server pod ports', () => {
         const res = parseEnvs(ENVS, {});
-        expect(res.RUNNER_EGRESS_NANGO_PORTS).toEqual([80]);
+        expect(res.RUNNER_EGRESS_NANGO_PORTS).toEqual([3005, 3007, 8080]);
     });
 
     it('should parse a comma-separated RUNNER_EGRESS_NANGO_PORTS list', () => {
@@ -567,6 +567,31 @@ describe('parse', () => {
         expect(() => {
             parseEnvs(ENVS, { RUNNER_EGRESS_NANGO_PORTS: '80,not-a-port' });
         }).toThrow('Invalid port in RUNNER_EGRESS_NANGO_PORTS');
+    });
+
+    it('should default RUNNER_EGRESS_DNS_CIDRS to none', () => {
+        const res = parseEnvs(ENVS, {});
+        expect(res.RUNNER_EGRESS_DNS_CIDRS).toEqual([]);
+    });
+
+    it('should parse a JSON array of RUNNER_EGRESS_DNS_CIDRS', () => {
+        const res = parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '["172.20.0.10/32", "fd00::a/128", "172.20.0.10/32"]' });
+        expect(res.RUNNER_EGRESS_DNS_CIDRS).toEqual(['172.20.0.10/32', 'fd00::a/128']);
+    });
+
+    it('should throw on an invalid CIDR in RUNNER_EGRESS_DNS_CIDRS', () => {
+        expect(() => {
+            parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '["172.20.0.10"]' });
+        }).toThrow('RUNNER_EGRESS_DNS_CIDRS contains an invalid CIDR');
+    });
+
+    it('should throw when RUNNER_EGRESS_DNS_CIDRS is not a JSON array', () => {
+        expect(() => {
+            parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '172.20.0.10/32' });
+        }).toThrow('Invalid JSON in RUNNER_EGRESS_DNS_CIDRS');
+        expect(() => {
+            parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '"172.20.0.10/32"' });
+        }).toThrow('RUNNER_EGRESS_DNS_CIDRS must be a JSON array of CIDRs');
     });
 
     it('should default NANGO_LOGS_PROVIDER to elasticsearch', () => {

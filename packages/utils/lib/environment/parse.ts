@@ -13,7 +13,7 @@ export const DEFAULT_RUNNER_EGRESS_NANGO_POD_SELECTOR = {
     matchExpressions: [{ key: 'app.kubernetes.io/component', operator: 'In' as const, values: ['persist', 'jobs', 'server'] }]
 };
 
-export const DEFAULT_RUNNER_EGRESS_NANGO_PORTS = [80];
+export const DEFAULT_RUNNER_EGRESS_NANGO_PORTS = [3005, 3007, 8080];
 
 /** Kubernetes qualified name: 1–63 chars, alphanumeric, with `-`, `_`, `.` in the middle. */
 const K8S_LABEL_NAME = /^[A-Za-z0-9]([-A-Za-z0-9_.]*[A-Za-z0-9])?$/;
@@ -86,6 +86,30 @@ const runnerEgressNangoPortsSchema = z
         }
         return [...ports].sort((a, b) => a - b);
     });
+
+const cidrSchema = z.union([z.cidrv4(), z.cidrv6()]);
+
+const runnerEgressDnsCidrsSchema = z
+    .string()
+    .optional()
+    .transform((s, ctx) => {
+        if (s === undefined || s.trim() === '') {
+            return [];
+        }
+        try {
+            return JSON.parse(s) as unknown;
+        } catch {
+            ctx.addIssue('Invalid JSON in RUNNER_EGRESS_DNS_CIDRS');
+            return z.NEVER;
+        }
+    })
+    .pipe(
+        z.array(
+            z.string().refine((cidr) => cidrSchema.safeParse(cidr).success, { message: 'RUNNER_EGRESS_DNS_CIDRS contains an invalid CIDR' }),
+            { error: 'RUNNER_EGRESS_DNS_CIDRS must be a JSON array of CIDRs' }
+        )
+    )
+    .transform((cidrs) => [...new Set(cidrs)]);
 
 // A Record, so adding a scope to the type fails to compile until it is listed here.
 const AUDIT_TRAIL_DATA_PLANE_SCOPES: Record<AuditTrailDataPlaneScope, true> = { read_credentials: true };
@@ -578,6 +602,7 @@ const ENVS_SHAPE = z.object({
     RUNNER_NAMESPACE: z.string().optional().default('nango'),
     RUNNER_EGRESS_NANGO_POD_SELECTOR: runnerEgressNangoPodSelectorSchema,
     RUNNER_EGRESS_NANGO_PORTS: runnerEgressNangoPortsSchema,
+    RUNNER_EGRESS_DNS_CIDRS: runnerEgressDnsCidrsSchema,
     RUNNER_HTTP_LOG_SAMPLE_PCT: z.coerce.number().optional(),
     NAMESPACE_PER_RUNNER: z.stringbool().optional().default(false),
     RUNNER_CLIENT_HEADERS_TIMEOUT_MS: z.coerce.number().optional().default(10_000),
