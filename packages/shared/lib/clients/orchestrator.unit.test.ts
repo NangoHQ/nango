@@ -189,7 +189,7 @@ describe('Orchestrator debounce', () => {
         });
 
         expect(executeActionAsync).toHaveBeenCalledExactlyOnceWith(
-            expect.objectContaining({ debounce: { key: 'environment:7:connection:42:function:create-issue:caller-key', ttlMs: 60_000 } })
+            expect.objectContaining({ debounce: { key: 'environment:7:connection:42:action:create-issue:caller-key', ttlMs: 60_000 } })
         );
         expect(res.isErr()).toBe(true);
     });
@@ -210,7 +210,7 @@ describe('Orchestrator debounce', () => {
         });
 
         expect(executeAction).toHaveBeenCalledExactlyOnceWith(
-            expect.objectContaining({ debounce: { key: 'environment:7:connection:42:function:create-issue:caller-key', ttlMs: 60_000 } })
+            expect.objectContaining({ debounce: { key: 'environment:7:connection:42:action:create-issue:caller-key', ttlMs: 60_000 } })
         );
         expect(res.unwrap()).toStrictEqual({ debounced: { status: 'succeeded', completedAt, output: { ok: true } } });
     });

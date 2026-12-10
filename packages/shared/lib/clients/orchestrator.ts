@@ -355,7 +355,7 @@ export class Orchestrator {
             }
             const debounceProps = debounce && {
                 debounce: {
-                    key: `environment:${connection.environment_id}:connection:${connection.id}:function:${actionName}:${debounce.key}`,
+                    key: `environment:${connection.environment_id}:connection:${connection.id}:action:${actionName}:${debounce.key}`,
                     ttlMs: debounce.ttlMs
                 }
             };
