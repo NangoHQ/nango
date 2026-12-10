@@ -163,6 +163,25 @@ describe('exec in transform mode', () => {
             expect(res.unwrap().output).toEqual(['TypeError', 'The encoded data was not valid utf-8']);
         });
 
+        it('strips a leading BOM so a decoded JSON file parses', async () => {
+            const res = await run(`return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(result.content), (c) => c.charCodeAt(0))));`, {
+                content: Buffer.from('\uFEFF{"name":"café"}').toString('base64')
+            });
+
+            expect(res.unwrap().output).toEqual({ name: 'café' });
+        });
+
+        it('accepts every UTF-8 label and rejects other encodings', async () => {
+            const res = await run(`
+                const labels = ['unicode-1-1-utf-8', 'unicode11utf8', 'unicode20utf8', 'UTF-8', ' utf8 ', 'x-unicode20utf8'];
+                let latin1;
+                try { new TextDecoder('latin1'); } catch (error) { latin1 = error.name; }
+                return { encodings: labels.map((label) => new TextDecoder(label).encoding), latin1 };
+            `);
+
+            expect(res.unwrap().output).toEqual({ encodings: Array(6).fill('utf-8'), latin1: 'RangeError' });
+        });
+
         it('decodes large input', async () => {
             const res = await run(`const bytes = new TextEncoder().encode('é'.repeat(100000)); return new TextDecoder().decode(bytes).length;`);
 
@@ -184,6 +203,10 @@ describe('exec in transform mode', () => {
             ['a TextDecoder', `return new TextDecoder().constructor.constructor('return typeof process')();`],
             ['a TextDecoder method', `return new TextDecoder().decode.constructor('return typeof process')();`],
             ['a TextEncoder result', `return new TextEncoder().encode('a').constructor.constructor('return typeof process')();`],
+            [
+                'a RangeError thrown by TextDecoder',
+                `let caught; try { new TextDecoder('latin1'); } catch (error) { caught = error; } return caught.constructor.constructor('return typeof process')();`
+            ],
             [
                 'an error thrown by a helper',
                 `let caught; try { atob('a'); } catch (error) { caught = error; } return caught.constructor.constructor('return typeof process')();`

@@ -68,6 +68,11 @@ export function installHelpers(): void {
     }
 
     class TextDecoder {
+        constructor(label = 'utf-8') {
+            if (!/^(utf-?8|unicode-1-1-utf-8|unicode11utf8|(x-)?unicode20utf8)$/i.test(String(label).trim())) {
+                throw new RangeError(`Only utf-8 is supported, got "${label}"`);
+            }
+        }
         get encoding(): string {
             return 'utf-8';
         }
@@ -82,11 +87,13 @@ export function installHelpers(): void {
             for (let i = 0; i < bytes.length; i += 0x8000) {
                 binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
             }
+            let text: string;
             try {
-                return decodeURIComponent(escape(binary));
+                text = decodeURIComponent(escape(binary));
             } catch {
                 throw new TypeError('The encoded data was not valid utf-8');
             }
+            return text.replace(/^﻿/, '');
         }
     }
 
