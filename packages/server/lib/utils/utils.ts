@@ -113,40 +113,6 @@ export function getAdditionalAuthorizationParams(params: any): Record<string, st
 }
 
 /**
- * OAuth parameters the generic MCP flow builds itself. Extra authorization params can't replace them:
- * they bind the code to this client, this session and the discovered resource.
- */
-const MCP_RESERVED_AUTHORIZATION_PARAMS = new Set([
-    'response_type',
-    'client_id',
-    'redirect_uri',
-    'state',
-    'scope',
-    'code_challenge',
-    'code_challenge_method',
-    'resource'
-]);
-
-/**
- * Adds extra authorization params (e.g. an organization hint) to an authorization URL built by the MCP SDK.
- * An `undefined` value removes the param, matching how request params override template ones for OAuth2.
- */
-export function withMcpAuthorizationParams(authorizationUrl: URL, params: Record<string, string | undefined>): URL {
-    const url = new URL(authorizationUrl.href);
-    for (const [key, value] of Object.entries(params)) {
-        if (MCP_RESERVED_AUTHORIZATION_PARAMS.has(key)) {
-            continue;
-        }
-        if (value === undefined) {
-            url.searchParams.delete(key);
-        } else {
-            url.searchParams.set(key, value);
-        }
-    }
-    return url;
-}
-
-/**
  * A helper function to extract the additional connection metadata returned from the Provider in the callback request.
  */
 export function getConnectionMetadataFromCallbackRequest(queryParams: any, provider: Provider): Record<string, string> {

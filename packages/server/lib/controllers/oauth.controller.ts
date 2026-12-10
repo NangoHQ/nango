@@ -64,8 +64,7 @@ import {
     getConnectionMetadataFromCallbackRequest,
     mergeIntegrationConfigIntoConnectionConfig,
     missesInterpolationParam,
-    missesInterpolationParamInObject,
-    withMcpAuthorizationParams
+    missesInterpolationParamInObject
 } from '../utils/utils.js';
 import * as WSErrBuilder from '../utils/web-socket-error.js';
 
@@ -1176,7 +1175,28 @@ class OAuthController {
                 ...(resource && { resource })
             });
 
-            const authorizationUrl = withMcpAuthorizationParams(authResult.authorizationUrl, authorizationParams);
+            // Extra params (e.g. an organization hint) can't replace the ones that bind the code to this client, session and resource.
+            const authorizationUrl = new URL(authResult.authorizationUrl.href);
+            const reservedMcpKeys = new Set([
+                'response_type',
+                'client_id',
+                'redirect_uri',
+                'state',
+                'scope',
+                'code_challenge',
+                'code_challenge_method',
+                'resource'
+            ]);
+            for (const [key, value] of Object.entries(authorizationParams)) {
+                if (reservedMcpKeys.has(key)) {
+                    continue;
+                }
+                if (value === undefined) {
+                    authorizationUrl.searchParams.delete(key);
+                } else {
+                    authorizationUrl.searchParams.set(key, value);
+                }
+            }
 
             session.connectionConfig = {
                 ...session.connectionConfig,

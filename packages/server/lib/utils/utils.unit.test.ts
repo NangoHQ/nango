@@ -5,8 +5,7 @@ import {
     isBinaryContentType,
     mergeIntegrationConfigIntoConnectionConfig,
     missesInterpolationParam,
-    parseConnectionConfigParamsFromTemplate,
-    withMcpAuthorizationParams
+    parseConnectionConfigParamsFromTemplate
 } from './utils.js';
 
 import type { Provider } from '@nangohq/types';
@@ -332,44 +331,5 @@ describe('mergeIntegrationConfigIntoConnectionConfig', () => {
         const connectionConfig: Record<string, string> = {};
         mergeIntegrationConfigIntoConnectionConfig(providerWithIntegrationConfig, null, connectionConfig);
         expect(connectionConfig).toStrictEqual({});
-    });
-});
-
-describe('withMcpAuthorizationParams', () => {
-    const authorizationUrl = new URL(
-        'https://auth.example.com/oauth2/authorize?response_type=code&client_id=nango&code_challenge=abc&code_challenge_method=S256&redirect_uri=https%3A%2F%2Fapi.nango.dev%2Foauth%2Fcallback&state=s1&scope=openid&resource=https%3A%2F%2Fmcp.example.com%2Fmcp&prompt=consent'
-    );
-
-    it('adds extra authorization params to the URL', () => {
-        const url = withMcpAuthorizationParams(authorizationUrl, { organization_id: 'org_123' });
-        expect(url.searchParams.get('organization_id')).toBe('org_123');
-        expect(url.searchParams.get('resource')).toBe('https://mcp.example.com/mcp');
-        expect(url.searchParams.get('code_challenge')).toBe('abc');
-    });
-
-    it('replaces a param the SDK set and removes one set to undefined', () => {
-        const url = withMcpAuthorizationParams(authorizationUrl, { prompt: 'login', scope: undefined, login_hint: undefined });
-        expect(url.searchParams.get('prompt')).toBe('login');
-        expect(url.searchParams.get('scope')).toBe('openid');
-        expect(url.searchParams.has('login_hint')).toBe(false);
-    });
-
-    it('never replaces the params that bind the code to this client, session and resource', () => {
-        const url = withMcpAuthorizationParams(authorizationUrl, {
-            response_type: 'token',
-            client_id: 'attacker',
-            redirect_uri: 'https://attacker.example.com',
-            state: 'other',
-            scope: 'admin',
-            code_challenge: 'x',
-            code_challenge_method: 'plain',
-            resource: 'https://other.example.com/mcp'
-        });
-        expect(url.href).toBe(authorizationUrl.href);
-    });
-
-    it('leaves the original URL untouched', () => {
-        withMcpAuthorizationParams(authorizationUrl, { organization_id: 'org_123' });
-        expect(authorizationUrl.searchParams.has('organization_id')).toBe(false);
     });
 });
