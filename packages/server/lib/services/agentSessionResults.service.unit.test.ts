@@ -219,6 +219,15 @@ describe('toolResultForAgent', () => {
         expect(mocks.deleteRecords).not.toHaveBeenCalled();
     });
 
+    it('says in the hint to call nango_query_result directly only when the session has nango_execute', async () => {
+        const withExecute = await resultFor(LARGE);
+        const withoutExecute = await resultFor(LARGE, { ...SESSION, metaTools: { ...SESSION.metaTools, nangoExecute: false } });
+
+        expect(withExecute?.['hint']).toContain('not through nango_execute');
+        expect(withExecute?.['hint']).toContain('works for the rest of the session');
+        expect(withoutExecute?.['hint']).not.toContain('nango_execute');
+    });
+
     it('deletes what it stored and returns the result in full when the session ended while the tool ran', async () => {
         mocks.getAgentSession.mockResolvedValue(Ok({ ...SESSION, endedAt: new Date() }));
         mocks.getCountsByModel.mockResolvedValue(Ok({ [MODEL]: { count: 1 } }));
