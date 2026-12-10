@@ -68,7 +68,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/webinarjam/syncs/sync-countries/8ba0a868b85bc1dc131a55944412caa254fe1832c8212b059110b7234f63562d.cjs",
+                "ts": "templates-zero/webinarjam/syncs/sync-countries/8ba0a868b85bc1dc131a55944412caa254fe1832c8212b059110b7234f63562d.ts"
+            }
         },
         {
             "type": "sync",
@@ -331,7 +335,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/webinarjam/syncs/sync-registrants/27b172e62c43a352711a7b98b1d59d4a74ae79fea1fa77a513fce748254f5f51.cjs",
+                "ts": "templates-zero/webinarjam/syncs/sync-registrants/27b172e62c43a352711a7b98b1d59d4a74ae79fea1fa77a513fce748254f5f51.ts"
+            }
         },
         {
             "type": "sync",
@@ -405,7 +413,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/webinarjam/syncs/sync-webinars/6bdeb4a1dcafa8e62ae2c2564d7e2969b1ddcefc0faf3aea2c7598f9321f3a51.cjs",
+                "ts": "templates-zero/webinarjam/syncs/sync-webinars/6bdeb4a1dcafa8e62ae2c2564d7e2969b1ddcefc0faf3aea2c7598f9321f3a51.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1,3 +1,18 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-contacts` | Make contact directory identities, communication details, billing addresses, classifications and bank/fiscal references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Make sales-invoice receivables, issue and due dates, monetary balances, tags and line-level accounting/product allocations available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `create-contact` | Create a person or company with communication, billing, bank, fiscal and default-document settings. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice` | Create a sales invoice for an existing contact with priced or title lines, taxes, numbering, shipping and accounting choices. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Permanently delete a contact and remove its live associations from existing documents, which retain its display name. | [Tool](/guides/tools/customize-tools) |
+| `delete-invoice` | Permanently delete an invoice and its recorded payments without deleting the contact or other documents. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a contact's identity, communication details, addresses, accounting settings, notes, and associated people by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Get a sales invoice's lines, monetary totals, payment breakdown, shipping configuration and accounting context. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of contacts, optionally matching exact contact details or an external reference. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List one page of sales invoices with payment summaries, optional issue/due-date ranges, approval state and accounting-account filters. | [Tool](/guides/tools/customize-tools) |
+| `search-contacts` | Find one page of contacts using token-aware, case- and diacritic-insensitive name-prefix autocomplete. | [Tool](/guides/tools/customize-tools) |
+| `search-invoices-by-number` | Find one relevance-ordered page of non-draft, non-cancelled invoices using fuzzy document-number autocomplete. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Modify selected contact details, document defaults, accounting references or linked contact persons while preserving omitted settings through a read-modify-write. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice` | Modify selected invoice fields using a guarded read-modify-write; replacing lines does not remove payments already recorded. | [Tool](/guides/tools/customize-tools) |

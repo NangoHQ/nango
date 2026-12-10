@@ -118,6 +118,7 @@ export const operationTypeToMessage: Record<ConcatOperationList, string> = {
     'agent_session:create': 'Agent session created',
     'agent_session:terminate': 'Agent session terminated',
     'agent_session:tool_search': 'Agent session tool search',
+    'agent_session:query_result': 'Agent session query result',
     'auth:create_connection': 'Connection created',
     'auth:post_connection': 'post connection execution',
     'auth:refresh_token': 'Token refreshed',

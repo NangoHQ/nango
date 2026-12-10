@@ -88,7 +88,7 @@ export const patchPublicEnvironmentApiKey = asyncWrapper<PatchPublicApiKey>(asyn
         return;
     }
 
-    const { id, uuid, created_at, last_used_at } = found;
+    const { id, uuid, created_at, last_used_at, expires_at } = found;
     res.status(200).send({
         data: {
             id,
@@ -96,6 +96,7 @@ export const patchPublicEnvironmentApiKey = asyncWrapper<PatchPublicApiKey>(asyn
             display_name: displayName ?? found.display_name,
             scopes: scopes ?? ((found.scopes ?? []) as ApiKeyScope[]),
             last_used_at: last_used_at?.toISOString() ?? null,
+            expires_at: expires_at?.toISOString() ?? null,
             created_at: created_at.toISOString()
         }
     });

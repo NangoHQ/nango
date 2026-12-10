@@ -334,7 +334,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/statsig/syncs/sync-autotunes/4bf6d01ec619b70904c2f208ac2ada472132db5466202d2106cbad54aee5cdc1.cjs",
+                "ts": "templates-zero/statsig/syncs/sync-autotunes/4bf6d01ec619b70904c2f208ac2ada472132db5466202d2106cbad54aee5cdc1.ts"
+            }
         },
         {
             "type": "sync",
@@ -906,7 +910,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/statsig/syncs/sync-dynamic-configs/9825131a5ae6d324d8232dfcb31d5b5a91685c93a6ab825909363827052e6ce0.cjs",
+                "ts": "templates-zero/statsig/syncs/sync-dynamic-configs/9825131a5ae6d324d8232dfcb31d5b5a91685c93a6ab825909363827052e6ce0.ts"
+            }
         },
         {
             "type": "sync",
@@ -1298,7 +1306,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/statsig/syncs/sync-experiments/2af6bde1001823da4bb550e80eeec74aed0d292d75ab779d18a5fafa20c4c0e2.cjs",
+                "ts": "templates-zero/statsig/syncs/sync-experiments/2af6bde1001823da4bb550e80eeec74aed0d292d75ab779d18a5fafa20c4c0e2.ts"
+            }
         },
         {
             "type": "sync",
@@ -1592,7 +1604,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/statsig/syncs/sync-gates/aa0020bb4dec241b7735e08f54f241094f08d278c468380138ee47938127b01f.cjs",
+                "ts": "templates-zero/statsig/syncs/sync-gates/aa0020bb4dec241b7735e08f54f241094f08d278c468380138ee47938127b01f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1765,7 +1781,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/statsig/syncs/sync-holdouts/4a227e3374e932bfc03bc365b1d6c14e9f1604907ba4973e6f09a901c884126f.cjs",
+                "ts": "templates-zero/statsig/syncs/sync-holdouts/4a227e3374e932bfc03bc365b1d6c14e9f1604907ba4973e6f09a901c884126f.ts"
+            }
         },
         {
             "type": "sync",
@@ -2032,7 +2052,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/statsig/syncs/sync-layers/e8885270ddf43d3c07bdf3155498255e3352bbcef100b9679b1087628c679f68.cjs",
+                "ts": "templates-zero/statsig/syncs/sync-layers/e8885270ddf43d3c07bdf3155498255e3352bbcef100b9679b1087628c679f68.ts"
+            }
         },
         {
             "type": "sync",
@@ -2142,7 +2166,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/statsig/syncs/sync-metric-values/d6cf194d2e7cd00aadb3270e7abc520ac1cc63f3d383e3fb6e2de234e39807fd.cjs",
+                "ts": "templates-zero/statsig/syncs/sync-metric-values/d6cf194d2e7cd00aadb3270e7abc520ac1cc63f3d383e3fb6e2de234e39807fd.ts"
+            }
         },
         {
             "type": "sync",
@@ -2275,7 +2303,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/statsig/syncs/sync-metrics/c309f72e62c0d84c826f5ca4da1ae786a5f6d325e786479f49f2903d9e01c9e0.cjs",
+                "ts": "templates-zero/statsig/syncs/sync-metrics/c309f72e62c0d84c826f5ca4da1ae786a5f6d325e786479f49f2903d9e01c9e0.ts"
+            }
         },
         {
             "type": "sync",
@@ -2484,7 +2516,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/statsig/syncs/sync-param-stores/1e51292bdf213d6cb0013ace59035ed6b44b2bfe833e9e9b1310412afad2a769.cjs",
+                "ts": "templates-zero/statsig/syncs/sync-param-stores/1e51292bdf213d6cb0013ace59035ed6b44b2bfe833e9e9b1310412afad2a769.ts"
+            }
         },
         {
             "type": "sync",
@@ -2539,7 +2575,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/statsig/syncs/sync-segment-memberships/8138babe40c83f118df56001c332114cf9cff45504ed2ce7a9c667c380e1b35d.cjs",
+                "ts": "templates-zero/statsig/syncs/sync-segment-memberships/8138babe40c83f118df56001c332114cf9cff45504ed2ce7a9c667c380e1b35d.ts"
+            }
         },
         {
             "type": "sync",
@@ -2819,7 +2859,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/statsig/syncs/sync-segments/76bf92744b926932888fd9dfd7778eee944264cd78f81232b3b947fc60e07896.cjs",
+                "ts": "templates-zero/statsig/syncs/sync-segments/76bf92744b926932888fd9dfd7778eee944264cd78f81232b3b947fc60e07896.ts"
+            }
         }
     ],
     "onEventScripts": {

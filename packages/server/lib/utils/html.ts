@@ -20,6 +20,58 @@ function escapeHtml(s: string): string {
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+const lucide = (size: number, paths: string) =>
+    `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+
+const ICON_CHECK = lucide(21, '<path d="M20 6 9 17l-5-5"/>');
+const ICON_CHECK_SMALL = lucide(12, '<path d="M20 6 9 17l-5-5"/>');
+const ICON_X = lucide(21, '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>');
+const ICON_CHEVRON_DOWN = lucide(12, '<path d="m6 9 6 6 6-6"/>');
+const ICON_COPY = lucide(12, '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>');
+
+// Copies of design-system token values: the API serves this page and can't load the package's CSS.
+// Update them here when those tokens change.
+const PAGE_STYLES = `
+  :root {
+    --surface-page: #fafafa; --border-default: #e0e0e0;
+    --text-strong: #18191b; --text-default: #2a2b2f; --text-secondary: #626366; --text-link-neutral: #626366; --text-link-neutral-active: #18191b;
+    --icon-secondary: #76777a; --icon-muted: #a1a2a5; --focus-ring-default: #0089b0;
+    --status-success-bg: #e6f7ec; --status-success-border: #c7eed2; --status-success-icon: #1d943a;
+    --status-danger-bg: #fdecec; --status-danger-border: #f7a6a6; --status-danger-icon: #ee4242;
+    --nango-elevated: #fafafa; --nango-text-secondary: #626366;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface-page: #0b0b0c; --border-default: #ffffff1a;
+      --text-strong: #f5f5f5; --text-default: #e0e0e0; --text-secondary: #a1a2a5; --text-link-neutral: #a1a2a5; --text-link-neutral-active: #f5f5f5;
+      --icon-secondary: #8b8c8f; --icon-muted: #626366; --focus-ring-default: #00b2e3;
+      --status-success-bg: #072a0f; --status-success-border: #1e9e3e; --status-success-icon: #7adf8e;
+      --status-danger-bg: #3f0a0a; --status-danger-border: #ee4242; --status-danger-icon: #ee4242;
+      --nango-elevated: #18191b; --nango-text-secondary: #a1a2a5;
+    }
+  }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--surface-page); color: var(--text-default); font-family: Geist, ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 60px 40px; box-sizing: border-box; }
+  .nango-status { display: flex; flex-direction: column; align-items: center; gap: 24px; width: 100%; max-width: 380px; }
+  .nango-badge { box-sizing: border-box; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid; }
+  .nango-badge-success { background: var(--status-success-bg); border-color: var(--status-success-border); color: var(--status-success-icon); }
+  .nango-badge-danger { background: var(--status-danger-bg); border-color: var(--status-danger-border); color: var(--status-danger-icon); }
+  .nango-text { display: flex; flex-direction: column; gap: 8px; text-align: center; }
+  .nango-text h1 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; color: var(--text-strong); }
+  .nango-text p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+  .nango-details { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; }
+  .nango-link { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; border-radius: 2px; background: none; font: 500 12px/1.5 Geist, ui-sans-serif, system-ui, sans-serif; color: var(--text-link-neutral); cursor: pointer; }
+  .nango-link:hover, .nango-link:active { text-decoration: underline; color: var(--text-link-neutral-active); }
+  .nango-chevron { display: inline-flex; }
+  .nango-chevron svg { transition: transform 100ms ease-in-out; }
+  .nango-chevron.nango-chevron-down svg { transform: rotate(-90deg); }
+  .nango-code { position: relative; box-sizing: border-box; width: 100%; padding: 20px 42px 20px 20px; border: 0.5px solid var(--border-default); border-radius: 2px; background: var(--surface-page); }
+  .nango-code pre { margin: 0; font: 400 11px/1.5 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text-default); white-space: pre-wrap; word-break: break-word; text-align: left; }
+  .nango-copy { position: absolute; top: 16px; right: 16px; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 2px; background: none; color: var(--icon-secondary); cursor: pointer; }
+  .nango-copy:hover { color: var(--text-strong); }
+  :focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface-page), 0 0 0 4px var(--focus-ring-default); }
+`;
+
 /**
  *
  * @remarks
@@ -46,31 +98,38 @@ export function authHtml({ res, error, errorType = 'connection_validation_failed
 
     const errorDetailsBlock = hasError
         ? `
-        <div style="margin-top: 24px; width: 100%; align-self: stretch; box-sizing: border-box; min-width: 0;">
-          <button id="toggleDetails" type="button" style="cursor: pointer; width: 100%; padding: 12px 16px; font-size: 14px; font-weight: 500; border: none; border-radius: 8px; background: var(--nango-subtle); color: var(--nango-text-secondary); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box;">
+        <div class="nango-details">
+          <button id="toggleDetails" type="button" class="nango-link" aria-controls="errorDetails" aria-expanded="false">
+            <span id="chevron" class="nango-chevron nango-chevron-down">${ICON_CHEVRON_DOWN}</span>
             <span id="toggleText">Show error details</span>
-            <span id="chevron" class="nango-chevron nango-chevron-down"><svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0 L5 6 L10 0" /></svg></span>
           </button>
-          <div id="errorDetails" style="display: none; margin-top: 0; padding: 14px 16px; background: var(--nango-elevated); border-radius: 0 0 8px 8px; font-size: 13px; line-height: 1.5; font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; color: var(--nango-error); border: 1px solid var(--nango-subtle); border-top: none; box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; text-align: left;">${escapeHtml(detailsContent)}</div>
+          <div id="errorDetails" class="nango-code" style="display: none;">
+            <pre id="errorDetailsText">${escapeHtml(detailsContent)}</pre>
+            <button id="copyDetails" type="button" class="nango-copy" aria-label="Copy error details" title="Copy error details">${ICON_COPY}</button>
+          </div>
         </div>
         `
         : '';
 
     const successContent = `
       <noscript>JavaScript is required to proceed with the authentication.</noscript>
-      <div style="text-align: center;">
-        <p style="color: var(--nango-text-primary); font-size: 18px; margin: 0 0 40px 0; font-weight: 600;">Successful connection <span style="color: var(--nango-success);">✅</span></p>
-        <p style="color: var(--nango-text-tertiary); font-size: 14px; margin: 0;">You can close this window.</p>
+      <div class="nango-status">
+        <div class="nango-badge nango-badge-success">${ICON_CHECK}</div>
+        <div class="nango-text">
+          <h1>You’re signed in</h1>
+          <p>You can close this window.</p>
+        </div>
       </div>`;
 
     const errorContent = `
       <noscript>JavaScript is required to proceed with the authentication.</noscript>
-      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 24px; text-align: center; width: 100%; max-width: 480px; box-sizing: border-box;">
-        <h2 style="color: var(--nango-text-primary); font-size: 24px; font-weight: 600; margin: 0 0 8px 0; letter-spacing: -0.025em; line-height: 1.3;">Connection failed <span style="color: var(--nango-error);">✕</span></h2>
-        <p style="color: var(--nango-text-secondary); font-size: 15px; margin: 0 0 4px 0; line-height: 1.5;">An error occurred during authorization.</p>
-        <p style="color: var(--nango-text-secondary); font-size: 15px; margin: 0 0 0 0; line-height: 1.5;">Please reach out to our support team.</p>
+      <div class="nango-status">
+        <div class="nango-badge nango-badge-danger">${ICON_X}</div>
+        <div class="nango-text">
+          <h1>Couldn’t finish signing in</h1>
+          <p>Sign-in didn’t finish, so nothing was connected. Close this window and try again from the app.</p>
+        </div>
         ${errorDetailsBlock}
-        <p style="color: var(--nango-text-tertiary); font-size: 14px; margin: 28px 0 0 0; line-height: 1.4;">You can close this window.</p>
         <div id="nangoDebug" style="display: none; margin-top: 24px; padding: 16px; background: var(--nango-elevated); border-radius: 8px; text-align: left; max-width: 100%; font-size: 12px; font-family: monospace; color: var(--nango-text-secondary);">
           <p style="margin: 0 0 8px; font-weight: bold;">Debug (add ?nango_debug=1 to callback URL to show):</p>
           <p id="nangoDebugSteps" style="margin: 0 0 8px;"></p>
@@ -82,9 +141,6 @@ export function authHtml({ res, error, errorType = 'connection_validation_failed
         </div>
       </div>`;
 
-    const bodyStyle =
-        'font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; margin: 0; padding: 0; background: var(--nango-surface); min-height: 100vh; display: flex; align-items: center; justify-content: center;';
-
     const resultHTML = `
 <!--
 Nango OAuth flow callback. Read more about how to use it at: https://github.com/NangoHQ/nango
@@ -93,18 +149,15 @@ Nango OAuth flow callback. Read more about how to use it at: https://github.com/
   <head>
     <meta charset="utf-8" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Authorization callback</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <style>
-      :root { --nango-surface: #ffffff; --nango-elevated: #fafafa; --nango-subtle: #f0f0f0; --nango-text-primary: #18191b; --nango-text-secondary: #35363a; --nango-text-tertiary: #626366; --nango-error: #e81818; --nango-success: #1e9e3e; }
-      @media (prefers-color-scheme: dark) {
-        :root { --nango-surface: #0b0b0c; --nango-elevated: #18191b; --nango-subtle: #2a2b2f; --nango-text-primary: #ffffff; --nango-text-secondary: #c4c5c7; --nango-text-tertiary: #8b8c8f; --nango-error: #ee4242; --nango-success: #4cd964; }
-      }
-    </style>
-    <style>.nango-chevron { display: inline-flex; align-items: center; vertical-align: middle; } .nango-chevron.nango-chevron-up svg { transform: rotate(180deg); }</style>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=Geist:wght@400;500&display=swap" rel="stylesheet" />
+    <style>${PAGE_STYLES}</style>
   </head>
-  <body style="${bodyStyle}">
+  <body>
+  <main>
   ${hasError ? errorContent : successContent}
+  </main>
     <script type="text/javascript">
       window.__nangoOAuthError = ${errorPayload};
       var showDebug = window.location.search.indexOf('nango_debug=1') !== -1;
@@ -169,7 +222,7 @@ Nango OAuth flow callback. Read more about how to use it at: https://github.com/
           errorDetails.style.display = isHidden ? 'block' : 'none';
           toggleText.textContent = isHidden ? 'Hide error details' : 'Show error details';
           chevron.className = isHidden ? 'nango-chevron nango-chevron-up' : 'nango-chevron nango-chevron-down';
-          toggleBtn.style.borderRadius = isHidden ? '8px 8px 0 0' : '8px';
+          toggleBtn.setAttribute('aria-expanded', String(isHidden));
         });
       }
       window.addEventListener('message', function(evt) {
@@ -197,6 +250,21 @@ Nango OAuth flow callback. Read more about how to use it at: https://github.com/
         window.setTimeout(function() {
           closeWindow();
         }, 500);
+      }
+    </script>
+    <script type="text/javascript">
+      var copyBtn = document.getElementById('copyDetails');
+      var copyText = document.getElementById('errorDetailsText');
+      if (copyBtn && copyText && navigator.clipboard) {
+        copyBtn.addEventListener('click', function() {
+          navigator.clipboard.writeText(copyText.textContent || '').then(function() {
+            copyBtn.setAttribute('aria-label', 'Copied');
+            copyBtn.title = 'Copied';
+            copyBtn.innerHTML = ${JSON.stringify(ICON_CHECK_SMALL)};
+          }).catch(function() {});
+        });
+      } else if (copyBtn) {
+        copyBtn.style.display = 'none';
       }
     </script>
   </body>

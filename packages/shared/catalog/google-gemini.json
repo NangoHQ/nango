@@ -1155,7 +1155,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-gemini/syncs/cached-contents/97bab2a99a1914f85fee72a713ffa2648acd62c6f1ff89f5d32966d5f65b4913.cjs",
+                "ts": "templates-zero/google-gemini/syncs/cached-contents/97bab2a99a1914f85fee72a713ffa2648acd62c6f1ff89f5d32966d5f65b4913.ts"
+            }
         },
         {
             "type": "sync",
@@ -1231,7 +1235,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-gemini/syncs/models/17866e312ae07ad87eb0eab6c63b8d51ebebdc03a479b5fc47f3c52fff13e586.cjs",
+                "ts": "templates-zero/google-gemini/syncs/models/17866e312ae07ad87eb0eab6c63b8d51ebebdc03a479b5fc47f3c52fff13e586.ts"
+            }
         }
     ],
     "onEventScripts": {

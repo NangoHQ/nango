@@ -350,10 +350,7 @@ class AccountService {
         const account = await db.knex.transaction(async (trx) => {
             const emailTeamName = emailToTeamName({ email });
             const teamName = `${emailTeamName || name}'s Team`;
-            const result = await trx
-                .from<DBTeam>(`_nango_accounts`)
-                .insert({ name: teamName, found_us: foundUs, ...(advertising ? { signup_advertising: advertising } : {}) })
-                .returning('*');
+            const result = await trx.from<DBTeam>(`_nango_accounts`).insert({ name: teamName, found_us: foundUs }).returning('*');
 
             if (!result[0]) {
                 trx.rollback();
@@ -674,6 +671,7 @@ class AccountService {
                         WHERE ck.id = ?
                           AND ck.key_type = 'api'
                           AND ck.deleted_at IS NULL
+                          AND (ck.expires_at IS NULL OR ck.expires_at > NOW())
                           AND ckr.entity_type = 'environment'
                         LIMIT 1
                     )
@@ -820,6 +818,7 @@ class AccountService {
                     WHERE ck.hashed = ?
                       AND ck.key_type = 'api'
                       AND ck.deleted_at IS NULL
+                      AND (ck.expires_at IS NULL OR ck.expires_at > NOW())
                     LIMIT 1
                 ),
                 -- This data-modifying CTE executes for its update side effect even though

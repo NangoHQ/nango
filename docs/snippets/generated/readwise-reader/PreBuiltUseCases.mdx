@@ -1,3 +1,16 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-documents` | Make Reader's document library available as records, including source documents, highlights, and notes with parent relationships, metadata, HTML content, and reading state. | [Sync](/guides/syncs/sync-functions) |
+| `batch-update-documents` | Partially update up to 50 Reader source documents with different changes per document and return each provider-reported outcome. | [Tool](/guides/tools/customize-tools) |
+| `check-access-token` | Check whether the access token associated with the connection is valid without retrieving library records. | [Tool](/guides/tools/customize-tools) |
+| `create-highlight` | Create a highlight matching an exact passage in an existing Reader document, optionally with a note and tags. | [Tool](/guides/tools/customize-tools) |
+| `delete-document` | Delete a source document together with its highlights and their notes. No restore capability is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-highlight` | Delete a highlight and its attached note without deleting its parent source document. No restore capability is documented. | [Tool](/guides/tools/customize-tools) |
+| `get-document` | Retrieve one Reader document by identifier, including a highlight or note document, with optional HTML content and a temporary raw-source link. | [Tool](/guides/tools/customize-tools) |
+| `list-documents` | List one page of Reader documents, including highlights and notes, optionally filtered by category, location, update time, or tags. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List one page of available Reader document tags with their filter keys and display names. | [Tool](/guides/tools/customize-tools) |
+| `save-document` | Save a document from its URL or from supplied HTML, with optional metadata, tags, notes, and an initial library location. An already-existing document may be returned instead of a newly created document. | [Tool](/guides/tools/customize-tools) |
+| `update-document` | Partially update a source document's metadata, library location, seen state, tags, or document note. Omitted fields remain unchanged. | [Tool](/guides/tools/customize-tools) |
+| `update-highlight` | Partially update a highlight's attached note or tags. Clear its note with an empty string rather than updating or deleting the note record directly. | [Tool](/guides/tools/customize-tools) |

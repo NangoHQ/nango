@@ -29,6 +29,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ currentIsHeading, curr
                         <Fragment key={breadcrumb.path}>
                             <Link
                                 to={breadcrumb.path}
+                                state={breadcrumb.state}
                                 className="min-w-0 truncate type-text-regular-md text-text-secondary transition-colors hover:text-text-default focus-default"
                             >
                                 {breadcrumb.label}

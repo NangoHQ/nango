@@ -1,3 +1,97 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-account-subscriptions` | Make the latest billing subscriptions of one selected customer account available with contractual terms, lifecycle dates and revenue amounts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-accounts` | Make billing-account identities, lifecycle, payment defaults, and balances available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-billing-documents` | An account-scoped dataset of invoice, credit-memo and debit-memo headers, balances and lifecycle states. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make billing contacts, addresses, communication details, and contact-role eligibility available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-credit-memos` | Credit memo headers, lifecycle states, settlement amounts and accounting transfer states. Requires Invoice Settlement. | [Sync](/guides/syncs/sync-functions) |
+| `sync-debit-memos` | Debit memo headers, effective and due dates, balances and accounting states. Requires Invoice Settlement. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoice-items` | Make invoice line amounts, service periods, quantities, discounts, and charge references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Make invoice identities, lifecycle, financial totals, due dates, and e-invoicing outcomes available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Make order identities, lifecycle, signing dates, account references and scheduled dates available as replicated records for tenants with order-read access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payment-methods` | Make payment method inventory, lifecycle, masked instrument details, and retry settings available as replicated records without raw credentials. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payments` | Make payment records available with financial balances, account attribution and reconciliation state. Requires Invoice Settlement. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-rate-plan-charge-tiers` | Make currency-specific catalog prices, tier boundaries, allowances, and discounts available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-rate-plan-charges` | Make catalog charge definitions, quantity constraints, and billing configuration available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-rate-plans` | Make one selected product's catalog rate-plan metadata and charge summaries available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | Catalog product identities, descriptions, availability dates and available feature definitions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-rate-plan-charges` | Make subscribed charge records, versions, segments, billing settings and revenue metrics available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-rate-plans` | Make subscribed rate plans and their subscription, ownership, and catalog relationships available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-refunds` | Make refund records available with source-payment or credit-memo attribution, effective dates, amounts and gateway states. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscriptions` | Make subscription version identities, lifecycle, ownership and calendar-term settings available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-usage-records` | Make metered usage quantities, tracking instants, rating state, and billing references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `apply-credit-memo` | Apply an amount of a posted credit memo to one invoice or debit memo, optionally using explicit item allocations. Requires Invoice Settlement and application permission. | [Tool](/guides/tools/customize-tools) |
+| `apply-payment` | Allocate an existing unapplied payment to invoices or debit memos, including optional item-level settlement. | [Tool](/guides/tools/customize-tools) |
+| `batch-apply-credit-memo` | Apply one posted credit memo to up to 100 invoice or debit memo targets in one native request. Requires Invoice Settlement and application permission. | [Tool](/guides/tools/customize-tools) |
+| `cancel-invoice` | Request cancellation of an invoice and return its immediate cancellation/job state. Large invoices may cancel asynchronously. | [Tool](/guides/tools/customize-tools) |
+| `cancel-payment` | Cancel a payment that Zuora permits canceling; this is not a refund. | [Tool](/guides/tools/customize-tools) |
+| `cancel-refund` | Cancel an eligible refund while retaining its financial record. | [Tool](/guides/tools/customize-tools) |
+| `cancel-subscription` | Cancel an active billing subscription at term end, last invoice-period end or an explicit date, optionally billing and collecting. | [Tool](/guides/tools/customize-tools) |
+| `create-account` | Create an active customer account with its billing contact and optional separate sold-to and ship-to contacts. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact under an existing customer account, with optional billing, purchaser and shipping eligibility. | [Tool](/guides/tools/customize-tools) |
+| `create-credit-memo-from-invoice` | Create an ad-hoc credit memo for selected invoice items, optionally posting and applying it immediately. Requires Invoice Settlement and credit memo creation permission. | [Tool](/guides/tools/customize-tools) |
+| `create-debit-memo-from-invoice` | Create an ad-hoc debit memo from an invoice, optionally posting it immediately. Requires Invoice Settlement and debit memo creation permission. | [Tool](/guides/tools/customize-tools) |
+| `create-order` | Create a bounded order containing subscription actions and/or non-subscription sales or returns, with optional billing and payment processing. Requires Orders and any applicable specialized tenant features and permissions. | [Tool](/guides/tools/customize-tools) |
+| `create-payment` | Record an external payment or process an electronic payment, optionally allocating it to invoices and debit memos. Requires Invoice Settlement. | [Tool](/guides/tools/customize-tools) |
+| `create-payment-method` | Create an electronic payment method for an account or as an orphan, with explicit validation and default-payment choices. | [Tool](/guides/tools/customize-tools) |
+| `create-standalone-invoice` | Create a non-recurring invoice with catalog-based or new charge items, optionally posting it immediately. Requires Modify Invoice plus the applicable standalone-invoice creation permission. | [Tool](/guides/tools/customize-tools) |
+| `create-subscription` | Create one active billing subscription for an existing customer account with selected catalog rate plans, term choices and optional immediate billing and collection. | [Tool](/guides/tools/customize-tools) |
+| `create-usage-record` | Record metered usage for an account, optionally attributed to a subscription or charge, including dynamic usage catalog references when enabled. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete an existing contact, subject to account contact and reference constraints. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-payment-method` | Delete a credit card payment method that is not the account default. No restoration is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-usage-record` | Delete an eligible usage record through the legacy billing usage API. Dynamic-pricing usage cannot be deleted this way; no restore is provided. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Retrieve account identity, billing settings, contact identities, and default-currency financial metrics. | [Tool](/guides/tools/customize-tools) |
+| `get-account-summary` | Retrieve an account overview and the provider's bounded recent subscription, invoice, payment and usage summaries. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Retrieve an account contact's identity, communication details, address and role eligibility. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-memo` | Retrieve a credit memo header, lifecycle, settlement balances and accounting state. Requires Invoice Settlement. | [Tool](/guides/tools/customize-tools) |
+| `get-debit-memo` | Retrieve debit memo identity, dates, balances and accounting state. Requires Invoice Settlement. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Retrieve an invoice header, lifecycle status, dates, payment and credit amounts and remaining balance. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice-item` | Retrieve one invoice item's financial, service-period, and source references by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Retrieve an order's lifecycle, account, processed subscription actions, and non-subscription line items. Requires the tenant's order-read feature and permissions. | [Tool](/guides/tools/customize-tools) |
+| `get-payment` | Look up one payment by ID or payment number, including its available and refunded amounts. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-method` | Retrieve an electronic payment method's masked instrument details, lifecycle, holder information, and retry settings. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Retrieve a product's identity, description, availability dates and available feature definitions by ID, SKU or product number. | [Tool](/guides/tools/customize-tools) |
+| `get-product-rate-plan` | Retrieve catalog product rate plan metadata by internal ID, external ID or natural key. | [Tool](/guides/tools/customize-tools) |
+| `get-product-rate-plan-charge` | Retrieve a catalog charge's pricing model, billing configuration, and quantity constraints by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-product-rate-plan-charge-tier` | Retrieve a single catalog price tier by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-rate-plan` | Retrieve a subscribed rate plan's identity, ownership, and catalog references by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-rate-plan-charge` | Retrieve a subscribed charge record, including its segment, billing model, revenue metrics, and catalog reference. | [Tool](/guides/tools/customize-tools) |
+| `get-refund` | Retrieve one refund by its ID or number, including its source and gateway state. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription` | Retrieve the latest subscription version, terms, selected charge segments and optional detailed metrics. | [Tool](/guides/tools/customize-tools) |
+| `get-usage-record` | Retrieve one metered usage record with attribution, rating status and normalized interval instants. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List one page of billing accounts, optionally matching account identity, name, or status. | [Tool](/guides/tools/customize-tools) |
+| `list-billing-documents` | List one page of an account's invoices, credit memos and debit memos with optional date and lifecycle filters. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of billing contacts, optionally scoped to an account or matching names or email. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-memos` | Browse one page of credit memo headers, optionally filtered by account, status, currency, number or referred invoice. Requires Invoice Settlement. | [Tool](/guides/tools/customize-tools) |
+| `list-debit-memos` | Browse one page of debit memo headers, optionally filtered by account, status, currency, number or referred invoice. Requires Invoice Settlement. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-items` | List one page of invoice items for an invoice, subscription, or charge. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List one page of invoices across accessible accounts or for selected account, number, status, and due-date criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | List one page of orders with optional lifecycle and inclusive calendar-date criteria. Requires Orders/Order Metrics access or Orders Harmonization as applicable. | [Tool](/guides/tools/customize-tools) |
+| `list-payment-methods` | List one page of electronic and non-electronic payment methods, optionally for an account or method type. | [Tool](/guides/tools/customize-tools) |
+| `list-payments` | Browse one page of payments, optionally restricted by account, financial amount, status or type. Requires Invoice Settlement. | [Tool](/guides/tools/customize-tools) |
+| `list-product-rate-plan-charge-tiers` | List one page of catalog charge price tiers, optionally scoped to a catalog charge or charge definition. | [Tool](/guides/tools/customize-tools) |
+| `list-product-rate-plan-charges` | List one page of catalog charges, optionally for a product rate plan, charge number, type, or pricing model. | [Tool](/guides/tools/customize-tools) |
+| `list-product-rate-plans` | Browse one product's catalog rate plans, including charge identities and pricing summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | Browse one page of catalog products and their available feature definitions. | [Tool](/guides/tools/customize-tools) |
+| `list-rate-plan-charges` | List one page of subscribed charge records and segments for a rate plan, subscription, or subscription owner. | [Tool](/guides/tools/customize-tools) |
+| `list-rate-plans` | List one page of subscribed rate plans, optionally by subscription, owner, or plan name. | [Tool](/guides/tools/customize-tools) |
+| `list-refunds` | Browse one page of external and electronic refunds with exact-match filters. | [Tool](/guides/tools/customize-tools) |
+| `list-subscriptions` | List one page of subscription versions across accounts, optionally filtered by owner, name, status, or latest-version flag. | [Tool](/guides/tools/customize-tools) |
+| `list-usage-records` | List one page of metered usage records, optionally for an account, rating state, unit, or start-time interval. | [Tool](/guides/tools/customize-tools) |
+| `preview-order` | Forecast billing documents and order metrics for proposed subscription actions or non-subscription line items without creating the order. Requires Orders and feature access for requested preview types. | [Tool](/guides/tools/customize-tools) |
+| `preview-subscription-update` | Estimate billing-document amounts and revenue changes for proposed subscription term and charge modifications without committing them. | [Tool](/guides/tools/customize-tools) |
+| `refund-credit-memo` | Refund all or part of a posted credit memo's unapplied credit electronically, or record an externally issued refund. Requires Invoice Settlement and refund permission. | [Tool](/guides/tools/customize-tools) |
+| `refund-payment` | Create an external or electronic refund against all or part of a payment's unapplied amount. | [Tool](/guides/tools/customize-tools) |
+| `renew-subscription` | Create the next term of a termed billing subscription using its existing renewal terms, optionally billing and collecting. | [Tool](/guides/tools/customize-tools) |
+| `resume-subscription` | Resume a suspended billing subscription immediately or under a specified calendar policy, optionally extending its term and billing. | [Tool](/guides/tools/customize-tools) |
+| `send-invoice` | Send a posted invoice using the configured manual-invoice email notification and template, to explicit, bill-to or template-defined recipients. | [Tool](/guides/tools/customize-tools) |
+| `suspend-subscription` | Temporarily suspend an active billing subscription now or on a chosen schedule, optionally arranging resumption and extending its term. | [Tool](/guides/tools/customize-tools) |
+| `update-account` | Partially update customer account identity, billing settings, contact assignments, tax exemption, and electronic billing profiles. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially edit a contact's names, communication details, address and role eligibility, including contacts on canceled accounts. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice` | Partially update invoice settings and optionally add, edit or delete draft standalone invoice items. | [Tool](/guides/tools/customize-tools) |
+| `update-payment` | Partially modify payment comments, external transaction reference, reconciliation state, accounting fields or payment-schedule linkage. | [Tool](/guides/tools/customize-tools) |
+| `update-payment-method` | Partially update an electronic payment method's expiry, holder, mandate, gateway options, or retry settings, including associating an orphan with an account. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription` | Partially modify subscription terms and notes and apply dated rate-plan additions, removals, replacements or charge changes. | [Tool](/guides/tools/customize-tools) |
+| `update-usage-record` | Partially modify usage quantity, unit, interval, custom fields or rating-engine status. Dynamic-pricing usage records are not supported by this legacy update. | [Tool](/guides/tools/customize-tools) |

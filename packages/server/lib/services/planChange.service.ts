@@ -1,14 +1,6 @@
 import { billing, getStripe } from '@nangohq/billing';
 import db from '@nangohq/database';
-import {
-    canHaveGrowthAddon,
-    firstPaidPlanProperties,
-    getPlanDefinition,
-    handlePlanChanged,
-    productTracking,
-    setGrowthAddon,
-    updatePlanByTeam
-} from '@nangohq/shared';
+import { canHaveGrowthAddon, getPlanDefinition, handlePlanChanged, productTracking, setGrowthAddon, updatePlanByTeam } from '@nangohq/shared';
 import { Err, getLogger, Ok, report } from '@nangohq/utils';
 
 import { clearSpendAlertOnPlanChange } from './spendAlertNotification.service.js';
@@ -217,27 +209,18 @@ export async function applyPendingPlanChange({
 /** Billing Bot alerts on `plan_submit` and on scheduled non-downgrade updates. Pass `isScheduled: true` for a change applied right after its request and it alerts twice. */
 export function trackPlanUpdate({ team, planChange, isScheduled }: { team: DBTeam; planChange: AppliedPlanChange; isScheduled: boolean }): void {
     const { previousPlan, updatedPlan, isDowngrade } = planChange;
-    // Tracking off (no PostHog key: tests, self-hosted): no event, so no first-paid-plan claim either.
-    if (!productTracking.client) {
-        return;
-    }
-    // Fire and forget: the account's first paid plan is a conversion, claimed once on the account so it is sent once,
-    // and it carries the signup ad click for ad-platform destinations. The request's tracking context carries over.
-    void firstPaidPlanProperties(team.id, updatedPlan.name).then((firstPaid) => {
-        productTracking.track({
-            name: 'billing:plan_update',
-            team,
-            plan: updatedPlan,
-            eventProperties: {
-                previous_plan: previousPlan.name,
-                plan: updatedPlan.name,
-                previous_has_growth_addon: previousPlan.has_growth_features,
-                has_growth_addon: updatedPlan.has_growth_features,
-                is_downgrade: isDowngrade,
-                is_scheduled: isScheduled,
-                ...firstPaid
-            }
-        });
+    productTracking.track({
+        name: 'billing:plan_update',
+        team,
+        plan: updatedPlan,
+        eventProperties: {
+            previous_plan: previousPlan.name,
+            plan: updatedPlan.name,
+            previous_has_growth_addon: previousPlan.has_growth_features,
+            has_growth_addon: updatedPlan.has_growth_features,
+            is_downgrade: isDowngrade,
+            is_scheduled: isScheduled
+        }
     });
 }
 

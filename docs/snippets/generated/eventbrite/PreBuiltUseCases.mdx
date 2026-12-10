@@ -1,3 +1,119 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-attendees` | Make attendee registrations for an organization's events available as a dataset, including event references, accessible contact information, and attendance state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-categories` | Make the event category taxonomy available as category records with nested subcategories. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-questions` | Make an event's organizer-defined registration questions available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-default-questions` | Make an event's default registration questions available as records, including questions not currently included in registration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-discounts` | Make an organization's discounts in a selected applicability scope available as records, including reductions, allowance, usage, and active intervals when supplied. | [Sync](/guides/syncs/sync-functions) |
+| `sync-event-series` | Make an organization's recurring-event series parents available as a dataset distinct from individual occurrences. | [Sync](/guides/syncs/sync-functions) |
+| `sync-event-teams` | Make the teams of one event available as a dataset, without passwords or authorization tokens. | [Sync](/guides/syncs/sync-functions) |
+| `sync-events` | Make an organization's event records available as a replicated dataset, including series parents and occurrences with scheduling and lifecycle metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-fee-rates` | Make available pricing fee-rate variants for a configured country and currency as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-formats` | Make the Eventbrite event-format taxonomy available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inventory-tiers` | Make an event's inventory-tier records available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Make order records available for a selected event, an organization's owned events, or a user. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-roles` | Make an organization's role identities and available display names accessible as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organizations` | Make organizations associated with the connected user, or a configured authorized user, available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-seat-maps` | Make an organization's seat-map catalog available as records for source-map selection and venue association. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subcategories` | Make event subcategories available as independently addressable taxonomy records with parent category references when supplied. | [Sync](/guides/syncs/sync-functions) |
+| `sync-team-attendees` | Make attendees associated with a selected event team available as a dataset, retaining event and team context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ticket-classes` | Make an event's ticket-class configuration, tier associations, pricing and reported inventory counts available as records, including hold classes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ticket-groups` | Make an organization's ticket groups available as records containing their identity, name, provider lifecycle status, and available ticket-class associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-venues` | Make an organization's venues available as records with names, structured postal addresses, and available geographic coordinates. | [Sync](/guides/syncs/sync-functions) |
+| `batch-update-capacity-holds` | Create, partially update or delete up to 20 inventory hold tiers for one event in one native capacity-tier request. | [Tool](/guides/tools/customize-tools) |
+| `calculate-item-price` | Calculate hypothetical item fees, taxes and total for a base price and organization, event, ticket-class or assortment-plan scope. This is not an order quote. | [Tool](/guides/tools/customize-tools) |
+| `cancel-event` | Cancel an eligible event without treating cancellation as deletion. A series parent cancels all occurrences. | [Tool](/guides/tools/customize-tools) |
+| `copy-event` | Create a duplicate event with a new ID while preserving the original. Payment options, payout method, refund policy and tax settings copy to the new event. | [Tool](/guides/tools/customize-tools) |
+| `copy-seat-map` | Copy an existing seat map to a new reserved-seating event that does not yet have a seat map. | [Tool](/guides/tools/customize-tools) |
+| `create-capacity-hold` | Create one named general-admission inventory hold tier within an event's capacity. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-question` | Create an organizer-defined registration question with ordinary prompt text and optional answer choices. | [Tool](/guides/tools/customize-tools) |
+| `create-default-question` | Create an event registration question from a default question selection. | [Tool](/guides/tools/customize-tools) |
+| `create-discount` | Create an organization discount with a code or name, applicability, optional monetary or percentage reduction, usage allowance, and active interval. | [Tool](/guides/tools/customize-tools) |
+| `create-event` | Create a new event owned by an organization, optionally as a recurring-event series parent. | [Tool](/guides/tools/customize-tools) |
+| `create-event-schedule` | Add occurrences to an existing series parent according to a bounded local-time recurrence pattern. Existing occurrences at the same date and time are skipped by Eventbrite. | [Tool](/guides/tools/customize-tools) |
+| `create-event-team` | Create a team within an event, optionally with a password and member capacity. | [Tool](/guides/tools/customize-tools) |
+| `create-inventory-tier` | Create an inventory tier for an event, including an add-on tier that does not count against event capacity. | [Tool](/guides/tools/customize-tools) |
+| `create-text-overrides` | Create localized message overrides for an organization, venue or event. | [Tool](/guides/tools/customize-tools) |
+| `create-ticket-class` | Create an event ticket class, including admission tickets, donation classes or add-ons associated with an appropriate inventory tier. | [Tool](/guides/tools/customize-tools) |
+| `create-ticket-group` | Create a named ticket group owned by an organization. Eventbrite permits at most 300 live ticket groups per organization. | [Tool](/guides/tools/customize-tools) |
+| `create-venue` | Create a named venue under an organization with its postal address and optional coordinates. | [Tool](/guides/tools/customize-tools) |
+| `delete-capacity-hold` | Mark an eligible general-admission capacity hold tier as deleted without deleting the event. | [Tool](/guides/tools/customize-tools) |
+| `delete-custom-question` | Delete an organizer-defined registration question from an event. Recovery and historical-answer effects are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-discount` | Delete an unused discount. Deletion cannot be undone. | [Tool](/guides/tools/customize-tools) |
+| `delete-event` | Delete an event that has no pending or completed orders. Deleting a series parent also deletes all occurrences. | [Tool](/guides/tools/customize-tools) |
+| `delete-inventory-tier` | Mark an existing inventory tier as deleted; this is not a claim of permanent physical erasure. | [Tool](/guides/tools/customize-tools) |
+| `delete-ticket-group` | Mark a ticket group deleted. This changes its lifecycle status rather than promising physical erasure. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an existing webhook registration to stop its future notification registration activity. This does not create or renew notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `disable-default-question` | Deactivate a default question for an event so it is no longer included in registration. | [Tool](/guides/tools/customize-tools) |
+| `get-attendee` | Get an attendee registration by its event and attendee identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-attendee-report` | Get an attendee report for selected events with time aggregation, grouping and ticket/currency filters. | [Tool](/guides/tools/customize-tools) |
+| `get-category` | Get one event category by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the account associated with the connection, optionally including its assortment package. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-question` | Get one organizer-defined registration question for an event. | [Tool](/guides/tools/customize-tools) |
+| `get-default-question` | Get a default registration question for an event. | [Tool](/guides/tools/customize-tools) |
+| `get-discount` | Get one discount's code, applicability, reduction, allowance, and active interval when supplied by the provider. | [Tool](/guides/tools/customize-tools) |
+| `get-event` | Retrieve an event by its ID, including its current lifecycle state and scheduling information. | [Tool](/guides/tools/customize-tools) |
+| `get-event-balance` | Get the remaining event-level balance for a public organization and event at the time of the request. | [Tool](/guides/tools/customize-tools) |
+| `get-event-capacity-tier` | Retrieve event capacity and its general-admission inventory holds. | [Tool](/guides/tools/customize-tools) |
+| `get-event-description` | Retrieve the fully rendered HTML description of an event, rather than the potentially abbreviated summary in its event record. | [Tool](/guides/tools/customize-tools) |
+| `get-event-display-settings` | Get an event's display settings for its dates, times, timezone, and map when exposed by the provider. | [Tool](/guides/tools/customize-tools) |
+| `get-event-series` | Retrieve the parent event for a known event-series ID. | [Tool](/guides/tools/customize-tools) |
+| `get-event-team` | Retrieve one team in its event context. | [Tool](/guides/tools/customize-tools) |
+| `get-format` | Retrieve one event-format taxonomy record by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-inventory-tier` | Retrieve one inventory tier in an event. | [Tool](/guides/tools/customize-tools) |
+| `get-media` | Retrieve media metadata and image URLs, optionally requesting thumbnail dimensions. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Retrieve a single order, including available buyer, lifecycle and financial summary fields. | [Tool](/guides/tools/customize-tools) |
+| `get-order-refund-retention-policy` | Check whether Eventbrite service fees are retained for a proposed order refund and reason. | [Tool](/guides/tools/customize-tools) |
+| `get-sales-report` | Get a sales report for selected events, preserving grouping, currencies and calendar aggregation. | [Tool](/guides/tools/customize-tools) |
+| `get-structured-content` | Get one page of an event's latest published or latest working structured content. | [Tool](/guides/tools/customize-tools) |
+| `get-subcategory` | Get one event subcategory by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-text-overrides` | Get selected localized text overrides for an organization, optionally scoped to an event or venue. | [Tool](/guides/tools/customize-tools) |
+| `get-ticket-buyer-settings` | Get registration, buyer messaging and attendee-update settings for an event. | [Tool](/guides/tools/customize-tools) |
+| `get-ticket-class` | Get one event ticket class, including its configuration and availability fields when supplied. | [Tool](/guides/tools/customize-tools) |
+| `get-ticket-group` | Get a ticket group's identity, name, lifecycle status, and available ticket-class associations. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get available account information for a user identified by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-venue` | Get one venue's name, postal address, and available geographic coordinates. | [Tool](/guides/tools/customize-tools) |
+| `list-attendees` | List one page of attendees for an event or for an organization's events, optionally filtered by attendance status and modification time. | [Tool](/guides/tools/customize-tools) |
+| `list-categories` | List one page of event categories with their nested subcategories. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-questions` | List one page of organizer-defined registration questions for an event. | [Tool](/guides/tools/customize-tools) |
+| `list-default-questions` | List one page of an event's default registration questions, optionally including questions not currently enabled. | [Tool](/guides/tools/customize-tools) |
+| `list-discounts` | List one page of an organization's discounts in a selected scope, with exact or approximate code/name matching and optional applicability filters. | [Tool](/guides/tools/customize-tools) |
+| `list-event-orders` | List one page of orders for an event with status, buyer-email, change-time and refund-request filters. | [Tool](/guides/tools/customize-tools) |
+| `list-event-teams` | Browse one page of teams registered for an event. | [Tool](/guides/tools/customize-tools) |
+| `list-events-by-organization` | Browse one page of events owned by an organization, with lifecycle, series, collection, venue and inventory filters. | [Tool](/guides/tools/customize-tools) |
+| `list-events-by-series` | Browse one page of occurrences in an event series, optionally restricted by start instant and time category. | [Tool](/guides/tools/customize-tools) |
+| `list-events-by-venue` | Browse one page of events at a venue, with lifecycle, date-range and public-listing filters. | [Tool](/guides/tools/customize-tools) |
+| `list-fee-rates` | List one page of available pricing fee rates for a country and currency, optionally narrowed by plan, payment type, channel and item type. | [Tool](/guides/tools/customize-tools) |
+| `list-formats` | Browse one page of the available event-format taxonomy. | [Tool](/guides/tools/customize-tools) |
+| `list-inventory-tiers` | List an event's inventory tiers, optionally restricted by tier group and capacity participation. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-orders` | List one page of orders placed against any event owned by an organization. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-roles` | List one page of an organization's roles for access administration and role identification. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List one page of organizations associated with the connected user or a specified authorized user. | [Tool](/guides/tools/customize-tools) |
+| `list-seat-maps` | List an organization's seat maps, optionally filtered by venue ID or venue-name substring. | [Tool](/guides/tools/customize-tools) |
+| `list-subcategories` | List one page of available event subcategories. | [Tool](/guides/tools/customize-tools) |
+| `list-team-attendees` | Browse one page of attendees associated with a team in an event. | [Tool](/guides/tools/customize-tools) |
+| `list-ticket-classes` | List one page of an event's ticket classes with point-of-sale, category and hold-class filters. | [Tool](/guides/tools/customize-tools) |
+| `list-ticket-classes-for-sale` | List one page of purchasable ticket classes with promo-code and authorized hold availability. | [Tool](/guides/tools/customize-tools) |
+| `list-ticket-groups` | List one page of an organization's ticket groups, optionally restricted by lifecycle status. | [Tool](/guides/tools/customize-tools) |
+| `list-user-orders` | List one page of a user's orders, optionally limited by change time or past versus current/future orders. | [Tool](/guides/tools/customize-tools) |
+| `list-venues` | List one page of venues belonging to an organization, including available postal addresses and coordinates. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect webhook registrations belonging to an organization without creating or renewing notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `publish-event` | Publish an eligible event; publishing a series parent publishes all eligible occurrences. | [Tool](/guides/tools/customize-tools) |
+| `refund-order` | Issue a full order refund with an explicit service-fee treatment choice, evaluated against the current retention policy. | [Tool](/guides/tools/customize-tools) |
+| `search-event-teams` | Find teams by name within one event, one provider page at a time. | [Tool](/guides/tools/customize-tools) |
+| `unpublish-event` | Remove publication from an eligible event. A series parent unpublishes all occurrences; an occurrence cannot be unpublished individually. | [Tool](/guides/tools/customize-tools) |
+| `update-capacity-hold` | Partially modify one existing general-admission inventory hold tier. | [Tool](/guides/tools/customize-tools) |
+| `update-default-question` | Change whether an answer to an existing default registration question is required. | [Tool](/guides/tools/customize-tools) |
+| `update-event` | Partially modify event details. Updating shared fields on a series parent also changes those fields on all its occurrences. | [Tool](/guides/tools/customize-tools) |
+| `update-event-capacity-tier` | Change the total attendee capacity of an event without replacing its inventory holds. | [Tool](/guides/tools/customize-tools) |
+| `update-event-display-settings` | Partially change how an event displays dates, times, timezone, and its location map without intentionally changing other settings. | [Tool](/guides/tools/customize-tools) |
+| `update-inventory-tier` | Partially modify an existing event inventory tier without replacing unspecified attributes. | [Tool](/guides/tools/customize-tools) |
+| `update-structured-content` | Create or replace the complete structured-content module set for an event, purpose and version, optionally publishing it. | [Tool](/guides/tools/customize-tools) |
+| `update-ticket-buyer-settings` | Partially modify an event's registration messages, survey settings and buyer permissions. | [Tool](/guides/tools/customize-tools) |
+| `update-ticket-class` | Partially modify a ticket class's name, description, pricing, inventory association, quantity or visibility. | [Tool](/guides/tools/customize-tools) |
+| `update-ticket-class-ticket-groups` | Set the ticket-group associations for one ticket class within an organization. An empty group list removes the class from every ticket group owned by that organization. | [Tool](/guides/tools/customize-tools) |
+| `update-ticket-group` | Rename an existing ticket group without intentionally changing its lifecycle or membership. | [Tool](/guides/tools/customize-tools) |
+| `update-venue` | Partially update a venue's name, postal address, or coordinates while preserving unspecified details. | [Tool](/guides/tools/customize-tools) |
+| `verify-event-team-password` | Verify a team password and return the team's authorization token when verification succeeds. | [Tool](/guides/tools/customize-tools) |

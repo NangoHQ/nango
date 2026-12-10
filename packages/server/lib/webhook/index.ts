@@ -33,6 +33,13 @@ export { default as googleDriveWebhookRouting } from './google-drive-webhook-rou
 export { default as googleWebhookRouting } from './google-webhook-routing.js';
 export { default as sellsyWebhookRouting } from './sellsy-webhook-routing.js';
 export { default as fathomWebhookRouting } from './fathom-webhook-routing.js';
+export {
+    incidentIoWebhookRouting,
+    clerkWebhookRouting,
+    resendWebhookRouting,
+    openaiWebhookRouting,
+    postHogWebhookRouting
+} from './standard-webhooks-connection-routing.js';
 export { default as calComWebhookRouting } from './cal-com-webhook-routing.js';
 export { default as streakWebhookRouting } from './streak-webhook-routing.js';
 export { default as folkWebhookRouting } from './folk-webhook-routing.js';
@@ -51,4 +58,9 @@ export { default as layloWebhookRouting } from './laylo-webhook-routing.js';
 export { default as bambooHrWebhookRouting } from './bamboohr-webhook-routing.js';
 export { default as oktaWebhookRouting } from './okta-webhook-routing.js';
 export { default as zohoCrmWebhookRouting } from './zoho-crm-webhook-routing.js';
+export { default as firefliesWebhookRouting } from './fireflies-webhook-routing.js';
+export { default as pylonWebhookRouting } from './pylon-webhook-routing.js';
+export { default as elevenLabsWebhookRouting } from './elevenlabs-webhook-routing.js';
+export { default as workOSWebhookRouting } from './workos-webhook-routing.js';
+export { default as zendeskWebhookRouting } from './zendesk-webhook-routing.js';
 export type * from './types.js';

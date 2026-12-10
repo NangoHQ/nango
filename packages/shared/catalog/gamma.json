@@ -46,7 +46,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/gamma/syncs/sync-folders/1e0b07c21206d1829c626f5e24951c235151f76db249f8a36d95dfb757036fcd.cjs",
+                "ts": "templates-zero/gamma/syncs/sync-folders/1e0b07c21206d1829c626f5e24951c235151f76db249f8a36d95dfb757036fcd.ts"
+            }
         },
         {
             "type": "sync",
@@ -115,7 +119,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/gamma/syncs/sync-themes/d7723743c8dd20a4b2034208074861a5fb1c248e26a9ea67ec2d7b04f8546a04.cjs",
+                "ts": "templates-zero/gamma/syncs/sync-themes/d7723743c8dd20a4b2034208074861a5fb1c248e26a9ea67ec2d7b04f8546a04.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -10,9 +10,7 @@ import type { FunctionSchemas } from './schemas';
 import type { JSONSchema7 } from 'json-schema';
 
 export const FunctionPanel: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-    <aside className="sticky top-0 flex max-h-[calc(100dvh-7rem)] min-h-[min(606px,calc(100dvh-7rem))] w-full flex-col overflow-y-auto overscroll-y-contain bg-surface-panel">
-        {children}
-    </aside>
+    <div className="flex min-h-0 w-full flex-1 flex-col overflow-y-auto overscroll-y-none">{children}</div>
 );
 
 interface FunctionPanelHeaderProps {
@@ -36,6 +34,17 @@ export const FunctionPanelHeader: React.FC<FunctionPanelHeaderProps> = ({ name, 
         </div>
         {actions && <div className="flex h-5 shrink-0 items-center gap-2">{actions}</div>}
     </div>
+);
+
+export const FunctionMetadataList: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+    <dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-start gap-x-4 gap-y-4 border-b border-border-default p-4">{children}</dl>
+);
+
+export const FunctionMetadataItem: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
+    <>
+        <dt className="flex h-5 items-center type-label-xxs uppercase text-text-secondary">{label}</dt>
+        <dd className="flex min-h-5 min-w-0 flex-col justify-center type-label-sm text-text-default">{children}</dd>
+    </>
 );
 
 interface ExtraTab {
@@ -68,10 +77,10 @@ export const FunctionSchemaTabs: React.FC<FunctionSchemaTabsProps> = ({ inputSch
                     </TabsTrigger>
                 ))}
             </TabsList>
-            <TabsContent value="input">
+            <TabsContent value="input" tabIndex={0} className="focus-default">
                 {inputSchema ? <JsonSchemaTopLevelObject schema={inputSchema} /> : <CompactEmptyState>No inputs.</CompactEmptyState>}
             </TabsContent>
-            <TabsContent value="output">
+            <TabsContent value="output" tabIndex={0} className="focus-default">
                 {outputSchemas.length > 0 ? (
                     <Navigation defaultValue={outputSchemas[0]?.name ?? ''} orientation="horizontal">
                         {outputSchemas.length > 1 && (

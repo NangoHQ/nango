@@ -554,7 +554,7 @@ NANGO_AGENT_PLAYGROUND_MODEL=<openai-model-id>
 
 Set `NANGO_FLAG_PROVIDER=env` and `NANGO_FEATURE_FLAG_TOOLS_CATALOG=true` on the jobs service as well, because jobs runs the catalog tools the agent calls.
 
-The `tools-catalog` flag lets the agent run Nango's pre-built tools without deploying them first. The agent runs on OpenAI, so `OPENAI_API_KEY` is required, and messages from the chat are sent to OpenAI with that key. Without the key, the dashboard shows the playground as unavailable.
+The `tools-catalog` flag lets the agent run Nango's pre-built tools without deploying them first. The agent runs on OpenAI, so `OPENAI_API_KEY` is required, and messages from the chat are sent to OpenAI with that key. Until `NANGO_FEATURE_FLAG_AGENT_PLAYGROUND` and `OPENAI_API_KEY` are both set, the Playground page in the dashboard links to this section.
 
 ### Connect UI
 
@@ -842,6 +842,18 @@ NANGO_CLI_TLS_KEY_PASSPHRASE=
 ```
 
 `NANGO_CLI_TLS_CA` is only needed when the public API uses a private CA. Set `NANGO_CLI_TLS_KEY_PASSPHRASE` if the private key is encrypted. These variables are independent of `NANGO_INTERNAL_TLS_*`.
+
+#### CLI access through an access proxy
+
+If the public API sits behind an access proxy that needs its own headers, like Cloudflare Access, pass them to `nango deploy` with `--header`. Repeat the flag for each header:
+
+```bash
+nango deploy prod \
+  --header "CF-Access-Client-Id: $CF_ACCESS_CLIENT_ID" \
+  --header "CF-Access-Client-Secret: $CF_ACCESS_CLIENT_SECRET"
+```
+
+Keep the values in your CI secret store rather than in the command or the repository. The shell still expands them into the command's arguments, which other processes on the same machine can read, so run deploys on a runner you don't share, such as GitHub-hosted runners.
 
 #### Internal service auth
 

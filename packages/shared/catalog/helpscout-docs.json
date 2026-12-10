@@ -98,7 +98,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/helpscout-docs/syncs/sync-article-revisions/6417e128a0bccc1661875df51042a9c873708a8d792452cdb7023d67dbf4f24a.cjs",
+                "ts": "templates-zero/helpscout-docs/syncs/sync-article-revisions/6417e128a0bccc1661875df51042a9c873708a8d792452cdb7023d67dbf4f24a.ts"
+            }
         },
         {
             "type": "sync",
@@ -250,7 +254,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/helpscout-docs/syncs/sync-articles/23da9cf59865415915ed15230ab97bfa361129ec15e06b5356bf738ae333c700.cjs",
+                "ts": "templates-zero/helpscout-docs/syncs/sync-articles/23da9cf59865415915ed15230ab97bfa361129ec15e06b5356bf738ae333c700.ts"
+            }
         },
         {
             "type": "sync",
@@ -378,7 +386,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/helpscout-docs/syncs/sync-categories/4644a21012f5d111153fe0d07eb27dcc8c9126d52e11fb03de483e541359fbc0.cjs",
+                "ts": "templates-zero/helpscout-docs/syncs/sync-categories/4644a21012f5d111153fe0d07eb27dcc8c9126d52e11fb03de483e541359fbc0.ts"
+            }
         },
         {
             "type": "sync",
@@ -491,7 +503,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/helpscout-docs/syncs/sync-collections/519f38848ed0f2e638d05658c8998ed896596a8594e993d5ebb55bb3ee3d8a30.cjs",
+                "ts": "templates-zero/helpscout-docs/syncs/sync-collections/519f38848ed0f2e638d05658c8998ed896596a8594e993d5ebb55bb3ee3d8a30.ts"
+            }
         },
         {
             "type": "sync",
@@ -588,7 +604,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/helpscout-docs/syncs/sync-redirects/b07cd3669341cf4a94bb72e49063ac27da57a39d62441642634058d62ca5ea45.cjs",
+                "ts": "templates-zero/helpscout-docs/syncs/sync-redirects/b07cd3669341cf4a94bb72e49063ac27da57a39d62441642634058d62ca5ea45.ts"
+            }
         },
         {
             "type": "sync",
@@ -777,7 +797,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/helpscout-docs/syncs/sync-sites/c0c53e345c82aa72ebc2df824f10f9122206ed801dba37dfa86585586009df99.cjs",
+                "ts": "templates-zero/helpscout-docs/syncs/sync-sites/c0c53e345c82aa72ebc2df824f10f9122206ed801dba37dfa86585586009df99.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -47,7 +47,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/shipstation/syncs/sync-account-tags/23a58bf49c18a25550e5d60abf2fc48a03e1a29e17828ec8a044a5c2d4992493.cjs",
+                "ts": "templates-zero/shipstation/syncs/sync-account-tags/23a58bf49c18a25550e5d60abf2fc48a03e1a29e17828ec8a044a5c2d4992493.ts"
+            }
         },
         {
             "type": "sync",
@@ -118,7 +122,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/shipstation/syncs/sync-carriers/17446dbc54cef198f9cd4461efdd8b499c5d8fbdbb526ebfc50f89a878f1393f.cjs",
+                "ts": "templates-zero/shipstation/syncs/sync-carriers/17446dbc54cef198f9cd4461efdd8b499c5d8fbdbb526ebfc50f89a878f1393f.ts"
+            }
         },
         {
             "type": "sync",
@@ -199,7 +207,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shipstation/syncs/sync-customers/31b2558ead5c0f04e7054a0b52503d15a7fb1fda0f810ebe23fb8ae60d444ea4.cjs",
+                "ts": "templates-zero/shipstation/syncs/sync-customers/31b2558ead5c0f04e7054a0b52503d15a7fb1fda0f810ebe23fb8ae60d444ea4.ts"
+            }
         },
         {
             "type": "sync",
@@ -266,7 +278,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shipstation/syncs/sync-fulfillments/9459ec065c27419baeeef6d072df074162c3f0f72c8e962a9300558d30536b13.cjs",
+                "ts": "templates-zero/shipstation/syncs/sync-fulfillments/9459ec065c27419baeeef6d072df074162c3f0f72c8e962a9300558d30536b13.ts"
+            }
         },
         {
             "type": "sync",
@@ -879,7 +895,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shipstation/syncs/sync-orders/c77b296f13fd8c006577448b2c8b55f9150a5b72651738cd55e32c4c108ea68f.cjs",
+                "ts": "templates-zero/shipstation/syncs/sync-orders/c77b296f13fd8c006577448b2c8b55f9150a5b72651738cd55e32c4c108ea68f.ts"
+            }
         },
         {
             "type": "sync",
@@ -936,7 +956,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shipstation/syncs/sync-products/acb6153692423890e85d2e98eee8b456be718dad390d2383c3db38c6ac298c36.cjs",
+                "ts": "templates-zero/shipstation/syncs/sync-products/acb6153692423890e85d2e98eee8b456be718dad390d2383c3db38c6ac298c36.ts"
+            }
         },
         {
             "type": "sync",
@@ -1137,7 +1161,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/shipstation/syncs/sync-ship-from-locations/81390294ce5a66ae2150d6b1b168973495f0750e9ebd98d383c3f696333f9950.cjs",
+                "ts": "templates-zero/shipstation/syncs/sync-ship-from-locations/81390294ce5a66ae2150d6b1b168973495f0750e9ebd98d383c3f696333f9950.ts"
+            }
         },
         {
             "type": "sync",
@@ -1265,7 +1293,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shipstation/syncs/sync-shipments/437df9940c49de65b6177c8d440a83ae7eb5f4b6930502a556da488e87e91d12.cjs",
+                "ts": "templates-zero/shipstation/syncs/sync-shipments/437df9940c49de65b6177c8d440a83ae7eb5f4b6930502a556da488e87e91d12.ts"
+            }
         },
         {
             "type": "sync",
@@ -1338,7 +1370,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shipstation/syncs/sync-stores/d942e7e253663facbff14ff21e447563a8df8446e71c5618d9815966e8c4ac34.cjs",
+                "ts": "templates-zero/shipstation/syncs/sync-stores/d942e7e253663facbff14ff21e447563a8df8446e71c5618d9815966e8c4ac34.ts"
+            }
         },
         {
             "type": "sync",
@@ -1389,7 +1425,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/shipstation/syncs/sync-users/c90d362e100507dd040aa2eb06297ecee7f24a088b971f4f2090f2fb5b26a319.cjs",
+                "ts": "templates-zero/shipstation/syncs/sync-users/c90d362e100507dd040aa2eb06297ecee7f24a088b971f4f2090f2fb5b26a319.ts"
+            }
         }
     ],
     "onEventScripts": {

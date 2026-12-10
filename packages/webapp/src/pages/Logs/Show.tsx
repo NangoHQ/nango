@@ -19,14 +19,19 @@ import { SearchAllOperations } from './components/SearchAllOperations';
 
 import type { LogsListState } from './listState';
 
-function toolbarCount(state: LogsListState, total: number): string | null {
+function toolbarCount(state: LogsListState, total: number): React.ReactNode {
     if (state === 'loading') {
         return 'Loading…';
     }
     if (state !== 'rows') {
         return null;
     }
-    return `${formatQuantity(total)} ${total === 1 ? 'operation' : 'operations'} found`;
+    return (
+        <span>
+            {formatQuantity(total)}
+            <span className="sr-only"> {total === 1 ? 'operation' : 'operations'}</span> found
+        </span>
+    );
 }
 
 export const LogsShow: React.FC = () => {
@@ -93,7 +98,7 @@ export const LogsShow: React.FC = () => {
 
             <div key={env} className="flex h-full min-h-0 flex-col gap-3 pt-5">
                 {listState !== 'empty' && (
-                    <div className="px-5">
+                    <div className="px-5 empty:hidden">
                         <McpBanner />
                     </div>
                 )}

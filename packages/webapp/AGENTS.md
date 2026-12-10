@@ -67,12 +67,23 @@ The webapp uses both Radix and Base UI (`@base-ui/react`).
 - A Base UI `Menu` submenu can't host a search input. For a nested searchable menu, use a non-modal Base UI `Popover` as the outer layer and a Base UI `Combobox` inside it. A Radix outer layer with a Base UI inner one doesn't nest: the outer closes when the inner takes focus.
 - Base UI renders as another element with `render={<element />}`, not Radix's `asChild`.
 - For hover-to-open, use `onPointerEnter`, not only `onMouseEnter`.
+- A tab panel is not a Tab stop: Tab goes from the tabs to the first control inside. `TabsContent` and `NavigationContent` default to `tabIndex={-1}`. On a raw Radix `Tabs.Content`, set it yourself. A panel that can have nothing focusable inside takes `tabIndex={0}` back, with `focus-default` so focus shows.
 
 Reference implementation: `components/patterns/FilterSelect.tsx`.
 
 ## Standard behaviour over workarounds
 
 Prefer the standard behaviour of shadcn, Radix and Base UI over custom JS or CSS. Before adding a workaround, check what popular component libraries do. For example, `:focus-visible` on a text input shows the focus ring on click as well as on keyboard focus. That is the standard, not a bug to fix with keyboard-modality tracking.
+
+## Gated features
+
+When an account, an instance or a role can't use a feature, show it and explain why rather than hiding it. Reference implementation: the Agent Playground (`pages/AgentPlayground/components/PlaygroundBlocked.tsx`).
+
+- **Its page stays in the sidebar.** Opening it shows a `NoticePanel` with the reason and the next step: contact us, a setup guide, or the role message.
+- **Shortcuts into it are hidden.** Buttons and tiles on other pages that lead into the feature render nothing while it's blocked, so the same message isn't repeated everywhere.
+- **Actions inside a page the user can see are disabled with a tooltip.** Use `PermissionGate` (`components/patterns/PermissionGate.tsx`).
+- **The server sends the account or instance reason** in `/meta`, as a status rather than a boolean. The webapp doesn't work out whether a block is a plan, a contract or missing setup. Role access still comes from `usePermissions`.
+- **The API still rejects the request.** The UI state never replaces the server check.
 
 ## Product analytics (PostHog)
 
