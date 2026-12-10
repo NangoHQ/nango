@@ -70,12 +70,16 @@ describe('Runner client', () => {
     });
 
     it('should refuse a second start of the same sync with CONFLICT', async () => {
-        const jsCode = `exports.default = async (nango) => [1, 2, 3]`;
+        const slowCode = `exports.default = async (nango) => { await new Promise((resolve) => setTimeout(resolve, 5000)); return []; }`;
         const props = { ...nangoProps, syncId: 'conflict-sync-id' };
-        await expect(client.start.mutate({ taskId: 'conflict-task-1', nangoProps: props, code: jsCode })).resolves.toEqual(true);
+        await expect(client.start.mutate({ taskId: 'conflict-task-1', nangoProps: props, code: slowCode })).resolves.toEqual(true);
 
-        const second = await client.start.mutate({ taskId: 'conflict-task-2', nangoProps: props, code: jsCode }).catch((err: unknown) => err);
-        expect(isSyncConflictError(second)).toBe(true);
+        try {
+            const second = await client.start.mutate({ taskId: 'conflict-task-2', nangoProps: props, code: slowCode }).catch((err: unknown) => err);
+            expect(isSyncConflictError(second)).toBe(true);
+        } finally {
+            await client.abort.mutate({ taskId: 'conflict-task-1' });
+        }
     });
 
     it('should reuse connections across clients', async () => {
