@@ -66,13 +66,18 @@ export type ExecuteReturn = Result<JsonValue, ClientError>;
 export type TaskOutput = { state: 'not_found' | 'in_progress' } | { state: 'done'; output: JsonValue };
 export type GetOutputReturn = Result<TaskOutput, ClientError>;
 export type ExecuteAsyncReturn = Result<{ taskId: string; retryKey: string }, ClientError>;
-export type ExecuteActionProps = Omit<ExecuteProps, 'args'> & { args: ActionArgs; debounce?: TaskDebounceOptions | undefined };
+// A debounced call returns the result of the task that holds the key, so it is synchronous and has no retries.
+type DebounceProps<TArgs extends { async: boolean }> =
+    | { debounce?: undefined; args: TArgs }
+    | { debounce: TaskDebounceOptions; retry?: undefined; args: TArgs & { async: false } };
+export type ExecuteActionProps = Omit<ExecuteProps, 'args'> & DebounceProps<ActionArgs>;
+export type ExecuteActionAsyncProps = Omit<ExecuteProps, 'args'> & { args: ActionArgs };
 export type ExecuteAndWaitReturn = Result<{ output: JsonValue; debounced: boolean; completedAt: string }, ClientError>;
 export type ExecuteActionReturn = ExecuteAndWaitReturn;
 export type ExecuteWebhookProps = Omit<ExecuteProps, 'args'> & { args: WebhookArgs };
 export type ExecuteOnEventProps = Omit<ExecuteProps, 'args'> & { args: OnEventArgs };
-export type ExecuteFunctionProps = Omit<ExecuteProps, 'args'> & { args: FunctionArgs; debounce?: TaskDebounceOptions | undefined };
-export type ExecuteFunctionBatchProps = Omit<ExecuteFunctionProps, 'args' | 'debounce'> & { args: ExecuteFunctionProps['args'] & { async: true } }; // forcing async to true for batch execution
+export type ExecuteFunctionProps = Omit<ExecuteProps, 'args'> & DebounceProps<FunctionArgs>;
+export type ExecuteFunctionBatchProps = Omit<ExecuteProps, 'args'> & { args: FunctionArgs & { async: true } }; // forcing async to true for batch execution
 export type ExecuteFunctionReturn = Result<
     { kind: 'completed'; output: JsonValue; debounced: boolean; completedAt: string } | { kind: 'scheduled'; taskId: string; retryKey: string },
     ClientError

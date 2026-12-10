@@ -20,6 +20,7 @@ import { validateSchedule, validateTask } from './validate.js';
 import type { PostImmediate } from '../routes/v1/postImmediate.js';
 import type {
     ClientError,
+    ExecuteActionAsyncProps,
     ExecuteActionProps,
     ExecuteActionReturn,
     ExecuteAndWaitReturn,
@@ -376,10 +377,6 @@ export class OrchestratorClient {
     }
 
     public async executeAction(props: ExecuteActionProps): Promise<ExecuteActionReturn> {
-        const notSupported = debounceNotSupported({ debounce: props.debounce, async: props.args.async, retryMax: props.retry?.max });
-        if (notSupported) {
-            return Err(notSupported);
-        }
         const { args, ...rest } = props;
         const schedulingProps = {
             ...rest,
@@ -396,11 +393,7 @@ export class OrchestratorClient {
         return this.immediateAndWait(schedulingProps);
     }
 
-    public async executeActionAsync(props: ExecuteActionProps): Promise<ExecuteAsyncReturn> {
-        const notSupported = debounceNotSupported({ debounce: props.debounce, async: true, retryMax: props.retry?.max });
-        if (notSupported) {
-            return Err(notSupported);
-        }
+    public async executeActionAsync(props: ExecuteActionAsyncProps): Promise<ExecuteAsyncReturn> {
         const { args, ...rest } = props;
         const schedulingProps: ImmediateProps = {
             ...rest,
@@ -419,10 +412,6 @@ export class OrchestratorClient {
     }
 
     public async executeFunction(props: ExecuteFunctionProps): Promise<ExecuteFunctionReturn> {
-        const notSupported = debounceNotSupported({ debounce: props.debounce, async: props.args.async, retryMax: props.retry?.max });
-        if (notSupported) {
-            return Err(notSupported);
-        }
         const schedulingProps = this.buildFunctionSchedulingProps(props);
 
         if (props.args.async) {
@@ -440,7 +429,7 @@ export class OrchestratorClient {
         return Ok({ kind: 'completed', ...res.value });
     }
 
-    private buildFunctionSchedulingProps(props: ExecuteFunctionProps): ImmediateProps {
+    private buildFunctionSchedulingProps(props: ExecuteFunctionProps | ExecuteFunctionBatchProps): ImmediateProps {
         const { args, ...rest } = props;
         return {
             ...rest,
@@ -829,29 +818,6 @@ export function isDuplicateTaskNameClientError(err: unknown): boolean {
 
     const error = err as { name?: string };
     return error.name === 'duplicate_task_name';
-}
-
-// A debounced call returns the result of the task that holds the key. An asynchronous execution has no result to return yet,
-// and each retry is a new task that the key does not follow.
-function debounceNotSupported({
-    debounce,
-    async,
-    retryMax = 0
-}: {
-    debounce: TaskDebounceOptions | undefined;
-    async: boolean;
-    retryMax: number | undefined;
-}): ClientError | null {
-    if (!debounce) {
-        return null;
-    }
-    if (async) {
-        return { name: 'not_supported', message: 'Debounce is not supported for asynchronous executions', payload: {} };
-    }
-    if (retryMax > 0) {
-        return { name: 'not_supported', message: 'Debounce is not supported for executions with retries', payload: {} };
-    }
-    return null;
 }
 
 export type ExecuteBatchEntryResult = Result<{ taskId: string; retryKey: string }, ClientError>;
