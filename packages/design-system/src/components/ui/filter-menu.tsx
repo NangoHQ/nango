@@ -412,7 +412,7 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
                             )}
                             {actions.length > 0 && (
                                 <>
-                                    <Combobox.Separator className="-mx-1 my-1 h-px bg-border-muted" />
+                                    <Combobox.Separator aria-hidden className="-mx-1 my-1 h-px bg-border-muted" />
                                     {actions.map((action, i) => (
                                         <Combobox.Item key={actionValues[i]} value={actionValues[i]} className={ROW}>
                                             {action.label}
