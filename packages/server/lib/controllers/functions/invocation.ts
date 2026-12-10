@@ -2,31 +2,31 @@ import { report } from '@nangohq/utils';
 
 import { publicFunctionFailure, sendFunctionFailure } from './errors.js';
 
-import type { FunctionInvocation, NangoError, RepeatedExecution } from '@nangohq/shared';
+import type { DebouncedExecution, FunctionInvocation, NangoError } from '@nangohq/shared';
 import type { DedupKeyAlreadyUsedError, DedupKeyOriginalCall } from '@nangohq/types';
 import type { Response } from 'express';
 
 export function sendDedupKeyAlreadyUsed({
     res,
-    repeated,
+    debounced,
     publicFailure
 }: {
     res: Response<DedupKeyAlreadyUsedError>;
-    repeated: RepeatedExecution;
-    /** Builds the `error` object the first call got, so a repeat exposes nothing more. */
+    debounced: DebouncedExecution;
+    /** Builds the `error` object the first call got, so the 409 exposes nothing more. */
     publicFailure: (err: NangoError) => unknown;
 }): void {
     res.status(409).send({
-        error: { code: 'dedup_key_already_used', message: 'This dedup key was already used.', original: originalCall(repeated, publicFailure) }
+        error: { code: 'dedup_key_already_used', message: 'This dedup key was already used.', original: originalCall(debounced, publicFailure) }
     });
 }
 
-function originalCall(repeated: RepeatedExecution, publicFailure: (err: NangoError) => unknown): DedupKeyOriginalCall {
-    switch (repeated.status) {
+function originalCall(debounced: DebouncedExecution, publicFailure: (err: NangoError) => unknown): DedupKeyOriginalCall {
+    switch (debounced.status) {
         case 'succeeded':
-            return { status: 'succeeded', completed_at: repeated.completedAt, output: repeated.output };
+            return { status: 'succeeded', completed_at: debounced.completedAt, output: debounced.output };
         case 'failed':
-            return { status: 'failed', completed_at: repeated.completedAt, error: publicFailure(repeated.error) };
+            return { status: 'failed', completed_at: debounced.completedAt, error: publicFailure(debounced.error) };
     }
 }
 
@@ -37,8 +37,8 @@ export function sendFunctionInvocationResult({ res, result }: { res: Response; r
             res.status(202).location(result.value.statusUrl).json(result.value);
             return;
         }
-        if ('repeated' in result.value) {
-            sendDedupKeyAlreadyUsed({ res, repeated: result.value.repeated, publicFailure: publicFunctionFailure });
+        if ('debounced' in result.value) {
+            sendDedupKeyAlreadyUsed({ res, debounced: result.value.debounced, publicFailure: publicFunctionFailure });
             return;
         }
         res.status(200).json(result.value.data);

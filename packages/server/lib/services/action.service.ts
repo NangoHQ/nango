@@ -6,11 +6,11 @@ import { envs } from '../env.js';
 import { getOrchestrator } from '../utils/utils.js';
 
 import type { LogContextOrigin } from '@nangohq/logs';
-import type { CallerDebounce, NangoError, RepeatedExecution } from '@nangohq/shared';
+import type { CallerDebounce, DebouncedExecution, NangoError } from '@nangohq/shared';
 import type { AsyncActionResponse, DBTeam, EnvironmentWithoutSecrets, FunctionSource, OperationActor, Result } from '@nangohq/types';
 import type { Span } from 'dd-trace';
 
-export type ActionExecutionSuccess = AsyncActionResponse | { data: unknown } | { repeated: RepeatedExecution };
+export type ActionExecutionSuccess = AsyncActionResponse | { data: unknown } | { debounced: DebouncedExecution };
 
 export type ActionExecutionErrorCode = 'unknown_connection' | 'unknown_provider' | 'unknown_action' | 'disabled_action' | 'action_failed' | 'internal_error';
 
@@ -119,7 +119,7 @@ export async function executeAction({
                 syncConfig: loggedSyncConfig,
                 meta: {
                     ...logMeta,
-                    ...(debounce && { debounce_key: debounce.key }),
+                    ...(debounce && { dedup_key: debounce.key }),
                     ...truncateJson({ input: envs.NANGO_LOG_FUNCTION_INPUT ? input : 'REDACTED' })
                 }
             }
@@ -149,9 +149,9 @@ export async function executeAction({
             };
         }
 
-        if ('repeated' in actionResponse.value) {
-            void logCtx.warn('The action did not run because its debounce key was already used', { status: actionResponse.value.repeated.status });
-            await (actionResponse.value.repeated.status === 'succeeded' ? logCtx.success() : logCtx.failed());
+        if ('debounced' in actionResponse.value) {
+            void logCtx.warn('The action did not run because its dedup key was already used', { status: actionResponse.value.debounced.status });
+            await (actionResponse.value.debounced.status === 'succeeded' ? logCtx.success() : logCtx.failed());
             return { logCtx, functionSource, functionVersion, result: Ok(actionResponse.value) };
         }
 

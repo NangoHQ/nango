@@ -359,12 +359,12 @@ describe(`POST ${route}`, () => {
     it.each([
         {
             outcome: 'succeeded',
-            repeated: { status: 'succeeded', completedAt: '2026-12-09T10:00:00.000Z', output: { deleted: true } },
+            debounced: { status: 'succeeded', completedAt: '2026-12-09T10:00:00.000Z', output: { deleted: true } },
             original: { status: 'succeeded', completed_at: '2026-12-09T10:00:00.000Z', output: { deleted: true } }
         }
-    ] as const)('returns 409 with the first call when it $outcome', async ({ repeated, original }) => {
+    ] as const)('returns 409 with the first call when it $outcome', async ({ debounced, original }) => {
         const seed = await seedTool();
-        vi.mocked(Orchestrator.prototype.invokeFunction).mockResolvedValue(Ok({ repeated }));
+        vi.mocked(Orchestrator.prototype.invokeFunction).mockResolvedValue(Ok({ debounced }));
         const response = await api.fetch(route, {
             method: 'POST',
             token: seed.apiKey.secret,
@@ -378,7 +378,7 @@ describe(`POST ${route}`, () => {
         });
     });
 
-    it('returns for a repeat the same error as the failed first call of a function got', async () => {
+    it('returns for a deduped call the same error as the failed first call of a function got', async () => {
         const seed = await seedTool();
         const failure = new NangoError('function_execution_failure', { upstream: 'provider response body' });
         const call = () =>
@@ -387,15 +387,15 @@ describe(`POST ${route}`, () => {
         vi.mocked(Orchestrator.prototype.invokeFunction).mockResolvedValue(Err(failure));
         const first = await call();
         vi.mocked(Orchestrator.prototype.invokeFunction).mockResolvedValue(
-            Ok({ repeated: { status: 'failed', completedAt: '2026-12-09T10:00:00.000Z', error: failure } })
+            Ok({ debounced: { status: 'failed', completedAt: '2026-12-09T10:00:00.000Z', error: failure } })
         );
-        const repeat = await call();
+        const second = await call();
 
         expect(first.res.status).toBe(500);
         isError(first.json);
         expect(first.json.error).not.toHaveProperty('payload');
-        expect(repeat.res.status).toBe(409);
-        expect(repeat.json).toStrictEqual({
+        expect(second.res.status).toBe(409);
+        expect(second.json).toStrictEqual({
             error: {
                 code: 'dedup_key_already_used',
                 message: 'This dedup key was already used.',
@@ -404,7 +404,7 @@ describe(`POST ${route}`, () => {
         });
     });
 
-    it('returns for a repeat the same upstream error as the first call of a function got', async () => {
+    it('returns for a deduped call the same upstream error as the first call of a function got', async () => {
         const seed = await seedTool();
         const failure = new NangoError('script_http_error', { message: 'Bad request' }, 424, {
             upstream_response: { status: 400, body: { reason: 'invalid' } }
@@ -415,16 +415,16 @@ describe(`POST ${route}`, () => {
         vi.mocked(Orchestrator.prototype.invokeFunction).mockResolvedValue(Err(failure));
         const first = await call();
         vi.mocked(Orchestrator.prototype.invokeFunction).mockResolvedValue(
-            Ok({ repeated: { status: 'failed', completedAt: '2026-12-09T10:00:00.000Z', error: failure } })
+            Ok({ debounced: { status: 'failed', completedAt: '2026-12-09T10:00:00.000Z', error: failure } })
         );
-        const repeat = await call();
+        const second = await call();
 
         expect(first.res.status).toBe(424);
         expect(first.json).toStrictEqual({
             error: { code: 'script_http_error', payload: { message: 'Bad request' }, upstream: { status: 400, body: { reason: 'invalid' } } }
         });
-        expect(repeat.res.status).toBe(409);
-        expect(repeat.json).toStrictEqual({
+        expect(second.res.status).toBe(409);
+        expect(second.json).toStrictEqual({
             error: {
                 code: 'dedup_key_already_used',
                 message: 'This dedup key was already used.',
@@ -433,7 +433,7 @@ describe(`POST ${route}`, () => {
         });
     });
 
-    it('returns for a repeat the same error as the failed first call of a fallback action got', async () => {
+    it('returns for a deduped call the same error as the failed first call of a fallback action got', async () => {
         const seed = await seedTool();
         await seedAction(seed);
         await db.knex('function_configs').where({ id: seed.fn.config.id }).update({ deleted_at: new Date() });
@@ -444,18 +444,18 @@ describe(`POST ${route}`, () => {
         vi.mocked(Orchestrator.prototype.triggerAction).mockResolvedValue(Err(failure));
         const first = await call();
         vi.mocked(Orchestrator.prototype.triggerAction).mockResolvedValue(
-            Ok({ repeated: { status: 'failed', completedAt: '2026-12-09T10:00:00.000Z', error: failure } })
+            Ok({ debounced: { status: 'failed', completedAt: '2026-12-09T10:00:00.000Z', error: failure } })
         );
-        const repeat = await call();
+        const second = await call();
 
         expect(first.res.status).toBe(500);
         isError(first.json);
-        expect(repeat.res.status).toBe(409);
-        expect(repeat.json).toMatchObject({ error: { original: { status: 'failed', error: first.json.error } } });
-        expect((repeat.json as { error: { original: { error: unknown } } }).error.original.error).toStrictEqual(first.json.error);
+        expect(second.res.status).toBe(409);
+        expect(second.json).toMatchObject({ error: { original: { status: 'failed', error: first.json.error } } });
+        expect((second.json as { error: { original: { error: unknown } } }).error.original.error).toStrictEqual(first.json.error);
     });
 
-    it('sends the usage event for a fallback action that ran, and none for a repeat', async () => {
+    it('sends the usage event for a fallback action that ran, and none for a deduped call', async () => {
         const seed = await seedTool();
         vi.mocked(getFlags().hasCatalogTools).mockResolvedValue(true);
         const publish = vi.spyOn(pubsub.publisher, 'publish').mockResolvedValue(Ok(undefined));
@@ -474,18 +474,18 @@ describe(`POST ${route}`, () => {
         expect(usageEvents()).toBe(1);
 
         vi.mocked(Orchestrator.prototype.triggerAction).mockResolvedValue(
-            Ok({ repeated: { status: 'succeeded', completedAt: '2026-12-09T10:00:00.000Z', output: { deleted: true } } })
+            Ok({ debounced: { status: 'succeeded', completedAt: '2026-12-09T10:00:00.000Z', output: { deleted: true } } })
         );
-        const repeat = await call();
-        expect(repeat.res.status).toBe(409);
+        const second = await call();
+        expect(second.res.status).toBe(409);
         expect(usageEvents()).toBe(1);
     });
 
-    it('sends the dedup key to a fallback action and returns 409 on a repeat', async () => {
+    it('sends the dedup key to a fallback action and returns 409 when the key was already used', async () => {
         const seed = await seedTool();
         vi.mocked(getFlags().hasCatalogTools).mockResolvedValue(true);
         vi.mocked(Orchestrator.prototype.triggerAction).mockResolvedValue(
-            Ok({ repeated: { status: 'succeeded', completedAt: '2026-12-09T10:00:00.000Z', output: { deleted: true } } })
+            Ok({ debounced: { status: 'succeeded', completedAt: '2026-12-09T10:00:00.000Z', output: { deleted: true } } })
         );
         const tool = listCatalogTools('github')[0]!;
         const response = await api.fetch(route, {
