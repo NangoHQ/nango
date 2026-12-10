@@ -32,13 +32,13 @@ describe('queryRunErrorToMcp', () => {
     it('tells the agent which globals exist when it uses a Node or browser one', () => {
         const { code, message } = mapped('script_internal_error', {
             name: 'ReferenceError',
-            message: 'URL is not defined',
-            stacktrace: ['ReferenceError: URL is not defined', 'at eval (inline-github.cjs:2:5)']
+            message: 'Buffer is not defined',
+            stacktrace: ['ReferenceError: Buffer is not defined', 'at eval (inline-github.cjs:2:5)']
         });
 
         expect(code).toBe('code_failed');
         expect(message).toBe(
-            'The code threw ReferenceError at line 2: URL is not defined. Only the language built-ins are available, plus atob, btoa, TextEncoder, TextDecoder, URLSearchParams and a Buffer limited to utf8, base64 and base64url. Fix it and call nango_query_result again.'
+            'The code threw ReferenceError at line 2: Buffer is not defined. Only the language built-ins are available, plus atob and btoa. To decode base64 UTF-8 text, use decodeURIComponent(escape(atob(data))). Fix it and call nango_query_result again.'
         );
     });
 

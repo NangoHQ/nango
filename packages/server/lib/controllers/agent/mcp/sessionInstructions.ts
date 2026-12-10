@@ -72,7 +72,7 @@ ${
 - A result_id works for the rest of the session. To read more of a result, query it again instead of calling the tool again.
 - A result_id is opaque, so pass it exactly as you got it. To get part of a result, slice it in code, never by editing the id.
 - \`result\` is the stored value that \`shape\` describes, not an MCP response, so read its fields directly instead of \`result.content\`.
-- The code is the body of an async function with only the language built-ins and helpers for base64, UTF-8 and query strings. It cannot call APIs or tools.
+- The code is the body of an async function with only the language built-ins plus \`atob\` and \`btoa\`. It cannot call APIs or tools.
 - If the stored result is gone, call the tool that returned it again.`);
     }
 

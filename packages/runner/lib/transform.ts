@@ -4,8 +4,6 @@ import * as vm from 'node:vm';
 import { SDKError } from '@nangohq/runner-sdk';
 import { metrics } from '@nangohq/utils';
 
-import { transformPrelude } from './transformPrelude.js';
-
 import type { CreateAnyResponse } from '@nangohq/runner-sdk';
 
 export class InvalidTransformError extends SDKError {
@@ -39,6 +37,51 @@ function driver(prefix: typeof outcomePrefix): () => string | undefined {
     delete scope['input'];
     delete scope['FinalizationRegistry'];
     delete scope['WeakRef'];
+
+    const base64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+    const invalidCharacter = (message: string): Error => {
+        const error = new Error(message);
+        error.name = 'InvalidCharacterError';
+        return error;
+    };
+    scope['atob'] = function atob(data: unknown): string {
+        let encoded = String(data).replace(/[\t\n\f\r ]/g, '');
+        if (encoded.length % 4 === 0) {
+            encoded = encoded.replace(/={1,2}$/, '');
+        }
+        if (encoded.length % 4 === 1 || /[^A-Za-z0-9+/]/.test(encoded)) {
+            throw invalidCharacter('The string to be decoded is not correctly encoded.');
+        }
+        let decoded = '';
+        let bits = 0;
+        let buffer = 0;
+        for (let i = 0; i < encoded.length; i++) {
+            buffer = (buffer << 6) | base64.indexOf(encoded.charAt(i));
+            bits += 6;
+            if (bits >= 8) {
+                bits -= 8;
+                decoded += String.fromCharCode((buffer >> bits) & 0xff);
+                buffer &= (1 << bits) - 1;
+            }
+        }
+        return decoded;
+    };
+    scope['btoa'] = function btoa(data: unknown): string {
+        const str = String(data);
+        for (let i = 0; i < str.length; i++) {
+            if (str.charCodeAt(i) > 0xff) {
+                throw invalidCharacter('Invalid character');
+            }
+        }
+        let encoded = '';
+        for (let i = 0; i < str.length; i += 3) {
+            const n = (str.charCodeAt(i) << 16) | ((str.charCodeAt(i + 1) || 0) << 8) | (str.charCodeAt(i + 2) || 0);
+            encoded += base64.charAt((n >> 18) & 63) + base64.charAt((n >> 12) & 63);
+            encoded += i + 1 < str.length ? base64.charAt((n >> 6) & 63) : '=';
+            encoded += i + 2 < str.length ? base64.charAt(n & 63) : '=';
+        }
+        return encoded;
+    };
 
     let outcome: string | undefined;
     const text = (value: unknown): string | undefined => (typeof value === 'string' ? value : undefined);
@@ -79,8 +122,6 @@ function driver(prefix: typeof outcomePrefix): () => string | undefined {
     return () => outcome;
 }
 
-const preludeScript = new vm.Script(transformPrelude, { filename: 'nango-query-helpers.js' });
-
 const driverScript = new vm.Script(`'use strict';\n(${driver.toString()})(${JSON.stringify(outcomePrefix)})`);
 
 // The code is an async function body. It reads the invocation input as `result` and its return value is the output.
@@ -108,7 +149,6 @@ export function compileTransform({
     const runOnce = (input: unknown): unknown => {
         const sandbox = Object.create(null) as Record<string, unknown>;
         const context = vm.createContext(sandbox, { codeGeneration: { strings: false, wasm: false }, microtaskMode: 'afterEvaluate' });
-        preludeScript.runInContext(context);
         sandbox['input'] = JSON.stringify(input ?? null);
         sandbox['run'] = script.runInContext(context);
 
