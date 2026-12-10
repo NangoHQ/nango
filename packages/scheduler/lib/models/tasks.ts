@@ -330,6 +330,7 @@ async function claimDebounceKey(
             if (holder) {
                 return Ok({ claimed: false, holder: DbTask.from(holder) });
             }
+            // Unlikely but needed: the cleaning daemon deletes old tasks on its own retention, so a key can outlive its task. There is then nothing to return and the key is taken over.
         }
 
         await trx.from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE).where('key', debounce.key).update({ task_id: taskId, expires_at: expiresAtSql });
