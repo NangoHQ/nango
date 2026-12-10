@@ -58,7 +58,7 @@ import type { AxiosInstance, AxiosRequestConfig, AxiosResponse, InternalAxiosReq
 export const prodHost = 'https://api.nango.dev';
 
 /**
- * Returns the first call that used the dedup key when `err` is the 409 that `callTool` fails with when the dedup key was already used.
+ * Returns the first call that used the dedup key, when `err` is the 409 that `callTool` fails with because the key was already used.
  * Returns null for any other error.
  */
 export function getDedupKeyOriginalCall(err: unknown): DedupKeyOriginalCall | null {
