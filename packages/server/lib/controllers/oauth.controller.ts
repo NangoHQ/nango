@@ -64,7 +64,8 @@ import {
     getConnectionMetadataFromCallbackRequest,
     mergeIntegrationConfigIntoConnectionConfig,
     missesInterpolationParam,
-    missesInterpolationParamInObject
+    missesInterpolationParamInObject,
+    withMcpAuthorizationParams
 } from '../utils/utils.js';
 import * as WSErrBuilder from '../utils/web-socket-error.js';
 
@@ -352,6 +353,7 @@ class OAuthController {
                     req,
                     res,
                     connectionConfig,
+                    authorizationParams,
                     callbackUrl,
                     environment,
                     logCtx
@@ -1078,6 +1080,7 @@ class OAuthController {
         req,
         res,
         connectionConfig,
+        authorizationParams,
         callbackUrl,
         environment,
         logCtx
@@ -1088,6 +1091,7 @@ class OAuthController {
         req: Request;
         res: Response;
         connectionConfig: Record<string, string>;
+        authorizationParams: Record<string, string | undefined>;
         callbackUrl: string;
         environment: DBEnvironment;
         logCtx: LogContext;
@@ -1172,6 +1176,8 @@ class OAuthController {
                 ...(resource && { resource })
             });
 
+            const authorizationUrl = withMcpAuthorizationParams(authResult.authorizationUrl, authorizationParams);
+
             session.connectionConfig = {
                 ...session.connectionConfig,
                 oauth_metadata: JSON.stringify(metadata),
@@ -1184,7 +1190,7 @@ class OAuthController {
             await oAuthSessionService.create(session);
 
             void logCtx.info('Redirecting to authorization URL', {
-                authorizationUrl: authResult.authorizationUrl.href,
+                authorizationUrl: authorizationUrl.href,
                 providerConfigKey,
                 connectionId,
                 scopes: scopes || ''
@@ -1196,7 +1202,7 @@ class OAuthController {
                 httpOnly: true,
                 sameSite: req.secure ? 'none' : 'lax'
             });
-            res.redirect(authResult.authorizationUrl.href);
+            res.redirect(authorizationUrl.href);
         } catch (err) {
             const prettyError = stringifyError(err, { pretty: true });
 
