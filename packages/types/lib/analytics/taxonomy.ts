@@ -63,6 +63,7 @@ export interface AnalyticsActions {
     view: 'A page or item was seen';
     add: 'Something was added to an existing thing';
     invite: 'Someone was invited';
+    claim: 'Someone took ownership of something created for them';
     update: 'Something changed';
     delete: 'Something was destroyed';
     remove: 'Something was taken out of an existing thing, not destroyed';

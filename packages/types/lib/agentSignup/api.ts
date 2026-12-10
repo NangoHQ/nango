@@ -1,5 +1,6 @@
+import type { SignupAcquisition } from '../account/acquisition.js';
 import type { ApiEndpoint, ApiError } from '../api.js';
-import type { NoAudit } from '../audit-trail/event.js';
+import type { AuditPolicy, NoAudit } from '../audit-trail/event.js';
 
 export type PostAgentSignup = ApiEndpoint<{
     Audit: NoAudit<'no actor, the claim is audited as a signup'>;
@@ -16,6 +17,57 @@ export type PostAgentSignup = ApiEndpoint<{
             api_key: { secret: string; expires_at: string };
             claim: { url: string; expires_at: string };
             instructions: string;
+        };
+    };
+}>;
+
+export type AgentSignupClaimState = 'unclaimed' | 'expired' | 'claimed';
+
+/**
+ * Returns the state of the agent signup claim, the account UUID, and the creation and expiration dates.
+ * POST instead of GET because the claim token is sensitive information, sent in the body.
+ */
+export type PostAgentSignupClaimInfo = ApiEndpoint<{
+    Audit: NoAudit<'non-auditable'>;
+    Method: 'POST';
+    Path: '/api/v1/agent-signup/claim-info';
+    Body: {
+        claim_token: string;
+    };
+    Error: ApiError<'not_found'>;
+    Success: {
+        data: {
+            state: AgentSignupClaimState;
+            account: { uuid: string };
+            created_at: string;
+            expires_at: string;
+        };
+    };
+}>;
+
+export type PostAgentSignupClaim = ApiEndpoint<{
+    Audit: AuditPolicy<'app_auth', 'signup', 'account'>;
+    Method: 'POST';
+    Path: '/api/v1/agent-signup/claim';
+    Body: {
+        claim_token: string;
+        email: string;
+        name: string;
+        password: string;
+        acquisition?: SignupAcquisition | undefined;
+    };
+    Error:
+        | ApiError<'invalid_claim_token'>
+        | ApiError<'claim_expired'>
+        | ApiError<'already_claimed'>
+        | ApiError<'disposable_email'>
+        | ApiError<'email_not_verified'>
+        | ApiError<'user_already_exists'>
+        | ApiError<'error_creating_user'>;
+    Success: {
+        data: {
+            uuid: string;
+            verified: false;
         };
     };
 }>;

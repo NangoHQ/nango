@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { userService } from '@nangohq/shared';
+import db from '@nangohq/database';
+import { agentSignupService, userService } from '@nangohq/shared';
 import { nanoid } from '@nangohq/utils';
 
 import { runServer } from '../../../utils/tests.js';
@@ -60,6 +61,23 @@ describe(`POST ${confirmEmailRoute}`, () => {
 
         const signedInUser = await userService.getUserById(user.id, true);
         expect(signedInUser?.account_discovery_pending).toBe(true);
+    });
+
+    it('does not send a user who claimed an agent account to account discovery', async () => {
+        const { claimToken } = (await agentSignupService.createAgentSignup(db.knex, { agentName: null })).unwrap();
+        const email = `${nanoid().toLowerCase()}@example.com`;
+        const password = 'aZ1-foobar!?';
+        const claimRes = await api.fetch('/api/v1/agent-signup/claim', { method: 'POST', body: { claim_token: claimToken, email, name: 'Ada', password } });
+        expect(claimRes.res.status).toBe(200);
+        const user = await userService.getUserByEmail(email);
+
+        const { res } = await api.fetch(confirmEmailRoute, { method: 'POST', body: { token: user!.email_verification_token! } });
+
+        expect(res.status).toBe(200);
+        expect((await userService.getUserById(user!.id, true))?.account_discovery_pending).toBe(false);
+        const signinRes = await api.fetch(signinRoute, { method: 'POST', body: { email, password } });
+        expect(signinRes.res.status).toBe(200);
+        expect(signinRes.json).not.toMatchObject({ url: '/onboarding/account-discovery' });
     });
 
     it('does not verify an expired token', async () => {

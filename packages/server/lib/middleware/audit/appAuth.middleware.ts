@@ -13,6 +13,7 @@ import type {
     DBUser,
     Endpoint,
     GetManagedCallback,
+    PostAgentSignupClaim,
     PostLogout,
     PostManagedEmailVerification,
     PostSignin,
@@ -173,6 +174,8 @@ export const auditAuthLogin = auditAuth<PostSignin>('login', principalFromBodyEm
 export const auditAuthLogout = auditAuth<PostLogout>('logout', principalFromSessionUser);
 
 export const auditAuthSignup = auditAuth<PostSignup>('signup', principalFromBodyEmail);
+
+export const auditAuthAgentSignupClaim = auditAuth<PostAgentSignupClaim>('signup', principalFromBodyEmail);
 
 export const auditAppAuthPasswordChanged = auditable<PutUserPassword>({
     policy: Audit.auditable({ resource: 'app_auth', action: 'password_changed', scope: 'account' }),

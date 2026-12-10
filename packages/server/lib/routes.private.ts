@@ -47,6 +47,8 @@ import { getAgentGettingStarted } from './controllers/v1/agentGettingStarted/get
 import { postAgentGettingStartedDismiss } from './controllers/v1/agentGettingStarted/postAgentGettingStartedDismiss.js';
 import { postAgentGettingStartedRestart } from './controllers/v1/agentGettingStarted/postAgentGettingStartedRestart.js';
 import { postAgentPlaygroundChat } from './controllers/v1/agentPlayground/postChat.js';
+import { postAgentSignupClaim } from './controllers/v1/agentSignup/postClaim.js';
+import { postAgentSignupClaimInfo } from './controllers/v1/agentSignup/postClaimInfo.js';
 import { getAuditTrail } from './controllers/v1/audit-trail/getAuditTrail.js';
 import { getAuditTrailExport } from './controllers/v1/audit-trail/getAuditTrailExport.js';
 import { postInternalConnectSessions } from './controllers/v1/connect/sessions/postConnectSessions.js';
@@ -147,6 +149,7 @@ import {
     auditApiKeysCredentialsRead,
     auditApiKeyUpdated,
     auditAppAuthPasswordChanged,
+    auditAuthAgentSignupClaim,
     auditAuthLogin,
     auditAuthLogout,
     auditAuthManagedCallback,
@@ -258,6 +261,8 @@ if (flagHasAuth) {
     web.route('/account/email/:uuid').get(rateLimiterMiddleware, getEmailByUuid);
     web.route('/account/email/expired-token/:token').get(rateLimiterMiddleware, getEmailByExpiredToken);
     web.route('/account/verify/code').post(rateLimiterMiddleware, confirmEmail);
+    web.route('/agent-signup/claim-info').post(rateLimiterMiddleware, postAgentSignupClaimInfo);
+    web.route('/agent-signup/claim').post(rateLimiterMiddleware, auditAuthAgentSignupClaim, postAgentSignupClaim);
 }
 
 if (flagHasManagedAuth) {

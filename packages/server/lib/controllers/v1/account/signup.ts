@@ -1,29 +1,20 @@
-import crypto from 'crypto';
-
 import * as z from 'zod';
 
 import db from '@nangohq/database';
-import { acceptInvitation, accountService, getInvitation, pbkdf2, userService, validateInvitation } from '@nangohq/shared';
-import { flagHasUsage, PBKDF2_ITERATIONS, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
+import { acceptInvitation, accountService, getInvitation, userService, validateInvitation } from '@nangohq/shared';
+import { flagHasUsage, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
 import { envs } from '../../../env.js';
 import { sendVerificationEmail } from '../../../helpers/email.js';
 import { identifyAccountMembership } from '../../../services/accountAnalytics.service.js';
 import { asyncWrapper } from '../../../utils/asyncWrapper.js';
 import { linkNewTeamToBilling } from '../../../utils/billing.js';
-import { isDisposableEmail } from '../../../utils/disposableEmail.js';
+import { getNewUserEmailError } from '../../../utils/newUser.js';
+import { hashPassword, passwordSchema } from '../../../utils/password.js';
 import { signupAcquisitionSchema } from '../../../utils/signupAcquisition.js';
 import { signupAdvertisingFromRequest } from '../../../utils/signupAdvertising.js';
 
 import type { DBTeam, PostSignup, Role } from '@nangohq/types';
-
-export const passwordSchema = z
-    .string()
-    .min(12)
-    .max(64)
-    .refine((value) => {
-        return value.match(/[A-Z]+/) && value.match(/[0-9]/) && value.match(/[^a-zA-Z0-9]/);
-    }, 'Password should be least 12 characters with uppercase, a number and a special character');
 
 const validation = z
     .object({
@@ -53,29 +44,9 @@ export const signup = asyncWrapper<PostSignup>(async (req, res) => {
 
     const { email, password, name, token, foundUs, acquisition }: PostSignup['Body'] = val.data;
 
-    // Before the user lookup, so an unverified disposable signup can't get a fresh verification email.
-    if (!token && envs.AUTH_ALLOW_SIGNUP && isDisposableEmail(email)) {
-        res.status(400).send({ error: { code: 'disposable_email', message: 'Please sign up with a permanent email address.' } });
-        return;
-    }
-
-    const existingUser = await userService.getUserByEmail(email);
-    if (existingUser) {
-        if (!existingUser.email_verified) {
-            res.status(400).send({
-                error: {
-                    code: 'email_not_verified',
-                    message: 'A user already exists with this email address but the address is not verified.'
-                }
-            });
-        } else {
-            res.status(400).send({
-                error: {
-                    code: 'user_already_exists',
-                    message: 'User with this email already exists'
-                }
-            });
-        }
+    const emailError = await getNewUserEmailError(email, { rejectDisposable: !token && envs.AUTH_ALLOW_SIGNUP });
+    if (emailError) {
+        res.status(400).send(emailError);
         return;
     }
 
@@ -114,8 +85,7 @@ export const signup = asyncWrapper<PostSignup>(async (req, res) => {
     }
 
     // Create user
-    const salt = crypto.randomBytes(16).toString('base64');
-    const hashedPassword = (await pbkdf2(password, salt, PBKDF2_ITERATIONS, 32, 'sha256')).toString('base64');
+    const { hashedPassword, salt } = await hashPassword(password);
     const user = await userService.createUser({
         email,
         name,

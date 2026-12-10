@@ -599,6 +599,12 @@ export const analyticsEventCatalogue = defineCatalogue({
         fires: 'After an agent creates an account through agent signup',
         properties: z.object({ agent_name: z.string().optional() })
     },
+    'auth:agent_signup_claim': {
+        surface: 'server',
+        insight: 'How many agent-created accounts their users claim, which agents they came from, and how: the last step of the agent signup funnel',
+        fires: 'After a user claims an account an agent created',
+        properties: z.object({ agent_name: z.string().optional(), method: z.enum(['password', 'google']) })
+    },
     'auth:user_create': {
         surface: 'server',
         insight: 'How many users join each week, and how: password or Google, new account or invite',
