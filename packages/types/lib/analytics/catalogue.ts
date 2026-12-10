@@ -35,6 +35,11 @@ const agentSession = {
     is_playground: z.boolean()
 };
 
+// Set when the agent ran a meta tool through nango_execute instead of calling it directly.
+const calledThrough = {
+    called_through: z.literal('nango_execute').optional()
+};
+
 const toolCallResult = {
     result_size_bytes: z.number().optional(),
     result_token_estimate: z.number().optional(),
@@ -736,6 +741,7 @@ export const analyticsEventCatalogue = defineCatalogue({
             ...storedResult,
             tool_name: z.string().optional(),
             meta_tool: stringOf<AgentSessionMetaTool>().optional(),
+            ...calledThrough,
             is_pinned: z.boolean().optional(),
             integration_id: z.string().optional(),
             provider: z.string().optional(),
@@ -763,6 +769,7 @@ export const analyticsEventCatalogue = defineCatalogue({
         properties: z.object({
             ...agentSession,
             meta_tool: z.literal('nango_proxy'),
+            ...calledThrough,
             ...outcome,
             ...toolCallResult,
             ...storedResult,
@@ -784,6 +791,7 @@ export const analyticsEventCatalogue = defineCatalogue({
         properties: z.object({
             ...agentSession,
             meta_tool: z.literal('nango_tool_search'),
+            ...calledThrough,
             ...outcome,
             ...toolCallResult,
             query: z.string().optional(),
