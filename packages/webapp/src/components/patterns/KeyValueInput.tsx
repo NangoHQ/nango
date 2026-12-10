@@ -171,7 +171,7 @@ export const KeyValueInput: React.FC<KeyValueInputProps> = ({
     return (
         <div className="flex flex-col gap-2">
             {columnLabels && pairs.length > 0 && (
-                <div className="flex gap-2 type-label-xs uppercase text-text-muted">
+                <div className="flex gap-2 type-label-caps text-text-muted">
                     <span className="flex-1">{columnLabels[0]}</span>
                     <span className="flex-1">{columnLabels[1]}</span>
                     <span className="w-7 shrink-0" aria-hidden />

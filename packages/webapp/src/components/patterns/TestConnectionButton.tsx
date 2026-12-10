@@ -79,9 +79,7 @@ export const TestConnectionButton: React.FC<TestConnectionButtonProps> = ({ env,
                             <SplitButtonMenuTrigger label="Your test connections" />
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="min-w-80 p-1.5">
-                            <DropdownMenuLabel className="px-2.5 pt-1.5 pb-1 type-label-xs uppercase tracking-wide text-text-tertiary">
-                                Your test connections
-                            </DropdownMenuLabel>
+                            <DropdownMenuLabel className="px-2.5 pt-1.5 pb-1 type-label-caps text-text-tertiary">Your test connections</DropdownMenuLabel>
                             {connections.map((connection) => (
                                 <DropdownMenuItem
                                     key={connection.id}

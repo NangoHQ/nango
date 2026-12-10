@@ -51,7 +51,7 @@ export const FunctionList: React.FC<FunctionListProps> = ({ title, columns = [],
 );
 
 const ColumnHead: React.FC<{ className?: string | undefined; children: string }> = ({ className, children }) => (
-    <th className={cn('px-3 py-2 text-left type-label-xs uppercase text-text-muted', className)}>{children}</th>
+    <th className={cn('px-3 py-2 text-left type-label-caps text-text-muted', className)}>{children}</th>
 );
 
 interface FunctionListRowProps {

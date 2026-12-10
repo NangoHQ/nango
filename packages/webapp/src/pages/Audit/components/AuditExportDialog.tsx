@@ -117,18 +117,18 @@ export const AuditExportDialog: React.FC<AuditExportDialogProps> = ({ query, sel
                 </DialogHeader>
                 <DialogBody>
                     <dl className="grid grid-cols-[80px_1fr] items-center gap-x-4 gap-y-2 text-body-small-regular">
-                        <dt className="type-label-sm uppercase text-text-muted">{windowField.label}</dt>
+                        <dt className="type-label-caps text-text-muted">{windowField.label}</dt>
                         <dd className="font-code text-text-primary">
                             {windowField.value}
                             {windowField.zone && <span className="text-text-muted"> {windowField.zone}</span>}
                         </dd>
-                        <dt className="type-label-sm uppercase text-text-muted">Resource</dt>
+                        <dt className="type-label-caps text-text-muted">Resource</dt>
                         <dd className="font-code text-text-primary">{resourceSelectionLabel(selection.resources)}</dd>
-                        <dt className="type-label-sm uppercase text-text-muted">Action</dt>
+                        <dt className="type-label-caps text-text-muted">Action</dt>
                         <dd className="font-code text-text-primary">{actionSelectionLabel(selection.actions)}</dd>
                         {total && (
                             <>
-                                <dt className="type-label-sm uppercase text-text-muted">Events</dt>
+                                <dt className="type-label-caps text-text-muted">Events</dt>
                                 <dd className="font-code text-text-primary">
                                     {exportedCount?.toLocaleString()}
                                     {truncates && <span className="text-text-muted"> (max)</span>}
