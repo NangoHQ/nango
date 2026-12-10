@@ -298,63 +298,43 @@ async function insertCandidates(
     }
 }
 
-interface LockedDebounceKey {
-    task_id: string;
-    expired: boolean;
-}
-
-// The debounce key's row stays locked until the surrounding transaction ends, so the caller must insert the task in that same transaction.
+/**
+ * Gives the debounce key to `taskId`, or returns the task that holds it.
+ * - Concurrent calls for the same key wait on the key's row, so only one of them creates a task.
+ *   The row stays locked until the surrounding transaction ends, so the caller must insert the task in that same transaction.
+ * - The cleaning daemon cannot delete the key in the middle of a claim, because one statement inserts the key or locks its row.
+ * - The key is taken over when its TTL has passed, or when its task was deleted and there is nothing left to return.
+ */
 async function claimDebounceKey(
     trx: knex.Knex,
     { debounce, taskId }: { debounce: TaskDebounceOptions; taskId: string }
 ): Promise<Result<{ claimed: true } | { claimed: false; holder: Task }>> {
     try {
-        const claim = { task_id: taskId, expires_at: trx.raw(`NOW() + ? * INTERVAL '1 millisecond'`, [debounce.ttlMs]) };
-
-        const inserted = await trx
-            .from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE)
-            .insert({ key: debounce.key, ...claim })
-            .onConflict('key')
-            .ignore()
-            .returning('key');
-        if (inserted.length > 0) {
-            return Ok({ claimed: true });
-        }
-
-        // The row lock serializes calls for the same key. The task is read afterwards, in its own statement, so that it sees what the previous call committed.
-        const { rows } = await trx.raw<{ rows: LockedDebounceKey[] }>(
-            `SELECT task_id, expires_at < NOW() AS expired FROM ${DEBOUNCE_KEYS_TABLE} WHERE key = ? FOR UPDATE`,
-            [debounce.key]
+        const expiresAt = trx.raw(`NOW() + ? * INTERVAL '1 millisecond'`, [debounce.ttlMs]);
+        const {
+            rows: [current]
+        } = await trx.raw<{ rows: [{ task_id: string; expired: boolean }] }>(
+            `INSERT INTO ${DEBOUNCE_KEYS_TABLE} (key, task_id, expires_at)
+            VALUES (?, ?, ?)
+            ON CONFLICT (key) DO UPDATE SET key = EXCLUDED.key
+            RETURNING task_id, expires_at < NOW() AS expired`,
+            [debounce.key, taskId, expiresAt]
         );
-        // No row means the cleaning daemon deleted the debounce key between the two statements above. This is rare, so the extra statement almost never runs.
-        const current = rows[0] ?? (await insertOrLockDebounceKey(trx, { debounce, taskId }));
         if (current.task_id === taskId) {
             return Ok({ claimed: true });
         }
 
-        // The debounce key is taken over when its TTL has passed, or when its task was deleted and there is nothing left to return.
+        // Read in its own statement, after the wait on the row, so that it sees the task the previous call committed.
         const [holder] = await trx.from<DBTask>(TASKS_TABLE).where('id', current.task_id).select<DBTask[]>('*');
         if (holder && !current.expired) {
             return Ok({ claimed: false, holder: DbTask.from(holder) });
         }
 
-        await trx.from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE).where('key', debounce.key).update(claim);
+        await trx.from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE).where('key', debounce.key).update({ task_id: taskId, expires_at: expiresAt });
         return Ok({ claimed: true });
     } catch (err) {
         return Err(new Error(`Error claiming debounce key '${debounce.key}': ${stringifyError(err)}`));
     }
-}
-
-// In one statement, either inserts the debounce key for `taskId` or locks the row that already has it, so the row cannot be deleted in between.
-async function insertOrLockDebounceKey(trx: knex.Knex, { debounce, taskId }: { debounce: TaskDebounceOptions; taskId: string }): Promise<LockedDebounceKey> {
-    const { rows } = await trx.raw<{ rows: [LockedDebounceKey] }>(
-        `INSERT INTO ${DEBOUNCE_KEYS_TABLE} (key, task_id, expires_at)
-        VALUES (?, ?, NOW() + ? * INTERVAL '1 millisecond')
-        ON CONFLICT (key) DO UPDATE SET key = EXCLUDED.key
-        RETURNING task_id, expires_at < NOW() AS expired`,
-        [debounce.key, taskId, debounce.ttlMs]
-    );
-    return rows[0];
 }
 
 function isTasksUniqueNameViolation(err: unknown): boolean {

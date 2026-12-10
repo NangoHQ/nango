@@ -627,18 +627,18 @@ describe('Scheduler', () => {
             }
         });
 
-        it('should take the key when it is deleted between the ignored insert and the locked read', async () => {
+        it('should take the key when the cleanup deletes it while the claim waits on its row', async () => {
             const key = nanoid();
             const groupKey = nanoid();
             await dbClient.db
                 .from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE)
                 .insert({ key, task_id: '00000000-0000-0000-0000-000000000000', expires_at: new Date(Date.now() - 60_000) });
-            // The row lock makes the claim's locked read wait for the delete, whichever of the two reaches Postgres first.
+            // The row lock makes the claim wait for the delete, whichever of the two reaches Postgres first.
             const deleter = await dbClient.db.transaction();
             await deleter.from(DEBOUNCE_KEYS_TABLE).where('key', key).forUpdate();
             let deleted: Promise<void> | undefined;
-            const deleteOnLockedRead = ({ sql }: { sql: string }) => {
-                if (!deleted && sql.includes(DEBOUNCE_KEYS_TABLE) && sql.includes('FOR UPDATE')) {
+            const deleteOnClaim = ({ sql }: { sql: string }) => {
+                if (!deleted && sql.includes(DEBOUNCE_KEYS_TABLE) && sql.includes('ON CONFLICT')) {
                     deleted = deleter
                         .from(DEBOUNCE_KEYS_TABLE)
                         .where('key', key)
@@ -648,7 +648,7 @@ describe('Scheduler', () => {
                         });
                 }
             };
-            dbClient.db.on('query', deleteOnLockedRead);
+            dbClient.db.on('query', deleteOnClaim);
 
             try {
                 const res = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
@@ -660,7 +660,7 @@ describe('Scheduler', () => {
                 expect(await tasksInGroup(groupKey)).toHaveLength(1);
                 expect((await debounceKey(key))?.task_id).toBe(res.task.id);
             } finally {
-                dbClient.db.off('query', deleteOnLockedRead);
+                dbClient.db.off('query', deleteOnClaim);
                 if (!deleted) {
                     await deleter.rollback();
                 }
