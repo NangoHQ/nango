@@ -31,6 +31,8 @@ function shouldRetry(error: unknown, response?: Response): boolean {
 
 export interface HttpFetchOptions extends RequestInit {
     userAgent?: string;
+    // Statuses the caller expects and logs itself
+    expectedStatuses?: number[];
 }
 
 export interface BackoffOptions {
@@ -40,7 +42,7 @@ export interface BackoffOptions {
 }
 
 export async function httpFetch(url: string | URL, options?: HttpFetchOptions, backoffOptions?: BackoffOptions): Promise<Response> {
-    const { userAgent, ...requestInit } = options ?? {};
+    const { userAgent, expectedStatuses, ...requestInit } = options ?? {};
 
     const method = requestInit.method || 'GET';
 
@@ -71,7 +73,7 @@ export async function httpFetch(url: string | URL, options?: HttpFetchOptions, b
                 });
             }
 
-            if (!res.ok && res.status !== 409) {
+            if (!res.ok && !expectedStatuses?.includes(res.status)) {
                 logger.error(`${method} ${url.toString()} -> ${res.status} ${res.statusText}`);
             }
 

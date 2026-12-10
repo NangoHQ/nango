@@ -82,6 +82,18 @@ describe('Runner client', () => {
         }
     });
 
+    it('should acknowledge a repeated start of a task it is already running, without a conflict', async () => {
+        const slowCode = `exports.default = async (nango) => { await new Promise((resolve) => setTimeout(resolve, 5000)); return []; }`;
+        const props = { ...nangoProps, syncId: 'repeat-sync-id' };
+        await expect(client.start.mutate({ taskId: 'repeat-task', nangoProps: props, code: slowCode })).resolves.toEqual(true);
+
+        try {
+            await expect(client.start.mutate({ taskId: 'repeat-task', nangoProps: props, code: slowCode })).resolves.toEqual(true);
+        } finally {
+            await client.abort.mutate({ taskId: 'repeat-task' });
+        }
+    });
+
     it('should reuse connections across clients', async () => {
         const before = connectionCount;
 

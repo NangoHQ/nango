@@ -15,7 +15,7 @@ import {
 
 import { abort } from './abort.js';
 import { jobsClient } from './clients/jobs.js';
-import { PersistClient, SYNC_CONFLICT_ERROR_MESSAGE } from './clients/persist.js';
+import { PersistClient, SYNC_CONFLICT_ERROR_MESSAGE, SYNC_CONFLICT_SAME_TASK_ERROR_MESSAGE } from './clients/persist.js';
 import { abortCheckIntervalMs, envs, heartbeatIntervalMs } from './env.js';
 import { exec } from './exec.js';
 import { logger } from './logger.js';
@@ -105,6 +105,12 @@ function startProcedure() {
                 input: codeParams
             });
 
+            // A repeated start of a task this runner is already running: it's running, so don't start it again
+            if (usage.isTracked(taskId)) {
+                logger.warning('Task is already running, ignoring repeated start', { taskId });
+                return true;
+            }
+
             const persistClient = distributedCoordination ? new PersistClient(nangoProps) : undefined;
 
             // The update to sync tracking is atomic, so we can safely try to track and if it fails, we know there is a conflicting sync
@@ -113,6 +119,10 @@ function startProcedure() {
             } catch (err) {
                 if (err instanceof Error && err.message === SYNC_CONFLICT_ERROR_MESSAGE) {
                     throw new TRPCError({ code: 'CONFLICT', message: SYNC_CONFLICT_ERROR_MESSAGE });
+                }
+                // Another runner is already running this task
+                if (err instanceof Error && err.message === SYNC_CONFLICT_SAME_TASK_ERROR_MESSAGE) {
+                    return true;
                 }
                 throw err;
             }
@@ -175,6 +185,8 @@ function startProcedure() {
                     const telemetryBag = execRes.isErr() ? execRes.error.telemetryBag : execRes.value.telemetryBag;
                     telemetryBag.durationMs = Date.now() - startTime;
                     const checkpoints = execRes.isErr() ? execRes.error.checkpoints : execRes.value.checkpoints;
+                    // Release before reporting: an interrupted sync's next run starts as soon as jobs gets the result
+                    await usage.releaseConflict(taskId);
                     const putRes = await jobsClient.putTask({
                         taskId,
                         nangoProps,

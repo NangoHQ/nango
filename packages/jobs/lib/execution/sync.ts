@@ -43,7 +43,7 @@ import { abortTaskWithId } from './operations/abort.js';
 import { startScript } from './operations/start.js';
 import { setTaskFailed, setTaskSuccess } from './operations/state.js';
 
-import type { LogContextOrigin } from '@nangohq/logs';
+import type { LogContext, LogContextOrigin } from '@nangohq/logs';
 import type { TaskSync, TaskSyncAbort } from '@nangohq/nango-orchestrator';
 import type { Config, Job } from '@nangohq/shared';
 import type {
@@ -245,11 +245,7 @@ export async function startSync(task: TaskSync, startScriptFn = startScript): Pr
 
         if (res.isErr()) {
             if (res.error instanceof SyncConflictError) {
-                metrics.increment(metrics.Types.JOBS_SYNC_SKIPPED_CONFLICT, 1, { accountId: team.id, environmentId: environment.id });
-                await updateSyncJobStatus(syncJob.id, SyncStatus.STOPPED);
-                void logCtx.warn('Skipped: another run of this sync is still in progress on this connection.', { taskId: task.id });
-                await logCtx.cancel();
-                await setTaskSuccess({ taskId: task.id, output: { skipped: 'sync_conflict' } });
+                await skipConflictingSync({ taskId: task.id, syncJobId: syncJob.id, logCtx, accountId: team.id, environmentId: environment.id });
                 return Ok(nangoProps);
             }
             throw res.error;
@@ -658,6 +654,40 @@ export async function handleSyncSuccess({
             functionRuntime
         });
     }
+}
+
+/** Skips a run whose sync is already running. No onFailure, so no failure webhook. */
+async function skipConflictingSync({
+    taskId,
+    syncJobId,
+    logCtx,
+    accountId,
+    environmentId
+}: {
+    taskId: string;
+    syncJobId: number | undefined;
+    logCtx: LogContext;
+    accountId: number;
+    environmentId: number;
+}): Promise<void> {
+    metrics.increment(metrics.Types.JOBS_SYNC_SKIPPED_CONFLICT, 1, { accountId, environmentId });
+    if (syncJobId) {
+        await updateSyncJobStatus(syncJobId, SyncStatus.STOPPED);
+    }
+    void logCtx.warn('Skipped: another run of this sync is still in progress on this connection.', { taskId });
+    await logCtx.cancel();
+    await setTaskSuccess({ taskId, output: { skipped: 'sync_conflict' } });
+}
+
+export async function handleSyncConflict({ taskId, nangoProps }: { taskId: string; nangoProps: NangoProps }): Promise<void> {
+    const logCtx = logContextGetter.get({ id: nangoProps.activityLogId, accountId: nangoProps.team.id });
+    await skipConflictingSync({
+        taskId,
+        syncJobId: nangoProps.syncJobId,
+        logCtx,
+        accountId: nangoProps.team.id,
+        environmentId: nangoProps.environmentId
+    });
 }
 
 export async function handleSyncError({

@@ -3,7 +3,7 @@ import os from 'os';
 
 import { metrics } from '@nangohq/utils';
 
-import { PersistClient, SYNC_CONFLICT_ERROR_MESSAGE } from './clients/persist.js';
+import { PersistClient, SYNC_CONFLICT_ERROR_MESSAGE, SYNC_CONFLICT_SAME_TASK_ERROR_MESSAGE } from './clients/persist.js';
 import { envs, syncConflictTtlMs } from './env.js';
 import { idle } from './idle.js';
 import { logger } from './logger.js';
@@ -15,6 +15,8 @@ const regexRunnerUrl = /^http:\/\/(production|staging)-runner-account-(\d+|defau
 interface TrackedTask {
     nangoProps: NangoProps;
     persistClient?: PersistClient;
+    // Set once the conflict lock is released, so the heartbeat doesn't take it again
+    conflictReleased?: boolean;
 }
 
 interface LocalConflictEntry {
@@ -84,7 +86,7 @@ export class RunnerMonitor {
 
     async trackForConflicts(taskId: string, opts = { refresh: false }): Promise<void> {
         const entry = this.tracked.get(taskId);
-        if (!entry) {
+        if (!entry || entry.conflictReleased) {
             return;
         }
         const { nangoProps, persistClient } = entry;
@@ -97,6 +99,7 @@ export class RunnerMonitor {
                 environmentId: nangoProps.environmentId,
                 scriptType: nangoProps.scriptType,
                 syncId: nangoProps.syncId,
+                taskId,
                 refresh: opts.refresh,
                 ttlMs: this.conflictTtlMs()
             });
@@ -113,6 +116,10 @@ export class RunnerMonitor {
                     logger.warning('Sync is already running, conflict detected', context);
                     throw new Error(SYNC_CONFLICT_ERROR_MESSAGE);
                 }
+                if (res.error.message === SYNC_CONFLICT_SAME_TASK_ERROR_MESSAGE) {
+                    logger.warning('Task is already running, ignoring repeated start', context);
+                    throw new Error(SYNC_CONFLICT_SAME_TASK_ERROR_MESSAGE);
+                }
                 logger.error('Failed to track sync for conflicts', { ...context, error: res.error });
                 throw res.error;
             }
@@ -120,6 +127,10 @@ export class RunnerMonitor {
         }
 
         this.acquireLocalConflict(nangoProps, opts.refresh);
+    }
+
+    isTracked(taskId: string): boolean {
+        return this.tracked.has(taskId);
     }
 
     async track(nangoProps: NangoProps, taskId: string, opts?: { persistClient?: PersistClient }): Promise<void> {
@@ -136,22 +147,33 @@ export class RunnerMonitor {
         this.lastIdleTrackingDate = Date.now();
     }
 
-    async untrack(taskId: string): Promise<void> {
+    /** Releases the conflict lock, once. Called before reporting the result so a follow-up run can start. */
+    async releaseConflict(taskId: string): Promise<void> {
         const entry = this.tracked.get(taskId);
-        if (entry && entry.nangoProps.scriptType === 'sync' && entry.nangoProps.syncId) {
-            if (entry.persistClient) {
-                const res = await entry.persistClient.deleteSyncConflict({
-                    environmentId: entry.nangoProps.environmentId,
-                    scriptType: entry.nangoProps.scriptType,
-                    syncId: entry.nangoProps.syncId
-                });
-                if (res.isErr()) {
-                    logger.error('Failed to untrack sync', { error: res.error });
-                }
-            } else {
-                this.releaseLocalConflict(entry.nangoProps);
-            }
+        if (!entry || entry.conflictReleased) {
+            return;
         }
+        entry.conflictReleased = true;
+        if (entry.nangoProps.scriptType !== 'sync' || !entry.nangoProps.syncId) {
+            return;
+        }
+        if (entry.persistClient) {
+            const res = await entry.persistClient.deleteSyncConflict({
+                environmentId: entry.nangoProps.environmentId,
+                scriptType: entry.nangoProps.scriptType,
+                syncId: entry.nangoProps.syncId,
+                taskId
+            });
+            if (res.isErr()) {
+                logger.error('Failed to untrack sync', { error: res.error });
+            }
+        } else {
+            this.releaseLocalConflict(entry.nangoProps);
+        }
+    }
+
+    async untrack(taskId: string): Promise<void> {
+        await this.releaseConflict(taskId);
         this.tracked.delete(taskId);
     }
 

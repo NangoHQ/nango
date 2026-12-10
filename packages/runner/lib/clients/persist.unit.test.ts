@@ -252,3 +252,80 @@ describe('PersistClient.deleteHardAllRecords', () => {
         expect(res.isErr() && res.error.message).toContain('stream ended without a terminal line');
     });
 });
+
+describe('PersistClient sync conflict lock', () => {
+    const lock = { environmentId: 1, scriptType: 'sync' as const, syncId: 'sync-1', taskId: 'task-1' };
+    const jsonResponse = (status: number, body?: unknown) => new Response(body === undefined ? null : JSON.stringify(body), { status });
+    const sentBody = (fetchMock: ReturnType<typeof vi.fn>, call: number) =>
+        JSON.parse(fetchMock.mock.calls[call]?.[1]?.body as string) as Record<string, unknown>;
+
+    it('sends the task holding the lock', async () => {
+        const fetchMock = vi.fn().mockResolvedValue(jsonResponse(204));
+        vi.stubGlobal('fetch', fetchMock);
+
+        const res = await new PersistClient({ secretKey: 'secret' }).putSyncConflict({ ...lock, ttlMs: 1000 });
+
+        expect(res.isOk()).toBe(true);
+        expect(fetchMock).toHaveBeenCalledTimes(1);
+        expect(sentBody(fetchMock, 0)).toMatchObject({ taskId: 'task-1' });
+    });
+
+    it('resends without taskId when an older persist rejects it, then stops sending it', async () => {
+        const fetchMock = vi
+            .fn()
+            .mockResolvedValueOnce(jsonResponse(400, { error: { code: 'invalid_request' } }))
+            .mockResolvedValueOnce(jsonResponse(204))
+            .mockResolvedValueOnce(jsonResponse(204));
+        vi.stubGlobal('fetch', fetchMock);
+        const client = new PersistClient({ secretKey: 'secret' });
+
+        expect((await client.putSyncConflict({ ...lock, ttlMs: 1000 })).isOk()).toBe(true);
+        expect((await client.deleteSyncConflict(lock)).isOk()).toBe(true);
+
+        expect(fetchMock).toHaveBeenCalledTimes(3);
+        expect(sentBody(fetchMock, 1)).not.toHaveProperty('taskId');
+        expect(sentBody(fetchMock, 2)).not.toHaveProperty('taskId');
+    });
+
+    it('recognises a lock already held by the same task', async () => {
+        vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse(409, { error: { code: 'sync_conflict_same_task' } })));
+
+        const res = await new PersistClient({ secretKey: 'secret' }).putSyncConflict({ ...lock, ttlMs: 1000 });
+
+        expect(res.isErr() && res.error.message).toBe('Sync conflict lock held by the same task');
+    });
+
+    it('does not resend on a conflict', async () => {
+        const fetchMock = vi.fn().mockResolvedValue(jsonResponse(409, { error: { code: 'sync_conflict' } }));
+        vi.stubGlobal('fetch', fetchMock);
+
+        const res = await new PersistClient({ secretKey: 'secret' }).putSyncConflict({ ...lock, ttlMs: 1000 });
+
+        expect(res.isErr() && res.error.message).toBe('Conflicting sync detected');
+        expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+
+    it('sends taskId again once the fallback has expired', async () => {
+        vi.useFakeTimers({ toFake: ['Date'] });
+        const fetchMock = vi
+            .fn()
+            .mockResolvedValueOnce(jsonResponse(400, { error: { code: 'invalid_request' } }))
+            .mockResolvedValueOnce(jsonResponse(204))
+            .mockResolvedValueOnce(jsonResponse(204));
+        vi.stubGlobal('fetch', fetchMock);
+        const client = new PersistClient({ secretKey: 'secret' });
+
+        try {
+            // Past any fallback window an earlier test opened: the fallback is process-wide
+            vi.advanceTimersByTime(5 * 60 * 1000 + 1);
+            await client.putSyncConflict({ ...lock, ttlMs: 1000 });
+            expect(sentBody(fetchMock, 1)).not.toHaveProperty('taskId');
+            vi.advanceTimersByTime(5 * 60 * 1000 + 1);
+            await client.putSyncConflict({ ...lock, ttlMs: 1000 });
+
+            expect(sentBody(fetchMock, 2)).toMatchObject({ taskId: 'task-1' });
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+});

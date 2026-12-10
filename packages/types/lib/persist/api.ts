@@ -125,10 +125,11 @@ export type PutSyncConflict = Endpoint<{
     Body: {
         scriptType: 'sync';
         syncId: string;
+        taskId?: string | undefined;
         refresh?: boolean;
         ttlMs: number;
     };
-    Error: ApiError<'sync_conflict' | 'put_sync_conflict_failed'>;
+    Error: ApiError<'sync_conflict' | 'sync_conflict_same_task' | 'put_sync_conflict_failed'>;
     Success: never;
 }>;
 
@@ -141,6 +142,7 @@ export type DeleteSyncConflict = Endpoint<{
     Body: {
         scriptType: 'sync';
         syncId: string;
+        taskId?: string | undefined;
     };
     Error: ApiError<'delete_sync_conflict_failed'>;
     Success: never;

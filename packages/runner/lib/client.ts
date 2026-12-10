@@ -61,7 +61,7 @@ export function getRunnerClient(url: string, httpOpts: RunnerHttpOpts, auth?: Ru
     });
 }
 
-// The runner refuses to start a sync with CONFLICT when another run of the same sync holds the conflict lock
+// The runner answers CONFLICT when another run of the sync holds the lock
 export function isSyncConflictError(err: unknown): boolean {
     return err instanceof TRPCClientError && (err.data as { code?: string } | undefined)?.code === 'CONFLICT';
 }

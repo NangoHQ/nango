@@ -19,13 +19,17 @@ const validate = validateRequest<PutSyncConflict>({
 const handler = async (_req: EndpointRequest, res: EndpointResponse<PutSyncConflict, AuthLocals>) => {
     const {
         parsedParams: { environmentId },
-        parsedBody: { scriptType, syncId, refresh, ttlMs }
+        parsedBody: { scriptType, syncId, taskId, refresh, ttlMs }
     } = res.locals;
 
-    const result = await coordination.acquireSyncConflict({ environmentId, scriptType, syncId, refresh: refresh ?? false, ttlMs });
+    const result = await coordination.acquireSyncConflict({ environmentId, scriptType, syncId, taskId, refresh: refresh ?? false, ttlMs });
     if (result.isErr()) {
-        if (result.error.message === 'Conflicting sync detected') {
+        if (result.error.message === coordination.SYNC_CONFLICT_ERROR_MESSAGE) {
             res.status(409).json({ error: { code: 'sync_conflict', message: result.error.message } });
+            return;
+        }
+        if (result.error.message === coordination.SYNC_CONFLICT_SAME_TASK_ERROR_MESSAGE) {
+            res.status(409).json({ error: { code: 'sync_conflict_same_task', message: result.error.message } });
             return;
         }
         logger.error('Failed to acquire sync conflict', { environmentId, scriptType, syncId, error: result.error });

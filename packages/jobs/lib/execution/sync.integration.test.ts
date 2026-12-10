@@ -4,9 +4,11 @@ import { multipleMigrations } from '@nangohq/database';
 import { format as recordsFormatter, records as recordsService } from '@nangohq/records';
 import { clearDb as clearRecordsDb } from '@nangohq/records/lib/stores/postgres/tests/helpers.js';
 import { getLatestSyncJob, isSyncJobRunning, seeders, updateSyncJobResult } from '@nangohq/shared';
-import { Ok, stringifyError } from '@nangohq/utils';
+import { Err, Ok, stringifyError } from '@nangohq/utils';
 
+import { orchestratorClient } from '../clients.js';
 import { envs } from '../env.js';
+import { SyncConflictError } from '../runtime/adapter.js';
 import { handleSyncSuccess, startSync } from './sync.js';
 
 import type { TaskAbort, TaskAction, TaskFunction, TaskOnEvent, TaskSync, TaskSyncAbort, TaskWebhook } from '@nangohq/nango-orchestrator';
@@ -184,36 +186,7 @@ const runJob = async (
     syncConfig: DBSyncConfig,
     softDelete: boolean
 ): Promise<SyncResult> => {
-    const task: TaskSync = {
-        id: 'task-id',
-        name: 'task-name',
-        syncId: sync.id,
-        syncName: sync.name,
-        syncVariant: 'base',
-        groupKey: 'group-key',
-        groupMaxConcurrency: 0,
-        retryKey: 'retry-key',
-        attempt: 1,
-        attemptMax: 1,
-        state: 'CREATED',
-        debug: false,
-        connection: {
-            id: connection.id,
-            environment_id: connection.environment_id,
-            provider_config_key: connection.provider_config_key,
-            connection_id: connection.connection_id
-        },
-        ownerKey: null,
-        heartbeatTimeoutSecs: 30,
-        emptyCache: false,
-        isSync: (): this is TaskSync => true,
-        isWebhook: (): this is TaskWebhook => false,
-        isAction: (): this is TaskAction => false,
-        isOnEvent: (): this is TaskOnEvent => false,
-        isSyncAbort: (): this is TaskSyncAbort => false,
-        isAbort: (): this is TaskAbort => false,
-        isFunction: (): this is TaskFunction => false
-    };
+    const task = buildSyncTask(connection, sync);
     const nangoProps = await startSync(task, mockStartScript);
     if (nangoProps.isErr()) {
         throw new Error(`failed to start sync: ${stringifyError(nangoProps.error)}`);
@@ -383,3 +356,58 @@ async function seeds(records: UnencryptedRecordData[], trackDeletes: boolean) {
         records: formattedRecords.value
     };
 }
+
+function buildSyncTask(connection: ConnectionJobs, sync: Sync): TaskSync {
+    return {
+        id: 'task-id',
+        name: 'task-name',
+        syncId: sync.id,
+        syncName: sync.name,
+        syncVariant: 'base',
+        groupKey: 'group-key',
+        groupMaxConcurrency: 0,
+        retryKey: 'retry-key',
+        attempt: 1,
+        attemptMax: 1,
+        state: 'CREATED',
+        debug: false,
+        connection: {
+            id: connection.id,
+            environment_id: connection.environment_id,
+            provider_config_key: connection.provider_config_key,
+            connection_id: connection.connection_id
+        },
+        ownerKey: null,
+        heartbeatTimeoutSecs: 30,
+        emptyCache: false,
+        isSync: (): this is TaskSync => true,
+        isWebhook: (): this is TaskWebhook => false,
+        isAction: (): this is TaskAction => false,
+        isOnEvent: (): this is TaskOnEvent => false,
+        isSyncAbort: (): this is TaskSyncAbort => false,
+        isAbort: (): this is TaskAbort => false,
+        isFunction: (): this is TaskFunction => false
+    };
+}
+
+describe('Running sync when another run holds the conflict lock', () => {
+    beforeAll(async () => {
+        await initDb();
+    });
+
+    it('skips the run instead of failing it', async () => {
+        const { connection, sync } = await populateRecords([], false);
+        const succeed = vi.spyOn(orchestratorClient, 'succeed').mockResolvedValue(Ok({} as never));
+        const failed = vi.spyOn(orchestratorClient, 'failed');
+
+        const res = await startSync(buildSyncTask(connection, sync), () => Promise.resolve(Err(new SyncConflictError())));
+
+        expect(res.isOk()).toBe(true);
+        expect(succeed).toHaveBeenCalledWith(expect.objectContaining({ taskId: 'task-id', output: { skipped: 'sync_conflict' } }));
+        expect(failed).not.toHaveBeenCalled();
+        expect((await getLatestSyncJob(sync.id))?.status).toBe('STOPPED');
+
+        succeed.mockRestore();
+        failed.mockRestore();
+    });
+});
