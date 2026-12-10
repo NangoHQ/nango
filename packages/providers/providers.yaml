@@ -5421,6 +5421,7 @@ azure-devops:
 
 azure-devops-oauth:
     display_name: Azure DevOps (OAuth)
+    nango_managed_app: false
     categories:
         - dev-tools
     alias: microsoft
