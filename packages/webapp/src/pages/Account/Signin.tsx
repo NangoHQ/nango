@@ -66,11 +66,14 @@ export const Signin: React.FC = () => {
     const [isStartingSso, setIsStartingSso] = useState(false);
 
     const continueWithSso = async () => {
+        if (!ssoOrganization) {
+            return;
+        }
         setServerErrorMessage('');
         setIsStartingSso(true);
         const res = await apiFetch('/api/v1/account/managed/signup', {
             method: 'POST',
-            body: JSON.stringify({ organizationId: ssoOrganization ?? undefined } satisfies PostManagedSignup['Body'])
+            body: JSON.stringify({ organizationId: ssoOrganization } satisfies PostManagedSignup['Body'])
         }).catch(() => null);
         if (res?.status === 200) {
             window.location.href = ((await res.json()) as PostManagedSignup['Success']).data.url;

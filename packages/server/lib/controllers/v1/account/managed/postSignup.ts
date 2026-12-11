@@ -10,19 +10,16 @@ import { buildManagedAuthContinuation, managedAuthCallbackUrl, startManagedAuthL
 
 import type { PostManagedSignup } from '@nangohq/types';
 
-const validation = z
-    .object({
-        provider: z.enum(['GoogleOAuth']).optional(),
-        organizationId: z
-            .string()
-            .regex(/^org_[A-Za-z0-9]{1,64}$/)
-            .optional(),
-        token: z.string().uuid().optional(),
-        returnTo: z.string().max(1024).optional(),
-        acquisition: signupAcquisitionSchema
-    })
-    .strict()
-    .refine((body) => !body.provider !== !body.organizationId, { message: 'Pass either provider or organizationId' });
+const shared = {
+    token: z.string().uuid().optional(),
+    returnTo: z.string().max(1024).optional(),
+    acquisition: signupAcquisitionSchema
+};
+
+const validation = z.union([
+    z.object({ provider: z.literal('GoogleOAuth'), ...shared }).strict(),
+    z.object({ organizationId: z.string().regex(/^org_[A-Za-z0-9]{1,64}$/), ...shared }).strict()
+]);
 
 export const postManagedSignup = asyncWrapper<PostManagedSignup>(async (req, res) => {
     const emptyQuery = requireEmptyQuery(req);
@@ -55,7 +52,7 @@ export const postManagedSignup = asyncWrapper<PostManagedSignup>(async (req, res
     const workos = getWorkOSClient();
     const oAuthUrl = workos.userManagement.getAuthorizationUrl({
         clientId: process.env['WORKOS_CLIENT_ID'] || '',
-        ...(body.organizationId ? { organizationId: body.organizationId } : { provider: 'GoogleOAuth' }),
+        ...('organizationId' in body && body.organizationId ? { organizationId: body.organizationId } : { provider: 'GoogleOAuth' }),
         redirectUri: managedAuthCallbackUrl,
         state: nonce
     });
