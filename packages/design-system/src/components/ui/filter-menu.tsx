@@ -366,9 +366,13 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
                                     // `autoHighlight` misses rows that arrive after typing stops, as server search results do,
                                     // and lands on a parent listed only for its matching children.
                                     if (e.key === 'Enter' && (!highlighted.current || !navigatedSinceTyping.current) && search.trim()) {
-                                        const first = rows.find(
-                                            (r) => (!query || matches(r.option, query)) && (!maxed || checkState(r.option.value) !== 'unchecked')
-                                        )?.option.value;
+                                        // At the limit, typing then Enter more likely means "add" than "untick the ticked match".
+                                        if (maxed) {
+                                            e.preventDefault();
+                                            e.preventBaseUIHandler();
+                                            return;
+                                        }
+                                        const first = rows.find((r) => !query || matches(r.option, query))?.option.value;
                                         if (first || loading) {
                                             e.preventDefault();
                                             e.preventBaseUIHandler();
