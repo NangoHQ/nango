@@ -32595,7 +32595,7 @@ optimoroute:
             type: string
             title: API Key
             description: Your OptimoRoute Web service API key.
-            pattern: '^[A-Za-z0-9]{43}$'
+            pattern: '^[A-Za-z0-9_-]{43}$'
             example: Hq7v****************Rk2m
             doc_section: '#step-1-enable-the-web-service-api'
 
