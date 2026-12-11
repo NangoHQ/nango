@@ -1,0 +1,66 @@
+---
+title: 'Braintrust - How do I link my account?'
+sidebarTitle: 'Braintrust'
+---
+
+## Overview
+
+To authenticate with Braintrust, you need:
+
+1. **Data plane region** — the Braintrust API host for your organization.
+2. **API Key** — a Braintrust API key or service token.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A Braintrust account. The Starter plan is free, no credit card required. You can [sign up here](https://www.braintrust.dev/signup).
+
+### Step 1: Find your data plane region
+
+1. Sign in to [Braintrust](https://www.braintrust.dev/app).
+2. Go to **Settings** > [**Data plane**](https://www.braintrust.dev/app/~/configuration/data-plane) to see your organization's region and API URL.
+3. Select the value that matches your API URL:
+
+| Region | API URL | Value to select |
+|--------|---------|-----------------|
+| US | `https://api.braintrust.dev` | `api.braintrust.dev` |
+| EU | `https://api-eu.braintrust.dev` | `api-eu.braintrust.dev` |
+
+The region is set when the organization is created and can't be changed. See [Organizations](https://docs.braintrust.dev/admin/organizations) for details.
+
+### Step 2: Create an API key or service token
+
+An API key acts with the permissions of the user who created it. A service token acts with the permissions of a service account; organization owners can create one. Both work with this integration.
+
+**API key**
+
+1. Go to **Settings** > [**API keys**](https://www.braintrust.dev/app/~/configuration/api-keys) and click **+ API key**.
+
+<img src="/api-integrations/braintrust/api_keys_page.png" alt="API keys page in Braintrust settings with the + API key button"/>
+
+2. Enter a name for the key and choose an expiration. It defaults to one year and can't be changed after creation. Click **Create**.
+
+<img src="/api-integrations/braintrust/create_api_key_dialog.png" alt="Create new API key dialog in Braintrust with the name, expiration and Create button"/>
+
+3. Copy the key right away. It starts with `sk-` and won't be shown again.
+
+<img src="/api-integrations/braintrust/api_key_created.png" alt="API key created dialog in Braintrust with the copy button"/>
+
+**Service token**
+
+1. Go to **Settings** > **Service tokens** and click **+ Service token**.
+2. Name the service account, assign its permission groups, name the token, choose an expiration and click **Create**.
+3. Copy the token right away. It starts with `bt-st-` and won't be shown again.
+
+<img src="/api-integrations/braintrust/service_token_created.png" alt="Service token created dialog in Braintrust with the copy button"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Braintrust.
+2. Select your **Data plane region** and enter your **API Key** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/braintrust/form.png" alt="Braintrust connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Braintrust.
