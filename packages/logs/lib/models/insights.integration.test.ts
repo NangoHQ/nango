@@ -13,7 +13,7 @@ const environment = { id: 8765, name: 'dev' };
 const day = 86400 * 1000;
 const now = Date.now();
 
-function op(data: Partial<OperationRowInsert> & { createdAt: Date }, env = environment) {
+function op(data: Omit<Partial<OperationRowInsert>, 'createdAt'> & { createdAt: Date }, env = environment) {
     const { createdAt, ...rest } = data;
     return createOperation(
         getFormattedOperation({ operation: { type: 'sync', action: 'run' }, ...rest, createdAt: createdAt.toISOString() }, { account, environment: env })
