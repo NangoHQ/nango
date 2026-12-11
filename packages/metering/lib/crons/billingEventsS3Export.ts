@@ -32,6 +32,7 @@ export interface MetricSpec {
     eventName:
         | 'proxy'
         | 'function_executions'
+        | 'tool_calls'
         | 'data_transfer'
         | 'webhook_forwards'
         | 'billable_actions'
@@ -76,6 +77,23 @@ export const METRICS: MetricSpec[] = [
                 ) AS properties
             FROM ${database}.daily_function_executions_v2
             WHERE day = toDate('${day}')
+            GROUP BY account_id, day
+        `
+    },
+    {
+        eventName: 'tool_calls',
+        // Runs of actions and functions, successful or not. Every deployed function is a
+        // tool today, so `function` only holds on-demand calls: from the API, MCP, agent
+        // sessions (including `inline` query runs) and the dashboard. A webhook, scheduled
+        // or event-triggered function would also be recorded as `function`; separating
+        // those needs a column for what started the run.
+        select: (day, database) => `
+            SELECT
+                account_id, day,
+                map('count', toFloat64(SUM(value))) AS properties
+            FROM ${database}.daily_function_executions_v2
+            WHERE day = toDate('${day}')
+              AND function_type IN ('action', 'function')
             GROUP BY account_id, day
         `
     },

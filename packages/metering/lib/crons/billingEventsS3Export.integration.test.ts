@@ -116,6 +116,30 @@ const functionExecutionsFixtures: ClickhouseRawUsageEvent[] = genN({
     attributes: { telemetryBag: { durationMs: 1200, customLogs: 5, proxyCalls: 1, memoryGb: 2 } }
 });
 
+// Seeded on their own day so they don't change the function_executions totals above.
+//   account 1: 3 actions (1 failed) + 2 functions + 1 inline function → counted (6)
+//              4 syncs + 1 webhook + 1 on-event → excluded
+//   account 2: syncs only → no row
+//   account 3: 2 functions → counted (2)
+const toolCallsDay = '2026-05-08';
+const toolCallsFixtures: ClickhouseRawUsageEvent[] = [
+    ...genN({ n: 2, day: toolCallsDay, type: 'usage.function_executions', accountId: 1, attributes: { type: 'action', functionName: 'createIssue' } }),
+    ...genN({
+        n: 1,
+        day: toolCallsDay,
+        type: 'usage.function_executions',
+        accountId: 1,
+        attributes: { type: 'action', functionName: 'createIssue', success: false }
+    }),
+    ...genN({ n: 2, day: toolCallsDay, type: 'usage.function_executions', accountId: 1, attributes: { type: 'function', functionName: 'listIssues' } }),
+    ...genN({ n: 1, day: toolCallsDay, type: 'usage.function_executions', accountId: 1, attributes: { type: 'function', functionName: 'inline' } }),
+    ...genN({ n: 4, day: toolCallsDay, type: 'usage.function_executions', accountId: 1, attributes: { type: 'sync' } }),
+    ...genN({ n: 1, day: toolCallsDay, type: 'usage.function_executions', accountId: 1, attributes: { type: 'webhook' } }),
+    ...genN({ n: 1, day: toolCallsDay, type: 'usage.function_executions', accountId: 1, attributes: { type: 'on-event' } }),
+    ...genN({ n: 3, day: toolCallsDay, type: 'usage.function_executions', accountId: 2, attributes: { type: 'sync' } }),
+    ...genN({ n: 2, day: toolCallsDay, type: 'usage.function_executions', accountId: 3, attributes: { type: 'function', functionName: 'listIssues' } })
+];
+
 const webhookForwardsFixtures: ClickhouseRawUsageEvent[] = genN({ n: 8, day: targetDay, type: 'usage.webhook_forward', accountId: 1 });
 
 const billableActionsFixtures: ClickhouseRawUsageEvent[] = genN({
@@ -231,6 +255,7 @@ describe('billingEventsS3Export', () => {
         clickhouse.addRaw([
             ...proxyFixtures,
             ...functionExecutionsFixtures,
+            ...toolCallsFixtures,
             ...webhookForwardsFixtures,
             ...billableActionsFixtures,
             ...marFixtures,
@@ -286,6 +311,30 @@ describe('billingEventsS3Export', () => {
                     'telemetry.customLogs': 20,
                     'telemetry.compute': 9600
                 }
+            });
+        });
+    });
+
+    // Counter over actions and functions only, failed runs and inline included.
+    // See toolCallsFixtures for the breakdown.
+    describe('tool_calls', () => {
+        it('counts action and function runs per account, excluding other function types', async () => {
+            const { rows } = await runExport('tool_calls', toolCallsDay);
+
+            expect(rows).toHaveLength(2);
+            expect(rows).toContainEqual({
+                idempotency_key: `tool_calls:1:${toolCallsDay}`,
+                event_name: 'tool_calls',
+                external_customer_id: '1',
+                timestamp: `${toolCallsDay}T23:59:59.999Z`,
+                properties: { count: 6 }
+            });
+            expect(rows).toContainEqual({
+                idempotency_key: `tool_calls:3:${toolCallsDay}`,
+                event_name: 'tool_calls',
+                external_customer_id: '3',
+                timestamp: `${toolCallsDay}T23:59:59.999Z`,
+                properties: { count: 2 }
             });
         });
     });
