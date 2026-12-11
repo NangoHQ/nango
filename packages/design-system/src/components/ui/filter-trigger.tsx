@@ -16,8 +16,15 @@ export interface FilterTriggerProps extends Omit<ButtonProps, 'children' | 'vari
 export const FilterTrigger = forwardRef<HTMLButtonElement, FilterTriggerProps>(({ label, selectedLabel, count, mono = false, ...props }, ref) => {
     const active = count > 0;
     const showsValue = count === 1 && Boolean(selectedLabel);
+    let accessibleName = label;
+    if (showsValue) {
+        accessibleName = `${label}: ${selectedLabel}`;
+    } else if (count > 1) {
+        accessibleName = `${label}, ${count} selected`;
+    }
     return (
-        <Button ref={ref} variant={active ? 'outline-filled-selected' : 'outline-filled'} size="sm" {...props}>
+        // A filter menu gives its trigger role="combobox", which takes no name from its text.
+        <Button ref={ref} variant={active ? 'outline-filled-selected' : 'outline-filled'} size="sm" aria-label={accessibleName} {...props}>
             <span className={cn(showsValue && 'text-text-secondary')}>{label}</span>
             {showsValue && (
                 <>
