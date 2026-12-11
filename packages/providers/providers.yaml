@@ -18786,6 +18786,7 @@ flatinbox-mcp:
     authorization_url: https://flatinbox.com/api/auth/oauth2/authorize
     token_url: https://flatinbox.com/api/auth/oauth2/token
     registration_url: https://flatinbox.com/api/auth/oauth2/register
+    token_request_auth_method: none
     default_scopes:
         - mail:read
         - mail:draft
