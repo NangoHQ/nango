@@ -257,7 +257,14 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
     };
 
     const loadMoreNearEnd = (el: HTMLDivElement) => {
-        if (hasMore && !loadingMore && onLoadMore && !loadRequested.current && el.scrollHeight - el.scrollTop - el.clientHeight < LOAD_MORE_THRESHOLD_PX) {
+        if (
+            hasMore &&
+            !loading &&
+            !loadingMore &&
+            onLoadMore &&
+            !loadRequested.current &&
+            el.scrollHeight - el.scrollTop - el.clientHeight < LOAD_MORE_THRESHOLD_PX
+        ) {
             loadRequested.current = true;
             requestedAtLength.current = options.length;
             onLoadMore();
@@ -273,7 +280,7 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
         const frame = requestAnimationFrame(() => loadMoreNearEnd(list));
         return () => cancelAnimationFrame(frame);
         // oxlint-disable-next-line react/exhaustive-deps
-    }, [list, rows.length, options.length, hasMore, loadingMore]);
+    }, [list, rows.length, options.length, hasMore, loading, loadingMore]);
 
     const sharedRootProps = {
         items: values,
