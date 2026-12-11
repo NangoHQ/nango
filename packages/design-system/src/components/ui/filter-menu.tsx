@@ -132,7 +132,7 @@ const EmptyState: React.FC<{ loading: boolean; error: boolean; searching: boolea
     if (error) {
         return (
             <div className="flex flex-col items-center gap-1 px-2 py-3 text-ds-xs text-text-muted">
-                <span>Couldn&apos;t load values</span>
+                <span role="status">Couldn&apos;t load values</span>
                 {onRetry && (
                     <LinkButton tone="accent" size="sm" onClick={onRetry}>
                         Try again
@@ -141,7 +141,11 @@ const EmptyState: React.FC<{ loading: boolean; error: boolean; searching: boolea
             </div>
         );
     }
-    return <div className="px-2 py-3 text-center text-ds-xs text-text-muted">{searching ? 'No matches' : 'No values'}</div>;
+    return (
+        <div role="status" className="px-2 py-3 text-center text-ds-xs text-text-muted">
+            {searching ? 'No matches' : 'No values'}
+        </div>
+    );
 };
 
 export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
@@ -294,6 +298,9 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
         }
     };
 
+    // Outside the list: a listbox may hold only options, so a message or button there is never announced.
+    const emptyState = <EmptyState loading={loading} error={error} searching={Boolean(search.trim())} onRetry={onRetry} />;
+
     const content = (
         <>
             {trigger && <Combobox.Trigger render={trigger} />}
@@ -356,9 +363,10 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
                             {loading && <Spinner size="sm" className="text-icon-secondary" />}
                         </div>
                         {maxed && <div className="px-3 py-1.5 text-ds-xs text-text-warning">Up to {max} values</div>}
+                        {rows.length === 0 && emptyState}
                         <Combobox.List
                             ref={onLoadMore ? setList : undefined}
-                            className="min-h-0 flex-1 overflow-y-auto p-1"
+                            className={cn('min-h-0 flex-1 overflow-y-auto p-1', rows.length === 0 && actions.length === 0 && 'p-0')}
                             onScroll={onLoadMore ? (e) => loadMoreNearEnd(e.currentTarget) : undefined}
                         >
                             {rows.map(({ option, depth, expandable }) => {
@@ -422,9 +430,6 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
                                     </Tooltip>
                                 );
                             })}
-                            {(rows.length === 0 || error) && (
-                                <EmptyState loading={loading} error={error} searching={Boolean(search.trim())} onRetry={onRetry} />
-                            )}
                             {loadingMore && rows.length > 0 && (
                                 <div className="flex justify-center py-2">
                                     <Spinner size="sm" className="text-icon-secondary" />
@@ -441,6 +446,7 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
                                 </>
                             )}
                         </Combobox.List>
+                        {rows.length > 0 && error && emptyState}
                         {note && rows.length > 0 && <div className="shrink-0 px-3 pb-1.5 text-ds-xs text-text-muted">{note}</div>}
                         {selected.length > 0 && (
                             <div className="flex shrink-0 items-center justify-between border-t border-border-muted px-2 py-1.5">
