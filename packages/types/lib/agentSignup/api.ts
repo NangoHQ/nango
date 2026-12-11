@@ -2,7 +2,7 @@ import type { ApiEndpoint, ApiError } from '../api.js';
 import type { NoAudit } from '../audit-trail/event.js';
 
 export type PostAgentSignup = ApiEndpoint<{
-    Audit: NoAudit<'no actor: the account has no user until it is claimed, and the claim is audited as a signup'>;
+    Audit: NoAudit<'no actor, the claim is audited as a signup'>;
     Method: 'POST';
     Path: '/agent-signup';
     Body: {
