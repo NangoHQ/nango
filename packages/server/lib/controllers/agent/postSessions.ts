@@ -134,7 +134,8 @@ const metaToolsShape = {
 
 const META_TOOL_NAMES = Object.keys(metaToolsShape);
 
-// Not offered until the feature is ready, so an account without the flag is told it does not exist.
+// Not offered until the feature is ready, so an account without the flag is told it does not exist
+// when it asks to turn it on. Turning it off is accepted, so a session can opt out before the tool ships.
 const QUERY_RESULT_META_TOOL = 'nango_query_result';
 
 /**
@@ -196,9 +197,10 @@ export const postAgentSessions = asyncWrapperWithEnvironment<PostAgentSessions>(
 
     const queryResultAvailable = await getFlags().isAgentSessionRunCodeEnabled(account.uuid);
     const supportedMetaTools = queryResultAvailable ? META_TOOL_NAMES : META_TOOL_NAMES.filter((name) => name !== QUERY_RESULT_META_TOOL);
+    const requestedMetaTools = body.data.meta_tools?.metaTools;
     const unknownMetaTools = [
         ...(body.data.meta_tools?.unknown ?? []),
-        ...(!queryResultAvailable && body.data.meta_tools?.metaTools.nangoQueryResult !== undefined ? [QUERY_RESULT_META_TOOL] : [])
+        ...(!queryResultAvailable && requestedMetaTools?.nangoQueryResult === true ? [QUERY_RESULT_META_TOOL] : [])
     ];
     if (unknownMetaTools.length > 0) {
         res.status(400).send({
@@ -218,7 +220,7 @@ export const postAgentSessions = asyncWrapperWithEnvironment<PostAgentSessions>(
         connections: body.data.tenant.connections,
         toolset: body.data.toolset,
         pinnedTools: body.data.pinned_tools,
-        metaTools: body.data.meta_tools?.metaTools,
+        metaTools: queryResultAvailable ? requestedMetaTools : withoutQueryResult(requestedMetaTools),
         expiresInMs: body.data.expires_in
     };
     const created = await agentSessionCreationService.createAgentSession(params);
@@ -254,4 +256,13 @@ export function expiresInToMs(expiresIn: string): number | null {
     const unitInMs = unit ? EXPIRES_IN_UNITS_IN_MS[unit] : undefined;
 
     return unitInMs ? Number(amount) * unitInMs : null;
+}
+
+function withoutQueryResult(metaTools: Partial<AgentSessionMetaTools> | undefined): Partial<AgentSessionMetaTools> | undefined {
+    if (!metaTools) {
+        return undefined;
+    }
+
+    const { nangoQueryResult: _, ...rest } = metaTools;
+    return rest;
 }

@@ -113,3 +113,7 @@ export { default as namsorCredentialsVerification } from './providers/namsor/cre
 export { default as ilertCredentialsVerification } from './providers/ilert/credentials-verification.js';
 export { default as jinkoCredentialsVerification } from './providers/jinko/credentials-verification.js';
 export { default as archeraPostConnection } from './providers/archera/post-connection.js';
+export { default as cryptolensCredentialsVerification } from './providers/cryptolens/credentials-verification.js';
+export { default as enforcedflowCredentialsVerification } from './providers/enforcedflow/credentials-verification.js';
+export { default as eversignCredentialsVerification } from './providers/eversign/credentials-verification.js';
+export { default as ceramicCredentialsVerification } from './providers/ceramic/credentials-verification.js';
