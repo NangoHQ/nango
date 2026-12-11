@@ -34,10 +34,9 @@ Salesforce is [phasing out Connected Apps](https://help.salesforce.com/s/article
     6. Click **Create**.
   </Step>
   <Step title="Let your site's users authorize the app">
-    1. Go to the app's **Policies** tab and click **Edit**.
-    2. Under **App Policies**, select the profiles or permission sets of the Experience Cloud users who will connect, such as your site's member profile.
-    3. Click **Save**.
-    4. Make sure those profiles or permission sets have the **API Enabled** permission. Without it, users can authorize but API calls fail.
+    1. By default, **Permitted Users** under the app's **OAuth Policies** is set to **All users may self-authorize**. Any site user can then connect after approving the consent screen, and you don't need to change anything.
+    2. To limit who can connect, go to the **Policies** tab and click **Edit**. Under **OAuth Policies**, set **Permitted Users** to **Admin approved users are pre-authorized**, then click **OK** and **Save**. Then click **App Policies**, select the profiles or permission sets of the Experience Cloud users who will connect, such as your site's member profile, and click **Save**.
+    3. Make sure the profiles or permission sets of the users who connect have the **API Enabled** permission. Without it, users can authorize but API calls fail.
   </Step>
   <Step title="Get your credentials">
     1. Go to the **Settings** tab, expand **OAuth Settings**, and click **Consumer Key and Secret**. Verify your identity if prompted.

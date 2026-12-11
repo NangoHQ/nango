@@ -13,6 +13,7 @@ This guide will walk you through generating your encoded JWT within Salesforce.
 ### Prerequisites:
 
 - You must have a Salesforce account with an active Data Cloud subscription.
+- Your Salesforce user must have the **Create, Edit, and Delete External Client Apps** permission.
 
 ### Instructions:
 
@@ -43,7 +44,7 @@ Salesforce is [phasing out Connected Apps](https://help.salesforce.com/s/article
 9. Under **Flow Enablement**, check **Enable JWT Bearer Flow**, then click **Choose File** and upload your certificate (**host.crt**).
 <img src="/api-integrations/salesforce-jwt/enable_jwt.png" />
 10. Click **Create**.
-11. Go to the **Policies** tab and click **Edit**. Under **OAuth Policies**, set **Permitted Users** to **Admin approved users are pre-authorized**, then select the profiles or permission sets of the users the JWT will act on behalf of. Click **Save**.
+11. Go to the **Policies** tab and click **Edit**. Under **OAuth Policies**, set **Permitted Users** to **Admin approved users are pre-authorized**, then click **OK** and **Save**. Then click **App Policies**, select the profiles or permission sets of the users the JWT will act on behalf of, and click **Save**.
 12. Go to the **Settings** tab, expand **OAuth Settings**, and click **Consumer Key and Secret**. Verify your identity if prompted.
 <img src="/api-integrations/salesforce-jwt/client_credentials.png" />
 13. Copy the **Consumer Key**. This is your **client ID**, which you'll use to generate your encoded JWT in the next step.
