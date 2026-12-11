@@ -26,7 +26,13 @@ export interface EnvironmentRole {
  * What a member or invitation may do: one account-wide role, or roles limited to environments.
  * The dashboard only assigns one environment role for now.
  */
-export type UserRole = GlobalRole | [EnvironmentRole, ...EnvironmentRole[]];
+export type UserRole = GlobalRole | EnvironmentRoles;
+
+/** Environment roles as stored: at least one. */
+export type EnvironmentRoles = [EnvironmentRole, ...EnvironmentRole[]];
+
+/** A role the API accepts today: an account-wide role, or exactly one environment role. */
+export type AssignableUserRole = GlobalRole | [EnvironmentRole];
 
 export interface DBUser extends Timestamps {
     id: number;
@@ -45,7 +51,7 @@ export interface DBUser extends Timestamps {
     getting_started_closed: boolean;
     account_discovery_pending: boolean;
     account_invitation_requested_at: Date | null;
-    /** Exactly one of role and environment_roles is set. Read them together with `userRoleFromRow`. */
+    /** Exactly one of role and environment_roles is set. Read them together with `userRoleFromColumns` from `@nangohq/authz`. */
     role: GlobalRole | null;
     environment_roles: EnvironmentRole[] | null;
 }

@@ -1,11 +1,13 @@
 import * as z from 'zod';
 
-import { acceptInvitation, getInvitation, userService, validateInvitation } from '@nangohq/shared';
+import db from '@nangohq/database';
+import { acceptInvitation, accountService, getInvitation, userService, validateInvitation } from '@nangohq/shared';
 import { requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
 import { requireUserRole } from '../../../formatters/user.js';
 import { identifyAccountMembership } from '../../../services/accountAnalytics.service.js';
 import { asyncWrapper } from '../../../utils/asyncWrapper.js';
+import { environmentRolesEnabled } from '../../../utils/rbac.js';
 
 import type { AcceptInvite } from '@nangohq/types';
 
@@ -38,12 +40,18 @@ export const acceptInvite = asyncWrapper<AcceptInvite>(async (req, res) => {
         return;
     }
 
+    const role = requireUserRole(invitation.value);
+    // The invitation may predate the environment roles flag being turned off for the team, so check it again here.
+    if (Array.isArray(role)) {
+        const account = await accountService.getAccountById(db.knex, invitation.value.account_id);
+        if (!account || !(await environmentRolesEnabled(account))) {
+            res.status(403).send({ error: { code: 'feature_disabled', message: 'Environment roles are not available for this team' } });
+            return;
+        }
+    }
+
     await acceptInvitation(data.id);
-    const updated = await userService.update({
-        id: user.id,
-        account_id: invitation.value.account_id,
-        role: requireUserRole(invitation.value)
-    });
+    const updated = await userService.update({ id: user.id, account_id: invitation.value.account_id, role });
     if (!updated) {
         res.status(500).send({ error: { code: 'server_error', message: 'failed to update user team' } });
         return;

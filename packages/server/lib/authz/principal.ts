@@ -3,7 +3,7 @@ import { flagHasPlan, flags } from '@nangohq/utils';
 
 import type { RequestLocals } from '../utils/express.js';
 import type { Grant, Principal, PrincipalSubject, Scope, ScopeSelector, WhereSelector } from '@nangohq/authz';
-import type { ApiKeyPrincipal, DBUser, Role } from '@nangohq/types';
+import type { ApiKeyPrincipal, DBUser } from '@nangohq/types';
 
 function rbacApplies(locals: { plan?: { has_rbac: boolean } | null }): boolean {
     if (!flags.hasAuthRoles) {
@@ -66,11 +66,6 @@ export function buildPrincipal(locals: Partial<RequestLocals>): Principal | null
     }
 
     return null;
-}
-
-/** Administrator grants when RBAC does not apply. */
-export function grantsForRole(role: Role, plan?: { has_rbac: boolean } | null): readonly Grant[] {
-    return ROLES[rbacApplies({ plan: plan ?? null }) ? role : 'administrator'];
 }
 
 /**

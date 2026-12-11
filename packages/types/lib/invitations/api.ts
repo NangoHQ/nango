@@ -2,7 +2,7 @@ import type { ApiEndpoint, ApiError } from '../api.js';
 import type { AuditPolicy } from '../audit-trail/event.js';
 import type { ApiInvitation, ApiTeam } from '../team/api.js';
 import type { ApiUser } from '../user/api.js';
-import type { UserRole } from '../user/db.js';
+import type { AssignableUserRole } from '../user/db.js';
 
 export type PostInvite = ApiEndpoint<{
     Audit: AuditPolicy<'member', 'invited', 'account'>;
@@ -10,7 +10,7 @@ export type PostInvite = ApiEndpoint<{
     Path: '/api/v1/invite';
     Querystring: { env: string };
     /** role: an account-wide role, or a single environment role for now. Defaults to the instance's default role. */
-    Body: { emails: string[]; role?: UserRole | undefined };
+    Body: { emails: string[]; role?: AssignableUserRole | undefined };
     Error: ApiError<'multiple_environment_roles_not_supported' | 'unknown_environment'>;
     Success: {
         data: { invited: string[] };

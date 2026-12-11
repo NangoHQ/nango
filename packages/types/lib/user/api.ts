@@ -44,7 +44,7 @@ export interface ApiUser {
     gettingStartedClosed: boolean;
 }
 
-export type ApiGrant = { can: string[]; where: string[]; within?: string[] };
+export type ApiGrant = { can: string[]; where: string[]; within?: string[][] };
 
 export type ApiUserWithGrants = ApiUser & {
     grants: readonly ApiGrant[];

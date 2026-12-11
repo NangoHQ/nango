@@ -70,7 +70,7 @@ export const getEnvironment = asyncWrapperWithEnvironment<GetEnvironment>(async 
         if (environment.otlp_settings) {
             environment.otlp_settings = {
                 ...environment.otlp_settings,
-                headers: Object.fromEntries(Object.keys(environment.otlp_settings.headers).map((name) => [name, '****']))
+                headers: Object.fromEntries(Object.keys(environment.otlp_settings.headers ?? {}).map((name) => [name, '****']))
             };
         }
     }

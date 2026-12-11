@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { authorize, authorizeIn, issuedGrant, limitToEnvironments, scopeMatches } from './authorize.js';
+import { authorize, authorizeIn, issuedGrant, limitWithin, scopeMatches } from './authorize.js';
 import { ROLES } from './roles.js';
 import { expandIssuable, ISSUABLE_SCOPES, PRIVATE_SCOPES } from './scopes.js';
 import { accountTarget, environmentTarget, isIssuableWhere, ScopeRequiresEnvironmentError, targetForScope, whereContains } from './where.js';
@@ -128,13 +128,19 @@ describe('authorize', () => {
     });
 });
 
-describe('limitToEnvironments', () => {
+describe('limitWithin', () => {
     const otherDev: Target = environmentTarget({ id: 11, account_id: 1, is_production: false });
-    const limited = (grants: Grant[], ids: number[] | null) => principal([...limitToEnvironments(grants, ids)]);
+    const otherProd: Target = environmentTarget({ id: 6, account_id: 1, is_production: true });
+    const limited = (grants: Grant[], ids: number[]) =>
+        principal([
+            ...limitWithin(
+                grants,
+                ids.map((id) => `env:${id}` as const)
+            )
+        ]);
 
-    it('no list, or an empty one, changes nothing', () => {
-        expect(limitToEnvironments(ROLES.development_full_access, null)).toBe(ROLES.development_full_access);
-        expect(limitToEnvironments(ROLES.development_full_access, [])).toBe(ROLES.development_full_access);
+    it('an empty list changes nothing', () => {
+        expect(limitWithin(ROLES.development_full_access, [])).toBe(ROLES.development_full_access);
     });
 
     it('keeps the role inside the listed environments', () => {
@@ -159,10 +165,18 @@ describe('limitToEnvironments', () => {
     });
 
     it('narrows a grant that is already limited, never widens it', () => {
-        const once = limitToEnvironments(ROLES.development_full_access, [9]);
-        const p = principal([...limitToEnvironments(once, [9, 11])]);
+        const once = limitWithin(ROLES.development_full_access, ['env:9']);
+        const p = principal([...limitWithin(once, ['env:9', 'env:11'])]);
         expect(authorize(p, 'environment:connections:read', devEnv)).toBe(true);
         expect(authorize(p, 'environment:connections:read', otherDev)).toBe(false);
+    });
+
+    it('combines a group with a specific environment without losing what they share', () => {
+        const once = limitWithin(ROLES.environment_admin, ['env:production']);
+        const p = principal([...limitWithin(once, ['env:5'])]);
+        expect(authorize(p, 'environment:connections:read', prodEnv)).toBe(true);
+        expect(authorize(p, 'environment:connections:read', otherProd)).toBe(false);
+        expect(authorize(p, 'environment:connections:read', devEnv)).toBe(false);
     });
 
     it('leaves account grants alone', () => {

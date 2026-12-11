@@ -1,9 +1,7 @@
 import { isEnvironmentRole } from './roles.js';
 
 import type { WhereSelector } from './where.js';
-import type { EnvironmentRole, EnvironmentScope, GlobalRole, Role, UserRole } from '@nangohq/types';
-
-export type EnvironmentRoles = Exclude<UserRole, GlobalRole>;
+import type { AssignableUserRole, EnvironmentRole, EnvironmentRoles, EnvironmentScope, GlobalRole, Role, UserRole } from '@nangohq/types';
 
 export function hasEnvironmentRoles(role: UserRole): role is EnvironmentRoles {
     return Array.isArray(role);
@@ -59,7 +57,7 @@ export function toSingleRole(role: UserRole): { role: Role; environments: Enviro
 }
 
 /** Null when an environment role covers no environments, which isn't a role a member can be given. */
-export function fromSingleRole(role: Role, environments: EnvironmentScope): UserRole | null {
+export function fromSingleRole(role: Role, environments: EnvironmentScope): AssignableUserRole | null {
     if (!isEnvironmentRole(role)) {
         return role;
     }

@@ -2,7 +2,7 @@ import type { ApiEndpoint, ApiError, ApiTimestamps } from '../api.js';
 import type { AuditPolicy } from '../audit-trail/event.js';
 import type { DBInvitation } from '../invitations/db.js';
 import type { ApiUser } from '../user/api.js';
-import type { UserRole } from '../user/db.js';
+import type { AssignableUserRole, UserRole } from '../user/db.js';
 import type { DBTeam, DBTeamInternalKeys } from './db.js';
 import type { Merge } from 'type-fest';
 
@@ -58,7 +58,7 @@ export type PatchTeamUser = ApiEndpoint<{
     Querystring: { env: string };
     Params: { id: number };
     /** role: an account-wide role, or a single environment role for now. */
-    Body: { role: UserRole };
+    Body: { role: AssignableUserRole };
     Error: ApiError<'user_not_found'> | ApiError<'forbidden_self_demotion'> | ApiError<'multiple_environment_roles_not_supported' | 'unknown_environment'>;
     Success: {
         data: { success: true };
