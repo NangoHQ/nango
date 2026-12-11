@@ -26740,6 +26740,7 @@ landbot:
         retry:
             after:
                 - 'retry-after'
+    credentials_verification_script: landbotCredentialsVerification
     docs: https://nango.dev/docs/api-integrations/landbot
     docs_connect: https://nango.dev/docs/api-integrations/landbot/connect
     credentials:
@@ -38020,6 +38021,7 @@ rudderstack:
         base_url: https://${connectionConfig.region}
         headers:
             authorization: Bearer ${apiKey}
+    credentials_verification_script: rudderstackCredentialsVerification
     docs: https://nango.dev/docs/api-integrations/rudderstack
     docs_connect: https://nango.dev/docs/api-integrations/rudderstack/connect
     connection_config:
