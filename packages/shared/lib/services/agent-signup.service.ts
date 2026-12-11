@@ -83,9 +83,13 @@ export async function getAgentSignupByClaimToken(db: Knex, claimToken: string): 
  * Returns null when the token is unknown, already claimed or expired, or when the user doesn't belong to the agent's account.
  */
 export async function claimAgentSignup(trx: Knex, { claimToken, userId }: { claimToken: string; userId: number }): Promise<DBAgentSignup | null> {
+    return await claimAgentSignupByHash(trx, { claimTokenHash: hashClaimToken(claimToken), userId });
+}
+
+async function claimAgentSignupByHash(trx: Knex, { claimTokenHash, userId }: { claimTokenHash: string; userId: number }): Promise<DBAgentSignup | null> {
     const [claimed] = await trx<DBAgentSignup>(TABLE)
         .update({ claimed_at: trx.fn.now(), claimed_by_user_id: userId, updated_at: trx.fn.now() })
-        .where({ claim_token_hash: hashClaimToken(claimToken) })
+        .where({ claim_token_hash: claimTokenHash })
         .whereNull('claimed_at')
         .where('expires_at', '>', trx.fn.now())
         .whereExists(
@@ -132,15 +136,12 @@ export interface ClaimedAgentSignup {
  */
 export async function claimAgentSignupWithNewUser(
     db: Knex,
-    { claimToken, user }: { claimToken: string; user: ClaimingUser }
+    { claimTokenHash, user }: { claimTokenHash: string; user: ClaimingUser }
 ): Promise<Result<ClaimedAgentSignup>> {
     try {
         const claimed = await db.transaction(async (trx) => {
             // Locked, so a concurrent claim waits here and then sees this one as claimed.
-            const pending = await trx<DBAgentSignup>(TABLE)
-                .where({ claim_token_hash: hashClaimToken(claimToken) })
-                .forUpdate()
-                .first();
+            const pending = await trx<DBAgentSignup>(TABLE).where({ claim_token_hash: claimTokenHash }).forUpdate().first();
             if (!pending) {
                 throw new AgentSignupClaimError('not_found');
             }
@@ -154,7 +155,7 @@ export async function claimAgentSignupWithNewUser(
                 throw new Error('failed_to_create_user');
             }
 
-            const signup = await claimAgentSignup(trx, { claimToken, userId: createdUser.id });
+            const signup = await claimAgentSignupByHash(trx, { claimTokenHash, userId: createdUser.id });
             if (!signup) {
                 throw new Error('failed_to_claim_agent_signup');
             }
@@ -180,6 +181,6 @@ export async function hasClaimedAgentSignup(db: Knex, userId: number): Promise<b
     return Boolean(signup);
 }
 
-function hashClaimToken(claimToken: string): string {
+export function hashClaimToken(claimToken: string): string {
     return crypto.createHash('sha256').update(claimToken).digest('hex');
 }
