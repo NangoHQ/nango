@@ -8,20 +8,21 @@ import {
     Button,
     DockedPanelLayout,
     DockedPanelMain,
+    FilterMenu,
+    FilterTrigger,
     LinkButton,
     Table,
     TableBody,
     TableCell,
     TableHead,
     TableHeader,
-    TableRow
+    TableRow,
+    toggled
 } from '@nangohq/design-system';
 
 import { NoticePanel } from '@/components/patterns/NoticePanel';
 import { TimeRangePicker } from '@/components/patterns/TimeRangePicker';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { FilterMenu, toggled } from '@/components/ui/FilterMenu';
-import { FilterTrigger } from '@/components/ui/FilterTrigger';
 import { Separator } from '@/components/ui/Separator';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useApiGetAuditTrail } from '@/hooks/useAudit';

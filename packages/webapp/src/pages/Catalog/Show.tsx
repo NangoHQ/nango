@@ -1,16 +1,15 @@
 import Fuse from 'fuse.js';
 import debounce from 'lodash/debounce';
-import { Check, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { parseAsBoolean, parseAsString, parseAsStringLiteral, useQueryState } from 'nuqs';
-import { useDeferredValue, useEffect, useMemo, useRef } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet';
 
-import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@nangohq/design-system';
+import { Button, FilterMenu, Tooltip, TooltipContent, TooltipTrigger } from '@nangohq/design-system';
 
 import { ErrorPageComponent } from '@/components/patterns/ErrorComponent';
 import { SearchField } from '@/components/patterns/SearchField';
 import { CountBadge } from '@/components/ui/CountBadge';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/DropdownMenu';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Switch } from '@/components/ui/Switch';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
@@ -68,6 +67,7 @@ export const CatalogShow: React.FC = () => {
     const [search, setSearch] = useSearchQueryState();
     const [category, setCategory] = useQueryState('category', parseAsString);
     const [instantOnly, setInstantOnly] = useQueryState('instant', parseAsBoolean.withDefault(false));
+    const [sortOpen, setSortOpen] = useState(false);
     const [sort, setSort] = useQueryState('sort', parseAsStringLiteral(['popular', 'alphabetical'] as const).withDefault('popular'));
 
     const debouncedSearch = useDebouncedValue(search);
@@ -191,33 +191,30 @@ export const CatalogShow: React.FC = () => {
                         {isSearching ? (
                             <span className="type-text-regular-sm text-text-muted">Sorted by best match</span>
                         ) : (
-                            <DropdownMenu>
-                                <DropdownMenuTrigger asChild>
-                                    <Button variant="ghost" size="md">
+                            <FilterMenu
+                                mode="single"
+                                label="Sort"
+                                trigger={
+                                    <Button variant="ghost" size="md" aria-label={`Sort: ${SORT_LABELS[sort]}`}>
                                         <span className="text-text-muted">Sort</span>
                                         {SORT_LABELS[sort]}
                                         <ChevronDown />
                                     </Button>
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end" className="w-40">
-                                    {(Object.keys(SORT_LABELS) as CatalogSort[]).map((option) => (
-                                        <DropdownMenuItem
-                                            key={option}
-                                            className="h-7 min-h-7 gap-2 text-body-medium-regular text-text-secondary"
-                                            onSelect={() => {
-                                                if (option === sort) {
-                                                    return;
-                                                }
-                                                void setSort(option === 'alphabetical' ? 'alphabetical' : null);
-                                                trackFilter.sort();
-                                            }}
-                                        >
-                                            {SORT_LABELS[option]}
-                                            {option === sort && <Check className="ml-auto size-3.5 text-text-muted" />}
-                                        </DropdownMenuItem>
-                                    ))}
-                                </DropdownMenuContent>
-                            </DropdownMenu>
+                                }
+                                open={sortOpen}
+                                onOpenChange={setSortOpen}
+                                align="end"
+                                options={(Object.keys(SORT_LABELS) as CatalogSort[]).map((option) => ({ value: option, label: SORT_LABELS[option] }))}
+                                value={sort}
+                                clearable={false}
+                                onValueChange={(option) => {
+                                    if (option === null || option === sort) {
+                                        return;
+                                    }
+                                    void setSort(option === 'alphabetical' ? 'alphabetical' : null);
+                                    trackFilter.sort();
+                                }}
+                            />
                         )}
                         <Tooltip>
                             <TooltipTrigger asChild>

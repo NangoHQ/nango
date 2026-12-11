@@ -1,6 +1,6 @@
 name: Auto-Approve New Provider PRs
 on:
-    pull_request_target:
+    pull_request:
         types: [opened, synchronize, reopened]
         paths:
             - 'packages/providers/providers.yaml'
@@ -15,7 +15,7 @@ concurrency:
     cancel-in-progress: true
 jobs:
     auto-approve:
-        if: github.event_name == 'pull_request_target' || github.event.check_run.app.slug == 'cubic-dev-ai'
+        if: github.event_name == 'pull_request' || github.event.check_run.app.slug == 'cubic-dev-ai'
         runs-on: ubuntu-latest
         steps:
             - name: Find the PR
@@ -45,6 +45,12 @@ jobs:
                           console.log(`Skipped: PR #${number} doesn't change providers.yaml`);
                           return false;
                         }
+                      }
+
+                      // pull_request runs from forks get no secrets, so the app token step would fail
+                      if (pr.head.repo?.full_name !== `${context.repo.owner}/${context.repo.repo}`) {
+                        console.log(`Skipped: PR #${pr.number} comes from a fork`);
+                        return false;
                       }
 
                       core.setOutput('number', pr.number);

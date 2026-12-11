@@ -187,8 +187,8 @@ export function parseNameStatus(output) {
 }
 
 function main() {
-    // PR files are only read with `git show`, never executed, so this is safe to run from the base
-    // branch in a pull_request_target workflow.
+    // PR files are only read with `git show`, never executed, so the check runs on the base
+    // branch's copy of this script.
     const baseSha = process.argv[2];
     const headSha = process.argv[3] ?? 'HEAD';
     if (!baseSha) {

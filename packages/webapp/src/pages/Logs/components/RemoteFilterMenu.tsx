@@ -1,18 +1,19 @@
 import { useMemo, useState } from 'react';
 
-import { FilterMenu, toggled } from '@/components/ui/FilterMenu';
+import { FilterMenu, toggled } from '@nangohq/design-system';
+
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useSearchFilters } from '../../../hooks/useLogs';
 import { useStore } from '../../../store';
 
-import type { FilterMenuProps } from '@/components/ui/FilterMenu';
+import type { FilterMenuMultipleProps } from '@nangohq/design-system';
 import type { SearchFiltersCategory } from '@nangohq/types';
 
 const MAX_VALUES = 20;
 // The `limit` in the server's searchFilters controller; it returns no more than this and doesn't page.
 const SERVER_OPTIONS_LIMIT = 20;
 
-export type RemoteFilterMenuProps = Pick<FilterMenuProps, 'trigger' | 'anchor' | 'open' | 'onOpenChange' | 'side' | 'focusSearchOnOpen' | 'onBack'> & {
+export type RemoteFilterMenuProps = Pick<FilterMenuMultipleProps, 'trigger' | 'anchor' | 'open' | 'onOpenChange' | 'side' | 'focusSearchOnOpen' | 'onBack'> & {
     label: string;
     category: SearchFiltersCategory;
     selected: string[];
