@@ -1,3 +1,16 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-meetings` | Make meeting records and their full detail available as a replicated dataset. A personal connection includes owned and shared meetings with private notes only where permitted; a workspace connection includes workspace meetings without private notes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Make tags owned by or shared with a personal connection available as a replicated dataset, preserving names and shared status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make meeting action items available as a replicated dataset, including completion, due dates, priority, assignee and source meeting. Personal connections include owned and shared tasks; workspace connections include workspace tasks. Requires either Personal or Workspace scope. | [Sync](/guides/syncs/sync-functions) |
+| `delete-meeting` | Permanently delete a meeting and its related data, including summary, transcript and tasks. Personal connections can delete only owned meetings; workspace connections can delete meetings owned by workspace members. | [Tool](/guides/tools/customize-tools) |
+| `get-meeting` | Get a meeting's summary, transcript, participants, action items, tags and calendar context. A personal connection also returns private scratchpad notes for meetings it owns. | [Tool](/guides/tools/customize-tools) |
+| `list-meetings` | List one page of owned and shared meetings, newest start time first, optionally restricted by start-time bounds or tag name. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List all tags owned by or shared with the personal connection, including whether each tag is shared. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List one page of action items extracted from owned and shared meetings, newest creation time first, with completion, meeting and creation-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-workspace-meetings` | List one page of workspace meetings, newest start time first, optionally filtered by recorder email and start-time bounds. Requires a workspace connection created by an administrator. | [Tool](/guides/tools/customize-tools) |
+| `list-workspace-tasks` | List one page of workspace action items, newest creation time first, optionally filtered by recorder email, creation time, completion or meeting. Requires an administrator-created workspace connection. | [Tool](/guides/tools/customize-tools) |
+| `search-meetings` | Find relevant text excerpts in owned and shared meetings using semantic similarity. Returns up to 40 relevance-ranked chunks, not a list of unique meetings. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially update a task's text, completion state or both. Personal connections can update only owned tasks; workspace connections can update tasks owned by current workspace members. | [Tool](/guides/tools/customize-tools) |

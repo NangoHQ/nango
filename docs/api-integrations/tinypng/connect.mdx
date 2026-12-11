@@ -1,0 +1,47 @@
+---
+title: 'TinyPNG - How do I link my account?'
+sidebarTitle: 'TinyPNG'
+---
+
+## Overview
+
+To authenticate with TinyPNG, you need:
+
+1. **API Key** - a key from your TinyPNG (Tinify) API dashboard.
+
+This guide will show you how to create and copy it.
+
+### Prerequisites
+
+- A TinyPNG API account. [Sign up](https://tinypng.com/developers) with your name and email address if you don't have one: the free tier includes 500 compressions each month and needs no payment method.
+
+### Step 1: Create an API key
+
+You can use an existing key, or create a separate key for this connection:
+
+1. Log in to your [API dashboard](https://tinypng.com/dashboard/api). After signing up, click the link in the activation email to log in.
+2. Under **Available API keys**, click **Add API key**.
+
+<img src="/api-integrations/tinypng/api_dashboard_add_key.png" alt="Tinify API dashboard with the Add API key button highlighted"/>
+
+3. Optional: open the new key's **⋮** menu, choose **Rename key**, enter a description (for example, the name of your app) and click **Update**.
+
+<img src="/api-integrations/tinypng/rename_api_key.png" alt="Update description dialog with a key description entered and the Update button highlighted"/>
+
+### Step 2: Copy your API key
+
+In the **Available API keys** list, click the key's value in the **API KEY** column to copy it to your clipboard. Make sure its **Status** is **Active**.
+
+<img src="/api-integrations/tinypng/copy_api_key.png" alt="Available API keys list with the new key's API KEY value highlighted"/>
+
+<Tip>Keep your API Key private and secure.</Tip>
+
+### Step 3: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with TinyPNG.
+2. Paste the key from Step 2 into the **API Key** field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/tinypng/form.png" alt="TinyPNG Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to TinyPNG.

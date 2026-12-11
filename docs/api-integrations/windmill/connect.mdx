@@ -1,0 +1,49 @@
+---
+title: 'Windmill - How do I link my account?'
+sidebarTitle: 'Windmill'
+---
+
+## Overview
+
+To authenticate with Windmill, you need:
+
+1. **Windmill Host** — the host of your Windmill instance.
+2. **User Token** — a Windmill user token.
+
+This guide shows you how to get them.
+
+### Prerequisites
+
+- A Windmill account, on [Windmill cloud](https://app.windmill.dev) or on a self-hosted instance.
+
+### Step 1: Find your Windmill host
+
+Your host is the hostname you open Windmill at. On Windmill cloud it is `app.windmill.dev`. On a self-hosted instance or a dedicated cloud instance, it is your instance's own host, for example `windmill.example.com`. Enter it without `https://` or a path.
+
+### Step 2: Create a user token
+
+1. Sign in to Windmill.
+2. Open **Settings** at the bottom of the left sidebar, then click your username and select **Account settings**.
+
+<img src="/api-integrations/windmill/open_account_settings.png" alt="Windmill sidebar with the Settings menu open and the username entry that opens Account settings"/>
+
+3. In **Tokens**, under **Add a new token**, enter a **Label**, for example `Nango`. Optionally set **Expires in**.
+4. Under **Works in**, choose **One workspace** or **All workspaces (instance-wide)**. Turn on **Workspace admin rights** or **Restrict to specific scopes** only if your integration needs them.
+5. Click **New token**.
+
+<img src="/api-integrations/windmill/create_user_token.png" alt="Windmill Tokens panel with the Label field, the Works in options and the New token button"/>
+
+6. Copy the token under **Token created**. Windmill shows it only once, so copy it now.
+
+<img src="/api-integrations/windmill/user_token_created.png" alt="Windmill Token created box with the copy button"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Windmill.
+2. Enter your host from Step 1 in the **Windmill Host** field.
+3. Paste the token from Step 2 into the **User Token** field.
+4. Click **Connect**. Nango checks the token with your Windmill instance and rejects it if it is wrong.
+
+<img src="/api-integrations/windmill/form.png" alt="Nango Connect UI form with the Windmill Host and User Token fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to Windmill.

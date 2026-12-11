@@ -125,7 +125,6 @@ import { getProviderItem } from './controllers/v1/providers/getProvider.js';
 import { getProvidersList } from './controllers/v1/providers/getProviders.js';
 import { getProviderTemplateCode } from './controllers/v1/providers/providerConfigKey/templates/getCode.js';
 import { getProviderTemplates } from './controllers/v1/providers/providerConfigKey/templates/getTemplates.js';
-import { deleteStripePaymentMethod } from './controllers/v1/stripe/payment_methods/deletePaymentMethod.js';
 import { getStripePaymentMethods } from './controllers/v1/stripe/payment_methods/getPaymentMethods.js';
 import { postStripeCollectPayment } from './controllers/v1/stripe/payment_methods/postCollectPayment.js';
 import { postStripeWebhooks } from './controllers/v1/stripe/postWebhooks.js';
@@ -156,7 +155,6 @@ import {
     auditAuthSignup,
     auditBillingDetailsChanged,
     auditBillingPaymentMethodAdded,
-    auditBillingPaymentMethodRemoved,
     auditBillingPlanChanged,
     auditBillingSpendAlertChanged,
     auditBillingSpendAlertRemoved,
@@ -319,7 +317,7 @@ web.route('/environments').post(webAuth, auditEnvironmentCreated, can('account:e
 web.route('/environments/').patch(webAuth, auditEnvironmentUpdated, can('environment:settings:update'), patchEnvironment);
 web.route('/environments/').delete(webAuth, auditEnvironmentDeleted, can('environment:delete'), deleteEnvironment);
 web.route('/environments/current').get(webAuth, can('environment:settings:read'), getEnvironment);
-web.route('/environments/webhook').patch(webAuth, auditEnvironmentWebhooksUpdated, can('environment:webhooks:update'), patchWebhook);
+web.route('/environments/webhook').patch(webAuth, auditEnvironmentWebhooksUpdated, can('environment:settings:update'), patchWebhook);
 web.route('/environments/variables').post(webAuth, auditEnvironmentVariablesChanged, can('environment:variables:update'), postEnvironmentVariables);
 
 // API Key management
@@ -426,12 +424,6 @@ web.route('/logs/insights').post(webAuth, can('environment:logs:read'), postInsi
 if (flagHasUsage) {
     web.route('/stripe/payment_methods').get(webAuth, can('account:billing:payment_methods:list'), getStripePaymentMethods);
     web.route('/stripe/payment_methods').post(webAuth, auditBillingPaymentMethodAdded, can('account:billing:payment_methods:create'), postStripeCollectPayment);
-    web.route('/stripe/payment_methods').delete(
-        webAuth,
-        auditBillingPaymentMethodRemoved,
-        can('account:billing:payment_methods:delete'),
-        deleteStripePaymentMethod
-    );
     web.route('/stripe/webhooks').post(rateLimiterMiddleware, postStripeWebhooks);
 
     web.route('/orb/webhooks').post((_req, _res, next) => {

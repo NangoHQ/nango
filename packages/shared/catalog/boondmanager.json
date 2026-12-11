@@ -55,7 +55,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/boondmanager/syncs/sync-action-templates/923bdaac1f899b05193cf2ae5814c28c460f65529095fab0c8e307bb28bbafe1.cjs",
+                "ts": "templates-zero/boondmanager/syncs/sync-action-templates/923bdaac1f899b05193cf2ae5814c28c460f65529095fab0c8e307bb28bbafe1.ts"
+            }
         },
         {
             "type": "sync",
@@ -122,7 +126,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/boondmanager/syncs/sync-agencies/363c8af90e3043a123f82234f3cfdc18f9be8d6bcd33d6d950a2f46367db6b78.cjs",
+                "ts": "templates-zero/boondmanager/syncs/sync-agencies/363c8af90e3043a123f82234f3cfdc18f9be8d6bcd33d6d950a2f46367db6b78.ts"
+            }
         },
         {
             "type": "sync",
@@ -227,7 +235,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/boondmanager/syncs/sync-candidates/9ba298e3b7d507bdfe5077268c64e4d4bef04cc44bd8b11b2e9045aaa98c992f.cjs",
+                "ts": "templates-zero/boondmanager/syncs/sync-candidates/9ba298e3b7d507bdfe5077268c64e4d4bef04cc44bd8b11b2e9045aaa98c992f.ts"
+            }
         },
         {
             "type": "sync",
@@ -325,7 +337,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/boondmanager/syncs/sync-companies/6f25b8a235daae38d9f798fe3b3effea0bda6f5783f3fb154f65a8a5d5151524.cjs",
+                "ts": "templates-zero/boondmanager/syncs/sync-companies/6f25b8a235daae38d9f798fe3b3effea0bda6f5783f3fb154f65a8a5d5151524.ts"
+            }
         },
         {
             "type": "sync",
@@ -430,7 +446,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/boondmanager/syncs/sync-contacts/518daf039c0cda07edc01226b209db331e3d0e14a5c593fddfb092e9193bc4b7.cjs",
+                "ts": "templates-zero/boondmanager/syncs/sync-contacts/518daf039c0cda07edc01226b209db331e3d0e14a5c593fddfb092e9193bc4b7.ts"
+            }
         },
         {
             "type": "sync",
@@ -551,7 +571,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/boondmanager/syncs/sync-invoices/ba28194c20cd9dfe39da338c2447dd6c5cfebc197fe7d68f533e986faccc8ed3.cjs",
+                "ts": "templates-zero/boondmanager/syncs/sync-invoices/ba28194c20cd9dfe39da338c2447dd6c5cfebc197fe7d68f533e986faccc8ed3.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -277,6 +277,9 @@
                 "docs_connect": {
                     "type": "string"
                 },
+                "nango_managed_app": {
+                    "type": "boolean"
+                },
                 "setup_guide_url": {
                     "type": "string"
                 },
@@ -482,6 +485,13 @@
                     "type": "array",
                     "items": {
                         "type": "string"
+                    }
+                },
+                "allowed_hosts": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$"
                     }
                 },
                 "refresh_url": {

@@ -3823,7 +3823,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/timetastic/syncs/departments/02419efd4858eae8ba426757d3b790aa25b36e27fc6200fe12e9e3981c0cefaa.cjs",
+                "ts": "templates-zero/timetastic/syncs/departments/02419efd4858eae8ba426757d3b790aa25b36e27fc6200fe12e9e3981c0cefaa.ts"
+            }
         },
         {
             "type": "sync",
@@ -3948,7 +3952,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/timetastic/syncs/holidays/8c6f04d94fd311c07f869f861236d082d2cb5c2f347467bf857e0edc7a6eca4a.cjs",
+                "ts": "templates-zero/timetastic/syncs/holidays/8c6f04d94fd311c07f869f861236d082d2cb5c2f347467bf857e0edc7a6eca4a.ts"
+            }
         },
         {
             "type": "sync",
@@ -4046,7 +4054,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/timetastic/syncs/leave-types/7039587b08bafe77d8d139831db739581eea2b2812ab75659fa9cef8aa425d13.cjs",
+                "ts": "templates-zero/timetastic/syncs/leave-types/7039587b08bafe77d8d139831db739581eea2b2812ab75659fa9cef8aa425d13.ts"
+            }
         },
         {
             "type": "sync",
@@ -4125,7 +4137,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/timetastic/syncs/locked-dates/15f6f48d66b80d700be19ff7b492be9441e106ebab5e03f42c9804e636988410.cjs",
+                "ts": "templates-zero/timetastic/syncs/locked-dates/15f6f48d66b80d700be19ff7b492be9441e106ebab5e03f42c9804e636988410.ts"
+            }
         },
         {
             "type": "sync",
@@ -4190,7 +4206,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/timetastic/syncs/public-holidays/15a6f77fa4512927b436f31917977cf57d1b0e9db87721839a2f373fde06c9c5.cjs",
+                "ts": "templates-zero/timetastic/syncs/public-holidays/15a6f77fa4512927b436f31917977cf57d1b0e9db87721839a2f373fde06c9c5.ts"
+            }
         },
         {
             "type": "sync",
@@ -4271,7 +4291,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/timetastic/syncs/user-allowances/61ffa814a4c5d24befe7ad0f7bb2661e5da9aa5bbdd0fce5042f1860f2a348c4.cjs",
+                "ts": "templates-zero/timetastic/syncs/user-allowances/61ffa814a4c5d24befe7ad0f7bb2661e5da9aa5bbdd0fce5042f1860f2a348c4.ts"
+            }
         },
         {
             "type": "sync",
@@ -4451,7 +4475,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/timetastic/syncs/users/7530965fcad7605c210ad2072d7a7780006538ab0aab58e8252d5e973e15db13.cjs",
+                "ts": "templates-zero/timetastic/syncs/users/7530965fcad7605c210ad2072d7a7780006538ab0aab58e8252d5e973e15db13.ts"
+            }
         }
     ],
     "onEventScripts": {

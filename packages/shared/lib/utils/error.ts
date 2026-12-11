@@ -81,6 +81,11 @@ export class NangoError extends NangoInternalError {
                 this.message = 'Authentication failed. The provided secret key is not a UUID v4.';
                 break;
 
+            case 'plan_not_found':
+                this.status = 500;
+                this.message = 'No plan was found for this account. Please contact support.';
+                break;
+
             case 'invalid_connect_session_token_format':
                 this.status = 401;
                 this.message = 'Authentication failed. The provided connect session token is not following correct format: nango_connect_session_RANDOM)';
@@ -99,6 +104,18 @@ export class NangoError extends NangoInternalError {
             case 'unknown_connect_session_token':
                 this.status = 401;
                 this.message = 'Authentication failed. The provided connect session token does not match any account.';
+                break;
+
+            case 'connect_session_browser_mismatch':
+                this.status = 401;
+                this.message =
+                    'Authentication failed. This connect session is bound to the browser it was issued to; start the authorization flow from the browser that received the session.';
+                break;
+
+            case 'connect_session_browser_binding_unavailable':
+                this.status = 500;
+                this.message =
+                    'Connect session browser binding is enabled but no signing key is configured. Set NANGO_CONNECT_SESSION_BINDING_SECRET or NANGO_ENCRYPTION_KEY.';
                 break;
 
             case 'invalid_agent_session_token_format':
@@ -259,6 +276,11 @@ export class NangoError extends NangoInternalError {
             case 'missing_token_url':
                 this.status = 400;
                 this.message = `Token URL is missing or invalid.`;
+                break;
+
+            case 'provider_host_not_allowed':
+                this.status = 400;
+                this.message = `The URL host is not allowed for this provider.`;
                 break;
 
             case 'provider_config_creation_failure':
@@ -554,6 +576,11 @@ export class NangoError extends NangoInternalError {
                 this.message = 'Error creating sync config from a deploy. Please contact support with the sync name and connection details';
                 break;
 
+            case 'error_updating_sync_schedule_frequency':
+                this.status = 500;
+                this.message = 'Error updating the sync schedule frequency during a deploy. Please contact support with the sync name';
+                break;
+
             case 'generic_error_support':
                 this.status = 500;
                 this.message = `An error occurred. Please contact support with this unique id: ${JSON.stringify(this.payload)}`;
@@ -733,6 +760,16 @@ export class NangoError extends NangoInternalError {
                 this.message = 'The inline code is not a valid function body';
                 break;
 
+            case 'inline_function_timeout':
+                this.status = 400;
+                this.message = 'The inline code ran longer than allowed';
+                break;
+
+            case 'inline_function_unsettled':
+                this.status = 400;
+                this.message = 'The inline code awaited something that never settles';
+                break;
+
             case 'agent_session_result_not_found':
                 this.status = 404;
                 this.message = 'The stored agent session result was not found';
@@ -836,6 +873,11 @@ export class NangoError extends NangoInternalError {
             case 'function_runtime_other':
                 this.status = 500;
                 this.message = 'An unknown error occurred with the function runtime';
+                break;
+
+            case 'function_runtime_event_age_exceeded':
+                this.status = 500;
+                this.message = 'The function was not started because it waited too long to run';
                 break;
 
             case 'execution_timeout':

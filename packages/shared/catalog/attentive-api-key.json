@@ -63,7 +63,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/attentive-api-key/syncs/sync-segments/b1fb277ffb0e390f20e7f29bd2c260558d4744ad7500cf46cc451af82e7e77ac.cjs",
+                "ts": "templates-zero/attentive-api-key/syncs/sync-segments/b1fb277ffb0e390f20e7f29bd2c260558d4744ad7500cf46cc451af82e7e77ac.ts"
+            }
         },
         {
             "type": "sync",
@@ -128,7 +132,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/attentive-api-key/syncs/sync-webhooks/9b6f7b19cb73d8be01adc483b2b7564795200d77a382c6648b233934f85d5bcc.cjs",
+                "ts": "templates-zero/attentive-api-key/syncs/sync-webhooks/9b6f7b19cb73d8be01adc483b2b7564795200d77a382c6648b233934f85d5bcc.ts"
+            }
         }
     ],
     "onEventScripts": {

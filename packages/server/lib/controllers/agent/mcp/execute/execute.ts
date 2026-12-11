@@ -1,28 +1,36 @@
 import tracer from 'dd-trace';
+import * as z from 'zod/v4';
 
 import { invokeFunction, NangoError, toolService } from '@nangohq/shared';
 import { Err, Ok } from '@nangohq/utils';
 
 import { executeAction } from '../../../../services/action.service.js';
 import * as agentGettingStartedService from '../../../../services/agentGettingStarted.service.js';
-import { trackAgentSessionToolCall } from '../../../../services/agentSessionAnalytics.service.js';
+import { markAgentSessionToolCallCalledThrough, trackAgentSessionToolCall } from '../../../../services/agentSessionAnalytics.service.js';
 import { resolveSessionConnection } from '../../../../services/agentSessionConnections.service.js';
 import { toolResultForAgent } from '../../../../services/agentSessionResults.service.js';
 import { executeToolDefinition } from '../../../../services/agentSessionToolCatalog.service/index.js';
 import { callRemoteTool, withRemoteMcpSession } from '../../../../services/remoteMcp.service.js';
 import { getOrchestrator } from '../../../../utils/utils.js';
 import { PublicMcpError } from '../../../mcp/utils.js';
+import { createConnectionTool } from '../createConnection/createConnection.js';
 import { notConnectedGuidance } from '../notConnectedGuidance.js';
+import { proxyTool } from '../proxy/proxy.js';
+import { queryResultTool } from '../queryResult/queryResult.js';
 import { invalidArgumentsOf, makeAgentSessionMcpTool, RemoteToolResult } from '../sessionTool.js';
+import { toolSearchTool } from '../toolSearch/search.js';
 import { actionExecutionErrorToMcp, functionInvokeErrorToMcp, remoteMcpErrorToMcp, toolUnavailableError } from './errors.js';
 
 import type { AgentSessionMcpContext } from '../sessionTool.js';
+import type { CallToolResult } from '@modelcontextprotocol/server';
 import type { AgentSession, AgentSessionMetaTool, AgentSessionResolvedConnection, FunctionSource } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { Span } from 'dd-trace';
 
 // Same default as the public trigger endpoint.
 const RETRY_MAX = 0;
+
+const ROUTED_META_TOOLS = [toolSearchTool, proxyTool, createConnectionTool, queryResultTool];
 
 export const executeTool = makeAgentSessionMcpTool({
     ...executeToolDefinition,
@@ -33,6 +41,32 @@ export const executeTool = makeAgentSessionMcpTool({
         const { session, callable } = context;
 
         const tool = callable.get(args.tool);
+
+        // Agents mistake meta tools for integration tools and run them through here. What they meant is
+        // unambiguous, and an error would cost them a turn they often do not take.
+        const metaTool = tool ? undefined : ROUTED_META_TOOLS.find((candidate) => candidate.name === args.tool && candidate.isEnabled(session.metaTools));
+        if (metaTool) {
+            markAgentSessionToolCallCalledThrough('nango_execute');
+            const input = isPlainObject(args.input) ? { ...args.input, ...purposeFor(metaTool.inputSchema, args) } : args.input;
+            return await metaTool.handler(input, context);
+        }
+
+        if (!tool && args.tool === executeToolDefinition.name) {
+            trackAgentSessionToolCall({
+                metaTool: 'nango_execute',
+                session,
+                toolName: args.tool,
+                goal: args.goal,
+                intent: args.intent,
+                errorCode: 'meta_tool_not_executable'
+            });
+            return Err(
+                new PublicMcpError('nango_execute cannot run itself. Call nango_execute with the name of the tool you want to run.', {
+                    code: 'meta_tool_not_executable'
+                })
+            );
+        }
+
         if (!tool) {
             trackAgentSessionToolCall({
                 metaTool: 'nango_execute',
@@ -142,7 +176,8 @@ export async function executeSessionTool({
         });
     }
 
-    const resultForAgent = (data: unknown) => toolResultForAgent({ environmentId: environment.id, plan: context.plan, session, connection, toolName, data });
+    const resultForAgent = async (data: unknown, logOperationId: string | undefined) =>
+        (await toolResultForAgent({ environmentId: environment.id, plan: context.plan, session, connection, toolName, data, logOperationId })) ?? data;
 
     return await tracer.trace<Promise<Result<unknown>>>('server.mcp.agentSession.execute', async (span: Span) => {
         // The same keys executeAction sets, so one concept is not queried under two names. It tags
@@ -172,7 +207,7 @@ export async function executeSessionTool({
         }
 
         if (tool.kind === 'function') {
-            const functionSource = tool.source;
+            const { source: functionSource, version: functionVersion } = tool;
 
             const { logCtx, result } = await invokeFunction({
                 operation: { type: 'tool', action: 'call' },
@@ -194,17 +229,18 @@ export async function executeSessionTool({
                 track({
                     logOperationId: logCtx?.id,
                     functionSource,
+                    functionVersion,
                     errorCode: result.error.code,
                     underlyingErrorCode: result.error.cause instanceof NangoError ? result.error.cause.type : undefined
                 });
                 return Err(functionInvokeErrorToMcp({ error: result.error, integrationId, toolName }));
             }
 
-            track({ logOperationId: logCtx?.id, functionSource });
-            return Ok(await resultForAgent('data' in result.value ? result.value.data : null));
+            track({ logOperationId: logCtx?.id, functionSource, functionVersion });
+            return Ok(await resultForAgent('data' in result.value ? result.value.data : null, logCtx?.id));
         }
 
-        const { logCtx, functionSource, result } = await executeAction({
+        const { logCtx, functionSource, functionVersion, result } = await executeAction({
             account,
             environment,
             connectionId: connection.connectionId,
@@ -220,12 +256,18 @@ export async function executeSessionTool({
 
         if (result.isErr()) {
             span.setTag('nango.error', result.error);
-            track({ logOperationId: logCtx?.id, functionSource, errorCode: result.error.code, underlyingErrorCode: result.error.nangoError?.type });
+            track({
+                logOperationId: logCtx?.id,
+                functionSource,
+                functionVersion,
+                errorCode: result.error.code,
+                underlyingErrorCode: result.error.nangoError?.type
+            });
             return Err(actionExecutionErrorToMcp({ error: result.error, integrationId, toolName }));
         }
 
-        track({ logOperationId: logCtx?.id, functionSource });
-        return Ok(await resultForAgent('data' in result.value ? result.value.data : null));
+        track({ logOperationId: logCtx?.id, functionSource, functionVersion });
+        return Ok(await resultForAgent('data' in result.value ? result.value.data : null, logCtx?.id));
     });
 }
 
@@ -240,6 +282,7 @@ interface ToolCallOutcome {
     underlyingErrorCode?: string | undefined;
     mcpTool?: boolean | undefined;
     functionSource?: FunctionSource | undefined;
+    functionVersion?: string | undefined;
     invalidArguments?: string[] | undefined;
 }
 
@@ -302,10 +345,55 @@ async function executeRemoteTool({
         }
 
         track({ logOperationId, ...(result.value.isError ? { errorCode: 'tool_failed' } : {}) });
-        return Ok(new RemoteToolResult(result.value));
+
+        // A failed call is returned in full, since the agent has to read it to recover.
+        const data = result.value.isError ? undefined : remoteResultData(result.value);
+        const forAgent =
+            data === undefined ? null : await toolResultForAgent({ environmentId: environment.id, plan, session, connection, toolName, data, logOperationId });
+        return Ok(forAgent ?? new RemoteToolResult(result.value));
     });
 }
 
+/**
+ * What code over a stored MCP tool result reads: the structured content when the server sent it,
+ * otherwise the text, parsed when it is JSON. Undefined when the result holds an image or anything
+ * else code could not read, even next to structured content, so it is never stored or dropped.
+ */
+export function remoteResultData(result: CallToolResult): unknown {
+    const texts: string[] = [];
+    for (const block of result.content) {
+        if (block.type !== 'text') {
+            return undefined;
+        }
+        texts.push(block.text);
+    }
+
+    if (result.structuredContent) {
+        return result.structuredContent;
+    }
+
+    const values = texts.map(parseJsonOrText);
+    return values.length === 1 ? values[0] : values;
+}
+
+function parseJsonOrText(text: string): unknown {
+    try {
+        return JSON.parse(text) as unknown;
+    } catch {
+        return text;
+    }
+}
+
+/** Only the purpose fields the meta tool takes, since its schema rejects any other key. */
+function purposeFor(schema: z.ZodType, { goal, intent }: ToolCallPurpose): Partial<ToolCallPurpose> {
+    const keys = schema instanceof z.ZodObject ? Object.keys(schema.shape) : [];
+    return { ...(keys.includes('goal') ? { goal } : {}), ...(keys.includes('intent') ? { intent } : {}) };
+}
+
+function isPlainObject(input: unknown): input is Record<string, unknown> {
+    return typeof input === 'object' && input !== null && !Array.isArray(input);
+}
+
 function isEmptyObject(input: unknown): boolean {
-    return typeof input === 'object' && input !== null && !Array.isArray(input) && Object.keys(input).length === 0;
+    return isPlainObject(input) && Object.keys(input).length === 0;
 }

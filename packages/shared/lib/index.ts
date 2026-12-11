@@ -80,7 +80,7 @@ export {
     isTemplatesZeroPath
 } from './services/catalog/actions.js';
 export { generateCatalogFunctionUuid, isCatalogFunctionUuid } from './services/catalog/uuid.js';
-export { catalogStore, startCatalogFlagRefresh, stopCatalogFlagRefresh } from './services/catalog/store.js';
+export { catalogStore, loadCatalog } from './services/catalog/store.js';
 export type { CatalogCounts } from './services/catalog/store.js';
 export type { CatalogEntry, CatalogFunctionDefinition, CatalogTool } from './services/catalog/actions.js';
 export { findCatalogFunctions } from './services/catalog/functions.js';
@@ -97,6 +97,7 @@ export * from './models/index.js';
 export * from './constants.js';
 
 export * from './utils/utils.js';
+export * from './utils/connectionConfigValidation.js';
 export * from './utils/error.js';
 
 export { getRoutes as getOtlpRoutes } from './otlp/otlp.js';

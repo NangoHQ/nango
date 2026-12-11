@@ -13287,7 +13287,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-inventory/syncs/bills/bc6d7648f41e5b059757c6a2833bab83ec6d812550e701b8211aec039d960b50.cjs",
+                "ts": "templates-zero/zoho-inventory/syncs/bills/bc6d7648f41e5b059757c6a2833bab83ec6d812550e701b8211aec039d960b50.ts"
+            }
         },
         {
             "type": "sync",
@@ -13585,7 +13589,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-inventory/syncs/contacts/4e49f2f3baa015e7eebbe1888e687711defb26b00a558b44257428ddb63afa21.cjs",
+                "ts": "templates-zero/zoho-inventory/syncs/contacts/4e49f2f3baa015e7eebbe1888e687711defb26b00a558b44257428ddb63afa21.ts"
+            }
         },
         {
             "type": "sync",
@@ -13767,7 +13775,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-inventory/syncs/credit-notes/98c6062500ff47fc654a9a3b05a8bd75f3e4afd4dc4db1c1c3008e5238db24e0.cjs",
+                "ts": "templates-zero/zoho-inventory/syncs/credit-notes/98c6062500ff47fc654a9a3b05a8bd75f3e4afd4dc4db1c1c3008e5238db24e0.ts"
+            }
         },
         {
             "type": "sync",
@@ -14098,7 +14110,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-inventory/syncs/customer-payments/b5bb2c8f71191dce9ff34607005aaafae573c0c5e918abb15436eb56b7fae66d.cjs",
+                "ts": "templates-zero/zoho-inventory/syncs/customer-payments/b5bb2c8f71191dce9ff34607005aaafae573c0c5e918abb15436eb56b7fae66d.ts"
+            }
         },
         {
             "type": "sync",
@@ -14477,7 +14493,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-inventory/syncs/invoices/000770a8d83c6847b42ac03dcf483a44ea5d89be2f1ea199b951608048f37cc0.cjs",
+                "ts": "templates-zero/zoho-inventory/syncs/invoices/000770a8d83c6847b42ac03dcf483a44ea5d89be2f1ea199b951608048f37cc0.ts"
+            }
         },
         {
             "type": "sync",
@@ -15133,7 +15153,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-inventory/syncs/items/ab2cb5b6bb5fbb616c847e032262c5e36d5f562bf2a395619168c3e283841e28.cjs",
+                "ts": "templates-zero/zoho-inventory/syncs/items/ab2cb5b6bb5fbb616c847e032262c5e36d5f562bf2a395619168c3e283841e28.ts"
+            }
         },
         {
             "type": "sync",
@@ -15296,7 +15320,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-inventory/syncs/purchase-orders/b010a4f515cca4ee94fbd416e9a9b1087689b2a83b6cd14a4cc9730643dea895.cjs",
+                "ts": "templates-zero/zoho-inventory/syncs/purchase-orders/b010a4f515cca4ee94fbd416e9a9b1087689b2a83b6cd14a4cc9730643dea895.ts"
+            }
         },
         {
             "type": "sync",
@@ -15560,7 +15588,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-inventory/syncs/sales-orders/617c609e6c4f8c1a4c5b431ef69d9f479d5595e2a562ea4c649563f5480ec2da.cjs",
+                "ts": "templates-zero/zoho-inventory/syncs/sales-orders/617c609e6c4f8c1a4c5b431ef69d9f479d5595e2a562ea4c649563f5480ec2da.ts"
+            }
         }
     ],
     "onEventScripts": {

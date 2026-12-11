@@ -1,0 +1,81 @@
+---
+title: 'SatisMeter'
+sidebarTitle: 'SatisMeter'
+description: 'Integrate your application with the SatisMeter API'
+---
+
+## 🚀 Quickstart
+
+Connect to SatisMeter with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _SatisMeter_.
+    </Step>
+    <Step id="authorize-satismeter" title="Authorize SatisMeter">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your project ID and API key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-satismeter-api" title="Call the SatisMeter API">
+    Let's make your first request to the SatisMeter API to get your project. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, connection ID, and the project ID stored on the connection:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/v3/projects/<PROJECT-ID>" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/v3/projects/<PROJECT-ID>',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 SatisMeter integration guides
+
+- [How do I link my account?](/api-integrations/satismeter/connect)  
+Find your project ID and create an API key to connect your SatisMeter account.
+
+Official docs: [SatisMeter REST API](https://app.satismeter.com/apidoc)
+
+## 🧩 Pre-built syncs & tools for SatisMeter
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/satismeter/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- Nango stores the project ID in the `projectId` connection config field but adds it to no request. Read it from the connection's `connection_config` and put it in the path, for example `/v3/projects/<projectId>/campaigns`.
+
+---

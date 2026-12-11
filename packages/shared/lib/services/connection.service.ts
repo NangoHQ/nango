@@ -209,12 +209,6 @@ export class GetConnectionError extends Error {
     }
 }
 
-interface ConnectionCounts {
-    isProduction: boolean;
-    active: number;
-    total: number;
-}
-
 interface ConnectionServiceDependencies {
     configService: typeof configService;
     refreshOrTestCredentials: RefreshOrTestCredentials;
@@ -1146,6 +1140,7 @@ export class ConnectionService {
                 'providers_shared_credentials.credentials as shared_credentials'
             )
             .where('_nango_connections.deleted', false)
+            .andWhere('_nango_environments.deleted', false)
             .andWhere((builder) => builder.where('refresh_exhausted', false).orWhereNull('refresh_exhausted'))
             .andWhere((builder) => builder.where('last_fetched_at', '<', dateThreshold).orWhereNull('last_fetched_at'))
             .orderBy('_nango_connections.id', 'asc')
@@ -2638,6 +2633,7 @@ export class ConnectionService {
                     }[]
                 >(db.knex.raw(`_nango_environments.account_id as "accountId"`), db.knex.raw(`count(_nango_connections.id) AS "count"`))
                 .whereNull('_nango_connections.deleted_at')
+                .andWhere('_nango_environments.deleted', false)
                 .groupBy('_nango_environments.account_id');
 
             if (res) {
@@ -2670,6 +2666,7 @@ export class ConnectionService {
                         { connection: DBConnectionAsJSONRow; account: DBTeam; environment: DBEnvironment; cursor: number }[]
                     >(db.knex.raw('row_to_json(_nango_connections.*) as connection'), db.knex.raw('row_to_json(_nango_environments.*) as environment'), db.knex.raw('row_to_json(_nango_accounts.*) as account'), '_nango_connections.id as cursor')
                     .where('_nango_connections.deleted', false)
+                    .andWhere('_nango_environments.deleted', false)
                     .orderBy('_nango_connections.id', 'asc')
                     .limit(batchSize);
 
@@ -2720,26 +2717,6 @@ export class ConnectionService {
         } catch (err: unknown) {
             return Err(new NangoError('failed_to_track_execution', { id, error: err }));
         }
-    }
-
-    async countActiveAndTotalConnections(now: Date): Promise<[production: ConnectionCounts, other: ConnectionCounts]> {
-        const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
-        const nextMonthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
-        const rows = await db.readOnly
-            .from('_nango_connections as c')
-            .join('_nango_environments as e', 'e.id', 'c.environment_id')
-            .groupBy('e.is_production')
-            .select<{ is_production: boolean; active: string; total: string }[]>(
-                'e.is_production',
-                db.readOnly.raw('count(*) filter (where c.last_execution_at >= ? and c.last_execution_at < ?) as active', [monthStart, nextMonthStart]),
-                db.readOnly.raw('count(*) filter (where c.deleted_at is null) as total')
-            );
-
-        const count = (isProduction: boolean): ConnectionCounts => {
-            const row = rows.find(({ is_production }) => is_production === isProduction);
-            return { isProduction, active: Number(row?.active ?? 0), total: Number(row?.total ?? 0) };
-        };
-        return [count(true), count(false)];
     }
 }
 

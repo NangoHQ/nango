@@ -1,3 +1,73 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-bundles` | Make stored bundle definitions available with catalog variant references, quantities, returnability, and applicable return types. | [Sync](/guides/syncs/sync-functions) |
+| `sync-checkout-ab-tests` | Make checkout A/B test metadata and treatment traffic allocations available, including running and concluded test states but not statistical results. | [Sync](/guides/syncs/sync-functions) |
+| `sync-checkout-experiences` | Make checkout experience identities, live reachability and shipping-method summaries available. Price displays are summaries, not complete rate schedules or cart-specific quotes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inbound-shipments` | Make inbound shipment inventory and logistics records available, including line-level receipt quantities, destination, tracking, costs and arrival dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inventory-items` | Make available the store's in-stock inventory items, lot metadata and quantities across locations. This is positive-on-hand inventory, not a historical ledger. Requires inventory_read. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inventory-levels` | Make available aggregate quantities for product/location pairs, including external IDs and detailed product metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Make available store invoice summaries with exact charge amounts, statuses and timestamps. Requires invoices_read. | [Sync](/guides/syncs/sync-functions) |
+| `sync-returns` | Make a store's return records available with original-order references, lifecycle, returned items, compensation amounts, and update instants. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-custom-events` | Submit 1–100 custom events in one request, retaining per-event outcomes when Redo returns them. | [Tool](/guides/tools/customize-tools) |
+| `batch-import-returns` | Import up to 100 externally originated, orderless returns using Redo catalog product IDs, with per-return outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-bundles` | Create or replace up to 100 bundle definitions in one native request, with individual applied, missing-SKU, or ambiguous-SKU outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-product-families` | Submit a bounded native batch of product families and variants for creation or update using ID, external-ID and SKU matching. | [Tool](/guides/tools/customize-tools) |
+| `copy-checkout-experience` | Copy an experience's settings and shipping methods into a new non-live experience. | [Tool](/guides/tools/customize-tools) |
+| `create-checkout-experience` | Create an empty, non-live checkout experience with a merchant-facing name. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-event` | Record a customer custom event and trigger configured flows, resolving or creating and enriching the customer profile. | [Tool](/guides/tools/customize-tools) |
+| `create-fulfillment` | Create a fulfillment for selected order-line quantities, with optional carrier tracking or a dummy tracker for testing. | [Tool](/guides/tools/customize-tools) |
+| `create-fulfillment-event` | Post a stalled-in-transit, delayed or arriving-early event without changing current shipment status. | [Tool](/guides/tools/customize-tools) |
+| `create-order` | Create a new order using an external identifier, original creation time, line items and optional customer, pricing and address details. | [Tool](/guides/tools/customize-tools) |
+| `create-return` | Create a return or warranty for existing commerce order lines, optionally requesting same-variant replacements and external RMAs. | [Tool](/guides/tools/customize-tools) |
+| `create-return-comment` | Create one text or image comment on a return. | [Tool](/guides/tools/customize-tools) |
+| `create-shipping-method` | Create a fixed-price or live-carrier shipping method in a checkout experience. | [Tool](/guides/tools/customize-tools) |
+| `create-storefront-event` | Record one AIMERCE-sourced Shopify pixel event in Redo for storefront tracking. | [Tool](/guides/tools/customize-tools) |
+| `create-webhook-replay` | Request replay of an existing webhook from a specified start instant without creating or renewing the registration. | [Tool](/guides/tools/customize-tools) |
+| `delete-bundle` | Remove one stored bundle definition selected by parent SKU and, when necessary, parent variant. | [Tool](/guides/tools/customize-tools) |
+| `delete-checkout-experience` | Permanently delete a non-live checkout experience and its shipping methods. | [Tool](/guides/tools/customize-tools) |
+| `delete-order` | Delete an order by internal or external ID. Recovery and downstream fulfillment effects are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-return-tag` | Delete a store return-tag definition and strip its references from every return and saved view filter. | [Tool](/guides/tools/customize-tools) |
+| `delete-shipping-method` | Permanently remove a shipping method from a checkout experience. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an existing webhook registration to stop its future notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `export-invoice` | Export a known invoice's existing line-item CSV as usable text. | [Tool](/guides/tools/customize-tools) |
+| `export-pending-invoice` | Export the connection's pending invoice as CSV text. | [Tool](/guides/tools/customize-tools) |
+| `get-checkout-buttons-ui` | Get rendered checkout button HTML and CSS, including merchant styles and A/B-test configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-checkout-experience` | Get a checkout experience with detailed shipping prices, carriers, conditions, constraints, personalization and overrides. | [Tool](/guides/tools/customize-tools) |
+| `get-coverage-info-link` | Get the store's public coverage information navigation URL. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Get a customer profile by email, including contact information, location and custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-portal-link` | Get a customer portal navigation URL, optionally focused on an order and using an existing partner-issued customer token. | [Tool](/guides/tools/customize-tools) |
+| `get-inbound-shipment` | Get an inbound shipment with linked orders, files, volume, item discrepancies and inventory receipt details. | [Tool](/guides/tools/customize-tools) |
+| `get-inventory-item` | Get one in-stock inventory item with lot metadata and per-location quantities. | [Tool](/guides/tools/customize-tools) |
+| `get-inventory-level` | Get one product/location inventory level with external IDs, creation time and additional product metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-merchant-admin-link` | Get the documented navigation entry-point link to a store's merchant admin. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Get an order by internal ID, external ID or Shopify order name, including pricing, customer details, addresses, fulfillments and tracking history. | [Tool](/guides/tools/customize-tools) |
+| `get-return` | Get a return's lifecycle, returned items, financial totals, coverage, and shipment links. | [Tool](/guides/tools/customize-tools) |
+| `get-return-status` | Get only the current lifecycle status of a known return. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect one existing webhook's delivery endpoint, topic, payload kind, and configuration timestamps without exposing authorization tokens. | [Tool](/guides/tools/customize-tools) |
+| `import-return` | Import one externally originated return using catalog product IDs without requiring a commerce order. | [Tool](/guides/tools/customize-tools) |
+| `list-bundles` | List stored bundles with catalog-resolved parent and child products. | [Tool](/guides/tools/customize-tools) |
+| `list-checkout-ab-tests` | List checkout A/B test metadata and treatment traffic shares, newest first; statistical results are not included. | [Tool](/guides/tools/customize-tools) |
+| `list-checkout-experiences` | List checkout experiences and shipping-method summaries, optionally restricted by live reachability. | [Tool](/guides/tools/customize-tools) |
+| `list-coverage-products` | Get available coverage products and prices for a storefront cart, with the coverage types and line items each product covers. | [Tool](/guides/tools/customize-tools) |
+| `list-inbound-shipments` | List one page of inbound shipments with products, quantities, destination, tracking and freight information, newest updated first. | [Tool](/guides/tools/customize-tools) |
+| `list-inventory-items` | List one page of in-stock inventory items, optionally restricted by location, kind, SKU, or lot. | [Tool](/guides/tools/customize-tools) |
+| `list-inventory-levels` | List one page of product/location stock levels including available, committed, reserved and buildable quantities. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List a store's invoice summaries with statuses, charges and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `list-return-comments` | Get the text and image comments associated with one return. | [Tool](/guides/tools/customize-tools) |
+| `list-return-tags` | List every return-tag definition for a store, including color theme, origin, and assigned stable identifier. | [Tool](/guides/tools/customize-tools) |
+| `list-returns` | List one page of a store's returns, optionally filtered by lifecycle, category, original order name, or last-update interval. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect existing store webhook registrations without creating or changing notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `update-auto-selected-shipping-methods` | Replace the ordered shipping-method priority list for one checkout experience, or disable auto-selection with an empty list. | [Tool](/guides/tools/customize-tools) |
+| `update-checkout-experience` | Partially modify checkout experience naming, landed costs or fulfillment-delay settings; live changes affect shoppers immediately. | [Tool](/guides/tools/customize-tools) |
+| `update-customer-subscriptions` | Update email marketing, SMS marketing and SMS transactional consent, optionally triggering marketing automations. | [Tool](/guides/tools/customize-tools) |
+| `update-fulfillment-status` | Post an actual shipment status, optionally update tracking details, and trigger configured status automations. | [Tool](/guides/tools/customize-tools) |
+| `update-return-processing` | Prepare or trigger processing for selected products on a return, or reject selected products, optionally sending customer notes. Redo marks this capability as beta. | [Tool](/guides/tools/customize-tools) |
+| `update-return-status` | Set a return's administrative lifecycle status, including completion, rejection, reset, or reopening. Reopening does not reverse prior compensation. | [Tool](/guides/tools/customize-tools) |
+| `update-shipping-method` | Partially modify a fixed or dynamic shipping method while retaining unrelated exposed settings and personalization. | [Tool](/guides/tools/customize-tools) |
+| `upsert-bundle` | Create a bundle or replace its complete definition using its parent SKU and optional variant disambiguation. | [Tool](/guides/tools/customize-tools) |
+| `upsert-custom-order` | Create or update a custom commerce order in Redo so shoppers can return it, matching the external order ID within the store. | [Tool](/guides/tools/customize-tools) |
+| `upsert-customer` | Create or update a store customer using email as the matching key, with optional profile enrichment and custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `upsert-product-family` | Create or update one product family and variants using Redo's ID, external-ID and SKU matching. | [Tool](/guides/tools/customize-tools) |
+| `upsert-return-tag` | Create or recolor a return tag matched by its exact name within one store, optionally renaming it across returns and saved view filters. | [Tool](/guides/tools/customize-tools) |

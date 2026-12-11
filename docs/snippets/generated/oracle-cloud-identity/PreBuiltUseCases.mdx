@@ -1,3 +1,55 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-app-roles` | Replicate app role definitions, their parent app references, and authorization eligibility settings. Memberships and grants are separate records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-apps` | Replicate app inventory, runtime state, and key OAuth classifications without credentials. | [Sync](/guides/syncs/sync-functions) |
+| `sync-devices` | Make MFA device inventory records available with owner identifiers, enrollment state, compliance, authentication-factor summaries, and resource timestamps. Authentication seeds, private key material, and notification infrastructure are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `sync-dynamic-resource-groups` | Replicate dynamic resource group definitions and their matching rules, not evaluated members. | [Sync](/guides/syncs/sync-functions) |
+| `sync-grants` | Replicate access-grant assignments with target references, beneficiaries, provenance, and fulfillment state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Replicate user-group definitions, consumer identifiers, and dynamic-membership rules. Member associations are not embedded in definition records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make identity-domain user profiles available as records, including login names, structured name components, enabled state, email addresses, and resource timestamps. Credential secrets are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `add-member-to-group` | Add one user to a group's static membership without replacing its other members. | [Tool](/guides/tools/customize-tools) |
+| `change-user-password` | Administratively replace a user's password with a supplied value, optionally controlling the password-change notification. | [Tool](/guides/tools/customize-tools) |
+| `create-app` | Create an app from a known app template with optional OAuth client configuration. Requires app-administration authority. | [Tool](/guides/tools/customize-tools) |
+| `create-app-role` | Create a role within an app, including administrative and grantee-eligibility settings. The connection needs authority to administer that app. | [Tool](/guides/tools/customize-tools) |
+| `create-dynamic-resource-group` | Create a dynamic resource group with a rule matching apps and OCI resources. Requires domain resource-group administration authority. | [Tool](/guides/tools/customize-tools) |
+| `create-grant` | Grant an app, app role, app entitlement, or entitlement collection to a user, group, app, or dynamic resource group using administrator grant mechanisms. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a user group with optional dynamic membership, POSIX number, and self-service membership settings. Requires group-administration authority. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Provision a user with a login name, personal name, optional contact addresses, and initial password. Requires user-provisioning authority in the identity domain. | [Tool](/guides/tools/customize-tools) |
+| `delete-app` | Request deletion of an app and optionally all its references. No restoration guarantee is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-app-role` | Request deletion of an app role, optionally removing its references as well. No restore guarantee is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-dynamic-resource-group` | Request deletion of a dynamic resource group definition and optionally its references. Restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-grant` | Remove one access-grant assignment by its grant ID without deleting its app, role, or beneficiary. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Request deletion of a user group, optionally including its references. The operation does not promise recoverability. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Delete a user, optionally forcing deletion of its references. Requires user-deletion authority; no recovery mechanism is promised. | [Tool](/guides/tools/customize-tools) |
+| `disable-app` | Disable all runtime services for an app while preserving its identity and administrative configuration. | [Tool](/guides/tools/customize-tools) |
+| `disable-user` | Disable an existing user through the administrative user-status action while retaining the user identity and profile. Requires authority to change user status. | [Tool](/guides/tools/customize-tools) |
+| `enable-app` | Enable an existing app's runtime participation in services such as OAuth, SAML, and automatic login. | [Tool](/guides/tools/customize-tools) |
+| `enable-user` | Enable an existing user through the administrative user-status action. Requires authority to change user status. | [Tool](/guides/tools/customize-tools) |
+| `get-app` | Get an app's identity, runtime state, and OAuth configuration without returning its credentials. | [Tool](/guides/tools/customize-tools) |
+| `get-app-client-secret` | Retrieve an app's existing client credential when the connection is authorized to read it. This does not rotate or create a secret. | [Tool](/guides/tools/customize-tools) |
+| `get-app-role` | Get an app role's definition and eligibility settings by ID, without expanding its members. | [Tool](/guides/tools/customize-tools) |
+| `get-device` | Get a known MFA device's owner, enrollment state, authentication factors, and compliance details. | [Tool](/guides/tools/customize-tools) |
+| `get-dynamic-resource-group` | Get a dynamic resource group's definition and resource-matching rule. | [Tool](/guides/tools/customize-tools) |
+| `get-grant` | Get one access grant's target, beneficiary, provenance, fulfillment, and granted attribute values. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get a user group's definition, dynamic-membership settings, owners, and administrative settings without expanding members. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a user's profile, contact addresses, and enabled state by its SCIM identifier. | [Tool](/guides/tools/customize-tools) |
+| `initiate-user-activation` | Start a user's activation flow, either with Oracle notification or with a returned token for an external client-controlled flow. Requires appropriate user-administration authority. | [Tool](/guides/tools/customize-tools) |
+| `list-app-role-members` | Read one page of the users exposed by an app role's members attribute. | [Tool](/guides/tools/customize-tools) |
+| `list-app-roles` | Browse one page of app roles, optionally restricted to an app or matching role name. | [Tool](/guides/tools/customize-tools) |
+| `list-apps` | Browse one page of apps, with optional name and runtime-enabled filters. | [Tool](/guides/tools/customize-tools) |
+| `list-devices` | List one page of MFA devices, optionally filtered by owner, enrollment status, or compliance. | [Tool](/guides/tools/customize-tools) |
+| `list-dynamic-resource-groups` | Browse one page of dynamic resource group definitions with optional exact-name filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-grants` | Browse one page of access-grant records, optionally restricted to an app, role, or grantee. | [Tool](/guides/tools/customize-tools) |
+| `list-group-members` | Read one bounded page of user memberships in a group, including groups exceeding 10,000 members. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | Browse one page of user groups, optionally by exact display name or external identifier, without expanding members. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of users in the connected identity domain, optionally restricted by login name, email address, or active status. | [Tool](/guides/tools/customize-tools) |
+| `remove-member-from-group` | Remove one user's membership in a group without deleting the user or group. | [Tool](/guides/tools/customize-tools) |
+| `reset-user-password` | Administratively reset a user's password using the provider's random-value workflow, or request a user token for an external client to control the reset flow. | [Tool](/guides/tools/customize-tools) |
+| `unlock-user` | Clear a user's account lockout with authorized administrative access. This does not enable a disabled user or change its password. | [Tool](/guides/tools/customize-tools) |
+| `update-app` | Partially modify an app's presentation and OAuth settings without replacing the app. Requires app-administration authority. | [Tool](/guides/tools/customize-tools) |
+| `update-app-role` | Partially modify an app role's description, public availability, or tags without replacing the role. | [Tool](/guides/tools/customize-tools) |
+| `update-dynamic-resource-group` | Partially change a dynamic resource group's name, purpose, matching rule, or tags. Changing its rule can change which principals receive its granted privileges. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Partially modify a user group's identity, dynamic membership, owners, tags, POSIX number, or self-service settings without replacing the group. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially modify a user's profile, contact addresses, and enterprise organization attributes. Requires authority to modify the target user. | [Tool](/guides/tools/customize-tools) |

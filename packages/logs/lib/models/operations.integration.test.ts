@@ -1,7 +1,8 @@
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { nanoid } from '@nangohq/utils';
 
+import { envs } from '../env.js';
 import { deleteIndex, migrateMapping } from '../es/helpers.js';
 import { indexOperations } from '../es/schema.js';
 import { getFormattedOperation } from './helpers.js';
@@ -118,5 +119,20 @@ describe('operations', () => {
 
         const list = await listOperations({ accountId: account.id, environmentId: environment.id, limit: 10, agentSessions: [] });
         expect(list.items.length).toBeGreaterThan(0);
+    });
+});
+
+// serverless stores logs in data streams, which retention never removes (and deleteIndex can't delete by prefix)
+describe.skipIf(envs.NANGO_LOGS_PROVIDER === 'ec-serverless')('operations once retention has deleted every index', () => {
+    beforeAll(async () => {
+        await deleteIndex({ prefix: indexOperations.index });
+    });
+    afterAll(async () => {
+        await migrateMapping();
+    });
+
+    it('lists nothing instead of failing', async () => {
+        const list = await listOperations({ accountId: account.id, limit: 10, states: ['all'] });
+        expect(list).toStrictEqual<ListOperations>({ cursor: null, count: 0, items: [] });
     });
 });

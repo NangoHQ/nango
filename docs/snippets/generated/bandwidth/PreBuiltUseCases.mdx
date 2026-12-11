@@ -1,3 +1,81 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-call-recording-transcriptions` | Make available offline recording transcriptions with recording identity, provider speaker/channel transcripts, and timed speech clips. | [Sync](/guides/syncs/sync-functions) |
+| `sync-call-recordings` | Make call recording metadata available, including recording identity, call context, processing status, duration, media availability, and offline transcription metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calls` | Make recent voice call-state records available as a replicated dataset, including lifecycle timing and disconnect diagnostics. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conference-recordings` | Make metadata for conference recordings available as a replicated dataset, without copying audio content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conferences` | Make conference metadata available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-disconnect-orders` | Make number-disconnection order status and requested versus confirmed number effects available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-media` | Make messaging media file identities, authenticated references and sizes available as a replicated metadata dataset, without copying file bytes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-message-reports` | Make message-recipient delivery reports and quality metrics available as a replicated dataset; this dataset does not contain message bodies. | [Sync](/guides/syncs/sync-functions) |
+| `sync-new-number-orders` | Make new number acquisition order summaries available with identifiers, references, status, counts, and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-phone-numbers` | Make accessible phone-number inventory available as records containing identity, ownership, location, lifecycle, geography, and service types. | [Sync](/guides/syncs/sync-functions) |
+| `sync-port-in-orders` | Make port-in order summaries available with provider identifiers, customer references, processing state, number counts, and carrier metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-real-time-transcriptions` | Make real-time transcription summaries and per-track recognized speech available for an explicitly selected set of Programmable Voice calls. | [Sync](/guides/syncs/sync-functions) |
+| `batch-get-phone-number-lookups` | Look up carrier information for 1–100 E.164 numbers in one synchronous request, preserving successful results and provider-reported errors. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-phone-number-portability` | Check portability of up to 5,000 phone numbers and retain provider groups and requirements useful for planning port-in orders. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-phone-numbers` | Submit one disconnection order for up to 100 account phone numbers. | [Tool](/guides/tools/customize-tools) |
+| `cancel-call` | Hang up an answered call, cancel an unanswered outbound call, or reject an unanswered inbound call. | [Tool](/guides/tools/customize-tools) |
+| `cancel-conference` | End a conference and eject all its members. | [Tool](/guides/tools/customize-tools) |
+| `cancel-port-in-order` | Request cancellation of a submitted port-in order without deleting its retained order record. | [Tool](/guides/tools/customize-tools) |
+| `create-batch-phone-number-lookup` | Create an asynchronous lookup request for up to 15,000 phone numbers and return its identifier without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `create-call` | Queue an outbound phone or SIP call using an account number and an existing answer handler. | [Tool](/guides/tools/customize-tools) |
+| `create-call-recording-transcription-request` | Request asynchronous speech transcription for an existing recording longer than 500 milliseconds and shorter than four hours. | [Tool](/guides/tools/customize-tools) |
+| `create-new-number-order` | Request new phone numbers by specifying exact numbers or selection criteria, with activation, partial fulfillment, backorder, tagging, and voice-configuration choices. | [Tool](/guides/tools/customize-tools) |
+| `create-port-in-order` | Create one draft or submitted port-in order for compatible regular, toll-free, international, or hosted numbers, optionally distributing numbers across destination locations. | [Tool](/guides/tools/customize-tools) |
+| `create-port-in-validation-request` | Ask Bandwidth to repeat failed toll-free vendor portability validation for an eligible port-in order. | [Tool](/guides/tools/customize-tools) |
+| `delete-call-recording` | Irreversibly delete a recording's metadata, media, and offline transcription. Access ends on acceptance; physical media deletion can take another 24–48 hours. | [Tool](/guides/tools/customize-tools) |
+| `delete-call-recording-media` | Delete the audio media of a call recording without requesting deletion of the complete recording resource. | [Tool](/guides/tools/customize-tools) |
+| `delete-call-recording-transcription` | Irreversibly delete a recording's offline transcription without requesting deletion of its audio or complete recording metadata. | [Tool](/guides/tools/customize-tools) |
+| `delete-media` | Delete a media file from Bandwidth's API server. | [Tool](/guides/tools/customize-tools) |
+| `delete-port-in-order` | Delete a port-in order only while it is an unsubmitted draft; refuse to use this task to cancel an active port. | [Tool](/guides/tools/customize-tools) |
+| `delete-real-time-transcription` | Irreversibly delete a live-generated transcription resource. Access ends on acceptance; physical removal can take another 24–48 hours. | [Tool](/guides/tools/customize-tools) |
+| `disable-call-recording` | Pause the active recording on a live Programmable Voice call without ending the call. | [Tool](/guides/tools/customize-tools) |
+| `download-call-recording` | Download the original audio bytes of an available call recording, up to a public 10 MiB transfer limit. | [Tool](/guides/tools/customize-tools) |
+| `download-conference-recording` | Download the original audio bytes of an available conference recording. | [Tool](/guides/tools/customize-tools) |
+| `download-media` | Download original bytes of an uploaded or incoming messaging media file. | [Tool](/guides/tools/customize-tools) |
+| `enable-call-recording` | Resume a paused recording on a live Programmable Voice call. | [Tool](/guides/tools/customize-tools) |
+| `get-batch-phone-number-lookup` | Get the current status and available carrier results of an asynchronous phone-number lookup request. | [Tool](/guides/tools/customize-tools) |
+| `get-call` | Get the current near-realtime state and timing of a known call. | [Tool](/guides/tools/customize-tools) |
+| `get-call-recording` | Get metadata and processing status for one saved call recording. | [Tool](/guides/tools/customize-tools) |
+| `get-call-recording-transcription` | Get recognized speech, speaker summaries, and timed speech clips for one recording. | [Tool](/guides/tools/customize-tools) |
+| `get-conference` | Get a conference's metadata and current active members. | [Tool](/guides/tools/customize-tools) |
+| `get-conference-member` | Get a conference member's mute, hold, and coaching state. | [Tool](/guides/tools/customize-tools) |
+| `get-conference-recording` | Get metadata and processing state for a known conference recording. | [Tool](/guides/tools/customize-tools) |
+| `get-disconnect-order` | Get a disconnection order's current status, requested numbers and confirmed disconnected numbers. | [Tool](/guides/tools/customize-tools) |
+| `get-new-number-order` | Get progress, fulfilled and failed numbers, and activation references for a new number acquisition order. | [Tool](/guides/tools/customize-tools) |
+| `get-phone-number` | Get lifecycle metadata for a known phone number, optionally including its detailed service, routing, and messaging configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-phone-number-lookup` | Look up carrier, line type, and entitled RCS or deactivation information for one phone number. | [Tool](/guides/tools/customize-tools) |
+| `get-phone-number-portability` | Check whether one phone number can be ported to Bandwidth and return porting requirements or non-portability reasons. | [Tool](/guides/tools/customize-tools) |
+| `get-phone-number-service-status` | Check whether one E.164 phone number is in service on the connected account. | [Tool](/guides/tools/customize-tools) |
+| `get-port-in-order` | Get a port-in order's current status, assigned numbers and locations, authorization information, requirements, and provider issues. | [Tool](/guides/tools/customize-tools) |
+| `get-real-time-transcription` | Get recognized speech, detected language, and confidence per audio track for a real-time transcription. | [Tool](/guides/tools/customize-tools) |
+| `list-call-recordings` | List recording metadata for one Programmable Voice call, or a filtered account collection capped by Bandwidth at 1,000 entries. | [Tool](/guides/tools/customize-tools) |
+| `list-calls` | List one page of recent call-state records with optional number, time, and disconnect-cause filters. | [Tool](/guides/tools/customize-tools) |
+| `list-conference-members` | List the current active members of one conference. | [Tool](/guides/tools/customize-tools) |
+| `list-conference-recordings` | List metadata for recordings made during one conference. | [Tool](/guides/tools/customize-tools) |
+| `list-conferences` | List one page of conferences, optionally filtered by name and creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-disconnect-orders` | List one page of number-disconnection orders for the connected account. | [Tool](/guides/tools/customize-tools) |
+| `list-in-service-phone-numbers` | List one page of in-service phone numbers belonging to the connected account, optionally filtered by geography, type, or date. | [Tool](/guides/tools/customize-tools) |
+| `list-media` | List one provider page of messaging media file metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-message-reports` | List one page of message delivery reports and quality metrics using optional filters; message bodies are not returned by this reporting endpoint. | [Tool](/guides/tools/customize-tools) |
+| `list-new-number-order-phone-numbers` | List the phone numbers associated with a specific new number acquisition order. | [Tool](/guides/tools/customize-tools) |
+| `list-new-number-orders` | List one page of attempted new number acquisition orders, including status, references, counts, and creation/update times. | [Tool](/guides/tools/customize-tools) |
+| `list-phone-numbers` | List one page of phone-number inventory records with optional geography, service, ownership, and routing-host filters. | [Tool](/guides/tools/customize-tools) |
+| `list-port-in-orders` | List one page of port-in orders using status, reference, number, geography, historical-date, and supported sort criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-real-time-transcriptions` | List the named real-time transcriptions created on one Programmable Voice call. | [Tool](/guides/tools/customize-tools) |
+| `remove-phone-number` | Submit an order to disconnect one telephone number from the account, including restricted purge mode when authorized. | [Tool](/guides/tools/customize-tools) |
+| `search-available-phone-numbers` | Find available phone numbers, including vanity matches and consecutive blocks, without reserving or ordering them. | [Tool](/guides/tools/customize-tools) |
+| `send-message` | Send a new text or picture message to one or more phone-number recipients. | [Tool](/guides/tools/customize-tools) |
+| `send-multi-channel-message` | Send one message to one recipient with up to four ordered RBM, SMS, or MMS attempts, including rich cards and suggested actions. | [Tool](/guides/tools/customize-tools) |
+| `send-port-in-order` | Submit a prepared draft port-in order for validation and carrier processing. | [Tool](/guides/tools/customize-tools) |
+| `update-call-bxml` | Interrupt an active call and replace its executing BXML document. | [Tool](/guides/tools/customize-tools) |
+| `update-call-handler` | Interrupt a live call and obtain new call instructions from an existing BXML handler. | [Tool](/guides/tools/customize-tools) |
+| `update-conference-bxml` | Replace a conference's BXML document with a complete new document. | [Tool](/guides/tools/customize-tools) |
+| `update-conference-handler` | Provide new conference instructions through an existing conference BXML handler. | [Tool](/guides/tools/customize-tools) |
+| `update-conference-member` | Partially update a member's mute, hold, or coaching targets without changing conference membership. | [Tool](/guides/tools/customize-tools) |
+| `update-port-in-order` | Request partial changes to an existing port-in order while preserving omitted fields through an internal read-modify-write. | [Tool](/guides/tools/customize-tools) |
+| `upload-media` | Upload exact file bytes for temporary authenticated messaging media storage. | [Tool](/guides/tools/customize-tools) |
+| `upload-port-in-document` | Upload an LOA, invoice, customer service record, or other supporting file to a port-in order. | [Tool](/guides/tools/customize-tools) |

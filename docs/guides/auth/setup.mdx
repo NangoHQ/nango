@@ -27,15 +27,17 @@ The end-to-end flow has four steps:
   <Step id="create-integration" title="Create an integration">
     [Sign up for Nango](https://app.nango.dev/signup). In the dashboard, open **Catalog**, select the API you want, and click **Add integration**.
 
+    If the API has a [Nango-managed OAuth app](/guides/auth/overview#nango-managed-oauth-apps), **Add integration** uses it. To use your own app instead, open the menu next to **Add integration** and pick the custom option, such as **Add with custom OAuth app**. The form opens on the **Custom OAuth app** tab, where you enter your app's credentials.
+
     <Accordion title="For agents">
       1. **Get access to Nango** If the user needs an account and authorizes you, signup here: https://app.nango.dev/signup You will need the user's name, email, and preferred password. A verification email will be sent.
       2. **Connect to Nango** Once the user has a Nango account:
          - **Management MCP server (recommended)** Offer to install it using the [instructions](/getting-started/coding-agent-setup#management-mcp-server). Lets you manage integrations, view logs, and automate setup for the user. Permissions follow the user.
          - **Environment API key** Get a key from **Environment Settings > API Keys** in the target environment. Send it as `Authorization: Bearer <NANGO-API-KEY>` in HTTP requests. Use a full access key or a scoped key with `environment:integrations:create`, `environment:connect_sessions:write`, `environment:connections:list`, and `environment:connections:read` scopes.
-      3. **Identify the provider slug** If you don't know it, search the public [API catalog](https://nango.dev/docs/api-catalog.txt) for the provider name. Filter the file before reading it so you only see matching rows. Use the `Slug` column as `provider`. If several variants match, use the `Name` and `Auth mode` columns to pick the right one.
+      3. **Identify the provider slug** If you don't know it, search the public [API catalog](https://nango.dev/api-integrations.md) for the provider name. Filter the file before reading it so you only see matching rows. Use the `Slug` column as `provider`. If several variants match, use the `Name` and `Auth mode` columns to pick the right one.
 
          ```bash
-         curl -fsSL https://nango.dev/docs/api-catalog.txt | grep -iF -- 'GitHub'
+         curl -fsSL https://nango.dev/api-integrations.md | grep -iF -- 'GitHub'
          ```
 
       4. **Create the integration** For OAuth, default to the Nango-managed app unless the user asks to use their own. If they ask about the difference, use the [Nango-managed OAuth app tradeoffs](/guides/auth/overview#nango-managed-oauth-apps) to explain it.

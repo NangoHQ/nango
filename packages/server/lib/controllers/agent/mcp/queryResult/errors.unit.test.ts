@@ -56,7 +56,7 @@ describe('queryRunErrorToMcp', () => {
         const { code, message } = mapped('agent_session_result_not_found', { message: 'The stored result was not found.' });
 
         expect(code).toBe('result_not_found');
-        expect(message).toContain('Call the tool that returned it again');
+        expect(message).toContain('call the tool that returned it again');
     });
 
     it('tells the agent to return less when the runner rejects the output size', () => {
@@ -73,6 +73,21 @@ describe('queryRunErrorToMcp', () => {
         const { code } = mapped('function_failure', { error: 'Task 0b9c1f4e-1111-4222-8333-944455556666 expired' });
 
         expect(code).toBe('timeout');
+    });
+
+    it('reports a timeout when the code runs past the inline deadline', () => {
+        const { code, message } = mapped('inline_function_timeout', { message: 'The code ran longer than 10s.' });
+
+        expect(code).toBe('timeout');
+        expect(message).toContain('Make it do less work');
+    });
+
+    it('tells the agent when the code awaits something that never resolves', () => {
+        const { code, message } = mapped('inline_function_unsettled', { message: 'The code awaited something that never settles' });
+
+        expect(code).toBe('never_resolves');
+        expect(message).toContain('awaited something that never resolves');
+        expect(message).not.toContain('does not parse');
     });
 
     it('clips a long message', () => {

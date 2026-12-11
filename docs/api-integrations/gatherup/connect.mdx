@@ -1,0 +1,47 @@
+---
+title: 'GatherUp - How do I link my account?'
+sidebarTitle: 'GatherUp'
+---
+
+## Overview
+
+To authenticate with GatherUp, you need:
+
+1. **Client ID** — the identifier of your GatherUp API credentials.
+2. **Bearer Token** — the token that authorizes API requests to your GatherUp account.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A GatherUp account. You can start a [14-day free trial](https://app.gatherup.com/trial) with no credit card required.
+
+### Step 1: Create your API credentials
+
+1. Log in to [GatherUp](https://app.gatherup.com/login).
+2. Click your name in the top-right corner and choose **API Credentials**.
+
+<img src="/api-integrations/gatherup/open_api_credentials_menu.png" alt="GatherUp account menu with API Credentials highlighted"/>
+
+3. If no credentials exist yet, click **Create API Key**. This creates your Client ID, Private Key and Bearer Token. If they already exist, go to the next step.
+
+<img src="/api-integrations/gatherup/create_api_key.png" alt="GatherUp API Credentials page with the Create API Key button"/>
+
+<Note>For an agency account, open a client and go to **Account Owner** > **Client Details** to find that client's credentials.</Note>
+
+### Step 2: Copy your Bearer Token and Client ID
+
+1. On the **API Credentials** page, click **Show Bearer Token** and copy the Bearer Token. Copy the value itself, not the asterisks.
+2. Copy the **Client ID** shown on the same page.
+
+<img src="/api-integrations/gatherup/copy_bearer_token.png" alt="GatherUp API Credentials page with the Client ID and Bearer Token fields and the Show Bearer Token button"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with GatherUp.
+2. Enter your **Client ID** and **Bearer Token** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/gatherup/form.png" alt="GatherUp connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to GatherUp.

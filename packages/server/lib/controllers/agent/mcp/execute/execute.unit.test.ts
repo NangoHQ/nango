@@ -15,6 +15,7 @@ import type {
     AgentSession,
     AgentSessionCompiledToolset,
     AgentSessionCreateConnectionConfig,
+    AgentSessionMetaTools,
     AgentSessionResolvedConnections,
     DBEnvironment,
     DBSyncConfig,
@@ -43,11 +44,16 @@ vi.mock('../../../../services/agentGettingStarted.service.js', () => ({
 
 const { executeSessionTool, executeTool } = await import('./execute.js');
 const { executeDirectToolCall } = await import('../directCall.js');
+const { callAgentSessionTool } = await import('../sessionTool.js');
+const { createConnectionTool } = await import('../createConnection/createConnection.js');
+const { proxyTool } = await import('../proxy/proxy.js');
+const { toolSearchTool } = await import('../toolSearch/search.js');
 
 const TOOL = {
     kind: 'function',
     uuid: '11111111-1111-4111-8111-111111111111',
     source: 'repo',
+    version: '9f86d081884c7d65',
     inputSchemaRef: '#/definitions/ReadDocInput'
 } satisfies ResolvedTool;
 
@@ -473,6 +479,29 @@ describe('executeSessionTool', () => {
         expect(track).toHaveBeenCalledWith(expect.objectContaining({ eventProperties: expect.objectContaining({ function_source: expected }) }));
     });
 
+    it('tracks the version of the action that ran', async () => {
+        const track = vi.spyOn(productTracking, 'track').mockImplementation(() => {});
+        executeAction.mockResolvedValue({
+            logCtx: undefined,
+            functionSource: 'catalog',
+            functionVersion: '1.0.1',
+            result: Err(new ActionExecutionError({ code: 'action_failed', message: 'boom' }))
+        });
+
+        await execute('read_doc');
+
+        expect(track).toHaveBeenCalledWith(expect.objectContaining({ eventProperties: expect.objectContaining({ function_version: '1.0.1' }) }));
+    });
+
+    it('tracks the version of an invoked tool', async () => {
+        const track = vi.spyOn(productTracking, 'track').mockImplementation(() => {});
+        vi.spyOn(toolService, 'resolveTool').mockResolvedValue(Ok(TOOL));
+
+        await execute('read_doc', { input: { id: '1' } });
+
+        expect(track).toHaveBeenCalledWith(expect.objectContaining({ eventProperties: expect.objectContaining({ function_version: '9f86d081884c7d65' }) }));
+    });
+
     it('tracks the source of an invoked tool', async () => {
         const track = vi.spyOn(productTracking, 'track').mockImplementation(() => {});
         vi.spyOn(toolService, 'resolveTool').mockResolvedValue(Ok({ ...TOOL, source: 'standalone' }));
@@ -663,5 +692,102 @@ describe('nango_execute', () => {
         const result = await executeTool.handler({ tool: 'notion__delete_doc', ...PURPOSE }, withoutSearch);
 
         expect(errorOf(result).message).toBe("Tool 'notion__delete_doc' is not one of this session's tools. Call a tool by the name it is listed under.");
+    });
+});
+
+describe('nango_execute naming a meta tool', () => {
+    const withMetaTools = (metaTools: Partial<AgentSessionMetaTools>): AgentSessionMcpContext => {
+        const ctx = context();
+        return { ...ctx, session: { ...ctx.session, metaTools: { ...ctx.session.metaTools, ...metaTools } } };
+    };
+
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    it('runs nango_query_result, with the goal and the intent from nango_execute', async () => {
+        const track = vi.spyOn(productTracking, 'track').mockImplementation(() => {});
+
+        await callAgentSessionTool({
+            metric: 'test',
+            accountId: 1,
+            run: async () =>
+                await executeTool.handler(
+                    { tool: 'nango_query_result', input: { result_id: 'not-a-result-id', code: 'return result.length' }, ...PURPOSE },
+                    withMetaTools({ nangoQueryResult: true })
+                )
+        });
+
+        expect(track).toHaveBeenCalledWith(
+            expect.objectContaining({
+                name: 'agents:tool_call_complete',
+                eventProperties: expect.objectContaining({
+                    meta_tool: 'nango_query_result',
+                    called_through: 'nango_execute',
+                    error_code: 'result_not_found',
+                    ...PURPOSE
+                })
+            })
+        );
+    });
+
+    it('keeps the goal and the intent given to nango_execute over any in the input', async () => {
+        const track = vi.spyOn(productTracking, 'track').mockImplementation(() => {});
+
+        await executeTool.handler(
+            { tool: 'nango_query_result', input: { result_id: 'not-a-result-id', code: 'return 1', goal: 'other goal', intent: 'other intent' }, ...PURPOSE },
+            withMetaTools({ nangoQueryResult: true })
+        );
+
+        expect(track).toHaveBeenCalledWith(expect.objectContaining({ eventProperties: expect.objectContaining(PURPOSE) }));
+    });
+
+    it("reports nango_query_result's own arguments when the input does not fit them", async () => {
+        const result = await executeTool.handler(
+            { tool: 'nango_query_result', input: { result_id: 'r' }, ...PURPOSE },
+            withMetaTools({ nangoQueryResult: true })
+        );
+
+        expect(errorOf(result).message).toContain('Invalid nango_query_result arguments');
+        expect(codeOf(result)).toBe('invalid_input');
+    });
+
+    it('does not run nango_query_result when the session turned it off', async () => {
+        const result = await executeTool.handler(
+            { tool: 'nango_query_result', input: { result_id: 'r', code: 'return 1' }, ...PURPOSE },
+            withMetaTools({ nangoQueryResult: false })
+        );
+
+        expect(codeOf(result)).toBe('tool_not_in_session');
+    });
+
+    // Each meta tool's schema rejects keys it does not take, so only the purpose it takes is passed on.
+    it.each([
+        ['nango_tool_search', toolSearchTool, { queries: ['list calendar events'] }, { goal: PURPOSE.goal }],
+        ['nango_proxy', proxyTool, { integration: 'notion', method: 'GET', path: '/v1/pages' }, PURPOSE],
+        ['nango_create_connection', createConnectionTool, { integration: 'notion' }, {}]
+    ])('runs %s with the purpose it takes', async (_name, metaTool, input, purpose) => {
+        const handler = vi.spyOn(metaTool, 'handler').mockResolvedValue(Ok({ ok: true }));
+        const ctx = withMetaTools({ nangoProxy: true, nangoCreateConnection: { enabled: true, tags: {} } });
+
+        const result = await executeTool.handler({ tool: metaTool.name, input, ...PURPOSE }, ctx);
+
+        expect(result.unwrap()).toStrictEqual({ ok: true });
+        expect(handler).toHaveBeenCalledWith({ ...input, ...purpose }, expect.objectContaining({ session: ctx.session }));
+        expect(executeAction).not.toHaveBeenCalled();
+    });
+
+    it('tells the agent nango_execute cannot run itself', async () => {
+        const result = await executeTool.handler({ tool: 'nango_execute', input: { tool: 'notion__read_doc' }, ...PURPOSE }, context());
+
+        expect(errorOf(result).message).toBe('nango_execute cannot run itself. Call nango_execute with the name of the tool you want to run.');
+        expect(codeOf(result)).toBe('meta_tool_not_executable');
+        expect(executeAction).not.toHaveBeenCalled();
+    });
+
+    it('treats a meta tool the session turned off as unknown', async () => {
+        const result = await executeTool.handler({ tool: 'nango_proxy', input: {}, ...PURPOSE }, context());
+
+        expect(codeOf(result)).toBe('tool_not_in_session');
     });
 });

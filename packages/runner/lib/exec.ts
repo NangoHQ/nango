@@ -29,8 +29,8 @@ interface ScriptExports {
     default: ((nango: NangoActionRunner | NangoSyncRunner, payload?: object) => Promise<unknown>) | CreateAnyResponse;
 }
 
-function formatStackTrace(stack: string | undefined, filename: string): string[] {
-    if (!stack) {
+function formatStackTrace(stack: unknown, filename: string): string[] {
+    if (typeof stack !== 'string' || !stack) {
         return [];
     }
     return stack
@@ -112,17 +112,19 @@ class AgentSessionResultNotFoundError extends SDKError {
 async function loadAgentSessionResult({
     persistClient,
     nangoProps,
-    ref
+    sessionId,
+    recordId
 }: {
     persistClient: PersistClient;
     nangoProps: NangoProps;
-    ref: NonNullable<NangoProps['agentSessionResult']>;
+    sessionId: string;
+    recordId: string;
 }): Promise<unknown> {
     const res = await persistClient.getAgentSessionResult({
         environmentId: nangoProps.environmentId,
         nangoConnectionId: nangoProps.nangoConnectionId,
-        sessionId: ref.sessionId,
-        recordId: ref.recordId
+        sessionId,
+        recordId
     });
     if (res.isErr()) {
         throw res.error;
@@ -146,7 +148,7 @@ export async function exec({
     abortController?: AbortController;
     locks?: Locks;
 }): Promise<Result<RunnerOutput, ExecutionError>> {
-    const persistClient = new PersistClient({ secretKey: nangoProps.secretKey });
+    const persistClient = new PersistClient(nangoProps);
     const telemetryRecorder = createTelemetryRecorder({
         environmentId: nangoProps.environmentId,
         exportRunnerTelemetry: nangoProps.runnerFlags.exportRunnerTelemetry,
@@ -242,8 +244,12 @@ export async function exec({
                     throw new Error('Missing exec function');
                 }
 
-                const trigger = nangoProps.agentSessionResult
-                    ? { ...codeParams, input: await loadAgentSessionResult({ persistClient, nangoProps, ref: nangoProps.agentSessionResult }) }
+                const session = nangoProps.agentSession;
+                const trigger = session?.input
+                    ? {
+                          ...codeParams,
+                          input: await loadAgentSessionResult({ persistClient, nangoProps, sessionId: session.id, recordId: session.input.recordId })
+                      }
                     : codeParams;
 
                 const output = await def.exec(functionNango as any, trigger as any);
