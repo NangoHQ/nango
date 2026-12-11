@@ -1,0 +1,52 @@
+---
+title: 'Octopus Deploy - How do I link my account?'
+sidebarTitle: 'Octopus Deploy'
+---
+
+## Overview
+
+To authenticate with Octopus Deploy, you need:
+
+1. **Instance Host** — the host of your Octopus instance.
+2. **API Key** — an API key created in your Octopus user profile.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- An Octopus Cloud instance or a self-hosted Octopus Server. You can start with a [free Octopus Cloud account](https://billing.octopus.com/free-signup).
+
+### Step 1: Find your Octopus instance host
+
+Your instance host is the host you open the Octopus Web Portal at, for example `my-company.octopus.app` for Octopus Cloud or your own server's host for a self-hosted Octopus Server. Enter it without `https://` or a path.
+
+### Step 2: Create an API key
+
+1. Log into the Octopus Web Portal, click your profile image and select **My profile**.
+2. Click **My API Keys**, then click **New API key**.
+
+<img src="/api-integrations/octopus-deploy/profile_my_api_keys.png" alt="Octopus My Profile page with My API Keys highlighted in the left menu"/>
+
+3. Enter a name for the key and choose an expiry.
+4. Under **What will use this key?**, choose **An integration, automation or script**.
+5. Under **Access level**, choose the access your integration needs: **Read-only**, **Custom** or **Full access**.
+6. Click **Create API key**.
+
+<img src="/api-integrations/octopus-deploy/create_api_key_form.png" alt="Octopus Create API key form with a name, an expiry, An integration, automation or script and Read-only access selected"/>
+
+7. Click **Copy** to copy the new API key. It starts with `API-`. Octopus shows the key only once, so store it now.
+
+<img src="/api-integrations/octopus-deploy/api_key_created.png" alt="Octopus API key created confirmation with the Copy button highlighted"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Octopus Deploy.
+2. Enter your instance host from Step 1 in the **Instance Host** field.
+3. Paste the API key from Step 2 into the **API Key** field.
+4. Submit the form.
+
+Nango checks the API key against your Octopus instance when you submit the form and rejects a wrong one.
+
+<img src="/api-integrations/octopus-deploy/form.png" alt="Octopus Deploy Connect UI form with the Instance Host and API Key fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to Octopus Deploy.

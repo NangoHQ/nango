@@ -1,0 +1,82 @@
+---
+title: 'OneSimpleAPI'
+sidebarTitle: 'OneSimpleAPI'
+description: 'Integrate your application with the OneSimpleAPI API'
+---
+
+## 🚀 Quickstart
+
+Connect to OneSimpleAPI with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _OneSimpleAPI_.
+    </Step>
+    <Step id="authorize-onesimpleapi" title="Authorize OneSimpleAPI">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your OneSimpleAPI API key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-onesimpleapi-api" title="Call the OneSimpleAPI API">
+    Let's make your first request to the OneSimpleAPI API to read the connected account. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/user" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/user',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 OneSimpleAPI integration guides
+
+- [How do I link my account?](/api-integrations/onesimpleapi/connect)  
+Create an API key to connect your OneSimpleAPI account.
+
+Official docs: [OneSimpleAPI documentation](https://onesimpleapi.com/docs)
+
+## 🧩 Pre-built syncs & tools for OneSimpleAPI
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/onesimpleapi/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- Nango sends the key in the `Authorization` header as a Bearer token on every call. Calls that need it as the `token` query parameter can read it from the connection's credentials (`credentials.apiKey`) and send it as the `token` query parameter on the request themselves. See [Email Validation](https://onesimpleapi.com/docs/email-validation).
+- OneSimpleAPI's MCP server takes the same key: send MCP requests to `/mcp` through this connection with `baseUrlOverride` set to `https://onesimpleapi.com`. See [Connect OneSimpleAPI with MCP](https://onesimpleapi.com/docs/mcp).
+
+---
