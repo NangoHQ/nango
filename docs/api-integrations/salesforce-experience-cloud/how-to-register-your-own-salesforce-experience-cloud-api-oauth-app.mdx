@@ -44,6 +44,10 @@ Salesforce is [phasing out Connected Apps](https://help.salesforce.com/s/article
   </Step>
 </Steps>
 
+<Note>
+From March 30, 2027, Salesforce requires a proof-of-possession control on every app installed in a new org. Restrict refresh tokens to Nango's IP addresses as described in [Restrict refresh tokens to Nango IP addresses](/api-integrations/salesforce/salesforce-api-oauth-app-setup#restrict-refresh-tokens-to-nango-ip-addresses). Nango's outbound IP addresses are listed under [Network access](/guides/platform/security#network-access).
+</Note>
+
 ## Connection configuration in Nango
 
 When a user connects, Nango asks for the **Salesforce Domain**: the subdomain of your Experience Cloud site's `my.site.com` URL. For example, if your site is at `https://acme.my.site.com`, enter `acme`.

@@ -259,6 +259,18 @@ If you previously created a **Connected App**, you can migrate it to an **Extern
 
 <Note>All changes must be made in the new External Client App. Deleting the External Client App reactivates the original Connected App with its previous settings intact.</Note>
 
+## Restrict refresh tokens to Nango IP addresses
+
+From March 30, 2027, Salesforce blocks installing an app in new orgs unless the app uses PKCE, refresh token rotation, and at least one proof-of-possession control. Existing connections keep working. Nango already sends PKCE and handles rotated refresh tokens. For proof-of-possession, Nango doesn't support DPoP, so use a refresh token IP allowlist:
+
+1. In your External Client App, turn on the refresh token IP allowlist.
+2. Add every Nango outbound IP address listed under [Network access](/guides/platform/security#network-access) in our security docs.
+3. Lock the control. Salesforce only counts a control as adopted when it's both turned on and locked.
+
+<Warning>
+Test token refresh in a sandbox before you lock the control in production. If a refresh comes from an IP address that isn't on the list, Salesforce rejects it and the connection fails. Nango's IP addresses may change as we scale, so review the [Network access](/guides/platform/security#network-access) section periodically. If you self-host Nango, allowlist your own instance's outbound IP addresses instead.
+</Warning>
+
 ## Connection configuration in Nango
 
 Salesforce uses a different API base URL, the `instance_url`, for each customer. Nango automatically retrieves the `instance_url` from Salesforce and stores it in the connection config. If you use the Nango Proxy, it uses the correct API base URL automatically. You can also retrieve the `instance_url` via the [backend SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [Connections API](/reference/backend/http-api/connections/get).
