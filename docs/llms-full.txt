@@ -16534,7 +16534,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `gamma` | Gamma | API_KEY | [docs](https://nango.dev/docs/api-integrations/gamma.md) | [connect](https://nango.dev/docs/api-integrations/gamma/connect.md) |  | productivity |
 | `garmin` | Garmin | OAUTH1 | [docs](https://nango.dev/docs/api-integrations/garmin.md) |  |  | sports |
 | `garmin-oauth2` | Garmin (OAuth2) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/garmin-oauth2.md) |  | [setup](https://nango.dev/docs/api-integrations/garmin-oauth2/how-to-register-your-own-garmin-oauth2-api-oauth-app.md) | sports |
-| `gatherup` | GatherUp | API_KEY | [docs](https://nango.dev/docs/api-integrations/gatherup.md) | [connect](https://nango.dev/docs/api-integrations/gatherup/connect.md) |  | marketing |
+| `gatherup` | GatherUp | BASIC | [docs](https://nango.dev/docs/api-integrations/gatherup.md) | [connect](https://nango.dev/docs/api-integrations/gatherup/connect.md) |  | marketing |
 | `gebruder-weiss` | Gebrüder Weiss | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/gebruder-weiss.md) |  |  | erp |
 | `gem` | Gem | API_KEY | [docs](https://nango.dev/docs/api-integrations/gem.md) | [connect](https://nango.dev/docs/api-integrations/gem/connect.md) |  | ats |
 | `gender-api` | Gender API | API_KEY | [docs](https://nango.dev/docs/api-integrations/gender-api.md) | [connect](https://nango.dev/docs/api-integrations/gender-api/connect.md) |  | other |
