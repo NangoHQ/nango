@@ -72,17 +72,7 @@ Official docs: [OpenAI API reference](https://platform.openai.com/docs/api-refer
 ## API gotchas
 
 - Nango retries rate-limited requests using OpenAI's `x-ratelimit-reset-requests` header, which tells when the request limit resets. It doesn't use `x-ratelimit-reset-tokens`, which tracks token usage rather than the number of requests.
-- If your key is a legacy user key, or you belong to more than one organization, you can choose the organization and project for a request with the `OpenAI-Organization` and `OpenAI-Project` headers. Find your organization ID on the [Organization settings](https://platform.openai.com/account/organization) page and your project ID on the [General settings](https://platform.openai.com/settings) page. In a function:
-
-```typescript
-const res = await nango.get({
-    endpoint: '/v1/models',
-    headers: {
-        'OpenAI-Organization': '<ORGANIZATION-ID>',
-        'OpenAI-Project': '<PROJECT-ID>'
-    }
-});
-```
+- Project keys (`sk-proj-`) and service account keys (`sk-svcacct-`) belong to a single project, so requests always run in that key's organization and project. You don't need to send the `OpenAI-Organization` or `OpenAI-Project` headers.
 
 ## 🧩 Pre-built syncs & tools for OpenAI
 
