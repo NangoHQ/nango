@@ -191,6 +191,7 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
     const [search, setSearch] = useState('');
     const [expanded, setExpanded] = useState<Set<string>>(new Set());
     const highlighted = useRef<string | undefined>(undefined);
+    const autoHighlighted = useRef(false);
     // `loadingMore` lags a render behind, so two scroll events can both see it false and load the same page twice.
     const loadRequested = useRef(false);
     useEffect(() => {
@@ -299,8 +300,9 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
         },
         open,
         onOpenChange: handleOpenChange,
-        onItemHighlighted: (value: string | undefined) => {
+        onItemHighlighted: (value: string | undefined, details: { reason: string }) => {
             highlighted.current = value;
+            autoHighlighted.current = details.reason === 'none';
             setHighlightedValue(value);
         }
     };
@@ -351,9 +353,12 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
                                         e.preventBaseUIHandler();
                                         return;
                                     }
-                                    // `autoHighlight` misses rows that arrive after typing stops, as server search results do.
-                                    if (e.key === 'Enter' && !highlighted.current && search.trim()) {
-                                        const first = rows.find((r) => !maxed || checkState(r.option.value) !== 'unchecked')?.option.value;
+                                    // `autoHighlight` misses rows that arrive after typing stops, as server search results do,
+                                    // and lands on a parent listed only for its matching children.
+                                    if (e.key === 'Enter' && (!highlighted.current || autoHighlighted.current) && search.trim()) {
+                                        const first = rows.find(
+                                            (r) => (!query || matches(r.option, query)) && (!maxed || checkState(r.option.value) !== 'unchecked')
+                                        )?.option.value;
                                         if (first || loading) {
                                             e.preventDefault();
                                             e.preventBaseUIHandler();
