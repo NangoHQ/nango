@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { FilterMenu, FilterNavMenu, FilterTrigger, LinkButton } from '@nangohq/design-system';
 
@@ -39,6 +39,7 @@ export const BreakdownFilterControl: React.FC<BreakdownFilterControlProps> = ({
 }) => {
     const [groupOpen, setGroupOpen] = useState(false);
     const [filterOpen, setFilterOpen] = useState(false);
+    const groupTriggerRef = useRef<HTMLButtonElement>(null);
     const prefetchValues = useApiPrefetchBillingUsageTopDimensionValues(env, metric, timeframe);
 
     // environment_id stores an id; `null` while its name loads, so the trigger never shows the raw id.
@@ -67,6 +68,8 @@ export const BreakdownFilterControl: React.FC<BreakdownFilterControlProps> = ({
                             if (filter) {
                                 onClearFilter();
                             }
+                            // Clear unmounts itself, which would drop keyboard focus to the page.
+                            groupTriggerRef.current?.focus();
                         }}
                     >
                         Clear
@@ -78,6 +81,7 @@ export const BreakdownFilterControl: React.FC<BreakdownFilterControlProps> = ({
                 label="Group"
                 trigger={
                     <FilterTrigger
+                        ref={groupTriggerRef}
                         label="Group"
                         count={breakdownDimension ? 1 : 0}
                         selectedLabel={breakdownDimension ? DIMENSION_LABELS[breakdownDimension] : null}
