@@ -1,0 +1,44 @@
+---
+title: 'Loyverse - How do I link my account?'
+sidebarTitle: 'Loyverse'
+---
+
+## Overview
+
+To authenticate with Loyverse, you need:
+
+1. **Access Token** - A Loyverse personal access token that gives access to your Loyverse account.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A Loyverse account. Loyverse is free to use, and you can [sign up](https://loyverse.com/en/signup) without a credit card.
+
+### Step 1: Create an access token
+
+1. Sign in to the [Loyverse Back Office](https://r.loyverse.com).
+2. In the left menu, click **Integrations**, then choose **Access tokens**.
+
+<img src="/api-integrations/loyverse/integrations_access_tokens_menu.png" alt="Integrations menu in the Loyverse Back Office with the Access tokens option"/>
+
+3. Click **+ Add access token**.
+4. Enter a **Name** for the token (for example, `nango`). Optionally turn on **Token has expiration date** and pick an expiration date, then click **Save**.
+
+<img src="/api-integrations/loyverse/create_access_token.png" alt="Create access token form with the Name field and the Token has expiration date toggle"/>
+
+5. Copy the access token shown on the **Access token details** page.
+
+<img src="/api-integrations/loyverse/access_token_created.png" alt="Access token details page showing the new Loyverse access token"/>
+
+<Note>An access token gives unlimited access to all resources of the Loyverse API. You can create up to 20 tokens per account.</Note>
+
+### Step 2: Enter your access token in the Connect UI
+
+1. Open the form where you need to authenticate with Loyverse.
+2. Enter your **Access Token** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/loyverse/form.png" alt="Loyverse connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Loyverse.

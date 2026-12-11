@@ -1,0 +1,42 @@
+---
+title: 'ImageRouter - How do I link my account?'
+sidebarTitle: 'ImageRouter'
+---
+
+## Overview
+
+To authenticate with ImageRouter, you need:
+
+1. **API Key** - An ImageRouter API key that lets Nango call the ImageRouter API on behalf of your account.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- An ImageRouter account. If you don't have one, you can [sign up](https://imagerouter.io/signup).
+
+### Step 1: Create an API key
+
+1. Log in to [ImageRouter](https://imagerouter.io/login) and open the [API Keys page](https://imagerouter.io/api-keys).
+2. Click **Create API Key**.
+
+<img src="/api-integrations/imagerouter/api_keys_page.png" alt="Create API Key button on the ImageRouter API Keys page"/>
+
+3. Keep **Normal key** selected. Management keys only manage other API keys and cannot call the rest of the API, so they cannot be used to connect.
+4. Enter a name for the key (for example, `nango`), leave the spend limit and expiration empty or set them as you need, and click **Generate Key**.
+
+<img src="/api-integrations/imagerouter/create_api_key_dialog.png" alt="Create New API Key dialog in ImageRouter with Normal key selected and a name entered"/>
+
+5. In the **Your New API Key** dialog, click **Copy** and store the key securely.
+
+<img src="/api-integrations/imagerouter/api_key_created.png" alt="Your New API Key dialog in ImageRouter with the Copy button"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with ImageRouter.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/imagerouter/form.png" alt="ImageRouter connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to ImageRouter.

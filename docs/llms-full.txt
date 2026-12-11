@@ -15944,6 +15944,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `appointo` | Appointo | API_KEY | [docs](https://nango.dev/docs/api-integrations/appointo.md) | [connect](https://nango.dev/docs/api-integrations/appointo/connect.md) |  | productivity |
 | `appstle-subscriptions` | Appstle Subscriptions | API_KEY | [docs](https://nango.dev/docs/api-integrations/appstle-subscriptions.md) | [connect](https://nango.dev/docs/api-integrations/appstle-subscriptions/connect.md) |  | productivity |
 | `appveyor` | AppVeyor | API_KEY | [docs](https://nango.dev/docs/api-integrations/appveyor.md) | [connect](https://nango.dev/docs/api-integrations/appveyor/connect.md) |  | dev-tools |
+| `archera` | Archera | API_KEY | [docs](https://nango.dev/docs/api-integrations/archera.md) | [connect](https://nango.dev/docs/api-integrations/archera/connect.md) |  | analytics |
 | `arcmira` | Arcmira | API_KEY | [docs](https://nango.dev/docs/api-integrations/arcmira.md) | [connect](https://nango.dev/docs/api-integrations/arcmira/connect.md) |  | search |
 | `arcsite` | ArcSite | API_KEY | [docs](https://nango.dev/docs/api-integrations/arcsite.md) | [connect](https://nango.dev/docs/api-integrations/arcsite/connect.md) |  | design, productivity |
 | `are-na` | Are.na | API_KEY | [docs](https://nango.dev/docs/api-integrations/are-na.md) | [connect](https://nango.dev/docs/api-integrations/are-na/connect.md) |  | knowledge-base, productivity |
@@ -16000,6 +16001,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `aws-sigv4` | AWS SigV4 Proxy | AWS_SIGV4 | [docs](https://nango.dev/docs/api-integrations/aws-sigv4.md) | [connect](https://nango.dev/docs/api-integrations/aws-sigv4/connect.md) |  | storage |
 | `axiom` | Axiom | API_KEY | [docs](https://nango.dev/docs/api-integrations/axiom.md) | [connect](https://nango.dev/docs/api-integrations/axiom/connect.md) |  | dev-tools, analytics |
 | `axiscare` | AxisCare | API_KEY | [docs](https://nango.dev/docs/api-integrations/axiscare.md) | [connect](https://nango.dev/docs/api-integrations/axiscare/connect.md) |  | other |
+| `axonaut` | Axonaut | API_KEY | [docs](https://nango.dev/docs/api-integrations/axonaut.md) | [connect](https://nango.dev/docs/api-integrations/axonaut/connect.md) |  | erp, invoicing |
 | `ayrshare` | Ayrshare | API_KEY | [docs](https://nango.dev/docs/api-integrations/ayrshare.md) | [connect](https://nango.dev/docs/api-integrations/ayrshare/connect.md) |  | social, marketing |
 | `azure-blob-storage` | Azure Blob Storage | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/azure-blob-storage.md) | [connect](https://nango.dev/docs/api-integrations/azure-blob-storage/connect.md) | [setup](https://nango.dev/docs/api-integrations/microsoft/how-to-register-your-own-microsoft-api-oauth-app.md) | storage |
 | `azure-devops` | Azure DevOps | BASIC | [docs](https://nango.dev/docs/api-integrations/azure-devops.md) | [connect](https://nango.dev/docs/api-integrations/azure-devops/connect.md) |  | dev-tools |
@@ -16188,6 +16190,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `clientary` | Clientary | BASIC | [docs](https://nango.dev/docs/api-integrations/clientary.md) | [connect](https://nango.dev/docs/api-integrations/clientary/connect.md) |  | invoicing |
 | `clio` | Clio | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/clio.md) | [connect](https://nango.dev/docs/api-integrations/clio/connect.md) | [setup](https://nango.dev/docs/api-integrations/clio/how-to-register-your-own-clio-api-oauth-app.md) | legal |
 | `close` | Close | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/close.md) |  |  | crm |
+| `cloudability` | Cloudability | BASIC | [docs](https://nango.dev/docs/api-integrations/cloudability.md) | [connect](https://nango.dev/docs/api-integrations/cloudability/connect.md) |  | analytics |
 | `cloudbeds` | Cloudbeds | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/cloudbeds.md) |  | [setup](https://nango.dev/docs/api-integrations/cloudbeds/how-to-register-your-own-cloudbeds-oauth-app.md) | other |
 | `cloudbrowser` | Cloudbrowser | API_KEY | [docs](https://nango.dev/docs/api-integrations/cloudbrowser.md) | [connect](https://nango.dev/docs/api-integrations/cloudbrowser/connect.md) |  | dev-tools |
 | `cloudcart` | CloudCart | API_KEY | [docs](https://nango.dev/docs/api-integrations/cloudcart.md) | [connect](https://nango.dev/docs/api-integrations/cloudcart/connect.md) |  | e-commerce |
@@ -16196,6 +16199,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `cloudflare` | Cloudflare | API_KEY | [docs](https://nango.dev/docs/api-integrations/cloudflare.md) | [connect](https://nango.dev/docs/api-integrations/cloudflare/connect.md) |  | dev-tools |
 | `cloudflare-browser-rendering` | Cloudflare Browser Rendering | API_KEY | [docs](https://nango.dev/docs/api-integrations/cloudflare-browser-rendering.md) | [connect](https://nango.dev/docs/api-integrations/cloudflare-browser-rendering/connect.md) |  | dev-tools |
 | `cloudflare-mcp` | Cloudflare (MCP) | MCP_OAUTH2_GENERIC | [docs](https://nango.dev/docs/api-integrations/cloudflare-mcp.md) | [connect](https://nango.dev/docs/api-integrations/cloudflare-mcp/connect.md) |  | dev-tools, mcp |
+| `cloudflare-oauth` | Cloudflare (OAuth) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/cloudflare-oauth.md) |  | [setup](https://nango.dev/docs/api-integrations/cloudflare-oauth/how-to-register-your-own-cloudflare-oauth-api-oauth-app.md) | dev-tools |
 | `cloudinary` | Cloudinary | BASIC | [docs](https://nango.dev/docs/api-integrations/cloudinary.md) | [connect](https://nango.dev/docs/api-integrations/cloudinary/connect.md) |  | storage |
 | `cloudlayer` | cloudlayer.io | API_KEY | [docs](https://nango.dev/docs/api-integrations/cloudlayer.md) | [connect](https://nango.dev/docs/api-integrations/cloudlayer/connect.md) |  | productivity |
 | `cloudpdf` | CloudPDF | API_KEY | [docs](https://nango.dev/docs/api-integrations/cloudpdf.md) | [connect](https://nango.dev/docs/api-integrations/cloudpdf/connect.md) |  | storage, productivity |
@@ -16318,6 +16322,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `dialpad` | Dialpad | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/dialpad.md) |  |  | communication |
 | `dialpad-sandbox` | Dialpad (Sandbox) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/dialpad-sandbox.md) |  |  | communication |
 | `dialpad-wfm` | Dialpad WFM | API_KEY | [docs](https://nango.dev/docs/api-integrations/dialpad-wfm.md) | [connect](https://nango.dev/docs/api-integrations/dialpad-wfm/connect.md) |  | hr |
+| `didit` | Didit | API_KEY | [docs](https://nango.dev/docs/api-integrations/didit.md) | [connect](https://nango.dev/docs/api-integrations/didit/connect.md) |  | other |
 | `diffbot` | Diffbot | API_KEY | [docs](https://nango.dev/docs/api-integrations/diffbot.md) | [connect](https://nango.dev/docs/api-integrations/diffbot/connect.md) |  | analytics |
 | `dify` | Dify | API_KEY | [docs](https://nango.dev/docs/api-integrations/dify.md) | [connect](https://nango.dev/docs/api-integrations/dify/connect.md) |  | dev-tools |
 | `digicert` | DigiCert | API_KEY | [docs](https://nango.dev/docs/api-integrations/digicert.md) | [connect](https://nango.dev/docs/api-integrations/digicert/connect.md) |  | other |
@@ -16385,6 +16390,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `easypost` | EasyPost | BASIC | [docs](https://nango.dev/docs/api-integrations/easypost.md) | [connect](https://nango.dev/docs/api-integrations/easypost/connect.md) |  | e-commerce |
 | `ebay` | eBay | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/ebay.md) |  |  | e-commerce |
 | `ebay-sandbox` | eBay (Sandbox) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/ebay-sandbox.md) |  |  | e-commerce |
+| `echtpost` | EchtPost | API_KEY | [docs](https://nango.dev/docs/api-integrations/echtpost.md) | [connect](https://nango.dev/docs/api-integrations/echtpost/connect.md) |  | marketing |
 | `eclinicalworks` | eClinicalWorks (FHIR) | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/eclinicalworks.md) | [connect](https://nango.dev/docs/api-integrations/eclinicalworks/connect.md) | [setup](https://nango.dev/docs/api-integrations/eclinicalworks/how-to-register-your-own-eclinicalworks-app.md) | other |
 | `ecologi` | Ecologi | API_KEY | [docs](https://nango.dev/docs/api-integrations/ecologi.md) | [connect](https://nango.dev/docs/api-integrations/ecologi/connect.md) |  | other |
 | `ecu360` | ECU360 (Test) | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/ecu360.md) | [connect](https://nango.dev/docs/api-integrations/ecu360/connect.md) |  | other |
@@ -16551,6 +16557,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `garmin-oauth2` | Garmin (OAuth2) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/garmin-oauth2.md) |  | [setup](https://nango.dev/docs/api-integrations/garmin-oauth2/how-to-register-your-own-garmin-oauth2-api-oauth-app.md) | sports |
 | `gatherup` | GatherUp | BASIC | [docs](https://nango.dev/docs/api-integrations/gatherup.md) | [connect](https://nango.dev/docs/api-integrations/gatherup/connect.md) |  | marketing |
 | `gebruder-weiss` | Gebrüder Weiss | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/gebruder-weiss.md) |  |  | erp |
+| `geekflare` | Geekflare | API_KEY | [docs](https://nango.dev/docs/api-integrations/geekflare.md) | [connect](https://nango.dev/docs/api-integrations/geekflare/connect.md) |  | dev-tools |
 | `gem` | Gem | API_KEY | [docs](https://nango.dev/docs/api-integrations/gem.md) | [connect](https://nango.dev/docs/api-integrations/gem/connect.md) |  | ats |
 | `gender-api` | Gender API | API_KEY | [docs](https://nango.dev/docs/api-integrations/gender-api.md) | [connect](https://nango.dev/docs/api-integrations/gender-api/connect.md) |  | other |
 | `genderapi-io` | GenderAPI.io | API_KEY | [docs](https://nango.dev/docs/api-integrations/genderapi-io.md) | [connect](https://nango.dev/docs/api-integrations/genderapi-io/connect.md) |  | other |
@@ -16599,6 +16606,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `google-gemini` | Google Gemini | API_KEY | [docs](https://nango.dev/docs/api-integrations/google-gemini.md) | [connect](https://nango.dev/docs/api-integrations/google-gemini/connect.md) |  | productivity, dev-tools |
 | `google-health` | Google Health | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/google-health.md) |  | [setup](https://nango.dev/docs/api-integrations/google-health/how-to-register-your-own-google-health-api-oauth-app.md) | sports |
 | `google-mail` | Gmail | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/google-mail.md) |  | [setup](https://nango.dev/docs/api-integrations/google-mail/how-to-register-your-own-gmail-api-oauth-app.md) | popular, productivity |
+| `google-mail-mcp` | Gmail (MCP) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/google-mail-mcp.md) |  | [setup](https://nango.dev/docs/api-integrations/google-mail-mcp/how-to-register-your-own-google-mail-mcp-api-oauth-app.md) | popular, communication, mcp |
 | `google-maps` | Google Maps | API_KEY | [docs](https://nango.dev/docs/api-integrations/google-maps.md) | [connect](https://nango.dev/docs/api-integrations/google-maps/connect.md) |  | productivity |
 | `google-meet` | Google Meet | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/google-meet.md) |  | [setup](https://nango.dev/docs/api-integrations/google-meet/how-to-register-your-own-google-meet-api-oauth-app.md) | communication, productivity |
 | `google-play` | Google Play | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/google-play.md) |  |  | dev-tools |
@@ -16610,6 +16618,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `google-workspace-admin` | Google Workspace Admin | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/google-workspace-admin.md) |  | [setup](https://nango.dev/docs/api-integrations/google-workspace-admin/how-to-register-your-own-google-workspace-admin-api-oauth-app.md) | productivity |
 | `gorgias` | Gorgias | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/gorgias.md) |  |  | e-commerce |
 | `gorgias-basic` | Gorgias (Basic Auth) | BASIC | [docs](https://nango.dev/docs/api-integrations/gorgias-basic.md) | [connect](https://nango.dev/docs/api-integrations/gorgias-basic/connect.md) |  | e-commerce |
+| `gradium` | Gradium | API_KEY | [docs](https://nango.dev/docs/api-integrations/gradium.md) | [connect](https://nango.dev/docs/api-integrations/gradium/connect.md) |  | other |
 | `grafana` | Grafana | API_KEY | [docs](https://nango.dev/docs/api-integrations/grafana.md) | [connect](https://nango.dev/docs/api-integrations/grafana/connect.md) |  | dev-tools |
 | `grafana-cloud-mcp` | Grafana Cloud MCP | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/grafana-cloud-mcp.md) |  |  | mcp, analytics |
 | `grain` | Grain (OAuth) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/grain.md) |  |  | video, communication, productivity |
@@ -16629,6 +16638,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `greenhouse-ingestion` | Greenhouse (Ingestion API) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/greenhouse-ingestion.md) |  |  | ats |
 | `greenhouse-job-board` | Greenhouse (Job Board API) | BASIC | [docs](https://nango.dev/docs/api-integrations/greenhouse-job-board.md) | [connect](https://nango.dev/docs/api-integrations/greenhouse-job-board/connect.md) |  | ats |
 | `greenhouse-onboarding` | Greenhouse (Onboarding API) | BASIC | [docs](https://nango.dev/docs/api-integrations/greenhouse-onboarding.md) | [connect](https://nango.dev/docs/api-integrations/greenhouse-onboarding/connect.md) |  | ats |
+| `greminders` | gReminders | API_KEY | [docs](https://nango.dev/docs/api-integrations/greminders.md) | [connect](https://nango.dev/docs/api-integrations/greminders/connect.md) |  | productivity |
 | `griptape` | Griptape | API_KEY | [docs](https://nango.dev/docs/api-integrations/griptape.md) | [connect](https://nango.dev/docs/api-integrations/griptape/connect.md) |  | dev-tools |
 | `grist` | Grist | API_KEY | [docs](https://nango.dev/docs/api-integrations/grist.md) | [connect](https://nango.dev/docs/api-integrations/grist/connect.md) |  | productivity |
 | `groqcloud` | GroqCloud | API_KEY | [docs](https://nango.dev/docs/api-integrations/groqcloud.md) | [connect](https://nango.dev/docs/api-integrations/groqcloud/connect.md) |  | other |
@@ -16668,6 +16678,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `highq` | HighQ | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/highq.md) | [connect](https://nango.dev/docs/api-integrations/highq/connect.md) | [setup](https://nango.dev/docs/api-integrations/highq/how-to-register-your-own-highq-api-oauth-app.md) | legal |
 | `hitpay` | HitPay App | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/hitpay.md) | [connect](https://nango.dev/docs/api-integrations/hitpay/connect.md) | [setup](https://nango.dev/docs/api-integrations/hitpay/how-to-register-your-own-hitpay-oauth-app.md) | payment, e-commerce |
 | `hive` | Hive | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/hive.md) |  | [setup](https://nango.dev/docs/api-integrations/hive/how-to-register-your-own-hive-api-oauth-app.md) | marketing, crm |
+| `hjarni` | Hjarni | API_KEY | [docs](https://nango.dev/docs/api-integrations/hjarni.md) | [connect](https://nango.dev/docs/api-integrations/hjarni/connect.md) |  | knowledge-base |
 | `holded` | Holded | API_KEY | [docs](https://nango.dev/docs/api-integrations/holded.md) |  |  | accounting, crm, invoicing |
 | `holded-v2` | Holded (v2) | API_KEY | [docs](https://nango.dev/docs/api-integrations/holded-v2.md) | [connect](https://nango.dev/docs/api-integrations/holded-v2/connect.md) |  | accounting, crm, invoicing |
 | `holiday-api` | Holiday API | API_KEY | [docs](https://nango.dev/docs/api-integrations/holiday-api.md) | [connect](https://nango.dev/docs/api-integrations/holiday-api/connect.md) |  | other |
@@ -16695,7 +16706,9 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `icypeas` | Icypeas | API_KEY | [docs](https://nango.dev/docs/api-integrations/icypeas.md) | [connect](https://nango.dev/docs/api-integrations/icypeas/connect.md) |  | marketing, crm |
 | `ideal-postcodes` | Ideal Postcodes | API_KEY | [docs](https://nango.dev/docs/api-integrations/ideal-postcodes.md) | [connect](https://nango.dev/docs/api-integrations/ideal-postcodes/connect.md) |  | other |
 | `ids-fulfillment` | IDS Fulfillment | API_KEY | [docs](https://nango.dev/docs/api-integrations/ids-fulfillment.md) | [connect](https://nango.dev/docs/api-integrations/ids-fulfillment/connect.md) |  | e-commerce |
+| `ilert` | iLert | API_KEY | [docs](https://nango.dev/docs/api-integrations/ilert.md) | [connect](https://nango.dev/docs/api-integrations/ilert/connect.md) |  | support |
 | `ilovepdf` | iLovePDF | JWT | [docs](https://nango.dev/docs/api-integrations/ilovepdf.md) | [connect](https://nango.dev/docs/api-integrations/ilovepdf/connect.md) |  | productivity |
+| `imagerouter` | ImageRouter | API_KEY | [docs](https://nango.dev/docs/api-integrations/imagerouter.md) | [connect](https://nango.dev/docs/api-integrations/imagerouter/connect.md) |  | other |
 | `imagior` | Imagior | API_KEY | [docs](https://nango.dev/docs/api-integrations/imagior.md) | [connect](https://nango.dev/docs/api-integrations/imagior/connect.md) |  | design |
 | `imanage` | iManage Work | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/imanage.md) | [connect](https://nango.dev/docs/api-integrations/imanage/connect.md) | [setup](https://nango.dev/docs/api-integrations/imanage/how-to-register-your-own-imanage-oauth-app.md) | legal, storage |
 | `imgix` | imgix | API_KEY | [docs](https://nango.dev/docs/api-integrations/imgix.md) | [connect](https://nango.dev/docs/api-integrations/imgix/connect.md) |  | dev-tools, storage |
@@ -16713,13 +16726,16 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `instagram` | Instagram | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/instagram.md) |  | [setup](https://nango.dev/docs/api-integrations/instagram/how-to-register-your-own-instagram-api-oauth-app.md) | marketing, social |
 | `instagram-login-for-business` | Instagram (Login for Business) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/instagram-login-for-business.md) |  | [setup](https://nango.dev/docs/api-integrations/instagram-login-for-business/how-to-register-your-own-instagram-login-for-business-api-oauth-app.md) | marketing, social |
 | `instantly` | Instantly | API_KEY | [docs](https://nango.dev/docs/api-integrations/instantly.md) | [connect](https://nango.dev/docs/api-integrations/instantly/connect.md) |  | marketing, communication |
+| `instatus` | Instatus | API_KEY | [docs](https://nango.dev/docs/api-integrations/instatus.md) | [connect](https://nango.dev/docs/api-integrations/instatus/connect.md) |  | support, analytics |
 | `inteliquent` | Inteliquent | BASIC | [docs](https://nango.dev/docs/api-integrations/inteliquent.md) | [connect](https://nango.dev/docs/api-integrations/inteliquent/connect.md) |  | communication |
 | `intercom` | Intercom | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/intercom.md) | [connect](https://nango.dev/docs/api-integrations/intercom/connect.md) | [setup](https://nango.dev/docs/api-integrations/intercom/how-to-register-your-own-intercom-api-oauth-app.md) | marketing, popular, support, surveys, ticketing |
 | `intuit` | Intuit | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/intuit.md) |  |  | accounting |
+| `inworld-ai` | Inworld AI | API_KEY | [docs](https://nango.dev/docs/api-integrations/inworld-ai.md) | [connect](https://nango.dev/docs/api-integrations/inworld-ai/connect.md) |  | dev-tools |
 | `ip2location-io` | IP2Location.io | API_KEY | [docs](https://nango.dev/docs/api-integrations/ip2location-io.md) | [connect](https://nango.dev/docs/api-integrations/ip2location-io/connect.md) |  | other |
 | `ip2whois` | IP2WHOIS | API_KEY | [docs](https://nango.dev/docs/api-integrations/ip2whois.md) | [connect](https://nango.dev/docs/api-integrations/ip2whois/connect.md) |  | other |
 | `ipdata-co` | ipdata | API_KEY | [docs](https://nango.dev/docs/api-integrations/ipdata-co.md) | [connect](https://nango.dev/docs/api-integrations/ipdata-co/connect.md) |  | other |
 | `ipgeolocation` | IPGeolocation.io | API_KEY | [docs](https://nango.dev/docs/api-integrations/ipgeolocation.md) | [connect](https://nango.dev/docs/api-integrations/ipgeolocation/connect.md) |  | other |
+| `ipinfo` | IPinfo | API_KEY | [docs](https://nango.dev/docs/api-integrations/ipinfo.md) | [connect](https://nango.dev/docs/api-integrations/ipinfo/connect.md) |  | dev-tools |
 | `iplocate` | IPLocate | API_KEY | [docs](https://nango.dev/docs/api-integrations/iplocate.md) | [connect](https://nango.dev/docs/api-integrations/iplocate/connect.md) |  | analytics |
 | `ipstack` | ipstack | API_KEY | [docs](https://nango.dev/docs/api-integrations/ipstack.md) | [connect](https://nango.dev/docs/api-integrations/ipstack/connect.md) |  | other |
 | `ironclad` | Ironclad | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/ironclad.md) | [connect](https://nango.dev/docs/api-integrations/ironclad/connect.md) |  | legal |
@@ -16734,6 +16750,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `jibble` | Jibble | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/jibble.md) | [connect](https://nango.dev/docs/api-integrations/jibble/connect.md) |  | hr |
 | `jigsawstack` | JigsawStack | API_KEY | [docs](https://nango.dev/docs/api-integrations/jigsawstack.md) | [connect](https://nango.dev/docs/api-integrations/jigsawstack/connect.md) |  | dev-tools |
 | `jiminny` | Jiminny | API_KEY | [docs](https://nango.dev/docs/api-integrations/jiminny.md) | [connect](https://nango.dev/docs/api-integrations/jiminny/connect.md) |  | productivity, communication |
+| `jinko` | Jinko | API_KEY | [docs](https://nango.dev/docs/api-integrations/jinko.md) | [connect](https://nango.dev/docs/api-integrations/jinko/connect.md) |  | other |
 | `jira` | Jira (OAuth) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/jira.md) |  | [setup](https://nango.dev/docs/api-integrations/jira/how-to-register-your-own-jira-api-oauth-app.md) | popular, productivity, ticketing |
 | `jira-basic` | Jira (Basic Auth) | BASIC | [docs](https://nango.dev/docs/api-integrations/jira-basic.md) | [connect](https://nango.dev/docs/api-integrations/jira-basic/connect.md) |  | productivity, ticketing |
 | `jira-data-center` | Jira Data Center | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/jira-data-center.md) |  |  | productivity, ticketing |
@@ -16756,6 +16773,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `kaleido` | Kaleido | API_KEY | [docs](https://nango.dev/docs/api-integrations/kaleido.md) | [connect](https://nango.dev/docs/api-integrations/kaleido/connect.md) |  | dev-tools |
 | `kanban-tool` | Kanban Tool | API_KEY | [docs](https://nango.dev/docs/api-integrations/kanban-tool.md) | [connect](https://nango.dev/docs/api-integrations/kanban-tool/connect.md) |  | productivity |
 | `kandji` | Kandji | API_KEY | [docs](https://nango.dev/docs/api-integrations/kandji.md) | [connect](https://nango.dev/docs/api-integrations/kandji/connect.md) |  | support, productivity |
+| `kapso` | Kapso | API_KEY | [docs](https://nango.dev/docs/api-integrations/kapso.md) | [connect](https://nango.dev/docs/api-integrations/kapso/connect.md) |  | communication |
 | `keap` | Keap | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/keap.md) |  |  | marketing |
 | `keeper-scim` | Keeper (SCIM) | API_KEY | [docs](https://nango.dev/docs/api-integrations/keeper-scim.md) | [connect](https://nango.dev/docs/api-integrations/keeper-scim/connect.md) |  | productivity |
 | `kickbox` | Kickbox | API_KEY | [docs](https://nango.dev/docs/api-integrations/kickbox.md) | [connect](https://nango.dev/docs/api-integrations/kickbox/connect.md) |  | marketing |
@@ -16789,6 +16807,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `leapsome` | Leapsome | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/leapsome.md) | [connect](https://nango.dev/docs/api-integrations/leapsome/connect.md) |  | hr |
 | `lemlist` | lemlist | BASIC | [docs](https://nango.dev/docs/api-integrations/lemlist.md) | [connect](https://nango.dev/docs/api-integrations/lemlist/connect.md) |  | marketing, communication |
 | `lessonly` | Lessonly | BASIC | [docs](https://nango.dev/docs/api-integrations/lessonly.md) |  |  | productivity |
+| `lettr` | Lettr | API_KEY | [docs](https://nango.dev/docs/api-integrations/lettr.md) | [connect](https://nango.dev/docs/api-integrations/lettr/connect.md) |  | communication |
 | `lever` | Lever (OAuth) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/lever.md) |  |  | ats |
 | `lever-basic` | Lever (Basic Auth) | BASIC | [docs](https://nango.dev/docs/api-integrations/lever-basic.md) | [connect](https://nango.dev/docs/api-integrations/lever-basic/connect.md) |  | ats |
 | `lever-basic-sandbox` | Lever (Basic Auth Sandbox)) | BASIC | [docs](https://nango.dev/docs/api-integrations/lever-basic-sandbox.md) |  |  | ats |
@@ -16800,9 +16819,11 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `line-yahoo-ads` | LINE Yahoo Ads | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/line-yahoo-ads.md) |  | [setup](https://nango.dev/docs/api-integrations/line-yahoo-ads/how-to-register-your-own-line-yahoo-ads-api-oauth-app.md) | marketing |
 | `linear` | Linear | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/linear.md) |  | [setup](https://nango.dev/docs/api-integrations/linear/how-to-register-your-own-linear-api-oauth-app.md) | popular, productivity, ticketing |
 | `linear-mcp` | Linear (MCP) | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/linear-mcp.md) |  |  | popular, productivity, ticketing, mcp |
+| `linguin-ai` | Linguin AI | API_KEY | [docs](https://nango.dev/docs/api-integrations/linguin-ai.md) | [connect](https://nango.dev/docs/api-integrations/linguin-ai/connect.md) |  | other |
 | `linkedin` | LinkedIn | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/linkedin.md) |  | [setup](https://nango.dev/docs/api-integrations/linkedin/how-to-register-your-own-linkedin-api-oauth-app.md) | ats, social |
 | `linkhut` | LinkHut | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/linkhut.md) |  |  | social |
 | `linkly` | Linkly | API_KEY | [docs](https://nango.dev/docs/api-integrations/linkly.md) | [connect](https://nango.dev/docs/api-integrations/linkly/connect.md) |  | marketing |
+| `linktwin` | LinkTwin | API_KEY | [docs](https://nango.dev/docs/api-integrations/linktwin.md) | [connect](https://nango.dev/docs/api-integrations/linktwin/connect.md) |  | marketing |
 | `linkup` | Linkup | API_KEY | [docs](https://nango.dev/docs/api-integrations/linkup.md) | [connect](https://nango.dev/docs/api-integrations/linkup/connect.md) |  | search |
 | `listclean` | Listclean | API_KEY | [docs](https://nango.dev/docs/api-integrations/listclean.md) | [connect](https://nango.dev/docs/api-integrations/listclean/connect.md) |  | marketing |
 | `listmonk` | Listmonk | BASIC | [docs](https://nango.dev/docs/api-integrations/listmonk.md) |  |  | marketing |
@@ -16823,10 +16844,12 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `loops-so` | Loops.so | API_KEY | [docs](https://nango.dev/docs/api-integrations/loops-so.md) |  |  | marketing, communication |
 | `lovable-mcp` | Lovable (MCP) | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/lovable-mcp.md) |  |  | dev-tools, mcp |
 | `loyaltylion` | LoyaltyLion | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/loyaltylion.md) |  | [setup](https://nango.dev/docs/api-integrations/loyaltylion/how-to-register-your-own-loyaltylion-oauth-app.md) | e-commerce, marketing |
+| `loyverse` | Loyverse | API_KEY | [docs](https://nango.dev/docs/api-integrations/loyverse.md) | [connect](https://nango.dev/docs/api-integrations/loyverse/connect.md) |  | e-commerce |
 | `lucid-scim` | Lucid (SCIM) | API_KEY | [docs](https://nango.dev/docs/api-integrations/lucid-scim.md) | [connect](https://nango.dev/docs/api-integrations/lucid-scim/connect.md) |  | productivity |
 | `luma` | Luma | API_KEY | [docs](https://nango.dev/docs/api-integrations/luma.md) |  |  | productivity, ticketing |
 | `luma-v2` | Luma (v2) | API_KEY | [docs](https://nango.dev/docs/api-integrations/luma-v2.md) | [connect](https://nango.dev/docs/api-integrations/luma-v2/connect.md) |  | productivity, ticketing |
 | `lumos` | Lumos | API_KEY | [docs](https://nango.dev/docs/api-integrations/lumos.md) | [connect](https://nango.dev/docs/api-integrations/lumos/connect.md) |  | productivity |
+| `magic-hour` | Magic Hour | API_KEY | [docs](https://nango.dev/docs/api-integrations/magic-hour.md) | [connect](https://nango.dev/docs/api-integrations/magic-hour/connect.md) |  | video, design |
 | `mailbluster` | MailBluster | API_KEY | [docs](https://nango.dev/docs/api-integrations/mailbluster.md) | [connect](https://nango.dev/docs/api-integrations/mailbluster/connect.md) |  | marketing |
 | `mailboxlayer` | Mailboxlayer | API_KEY | [docs](https://nango.dev/docs/api-integrations/mailboxlayer.md) | [connect](https://nango.dev/docs/api-integrations/mailboxlayer/connect.md) |  | other |
 | `mailboxvalidator` | MailboxValidator | API_KEY | [docs](https://nango.dev/docs/api-integrations/mailboxvalidator.md) | [connect](https://nango.dev/docs/api-integrations/mailboxvalidator/connect.md) |  | marketing |
@@ -16838,11 +16861,13 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `mailgun` | Mailgun | BASIC | [docs](https://nango.dev/docs/api-integrations/mailgun.md) | [connect](https://nango.dev/docs/api-integrations/mailgun/connect.md) |  | marketing |
 | `mailjet` | Mailjet | BASIC | [docs](https://nango.dev/docs/api-integrations/mailjet.md) | [connect](https://nango.dev/docs/api-integrations/mailjet/connect.md) |  | marketing |
 | `mails-so` | Mails.so | API_KEY | [docs](https://nango.dev/docs/api-integrations/mails-so.md) | [connect](https://nango.dev/docs/api-integrations/mails-so/connect.md) |  | marketing |
+| `mailslurp` | MailSlurp | API_KEY | [docs](https://nango.dev/docs/api-integrations/mailslurp.md) | [connect](https://nango.dev/docs/api-integrations/mailslurp/connect.md) |  | communication |
 | `mailtrap` | Mailtrap | API_KEY | [docs](https://nango.dev/docs/api-integrations/mailtrap.md) | [connect](https://nango.dev/docs/api-integrations/mailtrap/connect.md) |  | communication, marketing |
 | `make` | Make | API_KEY | [docs](https://nango.dev/docs/api-integrations/make.md) | [connect](https://nango.dev/docs/api-integrations/make/connect.md) |  | productivity |
 | `malwarebytes` | Malwarebytes | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/malwarebytes.md) | [connect](https://nango.dev/docs/api-integrations/malwarebytes/connect.md) |  | other |
 | `manatal` | Manatal | API_KEY | [docs](https://nango.dev/docs/api-integrations/manatal.md) | [connect](https://nango.dev/docs/api-integrations/manatal/connect.md) |  | crm, hr, ats |
 | `mandrill` | Mandrill | API_KEY | [docs](https://nango.dev/docs/api-integrations/mandrill.md) | [connect](https://nango.dev/docs/api-integrations/mandrill/connect.md) |  | marketing |
+| `mapflow` | Mapflow.ai | API_KEY | [docs](https://nango.dev/docs/api-integrations/mapflow.md) | [connect](https://nango.dev/docs/api-integrations/mapflow/connect.md) |  | analytics |
 | `mapulus` | Mapulus | API_KEY | [docs](https://nango.dev/docs/api-integrations/mapulus.md) | [connect](https://nango.dev/docs/api-integrations/mapulus/connect.md) |  | other |
 | `marketo` | Marketo | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/marketo.md) | [connect](https://nango.dev/docs/api-integrations/marketo/connect.md) |  | marketing |
 | `marketstack` | Marketstack | API_KEY | [docs](https://nango.dev/docs/api-integrations/marketstack.md) | [connect](https://nango.dev/docs/api-integrations/marketstack/connect.md) |  | other |
@@ -16856,6 +16881,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `mediastack` | Mediastack | API_KEY | [docs](https://nango.dev/docs/api-integrations/mediastack.md) | [connect](https://nango.dev/docs/api-integrations/mediastack/connect.md) |  | other |
 | `meilisearch` | Meilisearch | API_KEY | [docs](https://nango.dev/docs/api-integrations/meilisearch.md) | [connect](https://nango.dev/docs/api-integrations/meilisearch/connect.md) |  | search |
 | `melhor-envio` | Melhor Envio | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/melhor-envio.md) |  | [setup](https://nango.dev/docs/api-integrations/melhor-envio/how-to-register-your-own-melhor-envio-oauth-app.md) | e-commerce |
+| `mem0` | Mem0 | API_KEY | [docs](https://nango.dev/docs/api-integrations/mem0.md) | [connect](https://nango.dev/docs/api-integrations/mem0/connect.md) |  | dev-tools |
 | `memberstack` | Memberstack | API_KEY | [docs](https://nango.dev/docs/api-integrations/memberstack.md) | [connect](https://nango.dev/docs/api-integrations/memberstack/connect.md) |  | other |
 | `mercury` | Mercury | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/mercury.md) | [connect](https://nango.dev/docs/api-integrations/mercury/connect.md) | [setup](https://nango.dev/docs/api-integrations/mercury/how-to-register-your-own-mercury-oauth-app.md) | accounting |
 | `mercury-api-key` | Mercury (API Token) | API_KEY | [docs](https://nango.dev/docs/api-integrations/mercury-api-key.md) | [connect](https://nango.dev/docs/api-integrations/mercury-api-key/connect.md) |  | banking |
@@ -16921,6 +16947,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `monotype` | Monotype | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/monotype.md) | [connect](https://nango.dev/docs/api-integrations/monotype/connect.md) |  | design |
 | `moosend` | Moosend | API_KEY | [docs](https://nango.dev/docs/api-integrations/moosend.md) | [connect](https://nango.dev/docs/api-integrations/moosend/connect.md) |  | marketing |
 | `motherduck-mcp` | MotherDuck MCP | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/motherduck-mcp.md) |  |  | mcp |
+| `mrscraper` | MrScraper | API_KEY | [docs](https://nango.dev/docs/api-integrations/mrscraper.md) | [connect](https://nango.dev/docs/api-integrations/mrscraper/connect.md) |  | dev-tools |
 | `mural` | Mural | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/mural.md) |  |  | design |
 | `mux` | Mux | BASIC | [docs](https://nango.dev/docs/api-integrations/mux.md) | [connect](https://nango.dev/docs/api-integrations/mux/connect.md) |  | video |
 | `mxtoolbox` | MxToolbox | API_KEY | [docs](https://nango.dev/docs/api-integrations/mxtoolbox.md) | [connect](https://nango.dev/docs/api-integrations/mxtoolbox/connect.md) |  | dev-tools |
@@ -16929,6 +16956,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `nable-ncentral` | N-able N-central | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/nable-ncentral.md) | [connect](https://nango.dev/docs/api-integrations/nable-ncentral/connect.md) |  | support |
 | `namely` | Namely | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/namely.md) | [connect](https://nango.dev/docs/api-integrations/namely/connect.md) |  | hr |
 | `namely-pat` | Namely (PAT) | API_KEY | [docs](https://nango.dev/docs/api-integrations/namely-pat.md) | [connect](https://nango.dev/docs/api-integrations/namely-pat/connect.md) |  | hr |
+| `namsor` | NamSor | API_KEY | [docs](https://nango.dev/docs/api-integrations/namsor.md) | [connect](https://nango.dev/docs/api-integrations/namsor/connect.md) |  | analytics |
 | `nanonets` | Nanonets | BASIC | [docs](https://nango.dev/docs/api-integrations/nanonets.md) | [connect](https://nango.dev/docs/api-integrations/nanonets/connect.md) |  | other |
 | `nasa` | NASA | API_KEY | [docs](https://nango.dev/docs/api-integrations/nasa.md) | [connect](https://nango.dev/docs/api-integrations/nasa/connect.md) |  | other |
 | `nationbuilder` | NationBuilder | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/nationbuilder.md) |  |  | crm |
@@ -16998,6 +17026,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `openai-admin` | OpenAI (Admin) | API_KEY | [docs](https://nango.dev/docs/api-integrations/openai-admin.md) | [connect](https://nango.dev/docs/api-integrations/openai-admin/connect.md) |  | productivity, dev-tools |
 | `opencage` | OpenCage | API_KEY | [docs](https://nango.dev/docs/api-integrations/opencage.md) | [connect](https://nango.dev/docs/api-integrations/opencage/connect.md) |  | other |
 | `opengraph-io` | OpenGraph.io | API_KEY | [docs](https://nango.dev/docs/api-integrations/opengraph-io.md) | [connect](https://nango.dev/docs/api-integrations/opengraph-io/connect.md) |  | other |
+| `openlayer` | Openlayer | API_KEY | [docs](https://nango.dev/docs/api-integrations/openlayer.md) | [connect](https://nango.dev/docs/api-integrations/openlayer/connect.md) |  | analytics, dev-tools |
 | `openrouter` | OpenRouter | API_KEY | [docs](https://nango.dev/docs/api-integrations/openrouter.md) | [connect](https://nango.dev/docs/api-integrations/openrouter/connect.md) |  | dev-tools, productivity |
 | `openweather-api` | OpenWeather API | API_KEY | [docs](https://nango.dev/docs/api-integrations/openweather-api.md) | [connect](https://nango.dev/docs/api-integrations/openweather-api/connect.md) |  | other |
 | `opnform` | OpnForm | API_KEY | [docs](https://nango.dev/docs/api-integrations/opnform.md) | [connect](https://nango.dev/docs/api-integrations/opnform/connect.md) |  | surveys |
@@ -17315,6 +17344,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `smartlead-ai` | Smartlead.ai | API_KEY | [docs](https://nango.dev/docs/api-integrations/smartlead-ai.md) | [connect](https://nango.dev/docs/api-integrations/smartlead-ai/connect.md) |  | communication, marketing |
 | `smartrecruiters-api-key` | Smartrecruiters | API_KEY | [docs](https://nango.dev/docs/api-integrations/smartrecruiters-api-key.md) |  |  | ats |
 | `smartsheet` | Smartsheet | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/smartsheet.md) | [connect](https://nango.dev/docs/api-integrations/smartsheet/connect.md) | [setup](https://nango.dev/docs/api-integrations/smartsheet/how-to-register-your-own-smartsheet-api-oauth-app.md) | productivity |
+| `smartsheet-resource-management` | Resource Management by Smartsheet | API_KEY | [docs](https://nango.dev/docs/api-integrations/smartsheet-resource-management.md) | [connect](https://nango.dev/docs/api-integrations/smartsheet-resource-management/connect.md) |  | productivity |
 | `smtp2go` | SMTP2GO | API_KEY | [docs](https://nango.dev/docs/api-integrations/smtp2go.md) | [connect](https://nango.dev/docs/api-integrations/smtp2go/connect.md) |  | communication, marketing |
 | `smugmug` | Smugmug | OAUTH1 | [docs](https://nango.dev/docs/api-integrations/smugmug.md) |  |  | storage |
 | `snapchat` | Snapchat (Ads API) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/snapchat.md) |  |  | video, social |
@@ -17524,6 +17554,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `whoop` | Whoop | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/whoop.md) |  |  | sports |
 | `wildix-pbx` | Wildix PBX | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/wildix-pbx.md) |  |  | communication |
 | `windchill` | PTC Windchill | BASIC | [docs](https://nango.dev/docs/api-integrations/windchill.md) | [connect](https://nango.dev/docs/api-integrations/windchill/connect.md) |  | other |
+| `windmill` | Windmill | API_KEY | [docs](https://nango.dev/docs/api-integrations/windmill.md) | [connect](https://nango.dev/docs/api-integrations/windmill/connect.md) |  | dev-tools, productivity |
 | `winston-ai` | Winston AI | API_KEY | [docs](https://nango.dev/docs/api-integrations/winston-ai.md) | [connect](https://nango.dev/docs/api-integrations/winston-ai/connect.md) |  | other |
 | `wise-api-key` | Wise (API Key) | API_KEY | [docs](https://nango.dev/docs/api-integrations/wise-api-key.md) | [connect](https://nango.dev/docs/api-integrations/wise-api-key/connect.md) |  | banking, payment |
 | `wiseagent` | Wiseagent | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/wiseagent.md) |  | [setup](https://nango.dev/docs/api-integrations/wiseagent/how-to-register-your-own-wiseagent-oauth-app.md) | crm |

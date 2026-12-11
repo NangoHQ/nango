@@ -1,0 +1,44 @@
+---
+title: 'iLert - How do I link my account?'
+sidebarTitle: 'iLert'
+---
+
+## Overview
+
+To authenticate with iLert, you need:
+
+1. **API Key** — an API key you create in the iLert web app.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- An iLert account. [Sign up](https://app.ilert.com/signup) if you don't have one: the Free plan includes API access.
+
+### Step 1: Create an API key
+
+1. [Log in to iLert](https://app.ilert.com/account-search.jsf), click your avatar at the right end of the top bar and choose **API keys**.
+
+<img src="/api-integrations/ilert/user_menu_api_keys.png" alt="iLert user menu with the API keys entry"/>
+
+2. On the **API keys** page, click **Add API key**.
+
+<img src="/api-integrations/ilert/api_keys_add.png" alt="iLert API keys page with the Add API key button"/>
+
+3. Enter a **Name** and keep the permissions your integration needs (ilert requires at least one). Each permission follows the HTTP method: **Read permission** allows `GET` and `HEAD` requests, **Write permission** allows `POST`, `PUT` and `PATCH`, and **Delete permission** allows `DELETE`. Read alone is enough for read-only access. You can't change a key's permissions after creating it. Click **Save**.
+
+<img src="/api-integrations/ilert/create_api_key_form.png" alt="iLert API key form with the Name field, the Read, Write and Delete permissions and the Save button"/>
+
+4. Copy the key from the **Copy your API key** dialog. iLert shows it only once. The copied value starts with `Bearer` followed by the key: keep only the part after `Bearer `, which starts with `eyJ`.
+
+<img src="/api-integrations/ilert/copy_api_key.png" alt="iLert Copy your API key dialog showing the new key"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with iLert.
+2. Paste the key from Step 1, without the `Bearer` prefix, into the **API Key** field.
+3. Submit the form. Nango checks the key and rejects it if it is wrong or was deleted.
+
+<img src="/api-integrations/ilert/form.png" alt="iLert Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to iLert.
