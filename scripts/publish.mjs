@@ -7,6 +7,7 @@ const argv = minimist(process.argv.slice(2));
 const nextVersion = argv.version;
 const skipCli = argv['skip-cli'] === true;
 const dryRun = argv['dry-run'] === true;
+const provenanceFlags = argv.provenance === false ? [] : ['--provenance'];
 const publishedPackageNames = new Set([
     '@nangohq/types',
     '@nangohq/nango-yaml',
@@ -131,7 +132,7 @@ async function npmPublish(packageName) {
         }
 
         await runPublishPreparation(packageName);
-        await $`npm publish --ignore-scripts --access public --provenance -w "${packageName}"`;
+        await $`npm publish --ignore-scripts --access public ${provenanceFlags} -w "${packageName}"`;
 
         echo(chalk.green(`${figures.tick} Published ${packageName}      `));
     });

@@ -60,7 +60,6 @@ jobs:
         permissions:
             contents: read
             packages: write
-            id-token: write
         outputs:
             GIT_HASH: ${{ steps.publish_step.outputs.hash }}
         steps:
@@ -116,7 +115,8 @@ jobs:
               run: |
                   GIT_HASH=$(git rev-parse HEAD)
                   echo "hash=${GIT_HASH}" >> "$GITHUB_OUTPUT"
-                  npx zx ./scripts/publish.mjs --version=0.0.1-$GIT_HASH --skip-cli
+                  # Provenance needs Sigstore, so a Sigstore outage would fail this required check.
+                  npx zx ./scripts/publish.mjs --version=0.0.1-$GIT_HASH --skip-cli --no-provenance
 
             - name: Publish the cli privately under the correct scope
               if: needs.should-run.outputs.should_skip != 'true'
