@@ -394,7 +394,6 @@ export class ConnectionService {
         connectionConfig?: ConnectionConfig;
         webhookUrlOverride?: string | null | undefined;
         config: ProviderConfig;
-        /** Leave undefined to keep the stored metadata of an existing connection */
         metadata?: Metadata | null | undefined;
         environment: DBEnvironment;
         tags?: Tags | undefined;
