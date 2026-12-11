@@ -925,7 +925,7 @@ const ENVS_SHAPE = z.object({
         .int()
         .positive()
         .optional()
-        .default(8 * 1024),
+        .default(16 * 1024),
     AGENT_SESSION_RESULT_STORED_MAX_BYTES: z.coerce
         .number()
         .int()

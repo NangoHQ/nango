@@ -219,6 +219,17 @@ describe('toolResultForAgent', () => {
         expect(mocks.deleteRecords).not.toHaveBeenCalled();
     });
 
+    it('says in the hint to call nango_query_result directly only when the session has nango_execute', async () => {
+        const withExecute = await resultFor(LARGE);
+        const withoutExecute = await resultFor(LARGE, { ...SESSION, metaTools: { ...SESSION.metaTools, nangoExecute: false } });
+
+        expect(withExecute?.['hint']).toContain('not through nango_execute');
+        expect(withExecute?.['hint']).toContain('works for the rest of the session');
+        expect(withExecute?.['hint']).toContain('such as `return result.emails.slice(0, 20)`');
+        expect(withoutExecute).toMatchObject({ truncated: true, hint: expect.stringContaining('Call nango_query_result with') });
+        expect(withoutExecute?.['hint']).not.toContain('nango_execute');
+    });
+
     it('deletes what it stored and returns the result in full when the session ended while the tool ran', async () => {
         mocks.getAgentSession.mockResolvedValue(Ok({ ...SESSION, endedAt: new Date() }));
         mocks.getCountsByModel.mockResolvedValue(Ok({ [MODEL]: { count: 1 } }));
@@ -294,6 +305,39 @@ describe('storeResult', () => {
     it('stores a result under the tool that returned it', async () => {
         await expect(store(LARGE)).resolves.toMatchObject({ kind: 'stored', result: { truncated: true } });
         expect(mocks.upsert).toHaveBeenCalledWith(expect.objectContaining({ records: [expect.objectContaining({ tool: 'nango_proxy' })] }));
+    });
+
+    it('returns a large result in full when the caller asks for it, once it is stored', async () => {
+        const stored = await storeResult({
+            environmentId: 1,
+            plan: ISOLATED_LAMBDA_PLAN,
+            session: SESSION,
+            connection: CONNECTION,
+            toolName: 'nango_query_result',
+            data: LARGE,
+            logOperationId: 'op-1',
+            returnInFull: true
+        });
+
+        expect(stored).toEqual({ kind: 'stored', result: { result_id: expect.any(String), truncated: false, data: LARGE } });
+        expect(mocks.upsert).toHaveBeenCalledWith(expect.objectContaining({ records: [expect.objectContaining({ data: LARGE })] }));
+        expect(mocks.measure).toHaveBeenCalledWith(expect.objectContaining({ isTruncated: false }));
+        expect(mocks.publish).not.toHaveBeenCalled();
+    });
+
+    it('still rejects a result over the stored limit when the caller asks for it in full', async () => {
+        await expect(
+            storeResult({
+                environmentId: 1,
+                plan: null,
+                session: SESSION,
+                connection: CONNECTION,
+                toolName: 'nango_query_result',
+                data: HUGE,
+                logOperationId: 'op-1',
+                returnInFull: true
+            })
+        ).resolves.toEqual({ kind: 'over_stored_limit' });
     });
 
     it('says when a result is over what can be stored, so the caller picks what to return', async () => {
