@@ -18,6 +18,8 @@ exports.up = async function (knex) {
             updated_at         TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
         );
     `);
+    await knex.raw(`CREATE INDEX IF NOT EXISTS agent_signups_customer_key_id_idx ON agent_signups (customer_key_id);`);
+    await knex.raw(`CREATE INDEX IF NOT EXISTS agent_signups_claimed_by_user_id_idx ON agent_signups (claimed_by_user_id);`);
 };
 
 exports.down = async function () {};
