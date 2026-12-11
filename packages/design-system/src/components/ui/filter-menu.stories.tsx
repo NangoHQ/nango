@@ -58,6 +58,10 @@ function Multi({ label, options, initial = [], ...rest }: MultiArgs & { label: s
     );
 }
 
+export const SingleSelect: Story = {
+    render: () => <Single />
+};
+
 export const MultiSelect: Story = {
     render: () => <Multi label="Status" options={STATUSES} initial={['failed', 'timeout']} />
 };
@@ -95,18 +99,6 @@ export const ExpandableGroups: Story = {
     render: () => <Groups />
 };
 
-export const NoValues: Story = {
-    render: () => <Multi label="Integration" options={[]} initial={['slack', 'github']} searchable />
-};
-
-export const Loading: Story = {
-    render: () => <Multi label="Integration" options={[]} initial={['slack', 'github']} searchable loading />
-};
-
-export const Error: Story = {
-    render: () => <Multi label="Integration" options={[]} initial={['slack', 'github']} searchable error onRetry={() => undefined} />
-};
-
 export const LimitAndNote: Story = {
     render: () => <Multi label="Status" options={STATUSES} initial={['success', 'failed']} max={2} note="Showing the first 6. Search to find others." />
 };
@@ -135,10 +127,6 @@ function Single({ withAction = false }: { withAction?: boolean }) {
         </div>
     );
 }
-
-export const SingleSelect: Story = {
-    render: () => <Single />
-};
 
 export const SingleSelectWithAction: Story = {
     render: () => <Single withAction />
@@ -178,4 +166,16 @@ function Paged() {
 
 export const LoadMoreOnScroll: Story = {
     render: () => <Paged />
+};
+
+export const Loading: Story = {
+    render: () => <Multi label="Integration" options={[]} searchable loading />
+};
+
+export const NoValues: Story = {
+    render: () => <Multi label="Integration" options={[]} searchable />
+};
+
+export const Error: Story = {
+    render: () => <Multi label="Integration" options={[]} searchable error onRetry={() => undefined} />
 };
