@@ -30,7 +30,7 @@ export const MetricsScenariosContent: React.FC<MetricsScenariosContentProps> = (
                     <IconButton variant="ghost" size="sm" label="Back" onClick={onBack}>
                         <ChevronLeft />
                     </IconButton>
-                    <span className="font-medium text-text-default">Metrics Scenarios</span>
+                    <span className="font-medium text-text-default">Metrics</span>
                     {scenario && <Tag variant="info">active</Tag>}
                 </div>
                 <div className="flex items-center gap-1">
