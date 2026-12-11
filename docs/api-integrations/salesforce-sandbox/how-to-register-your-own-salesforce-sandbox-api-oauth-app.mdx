@@ -81,6 +81,10 @@ If you previously created a **Connected App** in your Sandbox, you can migrate i
 
 <Note>All changes must be made in the new External Client App. Deleting the External Client App reactivates the original Connected App with its previous settings intact.</Note>
 
+<Note>
+From March 30, 2027, Salesforce requires a proof-of-possession control on every app installed in a new org. Restrict refresh tokens to Nango's IP addresses as described in [Restrict refresh tokens to Nango IP addresses](/api-integrations/salesforce/salesforce-api-oauth-app-setup#restrict-refresh-tokens-to-nango-ip-addresses). Nango's outbound IP addresses are listed under [Network access](/guides/platform/security#network-access).
+</Note>
+
 ## Connection configuration in Nango
 
 Salesforce uses a different API base URL, the `instance_url`, for each customer. Nango automatically retrieves the `instance_url` from Salesforce and stores it in the connection config. If you use the Nango Proxy, it uses the correct API base URL automatically. You can also retrieve the `instance_url` via the [backend SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [Connections API](/reference/backend/http-api/connections/get).
