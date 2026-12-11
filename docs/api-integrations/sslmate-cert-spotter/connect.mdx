@@ -1,0 +1,40 @@
+---
+title: 'SSLMate Cert Spotter API - How do I link my account?'
+sidebarTitle: 'SSLMate Cert Spotter API'
+---
+
+## Overview
+
+To authenticate with SSLMate Cert Spotter API, you need:
+
+1. **API Key** - An SSLMate API key that lets Nango call the Certificate Transparency Search API on behalf of your account.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- An SSLMate account. The free tier includes API access; you can [sign up](https://sslmate.com/signup?for=ct_search_api) for free.
+
+### Step 1: Create an API key
+
+1. Log in to [SSLMate](https://sslmate.com/account/api_keys), open the **Account** tab and click **API Keys** in the sidebar.
+
+<img src="/api-integrations/sslmate-cert-spotter/account_menu_api_keys.png" alt="API Keys link in the SSLMate Account sidebar"/>
+
+2. Under **Create an API Key**, enter a **Name** (for example, `nango`), choose the **Certificate Transparency Search** usage, then click **Submit**.
+
+<img src="/api-integrations/sslmate-cert-spotter/create_api_key_form.png" alt="Create an API Key form with the Certificate Transparency Search usage selected"/>
+
+3. Copy the API key shown in the **Key** field.
+
+<img src="/api-integrations/sslmate-cert-spotter/api_key_created.png" alt="Key field on the new SSLMate API key page"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with SSLMate Cert Spotter API.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/sslmate-cert-spotter/form.png" alt="SSLMate Cert Spotter API connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to SSLMate Cert Spotter API.

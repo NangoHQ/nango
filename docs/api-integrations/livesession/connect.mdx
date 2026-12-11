@@ -1,0 +1,41 @@
+---
+title: 'LiveSession - How do I link my account?'
+sidebarTitle: 'LiveSession'
+---
+
+## Overview
+
+To authenticate with LiveSession, you need:
+
+1. **Personal Access Token** - A LiveSession API token that lets Nango call the LiveSession REST API for one of your websites.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A LiveSession account with at least one website. You can [sign up for a free 14-day trial](https://signup.livesession.io/signup?source_id=header) with access to all Pro plan features.
+
+### Step 1: Create a personal access token
+
+1. Sign in to [LiveSession](https://app.livesession.io) and open **Settings** -> **API** -> [API Tokens](https://app.livesession.io/app/settings/api?tab=api_tokens).
+2. Click **Create token** in the upper-right corner.
+
+<img src="/api-integrations/livesession/api_tokens_page.png" alt="Create token button on the LiveSession API Tokens page"/>
+
+3. Enter a descriptive **Name**, select the **Website** you want to access through the REST API, keep the `users.sessions:read` scope checked, then click **Create token**.
+
+<img src="/api-integrations/livesession/create_token_form.png" alt="Create token dialog with a name, a website and the users.sessions:read scope selected"/>
+
+4. Click **Copy to clipboard** to copy the Personal Access Token. LiveSession shows it only once.
+
+<img src="/api-integrations/livesession/token_created.png" alt="Create token dialog with the Copy to clipboard button for the new Personal Access Token"/>
+
+### Step 2: Enter your personal access token in the Connect UI
+
+1. Open the form where you need to authenticate with LiveSession.
+2. Paste the token you copied in Step 1 into the **Personal Access Token** field.
+3. Submit the form.
+
+<img src="/api-integrations/livesession/form.png" alt="LiveSession Connect UI form with the Personal Access Token field" style={{maxWidth: "450px" }}/>
+
+Nango checks the token when you submit the form and rejects a wrong or revoked one.

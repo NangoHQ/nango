@@ -1,0 +1,40 @@
+---
+title: 'Process Street - How do I link my account?'
+sidebarTitle: 'Process Street'
+---
+
+## Overview
+
+To authenticate with Process Street, you need:
+
+1. **API Key** — a Process Street API key.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A Process Street account where you are an organization administrator. The API is available on all plans, but only administrators can create API keys.
+
+### Step 1: Create an API key
+
+1. Sign in to [Process Street](https://app.process.st/login) as an organization administrator.
+2. Open **Organization Settings** -> [API keys](https://app.process.st/organizations/manage/api-keys), then click **New API Key**.
+
+<img src="/api-integrations/process-street/api_keys_page.png" alt="Process Street Organization Settings with API keys selected and the New API Key button highlighted"/>
+
+3. In the **Your new API key** dialog, copy the key with the copy button.
+4. Tick **I've copied my API key**, then click **Done**.
+
+<img src="/api-integrations/process-street/api_key_created.png" alt="Process Street Your new API key dialog with the copy button highlighted"/>
+
+<Note>Process Street shows the key only once. Copy it before you close the dialog.</Note>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Process Street.
+2. Paste your key in the **API Key** field.
+3. Submit the form. Nango checks the key with Process Street and rejects it if it is wrong.
+
+<img src="/api-integrations/process-street/form.png" alt="Process Street Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Process Street.
