@@ -39,8 +39,8 @@ jobs:
                   IS_MERGE_QUEUE="${{ github.event_name == 'merge_group' }}"
                   IS_DIRECT_PUSH_TO_MASTER="${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && github.actor != 'github-merge-queue[bot]' }}"
                   IS_DOCS_ONLY="${{ steps.filter.outputs.docs_only == 'true' && steps.filter.outputs.non_docs != 'true' }}"
-                  # Fork PRs get a read-only GITHUB_TOKEN with no packages/id-token write, so publishing
-                  # to the GitHub package registry (and npm provenance) always fails. Skip here; the CLI is
+                  # Fork PRs get a read-only GITHUB_TOKEN with no packages write, so publishing
+                  # to the GitHub package registry always fails. Skip here; the CLI is
                   # still verified on the merge queue, which runs with full permissions before the PR lands.
                   IS_FORK_PR="${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}"
 
@@ -115,7 +115,7 @@ jobs:
               run: |
                   GIT_HASH=$(git rev-parse HEAD)
                   echo "hash=${GIT_HASH}" >> "$GITHUB_OUTPUT"
-                  # Provenance needs Sigstore, so a Sigstore outage would fail this required check.
+                  # Unsigned on purpose: signing goes through Sigstore, and a Sigstore outage must not fail this required check.
                   npx zx ./scripts/publish.mjs --version=0.0.1-$GIT_HASH --skip-cli --no-provenance
 
             - name: Publish the cli privately under the correct scope
