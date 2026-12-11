@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { FilterMenu, FilterNavMenu, FilterTrigger } from '@nangohq/design-system';
+import { FilterMenu, FilterNavMenu, FilterTrigger, LinkButton } from '@nangohq/design-system';
 
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useApiGetBillingUsageTopDimensionValues, useApiPrefetchBillingUsageTopDimensionValues } from '@/hooks/usePlan';
@@ -54,6 +54,25 @@ export const BreakdownFilterControl: React.FC<BreakdownFilterControlProps> = ({
 
     return (
         <div className="flex items-center gap-2">
+            {(breakdownDimension || filter) && (
+                <div className="px-1">
+                    <LinkButton
+                        tone="accent"
+                        size="sm"
+                        onClick={() => {
+                            if (breakdownDimension) {
+                                track('billing:usage_update', { change: 'group_clear', metric });
+                                onSetBreakdown(null);
+                            }
+                            if (filter) {
+                                onClearFilter();
+                            }
+                        }}
+                    >
+                        Clear
+                    </LinkButton>
+                </div>
+            )}
             <FilterMenu
                 mode="single"
                 label="Group"
@@ -84,9 +103,9 @@ export const BreakdownFilterControl: React.FC<BreakdownFilterControlProps> = ({
             <FilterNavMenu
                 trigger={
                     <FilterTrigger
-                        label="Filter"
+                        label={filter ? DIMENSION_LABELS[filter.dimension] : 'Filter'}
                         count={filter ? 1 : 0}
-                        selectedLabel={filter && filterLabel !== null ? `${DIMENSION_LABELS[filter.dimension]}: ${filterLabel}` : null}
+                        selectedLabel={filterLabel}
                         title="Filter this metric to a single value"
                     />
                 }
