@@ -50,6 +50,7 @@ This guide shows you how to register your own app with Google to obtain your OAu
        - `https://www.googleapis.com/auth/gmail.readonly`
        - `https://www.googleapis.com/auth/gmail.compose`
        - `https://www.googleapis.com/auth/gmail.modify`
+       - `https://www.googleapis.com/auth/gmail.settings.basic` (only needed for the `create_filter` tool)
 
     <Note>Make sure to select scopes based on the APIs you enabled earlier when setting up the app. See [Google's OAuth 2.0 Scopes documentation](https://developers.google.com/identity/protocols/oauth2/scopes) for all available scopes.</Note>
 
@@ -68,6 +69,7 @@ This guide shows you how to register your own app with Google to obtain your OAu
 
     6. Click **Create**.
     7. A dialog will appear with your client ID and client secret. Save these credentials securely as you'll need them when configuring your integration in Nango.
+    8. In **Google Auth Platform** > **Clients**, open the client and select **Use this client for an AI-powered agent**. Google requires this setting for every OAuth client that calls the Gmail MCP server.
 
     <Note>Google allows up to 100 refresh tokens per account per OAuth client ID. New tokens overwrite the oldest without warning when the limit is reached.</Note>
   </Step>

@@ -4508,6 +4508,13 @@ google-mail:
     - https://www.googleapis.com/auth/gmail.settings.basic
     - https://www.googleapis.com/auth/gmail.settings.sharing
 
+# source: https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server (Gmail MCP server scopes; gmail.settings.basic is only needed for create_filter)
+google-mail-mcp:
+    - https://www.googleapis.com/auth/gmail.compose
+    - https://www.googleapis.com/auth/gmail.modify
+    - https://www.googleapis.com/auth/gmail.readonly
+    - https://www.googleapis.com/auth/gmail.settings.basic
+
 # source: https://developers.google.com/identity/protocols/oauth2/scopes (Meet API scopes)
 google-meet:
     - https://www.googleapis.com/auth/meetings.space.created
