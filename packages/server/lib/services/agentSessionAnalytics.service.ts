@@ -17,9 +17,28 @@ import type {
     PostAgentSessionsBody
 } from '@nangohq/types';
 
-type ToolCallMeasurement = Pick<AnalyticsEventProperties<'agents:tool_call_complete'>, 'result_size_bytes' | 'result_token_estimate' | 'call_duration_ms'>;
+type ToolCallMeasurement = Pick<
+    AnalyticsEventProperties<'agents:tool_call_complete'>,
+    'result_size_bytes' | 'result_token_estimate' | 'call_duration_ms' | 'result_id' | 'is_result_truncated' | 'full_result_size_bytes'
+>;
 
 type MeasuredSend = (measurement: ToolCallMeasurement) => void;
+
+export interface StoredResultMeasurement {
+    /** Unset when the result could not be stored. */
+    resultId?: string | undefined;
+    isTruncated: boolean;
+    /** The result as the tool returned it, before it was replaced by its shape and a sample. */
+    fullSizeBytes: number;
+}
+
+interface PendingToolCall {
+    sends: MeasuredSend[];
+    storedResult?: StoredResultMeasurement;
+    calledThrough?: CalledThrough;
+}
+
+type CalledThrough = NonNullable<AnalyticsEventProperties<'agents:tool_call_complete'>['called_through']>;
 
 type SessionRequest = Pick<CreateAgentSessionParams, 'connections' | 'toolset' | 'pinnedTools' | 'metaTools' | 'expiresInMs'>;
 type TrackedRequest = AnalyticsEventProperties<'agents:session_start'>['request'];
@@ -30,7 +49,7 @@ const BYTES_PER_TOKEN = 4;
 /** Integration ids and tool names together, so the request stays small whatever the caller sent. */
 const MAX_TRACKED_REQUEST_NAMES = 250;
 
-const pendingToolCallEvents = new AsyncLocalStorage<MeasuredSend[]>();
+const pendingToolCalls = new AsyncLocalStorage<PendingToolCall>();
 
 interface Outcome {
     logOperationId?: string | undefined;
@@ -57,6 +76,12 @@ interface ToolCallParams extends Outcome {
     invalidArguments?: string[] | undefined;
     goal?: string | undefined;
     intent?: string | undefined;
+    /** The stored result a nango_query_result call ran its code over. */
+    queriedResultId?: string | undefined;
+    /** The queried result's sizes as its id carries them, so a query's event reads without a join back to the call that stored it. */
+    queriedResultSizes?: { fullSizeBytes: number; returnedSizeBytes: number } | undefined;
+    codeLength?: number | undefined;
+    runDurationMs?: number | undefined;
 }
 
 interface ToolSearchParams extends Outcome {
@@ -142,18 +167,38 @@ export function trackAgentSessionTerminated(session: AgentSession): void {
  */
 export async function measureAgentSessionToolCall(call: () => Promise<CallToolResult>): Promise<CallToolResult> {
     const startedAt = Date.now();
-    const pending: MeasuredSend[] = [];
+    const pending: PendingToolCall = { sends: [] };
     let result: CallToolResult | undefined;
 
     try {
-        result = await pendingToolCallEvents.run(pending, call);
+        result = await pendingToolCalls.run(pending, call);
         return result;
     } finally {
         const callDurationMs = Date.now() - startedAt;
-        const measurement: ToolCallMeasurement = { ...(result ? resultSize(result) : {}), call_duration_ms: callDurationMs };
-        for (const send of pending) {
+        const measurement: ToolCallMeasurement = {
+            ...(result ? resultSize(result) : {}),
+            call_duration_ms: callDurationMs,
+            ...(pending.storedResult ? storedResultProperties(pending.storedResult) : {})
+        };
+        for (const send of pending.sends) {
             send(measurement);
         }
+    }
+}
+
+/** Called where a meta tool runs on behalf of another, so the tool call event it emits says how the agent reached it. */
+export function markAgentSessionToolCallCalledThrough(calledThrough: CalledThrough): void {
+    const pending = pendingToolCalls.getStore();
+    if (pending) {
+        pending.calledThrough = calledThrough;
+    }
+}
+
+/** Called where a tool result is stored, so the tool call event it belongs to says what was stored and what it saved. */
+export function measureAgentSessionStoredResult(stored: StoredResultMeasurement): void {
+    const pending = pendingToolCalls.getStore();
+    if (pending) {
+        pending.storedResult = stored;
     }
 }
 
@@ -170,8 +215,13 @@ export function trackAgentSessionToolCall({
     invalidArguments,
     goal,
     intent,
+    queriedResultId,
+    queriedResultSizes,
+    codeLength,
+    runDurationMs,
     ...outcome
 }: ToolCallParams): void {
+    const calledThrough = calledThroughProperty();
     sendMeasured((measurement) =>
         productTracking.track({
             name: 'agents:tool_call_complete',
@@ -181,6 +231,7 @@ export function trackAgentSessionToolCall({
                 ...measurement,
                 ...(toolName ? { tool_name: toolName } : {}),
                 ...(metaTool ? { meta_tool: metaTool } : {}),
+                ...calledThrough,
                 ...(pinned === undefined ? {} : { is_pinned: pinned }),
                 ...(integrationId ? { integration_id: integrationId, ...providerProperty(session, integrationId) } : {}),
                 ...(underlyingErrorCode ? { underlying_error_code: underlyingErrorCode } : {}),
@@ -189,7 +240,16 @@ export function trackAgentSessionToolCall({
                 ...(functionVersion ? { function_version: functionVersion } : {}),
                 ...invalidArgumentsProperty(invalidArguments),
                 ...(goal ? { goal } : {}),
-                ...(intent ? { intent } : {})
+                ...(intent ? { intent } : {}),
+                ...(queriedResultId ? { queried_result_id: queriedResultId } : {}),
+                ...(queriedResultSizes
+                    ? {
+                          queried_result_full_size_bytes: queriedResultSizes.fullSizeBytes,
+                          queried_result_returned_size_bytes: queriedResultSizes.returnedSizeBytes
+                      }
+                    : {}),
+                ...(codeLength === undefined ? {} : { code_length: codeLength }),
+                ...(runDurationMs === undefined ? {} : { run_duration_ms: runDurationMs })
             }
         })
     );
@@ -208,12 +268,14 @@ export function trackAgentSessionProxyRequest({
     intent,
     ...outcome
 }: ProxyRequestParams): void {
+    const calledThrough = calledThroughProperty();
     sendMeasured((measurement) =>
         productTracking.track({
             name: 'agents:proxy_request_complete',
             eventProperties: {
                 ...sessionProperties(session),
                 meta_tool: 'nango_proxy',
+                ...calledThrough,
                 ...outcomeProperties(outcome),
                 ...measurement,
                 ...(integrationId ? { integration_id: integrationId } : {}),
@@ -236,12 +298,14 @@ export function trackAgentSessionProxyRequest({
  * taxonomy grants this event: everywhere else a property is a primitive.
  */
 export function trackAgentSessionToolSearch({ session, query, queryCount, goal, invalidArguments, matches, related, ...outcome }: ToolSearchParams): void {
+    const calledThrough = calledThroughProperty();
     sendMeasured((measurement) =>
         productTracking.track({
             name: 'agents:tool_search_complete',
             eventProperties: {
                 ...sessionProperties(session),
                 meta_tool: 'nango_tool_search',
+                ...calledThrough,
                 ...(query === undefined ? {} : { query }),
                 ...(queryCount === undefined ? {} : { query_count: queryCount }),
                 ...(goal === undefined ? {} : { goal }),
@@ -256,6 +320,12 @@ export function trackAgentSessionToolSearch({ session, query, queryCount, goal, 
             }
         })
     );
+}
+
+/** Read it when the call is tracked, since a measured send runs after the call's context has closed. */
+function calledThroughProperty(): { called_through?: CalledThrough } {
+    const calledThrough = pendingToolCalls.getStore()?.calledThrough;
+    return calledThrough ? { called_through: calledThrough } : {};
 }
 
 function providerProperty(session: AgentSession, integrationId: string): { provider?: string } {
@@ -354,9 +424,9 @@ function outcomeProperties({ logOperationId, errorCode }: Outcome): { is_success
 
 /** Outside a measured tool call, nothing holds the event back and it goes out without a measurement. */
 function sendMeasured(send: MeasuredSend): void {
-    const pending = pendingToolCallEvents.getStore();
+    const pending = pendingToolCalls.getStore();
     if (pending) {
-        pending.push(send);
+        pending.sends.push(send);
         return;
     }
     send({});
@@ -368,4 +438,16 @@ function resultSize({ content, structuredContent }: CallToolResult): Pick<ToolCa
     const structuredBytes = structuredContent ? Buffer.byteLength(JSON.stringify(structuredContent)) : 0;
     const bytes = Math.max(contentBytes, structuredBytes);
     return { result_size_bytes: bytes, result_token_estimate: Math.ceil(bytes / BYTES_PER_TOKEN) };
+}
+
+function storedResultProperties({
+    resultId,
+    isTruncated,
+    fullSizeBytes
+}: StoredResultMeasurement): Pick<ToolCallMeasurement, 'result_id' | 'is_result_truncated' | 'full_result_size_bytes'> {
+    return {
+        ...(resultId ? { result_id: resultId } : {}),
+        is_result_truncated: isTruncated,
+        full_result_size_bytes: fullSizeBytes
+    };
 }

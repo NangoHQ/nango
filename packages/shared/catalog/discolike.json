@@ -260,234 +260,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
-        },
-        {
-            "type": "sync",
-            "description": "Make indexed professional contacts available with employer context, professional attributes, channels and existing verification state.",
-            "auto_start": true,
-            "endpoints": [],
-            "input": null,
-            "name": "sync-contacts",
-            "output": [
-                "Contacts"
             ],
-            "runs": "every day",
-            "scopes": [],
-            "sync_type": "full",
-            "track_deletes": false,
-            "usedModels": [
-                "Contacts"
-            ],
-            "version": "1.0.0",
-            "webhookSubscriptions": [],
-            "json_schema": {
-                "definitions": {
-                    "Contacts": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string",
-                                "description": "Opaque persona ID as exact decimal text."
-                            },
-                            "name": {
-                                "description": "Full contact name.",
-                                "type": [
-                                    "string",
-                                    "null"
-                                ]
-                            },
-                            "email": {
-                                "description": "Address, not inherently verified.",
-                                "type": [
-                                    "string",
-                                    "null"
-                                ]
-                            },
-                            "state": {
-                                "description": "Person subdivision.",
-                                "type": [
-                                    "string",
-                                    "null"
-                                ]
-                            },
-                            "title": {
-                                "description": "Job title.",
-                                "type": [
-                                    "string",
-                                    "null"
-                                ]
-                            },
-                            "phones": {
-                                "description": "Contact phone entries.",
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "type": {
-                                            "description": "Phone category when supplied.",
-                                            "type": "string",
-                                            "enum": [
-                                                "mobile",
-                                                "landline"
-                                            ]
-                                        },
-                                        "number": {
-                                            "type": "string",
-                                            "description": "E.164 number."
-                                        }
-                                    },
-                                    "required": [
-                                        "number"
-                                    ],
-                                    "additionalProperties": false,
-                                    "description": "A contact phone entry."
-                                }
-                            },
-                            "skills": {
-                                "description": "Attributed skills.",
-                                "anyOf": [
-                                    {
-                                        "type": "array",
-                                        "items": {
-                                            "type": "string",
-                                            "description": "An attributed skill."
-                                        }
-                                    },
-                                    {
-                                        "type": "null"
-                                    }
-                                ]
-                            },
-                            "country": {
-                                "description": "Person country code.",
-                                "type": [
-                                    "string",
-                                    "null"
-                                ]
-                            },
-                            "summary": {
-                                "description": "Biography text.",
-                                "type": [
-                                    "string",
-                                    "null"
-                                ]
-                            },
-                            "seniority": {
-                                "description": "Seniority bucket.",
-                                "type": [
-                                    "string",
-                                    "null"
-                                ]
-                            },
-                            "department": {
-                                "description": "Department label.",
-                                "type": [
-                                    "string",
-                                    "null"
-                                ]
-                            },
-                            "industries": {
-                                "description": "Employer industry labels.",
-                                "anyOf": [
-                                    {
-                                        "type": "array",
-                                        "items": {
-                                            "type": "string",
-                                            "description": "An employer industry label."
-                                        }
-                                    },
-                                    {
-                                        "type": "null"
-                                    }
-                                ]
-                            },
-                            "socialUrls": {
-                                "description": "Social profile URLs.",
-                                "anyOf": [
-                                    {
-                                        "type": "array",
-                                        "items": {
-                                            "type": "string",
-                                            "description": "A social profile URL."
-                                        }
-                                    },
-                                    {
-                                        "type": "null"
-                                    }
-                                ]
-                            },
-                            "companyName": {
-                                "description": "Employer name.",
-                                "type": [
-                                    "string",
-                                    "null"
-                                ]
-                            },
-                            "connections": {
-                                "description": "LinkedIn connection count.",
-                                "anyOf": [
-                                    {
-                                        "type": "integer",
-                                        "minimum": -9007199254740991,
-                                        "maximum": 9007199254740991
-                                    },
-                                    {
-                                        "type": "null"
-                                    }
-                                ]
-                            },
-                            "revenueRange": {
-                                "description": "Employer revenue bucket including N/A.",
-                                "type": [
-                                    "string",
-                                    "null"
-                                ]
-                            },
-                            "companyDomain": {
-                                "type": "string",
-                                "description": "Employer domain."
-                            },
-                            "employeeRange": {
-                                "description": "Employer employee bucket.",
-                                "type": [
-                                    "string",
-                                    "null"
-                                ]
-                            },
-                            "emailValidated": {
-                                "description": "True verified, false failed, null unverified.",
-                                "type": [
-                                    "boolean",
-                                    "null"
-                                ]
-                            },
-                            "jobStartedDate": {
-                                "description": "Current-role start calendar date.",
-                                "anyOf": [
-                                    {
-                                        "type": "string",
-                                        "format": "date",
-                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
-                                    },
-                                    {
-                                        "type": "null"
-                                    }
-                                ]
-                            }
-                        },
-                        "required": [
-                            "id",
-                            "companyDomain"
-                        ],
-                        "additionalProperties": false,
-                        "description": "An indexed professional contact with employer context, professional attributes, channels and existing verification state."
-                    }
-                }
-            },
-            "features": [
-                "checkpoints"
-            ]
+            "location": {
+                "js": "templates-zero/discolike/syncs/sync-companies/60b73532adf9606ff178d53c1c8d3b6ba7587415fa76fd17b45b4bb1cf94d811.cjs",
+                "ts": "templates-zero/discolike/syncs/sync-companies/60b73532adf9606ff178d53c1c8d3b6ba7587415fa76fd17b45b4bb1cf94d811.ts"
+            }
         },
         {
             "type": "sync",
@@ -574,7 +351,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/discolike/syncs/sync-llm-integrations/11f2443ce4f811ba21b973bd0f925ccf7a22d3aada3ac8d14b13b9d8f30d9c06.cjs",
+                "ts": "templates-zero/discolike/syncs/sync-llm-integrations/11f2443ce4f811ba21b973bd0f925ccf7a22d3aada3ac8d14b13b9d8f30d9c06.ts"
+            }
         },
         {
             "type": "sync",
@@ -686,7 +467,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/discolike/syncs/sync-prospecting-runs/e7de7253235ef67f4798757a4aaf209a46da3f0c0a1645e18844d0eb559eb5fb.cjs",
+                "ts": "templates-zero/discolike/syncs/sync-prospecting-runs/e7de7253235ef67f4798757a4aaf209a46da3f0c0a1645e18844d0eb559eb5fb.ts"
+            }
         },
         {
             "type": "sync",
@@ -820,7 +605,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/discolike/syncs/sync-saved-queries/67dbcf347d78922e6e7aa949465a2cc050aa25a88c135d2be725e48a9f11f1bb.cjs",
+                "ts": "templates-zero/discolike/syncs/sync-saved-queries/67dbcf347d78922e6e7aa949465a2cc050aa25a88c135d2be725e48a9f11f1bb.ts"
+            }
         },
         {
             "type": "sync",
@@ -892,7 +681,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/discolike/syncs/sync-search-providers/f8e2d41baea420b94534800b5e3d33972242f3c3fe045ca599485c6ae5748e0b.cjs",
+                "ts": "templates-zero/discolike/syncs/sync-search-providers/f8e2d41baea420b94534800b5e3d33972242f3c3fe045ca599485c6ae5748e0b.ts"
+            }
         }
     ],
     "onEventScripts": {
@@ -1158,166 +951,6 @@
             "location": {
                 "js": "templates-zero/discolike/tools/batch-enrich-companies/b5aa8a4fda9ca5300564be909c089f56d92e360ac165c8251fa7ac7745eab1f8.cjs",
                 "ts": "templates-zero/discolike/tools/batch-enrich-companies/b5aa8a4fda9ca5300564be909c089f56d92e360ac165c8251fa7ac7745eab1f8.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "batch-match-contacts",
-            "integrationId": "discolike",
-            "description": "Submit up to 10000 identities for asynchronous contact matching, with optional credit-bearing enrichment.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_discolike_batchmatchcontacts",
-            "output_schema_ref": "#/definitions/FunctionOutput_discolike_batchmatchcontacts",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_discolike_batchmatchcontacts": {
-                        "type": "object",
-                        "properties": {
-                            "enrich": {
-                                "description": "Hydrate full matched contact data at credit cost.",
-                                "type": "boolean"
-                            },
-                            "queries": {
-                                "minItems": 1,
-                                "maxItems": 10000,
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "name": {
-                                            "description": "Name matching fallback.",
-                                            "type": "string",
-                                            "minLength": 1
-                                        },
-                                        "email": {
-                                            "description": "Exact email lookup after LinkedIn.",
-                                            "type": "string",
-                                            "minLength": 1
-                                        },
-                                        "country": {
-                                            "description": "Person's country code.",
-                                            "type": "string",
-                                            "pattern": "^[A-Za-z]{2}$"
-                                        },
-                                        "linkedin": {
-                                            "description": "LinkedIn URL or username, attempted first.",
-                                            "type": "string",
-                                            "minLength": 1
-                                        },
-                                        "companyName": {
-                                            "description": "Employer name hint.",
-                                            "type": "string"
-                                        },
-                                        "companyDomain": {
-                                            "description": "Employer domain restriction.",
-                                            "type": "string"
-                                        }
-                                    },
-                                    "additionalProperties": false,
-                                    "anyOf": [
-                                        {
-                                            "properties": {
-                                                "name": {
-                                                    "description": "Name matching fallback."
-                                                }
-                                            },
-                                            "required": [
-                                                "name"
-                                            ]
-                                        },
-                                        {
-                                            "properties": {
-                                                "email": {
-                                                    "description": "Exact email lookup after LinkedIn."
-                                                }
-                                            },
-                                            "required": [
-                                                "email"
-                                            ]
-                                        },
-                                        {
-                                            "properties": {
-                                                "linkedin": {
-                                                    "description": "LinkedIn URL or username, attempted first."
-                                                }
-                                            },
-                                            "required": [
-                                                "linkedin"
-                                            ]
-                                        }
-                                    ],
-                                    "description": "An identity with at least one name, email, or LinkedIn identifier and optional matching hints."
-                                },
-                                "description": "Identity queries, maximum 10000."
-                            },
-                            "matchesPerQuery": {
-                                "description": "Maximum candidates per identity.",
-                                "type": "integer",
-                                "minimum": 1,
-                                "maximum": 20
-                            }
-                        },
-                        "required": [
-                            "queries"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Identities to submit for asynchronous contact matching with optional enrichment."
-                    },
-                    "FunctionOutput_discolike_batchmatchcontacts": {
-                        "type": "object",
-                        "properties": {
-                            "taskId": {
-                                "type": "string",
-                                "description": "Submitted matching task identifier."
-                            },
-                            "taskFamily": {
-                                "type": "string",
-                                "const": "contactmatch",
-                                "description": "Family used for status/cancellation."
-                            }
-                        },
-                        "required": [
-                            "taskId",
-                            "taskFamily"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Submission acknowledgment for the contact matching task, not individual matching results."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "false",
-                "idempotent_hint": "false",
-                "instructions": "Use `match-contact` for one name or `get-contact` for one exact identifier. Maximum 10000 queries. LinkedIn exact lookup precedes email, then name fallback. Keep taskId/taskFamily for status or `cancel-task`; submission is not per-query success."
-            },
-            "filePath": "./discolike/tools/batch-match-contacts.ts",
-            "version": "cc3cd550a4fb7cd3d9c9a9dd459ad70dd21cc3873e10b7b0fee83cc119c123c5",
-            "location": {
-                "js": "templates-zero/discolike/tools/batch-match-contacts/cc3cd550a4fb7cd3d9c9a9dd459ad70dd21cc3873e10b7b0fee83cc119c123c5.cjs",
-                "ts": "templates-zero/discolike/tools/batch-match-contacts/cc3cd550a4fb7cd3d9c9a9dd459ad70dd21cc3873e10b7b0fee83cc119c123c5.ts"
             }
         },
         {
@@ -2140,7 +1773,7 @@
                                 "type": "array",
                                 "items": {
                                     "type": "string",
-                                    "description": "Person subdivision code or name."
+                                    "description": "Person subdivision."
                                 }
                             },
                             "titles": {
@@ -2148,7 +1781,7 @@
                                 "type": "array",
                                 "items": {
                                     "type": "string",
-                                    "description": "Title match term, preserving quotes and + syntax."
+                                    "description": "Title match term."
                                 }
                             },
                             "summary": {
@@ -2177,7 +1810,7 @@
                                 "type": "array",
                                 "items": {
                                     "type": "string",
-                                    "description": "Person country code or region alias."
+                                    "description": "Person country code or region."
                                 }
                             },
                             "hasMobile": {
@@ -2191,7 +1824,7 @@
                                 "items": {
                                     "type": "string",
                                     "pattern": "^[0-9]+$",
-                                    "description": "Opaque decimal persona ID, passed without numeric conversion."
+                                    "description": "Opaque decimal persona ID."
                                 }
                             },
                             "industries": {
@@ -2199,7 +1832,7 @@
                                 "type": "array",
                                 "items": {
                                     "type": "string",
-                                    "description": "Included employer industry."
+                                    "description": "Employer industry."
                                 }
                             },
                             "departments": {
@@ -2207,7 +1840,7 @@
                                 "type": "array",
                                 "items": {
                                     "type": "string",
-                                    "description": "Included department label."
+                                    "description": "Department label."
                                 }
                             },
                             "description": {
@@ -2225,7 +1858,7 @@
                                 "type": "array",
                                 "items": {
                                     "type": "string",
-                                    "description": "Included seniority bucket."
+                                    "description": "Seniority bucket."
                                 }
                             },
                             "revenueRange": {
@@ -2256,7 +1889,7 @@
                                 "type": "array",
                                 "items": {
                                     "type": "string",
-                                    "description": "Employer subdivision code or name."
+                                    "description": "Employer subdivision."
                                 }
                             },
                             "employeeRange": {
@@ -2287,7 +1920,7 @@
                                 "type": "array",
                                 "items": {
                                     "type": "string",
-                                    "description": "Employer domain to include."
+                                    "description": "Employer domain."
                                 }
                             },
                             "excludedTitles": {
@@ -2295,7 +1928,7 @@
                                 "type": "array",
                                 "items": {
                                     "type": "string",
-                                    "description": "Title match term to exclude."
+                                    "description": "Excluded title term."
                                 }
                             },
                             "jobStartedFrom": {
@@ -2313,7 +1946,7 @@
                                 "type": "array",
                                 "items": {
                                     "type": "string",
-                                    "description": "Employer country code or region alias."
+                                    "description": "Employer country or region."
                                 }
                             },
                             "excludedQueryIds": {
@@ -2329,7 +1962,7 @@
                                 "type": "array",
                                 "items": {
                                     "type": "string",
-                                    "description": "Saved query ID constraining employer inclusion."
+                                    "description": "Saved query ID constraining employers."
                                 }
                             },
                             "excludedCountries": {
@@ -2337,7 +1970,7 @@
                                 "type": "array",
                                 "items": {
                                     "type": "string",
-                                    "description": "Person country code or region alias to exclude."
+                                    "description": "Excluded person country or region."
                                 }
                             },
                             "jobStartedThrough": {
@@ -2351,7 +1984,7 @@
                                 "type": "array",
                                 "items": {
                                     "type": "string",
-                                    "description": "Employer industry to exclude."
+                                    "description": "Excluded employer industry."
                                 }
                             },
                             "minimumConnections": {
@@ -2365,7 +1998,7 @@
                                 "type": "array",
                                 "items": {
                                     "type": "string",
-                                    "description": "Department label to exclude."
+                                    "description": "Excluded department."
                                 }
                             },
                             "excludedDescription": {
@@ -2378,7 +2011,7 @@
                                 "type": "array",
                                 "items": {
                                     "type": "string",
-                                    "description": "Seniority bucket to exclude."
+                                    "description": "Excluded seniority bucket."
                                 }
                             },
                             "excludedCompanyStates": {
@@ -2386,7 +2019,7 @@
                                 "type": "array",
                                 "items": {
                                     "type": "string",
-                                    "description": "Employer subdivision code or name to exclude."
+                                    "description": "Excluded employer subdivision."
                                 }
                             },
                             "includeSearchContacts": {
@@ -2399,12 +2032,12 @@
                                 "type": "array",
                                 "items": {
                                     "type": "string",
-                                    "description": "Employer country code or region alias to exclude."
+                                    "description": "Excluded employer country or region."
                                 }
                             }
                         },
                         "additionalProperties": false,
-                        "description": "Semantic and structured professional criteria for estimating a contact audience.",
+                        "description": "Semantic and structured professional criteria for a contact audience estimate.",
                         "dependencies": {
                             "jobStartedThrough": [
                                 "jobStartedFrom"
@@ -2433,13 +2066,13 @@
                 "read_only_hint": "true",
                 "destructive_hint": "false",
                 "idempotent_hint": "true",
-                "instructions": "Use `search-contacts` for records. This returns an estimate, not page length; email presence does not establish verification."
+                "instructions": "This returns an estimate, not page length; email presence does not establish verification."
             },
             "filePath": "./discolike/tools/count-contacts.ts",
-            "version": "493857bedbfc77eb489de2e3e6c8c19a376e4306b0b7c7ed0c0faef2b3c2c071",
+            "version": "37fc3b945703f1c95d3f1e755cebe8bdbb4caa4a953221ac9b166618a7581aa9",
             "location": {
-                "js": "templates-zero/discolike/tools/count-contacts/493857bedbfc77eb489de2e3e6c8c19a376e4306b0b7c7ed0c0faef2b3c2c071.cjs",
-                "ts": "templates-zero/discolike/tools/count-contacts/493857bedbfc77eb489de2e3e6c8c19a376e4306b0b7c7ed0c0faef2b3c2c071.ts"
+                "js": "templates-zero/discolike/tools/count-contacts/37fc3b945703f1c95d3f1e755cebe8bdbb4caa4a953221ac9b166618a7581aa9.cjs",
+                "ts": "templates-zero/discolike/tools/count-contacts/37fc3b945703f1c95d3f1e755cebe8bdbb4caa4a953221ac9b166618a7581aa9.ts"
             }
         },
         {
@@ -2624,7 +2257,7 @@
                                 "items": {
                                     "type": "string",
                                     "minLength": 1,
-                                    "description": "Domain to research."
+                                    "description": "Company domain to research."
                                 },
                                 "description": "Domains to research, including a single domain; maximum 1000."
                             },
@@ -2686,7 +2319,7 @@
                             "domains"
                         ],
                         "additionalProperties": false,
-                        "description": "Company research prompt, target domains, and optional context and model choices."
+                        "description": "Company research prompt, target domains, and optional research settings."
                     },
                     "FunctionOutput_discolike_createcompanyresearchtask": {
                         "type": "object",
@@ -2728,7 +2361,7 @@
                             "totalDomains"
                         ],
                         "additionalProperties": false,
-                        "description": "Accepted asynchronous research task descriptor, not completed research results."
+                        "description": "Accepted asynchronous research task descriptor, not completed research."
                     }
                 }
             },
@@ -2736,171 +2369,13 @@
                 "read_only_hint": "false",
                 "destructive_hint": "false",
                 "idempotent_hint": "false",
-                "instructions": "Use `get-company` for ordinary firmographics, `create-contact-discovery-task` for generated people. Maximum 1000 domains. Submission is not a completed or verified answer. Keep taskId/taskFamily for status or `cancel-task`."
+                "instructions": "Use `get-company` for ordinary firmographics. Maximum 1000 domains. Submission is not a completed or verified answer. Keep taskId/taskFamily for status or `cancel-task`."
             },
             "filePath": "./discolike/tools/create-company-research-task.ts",
-            "version": "41eb4cdb4d6a14a001c866e934673947f690053befe411c3d59ba924d2f3adfa",
+            "version": "3320578617338c8d65a606e36903498d5ee5bc4fcf9bda87e73452f6f1dc631b",
             "location": {
-                "js": "templates-zero/discolike/tools/create-company-research-task/41eb4cdb4d6a14a001c866e934673947f690053befe411c3d59ba924d2f3adfa.cjs",
-                "ts": "templates-zero/discolike/tools/create-company-research-task/41eb4cdb4d6a14a001c866e934673947f690053befe411c3d59ba924d2f3adfa.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "create-contact-discovery-task",
-            "integrationId": "discolike",
-            "description": "Submit generated contact discovery at up to 1000 domains using native extraction or configured LLM/search integrations. Candidate identities may be hallucinated.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_discolike_createcontactdiscoverytask",
-            "output_schema_ref": "#/definitions/FunctionOutput_discolike_createcontactdiscoverytask",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_discolike_createcontactdiscoverytask": {
-                        "type": "object",
-                        "properties": {
-                            "context": {
-                                "description": "Company context supplied to discovery.",
-                                "default": "website",
-                                "type": "string",
-                                "enum": [
-                                    "website",
-                                    "profile",
-                                    "domain"
-                                ]
-                            },
-                            "domains": {
-                                "minItems": 1,
-                                "maxItems": 1000,
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "minLength": 1,
-                                    "description": "Company domain to discover contacts at."
-                                },
-                                "description": "Company domains, maximum 1000."
-                            },
-                            "findEmails": {
-                                "description": "Find email for named candidates lacking sourced email, with separate finder billing.",
-                                "default": false,
-                                "type": "boolean"
-                            },
-                            "description": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Description of people to discover."
-                            },
-                            "llmIntegrationId": {
-                                "description": "Configured LLM ID or native for keyless extraction without title validation; omit for provider default resolution.",
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            "searchContextSize": {
-                                "description": "Search context amount.",
-                                "default": "low",
-                                "type": "string",
-                                "enum": [
-                                    "low",
-                                    "medium",
-                                    "high"
-                                ]
-                            },
-                            "searchIntegrationId": {
-                                "description": "Configured search ID; omission resolves default or sole integration.",
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            "maxContactsPerCompany": {
-                                "description": "Requested per-domain contact cap; local ceiling 100.",
-                                "default": 10,
-                                "type": "integer",
-                                "minimum": 1,
-                                "maximum": 100
-                            }
-                        },
-                        "required": [
-                            "domains",
-                            "description"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Submit generated contact discovery for one to 1000 company domains."
-                    },
-                    "FunctionOutput_discolike_createcontactdiscoverytask": {
-                        "type": "object",
-                        "properties": {
-                            "status": {
-                                "type": "string",
-                                "const": "in_progress",
-                                "description": "Initial status, not completed discovery."
-                            },
-                            "taskId": {
-                                "type": "string",
-                                "description": "Submitted discovery task ID."
-                            },
-                            "taskFamily": {
-                                "type": "string",
-                                "const": "discogen",
-                                "description": "Family used for status and cancellation."
-                            },
-                            "columnNames": {
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "description": "Result column name."
-                                },
-                                "description": "Result column names normalized to array."
-                            },
-                            "totalDomains": {
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991,
-                                "description": "Provider count of accepted domains."
-                            }
-                        },
-                        "required": [
-                            "status",
-                            "taskId",
-                            "taskFamily",
-                            "columnNames",
-                            "totalDomains"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Acceptance of a contact discovery task, not generated contacts."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "false",
-                "idempotent_hint": "false",
-                "instructions": "Use `search-contacts-by-company` for indexed contacts. Maximum 1000 domains per submission. Retain taskId/taskFamily for status or `cancel-task`. Generated identifying data requires validation. findEmails can incur separate finder charges."
-            },
-            "filePath": "./discolike/tools/create-contact-discovery-task.ts",
-            "version": "7d7258239d571b78ec686154413cc36688c0b08d0f94721a2d9390b5e94c7462",
-            "location": {
-                "js": "templates-zero/discolike/tools/create-contact-discovery-task/7d7258239d571b78ec686154413cc36688c0b08d0f94721a2d9390b5e94c7462.cjs",
-                "ts": "templates-zero/discolike/tools/create-contact-discovery-task/7d7258239d571b78ec686154413cc36688c0b08d0f94721a2d9390b5e94c7462.ts"
+                "js": "templates-zero/discolike/tools/create-company-research-task/3320578617338c8d65a606e36903498d5ee5bc4fcf9bda87e73452f6f1dc631b.cjs",
+                "ts": "templates-zero/discolike/tools/create-company-research-task/3320578617338c8d65a606e36903498d5ee5bc4fcf9bda87e73452f6f1dc631b.ts"
             }
         },
         {
@@ -4996,208 +4471,6 @@
         },
         {
             "type": "tool",
-            "name": "get-contact",
-            "integrationId": "discolike",
-            "description": "Look up one contact by exact contact ID, email, or LinkedIn profile identifier.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_discolike_getcontact",
-            "output_schema_ref": "#/definitions/FunctionOutput_discolike_getcontact",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_discolike_getcontact": {
-                        "type": "object",
-                        "properties": {
-                            "email": {
-                                "description": "Email address for exact lookup.",
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            "linkedin": {
-                                "description": "LinkedIn URL or username.",
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            "contactId": {
-                                "description": "Opaque persona ID as decimal text.",
-                                "type": "string",
-                                "pattern": "^[0-9]+$"
-                            }
-                        },
-                        "additionalProperties": false,
-                        "description": "Exactly one contact ID, email address, or LinkedIn profile identifier for an exact lookup.",
-                        "oneOf": [
-                            {
-                                "not": {
-                                    "anyOf": [
-                                        {
-                                            "required": [
-                                                "email"
-                                            ],
-                                            "properties": {
-                                                "email": true
-                                            }
-                                        },
-                                        {
-                                            "required": [
-                                                "linkedin"
-                                            ],
-                                            "properties": {
-                                                "linkedin": true
-                                            }
-                                        }
-                                    ]
-                                },
-                                "required": [
-                                    "contactId"
-                                ],
-                                "properties": {
-                                    "contactId": true
-                                }
-                            },
-                            {
-                                "not": {
-                                    "anyOf": [
-                                        {
-                                            "required": [
-                                                "contactId"
-                                            ],
-                                            "properties": {
-                                                "contactId": true
-                                            }
-                                        },
-                                        {
-                                            "required": [
-                                                "linkedin"
-                                            ],
-                                            "properties": {
-                                                "linkedin": true
-                                            }
-                                        }
-                                    ]
-                                },
-                                "required": [
-                                    "email"
-                                ],
-                                "properties": {
-                                    "email": true
-                                }
-                            },
-                            {
-                                "not": {
-                                    "anyOf": [
-                                        {
-                                            "required": [
-                                                "contactId"
-                                            ],
-                                            "properties": {
-                                                "contactId": true
-                                            }
-                                        },
-                                        {
-                                            "required": [
-                                                "email"
-                                            ],
-                                            "properties": {
-                                                "email": true
-                                            }
-                                        }
-                                    ]
-                                },
-                                "required": [
-                                    "linkedin"
-                                ],
-                                "properties": {
-                                    "linkedin": true
-                                }
-                            }
-                        ]
-                    },
-                    "FunctionOutput_discolike_getcontact": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string",
-                                "description": "Opaque persona ID as exact decimal text."
-                            },
-                            "name": {
-                                "description": "Full name.",
-                                "type": [
-                                    "string",
-                                    "null"
-                                ]
-                            },
-                            "title": {
-                                "description": "Job title.",
-                                "type": [
-                                    "string",
-                                    "null"
-                                ]
-                            },
-                            "summary": {
-                                "description": "Profile biography text.",
-                                "type": [
-                                    "string",
-                                    "null"
-                                ]
-                            },
-                            "companyName": {
-                                "description": "Employer name.",
-                                "type": [
-                                    "string",
-                                    "null"
-                                ]
-                            },
-                            "companyDomain": {
-                                "type": "string",
-                                "description": "Employer domain."
-                            }
-                        },
-                        "required": [
-                            "id",
-                            "companyDomain"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Lightweight contact identity and employer context, without channel enrichment."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "true",
-                "destructive_hint": "false",
-                "idempotent_hint": "true",
-                "instructions": "Use IDs from `search-contacts` or `match-contact`, or an exact email/LinkedIn identifier. Supply exactly one key. Use `match-contact` for names. This lookup returns lightweight identity context, not full channel enrichment."
-            },
-            "filePath": "./discolike/tools/get-contact.ts",
-            "version": "8de5f3f2ff8db095ef5f1fa16dbe1464b701474bdc9d4460650bd4eb82b80519",
-            "location": {
-                "js": "templates-zero/discolike/tools/get-contact/8de5f3f2ff8db095ef5f1fa16dbe1464b701474bdc9d4460650bd4eb82b80519.cjs",
-                "ts": "templates-zero/discolike/tools/get-contact/8de5f3f2ff8db095ef5f1fa16dbe1464b701474bdc9d4460650bd4eb82b80519.ts"
-            }
-        },
-        {
-            "type": "tool",
             "name": "get-crm-authorization-link",
             "integrationId": "discolike",
             "description": "Obtain a URL for user authorization of a CRM connection; this does not complete authorization.",
@@ -6258,146 +5531,6 @@
             "location": {
                 "js": "templates-zero/discolike/tools/list-companies/c56e127f71e62159acb50e56d05106fc6b97b3563301ef6d9292a807b300e4f2.cjs",
                 "ts": "templates-zero/discolike/tools/list-companies/c56e127f71e62159acb50e56d05106fc6b97b3563301ef6d9292a807b300e4f2.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "list-contacts",
-            "integrationId": "discolike",
-            "description": "Browse one page of indexed contact summaries, optionally limited to employers.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_discolike_listcontacts",
-            "output_schema_ref": "#/definitions/FunctionOutput_discolike_listcontacts",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_discolike_listcontacts": {
-                        "type": "object",
-                        "properties": {
-                            "limit": {
-                                "description": "Maximum contacts in one page.",
-                                "default": 100,
-                                "type": "integer",
-                                "minimum": 20,
-                                "maximum": 1000
-                            },
-                            "cursor": {
-                                "description": "Opaque continuation bound to domains and limit.",
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            "companyDomains": {
-                                "description": "Optional employer domain restriction.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "minLength": 1,
-                                    "description": "Employer domain to include."
-                                }
-                            }
-                        },
-                        "additionalProperties": false,
-                        "description": "Browse indexed contact summaries with optional employer restrictions and continuation."
-                    },
-                    "FunctionOutput_discolike_listcontacts": {
-                        "type": "object",
-                        "properties": {
-                            "items": {
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "description": "Opaque persona ID as decimal text."
-                                        },
-                                        "name": {
-                                            "description": "Full name.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "email": {
-                                            "description": "Email if present, not necessarily verified.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "title": {
-                                            "description": "Job title.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "companyName": {
-                                            "description": "Employer name.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "companyDomain": {
-                                            "type": "string",
-                                            "description": "Employer domain."
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "companyDomain"
-                                    ],
-                                    "additionalProperties": false,
-                                    "description": "An indexed contact summary."
-                                },
-                                "description": "One contact summary page."
-                            },
-                            "nextCursor": {
-                                "description": "Continuation omitted at confirmed exhaustion.",
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "items"
-                        ],
-                        "additionalProperties": false,
-                        "description": "One page of indexed contact summaries and an optional continuation."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "true",
-                "destructive_hint": "false",
-                "idempotent_hint": "true",
-                "instructions": "Use `search-contacts` for detailed/semantic filters, `get-contact` for exact identity and `match-contact` for name matching. Limit 20–1000, default 100; continue with nextCursor and unchanged domains/limit."
-            },
-            "filePath": "./discolike/tools/list-contacts.ts",
-            "version": "6860846a38a8fdd2bf4fc09dc63f741d2358ff249d3eb1d6b307fb46e28d863e",
-            "location": {
-                "js": "templates-zero/discolike/tools/list-contacts/6860846a38a8fdd2bf4fc09dc63f741d2358ff249d3eb1d6b307fb46e28d863e.cjs",
-                "ts": "templates-zero/discolike/tools/list-contacts/6860846a38a8fdd2bf4fc09dc63f741d2358ff249d3eb1d6b307fb46e28d863e.ts"
             }
         },
         {
@@ -8683,943 +7816,6 @@
             "location": {
                 "js": "templates-zero/discolike/tools/search-companies/79c8daaf4a78ee3cc41ae14e87c729b775d8f37843b6f160ef2fbff50166f947.cjs",
                 "ts": "templates-zero/discolike/tools/search-companies/79c8daaf4a78ee3cc41ae14e87c729b775d8f37843b6f160ef2fbff50166f947.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "search-contacts",
-            "integrationId": "discolike",
-            "description": "Find one page of professional contacts by semantic descriptions, roles, person/employer filters and channel requirements.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_discolike_searchcontacts",
-            "output_schema_ref": "#/definitions/FunctionOutput_discolike_searchcontacts",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_discolike_searchcontacts": {
-                        "type": "object",
-                        "properties": {
-                            "name": {
-                                "description": "Partial name filter.",
-                                "type": "string"
-                            },
-                            "limit": {
-                                "description": "Maximum contacts in this page.",
-                                "type": "integer",
-                                "minimum": 20,
-                                "maximum": 1000
-                            },
-                            "cursor": {
-                                "description": "Opaque continuation; only when contactsPerCompany is zero.",
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            "prompt": {
-                                "description": "Profile also converted to structured filters; explicit filters win.",
-                                "type": "string",
-                                "maxLength": 4000
-                            },
-                            "skills": {
-                                "description": "Skills to match.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                }
-                            },
-                            "states": {
-                                "description": "Person subdivisions; unresolved values may be ignored.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                }
-                            },
-                            "titles": {
-                                "description": "Role terms; quotes literalize, + requires, and C-suite acronyms normally expand.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                }
-                            },
-                            "summary": {
-                                "description": "Summary terms; quoted terms keep words together, + requires a term.",
-                                "type": "string"
-                            },
-                            "hasEmail": {
-                                "description": "Require an email, not verified deliverability.",
-                                "type": "boolean"
-                            },
-                            "hasPhone": {
-                                "description": "Require any phone.",
-                                "type": "boolean"
-                            },
-                            "consensus": {
-                                "description": "Semantic query vectors combined.",
-                                "type": "integer",
-                                "minimum": 1,
-                                "maximum": 20
-                            },
-                            "countries": {
-                                "description": "Person country codes or region aliases.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                }
-                            },
-                            "hasMobile": {
-                                "description": "Require a mobile phone.",
-                                "type": "boolean"
-                            },
-                            "contactIds": {
-                                "description": "Opaque persona IDs restricting search.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "pattern": "^[0-9]+$"
-                                }
-                            },
-                            "industries": {
-                                "description": "Employer industry labels.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                }
-                            },
-                            "departments": {
-                                "description": "Provider department labels.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                }
-                            },
-                            "description": {
-                                "description": "Semantic ideal contact profile.",
-                                "type": "string",
-                                "maxLength": 4000
-                            },
-                            "hasLinkedin": {
-                                "description": "Require a LinkedIn profile.",
-                                "type": "boolean"
-                            },
-                            "seniorities": {
-                                "description": "Included seniority buckets.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "enum": [
-                                        "executive",
-                                        "vp",
-                                        "director",
-                                        "manager",
-                                        "senior_ic",
-                                        "mid_level",
-                                        "entry_level"
-                                    ]
-                                }
-                            },
-                            "revenueRange": {
-                                "description": "Raw revenue bounds; currency unspecified.",
-                                "type": "object",
-                                "properties": {
-                                    "min": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "maximum": 9007199254740991,
-                                        "description": "Inclusive raw lower bound."
-                                    },
-                                    "max": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "maximum": 9007199254740991,
-                                        "description": "Inclusive raw upper bound."
-                                    }
-                                },
-                                "required": [
-                                    "min",
-                                    "max"
-                                ],
-                                "additionalProperties": false
-                            },
-                            "companyStates": {
-                                "description": "Employer subdivisions.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                }
-                            },
-                            "employeeRange": {
-                                "description": "Employer employee bounds mapped to buckets.",
-                                "type": "object",
-                                "properties": {
-                                    "min": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "maximum": 9007199254740991,
-                                        "description": "Inclusive raw lower bound."
-                                    },
-                                    "max": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "maximum": 9007199254740991,
-                                        "description": "Inclusive raw upper bound."
-                                    }
-                                },
-                                "required": [
-                                    "min",
-                                    "max"
-                                ],
-                                "additionalProperties": false
-                            },
-                            "companyDomains": {
-                                "description": "Employer domains.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                }
-                            },
-                            "excludedTitles": {
-                                "description": "Excluded role terms with the same expansion.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                }
-                            },
-                            "jobStartedFrom": {
-                                "description": "Minimum current-role start date; unknown dates do not match.",
-                                "type": "string",
-                                "format": "date",
-                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
-                            },
-                            "excludedSummary": {
-                                "description": "Summary terms whose matches are excluded.",
-                                "type": "string"
-                            },
-                            "companyCountries": {
-                                "description": "Employer countries or regions.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                }
-                            },
-                            "excludedQueryIds": {
-                                "description": "Saved queries excluding employers.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                }
-                            },
-                            "includedQueryIds": {
-                                "description": "Saved queries constraining employer inclusion.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                }
-                            },
-                            "excludedCountries": {
-                                "description": "Person countries/regions to exclude.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                }
-                            },
-                            "jobStartedThrough": {
-                                "description": "Upper role-start date, requiring jobStartedFrom.",
-                                "type": "string",
-                                "format": "date",
-                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
-                            },
-                            "contactsPerCompany": {
-                                "description": "Per-employer cap; zero removes cap and permits continuation.",
-                                "type": "integer",
-                                "minimum": 0,
-                                "maximum": 100
-                            },
-                            "excludedIndustries": {
-                                "description": "Employer industries to exclude.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                }
-                            },
-                            "minimumConnections": {
-                                "description": "Minimum LinkedIn connection count.",
-                                "type": "integer",
-                                "minimum": 0,
-                                "maximum": 9007199254740991
-                            },
-                            "excludedDepartments": {
-                                "description": "Excluded department labels.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                }
-                            },
-                            "excludedDescription": {
-                                "description": "Semantic contact profile to exclude.",
-                                "type": "string",
-                                "maxLength": 4000
-                            },
-                            "excludedSeniorities": {
-                                "description": "Excluded seniority buckets.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                }
-                            },
-                            "excludedCompanyStates": {
-                                "description": "Employer subdivisions to exclude.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                }
-                            },
-                            "includeSearchContacts": {
-                                "description": "Include broader search-index contacts.",
-                                "type": "boolean"
-                            },
-                            "excludedCompanyCountries": {
-                                "description": "Employer countries/regions to exclude.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                }
-                            }
-                        },
-                        "additionalProperties": false,
-                        "description": "Criteria and continuation for one bounded page of professional contacts.",
-                        "dependencies": {
-                            "jobStartedThrough": [
-                                "jobStartedFrom"
-                            ]
-                        }
-                    },
-                    "FunctionOutput_discolike_searchcontacts": {
-                        "type": "object",
-                        "properties": {
-                            "items": {
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "description": "Opaque persona ID as exact decimal text."
-                                        },
-                                        "name": {
-                                            "description": "Full name.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "email": {
-                                            "description": "Address, not necessarily verified.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "state": {
-                                            "description": "Person subdivision.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "title": {
-                                            "description": "Job title.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "phones": {
-                                            "description": "Contact phone entries.",
-                                            "type": "array",
-                                            "items": {
-                                                "type": "object",
-                                                "properties": {
-                                                    "type": {
-                                                        "description": "Phone category when supplied.",
-                                                        "type": "string",
-                                                        "enum": [
-                                                            "mobile",
-                                                            "landline"
-                                                        ]
-                                                    },
-                                                    "number": {
-                                                        "type": "string",
-                                                        "description": "E.164 number."
-                                                    }
-                                                },
-                                                "required": [
-                                                    "number"
-                                                ],
-                                                "additionalProperties": false,
-                                                "description": "One contact phone entry."
-                                            }
-                                        },
-                                        "skills": {
-                                            "description": "Attributed skills.",
-                                            "anyOf": [
-                                                {
-                                                    "type": "array",
-                                                    "items": {
-                                                        "type": "string"
-                                                    }
-                                                },
-                                                {
-                                                    "type": "null"
-                                                }
-                                            ]
-                                        },
-                                        "country": {
-                                            "description": "Person country code.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "summary": {
-                                            "description": "Profile biography.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "seniority": {
-                                            "description": "Seniority bucket.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "department": {
-                                            "description": "Department label.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "industries": {
-                                            "description": "Employer industries.",
-                                            "anyOf": [
-                                                {
-                                                    "type": "array",
-                                                    "items": {
-                                                        "type": "string"
-                                                    }
-                                                },
-                                                {
-                                                    "type": "null"
-                                                }
-                                            ]
-                                        },
-                                        "similarity": {
-                                            "description": "Query similarity on a 0–100 scale.",
-                                            "anyOf": [
-                                                {
-                                                    "type": "integer",
-                                                    "minimum": -9007199254740991,
-                                                    "maximum": 9007199254740991
-                                                },
-                                                {
-                                                    "type": "null"
-                                                }
-                                            ]
-                                        },
-                                        "socialUrls": {
-                                            "description": "Social profile URLs.",
-                                            "anyOf": [
-                                                {
-                                                    "type": "array",
-                                                    "items": {
-                                                        "type": "string"
-                                                    }
-                                                },
-                                                {
-                                                    "type": "null"
-                                                }
-                                            ]
-                                        },
-                                        "companyName": {
-                                            "description": "Employer name.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "connections": {
-                                            "description": "LinkedIn connection count.",
-                                            "anyOf": [
-                                                {
-                                                    "type": "integer",
-                                                    "minimum": -9007199254740991,
-                                                    "maximum": 9007199254740991
-                                                },
-                                                {
-                                                    "type": "null"
-                                                }
-                                            ]
-                                        },
-                                        "revenueRange": {
-                                            "description": "Employer revenue bucket including N/A.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "companyDomain": {
-                                            "type": "string",
-                                            "description": "Employer domain."
-                                        },
-                                        "employeeRange": {
-                                            "description": "Employer employee bucket.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "emailValidated": {
-                                            "description": "Existing verification: true verified, false failed, null unverified; search never verifies.",
-                                            "type": [
-                                                "boolean",
-                                                "null"
-                                            ]
-                                        },
-                                        "jobStartedDate": {
-                                            "description": "Current-role start date.",
-                                            "anyOf": [
-                                                {
-                                                    "type": "string",
-                                                    "format": "date",
-                                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
-                                                },
-                                                {
-                                                    "type": "null"
-                                                }
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "companyDomain"
-                                    ],
-                                    "additionalProperties": false,
-                                    "description": "Professional contact and employer context."
-                                },
-                                "description": "One provider-ordered page of contact records."
-                            },
-                            "nextCursor": {
-                                "description": "Continuation omitted at confirmed exhaustion or when cap disables paging.",
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "items"
-                        ],
-                        "additionalProperties": false,
-                        "description": "One page of contact records with an optional criteria-bound continuation."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "true",
-                "destructive_hint": "false",
-                "idempotent_hint": "true",
-                "instructions": "Use `get-contact` for exact identities or `match-contact` for names. Limit 20–1000, default 100. contactsPerCompany defaults zero for browsing; a nonzero cap disables continuation. Reuse nextCursor with unchanged criteria. Email presence does not imply verification."
-            },
-            "filePath": "./discolike/tools/search-contacts.ts",
-            "version": "56873a220c2f515dc7aaa52a3265811f0b4568cf71158db0e6000bffb0d9880a",
-            "location": {
-                "js": "templates-zero/discolike/tools/search-contacts/56873a220c2f515dc7aaa52a3265811f0b4568cf71158db0e6000bffb0d9880a.cjs",
-                "ts": "templates-zero/discolike/tools/search-contacts/56873a220c2f515dc7aaa52a3265811f0b4568cf71158db0e6000bffb0d9880a.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "search-contacts-by-company",
-            "integrationId": "discolike",
-            "description": "Find contacts grouped with employer information; net-new contacts and company profiles are billed.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_discolike_searchcontactsbycompany",
-            "output_schema_ref": "#/definitions/FunctionOutput_discolike_searchcontactsbycompany",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_discolike_searchcontactsbycompany": {
-                        "type": "object",
-                        "properties": {
-                            "limit": {
-                                "default": 100,
-                                "description": "Maximum contacts in one page.",
-                                "type": "integer",
-                                "minimum": 20,
-                                "maximum": 1000
-                            },
-                            "cursor": {
-                                "description": "Opaque continuation, only with cap zero.",
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            "prompt": {
-                                "description": "Profile also converted to filters; explicit filters win.",
-                                "type": "string",
-                                "maxLength": 4000
-                            },
-                            "titles": {
-                                "description": "Role terms with quoted/+ and acronym semantics.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "description": "Role match term."
-                                }
-                            },
-                            "hasEmail": {
-                                "default": false,
-                                "description": "Require address presence, not verification.",
-                                "type": "boolean"
-                            },
-                            "hasPhone": {
-                                "default": false,
-                                "description": "Require phone.",
-                                "type": "boolean"
-                            },
-                            "countries": {
-                                "description": "Person country codes or regions.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "description": "Person country code or region."
-                                }
-                            },
-                            "hasMobile": {
-                                "default": false,
-                                "description": "Require mobile phone.",
-                                "type": "boolean"
-                            },
-                            "industries": {
-                                "description": "Employer industry labels.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "description": "Employer industry label."
-                                }
-                            },
-                            "departments": {
-                                "description": "Included department labels.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "description": "Included department label."
-                                }
-                            },
-                            "description": {
-                                "description": "Semantic ideal contact profile.",
-                                "type": "string",
-                                "maxLength": 4000
-                            },
-                            "hasLinkedin": {
-                                "default": false,
-                                "description": "Require LinkedIn profile.",
-                                "type": "boolean"
-                            },
-                            "seniorities": {
-                                "description": "Included seniority buckets.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "description": "Included seniority bucket."
-                                }
-                            },
-                            "companyDomains": {
-                                "description": "Employer domains.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "description": "Employer domain."
-                                }
-                            },
-                            "excludedTitles": {
-                                "description": "Excluded role terms.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "description": "Excluded role term."
-                                }
-                            },
-                            "companyCountries": {
-                                "description": "Employer country codes or regions.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "description": "Employer country code or region."
-                                }
-                            },
-                            "contactsPerCompany": {
-                                "default": 5,
-                                "description": "Per-employer cap; zero permits pagination.",
-                                "type": "integer",
-                                "minimum": 0,
-                                "maximum": 100
-                            }
-                        },
-                        "additionalProperties": false,
-                        "description": "Contact criteria and contact-budget options for one employer-grouped search page."
-                    },
-                    "FunctionOutput_discolike_searchcontactsbycompany": {
-                        "type": "object",
-                        "properties": {
-                            "items": {
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "description": "Employer domain and company identifier."
-                                        },
-                                        "name": {
-                                            "description": "Inferred employer name.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "contacts": {
-                                            "type": "array",
-                                            "items": {
-                                                "type": "object",
-                                                "properties": {
-                                                    "id": {
-                                                        "type": "string",
-                                                        "description": "Opaque persona ID as decimal text."
-                                                    },
-                                                    "name": {
-                                                        "description": "Full name.",
-                                                        "type": [
-                                                            "string",
-                                                            "null"
-                                                        ]
-                                                    },
-                                                    "email": {
-                                                        "description": "Available email, not necessarily verified.",
-                                                        "type": [
-                                                            "string",
-                                                            "null"
-                                                        ]
-                                                    },
-                                                    "title": {
-                                                        "description": "Job title.",
-                                                        "type": [
-                                                            "string",
-                                                            "null"
-                                                        ]
-                                                    },
-                                                    "phones": {
-                                                        "description": "Contact phone entries.",
-                                                        "type": "array",
-                                                        "items": {
-                                                            "type": "object",
-                                                            "properties": {
-                                                                "type": {
-                                                                    "description": "Phone category when supplied.",
-                                                                    "type": "string",
-                                                                    "enum": [
-                                                                        "mobile",
-                                                                        "landline"
-                                                                    ]
-                                                                },
-                                                                "number": {
-                                                                    "type": "string",
-                                                                    "description": "E.164 number."
-                                                                }
-                                                            },
-                                                            "required": [
-                                                                "number"
-                                                            ],
-                                                            "additionalProperties": false,
-                                                            "description": "Contact phone number and supplied category."
-                                                        }
-                                                    },
-                                                    "socialUrls": {
-                                                        "description": "Contact social profiles.",
-                                                        "anyOf": [
-                                                            {
-                                                                "type": "array",
-                                                                "items": {
-                                                                    "type": "string",
-                                                                    "description": "Contact social profile URL."
-                                                                }
-                                                            },
-                                                            {
-                                                                "type": "null"
-                                                            }
-                                                        ]
-                                                    },
-                                                    "companyDomain": {
-                                                        "type": "string",
-                                                        "description": "Employer domain."
-                                                    },
-                                                    "emailValidated": {
-                                                        "description": "Existing tri-state verification result; search does not verify.",
-                                                        "type": [
-                                                            "boolean",
-                                                            "null"
-                                                        ]
-                                                    }
-                                                },
-                                                "required": [
-                                                    "id",
-                                                    "companyDomain"
-                                                ],
-                                                "additionalProperties": false,
-                                                "description": "Matching contact summary with employer domain."
-                                            },
-                                            "description": "Matching contact summaries for this employer."
-                                        },
-                                        "industries": {
-                                            "description": "Industry confidence map.",
-                                            "type": "object",
-                                            "propertyNames": {
-                                                "type": "string"
-                                            },
-                                            "additionalProperties": {
-                                                "type": "number",
-                                                "description": "Industry confidence."
-                                            }
-                                        },
-                                        "description": {
-                                            "description": "Employer website description.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "emailPattern": {
-                                            "description": "Inferred email template, not verified address.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "revenueRange": {
-                                            "description": "Employer revenue bucket.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "employeeRange": {
-                                            "description": "Employer size bucket.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "emailPatternGuess": {
-                                            "description": "Best-effort example using template.",
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "emailPatternConfidence": {
-                                            "description": "Template confidence, 0–1.",
-                                            "type": [
-                                                "number",
-                                                "null"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "contacts"
-                                    ],
-                                    "additionalProperties": false,
-                                    "description": "Employer information and matching contact summaries."
-                                },
-                                "description": "Employer groups represented in this page."
-                            },
-                            "nextCursor": {
-                                "description": "Continuation omitted when exhausted or capping disables paging.",
-                                "type": "string"
-                            },
-                            "totalContacts": {
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991,
-                                "description": "Provider total matching contacts across pages, not page size."
-                            },
-                            "pageCompanyCount": {
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991,
-                                "description": "Unique employers represented in this page."
-                            }
-                        },
-                        "required": [
-                            "items",
-                            "totalContacts",
-                            "pageCompanyCount"
-                        ],
-                        "additionalProperties": false,
-                        "description": "One contact search page grouped by employer, with provider totals and optional continuation."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "true",
-                "destructive_hint": "false",
-                "idempotent_hint": "true",
-                "instructions": "Use `search-contacts` for flat records. Default five contacts per employer disables continuation; set contactsPerCompany=0 to browse. Limit 20–1000 is a contact budget, not employer count. Continue only with unchanged criteria."
-            },
-            "filePath": "./discolike/tools/search-contacts-by-company.ts",
-            "version": "608fb7ad0bd3647ded86442d7559f497ec9e1e7072a79553955fc5c0033905f0",
-            "location": {
-                "js": "templates-zero/discolike/tools/search-contacts-by-company/608fb7ad0bd3647ded86442d7559f497ec9e1e7072a79553955fc5c0033905f0.cjs",
-                "ts": "templates-zero/discolike/tools/search-contacts-by-company/608fb7ad0bd3647ded86442d7559f497ec9e1e7072a79553955fc5c0033905f0.ts"
             }
         },
         {

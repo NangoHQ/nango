@@ -9,18 +9,18 @@ Full core-docs context: https://nango.dev/docs/llms-full.txt
 API and integration catalog: https://nango.dev/docs/api-catalog.txt
 
 Use provider URLs by replacing `{slug}` with a slug from the API catalog:
-- Main provider page: https://nango.dev/docs/integrations/all/{slug}.md or https://nango.dev/docs/api-integrations/{slug}.md
-- Connect guide when available: https://nango.dev/docs/integrations/all/{slug}/connect.md or https://nango.dev/docs/api-integrations/{slug}/connect.md
+- Main provider page: https://nango.dev/docs/api-integrations/{slug}.md
+- Connect guide when available: https://nango.dev/docs/api-integrations/{slug}/connect.md
 
 ## Getting started
 
-- [Introduction](https://nango.dev/docs/getting-started/intro-to-nango.md): The tool calling layer for AI agents across 1,500+ APIs.
-- [Quickstart](https://nango.dev/docs/getting-started/quickstart.md): Give your AI agent access to 1,500+ APIs, including Gmail, Slack, and Notion
+- [Introduction](https://nango.dev/docs/getting-started/intro-to-nango.md): The tool calling layer for AI agents across 1,600+ APIs.
+- [Quickstart](https://nango.dev/docs/getting-started/quickstart.md): Give your AI agent access to 1,600+ APIs, including Gmail, Slack, and Notion
 - [Coding agent setup](https://nango.dev/docs/getting-started/coding-agent-setup.md): Connect your coding agent to Nango
 
 ## Guides
 
-- [Agent sessions: Agent sessions](https://nango.dev/docs/guides/agent-sessions.md): Connect your AI agent to 1,500+ APIs.
+- [Agent sessions: Agent sessions](https://nango.dev/docs/guides/agent-sessions.md): Connect your AI agent to 1,600+ APIs.
 - [Agent sessions: Tenant](https://nango.dev/docs/guides/agent-sessions/tenant.md): Choose on whose behalf an agent session acts
 - [Agent sessions: Toolsets & tools](https://nango.dev/docs/guides/agent-sessions/toolsets.md): Configure tools for an agent session.
 - [Agent sessions: Meta tools](https://nango.dev/docs/guides/agent-sessions/meta-tools.md): Built-in tools for agent sessions
@@ -154,7 +154,7 @@ Use provider URLs by replacing `{slug}` with a slug from the API catalog:
 
 ## APIs and integrations
 
-- [API catalog](https://nango.dev/docs/api-catalog.txt): 1686 provider slugs with canonical docs routes, auth modes, setup guides, and connect guides.
+- [API catalog](https://nango.dev/docs/api-catalog.txt): 1697 provider slugs with canonical docs routes, auth modes, setup guides, and connect guides.
 - Provider-specific pages are intentionally not expanded here so core Nango guides remain easy for agents to find.
 
 ## Resources

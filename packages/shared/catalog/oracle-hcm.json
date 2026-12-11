@@ -285,7 +285,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oracle-hcm/syncs/employees/cce6d9f42c27db1fdc594c272174b87ef49801d3c2951b72aafaa321b9771252.cjs",
+                "ts": "templates-zero/oracle-hcm/syncs/employees/cce6d9f42c27db1fdc594c272174b87ef49801d3c2951b72aafaa321b9771252.ts"
+            }
         },
         {
             "type": "sync",
@@ -633,7 +637,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oracle-hcm/syncs/unified-employees/01897d5a0eec3ce40521fe5f60222471488b347a4ea105206151db86f267babc.cjs",
+                "ts": "templates-zero/oracle-hcm/syncs/unified-employees/01897d5a0eec3ce40521fe5f60222471488b347a4ea105206151db86f267babc.ts"
+            }
         }
     ],
     "onEventScripts": {

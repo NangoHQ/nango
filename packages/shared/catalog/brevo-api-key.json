@@ -8041,7 +8041,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brevo-api-key/syncs/companies/7fb046ec41587bbc8d89094771c9156bb3e58255761c121c66b8fe7a1f6c14c0.cjs",
+                "ts": "templates-zero/brevo-api-key/syncs/companies/7fb046ec41587bbc8d89094771c9156bb3e58255761c121c66b8fe7a1f6c14c0.ts"
+            }
         },
         {
             "type": "sync",
@@ -8103,7 +8107,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/brevo-api-key/syncs/contact-lists/f2dffc86625356b89574a5dcdf66856cb42b36ea587d34d559fecd5f46f25ae0.cjs",
+                "ts": "templates-zero/brevo-api-key/syncs/contact-lists/f2dffc86625356b89574a5dcdf66856cb42b36ea587d34d559fecd5f46f25ae0.ts"
+            }
         },
         {
             "type": "sync",
@@ -8190,7 +8198,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brevo-api-key/syncs/contacts/df84032de059ea4ed4fe473754d3a9a4eb81b7bdb954e31725961a884168f440.cjs",
+                "ts": "templates-zero/brevo-api-key/syncs/contacts/df84032de059ea4ed4fe473754d3a9a4eb81b7bdb954e31725961a884168f440.ts"
+            }
         },
         {
             "type": "sync",
@@ -8289,7 +8301,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brevo-api-key/syncs/deals/ab932a667d1cef713dbc6571a3711b11e065e7aa95575c023b67f69cb87dc864.cjs",
+                "ts": "templates-zero/brevo-api-key/syncs/deals/ab932a667d1cef713dbc6571a3711b11e065e7aa95575c023b67f69cb87dc864.ts"
+            }
         },
         {
             "type": "sync",
@@ -8611,7 +8627,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/brevo-api-key/syncs/email-campaigns/7d589c4f18aba5f5e99fab2ddeaca75e92bce4ae0a2a245467ee1feab19aae96.cjs",
+                "ts": "templates-zero/brevo-api-key/syncs/email-campaigns/7d589c4f18aba5f5e99fab2ddeaca75e92bce4ae0a2a245467ee1feab19aae96.ts"
+            }
         },
         {
             "type": "sync",
@@ -8727,7 +8747,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/brevo-api-key/syncs/email-templates/b2962f723e6dcbb9d5fef5b8a89fb0836754bd57ccdab04bb312d85fce9f90a8.cjs",
+                "ts": "templates-zero/brevo-api-key/syncs/email-templates/b2962f723e6dcbb9d5fef5b8a89fb0836754bd57ccdab04bb312d85fce9f90a8.ts"
+            }
         }
     ],
     "onEventScripts": {

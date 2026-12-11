@@ -18569,7 +18569,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopify/syncs/abandoned-checkouts/51958b6e125691567bd6a050a87aaf63a002695d6a03d90bb5158aad56359081.cjs",
+                "ts": "templates-zero/shopify/syncs/abandoned-checkouts/51958b6e125691567bd6a050a87aaf63a002695d6a03d90bb5158aad56359081.ts"
+            }
         },
         {
             "type": "sync",
@@ -18639,7 +18643,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopify/syncs/collections/aadbb70d4b50fee8ab374bd9b4245bb84ce6e965b5956bf60a09726c635644d9.cjs",
+                "ts": "templates-zero/shopify/syncs/collections/aadbb70d4b50fee8ab374bd9b4245bb84ce6e965b5956bf60a09726c635644d9.ts"
+            }
         },
         {
             "type": "sync",
@@ -18844,7 +18852,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopify/syncs/companies/12acff3e5d34c4e59ec323765952c9e9ea7d012fb550bc74a471e5ebd29140cd.cjs",
+                "ts": "templates-zero/shopify/syncs/companies/12acff3e5d34c4e59ec323765952c9e9ea7d012fb550bc74a471e5ebd29140cd.ts"
+            }
         },
         {
             "type": "sync",
@@ -18905,7 +18917,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopify/syncs/discounts/5ddd0eb93c0b598fd0fdaf3c76f8c4e461fc3c823d1138fac7e7881fa9738405.cjs",
+                "ts": "templates-zero/shopify/syncs/discounts/5ddd0eb93c0b598fd0fdaf3c76f8c4e461fc3c823d1138fac7e7881fa9738405.ts"
+            }
         },
         {
             "type": "sync",
@@ -18985,7 +19001,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopify/syncs/events/c3412b0e0ea6932d407b26995b77bd612f909ea50329a2beb435bca9d0401a66.cjs",
+                "ts": "templates-zero/shopify/syncs/events/c3412b0e0ea6932d407b26995b77bd612f909ea50329a2beb435bca9d0401a66.ts"
+            }
         },
         {
             "type": "sync",
@@ -19067,7 +19087,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopify/syncs/files/67c49303cfe527e4c0aa7c33411e62b755b33628a239b1fc7f6258e536590595.cjs",
+                "ts": "templates-zero/shopify/syncs/files/67c49303cfe527e4c0aa7c33411e62b755b33628a239b1fc7f6258e536590595.ts"
+            }
         },
         {
             "type": "sync",
@@ -19170,7 +19194,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopify/syncs/fulfillment-orders/4e204eb26e71d106e9dff301af2656fba09ee399912fb696a142ae9b9c28f273.cjs",
+                "ts": "templates-zero/shopify/syncs/fulfillment-orders/4e204eb26e71d106e9dff301af2656fba09ee399912fb696a142ae9b9c28f273.ts"
+            }
         },
         {
             "type": "sync",
@@ -19279,7 +19307,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopify/syncs/gift-cards/3ba685b3338479d97c4f3095c77e395734273e9eaf78ac1234c582ccc3cd9e4f.cjs",
+                "ts": "templates-zero/shopify/syncs/gift-cards/3ba685b3338479d97c4f3095c77e395734273e9eaf78ac1234c582ccc3cd9e4f.ts"
+            }
         },
         {
             "type": "sync",
@@ -19377,7 +19409,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopify/syncs/inventory-items/f29a0d9a89263c210cd115a60d46102f7f1610f0778e1070433c042dd411ec7d.cjs",
+                "ts": "templates-zero/shopify/syncs/inventory-items/f29a0d9a89263c210cd115a60d46102f7f1610f0778e1070433c042dd411ec7d.ts"
+            }
         },
         {
             "type": "sync",
@@ -19452,7 +19488,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopify/syncs/inventory-levels/714f4d6d8af9eea73b5f80a5acb3c6379c7fb4d8eb05a81389209964547b41a9.cjs",
+                "ts": "templates-zero/shopify/syncs/inventory-levels/714f4d6d8af9eea73b5f80a5acb3c6379c7fb4d8eb05a81389209964547b41a9.ts"
+            }
         },
         {
             "type": "sync",
@@ -19538,7 +19578,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopify/syncs/locations/23493f2087848879f0815bda8830abd4d0111ac435a7c3623410ee7bfe45d2d7.cjs",
+                "ts": "templates-zero/shopify/syncs/locations/23493f2087848879f0815bda8830abd4d0111ac435a7c3623410ee7bfe45d2d7.ts"
+            }
         },
         {
             "type": "sync",
@@ -19665,7 +19709,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopify/syncs/markets/bef27c904ca6139cd880da9e4fa8eb637e422779a17e336e0f36ce43be7f9f76.cjs",
+                "ts": "templates-zero/shopify/syncs/markets/bef27c904ca6139cd880da9e4fa8eb637e422779a17e336e0f36ce43be7f9f76.ts"
+            }
         },
         {
             "type": "sync",
@@ -19767,7 +19815,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopify/syncs/metaobjects/329f9fa51621b3c7db366424aa0ab4a128bb43e0475836658051cd4c4b4d3086.cjs",
+                "ts": "templates-zero/shopify/syncs/metaobjects/329f9fa51621b3c7db366424aa0ab4a128bb43e0475836658051cd4c4b4d3086.ts"
+            }
         },
         {
             "type": "sync",
@@ -20113,7 +20165,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopify/syncs/orders/4b41beaf9ca9d9d4567a553a55208709718bbcc7b1743c118df9018f21bf7ab9.cjs",
+                "ts": "templates-zero/shopify/syncs/orders/4b41beaf9ca9d9d4567a553a55208709718bbcc7b1743c118df9018f21bf7ab9.ts"
+            }
         },
         {
             "type": "sync",
@@ -20291,7 +20347,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopify/syncs/products/8e6a42919dcbee37b1f364e0c047fdab5fd43b930b315604e096bc00780ce18e.cjs",
+                "ts": "templates-zero/shopify/syncs/products/8e6a42919dcbee37b1f364e0c047fdab5fd43b930b315604e096bc00780ce18e.ts"
+            }
         },
         {
             "type": "sync",
@@ -20388,7 +20448,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopify/syncs/returns/3a0d62f501e72f3880abe42a6d841e24d83a45a430e04a720bb426a44ebcbec4.cjs",
+                "ts": "templates-zero/shopify/syncs/returns/3a0d62f501e72f3880abe42a6d841e24d83a45a430e04a720bb426a44ebcbec4.ts"
+            }
         },
         {
             "type": "sync",
@@ -20442,7 +20506,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopify/syncs/url-redirects/ad62e978c74ff691efd5fddc778a7eb6b2b46ef2474951dd331e274ac5432393.cjs",
+                "ts": "templates-zero/shopify/syncs/url-redirects/ad62e978c74ff691efd5fddc778a7eb6b2b46ef2474951dd331e274ac5432393.ts"
+            }
         }
     ],
     "onEventScripts": {

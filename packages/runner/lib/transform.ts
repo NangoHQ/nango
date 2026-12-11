@@ -1,3 +1,4 @@
+import { types } from 'node:util';
 import * as vm from 'node:vm';
 
 import { SDKError } from '@nangohq/runner-sdk';
@@ -19,35 +20,64 @@ export class UnsettledTransformError extends SDKError {
 
 const defaultTimeoutMs = 10_000;
 
+const outcomePrefix = { output: 'o', error: 'e' } as const;
+
 const AsyncFunction = vm.runInNewContext('(async function () {}).constructor') as new (...args: string[]) => unknown;
 
-// Input and output cross as JSON so the code never holds a runner object.
-// The outcome lands in a state object because a promise from this context only settles while the context evaluates.
-const driver = `(run) => (input) => {
-    const state = { done: false };
-    run(JSON.parse(input)).then(
-        (output) => {
-            try {
-                state.output = output === undefined ? undefined : JSON.stringify(output);
-            } catch (error) {
-                state.error = error;
-                state.failed = true;
+// Only strings cross the boundary. The driver settles the outcome inside the context, under the timeout, and the runner reads back one string.
+// It runs as source in a context the code has not touched yet, so it can only use its argument and that context's built-ins.
+function driver(prefix: typeof outcomePrefix): () => string | undefined {
+    const { parse, stringify } = JSON;
+    const { apply } = Reflect;
+    const { then } = Promise.prototype;
+    const scope = globalThis as Record<string, unknown>;
+    const run = scope['run'] as (input: unknown) => Promise<unknown>;
+    const input = scope['input'] as string;
+    delete scope['run'];
+    delete scope['input'];
+    delete scope['FinalizationRegistry'];
+    delete scope['WeakRef'];
+
+    let outcome: string | undefined;
+    const text = (value: unknown): string | undefined => (typeof value === 'string' ? value : undefined);
+    const fail = (error: unknown): void => {
+        if (outcome !== undefined) {
+            return;
+        }
+        let described: string | undefined;
+        try {
+            if (error !== null && (typeof error === 'object' || typeof error === 'function')) {
+                const { name, message, stack, code } = error as Record<string, unknown>;
+                described = stringify({ name: text(name), message: text(message), stack: text(stack), code: text(code) });
+            } else {
+                described = stringify({ message: stringify(error) });
             }
-            state.done = true;
-        },
-        (error) => { state.error = error; state.failed = true; state.done = true; }
-    );
-    return state;
-}`;
+        } catch {
+            described = undefined;
+        }
+        outcome = prefix.error + (typeof described === 'string' ? described : '{}');
+    };
+    const succeed = (output: unknown): void => {
+        if (outcome !== undefined) {
+            return;
+        }
+        try {
+            const serialized = stringify(output) as string | undefined;
+            outcome = prefix.output + (typeof serialized === 'string' ? serialized : 'null');
+        } catch (err) {
+            fail(err);
+        }
+    };
 
-const call = new vm.Script('invoke(input)');
-
-interface TransformState {
-    done: boolean;
-    failed?: boolean;
-    output?: string;
-    error?: unknown;
+    try {
+        void apply(then, run(parse(input)), [succeed, fail]);
+    } catch (err) {
+        fail(err);
+    }
+    return () => outcome;
 }
+
+const driverScript = new vm.Script(`'use strict';\n(${driver.toString()})(${JSON.stringify(outcomePrefix)})`);
 
 // The code is an async function body. It reads the invocation input as `result` and its return value is the output.
 export function compileTransform({
@@ -71,34 +101,38 @@ export function compileTransform({
         throw new InvalidTransformError({ message: 'The code must be a single function body' });
     }
 
-    const context = vm.createContext(Object.create(null) as object, { codeGeneration: { strings: false, wasm: false }, microtaskMode: 'afterEvaluate' });
-    const run = script.runInContext(context) as unknown;
-    const invoke = (vm.runInContext(driver, context) as (run: unknown) => (input: string) => TransformState)(run);
-
     const runOnce = (input: unknown): unknown => {
-        Object.assign(context, { invoke, input: JSON.stringify(input ?? null) });
+        const sandbox = Object.create(null) as Record<string, unknown>;
+        const context = vm.createContext(sandbox, { codeGeneration: { strings: false, wasm: false }, microtaskMode: 'afterEvaluate' });
+        sandbox['input'] = JSON.stringify(input ?? null);
+        sandbox['run'] = script.runInContext(context);
+
         const startedAt = performance.now();
-        let state: TransformState;
+        let readOutcome: unknown;
         try {
-            state = call.runInContext(context, { timeout: timeoutMs }) as TransformState;
+            readOutcome = driverScript.runInContext(context, { timeout: timeoutMs });
         } catch (err) {
-            if ((err as { code?: unknown }).code !== 'ERR_SCRIPT_EXECUTION_TIMEOUT') {
-                throw err;
+            if (!isTimeout(err)) {
+                recordDuration(startedAt, 'error');
+                throw new Error('The code could not be run');
             }
             recordDuration(startedAt, 'timeout');
             throw new TransformTimeoutError({
                 message: `The code ran longer than ${timeoutMs / 1000}s. Do less work per call, such as filtering before sorting.`
             });
         }
-        if (!state.done) {
+
+        const outcome = typeof readOutcome === 'function' ? (readOutcome as () => unknown)() : undefined;
+        if (typeof outcome !== 'string') {
             recordDuration(startedAt, 'unsettled');
             throw new UnsettledTransformError({ message: 'The code awaited something that never settles' });
         }
-        recordDuration(startedAt, state.failed ? 'error' : 'success');
-        if (state.failed) {
-            throw state.error;
+        if (outcome.startsWith(outcomePrefix.error)) {
+            recordDuration(startedAt, 'error');
+            throw toError(outcome.slice(outcomePrefix.error.length));
         }
-        return state.output === undefined ? null : (JSON.parse(state.output) as unknown);
+        recordDuration(startedAt, 'success');
+        return JSON.parse(outcome.slice(outcomePrefix.output.length)) as unknown;
     };
 
     return {
@@ -107,6 +141,23 @@ export function compileTransform({
         capabilities: { usesRecords: false, usesOutbound: false, usesCheckpoints: false, usesMetadata: false, usesInvoke: false },
         exec: (_nango, trigger) => new Promise((resolve) => resolve(runOnce(trigger.input)))
     };
+}
+
+function isTimeout(err: unknown): boolean {
+    if (!types.isNativeError(err)) {
+        return false;
+    }
+    return Object.getOwnPropertyDescriptor(err, 'code')?.value === 'ERR_SCRIPT_EXECUTION_TIMEOUT';
+}
+
+function toError(serialized: string): Error {
+    const described = JSON.parse(serialized) as unknown;
+    const text = (key: string): string | undefined => {
+        const value = described !== null && typeof described === 'object' ? (described as Record<string, unknown>)[key] : undefined;
+        return typeof value === 'string' ? value : undefined;
+    };
+    const code = text('code');
+    return Object.assign(new Error(text('message')), { name: text('name') ?? 'Error', stack: text('stack'), ...(code !== undefined && { code }) });
 }
 
 function recordDuration(startedAt: number, outcome: 'success' | 'error' | 'timeout' | 'unsettled'): void {

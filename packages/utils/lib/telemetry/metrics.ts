@@ -70,6 +70,7 @@ export enum Types {
     RUNNER_INVALID_SYNCS_RECORDS = 'nango.runner.invalidSyncsRecords',
     RUNNER_MEMORY_USAGE = 'nango.runner.memoryUsage',
     RUNNER_INLINE_FUNCTION_DURATION_MS = 'nango.runner.inlineFunction.duration_ms',
+    PROVIDERS_FETCH_DURATION_MS = 'nango.providers.fetch.duration_ms',
 
     FUNCTION_EXECUTIONS = 'nango.jobs.function.executions',
     FUNCTION_DURATION_MS = 'nango.jobs.function.duration_ms',
@@ -162,6 +163,9 @@ export enum Types {
     MCP_CLIENT_ID_METHOD = 'nango.mcp.client_id_method',
 
     AGENT_PLAYGROUND_MODEL_ERROR = 'nango.agentPlayground.modelError',
+
+    AGENT_SESSION_RESULTS_STORED = 'nango.agentSession.results.stored',
+    AGENT_SESSION_RESULT_SIZE_BYTES = 'nango.agentSession.results.size_bytes',
 
     BILLING_USAGE_CACHE = 'nango.billing.usage.cache',
     BILLING_USAGE_ORB_MS = 'nango.billing.usage.orb.ms',

@@ -1,0 +1,35 @@
+---
+title: 'Augment Code - How do I link my account?'
+sidebarTitle: 'Augment Code'
+---
+
+## Overview
+
+To authenticate with Augment Code, you need:
+
+1. **API Token** - An API token for an Augment service account.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- An Augment Enterprise account. The Analytics API is in preview and available exclusively to Enterprise customers.
+- Tenant administrator access. Only a tenant administrator can manage service accounts.
+
+### Step 1: Create a service account API token
+
+1. Sign in to Augment and open your organization's [Service Accounts](https://app.augmentcode.com/settings/service-accounts) page.
+2. Click **Add Service Account**, enter a **Service Name** (1-100 characters, alphanumeric, hyphens, and underscores only) and an optional **Description**, then click **Create**.
+3. In the **Service Accounts** list, find your new service account and click **Create Token**.
+4. Enter a **Token Description** and click **Create**.
+5. Copy the token and store it securely. It is shown only once.
+
+### Step 2: Enter your API token in the Connect UI
+
+1. Open the form where you need to authenticate with Augment Code.
+2. Enter your **API Token** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/augment-code/form.png" alt="Augment Code connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Augment Code.

@@ -1,43 +1,54 @@
+import { AppWindow, CircleAlert, TimerOff } from 'lucide-react';
 import { useMount } from 'react-use';
 
 import { APIError } from '@/lib/api';
+import { useI18n } from '@/lib/i18n';
 import { telemetry } from '@/lib/telemetry';
-import { HeaderButtons } from './HeaderButtons';
+import { Screen } from './Screen';
+import { IconTile } from './Tile';
 
-const ErrorMsg: React.FC<{ error?: unknown; message?: string }> = ({ error, message }) => {
-    if (message) {
-        return <div className="p-4 text-error text-center">{message}</div>;
-    }
-    if (error instanceof APIError) {
-        if (error.details.res.status === 401) {
-            return <div className="p-4 text-error text-center">Your session has expired, please refresh the modal</div>;
-        }
-    }
-    return <div className="p-4 text-error text-center">An error occurred. Please refresh your page or contact our support.</div>;
-};
+import type { ErrorComponentProps } from '@tanstack/react-router';
 
-export const ErrorFallback: React.FC<{ error?: unknown; message?: string }> = ({ error, message }) => {
+export const ErrorFallback: React.FC<{ error?: unknown }> = ({ error }) => {
+    const { t } = useI18n();
+    const expired = error instanceof APIError && error.details.res.status === 401;
+
     useMount(() => {
-        if (!message) {
+        if (!expired) {
             telemetry('view:unknown_error');
         }
     });
+
+    if (expired) {
+        return <Screen centered description={t('status.expiredDescription')} tile={<IconTile icon={TimerOff} />} title={t('status.expiredTitle')} />;
+    }
+    return <Screen centered description={t('status.errorDescription')} tile={<IconTile icon={CircleAlert} />} title={t('status.errorTitle')} />;
+};
+
+export const ErrorFallbackGlobal: React.FC<ErrorComponentProps> = ({ error }) => {
     return (
-        <div className="h-full w-full">
-            <HeaderButtons />
-            <div className="relative h-full flex flex-col justify-center">
-                <ErrorMsg error={error} message={message} />
+        <div className="absolute h-screen w-screen flex items-center justify-center sm:p-14 bg-surface-scrim">
+            <div
+                aria-labelledby="connect-ui-title"
+                className="flex flex-col w-full h-full sm:w-[450px] sm:h-[650px] sm:rounded-ds-md sm:border sm:border-border-default bg-surface-panel text-text-default overflow-hidden"
+                role="dialog"
+            >
+                <ErrorFallback error={error} />
             </div>
         </div>
     );
 };
 
-export const ErrorFallbackGlobal: React.FC = () => {
+export const OpenedDirectly: React.FC = () => {
+    const { t } = useI18n();
+
     return (
-        <div className="absolute h-screen w-screen overflow-hidden flex flex-col items-center pt-[50px] pb-[50px] bg-dark-800 bg-opacity-60">
-            <div className="relative overflow-hidden bg-background text-text-primary rounded-xl w-[500px] h-full min-h-[500px]">
-                <ErrorFallback />
-            </div>
-        </div>
+        <Screen
+            centered
+            hideHeader
+            description={t('status.openedDirectlyDescription')}
+            tile={<IconTile icon={AppWindow} />}
+            title={t('status.openedDirectlyTitle')}
+        />
     );
 };

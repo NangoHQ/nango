@@ -3948,7 +3948,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/strava-web/syncs/activities/c80d2b44c39336b0f00809fd4069141e7c3eb5d0bc75f6012efea7a7ad5e277b.cjs",
+                "ts": "templates-zero/strava-web/syncs/activities/c80d2b44c39336b0f00809fd4069141e7c3eb5d0bc75f6012efea7a7ad5e277b.ts"
+            }
         },
         {
             "type": "sync",
@@ -4023,7 +4027,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/strava-web/syncs/club-activities/36ccbf671a749be08046fd5a027c956d9725e83d7abfad509c190787f3b8097a.cjs",
+                "ts": "templates-zero/strava-web/syncs/club-activities/36ccbf671a749be08046fd5a027c956d9725e83d7abfad509c190787f3b8097a.ts"
+            }
         },
         {
             "type": "sync",
@@ -4113,7 +4121,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/strava-web/syncs/clubs/3cd2ce8f6b23bf490f7902a7a223e375c5f6c99c5b1e7075dd6d96bb13a0cb8b.cjs",
+                "ts": "templates-zero/strava-web/syncs/clubs/3cd2ce8f6b23bf490f7902a7a223e375c5f6c99c5b1e7075dd6d96bb13a0cb8b.ts"
+            }
         },
         {
             "type": "sync",
@@ -4182,7 +4194,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/strava-web/syncs/gear/3a8ccaf6717f6a374a905101b22b92a2a25b373e7b2e5d9ee84486a6d8d2e16b.cjs",
+                "ts": "templates-zero/strava-web/syncs/gear/3a8ccaf6717f6a374a905101b22b92a2a25b373e7b2e5d9ee84486a6d8d2e16b.ts"
+            }
         },
         {
             "type": "sync",
@@ -4272,7 +4288,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/strava-web/syncs/routes/a9d96331d1ea517266e5d31ff30a55a6d36b2ad34f64957cfc768912f1355b1d.cjs",
+                "ts": "templates-zero/strava-web/syncs/routes/a9d96331d1ea517266e5d31ff30a55a6d36b2ad34f64957cfc768912f1355b1d.ts"
+            }
         },
         {
             "type": "sync",
@@ -4416,7 +4436,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/strava-web/syncs/starred-segments/4a48802f310d950f17ec4439e1f885414d466140bf13adeb14faa72a80005e45.cjs",
+                "ts": "templates-zero/strava-web/syncs/starred-segments/4a48802f310d950f17ec4439e1f885414d466140bf13adeb14faa72a80005e45.ts"
+            }
         }
     ],
     "onEventScripts": {

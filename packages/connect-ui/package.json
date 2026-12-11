@@ -12,6 +12,7 @@
     },
     "devDependencies": {
         "@hookform/resolvers": "5.1.1",
+        "@nangohq/design-system": "file:../design-system",
         "@nangohq/frontend": "file:../frontend",
         "@nangohq/types": "file:../types",
         "@radix-ui/react-label": "2.1.1",

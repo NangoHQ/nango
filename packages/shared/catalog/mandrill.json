@@ -7306,7 +7306,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mandrill/syncs/allowlist/8959202a3366e04f202c31c190281fa5b388443e894faa9970ce8ef6188a065b.cjs",
+                "ts": "templates-zero/mandrill/syncs/allowlist/8959202a3366e04f202c31c190281fa5b388443e894faa9970ce8ef6188a065b.ts"
+            }
         },
         {
             "type": "sync",
@@ -7407,7 +7411,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mandrill/syncs/dedicated-ips/5f0efa2ec696960971c9f2de3a0bc8497455a0f61622eb50bdae2cdab448397c.cjs",
+                "ts": "templates-zero/mandrill/syncs/dedicated-ips/5f0efa2ec696960971c9f2de3a0bc8497455a0f61622eb50bdae2cdab448397c.ts"
+            }
         },
         {
             "type": "sync",
@@ -7454,7 +7462,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mandrill/syncs/inbound-domains/c1efad6ed16542d8ce5d0391a43639792138614b6b5c9bd824412aee64ab5478.cjs",
+                "ts": "templates-zero/mandrill/syncs/inbound-domains/c1efad6ed16542d8ce5d0391a43639792138614b6b5c9bd824412aee64ab5478.ts"
+            }
         },
         {
             "type": "sync",
@@ -7509,7 +7521,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/mandrill/syncs/inbound-routes/e7ca63f008a6efdcb6b9506b7568a04875c0ee82e3b697aaa4cb51798e51e069.cjs",
+                "ts": "templates-zero/mandrill/syncs/inbound-routes/e7ca63f008a6efdcb6b9506b7568a04875c0ee82e3b697aaa4cb51798e51e069.ts"
+            }
         },
         {
             "type": "sync",
@@ -7620,7 +7636,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mandrill/syncs/ip-pools/af904fd442707194615021651ddc8c31c7bf6874e9d6a1dabf1eae645a61f515.cjs",
+                "ts": "templates-zero/mandrill/syncs/ip-pools/af904fd442707194615021651ddc8c31c7bf6874e9d6a1dabf1eae645a61f515.ts"
+            }
         },
         {
             "type": "sync",
@@ -7673,7 +7693,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mandrill/syncs/mc-templates/d16b7b4ff5dbc4c5a4d42b99b967bbe944c330e7396f3cadaf246be2bd590045.cjs",
+                "ts": "templates-zero/mandrill/syncs/mc-templates/d16b7b4ff5dbc4c5a4d42b99b967bbe944c330e7396f3cadaf246be2bd590045.ts"
+            }
         },
         {
             "type": "sync",
@@ -7747,7 +7771,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/mandrill/syncs/messages/9786c1360c28dafc4ba2ad85999bd5d0db51241974b0f10c59113b82d382dd9c.cjs",
+                "ts": "templates-zero/mandrill/syncs/messages/9786c1360c28dafc4ba2ad85999bd5d0db51241974b0f10c59113b82d382dd9c.ts"
+            }
         },
         {
             "type": "sync",
@@ -7800,7 +7828,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mandrill/syncs/metadata-fields/dd72cf28de43e897e4be056afd3a3e49b1c4a20aef6152c4ce812a4d6d5fceb0.cjs",
+                "ts": "templates-zero/mandrill/syncs/metadata-fields/dd72cf28de43e897e4be056afd3a3e49b1c4a20aef6152c4ce812a4d6d5fceb0.ts"
+            }
         },
         {
             "type": "sync",
@@ -7855,7 +7887,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mandrill/syncs/rejects-sms/977dc7ec11f39f537b737954d4db8a528478641aeb295ce42f406cbfcab0bbd9.cjs",
+                "ts": "templates-zero/mandrill/syncs/rejects-sms/977dc7ec11f39f537b737954d4db8a528478641aeb295ce42f406cbfcab0bbd9.ts"
+            }
         },
         {
             "type": "sync",
@@ -7925,7 +7961,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mandrill/syncs/rejects/e27e00d1be75a24cc8068deabd2d3d701b3abe1279b2fe178dfc3c299c9341a5.cjs",
+                "ts": "templates-zero/mandrill/syncs/rejects/e27e00d1be75a24cc8068deabd2d3d701b3abe1279b2fe178dfc3c299c9341a5.ts"
+            }
         },
         {
             "type": "sync",
@@ -8008,7 +8048,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mandrill/syncs/sender-domains/45287331dde7f6119c02b17ab505479980e17909ed4f6414e23b0c178e6b65e8.cjs",
+                "ts": "templates-zero/mandrill/syncs/sender-domains/45287331dde7f6119c02b17ab505479980e17909ed4f6414e23b0c178e6b65e8.ts"
+            }
         },
         {
             "type": "sync",
@@ -8102,7 +8146,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mandrill/syncs/senders/71148c29efe7d2209817aba9252a220ef9447d268927e0e7e6e09914113a8683.cjs",
+                "ts": "templates-zero/mandrill/syncs/senders/71148c29efe7d2209817aba9252a220ef9447d268927e0e7e6e09914113a8683.ts"
+            }
         },
         {
             "type": "sync",
@@ -8174,7 +8222,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mandrill/syncs/subaccounts/e80de5dbad0ff9885088513514a2cf327acfa63be91282f8e82daf320d8b66ba.cjs",
+                "ts": "templates-zero/mandrill/syncs/subaccounts/e80de5dbad0ff9885088513514a2cf327acfa63be91282f8e82daf320d8b66ba.ts"
+            }
         },
         {
             "type": "sync",
@@ -8279,7 +8331,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mandrill/syncs/tags/fdd9ff25c23082d5f1920fcb4fe66d1b1c186b67463aee3ebfaf62058fdb99b4.cjs",
+                "ts": "templates-zero/mandrill/syncs/tags/fdd9ff25c23082d5f1920fcb4fe66d1b1c186b67463aee3ebfaf62058fdb99b4.ts"
+            }
         },
         {
             "type": "sync",
@@ -8374,7 +8430,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mandrill/syncs/templates/fcebbdf2d85249411b64c1c716ab769d31e2ce5c34d86fa920ab56d3d32f7753.cjs",
+                "ts": "templates-zero/mandrill/syncs/templates/fcebbdf2d85249411b64c1c716ab769d31e2ce5c34d86fa920ab56d3d32f7753.ts"
+            }
         },
         {
             "type": "sync",
@@ -8433,7 +8493,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mandrill/syncs/tracking-domains/e7adadf76d99dc5f9a79abdd73bfc814137ed3f95cc8b409a0f94e4b8779ccb9.cjs",
+                "ts": "templates-zero/mandrill/syncs/tracking-domains/e7adadf76d99dc5f9a79abdd73bfc814137ed3f95cc8b409a0f94e4b8779ccb9.ts"
+            }
         },
         {
             "type": "sync",
@@ -8505,7 +8569,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mandrill/syncs/webhooks/86701011b183ca202a03e391f0146ef4bb72d3c2812f274593c298e686366365.cjs",
+                "ts": "templates-zero/mandrill/syncs/webhooks/86701011b183ca202a03e391f0146ef4bb72d3c2812f274593c298e686366365.ts"
+            }
         }
     ],
     "onEventScripts": {

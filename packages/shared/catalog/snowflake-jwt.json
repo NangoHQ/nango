@@ -1655,7 +1655,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/snowflake-jwt/syncs/columns/3612bb9fd123db1e1ef3f23d25d43c0609edb8efe67f6b4da5e83279f253da51.cjs",
+                "ts": "templates-zero/snowflake-jwt/syncs/columns/3612bb9fd123db1e1ef3f23d25d43c0609edb8efe67f6b4da5e83279f253da51.ts"
+            }
         },
         {
             "type": "sync",
@@ -1715,7 +1719,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/snowflake-jwt/syncs/databases/c8f47484f07345595a7e1a9a1a2412567627381e6075d259e2fc1e0cb349cee3.cjs",
+                "ts": "templates-zero/snowflake-jwt/syncs/databases/c8f47484f07345595a7e1a9a1a2412567627381e6075d259e2fc1e0cb349cee3.ts"
+            }
         },
         {
             "type": "sync",
@@ -1803,7 +1811,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/snowflake-jwt/syncs/query-results/ad8bfe8aef7faea4610496b2f1169f2153e4a7a60001d70f19a80a1ebf00e947.cjs",
+                "ts": "templates-zero/snowflake-jwt/syncs/query-results/ad8bfe8aef7faea4610496b2f1169f2153e4a7a60001d70f19a80a1ebf00e947.ts"
+            }
         },
         {
             "type": "sync",
@@ -1885,7 +1897,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/snowflake-jwt/syncs/roles/87d6438fc2582cc11707d273993b735eebf78d7f175adb14a08f3d60722456e2.cjs",
+                "ts": "templates-zero/snowflake-jwt/syncs/roles/87d6438fc2582cc11707d273993b735eebf78d7f175adb14a08f3d60722456e2.ts"
+            }
         },
         {
             "type": "sync",
@@ -1950,7 +1966,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/snowflake-jwt/syncs/schemas/518c5e0d41a1d6e165e502f317c07ad00f4f5fc8b000a169ebe3271e80b83352.cjs",
+                "ts": "templates-zero/snowflake-jwt/syncs/schemas/518c5e0d41a1d6e165e502f317c07ad00f4f5fc8b000a169ebe3271e80b83352.ts"
+            }
         },
         {
             "type": "sync",
@@ -2043,7 +2063,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/snowflake-jwt/syncs/tables/f0aa86dc369bcb4a5b1126d559a03cbc452561c33df05e8c6c8ec87e81d66f3c.cjs",
+                "ts": "templates-zero/snowflake-jwt/syncs/tables/f0aa86dc369bcb4a5b1126d559a03cbc452561c33df05e8c6c8ec87e81d66f3c.ts"
+            }
         },
         {
             "type": "sync",
@@ -2120,7 +2144,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/snowflake-jwt/syncs/users/6dbc69884495fcd7f288379b969684326448c2150c9241fa37d34789fb930bcd.cjs",
+                "ts": "templates-zero/snowflake-jwt/syncs/users/6dbc69884495fcd7f288379b969684326448c2150c9241fa37d34789fb930bcd.ts"
+            }
         },
         {
             "type": "sync",
@@ -2220,7 +2248,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/snowflake-jwt/syncs/views/da3c71fe663105b8e93c878e06e4a6516d943420cc93822961de9f8161716c95.cjs",
+                "ts": "templates-zero/snowflake-jwt/syncs/views/da3c71fe663105b8e93c878e06e4a6516d943420cc93822961de9f8161716c95.ts"
+            }
         }
     ],
     "onEventScripts": {

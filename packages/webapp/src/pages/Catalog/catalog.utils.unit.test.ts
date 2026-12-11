@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    countCatalogFunctions,
     countIntegrationsByProvider,
     filterProviders,
     formatFunctionCounts,
@@ -120,6 +121,19 @@ describe('formatFunctionCounts', () => {
         expect(formatFunctionCounts({ tools: 1, syncs: 0 })).toBe('1 tool');
         expect(formatFunctionCounts({ tools: 0, syncs: 2 })).toBe('2 syncs');
         expect(formatFunctionCounts({ tools: 0, syncs: 0 })).toBeNull();
+    });
+});
+
+describe('countCatalogFunctions', () => {
+    it('sums tools and syncs across providers', () => {
+        expect(
+            countCatalogFunctions([
+                provider({ name: 'a', functionCounts: { tools: 32, syncs: 5 } }),
+                provider({ name: 'b', functionCounts: { tools: 0, syncs: 2 } }),
+                provider({ name: 'c' })
+            ])
+        ).toBe(39);
+        expect(countCatalogFunctions([])).toBe(0);
     });
 });
 

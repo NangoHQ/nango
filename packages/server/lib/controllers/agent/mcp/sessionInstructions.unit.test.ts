@@ -182,6 +182,33 @@ describe('buildSessionInstructions', () => {
         expect(withoutProxy).not.toContain('`body.data`');
     });
 
+    it('asks for a goal and intent on nango_query_result only when the session has it', () => {
+        const withQuery = buildSessionInstructions(session({ metaTools: { ...ALL_META_TOOLS, nangoQueryResult: true } }));
+        const withoutQuery = buildSessionInstructions(session({ metaTools: { ...ALL_META_TOOLS, nangoToolSearch: false } }));
+
+        expect(withQuery).toContain('Pass a goal with every tool you run, every nango_tool_search and every nango_query_result:');
+        expect(withQuery).toContain('Also pass an intent with every tool you run and every nango_query_result:');
+        expect(withoutQuery).toContain('Pass a goal with every tool you run:');
+        expect(withoutQuery).toContain('Also pass an intent with every tool you run:');
+    });
+
+    it('says to query a truncated result instead of paging smaller only when the session has nango_query_result', () => {
+        const withQuery = buildSessionInstructions(session({ metaTools: { ...ALL_META_TOOLS, nangoQueryResult: true } }));
+        const withoutQuery = buildSessionInstructions(session());
+
+        expect(withQuery).toContain('rather than calling the tool again with a smaller page');
+        expect(withQuery).not.toContain('page through results');
+        expect(withQuery).toContain('Call nango_query_result directly, not through nango_execute.');
+        expect(withoutQuery).toContain('page through results rather than requesting everything at once');
+    });
+
+    it('does not mention nango_execute for nango_query_result when the session has no nango_execute', () => {
+        const instructions = buildSessionInstructions(session({ metaTools: { ...NO_META_TOOLS, nangoQueryResult: true } }));
+
+        expect(instructions).toContain('## Tool results');
+        expect(instructions).not.toContain('nango_execute');
+    });
+
     it('does not send a search result to nango_execute when search is off', () => {
         const instructions = buildSessionInstructions(session({ metaTools: { ...ALL_META_TOOLS, nangoToolSearch: false } }));
 

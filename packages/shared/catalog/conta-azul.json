@@ -201,7 +201,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/conta-azul/syncs/sync-contracts/6e33d6caaa93e4e51a595a44b6a9e66a54a6a757fc34b50031ec2426e56700fb.cjs",
+                "ts": "templates-zero/conta-azul/syncs/sync-contracts/6e33d6caaa93e4e51a595a44b6a9e66a54a6a757fc34b50031ec2426e56700fb.ts"
+            }
         },
         {
             "type": "sync",
@@ -260,7 +264,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/conta-azul/syncs/sync-cost-centers/1da531be9fe780c78f9914b1266bdae6f9a48dcea948a94605c77e6a830b63d5.cjs",
+                "ts": "templates-zero/conta-azul/syncs/sync-cost-centers/1da531be9fe780c78f9914b1266bdae6f9a48dcea948a94605c77e6a830b63d5.ts"
+            }
         },
         {
             "type": "sync",
@@ -356,7 +364,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/conta-azul/syncs/sync-dre-categories/a7eca66a63313c03a14dd8ea1f3f321eef7a909295f6a9e9566346d8938eb489.cjs",
+                "ts": "templates-zero/conta-azul/syncs/sync-dre-categories/a7eca66a63313c03a14dd8ea1f3f321eef7a909295f6a9e9566346d8938eb489.ts"
+            }
         },
         {
             "type": "sync",
@@ -438,7 +450,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/conta-azul/syncs/sync-financial-accounts/d924b5a4f37939700d9dd30735b679334ee264fe877dc3318f2563093add0464.cjs",
+                "ts": "templates-zero/conta-azul/syncs/sync-financial-accounts/d924b5a4f37939700d9dd30735b679334ee264fe877dc3318f2563093add0464.ts"
+            }
         },
         {
             "type": "sync",
@@ -514,7 +530,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/conta-azul/syncs/sync-financial-categories/5037af2b9a5c9090350e537390a47a320d51ed063ab868a0affcc73e343439d5.cjs",
+                "ts": "templates-zero/conta-azul/syncs/sync-financial-categories/5037af2b9a5c9090350e537390a47a320d51ed063ab868a0affcc73e343439d5.ts"
+            }
         },
         {
             "type": "sync",
@@ -679,7 +699,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/conta-azul/syncs/sync-financial-transfers/344356a1de7313c1df9c1d3e935f14fbfd10a8b2353ab36992ec261bb4bee933.cjs",
+                "ts": "templates-zero/conta-azul/syncs/sync-financial-transfers/344356a1de7313c1df9c1d3e935f14fbfd10a8b2353ab36992ec261bb4bee933.ts"
+            }
         },
         {
             "type": "sync",
@@ -744,7 +768,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/conta-azul/syncs/sync-opening-balances/8213318034c8e9ebb53245963ff18d31c46be6de4efe9f91bda539cc3c69572e.cjs",
+                "ts": "templates-zero/conta-azul/syncs/sync-opening-balances/8213318034c8e9ebb53245963ff18d31c46be6de4efe9f91bda539cc3c69572e.ts"
+            }
         },
         {
             "type": "sync",
@@ -879,7 +907,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/conta-azul/syncs/sync-payable-installments/429161d37db7e020cfbf77ca99f853bb5110f3a33cef816f833c8dd801cfc402.cjs",
+                "ts": "templates-zero/conta-azul/syncs/sync-payable-installments/429161d37db7e020cfbf77ca99f853bb5110f3a33cef816f833c8dd801cfc402.ts"
+            }
         },
         {
             "type": "sync",
@@ -1067,7 +1099,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/conta-azul/syncs/sync-people/07af5359f90f6f96a96c6f147294f59e680edf85379909117d6cf6706c8d5e5f.cjs",
+                "ts": "templates-zero/conta-azul/syncs/sync-people/07af5359f90f6f96a96c6f147294f59e680edf85379909117d6cf6706c8d5e5f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1286,7 +1322,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/conta-azul/syncs/sync-products/7f0932a1376036355332c7259f0ee6cbc5a7472eea61ce7872dc4e3a11f364bf.cjs",
+                "ts": "templates-zero/conta-azul/syncs/sync-products/7f0932a1376036355332c7259f0ee6cbc5a7472eea61ce7872dc4e3a11f364bf.ts"
+            }
         },
         {
             "type": "sync",
@@ -1469,7 +1509,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/conta-azul/syncs/sync-quotes/e5ec00af3ea9fd047979786cdc30e8539eac7f04f2ef9f655e505a758b502a64.cjs",
+                "ts": "templates-zero/conta-azul/syncs/sync-quotes/e5ec00af3ea9fd047979786cdc30e8539eac7f04f2ef9f655e505a758b502a64.ts"
+            }
         },
         {
             "type": "sync",
@@ -1616,7 +1660,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/conta-azul/syncs/sync-receivable-installments/377f9db913b5552729e23904084c6e974b8eb54a578d649390f9a99f14db8639.cjs",
+                "ts": "templates-zero/conta-azul/syncs/sync-receivable-installments/377f9db913b5552729e23904084c6e974b8eb54a578d649390f9a99f14db8639.ts"
+            }
         },
         {
             "type": "sync",
@@ -1702,7 +1750,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/conta-azul/syncs/sync-sale-items/64ee8390fd58ee166d6d7d5475d1254ead0b21e46aacbdef45d005cfab1429ce.cjs",
+                "ts": "templates-zero/conta-azul/syncs/sync-sale-items/64ee8390fd58ee166d6d7d5475d1254ead0b21e46aacbdef45d005cfab1429ce.ts"
+            }
         },
         {
             "type": "sync",
@@ -1876,7 +1928,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/conta-azul/syncs/sync-sales/9c81222d4278500dbb351db37b5febda4fabe935f4d992399fa439a5fd7b35ae.cjs",
+                "ts": "templates-zero/conta-azul/syncs/sync-sales/9c81222d4278500dbb351db37b5febda4fabe935f4d992399fa439a5fd7b35ae.ts"
+            }
         },
         {
             "type": "sync",
@@ -1923,7 +1979,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/conta-azul/syncs/sync-sellers/971b6ccb2e7552ca6435de3ecd71b451a785458971cc7be2e90ce2b4ed515112.cjs",
+                "ts": "templates-zero/conta-azul/syncs/sync-sellers/971b6ccb2e7552ca6435de3ecd71b451a785458971cc7be2e90ce2b4ed515112.ts"
+            }
         },
         {
             "type": "sync",
@@ -2046,7 +2106,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/conta-azul/syncs/sync-service-fiscal-invoices/f57dfe2c144120d58c859e0c60b854097f36cff317be5526e4c0c36b917c0bcb.cjs",
+                "ts": "templates-zero/conta-azul/syncs/sync-service-fiscal-invoices/f57dfe2c144120d58c859e0c60b854097f36cff317be5526e4c0c36b917c0bcb.ts"
+            }
         },
         {
             "type": "sync",
@@ -2269,7 +2333,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/conta-azul/syncs/sync-services/1dbf99de76d746cbdb7b2e96c7a4582c19b6511c9c43d16fcf096655149e9408.cjs",
+                "ts": "templates-zero/conta-azul/syncs/sync-services/1dbf99de76d746cbdb7b2e96c7a4582c19b6511c9c43d16fcf096655149e9408.ts"
+            }
         },
         {
             "type": "sync",
@@ -2386,7 +2454,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/conta-azul/syncs/sync-settlements/8286eb065eb196b443afa12f1811f212a786e174b22265feefa999aa6482794f.cjs",
+                "ts": "templates-zero/conta-azul/syncs/sync-settlements/8286eb065eb196b443afa12f1811f212a786e174b22265feefa999aa6482794f.ts"
+            }
         },
         {
             "type": "sync",
@@ -2439,7 +2511,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/conta-azul/syncs/sync-statements/baf711f51c7f599bb9376c3cd60a561e343511ed31283a19f4ef273a466607e6.cjs",
+                "ts": "templates-zero/conta-azul/syncs/sync-statements/baf711f51c7f599bb9376c3cd60a561e343511ed31283a19f4ef273a466607e6.ts"
+            }
         }
     ],
     "onEventScripts": {

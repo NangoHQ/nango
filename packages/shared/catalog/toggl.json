@@ -93,7 +93,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/toggl/syncs/sync-clients/c60bf0ab57eb1d4fc2c463eaae95672b11eb4f218ab0dc569f81135fcf0732f3.cjs",
+                "ts": "templates-zero/toggl/syncs/sync-clients/c60bf0ab57eb1d4fc2c463eaae95672b11eb4f218ab0dc569f81135fcf0732f3.ts"
+            }
         },
         {
             "type": "sync",
@@ -188,7 +192,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/toggl/syncs/sync-groups/c10b7da36a1f9f42522d014639f86900ecf10f263dfee2819260beabaf01a2c6.cjs",
+                "ts": "templates-zero/toggl/syncs/sync-groups/c10b7da36a1f9f42522d014639f86900ecf10f263dfee2819260beabaf01a2c6.ts"
+            }
         },
         {
             "type": "sync",
@@ -348,7 +356,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/toggl/syncs/sync-organization-users/9d9d9c5db2a53d202c465049f528ae9bf7cbdba7787e86f9e883d8d1efe79920.cjs",
+                "ts": "templates-zero/toggl/syncs/sync-organization-users/9d9d9c5db2a53d202c465049f528ae9bf7cbdba7787e86f9e883d8d1efe79920.ts"
+            }
         },
         {
             "type": "sync",
@@ -431,7 +443,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/toggl/syncs/sync-project-users/f1cdb82e3c9e7c50cb33e44716852dc2fe2795645192c4b3d79078f2b29b9e7a.cjs",
+                "ts": "templates-zero/toggl/syncs/sync-project-users/f1cdb82e3c9e7c50cb33e44716852dc2fe2795645192c4b3d79078f2b29b9e7a.ts"
+            }
         },
         {
             "type": "sync",
@@ -722,7 +738,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/toggl/syncs/sync-projects/89f2ed93abf31d7c22b886eb26a239192e7458b70071bc7b98cebbfda196dfb4.cjs",
+                "ts": "templates-zero/toggl/syncs/sync-projects/89f2ed93abf31d7c22b886eb26a239192e7458b70071bc7b98cebbfda196dfb4.ts"
+            }
         },
         {
             "type": "sync",
@@ -832,7 +852,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/toggl/syncs/sync-tags/6a86d04fa5cd5190bb937bce594583fa465d2a91e50be3b69e0a91fa096a6b96.cjs",
+                "ts": "templates-zero/toggl/syncs/sync-tags/6a86d04fa5cd5190bb937bce594583fa465d2a91e50be3b69e0a91fa096a6b96.ts"
+            }
         },
         {
             "type": "sync",
@@ -971,7 +995,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/toggl/syncs/sync-tasks/d98fa5bc3cd88c7d6620f1796f65ff669ababd9b82278b82972b1a35c843ffe8.cjs",
+                "ts": "templates-zero/toggl/syncs/sync-tasks/d98fa5bc3cd88c7d6620f1796f65ff669ababd9b82278b82972b1a35c843ffe8.ts"
+            }
         },
         {
             "type": "sync",
@@ -1184,7 +1212,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/toggl/syncs/sync-time-entries/f3d1af921bf1aaceb27b1bb1002ceaddb1352aecc8e17a5f05771d97a10ed1d3.cjs",
+                "ts": "templates-zero/toggl/syncs/sync-time-entries/f3d1af921bf1aaceb27b1bb1002ceaddb1352aecc8e17a5f05771d97a10ed1d3.ts"
+            }
         },
         {
             "type": "sync",
@@ -1362,7 +1394,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/toggl/syncs/sync-workspace-memberships/eb24ab2fdc3ebc77ad55fbffa0c46f758fc88a9b6ecccaf53ebc6144c644cea4.cjs",
+                "ts": "templates-zero/toggl/syncs/sync-workspace-memberships/eb24ab2fdc3ebc77ad55fbffa0c46f758fc88a9b6ecccaf53ebc6144c644cea4.ts"
+            }
         },
         {
             "type": "sync",
@@ -1442,7 +1478,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/toggl/syncs/sync-workspace-users/33c63509423149206029234a4acb14fcf90976682d7921c977ec0563974e9457.cjs",
+                "ts": "templates-zero/toggl/syncs/sync-workspace-users/33c63509423149206029234a4acb14fcf90976682d7921c977ec0563974e9457.ts"
+            }
         },
         {
             "type": "sync",
@@ -1819,7 +1859,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/toggl/syncs/sync-workspaces/428c8910fbed928481d158a78c0bd32d410d8f90393bb290a3bf78bbcde6d9a9.cjs",
+                "ts": "templates-zero/toggl/syncs/sync-workspaces/428c8910fbed928481d158a78c0bd32d410d8f90393bb290a3bf78bbcde6d9a9.ts"
+            }
         }
     ],
     "onEventScripts": {

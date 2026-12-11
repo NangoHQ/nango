@@ -1,7 +1,8 @@
+import simpleOauth2 from 'simple-oauth2';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import db from '@nangohq/database';
-import { connectionService, seeders, sharedCredentialsService } from '@nangohq/shared';
+import { connectionService, productTracking, seeders, sharedCredentialsService } from '@nangohq/shared';
 
 import { isSuccess, runServer } from '../utils/tests.js';
 
@@ -163,6 +164,77 @@ describe('GET /oauth/connect/:providerConfigKey connection params', () => {
 
             expect(res.headers.get('location') ?? '').not.toContain('evil.example/');
             expect(res.status).not.toBe(302);
+        });
+    });
+});
+
+describe('connections:connection_authorize for OAuth', () => {
+    beforeAll(async () => {
+        api = await runServer();
+    });
+    afterAll(() => {
+        api.server.close();
+    });
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    async function startFlow() {
+        const { env, apiKey } = await seeders.seedAccountEnvAndUser();
+        const config = await seeders.createConfigSeed(env, 'asana-authorize', 'asana', { oauth_client_id: 'client-id', oauth_client_secret: 'client-secret' });
+        const session = await api.fetch('/connect/sessions', { method: 'POST', token: apiKey.secret, body: { end_user: { id: 'authorize-user' } } });
+        isSuccess(session.json);
+
+        const url = new URL(`/oauth/connect/${config.unique_key}`, api.url);
+        url.searchParams.set('connect_session_token', session.json.data.token);
+        const res = await fetch(url, { redirect: 'manual' });
+        expect(res.status).toBe(302);
+
+        const state = new URL(res.headers.get('location')!).searchParams.get('state');
+        expect(state).toBeTruthy();
+        return { state: state!, env };
+    }
+
+    function authorizeEvents(track: { mock: { calls: unknown[][] } }) {
+        return track.mock.calls
+            .map(([event]) => event as { name: string; eventProperties: Record<string, unknown> })
+            .filter((event) => event.name === 'connections:connection_authorize');
+    }
+
+    it('counts a completed OAuth callback as a success, and the redirect to the provider as nothing', async () => {
+        const track = vi.spyOn(productTracking, 'track');
+        const { state } = await startFlow();
+        expect(authorizeEvents(track)).toHaveLength(0);
+
+        vi.spyOn(simpleOauth2.AuthorizationCode.prototype, 'getToken').mockResolvedValue({
+            token: { access_token: 'access', refresh_token: 'refresh', token_type: 'bearer', expires_in: 3600 }
+        } as never);
+
+        const callback = await fetch(new URL(`/oauth/callback?state=${state}&code=the-code`, api.url));
+        expect(callback.status).toBe(200);
+
+        await vi.waitFor(() => expect(authorizeEvents(track)).toHaveLength(1));
+        expect(authorizeEvents(track)[0]?.eventProperties).toMatchObject({
+            is_success: true,
+            provider: 'asana',
+            auth_mode: 'OAUTH2',
+            is_connect_session: true,
+            verification_method: 'none'
+        });
+    });
+
+    it('counts a callback the user denied as a failure, with the error type', async () => {
+        const track = vi.spyOn(productTracking, 'track');
+        const { state } = await startFlow();
+
+        await fetch(new URL(`/oauth/callback?state=${state}&error=access_denied`, api.url));
+
+        await vi.waitFor(() => expect(authorizeEvents(track)).toHaveLength(1));
+        expect(authorizeEvents(track)[0]?.eventProperties).toMatchObject({
+            is_success: false,
+            error_code: 'callback_err',
+            provider: 'asana',
+            auth_mode: 'OAUTH2'
         });
     });
 });

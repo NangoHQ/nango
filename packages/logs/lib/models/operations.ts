@@ -57,6 +57,7 @@ export async function listOperations(opts: {
     syncs?: SearchOperationsSync[] | undefined;
     agentSessions?: SearchOperationsAgentSession[] | undefined;
     period?: SearchPeriod | undefined;
+    ids?: string[] | undefined;
     cursor?: string | null | undefined;
 }): Promise<ListOperations> {
     const query: estypes.QueryDslQueryContainer = {
@@ -151,6 +152,10 @@ export async function listOperations(opts: {
                 createdAt: { gte: opts.period.from, lte: opts.period.to }
             }
         });
+    }
+
+    if (opts.ids) {
+        (query.bool!.must as estypes.QueryDslQueryContainer[]).push({ terms: { id: opts.ids } });
     }
 
     const cursor = opts.cursor ? parseCursor(opts.cursor) : undefined;

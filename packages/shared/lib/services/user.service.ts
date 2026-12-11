@@ -9,7 +9,7 @@ import type { DBUser } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { Knex } from 'knex';
 
-const VERIFICATION_EMAIL_EXPIRATION = 3 * 24 * 60 * 60 * 1000;
+const VERIFICATION_EMAIL_EXPIRATION = 2 * 24 * 60 * 60 * 1000;
 const envs = parseEnvs(ENVS);
 
 class UserService {

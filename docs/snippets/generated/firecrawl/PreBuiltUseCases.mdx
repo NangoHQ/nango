@@ -6,7 +6,6 @@
 | `sync-api-activity` | Make the team's recent API activity metadata available as records. The source exposes a rolling 24-hour view, not a complete historical audit log. | [Sync](/guides/syncs/sync-functions) |
 | `sync-crawls` | Make discoverable crawl jobs available as status and accounting records. Recent-job discovery is limited by the activity source's 24-hour view. | [Sync](/guides/syncs/sync-functions) |
 | `sync-credit-usage-periods` | Make team-wide historical credit consumption by billing period available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-extractions` | Sync extractions: discover recent extraction jobs and hydrate their structured results from the 24-hour activity view. | [Sync](/guides/syncs/sync-functions) |
 | `sync-interact-sessions` | Make browser-session identity, lifecycle, access URLs, and activity timestamps available as replicated session records. | [Sync](/guides/syncs/sync-functions) |
 | `sync-monitor-checks` | Make monitor check identities, lifecycle, timing, trigger, page summary counts, and credit usage available as replicated check records across monitors. | [Sync](/guides/syncs/sync-functions) |
 | `sync-monitors` | Make monitor identity, lifecycle, local recurrence, relevance settings, targets, and credit estimates available as replicated records. | [Sync](/guides/syncs/sync-functions) |
@@ -18,7 +17,6 @@
 | `create-batch-scrape-job` | Submit up to 100 URLs as one batch scrape job and return its identifier without waiting for the batch to finish. | [Tool](/guides/tools/customize-tools) |
 | `create-catalogue-tool-execution` | Execute one Alexandria provider capability using its discovered typed JSON options and return its data and credit cost. | [Tool](/guides/tools/customize-tools) |
 | `create-crawl` | Start an asynchronous website crawl with explicit discovery, filtering, content, privacy and enterprise robots controls. | [Tool](/guides/tools/customize-tools) |
-| `create-extraction` | Start asynchronous LLM-based structured extraction from supplied URLs or URL globs. | [Tool](/guides/tools/customize-tools) |
 | `create-file-parse` | Upload document bytes and parse readable text, HTML, links, or structured extracted data. | [Tool](/guides/tools/customize-tools) |
 | `create-interact-session` | Create a browser sandbox with optional persistent browser storage and live viewing. | [Tool](/guides/tools/customize-tools) |
 | `create-monitor` | Create a scheduled scrape, crawl, or search monitor whose check records can be inspected on demand. Does not register notification delivery destinations. | [Tool](/guides/tools/customize-tools) |
@@ -37,7 +35,6 @@
 | `get-crawl-errors` | Get failed page jobs and URLs blocked by robots.txt for a crawl. | [Tool](/guides/tools/customize-tools) |
 | `get-crawl-parameters-preview` | Preview how a natural-language instruction translates into crawl settings without starting a crawl. | [Tool](/guides/tools/customize-tools) |
 | `get-credit-balance` | Get the connected team's remaining credits, plan allocation, and current billing period. | [Tool](/guides/tools/customize-tools) |
-| `get-extraction` | Get an extraction job's current state, structured data, expiry and completed token usage. | [Tool](/guides/tools/customize-tools) |
 | `get-monitor` | Get a monitor's stored targets, schedule, lifecycle, relevance goal, and credit estimate. | [Tool](/guides/tools/customize-tools) |
 | `get-monitor-check` | Inspect one monitor check and one page of its URL-level changes, diffs, extraction snapshots, and relevance judgments. | [Tool](/guides/tools/customize-tools) |
 | `get-paper` | Inspect metadata, abstract, source identifiers, and categories for a known research paper. | [Tool](/guides/tools/customize-tools) |

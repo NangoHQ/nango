@@ -471,7 +471,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/teamtailor/syncs/candidates/d4beef76e8171bb0d8580bdb437eba96b8fc05e6ba6d994e11fa451dbf2e49dc.cjs",
+                "ts": "templates-zero/teamtailor/syncs/candidates/d4beef76e8171bb0d8580bdb437eba96b8fc05e6ba6d994e11fa451dbf2e49dc.ts"
+            }
         }
     ],
     "onEventScripts": {

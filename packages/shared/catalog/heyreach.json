@@ -81,7 +81,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heyreach/syncs/sync-blacklisted-companies/f87c577680ffc39a8d689e21cfe7b7ec5f964d95228fd138e831e82d6fb673b6.cjs",
+                "ts": "templates-zero/heyreach/syncs/sync-blacklisted-companies/f87c577680ffc39a8d689e21cfe7b7ec5f964d95228fd138e831e82d6fb673b6.ts"
+            }
         },
         {
             "type": "sync",
@@ -195,7 +199,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heyreach/syncs/sync-blacklisted-leads/444a63359d7be97b3d259450b02d0cd5fe9aad71db2b4dcb33caf4bc9ab55297.cjs",
+                "ts": "templates-zero/heyreach/syncs/sync-blacklisted-leads/444a63359d7be97b3d259450b02d0cd5fe9aad71db2b4dcb33caf4bc9ab55297.ts"
+            }
         },
         {
             "type": "sync",
@@ -391,7 +399,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heyreach/syncs/sync-campaign-leads/e0143ae062f4b2ed4b9ac4d48ef174cf19368fe2ec6916e7a974d7e30f7c0dfc.cjs",
+                "ts": "templates-zero/heyreach/syncs/sync-campaign-leads/e0143ae062f4b2ed4b9ac4d48ef174cf19368fe2ec6916e7a974d7e30f7c0dfc.ts"
+            }
         },
         {
             "type": "sync",
@@ -700,7 +712,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heyreach/syncs/sync-conversations/344dda9ca7980dbb54d95559d5ce8f222d346b50c4391964bace37ba41e879df.cjs",
+                "ts": "templates-zero/heyreach/syncs/sync-conversations/344dda9ca7980dbb54d95559d5ce8f222d346b50c4391964bace37ba41e879df.ts"
+            }
         },
         {
             "type": "sync",
@@ -874,7 +890,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heyreach/syncs/sync-linkedin-accounts/185d6b59f9dc98f91cd226e048a672946bc74557b23a4b070cca0d9935ff3a41.cjs",
+                "ts": "templates-zero/heyreach/syncs/sync-linkedin-accounts/185d6b59f9dc98f91cd226e048a672946bc74557b23a4b070cca0d9935ff3a41.ts"
+            }
         },
         {
             "type": "sync",
@@ -950,7 +970,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heyreach/syncs/sync-lists/ee69f98ec49fd91c1eb77fc7b873da3988ff975a81e05f84727e721f9fc2665f.cjs",
+                "ts": "templates-zero/heyreach/syncs/sync-lists/ee69f98ec49fd91c1eb77fc7b873da3988ff975a81e05f84727e721f9fc2665f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1048,7 +1072,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heyreach/syncs/sync-organization-linkedin-accounts/2bf0870a89cdee10857b588f982d5681b06621ecf66986956f2f13e74e433aa5.cjs",
+                "ts": "templates-zero/heyreach/syncs/sync-organization-linkedin-accounts/2bf0870a89cdee10857b588f982d5681b06621ecf66986956f2f13e74e433aa5.ts"
+            }
         },
         {
             "type": "sync",
@@ -1196,7 +1224,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heyreach/syncs/sync-users/833a82545fdf90f3f0f31c7cccc78bf2ea942df21acbd188b9a91c40ea3299e4.cjs",
+                "ts": "templates-zero/heyreach/syncs/sync-users/833a82545fdf90f3f0f31c7cccc78bf2ea942df21acbd188b9a91c40ea3299e4.ts"
+            }
         },
         {
             "type": "sync",
@@ -1266,7 +1298,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heyreach/syncs/sync-webhooks/43c2342dc78b2b62bdc4a4053ded1304bfe92617b31dfe944838942e0bd77f8c.cjs",
+                "ts": "templates-zero/heyreach/syncs/sync-webhooks/43c2342dc78b2b62bdc4a4053ded1304bfe92617b31dfe944838942e0bd77f8c.ts"
+            }
         },
         {
             "type": "sync",
@@ -1419,7 +1455,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heyreach/syncs/sync-workspace-users/3a7c17cc29fa9c2ec8d641d69fe7806a04a95a31d50615b7b693fa1b39bf9c94.cjs",
+                "ts": "templates-zero/heyreach/syncs/sync-workspace-users/3a7c17cc29fa9c2ec8d641d69fe7806a04a95a31d50615b7b693fa1b39bf9c94.ts"
+            }
         },
         {
             "type": "sync",
@@ -1479,7 +1519,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heyreach/syncs/sync-workspaces/62e1d5a3dcd0a947a6d0f379dda69e7127dc5b28d3b1f3cd2e7dffb19bf3f778.cjs",
+                "ts": "templates-zero/heyreach/syncs/sync-workspaces/62e1d5a3dcd0a947a6d0f379dda69e7127dc5b28d3b1f3cd2e7dffb19bf3f778.ts"
+            }
         }
     ],
     "onEventScripts": {
