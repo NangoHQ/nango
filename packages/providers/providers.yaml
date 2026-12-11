@@ -548,6 +548,9 @@ acumatica:
         - erp
         - accounting
     auth_mode: OAUTH2_CC
+    webhook_routing_script: acumaticaWebhookRouting
+    webhook_allowed_query_params:
+        - nangoConnectionId
     token_url: https://${connectionConfig.instanceUrl}/identity/connect/token
     token_params:
         grant_type: password
@@ -5418,6 +5421,32 @@ azure-devops:
             title: Personal Access Token
             description: The Personal Access Token of your Azure DevOps account
             doc_section: '#step-2-creating-a-personal-access-token'
+
+azure-devops-oauth:
+    display_name: Azure DevOps (OAuth)
+    nango_managed_app: false
+    categories:
+        - dev-tools
+    alias: microsoft
+    webhook_routing_script: ''
+    webhook_user_defined_secret: false
+    default_scopes:
+        - offline_access
+        - 499b84ac-1321-427f-aa17-267ca6975798/.default
+    proxy:
+        base_url: https://${connectionConfig.organizationUrl}
+    docs: https://nango.dev/docs/api-integrations/azure-devops-oauth
+    docs_connect: https://nango.dev/docs/api-integrations/azure-devops-oauth/connect
+    setup_guide_url: https://nango.dev/docs/api-integrations/azure-devops-oauth/how-to-register-your-own-azure-devops-oauth-app
+    connection_config:
+        organizationUrl:
+            type: string
+            title: Organization URL
+            description: The URL of your Azure DevOps organization
+            example: dev.azure.com/myorg or myorg.visualstudio.com
+            pattern: '^(dev\.azure\.com/[A-Za-z0-9][A-Za-z0-9_-]*|[A-Za-z0-9][A-Za-z0-9_-]*\.visualstudio\.com)$'
+            doc_section: '#step-1-finding-your-organization-url'
+            prefix: https://
 
 back-market:
     display_name: Back Market
@@ -39214,6 +39243,9 @@ sendgrid:
         headers:
             authorization: Bearer ${apiKey}
         base_url: https://api.sendgrid.com
+    webhook_routing_script: sendGridWebhookRouting
+    webhook_allowed_query_params:
+        - nangoConnectionId
     docs: https://nango.dev/docs/api-integrations/sendgrid
     docs_connect: https://nango.dev/docs/api-integrations/sendgrid/connect
     credentials:

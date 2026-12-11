@@ -35,6 +35,11 @@ const agentSession = {
     is_playground: z.boolean()
 };
 
+// Set when the agent ran a meta tool through nango_execute instead of calling it directly.
+const calledThrough = {
+    called_through: z.literal('nango_execute').optional()
+};
+
 const toolCallResult = {
     result_size_bytes: z.number().optional(),
     result_token_estimate: z.number().optional(),
@@ -224,6 +229,27 @@ export const analyticsEventCatalogue = defineCatalogue({
         insight: 'How often people approve or deny the changes the Agent Playground agent asks for',
         fires: 'When someone clicks Approve or Deny on a tool call in the Agent Playground',
         properties: z.object({ ...playgroundApproval, is_approved: z.boolean() })
+    },
+    'playground:own_agent_link_view': {
+        surface: 'app',
+        insight: 'How many Agent Playground chats reach a working tool call and are shown the way to add Nango to their own agent, counted by distinct chat_id',
+        fires: 'When the "Add Nango to your own agent" line appears above the Agent Playground composer, again each time a chat that shows it is reopened',
+        properties: z.object({
+            chat_id: z.string(),
+            agent_session_id: z.string().optional(),
+            destination: z.enum(['getting_started', 'agent_sessions_docs'])
+        })
+    },
+    'playground:own_agent_link_click': {
+        surface: 'app',
+        insight:
+            'How many people go from a working Agent Playground tool call to the install prompt on Getting Started or to the agent sessions docs, counted by distinct chat_id',
+        fires: 'When someone follows the "Add Nango to your own agent" line in the Agent Playground',
+        properties: z.object({
+            chat_id: z.string(),
+            agent_session_id: z.string().optional(),
+            destination: z.enum(['getting_started', 'agent_sessions_docs'])
+        })
     },
     'playground:integration_create': {
         surface: 'server',
@@ -715,6 +741,7 @@ export const analyticsEventCatalogue = defineCatalogue({
             ...storedResult,
             tool_name: z.string().optional(),
             meta_tool: stringOf<AgentSessionMetaTool>().optional(),
+            ...calledThrough,
             is_pinned: z.boolean().optional(),
             integration_id: z.string().optional(),
             provider: z.string().optional(),
@@ -742,6 +769,7 @@ export const analyticsEventCatalogue = defineCatalogue({
         properties: z.object({
             ...agentSession,
             meta_tool: z.literal('nango_proxy'),
+            ...calledThrough,
             ...outcome,
             ...toolCallResult,
             ...storedResult,
@@ -763,6 +791,7 @@ export const analyticsEventCatalogue = defineCatalogue({
         properties: z.object({
             ...agentSession,
             meta_tool: z.literal('nango_tool_search'),
+            ...calledThrough,
             ...outcome,
             ...toolCallResult,
             query: z.string().optional(),

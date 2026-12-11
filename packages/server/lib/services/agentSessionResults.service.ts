@@ -12,18 +12,15 @@ import { Err, metrics, Ok, report, useLambdaKeepWarm } from '@nangohq/utils';
 import { envs } from '../env.js';
 import { getAgentSession } from './agentSession.service.js';
 import { measureAgentSessionStoredResult } from './agentSessionAnalytics.service.js';
-import { describeResult } from './agentSessionResultShape.js';
+import { describeResult, exampleQuery } from './agentSessionResultShape.js';
 
-import type { AgentSession, AgentSessionResolvedConnection, DBPlan, MessageMeta } from '@nangohq/types';
+import type { AgentSession, AgentSessionMetaTools, AgentSessionResolvedConnection, DBPlan, MessageMeta } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { Span } from 'dd-trace';
 
 // Stored results can each be megabytes, so batches stay small to keep every delete transaction short.
 const DELETE_BATCH_SIZE = 100;
 const ENDED_SESSION_DELETE_BUDGET_MS = 60 * 1000;
-
-const STORED_RESULT_HINT =
-    'The result is too large to return in full. `shape` outlines its structure as TypeScript and `sample` shows the first items with long strings clipped. Call nango_query_result with this result_id and JavaScript that reads `result` and returns only what you need.';
 
 export interface StoredResultRef {
     integrationId: string;
@@ -68,6 +65,8 @@ export interface ResultToStore {
     data: unknown;
     /** The tool run's log operation, where a result that cannot be stored is reported. */
     logOperationId: string | undefined;
+    /** Skips the inline limit, for a result the agent asked for and must get whole. */
+    returnInFull?: boolean;
 }
 
 /**
@@ -95,9 +94,10 @@ export async function toolResultForAgent(params: ResultToStore): Promise<ToolRes
 /**
  * Stores a tool result under the session's model and returns its envelope. A result that fits inline
  * is returned with its id right away and stored in the background, since the agent already has it in
- * full. A larger one is replaced by its shape and a sample, so it is stored first. The tool already
- * ran, so a result that fails to store is still returned in full rather than as an error the agent
- * would read as "retry the tool". Each caller decides what to return for one over the stored limit.
+ * full. A larger one is stored first, then replaced by its shape and a sample unless the caller
+ * asks for it in full. The tool already ran, so a result that fails to store is still returned in
+ * full rather than as an error the agent would read as "retry the tool". Each caller decides what to
+ * return for one over the stored limit.
  */
 export async function storeResult(params: ResultToStore): Promise<StoredResult> {
     const { data } = params;
@@ -112,16 +112,22 @@ export async function storeResult(params: ResultToStore): Promise<StoredResult> 
     const { integrationId } = params.connection;
     const recordId = randomUUID();
 
-    if (bytes <= envs.AGENT_SESSION_RESULT_INLINE_MAX_BYTES) {
+    const fitsInline = bytes <= envs.AGENT_SESSION_RESULT_INLINE_MAX_BYTES;
+    if (fitsInline || params.returnInFull) {
         const envelope = { truncated: false as const, data };
         const resultId = encodeResultId({ integrationId, recordId, sizes: { fullSizeBytes: bytes, returnedSizeBytes: byteLength(envelope) } });
-        void tracedStore({ ...params, recordId, bytes, isTruncated: false });
+        const storing = tracedStore({ ...params, recordId, bytes, isTruncated: false });
+        // A large result takes longer to store, so its id is only returned once it can be read.
+        if (!fitsInline && (await storing).isErr()) {
+            measureAgentSessionStoredResult({ isTruncated: false, fullSizeBytes: bytes });
+            return { kind: 'stored', result: envelope };
+        }
         measureAgentSessionStoredResult({ resultId, isTruncated: false, fullSizeBytes: bytes });
         return { kind: 'stored', result: { result_id: resultId, ...envelope } };
     }
 
     const { shape, sample } = describeResult(data);
-    const envelope = { truncated: true as const, bytes, shape, sample, hint: STORED_RESULT_HINT };
+    const envelope = { truncated: true as const, bytes, shape, sample, hint: storedResultHint(params.session.metaTools, exampleQuery(data)) };
     const returnedSizeBytes = byteLength(envelope);
     const resultId = encodeResultId({ integrationId, recordId, sizes: { fullSizeBytes: bytes, returnedSizeBytes } });
 
@@ -352,6 +358,17 @@ function logOnToolRun({ logOperationId, session }: ResultToStore, level: 'info' 
 
 export function formatMegabytes(bytes: number): string {
     return `${Number((bytes / (1024 * 1024)).toFixed(2))} MB`;
+}
+
+/**
+ * Sent with every truncated result, so it stays short. The session instructions say the same at more length.
+ */
+function storedResultHint({ nangoExecute }: AgentSessionMetaTools, example: string | null): string {
+    return [
+        'The result is too large to return in full. `shape` outlines it as TypeScript and `sample` shows the first items with long strings clipped.',
+        `Call nango_query_result${nangoExecute ? ' directly, not through nango_execute,' : ''} with a goal, an intent, this result_id exactly as given, and JavaScript that returns only what you need from \`result\`, the value \`shape\` describes${example ? `, such as \`${example}\`` : ''}.`,
+        'The result_id works for the rest of the session, so query it again for more instead of calling the tool again, even with a smaller page.'
+    ].join(' ');
 }
 
 function byteLength(value: unknown): number {

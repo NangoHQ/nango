@@ -128,6 +128,13 @@ export function buildFlags(client: FeatureFlagsClient) {
             return client.isEnabled('v1-passthrough', { targetingKey: accountUuid, accountUuid }, true);
         },
         /**
+         * Whether this account can still create connections with its deprecated public key.
+         * Deprecation: default `true`; on cloud, Unleash turns it off per account.
+         */
+        isPublicKeyConnectionAllowed(accountUuid: string) {
+            return client.isEnabled('allow-public-key-connection', { targetingKey: accountUuid, accountUuid }, true);
+        },
+        /**
          * Whether the legacy Connection MCP server is available for this account.
          */
         isConnectionMcpEnabled(accountUuid: string) {
