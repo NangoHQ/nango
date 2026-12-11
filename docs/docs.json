@@ -1312,6 +1312,8 @@
               "api-integrations/fairing",
               "api-integrations/faktoora",
               "api-integrations/falai",
+              "api-integrations/famulor",
+              "api-integrations/famulor-mcp",
               "api-integrations/fanvue",
               "api-integrations/fashn",
               "api-integrations/fathom",
