@@ -14,7 +14,7 @@ type LogsUrlOptions = Omit<
         [P in keyof SearchOperations['Body']]?: string | undefined;
     }>,
     'period'
-> & { operationId?: string | null | number; env: string; day?: Date | null; live?: boolean };
+> & { operationId?: string | null | number; env: string; day?: Date | null; from?: Date; to?: Date; live?: boolean };
 
 function setParam(usp: URLSearchParams, key: string, value: string | number | string[] | undefined | null): void {
     if (value === undefined || value === null || value === '') return;
@@ -33,6 +33,9 @@ export function getLogsUrl(options: LogsUrlOptions): string {
         const from = startOfDay(new Date(options.day));
         usp.set('from', String(from.getTime()));
         usp.set('to', String(addDays(from, 1).getTime()));
+    } else if (options.from && options.to) {
+        usp.set('from', String(options.from.getTime()));
+        usp.set('to', String(options.to.getTime()));
     } else if (!options.live) {
         usp.set('live', 'false');
     }

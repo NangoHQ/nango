@@ -1,135 +1,229 @@
+import { ArrowRight, ArrowUpRight, BarChart3, CircleAlert } from 'lucide-react';
+import { useLayoutEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet';
-import { Link } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 
-import { useMeta } from '../../hooks/useMeta';
-import { useUser } from '../../hooks/useUser';
-import DashboardLayout from '../../layout/DashboardLayout';
-import { globalEnv } from '../../utils/env';
-import { InsightChart } from './components/InsightChart';
+import { Button, LinkButton } from '@nangohq/design-system';
+
+import { EmptyState } from '@/components/ui/EmptyState';
+import { useIsDevToolsEnabled } from '@/features/DevToolPanel';
+import { buildScenarioHistogram, useMetricsScenario, useMetricsScenarioStore, useSuccessColorOverride } from '@/features/metricsScenarios';
+import { MetricsScenarioSwitcher } from '@/features/MetricsScenarioSwitcher';
+import { usePostInsights } from '@/hooks/useLogs';
+import DashboardLayout from '@/layout/DashboardLayout';
+import { darkModeSelector, useThemeStore } from '@/lib/theme';
+import { useStore } from '@/store';
+import { globalEnv } from '@/utils/env';
+import { cn } from '@/utils/utils';
+import { MetricsCard } from './components/MetricsCard';
+import { MetricsCardSkeleton } from './components/MetricsCardSkeleton';
+import { SetupSection } from './components/SetupSection';
+import { fillDays, getFeatures, gridOrder, rangeEnd, rangeStart, summarize } from './metrics';
+
+import type { MetricsFeatureKey } from './metrics';
+
+const docsUrl = 'https://nango.dev/docs';
 
 export const Homepage: React.FC = () => {
-    const { data: metaData } = useMeta();
-    const meta = metaData?.data;
-    const { user: me } = useUser();
-
-    if (!me || !meta) {
-        return null;
-    }
+    const env = useStore((state) => state.env);
 
     if (!globalEnv.features.logs) {
         return (
-            <DashboardLayout width="wide">
-                <Helmet>
-                    <title>Homepage - Nango</title>
-                </Helmet>
-                <div className="flex justify-between items-center">
-                    <div className="flex flex-col gap-2">
-                        <h2 className="text-3xl font-semibold text-text-strong flex gap-4 items-center">Hello, {me.name}!</h2>
-                    </div>
+            <MetricsLayout>
+                <div className="rounded-ds-md border-ds-hairline border-border-default bg-surface-panel">
+                    <EmptyState
+                        icon={<BarChart3 />}
+                        title="Logs not configured"
+                        description="Configure logs to see execution metrics in your dashboard."
+                        actions={
+                            <LinkButton asChild tone="neutral" size="sm">
+                                <Link to="https://nango.dev/docs/guides/platform/self-hosting/self-managed#logs" target="_blank" rel="noreferrer">
+                                    Read the instructions <ArrowUpRight />
+                                </Link>
+                            </LinkButton>
+                        }
+                        className="py-12"
+                    />
                 </div>
+            </MetricsLayout>
+        );
+    }
 
-                <div className="flex gap-2 flex-col border border-border-muted rounded-md items-center text-text-strong text-center p-10 py-20 mt-4">
-                    <h2 className="text-xl text-center">Logs not configured</h2>
-                    <div className="text-sm text-text-muted">
-                        Follow{' '}
-                        <Link to="https://nango.dev/docs/guides/platform/self-hosting/self-managed#logs" className="text-text-link">
-                            these instructions
-                        </Link>{' '}
-                        to configure logs and enable execution metrics in your dashboard.
-                    </div>
+    return <Metrics env={env} />;
+};
+
+const MetricsLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+    const devToolsEnabled = useIsDevToolsEnabled();
+    const successColor = useSuccessColorOverride(useThemeStore(darkModeSelector));
+    const colorOverride = devToolsEnabled && successColor ? ({ '--color-chart-status-success': successColor } as React.CSSProperties) : undefined;
+    return (
+        <DashboardLayout
+            actions={
+                <div className="flex items-center gap-2">
+                    {devToolsEnabled && <MetricsScenarioSwitcher />}
+                    <span className="type-text-regular-sm text-text-secondary">Last 14 days · UTC</span>
                 </div>
-            </DashboardLayout>
+            }
+        >
+            <Helmet>
+                <title>Metrics - Nango</title>
+            </Helmet>
+            <div className="flex flex-col gap-4" style={colorOverride}>
+                {children}
+            </div>
+        </DashboardLayout>
+    );
+};
+
+const Metrics: React.FC<{ env: string }> = ({ env }) => {
+    const features = useMemo(() => getFeatures(env).filter((feature) => !feature.requiresScripts || globalEnv.features.scripts), [env]);
+    const devToolsEnabled = useIsDevToolsEnabled();
+    const storedScenario = useMetricsScenario();
+    const scenario = devToolsEnabled ? storedScenario : null;
+    const insights = usePostInsights(
+        env,
+        features.map((feature) => feature.insightsType),
+        { enabled: !scenario }
+    );
+    const [expanded, setExpanded] = useState<MetricsFeatureKey | null>(null);
+    const { metric } = useParams();
+    const expandVariant = useMetricsScenarioStore((s) => s.expandVariant);
+    const opensDetail = devToolsEnabled && expandVariant === 'detail';
+    useLayoutEffect(() => {
+        if (expanded) {
+            document.querySelector(`[data-metrics-card="${expanded}"]`)?.scrollIntoView({ block: 'nearest' });
+        }
+    }, [expanded]);
+
+    const now = new Date();
+    const loading = scenario ? scenario.state === 'loading' : insights.loading;
+    const error = scenario ? scenario.state === 'error' : insights.error;
+    const histograms = scenario ? features.map((feature) => buildScenarioHistogram(scenario, feature.insightsType, now)) : insights.histograms;
+    const refetch = insights.refetch;
+    const range = { from: rangeStart(now), to: rangeEnd(now) };
+    const cards = features.map((feature, i) => {
+        const days = fillDays(histograms[i] ?? [], now);
+        return { feature, days, summary: summarize(days) };
+    });
+    const withData = cards.filter((card) => card.summary.total > 0);
+    const withoutData = cards.filter((card) => card.summary.total === 0).map((card) => card.feature);
+    const setupFeatures = withoutData.filter((feature) => feature.key !== 'authorizations');
+
+    if (loading) {
+        return (
+            <MetricsLayout>
+                <div className="grid grid-cols-2 gap-4" aria-busy>
+                    {Array.from({ length: 6 }, (_, i) => (
+                        <MetricsCardSkeleton key={i} />
+                    ))}
+                </div>
+            </MetricsLayout>
+        );
+    }
+
+    if (error) {
+        return (
+            <MetricsLayout>
+                <div className="rounded-ds-md border-ds-hairline border-border-default bg-surface-panel">
+                    <EmptyState
+                        icon={<CircleAlert />}
+                        title="Couldn't load metrics"
+                        description="Something went wrong while loading the last 14 days. Your syncs, tools and connections aren't affected."
+                        actions={
+                            <div className="flex items-center gap-4">
+                                <Button size="sm" onClick={() => void refetch()}>
+                                    Try again
+                                </Button>
+                                <LinkButton asChild tone="neutral" size="sm">
+                                    <Link to={`/${env}/logs`}>
+                                        Open Logs <ArrowRight />
+                                    </Link>
+                                </LinkButton>
+                            </div>
+                        }
+                        className="py-12"
+                    />
+                </div>
+            </MetricsLayout>
+        );
+    }
+
+    if (metric) {
+        const detailCard = cards.find((card) => card.feature.key === metric);
+        if (!detailCard) {
+            return <Navigate to={`/${env}`} replace />;
+        }
+        return (
+            <MetricsLayout>
+                <MetricsCard env={env} range={range} view="expanded" backHref={`/${env}`} {...detailCard} />
+            </MetricsLayout>
+        );
+    }
+
+    if (withData.length === 0) {
+        return (
+            <MetricsLayout>
+                <div className="rounded-ds-md border-ds-hairline border-border-default bg-surface-panel">
+                    <EmptyState
+                        icon={<BarChart3 />}
+                        title="No activity yet"
+                        description="Graphs show up here once this environment runs syncs, tool calls, proxy requests, webhooks or authorizations."
+                        actions={
+                            <div className="flex items-center gap-4">
+                                {env === 'dev' && (
+                                    <Button asChild size="sm">
+                                        <Link to="/dev/getting-started">
+                                            Get started <ArrowRight />
+                                        </Link>
+                                    </Button>
+                                )}
+                                <LinkButton asChild tone="neutral" size="sm">
+                                    <Link to={docsUrl} target="_blank" rel="noreferrer">
+                                        Read the docs <ArrowUpRight />
+                                    </Link>
+                                </LinkButton>
+                            </div>
+                        }
+                        className="py-12"
+                    />
+                </div>
+            </MetricsLayout>
+        );
+    }
+
+    const [onlyCard] = withData;
+    if (withData.length === 1 && onlyCard) {
+        return (
+            <MetricsLayout>
+                <MetricsCard env={env} range={range} view="expanded" {...onlyCard} />
+                <SetupSection features={setupFeatures} />
+            </MetricsLayout>
         );
     }
 
     return (
-        <DashboardLayout width="wide">
-            <Helmet>
-                <title>Homepage - Nango</title>
-            </Helmet>
-            <div className="flex justify-between items-center">
-                <div className="flex flex-col gap-2">
-                    <h2 className="text-3xl font-semibold text-text-strong flex gap-4 items-center">Hello, {me.name}!</h2>
-
-                    <div className="text-text-muted text-sm">Here’s your recent activity on Nango.</div>
-                </div>
-                <div className="text-text-strong text-sm">
-                    Last 14 days <code className="font-code text-xs text-text-secondary">(UTC)</code>
-                </div>
-            </div>
-            <div className="grid gap-8 grid-cols-[repeat(auto-fill,minmax(300px,470px))] mt-8">
-                {globalEnv.features.scripts && (
-                    <InsightChart
-                        title="Sync Executions"
-                        type="sync:run"
-                        desc=""
-                        help={
-                            <div>
-                                No sync executions in the last 14 days.{' '}
-                                <Link to="https://nango.dev/docs/guides/syncs/sync-functions" className="underline text-text-strong">
-                                    Learn more
-                                </Link>
-                            </div>
-                        }
-                    />
-                )}
-                {globalEnv.features.scripts && (
-                    <InsightChart
-                        title="Tool Executions"
-                        type="tool"
-                        desc=""
-                        help={
-                            <div>
-                                No tool executions in the last 14 days.{' '}
-                                <Link to="https://nango.dev/docs/guides/tools/overview" className="underline text-text-strong">
-                                    Learn more
-                                </Link>
-                            </div>
-                        }
-                    />
-                )}
-                <InsightChart
-                    title="Proxy Requests"
-                    type="proxy"
-                    desc=""
-                    help={
-                        <div>
-                            No proxy requests sent in the last 14 days.{' '}
-                            <Link to="https://nango.dev/docs/guides/auth/proxy-requests" className="underline text-text-strong">
-                                Learn more
-                            </Link>
-                        </div>
+        <MetricsLayout>
+            <div className="grid grid-cols-2 gap-4">
+                {gridOrder(withData, (card) => card.feature.key === expanded).map((card) => {
+                    if (withData.length === 2) {
+                        return <MetricsCard key={card.feature.key} env={env} range={range} view="two-up" {...card} />;
                     }
-                />
-                {globalEnv.features.scripts && (
-                    <InsightChart
-                        title="Webhook Executions"
-                        type="webhook:incoming"
-                        desc=""
-                        help={
-                            <div>
-                                No webhook executions in the last 14 days.{' '}
-                                <Link to="https://nango.dev/docs/guides/triggers/overview" className="underline text-text-strong">
-                                    Learn more
-                                </Link>
-                            </div>
-                        }
-                    />
-                )}
-                <InsightChart
-                    title="Authorization"
-                    type="auth:create_connection"
-                    desc=""
-                    help={
-                        <div>
-                            No authorization attempted in the last 14 days.{' '}
-                            <Link to="https://nango.dev/docs/guides/auth/overview" className="underline text-text-strong">
-                                Learn more
-                            </Link>
+                    const isExpanded = card.feature.key === expanded;
+                    return (
+                        <div key={card.feature.key} data-metrics-card={card.feature.key} className={cn('min-w-0 scroll-mt-4', isExpanded && 'col-span-2')}>
+                            <MetricsCard
+                                env={env}
+                                range={range}
+                                view={isExpanded ? 'expanded' : 'compact'}
+                                detailHref={opensDetail ? `/${env}/metrics/${card.feature.key}` : undefined}
+                                onToggleExpand={opensDetail ? undefined : () => setExpanded(isExpanded ? null : card.feature.key)}
+                                {...card}
+                            />
                         </div>
-                    }
-                />
+                    );
+                })}
             </div>
-        </DashboardLayout>
+            <SetupSection features={setupFeatures} />
+        </MetricsLayout>
     );
 };

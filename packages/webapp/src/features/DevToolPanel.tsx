@@ -1,4 +1,4 @@
-import { ChevronRight, CreditCard, Palette, X } from 'lucide-react';
+import { BarChart3, ChevronRight, CreditCard, Palette, X } from 'lucide-react';
 import { lazy, Suspense, useEffect } from 'react';
 import { create } from 'zustand';
 
@@ -14,6 +14,7 @@ import { SentryErrorBoundary } from '@/utils/sentry';
 // out of the main bundle. It's a dev/admin-only tool, so the chunk is only fetched when opened.
 const TokenEditorContent = lazy(() => import('./TokenEditorOverlay').then((m) => ({ default: m.TokenEditorContent })));
 const PlanOverrideContent = lazy(() => import('./PlanOverrideOverlay').then((m) => ({ default: m.PlanOverrideContent })));
+const MetricsScenariosContent = lazy(() => import('./MetricsScenariosOverlay').then((m) => ({ default: m.MetricsScenariosContent })));
 
 /**
  * True when the dev tool panel is available based on the current hostname:
@@ -37,7 +38,7 @@ export function useIsDevToolsEnabled(): boolean {
 // Toggle with: Ctrl+Shift+D
 export const DEV_PANEL_SHORTCUT = 'KeyD';
 
-type DevPanelView = 'home' | 'token-editor' | 'plan-override';
+type DevPanelView = 'home' | 'token-editor' | 'plan-override' | 'metrics-scenarios';
 
 interface DevPanelState {
     open: boolean;
@@ -126,6 +127,16 @@ export const DevToolPanel: React.FC = () => {
                                     <ChevronRight className="size-4 shrink-0 text-text-muted" />
                                 </button>
                             </li>
+                            <li>
+                                <button
+                                    onClick={() => setView('metrics-scenarios')}
+                                    className="flex w-full cursor-pointer items-center gap-2.5 rounded px-2 py-1.5 text-sm text-text-default hover:bg-surface-panel-inset"
+                                >
+                                    <BarChart3 className="size-4 shrink-0 text-text-muted" />
+                                    <span className="flex-1 text-left">Metrics Scenarios</span>
+                                    <ChevronRight className="size-4 shrink-0 text-text-muted" />
+                                </button>
+                            </li>
                         </ul>
                     </div>
 
@@ -151,11 +162,9 @@ export const DevToolPanel: React.FC = () => {
                     }
                 >
                     <Suspense fallback={<div className="flex flex-1 items-center justify-center text-sm text-text-muted">Loading…</div>}>
-                        {view === 'token-editor' ? (
-                            <TokenEditorContent onBack={() => setView('home')} onClose={close} />
-                        ) : (
-                            <PlanOverrideContent onBack={() => setView('home')} onClose={close} />
-                        )}
+                        {view === 'token-editor' && <TokenEditorContent onBack={() => setView('home')} onClose={close} />}
+                        {view === 'plan-override' && <PlanOverrideContent onBack={() => setView('home')} onClose={close} />}
+                        {view === 'metrics-scenarios' && <MetricsScenariosContent onBack={() => setView('home')} onClose={close} />}
                     </Suspense>
                 </SentryErrorBoundary>
             )}
