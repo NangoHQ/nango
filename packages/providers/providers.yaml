@@ -41984,7 +41984,7 @@ smartsheet-resource-management:
             type: string
             title: API Token
             description: Your Resource Management API token.
-            pattern: '^[A-Za-z0-9_-]{66}$'
+            pattern: '^[A-Za-z0-9_-]+$'
             example: kR7d****************9fQx
             doc_section: '#step-2-copy-your-api-token'
 
