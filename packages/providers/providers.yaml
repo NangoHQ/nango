@@ -44207,6 +44207,31 @@ trafft:
             secret: true
             doc_section: '#step-2-get-your-credentials'
 
+transcriptfetch:
+    display_name: TranscriptFetch
+    categories:
+        - video
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://transcriptfetch.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/v2/me
+    docs: https://nango.dev/docs/api-integrations/transcriptfetch
+    docs_connect: https://nango.dev/docs/api-integrations/transcriptfetch/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your TranscriptFetch API key
+            pattern: '^tf_live_[A-Za-z0-9_-]+$'
+            example: tf_live_4k9x*************************q2m7
+            doc_section: '#step-1-create-an-api-key'
+
 transloadit:
     display_name: Transloadit
     categories:

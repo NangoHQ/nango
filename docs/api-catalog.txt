@@ -5,7 +5,7 @@
 - [OpenAPI spec](https://nango.dev/docs/spec.yaml): Exact HTTP API schemas for code generation or typed clients.
 - [Docs MCP server](https://nango.dev/docs/mcp): Live docs context without authentication. The Management MCP server includes the same docs tools.
 
-Provider count: 1696
+Provider count: 1697
 
 URL patterns:
 - Main provider page: https://nango.dev/docs/api-integrations/{slug}.md
@@ -1550,6 +1550,7 @@ URL patterns:
 | `trading-economics` | Trading Economics | API_KEY | [docs](https://nango.dev/docs/api-integrations/trading-economics.md) | [connect](https://nango.dev/docs/api-integrations/trading-economics/connect.md) |  | analytics |
 | `trafft` | Trafft | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/trafft.md) | [connect](https://nango.dev/docs/api-integrations/trafft/connect.md) |  | productivity |
 | `trakstar-hire` | Trakstar Hire | BASIC | [docs](https://nango.dev/docs/api-integrations/trakstar-hire.md) | [connect](https://nango.dev/docs/api-integrations/trakstar-hire/connect.md) |  | ats |
+| `transcriptfetch` | TranscriptFetch | API_KEY | [docs](https://nango.dev/docs/api-integrations/transcriptfetch.md) | [connect](https://nango.dev/docs/api-integrations/transcriptfetch/connect.md) |  | video, dev-tools |
 | `transloadit` | Transloadit | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/transloadit.md) | [connect](https://nango.dev/docs/api-integrations/transloadit/connect.md) |  | dev-tools |
 | `transporeon-carrier-basic` | Transporeon Carrier Interface (Basic Auth) | BASIC | [docs](https://nango.dev/docs/api-integrations/transporeon-carrier-basic.md) | [connect](https://nango.dev/docs/api-integrations/transporeon-carrier-basic/connect.md) |  | other |
 | `transporeon-carrier-oauth2-cc` | Transporeon Carrier Interface (Client Credentials) | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/transporeon-carrier-oauth2-cc.md) | [connect](https://nango.dev/docs/api-integrations/transporeon-carrier-oauth2-cc/connect.md) |  | other |
