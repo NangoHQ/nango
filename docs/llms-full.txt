@@ -17027,6 +17027,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `podscribe` | Podscribe | API_KEY | [docs](https://nango.dev/docs/api-integrations/podscribe.md) | [connect](https://nango.dev/docs/api-integrations/podscribe/connect.md) |  | marketing, analytics |
 | `polygon` | Polygon | API_KEY | [docs](https://nango.dev/docs/api-integrations/polygon.md) | [connect](https://nango.dev/docs/api-integrations/polygon/connect.md) |  | analytics, banking |
 | `positionstack` | Positionstack | API_KEY | [docs](https://nango.dev/docs/api-integrations/positionstack.md) | [connect](https://nango.dev/docs/api-integrations/positionstack/connect.md) |  | other |
+| `postfast` | PostFast | API_KEY | [docs](https://nango.dev/docs/api-integrations/postfast.md) | [connect](https://nango.dev/docs/api-integrations/postfast/connect.md) |  | marketing, social |
 | `postgrid-verify` | PostGrid Verify | API_KEY | [docs](https://nango.dev/docs/api-integrations/postgrid-verify.md) | [connect](https://nango.dev/docs/api-integrations/postgrid-verify/connect.md) |  | other |
 | `posthog` | PostHog | API_KEY | [docs](https://nango.dev/docs/api-integrations/posthog.md) | [connect](https://nango.dev/docs/api-integrations/posthog/connect.md) |  | dev-tools |
 | `posthog-capture` | PostHog (Capture API) | API_KEY | [docs](https://nango.dev/docs/api-integrations/posthog-capture.md) | [connect](https://nango.dev/docs/api-integrations/posthog-capture/connect.md) |  | dev-tools |

@@ -1917,6 +1917,7 @@
               "api-integrations/podscribe",
               "api-integrations/polygon",
               "api-integrations/positionstack",
+              "api-integrations/postfast",
               "api-integrations/postgrid-verify",
               "api-integrations/posthog",
               "api-integrations/posthog-capture",
