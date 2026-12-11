@@ -1,0 +1,31 @@
+---
+title: 'How to register your own Bundle OAuth app'
+sidebarTitle: 'Bundle Setup'
+description: 'Register an OAuth app with Bundle and connect it to Nango'
+---
+
+This guide shows you how to register your own app with Bundle to obtain your OAuth credentials (client ID & secret). These are required to let your users install your app in their Bundle workspace.
+
+<Steps>
+  <Step title="Create a Bundle account">
+    If you don't already have one, sign up at [Bundle](https://app.bundle.direct) and create a workspace. You need to be an owner or admin of the workspace to create apps.
+  </Step>
+  <Step title="Create a new app">
+    1. In Bundle, open **Settings** -> **Integrations** -> **Apps**.
+    2. Click **Create app** and enter a **Name** and an optional **Description** for your app.
+  </Step>
+  <Step title="Configure OAuth settings">
+    1. Under **Permissions (scopes)**, select the scopes your integration needs.
+    2. Under **OAuth redirect URLs**, add `https://api.nango.dev/oauth/callback`.
+    3. Save the app. Bundle shows the app credentials once: copy the **Client ID** and **Client secret**. You'll need them when configuring your integration in Nango. If you lose the secret, use **Regenerate client secret** from the app's menu.
+  </Step>
+  <Step title="Next">
+    Follow the [_Quickstart_](/getting-started/quickstart).
+  </Step>
+</Steps>
+
+<Note>The scopes you request when connecting must be a subset of the scopes enabled on the app. Workspaces that installed the app keep the scopes they granted until they reinstall it.</Note>
+
+For more details on Bundle's API, see the [Bundle OpenAPI specification](https://app.bundle.direct/v1/openapi.json).
+
+---
