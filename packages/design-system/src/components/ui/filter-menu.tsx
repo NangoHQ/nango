@@ -191,7 +191,8 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
     const [search, setSearch] = useState('');
     const [expanded, setExpanded] = useState<Set<string>>(new Set());
     const highlighted = useRef<string | undefined>(undefined);
-    const autoHighlighted = useRef(false);
+    // Base UI reports `autoHighlight` and a list update under the user's highlight with the same reason, so track the user instead.
+    const navigatedSinceTyping = useRef(false);
     // `loadingMore` lags a render behind, so two scroll events can both see it false and load the same page twice.
     const loadRequested = useRef(false);
     useEffect(() => {
@@ -295,6 +296,7 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
                 return;
             }
             setSearch(value);
+            navigatedSinceTyping.current = false;
             requestedAtLength.current = null;
             onSearchChange?.(value);
         },
@@ -302,7 +304,9 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
         onOpenChange: handleOpenChange,
         onItemHighlighted: (value: string | undefined, details: { reason: string }) => {
             highlighted.current = value;
-            autoHighlighted.current = details.reason === 'none';
+            if (details.reason !== 'none') {
+                navigatedSinceTyping.current = true;
+            }
             setHighlightedValue(value);
         }
     };
@@ -361,7 +365,7 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
                                     }
                                     // `autoHighlight` misses rows that arrive after typing stops, as server search results do,
                                     // and lands on a parent listed only for its matching children.
-                                    if (e.key === 'Enter' && (!highlighted.current || autoHighlighted.current) && search.trim()) {
+                                    if (e.key === 'Enter' && (!highlighted.current || !navigatedSinceTyping.current) && search.trim()) {
                                         const first = rows.find(
                                             (r) => (!query || matches(r.option, query)) && (!maxed || checkState(r.option.value) !== 'unchecked')
                                         )?.option.value;
