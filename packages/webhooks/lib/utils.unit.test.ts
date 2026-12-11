@@ -1,3 +1,5 @@
+import crypto from 'node:crypto';
+
 import { AxiosError } from 'axios';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -5,7 +7,7 @@ import { axiosInstance, stringifyStable } from '@nangohq/utils';
 
 import { allowAllWebhookOutbound } from './helpers/setup.unit.js';
 import { TestWebhookServer } from './helpers/test.js';
-import { deliver, getHmacSignatureHeader, getSignatureHeaderUnsafe, getWebhookSignature, resolveWebhookSettings, shouldSend } from './utils.js';
+import { deliver, getHmacSignatureHeader, getSignatureHeaderUnsafe, resolveWebhookSettings, shouldSend } from './utils.js';
 
 import type { LogContext } from '@nangohq/logs';
 import type { DBAPISecret, DBExternalWebhook } from '@nangohq/types';
@@ -186,16 +188,21 @@ describe('deliver replay protection headers', () => {
     });
 
     const headersOf = (call: number) => postSpy.mock.calls[call]![2]!.headers as Record<string, string>;
+    // Computed here rather than with getWebhookSignature, so a regression in the helper fails these tests.
+    const expectedSignature = (headers: Record<string, string>) =>
+        `v1,${crypto
+            .createHmac('sha256', secret)
+            .update(`${headers['X-Nango-Webhook-Id']}.${headers['X-Nango-Webhook-Timestamp']}.${bodyString}`)
+            .digest('base64')}`;
 
     it('signs id.timestamp.body with the secret', async () => {
         postSpy = vi.spyOn(axiosInstance, 'post').mockResolvedValue(okResponse);
         await deliver({ webhooks: [{ url: 'https://example.com/primary', type: 'primary' }], body, webhookType: 'sync', secret, outbound: allowAll });
 
         const headers = headersOf(0);
-        const id = headers['X-Nango-Webhook-Id']!;
         const timestamp = Number(headers['X-Nango-Webhook-Timestamp']);
         expect(Math.abs(timestamp - Math.floor(Date.now() / 1000))).toBeLessThanOrEqual(5);
-        expect(headers['X-Nango-Webhook-Signature']).toBe(getWebhookSignature({ secret, id, timestamp, body: bodyString }));
+        expect(headers['X-Nango-Webhook-Signature']).toBe(expectedSignature(headers));
     });
 
     it('uses one id per event across URLs, and a new id for the next event', async () => {
@@ -241,9 +248,9 @@ describe('deliver replay protection headers', () => {
         expect(second['X-Nango-Webhook-Id']).toBe(first['X-Nango-Webhook-Id']);
         expect(first['X-Nango-Webhook-Timestamp']).toBe('1767225600');
         expect(second['X-Nango-Webhook-Timestamp']).toBe('1767225660');
-        expect(second['X-Nango-Webhook-Signature']).toBe(
-            getWebhookSignature({ secret, id: second['X-Nango-Webhook-Id']!, timestamp: Number(second['X-Nango-Webhook-Timestamp']), body: bodyString })
-        );
+        expect(first['X-Nango-Webhook-Signature']).toBe(expectedSignature(first));
+        expect(second['X-Nango-Webhook-Signature']).toBe(expectedSignature(second));
+        expect(second['X-Nango-Webhook-Signature']).not.toBe(first['X-Nango-Webhook-Signature']);
     });
 
     it('does not let forwarded headers override the replay protection headers', async () => {
