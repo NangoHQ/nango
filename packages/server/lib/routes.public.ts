@@ -6,7 +6,7 @@ import multer from 'multer';
 
 import { connectUrl, flagEnforceCLIVersion, metrics } from '@nangohq/utils';
 
-import { can, resolveEnvironment } from './authz/middleware.js';
+import { can, resolveEnvironment, resolveEnvironmentFromPath } from './authz/middleware.js';
 import { getAsyncActionResult } from './controllers/action/getAsyncActionResult.js';
 import { postPublicTriggerAction } from './controllers/action/postTriggerAction.js';
 import { deleteAgentSession } from './controllers/agent/deleteSession.js';
@@ -357,7 +357,15 @@ publicAPI.use('/environments', jsonContentTypeMiddleware);
 publicAPI.route('/environments').get(apiAuth, can('account:environments:list'), getPublicEnvironments);
 publicAPI.route('/environments/:environmentUuid').get(apiAuth, auditPublicEnvironmentCredentialsRead, can('account:environments:read'), getPublicEnvironment);
 publicAPI.route('/environments').post(apiAuth, auditPublicEnvironmentCreated, can('account:environments:create'), postPublicEnvironment);
-publicAPI.route('/environments/:environmentUuid').patch(apiAuth, auditPublicEnvironmentUpdated, can('account:environments:update'), patchPublicEnvironment);
+publicAPI
+    .route('/environments/:environmentUuid')
+    .patch(
+        apiAuth,
+        auditPublicEnvironmentUpdated,
+        resolveEnvironmentFromPath,
+        can('account:environments:update', 'environment:settings:update'),
+        patchPublicEnvironment
+    );
 publicAPI.route('/environments/:environmentUuid').delete(apiAuth, auditPublicEnvironmentDeleted, can('account:environments:delete'), deletePublicEnvironment);
 publicAPI
     .route('/environments/:environmentUuid/api-keys')

@@ -263,7 +263,7 @@ export const Webhooks: React.FC = () => {
     const environmentAndAccount = data?.environmentAndAccount;
 
     const { can } = usePermissions();
-    const canWriteWebhooks = can('environment:webhooks:update');
+    const canWriteWebhooks = can('environment:settings:update');
     const canReadSigningKey = can('environment:settings:read_secret');
     const canRotateSigningKey = can('environment:webhook_signing_key:rotate');
 
