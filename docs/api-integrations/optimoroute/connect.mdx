@@ -1,0 +1,43 @@
+---
+title: 'OptimoRoute - How do I link my account?'
+sidebarTitle: 'OptimoRoute'
+---
+
+## Overview
+
+To authenticate with OptimoRoute, you need:
+
+1. **API Key** - The OptimoRoute Web service API key, which lets Nango call the OptimoRoute API for your account.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- An OptimoRoute account. The Web service API is also available during the [30-day free trial](https://my.optimoroute.com/signup).
+
+### Step 1: Enable the web service API
+
+1. Sign in to the [OptimoRoute web app](https://my.optimoroute.com/).
+2. In the top bar, click **Administration**, then **Settings**.
+
+<img src="/api-integrations/optimoroute/administration_settings.png" alt="OptimoRoute Administration menu with Settings highlighted"/>
+
+3. In the Settings sidebar, open **Account** -> **Web service API** and tick **API enabled**.
+
+<img src="/api-integrations/optimoroute/enable_web_service_api.png" alt="OptimoRoute Web service API settings with the API enabled checkbox"/>
+
+4. Click **Save**. OptimoRoute generates the key: copy the value in the **API key** field.
+
+<img src="/api-integrations/optimoroute/api_key_created.png" alt="OptimoRoute Web service API settings with the API enabled and the API key field"/>
+
+Each account has a single API key. **Regenerate API key** replaces it and disconnects integrations that use the old key.
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with OptimoRoute.
+2. Paste the key you copied in Step 1 into the **API Key** field.
+3. Submit the form.
+
+<img src="/api-integrations/optimoroute/form.png" alt="OptimoRoute Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+Nango checks the key when you submit the form and rejects a wrong one.

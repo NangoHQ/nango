@@ -1187,6 +1187,44 @@ affinda:
             pattern: '^aff_[A-Za-z0-9]+$'
             doc_section: '#step-2-create-an-api-key'
 
+agent-mail:
+    display_name: AgentMail
+    categories:
+        - communication
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://${connectionConfig.region}
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v0/auth/me
+        retry:
+            after:
+                - 'retry-after'
+    docs: https://nango.dev/docs/api-integrations/agent-mail
+    docs_connect: https://nango.dev/docs/api-integrations/agent-mail/connect
+    connection_config:
+        region:
+            type: string
+            title: Region
+            description: The AgentMail API host for your organization's region.
+            format: hostname
+            enum:
+                - api.agentmail.to
+                - api.agentmail.eu
+            order: 1
+            doc_section: '#step-1-find-your-region'
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: An organization, pod or inbox API key from the AgentMail Console.
+            example: am_us_3e8b****************d41f
+            pattern: '^am_[A-Za-z0-9_]+$'
+            doc_section: '#step-2-create-an-api-key'
+
 agentcard:
     display_name: Agentcard
     categories:
@@ -2189,6 +2227,36 @@ arcmira:
             pattern: '^arc_sk_\S+$'
             example: arc_sk_odsm********************************************************8r0d
             doc_section: '#step-1-create-an-api-key'
+
+are-na:
+    display_name: Are.na
+    categories:
+        - knowledge-base
+        - productivity
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.are.na
+        headers:
+            authorization: Bearer ${apiKey}
+            user-agent: Nango/1.0 (+https://nango.dev; help@nango.dev)
+        verification:
+            method: GET
+            endpoints:
+                - /v3/me
+        retry:
+            at:
+                - 'x-ratelimit-reset'
+            remaining: 'x-ratelimit-remaining'
+    docs: https://nango.dev/docs/api-integrations/are-na
+    docs_connect: https://nango.dev/docs/api-integrations/are-na/connect
+    credentials:
+        apiKey:
+            type: string
+            title: Personal Access Token
+            description: Your Are.na personal access token.
+            pattern: '^[A-Za-z0-9\-_]{43}$'
+            example: kT7q****************Zp2W
+            doc_section: '#step-1-create-a-personal-access-token'
 
 argo-cd:
     display_name: Argo CD
@@ -5448,6 +5516,30 @@ azure-devops-oauth:
             doc_section: '#step-1-finding-your-organization-url'
             prefix: https://
 
+babel-street-analytics:
+    display_name: Babel Street Analytics
+    categories:
+        - analytics
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://analytics.babelstreet.com/rest
+        headers:
+            x-babelstreetapi-key: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/info
+    docs: https://nango.dev/docs/api-integrations/babel-street-analytics
+    docs_connect: https://nango.dev/docs/api-integrations/babel-street-analytics/connect
+    credentials:
+        apiKey:
+            type: string
+            title: User Key
+            description: The User Key of your Babel Street Analytics application.
+            example: 4e7b****************c2a9
+            pattern: '^[0-9a-f]{32}$'
+            doc_section: '#step-1-copy-your-user-key'
+
 back-market:
     display_name: Back Market
     categories:
@@ -5842,6 +5934,27 @@ battlenet:
                 - kr.api.blizzard.com
                 - tw.api.blizzard.com
                 - gateway.battlenet.com.cn
+
+beach-day:
+    display_name: Beach Day API
+    categories:
+        - other
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://beachdayapi.com
+        headers:
+            authorization: Bearer ${apiKey}
+    credentials_verification_script: beachDayCredentialsVerification
+    docs: https://nango.dev/docs/api-integrations/beach-day
+    docs_connect: https://nango.dev/docs/api-integrations/beach-day/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Beach Day API key
+            pattern: '^bda_[A-Za-z0-9_-]{43}$'
+            example: bda_Qm7x****************K2pT
+            doc_section: '#step-1-copy-your-api-key'
 
 beaconcha-in:
     display_name: beaconcha.in
@@ -6681,6 +6794,33 @@ bird:
             pattern: '^[A-Za-z0-9]+$'
             doc_section: '#step-2-creating-an-access-key'
 
+blooio:
+    display_name: Blooio
+    categories:
+        - communication
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.blooio.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v4/me
+        retry:
+            after:
+                - 'retry-after'
+    docs: https://nango.dev/docs/api-integrations/blooio
+    docs_connect: https://nango.dev/docs/api-integrations/blooio/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Blooio API key.
+            pattern: '^(api_|bl_live_|sk_live_)[A-Za-z0-9_-]+$'
+            example: api_Q7mK*************x2Pd
+            doc_section: '#step-1-create-an-api-key'
+
 boldsign:
     display_name: BoldSign
     nango_managed_app: true
@@ -6994,6 +7134,30 @@ bouncer:
             example: 9kQx********************************7bRm
             doc_section: '#step-1-generate-an-api-key'
 
+bouncify:
+    display_name: Bouncify
+    categories:
+        - marketing
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.bouncify.io
+        query:
+            apikey: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/info
+    docs: https://nango.dev/docs/api-integrations/bouncify
+    docs_connect: https://nango.dev/docs/api-integrations/bouncify/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Bouncify API key
+            pattern: '^[A-Za-z0-9]{32}$'
+            example: k7m2****************x9q4
+            doc_section: '#step-1-create-an-api-key'
+
 box:
     display_name: Box
     nango_managed_app: true
@@ -7122,6 +7286,45 @@ braintree-sandbox:
     proxy:
         base_url: https://api.sandbox.braintreegateway.com
     docs: https://nango.dev/docs/api-integrations/braintree-sandbox
+
+braintrust:
+    display_name: Braintrust
+    categories:
+        - dev-tools
+        - analytics
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://${connectionConfig.region}
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/api_key?limit=1
+        retry:
+            after:
+                - 'retry-after'
+    docs: https://nango.dev/docs/api-integrations/braintrust
+    docs_connect: https://nango.dev/docs/api-integrations/braintrust/connect
+    connection_config:
+        region:
+            type: string
+            title: Data plane region
+            description: Your organization's Braintrust API host.
+            format: hostname
+            enum:
+                - api.braintrust.dev
+                - api-eu.braintrust.dev
+            order: 1
+            doc_section: '#step-1-find-your-data-plane-region'
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: A Braintrust API key or service token.
+            pattern: '^(sk-[A-Za-z0-9]{48}|bt-st-[A-Za-z0-9_-]+)$'
+            example: sk-Qm7d****************Xk2P
+            doc_section: '#step-2-create-an-api-key-or-service-token'
 
 brandfetch:
     display_name: Brandfetch
@@ -8067,6 +8270,32 @@ buffer:
     docs: https://nango.dev/docs/api-integrations/buffer
     setup_guide_url: https://nango.dev/docs/api-integrations/buffer/how-to-register-your-own-buffer-oauth-app
 
+bulkpublish:
+    display_name: BulkPublish
+    categories:
+        - social
+        - marketing
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://app.bulkpublish.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/platforms
+                - /api/channels
+    docs: https://nango.dev/docs/api-integrations/bulkpublish
+    docs_connect: https://nango.dev/docs/api-integrations/bulkpublish/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your BulkPublish API key (Full access or Read-only).
+            pattern: '^bp_[A-Za-z0-9]+$'
+            example: bp_3c9e****************a71d
+            doc_section: '#step-1-generate-an-api-key'
+
 bullhorn:
     display_name: Bullhorn
     categories:
@@ -8478,6 +8707,30 @@ caly:
             description: Your Caly API key.
             pattern: '^cal_.+$'
             example: cal_q7m2************************x9k4
+            doc_section: '#step-1-create-an-api-key'
+
+camb-ai:
+    display_name: CAMB.AI
+    categories:
+        - other
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://client.camb.ai/apis
+        headers:
+            x-api-key: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /list-voices
+    docs: https://nango.dev/docs/api-integrations/camb-ai
+    docs_connect: https://nango.dev/docs/api-integrations/camb-ai/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your CAMB.AI API key.
+            format: uuid
+            example: 4f8a2c1e-****-****-****-********b7d3
             doc_section: '#step-1-create-an-api-key'
 
 campaign-cleaner:
@@ -26924,6 +27177,27 @@ linkup:
             example: lk_8fQ2***********************************9xTb
             doc_section: '#step-1-create-an-api-key'
 
+livesession:
+    display_name: LiveSession
+    categories:
+        - analytics
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.livesession.io
+        headers:
+            authorization: Bearer ${apiKey}
+    credentials_verification_script: livesessionCredentialsVerification
+    docs: https://nango.dev/docs/api-integrations/livesession
+    docs_connect: https://nango.dev/docs/api-integrations/livesession/connect
+    credentials:
+        apiKey:
+            type: string
+            title: Personal Access Token
+            description: Your LiveSession Personal Access Token.
+            pattern: '^[A-Za-z0-9]{64}$'
+            example: Kq7m****************Zt3P
+            doc_section: '#step-1-create-a-personal-access-token'
+
 livetennisapi:
     display_name: Live Tennis API
     categories:
@@ -27858,6 +28132,35 @@ mandrill:
             pattern: '^md-[A-Za-z0-9_-]+$'
             example: md-fNel34e***************
             doc_section: '#step-1-generate-your-api-key'
+
+mapulus:
+    display_name: Mapulus
+    categories:
+        - other
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.mapulus.com
+        headers:
+            authorization: Bearer ${apiKey}
+        retry:
+            at:
+                - 'x-ratelimit-reset'
+            remaining: 'x-ratelimit-remaining'
+        verification:
+            method: GET
+            endpoints:
+                - /v1/studio/maps
+                - /v1/data/incidents/sources
+    docs: https://nango.dev/docs/api-integrations/mapulus
+    docs_connect: https://nango.dev/docs/api-integrations/mapulus/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Mapulus API key
+            pattern: '^mapulus_acc_[A-Za-z0-9]{30}$'
+            example: mapulus_acc_Tq7W****************x3Kp
+            doc_section: '#step-1-create-an-api-key'
 
 marketstack:
     display_name: Marketstack
@@ -32275,6 +32578,27 @@ opnform:
             example: 37|q****************Lm2c
             doc_section: '#step-1-create-an-access-token'
 
+optimoroute:
+    display_name: OptimoRoute
+    categories:
+        - other
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.optimoroute.com
+        query:
+            key: ${apiKey}
+    credentials_verification_script: optimorouteCredentialsVerification
+    docs: https://nango.dev/docs/api-integrations/optimoroute
+    docs_connect: https://nango.dev/docs/api-integrations/optimoroute/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your OptimoRoute Web service API key.
+            pattern: '^[A-Za-z0-9]{43}$'
+            example: Hq7v****************Rk2m
+            doc_section: '#step-1-enable-the-web-service-api'
+
 orange-logic:
     display_name: Orange Logic
     categories:
@@ -33019,6 +33343,30 @@ paperform:
             pattern: '^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*$'
             example: eyJq4Tz****************8LwR
             doc_section: '#step-2-create-an-access-token'
+
+paradym:
+    display_name: Paradym
+    categories:
+        - iam
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.paradym.id
+        headers:
+            x-access-token: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/wallets?page[size]=1
+    docs: https://nango.dev/docs/api-integrations/paradym
+    docs_connect: https://nango.dev/docs/api-integrations/paradym/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Paradym API key.
+            pattern: '^paradym_[0-9a-f]{64}$'
+            example: paradym_4e1b****************c03a
+            doc_section: '#step-1-create-an-api-key'
 
 parsehub:
     display_name: ParseHub
@@ -33982,6 +34330,32 @@ personio-recruiting:
             title: API Key
             description: The API key for your Pingboard account
 
+phantombuster:
+    display_name: PhantomBuster
+    categories:
+        - marketing
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.phantombuster.com/api
+        headers:
+            x-phantombuster-key-1: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/user
+        retry:
+            remaining: 'x-ratelimit-remaining'
+    docs: https://nango.dev/docs/api-integrations/phantombuster
+    docs_connect: https://nango.dev/docs/api-integrations/phantombuster/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your PhantomBuster workspace API key.
+            pattern: '^[A-Za-z0-9]{43}$'
+            example: Hk7q****************V2mX
+            doc_section: '#step-1-create-an-api-key'
+
 phrase:
     display_name: Phrase
     categories:
@@ -34204,6 +34578,41 @@ pinterest:
         base_url: https://api.pinterest.com
     docs: https://nango.dev/docs/api-integrations/pinterest
 
+pointagram:
+    display_name: Pointagram
+    categories:
+        - productivity
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://app.pointagram.com
+        headers:
+            api-key: ${apiKey}
+            api-user: ${connectionConfig.apiUser}
+            content-type: application/json
+        verification:
+            method: POST
+            endpoints:
+                - /api/20/test
+    docs: https://nango.dev/docs/api-integrations/pointagram
+    docs_connect: https://nango.dev/docs/api-integrations/pointagram/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: The Authentication key of your Pointagram Custom integration
+            pattern: '^[A-Za-z0-9]{32}$'
+            example: Hq7T****************Zp3w
+            doc_section: '#step-1-create-a-custom-integration-key'
+    connection_config:
+        apiUser:
+            type: string
+            title: Pointagram Login Email
+            description: The email address you log in to Pointagram with
+            format: email
+            example: jane@example.com
+            order: 1
+            doc_section: '#step-2-find-your-login-email'
+
 polygon:
     display_name: Polygon
     categories:
@@ -34372,6 +34781,33 @@ privatus-analytics:
             example: pat_Xq7m***********************************9vKd
             doc_section: '#step-1-create-an-api-token'
 
+process-street:
+    display_name: Process Street
+    categories:
+        - productivity
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://public-api.process.st/api
+        headers:
+            x-api-key: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1.1/test-auth
+        retry:
+            after:
+                - 'retry-after'
+    docs: https://nango.dev/docs/api-integrations/process-street
+    docs_connect: https://nango.dev/docs/api-integrations/process-street/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Process Street API key.
+            example: api_Hq7T**************m3Xd
+            pattern: '^api_[A-Za-z0-9]{22}$'
+            doc_section: '#step-1-create-an-api-key'
+
 productnow-mcp:
     display_name: ProductNow (MCP)
     categories:
@@ -34386,6 +34822,31 @@ productnow-mcp:
         headers:
             accept: application/json,text/event-stream
     docs: https://nango.dev/docs/api-integrations/productnow-mcp
+
+prompthub:
+    display_name: PromptHub
+    categories:
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://app.prompthub.us/api
+        headers:
+            authorization: Bearer ${apiKey}
+            accept: application/json
+        verification:
+            method: GET
+            endpoints:
+                - /v1/me
+    docs: https://nango.dev/docs/api-integrations/prompthub
+    docs_connect: https://nango.dev/docs/api-integrations/prompthub/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Token
+            description: Your PromptHub API token.
+            example: q7Rt****************K2mx
+            pattern: '^[A-Za-z0-9]{48}$'
+            doc_section: '#step-1-create-an-api-token'
 
 publora:
     display_name: Publora
@@ -37519,6 +37980,41 @@ samsara:
                 - api.ca.samsara.com
             default_value: api.samsara.com
 
+satismeter:
+    display_name: SatisMeter
+    categories:
+        - surveys
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://app.satismeter.com/api
+        headers:
+            authorization: Bearer ${apiKey}
+        connection_config:
+            projectId: ${connectionConfig.projectId}
+        verification:
+            method: GET
+            endpoints:
+                - /v3/projects/${connectionConfig.projectId}
+    docs: https://nango.dev/docs/api-integrations/satismeter
+    docs_connect: https://nango.dev/docs/api-integrations/satismeter/connect
+    connection_config:
+        projectId:
+            type: string
+            title: Project ID
+            description: Your SatisMeter project ID.
+            pattern: '^[0-9a-f]{24}$'
+            example: 61fce0adea447e24ec27d606
+            order: 1
+            doc_section: '#step-1-find-your-project-id'
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your SatisMeter API key.
+            pattern: '^[A-Za-z0-9]{32}$'
+            example: R7mq****************Xk2T
+            doc_section: '#step-2-create-an-api-key'
+
 saucelabs:
     display_name: Sauce Labs
     categories:
@@ -39574,6 +40070,31 @@ serpstack:
             example: 7f3k************************q9m2
             doc_section: '#step-1-copy-your-api-access-key'
 
+serveravatar:
+    display_name: ServerAvatar
+    categories:
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.serveravatar.com
+        headers:
+            authorization: Bearer ${apiKey}
+            content-type: application/json
+        verification:
+            method: GET
+            endpoints:
+                - /organizations
+    docs: https://nango.dev/docs/api-integrations/serveravatar
+    docs_connect: https://nango.dev/docs/api-integrations/serveravatar/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Access Key
+            description: Your ServerAvatar API access key.
+            pattern: '^[A-Za-z0-9]{64}$'
+            example: Qm7k****************x2Pd
+            doc_section: '#step-1-get-your-api-access-key'
+
 servicetitan:
     display_name: ServiceTitan
     categories:
@@ -39801,6 +40322,32 @@ servicem8:
     refresh_params:
         grant_type: refresh_token
     docs: https://nango.dev/docs/api-integrations/servicem8
+
+sevdesk:
+    display_name: sevdesk
+    categories:
+        - accounting
+        - invoicing
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://my.sevdesk.de/api
+        headers:
+            authorization: ${apiKey}
+            accept: application/json
+        verification:
+            method: GET
+            endpoints:
+                - /v1/Tools/bookkeepingSystemVersion
+    docs: https://nango.dev/docs/api-integrations/sevdesk
+    docs_connect: https://nango.dev/docs/api-integrations/sevdesk/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Token
+            description: Your sevdesk administrator API token.
+            pattern: '^[0-9a-fA-F]{32}$'
+            example: 3c9e****************7a1d
+            doc_section: '#step-1-copy-your-api-token'
 
 shopmy:
     display_name: ShopMy
@@ -40155,6 +40702,42 @@ signwell:
             description: Your SignWell API key.
             pattern: '^[A-Za-z0-9]{52}$'
             example: Rk7q****************2mVx
+            doc_section: '#step-1-create-an-api-key'
+
+simple-analytics:
+    display_name: Simple Analytics
+    categories:
+        - analytics
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://simpleanalytics.com/api
+        headers:
+            api-key: ${apiKey}
+            user-id: ${connectionConfig.userId}
+        retry:
+            after:
+                - 'retry-after'
+        verification:
+            method: GET
+            endpoints:
+                - /websites
+    docs: https://nango.dev/docs/api-integrations/simple-analytics
+    docs_connect: https://nango.dev/docs/api-integrations/simple-analytics/connect
+    connection_config:
+        userId:
+            type: string
+            title: User ID
+            description: Your Simple Analytics user ID
+            pattern: '^sa_user_id_[0-9a-fA-F-]{36}$'
+            example: sa_user_id_00000000-0000-0000-0000-000000000000
+            doc_section: '#step-1-create-an-api-key'
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Simple Analytics API key
+            pattern: '^sa_api_key_[A-Za-z0-9]{36}$'
+            example: sa_api_key_Tq8m****************Zr4k
             doc_section: '#step-1-create-an-api-key'
 
 simplelocalize:
@@ -41677,6 +42260,33 @@ squareup-sandbox:
     docs: https://nango.dev/docs/api-integrations/squareup-sandbox
     setup_guide_url: https://nango.dev/docs/api-integrations/squareup-sandbox/how-to-register-your-own-squareup-sandbox-oauth-app
 
+sslmate-cert-spotter:
+    display_name: SSLMate Cert Spotter API
+    categories:
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.certspotter.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/issuances?domain=example.com
+        retry:
+            after:
+                - 'retry-after'
+    docs: https://nango.dev/docs/api-integrations/sslmate-cert-spotter
+    docs_connect: https://nango.dev/docs/api-integrations/sslmate-cert-spotter/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your SSLMate API key.
+            pattern: '^k?[0-9]+_[a-z0-9]+$'
+            example: k5820****************9fq2
+            doc_section: '#step-1-create-an-api-key'
+
 stackby:
     display_name: Stackby
     categories:
@@ -42029,6 +42639,33 @@ stormglass:
             pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
             example: e4b2****************9f1a
             doc_section: '#step-1-copy-your-api-key'
+
+strale:
+    display_name: Strale
+    categories:
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.strale.io
+        headers:
+            authorization: Bearer ${apiKey}
+        retry:
+            after:
+                - 'retry-after'
+        verification:
+            method: GET
+            endpoints:
+                - /v1/wallet/balance
+    docs: https://nango.dev/docs/api-integrations/strale
+    docs_connect: https://nango.dev/docs/api-integrations/strale/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Strale API key, starting with sk_live_.
+            pattern: '^sk_live_[A-Za-z0-9_-]+$'
+            example: sk_live_7c2e****************a91b
+            doc_section: '#step-1-create-an-api-key'
 
 strava:
     display_name: Strava (Mobile)
@@ -42607,6 +43244,30 @@ swoogo:
             description: Your Swoogo API secret.
             secret: true
             doc_section: '#step-1-generate-your-api-credentials'
+
+sympla:
+    display_name: Sympla
+    categories:
+        - e-commerce
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.sympla.com.br/public
+        headers:
+            s_token: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1.6.0/events?published=all&timezone=America/Sao_Paulo&sort=asc&page_size=1
+    docs: https://nango.dev/docs/api-integrations/sympla
+    docs_connect: https://nango.dev/docs/api-integrations/sympla/connect
+    credentials:
+        apiKey:
+            type: string
+            title: Access Token
+            description: Your Sympla API access token.
+            pattern: '^[0-9a-f]{64}$'
+            example: 7c2e****************9b1d
+            doc_section: '#step-1-create-an-access-token'
 
 symplr-ctm:
     display_name: symplr CTM (ClearConnect)
@@ -43762,6 +44423,30 @@ timecamp:
             pattern: '^[0-9a-f]{25,26}$'
             example: e4b7****************19ad
             doc_section: '#step-1-copy-your-api-token'
+
+timelink:
+    display_name: timelink
+    categories:
+        - productivity
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.timelink.io/api
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/token
+    docs: https://nango.dev/docs/api-integrations/timelink
+    docs_connect: https://nango.dev/docs/api-integrations/timelink/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Token
+            description: Your timelink API token.
+            pattern: '^[0-9]+\|[A-Za-z0-9]{40,48}$'
+            example: 3815****************wP2m
+            doc_section: '#step-1-create-an-api-token'
 
 tiny-erp:
     display_name: Tiny ERP
