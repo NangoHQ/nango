@@ -67,6 +67,15 @@ function getDefaultWebhookOutbound(): WebhookOutbound {
 /** Set by Nango on forwards whose provider signature was not verified, so a caller must never be able to supply it. */
 export const UNVERIFIED_WEBHOOK_HEADER = 'X-Nango-Webhook-Unverified';
 
+/**
+ * Replay protection headers. The id is unique per event and stays the same across retries and URLs, so receivers can dedupe.
+ * The timestamp and signature are set on every attempt. The signature covers `{id}.{timestamp}.{body}`.
+ * Nango-prefixed so they never collide with the Standard Webhooks headers (`webhook-id`, ...) some providers send on forwards.
+ */
+export const WEBHOOK_ID_HEADER = 'X-Nango-Webhook-Id';
+export const WEBHOOK_TIMESTAMP_HEADER = 'X-Nango-Webhook-Timestamp';
+export const WEBHOOK_SIGNATURE_HEADER = 'X-Nango-Webhook-Signature';
+
 export const NON_FORWARDABLE_HEADERS = [
     'host',
     'authorization',
@@ -84,7 +93,10 @@ export const NON_FORWARDABLE_HEADERS = [
     'www-authenticate',
     'server',
     UNVERIFIED_WEBHOOK_HEADER.toLowerCase(),
-    'x-nango-webhook-secret'
+    'x-nango-webhook-secret',
+    WEBHOOK_ID_HEADER.toLowerCase(),
+    WEBHOOK_TIMESTAMP_HEADER.toLowerCase(),
+    WEBHOOK_SIGNATURE_HEADER.toLowerCase()
 ];
 
 const circuitBreaker = await (async () => {
@@ -142,6 +154,17 @@ export const getHmacSignatureHeader = (secret: string, payload: string): string 
     const createdHash = crypto.createHmac('sha256', secret).update(payload).digest('hex');
 
     return createdHash;
+};
+
+/**
+ * Signs `{id}.{timestamp}.{body}` for {@link WEBHOOK_SIGNATURE_HEADER}, following the Standard Webhooks scheme.
+ * Returns `v1,<base64 HMAC-SHA256>`, where `v1` names the signing scheme.
+ * Today the header carries exactly one signature. The scheme allows several, separated by spaces,
+ * so Nango could later sign with both the old and new key during a key rotation.
+ */
+export const getWebhookSignature = ({ secret, id, timestamp, body }: { secret: string; id: string; timestamp: number; body: string }): string => {
+    const hmac = crypto.createHmac('sha256', secret).update(`${id}.${timestamp}.${body}`).digest('base64');
+    return `v1,${hmac}`;
 };
 
 export const filterHeaders = (headers: Record<string, string>): Record<string, string> => {
@@ -243,6 +266,8 @@ export const deliver = async ({
     outbound?: WebhookOutbound;
 }): Promise<Result<void>> => {
     let success = true;
+    // One id per event: identical across retries and across primary/secondary URLs, so receivers can dedupe.
+    const webhookId = `msg_${crypto.randomUUID()}`;
 
     for (const webhook of webhooks) {
         const { url, type } = webhook;
@@ -265,6 +290,7 @@ export const deliver = async ({
             ...filteredHeaders,
             'X-Nango-Signature': getSignatureHeaderUnsafe(secret, bodyString.value),
             'X-Nango-Hmac-Sha256': getHmacSignatureHeader(secret, bodyString.value),
+            [WEBHOOK_ID_HEADER]: webhookId,
             'content-type': 'application/json',
             'user-agent': userAgent
         };
@@ -272,7 +298,7 @@ export const deliver = async ({
         const logRequest: MessageRow['request'] = {
             method: 'POST',
             url,
-            headers: redactHeaders({ headers: filteredHeaders }),
+            headers: redactHeaders({ headers: { ...filteredHeaders, [WEBHOOK_ID_HEADER]: webhookId } }),
             body
         };
 
@@ -281,6 +307,13 @@ export const deliver = async ({
                 async () => {
                     const result = await circuitBreaker.execute(url, async () => {
                         const createdAt = new Date();
+                        // Signed per attempt, so a delayed retry doesn't arrive looking stale.
+                        const timestamp = Math.floor(createdAt.getTime() / 1000);
+                        const attemptHeaders = {
+                            ...headers,
+                            [WEBHOOK_TIMESTAMP_HEADER]: String(timestamp),
+                            [WEBHOOK_SIGNATURE_HEADER]: getWebhookSignature({ secret, id: webhookId, timestamp, body: bodyString.value })
+                        };
                         const attemptBytes: MeteredBytes = { sent: 0, received: 0 };
                         const transport = createMeteringTransport({
                             onBytes: (hop) => {
@@ -292,7 +325,7 @@ export const deliver = async ({
                         });
                         try {
                             const res = await axios.post(url, bodyString.value, {
-                                headers,
+                                headers: attemptHeaders,
                                 timeout: envs.NANGO_WEBHOOK_TIMEOUT_MS,
                                 transport,
                                 httpAgent: outbound.agents.httpAgent,
