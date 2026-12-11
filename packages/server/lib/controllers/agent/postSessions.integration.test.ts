@@ -333,13 +333,13 @@ describe(`POST ${endpoint}`, () => {
         expect(res.json.error.payload).toStrictEqual({ meta_tools: ['nango_teleport'] });
     });
 
-    it('rejects nango_query_result as unknown for an account without the feature', async () => {
+    it('rejects turning nango_query_result on as unknown for an account without the feature', async () => {
         const { token } = await seedTenant();
 
         const res = await api.fetch(endpoint, {
             method: 'POST',
             token,
-            body: { tenant: { connections: { any: [{ tags: { tenant: 'acme' } }] } }, meta_tools: { nango_query_result: false } }
+            body: { tenant: { connections: { any: [{ tags: { tenant: 'acme' } }] } }, meta_tools: { nango_query_result: true } }
         });
 
         isError(res.json);
@@ -347,6 +347,35 @@ describe(`POST ${endpoint}`, () => {
         expect(res.json.error.code).toBe('unknown_meta_tool');
         expect(res.json.error.payload).toStrictEqual({ meta_tools: ['nango_query_result'] });
         expect(res.json.error.message).not.toContain('nango_query_result');
+    });
+
+    it('rejects nango_query_result as { enabled: true } for an account without the feature', async () => {
+        const { token } = await seedTenant();
+
+        const res = await api.fetch(endpoint, {
+            method: 'POST',
+            token,
+            body: { tenant: { connections: { any: [{ tags: { tenant: 'acme' } }] } }, meta_tools: { nango_query_result: { enabled: true } } }
+        });
+
+        isError(res.json);
+        expect(res.res.status).toBe(400);
+        expect(res.json.error.code).toBe('unknown_meta_tool');
+        expect(res.json.error.payload).toStrictEqual({ meta_tools: ['nango_query_result'] });
+    });
+
+    it.each([false, { enabled: false }])('accepts turning nango_query_result off (%o) for an account without the feature', async (value) => {
+        const { token } = await seedTenant();
+
+        const res = await api.fetch(endpoint, {
+            method: 'POST',
+            token,
+            body: { tenant: { connections: { any: [{ tags: { tenant: 'acme', workspace: 'marketing' } }] } }, meta_tools: { nango_query_result: value } }
+        });
+
+        isSuccess(res.json);
+        expect(res.res.status).toBe(201);
+        expect(res.json.data.meta_tools).not.toHaveProperty('nango_query_result');
     });
 
     it('accepts nango_query_result for an account with the feature', async () => {
