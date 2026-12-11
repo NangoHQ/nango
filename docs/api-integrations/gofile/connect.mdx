@@ -1,0 +1,33 @@
+---
+title: 'Gofile - How do I link my account?'
+sidebarTitle: 'Gofile'
+---
+
+## Overview
+
+To authenticate with Gofile, you need:
+
+1. **API Token** - the API token of your Gofile account.
+
+This guide shows you how to get it.
+
+### Prerequisites
+
+- A Gofile account. Guest accounts work too: Gofile creates one automatically when you first visit [gofile.io](https://gofile.io/). To use an email account, click **Add account** in the sidebar, enter your email and open the sign-in link Gofile sends you.
+
+### Step 1: Copy your API token
+
+1. While signed in to your Gofile account, click **API** in the sidebar to open the [API page](https://gofile.io/api).
+2. In the **Your API token** box, click **Copy API token**. The token is also shown on your profile page.
+
+<img src="/api-integrations/gofile/api_page_copy_token.png" alt="Gofile API page with the Copy API token button in the Your API token box"/>
+
+### Step 2: Enter your API token in the Connect UI
+
+1. Open the form where you need to authenticate with Gofile.
+2. Enter your **API Token** in the designated field.
+3. Click **Connect**. Nango checks the token with Gofile and rejects it if it is wrong.
+
+<img src="/api-integrations/gofile/form.png" alt="Nango Connect UI form for entering the Gofile API token" style={{maxWidth: "450px" }}/>
+
+You are now connected to Gofile.

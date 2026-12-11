@@ -1,0 +1,41 @@
+---
+title: 'Easy Email Verification - How do I link my account?'
+sidebarTitle: 'Easy Email Verification'
+---
+
+## Overview
+
+To authenticate with Easy Email Verification, you need:
+
+1. **API Key** - An Easy Email Verification API key that lets Nango call the API on behalf of your account.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- An Easy Email Verification account. You can [register](https://dashboard.easyemailverification.com/register) for free: new accounts get 200 free verifications, usable through the API, with no credit card required.
+
+### Step 1: Create an API key
+
+1. Log in to the [Easy Email Verification dashboard](https://dashboard.easyemailverification.com/).
+2. In the left sidebar, expand **Integrations** and click **API keys**.
+
+<img src="/api-integrations/easy-email-verification/open_api_keys_menu.png" alt="API keys item under Integrations in the Easy Email Verification dashboard sidebar"/>
+
+3. Enter a name for the key (for example, `nango`) in the **Enter the API name** field and click **Create API Key**. Create a regular API key, not a widget key: widget keys have an authorized domain and the API rejects them.
+
+<img src="/api-integrations/easy-email-verification/create_api_key.png" alt="API name field and Create API Key button on the Easy Email Verification API keys page"/>
+
+4. The new key appears in the table. Click **Copy** next to it to copy the key.
+
+<img src="/api-integrations/easy-email-verification/copy_api_key.png" alt="Copy button next to the new key in the Easy Email Verification API keys table"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Easy Email Verification.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/easy-email-verification/form.png" alt="Easy Email Verification connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Easy Email Verification.
