@@ -54,7 +54,7 @@
         "@posthog/mcp": "0.23.0",
         "@workos-inc/node": "6.2.0",
         "ai": "7.0.122",
-        "axios": "1.20.0",
+        "axios": "1.22.0",
         "body-parser": "2.4.0",
         "connect-session-knex": "4.0.0",
         "cookie-parser": "1.4.7",
