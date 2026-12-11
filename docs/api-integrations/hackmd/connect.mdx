@@ -1,0 +1,41 @@
+---
+title: 'HackMD - How do I link my account?'
+sidebarTitle: 'HackMD'
+---
+
+## Overview
+
+To authenticate with HackMD, you need:
+
+1. **API Token** - A HackMD API token that lets Nango call the HackMD API on behalf of your account.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A HackMD account. You can [sign up](https://hackmd.io/join) for free; new accounts start on the Free plan.
+
+### Step 1: Create an API token
+
+1. Log in to [HackMD](https://hackmd.io) and open [Settings -> API](https://hackmd.io/settings#api).
+2. Under **Create token**, click **Create API token**.
+
+<img src="/api-integrations/hackmd/settings_api_create_token.png" alt="Create API token button on the API tab of HackMD settings"/>
+
+3. Enter a name for the token (for example, `nango`) and click **Create**.
+
+<img src="/api-integrations/hackmd/name_api_token.png" alt="Name this token dialog with the Create button in HackMD"/>
+
+4. Click **Copy token** and store the token somewhere safe. HackMD shows it only once.
+
+<img src="/api-integrations/hackmd/copy_api_token.png" alt="Copy token button in the HackMD new API token dialog"/>
+
+### Step 2: Enter your API token in the Connect UI
+
+1. Open the form where you need to authenticate with HackMD.
+2. Enter your **API Token** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/hackmd/form.png" alt="HackMD connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to HackMD.
