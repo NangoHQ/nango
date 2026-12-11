@@ -111,3 +111,7 @@ export { default as shopmyCredentialsVerification } from './providers/shopmy/cre
 export { default as livesessionCredentialsVerification } from './providers/livesession/credentials-verification.js';
 export { default as optimorouteCredentialsVerification } from './providers/optimoroute/credentials-verification.js';
 export { default as beachDayCredentialsVerification } from './providers/beach-day/credentials-verification.js';
+export { default as cryptolensCredentialsVerification } from './providers/cryptolens/credentials-verification.js';
+export { default as enforcedflowCredentialsVerification } from './providers/enforcedflow/credentials-verification.js';
+export { default as eversignCredentialsVerification } from './providers/eversign/credentials-verification.js';
+export { default as ceramicCredentialsVerification } from './providers/ceramic/credentials-verification.js';
