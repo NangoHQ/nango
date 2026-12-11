@@ -75,8 +75,5 @@ import PreBuiltUseCases from "/snippets/generated/gatherup/PreBuiltUseCases.mdx"
 
 <PreBuiltUseCases />
 
-## API gotchas
-
-- Nango stores the Client ID in the `clientId` connection config field but adds it to no request. Read it from the connection's `connection_config` and send it as the `clientId` query parameter on GET requests, or as the `clientId` field in the JSON body on POST, PUT and DELETE requests.
 
 ---

@@ -20888,30 +20888,26 @@ gatherup:
     display_name: GatherUp
     categories:
         - marketing
-    auth_mode: API_KEY
+    auth_mode: BASIC
     proxy:
         base_url: https://app.gatherup.com/api
         headers:
-            authorization: Bearer ${apiKey}
-        connection_config:
-            clientId: ${connectionConfig.clientId}
+            authorization: Bearer ${credentials.password}
         verification:
             method: GET
             endpoints:
-                - /v2/businesses/get?clientId=${connectionConfig.clientId}&limit=1
+                - /v2/businesses/get?clientId=${credentials.username}&limit=1
     docs: https://nango.dev/docs/api-integrations/gatherup
     docs_connect: https://nango.dev/docs/api-integrations/gatherup/connect
-    connection_config:
-        clientId:
+    credentials:
+        username:
             type: string
             title: Client ID
             description: Your GatherUp API Client ID.
             pattern: '^[A-Za-z0-9]{40}$'
-            example: 4dd2757905c524cbc10877fcb485348c44ef518c
-            order: 1
+            example: 4dd2****************518c
             doc_section: '#step-2-copy-your-bearer-token-and-client-id'
-    credentials:
-        apiKey:
+        password:
             type: string
             title: Bearer Token
             description: Your GatherUp API Bearer Token.
