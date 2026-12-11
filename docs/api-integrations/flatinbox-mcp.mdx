@@ -1,0 +1,102 @@
+---
+title: 'FlatInbox (MCP)'
+sidebarTitle: 'FlatInbox (MCP)'
+description: 'Connect AI tools to FlatInbox business email via the Model Context Protocol (MCP) to search mail and write drafts'
+---
+
+## 🚀 Quickstart
+
+Connect to the FlatInbox MCP server with Nango and call MCP tools in minutes. FlatInbox MCP uses OAuth 2.1 with **dynamic client registration**, so no app registration is required.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+        In Nango ([free signup](https://app.nango.dev)), go to **Integrations** → _Configure New Integration_ → _FlatInbox (MCP)_.
+    </Step>
+    <Step id="authorize-flatinbox-mcp" title="Authorize FlatInbox">
+        Go to **Connections** → _Add Test Connection_ → _Authorize_, then sign in to FlatInbox and approve the connection. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-flatinbox-mcp" title="Call the FlatInbox MCP API">
+        Make your first MCP request (initialize handshake). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+        <Tabs>
+            <Tab title="cURL">
+
+                ```bash
+                curl "https://api.nango.dev/proxy/mcp" \
+                  -X POST \
+                  -H "Authorization: Bearer <NANGO-API-KEY>" \
+                  -H "Provider-Config-Key: <INTEGRATION-ID>" \
+                  -H "Connection-Id: <CONNECTION-ID>" \
+                  -H "Content-Type: application/json" \
+                  -d '{
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "initialize",
+                    "params": {
+                        "protocolVersion": "2025-06-18",
+                        "capabilities": {},
+                        "clientInfo": {
+                            "name": "nango-client",
+                            "version": "1.0.0"
+                        }
+                    }
+                }'
+                ```
+
+            </Tab>
+
+            <Tab title="Node">
+
+                Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+                ```typescript
+                import { Nango } from '@nangohq/node';
+
+                const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+                const res = await nango.post({
+                    endpoint: '/mcp',
+                    providerConfigKey: '<INTEGRATION-ID>',
+                    connectionId: '<CONNECTION-ID>',
+                    body: {
+                        jsonrpc: '2.0',
+                        id: 1,
+                        method: 'initialize',
+                        params: {
+                            protocolVersion: '2025-06-18',
+                            capabilities: {},
+                            clientInfo: {
+                                name: 'nango-client',
+                                version: '1.0.0'
+                            }
+                        }
+                    }
+                });
+
+                console.log(res.data);
+                ```
+            </Tab>
+
+        </Tabs>
+        ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-nango" title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 FlatInbox (MCP) guides
+
+Nango registers its own client with FlatInbox's OAuth server automatically (dynamic client registration), so you do not need to register an MCP application. Create the integration in Nango and sign in with a FlatInbox account. Nango requests three scopes: `mail:read` (search and read mail), `mail:draft` (write drafts, and send them if the person allows it) and `offline_access` (a refresh token).
+
+Things to know before connecting:
+
+- The connection sees what the person who authorized it sees in FlatInbox: every business (FlatInbox's word for a team account) they're a member of, with their own addresses and the team's shared ones, such as `support@`.
+- Tools: `search`, `fetch`, `read_attachment`, `list_mailboxes`, `list_drafts`, `create_draft`, `draft_reply`, `update_draft`, `discard_draft`, `add_attachment`, `remove_attachment` and `send_draft`.
+- Drafts are saved to the person's Drafts in FlatInbox and aren't sent, unless the person allows this connection to send (next point).
+- `send_draft` sends a draft the connection wrote only if the person allowed sending, either on FlatInbox's consent screen or later in _Settings_ → _AI assistants_. Otherwise the tool result has `isError: true`, says why, and the draft stays in Drafts.
+- The server is stateless and returns no `Mcp-Session-Id`, so each request stands on its own.
+
+Official resources: [FlatInbox help: AI assistants](https://flatinbox.com/help/ai-assistants)
+
+---
