@@ -338,6 +338,13 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
                                         onBack();
                                         return;
                                     }
+                                    // Safari sends keyCode 229 for the Enter that confirms IME text; that and a modified Enter aren't picks.
+                                    if (
+                                        e.key === 'Enter' &&
+                                        (e.nativeEvent.isComposing || e.keyCode === 229 || e.shiftKey || e.metaKey || e.ctrlKey || e.altKey)
+                                    ) {
+                                        return;
+                                    }
                                     // Until a server search returns, the rows are the previous search's.
                                     if (e.key === 'Enter' && onSearchChange && loading) {
                                         e.preventDefault();
