@@ -1,20 +1,31 @@
 import * as z from 'zod';
 
 import db from '@nangohq/database';
-import { acceptInvitation, accountService, expirePreviousInvitations, getInvitation, userService, validateInvitation } from '@nangohq/shared';
-import { basePublicUrl, Err, flagHasUsage, nanoid, Ok, report } from '@nangohq/utils';
+import {
+    acceptInvitation,
+    accountService,
+    agentSignupService,
+    expirePreviousInvitations,
+    getInvitation,
+    userService,
+    validateInvitation
+} from '@nangohq/shared';
+import { basePublicUrl, baseUrl, Err, flagHasUsage, nanoid, Ok, report } from '@nangohq/utils';
 
+import { getWorkOSClient } from '../../../../clients/workos.client.js';
 import { envs } from '../../../../env.js';
 import { parseAnalyticsSessionId } from '../../../../middleware/productTracking.middleware.js';
 import { identifyAccountMembership } from '../../../../services/accountAnalytics.service.js';
+import { agentSignupClaimErrors, onAgentSignupClaimed } from '../../../../utils/agentSignupClaim.js';
 import { linkNewTeamToBilling } from '../../../../utils/billing.js';
 import { isDisposableEmail } from '../../../../utils/disposableEmail.js';
+import { getNewUserEmailError } from '../../../../utils/newUser.js';
 import { signupAcquisitionSchema } from '../../../../utils/signupAcquisition.js';
 import { signupAdvertisingFromRequest } from '../../../../utils/signupAdvertising.js';
 import { loginOrStartPendingMfa } from '../mfa/login.js';
 import { isOAuthConsentReturnTo, safeReturnTo } from '../returnTo.js';
 
-import type { DBInvitation, DBTeam, Result, SignupAcquisition } from '@nangohq/types';
+import type { DBInvitation, DBTeam, DBUser, Result, SignupAcquisition } from '@nangohq/types';
 import type { User, WorkOS } from '@workos-inc/node';
 import type { Request, Response } from 'express';
 
@@ -44,6 +55,7 @@ interface ManagedAuthVerificationRequiredError {
 }
 
 export interface InviteAccountState {
+    agentSignupClaim?: true | undefined;
     token?: string | undefined;
     returnTo?: string | undefined;
     acquisition?: SignupAcquisition | undefined;
@@ -60,7 +72,8 @@ function encodeBoundedState(state: InviteAccountState): string {
 
 export function encodeManagedAuthState(state: InviteAccountState): string {
     const continuation: InviteAccountState = {};
-    if (state.token) continuation.token = state.token;
+    if (state.agentSignupClaim) continuation.agentSignupClaim = true;
+    else if (state.token) continuation.token = state.token;
     else if (state.returnTo) continuation.returnTo = state.returnTo;
     if (state.analyticsSessionId) continuation.analyticsSessionId = state.analyticsSessionId;
 
@@ -70,6 +83,15 @@ export function encodeManagedAuthState(state: InviteAccountState): string {
     }
     // Optional analytics must never displace the signup continuation.
     return encodeBoundedState(continuation);
+}
+
+export function getManagedAuthorizationUrl(provider: 'GoogleOAuth', state: InviteAccountState): string {
+    return getWorkOSClient().userManagement.getAuthorizationUrl({
+        clientId: process.env['WORKOS_CLIENT_ID'] || '',
+        provider,
+        redirectUri: `${baseUrl}/api/v1/login/callback`,
+        state: encodeManagedAuthState(state)
+    });
 }
 
 export function parseManagedAuthState(state: string): InviteAccountState | null {
@@ -82,7 +104,8 @@ export function parseManagedAuthState(state: string): InviteAccountState | null 
         if (candidate['returnTo'] !== undefined && typeof candidate['returnTo'] !== 'string') return null;
 
         const result: InviteAccountState = {};
-        if (typeof candidate['token'] === 'string') result.token = candidate['token'];
+        if (candidate['agentSignupClaim'] === true) result.agentSignupClaim = true;
+        else if (typeof candidate['token'] === 'string') result.token = candidate['token'];
         else if (typeof candidate['returnTo'] === 'string') result.returnTo = safeReturnTo(candidate['returnTo']);
         const acquisition = signupAcquisitionSchema.parse(candidate['acquisition']);
         if (acquisition) result.acquisition = acquisition;
@@ -179,30 +202,26 @@ export async function finalizeManagedAuthentication({
 
     let isNewTeam = true;
     let isNewUser = false;
-    let user = await userService.getUserByEmail(authorizedUser.email);
+    let user: DBUser | null;
+    if (state?.agentSignupClaim) {
+        user = await claimAgentSignupWithManagedUser({ req, res, authorizedUser, acquisition: state.acquisition, responseMode });
+        if (!user) {
+            return;
+        }
+        isNewUser = true;
+    } else {
+        user = await userService.getUserByEmail(authorizedUser.email);
+    }
     // Google identifies the user at this point. An OAuth consent request may only continue for an
     // existing Nango user, so stop before the normal managed-auth flow creates an account.
     if (!user && isOAuthConsentReturnTo(state?.returnTo)) {
-        clearManagedAuthEmailVerification(req);
-        req.audit = { ...req.audit, managedSignup: false };
-
-        const signinUrl = new URL('/signin', basePublicUrl);
-        signinUrl.searchParams.set('error', 'oauth_signup_not_allowed');
-        signinUrl.searchParams.set('next', state.returnTo);
-        respondWithSuccess(res, signinUrl.href, responseMode);
+        refuseManagedAuthentication(req, res, responseMode, { error: 'oauth_signup_not_allowed', next: state.returnTo });
         return;
     }
     if (!user) {
         isNewUser = true;
         let account: DBTeam;
-        const sanitize = (s: string | null | undefined) => (s && s !== 'null' ? s : '');
-        let name =
-            authorizedUser.firstName || authorizedUser.lastName
-                ? `${sanitize(authorizedUser.firstName)} ${sanitize(authorizedUser.lastName)}`.trim()
-                : authorizedUser.email.split('@')[0];
-        if (!name) {
-            name = nanoid();
-        }
+        const name = managedUserName(authorizedUser);
 
         if (invitation) {
             // Invitation takes priority over org membership — user joins the invited team
@@ -219,12 +238,7 @@ export async function finalizeManagedAuthentication({
                     return;
                 }
 
-                clearManagedAuthEmailVerification(req);
-                req.audit = { ...req.audit, managedSignup: false };
-
-                const signinUrl = new URL('/signin', basePublicUrl);
-                signinUrl.searchParams.set('error', 'sso_organization_not_linked');
-                respondWithSuccess(res, signinUrl.href, responseMode);
+                refuseManagedAuthentication(req, res, responseMode, { error: 'sso_organization_not_linked' });
                 return;
             }
 
@@ -238,15 +252,7 @@ export async function finalizeManagedAuthentication({
             }
 
             if (isDisposableEmail(authorizedUser.email)) {
-                clearManagedAuthEmailVerification(req);
-                req.audit = { ...req.audit, managedSignup: false };
-
-                const signinUrl = new URL('/signin', basePublicUrl);
-                signinUrl.searchParams.set('error', 'disposable_email');
-                if (state?.returnTo) {
-                    signinUrl.searchParams.set('next', state.returnTo);
-                }
-                respondWithSuccess(res, signinUrl.href, responseMode);
+                refuseManagedAuthentication(req, res, responseMode, { error: 'disposable_email', next: state?.returnTo });
                 return;
             }
 
@@ -320,6 +326,79 @@ export async function finalizeManagedAuthentication({
     req.audit = { ...req.audit, managedSignup: isNewUser };
 
     respondWithSuccess(res, `${basePublicUrl}${destination}`, responseMode);
+}
+
+async function claimAgentSignupWithManagedUser({
+    req,
+    res,
+    authorizedUser,
+    acquisition,
+    responseMode
+}: {
+    req: Request;
+    res: Response;
+    authorizedUser: User;
+    acquisition: SignupAcquisition | undefined;
+    responseMode: 'json' | 'redirect';
+}): Promise<DBUser | null> {
+    const claimTokenHash = req.session.agentSignupClaimTokenHash;
+    delete req.session.agentSignupClaimTokenHash;
+    // The claim page keeps the token, so the user can retry from there.
+    const refuseClaim = (error: string) => refuseManagedAuthentication(req, res, responseMode, { path: '/claim/error', error });
+
+    if (!claimTokenHash) {
+        refuseClaim('claim_session_expired');
+        return null;
+    }
+
+    const emailError = await getNewUserEmailError(authorizedUser.email, { rejectDisposable: true });
+    if (emailError) {
+        refuseClaim(emailError.error.code);
+        return null;
+    }
+
+    const claimed = await agentSignupService.claimAgentSignupWithNewUser(db.knex, {
+        claimTokenHash,
+        user: { email: authorizedUser.email, name: managedUserName(authorizedUser), email_verified: true, role: envs.DEFAULT_USER_ROLE }
+    });
+    if (claimed.isErr()) {
+        if (claimed.error instanceof agentSignupService.AgentSignupClaimError) {
+            refuseClaim(agentSignupClaimErrors[claimed.error.reason].error.code);
+            return null;
+        }
+        report(claimed.error);
+        res.status(500).send({ error: { code: 'error_creating_user', message: 'There was a problem creating the user. Please reach out to support.' } });
+        return null;
+    }
+
+    await onAgentSignupClaimed(req, { claimed: claimed.value, method: 'google', acquisition });
+    return claimed.value.user;
+}
+
+function managedUserName(authorizedUser: User): string {
+    const sanitize = (s: string | null | undefined) => (s && s !== 'null' ? s : '');
+    const name =
+        authorizedUser.firstName || authorizedUser.lastName
+            ? `${sanitize(authorizedUser.firstName)} ${sanitize(authorizedUser.lastName)}`.trim()
+            : authorizedUser.email.split('@')[0];
+    return name || nanoid();
+}
+
+function refuseManagedAuthentication(
+    req: Request,
+    res: Response,
+    responseMode: 'json' | 'redirect',
+    { path = '/signin', error, next }: { path?: string; error: string; next?: string | undefined }
+): void {
+    clearManagedAuthEmailVerification(req);
+    req.audit = { ...req.audit, managedSignup: false };
+
+    const url = new URL(path, basePublicUrl);
+    url.searchParams.set('error', error);
+    if (next) {
+        url.searchParams.set('next', next);
+    }
+    respondWithSuccess(res, url.href, responseMode);
 }
 
 const workosOrganizationSchema = z.object({ external_id: z.string().uuid().nullish() });

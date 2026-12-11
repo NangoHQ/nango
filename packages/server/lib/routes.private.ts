@@ -48,6 +48,7 @@ import { postAgentGettingStartedDismiss } from './controllers/v1/agentGettingSta
 import { postAgentGettingStartedRestart } from './controllers/v1/agentGettingStarted/postAgentGettingStartedRestart.js';
 import { postAgentPlaygroundChat } from './controllers/v1/agentPlayground/postChat.js';
 import { postAgentSignupClaim } from './controllers/v1/agentSignup/postClaim.js';
+import { postAgentSignupClaimGoogle } from './controllers/v1/agentSignup/postClaimGoogle.js';
 import { postAgentSignupClaimInfo } from './controllers/v1/agentSignup/postClaimInfo.js';
 import { getAuditTrail } from './controllers/v1/audit-trail/getAuditTrail.js';
 import { getAuditTrailExport } from './controllers/v1/audit-trail/getAuditTrailExport.js';
@@ -270,6 +271,7 @@ if (flagHasManagedAuth) {
     web.route('/account/managed/verification').get(rateLimiterMiddleware, getManagedEmailVerification);
     web.route('/account/managed/verification').post(rateLimiterMiddleware, auditAuthManagedVerification, postManagedEmailVerification);
     web.route('/account/managed/callback').get(rateLimiterMiddleware, auditAuthManagedCallback, getManagedCallback);
+    web.route('/agent-signup/claim/google').post(rateLimiterMiddleware, postAgentSignupClaimGoogle);
     // TODO: drop this one
     web.route('/login/callback').get(rateLimiterMiddleware, auditAuthManagedCallback, getManagedCallback);
 }

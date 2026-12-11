@@ -61,6 +61,7 @@ declare module 'express-session' {
             pendingAuthenticationToken: string;
             state?: string | undefined;
         };
+        agentSignupClaimTokenHash?: string;
         pendingMfaLogin?: {
             userId: number;
             returnTo: string;
