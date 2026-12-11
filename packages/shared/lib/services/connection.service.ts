@@ -499,7 +499,7 @@ export class ConnectionService {
                         updated_at: new Date(),
                         connection_config: connectionConfig || storedConnection.connection_config,
                         webhook_url_override: webhookUrlOverride !== undefined ? webhookUrlOverride : (storedConnection.webhook_url_override ?? null),
-                        metadata: metadata || storedConnection.metadata || null,
+                        ...(metadata && { metadata }),
                         credentials_expires_at: expiresAt,
                         last_refresh_success: new Date(),
                         last_refresh_failure: null,

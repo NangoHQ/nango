@@ -127,6 +127,33 @@ describe('Connection service integration tests', () => {
 
             await expect(connectionCreation).resolves.toHaveLength(1);
         });
+
+        it('keeps a metadata update committed while it reconnects', async () => {
+            const env = await createEnvironmentSeed();
+            const config = await createConfigSeed(env, `unauth-md-${Math.random().toString(36).slice(2, 10)}`, 'unauthenticated');
+            const connectionId = `conn-md-${Math.random().toString(36).slice(2, 10)}`;
+            const [created] = await connectionService.upsertUnauthConnection({
+                connectionId,
+                providerConfigKey: config.unique_key,
+                metadata: { v: 'before' },
+                environment: env
+            });
+
+            const checkIfConnectionExists = connectionService.checkIfConnectionExists.bind(connectionService);
+            const spy = vi.spyOn(connectionService, 'checkIfConnectionExists').mockImplementation(async (...args) => {
+                const existing = await checkIfConnectionExists(...args);
+                await connectionService.replaceMetadata([created!.connection.id], { v: 'concurrent' }, db.knex);
+                return existing;
+            });
+            try {
+                await connectionService.upsertUnauthConnection({ connectionId, providerConfigKey: config.unique_key, environment: env });
+            } finally {
+                spy.mockRestore();
+            }
+
+            const res = await connectionService.getConnection(connectionId, config.unique_key, env.id);
+            expect(res.response!.metadata).toEqual({ v: 'concurrent' });
+        });
     });
 
     describe('Metadata simple operations', () => {
