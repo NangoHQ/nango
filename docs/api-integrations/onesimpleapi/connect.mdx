@@ -1,0 +1,39 @@
+---
+title: 'OneSimpleAPI - How do I link my account?'
+sidebarTitle: 'OneSimpleAPI'
+---
+
+## Overview
+
+To authenticate with OneSimpleAPI, you need:
+
+1. **API Key** - A OneSimpleAPI API key that lets Nango call the OneSimpleAPI API on behalf of your account.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A OneSimpleAPI account with a verified email. You can [create one](https://onesimpleapi.com/register) on the free trial (100 free requests, no credit card required).
+
+### Step 1: Create an API key
+
+1. Log in to [OneSimpleAPI](https://onesimpleapi.com/login) and open [API keys & connected apps](https://onesimpleapi.com/user/api-tokens).
+2. Under **Create API Token**, enter a **Name** (for example, `nango`).
+3. Under **Permissions**, choose the APIs the key can use. All are selected by default; PDF Generator and PDF Signing are separate permissions.
+4. Click **Create**.
+
+<img src="/api-integrations/onesimpleapi/create_api_token.png" alt="Create API Token form with a name, the Permissions checkboxes and the Create button on the OneSimpleAPI API keys page"/>
+
+5. Copy the key from the **API Token** dialog, then click **Close**. OneSimpleAPI shows it only once.
+
+<img src="/api-integrations/onesimpleapi/api_token_created.png" alt="OneSimpleAPI API Token dialog showing the new key once, with a Close button"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with OneSimpleAPI.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/onesimpleapi/form.png" alt="OneSimpleAPI connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to OneSimpleAPI.
