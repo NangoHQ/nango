@@ -44214,13 +44214,13 @@ transcriptfetch:
         - dev-tools
     auth_mode: API_KEY
     proxy:
-        base_url: https://transcriptfetch.com/api/v2
+        base_url: https://transcriptfetch.com
         headers:
             authorization: Bearer ${apiKey}
         verification:
             method: GET
             endpoints:
-                - /me
+                - /api/v2/me
     docs: https://nango.dev/docs/api-integrations/transcriptfetch
     docs_connect: https://nango.dev/docs/api-integrations/transcriptfetch/connect
     credentials:
