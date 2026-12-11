@@ -254,6 +254,34 @@ describe('Connection service integration tests', () => {
             expect((second.response!.connection_config as Record<string, unknown>)['onlyInConfig']).toBe('updated');
             expect((second.response!.connection_config as Record<string, unknown>)['extraConfig']).toBe('y');
         });
+
+        it('on conflict merge should leave the stored metadata untouched when none is passed', async () => {
+            const env = await createEnvironmentSeed();
+            const config = (await createConfigSeed(env, `openai-md-${Math.random().toString(36).slice(2, 10)}`, 'openai')) as ProviderConfig;
+            const connectionId = `conn-md-${Math.random().toString(36).slice(2, 10)}`;
+            const credentials = { type: 'API_KEY' as const, apiKey: 'sk-test-import-key' };
+
+            const [created] = await connectionService.upsertAuthConnection({
+                connectionId,
+                providerConfigKey: config.unique_key,
+                credentials,
+                metadata: { customer: 'acme' },
+                config,
+                environment: env
+            });
+            await connectionService.replaceMetadata([created!.connection.id], { customer: 'updated' }, db.knex);
+
+            await connectionService.upsertAuthConnection({
+                connectionId,
+                providerConfigKey: config.unique_key,
+                credentials: { ...credentials, apiKey: 'sk-test-rotated' },
+                config,
+                environment: env
+            });
+
+            const res = await connectionService.getConnection(connectionId, config.unique_key, env.id);
+            expect(res.response!.metadata).toEqual({ customer: 'updated' });
+        });
     });
 
     describe('getWebhookUrlOverridesByConnectionIds', () => {

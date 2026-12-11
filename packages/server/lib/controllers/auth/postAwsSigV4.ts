@@ -156,7 +156,7 @@ export const postPublicAwsSigV4Authorization = asyncWrapperWithEnvironment<PostP
         // to settings.defaultRegion and silently overwrite the customer's original region,
         // changing the SigV4 signing region and proxy endpoint.
         let existingConnectionConfig: Record<string, unknown> | null = null;
-        let metadata: Metadata = {};
+        let metadata: Metadata | undefined = {};
         if (isConnectSession && connectSession.connectionId) {
             const existing = await connectionService.getConnectionById(connectSession.connectionId);
             if (!existing) {
@@ -167,7 +167,7 @@ export const postPublicAwsSigV4Authorization = asyncWrapperWithEnvironment<PostP
             }
             connectionId = existing.connection_id;
             existingConnectionConfig = existing.connection_config ?? null;
-            metadata = existing.metadata ?? {};
+            metadata = undefined;
         } else {
             // Non-connect-session reconnect path: look up by connection_id + integration key.
             const existingResult = await connectionService.getConnection(connectionId, providerConfigKey, environment.id);

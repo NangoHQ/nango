@@ -394,7 +394,8 @@ export class ConnectionService {
         connectionConfig?: ConnectionConfig;
         webhookUrlOverride?: string | null | undefined;
         config: ProviderConfig;
-        metadata?: Metadata | null;
+        /** Leave undefined to keep the stored metadata of an existing connection */
+        metadata?: Metadata | null | undefined;
         environment: DBEnvironment;
         tags?: Tags | undefined;
     }): Promise<ConnectionUpsertResponse[]> {
@@ -446,7 +447,7 @@ export class ConnectionService {
                     connection_config: encryptedConnection.connection_config,
                     webhook_url_override: encryptedConnection.webhook_url_override,
                     environment_id: encryptedConnection.environment_id,
-                    metadata: encryptedConnection.metadata,
+                    ...(metadata !== undefined && { metadata: encryptedConnection.metadata }),
                     credentials_expires_at: encryptedConnection.credentials_expires_at,
                     last_refresh_success: encryptedConnection.last_refresh_success,
                     last_refresh_failure: encryptedConnection.last_refresh_failure,
