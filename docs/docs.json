@@ -1071,7 +1071,6 @@
               "api-integrations/cloudflare-browser-rendering",
               "api-integrations/cloudflare-mcp",
               "api-integrations/cloudflare-oauth",
-              "api-integrations/cloudflare-oauth/how-to-register-your-own-cloudflare-oauth-api-oauth-app",
               "api-integrations/cloudinary",
               "api-integrations/cloudlayer",
               "api-integrations/cloudpress",

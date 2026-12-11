@@ -20847,12 +20847,11 @@ giphy:
 
 google-mail-mcp:
     display_name: Gmail (MCP)
-    nango_managed_app: true
     categories:
         - popular
         - communication
         - mcp
-    alias: google-mail
+    alias: google
     mcp_endpoint: /v1
     proxy:
         base_url: https://gmailmcp.googleapis.com/mcp
@@ -24966,7 +24965,7 @@ ipinfo:
             type: string
             title: API Token
             description: Your IPinfo API token.
-            pattern: '^[0-9a-f]{14}$'
+            pattern: '^[A-Za-z0-9]{14}$'
             example: 7c2e******b9d4
             doc_section: '#step-1-copy-your-api-token'
 

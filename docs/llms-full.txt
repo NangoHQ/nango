@@ -1102,7 +1102,7 @@ We add more OAuth apps every week. If an API you need is missing, please contact
 
 <a id="apis-with-a-nango-managed-oauth-app"></a>
 
-<Accordion title="List of APIs with a Nango-managed OAuth app (99)">
+<Accordion title="List of APIs with a Nango-managed OAuth app (98)">
 - [Acuity Scheduling](/api-integrations/acuity-scheduling)
 - [Airtable](/api-integrations/airtable)
 - [Asana](/api-integrations/asana)
@@ -1126,7 +1126,6 @@ We add more OAuth apps every week. If an API you need is missing, please contact
 - [GitHub (User OAuth)](/api-integrations/github)
 - [GitLab](/api-integrations/gitlab)
 - [Gmail](/api-integrations/google-mail)
-- [Gmail (MCP)](/api-integrations/google-mail-mcp)
 - [Google Ads](/api-integrations/google-ads)
 - [Google BigQuery](/api-integrations/google-bigquery)
 - [Google Calendar](/api-integrations/google-calendar)
@@ -16564,7 +16563,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `google-gemini` | Google Gemini | API_KEY | [docs](https://nango.dev/docs/api-integrations/google-gemini.md) | [connect](https://nango.dev/docs/api-integrations/google-gemini/connect.md) |  | productivity, dev-tools |
 | `google-health` | Google Health | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/google-health.md) |  | [setup](https://nango.dev/docs/api-integrations/google-health/how-to-register-your-own-google-health-api-oauth-app.md) | sports |
 | `google-mail` | Gmail | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/google-mail.md) |  | [setup](https://nango.dev/docs/api-integrations/google-mail/how-to-register-your-own-gmail-api-oauth-app.md) | popular, productivity |
-| `google-mail-mcp` | Gmail (MCP) |  | [docs](https://nango.dev/docs/api-integrations/google-mail-mcp.md) |  | [setup](https://nango.dev/docs/api-integrations/google-mail-mcp/how-to-register-your-own-google-mail-mcp-api-oauth-app.md) | popular, communication, mcp |
+| `google-mail-mcp` | Gmail (MCP) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/google-mail-mcp.md) |  | [setup](https://nango.dev/docs/api-integrations/google-mail-mcp/how-to-register-your-own-google-mail-mcp-api-oauth-app.md) | popular, communication, mcp |
 | `google-maps` | Google Maps | API_KEY | [docs](https://nango.dev/docs/api-integrations/google-maps.md) | [connect](https://nango.dev/docs/api-integrations/google-maps/connect.md) |  | productivity |
 | `google-meet` | Google Meet | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/google-meet.md) |  | [setup](https://nango.dev/docs/api-integrations/google-meet/how-to-register-your-own-google-meet-api-oauth-app.md) | communication, productivity |
 | `google-play` | Google Play | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/google-play.md) |  |  | dev-tools |

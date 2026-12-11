@@ -31,6 +31,11 @@ export default async function execute(nango: Nango) {
         throw new Error('Unexpected response from the NamSor API');
     }
 
+    // Only a documented APIKeyOut body proves the key was read (an empty or unrelated object does not)
+    if (typeof body.disabled !== 'boolean' && typeof body.apiKey !== 'string' && typeof body.api_key !== 'string' && typeof body.userId !== 'string') {
+        throw new Error('Unexpected response from the NamSor API');
+    }
+
     if (body.disabled === true) {
         throw new Error('Invalid credentials');
     }
