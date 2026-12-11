@@ -1,0 +1,20 @@
+---
+title: 'WorldRouter'
+sidebarTitle: 'WorldRouter'
+description: 'Integrate your application with the WorldRouter API'
+---
+
+## Quickstart
+
+1. In Nango, go to **Integrations**, select **Configure New Integration**, and choose **WorldRouter**.
+2. In **Connections**, add a test connection and [authorize it with a WorldRouter API key](/api-integrations/worldrouter/connect).
+3. Use the Nango proxy to list the models available to the connected account. Replace the placeholders with your Nango environment API key, integration ID, and connection ID:
+
+```bash
+curl "https://api.nango.dev/proxy/v1/models" \
+  -H "Authorization: Bearer <NANGO-API-KEY>" \
+  -H "Provider-Config-Key: <INTEGRATION-ID>" \
+  -H "Connection-Id: <CONNECTION-ID>"
+```
+
+Official docs: [WorldRouter API documentation](https://www.worldrouter.ai/docs).
