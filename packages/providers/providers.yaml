@@ -2162,6 +2162,39 @@ apple-maps:
             pattern: '^[A-Za-z0-9]{10}$'
             doc_section: '#step-3-find-your-team-id'
 
+archera:
+    display_name: Archera
+    categories:
+        - analytics
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.archera.ai
+        headers:
+            x-api-key: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/orgs
+        connection_config:
+            orgId: ${connectionConfig.orgId}
+    post_connection_script: archeraPostConnection
+    docs: https://nango.dev/docs/api-integrations/archera
+    docs_connect: https://nango.dev/docs/api-integrations/archera/connect
+    connection_config:
+        orgId:
+            type: string
+            title: Organization ID
+            description: Your Archera organization ID.
+            format: uuid
+            example: a40f5d1f-d889-42e9-94ea-b9b33585fc6b
+            automated: true
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Archera API key.
+            doc_section: '#step-1-create-an-api-key'
+
 arcmira:
     display_name: Arcmira
     categories:
@@ -5333,6 +5366,29 @@ axiscare:
             title: API Token
             description: An API token created in your AxisCare account.
             doc_section: '#step-2-get-an-api-token'
+
+axonaut:
+    display_name: Axonaut
+    categories:
+        - erp
+        - invoicing
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://axonaut.com
+        headers:
+            userapikey: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/v2/me
+    docs: https://nango.dev/docs/api-integrations/axonaut
+    docs_connect: https://nango.dev/docs/api-integrations/axonaut/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Axonaut API v2 key.
+            doc_section: '#step-1-find-your-api-key'
 
 ayrshare:
     display_name: Ayrshare
@@ -10334,6 +10390,52 @@ clio:
             order: 1
             doc_section: '#step-1-finding-your-hostname'
 
+cloudability:
+    display_name: Cloudability
+    categories:
+        - analytics
+    auth_mode: BASIC
+    proxy:
+        base_url: https://${connectionConfig.region}
+        headers:
+            accept: application/json
+        verification:
+            method: GET
+            endpoints:
+                - /v3/vendors
+    docs: https://nango.dev/docs/api-integrations/cloudability
+    docs_connect: https://nango.dev/docs/api-integrations/cloudability/connect
+    connection_config:
+        region:
+            type: string
+            title: Region
+            description: The Cloudability API host for your region.
+            format: hostname
+            enum:
+                - api.cloudability.com
+                - api-eu.cloudability.com
+                - api-au.cloudability.com
+                - api-me.cloudability.com
+                - api-ca.cloudability.com
+                - api-in.cloudability.com
+                - api-jp.cloudability.com
+                - api-sg.cloudability.com
+            order: 1
+            doc_section: '#step-1-choose-your-region'
+    credentials:
+        username:
+            type: string
+            title: API Key
+            description: Your Cloudability API key.
+            secret: true
+            doc_section: '#step-2-get-your-api-key'
+        password:
+            type: string
+            title: ''
+            description: ''
+            default_value: ''
+            hidden: true
+
 cloudbeds:
     display_name: Cloudbeds
     categories:
@@ -10500,6 +10602,28 @@ cloudflare-browser-rendering:
             pattern: '^(cfut_|cfat_)?[A-Za-z0-9_-]{40,}$'
             example: cfut_Xq7m****************************************2Lp9
             doc_section: '#step-1-create-an-api-token'
+
+cloudflare-oauth:
+    display_name: Cloudflare (OAuth)
+    categories:
+        - dev-tools
+    auth_mode: OAUTH2
+    authorization_url: https://dash.cloudflare.com/oauth2/auth
+    token_url: https://dash.cloudflare.com/oauth2/token
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    default_scopes:
+        - offline_access
+        - account-settings.read
+    proxy:
+        base_url: https://api.cloudflare.com/client
+        retry:
+            after:
+                - 'retry-after'
+    docs: https://nango.dev/docs/api-integrations/cloudflare-oauth
+    setup_guide_url: https://nango.dev/docs/api-integrations/cloudflare-oauth/how-to-register-your-own-cloudflare-oauth-api-oauth-app
 
 cloudinary:
     display_name: Cloudinary
@@ -13933,6 +14057,30 @@ dialpad-wfm:
             secret: true
             doc_section: '#step-1-obtain-your-access-token'
 
+didit:
+    display_name: Didit
+    categories:
+        - other
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://verification.didit.me
+        headers:
+            x-api-key: ${apiKey}
+        retry:
+            at:
+                - 'x-ratelimit-reset'
+            remaining: 'x-ratelimit-remaining'
+    credentials_verification_script: diditCredentialsVerification
+    docs: https://nango.dev/docs/api-integrations/didit
+    docs_connect: https://nango.dev/docs/api-integrations/didit/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Didit live or sandbox API key.
+            example: sk_live_Rq4T****************x9Kb
+            doc_section: '#step-1-create-an-api-key'
+
 diffbot:
     display_name: Diffbot
     categories:
@@ -15838,6 +15986,33 @@ eagle-doc:
             pattern: '^APIB?-[A-Za-z0-9-]+$'
             example: API-3f9a*****************************************************c2e1
             doc_section: '#step-1-get-your-api-key'
+
+echtpost:
+    display_name: EchtPost
+    categories:
+        - marketing
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.echtpost.de
+        headers:
+            x-api-key: ${apiKey}
+        retry:
+            after:
+                - 'retry-after'
+        verification:
+            method: GET
+            endpoints:
+                - /v2/me
+    docs: https://nango.dev/docs/api-integrations/echtpost
+    docs_connect: https://nango.dev/docs/api-integrations/echtpost/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your EchtPost API key (live or sandbox).
+            pattern: '^ep_(live|test)_[A-Za-z0-9_-]+$'
+            example: ep_live_Xq7m****************Rk2P
+            doc_section: '#step-1-create-an-api-key'
 
 elasticsearch:
     display_name: Elasticsearch
@@ -20297,6 +20472,34 @@ gebruder-weiss:
         base_url: https://my.api.gw-world.com
     docs: https://nango.dev/docs/api-integrations/gebruder-weiss
 
+geekflare:
+    display_name: Geekflare
+    categories:
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.geekflare.com
+        headers:
+            x-api-key: ${apiKey}
+        retry:
+            after:
+                - 'x-geekflare-ratelimit-reset'
+            remaining: 'x-geekflare-ratelimit-remaining-second'
+        verification:
+            method: GET
+            endpoints:
+                - /crawl?limit=1
+    docs: https://nango.dev/docs/api-integrations/geekflare
+    docs_connect: https://nango.dev/docs/api-integrations/geekflare/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Geekflare API key.
+            pattern: '^[A-Za-z0-9_-]{32}$'
+            example: k7Qm****************Zp3d
+            doc_section: '#step-1-copy-your-api-key'
+
 gender-api:
     display_name: Gender API
     categories:
@@ -20642,6 +20845,58 @@ giphy:
             example: Xq7L************************9mTz
             doc_section: '#step-1-create-an-api-key'
 
+google-mail-mcp:
+    display_name: Gmail (MCP)
+    nango_managed_app: true
+    categories:
+        - popular
+        - communication
+        - mcp
+    alias: google-mail
+    mcp_endpoint: /v1
+    proxy:
+        base_url: https://gmailmcp.googleapis.com/mcp
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/google-mail-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/google-mail-mcp/how-to-register-your-own-google-mail-mcp-api-oauth-app
+
+gradium:
+    display_name: Gradium
+    categories:
+        - other
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://${connectionConfig.region}/api
+        headers:
+            x-api-key: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /voices/?limit=1
+    docs: https://nango.dev/docs/api-integrations/gradium
+    docs_connect: https://nango.dev/docs/api-integrations/gradium/connect
+    connection_config:
+        region:
+            type: string
+            title: Region
+            description: The Gradium API host for your data residency.
+            format: hostname
+            enum:
+                - api.gradium.ai
+                - eu.api.gradium.ai
+                - us.api.gradium.ai
+            order: 1
+            doc_section: '#step-1-choose-your-region'
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Gradium API key.
+            example: gsk_3b9e****************c71a
+            pattern: '^gsk_[0-9a-f]{64}$'
+            doc_section: '#step-2-create-an-api-key'
+
 grafana-cloud-mcp:
     display_name: Grafana Cloud MCP
     categories:
@@ -20770,6 +21025,38 @@ granola-mcp:
             accept: application/json,text/event-stream
         base_url: https://mcp.granola.ai
     docs: https://nango.dev/docs/api-integrations/granola-mcp
+
+greminders:
+    display_name: gReminders
+    categories:
+        - productivity
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.greminders.com
+        headers:
+            x-greminders-api-key: ${apiKey}
+            x-greminders-impersonation-id: ${connectionConfig.userId}
+        verification:
+            method: GET
+            endpoints:
+                - /users/me
+    docs: https://nango.dev/docs/api-integrations/greminders
+    docs_connect: https://nango.dev/docs/api-integrations/greminders/connect
+    connection_config:
+        userId:
+            type: string
+            title: User ID
+            description: UUID of the GRworks user to act as.
+            example: 77f2bedf-48b4-4e98-af45-8c1185158ce6
+            format: uuid
+            order: 1
+            doc_section: '#step-2-find-your-user-id'
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your GRworks Enterprise Integration API key.
+            doc_section: '#step-1-create-an-api-key'
 
 gtmetrix:
     display_name: GTmetrix
@@ -23142,6 +23429,33 @@ hive:
     docs: https://nango.dev/docs/api-integrations/hive
     setup_guide_url: https://nango.dev/docs/api-integrations/hive/how-to-register-your-own-hive-api-oauth-app
 
+hjarni:
+    display_name: Hjarni
+    categories:
+        - knowledge-base
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://hjarni.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/v1/me
+        retry:
+            after:
+                - 'retry-after'
+    docs: https://nango.dev/docs/api-integrations/hjarni
+    docs_connect: https://nango.dev/docs/api-integrations/hjarni/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Token
+            description: A full-access or agent token from Settings > Connections.
+            pattern: '^[A-Za-z0-9_-]{43}$'
+            example: Xq7v****************K2pD
+            doc_section: '#step-1-create-an-api-token'
+
 holded:
     display_name: Holded
     categories:
@@ -23837,6 +24151,27 @@ ideal-postcodes:
             example: ak_Q7mR*********************x2Lp
             doc_section: '#step-1-copy-your-api-key'
 
+ilert:
+    display_name: iLert
+    categories:
+        - support
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.ilert.com/api
+        headers:
+            authorization: Bearer ${apiKey}
+    credentials_verification_script: ilertCredentialsVerification
+    docs: https://nango.dev/docs/api-integrations/ilert
+    docs_connect: https://nango.dev/docs/api-integrations/ilert/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: The API key from your iLert API keys page, without the Bearer prefix
+            pattern: '^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*$'
+            example: eyJr7Kq2****************Vx3d
+            doc_section: '#step-1-create-an-api-key'
+
 ilovepdf:
     display_name: iLovePDF
     categories:
@@ -23876,6 +24211,30 @@ ilovepdf:
             pattern: '^secret_key_[0-9a-f]{32}_[A-Za-z0-9]{37}$'
             example: secret_key_3b7e****************Zp2m
             doc_section: '#step-1-copy-your-project-public-and-secret-keys'
+
+imagerouter:
+    display_name: ImageRouter
+    categories:
+        - other
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.imagerouter.io
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: POST
+            endpoints:
+                - /v1/auth/test
+    docs: https://nango.dev/docs/api-integrations/imagerouter
+    docs_connect: https://nango.dev/docs/api-integrations/imagerouter/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your ImageRouter API key (a normal key, not a management key).
+            pattern: '^[0-9a-f]{64}$'
+            example: 9c1e****************7b2a
+            doc_section: '#step-1-create-an-api-key'
 
 imanage:
     display_name: iManage Work
@@ -24475,6 +24834,59 @@ ids-fulfillment:
             example: f3a92c1b-****-****-****-7d84c6e21093
             doc_section: '#step-1-finding-your-api-key-warehouse-and-customer-number'
 
+instatus:
+    display_name: Instatus
+    categories:
+        - support
+        - analytics
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.instatus.com
+        headers:
+            authorization: Bearer ${apiKey}
+            content-type: application/json
+        verification:
+            method: GET
+            endpoints:
+                - /v1/user
+    docs: https://nango.dev/docs/api-integrations/instatus
+    docs_connect: https://nango.dev/docs/api-integrations/instatus/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: An Instatus API key from the Developer page.
+            pattern: '^inst_sk_[A-Za-z0-9]+$'
+            example: inst_sk_Q7mK****************w2Zp
+            doc_section: '#step-1-create-an-api-key'
+
+inworld-ai:
+    display_name: Inworld AI
+    categories:
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.inworld.ai
+        headers:
+            authorization: Basic ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /voices/v1/voices?pageSize=1
+        retry:
+            after:
+                - 'retry-after'
+    docs: https://nango.dev/docs/api-integrations/inworld-ai
+    docs_connect: https://nango.dev/docs/api-integrations/inworld-ai/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: The complete Base64 credential copied from Inworld Portal.
+            pattern: '^[A-Za-z0-9+/]{74}==$'
+            example: Zk9p****************XQ==
+            doc_section: '#step-1-create-an-api-key'
+
 ipdata-co:
     display_name: ipdata
     categories:
@@ -24533,6 +24945,30 @@ ipgeolocation:
             pattern: '^[A-Za-z0-9]+$'
             example: 5h8r************************t2w6
             doc_section: '#step-1-copy-your-api-key'
+
+ipinfo:
+    display_name: IPinfo
+    categories:
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.ipinfo.io
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /lite/me
+    docs: https://nango.dev/docs/api-integrations/ipinfo
+    docs_connect: https://nango.dev/docs/api-integrations/ipinfo/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Token
+            description: Your IPinfo API token.
+            pattern: '^[0-9a-f]{14}$'
+            example: 7c2e******b9d4
+            doc_section: '#step-1-copy-your-api-token'
 
 iplocate:
     display_name: IPLocate
@@ -25126,6 +25562,41 @@ jiminny:
             pattern: '^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$'
             doc_section: '#step-2-generate-an-api-key'
 
+jinko:
+    display_name: Jinko
+    categories:
+        - other
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://${connectionConfig.environment}
+        headers:
+            x-api-key: ${apiKey}
+        retry:
+            after:
+                - 'retry-after'
+    credentials_verification_script: jinkoCredentialsVerification
+    docs: https://nango.dev/docs/api-integrations/jinko
+    docs_connect: https://nango.dev/docs/api-integrations/jinko/connect
+    connection_config:
+        environment:
+            type: string
+            title: Environment
+            description: The Jinko API host, production or sandbox.
+            format: hostname
+            enum:
+                - api.gojinko.com
+                - api.sandbox.gojinko.com
+            order: 1
+            doc_section: '#step-1-choose-your-environment'
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Jinko tenant API key (production or sandbox).
+            example: jnk_t_Rq7v****************Kd2m
+            pattern: '^jnk_(sandbox_)?t_[A-Za-z0-9_-]+$'
+            doc_section: '#step-2-create-an-api-key'
+
 jira:
     display_name: Jira (OAuth)
     nango_managed_app: true
@@ -25703,6 +26174,34 @@ kandji:
             example: 1bc32cba-a5d6-438a-bbcc-af312f560a3c
             format: uuid
             doc_section: '#step-2-generating-your-api-token'
+
+kapso:
+    display_name: Kapso
+    categories:
+        - communication
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.kapso.ai
+        headers:
+            x-api-key: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /platform/v1/users?per_page=1
+        retry:
+            after:
+                - 'retry-after'
+            remaining: 'x-ratelimit-remaining'
+    docs: https://nango.dev/docs/api-integrations/kapso
+    docs_connect: https://nango.dev/docs/api-integrations/kapso/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Kapso project API key.
+            pattern: '^[0-9a-f]{64}$'
+            example: 8c2e****************a9f1
+            doc_section: '#step-1-create-a-project-api-key'
 
 keap:
     display_name: Keap
@@ -26590,6 +27089,34 @@ lemlist:
             pattern: '[a-f0-9]$'
             doc_section: '#step-1-generating-your-api-key'
 
+lettr:
+    display_name: Lettr
+    categories:
+        - communication
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://app.lettr.com/api
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /auth/check
+        retry:
+            at:
+                - 'x-ratelimit-reset'
+            remaining: 'x-ratelimit-remaining'
+    docs: https://nango.dev/docs/api-integrations/lettr
+    docs_connect: https://nango.dev/docs/api-integrations/lettr/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: A Lettr live or sandbox API key.
+            pattern: '^lttr_(sandbox_)?[A-Za-z0-9]{56,64}$'
+            example: lttr_7c2e****************a91d
+            doc_section: '#step-1-create-an-api-key'
+
 lever:
     display_name: Lever (OAuth)
     categories:
@@ -26850,6 +27377,30 @@ linear-mcp:
             accept: application/json,text/event-stream
     docs: https://nango.dev/docs/api-integrations/linear-mcp
 
+linguin-ai:
+    display_name: Linguin AI
+    categories:
+        - other
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.linguin.ai
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v2/status
+    docs: https://nango.dev/docs/api-integrations/linguin-ai
+    docs_connect: https://nango.dev/docs/api-integrations/linguin-ai/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Linguin AI API key
+            pattern: '^[A-Za-z0-9_-]{64}$'
+            example: Qm7t****************Xk2p
+            doc_section: '#step-1-copy-your-api-key'
+
 linkedin:
     display_name: LinkedIn
     categories:
@@ -26899,6 +27450,33 @@ linkly:
             pattern: '^[A-Za-z0-9+/]{22}==$'
             example: aB3d**************uk2Q==
             doc_section: '#step-1-finding-your-api-key'
+
+linktwin:
+    display_name: LinkTwin
+    categories:
+        - marketing
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://linktw.in/api
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /account
+        retry:
+            after:
+                - 'retry-after'
+            remaining: 'x-ratelimit-remaining'
+    docs: https://nango.dev/docs/api-integrations/linktwin
+    docs_connect: https://nango.dev/docs/api-integrations/linktwin/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your LinkTwin API key
+            example: ltk_7c1e****************b94d
+            doc_section: '#step-1-create-an-api-key'
 
 linkup:
     display_name: Linkup
@@ -27272,6 +27850,30 @@ loyaltylion:
     docs: https://nango.dev/docs/api-integrations/loyaltylion
     setup_guide_url: https://nango.dev/docs/api-integrations/loyaltylion/how-to-register-your-own-loyaltylion-oauth-app
 
+loyverse:
+    display_name: Loyverse
+    categories:
+        - e-commerce
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.loyverse.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1.0/merchant/
+    docs: https://nango.dev/docs/api-integrations/loyverse
+    docs_connect: https://nango.dev/docs/api-integrations/loyverse/connect
+    credentials:
+        apiKey:
+            type: string
+            title: Access Token
+            description: Your Loyverse access token
+            pattern: '^[A-Za-z0-9]{32,40}$'
+            example: k7q2****************m9x4
+            doc_section: '#step-1-create-an-access-token'
+
 lucid-scim:
     display_name: Lucid (SCIM)
     categories:
@@ -27545,6 +28147,31 @@ lob:
             default_value: ''
             hidden: true
 
+magic-hour:
+    display_name: Magic Hour
+    categories:
+        - video
+        - design
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.magichour.ai
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/account
+    docs: https://nango.dev/docs/api-integrations/magic-hour
+    docs_connect: https://nango.dev/docs/api-integrations/magic-hour/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Magic Hour API key.
+            pattern: '^mhk_live_[A-Za-z0-9]{80}$'
+            example: mhk_live_R7qT****************b2Xw
+            doc_section: '#step-1-create-an-api-key'
+
 mailbluster:
     display_name: MailBluster
     categories:
@@ -27633,6 +28260,33 @@ mailercloud:
             description: Your Mailercloud API key.
             pattern: '^[A-Za-z0-9_-]{20,}$'
             example: EFFki-q7m2*********************************************************x9k4
+            doc_section: '#step-1-create-an-api-key'
+
+mailslurp:
+    display_name: MailSlurp
+    categories:
+        - communication
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.mailslurp.com
+        headers:
+            x-api-key: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /user/info
+        retry:
+            after:
+                - 'retry-after'
+    docs: https://nango.dev/docs/api-integrations/mailslurp
+    docs_connect: https://nango.dev/docs/api-integrations/mailslurp/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your MailSlurp API key.
+            pattern: '^sk_[A-Za-z0-9]{16}_[A-Za-z0-9]{64}$'
+            example: sk_Q7mT****************x2Vd
             doc_section: '#step-1-create-an-api-key'
 
 make:
@@ -27858,6 +28512,30 @@ mandrill:
             pattern: '^md-[A-Za-z0-9_-]+$'
             example: md-fNel34e***************
             doc_section: '#step-1-generate-your-api-key'
+
+mapflow:
+    display_name: Mapflow.ai
+    categories:
+        - analytics
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.mapflow.ai/rest
+        headers:
+            authorization: Basic ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /user/status
+    docs: https://nango.dev/docs/api-integrations/mapflow
+    docs_connect: https://nango.dev/docs/api-integrations/mapflow/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Token
+            description: Your Mapflow API token
+            pattern: '^(?:[A-Za-z0-9+/]{4}){6,}(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$'
+            example: c2Fy****************Tk1Q
+            doc_section: '#step-1-generate-an-api-token'
 
 marketstack:
     display_name: Marketstack
@@ -28165,6 +28843,30 @@ meilisearch:
             description: A Meilisearch API key (not the master key).
     docs: https://nango.dev/docs/api-integrations/meilisearch
     docs_connect: https://nango.dev/docs/api-integrations/meilisearch/connect
+
+mem0:
+    display_name: Mem0
+    categories:
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.mem0.ai
+        headers:
+            authorization: Token ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/ping/
+    docs: https://nango.dev/docs/api-integrations/mem0
+    docs_connect: https://nango.dev/docs/api-integrations/mem0/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: A Mem0 API key from the API Keys page of your project.
+            pattern: '^[A-Za-z0-9]{2}-[A-Za-z0-9]{40}$'
+            example: m0-r4Tx****************9kLb
+            doc_section: '#step-1-create-an-api-key'
 
 memberstack:
     display_name: Memberstack
@@ -30044,6 +30746,33 @@ motherduck-mcp:
             accept: application/json,text/event-stream
     docs: https://nango.dev/docs/api-integrations/motherduck-mcp
 
+mrscraper:
+    display_name: MrScraper
+    categories:
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.app.mrscraper.com/api
+        headers:
+            x-api-token: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/subscription-accounts
+        retry:
+            after:
+                - 'retry-after'
+    docs: https://nango.dev/docs/api-integrations/mrscraper
+    docs_connect: https://nango.dev/docs/api-integrations/mrscraper/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Token
+            description: An API token from your MrScraper dashboard.
+            pattern: '^atk_[0-9a-f]{64}$'
+            example: atk_5c2e****************9b07
+            doc_section: '#step-1-create-an-api-token'
+
 mural:
     display_name: Mural
     nango_managed_app: true
@@ -30220,6 +30949,27 @@ nable-ncentral:
             example: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJOX2NlbnRyYWwifQ.c2lnbmF0dXJl
             secret: true
             doc_section: '#step-2-generate-a-user-api-token'
+
+namsor:
+    display_name: NamSor
+    categories:
+        - analytics
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://v2.namsor.com
+        headers:
+            x-api-key: ${apiKey}
+    credentials_verification_script: namsorCredentialsVerification
+    docs: https://nango.dev/docs/api-integrations/namsor
+    docs_connect: https://nango.dev/docs/api-integrations/namsor/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: The API key from your NamSor account dashboard.
+            pattern: '^[a-z0-9]{32}$'
+            example: k3p9****************x7m2
+            doc_section: '#step-1-copy-your-api-key'
 
 nasa:
     display_name: NASA
@@ -32213,6 +32963,31 @@ opencage:
             pattern: '^[A-Za-z0-9]{30,32}$'
             example: k3p9************************7w2m
             doc_section: '#step-1-copy-your-api-key'
+
+openlayer:
+    display_name: Openlayer
+    categories:
+        - analytics
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.openlayer.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/projects?perPage=1
+    docs: https://nango.dev/docs/api-integrations/openlayer
+    docs_connect: https://nango.dev/docs/api-integrations/openlayer/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Openlayer workspace API key.
+            pattern: '^sk-ol-[A-Za-z0-9_-]{32}$'
+            example: sk-ol-Q7xa****************Lm3p
+            doc_section: '#step-1-create-an-api-key'
 
 openweather-api:
     display_name: OpenWeather API
@@ -41172,6 +41947,48 @@ smartlead-ai:
             example: 12345678-1234-1234-1234-123456789012_abcdefg
             doc_section: '#step-1-generating-your-api-key'
 
+smartsheet-resource-management:
+    display_name: Resource Management by Smartsheet
+    categories:
+        - productivity
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://${connectionConfig.region}/api
+        headers:
+            auth: ${apiKey}
+            content-type: application/json
+            accept: application/json
+        retry:
+            at:
+                - 'x-ratelimit-reset'
+            remaining: 'x-ratelimit-remaining'
+        verification:
+            method: GET
+            endpoints:
+                - /v1/users?per_page=1
+    docs: https://nango.dev/docs/api-integrations/smartsheet-resource-management
+    docs_connect: https://nango.dev/docs/api-integrations/smartsheet-resource-management/connect
+    connection_config:
+        region:
+            type: string
+            title: Region
+            description: The Resource Management API host for your account's region.
+            format: hostname
+            enum:
+                - api.rm.smartsheet.com
+                - api.rm.smartsheet.eu
+                - api.rm.smartsheet.au
+            order: 1
+            doc_section: '#step-1-choose-your-region'
+    credentials:
+        apiKey:
+            type: string
+            title: API Token
+            description: Your Resource Management API token.
+            pattern: '^[A-Za-z0-9_-]{66}$'
+            example: kR7d****************9fQx
+            doc_section: '#step-2-copy-your-api-token'
+
 sociality-mcp:
     display_name: Sociality (MCP)
     categories:
@@ -47019,6 +47836,42 @@ windchill:
             example: Pq7w********Zk4m
             order: 2
             doc_section: '#step-2-find-your-username-and-password'
+
+windmill:
+    display_name: Windmill
+    categories:
+        - dev-tools
+        - productivity
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://${connectionConfig.hostname}/api
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /tokens/introspect
+                - /users/whoami
+    docs: https://nango.dev/docs/api-integrations/windmill
+    docs_connect: https://nango.dev/docs/api-integrations/windmill/connect
+    connection_config:
+        hostname:
+            type: string
+            title: Windmill Host
+            description: Host of your Windmill instance.
+            example: app.windmill.dev
+            prefix: https://
+            format: hostname
+            order: 1
+            doc_section: '#step-1-find-your-windmill-host'
+    credentials:
+        apiKey:
+            type: string
+            title: User Token
+            description: Your Windmill user token.
+            pattern: '^[A-Za-z0-9]{32}$'
+            example: Hq3x****************Tz8w
+            doc_section: '#step-2-create-a-user-token'
 
 winston-ai:
     display_name: Winston AI

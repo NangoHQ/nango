@@ -1,0 +1,57 @@
+---
+title: 'How to register your own Cloudflare OAuth app'
+sidebarTitle: 'Cloudflare (OAuth) Setup'
+description: 'Register an OAuth client with Cloudflare and connect it to Nango'
+---
+
+This guide shows you how to register your own OAuth client with Cloudflare to obtain your OAuth credentials (client ID & secret). These are required to let your users grant your app access to their Cloudflare account.
+
+<Steps>
+  <Step title="Create a Cloudflare account">
+    If you don't already have one, [sign up for Cloudflare](https://dash.cloudflare.com/sign-up). The Free plan can create OAuth clients.
+
+    To create an OAuth client, you need the **Super Administrator**, **Administrator** or **OAuth Client Write** role on the account.
+  </Step>
+  <Step title="Create the OAuth client">
+    1. Log in to the [Cloudflare dashboard](https://dash.cloudflare.com/login) and select your account.
+    2. Go to **Manage Account** > [OAuth clients](https://dash.cloudflare.com/?to=/:account/oauth-clients) and select **Create client**.
+    3. Enter a **Client Name** and set **Response Type** to **Code**.
+    4. In **Grant type**, keep **Authorization Code** and add **Refresh Token**. Nango requests the `offline_access` scope to get refresh tokens, and Cloudflare adds `offline_access` to a client's allowed scopes only when its grant types include refresh token. Without it, the token exchange fails with "The OAuth 2.0 Client is not allowed to request scope offline_access".
+    5. Set **Token Authentication Method** to **Client Secret POST**: Nango sends the client ID and secret in the token request body.
+
+    If you already have a client, edit it to match these settings before you connect.
+
+    <Accordion title="For agents">
+    To fix an existing client, call [Update OAuth Client](https://developers.cloudflare.com/api/iam/oauth-clients/methods/update/) (`PATCH /client/v4/accounts/{account_id}/oauth_clients/{oauth_client_id}`) with `"grant_types": ["authorization_code", "refresh_token"]` and `"token_endpoint_auth_method": "client_secret_post"`, and include `account-settings.read` in `scopes`. Cloudflare adds `offline_access` to the client's `scopes` automatically based on `grant_types`.
+    </Accordion>
+  </Step>
+  <Step title="Add the redirect URL">
+    1. In **Redirect URLs**, add `https://api.nango.dev/oauth/callback`.
+    2. Optionally, set **Client URL** to your homepage.
+    3. Select **Continue**.
+  </Step>
+  <Step title="Select the scopes">
+    1. On **Select permission scopes**, select **Account Settings Read** (`account-settings.read`, one of Nango's default scopes for this integration) and the scopes your integration needs, then select **Continue**. Cloudflare OAuth scope names match API token permission names.
+    2. On **Choose optional scopes**, keep each scope **Required**, or turn off **Required** for scopes users may decline, then select **Create client**.
+    3. In your integration in Nango, keep the default scopes `offline_access` and `account-settings.read`, and add the scope ID of every other scope you selected on the client (for example `workers-scripts.read`). The [List OAuth scopes](https://developers.cloudflare.com/api/iam/oauth-scopes/methods/list/) endpoint returns each scope's ID. Add only scopes you selected on the client, and every scope you kept **Required**.
+  </Step>
+  <Step title="Copy your credentials">
+    In the confirmation dialog, copy the **Client Secret** and the **Client ID**. You'll need them when you configure your integration in Nango.
+
+    Cloudflare shows the client secret only once: you cannot view it again after you leave the page.
+  </Step>
+  <Step title="Make the client public">
+    New clients are private: only members of the client's parent Cloudflare account can authorize them. Before users of other Cloudflare accounts connect, make the client public:
+
+    1. Make sure the client has a **Logo** and a **Client URL**.
+    2. Verify ownership of the client URL's domain by adding a `TXT` DNS record with the full verification code Cloudflare gives you, including its `cloudflare_oauth_client_publisher=` prefix.
+    3. In **Manage Account** > **OAuth clients**, open the client's action menu and select **Change Visibility**. This is permanent: the client cannot go back to private.
+  </Step>
+  <Step title="Next">
+    Follow the [_Quickstart_](/getting-started/quickstart).
+  </Step>
+</Steps>
+
+For more details, see [Cloudflare's guide to creating an OAuth client](https://developers.cloudflare.com/fundamentals/oauth/create-an-oauth-client/).
+
+---

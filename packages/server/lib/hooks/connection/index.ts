@@ -108,3 +108,8 @@ export { default as winstonAiCredentialsVerification } from './providers/winston
 export { default as netlicensingCredentialsVerification } from './providers/netlicensing/credentials-verification.js';
 export { default as lightspeedRSeriesPostConnection } from './providers/lightspeed-r-series/post-connection.js';
 export { default as shopmyCredentialsVerification } from './providers/shopmy/credentials-verification.js';
+export { default as diditCredentialsVerification } from './providers/didit/credentials-verification.js';
+export { default as namsorCredentialsVerification } from './providers/namsor/credentials-verification.js';
+export { default as ilertCredentialsVerification } from './providers/ilert/credentials-verification.js';
+export { default as jinkoCredentialsVerification } from './providers/jinko/credentials-verification.js';
+export { default as archeraPostConnection } from './providers/archera/post-connection.js';

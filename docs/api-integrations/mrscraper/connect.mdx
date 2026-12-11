@@ -1,0 +1,47 @@
+---
+title: 'MrScraper - How do I link my account?'
+sidebarTitle: 'MrScraper'
+---
+
+## Overview
+
+To authenticate with MrScraper, you need:
+
+1. **API Token** - A token from your MrScraper dashboard, which lets Nango call the MrScraper API on your behalf.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A MrScraper account. You can [sign up](https://app.mrscraper.com/auth/signup) on the MrScraper website.
+
+### Step 1: Create an API token
+
+1. Sign in to your [MrScraper dashboard](https://app.mrscraper.com).
+2. Click your profile icon in the top-right corner and select **API Tokens**, or go to [app.mrscraper.com/api-tokens](https://app.mrscraper.com/api-tokens).
+
+<img src="/api-integrations/mrscraper/profile_menu_api_tokens.png" alt="MrScraper profile menu with the API Tokens option"/>
+
+3. In the **Token List** section, click **New Token**.
+
+<img src="/api-integrations/mrscraper/api_tokens_new_token.png" alt="MrScraper API Tokens page with the New Token button"/>
+
+4. Enter a name for the token, such as `nango`. Optionally pick an **Expired At** date; leave it empty for a token that does not expire. Then click **Create**.
+
+<img src="/api-integrations/mrscraper/create_token_dialog.png" alt="MrScraper Create Token dialog with the Name and Expired At fields and the Create button"/>
+
+5. In the **Copy your new token** dialog, click **Copy** and store the token securely. It is only shown once. Then click **Done**.
+
+<img src="/api-integrations/mrscraper/token_created_copy.png" alt="MrScraper Token created dialog with the Copy button"/>
+
+Your token starts with `atk_`.
+
+### Step 2: Enter your API token in the Connect UI
+
+1. Open the form where you need to authenticate with MrScraper.
+2. Enter your **API Token** in the designated field.
+3. Submit the form. Nango checks the token with MrScraper and rejects a token that is wrong.
+
+<img src="/api-integrations/mrscraper/form.png" alt="MrScraper connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to MrScraper.

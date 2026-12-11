@@ -1,0 +1,34 @@
+---
+title: 'NamSor - How do I link my account?'
+sidebarTitle: 'NamSor'
+---
+
+## Overview
+
+To authenticate with NamSor, you need:
+
+1. **API Key** - The API key of your NamSor account, which lets Nango call the NamSor API on your behalf.
+
+This guide will show you how to find it.
+
+### Prerequisites
+
+- A NamSor account. You can [sign up](https://namsor.app/signup/) for free; no credit card is needed, and new accounts come with 2,500 free credits.
+
+### Step 1: Copy your API key
+
+1. Sign up at [namsor.app](https://namsor.app/signup/), then open the verification email from NamSor and click **Verify my email**. Your API key stays disabled until your email is verified.
+2. Log in and open [My account](https://namsor.app/my-account/). On the **Dashboard**, the **API Key** card shows **Status: Enabled** and your key.
+3. Click the copy icon next to **Key** to copy your API key.
+
+<img src="/api-integrations/namsor/my_account_api_key.png" alt="API Key card on the NamSor My account dashboard, with the copy icon next to Key"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with NamSor.
+2. Enter your **API Key** in the designated field.
+3. Submit the form. Nango checks the key with NamSor and rejects a key that is wrong or disabled.
+
+<img src="/api-integrations/namsor/form.png" alt="NamSor connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to NamSor.
