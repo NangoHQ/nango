@@ -142,31 +142,14 @@ export const successColorOptions: { value: SuccessColorOption; label: string; li
     { value: 'green', label: 'Green', light: '#8fd3b0', dark: '#3d8a66' }
 ];
 
-export type StatusColorOption = 'design' | 'logs';
-
-export const statusColorOptions: { value: StatusColorOption; label: string }[] = [
-    { value: 'design', label: 'Design' },
-    { value: 'logs', label: 'Logs' }
-];
-
-const logsStatusColors = {
-    '--color-chart-status-failure': 'var(--color-icon-danger)',
-    '--color-chart-status-timeout': 'var(--color-icon-warning)',
-    '--color-chart-status-running': 'var(--color-icon-info)',
-    '--color-chart-status-cancelled': 'var(--color-border-strong)',
-    '--color-chart-status-waiting': 'var(--color-border-default)'
-};
-
 export type ExpandVariant = 'inline' | 'detail';
 
 interface MetricsScenarioState {
     scenarioId: string | null;
     successColor: SuccessColorOption;
-    statusColor: StatusColorOption;
     expandVariant: ExpandVariant;
     setScenario: (scenarioId: string | null) => void;
     setSuccessColor: (successColor: SuccessColorOption) => void;
-    setStatusColor: (statusColor: StatusColorOption) => void;
     setExpandVariant: (expandVariant: ExpandVariant) => void;
 }
 
@@ -175,11 +158,9 @@ export const useMetricsScenarioStore = create<MetricsScenarioState>()(
         (set) => ({
             scenarioId: null,
             successColor: 'design',
-            statusColor: 'design',
             expandVariant: 'inline',
             setScenario: (scenarioId) => set({ scenarioId }),
             setSuccessColor: (successColor) => set({ successColor }),
-            setStatusColor: (statusColor) => set({ statusColor }),
             setExpandVariant: (expandVariant) => set({ expandVariant })
         }),
         {
@@ -189,15 +170,10 @@ export const useMetricsScenarioStore = create<MetricsScenarioState>()(
     )
 );
 
-export function useChartColorOverrides(dark: boolean): React.CSSProperties {
+export function useSuccessColorOverride(dark: boolean): string | undefined {
     const successColor = useMetricsScenarioStore((s) => s.successColor);
-    const statusColor = useMetricsScenarioStore((s) => s.statusColor);
     const option = successColorOptions.find((o) => o.value === successColor);
-    const success = dark ? option?.dark : option?.light;
-    return {
-        ...(statusColor === 'logs' ? logsStatusColors : {}),
-        ...(success ? { '--color-chart-status-success': success } : {})
-    } as React.CSSProperties;
+    return dark ? option?.dark : option?.light;
 }
 
 export function useMetricsScenario(): MetricsScenario | null {

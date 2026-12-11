@@ -4,9 +4,9 @@ import { IconButton, LinkButton, SegmentedControl, SegmentedControlItem } from '
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/Select';
 import { Tag } from '@/components/ui/Tag';
-import { metricsScenarios, statusColorOptions, successColorOptions, useMetricsScenario, useMetricsScenarioStore } from './metricsScenarios';
+import { metricsScenarios, successColorOptions, useMetricsScenario, useMetricsScenarioStore } from './metricsScenarios';
 
-import type { ExpandVariant, StatusColorOption, SuccessColorOption } from './metricsScenarios';
+import type { ExpandVariant, SuccessColorOption } from './metricsScenarios';
 
 const REAL_DATA = 'real';
 
@@ -20,8 +20,6 @@ export const MetricsScenariosContent: React.FC<MetricsScenariosContentProps> = (
     const setScenario = useMetricsScenarioStore((s) => s.setScenario);
     const successColor = useMetricsScenarioStore((s) => s.successColor);
     const setSuccessColor = useMetricsScenarioStore((s) => s.setSuccessColor);
-    const statusColor = useMetricsScenarioStore((s) => s.statusColor);
-    const setStatusColor = useMetricsScenarioStore((s) => s.setStatusColor);
     const expandVariant = useMetricsScenarioStore((s) => s.expandVariant);
     const setExpandVariant = useMetricsScenarioStore((s) => s.setExpandVariant);
 
@@ -57,21 +55,6 @@ export const MetricsScenariosContent: React.FC<MetricsScenariosContentProps> = (
                         onValueChange={(value) => setSuccessColor(value as SuccessColorOption)}
                     >
                         {successColorOptions.map((option) => (
-                            <SegmentedControlItem key={option.value} value={option.value}>
-                                {option.label}
-                            </SegmentedControlItem>
-                        ))}
-                    </SegmentedControl>
-                </div>
-                <div className="flex items-center justify-between gap-3 px-1">
-                    <span className="text-sm text-text-default">Status colours</span>
-                    <SegmentedControl
-                        aria-label="Status colours"
-                        size="sm"
-                        value={statusColor}
-                        onValueChange={(value) => setStatusColor(value as StatusColorOption)}
-                    >
-                        {statusColorOptions.map((option) => (
                             <SegmentedControlItem key={option.value} value={option.value}>
                                 {option.label}
                             </SegmentedControlItem>
