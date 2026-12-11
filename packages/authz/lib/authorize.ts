@@ -8,10 +8,11 @@ export interface Grant {
     can: ScopeSelector[];
     where: WhereSelector[];
     /**
-     * Narrows `where`: when set, the target must also match one of these.
+     * Narrows `where`: when set, the target must also match at least one selector in every group.
      * Used to limit a role to specific environments without changing what the role allows.
+     * Each limit applied adds a group, so limits combine without losing what they share, such as `env:production` and `env:5`.
      */
-    within?: WhereSelector[];
+    within?: WhereSelector[][];
 }
 
 export interface PrincipalSubject {
@@ -47,28 +48,14 @@ export function authorize(principal: Principal, scope: Scope, target: Target): b
         (grant) =>
             scopeMatches(grant.can, scope) &&
             grant.where.some((where) => whereContains(where, target)) &&
-            (!grant.within || grant.within.some((where) => whereContains(where, target)))
-    );
-}
-
-/**
- * Limits every environment grant to the given environments. Account grants are left as they are.
- * An empty or missing list means no limit.
- */
-export function limitToEnvironments(grants: readonly Grant[], environmentIds: readonly number[] | null | undefined): readonly Grant[] {
-    if (!environmentIds || environmentIds.length === 0) {
-        return grants;
-    }
-    return limitWithin(
-        grants,
-        environmentIds.map((id): WhereSelector => `env:${id}`)
+            (!grant.within || grant.within.every((group) => group.some((where) => whereContains(where, target))))
     );
 }
 
 /**
  * Limits every environment grant to the given selectors, such as `env:9` or `env:production`. Account grants are left as they are.
  * An empty list means no limit, so callers that mean "nowhere" must not call this.
- * On a grant that is already limited, only selectors in both lists are kept, which can only narrow it.
+ * On a grant that is already limited, the target must then match both limits, which can only narrow it.
  */
 export function limitWithin(grants: readonly Grant[], within: readonly WhereSelector[]): readonly Grant[] {
     if (within.length === 0) {
@@ -78,8 +65,7 @@ export function limitWithin(grants: readonly Grant[], within: readonly WhereSele
         if (grant.where.includes('account')) {
             return grant;
         }
-        // Applied to a grant that is already limited, keep only what both lists allow.
-        return { ...grant, within: grant.within ? grant.within.filter((where) => within.includes(where)) : [...within] };
+        return { ...grant, within: [...(grant.within ?? []), [...within]] };
     });
 }
 

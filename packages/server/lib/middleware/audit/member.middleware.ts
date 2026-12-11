@@ -4,12 +4,12 @@ import { accountService, getInvitation, userService } from '@nangohq/shared';
 
 import { makeAuditTarget as makeTarget, toAuditId as toId } from '../../audit.js';
 import { userRoleSchema } from '../../utils/rbac.js';
-import { Audit, auditable, resolveDisplay } from './auditable.js';
+import { Audit, auditable, resolveEnrichment } from './auditable.js';
 import { omitUndefined } from './input.js';
 import { memberTarget } from './lookups.js';
 
 import type { AuditTarget } from '@nangohq/audit';
-import type { AcceptInvite, DeclineInvite, DeleteInvite, DeleteTeamUser, EnvironmentRole, PatchTeamUser, PostInvite, UserRole } from '@nangohq/types';
+import type { AcceptInvite, DeclineInvite, DeleteInvite, DeleteTeamUser, EnvironmentRoles, PatchTeamUser, PostInvite, UserRole } from '@nangohq/types';
 import type { Request } from 'express';
 
 export const auditMemberInvited = auditable<PostInvite>({
@@ -50,7 +50,7 @@ export const auditMemberRoleChanged = auditable<PatchTeamUser>({
         const id = toId(req.params.id);
         if (id && locals.account) {
             const accountId = locals.account.id;
-            fromRole = await resolveDisplay('member', async () => {
+            fromRole = await resolveEnrichment('metadata', 'member', async () => {
                 const user = await userService.getUserByIdAndAccountId(Number(id), accountId);
                 return user ? (userRoleFromColumns(user) ?? undefined) : undefined;
             });
@@ -75,11 +75,15 @@ async function invitingAccount(req: Request<{ id: string }>): Promise<{ id: numb
     return (await accountService.getAccountById(db.knex, invitation.account_id)) ?? undefined;
 }
 
-/** The requested role as recorded on the audit event. Only what the endpoints accept is recorded, so an invalid role never is. */
-function roleMetadata(value: unknown): string | EnvironmentRole[] | undefined {
+/**
+ * The requested role as recorded on the audit event. A well-formed role is recorded even when the endpoint then refuses it,
+ * for example because environment roles are off for the team, so refused attempts stay visible. A malformed role never is.
+ */
+function roleMetadata(value: unknown): string | EnvironmentRoles | undefined {
     const parsed = userRoleSchema.safeParse(value);
     if (!parsed.success) {
         return undefined;
     }
-    return parsed.data as string | EnvironmentRole[];
+    // The schema requires at least one environment role.
+    return parsed.data as string | EnvironmentRoles;
 }
