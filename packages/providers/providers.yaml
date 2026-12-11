@@ -32691,7 +32691,7 @@ openai:
             headers:
                 content-type: application/json
             endpoints:
-                - /v1/models
+                - /v1/me
         retry:
             after:
                 - 'x-ratelimit-reset-requests'
@@ -32704,8 +32704,10 @@ openai:
         apiKey:
             type: string
             title: API Key
-            description: The API key for your OpenAI account
-            doc_section: '#step-1-retrieve-your-openai-api-key'
+            description: Your OpenAI project key (sk-proj-) or service account key (sk-svcacct-)
+            pattern: '^sk-(proj|svcacct)-[A-Za-z0-9_-]+$'
+            example: sk-proj-Xa7k*******************************q2Lw
+            doc_section: '#step-1-create-an-api-key'
 
 openai-admin:
     display_name: OpenAI (Admin)
@@ -38921,12 +38923,15 @@ salesforce-experience-cloud:
     proxy:
         base_url: ${connectionConfig.instance_url}
     docs: https://nango.dev/docs/api-integrations/salesforce-experience-cloud
+    docs_connect: https://nango.dev/docs/api-integrations/salesforce-experience-cloud/connect
+    setup_guide_url: https://nango.dev/docs/api-integrations/salesforce-experience-cloud/how-to-register-your-own-salesforce-experience-cloud-api-oauth-app
     connection_config:
         subdomain:
             type: string
             title: Salesforce Domain
             description: The subdomain of your Salesforce Experience Cloud account
             pattern: '^[a-z0-9_-]+$'
+            doc_section: '#step-1-finding-your-salesforce-domain'
             example: domain
             suffix: .my.site.com
             prefix: https://
