@@ -50,6 +50,8 @@ const TASK_ID_FALLBACK_MS = 5 * 60 * 1000;
 export const SYNC_CONFLICT_ERROR_TYPE = 'sync_conflict';
 // The lock is already held by the same task, e.g. a repeated delivery of it
 export const SYNC_CONFLICT_SAME_TASK_ERROR_MESSAGE = 'Sync conflict lock held by the same task';
+// A refresh found the lock expired or held by another task
+export const SYNC_CONFLICT_LOCK_LOST_ERROR_MESSAGE = 'Sync conflict lock lost';
 
 export class PersistClient {
     private baseUrl: string;
@@ -73,13 +75,16 @@ export class PersistClient {
         path,
         data,
         body: preSerializedBody,
-        params
+        params,
+        expectedStatuses
     }: {
         method: string;
         path: string;
         data?: unknown;
         body?: string;
         params?: Record<string, string | string[]>;
+        // Statuses the caller handles itself, logged as warnings
+        expectedStatuses?: number[];
     }): Promise<Result<R>> {
         if (path.length > 0 && !path.startsWith('/')) {
             return Err(new Error(`Path must start with a '/' character.`));
@@ -103,7 +108,7 @@ export class PersistClient {
         const body = preSerializedBody ?? (data ? JSON.stringify(data) : null);
         const response = await httpFetch(url, {
             method,
-            expectedStatuses: [409],
+            ...(expectedStatuses ? { expectedStatuses } : {}),
             headers: {
                 Authorization: `Bearer ${this.bearer}`,
                 'Content-Type': 'application/json'
@@ -114,8 +119,7 @@ export class PersistClient {
 
         if (!response.ok) {
             const responseData = await response.text();
-            // 409 is expected (e.g. a sync conflict), the caller handles it
-            if (response.status === 409) {
+            if (expectedStatuses?.includes(response.status)) {
                 logger.warning(`${method} ${path} failed: status=${response.status} response='${responseData}'`);
             } else {
                 logger.error(`${method} ${path} failed: status=${response.status} response='${responseData}'`);
@@ -568,6 +572,40 @@ export class PersistClient {
         return Ok(res.value.aborted);
     }
 
+    /**
+     * Heartbeat refresh of a sync's conflict lock. A lock that expired (e.g. refreshes failed for a while) is taken
+     * again if it's free. Errs with SYNC_CONFLICT_ERROR_MESSAGE when another run holds it now.
+     */
+    public async refreshSyncConflict({
+        isReleased,
+        ...lock
+    }: {
+        environmentId: number;
+        scriptType: 'sync';
+        syncId: string;
+        taskId: string;
+        ttlMs: number;
+        isReleased: () => boolean;
+    }): Promise<Result<void>> {
+        const res = await this.putSyncConflict({ ...lock, refresh: true });
+        if (res.isOk() || res.error.message !== SYNC_CONFLICT_LOCK_LOST_ERROR_MESSAGE) {
+            return res;
+        }
+        // Released while the refresh was in flight: the run is done, nothing to take back
+        if (isReleased()) {
+            return Ok(undefined);
+        }
+
+        logger.warning('Sync conflict lock lost, taking it again', { taskId: lock.taskId, syncId: lock.syncId });
+        const retake = await this.putSyncConflict({ ...lock, refresh: false });
+        // Released while taking it again: give it back, so it doesn't hold off the next run until it expires
+        if (retake.isOk() && isReleased()) {
+            const { ttlMs: _ttlMs, ...release } = lock;
+            return this.deleteSyncConflict(release);
+        }
+        return retake;
+    }
+
     public async putSyncConflict({
         environmentId,
         scriptType,
@@ -587,7 +625,9 @@ export class PersistClient {
             this.fetch<void>({
                 method: 'PUT',
                 path: `/environment/${environmentId}/runner/sync-conflict`,
-                data: { scriptType, syncId, ...(withTaskId ? { taskId } : {}), refresh, ttlMs }
+                data: { scriptType, syncId, ...(withTaskId ? { taskId } : {}), refresh, ttlMs },
+                // A conflict is an expected outcome
+                expectedStatuses: [409]
             })
         );
         if (res.isErr()) {
@@ -596,6 +636,9 @@ export class PersistClient {
             }
             if (isPersistErrorCode(res.error.message, 'sync_conflict_same_task')) {
                 return Err(new Error(SYNC_CONFLICT_SAME_TASK_ERROR_MESSAGE));
+            }
+            if (isPersistErrorCode(res.error.message, 'sync_conflict_lock_lost')) {
+                return Err(new Error(SYNC_CONFLICT_LOCK_LOST_ERROR_MESSAGE));
             }
             return Err(new Error(`Failed to acquire sync conflict lock: ${res.error.message}`));
         }

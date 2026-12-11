@@ -295,6 +295,14 @@ describe('PersistClient sync conflict lock', () => {
         expect(res.isErr() && res.error.message).toBe('Sync conflict lock held by the same task');
     });
 
+    it('recognises a lost lock on refresh', async () => {
+        vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse(409, { error: { code: 'sync_conflict_lock_lost' } })));
+
+        const res = await new PersistClient({ secretKey: 'secret' }).putSyncConflict({ ...lock, refresh: true, ttlMs: 1000 });
+
+        expect(res.isErr() && res.error.message).toBe('Sync conflict lock lost');
+    });
+
     it('does not resend on a conflict', async () => {
         const fetchMock = vi.fn().mockResolvedValue(jsonResponse(409, { error: { code: 'sync_conflict' } }));
         vi.stubGlobal('fetch', fetchMock);
@@ -327,5 +335,23 @@ describe('PersistClient sync conflict lock', () => {
         } finally {
             vi.useRealTimers();
         }
+    });
+
+    it('gives back a lock taken again on refresh if the run was released meanwhile', async () => {
+        const fetchMock = vi
+            .fn()
+            .mockResolvedValueOnce(jsonResponse(409, { error: { code: 'sync_conflict_lock_lost' } }))
+            .mockResolvedValueOnce(jsonResponse(204))
+            .mockResolvedValueOnce(jsonResponse(204));
+        vi.stubGlobal('fetch', fetchMock);
+        // Not released when the refresh fails, released once the lock is taken again
+        const isReleased = vi.fn().mockReturnValueOnce(false).mockReturnValue(true);
+
+        const res = await new PersistClient({ secretKey: 'secret' }).refreshSyncConflict({ ...lock, ttlMs: 1000, isReleased });
+
+        expect(res.isOk()).toBe(true);
+        expect(fetchMock).toHaveBeenCalledTimes(3);
+        expect((fetchMock.mock.calls[2]?.[1] as RequestInit | undefined)?.method).toBe('DELETE');
+        expect(sentBody(fetchMock, 2)).toMatchObject({ syncId: 'sync-1', taskId: 'task-1' });
     });
 });

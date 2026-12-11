@@ -2,9 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Err, Ok } from '@nangohq/utils';
 
+import { PersistClient } from './clients/persist.js';
 import { RunnerMonitor } from './monitor.js';
 
-import type { PersistClient } from './clients/persist.js';
 import type { DBSyncConfig, NangoProps, ScriptType } from '@nangohq/types';
 
 vi.hoisted(() => {
@@ -49,7 +49,8 @@ function createPersistClientMock() {
     const putSyncConflict = vi.fn().mockResolvedValue(Ok(undefined));
     const deleteSyncConflict = vi.fn().mockResolvedValue(Ok(undefined));
     return {
-        client: { putSyncConflict, deleteSyncConflict } as unknown as PersistClient,
+        // The real refresh, on top of the mocked calls
+        client: { putSyncConflict, deleteSyncConflict, refreshSyncConflict: PersistClient.prototype.refreshSyncConflict } as unknown as PersistClient,
         putSyncConflict,
         deleteSyncConflict
     };
@@ -172,6 +173,41 @@ describe('RunnerMonitor conflict tracking', () => {
                 await monitor.trackForConflicts('task-released', { refresh: true });
 
                 expect(putSyncConflict).not.toHaveBeenCalled();
+            });
+
+            it('takes an expired lock again when it is free', async () => {
+                const nangoProps = createNangoProps({ scriptType: 'sync', syncId: 'sync-expired', environmentId: 1 });
+                await monitor.track(nangoProps, 'task-expired', { persistClient });
+                putSyncConflict.mockClear();
+                putSyncConflict.mockResolvedValueOnce(Err(new Error('Sync conflict lock lost')));
+
+                await monitor.trackForConflicts('task-expired', { refresh: true });
+
+                expect(putSyncConflict).toHaveBeenCalledTimes(2);
+                expect(putSyncConflict).toHaveBeenLastCalledWith(expect.objectContaining({ taskId: 'task-expired', refresh: false }));
+            });
+
+            it('reports a conflict when another run took the lost lock', async () => {
+                const nangoProps = createNangoProps({ scriptType: 'sync', syncId: 'sync-taken', environmentId: 1 });
+                await monitor.track(nangoProps, 'task-taken', { persistClient });
+                putSyncConflict.mockResolvedValueOnce(Err(new Error('Sync conflict lock lost')));
+                putSyncConflict.mockResolvedValueOnce(Err(new Error('Conflicting sync detected')));
+
+                await expect(monitor.trackForConflicts('task-taken', { refresh: true })).rejects.toThrow('Conflicting sync detected');
+            });
+
+            it('does not take the lock again when it was released during the refresh', async () => {
+                const nangoProps = createNangoProps({ scriptType: 'sync', syncId: 'sync-race', environmentId: 1 });
+                await monitor.track(nangoProps, 'task-race', { persistClient });
+                putSyncConflict.mockClear();
+                putSyncConflict.mockImplementationOnce(async () => {
+                    await monitor.releaseConflict('task-race');
+                    return Err(new Error('Sync conflict lock lost'));
+                });
+
+                await monitor.trackForConflicts('task-race', { refresh: true });
+
+                expect(putSyncConflict).toHaveBeenCalledTimes(1);
             });
         });
     });

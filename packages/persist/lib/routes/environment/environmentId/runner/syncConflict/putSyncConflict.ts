@@ -32,6 +32,10 @@ const handler = async (_req: EndpointRequest, res: EndpointResponse<PutSyncConfl
             res.status(409).json({ error: { code: 'sync_conflict_same_task', message: result.error.message } });
             return;
         }
+        if (result.error.message === coordination.SYNC_CONFLICT_LOCK_LOST_ERROR_MESSAGE) {
+            res.status(409).json({ error: { code: 'sync_conflict_lock_lost', message: result.error.message } });
+            return;
+        }
         logger.error('Failed to acquire sync conflict', { environmentId, scriptType, syncId, error: result.error });
         res.status(500).json({ error: { code: 'put_sync_conflict_failed', message: result.error.message } });
         return;

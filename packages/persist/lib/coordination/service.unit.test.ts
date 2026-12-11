@@ -2,7 +2,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { InMemoryKVStore } from '@nangohq/kvstore';
 
-import { acquireSyncConflict, releaseSyncConflict, SYNC_CONFLICT_ERROR_MESSAGE, SYNC_CONFLICT_SAME_TASK_ERROR_MESSAGE } from './service.js';
+import {
+    acquireSyncConflict,
+    releaseSyncConflict,
+    SYNC_CONFLICT_ERROR_MESSAGE,
+    SYNC_CONFLICT_LOCK_LOST_ERROR_MESSAGE,
+    SYNC_CONFLICT_SAME_TASK_ERROR_MESSAGE
+} from './service.js';
 
 import type * as KVStoreModule from '@nangohq/kvstore';
 
@@ -94,5 +100,22 @@ describe('sync conflict lock', () => {
 
         const res = await acquireSyncConflict({ ...lock, taskId: 'task-3', refresh: false });
         expect(res.isErr() && res.error.message).toBe(SYNC_CONFLICT_ERROR_MESSAGE);
+    });
+
+    it('adopts a lock taken without taskId on refresh', async () => {
+        // Taken by an older persist, or by the runner's fallback
+        await acquireSyncConflict({ ...lock, refresh: false });
+
+        expect((await acquireSyncConflict({ ...lock, taskId: 'task-1', refresh: true })).isOk()).toBe(true);
+        // Now held by task-1: released by it
+        await releaseSyncConflict({ ...lock, taskId: 'task-1' });
+        expect((await acquireSyncConflict({ ...lock, taskId: 'task-2', refresh: false })).isOk()).toBe(true);
+    });
+
+    it('reports a lost lock on refresh', async () => {
+        await acquireSyncConflict({ ...lock, taskId: 'task-2', refresh: false });
+
+        const refresh = await acquireSyncConflict({ ...lock, taskId: 'task-1', refresh: true });
+        expect(refresh.isErr() && refresh.error.message).toBe(SYNC_CONFLICT_LOCK_LOST_ERROR_MESSAGE);
     });
 });

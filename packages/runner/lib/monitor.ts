@@ -95,14 +95,16 @@ export class RunnerMonitor {
         }
 
         if (persistClient) {
-            const res = await persistClient.putSyncConflict({
+            const lock = {
                 environmentId: nangoProps.environmentId,
                 scriptType: nangoProps.scriptType,
                 syncId: nangoProps.syncId,
                 taskId,
-                refresh: opts.refresh,
                 ttlMs: this.conflictTtlMs()
-            });
+            };
+            const res = opts.refresh
+                ? await persistClient.refreshSyncConflict({ ...lock, isReleased: () => entry.conflictReleased === true })
+                : await persistClient.putSyncConflict({ ...lock, refresh: false });
             if (res.isErr()) {
                 const context = {
                     taskId,

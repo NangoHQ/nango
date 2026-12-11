@@ -167,6 +167,8 @@ export const handler = async (event: unknown, context: Context): Promise<{ ok: t
     };
 
     let lastSuccessHeartbeatAt: number | null = null;
+    // Set when another run took the conflict lock mid-run
+    let lostToConflict = false;
     const startTime = Date.now();
 
     const abortController = new AbortController();
@@ -199,15 +201,23 @@ export const handler = async (event: unknown, context: Context): Promise<{ ok: t
         }
 
         if (nangoProps.scriptType === 'sync' && nangoProps.syncId && !conflictReleased) {
-            const refreshRes = await persistClient.putSyncConflict({
+            const refreshRes = await persistClient.refreshSyncConflict({
                 environmentId: nangoProps.environmentId,
                 scriptType: nangoProps.scriptType,
                 syncId: nangoProps.syncId,
                 taskId: request.taskId,
-                refresh: true,
-                ttlMs: syncConflictTtlMs
+                ttlMs: syncConflictTtlMs,
+                isReleased: () => conflictReleased
             });
             if (refreshRes.isErr()) {
+                // Another run holds the lock now: stop, so the two runs don't overlap
+                if (refreshRes.error.message === SYNC_CONFLICT_ERROR_MESSAGE) {
+                    logger.warning('Sync conflict lock taken by another run, aborting task', { taskId: request.taskId });
+                    lostToConflict = true;
+                    abortController.abort();
+                    clearInterval(heartbeat);
+                    return;
+                }
                 logger.error('Failed to refresh sync conflict lock', { error: refreshRes.error });
             }
         }
@@ -242,7 +252,12 @@ export const handler = async (event: unknown, context: Context): Promise<{ ok: t
             telemetryBag,
             checkpoints,
             internalAuthToken: request.internalAuthToken,
-            ...(execRes.isErr() ? { error: execRes.error.toJSON() } : { output: execRes.value.output as any })
+            // Reported as a conflict for jobs to skip: a plain abort is ignored by jobs and left to expire as failed
+            ...(lostToConflict
+                ? { error: { type: SYNC_CONFLICT_ERROR_TYPE, payload: { message: SYNC_CONFLICT_ERROR_MESSAGE }, status: 409 } }
+                : execRes.isErr()
+                  ? { error: execRes.error.toJSON() }
+                  : { output: execRes.value.output as any })
         });
         if (putRes.isErr()) {
             logger.error('Failed to report task result, task will be left to expire', { error: putRes.error, taskId: request.taskId });

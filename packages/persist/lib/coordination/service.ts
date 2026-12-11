@@ -45,6 +45,10 @@ export async function isAbortFlagSet(taskId: string): Promise<Result<boolean>> {
 export const SYNC_CONFLICT_ERROR_MESSAGE = 'Conflicting sync detected';
 // The lock is already held by the same task, e.g. a repeated delivery of it
 export const SYNC_CONFLICT_SAME_TASK_ERROR_MESSAGE = 'Sync conflict lock held by the same task';
+// A refresh found the lock expired or held by another task
+export const SYNC_CONFLICT_LOCK_LOST_ERROR_MESSAGE = 'Sync conflict lock lost';
+// The value of a lock taken without taskId
+const LEGACY_HOLDER = '1';
 
 export async function acquireSyncConflict({
     environmentId,
@@ -71,16 +75,18 @@ export async function acquireSyncConflict({
 
         // Extend only our own lock: never recreate one that was released, or take over another task's
         if (refresh && taskId) {
-            if (!(await store.setIfValueEquals(key, taskId, taskId, ttlMs))) {
+            // TODO: drop the LEGACY_HOLDER fallback with the runner's withTaskIdFallback. A lock taken or refreshed
+            // without taskId (older persist, or the runner's fallback) holds LEGACY_HOLDER: adopt it rather than lose it
+            if (!(await store.setIfValueEquals(key, taskId, taskId, ttlMs)) && !(await store.setIfValueEquals(key, LEGACY_HOLDER, taskId, ttlMs))) {
                 // Expired, or now held by another task
-                return Err(new Error('Sync conflict lock lost'));
+                return Err(new Error(SYNC_CONFLICT_LOCK_LOST_ERROR_MESSAGE));
             }
             return Ok(undefined);
         }
 
         const take = async (): Promise<boolean> => {
             try {
-                await store.set(key, taskId ?? '1', { canOverride: refresh, ttlMs });
+                await store.set(key, taskId ?? LEGACY_HOLDER, { canOverride: refresh, ttlMs });
                 return true;
             } catch (err: unknown) {
                 if (err instanceof Error && err.message.includes('set_key_already_exists')) {
