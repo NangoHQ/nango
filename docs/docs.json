@@ -885,6 +885,7 @@
               "api-integrations/ayrshare",
               "api-integrations/azure-blob-storage",
               "api-integrations/azure-devops",
+              "api-integrations/azure-devops-oauth",
               "api-integrations/back-market",
               "api-integrations/bamboohr",
               "api-integrations/bamboohr-basic",

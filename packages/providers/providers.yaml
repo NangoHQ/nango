@@ -572,6 +572,9 @@ acumatica:
         - erp
         - accounting
     auth_mode: OAUTH2_CC
+    webhook_routing_script: acumaticaWebhookRouting
+    webhook_allowed_query_params:
+        - nangoConnectionId
     token_url: https://${connectionConfig.instanceUrl}/identity/connect/token
     token_params:
         grant_type: password
@@ -5442,6 +5445,32 @@ azure-devops:
             title: Personal Access Token
             description: The Personal Access Token of your Azure DevOps account
             doc_section: '#step-2-creating-a-personal-access-token'
+
+azure-devops-oauth:
+    display_name: Azure DevOps (OAuth)
+    nango_managed_app: false
+    categories:
+        - dev-tools
+    alias: microsoft
+    webhook_routing_script: ''
+    webhook_user_defined_secret: false
+    default_scopes:
+        - offline_access
+        - 499b84ac-1321-427f-aa17-267ca6975798/.default
+    proxy:
+        base_url: https://${connectionConfig.organizationUrl}
+    docs: https://nango.dev/docs/api-integrations/azure-devops-oauth
+    docs_connect: https://nango.dev/docs/api-integrations/azure-devops-oauth/connect
+    setup_guide_url: https://nango.dev/docs/api-integrations/azure-devops-oauth/how-to-register-your-own-azure-devops-oauth-app
+    connection_config:
+        organizationUrl:
+            type: string
+            title: Organization URL
+            description: The URL of your Azure DevOps organization
+            example: dev.azure.com/myorg or myorg.visualstudio.com
+            pattern: '^(dev\.azure\.com/[A-Za-z0-9][A-Za-z0-9_-]*|[A-Za-z0-9][A-Za-z0-9_-]*\.visualstudio\.com)$'
+            doc_section: '#step-1-finding-your-organization-url'
+            prefix: https://
 
 back-market:
     display_name: Back Market
@@ -32910,7 +32939,7 @@ openai:
             headers:
                 content-type: application/json
             endpoints:
-                - /v1/models
+                - /v1/me
         retry:
             after:
                 - 'x-ratelimit-reset-requests'
@@ -32923,8 +32952,10 @@ openai:
         apiKey:
             type: string
             title: API Key
-            description: The API key for your OpenAI account
-            doc_section: '#step-1-retrieve-your-openai-api-key'
+            description: Your OpenAI project key (sk-proj-) or service account key (sk-svcacct-)
+            pattern: '^sk-(proj|svcacct)-[A-Za-z0-9_-]+$'
+            example: sk-proj-Xa7k*******************************q2Lw
+            doc_section: '#step-1-create-an-api-key'
 
 openai-admin:
     display_name: OpenAI (Admin)
@@ -39073,12 +39104,15 @@ salesforce-experience-cloud:
     proxy:
         base_url: ${connectionConfig.instance_url}
     docs: https://nango.dev/docs/api-integrations/salesforce-experience-cloud
+    docs_connect: https://nango.dev/docs/api-integrations/salesforce-experience-cloud/connect
+    setup_guide_url: https://nango.dev/docs/api-integrations/salesforce-experience-cloud/how-to-register-your-own-salesforce-experience-cloud-api-oauth-app
     connection_config:
         subdomain:
             type: string
             title: Salesforce Domain
             description: The subdomain of your Salesforce Experience Cloud account
             pattern: '^[a-z0-9_-]+$'
+            doc_section: '#step-1-finding-your-salesforce-domain'
             example: domain
             suffix: .my.site.com
             prefix: https://

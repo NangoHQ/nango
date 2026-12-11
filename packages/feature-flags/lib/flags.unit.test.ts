@@ -16,7 +16,8 @@ const accountUuid = 'account-uuid';
 
 describe.each([
     { method: 'isConnectionsSearchParamEnabled', key: 'connections-search-param' },
-    { method: 'isV1PassthroughEnabled', key: 'v1-passthrough' }
+    { method: 'isV1PassthroughEnabled', key: 'v1-passthrough' },
+    { method: 'isPublicKeyConnectionAllowed', key: 'allow-public-key-connection' }
 ] as const)('$method', ({ method, key }) => {
     it('is enabled when no provider has a value, so self-hosted keeps the deprecated feature', async () => {
         const flags = buildFlags(buildFeatureFlagsClient(new NoopProvider()));

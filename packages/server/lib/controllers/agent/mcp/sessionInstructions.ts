@@ -19,9 +19,9 @@ export function buildSessionInstructions(session: AgentSession): string {
     ];
 
     sections.push(`## Stating your goal and intent
-- Pass a goal with every tool you run${nangoToolSearch ? ' and every nango_tool_search' : ''}: the overall task the user asked you to do, kept as close to their own words as you can.
+- Pass a goal with ${everyCall(['tool you run', nangoToolSearch && 'nango_tool_search', nangoQueryResult && 'nango_query_result'])}: the overall task the user asked you to do, kept as close to their own words as you can.
 - Send the same goal on every call made for one task, and a new one only when the user asks for something else.
-- Also pass an intent with every tool you run: how that one call helps toward the goal. It changes with every step, and is never the goal again or the tool's description.
+- Also pass an intent with ${everyCall(['tool you run', nangoQueryResult && 'nango_query_result'])}: how that one call helps toward the goal. It changes with every step, and is never the goal again or the tool's description.
 - For example, when the user asks to "summarize my unread emails and save the summary in Notion", every call has that goal, and the intents go "list unread emails", "read the next batch of unread emails", then "create the summary page in Notion".
 - Leave names, emails, IDs and other personal details out of both.`);
 
@@ -46,7 +46,11 @@ export function buildSessionInstructions(session: AgentSession): string {
 
     sections.push(`## Running a tool
 ${howToRun}
-- Ask tools for no more results than the task needs, and page through results rather than requesting everything at once.`);
+${
+    nangoQueryResult
+        ? '- Ask tools for no more results than the task needs. When a result comes back truncated, query it rather than calling the tool again with a smaller page, which takes more calls.'
+        : '- Ask tools for no more results than the task needs, and page through results rather than requesting everything at once.'
+}`);
 
     if (nangoQueryResult) {
         sections.push(`## Tool results
@@ -59,7 +63,15 @@ ${howToRun}
 - For nango_proxy, only the response body is stored. The status and headers stay as they are, and the output is in \`body.data\`. A response with a 4xx or 5xx status comes back as it is.`
                 : ''
         }
-- Call nango_query_result with a result_id and JavaScript that reads the stored result from \`result\` and returns only what the task needs, such as the matching items or a count. It works on any result_id, but read \`data\` directly when it already has what you need.
+- Call nango_query_result with a result_id and JavaScript that reads the stored result from \`result\` and returns only what the task needs, such as the matching items or a count. It works on any result_id, but read \`data\` directly when it already has what you need.${
+            nangoExecute
+                ? `
+- Call nango_query_result directly, not through nango_execute.`
+                : ''
+        }
+- A result_id works for the rest of the session. To read more of a result, query it again instead of calling the tool again.
+- A result_id is opaque, so pass it exactly as you got it. To get part of a result, slice it in code, never by editing the id.
+- \`result\` is the stored value that \`shape\` describes, not an MCP response, so read its fields directly instead of \`result.content\`.
 - The code is the body of an async function with only the language built-ins. It cannot call APIs or tools.
 - If the stored result is gone, call the tool that returned it again.`);
     }
@@ -88,6 +100,12 @@ ${howToRun}
     sections.push(`## Integrations in this session\n${describeIntegrations(session)}`);
 
     return sections.join('\n\n');
+}
+
+function everyCall(calls: (string | false | undefined)[]): string {
+    const named = calls.filter((call): call is string => Boolean(call)).map((call) => `every ${call}`);
+    const last = named.pop();
+    return named.length > 0 ? `${named.join(', ')} and ${last}` : (last ?? '');
 }
 
 function describeIntegrations(session: AgentSession): string {

@@ -394,7 +394,7 @@ These resources help agents discover Nango docs, provider slugs, API shapes, and
 | Docs MCP server | `https://nango.dev/docs/mcp` | Live docs context without authentication. The Management MCP server includes the same docs tools. |
 | `llms.txt` | `https://nango.dev/docs/llms.txt` | Compact index of core Nango docs for LLM context windows. |
 | `llms-full.txt` | `https://nango.dev/docs/llms-full.txt` | Full generated docs text for deeper offline context. |
-| `api-catalog.txt` | `https://nango.dev/docs/api-catalog.txt` | Provider and integration slug discovery. |
+| API catalog | `https://nango.dev/api-integrations.md` | Provider and integration slug discovery. |
 | OpenAPI spec | `https://nango.dev/docs/spec.yaml` | Exact HTTP API schemas for code generation or typed clients. |
 | Nango skills | [NangoHQ/skills](https://github.com/NangoHQ/skills) | Building custom functions. See [build with a coding agent](/guides/platform/functions/functions-guide#build-with-a-coding-agent). |
 
@@ -1028,17 +1028,17 @@ Keep large tool results out of the agent's context. Instead of reading a long re
 
 With `nango_query_result` enabled, results from `nango_execute`, pinned tools, [MCP server tools](/guides/agent-sessions/toolsets#mcp-server-tools), and `nango_proxy` are stored for the session and come back with a `result_id`:
 
-- A result up to 8 KB comes back in full.
+- A result up to 16 KB comes back in full.
 - A larger result comes back as its shape and a sample of its first items. The agent calls `nango_query_result` with the `result_id` and code that reads the result.
-- Results from `nango_query_result` also return a `result_id`, so the agent can query them again with the same tool.
+- What `nango_query_result` returns comes back in full, up to 2 MB. It also has a `result_id`, so the agent can query it again with the same tool. Over 2 MB the call fails, and the agent is told to return less.
 - Failed calls and results over 2 MB are not stored. They come back in full, as without `nango_query_result`.
-- For `nango_proxy`, only the response body is stored, and over 8 KB it comes back as its shape and a sample. The status and headers are always sent to the agent unmodified in the tool response.
+- For `nango_proxy`, only the response body is stored, and over 16 KB it comes back as its shape and a sample. The status and headers are always sent to the agent unmodified in the tool response.
 
 The code runs with the JavaScript built-ins only: no network, no imports, and no Nango SDK. Each query appears in Nango logs.
 
 | Limit | Value |
 | --- | --- |
-| Maximum result size returned in full | 8 KB |
+| Maximum tool result size returned in full | 16 KB |
 | Maximum stored result size | 2 MB |
 | Maximum code length | 8,192 characters |
 | Maximum JavaScript execution time | 2 minutes |
@@ -1238,10 +1238,10 @@ The end-to-end flow has four steps:
       2. **Connect to Nango** Once the user has a Nango account:
          - **Management MCP server (recommended)** Offer to install it using the [instructions](/getting-started/coding-agent-setup#management-mcp-server). Lets you manage integrations, view logs, and automate setup for the user. Permissions follow the user.
          - **Environment API key** Get a key from **Environment Settings > API Keys** in the target environment. Send it as `Authorization: Bearer <NANGO-API-KEY>` in HTTP requests. Use a full access key or a scoped key with `environment:integrations:create`, `environment:connect_sessions:write`, `environment:connections:list`, and `environment:connections:read` scopes.
-      3. **Identify the provider slug** If you don't know it, search the public [API catalog](https://nango.dev/docs/api-catalog.txt) for the provider name. Filter the file before reading it so you only see matching rows. Use the `Slug` column as `provider`. If several variants match, use the `Name` and `Auth mode` columns to pick the right one.
+      3. **Identify the provider slug** If you don't know it, search the public [API catalog](https://nango.dev/api-integrations.md) for the provider name. Filter the file before reading it so you only see matching rows. Use the `Slug` column as `provider`. If several variants match, use the `Name` and `Auth mode` columns to pick the right one.
 
          ```bash
-         curl -fsSL https://nango.dev/docs/api-catalog.txt | grep -iF -- 'GitHub'
+         curl -fsSL https://nango.dev/api-integrations.md | grep -iF -- 'GitHub'
          ```
 
       4. **Create the integration** For OAuth, default to the Nango-managed app unless the user asks to use their own. If they ask about the difference, use the [Nango-managed OAuth app tradeoffs](/guides/auth/overview#nango-managed-oauth-apps) to explain it.
@@ -2274,6 +2274,25 @@ Make sure you have a [configured integration](/guides/auth/setup#create-integrat
         ```
     </Tab>
 </Tabs>
+
+## Preserve a multipart request body
+
+The Nango Proxy handles most file uploads out of the box. You can send a standard `multipart/form-data` request with a file and any additional form fields the provider accepts.
+
+Before forwarding the request, Nango decodes and re-encodes the form, which can change the order of the parts. If the provider needs the original body byte for byte, expects the parts in a specific order, or requires a different multipart type such as `multipart/related`, use raw forwarding.
+
+To use raw forwarding, send your request to the [Proxy API](/reference/backend/http-api/proxy/post) with `Content-Type: application/octet-stream`. Put the original multipart content type, including its boundary, in `Nango-Proxy-Content-Type`. Nango forwards the body unchanged and uses that value as the `Content-Type` on the request to the provider.
+
+```bash
+curl -X POST \
+  -H 'Authorization: Bearer <NANGO-API-KEY>' \
+  -H 'Provider-Config-Key: <INTEGRATION-ID>' \
+  -H 'Connection-Id: <CONNECTION-ID>' \
+  -H 'Content-Type: application/octet-stream' \
+  -H 'Nango-Proxy-Content-Type: multipart/related; boundary=nango-boundary' \
+  --data-binary @payload \
+  'https://api.nango.dev/proxy/<API-ENDPOINT>'
+```
 
 ## Related guides
 
@@ -15976,6 +15995,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `ayrshare` | Ayrshare | API_KEY | [docs](https://nango.dev/docs/api-integrations/ayrshare.md) | [connect](https://nango.dev/docs/api-integrations/ayrshare/connect.md) |  | social, marketing |
 | `azure-blob-storage` | Azure Blob Storage | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/azure-blob-storage.md) | [connect](https://nango.dev/docs/api-integrations/azure-blob-storage/connect.md) | [setup](https://nango.dev/docs/api-integrations/microsoft/how-to-register-your-own-microsoft-api-oauth-app.md) | storage |
 | `azure-devops` | Azure DevOps | BASIC | [docs](https://nango.dev/docs/api-integrations/azure-devops.md) | [connect](https://nango.dev/docs/api-integrations/azure-devops/connect.md) |  | dev-tools |
+| `azure-devops-oauth` | Azure DevOps (OAuth) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/azure-devops-oauth.md) | [connect](https://nango.dev/docs/api-integrations/azure-devops-oauth/connect.md) | [setup](https://nango.dev/docs/api-integrations/azure-devops-oauth/how-to-register-your-own-azure-devops-oauth-app.md) | dev-tools |
 | `back-market` | Back Market | API_KEY | [docs](https://nango.dev/docs/api-integrations/back-market.md) | [connect](https://nango.dev/docs/api-integrations/back-market/connect.md) |  | e-commerce |
 | `bamboohr` | BambooHR (OAuth) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/bamboohr.md) | [connect](https://nango.dev/docs/api-integrations/bamboohr/connect.md) | [setup](https://nango.dev/docs/api-integrations/bamboohr/how-to-register-your-own-bamboohr-oauth-app.md) | hr |
 | `bamboohr-basic` | BambooHR (Basic Auth) | BASIC | [docs](https://nango.dev/docs/api-integrations/bamboohr-basic.md) | [connect](https://nango.dev/docs/api-integrations/bamboohr-basic/connect.md) |  | hr |
@@ -17141,7 +17161,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `salesforce` | Salesforce | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/salesforce.md) | [connect](https://nango.dev/docs/api-integrations/salesforce/connect.md) | [setup](https://nango.dev/docs/api-integrations/salesforce/salesforce-api-oauth-app-setup.md) | crm, popular |
 | `salesforce-cc` | Salesforce (Client Credentials) | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/salesforce-cc.md) | [connect](https://nango.dev/docs/api-integrations/salesforce-cc/connect.md) |  | crm |
 | `salesforce-cdp` | Salesforce (Data Cloud) | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/salesforce-cdp.md) | [connect](https://nango.dev/docs/api-integrations/salesforce-cdp/connect.md) |  | storage |
-| `salesforce-experience-cloud` | Salesforce Experience Cloud | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/salesforce-experience-cloud.md) |  |  | crm |
+| `salesforce-experience-cloud` | Salesforce Experience Cloud | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/salesforce-experience-cloud.md) | [connect](https://nango.dev/docs/api-integrations/salesforce-experience-cloud/connect.md) | [setup](https://nango.dev/docs/api-integrations/salesforce-experience-cloud/how-to-register-your-own-salesforce-experience-cloud-api-oauth-app.md) | crm |
 | `salesforce-jwt` | Salesforce (JWT) | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/salesforce-jwt.md) | [connect](https://nango.dev/docs/api-integrations/salesforce-jwt/connect.md) |  | crm |
 | `salesforce-mcp` | Salesforce MCP | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/salesforce-mcp.md) |  | [setup](https://nango.dev/docs/api-integrations/salesforce-mcp/how-to-register-your-own-salesforce-mcp-oauth-app.md) | mcp, crm |
 | `salesforce-sandbox` | Salesforce (Sandbox) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/salesforce-sandbox.md) | [connect](https://nango.dev/docs/api-integrations/salesforce-sandbox/connect.md) | [setup](https://nango.dev/docs/api-integrations/salesforce-sandbox/how-to-register-your-own-salesforce-sandbox-api-oauth-app.md) | crm |

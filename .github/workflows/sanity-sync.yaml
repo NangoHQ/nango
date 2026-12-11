@@ -1,12 +1,8 @@
 name: Sanity Sync
 
 on:
-    push:
-        branches:
-            - master
-        paths:
-            - packages/providers/providers.yaml
-            - docs/api-integrations/*.mdx
+    # Pushes to master run it through website-deploy.yaml, which deploys the website once the sync is done.
+    workflow_call:
     workflow_dispatch:
         inputs:
             environment:
@@ -33,11 +29,12 @@ on:
 permissions:
     contents: read
 
-concurrency:
-    group: sanity-sync
-
 jobs:
     sync-apis:
+        concurrency:
+            group: sanity-sync
+            # Every push's sync must run: a replaced one still sends its website deploy, ahead of the newer sync.
+            queue: max
         runs-on: ubuntu-latest
         environment: ${{ inputs.environment || 'prod-docs' }}
         steps:

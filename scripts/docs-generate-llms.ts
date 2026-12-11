@@ -8,6 +8,7 @@ const docsRoot = 'docs';
 const docsJsonPath = path.join(docsRoot, 'docs.json');
 const providersPath = 'packages/providers/providers.yaml';
 const baseUrl = 'https://nango.dev/docs';
+const apiCatalogUrl = 'https://nango.dev/api-integrations.md';
 
 interface ResourceLink {
     title: string;
@@ -142,11 +143,10 @@ const apiCatalogRoutes = collectPages(apiCatalogGroup);
 const llmsPages = unique([...documentationPages, ...apiOverviewPages]);
 const catalogEntries = await buildCatalog(apiCatalogRoutes);
 
-await fs.writeFile(path.join(docsRoot, 'api-catalog.txt'), renderApiCatalog(catalogEntries), 'utf-8');
 await fs.writeFile(path.join(docsRoot, 'llms.txt'), await renderLlmsTxt(documentationTab, apiOverviewGroup, changelogPages, catalogEntries), 'utf-8');
 await fs.writeFile(path.join(docsRoot, 'llms-full.txt'), await renderLlmsFullTxt(llmsPages, catalogEntries), 'utf-8');
 
-console.log(`Generated docs/llms.txt, docs/llms-full.txt, and docs/api-catalog.txt`);
+console.log(`Generated docs/llms.txt and docs/llms-full.txt`);
 
 function collectPages(node: NavItem | NavGroup | undefined): string[] {
     if (!node) {
@@ -173,7 +173,7 @@ async function renderLlmsTxt(documentation: NavGroup, apiOverview: NavGroup, cha
         ...renderAgentResourceLinks(),
         '',
         `Full core-docs context: ${baseUrl}/llms-full.txt`,
-        `API and integration catalog: ${baseUrl}/api-catalog.txt`,
+        `API and integration catalog: ${apiCatalogUrl}`,
         '',
         'Use provider URLs by replacing `{slug}` with a slug from the API catalog:',
         `- Main provider page: ${baseUrl}/api-integrations/{slug}.md`,
@@ -193,7 +193,7 @@ async function renderLlmsTxt(documentation: NavGroup, apiOverview: NavGroup, cha
 
     lines.push('## APIs and integrations', '');
     lines.push(
-        `- [API catalog](${baseUrl}/api-catalog.txt): ${catalog.length} provider slugs with canonical docs routes, auth modes, setup guides, and connect guides.`
+        `- [API catalog](${apiCatalogUrl}): ${catalog.length} APIs with their slugs, auth modes, categories, tool and sync counts, and whether they have a Nango-managed OAuth app.`
     );
     lines.push('- Provider-specific pages are intentionally not expanded here so core Nango guides remain easy for agents to find.');
     lines.push('');
@@ -343,25 +343,6 @@ function selectConnectRoute(providerRoute: string | undefined, docsRoute: string
     }
 
     return undefined;
-}
-
-function renderApiCatalog(catalog: CatalogEntry[]): string {
-    return [
-        '# Nango API and Integration Catalog',
-        '',
-        '> Compact provider slug catalog for agents. Use the slug to reconstruct provider-specific docs URLs only when needed.',
-        '',
-        ...renderAgentResourceLinks(),
-        '',
-        `Provider count: ${catalog.length}`,
-        '',
-        'URL patterns:',
-        `- Main provider page: ${baseUrl}/api-integrations/{slug}.md`,
-        `- Connect guide when available: ${baseUrl}/api-integrations/{slug}/connect.md`,
-        '',
-        renderCatalogTable(catalog),
-        ''
-    ].join('\n');
 }
 
 function renderCatalogTable(catalog: CatalogEntry[]): string {

@@ -35,7 +35,10 @@ export interface StoredResultMeasurement {
 interface PendingToolCall {
     sends: MeasuredSend[];
     storedResult?: StoredResultMeasurement;
+    calledThrough?: CalledThrough;
 }
+
+type CalledThrough = NonNullable<AnalyticsEventProperties<'agents:tool_call_complete'>['called_through']>;
 
 type SessionRequest = Pick<CreateAgentSessionParams, 'connections' | 'toolset' | 'pinnedTools' | 'metaTools' | 'expiresInMs'>;
 type TrackedRequest = AnalyticsEventProperties<'agents:session_start'>['request'];
@@ -183,6 +186,14 @@ export async function measureAgentSessionToolCall(call: () => Promise<CallToolRe
     }
 }
 
+/** Called where a meta tool runs on behalf of another, so the tool call event it emits says how the agent reached it. */
+export function markAgentSessionToolCallCalledThrough(calledThrough: CalledThrough): void {
+    const pending = pendingToolCalls.getStore();
+    if (pending) {
+        pending.calledThrough = calledThrough;
+    }
+}
+
 /** Called where a tool result is stored, so the tool call event it belongs to says what was stored and what it saved. */
 export function measureAgentSessionStoredResult(stored: StoredResultMeasurement): void {
     const pending = pendingToolCalls.getStore();
@@ -210,6 +221,7 @@ export function trackAgentSessionToolCall({
     runDurationMs,
     ...outcome
 }: ToolCallParams): void {
+    const calledThrough = calledThroughProperty();
     sendMeasured((measurement) =>
         productTracking.track({
             name: 'agents:tool_call_complete',
@@ -219,6 +231,7 @@ export function trackAgentSessionToolCall({
                 ...measurement,
                 ...(toolName ? { tool_name: toolName } : {}),
                 ...(metaTool ? { meta_tool: metaTool } : {}),
+                ...calledThrough,
                 ...(pinned === undefined ? {} : { is_pinned: pinned }),
                 ...(integrationId ? { integration_id: integrationId, ...providerProperty(session, integrationId) } : {}),
                 ...(underlyingErrorCode ? { underlying_error_code: underlyingErrorCode } : {}),
@@ -255,12 +268,14 @@ export function trackAgentSessionProxyRequest({
     intent,
     ...outcome
 }: ProxyRequestParams): void {
+    const calledThrough = calledThroughProperty();
     sendMeasured((measurement) =>
         productTracking.track({
             name: 'agents:proxy_request_complete',
             eventProperties: {
                 ...sessionProperties(session),
                 meta_tool: 'nango_proxy',
+                ...calledThrough,
                 ...outcomeProperties(outcome),
                 ...measurement,
                 ...(integrationId ? { integration_id: integrationId } : {}),
@@ -283,12 +298,14 @@ export function trackAgentSessionProxyRequest({
  * taxonomy grants this event: everywhere else a property is a primitive.
  */
 export function trackAgentSessionToolSearch({ session, query, queryCount, goal, invalidArguments, matches, related, ...outcome }: ToolSearchParams): void {
+    const calledThrough = calledThroughProperty();
     sendMeasured((measurement) =>
         productTracking.track({
             name: 'agents:tool_search_complete',
             eventProperties: {
                 ...sessionProperties(session),
                 meta_tool: 'nango_tool_search',
+                ...calledThrough,
                 ...(query === undefined ? {} : { query }),
                 ...(queryCount === undefined ? {} : { query_count: queryCount }),
                 ...(goal === undefined ? {} : { goal }),
@@ -303,6 +320,12 @@ export function trackAgentSessionToolSearch({ session, query, queryCount, goal, 
             }
         })
     );
+}
+
+/** Read it when the call is tracked, since a measured send runs after the call's context has closed. */
+function calledThroughProperty(): { called_through?: CalledThrough } {
+    const calledThrough = pendingToolCalls.getStore()?.calledThrough;
+    return calledThrough ? { called_through: calledThrough } : {};
 }
 
 function providerProperty(session: AgentSession, integrationId: string): { provider?: string } {
