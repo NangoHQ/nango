@@ -1,3 +1,5 @@
+import crypto from 'crypto';
+
 import * as z from 'zod';
 
 import { agentSignupService } from '@nangohq/shared';
@@ -34,9 +36,14 @@ export const postAgentSignupClaimGoogle = asyncWrapper<PostAgentSignupClaimGoogl
 
     // In the session, not the Google state, because the state travels in URLs that end up in traces.
     // Only the hash, so the sessions table never holds a usable token.
-    req.session.agentSignupClaimTokenHash = agentSignupService.hashClaimToken(claimToken);
+    const nonce = crypto.randomBytes(16).toString('hex');
+    req.session.agentSignupClaim = { tokenHash: agentSignupService.hashClaimToken(claimToken), nonce };
     await saveSession(req);
 
-    const url = getManagedAuthorizationUrl('GoogleOAuth', { agentSignupClaim: true, acquisition, analyticsSessionId: analyticsSessionIdFromRequest(req) });
+    const url = getManagedAuthorizationUrl('GoogleOAuth', {
+        agentSignupClaimNonce: nonce,
+        acquisition,
+        analyticsSessionId: analyticsSessionIdFromRequest(req)
+    });
     res.send({ data: { url } });
 });

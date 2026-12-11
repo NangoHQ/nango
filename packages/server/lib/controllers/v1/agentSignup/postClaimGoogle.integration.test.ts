@@ -67,10 +67,14 @@ describe(`POST ${route}`, () => {
         return call[0].state;
     }
 
-    async function startClaim(claimToken: string) {
-        const res = await api.fetch(route, { method: 'POST', body: { claim_token: claimToken, acquisition: { acquisition_utm_source: 'agent' } } });
+    async function startClaim(claimToken: string, cookie?: string) {
+        const res = await api.fetch(route, {
+            method: 'POST',
+            body: { claim_token: claimToken, acquisition: { acquisition_utm_source: 'agent' } },
+            ...(cookie ? { session: cookie } : {})
+        });
         expect(res.res.status).toBe(200);
-        return { cookie: sessionCookie(res.res), state: lastGoogleState() };
+        return { cookie: cookie ?? sessionCookie(res.res), state: lastGoogleState() };
     }
 
     async function startGoogleSignin(cookie: string) {
@@ -216,6 +220,36 @@ describe(`POST ${route}`, () => {
 
         expect(res.headers.get('location')).toBe('http://localhost:3003/claim/error?error=claim_session_expired');
         expect(await userService.getUserByEmail(email)).toBeNull();
+    });
+
+    it("refuses a forged state sent to someone else's browser, and leaves their claim working", async () => {
+        const { account, claimToken } = await agentSignup();
+        const { cookie, state } = await startClaim(claimToken);
+        const forgedState = Buffer.from(JSON.stringify({ agentSignupClaimNonce: 'forged' })).toString('base64');
+        const attackerEmail = `${nanoid()}@example.com`;
+
+        const forged = await googleCallback({ cookie, state: forgedState, email: attackerEmail });
+
+        expect(forged.headers.get('location')).toBe('http://localhost:3003/claim/error?error=claim_session_expired');
+        expect(await userService.getUserByEmail(attackerEmail)).toBeNull();
+        const email = `${nanoid()}@example.com`;
+        await googleCallback({ cookie, state, email });
+        expect(await userService.getUserByEmail(email)).toMatchObject({ account_id: account.id });
+    });
+
+    it('claims only the latest of two claims started in the same browser', async () => {
+        const first = await agentSignup();
+        const second = await agentSignup();
+        const { cookie, state: firstState } = await startClaim(first.claimToken);
+        const { state: secondState } = await startClaim(second.claimToken, cookie);
+
+        const firstRes = await googleCallback({ cookie, state: firstState, email: `${nanoid()}@example.com` });
+        const email = `${nanoid()}@example.com`;
+        await googleCallback({ cookie, state: secondState, email });
+
+        expect(firstRes.headers.get('location')).toBe('http://localhost:3003/claim/error?error=claim_session_expired');
+        expect(await agentSignupService.getAgentSignupByClaimToken(db.knex, first.claimToken)).toMatchObject({ claimed_at: null });
+        expect(await userService.getUserByEmail(email)).toMatchObject({ account_id: second.account.id });
     });
 
     it('claims after Google asks the user to verify their email', async () => {

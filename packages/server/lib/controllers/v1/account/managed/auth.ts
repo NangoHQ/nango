@@ -1,3 +1,5 @@
+import crypto from 'crypto';
+
 import * as z from 'zod';
 
 import db from '@nangohq/database';
@@ -55,7 +57,7 @@ interface ManagedAuthVerificationRequiredError {
 }
 
 export interface InviteAccountState {
-    agentSignupClaim?: true | undefined;
+    agentSignupClaimNonce?: string | undefined;
     token?: string | undefined;
     returnTo?: string | undefined;
     acquisition?: SignupAcquisition | undefined;
@@ -72,7 +74,7 @@ function encodeBoundedState(state: InviteAccountState): string {
 
 export function encodeManagedAuthState(state: InviteAccountState): string {
     const continuation: InviteAccountState = {};
-    if (state.agentSignupClaim) continuation.agentSignupClaim = true;
+    if (state.agentSignupClaimNonce) continuation.agentSignupClaimNonce = state.agentSignupClaimNonce;
     else if (state.token) continuation.token = state.token;
     else if (state.returnTo) continuation.returnTo = state.returnTo;
     if (state.analyticsSessionId) continuation.analyticsSessionId = state.analyticsSessionId;
@@ -87,7 +89,7 @@ export function encodeManagedAuthState(state: InviteAccountState): string {
 
 export function getManagedAuthorizationUrl(provider: 'GoogleOAuth', state: InviteAccountState): string {
     return getWorkOSClient().userManagement.getAuthorizationUrl({
-        clientId: process.env['WORKOS_CLIENT_ID'] || '',
+        clientId: envs.WORKOS_CLIENT_ID || '',
         provider,
         redirectUri: `${baseUrl}/api/v1/login/callback`,
         state: encodeManagedAuthState(state)
@@ -104,7 +106,7 @@ export function parseManagedAuthState(state: string): InviteAccountState | null 
         if (candidate['returnTo'] !== undefined && typeof candidate['returnTo'] !== 'string') return null;
 
         const result: InviteAccountState = {};
-        if (candidate['agentSignupClaim'] === true) result.agentSignupClaim = true;
+        if (typeof candidate['agentSignupClaimNonce'] === 'string') result.agentSignupClaimNonce = candidate['agentSignupClaimNonce'];
         else if (typeof candidate['token'] === 'string') result.token = candidate['token'];
         else if (typeof candidate['returnTo'] === 'string') result.returnTo = safeReturnTo(candidate['returnTo']);
         const acquisition = signupAcquisitionSchema.parse(candidate['acquisition']);
@@ -203,8 +205,15 @@ export async function finalizeManagedAuthentication({
     let isNewTeam = true;
     let isNewUser = false;
     let user: DBUser | null;
-    if (state?.agentSignupClaim) {
-        user = await claimAgentSignupWithManagedUser({ req, res, authorizedUser, acquisition: state.acquisition, responseMode });
+    if (state?.agentSignupClaimNonce) {
+        user = await claimAgentSignupWithManagedUser({
+            req,
+            res,
+            authorizedUser,
+            nonce: state.agentSignupClaimNonce,
+            acquisition: state.acquisition,
+            responseMode
+        });
         if (!user) {
             return;
         }
@@ -332,24 +341,27 @@ async function claimAgentSignupWithManagedUser({
     req,
     res,
     authorizedUser,
+    nonce,
     acquisition,
     responseMode
 }: {
     req: Request;
     res: Response;
     authorizedUser: User;
+    nonce: string;
     acquisition: SignupAcquisition | undefined;
     responseMode: 'json' | 'redirect';
 }): Promise<DBUser | null> {
-    const claimTokenHash = req.session.agentSignupClaimTokenHash;
-    delete req.session.agentSignupClaimTokenHash;
     // The claim page keeps the token, so the user can retry from there.
     const refuseClaim = (error: string) => refuseManagedAuthentication(req, res, responseMode, { path: '/claim/error', error });
 
-    if (!claimTokenHash) {
+    // A state from another session, forged or not, leaves this session's claim untouched.
+    const pending = req.session.agentSignupClaim;
+    if (!pending || !nonceMatches(pending.nonce, nonce)) {
         refuseClaim('claim_session_expired');
         return null;
     }
+    delete req.session.agentSignupClaim;
 
     const emailError = await getNewUserEmailError(authorizedUser.email, { rejectDisposable: true });
     if (emailError) {
@@ -358,7 +370,7 @@ async function claimAgentSignupWithManagedUser({
     }
 
     const claimed = await agentSignupService.claimAgentSignupWithNewUser(db.knex, {
-        claimTokenHash,
+        claimTokenHash: pending.tokenHash,
         user: { email: authorizedUser.email, name: managedUserName(authorizedUser), email_verified: true, role: envs.DEFAULT_USER_ROLE }
     });
     if (claimed.isErr()) {
@@ -373,6 +385,12 @@ async function claimAgentSignupWithManagedUser({
 
     await onAgentSignupClaimed(req, { claimed: claimed.value, method: 'google', acquisition });
     return claimed.value.user;
+}
+
+function nonceMatches(expected: string, actual: string): boolean {
+    const expectedBuffer = Buffer.from(expected);
+    const actualBuffer = Buffer.from(actual);
+    return expectedBuffer.length === actualBuffer.length && crypto.timingSafeEqual(expectedBuffer, actualBuffer);
 }
 
 function managedUserName(authorizedUser: User): string {
