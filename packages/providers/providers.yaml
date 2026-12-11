@@ -24899,7 +24899,7 @@ iterate:
             type: string
             title: API Key
             description: Your Iterate API key.
-            pattern: '^[A-Za-z0-9]{20}$'
+            pattern: '^[A-Za-z0-9_-]{20}$'
             example: Rk7v************3QpW
             doc_section: '#step-1-copy-your-api-key'
 
@@ -26708,10 +26708,6 @@ landbot:
         base_url: https://api.landbot.io
         headers:
             authorization: Token ${apiKey}
-        verification:
-            method: GET
-            endpoints:
-                - /v1/channels/?limit=1
         retry:
             after:
                 - 'retry-after'
@@ -37993,10 +37989,6 @@ rudderstack:
         base_url: https://${connectionConfig.region}
         headers:
             authorization: Bearer ${apiKey}
-        verification:
-            method: GET
-            endpoints:
-                - /v2/catalog/tracking-plans
     docs: https://nango.dev/docs/api-integrations/rudderstack
     docs_connect: https://nango.dev/docs/api-integrations/rudderstack/connect
     connection_config:
