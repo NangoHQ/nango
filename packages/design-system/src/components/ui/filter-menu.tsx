@@ -66,6 +66,7 @@ export interface FilterMenuSingleProps extends FilterMenuBaseProps {
     mode: 'single';
     value: string | null;
     onValueChange: (value: string | null) => void;
+    clearable?: boolean;
 }
 
 export type FilterMenuProps = FilterMenuMultipleProps | FilterMenuSingleProps;
@@ -491,7 +492,7 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
                         </Combobox.List>
                         {rows.length > 0 && error && emptyState}
                         {note && rows.length > 0 && <div className="shrink-0 px-3 pb-1.5 text-ds-xs text-text-muted">{note}</div>}
-                        {selected.length > 0 && (
+                        {selected.length > 0 && (props.mode !== 'single' || props.clearable !== false) && (
                             <div className="flex shrink-0 items-center justify-between border-t border-border-muted px-2 py-1.5">
                                 <LinkButton
                                     tone="accent"
