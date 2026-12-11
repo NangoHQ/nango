@@ -10603,28 +10603,6 @@ cloudflare-browser-rendering:
             example: cfut_Xq7m****************************************2Lp9
             doc_section: '#step-1-create-an-api-token'
 
-cloudflare-oauth:
-    display_name: Cloudflare (OAuth)
-    categories:
-        - dev-tools
-    auth_mode: OAUTH2
-    authorization_url: https://dash.cloudflare.com/oauth2/auth
-    token_url: https://dash.cloudflare.com/oauth2/token
-    token_params:
-        grant_type: authorization_code
-    refresh_params:
-        grant_type: refresh_token
-    default_scopes:
-        - offline_access
-        - account-settings.read
-    proxy:
-        base_url: https://api.cloudflare.com/client
-        retry:
-            after:
-                - 'retry-after'
-    docs: https://nango.dev/docs/api-integrations/cloudflare-oauth
-    setup_guide_url: https://nango.dev/docs/api-integrations/cloudflare-oauth/how-to-register-your-own-cloudflare-oauth-api-oauth-app
-
 cloudinary:
     display_name: Cloudinary
     categories:
@@ -10903,6 +10881,28 @@ cloudflare-mcp:
             doc_section: '#step-1-finding-your-worker-url'
     docs: https://nango.dev/docs/api-integrations/cloudflare-mcp
     docs_connect: https://nango.dev/docs/api-integrations/cloudflare-mcp/connect
+
+cloudflare-oauth:
+    display_name: Cloudflare (OAuth)
+    categories:
+        - dev-tools
+    auth_mode: OAUTH2
+    authorization_url: https://dash.cloudflare.com/oauth2/auth
+    token_url: https://dash.cloudflare.com/oauth2/token
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    default_scopes:
+        - offline_access
+        - account-settings.read
+    proxy:
+        base_url: https://api.cloudflare.com/client
+        retry:
+            after:
+                - 'retry-after'
+    docs: https://nango.dev/docs/api-integrations/cloudflare-oauth
+    setup_guide_url: https://nango.dev/docs/api-integrations/cloudflare-oauth/how-to-register-your-own-cloudflare-oauth-api-oauth-app
 
 clover:
     display_name: Clover
@@ -20845,21 +20845,6 @@ giphy:
             example: Xq7L************************9mTz
             doc_section: '#step-1-create-an-api-key'
 
-google-mail-mcp:
-    display_name: Gmail (MCP)
-    categories:
-        - popular
-        - communication
-        - mcp
-    alias: google
-    mcp_endpoint: /v1
-    proxy:
-        base_url: https://gmailmcp.googleapis.com/mcp
-        headers:
-            accept: application/json,text/event-stream
-    docs: https://nango.dev/docs/api-integrations/google-mail-mcp
-    setup_guide_url: https://nango.dev/docs/api-integrations/google-mail-mcp/how-to-register-your-own-google-mail-mcp-api-oauth-app
-
 gradium:
     display_name: Gradium
     categories:
@@ -21874,6 +21859,21 @@ google-mail:
     post_connection_script: googleMailPostConnection
     docs: https://nango.dev/docs/api-integrations/google-mail
     setup_guide_url: https://nango.dev/docs/api-integrations/google-mail/how-to-register-your-own-gmail-api-oauth-app
+
+google-mail-mcp:
+    display_name: Gmail (MCP)
+    categories:
+        - popular
+        - communication
+        - mcp
+    alias: google
+    mcp_endpoint: /v1
+    proxy:
+        base_url: https://gmailmcp.googleapis.com/mcp
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/google-mail-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/google-mail-mcp/how-to-register-your-own-google-mail-mcp-api-oauth-app
 
 google-maps:
     display_name: Google Maps
