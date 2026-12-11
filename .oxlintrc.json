@@ -198,7 +198,8 @@
                                     "SegmentedControl",
                                     "SegmentedControlItem",
                                     "SecretInput",
-                                    "TooltipContent"
+                                    "TooltipContent",
+                                    "FilterTrigger"
                                 ],
                                 "message": "Don't override design-system styles via className — use variant/size props or wrap for layout. Guide: http://storybook.nango.dev/?path=/docs/design-system-guide-styling-customization--docs"
                             },
@@ -230,7 +231,8 @@
                                     "SegmentedControl",
                                     "SegmentedControlItem",
                                     "SecretInput",
-                                    "TooltipContent"
+                                    "TooltipContent",
+                                    "FilterTrigger"
                                 ],
                                 "message": "Don't override design-system styles via the style prop — use variant/size props or wrap for layout. Guide: http://storybook.nango.dev/?path=/docs/design-system-guide-styling-customization--docs"
                             }
