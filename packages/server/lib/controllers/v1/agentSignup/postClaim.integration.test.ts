@@ -4,9 +4,16 @@ import db from '@nangohq/database';
 import { accountService, agentSignupService, productTracking, seeders, userService } from '@nangohq/shared';
 import { nanoid } from '@nangohq/utils';
 
+import { sendVerificationEmail } from '../../../helpers/email.js';
 import { isSuccess, runServer } from '../../../utils/tests.js';
 
+import type * as emailHelpers from '../../../helpers/email.js';
 import type { DBAgentSignup } from '@nangohq/types';
+
+vi.mock('../../../helpers/email.js', async (importActual) => ({
+    ...(await importActual<typeof emailHelpers>()),
+    sendVerificationEmail: vi.fn(() => Promise.resolve())
+}));
 
 const route = '/api/v1/agent-signup/claim';
 const password = 'aZ1-foobar!!';
@@ -41,6 +48,20 @@ describe(`POST ${route}`, () => {
         expect(await agentSignupService.getAgentSignupByClaimToken(db.knex, claimToken)).toMatchObject({ claimed_by_user_id: user!.id });
         expect(await accountService.getAccountById(db.knex, account.id)).toMatchObject({ name: "Ada's Team" });
         createAccount.mockRestore();
+    });
+
+    it('keeps the claim when the verification email fails', async () => {
+        const { claimToken } = await agentSignup();
+        vi.mocked(sendVerificationEmail).mockRejectedValueOnce(new Error('email provider down'));
+        const email = `${nanoid()}@example.com`;
+
+        const res = await api.fetch(route, { method: 'POST', body: { claim_token: claimToken, email, name: 'Ada', password } });
+
+        expect(res.res.status).toBe(200);
+        const user = await userService.getUserByEmail(email);
+        isSuccess(res.json);
+        expect(res.json.data.uuid).toBe(user!.uuid);
+        expect(await agentSignupService.getAgentSignupByClaimToken(db.knex, claimToken)).toMatchObject({ claimed_by_user_id: user!.id });
     });
 
     it('tracks the account as created at claim', async () => {

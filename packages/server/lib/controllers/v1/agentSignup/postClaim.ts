@@ -64,7 +64,12 @@ export const postAgentSignupClaim = asyncWrapper<PostAgentSignupClaim>(async (re
 
     const { user } = claimed.value;
     if (user.email_verification_token) {
-        await sendVerificationEmail(email, name, user.email_verification_token);
+        try {
+            await sendVerificationEmail(email, name, user.email_verification_token);
+        } catch (err) {
+            // The claim is committed, so the user can resend the email instead of retrying a claim that would now be refused.
+            report(err);
+        }
     }
 
     // Like signup, no session until the user verifies their email.
