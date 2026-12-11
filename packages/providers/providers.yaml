@@ -38425,12 +38425,15 @@ salesforce-experience-cloud:
     proxy:
         base_url: ${connectionConfig.instance_url}
     docs: https://nango.dev/docs/api-integrations/salesforce-experience-cloud
+    docs_connect: https://nango.dev/docs/api-integrations/salesforce-experience-cloud/connect
+    setup_guide_url: https://nango.dev/docs/api-integrations/salesforce-experience-cloud/how-to-register-your-own-salesforce-experience-cloud-api-oauth-app
     connection_config:
         subdomain:
             type: string
             title: Salesforce Domain
             description: The subdomain of your Salesforce Experience Cloud account
             pattern: '^[a-z0-9_-]+$'
+            doc_section: '#step-1-finding-your-salesforce-domain'
             example: domain
             suffix: .my.site.com
             prefix: https://

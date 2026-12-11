@@ -1,0 +1,61 @@
+---
+title: 'How to register your own Salesforce Experience Cloud OAuth app'
+sidebarTitle: 'Salesforce Experience Cloud setup'
+description: 'Create a Salesforce External Client App for an Experience Cloud site and connect it to Nango'
+---
+
+This guide shows you how to create an External Client App in Salesforce to get the client ID and client secret Nango needs for Salesforce Experience Cloud. Your Experience Cloud site's users then log in through the site to grant your app access.
+
+<Note>
+Salesforce is [phasing out Connected Apps](https://help.salesforce.com/s/articleView?id=005228017&type=1), and new orgs can no longer create them. This guide uses an **External Client App**. If you already use a Connected App, see [Migrate to External Client App](/api-integrations/salesforce/salesforce-api-oauth-app-setup#already-using-a-connected-app-migrate-to-external-client-app).
+</Note>
+
+## Prerequisites
+
+- A Salesforce org with an active Experience Cloud site
+- A user with the **Create, Edit, and Delete External Client Apps** permission
+
+## Create the External Client App
+
+<Steps>
+  <Step title="Create an External Client App">
+    1. Log in to Salesforce. In **Setup**, enter **App Manager** in the **Quick Find** box, then select **App Manager**.
+    2. Click **New External Client App**.
+    3. Enter an app name and your contact email. For **Distribution State**, choose **Local**.
+  </Step>
+  <Step title="Configure OAuth settings">
+    1. In the **API (Enable OAuth Settings)** section, check **Enable OAuth**.
+    2. For **Callback URL**, enter `https://api.nango.dev/oauth/callback`.
+    3. Under **Selected OAuth Scopes**, add at least:
+       - **Manage user data via APIs (api)**
+       - **Perform requests at any time (refresh_token, offline_access)**
+    4. Under **Flow Enablement**, check **Enable Authorization Code and Credentials Flow**.
+    5. Under **Security**, leave **Require Proof Key for Code Exchange (PKCE) extension for Supported Authorization Flows** checked. Nango sends PKCE on every authorization.
+    6. Click **Create**.
+  </Step>
+  <Step title="Let your site's users authorize the app">
+    1. Go to the app's **Policies** tab and click **Edit**.
+    2. Under **App Policies**, select the profiles or permission sets of the Experience Cloud users who will connect, such as your site's member profile.
+    3. Click **Save**.
+    4. Make sure those profiles or permission sets have the **API Enabled** permission. Without it, users can authorize but API calls fail.
+  </Step>
+  <Step title="Get your credentials">
+    1. Go to the **Settings** tab, expand **OAuth Settings**, and click **Consumer Key and Secret**. Verify your identity if prompted.
+    2. Copy the **Consumer Key** (your client ID) and **Consumer Secret** (your client secret). Enter them when you create the Salesforce Experience Cloud integration in Nango.
+  </Step>
+</Steps>
+
+## Connection configuration in Nango
+
+When a user connects, Nango asks for the **Salesforce Domain**: the subdomain of your Experience Cloud site's `my.site.com` URL. For example, if your site is at `https://acme.my.site.com`, enter `acme`.
+
+Nango sends users to log in at `https://<subdomain>.my.site.com/services/oauth2/authorize`, then retrieves the `instance_url` from Salesforce and stores it in the connection config. The Nango Proxy uses it as the API base URL automatically.
+
+## Next steps
+
+Follow the [_Quickstart_](/getting-started/quickstart) to connect your first account.
+
+## Additional resources
+
+- [Create an External Client App (Local)](https://help.salesforce.com/s/articleView?id=xcloud.create_a_local_external_client_app.htm&type=5)
+- [Full Salesforce setup guide](/api-integrations/salesforce/salesforce-api-oauth-app-setup), including Packaged distribution for apps installed in other orgs
