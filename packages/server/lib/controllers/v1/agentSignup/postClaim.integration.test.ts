@@ -45,6 +45,7 @@ describe(`POST ${route}`, () => {
         expect(createAccount).not.toHaveBeenCalled();
         const user = await userService.getUserByEmail(email);
         expect(user).toMatchObject({ account_id: account.id, email_verified: false, account_discovery_pending: false });
+        expect(sendVerificationEmail).toHaveBeenCalledWith(email, 'Ada', user!.email_verification_token);
         expect(await agentSignupService.getAgentSignupByClaimToken(db.knex, claimToken)).toMatchObject({ claimed_by_user_id: user!.id });
         expect(await accountService.getAccountById(db.knex, account.id)).toMatchObject({ name: "Ada's Team" });
         createAccount.mockRestore();
