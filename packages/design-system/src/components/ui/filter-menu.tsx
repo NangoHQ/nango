@@ -338,6 +338,12 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
                                         onBack();
                                         return;
                                     }
+                                    // Until a server search returns, the rows are the previous search's.
+                                    if (e.key === 'Enter' && onSearchChange && loading) {
+                                        e.preventDefault();
+                                        e.preventBaseUIHandler();
+                                        return;
+                                    }
                                     // `autoHighlight` misses rows that arrive after typing stops, as server search results do.
                                     if (e.key === 'Enter' && !highlighted.current && search.trim()) {
                                         const first = rows.find((r) => !maxed || checkState(r.option.value) !== 'unchecked')?.option.value;
