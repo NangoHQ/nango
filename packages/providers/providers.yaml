@@ -39802,6 +39802,36 @@ servicem8:
         grant_type: refresh_token
     docs: https://nango.dev/docs/api-integrations/servicem8
 
+sherpa:
+    display_name: Sherpa
+    categories:
+        - marketing
+        - cms
+        - mcp
+    auth_mode: MCP_OAUTH2
+    client_registration: dynamic
+    authorization_url: https://www.withsherpa.ai/oauth/authorize
+    token_url: https://www.withsherpa.ai/api/oauth/token
+    registration_url: https://www.withsherpa.ai/api/oauth/register
+    authorization_params:
+        response_type: code
+    registration_params:
+        response_types:
+            - code
+        grant_types:
+            - authorization_code
+            - refresh_token
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    mcp_endpoint: /mcp
+    proxy:
+        base_url: https://www.withsherpa.ai
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/sherpa
+
 shopmy:
     display_name: ShopMy
     categories:
