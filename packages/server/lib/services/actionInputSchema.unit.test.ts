@@ -1,0 +1,103 @@
+import { describe, expect, it } from 'vitest';
+
+import { catalogStore, getCatalogTool, listCatalogTools } from '@nangohq/shared';
+
+import { expectsStructuredInput } from './actionInputSchema.js';
+
+import type { ResolvedLegacyAction } from '@nangohq/shared';
+import type { JSONSchema7 } from 'json-schema';
+
+function deployed(schema: JSONSchema7 | null, model: string | null = 'Input'): Exclude<ResolvedLegacyAction, { kind: 'missing' }> {
+    return { kind: 'deployed', config: { id: 1, version: '1', input: model, models_json_schema: schema } } as Exclude<
+        ResolvedLegacyAction,
+        { kind: 'missing' }
+    >;
+}
+
+function withInput(input: unknown, definitions: Record<string, JSONSchema7> = {}) {
+    return deployed({ definitions: { Input: input, ...definitions } } as JSONSchema7);
+}
+
+describe('expectsStructuredInput', () => {
+    it.each([
+        { type: 'object', properties: { calendarId: { type: 'string' } }, required: ['calendarId'] },
+        { type: 'array', items: { type: 'string' } },
+        { type: ['object', 'null'] },
+        { anyOf: [{ type: 'object' }, { type: 'null' }] },
+        { oneOf: [{ type: 'object' }, { type: 'array' }] },
+        { anyOf: [{ oneOf: [{ type: 'object' }, { type: 'object' }] }, { type: 'null' }] }
+    ])('is true for %j', (schema) => {
+        expect(expectsStructuredInput(withInput(schema))).toBe(true);
+    });
+
+    it.each([
+        { type: 'string', pattern: '^[0-9]+$' },
+        { type: ['string', 'null'] },
+        { anyOf: [{ type: 'string', minLength: 50 }, { type: 'null' }] },
+        { oneOf: [{ type: 'object' }, { type: 'string' }] }
+    ])('is false when the schema takes a string: %j', (schema) => {
+        expect(expectsStructuredInput(withInput(schema))).toBe(false);
+    });
+
+    // A coerced scalar such as z.coerce.number() is generated as its output type, and the action accepts "5".
+    it.each([{ type: 'number' }, { type: 'integer' }, { type: 'boolean' }, { type: 'null' }, { anyOf: [{ type: 'object' }, { type: 'number' }] }])(
+        'is false when a string could stand for the input: %j',
+        (schema) => {
+            expect(expectsStructuredInput(withInput(schema))).toBe(false);
+        }
+    );
+
+    it.each([
+        {},
+        { properties: { calendarId: { type: 'string' } } },
+        { enum: [1, 2] },
+        { allOf: [{ type: 'object' }] },
+        { anyOf: [] },
+        { anyOf: [{ type: 'object' }, {}] },
+        { $ref: '#/definitions/Missing' },
+        { $ref: 'https://example.com/schema.json' }
+    ])('is false when the schema does not say: %j', (schema) => {
+        expect(expectsStructuredInput(withInput(schema))).toBe(false);
+    });
+
+    it.each([{ anyOf: 'object' }, { anyOf: { type: 'object' } }, { oneOf: 5 }, { anyOf: [null] }, { $ref: 5 }, { type: {} }, null, 'object'])(
+        'is false for a malformed schema: %j',
+        (schema) => {
+            expect(expectsStructuredInput(withInput(schema))).toBe(false);
+        }
+    );
+
+    it('follows a reference to another definition', () => {
+        expect(expectsStructuredInput(withInput({ $ref: '#/definitions/Event' }, { Event: { type: 'object' } }))).toBe(true);
+        expect(expectsStructuredInput(withInput({ $ref: '#/definitions/Name' }, { Name: { type: 'string' } }))).toBe(false);
+    });
+
+    it('is false when references never resolve to a type', () => {
+        expect(expectsStructuredInput(withInput({ $ref: '#/definitions/Input' }))).toBe(false);
+    });
+
+    it('is false for deployments without a JSON schema', () => {
+        expect(expectsStructuredInput(deployed(null))).toBe(false);
+        expect(expectsStructuredInput(deployed({ definitions: { Input: { type: 'object' } } }, null))).toBe(false);
+        expect(expectsStructuredInput(deployed({}))).toBe(false);
+        expect(expectsStructuredInput(deployed({ definitions: {} }))).toBe(false);
+    });
+
+    it('is true for the Calendar create-event catalog action', () => {
+        const tool = getCatalogTool('google-calendar', 'create-event');
+        if (!tool) throw new Error('Missing Calendar catalog action');
+        expect(expectsStructuredInput({ kind: 'catalog', tool })).toBe(true);
+    });
+
+    it('recognises the input schema of every catalog action that takes input', () => {
+        const unrecognised: string[] = [];
+        for (const provider of catalogStore.listProviders()) {
+            for (const tool of listCatalogTools(provider)) {
+                const root = tool.input ? tool.jsonSchema?.definitions?.[tool.input] : undefined;
+                const takesInput = typeof root === 'object' && root.type !== 'null';
+                if (takesInput && !expectsStructuredInput({ kind: 'catalog', tool })) unrecognised.push(`${provider}/${tool.name}`);
+            }
+        }
+        expect(unrecognised).toEqual([]);
+    });
+});
