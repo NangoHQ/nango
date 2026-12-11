@@ -1,67 +1,85 @@
 ---
-title: OpenAI
-sidebarTitle: OpenAI
+title: 'OpenAI'
+sidebarTitle: 'OpenAI'
+description: 'Integrate your application with the OpenAI API'
 ---
 
-import Overview from "/snippets/overview.mdx"
-import PreBuiltTooling from "/snippets/generated/openai/PreBuiltTooling.mdx"
-import PreBuiltUseCases from "/snippets/generated/openai/PreBuiltUseCases.mdx"
+## 🚀 Quickstart
 
+Connect to OpenAI with Nango and see data flow in 2 minutes.
 
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _OpenAI_.
+    </Step>
+    <Step id="authorize-openai" title="Authorize OpenAI">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your OpenAI API key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-openai-api" title="Call the OpenAI API">
+    Let's make your first request to the OpenAI API to list the models available to your key. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
 
-<Overview />
-<PreBuiltTooling />
-<PreBuiltUseCases />
+            ```bash
+            curl "https://api.nango.dev/proxy/v1/models" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
 
-## Access requirements
-| Pre-Requisites | Status | Comment|
-| - | - | - |
-| Paid dev account | ❓ |  |
-| Paid test account | ❓ |  |
-| Partnership | ❓ | |
-| App review | ❓ |  |
-| Security audit | ❓ | |
+        </Tab>
 
+        <Tab title="Node">
 
-## Setup guide
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
 
-_No setup guide yet._
+        ```typescript
+        import { Nango } from '@nangohq/node';
 
-<Tip>Need help getting started? Get help in the [community](https://nango.dev/slack).</Tip>
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
 
-<Note>Contribute improvements to the setup guide by [editing this page](https://github.com/nangohq/nango/tree/master/docs/api-integrations/openai.mdx)</Note>
+        const res = await nango.get({
+            endpoint: '/v1/models',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
 
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
 
-## Useful links
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
 
--   [Generate an API key in your OpenAI account](https://platform.openai.com/api-keys)
--   [OpenAI API docs](https://platform.openai.com/docs/api-reference/introduction)
--   [OpenAI Authentication](https://platform.openai.com/docs/api-reference/authentication)
--   [OpenAI rate limits](https://platform.openai.com/docs/guides/rate-limits)
--   [How to set up webhooks with OpenAI](/api-integrations/openai/webhooks)
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
 
-<Note>Contribute useful links by [editing this page](https://github.com/nangohq/nango/tree/master/docs/api-integrations/openai.mdx)</Note>
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 OpenAI integration guides
+
+- [How do I link my account?](/api-integrations/openai/connect)  
+Create an API key to connect your OpenAI account.
+
+- [How to set up webhooks with OpenAI](/api-integrations/openai/webhooks)  
+Receive OpenAI response, batch and fine-tuning events in your app.
+
+Official docs: [OpenAI API reference](https://platform.openai.com/docs/api-reference/introduction)
 
 ## API gotchas
 
-- OpenAI uses API_KEY auth mode with `Authorization: Bearer API_KEY` in the request header to access different endpoints.
-- Nango supports automatic retries based on the `x-ratelimit-reset-requests` header from OpenAI's API. This header indicates when the request limit will reset, allowing Nango to efficiently manage API calls. Unlike `x-ratelimit-reset-tokens`, which pertains to the total token usage,`x-ratelimit-reset-requests` specifically addresses the number of API requests.
-- For users associated with multiple organizations or accessing their projects via a legacy user API key, optional headers can be included to specify the organization and project for the API request. Organization IDs can be found on your [Organization settings](https://platform.openai.com/account/organization) page, while project IDs can be found on your [General settings](https://platform.openai.com/settings) page.
-- This can be done at the script level:
-```js
-const config:ProxyConfiguration = {
-    endpoint: '/v1/models',
-    headers: {
-        'OpenAI-Organization': $organizationId,
-        'OpenAI-Project': $projectId
-    }
-};
-```
+- Nango retries rate-limited requests using OpenAI's `x-ratelimit-reset-requests` header, which tells when the request limit resets. It doesn't use `x-ratelimit-reset-tokens`, which tracks token usage rather than the number of requests.
+- Project keys (`sk-proj-`) and service account keys (`sk-svcacct-`) belong to a single project, so requests always run in that key's organization and project. You don't need to send the `OpenAI-Organization` or `OpenAI-Project` headers.
 
-<Note>Contribute API gotchas by [editing this page](https://github.com/nangohq/nango/tree/master/docs/api-integrations/openai.mdx)</Note>
+## 🧩 Pre-built syncs & tools for OpenAI
 
-## Going further
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
 
-<Card title="Connect to Openai" icon="link" href="/api-integrations/openai/connect" horizontal>
-  Guide to connect to Openai using Nango Connect.
-</Card>
+import PreBuiltUseCases from "/snippets/generated/openai/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---
