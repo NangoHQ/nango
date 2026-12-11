@@ -16473,6 +16473,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `fivetran` | Fivetran | BASIC | [docs](https://nango.dev/docs/api-integrations/fivetran.md) | [connect](https://nango.dev/docs/api-integrations/fivetran/connect.md) |  | analytics, dev-tools |
 | `fixer` | Fixer | API_KEY | [docs](https://nango.dev/docs/api-integrations/fixer.md) | [connect](https://nango.dev/docs/api-integrations/fixer/connect.md) |  | other |
 | `flatfile` | Flatfile | API_KEY | [docs](https://nango.dev/docs/api-integrations/flatfile.md) | [connect](https://nango.dev/docs/api-integrations/flatfile/connect.md) |  | dev-tools |
+| `flatinbox-mcp` | FlatInbox (MCP) | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/flatinbox-mcp.md) |  |  | communication, mcp |
 | `fleetbase` | Fleetbase | API_KEY | [docs](https://nango.dev/docs/api-integrations/fleetbase.md) | [connect](https://nango.dev/docs/api-integrations/fleetbase/connect.md) |  | other |
 | `fleetio` | Fleetio | BASIC | [docs](https://nango.dev/docs/api-integrations/fleetio.md) | [connect](https://nango.dev/docs/api-integrations/fleetio/connect.md) |  | other |
 | `flexisign` | FlexiSign | API_KEY | [docs](https://nango.dev/docs/api-integrations/flexisign.md) | [connect](https://nango.dev/docs/api-integrations/flexisign/connect.md) |  | legal |

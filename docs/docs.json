@@ -1363,6 +1363,7 @@
               "api-integrations/fivetran",
               "api-integrations/fixer",
               "api-integrations/flatfile",
+              "api-integrations/flatinbox-mcp",
               "api-integrations/fleetbase",
               "api-integrations/fleetio",
               "api-integrations/flexisign",
