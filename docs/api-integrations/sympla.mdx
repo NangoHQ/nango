@@ -1,0 +1,83 @@
+---
+title: 'Sympla'
+sidebarTitle: 'Sympla'
+description: 'Integrate your application with the Sympla API'
+---
+
+## 🚀 Quickstart
+
+Connect to Sympla with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _Sympla_.
+    </Step>
+    <Step id="authorize-sympla" title="Authorize Sympla">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your Sympla access token. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-sympla-api" title="Call the Sympla API">
+    Let's make your first request to the Sympla API to list your events. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/v1.6.0/events?published=all&timezone=America/Sao_Paulo&sort=asc&page_size=1" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/v1.6.0/events',
+            params: {
+                published: 'all',
+                timezone: 'America/Sao_Paulo',
+                sort: 'asc',
+                page_size: '1'
+            },
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Sympla integration guides
+
+- [How do I link my account?](/api-integrations/sympla/connect)  
+Create an access token to connect your Sympla account.
+
+Official docs: [Sympla API](https://developers.sympla.com.br/docs)
+
+## 🧩 Pre-built syncs & tools for Sympla
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/sympla/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---

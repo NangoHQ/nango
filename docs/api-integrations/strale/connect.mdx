@@ -1,0 +1,37 @@
+---
+title: 'Strale - How do I link my account?'
+sidebarTitle: 'Strale'
+---
+
+## Overview
+
+To authenticate with Strale, you need:
+
+1. **API Key** — a Strale API key, starting with `sk_live_`.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- An email address. Anyone can create a Strale account and get a key right away, and no card is needed for the trial credit.
+
+### Step 1: Create an API key
+
+1. Open the [Strale signup page](https://strale.io/signup).
+2. Enter your email address (your name is optional), then click **Get API key**.
+
+<img src="/api-integrations/strale/get_api_key_form.png" alt="Strale signup page with the email field and the Get API key button"/>
+
+3. On the **Account created** screen, click **Copy** next to the key. Strale shows the key only once and it cannot be retrieved later, so store it now. The key starts with `sk_live_`.
+
+<img src="/api-integrations/strale/api_key_created.png" alt="Strale Account created screen showing the new API key with a Copy button"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Strale.
+2. Paste the key you copied in Step 1 into the **API Key** field.
+3. Submit the form. Nango checks the key with Strale and rejects it if it is wrong.
+
+<img src="/api-integrations/strale/form.png" alt="Strale Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Strale.
