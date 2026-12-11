@@ -77,6 +77,6 @@ import PreBuiltUseCases from "/snippets/generated/emailvalidation/PreBuiltUseCas
 ## API gotchas
 
 - Nango sends the key in the `apikey` header on every call. Calls that need it another way, such as the `apikey` query parameter, can read it from the connection's credentials (`credentials.apiKey`) and send it as the `apikey` query parameter on the request themselves.
-- Emailvalidation's MCP server takes the same key: send MCP requests to `/mcp` through this connection.
+- Emailvalidation's own MCP server is at `https://api.emailvalidation.io/mcp` and takes the same `apikey` header, so you can reach it through the Nango proxy with this connection (endpoint `/mcp`). This is Emailvalidation's server, not Nango's MCP endpoint. See [MCP server](https://emailvalidation.io/docs/mcp/).
 
 ---

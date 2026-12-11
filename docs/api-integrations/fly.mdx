@@ -76,6 +76,6 @@ import PreBuiltUseCases from "/snippets/generated/fly/PreBuiltUseCases.mdx"
 
 ## API gotchas
 
-- Nango sends the token as `Authorization: Bearer <token>` on every call. Calls that need it another way, such as the `FlyV1` authorization scheme, can read it from the connection's credentials (`credentials.apiKey`) and send it in the `Authorization` header with the `FlyV1` scheme (`Authorization: FlyV1 fm2_...`) on the request themselves. See [Machines API](https://docs.fly.io/api/machines).
+- Nango sends the token as `Authorization: Bearer <token>` on every call. Calls that need the `FlyV1` authorization scheme can read the token from the connection's credentials (`credentials.apiKey`) and set the `Authorization` header themselves. The stored token usually already starts with `FlyV1 ` (the connect guide keeps the whole token), so send it as it is (`Authorization: FlyV1 fm2_...`) and add the `FlyV1 ` prefix only when it is missing. See [Fly.io tokens](https://fly.io/docs/security/tokens/) and [Machines API](https://fly.io/docs/machines/api/working-with-machines-api/).
 
 ---
