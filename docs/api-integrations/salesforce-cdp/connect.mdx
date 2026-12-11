@@ -111,6 +111,10 @@ generateJwtAssertion();
 
 **Note**: The generated **Encoded JWT** is valid for ten years. After this period, you will need to regenerate your encoded JWT and reauthenticate.
 
+<Note>
+From March 30, 2027, Salesforce requires PKCE, refresh token rotation, and a proof-of-possession control on apps installed in new orgs. This flow doesn't use refresh tokens, but check your app on the **Insights** page in Salesforce **Setup**. If Salesforce flags it as missing controls, restrict refresh tokens to Nango's IP addresses as described in [Restrict refresh tokens to Nango IP addresses](/api-integrations/salesforce/salesforce-api-oauth-app-setup#restrict-refresh-tokens-to-nango-ip-addresses). Nango's outbound IP addresses are listed under [Network access](/guides/platform/security#network-access).
+</Note>
+
 #### Step 2: Enter credentials in the Connect UI
 
 Once you have your **Encoded JWT**:
