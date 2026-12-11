@@ -132,7 +132,7 @@ const EmptyState: React.FC<{ loading: boolean; error: boolean; searching: boolea
     if (error) {
         return (
             <div className="flex flex-col items-center gap-1 px-2 py-3 text-ds-xs text-text-muted">
-                <span role="status">Couldn&apos;t load values</span>
+                <span aria-hidden>Couldn&apos;t load values</span>
                 {onRetry && (
                     <LinkButton tone="accent" size="sm" onClick={onRetry}>
                         Try again
@@ -142,7 +142,7 @@ const EmptyState: React.FC<{ loading: boolean; error: boolean; searching: boolea
         );
     }
     return (
-        <div role="status" className="px-2 py-3 text-center text-ds-xs text-text-muted">
+        <div aria-hidden className="px-2 py-3 text-center text-ds-xs text-text-muted">
             {searching ? 'No matches' : 'No values'}
         </div>
     );
@@ -309,6 +309,12 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
 
     // Outside the list: a listbox may hold only options, so a message or button there is never announced.
     const emptyState = <EmptyState loading={loading} error={error} searching={Boolean(search.trim())} onRetry={onRetry} />;
+    let status = '';
+    if (!loading && error) {
+        status = 'Couldn’t load values';
+    } else if (!loading && rows.length === 0) {
+        status = search.trim() ? 'No matches' : 'No values';
+    }
 
     const content = (
         <>
@@ -386,6 +392,10 @@ export const FilterMenu: React.FC<FilterMenuProps> = (props) => {
                                 }}
                             />
                             {loading && <Spinner size="sm" className="text-icon-secondary" />}
+                        </div>
+                        {/* Stays mounted with changing text: screen readers skip a live region that arrives already filled. */}
+                        <div role="status" className="sr-only">
+                            {status}
                         </div>
                         {maxed && <div className="px-3 py-1.5 text-ds-xs text-text-warning">Up to {max} values</div>}
                         {rows.length === 0 && emptyState}
