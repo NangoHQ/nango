@@ -17468,6 +17468,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `workpath` | Workpath | API_KEY | [docs](https://nango.dev/docs/api-integrations/workpath.md) | [connect](https://nango.dev/docs/api-integrations/workpath/connect.md) |  | productivity |
 | `workramp` | WorkRamp | API_KEY | [docs](https://nango.dev/docs/api-integrations/workramp.md) | [connect](https://nango.dev/docs/api-integrations/workramp/connect.md) |  | hr |
 | `world-news-api` | World News API | API_KEY | [docs](https://nango.dev/docs/api-integrations/world-news-api.md) | [connect](https://nango.dev/docs/api-integrations/world-news-api/connect.md) |  | other |
+| `worldrouter` | WorldRouter | API_KEY | [docs](https://nango.dev/docs/api-integrations/worldrouter.md) | [connect](https://nango.dev/docs/api-integrations/worldrouter/connect.md) |  | dev-tools, productivity |
 | `wrike` | Wrike | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/wrike.md) |  |  | productivity |
 | `wufoo` | Wufoo | BASIC | [docs](https://nango.dev/docs/api-integrations/wufoo.md) | [connect](https://nango.dev/docs/api-integrations/wufoo/connect.md) |  | surveys |
 | `xai` | xAI | API_KEY | [docs](https://nango.dev/docs/api-integrations/xai.md) | [connect](https://nango.dev/docs/api-integrations/xai/connect.md) |  | productivity, dev-tools |
