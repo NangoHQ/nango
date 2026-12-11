@@ -21,6 +21,7 @@ export const customerKeySearchMock: Mock = vi.fn();
 export const getIntegrationSummaryMock: Mock = vi.fn();
 export const getConnectionByIdMock: Mock = vi.fn();
 export const getUserByIdMock: Mock = vi.fn();
+export const getUserByIdAndAccountIdMock: Mock = vi.fn();
 
 export async function auditModuleMock(importOriginal: () => Promise<typeof AuditModule>): Promise<object> {
     // A unit run wires no store, so the backend has to be reported as configured for the entitlement to pass.
@@ -38,7 +39,7 @@ export async function sharedModuleMock(importOriginal: () => Promise<typeof Nang
         configService: { ...actual.configService, getIntegrationSummary: getIntegrationSummaryMock },
         accountService: { ...actual.accountService, getAccountById: getAccountByIdMock },
         connectionService: { ...actual.connectionService, getConnectionById: getConnectionByIdMock },
-        userService: { ...actual.userService, getUserById: getUserByIdMock }
+        userService: { ...actual.userService, getUserById: getUserByIdMock, getUserByIdAndAccountId: getUserByIdAndAccountIdMock }
     };
 }
 

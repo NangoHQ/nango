@@ -1,9 +1,11 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import db from '@nangohq/database';
-import { seeders } from '@nangohq/shared';
+import { inviteEmail, seeders, userService } from '@nangohq/shared';
 
 import { isSuccess, runServer, shouldBeProtected, shouldRequireQueryEnv } from '../../../utils/tests.js';
+
+import type { EnvironmentRole } from '@nangohq/types';
 
 const route = '/api/v1/team';
 let api: Awaited<ReturnType<typeof runServer>>;
@@ -84,5 +86,27 @@ describe(`GET ${route}`, () => {
                 ]
             }
         });
+    });
+
+    it('should return environment roles as stored, for members and invitations', async () => {
+        const { user, account, env, apiKey } = await seeders.seedAccountEnvAndUser();
+        const member = await seeders.seedUser(account.id);
+        const role: [EnvironmentRole] = [{ role: 'environment_viewer', environments: [env.id] }];
+        await userService.update({ id: member.id, role });
+        await inviteEmail({
+            email: 'invitee@example.com',
+            name: 'Invitee',
+            accountId: account.id,
+            invitedByUserId: user.id,
+            role,
+            trx: db.knex
+        });
+
+        const res = await api.fetch(route, { method: 'GET', query: { env: 'dev' }, token: apiKey.secret });
+
+        expect(res.res.status).toBe(200);
+        isSuccess(res.json);
+        expect(res.json.data.users.find((u) => u.id === member.id)?.role).toStrictEqual(role);
+        expect(res.json.data.invitedUsers[0]?.role).toStrictEqual(role);
     });
 });

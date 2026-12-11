@@ -483,7 +483,50 @@ class EnvironmentService {
     }
 
     async softDelete(trx: Knex, { environmentId }: { environmentId: number }): Promise<number> {
-        return await trx.from<DBEnvironment>(TABLE).where({ id: environmentId, deleted: false }).update({ deleted: true, deleted_at: new Date() });
+        const deleted = await trx.from<DBEnvironment>(TABLE).where({ id: environmentId, deleted: false }).update({ deleted: true, deleted_at: new Date() });
+        if (deleted > 0) {
+            await this.removeFromEnvironmentRoles(trx, { environmentId });
+        }
+        return deleted;
+    }
+
+    /**
+     * Removes a deleted environment from the specific environments of every member's and invitation's environment roles,
+     * so it never shows in the team list or the API. A role left with no environments grants nothing.
+     * Roles on a group of environments (all, production, non-production) are left as they are.
+     */
+    async removeFromEnvironmentRoles(trx: Knex, { environmentId }: { environmentId: number }): Promise<void> {
+        for (const table of ['_nango_users', '_nango_invited_users']) {
+            await trx.raw(
+                `
+                UPDATE ${table} AS member
+                SET environment_roles = (
+                    SELECT jsonb_agg(
+                        CASE
+                            WHEN jsonb_typeof(entry.value->'environments') = 'array' THEN jsonb_set(
+                                entry.value,
+                                '{environments}',
+                                COALESCE(
+                                    (
+                                        SELECT jsonb_agg(id.value ORDER BY id.ordinality)
+                                        FROM jsonb_array_elements(entry.value->'environments') WITH ORDINALITY AS id(value, ordinality)
+                                        WHERE id.value <> to_jsonb(?::integer)
+                                    ),
+                                    '[]'::jsonb
+                                )
+                            )
+                            ELSE entry.value
+                        END
+                        ORDER BY entry.ordinality
+                    )
+                    FROM jsonb_array_elements(member.environment_roles) WITH ORDINALITY AS entry(value, ordinality)
+                )
+                WHERE member.account_id = (SELECT account_id FROM ${TABLE} WHERE id = ?)
+                  AND member.environment_roles @> ?::jsonb
+                `,
+                [environmentId, environmentId, JSON.stringify([{ environments: [environmentId] }])]
+            );
+        }
     }
 
     async getSoftDeleted({ limit, olderThan }: { limit: number; olderThan: number }): Promise<DBEnvironment[]> {

@@ -1,7 +1,7 @@
 import type { ApiEndpoint, ApiError, Endpoint } from '../api.js';
 import type { AuditPolicy } from '../audit-trail/event.js';
 import type { MFACredential } from '../mfa/credential.js';
-import type { Role } from './db.js';
+import type { UserRole } from './db.js';
 
 export type GetUser = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
@@ -40,11 +40,11 @@ export interface ApiUser {
     email: string;
     name: string;
     uuid: string;
-    role: Role;
+    role: UserRole;
     gettingStartedClosed: boolean;
 }
 
-export type ApiGrant = { can: string[]; where: string[] };
+export type ApiGrant = { can: string[]; where: string[]; within?: string[][] };
 
 export type ApiUserWithGrants = ApiUser & {
     grants: readonly ApiGrant[];

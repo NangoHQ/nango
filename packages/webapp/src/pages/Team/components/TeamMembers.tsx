@@ -2,6 +2,7 @@ import { ArrowUpRight, Ellipsis, ExternalLink, Trash2, TriangleAlert, X } from '
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 
+import { fromSingleRole, hasEnvironmentRoles, isEnvironmentRole, toSingleRole } from '@nangohq/authz';
 import {
     Badge,
     Button,
@@ -29,6 +30,7 @@ import { StatusWithIcon } from '@/components/ui/StatusWithIcon';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/Table';
 import { useConfirmDialog } from '@/hooks/useConfirmDialog';
 import { useDeleteInvite } from '@/hooks/useInvite';
+import { useMeta } from '@/hooks/useMeta';
 import { usePermissions } from '@/hooks/usePermissions';
 import { planHasRbac, SELF_HOSTED_UPGRADE_URL, useApiGetCurrentPlan } from '@/hooks/usePlan';
 import { useToast } from '@/hooks/useToast';
@@ -36,25 +38,43 @@ import { useUser } from '@/hooks/useUser';
 import { globalEnv } from '@/utils/env';
 import { useDeleteTeamUser, usePatchTeamUser, useTeam } from '../../../hooks/useTeam';
 import { useStore } from '../../../store';
-import { RoleSelect } from './RoleSelect';
+import { ENVIRONMENT_GROUP_LABELS, EnvironmentAccessSelect } from './EnvironmentAccessSelect';
+import { roles, RoleSelect } from './RoleSelect';
 
-import type { ApiInvitation, ApiTeamUser, ApiUser, Role } from '@nangohq/types';
+import type { ApiInvitation, ApiTeamUser, ApiUser, EnvironmentScope, Role } from '@nangohq/types';
+
+const ENVIRONMENT_ROLES_UNAVAILABLE = "Environment roles aren't available for your team yet. Choose another role, or contact us to enable them.";
 
 const EditRoleDialog: React.FC<{ user: ApiUser; onClose: () => void }> = ({ user, onClose }) => {
     const env = useStore((state) => state.env);
     const { toast } = useToast();
-    const [role, setRole] = useState<Role>(user.role);
+    const current = toSingleRole(user.role);
+    const [role, setRole] = useState<Role>(current.role);
+    const [environments, setEnvironments] = useState<EnvironmentScope>(current.environments);
     const { mutateAsync: patchTeamUser, isPending } = usePatchTeamUser(env);
     const { data: currentPlan } = useApiGetCurrentPlan(env);
     const hasRBAC = planHasRbac(currentPlan?.data);
 
+    const { data: meta } = useMeta();
+    const needsEnvironments = isEnvironmentRole(role) && Array.isArray(environments) && environments.length === 0;
+    // A member can still hold an environment role after its flag is turned off. The server then rejects any save
+    // that keeps one, so only a change to another role can go through.
+    const environmentRolesBlocked = isEnvironmentRole(role) && meta?.data.environmentRoles !== 'enabled';
+
     const onSubmit = async () => {
-        if (role === user.role) {
+        if (needsEnvironments || environmentRolesBlocked) {
+            return;
+        }
+        const nextRole = fromSingleRole(role, sortedScope(environments));
+        if (!nextRole) {
+            return;
+        }
+        if (JSON.stringify(nextRole) === JSON.stringify(fromSingleRole(current.role, sortedScope(current.environments)))) {
             onClose();
             return;
         }
         try {
-            await patchTeamUser({ id: user.id, role });
+            await patchTeamUser({ id: user.id, role: nextRole });
             toast({ title: `${user.name}'s role has been updated`, variant: 'success' });
             onClose();
         } catch {
@@ -88,6 +108,26 @@ const EditRoleDialog: React.FC<{ user: ApiUser; onClose: () => void }> = ({ user
                             <FieldLabel>Role</FieldLabel>
                             <RoleSelect value={role} onChange={setRole} hasRBAC={hasRBAC} triggerClassName="w-full" />
                         </Field>
+                        {hasRBAC && isEnvironmentRole(role) && (
+                            <Field>
+                                <FieldLabel>Environments</FieldLabel>
+                                <PermissionGate condition={!environmentRolesBlocked} message={ENVIRONMENT_ROLES_UNAVAILABLE} asChild>
+                                    {() => (
+                                        <div className="w-fit">
+                                            <EnvironmentAccessSelect
+                                                role={role}
+                                                value={environments}
+                                                onChange={setEnvironments}
+                                                disabled={environmentRolesBlocked}
+                                            />
+                                        </div>
+                                    )}
+                                </PermissionGate>
+                                <p className="text-text-secondary text-body-small-regular">
+                                    This role applies only in the selected environments. Only a group of environments includes new ones automatically.
+                                </p>
+                            </Field>
+                        )}
                     </div>
                 </DialogBody>
                 <DialogFooter>
@@ -96,9 +136,15 @@ const EditRoleDialog: React.FC<{ user: ApiUser; onClose: () => void }> = ({ user
                             Cancel
                         </Button>
                     </DialogClose>
-                    <Button variant="primary" size="sm" onClick={onSubmit} loading={isPending}>
-                        Save changes
-                    </Button>
+                    <PermissionGate condition={!environmentRolesBlocked} message={ENVIRONMENT_ROLES_UNAVAILABLE} asChild>
+                        {(allowed) => (
+                            <span>
+                                <Button variant="primary" size="sm" onClick={onSubmit} loading={isPending} disabled={!allowed || needsEnvironments}>
+                                    Save changes
+                                </Button>
+                            </span>
+                        )}
+                    </PermissionGate>
                 </DialogFooter>
             </DialogContent>
         </Dialog>
@@ -181,7 +227,10 @@ export const TeamMembers: React.FC = () => {
 
                             <TableCell>
                                 <div className="inline-flex items-center gap-2">
-                                    <RoleBadge role={user.role} />
+                                    <RoleBadge role={toSingleRole(user.role).role} />
+                                    {hasRBAC && hasEnvironmentRoles(user.role) && (
+                                        <EnvironmentAccessBadge environments={toSingleRole(user.role).environments} />
+                                    )}
                                     {!hasRBAC && user.role !== 'administrator' && (
                                         <Popover>
                                             <PopoverTrigger asChild>
@@ -206,7 +255,7 @@ export const TeamMembers: React.FC = () => {
                                                 </div>
                                                 {globalEnv.isHosted ? (
                                                     <p className="text-body-small-regular text-text-secondary">
-                                                        This role is treated as Full access. Roles need Enterprise or Nango Cloud.{' '}
+                                                        This role is treated as Account admin. Roles need Enterprise or Nango Cloud.{' '}
                                                         <LinkButton asChild size="sm">
                                                             <a href={SELF_HOSTED_UPGRADE_URL} target="_blank" rel="noopener noreferrer">
                                                                 Contact us
@@ -216,7 +265,7 @@ export const TeamMembers: React.FC = () => {
                                                     </p>
                                                 ) : (
                                                     <p className="text-body-small-regular text-text-secondary">
-                                                        This role is treated as Full access.{' '}
+                                                        This role is treated as Account admin.{' '}
                                                         <LinkButton asChild size="sm">
                                                             <Link to="/team/billing#plans">Add the Growth add-on</Link>
                                                         </LinkButton>{' '}
@@ -318,17 +367,24 @@ export const TeamMembers: React.FC = () => {
     );
 };
 
-export const RoleBadge: React.FC<{ role: Role }> = ({ role }) => {
-    const roleLabel = useMemo(() => {
-        switch (role) {
-            case 'production_support':
-                return 'Support';
-            case 'development_full_access':
-                return 'Contributor';
-            default:
-                return 'Full access';
-        }
-    }, [role]);
+const EnvironmentAccessBadge: React.FC<{ environments: EnvironmentScope }> = ({ environments }) => {
+    const { data: meta } = useMeta();
+    if (!Array.isArray(environments)) {
+        return <Badge variant="outline">{ENVIRONMENT_GROUP_LABELS[environments]}</Badge>;
+    }
+    // Wait for the environments to load before naming them.
+    if (!meta) {
+        return null;
+    }
+    const names = meta.data.environments.filter((env) => environments.includes(env.id)).map((env) => env.name);
+    // Deleting an environment removes it from roles, so a role can be left with none: it gives access to nothing.
+    return <Badge variant="outline">{names.length > 0 ? names.join(', ') : 'No environments'}</Badge>;
+};
 
-    return <Badge variant="outline">{roleLabel}</Badge>;
+function sortedScope(environments: EnvironmentScope): EnvironmentScope {
+    return Array.isArray(environments) ? [...environments].sort((a, b) => a - b) : environments;
+}
+
+export const RoleBadge: React.FC<{ role: Role }> = ({ role }) => {
+    return <Badge variant="outline">{roles.find(({ value }) => value === role)?.label ?? 'Account admin'}</Badge>;
 };

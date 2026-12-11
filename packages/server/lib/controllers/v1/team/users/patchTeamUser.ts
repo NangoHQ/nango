@@ -1,10 +1,12 @@
 import * as z from 'zod';
 
+import { roleNames } from '@nangohq/authz';
 import { productTracking, userService } from '@nangohq/shared';
-import { requireEmptyQuery, roles, zodErrorToHTTP } from '@nangohq/utils';
+import { requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
+import { requireUserRole } from '../../../../formatters/user.js';
 import { asyncWrapper } from '../../../../utils/asyncWrapper.js';
-import { hasRbac } from '../../../../utils/rbac.js';
+import { environmentRolesEnabled, hasRbac, resolveUserRole, userRoleMessage, userRoleSchema } from '../../../../utils/rbac.js';
 
 import type { PatchTeamUser } from '@nangohq/types';
 
@@ -16,7 +18,7 @@ const paramValidation = z
 
 const bodyValidation = z
     .object({
-        role: z.enum(roles)
+        role: userRoleSchema
     })
     .strict();
 
@@ -41,7 +43,7 @@ export const patchTeamUser = asyncWrapper<PatchTeamUser>(async (req, res) => {
 
     const { account, user: me, plan } = res.locals;
     const params: PatchTeamUser['Params'] = paramVal.data;
-    const body: PatchTeamUser['Body'] = bodyVal.data;
+    const body = bodyVal.data;
 
     const hasRbacRes = await hasRbac({ accountId: account.id, plan });
     if (hasRbacRes.isErr()) {
@@ -67,13 +69,27 @@ export const patchTeamUser = asyncWrapper<PatchTeamUser>(async (req, res) => {
         return;
     }
 
-    const updated = await userService.update({ id: user.id, role: body.role });
+    if (Array.isArray(body.role) && !(await environmentRolesEnabled(account))) {
+        res.status(403).send({ error: { code: 'feature_disabled', message: 'Environment roles are not available for this team' } });
+        return;
+    }
+
+    const currentRole = requireUserRole(user);
+    const roleRes = await resolveUserRole({ accountId: account.id, role: body.role });
+    if (!roleRes.ok) {
+        res.status(400).send({ error: { code: roleRes.error, message: userRoleMessage[roleRes.error] } });
+        return;
+    }
+
+    const updated = await userService.update({ id: user.id, role: roleRes.role });
     if (!updated) {
         res.status(500).send({ error: { code: 'server_error', message: 'Failed to update user role' } });
         return;
     }
-    if (user.role !== body.role) {
-        productTracking.track({ name: 'team:user_update', eventProperties: { previous_role: user.role, role: body.role } });
+    const previousRoleNames = roleNames(currentRole).join(',');
+    const roleNamesNow = roleNames(roleRes.role).join(',');
+    if (previousRoleNames !== roleNamesNow) {
+        productTracking.track({ name: 'team:user_update', eventProperties: { previous_role: previousRoleNames, role: roleNamesNow } });
     }
 
     res.status(200).send({

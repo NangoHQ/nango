@@ -1,4 +1,5 @@
 import type { FunctionSource } from '../syncConfigs/db.js';
+import type { EnvironmentRoles } from '../user/db.js';
 
 export interface ConnectionMetadata {
     providerConfigKey?: string;
@@ -35,7 +36,8 @@ export interface AuditTrailQueriedMetadata extends AuditTrailFiltersMetadata {
 }
 
 export interface MemberInvitedMetadata {
-    role?: string;
+    /** A role name, or the environment roles the member is given. */
+    role?: string | EnvironmentRoles;
 }
 
 export interface FunctionDeployedMetadata {
@@ -93,8 +95,9 @@ export interface SyncTriggeredMetadata extends SyncBaseMetadata {
 }
 
 export interface MemberRoleChangedMetadata {
-    fromRole?: string;
-    toRole?: string;
+    /** A role name, or environment roles. */
+    fromRole?: string | EnvironmentRoles;
+    toRole?: string | EnvironmentRoles;
 }
 
 export interface TeamUpdatedMetadata {

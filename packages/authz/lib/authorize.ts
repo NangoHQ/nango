@@ -7,6 +7,12 @@ import type { Target, TargetEnvironment, WhereSelector } from './where.js';
 export interface Grant {
     can: ScopeSelector[];
     where: WhereSelector[];
+    /**
+     * Narrows `where`: when set, the target must also match at least one selector in every group.
+     * Used to limit a role to specific environments without changing what the role allows.
+     * Each limit applied adds a group, so limits combine without losing what they share, such as `env:production` and `env:5`.
+     */
+    within?: WhereSelector[][];
 }
 
 export interface PrincipalSubject {
@@ -38,7 +44,29 @@ export function authorize(principal: Principal, scope: Scope, target: Target): b
     if (principal.accountId !== target.accountId) {
         return false;
     }
-    return principal.grants.some((grant) => scopeMatches(grant.can, scope) && grant.where.some((where) => whereContains(where, target)));
+    return principal.grants.some(
+        (grant) =>
+            scopeMatches(grant.can, scope) &&
+            grant.where.some((where) => whereContains(where, target)) &&
+            (!grant.within || grant.within.every((group) => group.some((where) => whereContains(where, target))))
+    );
+}
+
+/**
+ * Limits every environment grant to the given selectors, such as `env:9` or `env:production`. Account grants are left as they are.
+ * An empty list means no limit, so callers that mean "nowhere" must not call this.
+ * On a grant that is already limited, the target must then match both limits, which can only narrow it.
+ */
+export function limitWithin(grants: readonly Grant[], within: readonly WhereSelector[]): readonly Grant[] {
+    if (within.length === 0) {
+        return grants;
+    }
+    return grants.map((grant) => {
+        if (grant.where.includes('account')) {
+            return grant;
+        }
+        return { ...grant, within: [...(grant.within ?? []), [...within]] };
+    });
 }
 
 /** An account scope needs no environment. An environment scope with none to answer against is a no. */

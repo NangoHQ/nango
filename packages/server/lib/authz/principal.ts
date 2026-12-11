@@ -1,9 +1,9 @@
-import { authorize, issuedGrant, ROLES, targetForScope } from '@nangohq/authz';
+import { authorize, environmentScopeToWhere, hasEnvironmentRoles, issuedGrant, limitWithin, ROLES, targetForScope, userRoleFromColumns } from '@nangohq/authz';
 import { flagHasPlan, flags } from '@nangohq/utils';
 
 import type { RequestLocals } from '../utils/express.js';
 import type { Grant, Principal, PrincipalSubject, Scope, ScopeSelector, WhereSelector } from '@nangohq/authz';
-import type { ApiKeyPrincipal, Role } from '@nangohq/types';
+import type { ApiKeyPrincipal, DBUser } from '@nangohq/types';
 
 function rbacApplies(locals: { plan?: { has_rbac: boolean } | null }): boolean {
     if (!flags.hasAuthRoles) {
@@ -56,7 +56,7 @@ export function buildPrincipal(locals: Partial<RequestLocals>): Principal | null
         return {
             subject: { type: 'user', id: String(user.id), display: user.email },
             accountId: account.id,
-            grants: grantsForRole(user.role, locals.plan)
+            grants: grantsForUser(user, locals.plan)
         };
     }
 
@@ -68,9 +68,26 @@ export function buildPrincipal(locals: Partial<RequestLocals>): Principal | null
     return null;
 }
 
-/** Administrator grants when RBAC does not apply. */
-export function grantsForRole(role: Role, plan?: { has_rbac: boolean } | null): readonly Grant[] {
-    return ROLES[rbacApplies({ plan: plan ?? null }) ? role : 'administrator'];
+/**
+ * A user's grants. Each environment role applies only in the environments it covers, and a member holds the union of them.
+ * Nothing is limited when RBAC does not apply, because every user is then an administrator.
+ */
+export function grantsForUser(user: Pick<DBUser, 'role' | 'environment_roles'>, plan?: { has_rbac: boolean } | null): readonly Grant[] {
+    if (!rbacApplies({ plan: plan ?? null })) {
+        return ROLES.administrator;
+    }
+    const role = userRoleFromColumns(user);
+    if (role === null) {
+        return [];
+    }
+    if (!hasEnvironmentRoles(role)) {
+        return ROLES[role];
+    }
+    return role.flatMap((entry) => {
+        const within = environmentScopeToWhere(entry.environments);
+        // Fail closed: an entry with no environments would otherwise mean no limit.
+        return within.length > 0 ? limitWithin(ROLES[entry.role], within) : [];
+    });
 }
 
 /** `buildPrincipal`, computed once per request and kept on locals for later handlers. */

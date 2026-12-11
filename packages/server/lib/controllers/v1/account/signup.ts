@@ -7,6 +7,7 @@ import { acceptInvitation, accountService, getInvitation, pbkdf2, userService, v
 import { flagHasUsage, PBKDF2_ITERATIONS, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
 import { envs } from '../../../env.js';
+import { requireUserRole } from '../../../formatters/user.js';
 import { sendVerificationEmail } from '../../../helpers/email.js';
 import { identifyAccountMembership } from '../../../services/accountAnalytics.service.js';
 import { asyncWrapper } from '../../../utils/asyncWrapper.js';
@@ -15,7 +16,7 @@ import { isDisposableEmail } from '../../../utils/disposableEmail.js';
 import { signupAcquisitionSchema } from '../../../utils/signupAcquisition.js';
 import { signupAdvertisingFromRequest } from '../../../utils/signupAdvertising.js';
 
-import type { DBTeam, PostSignup, Role } from '@nangohq/types';
+import type { DBTeam, PostSignup, UserRole } from '@nangohq/types';
 
 export const passwordSchema = z
     .string()
@@ -80,7 +81,7 @@ export const signup = asyncWrapper<PostSignup>(async (req, res) => {
     }
 
     let account: DBTeam | null;
-    let invitationRole: Role = envs.DEFAULT_USER_ROLE;
+    let invitationRole: UserRole = envs.DEFAULT_USER_ROLE;
     if (token) {
         // Invitation signup
         const invitation = validateInvitation(await getInvitation(token), email);
@@ -95,7 +96,7 @@ export const signup = asyncWrapper<PostSignup>(async (req, res) => {
             return;
         }
 
-        invitationRole = invitation.value.role;
+        invitationRole = requireUserRole(invitation.value);
         await acceptInvitation(token);
     } else {
         if (!envs.AUTH_ALLOW_SIGNUP) {

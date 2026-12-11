@@ -2,7 +2,7 @@ import type { ApiEndpoint, ApiError, ApiTimestamps } from '../api.js';
 import type { AuditPolicy } from '../audit-trail/event.js';
 import type { DBInvitation } from '../invitations/db.js';
 import type { ApiUser } from '../user/api.js';
-import type { Role } from '../user/db.js';
+import type { AssignableUserRole, UserRole } from '../user/db.js';
 import type { DBTeam, DBTeamInternalKeys } from './db.js';
 import type { Merge } from 'type-fest';
 
@@ -25,7 +25,7 @@ export interface ApiTeamUser extends ApiUser {
     mfaEnabled: boolean;
 }
 
-export type ApiInvitation = Merge<Omit<DBInvitation, 'token'>, ApiTimestamps>;
+export type ApiInvitation = Merge<Omit<DBInvitation, 'token' | 'role' | 'environment_roles'>, ApiTimestamps> & { role: UserRole };
 export type ApiTeam = Merge<Omit<DBTeam, DBTeamInternalKeys>, ApiTimestamps>;
 
 export type PutTeam = ApiEndpoint<{
@@ -57,8 +57,9 @@ export type PatchTeamUser = ApiEndpoint<{
     Path: '/api/v1/team/users/:id';
     Querystring: { env: string };
     Params: { id: number };
-    Body: { role: Role };
-    Error: ApiError<'user_not_found'> | ApiError<'forbidden_self_demotion'>;
+    /** role: an account-wide role, or a single environment role for now. */
+    Body: { role: AssignableUserRole };
+    Error: ApiError<'user_not_found'> | ApiError<'forbidden_self_demotion'> | ApiError<'multiple_environment_roles_not_supported' | 'unknown_environment'>;
     Success: {
         data: { success: true };
     };

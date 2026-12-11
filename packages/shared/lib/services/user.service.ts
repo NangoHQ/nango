@@ -1,16 +1,23 @@
 import * as uuid from 'uuid';
 
+import { userRoleToColumns } from '@nangohq/authz';
 import db from '@nangohq/database';
 import { ENVS, Err, normalizeEmail, Ok, parseEnvs } from '@nangohq/utils';
 
 import { productTracking } from '../utils/productTracking.js';
 
-import type { DBUser } from '@nangohq/types';
+import type { DBUser, UserRole } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { Knex } from 'knex';
 
 const VERIFICATION_EMAIL_EXPIRATION = 2 * 24 * 60 * 60 * 1000;
 const envs = parseEnvs(ENVS);
+
+/** A role as the role columns of a member or invitation. environment_roles is JSONB, which the driver needs as a string. */
+export function roleColumnsForInsert(role: UserRole): { role: DBUser['role']; environment_roles: string | null } {
+    const columns = userRoleToColumns(role);
+    return { role: columns.role, environment_roles: columns.environment_roles ? JSON.stringify(columns.environment_roles) : null };
+}
 
 class UserService {
     async getUserById(id: number, includeSuspended = false): Promise<DBUser | null> {
@@ -164,7 +171,7 @@ class UserService {
         account_id: number;
         email_verified: boolean;
         account_discovery_pending?: boolean;
-        role?: DBUser['role'];
+        role?: UserRole;
     }): Promise<DBUser | null> {
         const expires_at = new Date(new Date().getTime() + VERIFICATION_EMAIL_EXPIRATION);
         const result: Pick<DBUser, 'id'>[] = await db.knex
@@ -179,7 +186,7 @@ class UserService {
                 email_verification_token: email_verified ? null : uuid.v4(),
                 email_verification_token_expires_at: email_verified ? null : expires_at,
                 account_discovery_pending,
-                role
+                ...(roleColumnsForInsert(role) as Pick<DBUser, 'role' | 'environment_roles'>)
             })
             .returning('id');
 
@@ -233,10 +240,13 @@ class UserService {
         return updated.length === 1;
     }
 
-    async update({ id, ...data }: { id: number } & Omit<Partial<DBUser>, 'id'>, trx: Knex = db.knex): Promise<DBUser | null> {
+    async update(
+        { id, role, ...data }: { id: number; role?: UserRole | undefined } & Omit<Partial<DBUser>, 'id' | 'role' | 'environment_roles'>,
+        trx: Knex = db.knex
+    ): Promise<DBUser | null> {
         const [up] = await trx
             .from<DBUser>(`_nango_users`)
-            .update({ ...data, updated_at: new Date() })
+            .update({ ...data, ...(role !== undefined && (roleColumnsForInsert(role) as Pick<DBUser, 'role' | 'environment_roles'>)), updated_at: new Date() })
             .where({ id })
             .returning('*');
         return up || null;

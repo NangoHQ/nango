@@ -16,7 +16,7 @@ import { createSandboxApiKeyToken, decryptSandboxSigningSecret } from './sandbox
 import secretService from './secret.service.js';
 import userService from './user.service.js';
 
-import type { DBCustomerKey, DBTeam, DBUser, Role } from '@nangohq/types';
+import type { DBCustomerKey, DBTeam, DBUser, GlobalRole } from '@nangohq/types';
 
 describe('Account service', () => {
     beforeAll(async () => {
@@ -33,7 +33,7 @@ describe('Account service', () => {
         suspended = false
     }: {
         email: string;
-        role?: Role;
+        role?: GlobalRole;
         suspended?: boolean;
     }): Promise<{ account: DBTeam; user: DBUser }> {
         const account = await createTestAccount();
@@ -65,7 +65,7 @@ describe('Account service', () => {
         return result.unwrap();
     }
 
-    async function addUser({ email, accountId, role = 'development_full_access' }: { email: string; accountId: number; role?: Role }): Promise<DBUser> {
+    async function addUser({ email, accountId, role = 'development_full_access' }: { email: string; accountId: number; role?: GlobalRole }): Promise<DBUser> {
         const user = await userService.createUser({
             email,
             name: email,
