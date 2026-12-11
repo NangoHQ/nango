@@ -308,7 +308,6 @@ const ENVS_SHAPE = z.object({
     NANGO_SERVER_KEEP_ALIVE_TIMEOUT: z.coerce.number().optional().default(61_000),
     DEFAULT_RATE_LIMIT_PER_MIN: z.coerce.number().min(1).optional().default(200),
     NANGO_CATALOG_CODE_RATE_LIMIT_PER_DAY: z.coerce.number().int().min(0).optional().default(500),
-    // Only takes effect on cloud
     AGENT_SIGNUP_ENABLED: z.stringbool().optional().default(false),
     AGENT_SIGNUP_RATE_LIMIT_PER_DAY: z.coerce.number().int().min(1).optional().default(5),
     NANGO_CACHE_ENV_KEYS: z.stringbool().optional().default(false),
