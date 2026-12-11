@@ -82,11 +82,6 @@ export const METRICS: MetricSpec[] = [
     },
     {
         eventName: 'tool_calls',
-        // Runs of actions and functions, successful or not. Every deployed function is a
-        // tool today, so `function` only holds on-demand calls: from the API, MCP, agent
-        // sessions (including `inline` query runs) and the dashboard. A webhook, scheduled
-        // or event-triggered function would also be recorded as `function`; separating
-        // those needs a column for what started the run.
         select: (day, database) => `
             SELECT
                 account_id, day,
