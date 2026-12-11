@@ -25,6 +25,7 @@ const statusColors: Record<MetricsStatus, string> = {
 const labelOverflow = 7;
 const yAxisWidth = 40;
 const minSegmentPx = 2;
+const barGapPx = 6;
 
 interface MetricsChartProps {
     env: string;
@@ -57,7 +58,7 @@ export const MetricsChart: React.FC<MetricsChartProps> = ({ env, days, statuses,
                 <ChartContainer config={config} className="aspect-auto w-full" style={{ height: height + labelOverflow * 2 }}>
                     <BarChart
                         data={rows}
-                        barCategoryGap={6}
+                        barCategoryGap={0}
                         margin={{ top: labelOverflow, right: 0, bottom: labelOverflow, left: 0 }}
                         onClick={(state) => {
                             const day = typeof state?.activeTooltipIndex === 'number' ? days[state.activeTooltipIndex] : undefined;
@@ -92,8 +93,16 @@ export const MetricsChart: React.FC<MetricsChartProps> = ({ env, days, statuses,
                                 isAnimationActive={false}
                                 minPointSize={(_, index) => (rows[index]?.[status] ? minSegmentPx : 0)}
                                 shape={(props: unknown) => {
-                                    const rect = props as RectangleProps & { index: number };
-                                    return <Rectangle {...rect} radius={rows[rect.index]?.top === status ? [2, 2, 0, 0] : 0} />;
+                                    const rect = props as RectangleProps & { index: number; x: number; width: number };
+                                    const count = rows.length;
+                                    return (
+                                        <Rectangle
+                                            {...rect}
+                                            x={rect.x + (barGapPx * rect.index) / count}
+                                            width={rect.width - (barGapPx * (count - 1)) / count}
+                                            radius={rows[rect.index]?.top === status ? [2, 2, 0, 0] : 0}
+                                        />
+                                    );
                                 }}
                             />
                         ))}
