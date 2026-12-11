@@ -7,7 +7,7 @@ import { Button, LinkButton } from '@nangohq/design-system';
 
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useIsDevToolsEnabled } from '@/features/DevToolPanel';
-import { buildScenarioHistogram, useMetricsScenario, useMetricsScenarioStore, useSuccessColorOverride } from '@/features/metricsScenarios';
+import { buildScenarioHistogram, useChartColorOverrides, useMetricsScenario, useMetricsScenarioStore } from '@/features/metricsScenarios';
 import { MetricsScenarioSwitcher } from '@/features/MetricsScenarioSwitcher';
 import { usePostInsights } from '@/hooks/useLogs';
 import DashboardLayout from '@/layout/DashboardLayout';
@@ -54,8 +54,8 @@ export const Homepage: React.FC = () => {
 
 const MetricsLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const devToolsEnabled = useIsDevToolsEnabled();
-    const successColor = useSuccessColorOverride(useThemeStore(darkModeSelector));
-    const colorOverride = devToolsEnabled && successColor ? ({ '--color-chart-status-success': successColor } as React.CSSProperties) : undefined;
+    const chartColors = useChartColorOverrides(useThemeStore(darkModeSelector));
+    const colorOverride = devToolsEnabled ? chartColors : undefined;
     return (
         <DashboardLayout
             actions={
