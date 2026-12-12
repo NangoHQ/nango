@@ -393,6 +393,12 @@
     --chart-series-4: #c695c6;
     --chart-series-5: #ef6cbd;
     --chart-series-6: #90a1f0;
+    --chart-status-success: #cdf2e0;
+    --chart-status-failure: #de4d52;
+    --chart-status-timeout: #db7f00;
+    --chart-status-cancelled: #96989c;
+    --chart-status-running: #4072c5;
+    --chart-status-waiting: #b3bed2;
     --meter-fill-safe: #009cc8;
     --meter-fill-nearing: #e6b738;
     --meter-fill-exceeded: #d34141;
@@ -544,6 +550,12 @@
     --chart-series-4: #c695c6;
     --chart-series-5: #ef6cbd;
     --chart-series-6: #90a1f0;
+    --chart-status-success: #193d2f;
+    --chart-status-failure: #d86162;
+    --chart-status-timeout: #ffb164;
+    --chart-status-cancelled: #9c9ea2;
+    --chart-status-running: #769fe3;
+    --chart-status-waiting: #667b9e;
     --meter-fill-safe: #009cc8;
     --meter-fill-nearing: #e6b738;
     --meter-fill-exceeded: #d34141;
@@ -694,6 +706,12 @@
     --color-chart-series-4: var(--chart-series-4);
     --color-chart-series-5: var(--chart-series-5);
     --color-chart-series-6: var(--chart-series-6);
+    --color-chart-status-success: var(--chart-status-success);
+    --color-chart-status-failure: var(--chart-status-failure);
+    --color-chart-status-timeout: var(--chart-status-timeout);
+    --color-chart-status-cancelled: var(--chart-status-cancelled);
+    --color-chart-status-running: var(--chart-status-running);
+    --color-chart-status-waiting: var(--chart-status-waiting);
     --color-meter-fill-safe: var(--meter-fill-safe);
     --color-meter-fill-nearing: var(--meter-fill-nearing);
     --color-meter-fill-exceeded: var(--meter-fill-exceeded);

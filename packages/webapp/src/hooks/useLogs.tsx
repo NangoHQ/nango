@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { APIError, apiFetch } from '../utils/api';
 
@@ -73,30 +73,33 @@ export function usePrefetchSearchFilters(env: string) {
     return (category: SearchFilters['Body']['category']) => void queryClient.prefetchQuery(searchFiltersQuery(env, { category }));
 }
 
-export function usePostInsights(env: string, body: PostInsights['Body']) {
-    const { data, error, isLoading, refetch } = useQuery<PostInsights['Success'], APIError>({
-        queryKey: ['logs', 'insights', env, body],
-        queryFn: async (): Promise<PostInsights['Success']> => {
-            const res = await apiFetch(`/api/v1/logs/insights?env=${env}`, {
-                method: 'POST',
-                body: JSON.stringify(body)
-            });
+export function usePostInsights(env: string, types: PostInsights['Body']['type'][], { enabled = true }: { enabled?: boolean } = {}) {
+    const results = useQueries({
+        queries: types.map((type) => ({
+            enabled,
+            queryKey: ['logs', 'insights', env, { type }],
+            queryFn: async (): Promise<PostInsights['Success']> => {
+                const res = await apiFetch(`/api/v1/logs/insights?env=${env}`, {
+                    method: 'POST',
+                    body: JSON.stringify({ type })
+                });
 
-            const json = (await res.json()) as PostInsights['Reply'];
-            if (!res.ok || 'error' in json) {
-                throw new APIError({ res, json });
-            }
+                const json = (await res.json()) as PostInsights['Reply'];
+                if (!res.ok || 'error' in json) {
+                    throw new APIError({ res, json });
+                }
 
-            return json;
-        },
-        refetchInterval: 60 * 1000,
-        refetchOnMount: 'always'
+                return json;
+            },
+            refetchInterval: 60 * 1000,
+            refetchOnMount: 'always' as const
+        }))
     });
 
     return {
-        loading: isLoading,
-        error: error?.json,
-        data: data?.data,
-        refetch
+        loading: results.some((result) => result.isLoading),
+        error: results.some((result) => result.isError),
+        histograms: results.map((result) => result.data?.data.histogram ?? []),
+        refetch: () => Promise.all(results.map((result) => result.refetch()))
     };
 }
