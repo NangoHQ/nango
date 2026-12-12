@@ -206,6 +206,9 @@ export class UsageProcessor {
                     }
                     return this.clickhouse.add([event]);
                 }
+                case 'usage.tool_calls': {
+                    return this.clickhouse.add([event]);
+                }
                 default:
                     ((_exhaustiveCheck: never) => {
                         throw new Error(`Unhandled event type: ${JSON.stringify(_exhaustiveCheck)}`);

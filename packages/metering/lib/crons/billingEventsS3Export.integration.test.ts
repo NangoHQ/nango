@@ -89,6 +89,8 @@ function gen({
             case 'usage.connections':
             case 'usage.data_transfer':
                 return { type, attrs: { ...baseAttributes, ...attributes } };
+            case 'usage.tool_calls':
+                return { type, attrs: { ...baseAttributes, connectionId: '', toolName: 'nango_tool_search', ...attributes } };
             default:
                 throw new Error(`unsupported event type ${type satisfies never}`);
         }
@@ -118,9 +120,11 @@ const functionExecutionsFixtures: ClickhouseRawUsageEvent[] = genN({
 
 // Seeded on their own day so they don't change the function_executions totals above.
 //   account 1: 3 actions (1 failed) + 2 functions + 1 inline function → counted (6)
+//              2 tool searches + 1 create connection → counted (3)
 //              4 syncs + 1 webhook + 1 on-event → excluded
 //   account 2: syncs only → no row
 //   account 3: 2 functions → counted (2)
+//   account 4: 2 create connections only → counted (2)
 const toolCallsDay = '2026-05-08';
 const toolCallsFixtures: ClickhouseRawUsageEvent[] = [
     ...genN({ n: 2, day: toolCallsDay, type: 'usage.function_executions', accountId: 1, attributes: { type: 'action', functionName: 'createIssue' } }),
@@ -137,7 +141,16 @@ const toolCallsFixtures: ClickhouseRawUsageEvent[] = [
     ...genN({ n: 1, day: toolCallsDay, type: 'usage.function_executions', accountId: 1, attributes: { type: 'webhook' } }),
     ...genN({ n: 1, day: toolCallsDay, type: 'usage.function_executions', accountId: 1, attributes: { type: 'on-event' } }),
     ...genN({ n: 3, day: toolCallsDay, type: 'usage.function_executions', accountId: 2, attributes: { type: 'sync' } }),
-    ...genN({ n: 2, day: toolCallsDay, type: 'usage.function_executions', accountId: 3, attributes: { type: 'function', functionName: 'listIssues' } })
+    ...genN({ n: 2, day: toolCallsDay, type: 'usage.function_executions', accountId: 3, attributes: { type: 'function', functionName: 'listIssues' } }),
+    ...genN({ n: 2, day: toolCallsDay, type: 'usage.tool_calls', accountId: 1, attributes: { integrationId: '' } }),
+    ...genN({
+        n: 1,
+        day: toolCallsDay,
+        type: 'usage.tool_calls',
+        accountId: 1,
+        attributes: { toolName: 'nango_create_connection' }
+    }),
+    ...genN({ n: 2, day: toolCallsDay, type: 'usage.tool_calls', accountId: 4, attributes: { toolName: 'nango_create_connection' } })
 ];
 
 const webhookForwardsFixtures: ClickhouseRawUsageEvent[] = genN({ n: 8, day: targetDay, type: 'usage.webhook_forward', accountId: 1 });
@@ -318,16 +331,23 @@ describe('billingEventsS3Export', () => {
     // Counter over actions and functions only, failed runs and inline included.
     // See toolCallsFixtures for the breakdown.
     describe('tool_calls', () => {
-        it('counts action and function runs per account, excluding other function types', async () => {
+        it('counts action, function and meta tool runs per account, excluding other function types', async () => {
             const { rows } = await runExport('tool_calls', toolCallsDay);
 
-            expect(rows).toHaveLength(2);
+            expect(rows).toHaveLength(3);
             expect(rows).toContainEqual({
                 idempotency_key: `tool_calls:1:${toolCallsDay}`,
                 event_name: 'tool_calls',
                 external_customer_id: '1',
                 timestamp: `${toolCallsDay}T23:59:59.999Z`,
-                properties: { count: 6 }
+                properties: { count: 9 }
+            });
+            expect(rows).toContainEqual({
+                idempotency_key: `tool_calls:4:${toolCallsDay}`,
+                event_name: 'tool_calls',
+                external_customer_id: '4',
+                timestamp: `${toolCallsDay}T23:59:59.999Z`,
+                properties: { count: 2 }
             });
             expect(rows).toContainEqual({
                 idempotency_key: `tool_calls:3:${toolCallsDay}`,

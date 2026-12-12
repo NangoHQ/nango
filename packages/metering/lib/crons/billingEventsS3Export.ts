@@ -86,9 +86,16 @@ export const METRICS: MetricSpec[] = [
             SELECT
                 account_id, day,
                 map('count', toFloat64(SUM(value))) AS properties
-            FROM ${database}.daily_function_executions_v2
-            WHERE day = toDate('${day}')
-              AND function_type IN ('action', 'function')
+            FROM (
+                SELECT account_id, day, value
+                FROM ${database}.daily_function_executions_v2
+                WHERE day = toDate('${day}')
+                  AND function_type IN ('action', 'function')
+                UNION ALL
+                SELECT account_id, day, value
+                FROM ${database}.daily_tool_calls
+                WHERE day = toDate('${day}')
+            )
             GROUP BY account_id, day
         `
     },
