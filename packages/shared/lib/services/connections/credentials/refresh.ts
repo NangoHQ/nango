@@ -130,7 +130,10 @@ export async function refreshOrTestCredentials(props: RefreshProps): Promise<Res
             case 'CUSTOM':
             case 'OAUTH1':
             case undefined: {
-                metrics.increment(metrics.Types.REFRESH_CONNECTIONS_UNKNOWN, 1, { providerConfigKey: props.integration.unique_key });
+                metrics.increment(metrics.Types.REFRESH_CONNECTIONS_UNKNOWN, 1, {
+                    providerConfigKey: props.integration.unique_key,
+                    environmentId: props.environment.id
+                });
                 res = Ok(props.connection);
                 break;
             }
@@ -227,7 +230,7 @@ async function refreshCredentials(
         );
         logCtx.merge(logsBuffer);
 
-        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_FAILED, 1, { providerConfigKey: integration.unique_key });
+        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_FAILED, 1, { providerConfigKey: integration.unique_key, environmentId: environment.id });
         void logCtx.error('Failed to refresh credentials', err);
         await logCtx.failed();
 
@@ -253,7 +256,7 @@ async function refreshCredentials(
 
     const value = refreshRes.value;
     if (value.refreshed) {
-        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_SUCCESS, 1, { providerConfigKey: integration.unique_key });
+        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_SUCCESS, 1, { providerConfigKey: integration.unique_key, environmentId: environment.id });
         await onRefreshSuccess({
             connection: value.connection,
             environment,
@@ -262,7 +265,7 @@ async function refreshCredentials(
             provider
         });
     } else {
-        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_FRESH, 1, { providerConfigKey: integration.unique_key });
+        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_FRESH, 1, { providerConfigKey: integration.unique_key, environmentId: environment.id });
     }
 
     return Ok(value.connection);
@@ -305,7 +308,7 @@ async function testCredentials(
         void logCtx.error('Failed to verify connection', result.error);
         await logCtx.failed();
 
-        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_FAILED, 1, { providerConfigKey: integration.unique_key });
+        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_FAILED, 1, { providerConfigKey: integration.unique_key, environmentId: environment.id });
         await onRefreshFailed({
             connection: oldConnection,
             logCtx,
@@ -346,7 +349,7 @@ async function testCredentials(
             );
         }
 
-        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_SUCCESS, 1, { providerConfigKey: integration.unique_key });
+        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_SUCCESS, 1, { providerConfigKey: integration.unique_key, environmentId: environment.id });
         await onRefreshSuccess({
             connection: oldConnection,
             environment,
@@ -357,7 +360,7 @@ async function testCredentials(
 
         return Ok(connection);
     } else {
-        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_UNKNOWN, 1, { providerConfigKey: integration.unique_key });
+        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_UNKNOWN, 1, { providerConfigKey: integration.unique_key, environmentId: environment.id });
     }
 
     return Ok(oldConnection);

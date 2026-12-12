@@ -41,7 +41,7 @@ export const allPublicV1 = asyncWrapperWithEnvironment<GetPublicV1>(async (req, 
 
     metrics.increment(metrics.Types.DEPRECATED_V1_ENDPOINT_USED, 1, {
         accountId: account.id,
-        environmentId
+        environmentId: metrics.alwaysSend(environmentId)
     });
 
     const url = new URL(req.originalUrl, baseUrl);

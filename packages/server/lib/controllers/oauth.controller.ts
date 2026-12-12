@@ -638,7 +638,8 @@ class OAuthController {
             metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {
                 auth_mode: provider.auth_mode,
                 provider: config.provider,
-                providerConfigKey: config.unique_key
+                providerConfigKey: config.unique_key,
+                environmentId: environment.id
             });
 
             res.status(200).send({ providerConfigKey: providerConfigKey, connectionId: connectionId });
@@ -676,7 +677,8 @@ class OAuthController {
 
             metrics.increment(metrics.Types.AUTH_FAILURE, 1, {
                 auth_mode: 'OAUTH2_CC',
-                ...(config ? { provider: config.provider, providerConfigKey: config.unique_key } : {})
+                ...(config ? { provider: config.provider, providerConfigKey: config.unique_key } : {}),
+                environmentId: environment.id
             });
 
             if (err instanceof ConnectionCreationCappedError) {
@@ -1144,7 +1146,8 @@ class OAuthController {
             metrics.increment(metrics.Types.MCP_CLIENT_ID_METHOD, 1, {
                 method: clientIdMethod,
                 provider: config.provider,
-                providerConfigKey: config.unique_key
+                providerConfigKey: config.unique_key,
+                environmentId: environment.id
             });
             if (clientIdMethod === 'cimd' && cimdUrl) {
                 clientInformation = { client_id: cimdUrl };
@@ -1438,7 +1441,12 @@ class OAuthController {
             void logCtx?.error('Unknown error', { error: err, url: req.originalUrl });
             await logCtx?.failed();
 
-            metrics.increment(metrics.Types.AUTH_FAILURE, 1, { auth_mode: 'OAUTH2', provider: session.provider, providerConfigKey });
+            metrics.increment(metrics.Types.AUTH_FAILURE, 1, {
+                auth_mode: 'OAUTH2',
+                provider: session.provider,
+                providerConfigKey,
+                environmentId: session.environmentId
+            });
 
             return publisher.notifyErr(res, channel, providerConfigKey, connectionId, WSErrBuilder.UnknownError(prettyError));
         }
@@ -2182,7 +2190,8 @@ class OAuthController {
             metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {
                 auth_mode: provider.auth_mode,
                 provider: config.provider,
-                providerConfigKey: config.unique_key
+                providerConfigKey: config.unique_key,
+                environmentId: environment.id
             });
 
             if (res) {
@@ -2250,7 +2259,12 @@ class OAuthController {
                 config
             );
 
-            metrics.increment(metrics.Types.AUTH_FAILURE, 1, { auth_mode: 'OAUTH2', provider: config.provider, providerConfigKey: config.unique_key });
+            metrics.increment(metrics.Types.AUTH_FAILURE, 1, {
+                auth_mode: 'OAUTH2',
+                provider: config.provider,
+                providerConfigKey: config.unique_key,
+                environmentId: environment.id
+            });
 
             if (res) {
                 return publisher.notifyErr(res, channel, providerConfigKey, connectionId, {
@@ -2575,7 +2589,8 @@ class OAuthController {
                 metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {
                     auth_mode: provider.auth_mode,
                     provider: config.provider,
-                    providerConfigKey: config.unique_key
+                    providerConfigKey: config.unique_key,
+                    environmentId: environment.id
                 });
 
                 return publisher.notifySuccess({
@@ -2642,7 +2657,12 @@ class OAuthController {
                     account,
                     config
                 );
-                metrics.increment(metrics.Types.AUTH_FAILURE, 1, { auth_mode: 'OAUTH1', provider: config.provider, providerConfigKey: config.unique_key });
+                metrics.increment(metrics.Types.AUTH_FAILURE, 1, {
+                    auth_mode: 'OAUTH1',
+                    provider: config.provider,
+                    providerConfigKey: config.unique_key,
+                    environmentId: environment.id
+                });
 
                 return publisher.notifyErr(res, channel, providerConfigKey, connectionId, WSErrBuilder.UnknownError(prettyError));
             });
@@ -2799,7 +2819,8 @@ class OAuthController {
             metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {
                 auth_mode: 'MCP_OAUTH2_GENERIC',
                 provider: config.provider,
-                providerConfigKey: config.unique_key
+                providerConfigKey: config.unique_key,
+                environmentId: environment.id
             });
 
             await publisher.notifySuccess({
@@ -2867,7 +2888,8 @@ class OAuthController {
             metrics.increment(metrics.Types.AUTH_FAILURE, 1, {
                 auth_mode: 'MCP_OAUTH2_GENERIC',
                 provider: config.provider,
-                providerConfigKey: config.unique_key
+                providerConfigKey: config.unique_key,
+                environmentId: environment.id
             });
 
             return publisher.notifyErr(res, channel, providerConfigKey, connectionId, publicError);

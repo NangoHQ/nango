@@ -4,6 +4,7 @@ import * as z from 'zod';
 
 import { DEFAULT_NANGO_PROXY_BASE_URL_OVERRIDE_DENYLIST, mergeProxyBaseUrlOverrideDenylist } from '../proxy/baseUrlOverrideDenylist.js';
 import { roles } from '../roles.js';
+import { highCardinalityDimensionsSchema } from '../telemetry/highCardinalityDimensions.js';
 
 import type { AuditTrailDataPlaneScope, InternalAuthPublicKey } from '@nangohq/types';
 
@@ -1214,7 +1215,9 @@ const ENVS_SHAPE = z.object({
     NANGO_CLOUD: z.stringbool().optional().default(false),
     NANGO_ENTERPRISE: z.stringbool().optional().default(false),
     NANGO_TELEMETRY_SDK: z.stringbool().optional().default(false),
+    // Deprecated: use NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS={"providerConfigKey": true}
     NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY: z.stringbool().optional().default(false),
+    NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS: highCardinalityDimensionsSchema,
     NANGO_ADMIN_KEY: z.string().optional(),
     NANGO_INTEGRATIONS_FULL_PATH: z.string().optional(),
     LOG_LEVEL: z.enum(['info', 'debug', 'warn', 'error']).optional().default('info')

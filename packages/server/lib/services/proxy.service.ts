@@ -153,7 +153,11 @@ export class ProxyService {
 
         try {
             if (!params.isSync) {
-                metrics.increment(metrics.Types.PROXY, 1, { accountId: account.id, providerConfigKey: params.integrationId });
+                metrics.increment(metrics.Types.PROXY, 1, {
+                    accountId: account.id,
+                    providerConfigKey: params.integrationId,
+                    environmentId: environment.id
+                });
             }
 
             logCtx = params.activityLogId
@@ -171,12 +175,13 @@ export class ProxyService {
             const requestOverrideError = this.validateBaseUrlOverride({
                 baseUrl: params.baseUrlOverride,
                 accountId: account.id,
+                environmentId: environment.id,
                 providerConfigKey: params.integrationId,
                 disabledMessage: 'Base URL override is disabled by server configuration.',
                 deniedMessage: 'This base URL override is not allowed by server configuration.'
             });
             if (requestOverrideError) {
-                return await this.fail(logCtx, requestOverrideError, params.integrationId);
+                return await this.fail(logCtx, requestOverrideError, params);
             }
 
             const cappingStatus = await capping.getStatus(params.plan, 'proxy', 'data_transfer');
@@ -188,7 +193,7 @@ export class ProxyService {
                         message: cappingStatus.message || 'Your plan limits have been reached. Please upgrade your plan.',
                         status: 402
                     }),
-                    params.integrationId,
+                    params,
                     { cappingStatus }
                 );
             }
@@ -203,7 +208,7 @@ export class ProxyService {
                             'Provider config not found for the given provider config key. Please make sure the provider config exists in the Nango dashboard.',
                         status: 404
                     }),
-                    params.integrationId
+                    params
                 );
             }
             const integrationDatabaseId = integration.id;
@@ -211,7 +216,7 @@ export class ProxyService {
                 return await this.fail(
                     logCtx,
                     new ProxyServiceError({ code: 'internal_error', message: 'Proxy integration is missing its database ID', status: 500 }),
-                    params.integrationId
+                    params
                 );
             }
 
@@ -221,12 +226,13 @@ export class ProxyService {
             const integrationOverrideError = this.validateBaseUrlOverride({
                 baseUrl: customBaseUrl,
                 accountId: account.id,
+                environmentId: environment.id,
                 providerConfigKey: params.integrationId,
                 disabledMessage: 'Base URL override is disabled by server configuration.',
                 deniedMessage: 'This base URL is not allowed by server configuration.'
             });
             if (integrationOverrideError) {
-                return await this.fail(logCtx, integrationOverrideError, params.integrationId);
+                return await this.fail(logCtx, integrationOverrideError, params);
             }
 
             const connectionResult = await connectionService.getConnection(params.connectionId, params.integrationId, environment.id);
@@ -234,7 +240,7 @@ export class ProxyService {
                 return await this.fail(
                     logCtx,
                     new ProxyServiceError({ code: 'connection_not_found', message: 'Failed to get connection', status: 400, cause: connectionResult.error }),
-                    params.integrationId
+                    params
                 );
             }
 
@@ -260,7 +266,7 @@ export class ProxyService {
                               status: error.status,
                               cause: error
                           }),
-                    params.integrationId
+                    params
                 );
             }
 
@@ -310,7 +316,8 @@ export class ProxyService {
 
                                   metrics.increment(metrics.Types.PROXY_BASE_URL_OVERRIDE_DENIED, 1, {
                                       accountId: account.id,
-                                      providerConfigKey: params.integrationId
+                                      providerConfigKey: params.integrationId,
+                                      environmentId: environment.id
                                   });
                                   this.logger.warning('Proxy redirect to denylisted host blocked', {
                                       accountId: account.id,
@@ -327,7 +334,7 @@ export class ProxyService {
             });
             if (proxyConfig.isErr()) {
                 this.publishUsage(params, connection.connection_id, logCtx.id, false);
-                return await this.fail(logCtx, proxyErrorToServiceError(proxyConfig.error), params.integrationId);
+                return await this.fail(logCtx, proxyErrorToServiceError(proxyConfig.error), params);
             }
 
             let lastConnectionRefresh = Date.now();
@@ -399,13 +406,13 @@ export class ProxyService {
 
             const proxyServiceError = proxyErrorToServiceError(proxyResult.error);
             if (proxyServiceError.code !== 'internal_error') {
-                return await this.fail(logCtx, proxyServiceError, params.integrationId);
+                return await this.fail(logCtx, proxyServiceError, params);
             }
 
             const upstreamResponse = axiosErrorResponse(proxyResult.error, proxy.axiosConfig);
             if (upstreamResponse) {
                 await logCtx.failed();
-                metrics.increment(metrics.Types.PROXY_FAILURE, 1, { providerConfigKey: params.integrationId });
+                metrics.increment(metrics.Types.PROXY_FAILURE, 1, { providerConfigKey: params.integrationId, environmentId: environment.id });
                 const response = this.toServiceResponse({
                     response: upstreamResponse,
                     outcome: 'upstream_error',
@@ -415,7 +422,7 @@ export class ProxyService {
                 return { logCtx, result: Ok(response) };
             }
 
-            return await this.fail(logCtx, proxyServiceError, params.integrationId);
+            return await this.fail(logCtx, proxyServiceError, params);
         } catch (err) {
             errorManager.report(err, {
                 source: ErrorSourceEnum.PLATFORM,
@@ -427,7 +434,7 @@ export class ProxyService {
                 void logCtx.error('uncaught error', { error: err });
                 await logCtx.failed();
             }
-            metrics.increment(metrics.Types.PROXY_FAILURE, 1, { providerConfigKey: params.integrationId });
+            metrics.increment(metrics.Types.PROXY_FAILURE, 1, { providerConfigKey: params.integrationId, environmentId: environment.id });
             return {
                 logCtx,
                 result: Err(new ProxyServiceError({ code: 'internal_error', message: 'Proxy request failed', status: 500, cause: err }))
@@ -438,12 +445,14 @@ export class ProxyService {
     private validateBaseUrlOverride({
         baseUrl,
         accountId,
+        environmentId,
         providerConfigKey,
         disabledMessage,
         deniedMessage
     }: {
         baseUrl: unknown;
         accountId: number;
+        environmentId: number;
         providerConfigKey: string;
         disabledMessage: string;
         deniedMessage: string;
@@ -455,7 +464,7 @@ export class ProxyService {
             return new ProxyServiceError({ code: 'base_url_override_disabled', message: disabledMessage, status: 400 });
         }
         if (typeof baseUrl === 'string' && isBaseUrlOverrideDenied(baseUrl, baseUrlOverrideDenylist)) {
-            metrics.increment(metrics.Types.PROXY_BASE_URL_OVERRIDE_DENIED, 1, { accountId, providerConfigKey });
+            metrics.increment(metrics.Types.PROXY_BASE_URL_OVERRIDE_DENIED, 1, { accountId, providerConfigKey, environmentId });
             return new ProxyServiceError({ code: 'base_url_override_not_allowed', message: deniedMessage, status: 400 });
         }
         return undefined;
@@ -472,7 +481,7 @@ export class ProxyService {
         params: ProxyServiceRequest;
         logCtx: LogContext;
     }): ProxyServiceResponse {
-        const complete = createResponseCompletion({ outcome, logCtx, providerConfigKey: params.integrationId });
+        const complete = createResponseCompletion({ outcome, logCtx, providerConfigKey: params.integrationId, environmentId: params.environment.id });
         const body = toResponseBody({
             source: response.data,
             onError: (error) => {
@@ -496,13 +505,13 @@ export class ProxyService {
     private async fail(
         logCtx: LogContext,
         error: ProxyServiceError,
-        providerConfigKey: string,
+        params: Pick<ProxyServiceRequest, 'integrationId' | 'environment'>,
         metadata?: Record<string, unknown>
     ): Promise<ProxyServiceExecution> {
         void logCtx.error(error.message, metadata ?? { error: error.cause });
         await logCtx.failed();
         if (shouldIncrementFailureMetric[error.code]) {
-            metrics.increment(metrics.Types.PROXY_FAILURE, 1, { providerConfigKey });
+            metrics.increment(metrics.Types.PROXY_FAILURE, 1, { providerConfigKey: params.integrationId, environmentId: params.environment.id });
         }
         return { logCtx, result: Err(error) };
     }
@@ -530,11 +539,13 @@ export class ProxyService {
 function createResponseCompletion({
     outcome,
     logCtx,
-    providerConfigKey
+    providerConfigKey,
+    environmentId
 }: {
     outcome: ProxyServiceResponse['outcome'];
     logCtx: LogContext;
     providerConfigKey: string;
+    environmentId: number;
 }): ProxyServiceResponse['complete'] {
     let completion: Promise<void> | undefined = outcome === 'upstream_error' ? Promise.resolve() : undefined;
 
@@ -542,12 +553,12 @@ function createResponseCompletion({
         completion ??= (async () => {
             if (error) {
                 await logCtx.failed();
-                metrics.increment(metrics.Types.PROXY_FAILURE, 1, { providerConfigKey });
+                metrics.increment(metrics.Types.PROXY_FAILURE, 1, { providerConfigKey, environmentId });
                 return;
             }
 
             await logCtx.success();
-            metrics.increment(metrics.Types.PROXY_SUCCESS, 1, { providerConfigKey });
+            metrics.increment(metrics.Types.PROXY_SUCCESS, 1, { providerConfigKey, environmentId });
         })();
         return completion;
     };

@@ -14,7 +14,7 @@ vi.mock('dd-trace', () => ({
     }
 }));
 
-describe('applyDimensionPolicy', () => {
+describe('metrics', () => {
     afterEach(() => {
         vi.unstubAllEnvs();
         vi.resetModules();
@@ -31,78 +31,88 @@ describe('applyDimensionPolicy', () => {
         await expect(loadMetrics()).resolves.toBeDefined();
     });
 
-    it('strips providerConfigKey from a gated metric when the flag is off', async () => {
-        vi.stubEnv('NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY', 'false');
-        vi.resetModules();
-        const { applyDimensionPolicy, Types } = await loadMetrics();
-        expect(applyDimensionPolicy(Types.AUTH_SUCCESS, { provider: 'github', providerConfigKey: 'github-prod' })).toEqual({ provider: 'github' });
-    });
+    describe('high-cardinality dimensions', () => {
+        it('drops providerConfigKey and environmentId by default', async () => {
+            const { increment, Types } = await loadMetrics();
+            increment(Types.AUTH_SUCCESS, 1, { provider: 'github', providerConfigKey: 'github-prod', environmentId: 42 });
+            expect(dogstatsd.increment).toHaveBeenCalledWith(Types.AUTH_SUCCESS, 1, { provider: 'github' });
+        });
 
-    it('keeps providerConfigKey on a gated metric when the flag is on', async () => {
-        vi.stubEnv('NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY', 'true');
-        vi.resetModules();
-        const { applyDimensionPolicy, Types } = await loadMetrics();
-        const dimensions = { provider: 'github', providerConfigKey: 'github-prod' };
-        expect(applyDimensionPolicy(Types.AUTH_SUCCESS, dimensions)).toBe(dimensions);
-    });
+        it('sends the dimensions the config switches on', async () => {
+            vi.stubEnv('NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS', '{"environmentId": true}');
+            const { increment, Types } = await loadMetrics();
+            increment(Types.AUTH_SUCCESS, 1, { provider: 'github', providerConfigKey: 'github-prod', environmentId: 42 });
+            expect(dogstatsd.increment).toHaveBeenCalledWith(Types.AUTH_SUCCESS, 1, { provider: 'github', environmentId: 42 });
+        });
 
-    it('keeps providerConfigKey on DEPLOY_SECURITY_SCAN when the flag is off', async () => {
-        vi.stubEnv('NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY', 'false');
-        vi.resetModules();
-        const { applyDimensionPolicy, Types } = await loadMetrics();
-        const dimensions = { providerConfigKey: 'github-prod', result: 'pass' };
-        expect(applyDimensionPolicy(Types.DEPLOY_SECURITY_SCAN, dimensions)).toBe(dimensions);
-    });
+        it('keeps the defaults when the config names other dimensions', async () => {
+            vi.stubEnv('NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS', '{"providerConfigId": true}');
+            const { increment, Types } = await loadMetrics();
+            increment(Types.AUTH_SUCCESS, 1, { provider: 'github', providerConfigKey: 'github-prod', environmentId: 42 });
+            expect(dogstatsd.increment).toHaveBeenCalledWith(Types.AUTH_SUCCESS, 1, { provider: 'github' });
+        });
 
-    it('passes through an unlisted metric that includes providerConfigKey regardless of flag state', async () => {
-        const dimensions = { providerConfigKey: 'github-prod', queue: 'sync' };
+        it('drops a dimension the config adds as high cardinality', async () => {
+            vi.stubEnv('NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS', '{"accountId": false}');
+            const { increment, Types } = await loadMetrics();
+            increment(Types.PROXY, 1, { accountId: 1, provider: 'github' });
+            expect(dogstatsd.increment).toHaveBeenCalledWith(Types.PROXY, 1, { provider: 'github' });
+        });
 
-        vi.stubEnv('NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY', 'false');
-        vi.resetModules();
-        const off = await loadMetrics();
-        expect(off.applyDimensionPolicy(off.Types.TASKS_QUEUE_DEPTH, dimensions)).toBe(dimensions);
+        it('treats the deprecated providerConfigKey flag as switching providerConfigKey on', async () => {
+            vi.stubEnv('NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY', 'TRUE');
+            const { increment, Types } = await loadMetrics();
+            increment(Types.AUTH_SUCCESS, 1, { provider: 'github', providerConfigKey: 'github-prod', environmentId: 42 });
+            expect(dogstatsd.increment).toHaveBeenCalledWith(Types.AUTH_SUCCESS, 1, { provider: 'github', providerConfigKey: 'github-prod' });
+        });
 
-        vi.stubEnv('NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY', 'true');
-        vi.resetModules();
-        const on = await loadMetrics();
-        expect(on.applyDimensionPolicy(on.Types.TASKS_QUEUE_DEPTH, dimensions)).toBe(dimensions);
-    });
+        it('lets the config override the deprecated flag', async () => {
+            vi.stubEnv('NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY', 'true');
+            vi.stubEnv('NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS', '{"providerConfigKey": false}');
+            const { increment, Types } = await loadMetrics();
+            increment(Types.AUTH_SUCCESS, 1, { provider: 'github', providerConfigKey: 'github-prod' });
+            expect(dogstatsd.increment).toHaveBeenCalledWith(Types.AUTH_SUCCESS, 1, { provider: 'github' });
+        });
 
-    it('returns undefined when dimensions are undefined', async () => {
-        vi.resetModules();
-        const { applyDimensionPolicy, Types } = await loadMetrics();
-        expect(applyDimensionPolicy(Types.AUTH_SUCCESS, undefined)).toBeUndefined();
-    });
+        it('falls back to the defaults when the config is invalid', async () => {
+            vi.stubEnv('NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS', 'not json');
+            const { increment, Types } = await loadMetrics();
+            increment(Types.AUTH_SUCCESS, 1, { provider: 'github', providerConfigKey: 'github-prod', environmentId: 42 });
+            expect(dogstatsd.increment).toHaveBeenCalledWith(Types.AUTH_SUCCESS, 1, { provider: 'github' });
+        });
 
-    it('forwards stripped dimensions from increment when the flag is off', async () => {
-        vi.stubEnv('NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY', 'false');
-        vi.resetModules();
-        const { increment, Types } = await loadMetrics();
-        increment(Types.AUTH_SUCCESS, 1, { provider: 'github', providerConfigKey: 'github-prod' });
-        expect(dogstatsd.increment).toHaveBeenCalledWith(Types.AUTH_SUCCESS, 1, { provider: 'github' });
-    });
+        it('picks up a config change without reloading the module', async () => {
+            const { increment, Types } = await loadMetrics();
+            increment(Types.AUTH_SUCCESS, 1, { environmentId: 42 });
+            vi.stubEnv('NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS', '{"environmentId": true}');
+            increment(Types.AUTH_SUCCESS, 1, { environmentId: 42 });
+            expect(dogstatsd.increment).toHaveBeenNthCalledWith(1, Types.AUTH_SUCCESS, 1, {});
+            expect(dogstatsd.increment).toHaveBeenNthCalledWith(2, Types.AUTH_SUCCESS, 1, { environmentId: 42 });
+        });
 
-    it('forwards providerConfigKey from increment when the flag is on', async () => {
-        vi.stubEnv('NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY', 'true');
-        vi.resetModules();
-        const { increment, Types } = await loadMetrics();
-        increment(Types.AUTH_SUCCESS, 1, { provider: 'github', providerConfigKey: 'github-prod' });
-        expect(dogstatsd.increment).toHaveBeenCalledWith(Types.AUTH_SUCCESS, 1, { provider: 'github', providerConfigKey: 'github-prod' });
-    });
+        it('sends a value wrapped in alwaysSend unwrapped, even when its dimension is off', async () => {
+            const { increment, alwaysSend, Types } = await loadMetrics();
+            increment(Types.WEBHOOK_DISPATCH_LARGE_FANOUT, 1, { provider: 'github', environmentId: alwaysSend(42), providerConfigKey: 'github-prod' });
+            expect(dogstatsd.increment).toHaveBeenCalledWith(Types.WEBHOOK_DISPATCH_LARGE_FANOUT, 1, { provider: 'github', environmentId: 42 });
+        });
 
-    it('does not strip providerConfigKey from DEPLOY_SECURITY_SCAN via increment when the flag is off', async () => {
-        vi.stubEnv('NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY', 'false');
-        vi.resetModules();
-        const { increment, Types } = await loadMetrics();
-        increment(Types.DEPLOY_SECURITY_SCAN, 1, { providerConfigKey: 'github-prod', result: 'pass' });
-        expect(dogstatsd.increment).toHaveBeenCalledWith(Types.DEPLOY_SECURITY_SCAN, 1, { providerConfigKey: 'github-prod', result: 'pass' });
-    });
+        it('applies the policy in every function that takes dimensions', async () => {
+            const { decrement, gauge, duration, distribution, Types } = await loadMetrics();
+            const dimensions = { provider: 'github', environmentId: 42 };
+            decrement(Types.AUTH_SUCCESS, 1, dimensions);
+            gauge(Types.AUTH_SUCCESS, 1, dimensions);
+            duration(Types.AUTH_SUCCESS, 1, dimensions);
+            distribution(Types.AUTH_SUCCESS, 1, dimensions);
+            expect(dogstatsd.decrement).toHaveBeenCalledWith(Types.AUTH_SUCCESS, 1, { provider: 'github' });
+            expect(dogstatsd.gauge).toHaveBeenCalledWith(Types.AUTH_SUCCESS, 1, { provider: 'github' });
+            expect(dogstatsd.distribution).toHaveBeenNthCalledWith(1, Types.AUTH_SUCCESS, 1, { provider: 'github' });
+            expect(dogstatsd.distribution).toHaveBeenNthCalledWith(2, Types.AUTH_SUCCESS, 1, { provider: 'github' });
+        });
 
-    it('forwards stripped dimensions from decrement when the flag is off', async () => {
-        vi.stubEnv('NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY', 'false');
-        vi.resetModules();
-        const { decrement, Types } = await loadMetrics();
-        decrement(Types.AUTH_SUCCESS, 1, { provider: 'github', providerConfigKey: 'github-prod' });
-        expect(dogstatsd.decrement).toHaveBeenCalledWith(Types.AUTH_SUCCESS, 1, { provider: 'github' });
+        it('sends no dimensions when none are given', async () => {
+            const { increment, Types } = await loadMetrics();
+            increment(Types.AUTH_SUCCESS, 1);
+            expect(dogstatsd.increment).toHaveBeenCalledWith(Types.AUTH_SUCCESS, 1, {});
+        });
     });
 });

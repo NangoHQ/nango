@@ -348,7 +348,12 @@ export const postPublicAwsSigV4Authorization = asyncWrapperWithEnvironment<PostP
             logContextGetter
         );
 
-        metrics.increment(metrics.Types.AUTH_SUCCESS, 1, { auth_mode: 'AWS_SIGV4', provider: config.provider, providerConfigKey: config.unique_key });
+        metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {
+            auth_mode: 'AWS_SIGV4',
+            provider: config.provider,
+            providerConfigKey: config.unique_key,
+            environmentId: environment.id
+        });
         res.status(200).send({ connectionId, providerConfigKey });
     } catch (err) {
         void connectionCreationFailedHook(
@@ -375,7 +380,8 @@ export const postPublicAwsSigV4Authorization = asyncWrapperWithEnvironment<PostP
         }
         metrics.increment(metrics.Types.AUTH_FAILURE, 1, {
             auth_mode: 'AWS_SIGV4',
-            ...(config ? { provider: config.provider, providerConfigKey: config.unique_key } : {})
+            ...(config ? { provider: config.provider, providerConfigKey: config.unique_key } : {}),
+            environmentId: environment.id
         });
         if (err instanceof ConnectionCreationCappedError) {
             res.status(err.status).send({ error: { code: 'resource_capped', message: err.message } });

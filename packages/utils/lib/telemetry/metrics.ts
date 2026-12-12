@@ -2,6 +2,8 @@ import { setTimeout } from 'node:timers/promises';
 
 import tracer from 'dd-trace';
 
+import { highCardinalityDimensionsSchema, resolveHighCardinalityDimensions } from './highCardinalityDimensions.js';
+
 export enum Types {
     ACCOUNT_CREATED = 'nango.account.created',
 
@@ -208,65 +210,77 @@ export enum Types {
     FEATURE_FLAGS_EVALUATED = 'nango.feature_flags.evaluated'
 }
 
-type Dimensions = Record<string, string | number> | undefined;
+class AlwaysSent {
+    constructor(readonly value: string | number) {}
+}
 
-const CARDINALITY_GATED_PROVIDER_CONFIG_KEY_METRICS = new Set<Types>([
-    Types.REFRESH_CONNECTIONS_FAILED,
-    Types.REFRESH_CONNECTIONS_FRESH,
-    Types.REFRESH_CONNECTIONS_SUCCESS,
-    Types.REFRESH_CONNECTIONS_UNKNOWN,
-    Types.AUTH_SUCCESS,
-    Types.AUTH_FAILURE,
-    Types.POST_CONNECTION_SUCCESS,
-    Types.POST_CONNECTION_FAILURE,
-    Types.PRE_CONNECTION_DELETION_SUCCESS,
-    Types.PRE_CONNECTION_DELETION_FAILURE,
-    Types.WEBHOOK_INCOMING_RECEIVED,
-    Types.WEBHOOK_DIRECT_TRIGGER_SUCCESS,
-    Types.WEBHOOK_DISPATCH_LARGE_FANOUT,
-    Types.WEBHOOK_DISPATCH_BYPASS_OVERSIZE,
-    Types.WEBHOOK_DISPATCH_PUBLISH_SUCCESS,
-    Types.WEBHOOK_DISPATCH_PUBLISH_FAILURE,
-    Types.WEBHOOK_DISPATCH_DWELL_MS,
-    Types.WEBHOOK_DISPATCH_CONSUME,
-    Types.WEBHOOK_DISPATCH_DROPPED,
-    Types.MCP_CLIENT_ID_METHOD,
-    Types.PROXY,
-    Types.PROXY_FAILURE,
-    Types.PROXY_SUCCESS,
-    Types.PROXY_BASE_URL_OVERRIDE_DENIED
-]);
+/**
+ * Sends a high-cardinality dimension on this metric whatever NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS says.
+ */
+export function alwaysSend(value: string | number): AlwaysSent {
+    return new AlwaysSent(value);
+}
 
-export function applyDimensionPolicy(metricName: Types, dimensions?: Dimensions): Dimensions {
+type Dimensions = Record<string, string | number | AlwaysSent> | undefined;
+
+let cachedConfig: { raw: string | undefined; legacy: string | undefined; dimensions: ReadonlyMap<string, boolean> } | undefined;
+
+/**
+ * The high-cardinality dimensions and whether each is sent, recomputed only when the env vars change.
+ * An invalid value falls back to the defaults, which send none of them; startup validation reports it.
+ */
+function highCardinalityDimensions(): ReadonlyMap<string, boolean> {
+    const raw = process.env['NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS'];
+    const legacy = process.env['NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY'];
+    if (!cachedConfig || cachedConfig.raw !== raw || cachedConfig.legacy !== legacy) {
+        const parsed = highCardinalityDimensionsSchema.safeParse(raw);
+        cachedConfig = {
+            raw,
+            legacy,
+            dimensions: resolveHighCardinalityDimensions({
+                overrides: parsed.success ? parsed.data : {},
+                includeProviderConfigKey: legacy?.toLowerCase() === 'true'
+            })
+        };
+    }
+    return cachedConfig.dimensions;
+}
+
+/**
+ * Drops each high-cardinality dimension that is switched off, unless the caller wrapped it in alwaysSend().
+ */
+export function applyDimensionPolicy(dimensions?: Dimensions): Record<string, string | number> {
+    const out: Record<string, string | number> = {};
     if (!dimensions) {
-        return dimensions;
+        return out;
     }
-    if (!CARDINALITY_GATED_PROVIDER_CONFIG_KEY_METRICS.has(metricName)) {
-        return dimensions;
+    const config = highCardinalityDimensions();
+    for (const [key, value] of Object.entries(dimensions)) {
+        if (value instanceof AlwaysSent) {
+            out[key] = value.value;
+        } else if (config.get(key) !== false) {
+            out[key] = value;
+        }
     }
-    if (process.env['NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY']?.toLowerCase() === 'true') {
-        return dimensions;
-    }
-    const { providerConfigKey: _providerConfigKey, ...rest } = dimensions;
-    return rest;
+    return out;
 }
 
 export function increment(metricName: Types, value = 1, dimensions?: Dimensions): void {
     if (value === 0) {
         return;
     }
-    tracer.dogstatsd.increment(metricName, value, applyDimensionPolicy(metricName, dimensions) ?? {});
+    tracer.dogstatsd.increment(metricName, value, applyDimensionPolicy(dimensions));
 }
 
 export function decrement(metricName: Types, value = 1, dimensions?: Dimensions): void {
     if (value === 0) {
         return;
     }
-    tracer.dogstatsd.decrement(metricName, value, applyDimensionPolicy(metricName, dimensions) ?? {});
+    tracer.dogstatsd.decrement(metricName, value, applyDimensionPolicy(dimensions));
 }
 
 export function gauge(metricName: Types, value?: number, dimensions?: Dimensions): void {
-    tracer.dogstatsd.gauge(metricName, value ?? 1, applyDimensionPolicy(metricName, dimensions) ?? {});
+    tracer.dogstatsd.gauge(metricName, value ?? 1, applyDimensionPolicy(dimensions));
 }
 
 export function histogram(metricName: Types, value: number): void {
@@ -274,11 +288,11 @@ export function histogram(metricName: Types, value: number): void {
 }
 
 export function duration(metricName: Types, value: number, dimensions?: Dimensions): void {
-    tracer.dogstatsd.distribution(metricName, value, applyDimensionPolicy(metricName, dimensions) ?? {});
+    tracer.dogstatsd.distribution(metricName, value, applyDimensionPolicy(dimensions));
 }
 
 export function distribution(metricName: Types, value: number, dimensions?: Dimensions): void {
-    tracer.dogstatsd.distribution(metricName, value, applyDimensionPolicy(metricName, dimensions) ?? {});
+    tracer.dogstatsd.distribution(metricName, value, applyDimensionPolicy(dimensions));
 }
 
 const FLUSH_SETTLE_MS = 100;

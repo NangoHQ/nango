@@ -200,7 +200,8 @@ describe('DispatchQueuePublisher', () => {
         expect(tracerMocks.dogstatsd.increment).toHaveBeenCalledTimes(1);
         expect(tracerMocks.dogstatsd.increment).toHaveBeenCalledWith('nango.webhook.dispatch_queue.publish.success', 25, {
             provider: 'github',
-            providerConfigKey: 'github-dev'
+            providerConfigKey: 'github-dev',
+            environmentId: 2
         });
         expect(tracerMocks.span.finish).toHaveBeenCalledTimes(1);
     });
@@ -330,11 +331,13 @@ describe('DispatchQueuePublisher', () => {
         expect(tracerMocks.dogstatsd.increment).toHaveBeenCalledTimes(2);
         expect(tracerMocks.dogstatsd.increment).toHaveBeenCalledWith('nango.webhook.dispatch_queue.publish.success', 2, {
             provider: 'github',
-            providerConfigKey: 'github-dev'
+            providerConfigKey: 'github-dev',
+            environmentId: 2
         });
         expect(tracerMocks.dogstatsd.increment).toHaveBeenCalledWith('nango.webhook.dispatch_queue.publish.failure', 1, {
             provider: 'github',
-            providerConfigKey: 'github-dev'
+            providerConfigKey: 'github-dev',
+            environmentId: 2
         });
         expect(tracerMocks.span.finish).toHaveBeenCalledTimes(1);
     });

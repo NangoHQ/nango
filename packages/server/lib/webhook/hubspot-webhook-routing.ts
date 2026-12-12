@@ -52,7 +52,7 @@ const route: WebhookHandler<HubSpotWebhook | HubSpotWebhook[]> = async (nango, h
             metrics.increment(metrics.Types.WEBHOOK_INCOMING_SKIPPED, skipped, {
                 provider: nango.integration.provider,
                 reason: 'hubspot_import',
-                environmentId: nango.environment.id
+                environmentId: metrics.alwaysSend(nango.environment.id)
             });
         }
 
@@ -93,7 +93,7 @@ const route: WebhookHandler<HubSpotWebhook | HubSpotWebhook[]> = async (nango, h
             metrics.increment(metrics.Types.WEBHOOK_INCOMING_SKIPPED, 1, {
                 provider: nango.integration.provider,
                 reason: 'hubspot_import',
-                environmentId: nango.environment.id
+                environmentId: metrics.alwaysSend(nango.environment.id)
             });
             return Ok({ content: { status: 'success' }, statusCode: 200, connectionIds: [], toForward: body });
         }
