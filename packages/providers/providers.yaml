@@ -42934,6 +42934,31 @@ skio:
             example: a1b2c3d4-e5f6-47a8-9b0c-d1234567890f
             doc_section: '#step-1-generating-your-api-key'
 
+shapelessai:
+    display_name: ShapelessAI
+    categories:
+        - social
+        - marketing
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://shapelessai.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/connections
+    docs: https://nango.dev/docs/api-integrations/shapelessai
+    docs_connect: https://nango.dev/docs/api-integrations/shapelessai/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: A ShapelessAI API key, from the API keys page of your ShapelessAI studio.
+            pattern: '^slk_[A-Za-z0-9_-]{40}$'
+            example: slk_****************************************
+            doc_section: '#step-1-create-an-api-key'
+
 sharefile:
     display_name: ShareFile
     categories:
