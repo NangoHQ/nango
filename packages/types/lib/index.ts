@@ -7,6 +7,8 @@ export type * from './audit-trail/metadata.js';
 export type * from './analytics/catalogue.js';
 export type * from './analytics/taxonomy.js';
 
+export type * from './agentSignup/db.js';
+
 export type * from './gettingStarted/db.js';
 export type * from './gettingStarted/dto.js';
 export type * from './gettingStarted/api.js';
