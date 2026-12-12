@@ -4,6 +4,8 @@ import * as vm from 'node:vm';
 import { SDKError } from '@nangohq/runner-sdk';
 import { metrics } from '@nangohq/utils';
 
+import { installHelpers } from './transformHelpers.js';
+
 import type { CreateAnyResponse } from '@nangohq/runner-sdk';
 
 export class InvalidTransformError extends SDKError {
@@ -77,7 +79,7 @@ function driver(prefix: typeof outcomePrefix): () => string | undefined {
     return () => outcome;
 }
 
-const driverScript = new vm.Script(`'use strict';\n(${driver.toString()})(${JSON.stringify(outcomePrefix)})`);
+const driverScript = new vm.Script(`'use strict';\n(${installHelpers.toString()})();\n(${driver.toString()})(${JSON.stringify(outcomePrefix)})`);
 
 // The code is an async function body. It reads the invocation input as `result` and its return value is the output.
 export function compileTransform({
