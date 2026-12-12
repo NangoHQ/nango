@@ -4,7 +4,7 @@ import type { DBConnectionDecrypted } from '../connection/db.js';
 import type { DBIntegrationDecrypted } from '../integration/db.js';
 import type { HTTP_METHOD } from '../nangoYaml/index.js';
 import type { Provider } from '../providers/provider.js';
-import type { AxiosResponse } from 'axios';
+import type { HttpResponse } from '../runner/sdk/http.js';
 
 export type ProxyErrorCode =
     | 'missing_api_url'
@@ -117,7 +117,7 @@ export interface PaginationBase {
     response_path?: string;
     limit_name_in_request: string;
     in_body?: boolean;
-    on_page?: (paginationState: { nextPageParam?: string | number | undefined; response: AxiosResponse }) => Promise<void>;
+    on_page?: (paginationState: { nextPageParam?: string | number | undefined; response: HttpResponse<any> }) => Promise<void>;
 }
 
 export type Pagination = CursorPagination | LinkPagination | OffsetPagination;

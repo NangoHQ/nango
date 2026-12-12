@@ -1,4 +1,4 @@
-import type { CheckpointRange, RunnerOutputError, TelemetryBag } from '@nangohq/types';
+import type { ActionError as ActionErrorContract, FunctionError as FunctionErrorContract } from '@nangohq/types';
 
 export abstract class SDKError extends Error {
     abstract code: string;
@@ -41,7 +41,7 @@ export class InvalidActionOutputSDKError extends SDKError {
 /**
  * For external use only
  */
-export class ActionError<T = Record<string, unknown>> extends Error {
+export class ActionError<T = Record<string, unknown>> extends Error implements ActionErrorContract<T> {
     type: string;
     payload?: Record<string, unknown>;
 
@@ -54,37 +54,9 @@ export class ActionError<T = Record<string, unknown>> extends Error {
     }
 }
 
-export class FunctionError<T = Record<string, unknown>> extends ActionError<T> {
+export class FunctionError<T = Record<string, unknown>> extends ActionError<T> implements FunctionErrorContract<T> {
     constructor(payload?: T) {
         super(payload);
         this.type = 'function_runtime_error';
-    }
-}
-
-export class ExecutionError extends Error {
-    type: string;
-    payload: RunnerOutputError['payload'];
-    status: RunnerOutputError['status'];
-    additional_properties: RunnerOutputError['additional_properties'];
-    telemetryBag: TelemetryBag;
-    checkpoints?: CheckpointRange | undefined;
-
-    constructor(payload: RunnerOutputError & { telemetryBag: TelemetryBag; checkpoints?: CheckpointRange | undefined }) {
-        super();
-        this.type = payload.type;
-        this.payload = payload.payload;
-        this.status = payload.status;
-        this.additional_properties = payload.additional_properties;
-        this.telemetryBag = payload.telemetryBag;
-        this.checkpoints = payload.checkpoints;
-    }
-
-    toJSON(): RunnerOutputError {
-        return {
-            type: this.type,
-            payload: this.payload,
-            status: this.status,
-            additional_properties: this.additional_properties
-        };
     }
 }

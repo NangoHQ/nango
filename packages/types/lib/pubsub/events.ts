@@ -1,5 +1,5 @@
 import type { SerializedAuditEvent } from '../audit-trail/event.js';
-import type { FunctionRuntime } from '../runner/sdk.js';
+import type { FunctionRuntime } from '../runner/runtime.js';
 import type { DBTeam } from '../team/db.js';
 import type { DBUser } from '../user/db.js';
 

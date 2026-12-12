@@ -13,15 +13,9 @@ import { serializeError } from 'serialize-error';
 import * as unzipper from 'unzipper';
 import * as zod from 'zod';
 
-import {
-    ActionError,
-    BASE_VARIANT,
-    InvalidActionInputSDKError,
-    InvalidActionOutputSDKError,
-    SDKError,
-    validateCheckpoint,
-    validateData
-} from '@nangohq/runner-sdk';
+import { BASE_VARIANT } from '@nangohq/runner-sdk';
+import { ActionError, InvalidActionInputSDKError, InvalidActionOutputSDKError, SDKError } from '@nangohq/runner-sdk/errors';
+import { validateCheckpoint, validateData } from '@nangohq/runner-sdk/host';
 
 import * as nangoScript from '../sdkScripts.js';
 import { getConfig, getConnection, parseSecretKey, printDebug, resolveHostport } from '../utils.js';

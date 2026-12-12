@@ -2,24 +2,25 @@ import { isDeepStrictEqual } from 'node:util';
 
 import { getProvider } from '@nangohq/providers';
 
+import { cursor, link, offset, validateConfiguration } from '../coderunner/paginate.js';
 import {
-    ActionError,
     ExecutionAbortedSDKError,
     ExecutionInterruptedSDKError,
     ExecutionTimeoutSDKError,
-    FunctionError,
+    ActionError as RunnerActionError,
+    FunctionError as RunnerFunctionError,
     UnknownProviderSDKError
-} from './errors.js';
-import paginateService from './paginate.service.js';
+} from '../errors.js';
 
-import type { ZodCheckpoint, ZodMetadata } from './types.js';
-import type { UncontrolledFetchOptions } from './uncontrolledFetch.js';
+import type { ZodCheckpoint, ZodMetadata } from '../types.js';
 import type { Nango } from '@nangohq/node';
 import type {
+    ActionError,
     ApiPublicAllAuthCredentials,
     ApiPublicConnectionFull,
     CheckpointRange,
     EnvironmentVariable,
+    FunctionError,
     GetPublicConnection,
     GetPublicIntegration,
     MaybePromise,
@@ -27,9 +28,11 @@ import type {
     OAuth1Token,
     Pagination,
     PostPublicTrigger,
+    ProxyConfiguration,
     SdkLogger,
     SetMetadata,
     TelemetryBag,
+    UncontrolledFetchOptions,
     UpdateMetadata,
     UserLogParameters,
     UserProvidedProxyConfiguration
@@ -42,10 +45,7 @@ export const BASE_VARIANT = 'base';
 const MEMOIZED_CONNECTION_TTL = 60000;
 const MEMOIZED_INTEGRATION_TTL = 10 * 60 * 1000;
 
-export type ProxyConfiguration = Omit<UserProvidedProxyConfiguration, 'files' | 'providerConfigKey' | 'connectionId'> & {
-    providerConfigKey?: string;
-    connectionId?: string;
-};
+export type { ProxyConfiguration } from '@nangohq/types';
 
 export abstract class NangoActionBase<
     TMetadata extends ZodMetadata = never,
@@ -81,8 +81,8 @@ export abstract class NangoActionBase<
     public integrationConfig?: NangoProps['integrationConfig'];
     private readonly functionVariant: string;
 
-    public Error = FunctionError;
-    public ActionError = ActionError;
+    public Error: typeof FunctionError = RunnerFunctionError;
+    public ActionError: typeof ActionError = RunnerActionError;
 
     public telemetryBag: TelemetryBag = {
         customLogs: 0,
@@ -407,7 +407,7 @@ export abstract class NangoActionBase<
             ...config.paginate
         } as Pagination;
 
-        paginateService.validateConfiguration(paginationConfig);
+        validateConfiguration(paginationConfig);
 
         config.method = config.method || 'GET';
 
@@ -424,11 +424,11 @@ export abstract class NangoActionBase<
         const proxyConfig = this.getProxyConfig(config);
         switch (paginationConfig.type) {
             case 'cursor':
-                return yield* paginateService.cursor<T>(proxyConfig, paginationConfig, updatedBodyOrParams, passPaginationParamsInBody, this.proxy.bind(this));
+                return yield* cursor<T>(proxyConfig, paginationConfig, updatedBodyOrParams, passPaginationParamsInBody, this.proxy.bind(this));
             case 'link':
-                return yield* paginateService.link<T>(proxyConfig, paginationConfig, updatedBodyOrParams, passPaginationParamsInBody, this.proxy.bind(this));
+                return yield* link<T>(proxyConfig, paginationConfig, updatedBodyOrParams, passPaginationParamsInBody, this.proxy.bind(this));
             case 'offset':
-                return yield* paginateService.offset<T>(proxyConfig, paginationConfig, updatedBodyOrParams, passPaginationParamsInBody, this.proxy.bind(this));
+                return yield* offset<T>(proxyConfig, paginationConfig, updatedBodyOrParams, passPaginationParamsInBody, this.proxy.bind(this));
             default:
                 throw Error(`'${paginationConfig['type']}' pagination is not supported.}`);
         }

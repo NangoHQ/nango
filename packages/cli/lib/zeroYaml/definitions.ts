@@ -28,9 +28,11 @@ import type {
     CreateSyncResponse,
     CreateToolProps,
     FunctionRequires,
-    FunctionTriggerDefinition
+    FunctionTriggerDefinition,
+    ZodCheckpoint,
+    ZodMetadata,
+    ZodModel
 } from '@nangohq/runner-sdk';
-import type { ZodCheckpoint, ZodMetadata, ZodModel } from '@nangohq/runner-sdk/lib/types.js';
 import type {
     DBFunctionConfigVersion,
     FunctionConcurrencyLimit,
