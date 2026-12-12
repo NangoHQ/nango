@@ -6,6 +6,7 @@ import { trackAgentSessionToolCall } from '../../../../services/agentSessionAnal
 import { AGENT_SESSION_TAG_KEY, resolveSessionConnection } from '../../../../services/agentSessionConnections.service.js';
 import { createConnectionToolDefinition } from '../../../../services/agentSessionToolCatalog.service/index.js';
 import * as connectSessionService from '../../../../services/connectSession.service.js';
+import { publishToolCallUsage } from '../../../../services/toolCallUsage.service.js';
 import { PublicMcpError } from '../../../mcp/utils.js';
 import { connectionDeletedError } from '../sessionConnectionErrors.js';
 import { invalidArgumentsOf, makeAgentSessionMcpTool } from '../sessionTool.js';
@@ -21,12 +22,19 @@ export const createConnectionTool = makeAgentSessionMcpTool({
     },
     async handler({ args, account, environment, plan, session }) {
         const integrationId = args.integration;
+        const integration = Object.hasOwn(session.compiledToolset, integrationId) ? session.compiledToolset[integrationId] : undefined;
 
         const track = (errorCode?: string) => {
             trackAgentSessionToolCall({ metaTool: 'nango_create_connection', session, integrationId, ...(errorCode ? { errorCode } : {}) });
+            publishToolCallUsage({
+                account,
+                environment,
+                toolName: 'nango_create_connection',
+                integrationId: integration ? integrationId : undefined,
+                connectionId: ''
+            });
         };
 
-        const integration = Object.hasOwn(session.compiledToolset, integrationId) ? session.compiledToolset[integrationId] : undefined;
         if (!integration) {
             track('unknown_integration');
             return Err(

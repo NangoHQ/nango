@@ -619,7 +619,8 @@ function toRaw(event: UsageEvent): ClickhouseRawUsageEvent | null {
         case 'usage.function_executions':
         case 'usage.proxy':
         case 'usage.webhook_forward':
-        case 'usage.data_transfer': {
+        case 'usage.data_transfer':
+        case 'usage.tool_calls': {
             const { accountId, ...properties } = event.payload.properties;
             return {
                 ts: event.createdAt.getTime(),
