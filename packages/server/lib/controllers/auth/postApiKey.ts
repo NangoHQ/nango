@@ -81,7 +81,7 @@ export const postPublicApiKeyAuthorization = asyncWrapperWithEnvironment<PostPub
     const queryString: PostPublicApiKeyAuthorization['Querystring'] = queryStringVal.data;
     const { providerConfigKey }: PostPublicApiKeyAuthorization['Params'] = paramsVal.data;
     const connectionConfig = resolveConnectionConfig({ params: queryString.params, connectSession, providerConfigKey });
-    let metadata: Metadata = {};
+    let metadata: Metadata | undefined = {};
     const webhookUrlOverride = resolveOutboundWebhookUrlOverride({ connectSession });
     let connectionId = queryString.connection_id || connectionService.generateConnectionId();
     const hmac = 'hmac' in queryString ? queryString.hmac : undefined;
@@ -151,7 +151,7 @@ export const postPublicApiKeyAuthorization = asyncWrapperWithEnvironment<PostPub
                 return;
             }
             connectionId = connection?.connection_id;
-            metadata = connection.metadata ?? {};
+            metadata = undefined;
         }
 
         await logCtx.enrichOperation({ integrationId: config.id!, integrationName: config.unique_key, providerName: config.provider });

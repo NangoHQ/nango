@@ -636,7 +636,7 @@ class ConnectionController {
                         oauth_client_secret: config.oauth_client_secret
                     },
                     webhookUrlOverride,
-                    metadata,
+                    metadata: metadata ?? null,
                     config,
                     environment
                 });
