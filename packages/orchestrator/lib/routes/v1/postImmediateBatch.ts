@@ -4,7 +4,7 @@ import { metrics, validateRequest } from '@nangohq/utils';
 
 import { immediateTaskSchema } from './postImmediate.js';
 
-import type { ImmediateSuccess, PostImmediate, RateLimitPayload } from './postImmediate.js';
+import type { ImmediateSuccess, ImmediateTaskBody, RateLimitPayload } from './postImmediate.js';
 import type { SlidingWindowRateLimiter } from '@nangohq/kvstore';
 import type { Scheduler } from '@nangohq/scheduler';
 import type { ApiError, Endpoint } from '@nangohq/types';
@@ -25,7 +25,7 @@ export type PostImmediateBatch = Endpoint<{
     Method: typeof method;
     Path: typeof path;
     Body: {
-        tasks: PostImmediate['Body'][];
+        tasks: ImmediateTaskBody[];
     };
     Error: ApiError<'immediate_batch_failed' | 'invalid_request'>;
     Success: { results: ImmediateBatchResult[] };

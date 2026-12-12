@@ -227,6 +227,33 @@ describe('OrchestratorClient', async () => {
                 expect(duplicate.error.payload).toEqual({});
             }
         });
+
+        it('should return the task that holds the debounce key instead of creating a new one', async () => {
+            const groupKey = nanoid();
+            const debounce = { key: nanoid(), ttlMs: 60_000 };
+            const request = () => ({
+                name: nanoid(),
+                group: { key: groupKey, maxConcurrency: 0 },
+                retry: { count: 0, max: 0 },
+                timeoutSettingsInSecs: { createdToStarted: 30, startedToCompleted: 30, heartbeat: 60 },
+                debounce,
+                args: {
+                    type: 'action' as const,
+                    actionName: nanoid(),
+                    connection: { id: 123, connection_id: 'C', provider_config_key: 'P', environment_id: 456 },
+                    activityLogId: '789',
+                    input: { foo: 'bar' }
+                }
+            });
+
+            const first = (await client.immediate(request())).unwrap();
+            const second = (await client.immediate(request())).unwrap();
+
+            expect(first.debounced).toBe(false);
+            expect(second).toStrictEqual({ taskId: first.taskId, retryKey: first.retryKey, debounced: true });
+            const tasks = (await scheduler.searchTasks({ groupKey })).unwrap();
+            expect(tasks.map((task) => task.id)).toStrictEqual([first.taskId]);
+        });
     });
 
     describe('executeAction', () => {
@@ -257,7 +284,54 @@ describe('OrchestratorClient', async () => {
                         async: false
                     }
                 });
-                expect(res.unwrap()).toEqual(output);
+                expect(res.unwrap()).toStrictEqual({ output, debounced: false, completedAt: expect.any(String) });
+            } finally {
+                processor.stop();
+            }
+        });
+        it.each([
+            { outcome: 'output', succeeds: true },
+            { outcome: 'error', succeeds: false }
+        ])('should return the $outcome of the first call when the debounce key was already used', async ({ succeeds }) => {
+            const groupKey = nanoid();
+            const debounce = { key: nanoid(), ttlMs: 60_000 };
+            const result = { count: 9 };
+            const processed = new Set<string>();
+            const processor = new MockProcessor({
+                groupKey,
+                process: async (task) => {
+                    processed.add(task.id);
+                    await (succeeds ? scheduler.succeed({ taskId: task.id, output: result }) : scheduler.fail({ taskId: task.id, error: result }));
+                }
+            });
+            const execute = () =>
+                client.executeAction({
+                    name: nanoid(),
+                    group: { key: groupKey, maxConcurrency: 0 },
+                    debounce,
+                    args: {
+                        actionName: 'Action',
+                        connection: { id: 1234, connection_id: 'C', provider_config_key: 'P', environment_id: 5678 },
+                        activityLogId: '9876',
+                        input: { foo: 'bar' },
+                        async: false
+                    }
+                });
+            try {
+                const first = await execute();
+                const second = await execute();
+
+                if (succeeds) {
+                    const { completedAt } = first.unwrap();
+                    expect(first.unwrap()).toStrictEqual({ output: result, debounced: false, completedAt: expect.any(String) });
+                    expect(second.unwrap()).toStrictEqual({ output: result, debounced: true, completedAt });
+                } else {
+                    const completedAt = first.isErr() && first.error.completedAt;
+                    expect(first.isErr() && first.error).toMatchObject({ name: 'task_failed_error', payload: result, debounced: false });
+                    expect(completedAt).toEqual(expect.any(String));
+                    expect(second.isErr() && second.error).toMatchObject({ name: 'task_failed_error', payload: result, debounced: true, completedAt });
+                }
+                expect(processed.size).toBe(1);
             } finally {
                 processor.stop();
             }
