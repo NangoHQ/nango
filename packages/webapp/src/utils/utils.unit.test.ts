@@ -15,6 +15,7 @@ describe('utils', () => {
         it('lets a later font size replace a type-* text style', () => {
             expect(cn('type-text-regular-sm text-text-secondary', 'text-body-medium-regular')).toBe('text-text-secondary text-body-medium-regular');
             expect(cn('type-text-medium-xs', 'type-label-xs')).toBe('type-label-xs');
+            expect(cn('type-label-md', 'type-label-caps')).toBe('type-label-caps');
         });
 
         it('keeps a colour next to a type-* text style', () => {
