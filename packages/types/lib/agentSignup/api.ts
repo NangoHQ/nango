@@ -71,3 +71,18 @@ export type PostAgentSignupClaim = ApiEndpoint<{
         };
     };
 }>;
+
+export type PostAgentSignupClaimGoogle = ApiEndpoint<{
+    Audit: NoAudit<'initiates SSO redirect, no auth state change'>;
+    Method: 'POST';
+    Path: '/api/v1/agent-signup/claim/google';
+    Body: {
+        claim_token: string;
+        acquisition?: SignupAcquisition | undefined;
+    };
+    Success: {
+        data: {
+            url: string;
+        };
+    };
+}>;

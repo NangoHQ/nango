@@ -47,7 +47,7 @@ export const postAgentSignupClaim = asyncWrapper<PostAgentSignupClaim>(async (re
 
     const { hashedPassword, salt } = await hashPassword(password);
     const claimed = await agentSignupService.claimAgentSignupWithNewUser(db.knex, {
-        claimToken,
+        claimTokenHash: agentSignupService.hashClaimToken(claimToken),
         user: { email, name, hashed_password: hashedPassword, salt, email_verified: false, role: envs.DEFAULT_USER_ROLE }
     });
     if (claimed.isErr()) {
