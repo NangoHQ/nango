@@ -108,7 +108,7 @@ const handler = (scheduler: Scheduler, rateLimiter: SlidingWindowRateLimiter) =>
             }
         }
 
-        const task = await scheduler.immediate({
+        const scheduled = await scheduler.immediate({
             name: res.locals.parsedBody.name,
             payload: res.locals.parsedBody.args,
             groupKey: res.locals.parsedBody.group.key,
@@ -120,26 +120,26 @@ const handler = (scheduler: Scheduler, rateLimiter: SlidingWindowRateLimiter) =>
             startedToCompletedTimeoutSecs: res.locals.parsedBody.timeoutSettingsInSecs.startedToCompleted,
             heartbeatTimeoutSecs: res.locals.parsedBody.timeoutSettingsInSecs.heartbeat
         });
-        if (task.isErr()) {
-            if (isTaskCapExceededError(task.error)) {
-                res.status(429).json({ error: { code: 'task_cap_exceeded', message: task.error.message } });
+        if (scheduled.isErr()) {
+            if (isTaskCapExceededError(scheduled.error)) {
+                res.status(429).json({ error: { code: 'task_cap_exceeded', message: scheduled.error.message } });
                 return;
             }
 
-            if (isDuplicateTaskNameError(task.error)) {
+            if (isDuplicateTaskNameError(scheduled.error)) {
                 res.status(409).json({
                     error: {
                         code: 'duplicate_task_name',
-                        message: task.error.message
+                        message: scheduled.error.message
                     }
                 });
                 return;
             }
 
-            res.status(500).json({ error: { code: 'immediate_failed', message: task.error.message } });
+            res.status(500).json({ error: { code: 'immediate_failed', message: scheduled.error.message } });
             return;
         }
-        res.status(200).json({ taskId: task.value.id, retryKey: task.value.retryKey! });
+        res.status(200).json({ taskId: scheduled.value.task.id, retryKey: scheduled.value.task.retryKey! });
         return;
     };
 };

@@ -30,23 +30,23 @@ const validate = validateRequest<PostScheduleRun>({
 
 const handler = (scheduler: Scheduler) => {
     return async (_req: EndpointRequest, res: EndpointResponse<PostScheduleRun>) => {
-        const schedule = await scheduler.immediate({
+        const scheduled = await scheduler.immediate({
             scheduleName: res.locals.parsedBody.scheduleName,
             extra: res.locals.parsedBody.extra
         });
-        if (schedule.isErr()) {
-            if (isScheduleTaskAlreadyRunningError(schedule.error)) {
-                res.status(409).json({ error: { code: 'schedule_task_already_running', message: schedule.error.message } });
+        if (scheduled.isErr()) {
+            if (isScheduleTaskAlreadyRunningError(scheduled.error)) {
+                res.status(409).json({ error: { code: 'schedule_task_already_running', message: scheduled.error.message } });
                 return;
             }
-            if (isScheduleLockedError(schedule.error)) {
-                res.status(409).json({ error: { code: 'schedule_locked', message: schedule.error.message } });
+            if (isScheduleLockedError(scheduled.error)) {
+                res.status(409).json({ error: { code: 'schedule_locked', message: scheduled.error.message } });
                 return;
             }
-            res.status(500).json({ error: { code: 'recurring_run_failed', message: schedule.error.message } });
+            res.status(500).json({ error: { code: 'recurring_run_failed', message: scheduled.error.message } });
             return;
         }
-        res.status(200).json({ scheduleId: schedule.value.id });
+        res.status(200).json({ scheduleId: scheduled.value.task.id });
         return;
     };
 };
