@@ -154,7 +154,7 @@ Use provider URLs by replacing `{slug}` with a slug from the API catalog:
 
 ## APIs and integrations
 
-- [API catalog](https://nango.dev/api-integrations.md): 1802 APIs with their slugs, auth modes, categories, tool and sync counts, and whether they have a Nango-managed OAuth app.
+- [API catalog](https://nango.dev/api-integrations.md): 1803 APIs with their slugs, auth modes, categories, tool and sync counts, and whether they have a Nango-managed OAuth app.
 - Provider-specific pages are intentionally not expanded here so core Nango guides remain easy for agents to find.
 
 ## Resources
