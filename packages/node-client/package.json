@@ -28,7 +28,7 @@
     "license": "Elastic-2.0",
     "dependencies": {
         "@nangohq/types": "0.72.8",
-        "axios": "1.20.0"
+        "axios": "1.22.0"
     },
     "engines": {
         "node": ">=20.0"
