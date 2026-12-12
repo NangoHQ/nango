@@ -2,7 +2,18 @@ import { gunzipSync } from 'node:zlib';
 
 import { DeleteObjectCommand, GetObjectCommand, S3Client } from '@aws-sdk/client-s3';
 
-import { abortCheckIntervalMs, exec, heartbeatIntervalMs, HttpLocks, jobsClient, PersistClient, syncConflictTtlMs } from '@nangohq/runner';
+import {
+    abortCheckIntervalMs,
+    exec,
+    heartbeatIntervalMs,
+    HttpLocks,
+    jobsClient,
+    PersistClient,
+    SYNC_CONFLICT_ERROR_MESSAGE,
+    SYNC_CONFLICT_ERROR_TYPE,
+    SYNC_CONFLICT_SAME_TASK_ERROR_MESSAGE,
+    syncConflictTtlMs
+} from '@nangohq/runner';
 import { loadProviders } from '@nangohq/shared';
 import { getLogger } from '@nangohq/utils';
 
@@ -94,15 +105,70 @@ export const handler = async (event: unknown, context: Context): Promise<{ ok: t
             environmentId: nangoProps.environmentId,
             scriptType: nangoProps.scriptType,
             syncId: nangoProps.syncId,
+            taskId: request.taskId,
             ttlMs: syncConflictTtlMs
         });
         if (conflictRes.isErr()) {
-            logger.error('Conflicting sync detected', { syncId: nangoProps.syncId });
-            throw new Error('Conflicting sync detected');
+            // This task already holds the lock: a repeated delivery, or an earlier attempt that crashed before
+            // releasing it. Leave the task to the run that has it, or to expiry
+            if (conflictRes.error.message === SYNC_CONFLICT_SAME_TASK_ERROR_MESSAGE) {
+                logger.warning('Task already holds the sync lock (repeated delivery or crashed attempt), ignoring', {
+                    taskId: request.taskId,
+                    syncId: nangoProps.syncId
+                });
+                return;
+            }
+            if (conflictRes.error.message !== SYNC_CONFLICT_ERROR_MESSAGE) {
+                logger.error('Failed to track sync for conflicts', { syncId: nangoProps.syncId, error: conflictRes.error });
+                throw conflictRes.error;
+            }
+
+            // Held by another run: report it for jobs to skip. Return, don't throw, so Lambda doesn't retry.
+            // The lock isn't ours, so don't release it.
+            logger.warning('Sync is already running, conflict detected', {
+                taskId: request.taskId,
+                environmentId: nangoProps.environmentId,
+                connectionId: nangoProps.connectionId,
+                syncId: nangoProps.syncId,
+                syncName: nangoProps.syncConfig.sync_name
+            });
+            const putRes = await jobsClient.putTask({
+                taskId: request.taskId,
+                nangoProps,
+                internalAuthToken: request.internalAuthToken,
+                error: { type: SYNC_CONFLICT_ERROR_TYPE, payload: { message: SYNC_CONFLICT_ERROR_MESSAGE }, status: 409 },
+                telemetryBag: { customLogs: 0, proxyCalls: 0, durationMs: 0, memoryGb: Number(context.memoryLimitInMB) / 1024 },
+                functionRuntime: 'lambda'
+            });
+            if (putRes.isErr()) {
+                logger.error('Failed to report sync conflict, task will be left to expire', { error: putRes.error, taskId: request.taskId });
+            }
+            await deleteCodeParams(request);
+            return;
         }
     }
 
+    // Released once, before reporting the result: an interrupted sync's next run starts as soon as jobs gets it
+    let conflictReleased = false;
+    const releaseConflict = async () => {
+        if (conflictReleased || nangoProps.scriptType !== 'sync' || !nangoProps.syncId) {
+            return;
+        }
+        conflictReleased = true;
+        const releaseRes = await persistClient.deleteSyncConflict({
+            environmentId: nangoProps.environmentId,
+            scriptType: nangoProps.scriptType,
+            syncId: nangoProps.syncId,
+            taskId: request.taskId
+        });
+        if (releaseRes.isErr()) {
+            logger.error('Failed to release sync conflict lock', { error: releaseRes.error });
+        }
+    };
+
     let lastSuccessHeartbeatAt: number | null = null;
+    // Set when another run took the conflict lock mid-run
+    let lostToConflict = false;
     const startTime = Date.now();
 
     const abortController = new AbortController();
@@ -134,15 +200,24 @@ export const handler = async (event: unknown, context: Context): Promise<{ ok: t
             lastSuccessHeartbeatAt = Date.now();
         }
 
-        if (nangoProps.scriptType === 'sync' && nangoProps.syncId) {
-            const refreshRes = await persistClient.putSyncConflict({
+        if (nangoProps.scriptType === 'sync' && nangoProps.syncId && !conflictReleased) {
+            const refreshRes = await persistClient.refreshSyncConflict({
                 environmentId: nangoProps.environmentId,
                 scriptType: nangoProps.scriptType,
                 syncId: nangoProps.syncId,
-                refresh: true,
-                ttlMs: syncConflictTtlMs
+                taskId: request.taskId,
+                ttlMs: syncConflictTtlMs,
+                isReleased: () => conflictReleased
             });
             if (refreshRes.isErr()) {
+                // Another run holds the lock now: stop, so the two runs don't overlap
+                if (refreshRes.error.message === SYNC_CONFLICT_ERROR_MESSAGE) {
+                    logger.warning('Sync conflict lock taken by another run, aborting task', { taskId: request.taskId });
+                    lostToConflict = true;
+                    abortController.abort();
+                    clearInterval(heartbeat);
+                    return;
+                }
                 logger.error('Failed to refresh sync conflict lock', { error: refreshRes.error });
             }
         }
@@ -169,6 +244,7 @@ export const handler = async (event: unknown, context: Context): Promise<{ ok: t
         const checkpoints = execRes.isErr() ? execRes.error.checkpoints : execRes.value.checkpoints;
         telemetryBag.durationMs = Date.now() - startTime;
         telemetryBag.memoryGb = Number(context.memoryLimitInMB) / 1024;
+        await releaseConflict();
         const putRes = await jobsClient.putTask({
             taskId: request.taskId,
             nangoProps: request.nangoProps as unknown as NangoProps,
@@ -176,14 +252,21 @@ export const handler = async (event: unknown, context: Context): Promise<{ ok: t
             telemetryBag,
             checkpoints,
             internalAuthToken: request.internalAuthToken,
-            ...(execRes.isErr() ? { error: execRes.error.toJSON() } : { output: execRes.value.output as any })
+            // Reported as a conflict for jobs to skip: a plain abort is ignored by jobs and left to expire as failed
+            ...(lostToConflict
+                ? { error: { type: SYNC_CONFLICT_ERROR_TYPE, payload: { message: SYNC_CONFLICT_ERROR_MESSAGE }, status: 409 } }
+                : execRes.isErr()
+                  ? { error: execRes.error.toJSON() }
+                  : { output: execRes.value.output as any })
         });
         if (putRes.isErr()) {
             logger.error('Failed to report task result, task will be left to expire', { error: putRes.error, taskId: request.taskId });
         }
     } catch (err: any) {
+        await releaseConflict();
         const putRes = await jobsClient.putTask({
             taskId: request.taskId,
+            nangoProps,
             internalAuthToken: request.internalAuthToken,
             error: {
                 type: 'function_internal_error',
@@ -206,16 +289,7 @@ export const handler = async (event: unknown, context: Context): Promise<{ ok: t
     } finally {
         clearInterval(heartbeat);
         clearInterval(abort);
-        if (nangoProps.scriptType === 'sync' && nangoProps.syncId) {
-            const releaseRes = await persistClient.deleteSyncConflict({
-                environmentId: nangoProps.environmentId,
-                scriptType: nangoProps.scriptType,
-                syncId: nangoProps.syncId
-            });
-            if (releaseRes.isErr()) {
-                logger.error('Failed to release sync conflict lock', { error: releaseRes.error });
-            }
-        }
+        await releaseConflict();
         await deleteCodeParams(request);
         logger.info(`Task ${request.taskId} completed`);
     }

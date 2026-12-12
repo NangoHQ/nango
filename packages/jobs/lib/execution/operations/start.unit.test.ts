@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import * as shared from '@nangohq/shared';
-import { Ok } from '@nangohq/utils';
+import { Err, Ok } from '@nangohq/utils';
 
+import { SyncConflictError } from '../../runtime/adapter.js';
 import { toRunnableSyncConfig } from '../runnableSyncConfig.js';
 import { startScript } from './start.js';
 
@@ -77,6 +78,23 @@ describe('startScript', () => {
         expect(remoteFileSpy).not.toHaveBeenCalled();
         expect(localFileSpy).not.toHaveBeenCalled();
         expect(invoke).toHaveBeenCalledWith(expect.objectContaining({ taskId: 'task-1', code }));
+    });
+
+    it('returns a sync conflict without logging it as a failed start', async () => {
+        getRuntimeAdapter.mockResolvedValue(Ok({ invoke: vi.fn().mockResolvedValue(Err(new SyncConflictError())) }));
+        const logError = vi.fn();
+        const logCtx = { error: logError } as unknown as LogContext;
+
+        const result = await startScript({
+            taskId: 'task-1',
+            nangoProps: catalogNangoProps,
+            routingContext: { plan: null, features: [] },
+            logCtx,
+            code: 'module.exports.default = {};'
+        });
+
+        expect(result.isErr() && result.error).toBeInstanceOf(SyncConflictError);
+        expect(logError).not.toHaveBeenCalled();
     });
 });
 
