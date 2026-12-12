@@ -27,7 +27,7 @@ describe('resolveField', () => {
     });
 
     it('hides fields the provider marks hidden or automated', () => {
-        const p = provider({ connection_config: { a: schema({ hidden: 'true' }), b: schema({ automated: true }) } });
+        const p = provider({ connection_config: { a: schema({ hidden: true }), b: schema({ automated: true }) } });
 
         expect(resolve('params.a', p).mode).toBe('hidden');
         expect(resolve('params.b', p).mode).toBe('hidden');

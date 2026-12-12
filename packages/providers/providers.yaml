@@ -1861,8 +1861,6 @@ airtable:
     authorization_url: https://airtable.com/oauth2/v1/authorize
     token_url: https://airtable.com/oauth2/v1/token
     authorization_method: header
-    auth:
-        response_type: code
     proxy:
         base_url: https://api.airtable.com
     webhook_routing_script: airtableWebhookRouting
@@ -2696,6 +2694,7 @@ algolia:
             x-algolia-application-id: ${connectionConfig.APP_ID}
             x-algolia-api-key: ${apiKey}
         verification:
+            method: GET
             headers:
                 content-type: application/json
             endpoints:
@@ -3982,8 +3981,6 @@ asana:
     token_url: https://app.asana.com/-/oauth_token
     token_params:
         grant_type: authorization_code
-    auth:
-        response_type: code
     default_scopes:
         - default
     refresh_params:
@@ -4672,8 +4669,6 @@ attio:
     token_url: https://app.attio.com/oauth/token
     token_params:
         grant_type: authorization_code
-    auth:
-        response_type: code
     refresh_params:
         grant_type: refresh_token
     proxy:
@@ -5098,8 +5093,6 @@ aws:
     token_url: https://${connectionConfig.subdomain}.auth.${connectionConfig.extension}.amazoncognito.com/oauth2/token
     token_params:
         grant_type: authorization_code
-    auth:
-        response_type: code
     refresh_params:
         grant_type: refresh_token
     default_scopes:
@@ -6693,8 +6686,6 @@ bing-webmasters:
         response_type: code
     token_params:
         grant_type: authorization_code
-    refresh_token_params:
-        grant_type: refresh_token
     proxy:
         base_url: https://www.bing.com/webmaster/api.svc/json
     docs: https://nango.dev/docs/api-integrations/bing-webmasters
@@ -8400,8 +8391,6 @@ bullhorn:
             bhresttoken: ${accessToken}
     post_connection_script: bullhornPostConnection
     token_response_metadata:
-        - restUrl
-    refresh_token_response_metadata:
         - restUrl
     docs: https://nango.dev/docs/api-integrations/bullhorn
     docs_connect: https://nango.dev/docs/api-integrations/bullhorn/connect
@@ -14344,8 +14333,6 @@ deputy:
         grant_type: refresh_token
         scope: longlife_refresh_token
     token_response_metadata:
-        - endpoint
-    refresh_token_response_metadata:
         - endpoint
     proxy:
         base_url: https://${connectionConfig.endpoint}/api
@@ -20752,6 +20739,7 @@ freshdesk:
     proxy:
         base_url: https://${connectionConfig.subdomain}.freshdesk.com
         verification:
+            method: GET
             headers:
                 content-type: application/json
             endpoints:
@@ -23430,6 +23418,7 @@ greenhouse-basic:
             limit_name_in_request: per_page
             link_rel_in_response_header: next
         verification:
+            method: GET
             headers:
                 content-type: application/json
             endpoints:
@@ -23608,6 +23597,7 @@ greenhouse-assessment:
     proxy:
         base_url: https://${connectionConfig.baseUrl}
         verification:
+            method: GET
             headers:
                 content-type: application/json
             endpoints:
@@ -23661,6 +23651,7 @@ greenhouse-onboarding:
     proxy:
         base_url: https://onboarding-api.greenhouse.io
         verification:
+            method: GET
             headers:
                 content-type: application/json
             endpoints:
@@ -28405,6 +28396,7 @@ lemlist:
     proxy:
         base_url: https://api.lemlist.com
         verification:
+            method: GET
             headers:
                 content-type: application/json
             endpoints:
@@ -31708,7 +31700,7 @@ monday:
     token_url: https://auth.monday.com/oauth2/token
     disable_pkce: true
     authorization_params:
-        force_install_if_needed: true
+        force_install_if_needed: 'true'
     authorization_url_replacements:
         response_type: ''
     proxy:
@@ -40874,7 +40866,6 @@ salesforce-cc:
         base_url: ${connectionConfig.instance_url}
     docs: https://nango.dev/docs/api-integrations/salesforce-cc
     docs_connect: https://nango.dev/docs/api-integrations/salesforce-cc/connect
-    token_expires_in_ms: 0
     connection_config:
         instance_url:
             type: string
@@ -41406,7 +41397,7 @@ sap-success-factors:
         type: saml
         key: ${assertionOption.privateKey}
         issuer: www.successfactors.com
-        lifetimeInSeconds: '315360000'
+        lifetimeInSeconds: 315360000
         audiences: www.successfactors.com
         attributes:
             api_key: ${credentials.apiKey}
@@ -44387,10 +44378,9 @@ squareup:
     authorization_url: https://connect.squareup.com/oauth2/authorize
     token_url: https://connect.squareup.com/oauth2/token
     disable_pkce: true
-    decode_url: true
     authorization_params:
         response_type: code
-        session: false
+        session: 'false'
     token_params:
         grant_type: authorization_code
     refresh_params:
@@ -44410,7 +44400,7 @@ squareup-sandbox:
     disable_pkce: true
     authorization_params:
         response_type: code
-        session: false
+        session: 'false'
     token_params:
         grant_type: authorization_code
     refresh_params:
@@ -47876,7 +47866,7 @@ twitch:
     authorization_url: https://id.twitch.tv/oauth2/authorize
     token_url: https://id.twitch.tv/oauth2/token
     authorization_params:
-        force_verify: false
+        force_verify: 'false'
         response_type: code
     token_params:
         grant_type: authorization_code
@@ -49873,8 +49863,10 @@ whoop:
                 - 'x-ratelimit-reset'
         paginate:
             type: cursor
-            offset_name_in_request: nextToken
+            cursor_name_in_request: nextToken
+            cursor_path_in_response: next_token
             limit_name_in_request: limit
+            response_path: records
     docs: https://nango.dev/docs/api-integrations/whoop
 
 wildix-pbx:

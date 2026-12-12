@@ -1648,7 +1648,7 @@ class OAuthController {
                 config: {
                     scopes: config.oauth_scopes,
                     basicAuthEnabled: provider.token_request_auth_method === 'basic',
-                    tokenParams: provider.token_params as string
+                    tokenParams: provider.token_params
                 },
                 response: {
                     ...(req.query && { queryParams: req.query })
@@ -1736,7 +1736,7 @@ class OAuthController {
             void logCtx.error(error.message, {
                 scopes: config.oauth_scopes,
                 basicAuthEnabled: provider.token_request_auth_method === 'basic',
-                tokenParams: provider.token_params as string
+                tokenParams: provider.token_params
             });
             await logCtx.failed();
 

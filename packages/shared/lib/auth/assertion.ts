@@ -305,8 +305,8 @@ export function generateSamlAssertion({
                 if (handler) {
                     handler(value, samlOptions, interpolationValues);
                 }
-            } else if (typeof value === 'string') {
-                const interpolated = interpolateString(value, interpolationValues);
+            } else if (typeof value === 'string' || typeof value === 'number') {
+                const interpolated = interpolateString(String(value), interpolationValues);
                 const handler = STRING_FIELD_HANDLERS[key];
                 if (handler) {
                     handler(interpolated, samlOptions);

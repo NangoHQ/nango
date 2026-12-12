@@ -28,14 +28,14 @@ export interface SimplifiedJSONSchema {
     pattern?: string;
     optional?: boolean;
     format?: 'hostname' | 'uri' | 'uuid' | 'email';
-    order: number;
+    order?: number;
     default_value?: string;
-    hidden?: string;
+    hidden?: boolean;
     prefix?: string;
     suffix?: string;
     doc_section?: string;
     secret?: boolean;
-    automated: boolean;
+    automated?: boolean;
     enum?: string[];
     // Maps a field value to a warning shown when that value is selected (e.g. discouraged enum options).
     warnings?: Record<string, string>;
@@ -45,6 +45,9 @@ export interface SimplifiedJSONSchema {
 
 // A `proxy.body` leaf is a string (interpolated) or a nested object of more leaves, to any depth.
 export type ProxyBodyValue = string | { [key: string]: ProxyBodyValue };
+
+// A token request param is a scalar or a nested object of more params (e.g. XML request bodies), to any depth.
+export type TokenParamValue = string | number | boolean | { [key: string]: TokenParamValue };
 
 export interface BaseProvider {
     display_name: string;
@@ -78,7 +81,7 @@ export interface BaseProvider {
     default_scopes?: string[];
     token_url?: string | TokenUrlObject;
     token_url_skip_encode?: string[];
-    token_params?: Record<string, string>;
+    token_params?: Record<string, TokenParamValue>;
     authorization_url_replacements?: Record<string, string>;
     redirect_uri_metadata?: string[];
     allowed_hosts?: string[]; // hosts (and subdomains) the OAuth authorization, token and refresh URLs may use
@@ -117,12 +120,12 @@ export interface ProviderOAuth2 extends BaseProvider {
 
     disable_pkce?: boolean; // Defaults to false (=PKCE used) if not provided
 
-    token_params?: {
+    token_params?: Record<string, TokenParamValue> & {
         grant_type?: 'authorization_code' | 'client_credentials';
     };
 
-    refresh_params?: {
-        grant_type: 'refresh_token';
+    refresh_params?: Record<string, TokenParamValue> & {
+        grant_type?: 'refresh_token';
     };
     authorization_method?: OAuthAuthorizationMethodType;
     alternate_access_token_response_path?: string;
@@ -161,6 +164,14 @@ export interface ProviderMcpOAUTH2 extends Omit<BaseProvider, 'body_format'> {
     registration_url?: string;
     client_registration: McpOAuth2ClientRegistration;
     registration_params?: Record<string, string | string[]>;
+    refresh_params?: Record<string, TokenParamValue>;
+    alternate_access_token_response_path?: string;
+}
+
+export interface ProviderOAuth2CC extends BaseProvider {
+    auth_mode: 'OAUTH2_CC';
+    token_headers?: Record<string, string>;
+    expires_in_unit?: 'milliseconds';
 }
 
 export interface ProviderMcpOAuth2Generic extends Omit<BaseProvider, 'body_format'> {
@@ -187,6 +198,7 @@ export interface ProviderJwt extends BaseProvider {
             aud?: string;
             iss?: string;
             sub?: string;
+            jti?: string;
             scope?: string | string[];
         };
     };
@@ -204,7 +216,7 @@ export interface ProviderGithubApp extends BaseProvider {
 export interface ProviderTwoStep extends Omit<BaseProvider, 'body_format'> {
     auth_mode: 'TWO_STEP';
     signature?: {
-        protocol: 'RSA';
+        protocol: 'RSA' | 'EC';
     };
     token?: {
         signing_key: string;
@@ -212,12 +224,14 @@ export interface ProviderTwoStep extends Omit<BaseProvider, 'body_format'> {
         header: {
             alg: string;
             typ?: string;
+            kid?: string;
         };
         payload: {
             iss?: string;
             scope?: string;
             aud?: string;
             sub?: string;
+            jti?: string;
         };
     };
     token_request_method?: 'GET';
@@ -248,6 +262,8 @@ export interface ProviderTwoStep extends Omit<BaseProvider, 'body_format'> {
         attributes?: Record<string, string | number | boolean | (string | number | boolean)[]>;
         sessionIndex?: string;
         recipient?: string;
+        nameIdentifier?: string;
+        nameIdentifierFormat?: string;
         // jwt-specific
         header?: Record<string, string>;
         payload?: Record<string, string>;
@@ -286,6 +302,7 @@ export type Provider =
     | BaseProvider
     | ProviderOAuth1
     | ProviderOAuth2
+    | ProviderOAuth2CC
     | ProviderJwt
     | ProviderTwoStep
     | ProviderSignature
