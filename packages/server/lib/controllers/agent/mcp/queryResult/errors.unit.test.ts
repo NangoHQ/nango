@@ -57,6 +57,7 @@ describe('queryRunErrorToMcp', () => {
 
         expect(code).toBe('result_not_found');
         expect(message).toContain('call the tool that returned it again');
+        expect(message).toContain('only works in the session that returned it');
     });
 
     it('tells the agent to return less when the runner rejects the output size', () => {

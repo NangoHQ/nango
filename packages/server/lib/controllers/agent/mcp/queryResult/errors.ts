@@ -14,7 +14,7 @@ const TASK_EXPIRED = /^Task \S+ expired$/;
 
 export function resultNotFoundError(): PublicMcpError {
     return new PublicMcpError(
-        'This result_id does not match a stored result of this session. It may not have been stored, so if its tool result came with the data, use that data. Otherwise call the tool that returned it again to get a new result_id.',
+        'No stored result of this session has this result_id. A result_id only works in the session that returned it, so one from another session has to be queried from that session. If its tool result came with the data, use that data. Otherwise call the tool that returned it again in this session to get a new result_id.',
         {
             code: 'result_not_found'
         }
