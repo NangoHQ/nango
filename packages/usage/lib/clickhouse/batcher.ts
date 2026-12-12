@@ -13,6 +13,7 @@ export class Batcher<T> {
     private queue: T[];
     private readonly maxQueueSize: number;
     private readonly maxProcessingRetry: number;
+    private readonly metricTags: Record<string, string>;
     private isFlushing: boolean;
     private timer: NodeJS.Timeout | null;
     // Retry state for the most recent failed batch. Tracked at batch level since only one
@@ -28,12 +29,14 @@ export class Batcher<T> {
         maxBatchSize: number;
         maxQueueSize?: number;
         maxProcessingRetry?: number;
+        metricTags?: Record<string, string>;
     }) {
         this.process = options.process;
         this.maxBatchSize = options.maxBatchSize;
         this.maxQueueSize = options.maxQueueSize ?? Infinity;
         this.flushInterval = options.flushIntervalMs ?? 0;
         this.maxProcessingRetry = options.maxProcessingRetry ?? 3;
+        this.metricTags = options.metricTags ?? {};
         this.queue = [];
         this.isFlushing = false;
         this.retry = null;
@@ -55,7 +58,11 @@ export class Batcher<T> {
 
         if (discarded > 0) {
             logger.error(`Clickhouse batcher queue full. Discarding ${discarded} items.`);
-            metrics.increment(metrics.Types.BILLING_USAGE_CLICKHOUSE_BATCHER_INGEST_RESULT, discarded, { success: 'false', reason: 'queue_full' });
+            metrics.increment(metrics.Types.BILLING_USAGE_CLICKHOUSE_BATCHER_INGEST_RESULT, discarded, {
+                ...this.metricTags,
+                success: 'false',
+                reason: 'queue_full'
+            });
         }
 
         this.queue.push(...t);
@@ -95,7 +102,7 @@ export class Batcher<T> {
         const start = process.hrtime.bigint();
         try {
             await this.process(batch, { retryKey });
-            metrics.increment(metrics.Types.BILLING_USAGE_CLICKHOUSE_BATCHER_INGEST_RESULT, batch.length, { success: 'true' });
+            metrics.increment(metrics.Types.BILLING_USAGE_CLICKHOUSE_BATCHER_INGEST_RESULT, batch.length, { ...this.metricTags, success: 'true' });
 
             this.retry = null;
 
@@ -107,18 +114,26 @@ export class Batcher<T> {
             const attempts = (this.retry?.attempts ?? 0) + 1;
             if (attempts > this.maxProcessingRetry) {
                 logger.error(`Clickhouse batcher: dropping ${batch.length} items after exhausting retries.`);
-                metrics.increment(metrics.Types.BILLING_USAGE_CLICKHOUSE_BATCHER_INGEST_RESULT, batch.length, { success: 'false', reason: 'insert_failed' });
+                metrics.increment(metrics.Types.BILLING_USAGE_CLICKHOUSE_BATCHER_INGEST_RESULT, batch.length, {
+                    ...this.metricTags,
+                    success: 'false',
+                    reason: 'insert_failed'
+                });
                 this.retry = null;
             } else {
                 this.queue.unshift(...batch);
                 this.retry = { key: retryKey, size: batch.length, attempts };
-                metrics.increment(metrics.Types.BILLING_USAGE_CLICKHOUSE_BATCHER_RETRY, 1);
+                metrics.increment(metrics.Types.BILLING_USAGE_CLICKHOUSE_BATCHER_RETRY, 1, this.metricTags);
             }
 
             return Err(new Error('Batcher failed to process batch', { cause: err }));
         } finally {
             this.isFlushing = false;
-            metrics.distribution(metrics.Types.BILLING_USAGE_CLICKHOUSE_BATCHER_INGEST_DURATION_MS, Number(process.hrtime.bigint() - start) / 1e6);
+            metrics.distribution(
+                metrics.Types.BILLING_USAGE_CLICKHOUSE_BATCHER_INGEST_DURATION_MS,
+                Number(process.hrtime.bigint() - start) / 1e6,
+                this.metricTags
+            );
         }
     }
 
@@ -134,6 +149,7 @@ export class Batcher<T> {
                 if (this.queue.length > 0) {
                     logger.error(`Clickhouse batcher shutdown timed out. Dropping ${this.queue.length} items.`);
                     metrics.increment(metrics.Types.BILLING_USAGE_CLICKHOUSE_BATCHER_INGEST_RESULT, this.queue.length, {
+                        ...this.metricTags,
                         success: 'false',
                         reason: 'shutdown_orphan'
                     });
