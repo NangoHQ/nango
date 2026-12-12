@@ -28959,6 +28959,31 @@ llmwhisperer:
             pattern: '^[A-Za-z0-9_-]+$'
             doc_section: '#step-2-copy-your-api-key'
 
+logbrew:
+    display_name: LogBrew
+    categories:
+        - dev-tools
+        - analytics
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.logbrew.co
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/telemetry/releases
+    docs: https://nango.dev/docs/api-integrations/logbrew
+    docs_connect: https://nango.dev/docs/api-integrations/logbrew/connect
+    credentials:
+        apiKey:
+            type: string
+            title: Read Key
+            description: A LogBrew project read key.
+            example: lbw_read_Xk3p**********************************************9aQz
+            pattern: '^lbw_read_[A-Za-z0-9_-]+$'
+            doc_section: '#step-1-create-a-read-key'
+
 logo-dev:
     display_name: Logo.dev
     categories:

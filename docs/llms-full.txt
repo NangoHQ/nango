@@ -16835,6 +16835,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `llamacloud` | LlamaCloud | API_KEY | [docs](https://nango.dev/docs/api-integrations/llamacloud.md) | [connect](https://nango.dev/docs/api-integrations/llamacloud/connect.md) |  | dev-tools |
 | `llmwhisperer` | LLMWhisperer | API_KEY | [docs](https://nango.dev/docs/api-integrations/llmwhisperer.md) | [connect](https://nango.dev/docs/api-integrations/llmwhisperer/connect.md) |  | other |
 | `lob` | Lob | BASIC | [docs](https://nango.dev/docs/api-integrations/lob.md) | [connect](https://nango.dev/docs/api-integrations/lob/connect.md) |  | marketing |
+| `logbrew` | LogBrew | API_KEY | [docs](https://nango.dev/docs/api-integrations/logbrew.md) | [connect](https://nango.dev/docs/api-integrations/logbrew/connect.md) |  | dev-tools, analytics |
 | `logo-dev` | Logo.dev | API_KEY | [docs](https://nango.dev/docs/api-integrations/logo-dev.md) | [connect](https://nango.dev/docs/api-integrations/logo-dev/connect.md) |  | other |
 | `lokalise` | Lokalise | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/lokalise.md) |  | [setup](https://nango.dev/docs/api-integrations/lokalise/how-to-register-your-own-lokalise-oauth-app.md) | productivity |
 | `looker` | Looker | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/looker.md) | [connect](https://nango.dev/docs/api-integrations/looker/connect.md) |  | analytics |
