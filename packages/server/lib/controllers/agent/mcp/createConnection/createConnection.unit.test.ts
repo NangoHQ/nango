@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { connectionService, productTracking } from '@nangohq/shared';
+import { connectionService, productTracking, pubsub } from '@nangohq/shared';
 import { Err, Ok } from '@nangohq/utils';
 
 import * as agentSessionService from '../../../../services/agentSession.service.js';
@@ -229,6 +229,52 @@ describe('createConnectionTool', () => {
         expect(errorOf(result).message).toBe(
             "Integration 'slack' cannot be connected because the account has reached the connection limit of its plan. Trying again will not help, so tell the user."
         );
+    });
+
+    describe('usage', () => {
+        it('records a connect link as a meta tool call on its integration', async () => {
+            const publish = vi.spyOn(pubsub.publisher, 'publish').mockResolvedValue(Ok(undefined));
+            vi.spyOn(connectSessionService, 'createConnectSession').mockResolvedValue(Ok(CONNECT_SESSION));
+            vi.spyOn(connectionService, 'groupConnectionMatchesByIntegration').mockResolvedValue([]);
+
+            await callCreateConnection({ integration: 'slack' });
+
+            expect(publish).toHaveBeenCalledExactlyOnceWith({
+                subject: 'usage',
+                type: 'usage.tool_calls',
+                payload: {
+                    value: 1,
+                    properties: {
+                        accountId: 1,
+                        environmentId: 42,
+                        environmentName: 'dev',
+                        integrationId: 'slack',
+                        connectionId: '',
+                        toolName: 'nango_create_connection'
+                    }
+                }
+            });
+        });
+
+        it('records a refused call for an integration outside the session', async () => {
+            const publish = vi.spyOn(pubsub.publisher, 'publish').mockResolvedValue(Ok(undefined));
+
+            // The session only has notion and slack, so github is refused and its name is not recorded.
+            await callCreateConnection({ integration: 'github' });
+
+            expect(publish).toHaveBeenCalledOnce();
+            const event = publish.mock.calls[0]?.[0];
+            expect(event?.type).toBe('usage.tool_calls');
+            expect(event?.payload).toMatchObject({ properties: { integrationId: '' } });
+        });
+
+        it('records nothing when the arguments are invalid', async () => {
+            const publish = vi.spyOn(pubsub.publisher, 'publish').mockResolvedValue(Ok(undefined));
+
+            await callCreateConnection({});
+
+            expect(publish).not.toHaveBeenCalled();
+        });
     });
 
     it('rejects a missing integration argument, and tracks it as the reason', async () => {
