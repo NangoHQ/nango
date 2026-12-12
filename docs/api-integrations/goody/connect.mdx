@@ -1,0 +1,62 @@
+---
+title: 'Goody - How do I link my account?'
+sidebarTitle: 'Goody'
+---
+
+## Overview
+
+To authenticate with Goody, you need:
+
+1. **Environment** — the Goody environment (production or sandbox) your account is in.
+2. **API Key** — a Goody Automation API key or Commerce API key.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A Goody for Business account. It's free to [sign up](https://www.ongoody.com/business/signup).
+
+### Step 1: Choose your environment
+
+Goody runs production and sandbox as separate environments, each with its own accounts, API keys and API host. The sandbox lets you send test gifts without being charged. Select the value for the environment where you created your account:
+
+| Environment | Value to select |
+|-------------|-----------------|
+| Production | `api.ongoody.com` |
+| Sandbox | `api.sandbox.ongoody.com` |
+
+An API key only works in the environment where it was created. See [Authentication](https://developer.ongoody.com/automation-api/authentication) for details.
+
+### Step 2: Create an API key
+
+Both Automation API keys and Commerce API keys work with this integration.
+
+**Automation API key**
+
+1. Sign in to your Goody for Business account and open your account settings.
+2. Under **API & MCP** in the left sidebar, click **Automation API**.
+3. In the **API Keys** section, click **New API Key**.
+
+<img src="/api-integrations/goody/automation_api_new_key.png" alt="Goody account settings with the Automation API page open and the New API Key button"/>
+
+4. Copy the key shown under **Your API key** right away.
+
+<img src="/api-integrations/goody/automation_api_key_created.png" alt="Goody Automation API page showing the newly created API key"/>
+
+**Commerce API key**
+
+1. In your account settings, under **API & MCP**, click **Commerce API**.
+2. Enter a name for your commerce application and click **Create**.
+3. Click **New API Key**, then copy the key shown under **Your API key**.
+
+<img src="/api-integrations/goody/commerce_api_key_created.png" alt="Goody commerce application page showing the newly created Commerce API key"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Goody.
+2. Select your **Environment** and enter your **API Key** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/goody/form.png" alt="Goody connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Goody.

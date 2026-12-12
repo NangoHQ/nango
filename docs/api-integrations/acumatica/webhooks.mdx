@@ -1,0 +1,64 @@
+---
+title: 'How to set up webhooks with Acumatica on Nango'
+sidebarTitle: 'Webhooks'
+description: 'Configure Acumatica push notifications, connection authentication, and event subscriptions in Nango'
+---
+
+## How it works
+
+Acumatica sends a push notification to Nango when the results of a generic inquiry or a built-in definition change. The `nangoConnectionId` query parameter identifies the connection. Acumatica does not sign push notifications, so Nango checks the `x-nango-webhook-secret` header against that connection's `metadata.webhookSecret`, then routes the unchanged payload to it.
+
+Create a separate push notification destination for each Nango connection. Use a different random secret for each connection.
+
+## Setup
+
+### 1. Set the connection secret
+
+Generate a random secret of at least 16 characters, for example with `openssl rand -hex 32`. Store it as `webhookSecret` in the connection's metadata:
+
+```bash
+curl -X PATCH "https://api.nango.dev/connections/metadata" \
+  -H "Authorization: Bearer <NANGO-API-KEY>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "connection_id": "<CONNECTION-ID>",
+    "provider_config_key": "<INTEGRATION-ID>",
+    "metadata": { "webhookSecret": "<WEBHOOK-SECRET>" }
+  }'
+```
+
+This request merges `webhookSecret` into the connection's existing metadata. See [Update connection metadata](/reference/backend/http-api/connections/update-metadata).
+
+### 2. Build the webhook URL
+
+In Nango, open your Acumatica integration's **Settings** tab and copy the **Webhook URL**. Add `?nangoConnectionId=<URL-ENCODED-CONNECTION-ID>`.
+
+### 3. Configure Acumatica
+
+Open the **Push Notifications** form (SM302000) in Acumatica ERP and set:
+
+| Setting | Value |
+| --- | --- |
+| Destination Type | Webhook |
+| Address | The URL from step 2, including `nangoConnectionId` |
+| Header Name | `x-nango-webhook-secret` |
+| Header Value | The same secret stored in the connection's `metadata.webhookSecret` |
+| Generic Inquiries or Built-In Definitions | The data queries whose changes your application needs |
+
+Save the destination. Change a record that the data query returns, then inspect the Nango logs. An authenticated delivery returns HTTP 200. A missing connection ID returns HTTP 400. A missing or invalid secret, an unknown connection, or a connection without a secret returns HTTP 401. Acumatica lists a failed delivery on the **Process Push Notifications** form (SM502000).
+
+## Handle events
+
+Nango uses the payload's top-level `Query` field to match sync subscriptions. `Query` is the name of the generic inquiry or built-in definition that produced the notification:
+
+```typescript
+webhookSubscriptions: ['Open Cases'],
+```
+
+Handle the payload in the sync function's `onWebhook` method. `Inserted` holds the rows that entered the query results and `Deleted` holds the rows that left them; an update to a row appears in both. Read the current record from the Acumatica API instead of relying on the pushed fields. See [Real-time syncs](/guides/syncs/realtime-syncs).
+
+You can also [forward external webhooks to your app](/guides/triggers/webhook-forwarding). Nango preserves the payload and includes connection attribution.
+
+## Stop deliveries or change the secret
+
+Deactivate or delete the destination in Acumatica before deleting its Nango connection. To change a secret, deactivate the destination, update both the connection's `webhookSecret` and the destination's header value, then activate it again.

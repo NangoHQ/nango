@@ -22,6 +22,7 @@ export { default as workablePostConnection } from './providers/workable/post-con
 export { default as adobeUmapiPostConnection } from './providers/adobe-umapi/post-connection.js';
 export { default as adobeAnalyticsPostConnection } from './providers/adobe-analytics/post-connection.js';
 export { default as basecampPostConnection } from './providers/basecamp/post-connection.js';
+export { default as landbotCredentialsVerification } from './providers/landbot/credentials-verification.js';
 export { default as lastpassCredentialsVerification } from './providers/lastpass/credentials-verification.js';
 export { default as expensifyCredentialsVerification } from './providers/expensify/credentials-verification.js';
 export { default as extensivCredentialsVerification } from './providers/extensiv/credentials-verification.js';
@@ -34,6 +35,7 @@ export { default as sentryOauthPostConnection } from './providers/sentry-oauth/p
 export { default as linearPreConnectionDeletion } from './providers/linear/pre-connection-deletion.js';
 export { default as attioPostConnection } from './providers/attio/post-connection.js';
 export { default as mailchimpPostConnection } from './providers/mailchimp/post-connection.js';
+export { default as rudderstackCredentialsVerification } from './providers/rudderstack/credentials-verification.js';
 export { default as snipeItCredentialsVerification } from './providers/snipe-it/credentials-verification.js';
 export { default as snowflakePostConnection } from './providers/snowflake/post-connection.js';
 export { default as skioCredentialsVerification } from './providers/skio/credentials-verification.js';
@@ -108,3 +110,15 @@ export { default as winstonAiCredentialsVerification } from './providers/winston
 export { default as netlicensingCredentialsVerification } from './providers/netlicensing/credentials-verification.js';
 export { default as lightspeedRSeriesPostConnection } from './providers/lightspeed-r-series/post-connection.js';
 export { default as shopmyCredentialsVerification } from './providers/shopmy/credentials-verification.js';
+export { default as diditCredentialsVerification } from './providers/didit/credentials-verification.js';
+export { default as namsorCredentialsVerification } from './providers/namsor/credentials-verification.js';
+export { default as ilertCredentialsVerification } from './providers/ilert/credentials-verification.js';
+export { default as jinkoCredentialsVerification } from './providers/jinko/credentials-verification.js';
+export { default as archeraPostConnection } from './providers/archera/post-connection.js';
+export { default as livesessionCredentialsVerification } from './providers/livesession/credentials-verification.js';
+export { default as optimorouteCredentialsVerification } from './providers/optimoroute/credentials-verification.js';
+export { default as beachDayCredentialsVerification } from './providers/beach-day/credentials-verification.js';
+export { default as cryptolensCredentialsVerification } from './providers/cryptolens/credentials-verification.js';
+export { default as enforcedflowCredentialsVerification } from './providers/enforcedflow/credentials-verification.js';
+export { default as eversignCredentialsVerification } from './providers/eversign/credentials-verification.js';
+export { default as ceramicCredentialsVerification } from './providers/ceramic/credentials-verification.js';

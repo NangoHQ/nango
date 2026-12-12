@@ -1,11 +1,21 @@
 import { Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
-import { Button, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupKbd, LinkButton, StatusIndicator } from '@nangohq/design-system';
+import {
+    Button,
+    FilterMenu,
+    FilterTrigger,
+    InputGroup,
+    InputGroupAddon,
+    InputGroupButton,
+    InputGroupInput,
+    InputGroupKbd,
+    LinkButton,
+    StatusIndicator,
+    toggled
+} from '@nangohq/design-system';
 
 import { TimeRangePicker } from '@/components/patterns/TimeRangePicker';
-import { FilterMenu, toggled } from '@/components/ui/FilterMenu';
-import { FilterTrigger } from '@/components/ui/FilterTrigger';
 import { useSearchQueryState } from '@/hooks/useSearchQueryState';
 import { globalEnv } from '@/utils/env';
 import { freeze, roundDuration } from '@/utils/timeRange';
@@ -25,8 +35,8 @@ import { useToolbarRows } from './useToolbarRows';
 
 import type { LogsState, LogsType } from '../constants';
 import type { MoreFilter } from './MoreFilters';
-import type { FilterCheckState, FilterMenuOption } from '@/components/ui/FilterMenu';
 import type { TimeRange } from '@/utils/timeRange';
+import type { FilterCheckState, FilterMenuOption } from '@nangohq/design-system';
 import type { AnalyticsEventProperties } from '@nangohq/types';
 
 type LogsFilter = AnalyticsEventProperties<'logs:filter_update'>['filter'];

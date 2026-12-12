@@ -56,6 +56,25 @@ Make sure you have a [configured integration](/guides/auth/setup#create-integrat
     </Tab>
 </Tabs>
 
+## Preserve a multipart request body
+
+The Nango Proxy handles most file uploads out of the box. You can send a standard `multipart/form-data` request with a file and any additional form fields the provider accepts.
+
+Before forwarding the request, Nango decodes and re-encodes the form, which can change the order of the parts. If the provider needs the original body byte for byte, expects the parts in a specific order, or requires a different multipart type such as `multipart/related`, use raw forwarding.
+
+To use raw forwarding, send your request to the [Proxy API](/reference/backend/http-api/proxy/post) with `Content-Type: application/octet-stream`. Put the original multipart content type, including its boundary, in `Nango-Proxy-Content-Type`. Nango forwards the body unchanged and uses that value as the `Content-Type` on the request to the provider.
+
+```bash
+curl -X POST \
+  -H 'Authorization: Bearer <NANGO-API-KEY>' \
+  -H 'Provider-Config-Key: <INTEGRATION-ID>' \
+  -H 'Connection-Id: <CONNECTION-ID>' \
+  -H 'Content-Type: application/octet-stream' \
+  -H 'Nango-Proxy-Content-Type: multipart/related; boundary=nango-boundary' \
+  --data-binary @payload \
+  'https://api.nango.dev/proxy/<API-ENDPOINT>'
+```
+
 ## Related guides
 
 - [Setup guide](/guides/auth/setup) - create the connection used by proxy requests

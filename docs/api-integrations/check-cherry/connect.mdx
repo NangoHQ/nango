@@ -1,0 +1,47 @@
+---
+title: 'Check Cherry - How do I link my account?'
+sidebarTitle: 'Check Cherry'
+---
+
+## Overview
+
+To authenticate with Check Cherry, you need:
+
+1. **Integration Key** - A Check Cherry Integration Key, which starts with `ik_`.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A Check Cherry account. You can [start a 14-day free trial](https://www.checkcherry.com/onboarding/start_now) with no credit card.
+
+### Step 1: Create an Integration Key
+
+1. Log in to [Check Cherry](https://www.checkcherry.com/users/sign_in).
+2. Go to **Manage** -> **Business Settings** -> **Integrations** -> **API Overview**, then click **Create Key** under **Create an API Key**.
+
+<img src="/api-integrations/check-cherry/api_overview_create_key.png" alt="Create Key button on the Check Cherry API Overview page"/>
+
+3. Enter a **Key Name** (for example, `nango`), tick **I agree to the API Usage Policy.**, then click **Create Key**.
+
+<img src="/api-integrations/check-cherry/name_integration_key.png" alt="Check Cherry form with the key name field and the API Usage Policy checkbox"/>
+
+4. On the key's edit page, select the permissions your integration needs (for read-only access, click **[Toggle all read]**), then click **Save**.
+
+<img src="/api-integrations/check-cherry/select_read_permissions.png" alt="Check Cherry Integration Key permissions with the Toggle all read option and Save button"/>
+
+5. Copy the key from the **API key** box. It starts with `ik_`. To view it again later, open the key's edit page, click the lock icon and confirm your password.
+
+<img src="/api-integrations/check-cherry/integration_key_created.png" alt="Check Cherry Integration Key edit page showing the API key box"/>
+
+<Note>Each Integration Key is tied to the user who created it.</Note>
+
+### Step 2: Enter your Integration Key in the Connect UI
+
+1. Open the form where you need to authenticate with Check Cherry.
+2. Enter your **Integration Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/check-cherry/form.png" alt="Check Cherry connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Check Cherry.

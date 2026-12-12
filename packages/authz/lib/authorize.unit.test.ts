@@ -74,7 +74,8 @@ describe('expandIssuable', () => {
     it('covers the public scopes and no private one', () => {
         const expanded = expandIssuable(['environment:*']);
         expect(expanded).toContain('environment:connections:read');
-        expect(expanded).not.toContain('environment:settings:update');
+        expect(expanded).toContain('environment:settings:update');
+        expect(expanded).not.toContain('environment:settings:read');
         expect(expanded).not.toContain('environment:settings:read_secret');
     });
 

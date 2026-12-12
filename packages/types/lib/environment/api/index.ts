@@ -210,6 +210,7 @@ export type ListApiKeys = ApiEndpoint<{
             scopes: ApiKeyScope[];
             secret: string;
             last_used_at: string | null;
+            expires_at: string | null;
             created_at: string;
         }[];
     };
@@ -271,6 +272,7 @@ export type GetPublicApiKeys = ApiEndpoint<{
             display_name: string;
             scopes: ApiKeyScope[];
             last_used_at: string | null;
+            expires_at: string | null;
             created_at: string;
         }[];
     };
@@ -289,6 +291,7 @@ export type GetPublicApiKey = ApiEndpoint<{
             scopes: ApiKeyScope[];
             secret: string;
             last_used_at: string | null;
+            expires_at: string | null;
             created_at: string;
         };
     };
@@ -310,6 +313,7 @@ export type PatchPublicApiKey = ApiEndpoint<{
             display_name: string;
             scopes: ApiKeyScope[];
             last_used_at: string | null;
+            expires_at: string | null;
             created_at: string;
         };
     };

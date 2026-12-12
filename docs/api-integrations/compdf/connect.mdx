@@ -1,0 +1,55 @@
+---
+title: 'ComPDF - How do I link my account?'
+sidebarTitle: 'ComPDF'
+---
+
+## Overview
+
+To authenticate with ComPDF, you need:
+
+1. **Region** — the ComPDF API host for your account.
+2. **Public Key** — the Public Key of a project in your ComPDF account.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A ComPDF account. You can [sign up for free](https://www.compdf.com/compdf-portal/signin).
+
+### Step 1: Find your region
+
+ComPDF runs its API in two regions. Select the value that matches where your account is hosted:
+
+| Region | Value to select |
+|--------|-----------------|
+| Global | `api-server.compdf.com` |
+| China mainland | `api-server.compdf.cn` |
+
+If you signed up at [www.compdf.com](https://www.compdf.com), select `api-server.compdf.com`. See [Base URLs](https://www.compdf.com/guides/api-reference/v2/ai/quickstart) for details.
+
+### Step 2: Copy your Public Key
+
+1. Sign in to the [ComPDF portal](https://www.compdf.com/compdf-portal/signin).
+2. In the left sidebar, open **API** > **Keys & Projects**. You can use the **Default Project**, or click **Create New Project** to create one for this integration.
+
+<img src="/api-integrations/compdf/keys_and_projects.png" alt="ComPDF Keys & Projects page with the Create New Project button"/>
+
+3. If you are creating a project, enter a **Project Name** and click **Save**.
+
+<img src="/api-integrations/compdf/create_project.png" alt="ComPDF Create New Project dialog with the Project Name field and the Save button"/>
+
+4. In your project's row, click the copy button in the **Public Key** column. The key starts with `public_key_`.
+
+<img src="/api-integrations/compdf/public_key_created.png" alt="ComPDF Keys & Projects page with the copy button of the new project's Public Key"/>
+
+Use the **Public Key**, not the **Secret Key**.
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with ComPDF.
+2. Select your **Region** and enter your **Public Key** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/compdf/form.png" alt="ComPDF connection form in the Nango Connect UI with the Region and Public Key fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to ComPDF.

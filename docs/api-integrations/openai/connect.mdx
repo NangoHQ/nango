@@ -1,41 +1,36 @@
 ---
-title: OpenAI - How to Connect Your Account
-sidebarTitle: OpenAI
+title: 'OpenAI - How do I link my account?'
+sidebarTitle: 'OpenAI'
 ---
 
 ## Overview
 
-To connect your **OpenAI** account, you need to authenticate using an **API Key**. This key allows you to access OpenAI's APIs for tasks such as natural language processing, image generation, and more.
+To authenticate with OpenAI, you need:
 
-This guide will help you retrieve your API key and set up the connection.
+1. **API Key** - A secret key from your OpenAI account.
 
----
+This guide will show you how to create one.
 
 ### Prerequisites
 
-- An **OpenAI account** with an active subscription or free-tier access.
-- An API key generated from your OpenAI account settings.
+- An [OpenAI platform](https://platform.openai.com) account.
 
----
+### Step 1: Create an API key
 
-### Step 1: Retrieve Your OpenAI API Key
+1. Sign in to the OpenAI platform and open the [API keys](https://platform.openai.com/api-keys) page.
+2. Click **Create new secret key**, give it a name, and choose the project it belongs to.
+3. Click **Create secret key**.
 
-1. Log in to your [OpenAI account](https://platform.openai.com/signup/).
-2. Navigate to the **API Keys** section under **Settings**.
-3. Click **Create new secret key** to generate a new API key.
+   <img src="/api-integrations/openai/nango_openai_api_key.png" alt="Creating a secret key on the OpenAI API keys page" />
 
-   <img src="/api-integrations/openai/nango_openai_api_key.png" />
+4. Copy the key and store it securely. OpenAI shows it only once. Project keys start with `sk-proj-` and service account keys with `sk-svcacct-`.
 
-4. Copy the key and save it in a secure location. For security reasons, OpenAI will not show the key again after this step.
+### Step 2: Enter your API key in the Connect UI
 
----
+1. Open the form where you need to authenticate with OpenAI.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
 
-### Step 2: Connect Your OpenAI Account
+<img src="/api-integrations/openai/form.png" alt="OpenAI connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
 
-To authenticate with OpenAI, you need to provide your API key. Follow these steps to connect:
-
-1. Go to the OpenAI connection form in the integration setup.
-2. Enter your API key in the **API Key** field.
-3. Submit the form to complete the connection.
-
----
+You are now connected to OpenAI.
