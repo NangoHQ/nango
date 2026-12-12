@@ -22,7 +22,7 @@ import type { PostImpersonate } from './admin/http.api.js';
 import type { DeleteAgentSession, GetAgentSessionTools, PostAgentSessions } from './agent/api.js';
 import type { GetAgentSessionMcp, PostAgentSessionMcp } from './agent/mcp.api.js';
 import type { PostAgentPlaygroundChat } from './agent/playground.api.js';
-import type { PostAgentSignup } from './agentSignup/api.js';
+import type { PostAgentSignup, PostAgentSignupClaim, PostAgentSignupClaimInfo } from './agentSignup/api.js';
 import type { EndpointMethod } from './api.js';
 import type { GetAuditTrail, GetAuditTrailExport } from './audit-trail/api.js';
 import type {
@@ -344,6 +344,8 @@ export type PrivateApiEndpoints =
     | GetConnectionRecords
     | GetConnectionSyncs
     | GetInvite
+    | PostAgentSignupClaimInfo
+    | PostAgentSignupClaim
     | GetInstallation
     | GetMeta
     | GetEmailByExpiredToken

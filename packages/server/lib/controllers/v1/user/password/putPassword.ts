@@ -10,9 +10,9 @@ import { PBKDF2_ITERATIONS, report, requireEmptyQuery, zodErrorToHTTP } from '@n
 import { deleteUserSessions } from '../../../../clients/auth.client.js';
 import { dek } from '../../../../env.js';
 import { asyncWrapper } from '../../../../utils/asyncWrapper.js';
+import { passwordSchema } from '../../../../utils/password.js';
 import { hasRecentMfa } from '../../account/mfa/elevation.js';
 import { isStepUpRefused, isStepUpRequired, mfaCredentialSchema, verifyStepUpMfa } from '../../account/mfa/stepUp.js';
-import { passwordSchema } from '../../account/signup.js';
 
 import type { DBUser, PutUserPassword } from '@nangohq/types';
 

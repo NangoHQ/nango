@@ -155,7 +155,8 @@ class UserService {
         account_id,
         email_verified,
         account_discovery_pending = false,
-        role = envs.DEFAULT_USER_ROLE
+        role = envs.DEFAULT_USER_ROLE,
+        trx = db.knex
     }: {
         email: string;
         name: string;
@@ -165,9 +166,10 @@ class UserService {
         email_verified: boolean;
         account_discovery_pending?: boolean;
         role?: DBUser['role'];
+        trx?: Knex;
     }): Promise<DBUser | null> {
         const expires_at = new Date(new Date().getTime() + VERIFICATION_EMAIL_EXPIRATION);
-        const result: Pick<DBUser, 'id'>[] = await db.knex
+        const [user] = await trx
             .from<DBUser>('_nango_users')
             .insert({
                 email: normalizeEmail(email),
@@ -181,22 +183,18 @@ class UserService {
                 account_discovery_pending,
                 role
             })
-            .returning('id');
-
-        if (result.length === 1 && result[0]?.id) {
-            const user = await this.getUserById(result[0].id);
-            if (user) {
-                productTracking.track({
-                    name: 'auth:user_create',
-                    team: { id: account_id },
-                    user,
-                    eventProperties: { method: hashed_password ? 'password' : 'google' }
-                });
-            }
-            return user;
+            .returning('*');
+        if (!user) {
+            return null;
         }
 
-        return null;
+        productTracking.track({
+            name: 'auth:user_create',
+            team: { id: account_id },
+            user,
+            eventProperties: { method: hashed_password ? 'password' : 'google' }
+        });
+        return user;
     }
 
     async editUserPassword(user: Pick<DBUser, 'id' | 'reset_password_token' | 'hashed_password'>, trx: Knex = db.knex) {

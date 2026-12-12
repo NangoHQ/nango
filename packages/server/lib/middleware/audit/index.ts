@@ -14,6 +14,7 @@ export {
 } from './apiKey.middleware.js';
 export {
     auditAppAuthPasswordChanged,
+    auditAuthAgentSignupClaim,
     auditAuthLogin,
     auditAuthLogout,
     auditAuthManagedCallback,

@@ -350,9 +350,10 @@ class AccountService {
         trx?: Knex;
     }): Promise<DBTeam | null> {
         const account = await parentTrx.transaction(async (trx) => {
-            const emailTeamName = emailToTeamName({ email });
-            const teamName = `${emailTeamName || name}'s Team`;
-            const result = await trx.from<DBTeam>(`_nango_accounts`).insert({ name: teamName, found_us: foundUs }).returning('*');
+            const result = await trx
+                .from<DBTeam>(`_nango_accounts`)
+                .insert({ name: teamName({ name, email }), found_us: foundUs })
+                .returning('*');
 
             if (!result[0]) {
                 trx.rollback();
@@ -381,17 +382,33 @@ class AccountService {
 
         // After the transaction, so a rolled-back account is never counted.
         if (account && isSignup) {
-            productTracking.track({
-                name: 'auth:account_create',
-                team: account,
-                ...(acquisition || advertising ? { eventProperties: { ...acquisition, ...advertising } } : {})
-            });
-            if (acquisition) {
-                productTracking.identifyAccountGroup(account.id, acquisition);
-            }
+            this.trackAccountCreated(account, { acquisition, advertising });
         }
 
         return account;
+    }
+
+    trackAccountCreated(
+        account: DBTeam,
+        { acquisition, advertising }: { acquisition?: SignupAcquisition | undefined; advertising?: SignupAdvertising | undefined }
+    ): void {
+        productTracking.track({
+            name: 'auth:account_create',
+            team: account,
+            ...(acquisition || advertising ? { eventProperties: { ...acquisition, ...advertising } } : {})
+        });
+        if (acquisition) {
+            productTracking.identifyAccountGroup(account.id, acquisition);
+        }
+    }
+
+    async renameAfterUser(trx: Knex, { accountId, name, email }: { accountId: number; name: string; email: string }): Promise<DBTeam | null> {
+        const [account] = await trx
+            .from<DBTeam>(`_nango_accounts`)
+            .update({ name: teamName({ name, email }), updated_at: new Date() })
+            .where({ id: accountId })
+            .returning('*');
+        return account ?? null;
     }
 
     /**
@@ -1182,6 +1199,10 @@ function getEmailDomain(email: string): string | null {
     }
 
     return emailDomain;
+}
+
+function teamName({ name, email }: { name: string; email?: string | undefined }): string {
+    return `${emailToTeamName({ email }) || name}'s Team`;
 }
 
 function emailToTeamName({ email }: { email?: string | undefined }): string | false {
