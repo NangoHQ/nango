@@ -6,7 +6,7 @@ import { mfaService, userService } from '@nangohq/shared';
 import { nanoid } from '@nangohq/utils';
 
 import { audit } from '../audit.js';
-import { isSuccess, runServer } from '../utils/tests.js';
+import { isSuccess, managedCallback, runServer, startManagedLogin } from '../utils/tests.js';
 import { resetPasswordSecret } from '../utils/utils.js';
 
 import type { AuditAction } from '@nangohq/audit';
@@ -31,7 +31,8 @@ const workosMocks = vi.hoisted(() => {
     return {
         authenticateWithCode: vi.fn(),
         authenticateWithEmailVerification: vi.fn(),
-        getOrganization: vi.fn()
+        getOrganization: vi.fn(),
+        getAuthorizationUrl: vi.fn(({ state }: { state: string }) => `https://api.workos.test/user_management/authorize?state=${encodeURIComponent(state)}`)
     };
 });
 
@@ -47,7 +48,8 @@ vi.mock('../clients/workos.client.js', () => ({
     getWorkOSClient: () => ({
         userManagement: {
             authenticateWithCode: workosMocks.authenticateWithCode,
-            authenticateWithEmailVerification: workosMocks.authenticateWithEmailVerification
+            authenticateWithEmailVerification: workosMocks.authenticateWithEmailVerification,
+            getAuthorizationUrl: workosMocks.getAuthorizationUrl
         },
         organizations: {
             getOrganization: workosMocks.getOrganization
@@ -288,7 +290,7 @@ describe('audit — auth flows', () => {
                 organizationId: undefined
             });
 
-            const res = await fetch(`${api.url}/api/v1/login/callback?code=oauth_code_123`, { redirect: 'manual' });
+            const res = await managedCallback(api, { login: await startManagedLogin(api) });
             expect(res.status).toBe(302);
             expect(res.headers.get('location')).toBe('http://localhost:3003/');
 
@@ -316,7 +318,7 @@ describe('audit — auth flows', () => {
                 organizationId: undefined
             });
 
-            const res = await fetch(`${api.url}/api/v1/login/callback?code=oauth_code_123`, { redirect: 'manual' });
+            const res = await managedCallback(api, { login: await startManagedLogin(api) });
             expect(res.status).toBe(302);
             expect(res.headers.get('location')).toBe('http://localhost:3003/signin/mfa');
 
@@ -345,7 +347,7 @@ describe('audit — auth flows', () => {
 
             expect(await userService.getUserByEmail(email)).toBeNull();
 
-            const res = await fetch(`${api.url}/api/v1/login/callback?code=oauth_code_123`, { redirect: 'manual' });
+            const res = await managedCallback(api, { login: await startManagedLogin(api) });
             expect(res.status).toBe(302);
             expect(res.headers.get('location')).toBe('http://localhost:3003/onboarding/account-discovery');
 
@@ -391,7 +393,7 @@ describe('audit — auth flows', () => {
                 organizationId: undefined
             });
 
-            const res = await fetch(`${api.url}/api/v1/login/callback?code=oauth_code_123`, { headers: { Cookie: session }, redirect: 'manual' });
+            const res = await managedCallback(api, { login: await startManagedLogin(api, { session }) });
             expect(res.status).toBe(302);
             expect(res.headers.get('location')).toBe('http://localhost:3003/signin/mfa');
 
@@ -415,7 +417,7 @@ describe('audit — auth flows', () => {
             auditSpy.mockClear();
             workosMocks.authenticateWithCode.mockRejectedValue(Object.assign(new Error('invalid'), { error: 'invalid_grant' }));
 
-            const res = await fetch(`${api.url}/api/v1/login/callback?code=bad_code`, { headers: { Cookie: session }, redirect: 'manual' });
+            const res = await managedCallback(api, { code: 'bad_code', login: await startManagedLogin(api, { session }) });
             expect(res.status).toBe(302);
             expect(res.headers.get('location')).toBe('http://localhost:3003/signin?error=sso_session_expired');
 
@@ -439,7 +441,7 @@ describe('audit — auth flows', () => {
                 }
             });
 
-            const callbackRes = await fetch(`${api.url}/api/v1/login/callback?code=oauth_code_123`, { redirect: 'manual' });
+            const callbackRes = await managedCallback(api, { login: await startManagedLogin(api) });
             expect(callbackRes.status).toBe(302);
             expect(callbackRes.headers.get('location')).toBe('http://localhost:3003/signin/verify');
             const sessionCookie = callbackRes.headers.getSetCookie()[0]?.split(';')[0];

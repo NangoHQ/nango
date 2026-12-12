@@ -183,8 +183,7 @@ export type PostManagedSignup = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'initiates SSO redirect, no auth state change' };
     Method: 'POST';
     Path: '/api/v1/account/managed/signup';
-    Body: {
-        provider: 'GoogleOAuth';
+    Body: ({ provider: 'GoogleOAuth'; organizationId?: never } | { organizationId: string; provider?: never }) & {
         acquisition?: SignupAcquisition | undefined;
         token?: string | undefined;
         returnTo?: string | undefined;

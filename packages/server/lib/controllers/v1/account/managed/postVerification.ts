@@ -41,7 +41,8 @@ export const postManagedEmailVerification = asyncWrapper<PostManagedEmailVerific
     }
 
     const verification = req.session.managedAuthEmailVerification;
-    if (!verification) {
+    // Verifications stored before logins were bound to a session have no continuation.
+    if (!verification?.continuation) {
         res.status(404).send({
             error: { code: 'not_found', message: 'No pending WorkOS email verification was found. Please try signing in with Google again.' }
         });
@@ -67,7 +68,7 @@ export const postManagedEmailVerification = asyncWrapper<PostManagedEmailVerific
         const updatedVerification = getManagedAuthEmailVerificationFromError(err);
 
         if (updatedVerification) {
-            await setManagedAuthEmailVerification(req, updatedVerification, verification.state);
+            await setManagedAuthEmailVerification(req, updatedVerification, verification.continuation);
         } else if (!workosErr.rawData?.code || !invalidVerificationCodes.has(workosErr.rawData.code)) {
             throw err;
         }
@@ -90,7 +91,7 @@ export const postManagedEmailVerification = asyncWrapper<PostManagedEmailVerific
         authorizedUser: authResponse.user,
         organizationId: authResponse.organizationId,
         workos,
-        state: verification.state,
+        continuation: verification.continuation,
         responseMode: 'json'
     });
 });
