@@ -1,15 +1,44 @@
 import { report } from '@nangohq/utils';
 
-import { sendFunctionFailure } from './errors.js';
+import { publicFunctionFailure, sendFunctionFailure } from './errors.js';
 
-import type { FunctionInvocation } from '@nangohq/shared';
+import type { DebouncedExecution, FunctionInvocation, NangoError } from '@nangohq/shared';
+import type { DedupKeyAlreadyUsedError, DedupKeyOriginalCall } from '@nangohq/types';
 import type { Response } from 'express';
+
+export function sendDedupKeyAlreadyUsed({
+    res,
+    debounced,
+    publicFailure
+}: {
+    res: Response<DedupKeyAlreadyUsedError>;
+    debounced: DebouncedExecution;
+    /** Builds the `error` object the first call got, so the 409 exposes nothing more. */
+    publicFailure: (err: NangoError) => unknown;
+}): void {
+    res.status(409).send({
+        error: { code: 'dedup_key_already_used', message: 'This dedup key was already used.', original: originalCall(debounced, publicFailure) }
+    });
+}
+
+function originalCall(debounced: DebouncedExecution, publicFailure: (err: NangoError) => unknown): DedupKeyOriginalCall {
+    switch (debounced.status) {
+        case 'succeeded':
+            return { status: 'succeeded', completed_at: debounced.completedAt, output: debounced.output };
+        case 'failed':
+            return { status: 'failed', completed_at: debounced.completedAt, error: publicFailure(debounced.error) };
+    }
+}
 
 export function sendFunctionInvocationResult({ res, result }: { res: Response; result: FunctionInvocation['result'] }): void {
     if (result.isOk()) {
         if ('statusUrl' in result.value) {
             res.setHeader('X-Nango-Invocation-Id', result.value.id);
             res.status(202).location(result.value.statusUrl).json(result.value);
+            return;
+        }
+        if ('debounced' in result.value) {
+            sendDedupKeyAlreadyUsed({ res, debounced: result.value.debounced, publicFailure: publicFunctionFailure });
             return;
         }
         res.status(200).json(result.value.data);

@@ -1,6 +1,7 @@
 import { errorManager } from '@nangohq/shared';
 
 import { executeAction } from '../../services/action.service.js';
+import { sendDedupKeyAlreadyUsed } from '../functions/invocation.js';
 
 import type { ActionExecutionErrorCode } from '../../services/action.service.js';
 import type { LogContextOrigin } from '@nangohq/logs';
@@ -61,6 +62,8 @@ export async function runAction({
     if (result.isOk()) {
         if ('statusUrl' in result.value) {
             res.status(202).location(result.value.statusUrl).json(result.value);
+        } else if ('debounced' in result.value) {
+            sendDedupKeyAlreadyUsed({ res, debounced: result.value.debounced, publicFailure: (err) => errorManager.nangoErrResponse(err).error });
         } else {
             res.status(200).json(result.value.data);
         }

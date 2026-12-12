@@ -22,6 +22,7 @@ import type { NangoIntegrationData, Sync } from '../models/index.js';
 import type { Config as ProviderConfig } from '../models/Provider.js';
 import type { LogContext, LogContextGetter, LogContextOrigin } from '@nangohq/logs';
 import type {
+    ClientError,
     ExecuteActionAsyncProps,
     ExecuteActionProps,
     ExecuteActionReturn,
@@ -55,6 +56,43 @@ import type {
 } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { JsonValue } from 'type-fest';
+
+/** The caller's part of a debounce key. The client adds the environment, the connection and the function in front of it. */
+export interface CallerDebounce {
+    key: string;
+    ttlMs: number;
+}
+
+/** The outcome of the earlier execution that holds a debounce key. */
+export type DebouncedExecution =
+    | { status: 'succeeded'; completedAt: string; output: JsonValue }
+    | { status: 'failed'; completedAt: string | undefined; error: NangoError };
+
+const debounceNotSupportedMessage = 'Debounce is not supported for asynchronous executions or executions with retries';
+
+const failedTaskErrors = new Set(['task_failed_error', 'task_expired_error', 'task_cancelled_error']);
+
+function debouncedExecution(
+    res: Result<{ output: JsonValue; debounced: boolean; completedAt: string } | { kind: 'scheduled' }, ClientError>,
+    toNangoError: (err: ClientError) => NangoError
+): DebouncedExecution | null {
+    if (res.isOk()) {
+        return 'debounced' in res.value && res.value.debounced ? { status: 'succeeded', completedAt: res.value.completedAt, output: res.value.output } : null;
+    }
+    return res.error.debounced && failedTaskErrors.has(res.error.name)
+        ? { status: 'failed', completedAt: res.error.completedAt, error: toNangoError(res.error) }
+        : null;
+}
+
+function functionError(err: ClientError): NangoError {
+    return deserializeNangoError(err.payload) || new NangoError('function_failure', { error: err.message, ...(err.payload ? { payload: err.payload } : {}) });
+}
+
+function actionError(err: ClientError): NangoError {
+    return (
+        deserializeNangoError(err.payload) || new NangoError('action_script_failure', { error: err.message, ...(err.payload ? { payload: err.payload } : {}) })
+    );
+}
 
 export interface RecordsServiceInterface {
     deleteRecords({
@@ -167,6 +205,7 @@ export class Orchestrator {
         async,
         retryMax,
         maxConcurrency,
+        debounce,
         logCtx
     }: {
         environment: DBEnvironment;
@@ -176,8 +215,9 @@ export class Orchestrator {
         async: boolean;
         retryMax: number;
         maxConcurrency: number;
+        debounce?: CallerDebounce | undefined;
         logCtx: LogContext;
-    }): Promise<Result<AsyncFunctionResponse | { data: JsonValue }, NangoError>> {
+    }): Promise<Result<AsyncFunctionResponse | { data: JsonValue } | { debounced: DebouncedExecution }, NangoError>> {
         try {
             const groupKey = `function:environment:${environment.id}:connection:${connection.id}:function:${functionUuid}`;
             const executionId = `${groupKey}:at:${new Date().toISOString()}:${uuid()}`;
@@ -194,25 +234,30 @@ export class Orchestrator {
                 async
             };
 
-            const res = await this.client.executeFunction({
-                name: executionId,
-                group: { key: groupKey, maxConcurrency },
-                retry: { count: 0, max: retryMax },
-                ownerKey: getEnvironmentOwnerKey(environment.id),
-                args
-            });
+            if (debounce && (async || retryMax > 0)) {
+                throw new NangoError('function_failure', { error: debounceNotSupportedMessage });
+            }
+            const props = { name: executionId, group: { key: groupKey, maxConcurrency }, ownerKey: getEnvironmentOwnerKey(environment.id) };
+            const res = debounce
+                ? await this.client.executeFunction({
+                      ...props,
+                      debounce: {
+                          key: `environment:${environment.id}:connection:${connection.id}:function:${functionUuid}:${debounce.key}`,
+                          ttlMs: debounce.ttlMs
+                      },
+                      args: { ...args, async: false }
+                  })
+                : await this.client.executeFunction({ ...props, retry: { count: 0, max: retryMax }, args });
+            const debounced = debouncedExecution(res, functionError);
+            if (debounced) {
+                return Ok({ debounced });
+            }
             if (res.isErr()) {
                 if (async) {
                     throw res.error;
                 }
 
-                throw (
-                    deserializeNangoError(res.error.payload) ||
-                    new NangoError('function_failure', {
-                        error: res.error.message,
-                        ...(res.error.payload ? { payload: res.error.payload } : {})
-                    })
-                );
+                throw functionError(res.error);
             }
 
             if (res.value.kind === 'scheduled') {
@@ -252,6 +297,7 @@ export class Orchestrator {
         retryMax,
         async,
         maxConcurrency,
+        debounce,
         logCtx
     }: {
         accountId: number;
@@ -261,8 +307,9 @@ export class Orchestrator {
         retryMax: number;
         async: boolean;
         maxConcurrency: number;
+        debounce?: CallerDebounce | undefined;
         logCtx: LogContext;
-    }): Promise<Result<AsyncActionResponse | { data: T }, NangoError>> {
+    }): Promise<Result<AsyncActionResponse | { data: T } | { debounced: DebouncedExecution }, NangoError>> {
         const activeSpan = tracer.scope().active();
         const spanTags = {
             'account.id': accountId,
@@ -306,6 +353,10 @@ export class Orchestrator {
                 async
             };
 
+            if (debounce && (async || retryMax > 0)) {
+                throw new NangoError('action_failure', { error: debounceNotSupportedMessage });
+            }
+
             if (async) {
                 const res = await this.client.executeActionAsync({
                     name: executionId,
@@ -326,22 +377,23 @@ export class Orchestrator {
                 return Ok({ id: retryKey, statusUrl: `/action/${retryKey}` });
             }
 
-            const actionResult = await this.client.executeAction({
-                name: executionId,
-                group: { key: groupKey, maxConcurrency },
-                ownerKey: getEnvironmentOwnerKey(connection.environment_id),
-                args
-            });
+            const props = { name: executionId, group: { key: groupKey, maxConcurrency }, ownerKey: getEnvironmentOwnerKey(connection.environment_id) };
+            const actionResult = debounce
+                ? await this.client.executeAction({
+                      ...props,
+                      debounce: {
+                          key: `environment:${connection.environment_id}:connection:${connection.id}:action:${actionName}:${debounce.key}`,
+                          ttlMs: debounce.ttlMs
+                      },
+                      args: { ...args, async: false }
+                  })
+                : await this.client.executeAction({ ...props, args });
+            const debounced = debouncedExecution(actionResult, actionError);
+            if (debounced) {
+                return Ok({ debounced });
+            }
 
-            const res = actionResult.mapError((err) => {
-                return (
-                    deserializeNangoError(err.payload) ||
-                    new NangoError('action_script_failure', {
-                        error: err.message,
-                        ...(err.payload ? { payload: err.payload } : {})
-                    })
-                );
-            });
+            const res = actionResult.mapError(actionError);
 
             if (res.isErr()) {
                 throw res.error;
