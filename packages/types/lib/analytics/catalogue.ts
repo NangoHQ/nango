@@ -593,6 +593,12 @@ export const analyticsEventCatalogue = defineCatalogue({
             advertising_google_click_timestamp: z.string().optional()
         })
     },
+    'auth:agent_signup_create': {
+        surface: 'server',
+        insight: 'How many accounts agents create each week, and which agents, as the first step of the agent signup funnel',
+        fires: 'After an agent creates an account through agent signup',
+        properties: z.object({ agent_name: z.string().optional() })
+    },
     'auth:user_create': {
         surface: 'server',
         insight: 'How many users join each week, and how: password or Google, new account or invite',
