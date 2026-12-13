@@ -32,6 +32,7 @@ export interface MetricSpec {
     eventName:
         | 'proxy'
         | 'function_executions'
+        | 'sync_executions'
         | 'tool_calls'
         | 'data_transfer'
         | 'sync_data_transfer'
@@ -78,6 +79,24 @@ export const METRICS: MetricSpec[] = [
                 ) AS properties
             FROM ${database}.daily_function_executions_v2
             WHERE day = toDate('${day}')
+            GROUP BY account_id, day
+        `
+    },
+    {
+        eventName: 'sync_executions',
+        select: (day, database) => `
+            SELECT
+                account_id, day,
+                map(
+                    'count',                     toFloat64(SUM(value)),
+                    'telemetry.durationMs',      toFloat64(SUM(duration_ms)),
+                    'telemetry.durationSeconds', toFloat64(SUM(duration_seconds)),
+                    'telemetry.customLogs',      toFloat64(SUM(custom_logs)),
+                    'telemetry.compute',         toFloat64(SUM(compute_gbms))
+                ) AS properties
+            FROM ${database}.daily_function_executions_v2
+            WHERE day = toDate('${day}')
+              AND function_type IN ('sync', 'webhook')
             GROUP BY account_id, day
         `
     },
