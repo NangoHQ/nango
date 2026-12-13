@@ -223,27 +223,21 @@ export function alwaysSend(value: string | number): AlwaysSent {
 
 type Dimensions = Record<string, string | number | AlwaysSent> | undefined;
 
-let cachedConfig: { raw: string | undefined; legacy: string | undefined; dimensions: ReadonlyMap<string, boolean> } | undefined;
+let highCardinalityConfig: ReadonlyMap<string, boolean> | undefined;
 
 /**
- * The high-cardinality dimensions and whether each is sent, recomputed only when the env vars change.
+ * The high-cardinality dimensions and whether each is sent, read from the env vars on first use.
  * An invalid value falls back to the defaults, which send none of them; startup validation reports it.
  */
 function highCardinalityDimensions(): ReadonlyMap<string, boolean> {
-    const raw = process.env['NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS'];
-    const legacy = process.env['NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY'];
-    if (!cachedConfig || cachedConfig.raw !== raw || cachedConfig.legacy !== legacy) {
-        const parsed = highCardinalityDimensionsSchema.safeParse(raw);
-        cachedConfig = {
-            raw,
-            legacy,
-            dimensions: resolveHighCardinalityDimensions({
-                overrides: parsed.success ? parsed.data : {},
-                includeProviderConfigKey: legacy?.toLowerCase() === 'true'
-            })
-        };
+    if (!highCardinalityConfig) {
+        const parsed = highCardinalityDimensionsSchema.safeParse(process.env['NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS']);
+        highCardinalityConfig = resolveHighCardinalityDimensions({
+            overrides: parsed.success ? parsed.data : {},
+            includeProviderConfigKey: process.env['NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY']?.toLowerCase() === 'true'
+        });
     }
-    return cachedConfig.dimensions;
+    return highCardinalityConfig;
 }
 
 /**

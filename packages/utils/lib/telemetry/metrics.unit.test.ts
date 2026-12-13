@@ -81,15 +81,6 @@ describe('metrics', () => {
             expect(dogstatsd.increment).toHaveBeenCalledWith(Types.AUTH_SUCCESS, 1, { provider: 'github' });
         });
 
-        it('picks up a config change without reloading the module', async () => {
-            const { increment, Types } = await loadMetrics();
-            increment(Types.AUTH_SUCCESS, 1, { environmentId: 42 });
-            vi.stubEnv('NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS', '{"environmentId": true}');
-            increment(Types.AUTH_SUCCESS, 1, { environmentId: 42 });
-            expect(dogstatsd.increment).toHaveBeenNthCalledWith(1, Types.AUTH_SUCCESS, 1, {});
-            expect(dogstatsd.increment).toHaveBeenNthCalledWith(2, Types.AUTH_SUCCESS, 1, { environmentId: 42 });
-        });
-
         it('sends a value wrapped in alwaysSend unwrapped, even when its dimension is off', async () => {
             const { increment, alwaysSend, Types } = await loadMetrics();
             increment(Types.WEBHOOK_DISPATCH_LARGE_FANOUT, 1, { provider: 'github', environmentId: alwaysSend(42), providerConfigKey: 'github-prod' });
