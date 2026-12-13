@@ -328,8 +328,6 @@ describe('billingEventsS3Export', () => {
         });
     });
 
-    // Counter over actions and functions only, failed runs and inline included.
-    // See toolCallsFixtures for the breakdown.
     describe('tool_calls', () => {
         it('counts action, function and meta tool runs per account, excluding other function types', async () => {
             const { rows } = await runExport('tool_calls', toolCallsDay);
