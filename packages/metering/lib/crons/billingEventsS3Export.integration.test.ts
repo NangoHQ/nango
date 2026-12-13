@@ -223,15 +223,22 @@ function data_transfer_gen({
     package: pkg,
     callsite,
     egressedBytes,
-    ingressedBytes = 0
+    ingressedBytes = 0,
+    syncId
 }: {
     day: string;
     package: string;
     callsite: string;
     egressedBytes: number;
     ingressedBytes?: number;
+    syncId?: string;
 }): ClickhouseRawUsageEvent {
-    return gen({ day, type: 'usage.data_transfer', accountId: 1, attributes: { package: pkg, callsite, egressedBytes, ingressedBytes } });
+    return gen({
+        day,
+        type: 'usage.data_transfer',
+        accountId: 1,
+        attributes: { package: pkg, callsite, egressedBytes, ingressedBytes, ...(syncId ? { syncId } : {}) }
+    });
 }
 
 //   (runner, proxy)   egress=1000  → included
@@ -254,6 +261,23 @@ const dataTransferFixtures: ClickhouseRawUsageEvent[] = [
     data_transfer_gen({ day: otherDay, package: 'runner', callsite: 'proxy', egressedBytes: 100000 })
 ];
 
+// Seeded on their own day so they don't change the data_transfer totals above.
+//   sync (has syncId): runner proxy 1000 + persist_records 300 + persist_customer_logs 50 → included
+//                      runner persist_system_logs 999 → excluded (not billable)
+//   no syncId:         server get_/records 200 → included
+//                      runner proxy 700 (an action) + server proxy 500 → excluded
+// → count = 1000 + 300 + 50 + 200 = 1550.
+const syncDataTransferDay = '2026-05-09';
+const syncDataTransferFixtures: ClickhouseRawUsageEvent[] = [
+    data_transfer_gen({ day: syncDataTransferDay, package: 'runner', callsite: 'proxy', egressedBytes: 1000, syncId: 'sync-1' }),
+    data_transfer_gen({ day: syncDataTransferDay, package: 'runner', callsite: 'persist_records', egressedBytes: 300, syncId: 'sync-1' }),
+    data_transfer_gen({ day: syncDataTransferDay, package: 'runner', callsite: 'persist_customer_logs', egressedBytes: 50, syncId: 'sync-2' }),
+    data_transfer_gen({ day: syncDataTransferDay, package: 'runner', callsite: 'persist_system_logs', egressedBytes: 999, syncId: 'sync-1' }),
+    data_transfer_gen({ day: syncDataTransferDay, package: 'server', callsite: 'get_/records', egressedBytes: 200 }),
+    data_transfer_gen({ day: syncDataTransferDay, package: 'runner', callsite: 'proxy', egressedBytes: 700 }),
+    data_transfer_gen({ day: syncDataTransferDay, package: 'server', callsite: 'proxy', egressedBytes: 500 })
+];
+
 // ---------- tests ----------
 
 describe('billingEventsS3Export', () => {
@@ -274,7 +298,8 @@ describe('billingEventsS3Export', () => {
             ...marFixtures,
             ...recordsFixtures,
             ...connectionsFixtures,
-            ...dataTransferFixtures
+            ...dataTransferFixtures,
+            ...syncDataTransferFixtures
         ]);
         await clickhouse.flush();
     });
@@ -450,6 +475,81 @@ describe('billingEventsS3Export', () => {
             const sortedExportSources = [...new Set(exportSourceProperties.map(({ source }) => source))].sort(compareSources);
             const sortedBillableViewSources = [...new Set(viewSources)].sort(compareSources);
             expect(sortedExportSources).toEqual(sortedBillableViewSources);
+        });
+    });
+
+    // Billable egress from syncs plus GET records. See syncDataTransferFixtures for the breakdown.
+    describe('sync_data_transfer', () => {
+        it('sums egress from syncs and GET records, with per-source breakdown', async () => {
+            const { rows } = await runExport('sync_data_transfer', syncDataTransferDay);
+            expect(rows).toHaveLength(1);
+            expect(rows[0]?.properties).toEqual({
+                count: 1550,
+                'server.get_/records': 200,
+                'runner.proxy': 1000,
+                'runner.uncontrolled_fetch': 0,
+                'runner.persist_customer_logs': 50,
+                'runner.persist_records': 300
+            });
+        });
+
+        it('flags traffic with a syncId as sync traffic', async () => {
+            const c = clickhouseClient();
+            if (!c) throw new Error('CLICKHOUSE_URL not set');
+            try {
+                const result = await c.query({
+                    query: `
+                        SELECT concat(package, '.', callsite) AS source, is_sync_traffic, SUM(egressed_bytes) AS egressed_bytes
+                        FROM ${database}.daily_data_transfer
+                        WHERE day = {day:Date}
+                        GROUP BY source, is_sync_traffic
+                        ORDER BY source, is_sync_traffic
+                    `,
+                    query_params: { day: syncDataTransferDay },
+                    format: 'JSONEachRow'
+                });
+                expect(await result.json()).toEqual([
+                    { source: 'runner.persist_customer_logs', is_sync_traffic: true, egressed_bytes: 50 },
+                    { source: 'runner.persist_records', is_sync_traffic: true, egressed_bytes: 300 },
+                    { source: 'runner.persist_system_logs', is_sync_traffic: true, egressed_bytes: 999 },
+                    { source: 'runner.proxy', is_sync_traffic: false, egressed_bytes: 700 },
+                    { source: 'runner.proxy', is_sync_traffic: true, egressed_bytes: 1000 },
+                    { source: 'server.get_/records', is_sync_traffic: false, egressed_bytes: 200 },
+                    { source: 'server.proxy', is_sync_traffic: false, egressed_bytes: 500 }
+                ]);
+            } finally {
+                await c.close();
+            }
+        });
+
+        it('leaves out traffic from before is_sync_traffic existed', async () => {
+            const c = clickhouseClient();
+            if (!c) throw new Error('CLICKHOUSE_URL not set');
+            try {
+                await c.insert({
+                    table: `${database}.daily_data_transfer`,
+                    values: [
+                        {
+                            day: '2030-02-01',
+                            account_id: 1,
+                            environment_id: 1,
+                            integration_id: 'test',
+                            connection_id: 'test',
+                            package: 'runner',
+                            callsite: 'proxy',
+                            value: 1,
+                            ingressed_bytes: 0,
+                            egressed_bytes: 1000
+                        }
+                    ],
+                    format: 'JSONEachRow'
+                });
+            } finally {
+                await c.close();
+            }
+
+            const { rows } = await runExport('sync_data_transfer', '2030-02-01');
+            expect(rows).toHaveLength(0);
         });
     });
 
