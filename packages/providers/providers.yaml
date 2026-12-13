@@ -34957,6 +34957,29 @@ ordinal:
             pattern: '^ord_[A-Za-z0-9-_]+$'
             doc_section: '#step-1-generating-your-api-key'
 
+orla-mcp:
+    display_name: Orla (MCP)
+    categories:
+        - accounting
+        - mcp
+    auth_mode: MCP_OAUTH2
+    client_registration: dynamic
+    authorization_url: https://app.orla.finance/api/oauth/authorize
+    token_url: https://app.orla.finance/api/oauth/token
+    registration_url: https://app.orla.finance/api/oauth/register
+    authorization_params:
+        response_type: code
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    mcp_endpoint: /
+    proxy:
+        base_url: https://app.orla.finance/api/mcp/personal
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/orla-mcp
+
 orshot:
     display_name: Orshot
     categories:
