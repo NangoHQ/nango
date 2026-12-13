@@ -1,0 +1,55 @@
+---
+title: 'Context.dev'
+sidebarTitle: 'Context.dev'
+description: 'Connect API keys and proxy Context.dev web search and scraping'
+---
+
+## Quickstart
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango, open **Integrations** → **Add integration**, find **Context.dev** in the catalog, and add it.
+    </Step>
+    <Step id="authorize-context" title="Connect an API key">
+    Add a test connection and enter your Context.dev API key. A restricted key needs **Data APIs → Use** (`data:execute`).
+
+    Nango verifies the key with a one-result basic search. Successful verification uses one Context.dev search credit; it does not request paid Highlights or Markdown.
+    </Step>
+    <Step id="search-with-context" title="Search through the proxy">
+    Get a Nango **Environment API key** from **Environment settings → API Keys**. A scoped key needs `environment:proxy` for this request. Replace the integration and connection IDs with those from your connection:
+
+    ```bash
+    curl --request POST 'https://api.nango.dev/proxy/v1/web/search' \
+      --header 'Authorization: Bearer <NANGO-API-KEY>' \
+      --header 'Provider-Config-Key: <INTEGRATION-ID>' \
+      --header 'Connection-Id: <CONNECTION-ID>' \
+      --header 'Content-Type: application/json' \
+      --data '{
+        "query": "Nango API authentication",
+        "numResults": 3,
+        "highlightsOptions": {"enabled": true, "maxCharacters": 2000}
+      }'
+    ```
+
+    Nango supplies the stored Context.dev key. The example requests query-relevant Highlights, which use additional Context.dev credits. See [credit usage](https://docs.context.dev/account/credits).
+    </Step>
+</Steps>
+
+## Connection guide
+
+- [Create an API key and connect it to Nango](/api-integrations/context/connect)
+- [Context.dev Search API](https://docs.context.dev/api-reference/web-scraping/search)
+- [Nango proxy requests](/guides/auth/proxy-requests)
+
+## API gotchas
+
+- This integration provides API-key authentication and proxy requests. It does not add pre-built search tools or syncs.
+- Nango forwards the request body and response. For search, `partial: true` means incomplete results; an omitted or false `partial` means complete. Use `results[].highlights.highlights` only when its `code` is `SUCCESS`.
+- The proxy base is `https://api.context.dev`; include `/v1` in endpoint paths. For page reading, use `POST /v1/web/scrape` with `formats.markdown: true`.
+- Data-only keys do not need account-log permissions. Calls to `/v1/org/usage` separately require `logs:read`.
+
+## Pre-built tools
+
+import PreBuiltUseCases from "/snippets/generated/context/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />

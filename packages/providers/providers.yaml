@@ -12802,6 +12802,36 @@ contentstack:
             prefix: https://
             order: 3
 
+context:
+    display_name: Context.dev
+    categories:
+        - search
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.context.dev
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: POST
+            endpoints:
+                - /v1/web/search
+            headers:
+                content-type: application/json
+            data:
+                query: example.com
+                numResults: 1
+    docs: https://nango.dev/docs/api-integrations/context
+    docs_connect: https://nango.dev/docs/api-integrations/context/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Context.dev API key. Verification uses one search credit.
+            pattern: '^\S+$'
+            example: ctxt_secret_****************************
+            doc_section: '#step-1-create-an-api-key'
+
 control-d:
     display_name: Control D
     categories:

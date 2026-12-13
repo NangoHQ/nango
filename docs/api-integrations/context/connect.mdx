@@ -1,0 +1,28 @@
+---
+title: 'Context.dev - How do I link my account?'
+sidebarTitle: 'Context.dev'
+description: 'Create a Context.dev API key and connect it to Nango'
+---
+
+## Prerequisites
+
+- A [Context.dev account](https://www.context.dev) with credits available for search.
+
+## Instructions
+
+### Step 1: Create an API key
+
+1. Sign in to Context.dev and select the workspace you want to use.
+2. Open **API Keys** and create a key, or use an existing key from that workspace.
+3. For a restricted key, enable **Data APIs → Use**. This grants `data:execute`; account-log access is not needed for search or scraping.
+4. Copy the key and keep it in your secret store. See the [API key guide](https://docs.context.dev/account/api-keys) for permissions and rotation.
+
+### Step 2: Enter the key in the Connect UI
+
+1. Open the form where you need to authenticate with Context.dev.
+2. Paste the key into **API Key** and submit the form.
+3. Nango verifies access with a one-result basic search before saving the connection. Successful verification uses one Context.dev search credit.
+
+<img src="/api-integrations/context/form.png" alt="Context.dev API key field in Nango Connect UI, with the key masked" style={{maxWidth: "450px" }}/>
+
+If verification fails, check the key's workspace, Data APIs permission, and available credits. Replace or reconnect the key through Nango when you rotate it in Context.dev.
