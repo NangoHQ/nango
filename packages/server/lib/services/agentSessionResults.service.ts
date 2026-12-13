@@ -367,7 +367,8 @@ function storedResultHint({ nangoExecute }: AgentSessionMetaTools, example: stri
     return [
         'The result is too large to return in full. `shape` outlines it as TypeScript and `sample` shows the first items with long strings clipped.',
         `Call nango_query_result${nangoExecute ? ' directly, not through nango_execute,' : ''} with a goal, an intent, this result_id exactly as given, and JavaScript that returns only what you need from \`result\`, the value \`shape\` describes${example ? `, such as \`${example}\`` : ''}.`,
-        'The result_id works for the rest of the session, so query it again for more instead of calling the tool again, even with a smaller page.'
+        'What the code returns comes back in full, up to 2 MB, so get everything the task needs in one query and return only that, instead of reading the result back in parts.',
+        'The result_id works for the rest of the session, so to get something else from it later, query it again instead of calling the tool again, even with a smaller page.'
     ].join(' ');
 }
 
