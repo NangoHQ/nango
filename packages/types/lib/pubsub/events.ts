@@ -156,6 +156,16 @@ export type UsageWebhookForwardEvent = UsageEventBase<
     }
 >;
 
+export type UsageToolCallsEvent = UsageEventBase<
+    'usage.tool_calls',
+    {
+        value: number;
+        properties: {
+            toolName: 'nango_tool_search' | 'nango_create_connection';
+        };
+    }
+>;
+
 export type DataTransferCallsite =
     | 'credential_test_hook'
     | 'credential_verification_hook'
@@ -199,4 +209,5 @@ export type UsageEvent = EnforceUsageEventBase<
     | UsageProxyEvent
     | UsageWebhookForwardEvent
     | UsageDataTransferEvent
+    | UsageToolCallsEvent
 >;
