@@ -45,11 +45,7 @@ export const DIMENSION_LABELS: Record<AnyBreakdownDimension, string> = {
     source: 'Source'
 };
 
-/**
- * Display label for a dimension value. The backend emits `success` as the boolean
- * strings `'true'`/`'false'`, which we show as Success/Failed to match the logs screen,
- * and the `action` function type is shown as tool. Other values are shown verbatim.
- */
+/** Display label for a dimension value; `success` reads Success/Failed to match the logs screen. */
 export function formatDimensionValue(dimension: AnyBreakdownDimension, value: string): string {
     if (dimension === 'success') {
         if (value === 'true') return 'Success';

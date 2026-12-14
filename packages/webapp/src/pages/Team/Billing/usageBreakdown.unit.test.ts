@@ -61,6 +61,12 @@ describe('formatDimensionValue', () => {
         expect(formatDimensionValue('function_name', 'action')).toBe('action');
     });
 
+    it('names the empty integration and connection, and the agent session type', () => {
+        expect(formatDimensionValue('integration_id', '')).toBe('No integration');
+        expect(formatDimensionValue('connection_id', '')).toBe('No connection');
+        expect(formatDimensionValue('function_type', 'agent_session')).toBe('agent session');
+    });
+
     it('shows the action function type as tool', () => {
         expect(formatDimensionValue('function_type', 'action')).toBe('tool');
     });
