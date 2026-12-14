@@ -1,6 +1,9 @@
+import http from 'node:http';
+import net from 'node:net';
 import { PassThrough, Readable } from 'node:stream';
 
-import { describe, expect, it, vi } from 'vitest';
+import express from 'express';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { getLogger } from '@nangohq/utils';
 
@@ -296,6 +299,25 @@ describe('handleResponse', () => {
         expect(headersArg).toHaveProperty('content-length', '18');
     });
 
+    it('rewrites a non-ASCII Content-Disposition on the streamed path', () => {
+        const mockRes = createMockResponse();
+        const mockResponseStream = createMockResponseStream('raw binary content', {
+            contentType: 'application/pdf',
+            headers: {
+                // Node reads header bytes as latin1: the provider's UTF-8 "São" arrives as "SÃ£o"
+                'content-disposition': Buffer.from('attachment; filename="Contrato São Paulo.pdf"', 'utf8').toString('latin1')
+            }
+        });
+
+        handleResponse({ res: mockRes.res, responseStream: mockResponseStream, logCtx: mockLogCtx });
+
+        const [, headersArg] = vi.mocked(mockRes.res.writeHead).mock.calls[0]!;
+        expect(headersArg).toHaveProperty(
+            'content-disposition',
+            `attachment; filename="Contrato Sao Paulo.pdf"; filename*=UTF-8''Contrato%20S%C3%A3o%20Paulo.pdf`
+        );
+    });
+
     it('terminates a buffered response when the provider stream errors', async () => {
         const mockRes = createMockResponse();
         const error = new Error('provider stream failed');
@@ -471,3 +493,73 @@ describe('proxy error responses', () => {
     });
 });
 /* eslint-enable @typescript-eslint/unbound-method */
+
+// End to end over real sockets: the upstream writes raw UTF-8 bytes in a header, Node reads them as latin1,
+// and the bytes the client receives must be ASCII-only (AWS ALB answers with an empty 502 otherwise).
+describe('non-ASCII Content-Disposition over the wire', () => {
+    const servers: net.Server[] = [];
+
+    afterEach(async () => {
+        await Promise.all(servers.splice(0).map((server) => new Promise((resolve) => server.close(resolve))));
+    });
+
+    async function listen(server: net.Server): Promise<number> {
+        servers.push(server);
+        await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+        return (server.address() as net.AddressInfo).port;
+    }
+
+    async function rawRequest(port: number): Promise<Buffer> {
+        return await new Promise((resolve, reject) => {
+            const chunks: Buffer[] = [];
+            const socket = net.connect(port, '127.0.0.1', () => {
+                socket.write('GET /proxy/document HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n');
+            });
+            socket.on('data', (chunk: Buffer) => chunks.push(chunk));
+            socket.on('end', () => resolve(Buffer.concat(chunks)));
+            socket.on('error', reject);
+        });
+    }
+
+    it('sends only ASCII header bytes to the client for a UTF-8 filename', async () => {
+        const body = '%PDF';
+        const upstream = net.createServer((socket) => {
+            socket.once('data', () => {
+                socket.end(
+                    Buffer.concat([
+                        Buffer.from(`HTTP/1.1 200 OK\r\nContent-Type: application/pdf\r\nContent-Length: ${body.length}\r\n`, 'ascii'),
+                        Buffer.from('Content-Disposition: attachment; filename="Contrato São Paulo.pdf"\r\n', 'utf8'),
+                        Buffer.from(`Connection: close\r\n\r\n${body}`, 'ascii')
+                    ])
+                );
+            });
+        });
+        const upstreamPort = await listen(upstream);
+
+        const app = express();
+        app.use((_req, res) => {
+            http.get(`http://127.0.0.1:${upstreamPort}/`, (upstreamRes) => {
+                handleResponse({
+                    res,
+                    responseStream: {
+                        status: upstreamRes.statusCode ?? 500,
+                        headers: upstreamRes.headers,
+                        body: upstreamRes,
+                        complete: vi.fn().mockResolvedValue(undefined)
+                    }
+                });
+            });
+        });
+        const nangoPort = await listen(http.createServer((req, res) => void app(req, res)));
+
+        const raw = await rawRequest(nangoPort);
+        const headerEnd = raw.indexOf('\r\n\r\n');
+        const head = raw.subarray(0, headerEnd);
+
+        expect([...head].filter((byte) => byte > 0x7e)).toEqual([]);
+        const [statusLine, ...headerLines] = head.toString('ascii').split('\r\n');
+        expect(statusLine).toBe('HTTP/1.1 200 OK');
+        expect(headerLines).toContain(`content-disposition: attachment; filename="Contrato Sao Paulo.pdf"; filename*=UTF-8''Contrato%20S%C3%A3o%20Paulo.pdf`);
+        expect(raw.subarray(headerEnd + 4).toString()).toBe(body);
+    });
+});

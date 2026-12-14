@@ -8,6 +8,7 @@ import { connectionIdSchema, providerConfigKeySchema } from '../../helpers/valid
 import proxyService from '../../services/proxy.service.js';
 import { asyncWrapperWithEnvironment } from '../../utils/asyncWrapper.js';
 import { egressTelemetryRecorder } from '../../utils/egressTelemetry.js';
+import { sanitizeContentDisposition } from './contentDisposition.js';
 
 import type { ProxyServiceError, ProxyServiceResponse } from '../../services/proxy.service.js';
 import type { ServerEgressCallsite } from '../../utils/egressTelemetry.js';
@@ -67,11 +68,23 @@ export function shouldForwardResponseHeader(header: string, value: unknown, opti
     return !PROXY_RESPONSE_HEADER_DENYLIST.has(lowered) && !lowered.startsWith('access-control-');
 }
 
+// A non-ASCII Content-Disposition (e.g. a UTF-8 filename) makes AWS ALB answer the client with an empty 502
+function toForwardedHeaderValue(header: string, value: ForwardableHeaderValue): ForwardableHeaderValue {
+    if (header.toLowerCase() !== 'content-disposition' || typeof value !== 'string') {
+        return value;
+    }
+    const sanitized = sanitizeContentDisposition(value);
+    if (sanitized !== value) {
+        logger.warning('Rewrote non-ASCII provider Content-Disposition header');
+    }
+    return sanitized;
+}
+
 export function filterProxyResponseHeaders(headers: Record<string, unknown> | object, options?: { allowContentLength?: boolean }): OutgoingHttpHeaders {
     const filtered: OutgoingHttpHeaders = {};
     for (const [header, value] of Object.entries(headers)) {
         if (shouldForwardResponseHeader(header, value, options)) {
-            filtered[header] = value;
+            filtered[header] = toForwardedHeaderValue(header, value);
         }
     }
     return filtered;
@@ -80,7 +93,7 @@ export function filterProxyResponseHeaders(headers: Record<string, unknown> | ob
 function applyFilteredResponseHeaders(res: Response, headers: Record<string, unknown> | object, options?: { allowContentLength?: boolean }) {
     for (const [header, value] of Object.entries(headers)) {
         if (shouldForwardResponseHeader(header, value, options)) {
-            res.setHeader(header, value);
+            res.setHeader(header, toForwardedHeaderValue(header, value));
         }
     }
 }
