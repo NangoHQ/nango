@@ -1,6 +1,6 @@
 {
     "name": "@nangohq/runner-sdk",
-    "version": "0.72.9",
+    "version": "0.72.10",
     "description": "Nango's Runner SDK",
     "type": "module",
     "main": "dist/index.js",
@@ -29,10 +29,10 @@
         "directory": "packages/runner-sdk"
     },
     "dependencies": {
-        "@nangohq/egress": "0.72.9",
-        "@nangohq/node": "0.72.9",
-        "@nangohq/providers": "0.72.9",
-        "@nangohq/types": "0.72.9",
+        "@nangohq/egress": "0.72.10",
+        "@nangohq/node": "0.72.10",
+        "@nangohq/providers": "0.72.10",
+        "@nangohq/types": "0.72.10",
         "@types/json-schema": "7.0.15",
         "ajv": "8.18.0",
         "ajv-formats": "3.0.1",
