@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { clearValidationCache, validateData } from './dataValidation.js';
+import { clearValidationCache, validateData } from './data.js';
 
 describe('validateData', () => {
     beforeEach(() => {
