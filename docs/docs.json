@@ -782,6 +782,7 @@
               "api-integrations/all-images-ai",
               "api-integrations/algolia",
               "api-integrations/alpha-vantage",
+              "api-integrations/alta-mcp",
               "api-integrations/altium-365",
               "api-integrations/altoviz",
               "api-integrations/altrata",

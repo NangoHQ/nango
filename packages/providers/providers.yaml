@@ -2744,6 +2744,38 @@ all-images-ai:
             pattern: '^[A-Za-z0-9-]+$'
             doc_section: '#step-1-generate-an-api-key'
 
+alta-mcp:
+    display_name: Alta (MCP)
+    categories:
+        - marketing
+        - mcp
+    auth_mode: MCP_OAUTH2
+    client_registration: dynamic
+    authorization_url: https://api.altahq.com/authorize
+    token_url: https://api.altahq.com/token
+    registration_url: https://api.altahq.com/register
+    default_scopes:
+        - offline_access
+    authorization_params:
+        response_type: code
+        resource: https://api.altahq.com/mcp
+    registration_params:
+        response_types:
+            - code
+        grant_types:
+            - authorization_code
+            - refresh_token
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    mcp_endpoint: /mcp
+    proxy:
+        base_url: https://api.altahq.com
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/alta-mcp
+
 altium-365:
     display_name: Altium 365
     categories:

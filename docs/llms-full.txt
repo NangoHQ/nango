@@ -15962,6 +15962,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `algolia` | Algolia | API_KEY | [docs](https://nango.dev/docs/api-integrations/algolia.md) | [connect](https://nango.dev/docs/api-integrations/algolia/connect.md) |  | search |
 | `all-images-ai` | All Images AI | API_KEY | [docs](https://nango.dev/docs/api-integrations/all-images-ai.md) | [connect](https://nango.dev/docs/api-integrations/all-images-ai/connect.md) |  | design |
 | `alpha-vantage` | Alpha Vantage | API_KEY | [docs](https://nango.dev/docs/api-integrations/alpha-vantage.md) | [connect](https://nango.dev/docs/api-integrations/alpha-vantage/connect.md) |  | other |
+| `alta-mcp` | Alta (MCP) | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/alta-mcp.md) |  |  | marketing, mcp |
 | `altium-365` | Altium 365 | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/altium-365.md) | [connect](https://nango.dev/docs/api-integrations/altium-365/connect.md) |  | dev-tools |
 | `altoviz` | Altoviz | API_KEY | [docs](https://nango.dev/docs/api-integrations/altoviz.md) | [connect](https://nango.dev/docs/api-integrations/altoviz/connect.md) |  | invoicing, accounting |
 | `altrata` | Altrata | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/altrata.md) | [connect](https://nango.dev/docs/api-integrations/altrata/connect.md) |  | analytics |
