@@ -84,7 +84,8 @@ Deduplicate deliveries using `data.event_uuid` when present. Signature verificat
 
 - **CRC registration fails**: confirm the webhook belongs to the X app whose OAuth 2.0 client secret is configured in Nango. An unsigned manual GET request is rejected.
 - **Delivery returns 401**: check that X sends `X-Twitter-Webhooks-Signature-OAuth2` and that the OAuth client secret is correct.
-- **Delivery returns 400**: check that this is an Activity API event containing a non-empty `data.event_type` and a numeric-string `data.filter.user_id`.
+- **CRC or delivery returns 400 with `Invalid webhook secret configuration`**: set the X app's OAuth 2.0 client secret in your Nango integration. Both CRC challenges and event deliveries require it.
+- **Delivery returns 400 with `invalid_activity_event`**: check that this is an Activity API event containing a non-empty `data.event_type` and a numeric-string `data.filter.user_id`.
 - **Delivery returns 200 but nothing arrives**: check `metadata.userId`, the subscription's `filter.user_id`, and Nango's webhook forwarding or webhook function settings. Unknown users are deliberately not broadcast to other connections.
 
 ## Rollback
