@@ -1074,6 +1074,124 @@
         },
         {
             "type": "tool",
+            "name": "batch-search-phone-numbers",
+            "integrationId": "icypeas",
+            "description": "Find phone numbers for 1–50 people from their email addresses or professional profile URLs.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_icypeas_batchsearchphonenumbers",
+            "output_schema_ref": "#/definitions/FunctionOutput_icypeas_batchsearchphonenumbers",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_icypeas_batchsearchphonenumbers": {
+                        "type": "object",
+                        "properties": {
+                            "targets": {
+                                "minItems": 1,
+                                "maxItems": 50,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "An email address or a professional profile URL (e.g. https://www.linkedin.com/in/jane-doe). Emails and URLs can be mixed."
+                                },
+                                "description": "People to find phone numbers for, 1–50 per request. Results come back in the same order."
+                            }
+                        },
+                        "required": [
+                            "targets"
+                        ],
+                        "additionalProperties": false,
+                        "description": "People to find phone numbers for in one synchronous batch."
+                    },
+                    "FunctionOutput_icypeas_batchsearchphonenumbers": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "target": {
+                                            "type": "string",
+                                            "description": "The submitted email or profile URL this result belongs to."
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "enum": [
+                                                "FOUND",
+                                                "NOT_FOUND"
+                                            ],
+                                            "description": "FOUND when at least one phone number was returned, NOT_FOUND otherwise."
+                                        },
+                                        "phones": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string"
+                                            },
+                                            "description": "Found phone numbers, best candidate first. Usually E.164, but some come back in local form without a + prefix."
+                                        },
+                                        "searchId": {
+                                            "type": "string",
+                                            "description": "Icypeas search item ID for this lookup."
+                                        }
+                                    },
+                                    "required": [
+                                        "target",
+                                        "status",
+                                        "phones",
+                                        "searchId"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Phone search result for one submitted target."
+                                },
+                                "description": "One result per submitted target, in input order."
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Phone search results for every submitted target."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "false",
+                "instructions": "Use for several people; `search-phone-numbers` handles one. Results are returned immediately in input order. One invalid target rejects the whole batch with nothing charged. Found numbers consume 20 credits per person."
+            },
+            "filePath": "./icypeas/tools/batch-search-phone-numbers.ts",
+            "version": "ee02ba1aa1dfd5bfd96843d2cacf1ea98565e389bf44aa4f5a12a55cd67a5a5e",
+            "location": {
+                "js": "templates-zero/icypeas/tools/batch-search-phone-numbers/ee02ba1aa1dfd5bfd96843d2cacf1ea98565e389bf44aa4f5a12a55cd67a5a5e.cjs",
+                "ts": "templates-zero/icypeas/tools/batch-search-phone-numbers/ee02ba1aa1dfd5bfd96843d2cacf1ea98565e389bf44aa4f5a12a55cd67a5a5e.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "batch-search-profile-urls",
             "integrationId": "icypeas",
             "description": "Find professional profile URLs for up to 50 people using their names and employer or title context.",
@@ -3406,6 +3524,121 @@
             "location": {
                 "js": "templates-zero/icypeas/tools/search-company-url/72ebdc0371e4ba3ae2d323bcf40e63ab25a64c9e69340dcbccf20b0b187977a1.cjs",
                 "ts": "templates-zero/icypeas/tools/search-company-url/72ebdc0371e4ba3ae2d323bcf40e63ab25a64c9e69340dcbccf20b0b187977a1.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "search-phone-numbers",
+            "integrationId": "icypeas",
+            "description": "Find a person's phone numbers from their email address or professional profile URL.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_icypeas_searchphonenumbers",
+            "output_schema_ref": "#/definitions/FunctionOutput_icypeas_searchphonenumbers",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_icypeas_searchphonenumbers": {
+                        "type": "object",
+                        "properties": {
+                            "email": {
+                                "description": "Person's email address. Supply exactly one of email or profileUrl.",
+                                "type": "string",
+                                "minLength": 1,
+                                "format": "email",
+                                "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                            },
+                            "profileUrl": {
+                                "description": "Person's professional profile URL, e.g. https://www.linkedin.com/in/jane-doe. Company pages and Sales Navigator URLs are rejected. Supply exactly one of email or profileUrl.",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "One person to find phone numbers for, identified by email or profile URL.",
+                        "oneOf": [
+                            {
+                                "required": [
+                                    "email"
+                                ],
+                                "properties": {
+                                    "email": true
+                                }
+                            },
+                            {
+                                "required": [
+                                    "profileUrl"
+                                ],
+                                "properties": {
+                                    "profileUrl": true
+                                }
+                            }
+                        ]
+                    },
+                    "FunctionOutput_icypeas_searchphonenumbers": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "type": "string",
+                                "enum": [
+                                    "FOUND",
+                                    "NOT_FOUND"
+                                ],
+                                "description": "FOUND when at least one phone number was returned, NOT_FOUND for a completed search with no match."
+                            },
+                            "phones": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                },
+                                "description": "Found phone numbers, best candidate first. Usually E.164 (+33...), but some come back in local form without a + prefix."
+                            },
+                            "searchId": {
+                                "type": "string",
+                                "description": "Icypeas search item ID for this lookup."
+                            }
+                        },
+                        "required": [
+                            "status",
+                            "phones",
+                            "searchId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Phone search result for one person."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "false",
+                "instructions": "Supply exactly one of `email` or `profileUrl`. Results are returned immediately. Use `batch-search-phone-numbers` for 2–50 people. Found numbers consume 20 credits per person; not-found results and provider outages are free."
+            },
+            "filePath": "./icypeas/tools/search-phone-numbers.ts",
+            "version": "51307d3b5ffa44b38e427a774ed42f6db0972ab66eead1b50de66fba0b01f596",
+            "location": {
+                "js": "templates-zero/icypeas/tools/search-phone-numbers/51307d3b5ffa44b38e427a774ed42f6db0972ab66eead1b50de66fba0b01f596.cjs",
+                "ts": "templates-zero/icypeas/tools/search-phone-numbers/51307d3b5ffa44b38e427a774ed42f6db0972ab66eead1b50de66fba0b01f596.ts"
             }
         },
         {
