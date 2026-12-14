@@ -82,7 +82,11 @@ const orbBillableMetricToUsageMetric: Record<string, UsageMetric> = {
     // Test mode prices connections on its own metric rather than reusing the one above.
     d43sZsrkdUE9gCUv: 'connections',
     '5wA8CWsfttHSaTw3': 'function_duration_seconds',
-    cJe5pcF2MQ8pvBrF: 'data_transfer'
+    cJe5pcF2MQ8pvBrF: 'data_transfer',
+    cfvHsDQw7cN7wUwC: 'tool_calls',
+    a2z7TJ4si8h9AMq3: 'sync_duration_seconds',
+    TUbVK3La29g8KEjg: 'sync_data_transfer'
+    // TODO(NAN-9039): add the production IDs for tool_calls, sync_duration_seconds and sync_data_transfer, before this leaves draft.
 };
 
 interface OrbCostBucket {

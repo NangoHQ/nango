@@ -8,6 +8,7 @@ export interface BillingClient {
     getCustomer: (accountId: number) => Promise<Result<BillingCustomer>>;
     putCustomer: (accountId: number, invoicingDetails: BillingInvoicingDetails) => Promise<Result<BillingCustomer>>;
     getSubscription: (accountId: number) => Promise<Result<BillingSubscription>>;
+    getPlanVersion: (subscriptionId: string) => Promise<Result<number>>;
     getOverdueInvoices: (accountId: number) => Promise<Result<BillingOverdueInvoices>>;
     getUpcomingInvoice: (subscriptionId: string) => Promise<Result<BillingUpcomingInvoice | null>>;
     getPeriodCosts: (subscriptionId: string, timeframe?: { start: Date; end: Date }) => Promise<Result<BillingPeriodCosts | null>>;
@@ -141,6 +142,9 @@ export interface BreakdownDimensions {
     records: 'environment_id' | 'integration_id' | 'connection_id' | 'model';
     connections: 'environment_id' | 'integration_id';
     data_transfer: 'environment_id' | 'integration_id' | 'connection_id' | 'source';
+    tool_calls: 'environment_id' | 'integration_id' | 'connection_id' | 'function_name' | 'function_type' | 'success';
+    sync_duration_seconds: 'environment_id' | 'integration_id' | 'connection_id' | 'function_name' | 'function_type' | 'success';
+    sync_data_transfer: 'environment_id' | 'integration_id' | 'connection_id' | 'source';
 }
 
 // `'none'` is the in-band sentinel for "no breakdown" used by the CH query

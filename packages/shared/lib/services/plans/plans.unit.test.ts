@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { getPlanDefinition, plansList } from './definitions.js';
-import { getGrowthAddonEnvironmentsMax, getGrowthAddonFlags, getGrowthAddonRateLimitSize, mergeFlags } from './plans.js';
+import { getGrowthAddonEnvironmentsMax, getGrowthAddonFlags, getGrowthAddonRateLimitSize, isOnNewPricing, mergeFlags } from './plans.js';
 
 import type { DBPlan, PlanDefinition } from '@nangohq/types';
 
@@ -285,6 +285,23 @@ describe('mergeFlags', () => {
     });
 });
 
+describe('isOnNewPricing', () => {
+    it('starts at Pay-as-you-go v3 and Free v7 outside production', () => {
+        expect(isOnNewPricing({ name: 'pay-as-you-go', orb_plan_version: 3 }, 'development')).toBe(true);
+        expect(isOnNewPricing({ name: 'pay-as-you-go', orb_plan_version: 2 }, 'development')).toBe(false);
+        expect(isOnNewPricing({ name: 'free', orb_plan_version: 7 }, 'staging')).toBe(true);
+        expect(isOnNewPricing({ name: 'free', orb_plan_version: 6 }, 'staging')).toBe(false);
+    });
+
+    it('keeps an account whose version is unknown on the old pricing', () => {
+        expect(isOnNewPricing({ name: 'pay-as-you-go', orb_plan_version: null }, 'development')).toBe(false);
+    });
+
+    it('does not apply test-mode version numbers in production', () => {
+        expect(isOnNewPricing({ name: 'pay-as-you-go', orb_plan_version: 3 }, 'production')).toBe(false);
+    });
+});
+
 describe('self-serve transitions', () => {
     const starter = getPlanDefinition('starter-v2')!;
     const growth = getPlanDefinition('growth-v2')!;
@@ -356,6 +373,7 @@ function makePlan({
         orb_future_plan: null,
         orb_future_plan_at: null,
         orb_subscribed_at: null,
+        orb_plan_version: null,
         api_rate_limit_size: 'm',
         monthly_actions_max: null,
         monthly_active_records_max: null,

@@ -24,7 +24,10 @@ const COUNTER_METRICS_SET = {
     function_compute_gbms: true,
     function_duration_seconds: true,
     webhook_forwards: true,
-    data_transfer: true
+    data_transfer: true,
+    tool_calls: true,
+    sync_duration_seconds: true,
+    sync_data_transfer: true
 } satisfies Record<CounterUsageMetric, true>;
 const AVG_METRICS_SET = {
     records: true,
@@ -46,7 +49,10 @@ export const BREAKDOWN_DIMENSIONS = {
     webhook_forwards: ['environment_id', 'integration_id', 'connection_id', 'success'],
     records: ['environment_id', 'integration_id', 'connection_id', 'model'],
     connections: ['environment_id', 'integration_id'],
-    data_transfer: ['environment_id', 'integration_id', 'connection_id', 'source']
+    data_transfer: ['environment_id', 'integration_id', 'connection_id', 'source'],
+    tool_calls: ['environment_id', 'integration_id', 'connection_id', 'function_name', 'function_type', 'success'],
+    sync_duration_seconds: ['environment_id', 'integration_id', 'connection_id', 'function_name', 'function_type', 'success'],
+    sync_data_transfer: ['environment_id', 'integration_id', 'connection_id', 'source']
 } as const satisfies { [M in keyof BreakdownDimensions]: readonly BreakdownDimensions[M][] };
 
 export function isAllowedDimensionFor(metric: UsageMetric, dimension: string): boolean {
@@ -110,25 +116,43 @@ export interface GetDailyCounterResult {
     series: GetDailyCounterSeries[];
 }
 
-export function tableForMetric(metric: UsageMetric): string {
+// The slice filters must match the Orb exports in `billingEventsS3Export.ts`, or the dashboard disagrees with the invoice.
+export function sourceForMetric(metric: UsageMetric, database: string): string {
     switch (metric) {
         case 'proxy':
-            return `daily_proxy`;
+            return `${database}.daily_proxy`;
         case 'function_executions':
         case 'function_logs':
         case 'function_compute_gbms':
         case 'function_duration_seconds':
-            return `daily_function_executions_v2`;
+            return `${database}.daily_function_executions_v2`;
         case 'webhook_forwards':
-            return `daily_webhook_forwards`;
+            return `${database}.daily_webhook_forwards`;
         case 'records':
-            return `daily_raw_records`;
+            return `${database}.daily_raw_records`;
         case 'connections':
-            return `daily_raw_connections`;
+            return `${database}.daily_raw_connections`;
         case 'data_transfer':
-            return `daily_billable_data_transfer`;
+            return `${database}.daily_billable_data_transfer`;
+        case 'tool_calls':
+            // Agent session meta tools have no connection or function, so the tool name stands in for the function.
+            return `(
+                SELECT day, account_id, environment_id, integration_id, connection_id, function_name, function_type, success, value
+                FROM ${database}.daily_function_executions_v2
+                WHERE function_type IN ('action', 'function')
+                UNION ALL
+                SELECT day, account_id, environment_id, integration_id, '' AS connection_id, tool_name AS function_name,
+                    '${META_TOOL_FUNCTION_TYPE}' AS function_type, true AS success, value
+                FROM ${database}.daily_tool_calls
+            )`;
+        case 'sync_duration_seconds':
+            return `(SELECT * FROM ${database}.daily_function_executions_v2 WHERE function_type IN ('sync', 'webhook'))`;
+        case 'sync_data_transfer':
+            return `(SELECT * FROM ${database}.daily_billable_data_transfer WHERE is_sync_traffic OR source = 'server.get_/records')`;
     }
 }
+
+export const META_TOOL_FUNCTION_TYPE = 'agent_session';
 
 // Quantity expression used to rank dimension values across ALL metrics.
 // Counter metrics delegate to `quantityForMetric`; AVG metrics rank by raw
@@ -178,6 +202,7 @@ export function quantityForMetric(metric: CounterUsageMetric): string {
         case 'function_executions':
         case 'proxy':
         case 'webhook_forwards':
+        case 'tool_calls':
             return `SUM(value)`;
         case 'function_logs':
             return `SUM(custom_logs)`;
@@ -188,8 +213,10 @@ export function quantityForMetric(metric: CounterUsageMetric): string {
             // Read `duration_ms` so the CH path matches Orb 1:1.
             return `SUM(duration_ms)`;
         case 'function_duration_seconds':
+        case 'sync_duration_seconds':
             return `SUM(duration_seconds)`;
         case 'data_transfer':
+        case 'sync_data_transfer':
             return `SUM(egressed_bytes)`;
     }
 }

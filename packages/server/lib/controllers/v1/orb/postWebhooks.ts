@@ -1,6 +1,6 @@
 import { billing } from '@nangohq/billing';
 import db from '@nangohq/database';
-import { accountService, handlePlanChanged, updatePlanByTeam } from '@nangohq/shared';
+import { accountService, getPlan, handlePlanChanged, setOrbPlanVersion, updatePlanByTeam } from '@nangohq/shared';
 import { Err, getLogger, Ok, report } from '@nangohq/utils';
 
 import { envs } from '../../../env.js';
@@ -49,7 +49,16 @@ interface SubscriptionEvent extends BaseWebhookEvent {
     subscription: {
         id: string;
         customer: { id: string; external_customer_id: string };
-        plan: { id: string; external_plan_id: string };
+        plan: { id: string; external_plan_id: string; version: number };
+    };
+}
+
+interface SubscriptionPlanVersionChangedEvent extends SubscriptionEvent {
+    type: 'subscription.plan_version_changed';
+    properties: {
+        effective_date: string;
+        previous_plan_version_number: number;
+        new_plan_version_number: number;
     };
 }
 
@@ -80,9 +89,20 @@ interface SubscriptionPlanChangedScheduledEvent extends SubscriptionEvent {
     };
 }
 
-type Webhooks = SubscriptionStartedEvent | SubscriptionPlanChangedEvent | SubscriptionPlanChangedScheduledEvent | SubscriptionCostExceededEvent;
+type Webhooks =
+    | SubscriptionStartedEvent
+    | SubscriptionPlanChangedEvent
+    | SubscriptionPlanVersionChangedEvent
+    | SubscriptionPlanChangedScheduledEvent
+    | SubscriptionCostExceededEvent;
 
-const handledTypes = new Set<string>(['subscription.started', 'subscription.plan_changed', 'subscription.plan_change_scheduled', 'subscription.cost_exceeded']);
+const handledTypes = new Set<string>([
+    'subscription.started',
+    'subscription.plan_changed',
+    'subscription.plan_version_changed',
+    'subscription.plan_change_scheduled',
+    'subscription.cost_exceeded'
+]);
 
 function isHandled(body: BaseWebhookEvent): body is Webhooks {
     return handledTypes.has(body.type);
@@ -132,6 +152,37 @@ export async function handleWebhook(body: BaseWebhookEvent): Promise<Result<void
             if (planChange) {
                 await clearSpendAlertOnPlanChange({ accountId: team.id, subscriptionId: body.subscription.id });
                 trackPlanUpdate({ team, planChange, isScheduled: true });
+            }
+
+            const versioned = await setOrbPlanVersion(db.knex, { accountId: team.id, version: body.subscription.plan.version });
+            if (versioned.isErr()) {
+                return Err(versioned.error);
+            }
+
+            return Ok(undefined);
+        }
+
+        case 'subscription.plan_version_changed': {
+            const teamId = body.subscription.customer.external_customer_id;
+            if (!teamId) {
+                return Err('Received a customer without external id');
+            }
+
+            const plan = await getPlan(db.knex, { accountId: parseInt(teamId, 10) });
+            if (plan.isErr()) {
+                return Err(plan.error);
+            }
+            // Accounts can hold stray subscriptions; only the one on the plan row decides the version.
+            if (plan.value.orb_subscription_id !== body.subscription.id) {
+                return Ok(undefined);
+            }
+
+            const versioned = await setOrbPlanVersion(db.knex, {
+                accountId: plan.value.account_id,
+                version: body.properties.new_plan_version_number
+            });
+            if (versioned.isErr()) {
+                return Err(versioned.error);
             }
 
             return Ok(undefined);
