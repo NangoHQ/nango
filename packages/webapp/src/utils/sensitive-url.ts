@@ -8,8 +8,8 @@ const REDACTED = '[redacted]';
 const BOUNDARY = String.raw`[/?#&:\s"';]`;
 const TOKEN_SEGMENT = String.raw`[^/?#&:\s"';]+`;
 
-// The negative lookaheads keep the bare /verify-email/ and /signup/ rules from treating the
-// static `expired` and `verification` segments as tokens. Case-insensitive: react-router
+// The negative lookaheads keep the bare /verify-email/, /signup/ and /claim/ rules from treating
+// the static `expired`, `verification` and `error` segments as tokens. Case-insensitive: react-router
 // matches routes case-insensitively, so /Signup/<token> serves the page too.
 const SENSITIVE_PATH_PATTERNS = [
     new RegExp(String.raw`(/reset-password/)${TOKEN_SEGMENT}`, 'gi'),
@@ -17,6 +17,7 @@ const SENSITIVE_PATH_PATTERNS = [
     new RegExp(String.raw`(/verify-email/expired/)${TOKEN_SEGMENT}`, 'gi'),
     new RegExp(String.raw`(/verify-email/)(?!expired(?:${BOUNDARY}|$))${TOKEN_SEGMENT}`, 'gi'),
     new RegExp(String.raw`(/signup/)(?!verification(?:${BOUNDARY}|$))${TOKEN_SEGMENT}`, 'gi'),
+    new RegExp(String.raw`(/claim/)(?!error(?:${BOUNDARY}|$))${TOKEN_SEGMENT}`, 'gi'),
     // The API calls those pages make carry the same tokens in the path.
     new RegExp(String.raw`(/api/v1/invite/)${TOKEN_SEGMENT}`, 'gi'),
     new RegExp(String.raw`(/api/v1/account/email/expired-token/)${TOKEN_SEGMENT}`, 'gi'),
@@ -33,7 +34,7 @@ const JWT_PATTERN = /eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]+/g;
 // Every string the patterns above can match contains one of these, so skipping on a miss can
 // never skip a redaction. Keep that true when adding a pattern: no delimiters, they vary by
 // encoding and case (`/signup/`, `%2Fsignup%2F`, `%2fsignup/`, …).
-const HINTS = ['reset-password', 'email', 'signup', 'invite', 'eyj'];
+const HINTS = ['reset-password', 'email', 'signup', 'invite', 'claim', 'eyj'];
 
 /**
  * Removes auth tokens from URLs and URL-shaped strings before they reach PostHog or Sentry.
