@@ -208,9 +208,12 @@ export const getBillingUsage = asyncWrapper<GetBillingUsage>(async (req, res) =>
     }
 
     // The Billing page's page-level request, not a chart's, so Orb is asked once per visit.
-    if (!query.from && !query.metrics) {
-        await syncPlanVersion(plan, plan.orb_subscription_id);
-    }
+    const versionSync =
+        !query.from && !query.metrics
+            ? syncPlanVersion(plan, plan.orb_subscription_id).catch((err: unknown) => {
+                  logger.warning('Failed to sync the Orb plan version', { accountId: plan.account_id, error: err });
+              })
+            : Promise.resolve();
 
     const usage = await usageTracker.getBillingUsage(plan.orb_subscription_id, account.id, {
         granularity: 'day',
@@ -223,6 +226,7 @@ export const getBillingUsage = asyncWrapper<GetBillingUsage>(async (req, res) =>
         ...(query.filter ? { filter: query.filter as NonNullable<GetBillingUsageOpts['filter']> } : {}),
         ...(query.avgPerDay ? { avgPerDay: true } : {})
     });
+    await versionSync;
 
     if (usage.isErr()) {
         res.status(500).send({ error: { code: 'server_error', message: 'Failed to get usage' } });
