@@ -55,7 +55,11 @@ export const MetricsChart: React.FC<MetricsChartProps> = ({ env, days, statuses,
     return (
         <div className="flex flex-col gap-2">
             <div className="relative">
-                <ChartContainer config={config} className="aspect-auto w-full" style={{ height: height + labelOverflow * 2 }}>
+                <ChartContainer
+                    config={config}
+                    className="aspect-auto w-full [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-border-strong"
+                    style={{ height: height + labelOverflow * 2 }}
+                >
                     <BarChart
                         data={rows}
                         barCategoryGap={0}
@@ -74,6 +78,7 @@ export const MetricsChart: React.FC<MetricsChartProps> = ({ env, days, statuses,
                         <YAxis
                             domain={[0, max]}
                             ticks={[0, max / 2, max]}
+                            interval={0}
                             width={yAxisWidth}
                             axisLine={false}
                             tickLine={false}
@@ -139,7 +144,11 @@ export const MetricsChart: React.FC<MetricsChartProps> = ({ env, days, statuses,
                 </div>
                 {showLegend && (
                     <div className="flex justify-center [&>*]:min-w-0 [&>*]:justify-center">
-                        <ChartStaticLegend series={statuses.map((status) => ({ key: status, label: statusLabels[status], color: statusColors[status] }))} />
+                        <ChartStaticLegend
+                            series={statuses
+                                .filter((status) => days.some((day) => day.counts[status] > 0))
+                                .map((status) => ({ key: status, label: statusLabels[status], color: statusColors[status] }))}
+                        />
                     </div>
                 )}
             </div>
