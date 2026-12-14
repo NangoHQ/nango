@@ -102,7 +102,7 @@ const RowContext = React.createContext<{ interactive: boolean; selected: boolean
 
 /** Lifts the cell's controls and tooltip triggers above its TableRowLink. Not `[title]`: it is on most cell text, which must stay the link. */
 const tableRowLinkCellClassName =
-    'relative [&_:is(button,input,label,[role=switch],[role=checkbox],[data-state])]:relative [&_:is(button,input,label,[role=switch],[role=checkbox],[data-state])]:z-[1]';
+    'relative [&_:is(a:not([data-slot=table-row-link]),button,input,select,textarea,label,[role=button],[role=switch],[role=checkbox],[role=combobox],[data-state])]:relative [&_:is(a:not([data-slot=table-row-link]),button,input,select,textarea,label,[role=button],[role=switch],[role=checkbox],[role=combobox],[data-state])]:z-[1]';
 
 /** Goes in every cell of the row, on a cell with `tableRowLinkCellClassName`. */
 const TableRowLink: React.FC<{ href: string }> = ({ href }) => (
@@ -114,8 +114,8 @@ const TableRowLink: React.FC<{ href: string }> = ({ href }) => (
         className="absolute inset-0"
         onFocus={(event) => {
             // A mouse click focuses the link, which screen readers can't see, so the row it belongs to takes focus.
-            const row = event.currentTarget.parentElement?.closest<HTMLElement>('[tabindex]');
-            if (row) {
+            const row = event.currentTarget.closest('tr');
+            if (row?.hasAttribute('tabindex')) {
                 row.focus({ preventScroll: true });
             } else {
                 event.currentTarget.blur();
