@@ -551,6 +551,27 @@ describe(`GET ${route}`, () => {
             expect(res.json.error.code).toBe('invalid_query_params');
         });
 
+        it('accepts an empty integration or connection, which agent session tool calls have', async () => {
+            const { apiKey } = await seedAccount();
+            for (const filter of ['integration_id:', 'connection_id:']) {
+                const res = await api.fetch(route, {
+                    token: apiKey.secret,
+                    query: { env: 'dev', from: day0.toISOString(), to: end.toISOString(), metrics: ['proxy'], filter: { proxy: filter } } as any
+                });
+                expect(res.res.status).toBe(200);
+            }
+        });
+
+        it('rejects an empty value on any other dimension', async () => {
+            const { apiKey } = await seedAccount();
+            const res = await api.fetch(route, {
+                token: apiKey.secret,
+                query: { env: 'dev', from: day0.toISOString(), to: end.toISOString(), metrics: ['proxy'], filter: { proxy: 'environment_id:' } } as any
+            });
+            isError(res.json);
+            expect(res.res.status).toBe(400);
+        });
+
         it('filter + breakdown on DIFFERENT dims (counter) — series sum to the filtered total', async () => {
             const { apiKey } = await seedAccount();
             const res = await api.fetch(route, {
