@@ -256,16 +256,25 @@ describe('createConnectionTool', () => {
             });
         });
 
-        it('records a refused call for an integration outside the session', async () => {
+        it('records nothing when the call is refused', async () => {
             const publish = vi.spyOn(pubsub.publisher, 'publish').mockResolvedValue(Ok(undefined));
 
-            // The session only has notion and slack, so github is refused and its name is not recorded.
+            // The session only has notion and slack, so github is refused.
             await callCreateConnection({ integration: 'github' });
 
-            expect(publish).toHaveBeenCalledOnce();
-            const event = publish.mock.calls[0]?.[0];
-            expect(event?.type).toBe('usage.tool_calls');
-            expect(event?.payload).toMatchObject({ properties: { integrationId: '' } });
+            expect(publish).not.toHaveBeenCalled();
+        });
+
+        it('records nothing when the connect link could not be created', async () => {
+            const publish = vi.spyOn(pubsub.publisher, 'publish').mockResolvedValue(Ok(undefined));
+            vi.spyOn(connectionService, 'groupConnectionMatchesByIntegration').mockResolvedValue([]);
+            vi.spyOn(connectSessionService, 'createConnectSession').mockResolvedValue(
+                Err(new connectSessionService.CreateConnectSessionError({ code: 'session_creation_failed', message: 'nope' }))
+            );
+
+            await callCreateConnection({ integration: 'slack' });
+
+            expect(publish).not.toHaveBeenCalled();
         });
 
         it('records nothing when the arguments are invalid', async () => {
