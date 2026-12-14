@@ -25,8 +25,12 @@ const activityEvent = z.looseObject({
 // https://docs.x.com/x-api/webhooks/quickstart
 const route: WebhookHandler<unknown> = async (nango, headers, body, rawBody, query) => {
     const secret = nango.integration.oauth_client_secret;
+    if (!secret) {
+        return Err(new NangoError('webhook_invalid_secret'));
+    }
+
     const signature = headers['x-twitter-webhooks-signature-oauth2'];
-    if (!secret || !signature) {
+    if (!signature) {
         return Err(new NangoError('webhook_missing_signature'));
     }
 

@@ -221,8 +221,24 @@ describe('Twitter v2 public webhook ingress', () => {
         await expectNoForward();
     });
 
-    it('rejects a misconfigured integration without an OAuth client secret', async () => {
-        expect((await post(event(), { url: noSecretUrl })).status).toBe(401);
+    it.each(['GET', 'POST'])('reports a configuration error for %s without an OAuth client secret', async (method) => {
+        const query = `crc_token=${crcToken}&nonce=${nonce}`;
+        const response =
+            method === 'GET'
+                ? await fetch(`${noSecretUrl}?${query}`, { headers: { [signatureHeader]: sign(query) } })
+                : await post(event(), { url: noSecretUrl });
+        expect(response.status).toBe(400);
+        expect(await response.json()).toEqual({ error: 'Invalid webhook secret configuration' });
+        await expectNoForward();
+    });
+
+    it.each(['GET', 'POST'])('reports a missing signature for %s with a configured OAuth client secret', async (method) => {
+        const response =
+            method === 'GET'
+                ? await fetch(`${webhookUrl}?crc_token=${crcToken}&nonce=${nonce}`)
+                : await fetch(webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(event()) });
+        expect(response.status).toBe(401);
+        expect(await response.json()).toEqual({ error: 'Missing webhook signature' });
         await expectNoForward();
     });
 
