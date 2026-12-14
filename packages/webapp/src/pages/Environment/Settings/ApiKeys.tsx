@@ -38,7 +38,11 @@ const ListHead: React.FC<{ children: React.ReactNode }> = ({ children }) => (
     <TableHead className="h-7 px-3 type-label-xs font-normal uppercase text-text-muted">{children}</TableHead>
 );
 
-const ListCell: React.FC<{ children: React.ReactNode }> = ({ children }) => <TableCell className="px-3">{children}</TableCell>;
+const ListCell: React.FC<{ title?: string; rowLinkLabel?: string; children: React.ReactNode }> = ({ title, rowLinkLabel, children }) => (
+    <TableCell className="px-3" title={title} rowLinkLabel={rowLinkLabel}>
+        {children}
+    </TableCell>
+);
 
 function isFullAccess(scopes: string[]): boolean {
     return scopes.includes(FULL_ACCESS);
@@ -438,33 +442,16 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
                     </TableHeader>
                     <TableBody>
                         {apiKeys.map((key) => {
-                            const open = () => void navigate(settingsPath(env, 'api-keys', key.id));
                             return (
-                                <TableRow
-                                    key={key.id}
-                                    tabIndex={0}
-                                    className="group cursor-pointer"
-                                    onClick={open}
-                                    onKeyDown={(e) => {
-                                        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
-                                            e.preventDefault();
-                                            open();
-                                        }
-                                    }}
-                                >
-                                    <ListCell>
+                                <TableRow key={key.id} href={settingsPath(env, 'api-keys', key.id)} className="group">
+                                    <ListCell rowLinkLabel={key.display_name}>
                                         <span className="type-text-regular-xs text-text-default">{key.display_name}</span>
                                     </ListCell>
                                     <ListCell>
                                         <span className="inline-flex items-center gap-1 type-code-regular-xs text-text-secondary">
                                             …{key.secret.slice(-4)}
                                             {canReadSecret && (
-                                                // Copying must not also open the key.
-                                                <span
-                                                    className="opacity-0 group-focus-within:opacity-100 group-hover:opacity-100"
-                                                    onClick={(e) => e.stopPropagation()}
-                                                    onKeyDown={(e) => e.stopPropagation()}
-                                                >
+                                                <span className="opacity-0 group-focus-within:opacity-100 group-hover:opacity-100">
                                                     <CopyButton value={key.secret} aria-label={`Copy API key for ${key.display_name}`} />
                                                 </span>
                                             )}
@@ -473,18 +460,14 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
                                     <ListCell>
                                         <span className="type-text-regular-xs text-text-secondary">{accessLabel(renameLegacyScopes(key.scopes))}</span>
                                     </ListCell>
-                                    <ListCell>
-                                        <span className="type-code-regular-xs text-text-secondary" title={formatFullDate(key.created_at)}>
-                                            {formatShortDate(key.created_at)}
-                                        </span>
+                                    <ListCell title={formatFullDate(key.created_at)}>
+                                        <span className="type-code-regular-xs text-text-secondary">{formatShortDate(key.created_at)}</span>
                                     </ListCell>
-                                    <ListCell>
-                                        <span className="type-text-regular-xs text-text-secondary" title={formatFullDate(key.last_used_at)}>
-                                            {formatRelativeTime(key.last_used_at)}
-                                        </span>
+                                    <ListCell title={formatFullDate(key.last_used_at)}>
+                                        <span className="type-text-regular-xs text-text-secondary">{formatRelativeTime(key.last_used_at)}</span>
                                     </ListCell>
                                     <TableCell className="w-8 px-3">
-                                        <ArrowRight className="size-3.5 text-icon-default opacity-0 group-focus-visible:opacity-100 group-hover:opacity-100" />
+                                        <ArrowRight className="pointer-events-none size-3.5 text-icon-default opacity-0 group-focus-within:opacity-100 group-hover:opacity-100" />
                                     </TableCell>
                                 </TableRow>
                             );
