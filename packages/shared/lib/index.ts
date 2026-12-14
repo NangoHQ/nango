@@ -30,6 +30,7 @@ export * from './services/connections/credentials/refresh.js';
 export * from './services/sandbox-api-key.js';
 export * from './services/agentSessionResults.js';
 export * from './services/functions/index.js';
+export type { CallerDebounce, DebouncedExecution } from './clients/orchestrator.js';
 export * from './services/on-event-scripts.service.js';
 export * from './services/sync/sync.service.js';
 export * from './services/sync/job.service.js';

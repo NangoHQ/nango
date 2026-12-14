@@ -6,11 +6,11 @@ import { envs } from '../env.js';
 import { getOrchestrator } from '../utils/utils.js';
 
 import type { LogContextOrigin } from '@nangohq/logs';
-import type { NangoError } from '@nangohq/shared';
+import type { CallerDebounce, DebouncedExecution, NangoError } from '@nangohq/shared';
 import type { AsyncActionResponse, DBTeam, EnvironmentWithoutSecrets, FunctionSource, OperationActor, Result } from '@nangohq/types';
 import type { Span } from 'dd-trace';
 
-export type ActionExecutionSuccess = AsyncActionResponse | { data: unknown };
+export type ActionExecutionSuccess = AsyncActionResponse | { data: unknown } | { debounced: DebouncedExecution };
 
 export type ActionExecutionErrorCode = 'unknown_connection' | 'unknown_provider' | 'unknown_action' | 'disabled_action' | 'action_failed' | 'internal_error';
 
@@ -52,7 +52,8 @@ export async function executeAction({
     retryMax,
     span,
     actor,
-    logMeta
+    logMeta,
+    debounce
 }: {
     account: DBTeam;
     environment: EnvironmentWithoutSecrets;
@@ -66,6 +67,8 @@ export async function executeAction({
     actor?: OperationActor | undefined;
     /** Added to the operation's meta, next to the input. */
     logMeta?: Record<string, unknown> | undefined;
+    /** Only for synchronous actions without retries. Within the TTL, a call with the same key does not run the action and gets the outcome of the first call. */
+    debounce?: CallerDebounce | undefined;
 }): Promise<ActionExecution> {
     let logCtx: LogContextOrigin | undefined;
     let functionSource: FunctionSource | undefined;
@@ -114,7 +117,11 @@ export async function executeAction({
                 integration: { id: provider.id!, name: connection.provider_config_key, provider: provider.provider },
                 connection: { id: connection.id, name: connection.connection_id },
                 syncConfig: loggedSyncConfig,
-                meta: { ...logMeta, ...truncateJson({ input: envs.NANGO_LOG_FUNCTION_INPUT ? input : 'REDACTED' }) }
+                meta: {
+                    ...logMeta,
+                    ...(debounce && { dedup_key: debounce.key }),
+                    ...truncateJson({ input: envs.NANGO_LOG_FUNCTION_INPUT ? input : 'REDACTED' })
+                }
             }
         );
         logCtx.attachSpan(new OtlpSpan(logCtx.operation));
@@ -127,6 +134,7 @@ export async function executeAction({
             async: isAsync,
             retryMax,
             maxConcurrency: envs.ACTION_ENVIRONMENT_MAX_CONCURRENCY,
+            debounce,
             logCtx
         });
 
@@ -139,6 +147,12 @@ export async function executeAction({
                 functionVersion,
                 result: Err(new ActionExecutionError({ code: 'action_failed', message: actionResponse.error.message, nangoError: actionResponse.error }))
             };
+        }
+
+        if ('debounced' in actionResponse.value) {
+            void logCtx.warn('The action did not run because its dedup key was already used', { status: actionResponse.value.debounced.status });
+            await (actionResponse.value.debounced.status === 'succeeded' ? logCtx.success() : logCtx.failed());
+            return { logCtx, functionSource, functionVersion, result: Ok(actionResponse.value) };
         }
 
         void pubsub.publisher.publish({
