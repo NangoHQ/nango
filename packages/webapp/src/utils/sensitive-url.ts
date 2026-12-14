@@ -26,7 +26,7 @@ const SENSITIVE_PATH_PATTERNS = [
 
 // Signin carries tokens in ?next=/<token route>/<token>, raw or percent-encoded. The path
 // patterns above only see literal slashes, and a percent-encoded uuid has no jwt catch-all.
-const NEXT_PARAM_PATTERN = /(next=(?:%2F|\/)(?:signup|reset-password|verify-email)(?:%2F|\/))[^&#\s"';]+/gi;
+const NEXT_PARAM_PATTERN = /(next=(?:%2F|\/)(?:signup|reset-password|verify-email|claim)(?:%2F|\/))[^&#\s"';]+/gi;
 
 // No leading \b: a percent-encoded delimiter ends in a word char ('%2F'), which defeats it.
 const JWT_PATTERN = /eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]+/g;

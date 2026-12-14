@@ -98,6 +98,7 @@ describe('redactSensitiveText', () => {
     it('redacts non-jwt tokens from an encoded ?next= for every token route', () => {
         expect(redactSensitiveText(`/signin?next=%2Freset-password%2F${UUID}`)).toBe('/signin?next=%2Freset-password%2F[redacted]');
         expect(redactSensitiveText(`/signin?next=%2Fverify-email%2F${UUID}`)).toBe('/signin?next=%2Fverify-email%2F[redacted]');
+        expect(redactSensitiveText('/signin?next=%2Fclaim%2FXk3_q-9aZ&error=session_expired')).toBe('/signin?next=%2Fclaim%2F[redacted]&error=session_expired');
     });
 
     it('redacts a jwt anywhere, whatever the surrounding shape', () => {

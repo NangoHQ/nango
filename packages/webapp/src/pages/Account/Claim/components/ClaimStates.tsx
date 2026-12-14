@@ -158,16 +158,22 @@ export const CheckYourEmail: React.FC<{ uuid: string; email: string }> = ({ uuid
     );
 };
 
-const claimErrorDescriptions: Record<string, string> = {
-    disposable_email: 'Google signed you in with a temporary email address. Open your claim link again and use a permanent one.',
-    claim_session_expired: 'Your sign-in with Google took too long or happened in another browser. Open your claim link again to retry.'
-};
+function claimFailedDescription(code: string | null): string {
+    switch (code) {
+        case 'disposable_email':
+            return 'Google signed you in with a temporary email address. Open your claim link again and use a permanent one.';
+        case 'claim_session_expired':
+            return 'Your sign-in with Google took too long or happened in another browser. Open your claim link again to retry.';
+        default:
+            return 'Open your claim link again to retry. If it keeps failing, contact support.';
+    }
+}
 
 export const ClaimFailed: React.FC<{ code: string | null }> = ({ code }) => (
     <ClaimState
         icon={<TriangleAlert />}
         title="We couldn't claim the account"
-        description={(code && claimErrorDescriptions[code]) || 'Open your claim link again to retry. If it keeps failing, contact support.'}
+        description={claimFailedDescription(code)}
         actions={
             <Button variant="outline" onClick={openSupportChat}>
                 Contact support
