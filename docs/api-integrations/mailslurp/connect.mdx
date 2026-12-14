@@ -1,0 +1,39 @@
+---
+title: 'MailSlurp - How do I link my account?'
+sidebarTitle: 'MailSlurp'
+---
+
+## Overview
+
+To authenticate with MailSlurp, you need:
+
+1. **API Key** - A MailSlurp API key that lets Nango call the MailSlurp API on behalf of your account.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A MailSlurp account. The free plan includes API access; you can [sign up](https://app.mailslurp.com/sign-up/) without a credit card.
+
+### Step 1: Create an API key
+
+1. Log in to [MailSlurp](https://app.mailslurp.com/login/). In the left sidebar under **Manage**, click **Developers**, then click **API keys**.
+
+<img src="/api-integrations/mailslurp/developers_api_keys_nav.png" alt="Developers menu in the MailSlurp sidebar with API keys selected"/>
+
+2. Click **Create key**.
+3. Enter a name for the key (for example, `nango`). Leave **Configure permissions** closed to give the key full access, or select only the permissions your integration needs. Click **Create**.
+
+<img src="/api-integrations/mailslurp/new_api_key_form.png" alt="New API key form in MailSlurp with a name field and Configure permissions"/>
+
+4. Click **Copy** to copy the key, which starts with `sk_`. It is shown only once, so store it somewhere safe, then click **Done**.
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with MailSlurp.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/mailslurp/form.png" alt="MailSlurp connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to MailSlurp.

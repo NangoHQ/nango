@@ -76,8 +76,11 @@ describe('ConcurrencySampler', () => {
         const sampler = new ConcurrencySampler({ scheduler, tickIntervalMs: 1000, queryTimeoutMs: 1000, onError: () => {} });
         await sampler.run();
 
-        const calls = distribution.mock.calls.filter((call) => call[0] === metrics.Types.ORCH_CONCURRENCY_ACTIVE);
-        expect(calls.sort((a, b) => Number(a[2]?.['environmentId']) - Number(b[2]?.['environmentId']))).toEqual([
+        // Apply the default dimension policy, so environmentId only survives if it is always sent.
+        const calls = distribution.mock.calls
+            .filter((call) => call[0] === metrics.Types.ORCH_CONCURRENCY_ACTIVE)
+            .map(([name, value, dimensions]) => [name, value, metrics.applyDimensionPolicy(dimensions)] as const);
+        expect(calls.sort((a, b) => Number(a[2]['environmentId']) - Number(b[2]['environmentId']))).toEqual([
             [metrics.Types.ORCH_CONCURRENCY_ACTIVE, 3, { environmentId: env1 }],
             [metrics.Types.ORCH_CONCURRENCY_ACTIVE, 1, { environmentId: env2 }]
         ]);

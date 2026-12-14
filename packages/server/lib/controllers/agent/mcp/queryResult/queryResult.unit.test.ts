@@ -94,13 +94,15 @@ describe('nango_query_result', () => {
         await vi.waitFor(() => expect(upsert).toHaveBeenCalled());
     });
 
-    it('stores a large output as a new result on the same connection, so the agent can query it in turn', async () => {
-        const output = Array.from({ length: 50 }, (_, i) => ({ id: `msg_${i}`, body: 'x'.repeat(500) }));
+    it.each([
+        ['a list', Array.from({ length: 50 }, (_, i) => ({ id: `msg_${i}`, body: 'x'.repeat(500) }))],
+        ['one long string', 'x'.repeat(envs.AGENT_SESSION_RESULT_INLINE_MAX_BYTES * 2)]
+    ])('returns an output over the inline limit in full when it is %s, and stores it on the same connection', async (_, output) => {
         invokeFunction.mockResolvedValue(Ok({ data: output }));
 
         const result = (await query()).unwrap() as { result_id: string };
 
-        expect(result).toMatchObject({ truncated: true, shape: expect.any(String), hint: expect.stringContaining('nango_query_result') });
+        expect(result).toEqual({ result_id: expect.any(String), truncated: false, data: output });
         expect(result.result_id).not.toBe(RESULT_ID);
         expect(decodeResultId(result.result_id)).toMatchObject({ integrationId: 'gmail' });
         expect(upsert).toHaveBeenCalledWith(expect.objectContaining({ connectionId: 10, model: '_nango_agent_session_session-1' }));

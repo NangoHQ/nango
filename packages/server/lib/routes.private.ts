@@ -3,7 +3,7 @@ import cors from 'cors';
 import express from 'express';
 import passport from 'passport';
 
-import { flagHasAuth, flagHasManagedAuth, flagHasUsage, isBasicAuthEnabled, isCloud, isEnterprise, isTest } from '@nangohq/utils';
+import { flagHasAuth, flagHasManagedAuth, flagHasUsage, isBasicAuthEnabled, isCloud, isEnterprise, isProd, isTest } from '@nangohq/utils';
 
 import { can } from './authz/middleware.js';
 import { setupAuth } from './clients/auth.client.js';
@@ -136,6 +136,7 @@ import { patchTeamUser } from './controllers/v1/team/users/patchTeamUser.js';
 import { getUser } from './controllers/v1/user/getUser.js';
 import { putUserPassword } from './controllers/v1/user/password/putPassword.js';
 import { patchUser } from './controllers/v1/user/patchUser.js';
+import { envs } from './env.js';
 import authMiddleware from './middleware/access.middleware.js';
 import { agentPlaygroundRateLimit } from './middleware/agentPlaygroundRateLimit.middleware.js';
 import {
@@ -212,6 +213,9 @@ let webAuth: RequestHandler[] = flagHasAuth
 
 // For integration test, we want to bypass session auth
 if (isTest) {
+    if (isCloud || isEnterprise || isProd || envs.NANGO_CLOUD || envs.NANGO_ENTERPRISE) {
+        throw new Error('Refusing to start: the test auth bypass is enabled (VITEST=true) on a cloud, enterprise or production deployment');
+    }
     webAuth = [authMiddleware.testAuth.bind(authMiddleware), rateLimiterMiddleware];
 }
 
@@ -317,7 +321,7 @@ web.route('/environments').post(webAuth, auditEnvironmentCreated, can('account:e
 web.route('/environments/').patch(webAuth, auditEnvironmentUpdated, can('environment:settings:update'), patchEnvironment);
 web.route('/environments/').delete(webAuth, auditEnvironmentDeleted, can('environment:delete'), deleteEnvironment);
 web.route('/environments/current').get(webAuth, can('environment:settings:read'), getEnvironment);
-web.route('/environments/webhook').patch(webAuth, auditEnvironmentWebhooksUpdated, can('environment:webhooks:update'), patchWebhook);
+web.route('/environments/webhook').patch(webAuth, auditEnvironmentWebhooksUpdated, can('environment:settings:update'), patchWebhook);
 web.route('/environments/variables').post(webAuth, auditEnvironmentVariablesChanged, can('environment:variables:update'), postEnvironmentVariables);
 
 // API Key management
