@@ -22,19 +22,12 @@ export const createConnectionTool = makeAgentSessionMcpTool({
     },
     async handler({ args, account, environment, plan, session }) {
         const integrationId = args.integration;
-        const integration = Object.hasOwn(session.compiledToolset, integrationId) ? session.compiledToolset[integrationId] : undefined;
 
         const track = (errorCode?: string) => {
             trackAgentSessionToolCall({ metaTool: 'nango_create_connection', session, integrationId, ...(errorCode ? { errorCode } : {}) });
-            publishToolCallUsage({
-                account,
-                environment,
-                toolName: 'nango_create_connection',
-                integrationId: integration ? integrationId : undefined,
-                connectionId: ''
-            });
         };
 
+        const integration = Object.hasOwn(session.compiledToolset, integrationId) ? session.compiledToolset[integrationId] : undefined;
         if (!integration) {
             track('unknown_integration');
             return Err(
@@ -107,6 +100,14 @@ export const createConnectionTool = makeAgentSessionMcpTool({
             }
 
             track();
+
+            publishToolCallUsage({
+                account,
+                environment,
+                toolName: 'nango_create_connection',
+                integrationId,
+                connectionId: ''
+            });
 
             return Ok({
                 guidance: `Give this link to the user and wait. They open it and authorise ${integration.provider}, which is something only they can do. Once they say they are done, call the tool you wanted and it will run on the ${existing ? 'reauthorised' : 'new'} connection.`,
