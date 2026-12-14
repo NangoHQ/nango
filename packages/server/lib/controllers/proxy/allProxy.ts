@@ -68,16 +68,11 @@ export function shouldForwardResponseHeader(header: string, value: unknown, opti
     return !PROXY_RESPONSE_HEADER_DENYLIST.has(lowered) && !lowered.startsWith('access-control-');
 }
 
-// A non-ASCII Content-Disposition (e.g. a UTF-8 filename) makes AWS ALB answer the client with an empty 502
 function toForwardedHeaderValue(header: string, value: ForwardableHeaderValue): ForwardableHeaderValue {
     if (header.toLowerCase() !== 'content-disposition' || typeof value !== 'string') {
         return value;
     }
-    const sanitized = sanitizeContentDisposition(value);
-    if (sanitized !== value) {
-        logger.warning('Rewrote non-ASCII provider Content-Disposition header');
-    }
-    return sanitized;
+    return sanitizeContentDisposition(value);
 }
 
 export function filterProxyResponseHeaders(headers: Record<string, unknown> | object, options?: { allowContentLength?: boolean }): OutgoingHttpHeaders {

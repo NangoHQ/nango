@@ -494,8 +494,7 @@ describe('proxy error responses', () => {
 });
 /* eslint-enable @typescript-eslint/unbound-method */
 
-// End to end over real sockets: the upstream writes raw UTF-8 bytes in a header, Node reads them as latin1,
-// and the bytes the client receives must be ASCII-only (AWS ALB answers with an empty 502 otherwise).
+// Over real sockets: an upstream sending UTF-8 header bytes must reach the client as ASCII only
 describe('non-ASCII Content-Disposition over the wire', () => {
     const servers: net.Server[] = [];
 
