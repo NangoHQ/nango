@@ -26,9 +26,9 @@ const route: WebhookHandler<SupabaseWebhookPayload> = async (nango, headers, bod
     }
 
     const connection = await nango.getConnectionForWebhook(connectionId);
-    const routed = await connectionsToRoute({ nango, connections: connection ? [connection] : [], headers, query, unverified: MISSING_SECRET });
+    const routed = await connectionsToRoute({ nango, connections: connection ? [connection] : [], headers, unverified: MISSING_SECRET });
     if (routed.length === 0) {
-        return rejectUnverifiedWebhook(headers, query);
+        return rejectUnverifiedWebhook(headers);
     }
 
     const response = await nango.executeScriptForWebhooks({
