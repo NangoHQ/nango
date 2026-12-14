@@ -15,7 +15,10 @@ export const BREAKDOWN_DIMENSIONS = {
     function_compute_gbms: ['integration_id', 'connection_id', 'function_name', 'function_type', 'success', 'environment_id'],
     function_duration_seconds: ['integration_id', 'connection_id', 'function_name', 'function_type', 'success', 'environment_id'],
     function_logs: ['integration_id', 'connection_id', 'function_name', 'function_type', 'success', 'environment_id'],
-    data_transfer: ['environment_id', 'integration_id', 'connection_id', 'source']
+    data_transfer: ['environment_id', 'integration_id', 'connection_id', 'source'],
+    tool_calls: ['integration_id', 'connection_id', 'function_name', 'function_type', 'success', 'environment_id'],
+    sync_duration_seconds: ['integration_id', 'connection_id', 'function_name', 'function_type', 'success', 'environment_id'],
+    sync_data_transfer: ['environment_id', 'integration_id', 'connection_id', 'source']
 } as const satisfies { [M in UsageMetric]: readonly BreakdownDimensions[M][] };
 
 /** Union of every breakdown dimension across all metrics. */
@@ -52,7 +55,10 @@ export function formatDimensionValue(dimension: AnyBreakdownDimension, value: st
         if (value === 'true') return 'Success';
         if (value === 'false') return 'Failed';
     }
+    if (value === '' && dimension === 'integration_id') return 'No integration';
+    if (value === '' && dimension === 'connection_id') return 'No connection';
     if (dimension === 'function_type' && value === 'action') return 'tool';
+    if (dimension === 'function_type' && value === 'agent_session') return 'agent session';
     return value;
 }
 
