@@ -100,9 +100,7 @@ const RowContext = React.createContext<{ interactive: boolean; selected: boolean
     href: undefined
 });
 
-/** Lifts the cell's controls and tooltip triggers above its TableRowLink. Not `[title]`: it is on most cell text, which must stay the link. */
-const tableRowLinkCellClassName =
-    'relative [&_:is(a:not([data-slot=table-row-link]),button,input,select,textarea,label,[role=button],[role=switch],[role=checkbox],[role=combobox],[data-state])]:relative [&_:is(a:not([data-slot=table-row-link]),button,input,select,textarea,label,[role=button],[role=switch],[role=checkbox],[role=combobox],[data-state])]:z-[1]';
+const tableRowLinkCellClassName = 'table-row-link-cell';
 
 /** Goes in every cell of the row, on a cell with `tableRowLinkCellClassName`. */
 const TableRowLink: React.FC<{ href: string }> = ({ href }) => (
