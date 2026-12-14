@@ -1,0 +1,43 @@
+---
+title: 'Xodo Sign (eversign) - How do I link my account?'
+sidebarTitle: 'Xodo Sign (eversign)'
+---
+
+## Overview
+
+To authenticate with Xodo Sign, you need:
+
+1. **API Access Key** - the API access key of your Xodo Sign account.
+2. **Business ID** - the ID of the Xodo Sign business to work with.
+
+This guide shows you how to get them.
+
+### Prerequisites
+
+- A Xodo Sign account. If you don't have one, [sign up for the free API Sandbox plan](https://app.eversign.com/api/signup): no credit card is required.
+
+### Step 1: Copy your API access key
+
+1. [Log in](https://app.eversign.com/login) to Xodo Sign and click **Developer** in the left sidebar.
+
+<img src="/api-integrations/eversign/open_developer_menu.png" alt="Xodo Sign dashboard with Developer highlighted in the left sidebar"/>
+
+2. Under **API Usage & Access**, click the copy button next to **API Access Key**.
+
+<img src="/api-integrations/eversign/copy_api_access_key.png" alt="Xodo Sign API Dashboard with the copy button next to the API Access Key highlighted"/>
+
+### Step 2: Copy your Business ID
+
+On the same **Developer** page, copy the number shown under **Business ID**.
+
+<img src="/api-integrations/eversign/business_id.png" alt="Xodo Sign API Dashboard with the Business ID highlighted"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Xodo Sign.
+2. Enter your Business ID in the **Business ID** field and your API access key in the **API Access Key** field.
+3. Click **Connect**. Nango checks the key with Xodo Sign and rejects it if it is wrong.
+
+<img src="/api-integrations/eversign/form.png" alt="Nango Connect UI form with the Business ID and API Access Key fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to Xodo Sign.
