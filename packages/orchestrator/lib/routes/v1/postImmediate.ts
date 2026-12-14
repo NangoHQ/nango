@@ -1,13 +1,13 @@
 import * as z from 'zod';
 
-import { isDuplicateTaskNameError, isTaskCapExceededError } from '@nangohq/scheduler';
+import { defaultSchedulerConfig, isDuplicateTaskNameError, isTaskCapExceededError } from '@nangohq/scheduler';
 import { metrics, validateRequest } from '@nangohq/utils';
 
 import { actionArgsSchema, functionArgsSchema, onEventArgsSchema, syncAbortArgsSchema, syncArgsSchema, webhookArgsSchema } from '../../clients/validate.js';
 
 import type { TaskType } from '../../types.js';
 import type { SlidingWindowRateLimiter } from '@nangohq/kvstore';
-import type { Scheduler } from '@nangohq/scheduler';
+import type { Scheduler, TaskDebounceOptions } from '@nangohq/scheduler';
 import type { ApiError, Endpoint } from '@nangohq/types';
 import type { EndpointRequest, EndpointResponse, Route, RouteHandler } from '@nangohq/utils';
 import type { JsonObject } from 'type-fest';
@@ -46,32 +46,51 @@ export const immediateTaskSchema = z
     })
     .strict();
 
+const debouncedImmediateTaskSchema = immediateTaskSchema
+    .extend({
+        debounce: z
+            .object({
+                // Printable ASCII, so the length in characters is the length in bytes that the key column indexes.
+                key: z
+                    .string()
+                    .min(1)
+                    .max(1024)
+                    .regex(/^[\x20-\x7E]+$/),
+                ttlMs: z.number().int().positive().max(defaultSchedulerConfig.limits.debounceKeyMaxTtlMs)
+            })
+            .strict()
+            .optional()
+    })
+    .refine((task) => !task.debounce || task.retry.max <= 0, { path: ['debounce'], message: 'Debounce is not supported for tasks with retries' });
+
+export interface ImmediateTaskBody {
+    name: string;
+    ownerKey?: string;
+    rateLimitKey?: string | undefined;
+    group: {
+        key: string;
+        maxConcurrency: number;
+    };
+    retry: {
+        count: number;
+        max: number;
+    };
+    timeoutSettingsInSecs: {
+        createdToStarted: number;
+        startedToCompleted: number;
+        heartbeat: number;
+    };
+    args: JsonObject & { type: TaskType };
+}
+
 export type PostImmediate = Endpoint<{
     Method: typeof method;
     Path: typeof path;
-    Body: {
-        name: string;
-        ownerKey?: string;
-        rateLimitKey?: string | undefined;
-        group: {
-            key: string;
-            maxConcurrency: number;
-        };
-        retry: {
-            count: number;
-            max: number;
-        };
-        timeoutSettingsInSecs: {
-            createdToStarted: number;
-            startedToCompleted: number;
-            heartbeat: number;
-        };
-        args: JsonObject & { type: TaskType };
-    };
+    Body: ImmediateTaskBody & { debounce?: TaskDebounceOptions | undefined };
     Error:
         | ApiError<'immediate_failed' | 'duplicate_task_name' | 'task_cap_exceeded' | 'invalid_request'>
         | ApiError<'rate_limit_exceeded', undefined, RateLimitPayload>;
-    Success: ImmediateSuccess;
+    Success: ImmediateSuccess & { debounced: boolean };
 }>;
 
 const validate = validateRequest<PostImmediate>({
@@ -84,7 +103,7 @@ const validate = validateRequest<PostImmediate>({
                     return { ...rest, group: { key: groupKey, maxConcurrency: 0 } };
                 }
                 return o;
-            }, immediateTaskSchema)
+            }, debouncedImmediateTaskSchema)
             .parse(data);
     }
 });
@@ -108,18 +127,22 @@ const handler = (scheduler: Scheduler, rateLimiter: SlidingWindowRateLimiter) =>
             }
         }
 
-        const scheduled = await scheduler.immediate({
-            name: res.locals.parsedBody.name,
-            payload: res.locals.parsedBody.args,
-            groupKey: res.locals.parsedBody.group.key,
-            groupMaxConcurrency: res.locals.parsedBody.group.maxConcurrency,
-            retryMax: res.locals.parsedBody.retry.max,
-            retryCount: res.locals.parsedBody.retry.count,
-            ownerKey: res.locals.parsedBody.ownerKey || null,
-            createdToStartedTimeoutSecs: res.locals.parsedBody.timeoutSettingsInSecs.createdToStarted,
-            startedToCompletedTimeoutSecs: res.locals.parsedBody.timeoutSettingsInSecs.startedToCompleted,
-            heartbeatTimeoutSecs: res.locals.parsedBody.timeoutSettingsInSecs.heartbeat
-        });
+        const { debounce } = res.locals.parsedBody;
+        const scheduled = await scheduler.immediate(
+            {
+                name: res.locals.parsedBody.name,
+                payload: res.locals.parsedBody.args,
+                groupKey: res.locals.parsedBody.group.key,
+                groupMaxConcurrency: res.locals.parsedBody.group.maxConcurrency,
+                retryMax: res.locals.parsedBody.retry.max,
+                retryCount: res.locals.parsedBody.retry.count,
+                ownerKey: res.locals.parsedBody.ownerKey || null,
+                createdToStartedTimeoutSecs: res.locals.parsedBody.timeoutSettingsInSecs.createdToStarted,
+                startedToCompletedTimeoutSecs: res.locals.parsedBody.timeoutSettingsInSecs.startedToCompleted,
+                heartbeatTimeoutSecs: res.locals.parsedBody.timeoutSettingsInSecs.heartbeat
+            },
+            { debounce }
+        );
         if (scheduled.isErr()) {
             if (isTaskCapExceededError(scheduled.error)) {
                 res.status(429).json({ error: { code: 'task_cap_exceeded', message: scheduled.error.message } });
@@ -139,7 +162,10 @@ const handler = (scheduler: Scheduler, rateLimiter: SlidingWindowRateLimiter) =>
             res.status(500).json({ error: { code: 'immediate_failed', message: scheduled.error.message } });
             return;
         }
-        res.status(200).json({ taskId: scheduled.value.task.id, retryKey: scheduled.value.task.retryKey! });
+        if (scheduled.value.debounced) {
+            metrics.increment(metrics.Types.ORCH_TASKS_DEBOUNCED, 1, { primitive: res.locals.parsedBody.args.type });
+        }
+        res.status(200).json({ taskId: scheduled.value.task.id, retryKey: scheduled.value.task.retryKey!, debounced: scheduled.value.debounced });
         return;
     };
 };
