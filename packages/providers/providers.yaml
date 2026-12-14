@@ -21701,6 +21701,7 @@ goody:
 
 google-classroom:
     display_name: Google Classroom
+    nango_managed_app: true
     categories:
         - productivity
     alias: google
@@ -51894,7 +51895,7 @@ zoho-people:
 
 zoho-recruit:
     display_name: Zoho Recruit
-    nango_managed_app: false
+    nango_managed_app: true
     alias: zoho
     categories:
         - ats
