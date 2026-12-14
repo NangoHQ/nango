@@ -31,8 +31,11 @@ export function sanitizeContentDisposition(value: string): string {
         return percentEncodeUnsafe(decodeLatin1AsUtf8(value));
     }
 
+    // The library decodes filename* (and prefers it), so only a plain filename still holds raw latin1 bytes.
+    // Re-decoding an already-decoded filename* would turn a real name like "Â£.pdf" into "£.pdf".
+    const source = hasExtendedFilename(value) ? filename : decodeLatin1AsUtf8(filename);
     // The library keeps only the part after the last `/` or `\`; replace them instead of losing the start of the name
-    const decoded = decodeLatin1AsUtf8(filename).replace(/[/\\]/g, '_');
+    const decoded = source.replace(/[/\\]/g, '_');
     // The library's default fallback keeps latin1 characters such as "ã", which are still unsafe on the wire
     return percentEncodeUnsafe(contentDisposition(decoded, { type: parsed.type, fallback: asciiFallback(decoded) }));
 }
@@ -48,6 +51,11 @@ function decodeLatin1AsUtf8(value: string): string {
     }
     const decoded = Buffer.from(value, 'latin1').toString('utf8');
     return decoded.includes('\uFFFD') ? value : decoded;
+}
+
+/** Whether the header has a `filename*` parameter. Quoted strings are blanked first so a quoted filename can't match. */
+function hasExtendedFilename(value: string): boolean {
+    return /;\s*filename\*\s*=/i.test(value.replace(/"(?:[^"\\]|\\.)*"/g, '""'));
 }
 
 /** "São Paulo.pdf" -> "Sao Paulo.pdf"; characters with no ASCII form, and `"` and `\`, become `_`. */

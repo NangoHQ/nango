@@ -548,6 +548,8 @@ describe('non-ASCII Content-Disposition over the wire', () => {
                         complete: vi.fn().mockResolvedValue(undefined)
                     }
                 });
+            }).on('error', (err) => {
+                res.status(502).send(`upstream error: ${err.message}`);
             });
         });
         const nangoPort = await listen(http.createServer((req, res) => void app(req, res)));

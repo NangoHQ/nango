@@ -71,6 +71,16 @@ describe('sanitizeContentDisposition', () => {
         );
     });
 
+    it('does not re-decode an existing filename* that looks like UTF-8 mojibake', () => {
+        // filename* decodes to "Â£.pdf", whose latin1 bytes happen to be valid UTF-8 for "£"
+        expect(sanitizeContentDisposition(asReceived(`attachment; filename="£.pdf"; filename*=UTF-8''%C3%82%C2%A3.pdf`))).toBe(
+            `attachment; filename="A_.pdf"; filename*=UTF-8''%C3%82%C2%A3.pdf`
+        );
+        expect(sanitizeContentDisposition(asReceived(`attachment; filename*=UTF-8''%C3%83%C2%A9.pdf; filename="é.pdf"`))).toBe(
+            `attachment; filename="A_.pdf"; filename*=UTF-8''%C3%83%C2%A9.pdf`
+        );
+    });
+
     it('keeps real latin1 bytes as latin1 text', () => {
         // The provider really sent latin1: 0xE9 alone is not valid UTF-8
         expect(sanitizeContentDisposition('attachment; filename="caf\xe9.pdf"')).toBe(`attachment; filename="cafe.pdf"; filename*=UTF-8''caf%C3%A9.pdf`);
