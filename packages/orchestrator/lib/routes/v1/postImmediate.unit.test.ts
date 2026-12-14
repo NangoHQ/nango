@@ -15,8 +15,8 @@ import type { Server } from 'node:http';
 import type { MockInstance } from 'vitest';
 
 const immediate = vi.fn(
-    (props: { name: string }): Promise<Result<{ id: string; retryKey: string }>> =>
-        Promise.resolve(Ok({ id: `task-${props.name}`, retryKey: `retry-${props.name}` }))
+    (props: { name: string }): Promise<Result<{ task: { id: string; retryKey: string }; debounced: boolean }>> =>
+        Promise.resolve(Ok({ task: { id: `task-${props.name}`, retryKey: `retry-${props.name}` }, debounced: false }))
 );
 const immediateBatch = vi.fn((propsList: { name: string }[]) =>
     Promise.resolve(
