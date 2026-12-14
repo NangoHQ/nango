@@ -2520,8 +2520,10 @@
       },
       {
         "tab": "Support",
-        "icon": "slack",
-        "href": "https://nango.dev/slack"
+        "icon": "life-ring",
+        "pages": [
+          "support"
+        ]
       }
     ]
   },
