@@ -17,7 +17,7 @@ import { track } from '../../../utils/analytics';
 import { APIError, apiFetch } from '../../../utils/api';
 import { globalEnv } from '../../../utils/env';
 import { defaultLogsTimeRange, expandLogsTypes } from '../../../utils/logs';
-import { resolveTimeRange, retentionStart, serializeTimeRange } from '../../../utils/timeRange';
+import { freeze, resolveTimeRange, retentionStart, serializeTimeRange, timeRangeToParams } from '../../../utils/timeRange';
 import { computeLogsGridTemplate } from '../column-sizing';
 import { defaultLimit, LOGS_DOCS_URL, refreshInterval, STATUS_PAGE_URL } from '../constants';
 import { useLogsFilterReset, useLogsFilters, useLogsTimeRange } from '../filters';
@@ -687,6 +687,9 @@ const OperationsBody: React.FC<{
     const tabStopId = tabStopOperationId && renderedIds.includes(tabStopOperationId) ? tabStopOperationId : firstVisible && operations[firstVisible.index]?.id;
 
     const queryParamHref = useQueryParamHref();
+    const { range } = useLogsTimeRange();
+    // A relative range would shift by the time the link is opened, and the operation could fall out of the list.
+    const frozenRange = timeRangeToParams(freeze(range));
 
     return (
         <TableBody height={rowVirtualizer.getTotalSize()}>
@@ -706,7 +709,7 @@ const OperationsBody: React.FC<{
                         interactive
                         selected={operation.id === selectedOperationId}
                         flash={flashIds.has(operation.id)}
-                        href={queryParamHref({ operationId: operation.id })}
+                        href={queryParamHref({ ...frozenRange, operationId: operation.id })}
                         onClick={() => onSelectOperation(operation.id !== selectedOperationId, operation.id)}
                     >
                         {columns.map((column) => (

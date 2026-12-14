@@ -2,15 +2,19 @@ import { useOptimisticSearchParams } from 'nuqs/adapters/react-router/v6';
 import { useCallback } from 'react';
 import { useLocation } from 'react-router-dom';
 
-export function useQueryParamHref(): (params: Record<string, string>) => string {
+export function useQueryParamHref(): (params: Record<string, string | number | boolean | null>) => string {
     const { pathname } = useLocation();
     // Not useLocation's search: nuqs's shallow updates never reach React Router.
     const searchParams = useOptimisticSearchParams();
     return useCallback(
-        (params: Record<string, string>) => {
+        (params: Record<string, string | number | boolean | null>) => {
             const next = new URLSearchParams(searchParams);
             for (const [key, value] of Object.entries(params)) {
-                next.set(key, value);
+                if (value === null) {
+                    next.delete(key);
+                } else {
+                    next.set(key, String(value));
+                }
             }
             return `${pathname}?${next.toString()}`;
         },
