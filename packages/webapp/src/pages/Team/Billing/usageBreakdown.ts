@@ -70,13 +70,16 @@ export function formatDimensionValue(dimension: AnyBreakdownDimension, value: st
  */
 export function parseFilterParam(raw: string, allowed: readonly AnyBreakdownDimension[]): { dimension: AnyBreakdownDimension; value: string } | null {
     const colon = raw.indexOf(':');
-    const hasDimensionAndValue = colon > 0 && colon < raw.length - 1;
-    if (!hasDimensionAndValue) return null;
+    if (colon < 1) return null;
 
     const dimension = raw.slice(0, colon) as AnyBreakdownDimension;
     if (!allowed.includes(dimension)) return null;
 
-    return { dimension, value: raw.slice(colon + 1) };
+    const value = raw.slice(colon + 1);
+    const allowsEmpty = dimension === 'integration_id' || dimension === 'connection_id';
+    if (value === '' && !allowsEmpty) return null;
+
+    return { dimension, value };
 }
 
 /**

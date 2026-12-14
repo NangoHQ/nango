@@ -45,18 +45,21 @@ const breakdownSchema = z.object(breakdownFields).strict().optional();
 // Typed dimensions (`environment_id: Int64`, `success: Bool`) get their
 // value validated here so unparseable inputs surface as 400 instead of
 // bubbling to a 500 when CH rejects the parameter binding downstream.
+// Tool calls from agent sessions have no integration or connection, stored as ''.
+const DIMS_WITH_EMPTY_VALUE = new Set(['integration_id', 'connection_id']);
+
 const parseFilter = (allowedDims: readonly string[]) =>
     z
         .string()
         .min(1)
         .transform((s, ctx) => {
             const colon = s.indexOf(':');
-            if (colon < 1 || colon === s.length - 1) {
+            const dimension = s.slice(0, colon);
+            const value = s.slice(colon + 1);
+            if (colon < 1 || (value === '' && !DIMS_WITH_EMPTY_VALUE.has(dimension))) {
                 ctx.addIssue({ code: 'custom', message: 'expected "<dim>:<value>"' });
                 return z.NEVER;
             }
-            const dimension = s.slice(0, colon);
-            const value = s.slice(colon + 1);
             if (!allowedDims.includes(dimension)) {
                 ctx.addIssue({ code: 'custom', message: `invalid dimension "${dimension}" for this metric` });
                 return z.NEVER;

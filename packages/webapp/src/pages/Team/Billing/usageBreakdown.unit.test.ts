@@ -96,6 +96,11 @@ describe('parseFilterParam', () => {
         expect(parseFilterParam('success:', allowed)).toBeNull(); // empty value
     });
 
+    it('keeps an empty integration or connection, which tool calls from agent sessions have', () => {
+        expect(parseFilterParam('integration_id:', allowed)).toEqual({ dimension: 'integration_id', value: '' });
+        expect(parseFilterParam('connection_id:', allowed)).toEqual({ dimension: 'connection_id', value: '' });
+    });
+
     it('returns null for a dimension the metric does not support', () => {
         // function_executions has no `model` dimension — e.g. a stale deep-link.
         expect(parseFilterParam('model:gpt-4o', allowed)).toBeNull();
