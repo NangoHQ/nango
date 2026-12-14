@@ -181,6 +181,14 @@ export function formatCount(value: number): string {
     return value.toLocaleString('en-US');
 }
 
+export function unitFor(value: number, unit: string): string {
+    return value === 1 ? unit.replace(/s$/, '') : unit;
+}
+
+export function formatCountWithUnit(value: number, unit: string): string {
+    return `${formatCount(value)} ${unitFor(value, unit)}`;
+}
+
 export function formatFailureRate(summary: MetricsSummary): string {
     if (summary.finished === 0) {
         return '–';

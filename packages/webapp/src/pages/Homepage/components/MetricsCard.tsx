@@ -4,7 +4,18 @@ import { Link } from 'react-router-dom';
 import { TooltipIconButton } from '@/components/patterns/TooltipIconButton';
 import { getLogsUrl } from '@/utils/logs';
 import { cn } from '@/utils/utils';
-import { failureStates, formatCount, formatDay, formatFailureLabel, formatFailureRate, formatSuccessRate, metricsDays, visibleStatuses } from '../metrics';
+import {
+    failureStates,
+    formatCount,
+    formatCountWithUnit,
+    formatDay,
+    formatFailureLabel,
+    formatFailureRate,
+    formatSuccessRate,
+    metricsDays,
+    unitFor,
+    visibleStatuses
+} from '../metrics';
 import { MetricsChart } from './MetricsChart';
 import { StatTile } from './StatTile';
 
@@ -30,6 +41,7 @@ export const MetricsCard: React.FC<MetricsCardProps> = ({ env, feature, days, su
     const rangeUrl = (states?: string) => getLogsUrl({ env, types: feature.logsType, states, from: range.from, to: range.to });
     const busiest = summary.busiestDay;
     const compact = view === 'compact';
+    const dailyAverage = Math.round(summary.total / metricsDays);
 
     return (
         <section className="flex min-w-0 flex-col rounded-ds-sm border border-border-muted bg-surface-panel" aria-label={feature.title}>
@@ -92,12 +104,12 @@ export const MetricsCard: React.FC<MetricsCardProps> = ({ env, feature, days, su
                     />
                     <StatTile label="Failed" value={formatCount(summary.failures)} note={failedNote(summary)} to={rangeUrl(failureStates)} />
                     {feature.key === 'syncs' ? (
-                        <StatTile label="Daily average" value={formatCount(Math.round(summary.total / metricsDays))} note={`${feature.unit} a day`} />
+                        <StatTile label="Daily average" value={formatCount(dailyAverage)} note={`${unitFor(dailyAverage, feature.unit)} a day`} />
                     ) : (
                         <StatTile
                             label="Busiest day"
                             value={busiest ? formatDay(busiest.date) : '–'}
-                            note={busiest ? `${formatCount(busiest.total)} ${feature.unit}` : `No ${feature.unit}`}
+                            note={busiest ? formatCountWithUnit(busiest.total, feature.unit) : `No ${feature.unit}`}
                             to={
                                 busiest
                                     ? getLogsUrl({ env, types: feature.logsType, from: busiest.date, to: new Date(busiest.date.getTime() + 86400 * 1000) })

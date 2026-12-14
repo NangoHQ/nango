@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
     fillDays,
+    formatCountWithUnit,
     formatDay,
     formatFailureLabel,
     formatFailureRate,
@@ -109,5 +110,13 @@ describe('visibleStatuses', () => {
         const proxy = getFeatures('dev').find((f) => f.key === 'proxy')!;
         expect(visibleStatuses(proxy, summarize(fillDays([], now)))).toEqual(['success', 'failed']);
         expect(visibleStatuses(proxy, summarize(fillDays([entry('2026-12-10', { timeout: 1 })], now)))).toEqual(['success', 'failed', 'timeout']);
+    });
+});
+
+describe('formatCountWithUnit', () => {
+    it('uses the singular for one', () => {
+        expect(formatCountWithUnit(1, 'attempts')).toBe('1 attempt');
+        expect(formatCountWithUnit(0, 'attempts')).toBe('0 attempts');
+        expect(formatCountWithUnit(1200, 'runs')).toBe('1,200 runs');
     });
 });
