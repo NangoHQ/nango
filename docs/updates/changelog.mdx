@@ -7,8 +7,8 @@ description: "Important developer & product updates, including deprecations & br
 <Update label="Replay protection for webhooks from Nango" description="December 11, 2026">
   Webhooks from Nango now include three new headers, so you can reject stale or replayed webhooks before processing them:
   - `X-Nango-Webhook-Id`: unique per webhook and the same across retries, for deduplication
-  - `X-Nango-Webhook-Timestamp`: when the attempt was sent
-  - `X-Nango-Webhook-Signature`: an HMAC of the id, timestamp and body, following the [Standard Webhooks](https://www.standardwebhooks.com) spec
+  - `X-Nango-Webhook-Signed-At`: when the attempt was signed and sent
+  - `X-Nango-Webhook-Signature`: an HMAC of the id, signed-at time and body
 
   `X-Nango-Hmac-Sha256` is unchanged. See [rejecting replayed webhooks](/guides/platform/webhooks-from-nango#rejecting-replayed-webhooks).
 </Update>

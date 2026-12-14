@@ -90,7 +90,7 @@ describe('deliver request shape', () => {
             'X-Nango-Signature': expect.toBeSha256(),
             'X-Nango-Hmac-Sha256': expect.toBeSha256(),
             'X-Nango-Webhook-Id': expect.stringMatching(/^msg_/),
-            'X-Nango-Webhook-Timestamp': expect.stringMatching(/^\d+$/),
+            'X-Nango-Webhook-Signed-At': expect.stringMatching(/^\d+$/),
             'X-Nango-Webhook-Signature': expect.stringMatching(/^v1,/),
             'content-type': 'application/json',
             'user-agent': expect.stringContaining('nango/')
@@ -192,7 +192,7 @@ describe('deliver replay protection headers', () => {
     const expectedSignature = (headers: Record<string, string>) =>
         `v1,${crypto
             .createHmac('sha256', secret)
-            .update(`${headers['X-Nango-Webhook-Id']}.${headers['X-Nango-Webhook-Timestamp']}.${bodyString}`)
+            .update(`${headers['X-Nango-Webhook-Id']}.${headers['X-Nango-Webhook-Signed-At']}.${bodyString}`)
             .digest('base64')}`;
 
     it('signs id.timestamp.body with the secret', async () => {
@@ -200,7 +200,7 @@ describe('deliver replay protection headers', () => {
         await deliver({ webhooks: [{ url: 'https://example.com/primary', type: 'primary' }], body, webhookType: 'sync', secret, outbound: allowAll });
 
         const headers = headersOf(0);
-        const timestamp = Number(headers['X-Nango-Webhook-Timestamp']);
+        const timestamp = Number(headers['X-Nango-Webhook-Signed-At']);
         expect(Math.abs(timestamp - Math.floor(Date.now() / 1000))).toBeLessThanOrEqual(5);
         expect(headers['X-Nango-Webhook-Signature']).toBe(expectedSignature(headers));
     });
@@ -246,8 +246,8 @@ describe('deliver replay protection headers', () => {
         expect(postSpy).toHaveBeenCalledTimes(2);
         const [first, second] = [headersOf(0), headersOf(1)];
         expect(second['X-Nango-Webhook-Id']).toBe(first['X-Nango-Webhook-Id']);
-        expect(first['X-Nango-Webhook-Timestamp']).toBe('1767225600');
-        expect(second['X-Nango-Webhook-Timestamp']).toBe('1767225660');
+        expect(first['X-Nango-Webhook-Signed-At']).toBe('1767225600');
+        expect(second['X-Nango-Webhook-Signed-At']).toBe('1767225660');
         expect(first['X-Nango-Webhook-Signature']).toBe(expectedSignature(first));
         expect(second['X-Nango-Webhook-Signature']).toBe(expectedSignature(second));
         expect(second['X-Nango-Webhook-Signature']).not.toBe(first['X-Nango-Webhook-Signature']);
@@ -260,14 +260,14 @@ describe('deliver replay protection headers', () => {
             body,
             webhookType: 'forward',
             secret,
-            incomingHeaders: { 'x-nango-webhook-id': 'msg_attacker', 'X-Nango-Webhook-Timestamp': '1', 'webhook-id': 'msg_provider' },
+            incomingHeaders: { 'x-nango-webhook-id': 'msg_attacker', 'X-Nango-Webhook-Signed-At': '1', 'webhook-id': 'msg_provider' },
             outbound: allowAll
         });
 
         const headers = headersOf(0);
         expect(headers).not.toHaveProperty('x-nango-webhook-id');
         expect(headers['X-Nango-Webhook-Id']).not.toBe('msg_attacker');
-        expect(headers['X-Nango-Webhook-Timestamp']).not.toBe('1');
+        expect(headers['X-Nango-Webhook-Signed-At']).not.toBe('1');
         // The provider's own Standard Webhooks headers still pass through untouched.
         expect(headers['webhook-id']).toBe('msg_provider');
     });

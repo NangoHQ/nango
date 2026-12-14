@@ -69,11 +69,12 @@ export const UNVERIFIED_WEBHOOK_HEADER = 'X-Nango-Webhook-Unverified';
 
 /**
  * Replay protection headers. The id is unique per event and stays the same across retries and URLs, so receivers can dedupe.
- * The timestamp and signature are set on every attempt. The signature covers `{id}.{timestamp}.{body}`.
+ * The signed-at time and signature are set on every attempt. The signature covers `{id}.{signedAt}.{body}`.
+ * Signed-at is when the attempt was signed, not when the event happened: named so receivers don't use it to order events.
  * Nango-prefixed so they never collide with the Standard Webhooks headers (`webhook-id`, ...) some providers send on forwards.
  */
 export const WEBHOOK_ID_HEADER = 'X-Nango-Webhook-Id';
-export const WEBHOOK_TIMESTAMP_HEADER = 'X-Nango-Webhook-Timestamp';
+export const WEBHOOK_SIGNED_AT_HEADER = 'X-Nango-Webhook-Signed-At';
 export const WEBHOOK_SIGNATURE_HEADER = 'X-Nango-Webhook-Signature';
 
 export const NON_FORWARDABLE_HEADERS = [
@@ -95,7 +96,7 @@ export const NON_FORWARDABLE_HEADERS = [
     UNVERIFIED_WEBHOOK_HEADER.toLowerCase(),
     'x-nango-webhook-secret',
     WEBHOOK_ID_HEADER.toLowerCase(),
-    WEBHOOK_TIMESTAMP_HEADER.toLowerCase(),
+    WEBHOOK_SIGNED_AT_HEADER.toLowerCase(),
     WEBHOOK_SIGNATURE_HEADER.toLowerCase()
 ];
 
@@ -157,7 +158,7 @@ export const getHmacSignatureHeader = (secret: string, payload: string): string 
 };
 
 /**
- * Signs `{id}.{timestamp}.{body}` for {@link WEBHOOK_SIGNATURE_HEADER}, following the Standard Webhooks scheme.
+ * Signs `{id}.{timestamp}.{body}` for {@link WEBHOOK_SIGNATURE_HEADER}.
  * Returns `v1,<base64 HMAC-SHA256>`, where `v1` names the signing scheme.
  * Today the header carries exactly one signature. The scheme allows several, separated by spaces,
  * so Nango could later sign with both the old and new key during a key rotation.
@@ -311,7 +312,7 @@ export const deliver = async ({
                         const timestamp = Math.floor(createdAt.getTime() / 1000);
                         const attemptHeaders = {
                             ...headers,
-                            [WEBHOOK_TIMESTAMP_HEADER]: String(timestamp),
+                            [WEBHOOK_SIGNED_AT_HEADER]: String(timestamp),
                             [WEBHOOK_SIGNATURE_HEADER]: getWebhookSignature({ secret, id: webhookId, timestamp, body: bodyString.value })
                         };
                         const attemptBytes: MeteredBytes = { sent: 0, received: 0 };

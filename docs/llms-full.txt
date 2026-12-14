@@ -6163,19 +6163,17 @@ Only accept a webhook if the `X-Nango-Hmac-Sha256` header value matches the webh
 
 ### Rejecting replayed webhooks
 
-To reject stale deliveries and avoid processing the same webhook twice, use Nango's signed timestamp and webhook ID. Nango signs the ID, timestamp, and raw request body together. Each delivery attempt gets a fresh timestamp, and the webhook ID stays the same across retries.
+To reject stale deliveries and avoid processing the same webhook twice, use Nango's signed timestamp and webhook ID. Nango signs the ID, signed-at time, and raw request body together. Each delivery attempt gets a fresh signed-at time, and the webhook ID stays the same across retries.
 
 | Header | Value |
 |---|---|
 | `X-Nango-Webhook-Id` | Unique webhook ID, such as `msg_6f1c...` |
-| `X-Nango-Webhook-Timestamp` | Unix time in seconds when this attempt was sent |
+| `X-Nango-Webhook-Signed-At` | Unix time in seconds when this attempt was signed and sent. It changes on every retry, so don't use it to order events. |
 | `X-Nango-Webhook-Signature` | `v1,<signature>`, where `<signature>` is the base64-encoded HMAC-SHA256 |
 
-1. **Verify the signature.** Use your webhook signing key to verify `X-Nango-Webhook-Signature` over `{id}.{timestamp}.{body}`. Use the raw request body before parsing it.
-2. **Check the timestamp.** Reject the request if the timestamp falls outside your allowed time window.
+1. **Verify the signature.** Use your webhook signing key to verify `X-Nango-Webhook-Signature` over `{id}.{signedAt}.{body}`. Use the raw request body before parsing it.
+2. **Check the signed-at time.** Reject the request if `X-Nango-Webhook-Signed-At` falls outside your allowed time window.
 3. **Check the webhook ID.** If you've already processed that ID, return a successful response and skip processing it again.
-
-Nango uses the [Standard Webhooks](https://www.standardwebhooks.com) signature format with Nango-specific header names. If you use a Standard Webhooks library, map the header names and pass the UTF-8 bytes of your Nango webhook signing key in the format your library expects.
 
 ### Rotating the webhook signing key
 
