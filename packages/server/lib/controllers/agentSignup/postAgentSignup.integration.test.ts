@@ -11,12 +11,23 @@ import { isError, isSuccess, runServer } from '../../utils/tests.js';
 import type { DBCustomerKey } from '@nangohq/types';
 import type * as utilsModule from '@nangohq/utils';
 
-vi.mock('@nangohq/utils', async (importOriginal) => ({ ...(await importOriginal<typeof utilsModule>()), isCloud: true }));
+const deployment = vi.hoisted(() => ({ isCloud: false }));
+
+vi.mock('@nangohq/utils', async (importOriginal) => ({
+    ...(await importOriginal<typeof utilsModule>()),
+    get isCloud() {
+        return deployment.isCloud;
+    }
+}));
 
 let api: Awaited<ReturnType<typeof runServer>>;
 
 function randomIp() {
     return `10.${randomInt(256)}.${randomInt(256)}.${randomInt(256)}`;
+}
+
+function rawPost(path: string) {
+    return fetch(`${api.url}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': randomIp() }, body: '{}' });
 }
 
 async function signUp(body: { agent_name?: string } = {}, ip = randomIp()) {
@@ -25,7 +36,9 @@ async function signUp(body: { agent_name?: string } = {}, ip = randomIp()) {
 
 describe('POST /agent-signup', () => {
     beforeAll(async () => {
+        // The server refuses to start its test mode as cloud, so it only becomes cloud once running.
         api = await runServer();
+        deployment.isCloud = true;
     });
 
     afterAll(() => {
@@ -34,18 +47,25 @@ describe('POST /agent-signup', () => {
 
     afterEach(() => {
         envs.AGENT_SIGNUP_ENABLED = false;
+        deployment.isCloud = true;
     });
 
     describe('when disabled', () => {
         it('answers 404, like a route that does not exist', async () => {
-            const post = (path: string) =>
-                fetch(`${api.url}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': randomIp() }, body: '{}' });
-
-            const disabled = await post('/agent-signup');
-            const unknown = await post('/agent-signup-unknown');
+            const disabled = await rawPost('/agent-signup');
+            const unknown = await rawPost('/agent-signup-unknown');
 
             expect(disabled.status).toBe(404);
             expect((await disabled.text()).replace('/agent-signup', '')).toBe((await unknown.text()).replace('/agent-signup-unknown', ''));
+        });
+
+        it('stays off outside cloud, even when enabled', async () => {
+            envs.AGENT_SIGNUP_ENABLED = true;
+            deployment.isCloud = false;
+
+            const res = await rawPost('/agent-signup');
+
+            expect(res.status).toBe(404);
         });
     });
 
