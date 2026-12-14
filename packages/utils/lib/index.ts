@@ -34,6 +34,7 @@ export * from './frequency.js';
 export * from './map.js';
 export * from './daemon.js';
 export * from './batcher.js';
+export * from './clickhouse.js';
 export * from './checkpoint/checkpoint.js';
 export * from './proxy/baseUrlOverrideDenylist.js';
 export * from './runWithConcurrencyLimit.js';

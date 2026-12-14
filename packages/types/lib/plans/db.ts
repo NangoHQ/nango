@@ -1,7 +1,6 @@
 import type { AuditTrailDataPlaneScope } from '../audit-trail/event.js';
 import type { Timestamps } from '../db.js';
-
-type FunctionRuntime = 'runner' | 'lambda';
+import type { FunctionRuntime } from '../runner/runtime.js';
 
 export interface DBPlan extends Timestamps {
     id: number;

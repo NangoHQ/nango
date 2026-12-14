@@ -2,6 +2,100 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v0.72.10] - 2026-12-14
+
+### Added
+
+- *(clickhouse)* Mirror writes to a second cluster with CLICKHOUSE_MIRROR_URL (#8589) by @pfreixes
+- *(metrics)* Filter high-cardinality dimensions and allow environmentId (#8633) by @rossmcewan
+- *(scheduler)* Debounce keys for task creation (NAN-8111) (#8593) by @pfreixes
+- *(orchestrator)* Debounce keys on the immediate route and client (NAN-8111) (#8674) by @pfreixes
+- *(server)* Dedup key on tool calls (NAN-8111) (#8675) by @pfreixes
+- *(metering)* Export tool_calls as an Orb billing metric (#8728) by @ErickRDev
+- *(usage)* Track tool calls usage (#8730) by @ErickRDev
+- *(usage)* Track sync data transfers (#8735) by @ErickRDev
+- *(usage)* Track sync executions (#8737) by @ErickRDev
+- *(node-client)* Dedup key on callTool (NAN-8111) (#8676) by @pfreixes
+
+### Changed
+
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/1f74e6027c72968de8780e86482503539bd4aa6a by Victor Lang'at by @github-actions[bot]
+- *(runner-sdk)* Reorganize sdk, factories and runtime code (#8719) by @TBonnin
+- *(env)* Drop BILLING_EVENTS_S3_WRITER_ROLE_ARN (#8741) by @pfreixes
+
+## [v0.72.9] - 2026-12-14
+
+### Added
+
+- *(server)* Track usage of the deprecated /providers endpoints (NAN-8672) (#8629) by @juangarcia-ts
+- *(analytics)* Prepare Google signup conversions with shared ad context (#8017) by @OmMistry25
+- *(webapp)* Add a way back to Getting Started from explore tiles (#8656) by @macko911
+- *(webapp)* Keep the logs list current while scrolled down (#8653) by @macko911
+- *(webapp)* Show tool tags, metadata and implementation type (#8638) by @macko911
+- *(integrations)* Add support for Charitylog (#8649) by @E0han
+- *(server)* Track connection authorize outcomes in PostHog across auth flows (#8588) by @hassan254-prog
+- *(integrations)* Add support for new providers (#8669) by @hassan254-prog
+- *(providers)* Add nango_managed_app flag to providers.yaml (#8663) by @kaposke
+- *(webhooks)* Add support for Fireflies, Pylon, ElevenLabs, WorkOS and Zendesk webhooks (#8438) by @arctic-char
+- *(agent)* Observe nango_query_result over stored results (NAN-8383) (#8544) by @agusayerza
+- *(docs)* Generate the managed-app list from providers.yaml (#8664) by @kaposke
+- *(server)* Support expiring API keys (#8599) by @kaposke
+- *(checkbox)* Add EU, US and Singapore environments (#8684) by @chrismagorian-gcai
+- *(webapp)* Add a Getting Started nudge to the Playground (#8658) by @macko911
+- *(webhooks)* Add support for SendGrid event webhooks (#8439) by @arctic-char
+- *(integrations)* Add support for azure-devops-oauth (#8517) by @digggy
+- *(server)* Block public-key connections per account with allow-public-key-connection flag (NAN-8960) (#8693) by @juangarcia-ts
+- *(acumatica)* Add authenticated webhook routing (#8666) by @vdeez1
+- *(agent-sessions)* Raise the inline result limit to 16 KB (NAN-8957) (#8705) by @agusayerza
+- *(design-system)* Move filter menus into the design system (#8682) by @gabrielle-svg
+- *(integrations)* Add support for new providers (#8722) by @hassan254-prog
+- *(server)* Let environment keys update their environment's settings (#8597) by @kaposke
+- *(integrations)* Add support for new providers (#8721) by @hassan254-prog
+- *(integrations)* Add support for new providers (#8700) by @hassan254-prog
+- *(integrations)* Add support for new providers (#8724) by @hassan254-prog
+- *(server)* Add to blocklist (#8731) by @rossmcewan
+
+### Changed
+
+- Move all provider docs to api-integrations (#8634) by @macko911
+- Keep setup and connect guides out of the sidebar (#8659) by @hassan254-prog
+- Redirect old URLs that still return 404 (#8652) by @mintlify[bot]
+- Update API count to 1,600+ (#8667) by @sapnesh-nango
+- *(webapp)* Migrate copy fields to the design system (#8661) by @macko911
+- Changelog entries for December 9 (#8679) by @sapnesh-nango
+- *(agent-sessions)* NAN-8812: group agent session runner props (2/3) (#8643) by @agusayerza
+- Reorder the December changelog entries (#8680) by @sapnesh-nango
+- Document nango_query_result and stored session results (#8596) by @agusayerza
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/9e408be9579c22bedad27a7b334c4efede369140 by Marcin Dobrowolski by @github-actions[bot]
+- Explain how to send raw request bodies through the proxy (#8699) by @juangarcia-ts
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/ed0e3be447eea66e7368395a6db41964c26d8087 by Juan Garcia by @github-actions[bot]
+- Deploy the website when the catalog data changes (#8707) by @macko911
+- Run provider auto-approval on pull_request (#8671) by @hassan254-prog
+- *(webapp)* Move Billing and Catalog onto filter menus (#8686) by @gabrielle-svg
+- *(webapp)* Remove unused MultiSelect and SingleSelectFilter (#8687) by @gabrielle-svg
+- Point agents to the website API catalog (#8681) by @kaposke
+- Use External Client Apps for Salesforce Data Cloud and add Experience Cloud guides (#8716) by @hassan254-prog
+- Update API count to 1,800+ (#8729) by @sapnesh-nango
+- *(deps)* Bump axios to 1.22.0 (#8715) by @rossmcewan
+
+### Fixed
+
+- *(design-system)* Fix read-only fields looking typeable (#8662) by @macko911
+- *(server)* Remove the Nango footer from the OAuth callback page (#8670) by @macko911
+- *(server)* Fix unit test teardown errors from tool-call tracking (#8673) by @macko911
+- *(webapp)* Fix the default OAuth callback URL in the dashboard (#8655) by @macko911
+- *(proxy)* Make retry timestamp tests deterministic (#8412) by @agusayerza
+- *(billing)* Remove the unused delete payment method endpoint (#8672) by @rossmcewan
+- *(runner)* Keep inline function results as plain text (NAN-8691) (#8678) by @agusayerza
+- Fix broken links and typos (#8660) by @mintlify[bot]
+- *(agent-sessions)* Return nango_query_result output in full (NAN-8930) (#8683) by @agusayerza
+- *(agent-sessions)* Rewrite the truncated result hint (NAN-8962) (#8703) by @agusayerza
+- *(mcp)* Run meta tools an agent calls through nango_execute (NAN-8954) (#8706) by @agusayerza
+- *(agent-sessions)* Accept nango_query_result false while the tool is off (NAN-9007) (#8723) by @agusayerza
+- *(mcp)* Tell agents to get everything they need in one query (NAN-9006) (#8720) by @agusayerza
+- *(server)* Stop CI env var enabling the dashboard test auth bypass (#8710) by @macko911
+- *(deps)* Upgrade unzipper (#8738) by @rossmcewan
+
 ## [v0.72.8] - 2026-12-08
 
 ### Added
@@ -9056,6 +9150,8 @@ All notable changes to this project will be documented in this file.
 - Update Zendesk Chat configuration file (#161) by @Frenchcooc
 - APIs using client_credentials as grant type (#165) by @Frenchcooc
 
+[v0.72.10]: https://github.com/NangoHQ/nango/compare/v0.72.9..v0.72.10
+[v0.72.9]: https://github.com/NangoHQ/nango/compare/v0.72.8..v0.72.9
 [v0.72.8]: https://github.com/NangoHQ/nango/compare/v0.72.7..v0.72.8
 [v0.72.7]: https://github.com/NangoHQ/nango/compare/v0.72.6..v0.72.7
 [v0.72.6]: https://github.com/NangoHQ/nango/compare/v0.72.5..v0.72.6

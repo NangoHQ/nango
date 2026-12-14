@@ -2371,6 +2371,68 @@ Replace the placeholders below to return the labels in the connected mailbox.
 
 Before using a catalog tool in production backend code, [pull and deploy your own copy](/guides/tools/customize-tools#extend-a-catalog-tool) so you control when its version changes.
 
+### Avoid duplicate tool calls
+
+When a call times out or the connection drops, you cannot tell whether the tool ran. Retrying could create the same issue or send the same email twice. To retry safely, send a `Nango-Dedup-Key` header with a key of your choice, and reuse the same key on every retry of that call.
+
+For 24 hours, Nango runs the tool only once per key, connection and tool. Another call with the same key waits for the first call if it is still running, then gets a 409 `dedup_key_already_used` error whose `original` field holds the first call's result:
+
+```json
+{
+    "error": {
+        "code": "dedup_key_already_used",
+        "message": "This dedup key was already used.",
+        "original": {
+            "status": "succeeded",
+            "completed_at": "2026-12-09T10:00:00.000Z",
+            "output": { "id": 42 }
+        }
+    }
+}
+```
+
+`original.status` is `succeeded` (with `output`) or `failed` (with `error`). If the wait ends before the first call does, the second call gets a 500 instead; retry it with the same key.
+
+<Tabs>
+  <Tab title="REST API">
+    ```bash
+    curl --request POST \
+      --url 'https://api.nango.dev/connections/<CONNECTION-ID>/tools/create-issue/calls' \
+      --header 'Authorization: Bearer <NANGO-API-KEY>' \
+      --header 'Provider-Config-Key: <INTEGRATION-ID>' \
+      --header 'Nango-Dedup-Key: issue-for-ticket-123' \
+      --header 'Content-Type: application/json' \
+      --data '{"input":{"owner":"NangoHQ","repo":"interactive-demo","title":"Bug report"}}'
+    ```
+  </Tab>
+  <Tab title="Node SDK">
+    ```typescript
+    import { getDedupKeyOriginalCall } from '@nangohq/node';
+
+    try {
+        const result = await nango.callTool(
+            { connectionId: '<CONNECTION-ID>', name: 'create-issue' },
+            { input: { owner: 'NangoHQ', repo: 'interactive-demo', title: 'Bug report' } },
+            { 'provider-config-key': '<INTEGRATION-ID>', 'nango-dedup-key': 'issue-for-ticket-123' }
+        );
+    } catch (err) {
+        const original = getDedupKeyOriginalCall(err);
+        if (original?.status === 'succeeded') {
+            // The tool already ran. original.output is its output.
+        } else {
+            throw err;
+        }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+Things to know:
+
+- The key is 1 to 255 printable ASCII characters. Derive it from what the call is for, such as an order or ticket ID, so a retry produces the same key.
+- Nango does not compare inputs. A call with the same key and a different input does not run.
+- A failed first call keeps the key. To run the tool again, use a new key or call without one.
+
 ## Catalog vs. custom tools
 
 **Catalog tools** are ready to call as soon as you enable an integration. Nango maintains and deploys them for you, so updates roll out automatically, new tools appear, and retired tools disappear. Agent sessions are optimized for catalog tools and let agents discover available tools and their current schemas on demand.
@@ -6021,7 +6083,7 @@ You can also set or edit `webhook_url_override` from:
 
 ## Verifying webhooks from Nango
 
-Validate webhooks from Nango by looking at the `X-Nango-Hmac-Sha256` header.
+Validate webhooks from Nango by looking at the `X-Nango-Hmac-Sha256` header. For extra protection against replayed webhooks, see [rejecting replayed webhooks](#rejecting-replayed-webhooks).
 
 It's an HMAC-SHA256 hash of the webhook payload, using the webhook signing key found in **Environment Settings > Webhooks > Signing key** in the Nango UI.
 
@@ -6161,11 +6223,25 @@ Verify the signature with the **webhook signing key** from **Environment Setting
 
 Only accept a webhook if the `X-Nango-Hmac-Sha256` header value matches the webhook signature.
 
+### Rejecting replayed webhooks
+
+To reject stale deliveries and avoid processing the same webhook twice, use Nango's signed timestamp and webhook ID. Nango signs the ID, signature timestamp, and raw request body together. Each delivery attempt gets a fresh signature timestamp, and the webhook ID stays the same across retries.
+
+| Header | Value |
+|---|---|
+| `X-Nango-Webhook-Id` | Unique webhook ID, such as `ngo_6f1c...` |
+| `X-Nango-Webhook-Signature-Timestamp` | Unix time in seconds when this attempt was signed and sent. It changes on every retry, so don't use it to order events. |
+| `X-Nango-Webhook-Signature` | `v1,<signature>`, where `<signature>` is the base64-encoded HMAC-SHA256 |
+
+1. **Verify the signature.** Use your webhook signing key to verify `X-Nango-Webhook-Signature` over `{id}.{timestamp}.{body}`. Use the raw request body before parsing it.
+2. **Check the signature timestamp.** Reject the request if `X-Nango-Webhook-Signature-Timestamp` falls outside your allowed time window.
+3. **Check the webhook ID.** If you've already processed that ID, return a successful response and skip processing it again.
+
 ### Rotating the webhook signing key
 
 Rotate the key from **Environment Settings > Webhooks > Signing key** with **Rotate key**, or with the [rotate webhook signing key](/reference/backend/http-api/environments/rotate-webhook-signing-key) API.
 
-For up to 5 minutes after a rotation, webhooks are signed with either the old or the new key. Accept both during that window, then drop the old key.
+For up to 5 minutes after a rotation, webhooks are signed with either the old or the new key. Accept both during that window, then drop the old key. This applies to `X-Nango-Webhook-Signature` too: try each key.
 
 ## Types of Nango webhooks
 
@@ -13283,7 +13359,9 @@ const result = await nango.callTool(
 | --- | --- |
 | `{ connectionId, name }` | Connection ID and tool name. |
 | `{ input? }` | Tool input. Send `{}` for a tool that takes no input. |
-| `headers?` | Optional `{ 'provider-config-key': integrationId }`; required when multiple integrations share the connection ID. |
+| `headers?` | Optional `{ 'provider-config-key': integrationId }`; required when multiple integrations share the connection ID. Optional `{ 'nango-dedup-key': key }` to run the tool at most once per key within 24 hours. |
+
+With `nango-dedup-key`, another call with the same key does not run the tool. It fails with a 409 once the first call has ended. `getDedupKeyOriginalCall(err)` returns the first call's result from that error, or `null` for any other error. See [Avoid duplicate tool calls](/guides/tools/overview#avoid-duplicate-tool-calls).
 
 Use a Nango Environment API key with `environment:tools:call`.
 
@@ -14709,17 +14787,17 @@ The pagination helper supports 3 types of pagination: `cursor`, `link` or `offse
 
             The offset calculation method. `by-response-size` (default) means the offset is incremented by the number of results. `per-page` means the offset is incremented by one for each page.
           </ResponseField>
-          <ResponseField name="on_page" type="(paginationState: { nextPageParam?: string | number | undefined; response: AxiosResponse }) => Promise<void>">
+          <ResponseField name="on_page" type="(paginationState: { nextPageParam?: string | number | undefined; response: HttpResponse<any> }) => Promise<void>">
             _For all pagination types (optional)._
 
-            A callback function that is called after each page is fetched. Useful for logging or tracking pagination progress. The callback receives the next page parameter and the full Axios response object, which includes the response data, status, headers, and request configuration.
+            A callback function that is called after each page is fetched. Useful for logging or tracking pagination progress. The callback receives the next page parameter and an `HttpResponse` containing `data`, `status`, and `headers`.
           </ResponseField>
         </Expandable>
       </ResponseField>
     </Expandable>
   </ResponseField>
   <Info>
-    You can find details on the pagination [types](https://github.com/NangoHQ/nango/blob/master/packages/runner-sdk/models.d.ts) and [logic](https://github.com/NangoHQ/nango/blob/master/packages/runner-sdk/lib/paginate.service.ts) in the code.
+    See the [pagination implementation](https://github.com/NangoHQ/nango/blob/master/packages/runner-sdk/lib/coderunner/paginate.ts) for details.
   </Info>
 </Expandable>
 

@@ -208,6 +208,20 @@ describe('parse', () => {
         expect(parseEnvs(ENVS, { NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY: 'false' }).NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY).toBe(false);
     });
 
+    it('defaults NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS to no overrides', () => {
+        expect(parseEnvs(ENVS, {}).NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS).toEqual({});
+        expect(parseEnvs(ENVS, { NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS: ' ' }).NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS).toEqual({});
+    });
+
+    it('parses NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS', () => {
+        const res = parseEnvs(ENVS, { NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS: '{"environmentId": true, "accountId": false}' });
+        expect(res.NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS).toEqual({ environmentId: true, accountId: false });
+    });
+
+    it.each(['not json', '["environmentId"]', '{"environmentId": "true"}', '{"": true}'])('rejects NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS=%s', (value) => {
+        expect(() => parseEnvs(ENVS, { NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS: value })).toThrow();
+    });
+
     it('should parse the management MCP server URL', () => {
         const res = parseEnvs(ENVS, { NANGO_MANAGEMENT_MCP_SERVER_URL: 'https://mcp-development.nango.dev' });
         expect(res.NANGO_MANAGEMENT_MCP_SERVER_URL).toBe('https://mcp-development.nango.dev');
