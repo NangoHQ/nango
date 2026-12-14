@@ -49,17 +49,12 @@ interface SubscriptionEvent extends BaseWebhookEvent {
     subscription: {
         id: string;
         customer: { id: string; external_customer_id: string };
-        plan: { id: string; external_plan_id: string; version: number };
+        plan: { id: string; external_plan_id: string };
     };
 }
 
 interface SubscriptionPlanVersionChangedEvent extends SubscriptionEvent {
     type: 'subscription.plan_version_changed';
-    properties: {
-        effective_date: string;
-        previous_plan_version_number: number;
-        new_plan_version_number: number;
-    };
 }
 
 interface SubscriptionStartedEvent extends SubscriptionEvent {
@@ -108,6 +103,24 @@ function isHandled(body: BaseWebhookEvent): body is Webhooks {
     return handledTypes.has(body.type);
 }
 
+// Webhooks can arrive late or out of order, so the version comes from Orb, not the event body.
+async function refreshPlanVersion(accountId: number, subscriptionId: string): Promise<Result<void>> {
+    const plan = await getPlan(db.knex, { accountId });
+    if (plan.isErr()) {
+        return Err(plan.error);
+    }
+    // Accounts can hold stray subscriptions; only the one on the plan row decides the version.
+    if (plan.value.orb_subscription_id !== subscriptionId) {
+        return Ok(undefined);
+    }
+
+    const version = await billing.getPlanVersion(subscriptionId);
+    if (version.isErr()) {
+        return Err(version.error);
+    }
+    return await setOrbPlanVersion(db.knex, { accountId, version: version.value });
+}
+
 export async function handleWebhook(body: BaseWebhookEvent): Promise<Result<void>> {
     if (!isHandled(body)) {
         logger.info('[orb-hook] ignored', { id: body.id, createdAt: body.created_at, type: body.type });
@@ -154,12 +167,7 @@ export async function handleWebhook(body: BaseWebhookEvent): Promise<Result<void
                 trackPlanUpdate({ team, planChange, isScheduled: true });
             }
 
-            const versioned = await setOrbPlanVersion(db.knex, { accountId: team.id, version: body.subscription.plan.version });
-            if (versioned.isErr()) {
-                return Err(versioned.error);
-            }
-
-            return Ok(undefined);
+            return await refreshPlanVersion(team.id, body.subscription.id);
         }
 
         case 'subscription.plan_version_changed': {
@@ -168,24 +176,7 @@ export async function handleWebhook(body: BaseWebhookEvent): Promise<Result<void
                 return Err('Received a customer without external id');
             }
 
-            const plan = await getPlan(db.knex, { accountId: parseInt(teamId, 10) });
-            if (plan.isErr()) {
-                return Err(plan.error);
-            }
-            // Accounts can hold stray subscriptions; only the one on the plan row decides the version.
-            if (plan.value.orb_subscription_id !== body.subscription.id) {
-                return Ok(undefined);
-            }
-
-            const versioned = await setOrbPlanVersion(db.knex, {
-                accountId: plan.value.account_id,
-                version: body.properties.new_plan_version_number
-            });
-            if (versioned.isErr()) {
-                return Err(versioned.error);
-            }
-
-            return Ok(undefined);
+            return await refreshPlanVersion(parseInt(teamId, 10), body.subscription.id);
         }
 
         case 'subscription.plan_change_scheduled': {
