@@ -69,12 +69,12 @@ export const UNVERIFIED_WEBHOOK_HEADER = 'X-Nango-Webhook-Unverified';
 
 /**
  * Replay protection headers. The id is unique per event and stays the same across retries and URLs, so receivers can dedupe.
- * The signed-at time and signature are set on every attempt. The signature covers `{id}.{signedAt}.{body}`.
- * Signed-at is when the attempt was signed, not when the event happened: named so receivers don't use it to order events.
+ * The signature timestamp and signature are set on every attempt. The signature covers `{id}.{timestamp}.{body}`.
+ * The timestamp is when the attempt was signed, not when the event happened, so receivers must not use it to order events.
  * Nango-prefixed so they never collide with the Standard Webhooks headers (`webhook-id`, ...) some providers send on forwards.
  */
 export const WEBHOOK_ID_HEADER = 'X-Nango-Webhook-Id';
-export const WEBHOOK_SIGNED_AT_HEADER = 'X-Nango-Webhook-Signed-At';
+export const WEBHOOK_SIGNATURE_TIMESTAMP_HEADER = 'X-Nango-Webhook-Signature-Timestamp';
 export const WEBHOOK_SIGNATURE_HEADER = 'X-Nango-Webhook-Signature';
 
 export const NON_FORWARDABLE_HEADERS = [
@@ -96,7 +96,7 @@ export const NON_FORWARDABLE_HEADERS = [
     UNVERIFIED_WEBHOOK_HEADER.toLowerCase(),
     'x-nango-webhook-secret',
     WEBHOOK_ID_HEADER.toLowerCase(),
-    WEBHOOK_SIGNED_AT_HEADER.toLowerCase(),
+    WEBHOOK_SIGNATURE_TIMESTAMP_HEADER.toLowerCase(),
     WEBHOOK_SIGNATURE_HEADER.toLowerCase()
 ];
 
@@ -268,7 +268,7 @@ export const deliver = async ({
 }): Promise<Result<void>> => {
     let success = true;
     // One id per event: identical across retries and across primary/secondary URLs, so receivers can dedupe.
-    const webhookId = `msg_${crypto.randomUUID()}`;
+    const webhookId = `ngo_${crypto.randomUUID()}`;
 
     for (const webhook of webhooks) {
         const { url, type } = webhook;
@@ -296,13 +296,6 @@ export const deliver = async ({
             'user-agent': userAgent
         };
 
-        const logRequest: MessageRow['request'] = {
-            method: 'POST',
-            url,
-            headers: redactHeaders({ headers: { ...filteredHeaders, [WEBHOOK_ID_HEADER]: webhookId } }),
-            body
-        };
-
         try {
             await retryFlexible(
                 async () => {
@@ -312,8 +305,17 @@ export const deliver = async ({
                         const timestamp = Math.floor(createdAt.getTime() / 1000);
                         const attemptHeaders = {
                             ...headers,
-                            [WEBHOOK_SIGNED_AT_HEADER]: String(timestamp),
+                            [WEBHOOK_SIGNATURE_TIMESTAMP_HEADER]: String(timestamp),
                             [WEBHOOK_SIGNATURE_HEADER]: getWebhookSignature({ secret, id: webhookId, timestamp, body: bodyString.value })
+                        };
+                        // Logged per attempt so a receiver's stale-signature rejection can be matched to the attempt's signature timestamp.
+                        const logRequest: MessageRow['request'] = {
+                            method: 'POST',
+                            url,
+                            headers: redactHeaders({
+                                headers: { ...filteredHeaders, [WEBHOOK_ID_HEADER]: webhookId, [WEBHOOK_SIGNATURE_TIMESTAMP_HEADER]: String(timestamp) }
+                            }),
+                            body
                         };
                         const attemptBytes: MeteredBytes = { sent: 0, received: 0 };
                         const transport = createMeteringTransport({
