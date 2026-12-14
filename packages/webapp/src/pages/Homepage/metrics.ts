@@ -40,7 +40,7 @@ export function getFeatures(env: string): MetricsFeature[] {
             setup: {
                 description: 'Scheduled syncs that keep your records up to date.',
                 label: 'Set up syncs',
-                href: 'https://nango.dev/docs/guides/syncs/sync-functions',
+                href: 'https://nango.dev/docs/guides/syncs/overview',
                 external: true
             }
         },
@@ -115,7 +115,7 @@ export function getFeatures(env: string): MetricsFeature[] {
             setup: {
                 description: 'New connections authorized by your users.',
                 label: 'Set up Connect',
-                href: 'https://nango.dev/docs/guides/auth/overview',
+                href: 'https://nango.dev/docs/guides/auth/setup',
                 external: true
             }
         }
