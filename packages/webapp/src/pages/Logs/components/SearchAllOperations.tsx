@@ -9,6 +9,7 @@ import { Button, LinkButton, Table, TableBody, TableCell, TableHead, TableHeader
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { usePageVisible } from '@/hooks/usePageVisible';
+import { useQueryParamHref } from '@/hooks/useQueryParamHref';
 import { useSearchQueryState } from '@/hooks/useSearchQueryState';
 import { operationQueryKey } from '../../../hooks/useLogs';
 import { queryClient, useStore } from '../../../store';
@@ -21,7 +22,17 @@ import { computeLogsGridTemplate } from '../column-sizing';
 import { defaultLimit, LOGS_DOCS_URL, refreshInterval, STATUS_PAGE_URL } from '../constants';
 import { useLogsFilterReset, useLogsFilters, useLogsTimeRange } from '../filters';
 import { logsListState } from '../listState';
-import { ConnectionCell, DurationCell, FunctionCell, IntegrationCell, StatusCell, TimestampCell, TypeCell } from '../OperationCells';
+import {
+    ConnectionCell,
+    DurationCell,
+    finishedDuration,
+    FunctionCell,
+    IntegrationCell,
+    StatusCell,
+    TimestampCell,
+    timestampTitle,
+    TypeCell
+} from '../OperationCells';
 import { countNewer, operationsListKey, syncOperationsIntoList, unfinished } from '../operationSync';
 
 import type { LogsListState } from '../listState';
@@ -48,14 +59,32 @@ const columns: {
     hiddenWithPanel?: boolean;
     align?: 'start' | 'end';
     cell: (operation: SearchOperationsData, context: CellContext) => React.ReactNode;
+    title?: (operation: SearchOperationsData) => string | undefined;
 }[] = [
-    { id: 'createdAt', header: 'Timestamp', cell: (operation, { now }) => <TimestampCell createdAt={operation.createdAt} now={now} /> },
-    { id: 'duration', header: 'Duration', cell: (operation) => <DurationCell operation={operation} /> },
+    {
+        id: 'createdAt',
+        header: 'Timestamp',
+        cell: (operation, { now }) => <TimestampCell createdAt={operation.createdAt} now={now} />,
+        title: timestampTitle
+    },
+    { id: 'duration', header: 'Duration', cell: (operation) => <DurationCell operation={operation} />, title: finishedDuration },
     { id: 'state', header: 'Status', cell: (operation) => <StatusCell operation={operation} /> },
     { id: 'type', header: 'Type', cell: (operation) => <TypeCell operation={operation} /> },
-    { id: 'integration', header: 'Integration', hiddenWithPanel: true, cell: (operation) => <IntegrationCell operation={operation} /> },
+    {
+        id: 'integration',
+        header: 'Integration',
+        hiddenWithPanel: true,
+        cell: (operation) => <IntegrationCell operation={operation} />,
+        title: (operation) => operation.integrationName ?? undefined
+    },
     { id: 'function', header: 'Function', cell: (operation, { panelOpen }) => <FunctionCell operation={operation} withLogo={panelOpen} /> },
-    { id: 'connection', header: 'Connection', hiddenWithPanel: true, cell: (operation) => <ConnectionCell operation={operation} /> }
+    {
+        id: 'connection',
+        header: 'Connection',
+        hiddenWithPanel: true,
+        cell: (operation) => <ConnectionCell operation={operation} />,
+        title: (operation) => operation.connectionName ?? undefined
+    }
 ];
 
 const ROW_HEIGHT_PX = 36;
@@ -657,6 +686,8 @@ const OperationsBody: React.FC<{
     const firstVisible = virtualItems.find((item) => item.start >= (rowVirtualizer.scrollOffset ?? 0)) ?? virtualItems[0];
     const tabStopId = tabStopOperationId && renderedIds.includes(tabStopOperationId) ? tabStopOperationId : firstVisible && operations[firstVisible.index]?.id;
 
+    const queryParamHref = useQueryParamHref();
+
     return (
         <TableBody height={rowVirtualizer.getTotalSize()}>
             {virtualItems.map((virtualRow) => {
@@ -675,10 +706,11 @@ const OperationsBody: React.FC<{
                         interactive
                         selected={operation.id === selectedOperationId}
                         flash={flashIds.has(operation.id)}
+                        href={queryParamHref({ operationId: operation.id })}
                         onClick={() => onSelectOperation(operation.id !== selectedOperationId, operation.id)}
                     >
                         {columns.map((column) => (
-                            <TableCell key={column.id} align={column.align}>
+                            <TableCell key={column.id} align={column.align} title={column.title?.(operation)}>
                                 {column.cell(operation, context)}
                             </TableCell>
                         ))}
