@@ -34,6 +34,7 @@ export interface MetricSpec {
         | 'function_executions'
         | 'tool_calls'
         | 'data_transfer'
+        | 'sync_data_transfer'
         | 'webhook_forwards'
         | 'billable_actions'
         | 'monthly_active_records'
@@ -194,6 +195,25 @@ export const METRICS: MetricSpec[] = [
                 ) AS properties
             FROM ${database}.daily_billable_data_transfer
             WHERE day = toDate('${day}')
+            GROUP BY account_id, day
+        `
+    },
+    {
+        eventName: 'sync_data_transfer',
+        select: (day, database) => `
+            SELECT
+                account_id, day,
+                map(
+                    'count',                        toFloat64(SUM(egressed_bytes)),
+                    'server.get_/records',          toFloat64(SUMIf(egressed_bytes, source = 'server.get_/records')),
+                    'runner.proxy',                 toFloat64(SUMIf(egressed_bytes, source = 'runner.proxy')),
+                    'runner.uncontrolled_fetch',    toFloat64(SUMIf(egressed_bytes, source = 'runner.uncontrolled_fetch')),
+                    'runner.persist_customer_logs', toFloat64(SUMIf(egressed_bytes, source = 'runner.persist_customer_logs')),
+                    'runner.persist_records',       toFloat64(SUMIf(egressed_bytes, source = 'runner.persist_records'))
+                ) AS properties
+            FROM ${database}.daily_billable_data_transfer
+            WHERE day = toDate('${day}')
+              AND (is_sync_traffic OR source = 'server.get_/records')
             GROUP BY account_id, day
         `
     }
