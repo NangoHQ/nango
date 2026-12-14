@@ -119,10 +119,12 @@ const functionExecutionsFixtures: ClickhouseRawUsageEvent[] = genN({
 });
 
 // Seeded on their own day so they don't change the function_executions totals above.
-//   account 1: 3 actions (1 failed) + 2 functions + 1 inline function → counted (6)
-//              2 tool searches + 1 create connection → counted (3)
-//              4 syncs + 1 webhook + 1 on-event → excluded
-//   account 2: syncs only → no row
+// Shared by tool_calls and sync_executions:
+//   account 1: 3 actions (1 failed) + 2 functions + 1 inline function → tool calls (6)
+//              2 tool searches + 1 create connection → tool calls (3)
+//              4 syncs + 1 webhook → sync executions (5)
+//              1 on-event → neither
+//   account 2: syncs only → sync executions (3), no tool calls row
 //   account 3: 2 functions → counted (2)
 //   account 4: 2 create connections only → counted (2)
 const toolCallsDay = '2026-05-08';
@@ -378,6 +380,42 @@ describe('billingEventsS3Export', () => {
                 external_customer_id: '3',
                 timestamp: `${toolCallsDay}T23:59:59.999Z`,
                 properties: { count: 2 }
+            });
+        });
+    });
+
+    // Counter with telemetry over syncs and webhook scripts. See toolCallsFixtures for the
+    // breakdown; each event carries the default telemetry (1ms, 1 log, 1GB).
+    describe('sync_executions', () => {
+        it('counts sync and webhook runs per account, excluding other function types', async () => {
+            const { rows } = await runExport('sync_executions', toolCallsDay);
+
+            expect(rows).toHaveLength(2);
+            expect(rows).toContainEqual({
+                idempotency_key: `sync_executions:1:${toolCallsDay}`,
+                event_name: 'sync_executions',
+                external_customer_id: '1',
+                timestamp: `${toolCallsDay}T23:59:59.999Z`,
+                properties: {
+                    count: 5,
+                    'telemetry.durationMs': 5,
+                    'telemetry.durationSeconds': 5,
+                    'telemetry.customLogs': 5,
+                    'telemetry.compute': 5
+                }
+            });
+            expect(rows).toContainEqual({
+                idempotency_key: `sync_executions:2:${toolCallsDay}`,
+                event_name: 'sync_executions',
+                external_customer_id: '2',
+                timestamp: `${toolCallsDay}T23:59:59.999Z`,
+                properties: {
+                    count: 3,
+                    'telemetry.durationMs': 3,
+                    'telemetry.durationSeconds': 3,
+                    'telemetry.customLogs': 3,
+                    'telemetry.compute': 3
+                }
             });
         });
     });
