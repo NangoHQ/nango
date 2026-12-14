@@ -1,19 +1,24 @@
 import tracer from 'dd-trace';
+import * as z from 'zod/v4';
 
 import { invokeFunction, NangoError, toolService } from '@nangohq/shared';
 import { Err, Ok } from '@nangohq/utils';
 
 import { executeAction } from '../../../../services/action.service.js';
 import * as agentGettingStartedService from '../../../../services/agentGettingStarted.service.js';
-import { trackAgentSessionToolCall } from '../../../../services/agentSessionAnalytics.service.js';
+import { markAgentSessionToolCallCalledThrough, trackAgentSessionToolCall } from '../../../../services/agentSessionAnalytics.service.js';
 import { resolveSessionConnection } from '../../../../services/agentSessionConnections.service.js';
 import { toolResultForAgent } from '../../../../services/agentSessionResults.service.js';
 import { executeToolDefinition } from '../../../../services/agentSessionToolCatalog.service/index.js';
 import { callRemoteTool, withRemoteMcpSession } from '../../../../services/remoteMcp.service.js';
 import { getOrchestrator } from '../../../../utils/utils.js';
 import { PublicMcpError } from '../../../mcp/utils.js';
+import { createConnectionTool } from '../createConnection/createConnection.js';
 import { notConnectedGuidance } from '../notConnectedGuidance.js';
+import { proxyTool } from '../proxy/proxy.js';
+import { queryResultTool } from '../queryResult/queryResult.js';
 import { invalidArgumentsOf, makeAgentSessionMcpTool, RemoteToolResult } from '../sessionTool.js';
+import { toolSearchTool } from '../toolSearch/search.js';
 import { actionExecutionErrorToMcp, functionInvokeErrorToMcp, remoteMcpErrorToMcp, toolUnavailableError } from './errors.js';
 
 import type { AgentSessionMcpContext } from '../sessionTool.js';
@@ -25,6 +30,8 @@ import type { Span } from 'dd-trace';
 // Same default as the public trigger endpoint.
 const RETRY_MAX = 0;
 
+const ROUTED_META_TOOLS = [toolSearchTool, proxyTool, createConnectionTool, queryResultTool];
+
 export const executeTool = makeAgentSessionMcpTool({
     ...executeToolDefinition,
     onInvalidArguments: ({ session }, { error }) => {
@@ -34,6 +41,32 @@ export const executeTool = makeAgentSessionMcpTool({
         const { session, callable } = context;
 
         const tool = callable.get(args.tool);
+
+        // Agents mistake meta tools for integration tools and run them through here. What they meant is
+        // unambiguous, and an error would cost them a turn they often do not take.
+        const metaTool = tool ? undefined : ROUTED_META_TOOLS.find((candidate) => candidate.name === args.tool && candidate.isEnabled(session.metaTools));
+        if (metaTool) {
+            markAgentSessionToolCallCalledThrough('nango_execute');
+            const input = isPlainObject(args.input) ? { ...args.input, ...purposeFor(metaTool.inputSchema, args) } : args.input;
+            return await metaTool.handler(input, context);
+        }
+
+        if (!tool && args.tool === executeToolDefinition.name) {
+            trackAgentSessionToolCall({
+                metaTool: 'nango_execute',
+                session,
+                toolName: args.tool,
+                goal: args.goal,
+                intent: args.intent,
+                errorCode: 'meta_tool_not_executable'
+            });
+            return Err(
+                new PublicMcpError('nango_execute cannot run itself. Call nango_execute with the name of the tool you want to run.', {
+                    code: 'meta_tool_not_executable'
+                })
+            );
+        }
+
         if (!tool) {
             trackAgentSessionToolCall({
                 metaTool: 'nango_execute',
@@ -351,6 +384,16 @@ function parseJsonOrText(text: string): unknown {
     }
 }
 
+/** Only the purpose fields the meta tool takes, since its schema rejects any other key. */
+function purposeFor(schema: z.ZodType, { goal, intent }: ToolCallPurpose): Partial<ToolCallPurpose> {
+    const keys = schema instanceof z.ZodObject ? Object.keys(schema.shape) : [];
+    return { ...(keys.includes('goal') ? { goal } : {}), ...(keys.includes('intent') ? { intent } : {}) };
+}
+
+function isPlainObject(input: unknown): input is Record<string, unknown> {
+    return typeof input === 'object' && input !== null && !Array.isArray(input);
+}
+
 function isEmptyObject(input: unknown): boolean {
-    return typeof input === 'object' && input !== null && !Array.isArray(input) && Object.keys(input).length === 0;
+    return isPlainObject(input) && Object.keys(input).length === 0;
 }

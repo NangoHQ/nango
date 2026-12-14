@@ -8437,7 +8437,7 @@
             "usedModels": [
                 "Appointment"
             ],
-            "version": "1.0.1",
+            "version": "1.0.2",
             "webhookSubscriptions": [],
             "json_schema": {
                 "definitions": {
@@ -8524,8 +8524,8 @@
                 "checkpoints"
             ],
             "location": {
-                "js": "templates-zero/highlevel/syncs/appointments/e575c5a6e3f395cb85cbfee01b0e03f906b72a55c70bca51465e89804cfec88f.cjs",
-                "ts": "templates-zero/highlevel/syncs/appointments/e575c5a6e3f395cb85cbfee01b0e03f906b72a55c70bca51465e89804cfec88f.ts"
+                "js": "templates-zero/highlevel/syncs/appointments/ed93d32597f7bbb7f2c62058d3c07be3e8d31dc1d1f773e4fd97af1a2f22983f.cjs",
+                "ts": "templates-zero/highlevel/syncs/appointments/ed93d32597f7bbb7f2c62058d3c07be3e8d31dc1d1f773e4fd97af1a2f22983f.ts"
             }
         },
         {

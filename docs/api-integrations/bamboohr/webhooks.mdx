@@ -48,7 +48,7 @@ In the Nango dashboard, open your BambooHR integration and copy the **Webhook UR
 
     The response includes the webhook's `privateKey`, returned only once, and its `id`. Save both: the key for step 3, the `id` to delete the webhook later. OAuth connections need the `webhooks.write` scope.
 
-    To do this for every new connection, use a [post-connection-creation function](/guides/functions/event-functions). Build the URL as `` `${await nango.getWebhookURL()}?nangoConnectionId=${encodeURIComponent(nango.connectionId)}` ``, create the webhook with `nango.post()`, then store the `privateKey` with `nango.updateMetadata({ webhookSecret })`. `nango.getWebhookURL()` alone returns the URL without `nangoConnectionId`, and Nango rejects every event sent to it.
+    To do this for every new connection, use a [post-connection-creation function](/guides/platform/functions/event-functions). Build the URL as `` `${await nango.getWebhookURL()}?nangoConnectionId=${encodeURIComponent(nango.connectionId)}` ``, create the webhook with `nango.post()`, then store the `privateKey` with `nango.updateMetadata({ webhookSecret })`. `nango.getWebhookURL()` alone returns the URL without `nangoConnectionId`, and Nango rejects every event sent to it.
   </Tab>
 </Tabs>
 
@@ -77,8 +77,8 @@ The webhook secret on the integration's Settings page is not used for BambooHR. 
 
 Once routed, you have two options:
 
-- **Forward it to your app**: Nango forwards the event to your webhook URL with connection attribution. See [External webhook forwarding](/guides/platform/webhook-forwarding).
-- **Process it in a sync**: run a sync when the webhook arrives using `webhookSubscriptions` and `onWebhook`. Subscribe to event types like `employee.updated`. Field-based webhooks (BambooHR's global webhooks) send an `employees` array with no `type`, so subscribe to `*` for those. See [Real-time syncs](/guides/functions/syncs/realtime-syncs).
+- **Forward it to your app**: Nango forwards the event to your webhook URL with connection attribution. See [External webhook forwarding](/guides/triggers/webhook-forwarding).
+- **Process it in a sync**: run a sync when the webhook arrives using `webhookSubscriptions` and `onWebhook`. Subscribe to event types like `employee.updated`. Field-based webhooks (BambooHR's global webhooks) send an `employees` array with no `type`, so subscribe to `*` for those. See [Real-time syncs](/guides/syncs/realtime-syncs).
 
 ## Rollback strategy
 

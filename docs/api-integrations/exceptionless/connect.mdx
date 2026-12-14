@@ -1,0 +1,46 @@
+---
+title: 'Exceptionless - How do I link my account?'
+sidebarTitle: 'Exceptionless'
+---
+
+## Overview
+
+To authenticate with Exceptionless, you need:
+
+1. **API Key** - An Exceptionless project API key, or a user-scoped token, that lets Nango call the Exceptionless API on behalf of your account.
+
+This guide will show you how to get one.
+
+### Prerequisites
+
+- An Exceptionless account. The API is available on the free plan, and you can [sign up](https://be.exceptionless.io/signup) without a credit card.
+
+### Step 1: Create a project API key
+
+1. Sign in to [Exceptionless](https://be.exceptionless.io/) and open **Settings** -> **Projects** in the left navigation. Click your project to open its settings.
+
+<img src="/api-integrations/exceptionless/projects_list.png" alt="Projects list under Settings in Exceptionless"/>
+
+2. Open the **API Keys** tab and click **New API Key**.
+
+<img src="/api-integrations/exceptionless/api_keys_tab.png" alt="API Keys tab of an Exceptionless project with the New API Key button"/>
+
+3. The new key appears in the list. Optionally click **Edit** to add a note such as `nango`, then click the copy button on the key's row to copy it.
+
+<img src="/api-integrations/exceptionless/api_key_created.png" alt="New API key row with the copy button in the Exceptionless API Keys tab"/>
+
+A project API key can post events, get events and read the project's client configuration.
+
+<Note>
+You can use a user-scoped token instead: send your account email and password to `POST https://api.exceptionless.io/api/v2/auth/login` and use the returned `token`. This token has full admin access to the account. If you signed up with Google or another OAuth provider, create a local login first. See [API getting started](https://exceptionless.com/docs/api/api-getting-started/).
+</Note>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Exceptionless.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/exceptionless/form.png" alt="Exceptionless connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Exceptionless.

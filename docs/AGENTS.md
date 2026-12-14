@@ -26,7 +26,7 @@ mintlify dev
 
 ## Keep LLM docs indexes generated
 
-`llms.txt`, `llms-full.txt`, and `api-catalog.txt` are custom generated files that override Mintlify's defaults.
+`llms.txt` and `llms-full.txt` are custom generated files that override Mintlify's defaults.
 
 When changing docs navigation, renaming or moving docs pages, editing core docs pages, or changing provider docs metadata, run:
 
@@ -34,7 +34,7 @@ When changing docs navigation, renaming or moving docs pages, editing core docs 
 npm run docs:generate:llms
 ```
 
-The generator reads `docs/docs.json`, page frontmatter, and `packages/providers/providers.yaml`. It keeps `llms.txt` focused on core docs, keeps provider-specific pages out of `llms-full.txt`, and exposes provider slugs through `api-catalog.txt`.
+The generator reads `docs/docs.json`, page frontmatter, and `packages/providers/providers.yaml`. It keeps `llms.txt` focused on core docs, keeps provider-specific pages out of `llms-full.txt`, and lists provider slugs in a catalog table at the end of `llms-full.txt`. The API catalog agents should use is `https://nango.dev/api-integrations.md`, which the website builds.
 
 The list of APIs with a Nango-managed OAuth app in `guides/auth/overview.mdx` is the generated snippet `snippets/generated/managed-oauth-apps.mdx`, built from `nango_managed_app` in `packages/providers/providers.yaml`. Don't edit it by hand. `npm run docs:generate:llms` regenerates it. CI also does this on PRs from branches in this repo, but not on PRs from forks. `llms-full.txt` inlines snippets that core pages import, as long as they're used as `<Name />` with no props.
 
