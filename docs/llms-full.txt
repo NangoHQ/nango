@@ -123,19 +123,25 @@ This quickstart adds Nango [agent sessions](/guides/agent-sessions) to your own 
   </Step>
 
   <Step id="enable-integrations" title="Enable the APIs your agent needs">
-    Pick the APIs your agent can use, for example Gmail, Google Calendar, Slack, or Notion. Nango-managed OAuth apps let you test right away, without registering an app with each provider.
+    Pick the APIs your agent can use, for example Gmail, Google Calendar, Slack, or Notion, from the [API catalog](https://nango.dev/api-integrations). APIs with a Nango-managed OAuth app work right away, without registering an app with each provider.
 
     <Accordion title="For agents">
       Ask the user which APIs their agent needs. Suggest `google-mail` (Gmail), `google-calendar`, `slack`, `notion`, and `github` (GitHub User OAuth) if they are unsure.
 
-      Look up each provider. `search` matches slugs only, so Gmail is found with `google`, not `gmail`:
+      Look up each API with [`GET /catalog`](/reference/backend/http-api/catalog/list-providers). `search` matches slugs and display names, so `gmail` finds Gmail:
 
       ```bash
-      curl 'https://api.nango.dev/providers?search=google' \
+      curl 'https://api.nango.dev/catalog?search=gmail' \
         --header 'Authorization: Bearer <NANGO-API-KEY>'
       ```
 
-      Each result has a `name` (the provider slug) and an `auth_mode`, which decides how to create the integration below.
+      Each result has what you need for the next calls:
+
+      - `name`: the provider slug, and the integration ID to use. If several results match, pick by `display_name` and `auth_mode`.
+      - `setup.type`: which credentials to create the integration with, below.
+      - `function_counts.tool`: how many catalog tools the agent gets, with nothing to deploy.
+
+      To browse every API without a key, filter `https://nango.dev/api-integrations.md`.
 
       List the integrations that already exist, and reuse them:
 
@@ -144,9 +150,9 @@ This quickstart adds Nango [agent sessions](/guides/agent-sessions) to your own 
         --header 'Authorization: Bearer <NANGO-API-KEY>'
       ```
 
-      Create each missing integration, with the provider slug as the integration ID.
+      Create each missing integration with [`POST /integrations`](/reference/backend/http-api/integration/create), using the slug as both `provider` and `unique_key`.
 
-      **`auth_mode` is `OAUTH2`, `OAUTH1`, or `APP`:** use a Nango-managed OAuth app, so the user doesn't need to register one with the provider:
+      **`setup.type` is `nango-managed-app`:** use the Nango-managed OAuth app:
 
       ```bash
       curl --request POST \
@@ -160,9 +166,7 @@ This quickstart adds Nango [agent sessions](/guides/agent-sessions) to your own 
         }'
       ```
 
-      If it fails because there is no Nango-managed app for this provider, tell the user. They need to [register their own OAuth app](/guides/auth/overview).
-
-      **Any other `auth_mode`**, such as `API_KEY` or `BASIC`: create it with [`POST /integrations`](/reference/backend/http-api/integration/create). No developer app is needed, and users enter their own credentials when they connect:
+      **`setup.type` is `none`:** omit `credentials`. No developer app is needed, and users enter their own credentials when they connect:
 
       ```bash
       curl --request POST \
@@ -175,12 +179,7 @@ This quickstart adds Nango [agent sessions](/guides/agent-sessions) to your own 
         }'
       ```
 
-      Check the integration has tools. Nango catalog tools are available out of the box, with nothing to deploy:
-
-      ```bash
-      curl 'https://api.nango.dev/integrations/google-mail/functions?type=tool' \
-        --header 'Authorization: Bearer <NANGO-API-KEY>'
-      ```
+      **`setup.type` is `required`:** the user must register their own OAuth app or fill in integration settings first. Don't create it here. Tell the user, share the result's `setup_guide_url` (or `docs` if it's empty), and continue with the other APIs.
     </Accordion>
   </Step>
 
@@ -1236,21 +1235,29 @@ The end-to-end flow has four steps:
     If the API has a [Nango-managed OAuth app](/guides/auth/overview#nango-managed-oauth-apps), **Add integration** uses it. To use your own app instead, open the menu next to **Add integration** and pick the custom option, such as **Add with custom OAuth app**. The form opens on the **Custom OAuth app** tab, where you enter your app's credentials.
 
     <Accordion title="For agents">
-      1. **Get access to Nango** If the user needs an account and authorizes you, signup here: https://app.nango.dev/signup You will need the user's name, email, and preferred password. A verification email will be sent.
-      2. **Connect to Nango** Once the user has a Nango account:
+      1. **Get access to Nango** If the user has no account, ask them to sign up at `https://app.nango.dev/signup`. Then use one of:
          - **Management MCP server (recommended)** Offer to install it using the [instructions](/getting-started/coding-agent-setup#management-mcp-server). Lets you manage integrations, view logs, and automate setup for the user. Permissions follow the user.
-         - **Environment API key** Get a key from **Environment Settings > API Keys** in the target environment. Send it as `Authorization: Bearer <NANGO-API-KEY>` in HTTP requests. Use a full access key or a scoped key with `environment:integrations:create`, `environment:connect_sessions:write`, `environment:connections:list`, and `environment:connections:read` scopes.
-      3. **Identify the provider slug** If you don't know it, search the public [API catalog](https://nango.dev/api-integrations.md) for the provider name. Filter the file before reading it so you only see matching rows. Use the `Slug` column as `provider`. If several variants match, use the `Name` and `Auth mode` columns to pick the right one.
+         - **Environment API key** Ask for a key from **Environment Settings > API Keys** in the target environment. Send it as `Authorization: Bearer <NANGO-API-KEY>`. Use a full-access key or a scoped key with `environment:integrations:create`, `environment:connect_sessions:write`, `environment:connections:list`, and `environment:connections:read`.
+
+      2. **Look up the API** Call [`GET /catalog`](/reference/backend/http-api/catalog/list-providers). `search` matches slugs and display names:
 
          ```bash
-         curl -fsSL https://nango.dev/api-integrations.md | grep -iF -- 'GitHub'
+         curl 'https://api.nango.dev/catalog?search=github' \
+           --header 'Authorization: Bearer <NANGO-API-KEY>'
          ```
 
-      4. **Create the integration** For OAuth, default to the Nango-managed app unless the user asks to use their own. If they ask about the difference, use the [Nango-managed OAuth app tradeoffs](/guides/auth/overview#nango-managed-oauth-apps) to explain it.
+         Use `name` as `provider`. If several results match, pick by `display_name` and `auth_mode`. `setup.type` tells you which credentials case below applies.
 
-         With Management MCP, call `integrations_create` with `environment`, `provider`, `integration_id`, and `credential_source: "nango"` for a managed app. For the other cases below, use `credential_source: "own"` and pass credentials only when needed.
+         Without an API key, for example with only the Management MCP server, filter `https://nango.dev/api-integrations.md` instead. Its `Managed app` column is `yes` where `setup.type` is `nango-managed-app`.
 
-         With an Environment API key, call [`POST /integrations`](/reference/backend/http-api/integration/create) with the provider slug in `provider` and your chosen integration ID in `unique_key`.
+      3. **Create the integration** Pick the credentials from `setup.type`:
+         - **`nango-managed-app`** Use the Nango-managed app unless the user asks for their own. If they ask about the difference, explain the [tradeoffs](/guides/auth/overview#nango-managed-oauth-apps).
+         - **`required`** The user needs their own OAuth app or integration settings first. See **User-owned OAuth app** below.
+         - **`none`** No credentials. Users enter their own when they connect.
+
+         With Management MCP, call `integrations_create` with `environment`, `provider`, `integration_id`, and `credential_source: "nango"` for a managed app. Otherwise use `credential_source: "own"` and pass credentials only when needed.
+
+         With an Environment API key, call [`POST /integrations`](/reference/backend/http-api/integration/create) with the slug in `provider` and your chosen integration ID in `unique_key`. For a managed app:
 
          ```bash
          curl --request POST \
@@ -1266,7 +1273,7 @@ The end-to-end flow has four steps:
 
          Adjust the credentials for these other cases.
 
-         - **User-owned OAuth app** Use this path if the user requests it or Nango reports that managed credentials are unavailable for the provider. Follow the provider's OAuth app setup guide in [APIs & Integrations](/integrations/overview) and use the callback URL from **Environment Settings > Backend**. If the user wants a [custom callback URL](#custom-oauth-callback-url-optional), configure it before registering the app. With the user's permission, register the app or use credentials they already have. For OAuth 2.0, set `credentials` to this object. Include `scopes` as a comma-separated string when required. For other OAuth modes, use the provider's credential type and fields from the create endpoint reference.
+         - **User-owned OAuth app** Follow the guide in the catalog result's `setup_guide_url` (or `docs` if it's empty) and use the callback URL from **Environment Settings > Backend**. If the user wants a [custom callback URL](#custom-oauth-callback-url-optional), configure it before registering the app. With the user's permission, register the app or use credentials they already have. For OAuth 2.0, set `credentials` to this object. Include `scopes` as a comma-separated string when required. For other OAuth modes, use the provider's credential type and fields from the create endpoint reference.
 
            ```json
            {
@@ -1277,7 +1284,7 @@ The end-to-end flow has four steps:
            }
            ```
 
-         - **API key or basic auth** Remove `credentials`. Users supply their own credentials when they connect. If the provider requires integration-level settings, check the create endpoint reference for the required fields.
+         - **`none`** Remove `credentials`.
 
       Use the returned `data.unique_key` as the integration ID when creating a Connect session.
     </Accordion>
