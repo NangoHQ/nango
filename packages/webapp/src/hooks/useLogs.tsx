@@ -98,7 +98,7 @@ export function usePostInsights(env: string, types: PostInsights['Body']['type']
 
     return {
         loading: results.some((result) => result.isLoading),
-        error: results.some((result) => result.isError),
+        error: results.some((result) => result.isError && !result.data),
         histograms: results.map((result) => result.data?.data.histogram ?? []),
         refetch: () => Promise.all(results.map((result) => result.refetch()))
     };
