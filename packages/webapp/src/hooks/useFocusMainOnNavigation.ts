@@ -5,14 +5,16 @@ export const MAIN_CONTENT_ID = 'main-content';
 
 export function focusMainContent({ scroll = false }: { scroll?: boolean } = {}) {
     const main = document.getElementById(MAIN_CONTENT_ID);
-    if (!main) {
-        return;
-    }
-    const heading = main.querySelector('h1');
+    const heading = findPageHeading(main);
     if (heading && !heading.hasAttribute('tabindex')) {
         heading.setAttribute('tabindex', '-1');
     }
-    (heading ?? main).focus({ preventScroll: !scroll });
+    (heading ?? main)?.focus({ preventScroll: !scroll });
+}
+
+// Pages outside `DashboardLayout` have no main region, so their heading is searched for in the whole page.
+function findPageHeading(main: HTMLElement | null): HTMLElement | null {
+    return (main ?? document.body).querySelector('h1');
 }
 
 export function useFocusMainOnNavigation() {
@@ -50,7 +52,7 @@ function focusHeadingOnceRendered(): () => void {
             }
             return;
         }
-        if (main?.querySelector('h1')) {
+        if (findPageHeading(main)) {
             stop();
             focusMainContent();
         }
