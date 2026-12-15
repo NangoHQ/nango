@@ -12,6 +12,15 @@ interface AuthLayoutProps {
     support: React.ReactNode;
 }
 
+// Radix focuses the first control on open, which opens a copy button's tooltip over the popover.
+// Focusing the panel instead keeps keyboard users one Tab away from that control.
+function focusPopoverPanel(event: Event) {
+    event.preventDefault();
+    if (event.currentTarget instanceof HTMLElement) {
+        event.currentTarget.focus();
+    }
+}
+
 export function AuthLayout({ children, support }: AuthLayoutProps) {
     useViewport('device');
 
@@ -37,6 +46,7 @@ export function AuthLayout({ children, support }: AuthLayoutProps) {
                         </PopoverTrigger>
                         <PopoverContent
                             align="end"
+                            onOpenAutoFocus={focusPopoverPanel}
                             className="flex w-80 flex-col gap-3 rounded-ds-sm border-ds-1 border-border-default bg-surface-overlay p-3 shadow-md"
                         >
                             {support}

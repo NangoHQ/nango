@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Bot, CircleAlert } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import z from 'zod';
 
@@ -50,7 +50,19 @@ export const ClaimForm: React.FC<ClaimFormProps> = ({ claimToken, info, onOutcom
     const { mutateAsync: claim, isPending: isClaiming } = useClaimAgentSignup();
     const { mutate: startGoogleClaim, isPending: isStartingGoogle } = useStartGoogleClaim();
     const [submitFailed, setSubmitFailed] = useState(false);
-    const isBusy = isClaiming || isStartingGoogle;
+    const [isRedirectingToGoogle, setIsRedirectingToGoogle] = useState(false);
+    const isGoogleBusy = isStartingGoogle || isRedirectingToGoogle;
+    const isBusy = isClaiming || isGoogleBusy;
+
+    useEffect(() => {
+        const onPageShow = (event: PageTransitionEvent) => {
+            if (event.persisted) {
+                setIsRedirectingToGoogle(false);
+            }
+        };
+        window.addEventListener('pageshow', onPageShow);
+        return () => window.removeEventListener('pageshow', onPageShow);
+    }, []);
 
     const onSubmit = async ({ email, name, password }: ClaimFormData) => {
         setSubmitFailed(false);
@@ -82,6 +94,7 @@ export const ClaimForm: React.FC<ClaimFormProps> = ({ claimToken, info, onOutcom
             { claimToken },
             {
                 onSuccess: (url) => {
+                    setIsRedirectingToGoogle(true);
                     window.location.href = url;
                 },
                 onError: () => setSubmitFailed(true)
@@ -149,13 +162,13 @@ export const ClaimForm: React.FC<ClaimFormProps> = ({ claimToken, info, onOutcom
                     </fieldset>
 
                     <div className="flex flex-col gap-3">
-                        <Button type="submit" loading={isClaiming} disabled={isStartingGoogle}>
+                        <Button type="submit" loading={isClaiming} disabled={isGoogleBusy}>
                             Claim account
                         </Button>
                         {globalEnv.features.managedAuth && (
                             <>
                                 <FieldSeparator>or</FieldSeparator>
-                                <Button type="button" variant="outline" onClick={onGoogle} loading={isStartingGoogle} disabled={isClaiming}>
+                                <Button type="button" variant="outline" onClick={onGoogle} loading={isGoogleBusy} disabled={isClaiming}>
                                     <GoogleLogo className="size-4" />
                                     Continue with Google
                                 </Button>
