@@ -57,7 +57,7 @@ export const MetricsChart: React.FC<MetricsChartProps> = ({ env, days, statuses,
             <div className="relative">
                 <ChartContainer
                     config={config}
-                    className="aspect-auto w-full [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-border-strong"
+                    className="aspect-auto w-full [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-chart-cursor"
                     style={{ height: height + labelOverflow * 2 }}
                 >
                     <BarChart
