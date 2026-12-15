@@ -325,10 +325,14 @@ describe('Go', () => {
             await expect.element(heading).toBeInTheDocument();
 
             expect(page.getByRole('button', { name: 'Close' }).query()).toBeNull();
-            const dialog = page.getByRole('dialog').element().getBoundingClientRect();
-            const title = heading.element().getBoundingClientRect();
-            const middle = dialog.top + dialog.height / 2;
-            expect(Math.abs(title.top - middle)).toBeLessThan(dialog.height / 4);
+            const group = heading.element().parentElement?.parentElement;
+            const area = heading.element().closest('.overflow-y-auto');
+            if (!group || !area) {
+                throw new Error('Success screen has no tile-and-title group or scroll area');
+            }
+            const content = group.getBoundingClientRect();
+            const box = area.getBoundingClientRect();
+            expect(Math.abs(content.top + content.height / 2 - (box.top + box.height / 2))).toBeLessThan(2);
         });
 
         it('meets 3:1 non-text contrast for focus rings in light and dark mode', async () => {
