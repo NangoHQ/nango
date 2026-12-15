@@ -31,7 +31,9 @@ describe('scrubEvent', () => {
                 { category: 'console', message: TOKEN }
             ],
             extra: { __serialized__: { token: TOKEN } },
-            user: { ip_address: '1.2.3.4' }
+            user: { ip_address: '1.2.3.4' },
+            contexts: { trace: { trace_id: 't', span_id: 's' }, state: { state: { type: 'zustand', value: { sessionToken: TOKEN } } } },
+            server_name: 'end-user-host'
         };
 
         const scrubbed = scrubEvent(event);
@@ -43,6 +45,8 @@ describe('scrubEvent', () => {
         expect(scrubbed.message).toBe('Request to https://connect.nango.dev/ failed');
         expect(scrubbed.extra).toBeUndefined();
         expect(scrubbed.user).toBeUndefined();
+        expect(scrubbed.server_name).toBeUndefined();
+        expect(scrubbed.contexts).toEqual({ trace: { trace_id: 't', span_id: 's' } });
         expect(scrubbed.breadcrumbs).toHaveLength(2);
     });
 

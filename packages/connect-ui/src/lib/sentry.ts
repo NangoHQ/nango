@@ -55,10 +55,26 @@ export function filterBreadcrumb(breadcrumb: Breadcrumb): Breadcrumb | null {
     return { type: breadcrumb.type, category: breadcrumb.category, level: breadcrumb.level, timestamp: breadcrumb.timestamp, data };
 }
 
-export function scrubEvent(event: ErrorEvent): ErrorEvent {
-    delete event.extra;
-    delete event.user;
+const EVENT_KEYS = [
+    'event_id',
+    'timestamp',
+    'platform',
+    'level',
+    'environment',
+    'release',
+    'dist',
+    'sdk',
+    'message',
+    'exception',
+    'request',
+    'breadcrumbs',
+    'tags',
+    'fingerprint',
+    'debug_meta'
+] as const;
+const CONTEXT_KEYS = ['trace', 'react'] as const;
 
+export function scrubEvent(event: ErrorEvent): ErrorEvent {
     if (event.request) {
         const url = stringOrUndefined(event.request.url);
         const refererHeader = stringOrUndefined(event.request.headers?.['Referer']);
@@ -90,7 +106,23 @@ export function scrubEvent(event: ErrorEvent): ErrorEvent {
         event.breadcrumbs = event.breadcrumbs.map(filterBreadcrumb).filter((breadcrumb): breadcrumb is Breadcrumb => breadcrumb !== null);
     }
 
-    return event;
+    const kept: ErrorEvent = { type: undefined };
+    for (const key of EVENT_KEYS) {
+        if (event[key] !== undefined) {
+            Object.assign(kept, { [key]: event[key] });
+        }
+    }
+    const contexts: NonNullable<ErrorEvent['contexts']> = {};
+    for (const key of CONTEXT_KEYS) {
+        if (event.contexts?.[key]) {
+            Object.assign(contexts, { [key]: event.contexts[key] });
+        }
+    }
+    if (Object.keys(contexts).length > 0) {
+        kept.contexts = contexts;
+    }
+
+    return kept;
 }
 
 // Chromium, Firefox and Safari's messages for a fetch that never got a response.
