@@ -22,7 +22,7 @@ describe('scrubEvent', () => {
             exception: {
                 values: [
                     { type: 'Error', value: `Failed loading /connect/session?session_token=${TOKEN} and ${PAGE}` },
-                    { type: 'TypeError', value: 'Failed to fetch' }
+                    { type: 'TypeError', value: 'Failed to fetch', stacktrace: { frames: [{ filename: PAGE, abs_path: PAGE, lineno: 1 }] } }
                 ]
             },
             breadcrumbs: [

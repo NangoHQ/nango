@@ -76,6 +76,14 @@ export function scrubEvent(event: ErrorEvent): ErrorEvent {
         if (typeof exception.value === 'string') {
             exception.value = stripUrlsInText(exception.value);
         }
+        for (const frame of exception.stacktrace?.frames ?? []) {
+            if (typeof frame.filename === 'string') {
+                frame.filename = stripUrl(frame.filename);
+            }
+            if (typeof frame.abs_path === 'string') {
+                frame.abs_path = stripUrl(frame.abs_path);
+            }
+        }
     }
 
     if (event.breadcrumbs) {
