@@ -121,16 +121,16 @@ export const MetricsChart: React.FC<MetricsChartProps> = ({ env, days, statuses,
                 >
                     {days.map((day) =>
                         day.total > 0 ? (
-                            <Link
-                                key={day.key}
-                                to={dayUrl(day)}
-                                role="listitem"
-                                className="focus-default rounded-ds-xs"
-                                aria-label={`${formatDay(day.date)}: ${statuses
-                                    .filter((status) => day.counts[status] > 0)
-                                    .map((status) => `${formatCount(day.counts[status])} ${statusLabels[status].toLowerCase()}`)
-                                    .join(', ')}. Open in Logs`}
-                            />
+                            <span key={day.key} role="listitem" className="flex">
+                                <Link
+                                    to={dayUrl(day)}
+                                    className="focus-default flex-1 rounded-ds-xs"
+                                    aria-label={`${formatDay(day.date)}: ${statuses
+                                        .filter((status) => day.counts[status] > 0)
+                                        .map((status) => `${formatCount(day.counts[status])} ${statusLabels[status].toLowerCase()}`)
+                                        .join(', ')}. Open in Logs`}
+                                />
+                            </span>
                         ) : (
                             <span key={day.key} role="listitem" />
                         )
