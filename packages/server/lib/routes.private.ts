@@ -47,6 +47,7 @@ import { getAgentGettingStarted } from './controllers/v1/agentGettingStarted/get
 import { postAgentGettingStartedDismiss } from './controllers/v1/agentGettingStarted/postAgentGettingStartedDismiss.js';
 import { postAgentGettingStartedRestart } from './controllers/v1/agentGettingStarted/postAgentGettingStartedRestart.js';
 import { postAgentPlaygroundChat } from './controllers/v1/agentPlayground/postChat.js';
+import { getAgentSetupKey } from './controllers/v1/agentSignup/getAgentSetupKey.js';
 import { postAgentSignupClaim } from './controllers/v1/agentSignup/postClaim.js';
 import { postAgentSignupClaimGoogle } from './controllers/v1/agentSignup/postClaimGoogle.js';
 import { postAgentSignupClaimInfo } from './controllers/v1/agentSignup/postClaimInfo.js';
@@ -335,6 +336,7 @@ web.route('/account/api-keys').post(webAuth, auditAccountApiKeyCreated, can('acc
 web.route('/account/api-keys/:keyId').delete(webAuth, auditAccountApiKeyDeleted, can('account:api_keys:delete'), deleteAccountApiKey);
 
 web.route('/environment/api-keys').get(webAuth, auditApiKeysCredentialsRead, can('environment:api_keys:list'), listApiKeys);
+web.route('/environment/agent-setup-key').get(webAuth, can('environment:api_keys:list'), getAgentSetupKey);
 web.route('/environment/api-keys').post(webAuth, auditApiKeyCreated, can('environment:api_keys:create'), createApiKey);
 web.route('/environment/api-keys/:keyId').patch(webAuth, auditApiKeyUpdated, can('environment:api_keys:update'), patchApiKey);
 web.route('/environment/api-keys/:keyId').delete(webAuth, auditApiKeyDeleted, can('environment:api_keys:delete'), deleteApiKey);

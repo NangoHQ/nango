@@ -56,7 +56,8 @@ export enum LocalStorageKeys {
     LogsMcpBannerDismissed = 'nango_logs_mcp_banner_dismissed',
     DevPlanOverride = 'nango_dev_plan_override',
     GettingStartedPromptCopied = 'nango_getting_started_prompt_copied',
-    PlaygroundDocsLinkDismissed = 'nango_playground_docs_link_dismissed'
+    PlaygroundDocsLinkDismissed = 'nango_playground_docs_link_dismissed',
+    AgentSetupKeyBannerDismissed = 'nango_agent_setup_key_banner_dismissed'
 }
 
 /**
@@ -80,7 +81,8 @@ const KEY_CATEGORY: Record<LocalStorageKeys, 'session' | 'preference'> = {
     [LocalStorageKeys.LogsMcpBannerDismissed]: 'preference',
     [LocalStorageKeys.DevPlanOverride]: 'session',
     [LocalStorageKeys.GettingStartedPromptCopied]: 'session',
-    [LocalStorageKeys.PlaygroundDocsLinkDismissed]: 'preference'
+    [LocalStorageKeys.PlaygroundDocsLinkDismissed]: 'preference',
+    [LocalStorageKeys.AgentSetupKeyBannerDismissed]: 'preference'
 };
 
 const storage = new LocalStorage();

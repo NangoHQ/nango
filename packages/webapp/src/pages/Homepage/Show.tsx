@@ -1,6 +1,8 @@
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 
+import { AgentSetupKeyBanner } from '@/components/patterns/AgentSetupKeyBanner';
+import { useStore } from '@/store';
 import { useMeta } from '../../hooks/useMeta';
 import { useUser } from '../../hooks/useUser';
 import DashboardLayout from '../../layout/DashboardLayout';
@@ -11,6 +13,7 @@ export const Homepage: React.FC = () => {
     const { data: metaData } = useMeta();
     const meta = metaData?.data;
     const { user: me } = useUser();
+    const env = useStore((state) => state.env);
 
     if (!me || !meta) {
         return null;
@@ -22,6 +25,7 @@ export const Homepage: React.FC = () => {
                 <Helmet>
                     <title>Homepage - Nango</title>
                 </Helmet>
+                <AgentSetupKeyBanner env={env} className="mb-8" />
                 <div className="flex justify-between items-center">
                     <div className="flex flex-col gap-2">
                         <h2 className="text-3xl font-semibold text-text-strong flex gap-4 items-center">Hello, {me.name}!</h2>
@@ -47,6 +51,7 @@ export const Homepage: React.FC = () => {
             <Helmet>
                 <title>Homepage - Nango</title>
             </Helmet>
+            <AgentSetupKeyBanner env={env} className="mb-8" />
             <div className="flex justify-between items-center">
                 <div className="flex flex-col gap-2">
                     <h2 className="text-3xl font-semibold text-text-strong flex gap-4 items-center">Hello, {me.name}!</h2>

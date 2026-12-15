@@ -21,6 +21,7 @@ import { useLocalStorage } from 'react-use';
 
 import { Button, copyText, LinkButton } from '@nangohq/design-system';
 
+import { AgentSetupKeyBanner } from '@/components/patterns/AgentSetupKeyBanner';
 import { ChecklistRow } from '@/components/patterns/ChecklistRow';
 import { PromptCard } from '@/components/patterns/PromptCard';
 import { ProviderLogo } from '@/components/patterns/ProviderLogo';
@@ -157,6 +158,7 @@ export const AgentGettingStarted: React.FC = () => {
                 <title>Getting started - Nango</title>
             </Helmet>
             <div className="flex flex-col gap-8">
+                <AgentSetupKeyBanner env={env} />
                 <ExploreIntegrationsPanel env={env} />
 
                 <Separator className="bg-border-default" />

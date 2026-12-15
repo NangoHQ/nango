@@ -176,6 +176,11 @@ export async function claimAgentSignupWithNewUser(
     }
 }
 
+export async function getClaimedAgentSignupForAccount(db: Knex, accountId: number): Promise<DBAgentSignup | null> {
+    const signup = await db<DBAgentSignup>(TABLE).where({ account_id: accountId }).whereNotNull('claimed_at').orderBy('id', 'desc').first();
+    return signup ?? null;
+}
+
 export async function hasClaimedAgentSignup(db: Knex, userId: number): Promise<boolean> {
     const signup = await db<DBAgentSignup>(TABLE).select('id').where({ claimed_by_user_id: userId }).first();
     return Boolean(signup);

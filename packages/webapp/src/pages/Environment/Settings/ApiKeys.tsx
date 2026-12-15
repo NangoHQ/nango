@@ -20,6 +20,7 @@ import {
     SecretInput
 } from '@nangohq/design-system';
 
+import { AgentSetupKeyBanner } from '@/components/patterns/AgentSetupKeyBanner';
 import { CopyInput } from '@/components/patterns/CopyInput';
 import { DestructiveActionModal } from '@/components/patterns/DestructiveActionModal';
 import { PERMISSION_DENIED_REASON } from '@/components/patterns/PermissionGate';
@@ -518,6 +519,7 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
 
     return (
         <div className="flex flex-col gap-5">
+            <AgentSetupKeyBanner env={env} />
             {createButton && <div className="flex justify-end">{createButton}</div>}
             <div className="rounded bg-surface-panel">
                 <Table>
