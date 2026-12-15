@@ -237,7 +237,6 @@ export class TaskEventsHandler extends PgEventEmitter {
         // and emit one trailing event if any new events were suppressed during the delay
         setTimeout(() => {
             this.throttleStateByEvent.delete(event);
-            // any new event suppressed during the delay? If so, emit again
             if (newState.suppressed) {
                 this.throttleEmit(event, delay);
             }
