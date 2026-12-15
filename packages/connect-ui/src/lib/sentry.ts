@@ -2,7 +2,7 @@ import * as Sentry from '@sentry/react';
 
 import { APIError } from './api';
 
-import type { Breadcrumb, ErrorEvent } from '@sentry/react';
+import type { Breadcrumb, BrowserOptions, ErrorEvent } from '@sentry/react';
 
 // Connect UI serves end users of accounts with a signed BAA, so a field reaches Sentry only when listed here.
 
@@ -152,12 +152,9 @@ export function reportFailure(error: unknown): void {
     Sentry.captureException(error, { tags, ...(fingerprint ? { fingerprint } : {}) });
 }
 
-const dsn = import.meta.env.VITE_SENTRY_DSN;
-
-if (dsn && !import.meta.env.DEV) {
+export function initSentry(options: Pick<BrowserOptions, 'dsn' | 'environment' | 'transport'>): void {
     Sentry.init({
-        dsn,
-        environment: import.meta.env.VITE_SENTRY_ENVIRONMENT,
+        ...options,
         // BrowserSession sends a session envelope on every page load, errors or not.
         integrations: (defaults) => defaults.filter((integration) => integration.name !== 'BrowserSession'),
         sendDefaultPii: false,
@@ -165,4 +162,10 @@ if (dsn && !import.meta.env.DEV) {
         beforeBreadcrumb: filterBreadcrumb,
         beforeSend: scrubEvent
     });
+}
+
+const dsn = import.meta.env.VITE_SENTRY_DSN;
+
+if (dsn && !import.meta.env.DEV) {
+    initSentry({ dsn, environment: import.meta.env.VITE_SENTRY_ENVIRONMENT });
 }
