@@ -2261,12 +2261,12 @@
         },
         "icypeas": {
             "file": "catalog/icypeas.json",
-            "sha256": "c271515cd20a7883ac52556209ac73329159c5245c9e5b98b3918a979bb7f938",
+            "sha256": "8228003f31fe3896025d6d377a4e45ddfbcffe7e0a22169297a3007af6b3703c",
             "counts": {
                 "actions": 0,
                 "syncs": 2,
-                "functions": 26,
-                "tools": 26
+                "functions": 27,
+                "tools": 27
             }
         },
         "ids-fulfillment": {
