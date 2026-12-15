@@ -26,7 +26,7 @@ describe('metricsSupportingDimension', () => {
     });
 
     it('returns only the function metrics for function_name / function_type', () => {
-        const fnMetrics = ['function_executions', 'function_compute_gbms', 'function_duration_seconds', 'function_logs', 'tool_calls', 'sync_duration_seconds'];
+        const fnMetrics = ['function_executions', 'function_compute_gbms', 'function_duration_seconds', 'function_logs', 'sync_duration_seconds'];
         expect(metricsSupportingDimension('function_name').sort()).toEqual([...fnMetrics].sort());
         expect(metricsSupportingDimension('function_type').sort()).toEqual([...fnMetrics].sort());
     });
@@ -40,7 +40,6 @@ describe('metricsSupportingDimension', () => {
                 'function_compute_gbms',
                 'function_duration_seconds',
                 'function_logs',
-                'tool_calls',
                 'sync_duration_seconds'
             ].sort()
         );
@@ -61,10 +60,8 @@ describe('formatDimensionValue', () => {
         expect(formatDimensionValue('function_name', 'action')).toBe('action');
     });
 
-    it('names the empty integration and connection, and the agent session type', () => {
+    it('names the empty integration', () => {
         expect(formatDimensionValue('integration_id', '')).toBe('No integration');
-        expect(formatDimensionValue('connection_id', '')).toBe('No connection');
-        expect(formatDimensionValue('function_type', 'agent_session')).toBe('agent session');
     });
 
     it('shows the action function type as tool', () => {
@@ -102,9 +99,9 @@ describe('parseFilterParam', () => {
         expect(parseFilterParam('success:', allowed)).toBeNull(); // empty value
     });
 
-    it('keeps an empty integration or connection, which tool calls from agent sessions have', () => {
+    it('keeps an empty integration, which some tool calls have', () => {
         expect(parseFilterParam('integration_id:', allowed)).toEqual({ dimension: 'integration_id', value: '' });
-        expect(parseFilterParam('connection_id:', allowed)).toEqual({ dimension: 'connection_id', value: '' });
+        expect(parseFilterParam('connection_id:', allowed)).toBeNull();
     });
 
     it('returns null for a dimension the metric does not support', () => {

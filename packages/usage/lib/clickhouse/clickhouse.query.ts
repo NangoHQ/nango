@@ -50,7 +50,7 @@ export const BREAKDOWN_DIMENSIONS = {
     records: ['environment_id', 'integration_id', 'connection_id', 'model'],
     connections: ['environment_id', 'integration_id'],
     data_transfer: ['environment_id', 'integration_id', 'connection_id', 'source'],
-    tool_calls: ['environment_id', 'integration_id', 'connection_id', 'function_name', 'function_type', 'success'],
+    tool_calls: ['environment_id', 'integration_id'],
     sync_duration_seconds: ['environment_id', 'integration_id', 'connection_id', 'function_name', 'function_type', 'success'],
     sync_data_transfer: ['environment_id', 'integration_id', 'connection_id', 'source']
 } as const satisfies { [M in keyof BreakdownDimensions]: readonly BreakdownDimensions[M][] };
@@ -135,14 +135,12 @@ export function sourceForMetric(metric: UsageMetric, database: string): string {
         case 'data_transfer':
             return `${database}.daily_billable_data_transfer`;
         case 'tool_calls':
-            // Agent session meta tools have no connection or function, so the tool name stands in for the function.
             return `(
-                SELECT day, account_id, environment_id, integration_id, connection_id, function_name, function_type, success, value
+                SELECT day, account_id, environment_id, integration_id, value
                 FROM ${database}.daily_function_executions_v2
                 WHERE function_type IN ('action', 'function')
                 UNION ALL
-                SELECT day, account_id, environment_id, integration_id, '' AS connection_id, tool_name AS function_name,
-                    '${META_TOOL_FUNCTION_TYPE}' AS function_type, true AS success, value
+                SELECT day, account_id, environment_id, integration_id, value
                 FROM ${database}.daily_tool_calls
             )`;
         case 'sync_duration_seconds':
@@ -151,8 +149,6 @@ export function sourceForMetric(metric: UsageMetric, database: string): string {
             return `(SELECT * FROM ${database}.daily_billable_data_transfer WHERE is_sync_traffic OR source = 'server.get_/records')`;
     }
 }
-
-export const META_TOOL_FUNCTION_TYPE = 'agent_session';
 
 // Quantity expression used to rank dimension values across ALL metrics.
 // Counter metrics delegate to `quantityForMetric`; AVG metrics rank by raw

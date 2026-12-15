@@ -45,10 +45,7 @@ const breakdownSchema = z.object(breakdownFields).strict().optional();
 // Typed dimensions (`environment_id: Int64`, `success: Bool`) get their
 // value validated here so unparseable inputs surface as 400 instead of
 // bubbling to a 500 when CH rejects the parameter binding downstream.
-// Tool calls from agent sessions have no integration or connection, stored as ''.
-const DIMS_WITH_EMPTY_VALUE = new Set(['integration_id', 'connection_id']);
-
-const parseFilter = (allowedDims: readonly string[]) =>
+const parseFilter = (allowedDims: readonly string[], dimsAllowingEmpty: readonly string[] = []) =>
     z
         .string()
         .min(1)
@@ -56,7 +53,7 @@ const parseFilter = (allowedDims: readonly string[]) =>
             const colon = s.indexOf(':');
             const dimension = s.slice(0, colon);
             const value = s.slice(colon + 1);
-            if (colon < 1 || (value === '' && !DIMS_WITH_EMPTY_VALUE.has(dimension))) {
+            if (colon < 1 || (value === '' && !dimsAllowingEmpty.includes(dimension))) {
                 ctx.addIssue({ code: 'custom', message: 'expected "<dim>:<value>"' });
                 return z.NEVER;
             }
@@ -88,7 +85,8 @@ const filterFields = {
     records: parseFilter(BREAKDOWN_DIMENSIONS.records).optional(),
     connections: parseFilter(BREAKDOWN_DIMENSIONS.connections).optional(),
     data_transfer: parseFilter(BREAKDOWN_DIMENSIONS.data_transfer).optional(),
-    tool_calls: parseFilter(BREAKDOWN_DIMENSIONS.tool_calls).optional(),
+    // Some tool calls have no integration, stored as ''.
+    tool_calls: parseFilter(BREAKDOWN_DIMENSIONS.tool_calls, ['integration_id']).optional(),
     sync_duration_seconds: parseFilter(BREAKDOWN_DIMENSIONS.sync_duration_seconds).optional(),
     sync_data_transfer: parseFilter(BREAKDOWN_DIMENSIONS.sync_data_transfer).optional()
 } satisfies Record<UsageMetric, z.ZodTypeAny>;

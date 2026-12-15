@@ -142,7 +142,7 @@ export interface BreakdownDimensions {
     records: 'environment_id' | 'integration_id' | 'connection_id' | 'model';
     connections: 'environment_id' | 'integration_id';
     data_transfer: 'environment_id' | 'integration_id' | 'connection_id' | 'source';
-    tool_calls: 'environment_id' | 'integration_id' | 'connection_id' | 'function_name' | 'function_type' | 'success';
+    tool_calls: 'environment_id' | 'integration_id';
     sync_duration_seconds: 'environment_id' | 'integration_id' | 'connection_id' | 'function_name' | 'function_type' | 'success';
     sync_data_transfer: 'environment_id' | 'integration_id' | 'connection_id' | 'source';
 }
