@@ -84,7 +84,7 @@ describe('handlePlanChanged', () => {
 
     it('resets the flags when pay-as-you-go downgrades to free', async () => {
         const { account } = await seedAccountEnvAndUser({
-            plan: { name: 'pay-as-you-go', connections_max: null, data_transfer_max: null }
+            plan: { name: 'pay-as-you-go', connections_max: null, data_transfer_max: 5_000_000_000 }
         });
 
         const res = await handlePlanChanged(db.knex, account, {
