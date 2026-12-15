@@ -91,6 +91,33 @@ describe('expectsStructuredInput', () => {
         expect(expectsStructuredInput(withInput({ $ref: '#/definitions/Input' }))).toBe(false);
     });
 
+    it('resolves a shared definition only once per call', () => {
+        let reads = 0;
+        const action = deployed({
+            definitions: {
+                Input: { anyOf: Array.from({ length: 16 }, () => ({ $ref: '#/definitions/Event' })) },
+                get Event(): JSONSchema7 {
+                    reads++;
+                    return { oneOf: [{ type: 'object' }, { type: 'array' }] };
+                }
+            }
+        });
+        expect(expectsStructuredInput(action)).toBe(true);
+        expect(reads).toBe(1);
+        expect(expectsStructuredInput(action)).toBe(true);
+        expect(reads).toBe(2);
+    });
+
+    it('passes through cycles even when another branch is structured', () => {
+        expect(expectsStructuredInput(withInput({ oneOf: [{ type: 'object' }, { $ref: '#/definitions/Input' }] }))).toBe(false);
+    });
+
+    it('bounds total work across branches and skips oversized type lists', () => {
+        const group = { oneOf: Array.from({ length: 10 }, () => ({ type: 'object' })) };
+        expect(expectsStructuredInput(withInput({ anyOf: Array.from({ length: 10 }, () => group) }))).toBe(false);
+        expect(expectsStructuredInput(withInput({ type: Array.from({ length: 200 }, () => 'object') }))).toBe(false);
+    });
+
     it('is false for deployments without a JSON schema', () => {
         expect(expectsStructuredInput(deployed(null))).toBe(false);
         expect(expectsStructuredInput(deployed({ definitions: { Input: { type: 'object' } } }, null))).toBe(false);

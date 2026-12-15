@@ -4,7 +4,8 @@ import type { JSONSchema7Definition } from 'json-schema';
 const DEFINITIONS_PREFIX = '#/definitions/';
 const MAX_DEPTH = 5;
 const MAX_FIELDS_TO_CHECK = 32;
-const STRUCTURED_TYPES: unknown[] = ['object', 'array'];
+const MAX_SCHEMA_STEPS = 128;
+const MAX_REF_LENGTH = 1024;
 
 type Action = Exclude<ResolvedLegacyAction, { kind: 'missing' }>;
 
@@ -47,30 +48,41 @@ export function hasUndeclaredInputField(action: Action, input: unknown): boolean
 export function expectsStructuredInput(action: Action): boolean {
     const definition = inputDefinition(action);
     if (!definition) return false;
-    const types = rootTypes(definition.root, definition.definitions, 0);
-    return types !== null && types.some((type) => STRUCTURED_TYPES.includes(type)) && types.every((type) => type === 'null' || STRUCTURED_TYPES.includes(type));
-}
+    // Count every branch, reference and type entry, including repeated references.
+    // A depth limit alone cannot bound the work for wide unions.
+    let remaining = MAX_SCHEMA_STEPS;
+    let structured = false;
+    const resolved = new Set<string>();
+    const { root, definitions } = definition;
 
-function rootTypes(schema: JSONSchema7Definition | undefined, definitions: Record<string, JSONSchema7Definition>, depth: number): unknown[] | null {
-    if (typeof schema !== 'object' || schema === null || depth > MAX_DEPTH) {
-        return null;
-    }
-    if (schema.type !== undefined) {
-        return [schema.type].flat();
-    }
-    const branches: unknown = schema.anyOf ?? schema.oneOf;
-    if (Array.isArray(branches)) {
-        const types: unknown[] = [];
-        for (const branch of branches) {
-            const branchTypes = rootTypes(branch as JSONSchema7Definition, definitions, depth + 1);
-            if (!branchTypes) return null;
-            types.push(...branchTypes);
+    function visit(schema: JSONSchema7Definition | undefined, depth: number): boolean {
+        if (--remaining < 0 || depth > MAX_DEPTH || !schema || typeof schema !== 'object') return false;
+
+        if (schema.type !== undefined) {
+            const types = Array.isArray(schema.type) ? schema.type : [schema.type];
+            if (!types.length || types.length > remaining) return false;
+            remaining -= types.length;
+            for (const type of types) {
+                if (type === 'object' || type === 'array') structured = true;
+                else if (type !== 'null') return false;
+            }
+            return true;
         }
-        return types;
+
+        const branches = schema.anyOf ?? schema.oneOf;
+        if (Array.isArray(branches)) {
+            if (!branches.length || branches.length > remaining) return false;
+            return branches.every((branch) => visit(branch, depth + 1));
+        }
+
+        const ref = schema.$ref;
+        if (typeof ref !== 'string' || ref.length > MAX_REF_LENGTH || !ref.startsWith(DEFINITIONS_PREFIX)) return false;
+        if (resolved.has(ref)) return true;
+        // Only cache completed visits so a cycle falls back to pass-through.
+        if (!visit(definitions[ref.slice(DEFINITIONS_PREFIX.length)], depth + 1)) return false;
+        resolved.add(ref);
+        return true;
     }
-    const ref: unknown = schema.$ref;
-    if (typeof ref === 'string' && ref.startsWith(DEFINITIONS_PREFIX)) {
-        return rootTypes(definitions[ref.slice(DEFINITIONS_PREFIX.length)], definitions, depth + 1);
-    }
-    return null;
+
+    return visit(root, 0) && structured;
 }
