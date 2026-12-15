@@ -30,7 +30,7 @@ This quickstart adds Nango [agent sessions](/guides/agent-sessions) to your own 
         --data '{ "agent_name": "<YOUR-AGENT-NAME>" }'
       ```
 
-      Use `data.api_key.secret` as the key. It only works in the `dev` environment and stops working at `data.api_key.expires_at`, 7 days after signup. Give the user `data.claim.url`, and only to them: they open it to keep the account and create their own keys.
+      Use `data.api_key.secret` as the key, and don't print it in chat. It only works in the `dev` environment and stops working at `data.api_key.expires_at`, 7 days after signup. Give the user `data.claim.url`, and only to them: they open it to keep the account and create their own keys.
 
       If the call returns 404 or 429, ask the user to sign up at `https://app.nango.dev/signup` and give you the default key from `https://app.nango.dev/dev/environment-settings#api-keys`.
 
