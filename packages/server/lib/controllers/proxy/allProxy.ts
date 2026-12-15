@@ -68,7 +68,7 @@ export function shouldForwardResponseHeader(header: string, value: unknown, opti
     return !PROXY_RESPONSE_HEADER_DENYLIST.has(lowered) && !lowered.startsWith('access-control-');
 }
 
-function toForwardedHeaderValue(header: string, value: ForwardableHeaderValue): ForwardableHeaderValue {
+function sanitizeForwardedHeader(header: string, value: ForwardableHeaderValue): ForwardableHeaderValue {
     if (header.toLowerCase() !== 'content-disposition' || typeof value !== 'string') {
         return value;
     }
@@ -79,7 +79,7 @@ export function filterProxyResponseHeaders(headers: Record<string, unknown> | ob
     const filtered: OutgoingHttpHeaders = {};
     for (const [header, value] of Object.entries(headers)) {
         if (shouldForwardResponseHeader(header, value, options)) {
-            filtered[header] = toForwardedHeaderValue(header, value);
+            filtered[header] = sanitizeForwardedHeader(header, value);
         }
     }
     return filtered;
@@ -88,7 +88,7 @@ export function filterProxyResponseHeaders(headers: Record<string, unknown> | ob
 function applyFilteredResponseHeaders(res: Response, headers: Record<string, unknown> | object, options?: { allowContentLength?: boolean }) {
     for (const [header, value] of Object.entries(headers)) {
         if (shouldForwardResponseHeader(header, value, options)) {
-            res.setHeader(header, toForwardedHeaderValue(header, value));
+            res.setHeader(header, sanitizeForwardedHeader(header, value));
         }
     }
 }
