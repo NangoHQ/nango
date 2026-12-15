@@ -39,6 +39,11 @@ export const postAgentSignupClaim = asyncWrapper<PostAgentSignupClaim>(async (re
 
     const { claim_token: claimToken, email, name, password, acquisition }: PostAgentSignupClaim['Body'] = val.data;
 
+    if (!envs.AUTH_ALLOW_SIGNUP) {
+        res.status(403).send({ error: { code: 'forbidden', message: 'Signup is disabled.' } });
+        return;
+    }
+
     const emailError = await getNewUserEmailError(email, { rejectDisposable: true });
     if (emailError) {
         res.status(400).send(emailError);

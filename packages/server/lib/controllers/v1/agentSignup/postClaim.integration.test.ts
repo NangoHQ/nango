@@ -4,6 +4,7 @@ import db from '@nangohq/database';
 import { accountService, agentSignupService, productTracking, seeders, userService } from '@nangohq/shared';
 import { nanoid } from '@nangohq/utils';
 
+import { envs } from '../../../env.js';
 import { sendVerificationEmail } from '../../../helpers/email.js';
 import { isSuccess, runServer } from '../../../utils/tests.js';
 
@@ -128,6 +129,23 @@ describe(`POST ${route}`, () => {
         expect(res.res.status).toBe(400);
         expect(res.json).toMatchObject({ error: { code: 'user_already_exists' } });
         expect(await agentSignupService.getAgentSignupByClaimToken(db.knex, claimToken)).toMatchObject({ claimed_at: null });
+    });
+
+    it('refuses to claim when signup is disabled', async () => {
+        const { claimToken } = await agentSignup();
+        const email = `${nanoid()}@example.com`;
+        envs.AUTH_ALLOW_SIGNUP = false;
+
+        try {
+            const res = await api.fetch(route, { method: 'POST', body: { claim_token: claimToken, email, name: 'Ada', password } });
+
+            expect(res.res.status).toBe(403);
+            expect(res.json).toMatchObject({ error: { code: 'forbidden' } });
+            expect(await userService.getUserByEmail(email)).toBeNull();
+            expect(await agentSignupService.getAgentSignupByClaimToken(db.knex, claimToken)).toMatchObject({ claimed_at: null });
+        } finally {
+            envs.AUTH_ALLOW_SIGNUP = true;
+        }
     });
 
     it('refuses a disposable email', async () => {

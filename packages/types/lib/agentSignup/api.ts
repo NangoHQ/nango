@@ -63,6 +63,7 @@ export type PostAgentSignupClaim = ApiEndpoint<{
         | ApiError<'disposable_email'>
         | ApiError<'email_not_verified'>
         | ApiError<'user_already_exists'>
+        | ApiError<'forbidden'>
         | ApiError<'error_creating_user'>;
     Success: {
         data: {
