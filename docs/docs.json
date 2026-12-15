@@ -254,6 +254,66 @@
       "destination": "/reference/frontend/frontend-sdk"
     },
     {
+      "source": "/reference/api/connection/list",
+      "destination": "/reference/backend/http-api/connections/list"
+    },
+    {
+      "source": "/reference/api/connections/get",
+      "destination": "/reference/backend/http-api/connections/get"
+    },
+    {
+      "source": "/reference/api-keys",
+      "destination": "/reference/backend/http-api/api-keys"
+    },
+    {
+      "source": "/implementation-guides/platform/functions/rate-limits",
+      "destination": "/guides/platform/functions/rate-limits"
+    },
+    {
+      "source": "/implementation-guides/platform/webhooks-from-nango",
+      "destination": "/guides/platform/webhooks-from-nango"
+    },
+    {
+      "source": "/implementation-guides/use-cases/actions/async-actions",
+      "destination": "/guides/platform/functions/action-functions#asynchronous-calls"
+    },
+    {
+      "source": "/implementation-guides/building-integrations/functions-setup",
+      "destination": "/guides/platform/functions/functions-guide"
+    },
+    {
+      "source": "/implementation-guides/building-integrations/customize-integration-template",
+      "destination": "/guides/platform/functions/functions-guide#extend-a-template"
+    },
+    {
+      "source": "/implementation-guides/use-cases/tool-calling/vercel-sdk",
+      "destination": "/guides/agent-sessions"
+    },
+    {
+      "source": "/implementation-guides/ai-tool-calling/vercel-sdk",
+      "destination": "/guides/agent-sessions"
+    },
+    {
+      "source": "/implementation-guides/platform/contribute-new-api",
+      "destination": "/integrations/contribute-or-request-api"
+    },
+    {
+      "source": "/guides/platform/customer-configuration",
+      "destination": "/getting-started/use-cases/customer-configuration"
+    },
+    {
+      "source": "/guides/self-hosting/free-self-hosting/gcp",
+      "destination": "/guides/platform/self-hosting/self-hosting#free-self-hosting"
+    },
+    {
+      "source": "/api-integrations/notion/how-to-register-your-own-notion-oauth-app",
+      "destination": "/api-integrations/notion/how-to-register-your-own-notion-api-oauth-app"
+    },
+    {
+      "source": "/integrations/integration-templates/ashby",
+      "destination": "/api-integrations/ashby"
+    },
+    {
       "source": "/guides/platform/migrations/migrate-to-zero-yaml",
       "destination": "/guides/platform/functions/functions-guide"
     },
