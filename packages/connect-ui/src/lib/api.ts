@@ -2,7 +2,7 @@
 
 import { useGlobal } from './store';
 
-import type { ApiError, Endpoint, GetConnectSession, GetPublicListIntegrations, GetPublicProvider } from '@nangohq/types';
+import type { ApiError, Endpoint, GetConnectProvider, GetConnectSession, GetPublicListIntegrations, GetPublicProvider } from '@nangohq/types';
 
 function uriParamsReplacer(tpl: string, data: Record<string, any>) {
     let res = tpl;
@@ -108,6 +108,30 @@ export async function getIntegrations() {
     return await fetchApi<GetPublicListIntegrations>('/integrations', {});
 }
 
-export async function getProvider(params: GetPublicProvider['Params'], lang?: string) {
-    return await fetchApi<GetPublicProvider>(`/providers/:provider`, { params, headers: { 'accept-language': lang } });
+export async function getProvider(params: GetConnectProvider['Params'], lang?: string): Promise<GetConnectProvider['Success']> {
+    const headers = { 'accept-language': lang };
+    try {
+        return await fetchApi<GetConnectProvider>(`/connect/providers/:provider`, { params, headers });
+    } catch (err) {
+        if (!isMissingConnectProviderRoute(err)) {
+            throw err;
+        }
+        // TODO(NAN-8672): remove this fallback once the endpoint is deprecated.
+        return await fetchApi<GetPublicProvider>(`/providers/:provider`, { params, headers });
+    }
+}
+
+/**
+ * Whether the server lacks /connect/providers: an older server answers with the dashboard HTML (not JSON),
+ * or a proxy with a plain 404. An unknown provider is a JSON `not_found` and doesn't count.
+ */
+function isMissingConnectProviderRoute(err: unknown): boolean {
+    if (err instanceof SyntaxError) {
+        return true;
+    }
+    if (err instanceof APIError && err.details.res.status === 404) {
+        const json = err.details.json as ApiError<string> | undefined;
+        return json?.error?.code !== 'not_found';
+    }
+    return false;
 }

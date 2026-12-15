@@ -1,20 +1,12 @@
-import * as z from 'zod';
-
 import { errorManager } from '@nangohq/shared';
 import { requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
 import { providerToApi } from '../../formatters/provider.js';
-import { providerNameSchema } from '../../helpers/validation.js';
 import providerService from '../../services/provider.service.js';
 import { asyncWrapper } from '../../utils/asyncWrapper.js';
+import { validationParams } from '../connect/getProvider.js';
 
 import type { GetPublicProvider } from '@nangohq/types';
-
-export const validationParams = z
-    .object({
-        provider: providerNameSchema
-    })
-    .strict();
 
 export const getPublicProvider = asyncWrapper<GetPublicProvider>((req, res) => {
     const queryValue = requireEmptyQuery(req);
