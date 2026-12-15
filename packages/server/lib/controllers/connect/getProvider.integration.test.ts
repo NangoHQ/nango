@@ -59,6 +59,14 @@ describe(`GET ${route}`, () => {
         expect(res.res.status).toBe(200);
     });
 
+    it('should localize with accept-language', async () => {
+        const { token } = await createSessionToken();
+        const res = await api.fetch(route, { method: 'GET', token, params: { provider: 'workday' }, headers: { 'accept-language': 'es' } });
+
+        isSuccess(res.json);
+        expect(res.json.data.connection_config?.['hostname']?.title).toBe('Nombre de host');
+    });
+
     it('should return 404', async () => {
         const { token } = await createSessionToken();
         const res = await api.fetch(route, { method: 'GET', token, params: { provider: 'foobar' } });
