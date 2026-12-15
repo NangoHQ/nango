@@ -4,6 +4,7 @@ import { Err, Ok, truncateJson } from '@nangohq/utils';
 
 import { envs } from '../env.js';
 import { getOrchestrator } from '../utils/utils.js';
+import { expectsStructuredInput, hasUndeclaredInputField } from './actionInputSchema.js';
 
 import type { LogContextOrigin } from '@nangohq/logs';
 import type { CallerDebounce, DebouncedExecution, NangoError } from '@nangohq/shared';
@@ -12,7 +13,14 @@ import type { Span } from 'dd-trace';
 
 export type ActionExecutionSuccess = AsyncActionResponse | { data: unknown } | { debounced: DebouncedExecution };
 
-export type ActionExecutionErrorCode = 'unknown_connection' | 'unknown_provider' | 'unknown_action' | 'disabled_action' | 'action_failed' | 'internal_error';
+export type ActionExecutionErrorCode =
+    | 'unknown_connection'
+    | 'unknown_provider'
+    | 'unknown_action'
+    | 'disabled_action'
+    | 'invalid_input'
+    | 'action_failed'
+    | 'internal_error';
 
 export class ActionExecutionError extends Error {
     readonly code: ActionExecutionErrorCode;
@@ -48,6 +56,7 @@ export async function executeAction({
     providerConfigKey,
     actionName,
     input,
+    mcpInput,
     isAsync,
     retryMax,
     span,
@@ -61,6 +70,8 @@ export async function executeAction({
     providerConfigKey: string;
     actionName: string;
     input?: unknown;
+    /** MCP callers receive guidance on stringified inputs and warnings for extra fields. */
+    mcpInput?: boolean | undefined;
     isAsync: boolean;
     retryMax: number;
     span: Span;
@@ -101,6 +112,7 @@ export async function executeAction({
             };
         }
 
+        const rejected = mcpInput && typeof input === 'string' && expectsStructuredInput(resolved);
         const loggedSyncConfig = resolved.kind === 'deployed' ? { id: resolved.config.id, name: resolved.config.sync_name } : { name: resolved.tool.name };
 
         span.setTag('nango.actionName', actionName)
@@ -120,11 +132,25 @@ export async function executeAction({
                 meta: {
                     ...logMeta,
                     ...(debounce && { dedup_key: debounce.key }),
-                    ...truncateJson({ input: envs.NANGO_LOG_FUNCTION_INPUT ? input : 'REDACTED' })
+                    ...truncateJson({ input: !rejected && envs.NANGO_LOG_FUNCTION_INPUT ? input : 'REDACTED' })
                 }
             }
         );
         logCtx.attachSpan(new OtlpSpan(logCtx.operation));
+
+        if (rejected) {
+            const error = new ActionExecutionError({
+                code: 'invalid_input',
+                message: 'The input was a string. Retry with the JSON object or array specified by the schema, without encoding it as a string.'
+            });
+            await logCtx.error(error.message);
+            await logCtx.failed();
+            return { logCtx, functionSource, functionVersion, result: Err(error) };
+        }
+
+        if (mcpInput && hasUndeclaredInputField(resolved, input)) {
+            void logCtx.warn('The input contains fields outside the action schema. Nango passed the input through unchanged.');
+        }
 
         const actionResponse = await getOrchestrator().triggerAction({
             accountId: account.id,
