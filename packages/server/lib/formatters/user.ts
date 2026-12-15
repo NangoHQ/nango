@@ -2,9 +2,7 @@ import { userRoleFromColumns } from '@nangohq/authz';
 
 import type { ApiUser, DBUser, UserRole } from '@nangohq/types';
 
-export function userToAPI(
-    user: Pick<DBUser, 'id' | 'account_id' | 'email' | 'name' | 'uuid' | 'role' | 'environment_roles'>
-): ApiUser {
+export function userToAPI(user: Pick<DBUser, 'id' | 'account_id' | 'email' | 'name' | 'uuid' | 'role' | 'environment_roles'>): ApiUser {
     return {
         id: user.id,
         accountId: user.account_id,
