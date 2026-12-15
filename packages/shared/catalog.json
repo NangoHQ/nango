@@ -4324,7 +4324,7 @@
         },
         "tiktok-ads": {
             "file": "catalog/tiktok-ads.json",
-            "sha256": "40fa84f839b31c1d8ca607a69e33dbb7d9b12c172ac2adc696762441171e0e24",
+            "sha256": "5d4b65696c3ab7d85a520eee0e37e6b876a3f041b9b78f477bdb58023c1f3970",
             "counts": {
                 "actions": 57,
                 "syncs": 10,
