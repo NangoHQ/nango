@@ -114,6 +114,35 @@ describe('Scheduler', () => {
         (await scheduler.fail({ taskId: task.id, error: { message: 'failure happened' } })).unwrap();
         expect(callbacks.FAILED).toHaveBeenCalledOnce();
     });
+    it('should call failed callback only once the FAILED state is visible to other connections', async () => {
+        let stateRead: Promise<string | undefined> | undefined;
+        const localScheduler = new Scheduler({
+            db: dbClient.db,
+            on: {
+                CREATED: () => {},
+                STARTED: () => {},
+                SUCCEEDED: () => {},
+                FAILED: (task: Task) => {
+                    stateRead = dbClient.db
+                        .from(TASKS_TABLE)
+                        .where('id', task.id)
+                        .first('state')
+                        .then((row: { state: string } | undefined) => row?.state);
+                },
+                EXPIRED: () => {},
+                CANCELLED: () => {}
+            },
+            onError: () => {}
+        });
+        try {
+            const task = await immediate(localScheduler, { taskProps: { retryMax: 1, retryCount: 0 } });
+            (await localScheduler.dequeue({ groupKeyPattern: task.groupKey, limit: 1 })).unwrap();
+            (await localScheduler.fail({ taskId: task.id, error: { message: 'failure happened' } })).unwrap();
+            expect(await stateRead).toBe('FAILED');
+        } finally {
+            await localScheduler.stop();
+        }
+    });
     it('should call callback when task is succeeded', async () => {
         const task = await immediate(scheduler);
         (await scheduler.dequeue({ groupKeyPattern: task.groupKey, limit: 1 })).unwrap();
