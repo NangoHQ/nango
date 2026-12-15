@@ -32,7 +32,8 @@ import { postCliTelemetry } from './controllers/cli/postTelemetry.js';
 import { getClientMetadata } from './controllers/clientMetadata/environmentUuid/getClientMetadata.js';
 import configController from './controllers/config.controller.js';
 import { deleteConnectSession } from './controllers/connect/deleteSession.js';
-import { getConnectProvider } from './controllers/connect/getProvider.js';
+// GET /providers/:provider shares the GET /connect/providers/:provider handler.
+import { getConnectProvider, getConnectProvider as getPublicProvider } from './controllers/connect/getProvider.js';
 import { getConnectSession } from './controllers/connect/getSession.js';
 import { postConnectSessionsReconnect } from './controllers/connect/postReconnect.js';
 import { postConnectSessions } from './controllers/connect/postSessions.js';
@@ -87,7 +88,6 @@ import { getPublicIntegration } from './controllers/integrations/uniqueKey/getIn
 import { patchPublicIntegration } from './controllers/integrations/uniqueKey/patchIntegration.js';
 import { getConnectionToolsMcp, postConnectionToolsMcp, requireConnectionMcp } from './controllers/mcp/connectionTools.js';
 import oauthController from './controllers/oauth.controller.js';
-import { getPublicProvider } from './controllers/providers/getProvider.js';
 import { getPublicProviders } from './controllers/providers/getProviders.js';
 import { getPublicProviderTemplateCode } from './controllers/providers/provider/templates/getCode.js';
 import { getPublicProviderTemplates } from './controllers/providers/provider/templates/getTemplates.js';

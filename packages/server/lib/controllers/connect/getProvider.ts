@@ -10,7 +10,7 @@ import { asyncWrapper } from '../../utils/asyncWrapper.js';
 
 import type { GetConnectProvider } from '@nangohq/types';
 
-export const validationParams = z
+const validationParams = z
     .object({
         provider: providerNameSchema
     })
