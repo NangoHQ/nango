@@ -104,7 +104,7 @@ export const MetricsChart: React.FC<MetricsChartProps> = ({ env, days, statuses,
                                         <Rectangle
                                             {...rect}
                                             x={rect.x + (barGapPx * rect.index) / count}
-                                            width={rect.width - (barGapPx * (count - 1)) / count}
+                                            width={Math.max(0, rect.width - (barGapPx * (count - 1)) / count)}
                                             radius={rows[rect.index]?.top === status ? [2, 2, 0, 0] : 0}
                                         />
                                     );
