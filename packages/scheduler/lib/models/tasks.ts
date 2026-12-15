@@ -480,6 +480,8 @@ export async function transitionState(
     const updated = await db
         .from<DBTask>(TASKS_TABLE)
         .where('id', props.taskId)
+        // only update if the state hasn't changed since it was validated (ex: concurrently expired or cancelled)
+        .where('state', task.value.state)
         .update({
             state: transition.value.to,
             last_state_transition_at: new Date(),
@@ -488,7 +490,7 @@ export async function transitionState(
         })
         .returning('*');
     if (!updated?.[0]) {
-        return Err(new Error(`Task with id '${props.taskId}' not found`));
+        return Err(new Error(`Task with id '${props.taskId}' not found or no longer in state '${task.value.state}'`));
     }
 
     return Ok(DbTask.from(updated[0]));
