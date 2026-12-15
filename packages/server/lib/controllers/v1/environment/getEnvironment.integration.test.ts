@@ -151,6 +151,37 @@ describe(`GET ${route}`, () => {
         expect(res.json.environmentAndAccount.environment.otlp_settings?.headers).toStrictEqual({ Authorization: '****' });
     });
 
+    it('should return variable values and the environment keys for an environment admin', async () => {
+        const { env, user } = await seeders.seedAccountEnvAndUser({ plan: { has_rbac: true } });
+        await environmentService.editEnvironmentVariable(env.id, [{ name: 'API_TOKEN', value: 'super-secret' }]);
+        await db
+            .knex('_nango_environments')
+            .where({ id: env.id })
+            .update({
+                hmac_key: 'hmac-secret-1234',
+                otlp_settings: { endpoint: 'https://otel.example.com', headers: { Authorization: 'Bearer otel-secret' } }
+            });
+        await db
+            .knex('_nango_users')
+            .where({ id: user.id })
+            .update({ role: null, environment_roles: JSON.stringify([{ role: 'environment_admin', environments: [env.id] }]) });
+
+        const session = await authenticateUser(api, user);
+        const res = await api.fetch(route, {
+            method: 'GET',
+            // @ts-expect-error query params are required
+            query: { env: env.name },
+            session
+        });
+
+        expect(res.res.status).toBe(200);
+        isSuccess(res.json);
+        expect(res.json.environmentAndAccount.env_variables).toStrictEqual([{ name: 'API_TOKEN', value: 'super-secret' }]);
+        expect(res.json.environmentAndAccount.webhook_signing_key).toBeTruthy();
+        expect(res.json.environmentAndAccount.environment.hmac_key).toBe('hmac-secret-1234');
+        expect(res.json.environmentAndAccount.environment.otlp_settings?.headers).toStrictEqual({ Authorization: 'Bearer otel-secret' });
+    });
+
     describe('slack_notifications_channel', () => {
         let adminProdEnv: Awaited<ReturnType<typeof seeders.createEnvironmentSeed>>;
         let originalAdminUUID: string | undefined;

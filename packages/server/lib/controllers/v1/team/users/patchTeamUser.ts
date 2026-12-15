@@ -6,7 +6,7 @@ import { requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
 import { requireUserRole } from '../../../../formatters/user.js';
 import { asyncWrapper } from '../../../../utils/asyncWrapper.js';
-import { environmentRolesEnabled, hasRbac, resolveUserRole, userRoleMessage, userRoleSchema } from '../../../../utils/rbac.js';
+import { environmentRolesDisabledError, environmentRolesEnabled, hasRbac, resolveUserRole, userRoleMessage, userRoleSchema } from '../../../../utils/rbac.js';
 
 import type { PatchTeamUser } from '@nangohq/types';
 
@@ -70,7 +70,7 @@ export const patchTeamUser = asyncWrapper<PatchTeamUser>(async (req, res) => {
     }
 
     if (Array.isArray(body.role) && !(await environmentRolesEnabled(account))) {
-        res.status(403).send({ error: { code: 'feature_disabled', message: 'Environment roles are not available for this team' } });
+        res.status(403).send({ error: environmentRolesDisabledError });
         return;
     }
 

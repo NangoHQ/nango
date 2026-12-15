@@ -8,7 +8,7 @@ import { requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 import { envs } from '../../../env.js';
 import { sendInviteEmail } from '../../../helpers/email.js';
 import { asyncWrapper } from '../../../utils/asyncWrapper.js';
-import { environmentRolesEnabled, hasRbac, resolveUserRole, userRoleMessage, userRoleSchema } from '../../../utils/rbac.js';
+import { environmentRolesDisabledError, environmentRolesEnabled, hasRbac, resolveUserRole, userRoleMessage, userRoleSchema } from '../../../utils/rbac.js';
 
 import type { PostInvite } from '@nangohq/types';
 
@@ -50,7 +50,7 @@ export const postInvite = asyncWrapper<PostInvite>(async (req, res) => {
     }
 
     if (Array.isArray(requestedRole) && !(await environmentRolesEnabled(account))) {
-        res.status(403).send({ error: { code: 'feature_disabled', message: 'Environment roles are not available for this team' } });
+        res.status(403).send({ error: environmentRolesDisabledError });
         return;
     }
 
