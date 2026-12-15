@@ -1822,7 +1822,7 @@
         },
         "google-ads": {
             "file": "catalog/google-ads.json",
-            "sha256": "051baea1b281338cb97f9446cd1675b5baedd89316365130eff51b8e29ece621",
+            "sha256": "b195a0fb8927db64dba2943d0626f81430127237fe116eae9bf8aa274f0aa4d9",
             "counts": {
                 "actions": 28,
                 "syncs": 8,
