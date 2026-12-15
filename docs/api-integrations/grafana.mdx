@@ -35,14 +35,18 @@ _No setup guide yet._
 ## Useful links
 
 -   [How to generate a service account Token in your Grafana account](https://grafana.com/docs/grafana/latest/administration/service-accounts/#to-add-a-token-to-a-service-account)
--   [Grafana API docs](https://grafana.com/docs/grafana/latest/developers/http_api/#http-apis)
--   [Grafana Authentication](https://grafana.com/docs/grafana/latest/developers/http_api/#service-account-token)
+-   [Grafana HTTP API structure (`/apis`)](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/apis/)
+-   [Migrating from the legacy `/api` endpoints](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/apis-migration/)
+-   [Legacy Grafana HTTP API (`/api`)](https://grafana.com/docs/grafana/latest/developers/http_api/)
 
 <Note>Contribute useful links by [editing this page](https://github.com/nangohq/nango/tree/master/docs/api-integrations/grafana.mdx)</Note>
 
 ## API gotchas
 
-- Grafana uses API_KEY auth mode with `Authorization: Bearer API_KEY` in the request header to access different endpoints.
+- Nango sends the service account token as `Authorization: Bearer <TOKEN>` to your Grafana domain. The same connection works for the new `/apis` endpoints and the legacy `/api` endpoints.
+- The new endpoints, available in Grafana 12 and later, follow the pattern `/apis/<GROUP>/<VERSION>/namespaces/<NAMESPACE>/<RESOURCE>`, for example `/apis/dashboard.grafana.app/v1/namespaces/default/dashboards`.
+- The namespace depends on where Grafana runs: `default` for organization 1 on self-managed Grafana, `org-<ORG_ID>` for other organizations, and `stacks-<STACK_ID>` on Grafana Cloud. Find the stack ID in the Grafana Cloud portal under your stack's details, or on your instance's `/swagger` page.
+- Grafana deprecates the legacy `/api` endpoints from Grafana 13 but hasn't removed them. A few, such as `/api/access-control/receivers/*`, have no `/apis` equivalent yet. Nango checks new connections against the legacy `/api/access-control/user/permissions` endpoint, because it doesn't need a namespace.
 
 <Note>Contribute API gotchas by [editing this page](https://github.com/nangohq/nango/tree/master/docs/api-integrations/grafana.mdx)</Note>
 
