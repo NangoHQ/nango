@@ -10,7 +10,7 @@ export const SkipLink: React.FC = () => (
                 onClick={(event) => {
                     // A hash change goes through the router and adds a history entry.
                     event.preventDefault();
-                    focusMainContent();
+                    focusMainContent({ scroll: true });
                 }}
             >
                 Skip to main content

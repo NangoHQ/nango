@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 
 export const MAIN_CONTENT_ID = 'main-content';
 
-export function focusMainContent() {
+export function focusMainContent({ scroll = false }: { scroll?: boolean } = {}) {
     const main = document.getElementById(MAIN_CONTENT_ID);
     if (!main) {
         return;
@@ -12,7 +12,7 @@ export function focusMainContent() {
     if (heading && !heading.hasAttribute('tabindex')) {
         heading.setAttribute('tabindex', '-1');
     }
-    (heading ?? main).focus({ preventScroll: true });
+    (heading ?? main).focus({ preventScroll: !scroll });
 }
 
 export function useFocusMainOnNavigation() {
