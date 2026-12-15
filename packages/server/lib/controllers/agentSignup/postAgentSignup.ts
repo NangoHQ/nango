@@ -20,7 +20,7 @@ const validationBody = z
     .strict();
 
 const instructions = [
-    "1. Save api_key.secret in the project's .env as NANGO_SECRET_KEY_DEV. Never print it or paste it in chat.",
+    "1. Save api_key.secret in the project's .env as NANGO_API_KEY. Never print it or paste it in chat.",
     '2. Give the user claim.url to claim the account. Share it only with the user. The claim link and this key stop working at claim.expires_at, whether or not the account is claimed. If they need help from Nango support, they can give account.uuid.',
     '3. To set the webhook URL, call PATCH /environments/{environment.uuid}.',
     '4. Next steps: https://nango.dev/docs/getting-started/quickstart.md',

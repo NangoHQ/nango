@@ -81,7 +81,7 @@ describe('POST /agent-signup', () => {
             expect(data.environment.name).toBe('dev');
             expect(data.api_key.expires_at).toBe(data.claim.expires_at);
             expect(data.claim.url).toMatch(/\/claim\/[A-Za-z0-9_-]{43}$/);
-            expect(data.instructions).toContain('NANGO_SECRET_KEY_DEV');
+            expect(data.instructions).toContain('NANGO_API_KEY');
 
             const claimToken = data.claim.url.split('/claim/')[1] ?? '';
             const signup = await agentSignupService.getAgentSignupByClaimToken(db.knex, claimToken);
