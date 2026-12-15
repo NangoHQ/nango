@@ -38,19 +38,20 @@ export function useFocusMainOnNavigation() {
 
 const HEADING_WAIT_MS = 10_000;
 
-function focusHeadingOnceRendered(): (() => void) | undefined {
-    if (document.activeElement?.tagName === 'H1') {
-        return undefined;
-    }
-
+function focusHeadingOnceRendered(): () => void {
     const observer = new MutationObserver(() => {
         const main = document.getElementById(MAIN_CONTENT_ID);
-        if (!main?.querySelector('h1')) {
+        const active = document.activeElement;
+        const isFocusLost = !active || active === document.body || active === main;
+        if (!isFocusLost) {
+            // A loading heading can still be swapped for the loaded one, which drops focus to the body.
+            if (active.tagName !== 'H1') {
+                stop();
+            }
             return;
         }
-        stop();
-        const active = document.activeElement;
-        if (active === main || active === document.body) {
+        if (main?.querySelector('h1')) {
+            stop();
             focusMainContent();
         }
     });
