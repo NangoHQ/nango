@@ -1,9 +1,8 @@
-import { ChevronsUpDown } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 
 import { isEnvironmentRole } from '@nangohq/authz';
-import { FilterMenu, toggled } from '@nangohq/design-system';
 
+import { ComboboxSelect } from '@/components/ui/Combobox';
 import { useMeta } from '@/hooks/useMeta';
 
 import type { EnvironmentGroup, EnvironmentScope, Role } from '@nangohq/types';
@@ -32,7 +31,6 @@ export const EnvironmentAccessSelect: React.FC<{
     disabled?: boolean;
 }> = ({ role, value, onChange, disabled = false }) => {
     const { data: meta } = useMeta();
-    const [open, setOpen] = useState(false);
     const environments = meta?.data.environments;
 
     const options = useMemo(
@@ -63,44 +61,31 @@ export const EnvironmentAccessSelect: React.FC<{
         return null;
     }
 
-    const onToggle = (option: string) => {
-        if (isGroup(option)) {
-            // A group replaces whatever was chosen; unticking it leaves nothing chosen.
-            onChange(selected.includes(option) ? [] : option);
+    const onSelectedChange = (next: string[]) => {
+        // Choosing a group replaces whatever was chosen, and choosing a specific environment drops the group.
+        const addedGroup = next.find((option) => isGroup(option) && !selected.includes(option));
+        if (addedGroup && isGroup(addedGroup)) {
+            onChange(addedGroup);
             return;
         }
-        onChange(
-            toggled(selected, option)
-                .filter((entry) => !isGroup(entry))
-                .map(Number)
-        );
+        onChange(next.filter((option) => !isGroup(option)).map(Number));
     };
 
     return (
-        <FilterMenu
+        // A Radix popover, unlike a Base UI one, can be used inside the Radix dialogs this sits in.
+        <ComboboxSelect
+            allowMultiple
+            modal
             label="Environments"
-            trigger={
-                // Styled as the role select beside it, and as wide as its field, so the trigger doesn't resize as the label changes.
-                <button
-                    type="button"
-                    disabled={disabled || !environments}
-                    aria-label={`Environments: ${label}`}
-                    className="flex h-8 w-full items-center justify-between gap-1.5 rounded-ds-sm border-ds-1 border-border-input bg-surface-overlay px-1.5 text-sm text-text-secondary outline-none transition-[background-color,border-color,color,box-shadow] hover:bg-state-hover enabled:hover:border-border-input-hover focus-visible:border-focus-ring-default focus-visible:shadow-[inset_0_0_0_0.5px_var(--focus-ring-default)] disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                    <span className="truncate">{environments ? label : 'Loading environments…'}</span>
-                    <ChevronsUpDown aria-hidden className="size-3 shrink-0" />
-                </button>
-            }
-            open={open}
-            onOpenChange={setOpen}
-            align="start"
+            fieldLabel={environments ? label : 'Loading environments…'}
             options={options}
-            searchable
-            searchPlaceholder="Search environments"
-            loading={!environments}
             selected={selected}
-            onToggle={onToggle}
-            onClear={() => onChange([])}
+            onSelectedChange={onSelectedChange}
+            reorderOnSelect={false}
+            loading={!environments}
+            disabled={disabled || !environments}
+            searchPlaceholder="Search environments"
+            emptyText="No environments found."
         />
     );
 };
