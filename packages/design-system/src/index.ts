@@ -85,6 +85,8 @@ export {
     type TableHeaderProps,
     type TableProps,
     TableRow,
+    TableRowLink,
+    tableRowLinkCellClassName,
     type TableRowProps,
     TableSortButton,
     type TableSortButtonProps

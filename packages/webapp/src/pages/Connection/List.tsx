@@ -52,6 +52,11 @@ const statusOptions: ComboboxOption<StatusFilterValue>[] = [
 const parseIntegrations = parseAsArrayOf(parseAsString, ',').withDefault([]);
 const parseStatusFilters = parseAsArrayOf(parseAsString, ',').withDefault([]);
 
+function connectionLinkLabel(row: ConnectionRow): string {
+    const displayName = getConnectionDisplayName({ endUser: row.endUser, connectionId: row.connection_id, connectionTags: row.tags });
+    return `${displayName}, ${row.provider_config_key}`;
+}
+
 const columns: ColumnDef<ConnectionRow>[] = [
     {
         accessorKey: 'id',
@@ -108,11 +113,12 @@ const columns: ColumnDef<ConnectionRow>[] = [
         accessorKey: 'created_at',
         header: 'Created on',
         size: 80,
+        meta: { cellTitle: (row) => row.created_at },
         cell: ({ row }) => {
             const { created_at } = row.original;
 
             return (
-                <time dateTime={created_at} title={created_at} className="text-code-body-small-regular text-text-muted">
+                <time dateTime={created_at} className="text-code-body-small-regular text-text-muted">
                     {formatDateToInternationalFormat(created_at)}
                 </time>
             );
@@ -397,14 +403,14 @@ export const ConnectionList = () => {
                                         {table.getRowModel().rows.map((row) => (
                                             <TableRow
                                                 key={row.id}
-                                                className="h-16 cursor-pointer"
-                                                onClick={() => {
-                                                    navigate(`/${env}/connections/${row.original.provider_config_key}/${row.original.connection_id}`);
-                                                }}
+                                                className="h-16"
+                                                href={`/${env}/connections/${row.original.provider_config_key}/${row.original.connection_id}`}
                                             >
-                                                {row.getVisibleCells().map((cell) => (
+                                                {row.getVisibleCells().map((cell, index) => (
                                                     <TableCell
                                                         key={cell.id}
+                                                        rowLinkLabel={index === 0 ? connectionLinkLabel(row.original) : undefined}
+                                                        title={cell.column.columnDef.meta?.cellTitle?.(row.original)}
                                                         style={{
                                                             maxWidth: cell.column.getSize() !== 0 ? cell.column.getSize() : undefined
                                                         }}
