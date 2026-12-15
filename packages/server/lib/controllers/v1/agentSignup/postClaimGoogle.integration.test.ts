@@ -217,6 +217,19 @@ describe(`POST ${route}`, () => {
         expect(await agentSignupService.getAgentSignupByClaimToken(db.knex, claimToken)).toMatchObject({ claimed_at: null });
     });
 
+    it('ends a claim when another Google sign-in completes in the same session', async () => {
+        const { claimToken } = await agentSignup();
+        const { cookie, state: claimState } = await startClaim(claimToken);
+        const signin = await googleCallback({ cookie, state: await startGoogleSignin(cookie), email: `${nanoid()}@example.com` });
+        const claimEmail = `${nanoid()}@example.com`;
+
+        const res = await googleCallback({ cookie: sessionCookie(signin), state: claimState, email: claimEmail });
+
+        expect(res.headers.get('location')).toBe('http://localhost:3003/claim/error?error=claim_session_expired');
+        expect(await userService.getUserByEmail(claimEmail)).toBeNull();
+        expect(await agentSignupService.getAgentSignupByClaimToken(db.knex, claimToken)).toMatchObject({ claimed_at: null });
+    });
+
     it('keeps a claim going when a Google sign-in starts in the same session', async () => {
         const { account, claimToken } = await agentSignup();
         const { cookie, state: claimState } = await startClaim(claimToken);
