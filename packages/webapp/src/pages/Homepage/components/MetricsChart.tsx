@@ -6,7 +6,7 @@ import { ChartStaticLegend } from '@/components/patterns/chart/ChartLegend';
 import { ChartContainer, ChartTooltip } from '@/components/ui/Chart';
 import { getLogsUrl } from '@/utils/logs';
 import { formatQuantity } from '@/utils/utils';
-import { formatCount, formatDay, formatLongDay, statusLabels, yAxisMax } from '../metrics';
+import { dayEnd, formatCount, formatDay, formatLongDay, statusLabels, yAxisMax } from '../metrics';
 
 import type { MetricsDay, MetricsStatus } from '../metrics';
 import type { ChartConfig } from '@/components/ui/Chart';
@@ -50,7 +50,7 @@ export const MetricsChart: React.FC<MetricsChartProps> = ({ env, days, statuses,
 
     const firstDay = days.at(0);
     const lastDay = days.at(-1);
-    const dayUrl = (day: MetricsDay) => getLogsUrl({ env, types: logsType, from: day.date, to: new Date(day.date.getTime() + 86400 * 1000) });
+    const dayUrl = (day: MetricsDay) => getLogsUrl({ env, types: logsType, from: day.date, to: dayEnd(day.date) });
 
     return (
         <div className="flex flex-col gap-2">

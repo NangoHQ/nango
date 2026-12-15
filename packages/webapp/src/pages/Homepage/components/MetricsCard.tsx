@@ -5,6 +5,7 @@ import { TooltipIconButton } from '@/components/patterns/TooltipIconButton';
 import { getLogsUrl } from '@/utils/logs';
 import { cn } from '@/utils/utils';
 import {
+    dayEnd,
     failureStates,
     formatCount,
     formatCountWithUnit,
@@ -110,11 +111,7 @@ export const MetricsCard: React.FC<MetricsCardProps> = ({ env, feature, days, su
                             label="Busiest day"
                             value={busiest ? formatDay(busiest.date) : '–'}
                             note={busiest ? formatCountWithUnit(busiest.total, feature.unit) : `No ${feature.unit}`}
-                            to={
-                                busiest
-                                    ? getLogsUrl({ env, types: feature.logsType, from: busiest.date, to: new Date(busiest.date.getTime() + 86400 * 1000) })
-                                    : undefined
-                            }
+                            to={busiest ? getLogsUrl({ env, types: feature.logsType, from: busiest.date, to: dayEnd(busiest.date) }) : undefined}
                         />
                     )}
                 </div>

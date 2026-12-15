@@ -134,7 +134,11 @@ export function rangeStart(now: Date): Date {
 }
 
 export function rangeEnd(now: Date): Date {
-    return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1));
+    return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1) - 1);
+}
+
+export function dayEnd(day: Date): Date {
+    return new Date(day.getTime() + 86400 * 1000 - 1);
 }
 
 export function fillDays(histogram: InsightsHistogramEntry[], now: Date): MetricsDay[] {

@@ -28,7 +28,7 @@ function entry(key: string, counts: Partial<Omit<InsightsHistogramEntry, 'key' |
 describe('range', () => {
     it('covers 14 UTC days including today', () => {
         expect(rangeStart(now).toISOString()).toBe('2026-11-27T00:00:00.000Z');
-        expect(rangeEnd(now).toISOString()).toBe('2026-12-11T00:00:00.000Z');
+        expect(rangeEnd(now).toISOString()).toBe('2026-12-10T23:59:59.999Z');
     });
 });
 
