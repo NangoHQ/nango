@@ -219,22 +219,29 @@ export class TaskEventsHandler extends PgEventEmitter {
         CANCELLED: (task: Task) => void;
     };
 
-    private debounced = new Map<string, NodeJS.Timeout>();
+    // track events that have been emitted so we can suppress duplicates during the throttle period
+    private readonly throttleStateByEvent = new Map<string, { suppressed: boolean }>();
 
     private throttleEmit(event: string, delay: number): void {
-        const timeoutId = this.debounced.get(event);
-
-        // If there's no existing timeout, emit the event and set a new timeout
-        if (!timeoutId) {
-            this.emit(event);
-
-            this.debounced.set(
-                event,
-                setTimeout(() => {
-                    this.debounced.delete(event);
-                }, delay)
-            );
+        const state = this.throttleStateByEvent.get(event);
+        // state for this event already exists. Mark it as suppressed and return.
+        if (state) {
+            state.suppressed = true;
+            return;
         }
+
+        // no state for this event exists. Create one.
+        const newState = { suppressed: false };
+        this.throttleStateByEvent.set(event, newState);
+        // schedule a timeout to clear the state after the delay
+        // and emit one trailing event if any new events were suppressed during the delay
+        setTimeout(() => {
+            this.throttleStateByEvent.delete(event);
+            if (newState.suppressed) {
+                this.throttleEmit(event, delay);
+            }
+        }, delay);
+        this.emit(event);
     }
 
     constructor(db: knex.Knex) {
@@ -244,10 +251,7 @@ export class TaskEventsHandler extends PgEventEmitter {
             CREATED: (task: Task) => {
                 logger.info(`Task created: ${stringifyTask(task)}`);
                 metrics.increment(metrics.Types.ORCH_TASKS_CREATED);
-                // CREATED events are used for dequeuing tasks per groupKey
-                // so we emit them with the groupKey prefix
-                // and debounce them to avoid flooding the listeners
-                // with too many duplicate events
+                // Throttle dequeue notifications per groupKey prefix to avoid flooding listeners.
                 this.throttleEmit(taskEvents.taskCreated(task), envs.ORCHESTRATOR_TASK_CREATED_EVENT_DEBOUNCE_MS);
             },
             STARTED: (task: Task) => {
