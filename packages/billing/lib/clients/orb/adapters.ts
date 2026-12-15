@@ -71,6 +71,9 @@ const orbBillableMetricToUsageMetric: Record<string, UsageMetric> = {
     // The new pricing reuses `connections` above, so only two of its three metrics are new here.
     RNskBsYUvTYLsjV2: 'data_transfer',
     ZrAoynYimCwtmFSP: 'function_duration_seconds',
+    axEPuN32MRsjzpKh: 'tool_calls',
+    '2GdNdGy3RFo8NLvx': 'sync_duration_seconds',
+    Fd7pVu73DK4XEShT: 'sync_data_transfer',
     // test mode, shared by dev, staging and local
     QFf9VosRcMWkZvZq: 'connections',
     T9MRaCkFi4SEf2ku: 'proxy',
@@ -86,7 +89,6 @@ const orbBillableMetricToUsageMetric: Record<string, UsageMetric> = {
     cfvHsDQw7cN7wUwC: 'tool_calls',
     a2z7TJ4si8h9AMq3: 'sync_duration_seconds',
     TUbVK3La29g8KEjg: 'sync_data_transfer'
-    // TODO(NAN-9039): add the production IDs for tool_calls, sync_duration_seconds and sync_data_transfer, before this leaves draft.
 };
 
 interface OrbCostBucket {
