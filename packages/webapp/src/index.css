@@ -302,7 +302,8 @@
 
     #main-content h1:focus-visible {
         border-radius: var(--radius-ds-xs);
-        box-shadow: var(--shadow-focus-outline-default);
+        outline: 2px solid var(--color-focus-ring-default);
+        outline-offset: 2px;
     }
 
     [data-theme='dark'] {
