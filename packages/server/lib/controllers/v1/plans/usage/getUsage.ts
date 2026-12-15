@@ -71,7 +71,7 @@ export const getUsage = asyncWrapper<GetUsage>(async (req, res) => {
             usage: usage.value.data_transfer.current,
             limit: plan.data_transfer_max
         },
-        // TODO(NAN-9039): switch these three to the new cap columns once the backend adds them, before this leaves draft.
+        // TODO(NAN-9082): switch these three to their own Free caps before they start on January 1, 2027.
         tool_calls: {
             label: getMetricLabel('tool_calls'),
             usage: usage.value.tool_calls.current,
