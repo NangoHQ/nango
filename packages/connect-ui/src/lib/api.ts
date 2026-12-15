@@ -83,7 +83,7 @@ export async function fetchApi<TEndpoint extends Endpoint<{ Path: any; Success: 
         } catch (err) {
             // A proxy or load balancer answers 502/503 with an HTML page; keep its status.
             if (res.ok) {
-                throw err;
+                throw err instanceof TypeError ? new NetworkError(err) : err;
             }
         }
     }
