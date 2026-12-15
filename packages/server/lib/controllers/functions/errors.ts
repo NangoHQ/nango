@@ -47,6 +47,13 @@ export function sendStepError({ res, error, status }: { res: Response; error: un
     });
 }
 
+/** The `error` object a caller gets when a function fails with this error. */
+export function publicFunctionFailure(cause: NangoError): Record<string, unknown> {
+    return cause.type === 'function_execution_failure' || cause.type === 'function_failure'
+        ? { code: 'function_failed', message: cause.message }
+        : errorManager.nangoErrResponse(cause).error;
+}
+
 export function sendFunctionFailure({ res, cause, message, errorToReport }: { res: Response; cause: unknown; message: string; errorToReport: unknown }): void {
     const isUserFunctionFailure = cause instanceof NangoError && cause.type === 'function_execution_failure';
     const isInternalFailure = !(cause instanceof NangoError) || cause.type === 'function_failure';
