@@ -7,7 +7,7 @@ import { useEffectOnce } from 'react-use';
 
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@nangohq/design-system';
 
-import { ErrorFallback } from '@/components/ErrorFallback';
+import { BoundaryErrorFallback } from '@/components/ErrorFallback';
 import { LoadingView } from '@/components/LoadingView';
 import { Screen } from '@/components/Screen';
 import { IconTile } from '@/components/Tile';
@@ -23,7 +23,7 @@ export const IntegrationsList: React.FC = () => {
     return (
         <QueryErrorResetBoundary>
             {({ reset }) => (
-                <ErrorBoundary fallbackRender={ErrorFallback} onReset={reset}>
+                <ErrorBoundary FallbackComponent={BoundaryErrorFallback} onReset={reset}>
                     <Suspense fallback={<LoadingView />}>
                         <Integrations />
                     </Suspense>
@@ -46,7 +46,7 @@ const Integrations: React.FC = () => {
             const integration = data.data[0];
             const provider = await getProvider({ provider: integration.provider });
             store.set(provider.data, integration);
-            await navigate({ to: '/go' });
+            await navigate({ to: '/go', search: true });
         }
         if (isSingleIntegration) {
             store.setIsSingleIntegration(true);
@@ -186,7 +186,7 @@ const Integration: React.FC<{ integration: ApiPublicIntegration }> = ({ integrat
         telemetry('click:integration', { integration: integration.unique_key });
         store.set(provider.data, integration);
         setLoading(false);
-        await navigate({ to: '/go' });
+        await navigate({ to: '/go', search: true });
     }
 
     const onClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
