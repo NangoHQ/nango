@@ -31,17 +31,17 @@ describe('mergeFlags', () => {
         expect(getGrowthAddonRateLimitSize(definition, false, 'xl')).toBe('l');
     });
 
-    it('should cap only connections, function runtime and data transfer on the free plan', () => {
+    it('should cap only connections on the free plan', () => {
         expect(getPlanDefinition('free')?.flags).toMatchObject({
             connections_max: 10,
-            function_duration_seconds_max: 36_000,
+            function_duration_seconds_max: null,
             records_max: null,
             proxy_max: null,
             function_executions_max: null,
             function_compute_gbms_max: null,
             webhook_forwards_max: null,
             function_logs_max: null,
-            data_transfer_max: 10_000_000_000
+            data_transfer_max: null
         });
     });
 

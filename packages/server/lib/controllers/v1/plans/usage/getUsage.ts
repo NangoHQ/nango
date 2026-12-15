@@ -71,7 +71,7 @@ export const getUsage = asyncWrapper<GetUsage>(async (req, res) => {
             usage: usage.value.data_transfer.current,
             limit: plan.data_transfer_max
         },
-        // TODO(NAN-9082): switch these three to their own Free caps before they start on January 1, 2027.
+        // TODO(NAN-9082): uncapped until these three get their own plan columns.
         tool_calls: {
             label: getMetricLabel('tool_calls'),
             usage: usage.value.tool_calls.current,
@@ -80,12 +80,12 @@ export const getUsage = asyncWrapper<GetUsage>(async (req, res) => {
         sync_duration_seconds: {
             label: getMetricLabel('sync_duration_seconds'),
             usage: usage.value.sync_duration_seconds.current,
-            limit: plan.function_duration_seconds_max
+            limit: null
         },
         sync_data_transfer: {
             label: getMetricLabel('sync_data_transfer'),
             usage: usage.value.sync_data_transfer.current,
-            limit: plan.data_transfer_max
+            limit: null
         }
     };
 
