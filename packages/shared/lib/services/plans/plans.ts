@@ -213,8 +213,7 @@ export async function setGrowthAddon(
 // Orb numbers plan versions separately in production and in test mode (every other environment).
 const NEW_PRICING_PLAN_VERSIONS: Record<'test' | 'production', Partial<Record<DBPlan['name'], number>>> = {
     test: { 'pay-as-you-go': 3, free: 7 },
-    // TODO(NAN-9039): add the production version numbers once the backend creates them, before this leaves draft.
-    production: {}
+    production: { 'pay-as-you-go': 2, free: 5 }
 };
 
 export function isOnNewPricing(plan: Pick<DBPlan, 'name' | 'orb_plan_version'>, environment: string = env): boolean {

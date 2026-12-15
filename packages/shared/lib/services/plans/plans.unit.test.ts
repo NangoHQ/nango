@@ -297,8 +297,11 @@ describe('isOnNewPricing', () => {
         expect(isOnNewPricing({ name: 'pay-as-you-go', orb_plan_version: null }, 'development')).toBe(false);
     });
 
-    it('does not apply test-mode version numbers in production', () => {
-        expect(isOnNewPricing({ name: 'pay-as-you-go', orb_plan_version: 3 }, 'production')).toBe(false);
+    it('starts at Pay-as-you-go v2 and Free v5 in production', () => {
+        expect(isOnNewPricing({ name: 'pay-as-you-go', orb_plan_version: 2 }, 'production')).toBe(true);
+        expect(isOnNewPricing({ name: 'pay-as-you-go', orb_plan_version: 1 }, 'production')).toBe(false);
+        expect(isOnNewPricing({ name: 'free', orb_plan_version: 5 }, 'production')).toBe(true);
+        expect(isOnNewPricing({ name: 'free', orb_plan_version: 4 }, 'production')).toBe(false);
     });
 });
 
