@@ -5,9 +5,20 @@ import { Err } from '@nangohq/utils';
 
 import { seedUser } from '../seeders/user.seeder.js';
 import accountService from './account.service.js';
-import { AGENT_SETUP_KEY_NAME, claimAgentSignup, createAgentSignup, getAgentSignupByClaimToken } from './agent-signup.service.js';
+import {
+    AGENT_SETUP_KEY_NAME,
+    AgentSignupClaimError,
+    claimAgentSignup,
+    claimAgentSignupWithNewUser,
+    createAgentSignup,
+    getAgentSignupByClaimToken,
+    getAgentSignupState,
+    hasClaimedAgentSignup
+} from './agent-signup.service.js';
 import customerKeyService from './customerKey.service.js';
+import userService from './user.service.js';
 
+import type { ClaimingUser } from './agent-signup.service.js';
 import type { DBAgentSignup, DBTeam } from '@nangohq/types';
 
 describe('Agent signup service', () => {
@@ -21,6 +32,24 @@ describe('Agent signup service', () => {
 
     async function signUp(agentName: string | null = 'claude-code') {
         return (await createAgentSignup(db.knex, { agentName })).unwrap();
+    }
+
+    async function expire(signup: DBAgentSignup) {
+        await db
+            .knex<DBAgentSignup>('agent_signups')
+            .where({ id: signup.id })
+            .update({ expires_at: new Date(Date.now() - 1000) });
+    }
+
+    function claimingUser(): ClaimingUser {
+        return { email: `${crypto.randomUUID()}@gmail.com`, name: 'Ada', email_verified: false, role: 'administrator' };
+    }
+
+    function claimRefusal(result: Awaited<ReturnType<typeof claimAgentSignupWithNewUser>>) {
+        if (result.isOk()) {
+            return null;
+        }
+        return result.error instanceof AgentSignupClaimError ? result.error.reason : result.error;
     }
 
     describe('createAgentSignup', () => {
@@ -119,10 +148,7 @@ describe('Agent signup service', () => {
         it('refuses an expired signup', async () => {
             const { account, signup, claimToken } = await signUp();
             const user = await seedUser(account.id);
-            await db
-                .knex<DBAgentSignup>('agent_signups')
-                .where({ id: signup.id })
-                .update({ expires_at: new Date(Date.now() - 1000) });
+            await expire(signup);
 
             expect(await claimAgentSignup(db.knex, { claimToken, userId: user.id })).toBeNull();
         });
@@ -160,6 +186,98 @@ describe('Agent signup service', () => {
             const winners = results.filter((claimed) => claimed !== null);
             expect(winners).toHaveLength(1);
             expect(await getAgentSignupByClaimToken(db.knex, claimToken)).toMatchObject({ claimed_by_user_id: winners[0]?.claimed_by_user_id });
+        });
+    });
+
+    describe('getAgentSignupState', () => {
+        const now = new Date('2026-12-10T12:00:00.000Z');
+        const future = new Date('2026-12-11T12:00:00.000Z');
+        const past = new Date('2026-12-09T12:00:00.000Z');
+
+        it('is unclaimed before it expires', () => {
+            expect(getAgentSignupState({ claimed_at: null, expires_at: future }, now)).toBe('unclaimed');
+        });
+
+        it('is expired after it expires', () => {
+            expect(getAgentSignupState({ claimed_at: null, expires_at: past }, now)).toBe('expired');
+        });
+
+        it('stays claimed after it expires', () => {
+            expect(getAgentSignupState({ claimed_at: past, expires_at: past }, now)).toBe('claimed');
+        });
+    });
+
+    describe('claimAgentSignupWithNewUser', () => {
+        it('creates the user in the agent account, claims the signup and renames the account', async () => {
+            const { account, claimToken } = await signUp();
+            const user = claimingUser();
+
+            const { account: claimedAccount, user: createdUser, signup } = (await claimAgentSignupWithNewUser(db.knex, { claimToken, user })).unwrap();
+
+            expect(createdUser).toMatchObject({ email: user.email, account_id: account.id, email_verified: false, account_discovery_pending: false });
+            expect(createdUser.email_verification_token).toEqual(expect.any(String));
+            expect(signup.claimed_by_user_id).toBe(createdUser.id);
+            expect(claimedAccount).toMatchObject({ id: account.id, name: "Ada's Team" });
+        });
+
+        it('refuses an unknown token', async () => {
+            const user = claimingUser();
+
+            expect(claimRefusal(await claimAgentSignupWithNewUser(db.knex, { claimToken: 'unknown', user }))).toBe('not_found');
+            expect(await userService.getUserByEmail(user.email)).toBeNull();
+        });
+
+        it('refuses an expired signup without creating the user', async () => {
+            const { signup, claimToken } = await signUp();
+            await expire(signup);
+            const user = claimingUser();
+
+            expect(claimRefusal(await claimAgentSignupWithNewUser(db.knex, { claimToken, user }))).toBe('expired');
+            expect(await userService.getUserByEmail(user.email)).toBeNull();
+        });
+
+        it('refuses a signup that was already claimed', async () => {
+            const { claimToken } = await signUp();
+            (await claimAgentSignupWithNewUser(db.knex, { claimToken, user: claimingUser() })).unwrap();
+            const user = claimingUser();
+
+            expect(claimRefusal(await claimAgentSignupWithNewUser(db.knex, { claimToken, user }))).toBe('claimed');
+            expect(await userService.getUserByEmail(user.email)).toBeNull();
+        });
+
+        it('lets only one of two concurrent claims create a user', async () => {
+            const { account, claimToken } = await signUp();
+            const createUser = userService.createUser.bind(userService);
+            vi.spyOn(userService, 'createUser').mockImplementation(async (args) => {
+                await new Promise((resolve) => setTimeout(resolve, 100));
+                return createUser(args);
+            });
+
+            const results = await Promise.all([claimingUser(), claimingUser()].map((user) => claimAgentSignupWithNewUser(db.knex, { claimToken, user })));
+
+            expect(results.map(claimRefusal).sort()).toEqual(['claimed', null]);
+            expect(await userService.countUsers(account.id)).toBe(1);
+        });
+
+        it('rolls back the user and the claim when a later step fails', async () => {
+            const { claimToken } = await signUp();
+            vi.spyOn(accountService, 'renameAfterUser').mockResolvedValueOnce(null);
+            const user = claimingUser();
+
+            expect(claimRefusal(await claimAgentSignupWithNewUser(db.knex, { claimToken, user }))).toBeInstanceOf(Error);
+            expect(await userService.getUserByEmail(user.email)).toBeNull();
+            expect(await getAgentSignupByClaimToken(db.knex, claimToken)).toMatchObject({ claimed_at: null });
+        });
+    });
+
+    describe('hasClaimedAgentSignup', () => {
+        it('is true only for the user who claimed a signup', async () => {
+            const { account, claimToken } = await signUp();
+            const { user } = (await claimAgentSignupWithNewUser(db.knex, { claimToken, user: claimingUser() })).unwrap();
+            const colleague = await seedUser(account.id);
+
+            expect(await hasClaimedAgentSignup(db.knex, user.id)).toBe(true);
+            expect(await hasClaimedAgentSignup(db.knex, colleague.id)).toBe(false);
         });
     });
 });

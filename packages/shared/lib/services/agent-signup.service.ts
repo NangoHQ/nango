@@ -4,9 +4,10 @@ import { Err, Ok } from '@nangohq/utils';
 
 import accountService from './account.service.js';
 import customerKeyService from './customerKey.service.js';
+import userService from './user.service.js';
 
 import type { Knex } from '@nangohq/database';
-import type { DBAgentSignup, DBCustomerKey, DBEnvironment, DBTeam, Result } from '@nangohq/types';
+import type { AgentSignupClaimState, DBAgentSignup, DBCustomerKey, DBEnvironment, DBTeam, DBUser, Result } from '@nangohq/types';
 
 const TABLE = 'agent_signups';
 const AGENT_SIGNUP_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000;
@@ -95,6 +96,88 @@ export async function claimAgentSignup(trx: Knex, { claimToken, userId }: { clai
         )
         .returning('*');
     return claimed ?? null;
+}
+
+export function getAgentSignupState(signup: Pick<DBAgentSignup, 'claimed_at' | 'expires_at'>, now = new Date()): AgentSignupClaimState {
+    if (signup.claimed_at) {
+        return 'claimed';
+    }
+    return signup.expires_at > now ? 'unclaimed' : 'expired';
+}
+
+export class AgentSignupClaimError extends Error {
+    constructor(public readonly reason: 'not_found' | Exclude<AgentSignupClaimState, 'unclaimed'>) {
+        super(`agent_signup_claim_refused: ${reason}`);
+        this.name = 'AgentSignupClaimError';
+    }
+}
+
+export interface ClaimingUser {
+    email: string;
+    name: string;
+    hashed_password?: string;
+    salt?: string;
+    email_verified: boolean;
+    role: DBUser['role'];
+}
+
+export interface ClaimedAgentSignup {
+    account: DBTeam;
+    user: DBUser;
+    signup: DBAgentSignup;
+}
+
+/**
+ * Creates the user in the agent's account, claims the signup and renames the account after the user, in one transaction.
+ */
+export async function claimAgentSignupWithNewUser(
+    db: Knex,
+    { claimToken, user }: { claimToken: string; user: ClaimingUser }
+): Promise<Result<ClaimedAgentSignup>> {
+    try {
+        const claimed = await db.transaction(async (trx) => {
+            // Locked, so a concurrent claim waits here and then sees this one as claimed.
+            const pending = await trx<DBAgentSignup>(TABLE)
+                .where({ claim_token_hash: hashClaimToken(claimToken) })
+                .forUpdate()
+                .first();
+            if (!pending) {
+                throw new AgentSignupClaimError('not_found');
+            }
+            const state = getAgentSignupState(pending);
+            if (state !== 'unclaimed') {
+                throw new AgentSignupClaimError(state);
+            }
+
+            const createdUser = await userService.createUser({ ...user, account_id: pending.account_id, account_discovery_pending: false, trx });
+            if (!createdUser) {
+                throw new Error('failed_to_create_user');
+            }
+
+            const signup = await claimAgentSignup(trx, { claimToken, userId: createdUser.id });
+            if (!signup) {
+                throw new Error('failed_to_claim_agent_signup');
+            }
+
+            const account = await accountService.renameAfterUser(trx, { accountId: pending.account_id, name: user.name, email: user.email });
+            if (!account) {
+                throw new Error('failed_to_rename_account');
+            }
+
+            return { account, user: createdUser, signup };
+        });
+        return Ok(claimed);
+    } catch (err) {
+        if (err instanceof AgentSignupClaimError) {
+            return Err(err);
+        }
+        return Err(new Error('failed_to_claim_agent_signup', { cause: err }));
+    }
+}
+
+export async function hasClaimedAgentSignup(db: Knex, userId: number): Promise<boolean> {
+    const signup = await db<DBAgentSignup>(TABLE).select('id').where({ claimed_by_user_id: userId }).first();
+    return Boolean(signup);
 }
 
 function hashClaimToken(claimToken: string): string {
