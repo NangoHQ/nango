@@ -134,34 +134,16 @@ export function buildScenarioHistogram(scenario: MetricsScenario, type: Insights
     return entries;
 }
 
-export type SuccessColorOption = 'design' | 'neutral' | 'green';
-
-export const successColorOptions: { value: SuccessColorOption; label: string; light?: string; dark?: string }[] = [
-    { value: 'design', label: 'Design' },
-    { value: 'neutral', label: 'Neutral', light: '#d4d6da', dark: '#45474c' },
-    { value: 'green', label: 'Green', light: '#8fd3b0', dark: '#3d8a66' }
-];
-
-export type ExpandVariant = 'inline' | 'detail';
-
 interface MetricsScenarioState {
     scenarioId: string | null;
-    successColor: SuccessColorOption;
-    expandVariant: ExpandVariant;
     setScenario: (scenarioId: string | null) => void;
-    setSuccessColor: (successColor: SuccessColorOption) => void;
-    setExpandVariant: (expandVariant: ExpandVariant) => void;
 }
 
 export const useMetricsScenarioStore = create<MetricsScenarioState>()(
     persist(
         (set) => ({
             scenarioId: null,
-            successColor: 'design',
-            expandVariant: 'inline',
-            setScenario: (scenarioId) => set({ scenarioId }),
-            setSuccessColor: (successColor) => set({ successColor }),
-            setExpandVariant: (expandVariant) => set({ expandVariant })
+            setScenario: (scenarioId) => set({ scenarioId })
         }),
         {
             name: LocalStorageKeys.DevMetricsScenario,
@@ -169,12 +151,6 @@ export const useMetricsScenarioStore = create<MetricsScenarioState>()(
         }
     )
 );
-
-export function useSuccessColorOverride(dark: boolean): string | undefined {
-    const successColor = useMetricsScenarioStore((s) => s.successColor);
-    const option = successColorOptions.find((o) => o.value === successColor);
-    return dark ? option?.dark : option?.light;
-}
 
 export function useMetricsScenario(): MetricsScenario | null {
     const scenarioId = useMetricsScenarioStore((s) => s.scenarioId);

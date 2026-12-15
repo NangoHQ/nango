@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight, BarChart3, CircleAlert } from 'lucide-react';
-import { useLayoutEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link, Navigate, useParams } from 'react-router-dom';
 
@@ -7,20 +7,16 @@ import { Button, LinkButton } from '@nangohq/design-system';
 
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useIsDevToolsEnabled } from '@/features/DevToolPanel';
-import { buildScenarioHistogram, useMetricsScenario, useMetricsScenarioStore, useSuccessColorOverride } from '@/features/metricsScenarios';
+import { buildScenarioHistogram, useMetricsScenario } from '@/features/metricsScenarios';
 import { MetricsScenarioSwitcher } from '@/features/MetricsScenarioSwitcher';
 import { usePostInsights } from '@/hooks/useLogs';
 import DashboardLayout from '@/layout/DashboardLayout';
-import { darkModeSelector, useThemeStore } from '@/lib/theme';
 import { useStore } from '@/store';
 import { globalEnv } from '@/utils/env';
-import { cn } from '@/utils/utils';
 import { MetricsCard } from './components/MetricsCard';
 import { MetricsCardSkeleton } from './components/MetricsCardSkeleton';
 import { SetupSection } from './components/SetupSection';
-import { fillDays, getFeatures, gridOrder, rangeEnd, rangeStart, summarize } from './metrics';
-
-import type { MetricsFeatureKey } from './metrics';
+import { fillDays, getFeatures, rangeEnd, rangeStart, summarize } from './metrics';
 
 const docsUrl = 'https://nango.dev/docs';
 
@@ -52,12 +48,11 @@ export const Homepage: React.FC = () => {
     return <Metrics env={env} />;
 };
 
-const MetricsLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+const MetricsLayout: React.FC<{ children: React.ReactNode; width?: React.ComponentProps<typeof DashboardLayout>['width'] }> = ({ children, width }) => {
     const devToolsEnabled = useIsDevToolsEnabled();
-    const successColor = useSuccessColorOverride(useThemeStore(darkModeSelector));
-    const colorOverride = devToolsEnabled && successColor ? ({ '--color-chart-status-success': successColor } as React.CSSProperties) : undefined;
     return (
         <DashboardLayout
+            width={width}
             actions={
                 <div className="flex items-center gap-2">
                     {devToolsEnabled && <MetricsScenarioSwitcher />}
@@ -68,9 +63,7 @@ const MetricsLayout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             <Helmet>
                 <title>Metrics - Nango</title>
             </Helmet>
-            <div className="flex flex-col gap-4" style={colorOverride}>
-                {children}
-            </div>
+            <div className="flex flex-col gap-4">{children}</div>
         </DashboardLayout>
     );
 };
@@ -85,15 +78,7 @@ const Metrics: React.FC<{ env: string }> = ({ env }) => {
         features.map((feature) => feature.insightsType),
         { enabled: !scenario }
     );
-    const [expanded, setExpanded] = useState<MetricsFeatureKey | null>(null);
     const { metric } = useParams();
-    const expandVariant = useMetricsScenarioStore((s) => s.expandVariant);
-    const opensDetail = devToolsEnabled && expandVariant === 'detail';
-    useLayoutEffect(() => {
-        if (expanded) {
-            document.querySelector(`[data-metrics-card="${expanded}"]`)?.scrollIntoView({ block: 'nearest' });
-        }
-    }, [expanded]);
 
     const now = new Date();
     const loading = scenario ? scenario.state === 'loading' : insights.loading;
@@ -154,7 +139,7 @@ const Metrics: React.FC<{ env: string }> = ({ env }) => {
             return <Navigate to={`/${env}`} replace />;
         }
         return (
-            <MetricsLayout>
+            <MetricsLayout width="wide">
                 <MetricsCard env={env} range={range} view="expanded" backHref={`/${env}`} {...detailCard} />
             </MetricsLayout>
         );
@@ -204,24 +189,15 @@ const Metrics: React.FC<{ env: string }> = ({ env }) => {
     return (
         <MetricsLayout>
             <div className="grid grid-cols-2 gap-4">
-                {gridOrder(withData, (card) => card.feature.key === expanded).map((card) => {
-                    if (withData.length === 2) {
-                        return <MetricsCard key={card.feature.key} env={env} range={range} view="two-up" {...card} />;
-                    }
-                    const isExpanded = card.feature.key === expanded;
-                    return (
-                        <div key={card.feature.key} data-metrics-card={card.feature.key} className={cn('min-w-0 scroll-mt-4', isExpanded && 'col-span-2')}>
-                            <MetricsCard
-                                env={env}
-                                range={range}
-                                view={isExpanded ? 'expanded' : 'compact'}
-                                detailHref={opensDetail ? `/${env}/metrics/${card.feature.key}` : undefined}
-                                onToggleExpand={opensDetail ? undefined : () => setExpanded(isExpanded ? null : card.feature.key)}
-                                {...card}
-                            />
+                {withData.map((card) =>
+                    withData.length === 2 ? (
+                        <MetricsCard key={card.feature.key} env={env} range={range} view="two-up" {...card} />
+                    ) : (
+                        <div key={card.feature.key} className="min-w-0">
+                            <MetricsCard env={env} range={range} view="compact" detailHref={`/${env}/metrics/${card.feature.key}`} {...card} />
                         </div>
-                    );
-                })}
+                    )
+                )}
             </div>
             <SetupSection features={setupFeatures} />
         </MetricsLayout>

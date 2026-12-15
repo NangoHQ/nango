@@ -8,7 +8,6 @@ import {
     formatFailureRate,
     formatSuccessRate,
     getFeatures,
-    gridOrder,
     rangeEnd,
     rangeStart,
     summarize,
@@ -72,21 +71,6 @@ describe('summarize and labels', () => {
         const summary = summarize(fillDays([entry('2026-12-01', { success: 7 }), entry('2026-12-10', { success: 3 })], now));
         expect(formatDay(summary.busiestDay!.date)).toBe('Dec 1');
         expect(summary.busiestDay!.total).toBe(7);
-    });
-});
-
-describe('gridOrder', () => {
-    const order = (expanded: string[]) => gridOrder(['a', 'b', 'c', 'd', 'e'], (card) => expanded.includes(card)).join('');
-
-    it('keeps the order when nothing is expanded', () => {
-        expect(order([])).toBe('abcde');
-    });
-
-    it('keeps an expanded card in its row and moves its row partner below', () => {
-        expect(order(['b'])).toBe('bacde');
-        expect(order(['a'])).toBe('abcde');
-        expect(order(['d'])).toBe('abdce');
-        expect(order(['b', 'c'])).toBe('bcade');
     });
 });
 

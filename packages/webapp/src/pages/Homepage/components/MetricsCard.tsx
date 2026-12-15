@@ -1,4 +1,4 @@
-import { ArrowLeft, ChevronRight, List, Maximize2, Minimize2 } from 'lucide-react';
+import { ArrowLeft, ChevronRight, List } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import { TooltipIconButton } from '@/components/patterns/TooltipIconButton';
@@ -33,12 +33,11 @@ interface MetricsCardProps {
     summary: MetricsSummary;
     range: { from: Date; to: Date };
     view: MetricsCardView;
-    onToggleExpand?: () => void;
     detailHref?: string;
     backHref?: string;
 }
 
-export const MetricsCard: React.FC<MetricsCardProps> = ({ env, feature, days, summary, range, view, onToggleExpand, detailHref, backHref }) => {
+export const MetricsCard: React.FC<MetricsCardProps> = ({ env, feature, days, summary, range, view, detailHref, backHref }) => {
     const rangeUrl = (states?: string) => getLogsUrl({ env, types: feature.logsType, states, from: range.from, to: range.to });
     const busiest = summary.busiestDay;
     const compact = view === 'compact';
@@ -78,18 +77,6 @@ export const MetricsCard: React.FC<MetricsCardProps> = ({ env, feature, days, su
                             <Link to={detailHref}>
                                 <ChevronRight />
                             </Link>
-                        </TooltipIconButton>
-                    )}
-                    {onToggleExpand && (
-                        <TooltipIconButton
-                            variant="ghost"
-                            size="sm"
-                            label={view === 'expanded' ? `Collapse ${feature.title}` : `Expand ${feature.title}`}
-                            tooltip={view === 'expanded' ? 'Collapse' : 'Expand'}
-                            aria-expanded={view === 'expanded'}
-                            onClick={onToggleExpand}
-                        >
-                            {view === 'expanded' ? <Minimize2 /> : <Maximize2 />}
                         </TooltipIconButton>
                     )}
                 </div>

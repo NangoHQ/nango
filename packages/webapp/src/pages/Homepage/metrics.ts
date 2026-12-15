@@ -239,26 +239,6 @@ export function formatLongDay(date: Date): string {
     return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
 
-// An expanded card keeps its row, so its collapse button stays under the cursor.
-export function gridOrder<T>(cards: T[], isExpanded: (card: T) => boolean): T[] {
-    const ordered: T[] = [];
-    let waiting: T | null = null;
-    for (const card of cards) {
-        if (isExpanded(card)) {
-            ordered.push(card);
-        } else if (waiting) {
-            ordered.push(waiting, card);
-            waiting = null;
-        } else {
-            waiting = card;
-        }
-    }
-    if (waiting) {
-        ordered.push(waiting);
-    }
-    return ordered;
-}
-
 export function yAxisMax(busiest: number): number {
     if (busiest <= 2) {
         return 2;
