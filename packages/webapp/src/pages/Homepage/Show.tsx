@@ -48,11 +48,11 @@ export const Homepage: React.FC = () => {
     return <Metrics env={env} />;
 };
 
-const MetricsLayout: React.FC<{ children: React.ReactNode; width?: React.ComponentProps<typeof DashboardLayout>['width'] }> = ({ children, width }) => {
+const MetricsLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const devToolsEnabled = useIsDevToolsEnabled();
     return (
         <DashboardLayout
-            width={width}
+            width="wide"
             actions={
                 <div className="flex items-center gap-2">
                     {devToolsEnabled && <MetricsScenarioSwitcher />}
@@ -139,7 +139,7 @@ const Metrics: React.FC<{ env: string }> = ({ env }) => {
             return <Navigate to={`/${env}`} replace />;
         }
         return (
-            <MetricsLayout width="wide">
+            <MetricsLayout>
                 <MetricsCard env={env} range={range} view="expanded" backHref={`/${env}`} {...detailCard} />
             </MetricsLayout>
         );
