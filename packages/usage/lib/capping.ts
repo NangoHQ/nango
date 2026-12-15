@@ -100,6 +100,13 @@ export class Capping {
                 return plan.function_logs_max;
             case 'data_transfer':
                 return plan.data_transfer_max;
+            // TODO(NAN-9082): switch these three to their own Free caps before they start on January 1, 2027.
+            case 'sync_duration_seconds':
+                return plan.function_duration_seconds_max;
+            case 'sync_data_transfer':
+                return plan.data_transfer_max;
+            case 'tool_calls':
+                return null;
         }
     }
 
@@ -123,6 +130,12 @@ export class Capping {
                 return 'You have reached the maximum number of function logs for your plan.';
             case 'data_transfer':
                 return 'You have reached the data transfer limits for your plan.';
+            case 'tool_calls':
+                return 'You have reached the maximum number of tool calls for your plan.';
+            case 'sync_duration_seconds':
+                return 'You have reached the maximum sync compute time for your plan.';
+            case 'sync_data_transfer':
+                return 'You have reached the sync data transfer limits for your plan.';
         }
     }
 }

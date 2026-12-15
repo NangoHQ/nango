@@ -1,4 +1,4 @@
-import { Err, flagHasPlan, Ok } from '@nangohq/utils';
+import { env, Err, flagHasPlan, NodeEnv, Ok } from '@nangohq/utils';
 
 import {
     API_RATE_LIMIT_SIZES,
@@ -210,6 +210,35 @@ export async function setGrowthAddon(
     return Ok(undefined);
 }
 
+// Orb numbers plan versions separately in production and in test mode (every other environment).
+const NEW_PRICING_PLAN_VERSIONS: Record<'test' | 'production', Partial<Record<DBPlan['name'], number>>> = {
+    test: { 'pay-as-you-go': 3, free: 7 },
+    production: { 'pay-as-you-go': 2, free: 5 }
+};
+
+export function isOnNewPricing(plan: Pick<DBPlan, 'name' | 'orb_plan_version'>, environment: string = env): boolean {
+    if (plan.orb_plan_version === null) {
+        return false;
+    }
+    const firstVersion = NEW_PRICING_PLAN_VERSIONS[environment === NodeEnv.Prod ? 'production' : 'test'][plan.name];
+    return firstVersion !== undefined && plan.orb_plan_version >= firstVersion;
+}
+
+export async function setOrbPlanVersion(db: Knex, { accountId, version }: { accountId: number; version: number }): Promise<Result<void>> {
+    const current = await getPlan(db, { accountId });
+    if (current.isErr()) {
+        return Err(current.error);
+    }
+    if (current.value.orb_plan_version === version) {
+        return Ok(undefined);
+    }
+    const updated = await updatePlanByTeam(db, { account_id: accountId, orb_plan_version: version });
+    if (updated.isErr()) {
+        return Err(updated.error);
+    }
+    return Ok(undefined);
+}
+
 /** Returns the persisted before/after state when the plan changed, or null when it was already current. */
 export async function handlePlanChanged(
     db: Knex,
@@ -311,6 +340,7 @@ function mergePlanFlags({ currentPlan, newPlanDefinition }: { currentPlan: DBPla
             case 'orb_future_plan':
             case 'orb_future_plan_at':
             case 'orb_subscribed_at':
+            case 'orb_plan_version':
             case 'fleet_node_routing_override':
             case 'records_store':
             case 'created_at':

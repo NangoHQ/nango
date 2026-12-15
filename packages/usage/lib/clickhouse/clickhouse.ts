@@ -9,7 +9,7 @@ import {
     isAllowedDimensionFor,
     quantityForMetric,
     rankingQuantityForMetric,
-    tableForMetric,
+    sourceForMetric,
     TOP_N_BREAKDOWN_CAP,
     TOP_N_BREAKDOWN_DEFAULT,
     TOP_N_BREAKDOWN_PAGE_SIZE
@@ -185,7 +185,7 @@ export class Clickhouse {
         const tags = { metric, breakdown: dimension !== 'none' ? 'true' : 'false' };
         const startDate = timeframe.start.toISOString().split('T')[0];
         const endDate = timeframe.end.toISOString().split('T')[0];
-        const table = `${this.database}.${tableForMetric(metric)}`;
+        const table = sourceForMetric(metric, this.database);
         const top = Math.min(query.top ?? TOP_N_BREAKDOWN_DEFAULT, TOP_N_BREAKDOWN_CAP);
         // `query_params` keeps the user-supplied filter value out of the SQL
         // string — CH parses, validates, and binds it server-side. Native
@@ -347,7 +347,7 @@ export class Clickhouse {
         const tags = { metric, breakdown: dimension !== 'none' ? 'true' : 'false' };
         const startDate = timeframe.start.toISOString().split('T')[0];
         const endDate = timeframe.end.toISOString().split('T')[0];
-        const table = `${this.database}.${tableForMetric(metric)}`;
+        const table = sourceForMetric(metric, this.database);
         const top = Math.min(query.top ?? TOP_N_BREAKDOWN_DEFAULT, TOP_N_BREAKDOWN_CAP);
         // `query_params` keeps the user-supplied filter value out of the SQL
         // string. Filter narrows both `SUM(value)` and `uniqExact(batch_id)`
@@ -533,7 +533,7 @@ export class Clickhouse {
         const tags = { metric, search: trimmedSearch ? 'true' : 'false' };
         const startDate = timeframe.start.toISOString().split('T')[0];
         const endDate = timeframe.end.toISOString().split('T')[0];
-        const table = `${this.database}.${tableForMetric(metric)}`;
+        const table = sourceForMetric(metric, this.database);
         const offset = Math.max(page, 0) * TOP_N_BREAKDOWN_PAGE_SIZE;
 
         // `search` is bound via `query_params` (no interpolation of user input) and matched as a
