@@ -92,6 +92,7 @@ export type GetAgentSetupKey = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
     Method: 'GET';
     Path: '/api/v1/environment/agent-setup-key';
+    Querystring: { env: string };
     Success: {
         data: {
             id: number;

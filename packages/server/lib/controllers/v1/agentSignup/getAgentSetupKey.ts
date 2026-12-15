@@ -1,6 +1,6 @@
 import db from '@nangohq/database';
 import { agentSignupService, customerKeyService } from '@nangohq/shared';
-import { requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
+import { report, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
 import { asyncWrapperWithEnvironment } from '../../../utils/asyncWrapper.js';
 
@@ -29,6 +29,7 @@ export const getAgentSetupKey = asyncWrapperWithEnvironment<GetAgentSetupKey>(as
         keyId: signup.customer_key_id
     });
     if (keys.isErr()) {
+        report(keys.error, { accountId: account.id, environmentId: environment.id, keyId: signup.customer_key_id });
         res.status(500).send({ error: { code: 'server_error', message: 'Failed to retrieve the agent setup key' } });
         return;
     }

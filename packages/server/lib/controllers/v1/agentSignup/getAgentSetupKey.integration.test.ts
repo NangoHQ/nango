@@ -40,12 +40,10 @@ describe(`GET ${route}`, () => {
     }
 
     function getAgentSetupKey(env: string, session: string) {
-        // @ts-expect-error query params are required
         return api.fetch(route, { method: 'GET', query: { env }, session });
     }
 
     it('should be protected', async () => {
-        // @ts-expect-error query params are required
         const res = await api.fetch(route, { method: 'GET', query: { env: 'dev' } });
         shouldBeProtected(res);
     });

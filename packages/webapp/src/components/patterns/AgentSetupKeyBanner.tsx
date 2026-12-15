@@ -32,6 +32,7 @@ export const AgentSetupKeyBanner: React.FC<{ env: string; className?: string }> 
     const onRevoke = async () => {
         try {
             await deleteApiKey(key.id);
+            setRevokeOpen(false);
             toast({ title: 'Agent API key revoked', variant: 'success' });
         } catch (err) {
             toast({ title: apiErrorMessage(err, 'Failed to revoke the agent API key'), variant: 'error' });
@@ -48,7 +49,7 @@ export const AgentSetupKeyBanner: React.FC<{ env: string; className?: string }> 
                     key.
                 </AlertDescription>
                 <AlertActions>
-                    <PermissionGate condition={can('environment:api_keys:delete')}>
+                    <PermissionGate asChild condition={can('environment:api_keys:delete')}>
                         {(allowed) => (
                             <AlertButton disabled={!allowed} onClick={() => setRevokeOpen(true)}>
                                 Revoke key
