@@ -100,11 +100,9 @@ export class Capping {
                 return plan.function_logs_max;
             case 'data_transfer':
                 return plan.data_transfer_max;
-            // TODO(NAN-9082): switch these three to their own Free caps before they start on January 1, 2027.
+            // TODO(NAN-9082): uncapped until these three get their own plan columns.
             case 'sync_duration_seconds':
-                return plan.function_duration_seconds_max;
             case 'sync_data_transfer':
-                return plan.data_transfer_max;
             case 'tool_calls':
                 return null;
         }
