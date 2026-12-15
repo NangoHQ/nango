@@ -47,6 +47,7 @@ describe('POST /agent-signup', () => {
 
     afterEach(() => {
         envs.AGENT_SIGNUP_ENABLED = false;
+        envs.AUTH_ALLOW_SIGNUP = true;
         deployment.isCloud = true;
     });
 
@@ -62,6 +63,15 @@ describe('POST /agent-signup', () => {
         it('stays off outside cloud, even when enabled', async () => {
             envs.AGENT_SIGNUP_ENABLED = true;
             deployment.isCloud = false;
+
+            const res = await rawPost('/agent-signup');
+
+            expect(res.status).toBe(404);
+        });
+
+        it('stays off where signup is closed, even when enabled', async () => {
+            envs.AGENT_SIGNUP_ENABLED = true;
+            envs.AUTH_ALLOW_SIGNUP = false;
 
             const res = await rawPost('/agent-signup');
 

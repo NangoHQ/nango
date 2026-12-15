@@ -19,9 +19,10 @@ export const agentSignupRateLimitMessage =
 
 /**
  * Disabled, the route answers like a route that doesn't exist.
+ * Where signup is closed, the claim would be refused, so agents can't create accounts either.
  */
 export const agentSignupEnabled: RequestHandler = (_req, _res, next) => {
-    if (isCloud && envs.AGENT_SIGNUP_ENABLED) {
+    if (isCloud && envs.AGENT_SIGNUP_ENABLED && envs.AUTH_ALLOW_SIGNUP) {
         next();
         return;
     }
