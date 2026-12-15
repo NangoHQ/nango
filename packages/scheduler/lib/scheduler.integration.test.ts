@@ -729,6 +729,28 @@ describe('Scheduler', () => {
             }
         });
 
+        it('should return the task that holds the key when the group is at its task cap', async () => {
+            const localScheduler = new Scheduler({
+                db: dbClient.db,
+                on: callbacks,
+                onError: () => {},
+                config: { ...defaultSchedulerConfig, limits: { ...defaultSchedulerConfig.limits, groupTaskCap: 1 } }
+            });
+            try {
+                const key = nanoid();
+                const groupKey = nanoid();
+                const first = (await localScheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
+
+                const second = (await localScheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
+
+                expect(second.debounced).toBe(true);
+                expect(second.task).toMatchObject({ id: first.task.id, retryKey: first.task.retryKey });
+                expect(await tasksInGroup(groupKey)).toHaveLength(1);
+            } finally {
+                await localScheduler.stop();
+            }
+        });
+
         it('should take the key when the cleanup deletes it while the claim waits on its row', async () => {
             const key = nanoid();
             const groupKey = nanoid();

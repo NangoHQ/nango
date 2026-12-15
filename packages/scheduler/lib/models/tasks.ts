@@ -176,6 +176,16 @@ export async function createOne(
     }
     const { candidates, discarded } = capped.value;
     const [candidate] = candidates;
+    if (debounce && !candidate) {
+        // A full group must not hide the task that still holds the key
+        const holder = await getDebounceHolder(db, debounce);
+        if (holder.isErr()) {
+            return Err(holder.error);
+        }
+        if (holder.value) {
+            return Ok({ task: holder.value, debounced: true, discarded: [] });
+        }
+    }
     if (debounce && candidate) {
         const claim = await claimDebounceKey(db, { debounce, taskId: candidate.task.id });
         if (claim.isErr()) {
@@ -335,6 +345,20 @@ async function claimDebounceKey(
         return Ok({ claimed: false, holder: DbTask.from(holder) });
     } catch (err) {
         return Err(new Error(`Error claiming debounce key '${debounce.key}': ${stringifyError(err)}`));
+    }
+}
+
+async function getDebounceHolder(db: knex.Knex, debounce: TaskDebounceOptions): Promise<Result<Task | null>> {
+    try {
+        const [holder] = await db
+            .from<DBTask>(TASKS_TABLE)
+            .join(DEBOUNCE_KEYS_TABLE, `${DEBOUNCE_KEYS_TABLE}.task_id`, `${TASKS_TABLE}.id`)
+            .where(`${DEBOUNCE_KEYS_TABLE}.key`, debounce.key)
+            .where(`${DEBOUNCE_KEYS_TABLE}.expires_at`, '>=', db.raw('NOW()'))
+            .select<DBTask[]>(`${TASKS_TABLE}.*`);
+        return Ok(holder ? DbTask.from(holder) : null);
+    } catch (err) {
+        return Err(new Error(`Error getting holder of debounce key '${debounce.key}': ${stringifyError(err)}`));
     }
 }
 
