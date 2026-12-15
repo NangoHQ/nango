@@ -20,9 +20,11 @@ const {
     mockPbkdf2,
     mockCreateUser,
     mockSendVerificationEmail,
-    mockValidateInvitation
+    mockValidateInvitation,
+    mockHasEnvironmentRoles
 } = vi.hoisted(() => {
     return {
+        mockHasEnvironmentRoles: vi.fn(),
         mockAcceptInvitation: vi.fn(),
         mockGetInvitation: vi.fn(),
         mockGetPlan: vi.fn(),
@@ -64,6 +66,10 @@ vi.mock('@nangohq/utils', async () => {
         flagHasPlan: false
     };
 });
+
+vi.mock('@nangohq/feature-flags', () => ({
+    getFlags: () => ({ hasEnvironmentRoles: mockHasEnvironmentRoles })
+}));
 
 vi.mock('../../../helpers/email.js', () => ({
     sendVerificationEmail: mockSendVerificationEmail
@@ -140,6 +146,36 @@ describe('signup', () => {
 
         expect(payload?.data.verified).toBe(true);
         expect(typeof payload?.data.uuid).toBe('string');
+    });
+
+    it('refuses an invitation with environment roles while they are turned off for the team', async () => {
+        const invitationToken = crypto.randomUUID();
+        const email = 'invitee@example.com';
+        mockGetAccountById.mockResolvedValue({ id: 7, uuid: 'account-uuid' });
+        mockHasEnvironmentRoles.mockResolvedValue(false);
+        mockGetInvitation.mockResolvedValue({
+            token: invitationToken,
+            email,
+            account_id: 7,
+            role: null,
+            environment_roles: [{ role: 'environment_viewer', environments: 'production' }]
+        });
+
+        const req = {
+            body: { email, name: 'Invited User', password: 'Password123!', token: invitationToken },
+            query: {},
+            header: vi.fn()
+        } as unknown as Request;
+        const status = vi.fn().mockReturnThis();
+        const send = vi.fn().mockReturnThis();
+
+        await signup(req, { status, send } as unknown as Response, vi.fn());
+
+        expect(mockHasEnvironmentRoles).toHaveBeenCalledWith('account-uuid');
+        expect(status).toHaveBeenCalledWith(403);
+        expect(send).toHaveBeenCalledWith({ error: expect.objectContaining({ code: 'feature_disabled' }) });
+        expect(mockAcceptInvitation).not.toHaveBeenCalled();
+        expect(mockCreateUser).not.toHaveBeenCalled();
     });
 
     it('rejects an invitation used with a different email without consuming it', async () => {

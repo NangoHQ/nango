@@ -1,8 +1,9 @@
-import { useMemo } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { useMemo, useState } from 'react';
 
 import { isEnvironmentRole } from '@nangohq/authz';
+import { Button, FilterMenu, toggled } from '@nangohq/design-system';
 
-import { MultiSelect } from '@/components/ui/MultiSelect';
 import { useMeta } from '@/hooks/useMeta';
 
 import type { EnvironmentGroup, EnvironmentScope, Role } from '@nangohq/types';
@@ -31,6 +32,7 @@ export const EnvironmentAccessSelect: React.FC<{
     disabled?: boolean;
 }> = ({ role, value, onChange, disabled = false }) => {
     const { data: meta } = useMeta();
+    const [open, setOpen] = useState(false);
     const environments = meta?.data.environments;
 
     const options = useMemo(
@@ -61,26 +63,38 @@ export const EnvironmentAccessSelect: React.FC<{
         return null;
     }
 
-    const onValueChange = (next: string[]) => {
-        const added = next.filter((option) => !selected.includes(option));
-        const addedGroup = added.find(isGroup);
-        if (addedGroup) {
-            onChange(addedGroup);
+    const onToggle = (option: string) => {
+        if (isGroup(option)) {
+            // A group replaces whatever was chosen; unticking it leaves nothing chosen.
+            onChange(selected.includes(option) ? [] : option);
             return;
         }
-        onChange(next.filter((option) => !isGroup(option)).map(Number));
+        onChange(
+            toggled(selected, option)
+                .filter((entry) => !isGroup(entry))
+                .map(Number)
+        );
     };
 
     return (
-        <MultiSelect
-            label={label}
+        <FilterMenu
+            label="Environments"
+            trigger={
+                <Button variant="ghost" size="md" disabled={disabled || !environments} loading={!environments} aria-label={`Environments: ${label}`}>
+                    {label}
+                    <ChevronDown />
+                </Button>
+            }
+            open={open}
+            onOpenChange={setOpen}
+            align="end"
             options={options}
-            selected={selected}
-            loading={!environments}
-            disabled={disabled}
+            searchable
             searchPlaceholder="Search environments"
-            emptyText="No environments found."
-            onValueChange={onValueChange}
+            loading={!environments}
+            selected={selected}
+            onToggle={onToggle}
+            onClear={() => onChange([])}
         />
     );
 };

@@ -27,7 +27,7 @@ export const roles: { value: Role; label: string; description: string }[] = [
     {
         value: 'environment_reader',
         label: 'Environment read-only (all data)',
-        description: 'Read-only access to the selected environments, including secrets and credentials.'
+        description: 'Read-only access to the selected environments, including connection credentials and environment variables. API keys stay hidden.'
     },
     {
         value: 'environment_viewer',

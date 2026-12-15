@@ -7,7 +7,7 @@ import { requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 import { requireUserRole } from '../../../formatters/user.js';
 import { identifyAccountMembership } from '../../../services/accountAnalytics.service.js';
 import { asyncWrapper } from '../../../utils/asyncWrapper.js';
-import { environmentRolesEnabled } from '../../../utils/rbac.js';
+import { environmentRolesDisabledError, invitedRoleAllowed } from '../../../utils/rbac.js';
 
 import type { AcceptInvite } from '@nangohq/types';
 
@@ -41,11 +41,10 @@ export const acceptInvite = asyncWrapper<AcceptInvite>(async (req, res) => {
     }
 
     const role = requireUserRole(invitation.value);
-    // The invitation may predate the environment roles flag being turned off for the team, so check it again here.
     if (Array.isArray(role)) {
         const account = await accountService.getAccountById(db.knex, invitation.value.account_id);
-        if (!account || !(await environmentRolesEnabled(account))) {
-            res.status(403).send({ error: { code: 'feature_disabled', message: 'Environment roles are not available for this team' } });
+        if (!(await invitedRoleAllowed(role, account))) {
+            res.status(403).send({ error: environmentRolesDisabledError });
             return;
         }
     }

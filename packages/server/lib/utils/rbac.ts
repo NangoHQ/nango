@@ -53,6 +53,19 @@ export async function environmentRolesEnabled(account: { uuid: string }): Promis
     return await getFlags().hasEnvironmentRoles(account.uuid);
 }
 
+/**
+ * Whether a member can take this role from an invitation now.
+ * An invitation can outlive the flag being turned off for its team, so every path that accepts one checks again.
+ */
+export async function invitedRoleAllowed(role: UserRole, account: { uuid: string } | null): Promise<boolean> {
+    if (!Array.isArray(role)) {
+        return true;
+    }
+    return account !== null && (await environmentRolesEnabled(account));
+}
+
+export const environmentRolesDisabledError = { code: 'feature_disabled', message: 'Environment roles are not available for this team' } as const;
+
 /** The same answer as a status for the dashboard, which shows the roles either way and explains why they are blocked. */
 export async function getEnvironmentRolesAvailability(account: { uuid: string }): Promise<EnvironmentRolesAvailability> {
     return (await environmentRolesEnabled(account)) ? 'enabled' : 'not_available';

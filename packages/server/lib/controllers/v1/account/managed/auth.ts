@@ -10,6 +10,7 @@ import { parseAnalyticsSessionId } from '../../../../middleware/productTracking.
 import { identifyAccountMembership } from '../../../../services/accountAnalytics.service.js';
 import { linkNewTeamToBilling } from '../../../../utils/billing.js';
 import { isDisposableEmail } from '../../../../utils/disposableEmail.js';
+import { environmentRolesDisabledError, invitedRoleAllowed } from '../../../../utils/rbac.js';
 import { signupAcquisitionSchema } from '../../../../utils/signupAcquisition.js';
 import { signupAdvertisingFromRequest } from '../../../../utils/signupAdvertising.js';
 import { loginOrStartPendingMfa } from '../mfa/login.js';
@@ -209,6 +210,10 @@ export async function finalizeManagedAuthentication({
             // Invitation takes priority over org membership — user joins the invited team
             isNewTeam = false;
             account = (await accountService.getAccountById(db.knex, invitation.account_id))!;
+            if (!(await invitedRoleAllowed(requireUserRole(invitation), account))) {
+                res.status(403).send({ error: environmentRolesDisabledError });
+                return;
+            }
         } else if (organizationId) {
             // The organization's WorkOS external ID, set by Nango in the WorkOS dashboard to the account UUID,
             // decides which account SSO users join.

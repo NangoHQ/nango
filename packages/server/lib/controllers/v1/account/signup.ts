@@ -13,6 +13,7 @@ import { identifyAccountMembership } from '../../../services/accountAnalytics.se
 import { asyncWrapper } from '../../../utils/asyncWrapper.js';
 import { linkNewTeamToBilling } from '../../../utils/billing.js';
 import { isDisposableEmail } from '../../../utils/disposableEmail.js';
+import { environmentRolesDisabledError, invitedRoleAllowed } from '../../../utils/rbac.js';
 import { signupAcquisitionSchema } from '../../../utils/signupAcquisition.js';
 import { signupAdvertisingFromRequest } from '../../../utils/signupAdvertising.js';
 
@@ -97,6 +98,10 @@ export const signup = asyncWrapper<PostSignup>(async (req, res) => {
         }
 
         invitationRole = requireUserRole(invitation.value);
+        if (!(await invitedRoleAllowed(invitationRole, account))) {
+            res.status(403).send({ error: environmentRolesDisabledError });
+            return;
+        }
         await acceptInvitation(token);
     } else {
         if (!envs.AUTH_ALLOW_SIGNUP) {

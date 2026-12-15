@@ -42,7 +42,7 @@ describe('environment_admin', () => {
 });
 
 describe('environment_reader and environment_viewer', () => {
-    const CREDENTIAL_SCOPES = ENVIRONMENT_SCOPES.filter((scope) => /credentials|secret|variables:read/.test(scope));
+    const CREDENTIAL_SCOPES = ENVIRONMENT_SCOPES.filter((scope) => /credentials|variables:read/.test(scope));
 
     it('only read', () => {
         for (const role of ['environment_reader', 'environment_viewer'] as const) {
@@ -51,7 +51,13 @@ describe('environment_reader and environment_viewer', () => {
         }
     });
 
-    it('differ only in secrets and credentials', () => {
+    // Reading the environment's keys would let a read-only member write with them.
+    it('never read the environment keys', () => {
+        expect(allowed('environment_reader', ['environment:settings:read_secret'], prod)).toEqual([]);
+        expect(allowed('environment_viewer', ['environment:settings:read_secret'], prod)).toEqual([]);
+    });
+
+    it('differ only in credentials and variable values', () => {
         expect(denied('environment_reader', CREDENTIAL_SCOPES, prod)).toEqual([]);
         expect(allowed('environment_viewer', CREDENTIAL_SCOPES, prod)).toEqual([]);
         const viewing = allowed('environment_viewer', ENVIRONMENT_SCOPES, prod);

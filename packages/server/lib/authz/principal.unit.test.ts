@@ -242,6 +242,7 @@ describe('environment roles', () => {
         expect(principalCan(locals({ environment: devEnv, user: viewer }), 'environment:connections:read_credentials')).toBe(false);
         expect(principalCan(locals({ environment: devEnv, user: viewer }), 'environment:connections:read')).toBe(true);
         expect(principalCan(locals({ environment: devEnv, user: reader }), 'environment:connections:delete')).toBe(false);
+        expect(principalCan(locals({ environment: devEnv, user: reader }), 'environment:settings:read_secret')).toBe(false);
         expect(principalCan(locals({ environment: otherDevEnv, user: reader }), 'environment:connections:read')).toBe(false);
     });
 

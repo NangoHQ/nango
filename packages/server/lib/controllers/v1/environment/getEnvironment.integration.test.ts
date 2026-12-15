@@ -120,7 +120,7 @@ describe(`GET ${route}`, () => {
         });
     });
 
-    it('should return variable values, the HMAC key and OTLP headers for a role that can read them', async () => {
+    it('should return variable values but mask the environment keys for a reader', async () => {
         const { env, user } = await seeders.seedAccountEnvAndUser({ plan: { has_rbac: true } });
         await environmentService.editEnvironmentVariable(env.id, [{ name: 'API_TOKEN', value: 'super-secret' }]);
         await db
@@ -146,8 +146,9 @@ describe(`GET ${route}`, () => {
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
         expect(res.json.environmentAndAccount.env_variables).toStrictEqual([{ name: 'API_TOKEN', value: 'super-secret' }]);
-        expect(res.json.environmentAndAccount.environment.hmac_key).toBe('hmac-secret-1234');
-        expect(res.json.environmentAndAccount.environment.otlp_settings?.headers).toStrictEqual({ Authorization: 'Bearer otel-secret' });
+        expect(res.json.environmentAndAccount.webhook_signing_key).toBeNull();
+        expect(res.json.environmentAndAccount.environment.hmac_key).toBe('****1234');
+        expect(res.json.environmentAndAccount.environment.otlp_settings?.headers).toStrictEqual({ Authorization: '****' });
     });
 
     describe('slack_notifications_channel', () => {

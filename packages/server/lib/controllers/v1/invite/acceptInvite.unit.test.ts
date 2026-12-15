@@ -38,8 +38,8 @@ vi.mock('@nangohq/shared', () => ({
     }
 }));
 
-vi.mock('../../../utils/rbac.js', () => ({
-    environmentRolesEnabled: mockEnvironmentRolesEnabled
+vi.mock('@nangohq/feature-flags', () => ({
+    getFlags: () => ({ hasEnvironmentRoles: mockEnvironmentRolesEnabled })
 }));
 
 vi.mock('@nangohq/utils', async () => {
@@ -162,7 +162,7 @@ describe('acceptInvite', () => {
 
         await acceptInvite(req, res, vi.fn());
 
-        expect(mockEnvironmentRolesEnabled).toHaveBeenCalledWith({ id: 3, uuid: 'account-uuid' });
+        expect(mockEnvironmentRolesEnabled).toHaveBeenCalledWith('account-uuid');
         expect(status).toHaveBeenCalledWith(403);
         expect(send).toHaveBeenCalledWith({ error: { code: 'feature_disabled', message: 'Environment roles are not available for this team' } });
         expect(mockAcceptInvitation).not.toHaveBeenCalled();

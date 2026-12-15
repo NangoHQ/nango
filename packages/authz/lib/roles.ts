@@ -22,14 +22,16 @@ const VIEW_SCOPES: ScopeSelector[] = [
     'environment:api_keys:list'
 ];
 
-/** What viewing adds to reveal secrets and credentials. */
+/**
+ * What viewing adds to reveal credentials and variable values.
+ * Not `environment:settings:read_secret`: it reveals Nango's own keys (API keys, the secret key), which can write and delete, so a read-only role must not hold it.
+ */
 const SECRET_SCOPES: ScopeSelector[] = [
     'environment:integrations:list_credentials',
     'environment:integrations:read_credentials',
     'environment:connections:list_credentials',
     'environment:connections:read_credentials',
-    'environment:variables:read',
-    'environment:settings:read_secret'
+    'environment:variables:read'
 ];
 
 /**
