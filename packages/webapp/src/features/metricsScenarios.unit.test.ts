@@ -14,9 +14,9 @@ describe('parseSeries', () => {
 });
 
 describe('metricsScenarios', () => {
-    it('gives every sample at least one feature with data', () => {
-        for (const scenario of metricsScenarios.filter((s) => s.series)) {
-            const types = Object.keys(scenario.series ?? {}) as Parameters<typeof buildScenarioHistogram>[1][];
+    it('gives every scenario with data at least one feature with data', () => {
+        for (const scenario of metricsScenarios.filter((s) => s.series || Object.keys(s.profiles).length > 0)) {
+            const types = [...Object.keys(scenario.series ?? {}), ...Object.keys(scenario.profiles)] as Parameters<typeof buildScenarioHistogram>[1][];
             const total = types.flatMap((type) => buildScenarioHistogram(scenario, type, now)).reduce((sum, day) => sum + day.total, 0);
             expect(total, scenario.id).toBeGreaterThan(0);
         }
