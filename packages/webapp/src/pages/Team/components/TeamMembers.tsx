@@ -113,7 +113,7 @@ const EditRoleDialog: React.FC<{ user: ApiUser; onClose: () => void }> = ({ user
                                 <FieldLabel>Environments</FieldLabel>
                                 <PermissionGate condition={!environmentRolesBlocked} message={ENVIRONMENT_ROLES_UNAVAILABLE} asChild>
                                     {() => (
-                                        <div className="w-fit">
+                                        <div className="w-full">
                                             <EnvironmentAccessSelect
                                                 role={role}
                                                 value={environments}

@@ -1,8 +1,8 @@
-import { ChevronDown } from 'lucide-react';
+import { ChevronsUpDown } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
 import { isEnvironmentRole } from '@nangohq/authz';
-import { Button, FilterMenu, toggled } from '@nangohq/design-system';
+import { FilterMenu, toggled } from '@nangohq/design-system';
 
 import { useMeta } from '@/hooks/useMeta';
 
@@ -80,14 +80,20 @@ export const EnvironmentAccessSelect: React.FC<{
         <FilterMenu
             label="Environments"
             trigger={
-                <Button variant="ghost" size="md" disabled={disabled || !environments} loading={!environments} aria-label={`Environments: ${label}`}>
-                    {label}
-                    <ChevronDown />
-                </Button>
+                // Styled as the role select beside it, and as wide as its field, so the trigger doesn't resize as the label changes.
+                <button
+                    type="button"
+                    disabled={disabled || !environments}
+                    aria-label={`Environments: ${label}`}
+                    className="flex h-8 w-full items-center justify-between gap-1.5 rounded-ds-sm border-ds-1 border-border-input bg-surface-overlay px-1.5 text-sm text-text-secondary outline-none transition-[background-color,border-color,color,box-shadow] hover:bg-state-hover enabled:hover:border-border-input-hover focus-visible:border-focus-ring-default focus-visible:shadow-[inset_0_0_0_0.5px_var(--focus-ring-default)] disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                    <span className="truncate">{environments ? label : 'Loading environments…'}</span>
+                    <ChevronsUpDown aria-hidden className="size-3 shrink-0" />
+                </button>
             }
             open={open}
             onOpenChange={setOpen}
-            align="end"
+            align="start"
             options={options}
             searchable
             searchPlaceholder="Search environments"
