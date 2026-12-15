@@ -225,6 +225,7 @@ describe('toolResultForAgent', () => {
 
         expect(withExecute?.['hint']).toContain('not through nango_execute');
         expect(withExecute?.['hint']).toContain('works for the rest of the session');
+        expect(withExecute?.['hint']).toContain('get everything the task needs in one query');
         expect(withExecute?.['hint']).toContain('such as `return result.emails.slice(0, 20)`');
         expect(withoutExecute).toMatchObject({ truncated: true, hint: expect.stringContaining('Call nango_query_result with') });
         expect(withoutExecute?.['hint']).not.toContain('nango_execute');

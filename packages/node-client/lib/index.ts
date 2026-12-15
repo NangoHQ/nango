@@ -26,6 +26,8 @@ import type {
     ApiPublicConnection,
     ApiPublicIntegration,
     CredentialsCommon,
+    DedupKeyAlreadyUsedError,
+    DedupKeyOriginalCall,
     DeletePublicIntegrationFunction,
     DeleteSyncVariant,
     GetPublicConnection,
@@ -54,6 +56,18 @@ import type {
 import type { AxiosInstance, AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 
 export const prodHost = 'https://api.nango.dev';
+
+/**
+ * Returns the first call that used the dedup key, when `err` is the 409 that `callTool` fails with because the key was already used.
+ * Returns null for any other error.
+ */
+export function getDedupKeyOriginalCall(err: unknown): DedupKeyOriginalCall | null {
+    if (!axios.isAxiosError<Partial<DedupKeyAlreadyUsedError>>(err) || err.response?.status !== 409) {
+        return null;
+    }
+    const error = err.response.data?.error;
+    return error?.code === 'dedup_key_already_used' ? (error.original ?? null) : null;
+}
 
 export * from './types.js';
 export { getUserAgent } from './utils.js';
@@ -326,7 +340,7 @@ export class Nango {
      * @param connectionId - The connection ID to use for the tool call
      * @param name - The name of the tool to call
      * @param body - Contains the input to pass to the tool
-     * @param headers - Optional headers, such as 'provider-config-key'
+     * @param headers - Optional headers: 'provider-config-key', and 'nango-dedup-key' to run the tool at most once per key
      * @returns A promise that resolves with the tool's output
      */
     public async callTool(
@@ -336,8 +350,11 @@ export class Nango {
     ): Promise<PostToolCall['Success']> {
         const url = `${this.serverUrl}/connections/${encodeURIComponent(connectionId)}/tools/${encodeURIComponent(name)}/calls`;
         const requestHeaders: CustomHeaders = { 'Content-Type': 'application/json' };
-        if (headers?.['provider-config-key'] !== undefined) {
-            requestHeaders['provider-config-key'] = headers['provider-config-key'];
+        for (const header of ['provider-config-key', 'nango-dedup-key'] as const) {
+            const value = headers?.[header];
+            if (value !== undefined) {
+                requestHeaders[header] = value;
+            }
         }
         const response = await this.http.post(url, body, {
             headers: this.enrichHeaders(requestHeaders)

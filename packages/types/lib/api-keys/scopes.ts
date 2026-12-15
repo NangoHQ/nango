@@ -48,6 +48,8 @@ export const API_KEY_SCOPES = [
     'environment:tools:call',
     // Proxy
     'environment:proxy',
+    // Settings
+    'environment:settings:update',
     // Variables
     'environment:variables:read',
     // Webhooks

@@ -1,0 +1,40 @@
+---
+title: 'gReminders - How do I link my account?'
+sidebarTitle: 'gReminders'
+---
+
+## Overview
+
+To authenticate with gReminders (now GRworks), you need:
+
+1. **API Key** — an Enterprise Integration API key from your GRworks account.
+2. **User ID** — the UUID of the GRworks user that API requests act as.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A GRworks account whose plan includes API access.
+
+### Step 1: Create an API key
+
+1. Log in to [GRworks](https://app.greminders.com) and go to **Org Settings** > **API** (in the app: **Setup**, the gear icon, then **API & Webhooks** under **Advanced**).
+2. Create a new **Enterprise Integration** and give it a **Name**.
+3. Generate an **API Key**. Enter a **Description** and choose when the key expires in **Expires In**.
+4. Copy the API key.
+
+### Step 2: Find your user ID
+
+1. In GRworks, go to **Org Settings** > **Users** (in the app: **Setup** > **Access** > **Users**).
+2. Click the user that API requests should act as.
+3. Copy the user ID (a UUID such as `77f2bedf-48b4-4e98-af45-8c1185158ce6`). It is shown on the user's page and in the page URL.
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with gReminders.
+2. Paste the key from Step 1 into the **API Key** field and the user ID from Step 2 into the **User ID** field.
+3. Submit the form. Nango checks the key and user ID with GRworks and rejects them if they are wrong.
+
+<img src="/api-integrations/greminders/form.png" alt="gReminders Connect UI form with the API Key and User ID fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to gReminders.
