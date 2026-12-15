@@ -87,3 +87,18 @@ export type PostAgentSignupClaimGoogle = ApiEndpoint<{
         };
     };
 }>;
+
+export type GetAgentSetupKey = ApiEndpoint<{
+    Audit: { kind: 'no-audit'; reason: 'non-auditable' };
+    Method: 'GET';
+    Path: '/api/v1/environment/agent-setup-key';
+    Success: {
+        data: {
+            id: number;
+            uuid: string;
+            display_name: string;
+            agent_name: string | null;
+            expires_at: string;
+        } | null;
+    };
+}>;

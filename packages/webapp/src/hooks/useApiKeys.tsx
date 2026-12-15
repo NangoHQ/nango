@@ -2,6 +2,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { APIError, apiFetch } from '../utils/api';
 
+import type { GetAgentSetupKey } from '@nangohq/types';
+
 export interface ApiKeyListItem {
     id: number;
     uuid: string;
@@ -29,6 +31,23 @@ export function useApiKeys(env: string) {
             }
 
             return json as { data: ApiKeyListItem[] };
+        }
+    });
+}
+
+export function useAgentSetupKey(env: string, { enabled }: { enabled: boolean }) {
+    return useQuery<GetAgentSetupKey['Success'], APIError>({
+        enabled: enabled && Boolean(env),
+        queryKey: [...apiKeysQueryKey(env), 'agent-setup-key'],
+        queryFn: async (): Promise<GetAgentSetupKey['Success']> => {
+            const res = await apiFetch(`/api/v1/environment/agent-setup-key?env=${env}`);
+
+            const json = (await res.json()) as GetAgentSetupKey['Reply'];
+            if (!res.ok || 'error' in json) {
+                throw new APIError({ res, json: json as Record<string, unknown> });
+            }
+
+            return json;
         }
     });
 }
