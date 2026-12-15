@@ -17,7 +17,7 @@
                 "ActionInput_google_ads_createadgroupad",
                 "ActionOutput_google_ads_createadgroupad"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_createadgroupad": {
@@ -115,7 +115,7 @@
                 "ActionInput_google_ads_createadgroup",
                 "ActionOutput_google_ads_createadgroup"
             ],
-            "version": "1.0.3",
+            "version": "1.0.4",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_createadgroup": {
@@ -205,7 +205,7 @@
                 "ActionInput_google_ads_createcampaignbudget",
                 "ActionOutput_google_ads_createcampaignbudget"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_createcampaignbudget": {
@@ -284,7 +284,7 @@
                 "ActionInput_google_ads_createcampaignlocationcriterion",
                 "ActionOutput_google_ads_createcampaignlocationcriterion"
             ],
-            "version": "1.0.3",
+            "version": "1.0.4",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_createcampaignlocationcriterion": {
@@ -346,7 +346,7 @@
                 "ActionInput_google_ads_createcampaignnegativekeyword",
                 "ActionOutput_google_ads_createcampaignnegativekeyword"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_createcampaignnegativekeyword": {
@@ -419,7 +419,7 @@
                 "ActionInput_google_ads_createcampaign",
                 "ActionOutput_google_ads_createcampaign"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_createcampaign": {
@@ -575,7 +575,7 @@
                 "ActionInput_google_ads_createconversionaction",
                 "ActionOutput_google_ads_createconversionaction"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_createconversionaction": {
@@ -652,7 +652,7 @@
                 "ActionInput_google_ads_createkeywordcriterion",
                 "ActionOutput_google_ads_createkeywordcriterion"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_createkeywordcriterion": {
@@ -742,7 +742,7 @@
                 "ActionInput_google_ads_createnegativekeyword",
                 "ActionOutput_google_ads_createnegativekeyword"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_createnegativekeyword": {
@@ -814,7 +814,7 @@
                 "ActionInput_google_ads_generatekeywordideas",
                 "ActionOutput_google_ads_generatekeywordideas"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_generatekeywordideas": {
@@ -968,7 +968,7 @@
                 "ActionInput_google_ads_listaccessiblecustomers",
                 "ActionOutput_google_ads_listaccessiblecustomers"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_listaccessiblecustomers": {
@@ -1008,7 +1008,7 @@
                 "ActionInput_google_ads_removeadgroupad",
                 "ActionOutput_google_ads_removeadgroupad"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_removeadgroupad": {
@@ -1060,7 +1060,7 @@
                 "ActionInput_google_ads_removeadgroup",
                 "ActionOutput_google_ads_removeadgroup"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_removeadgroup": {
@@ -1113,7 +1113,7 @@
                 "ActionInput_google_ads_removecampaignbudget",
                 "ActionOutput_google_ads_removecampaignbudget"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_removecampaignbudget": {
@@ -1162,7 +1162,7 @@
                 "ActionInput_google_ads_removecampaigncriterion",
                 "ActionOutput_google_ads_removecampaigncriterion"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_removecampaigncriterion": {
@@ -1220,7 +1220,7 @@
                 "ActionInput_google_ads_removecampaign",
                 "ActionOutput_google_ads_removecampaign"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_removecampaign": {
@@ -1272,7 +1272,7 @@
                 "ActionInput_google_ads_removeconversionaction",
                 "ActionOutput_google_ads_removeconversionaction"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_removeconversionaction": {
@@ -1322,7 +1322,7 @@
                 "ActionInput_google_ads_removekeywordcriterion",
                 "ActionOutput_google_ads_removekeywordcriterion"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_removekeywordcriterion": {
@@ -1377,7 +1377,7 @@
                 "ActionInput_google_ads_searchgoogleads",
                 "ActionOutput_google_ads_searchgoogleads"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_searchgoogleads": {
@@ -1445,7 +1445,7 @@
                 "ActionInput_google_ads_searchstreamgoogleads",
                 "ActionOutput_google_ads_searchstreamgoogleads"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_searchstreamgoogleads": {
@@ -1530,7 +1530,7 @@
                 "ActionInput_google_ads_suggestgeotargetconstants",
                 "ActionOutput_google_ads_suggestgeotargetconstants"
             ],
-            "version": "1.0.3",
+            "version": "1.0.4",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_suggestgeotargetconstants": {
@@ -1692,7 +1692,7 @@
                 "ActionInput_google_ads_updateadgroupad",
                 "ActionOutput_google_ads_updateadgroupad"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_updateadgroupad": {
@@ -1769,7 +1769,7 @@
                 "ActionInput_google_ads_updateadgroup",
                 "ActionOutput_google_ads_updateadgroup"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_updateadgroup": {
@@ -1867,7 +1867,7 @@
                 "ActionInput_google_ads_updatecampaignbudget",
                 "ActionOutput_google_ads_updatecampaignbudget"
             ],
-            "version": "1.0.3",
+            "version": "1.0.4",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_updatecampaignbudget": {
@@ -1945,7 +1945,7 @@
                 "ActionInput_google_ads_updatecampaign",
                 "ActionOutput_google_ads_updatecampaign"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_updatecampaign": {
@@ -1978,9 +1978,11 @@
                                 ]
                             },
                             "startDate": {
+                                "description": "Sent as start_date_time. Example: \"2026-12-01\" or \"2026-12-01 00:00:00\"",
                                 "type": "string"
                             },
                             "endDate": {
+                                "description": "Sent as end_date_time; a date-only value is sent as end of day. Example: \"2026-12-31\" or \"2026-12-31 23:59:59\"",
                                 "type": "string"
                             },
                             "campaignBudget": {
@@ -2093,7 +2095,7 @@
                 "ActionInput_google_ads_updateconversionaction",
                 "ActionOutput_google_ads_updateconversionaction"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_updateconversionaction": {
@@ -2183,7 +2185,7 @@
                 "ActionInput_google_ads_updatekeywordcriterion",
                 "ActionOutput_google_ads_updatekeywordcriterion"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_updatekeywordcriterion": {
@@ -2260,7 +2262,7 @@
                 "ActionInput_google_ads_validategoogleadsmutate",
                 "ActionOutput_google_ads_validategoogleadsmutate"
             ],
-            "version": "1.0.2",
+            "version": "1.0.3",
             "json_schema": {
                 "definitions": {
                     "ActionInput_google_ads_validategoogleadsmutate": {
@@ -2268,7 +2270,7 @@
                         "properties": {
                             "path": {
                                 "type": "string",
-                                "description": "Google Ads mutate endpoint path. Example: \"v25/customers/1781900691/campaigns:mutate\""
+                                "description": "Google Ads mutate endpoint path. Example: \"v26/customers/1781900691/campaigns:mutate\""
                             },
                             "body": {
                                 "type": "object",
@@ -2319,7 +2321,7 @@
             "usedModels": [
                 "Customer"
             ],
-            "version": "1.0.4",
+            "version": "1.0.5",
             "webhookSubscriptions": [],
             "json_schema": {
                 "definitions": {
@@ -2357,8 +2359,8 @@
                 "checkpoints"
             ],
             "location": {
-                "js": "templates-zero/google-ads/syncs/accessible-customers/c8a517cfcc63b4f7c2b17179101e2226da9cf63961bd16f6c65e048e0408e831.cjs",
-                "ts": "templates-zero/google-ads/syncs/accessible-customers/c8a517cfcc63b4f7c2b17179101e2226da9cf63961bd16f6c65e048e0408e831.ts"
+                "js": "templates-zero/google-ads/syncs/accessible-customers/8265cb28b547fdca66ed406ff1d82084258d66ea26b6a1e320823efa95518151.cjs",
+                "ts": "templates-zero/google-ads/syncs/accessible-customers/8265cb28b547fdca66ed406ff1d82084258d66ea26b6a1e320823efa95518151.ts"
             }
         },
         {
@@ -2381,7 +2383,7 @@
                 "AdGroupAd",
                 "SyncMetadata_google_ads_adgroupads"
             ],
-            "version": "1.0.3",
+            "version": "1.0.4",
             "webhookSubscriptions": [],
             "json_schema": {
                 "definitions": {
@@ -2442,8 +2444,8 @@
                 "checkpoints"
             ],
             "location": {
-                "js": "templates-zero/google-ads/syncs/ad-group-ads/ba603faadbb445dda3f228cfb01771211c434db91095f0143fac01242eb3ccf5.cjs",
-                "ts": "templates-zero/google-ads/syncs/ad-group-ads/ba603faadbb445dda3f228cfb01771211c434db91095f0143fac01242eb3ccf5.ts"
+                "js": "templates-zero/google-ads/syncs/ad-group-ads/1f15fb961116a655b45328c4241eb0b36a22a7484d11f9da89f64a4e2f98040e.cjs",
+                "ts": "templates-zero/google-ads/syncs/ad-group-ads/1f15fb961116a655b45328c4241eb0b36a22a7484d11f9da89f64a4e2f98040e.ts"
             }
         },
         {
@@ -2466,7 +2468,7 @@
                 "AdGroup",
                 "SyncMetadata_google_ads_adgroups"
             ],
-            "version": "1.0.3",
+            "version": "1.0.4",
             "webhookSubscriptions": [],
             "json_schema": {
                 "definitions": {
@@ -2540,8 +2542,8 @@
                 "checkpoints"
             ],
             "location": {
-                "js": "templates-zero/google-ads/syncs/ad-groups/27b1f25f368809d76500c6e4d514514d2abea60f71c91436acf48b5616e48e8c.cjs",
-                "ts": "templates-zero/google-ads/syncs/ad-groups/27b1f25f368809d76500c6e4d514514d2abea60f71c91436acf48b5616e48e8c.ts"
+                "js": "templates-zero/google-ads/syncs/ad-groups/5155db2332f8d90983045fa482c9774d4057bc5432c2205370bcc72a2a3758a6.cjs",
+                "ts": "templates-zero/google-ads/syncs/ad-groups/5155db2332f8d90983045fa482c9774d4057bc5432c2205370bcc72a2a3758a6.ts"
             }
         },
         {
@@ -2564,7 +2566,7 @@
                 "CampaignBudget",
                 "SyncMetadata_google_ads_campaignbudgets"
             ],
-            "version": "1.0.3",
+            "version": "1.0.4",
             "webhookSubscriptions": [],
             "json_schema": {
                 "definitions": {
@@ -2629,8 +2631,8 @@
                 "checkpoints"
             ],
             "location": {
-                "js": "templates-zero/google-ads/syncs/campaign-budgets/dc0b1043148303b198b4028f22e80046ce24254bcb246e845dd1e2ac39551a4f.cjs",
-                "ts": "templates-zero/google-ads/syncs/campaign-budgets/dc0b1043148303b198b4028f22e80046ce24254bcb246e845dd1e2ac39551a4f.ts"
+                "js": "templates-zero/google-ads/syncs/campaign-budgets/be562792e287d00c9ffecc7114f6876e1a0b9ef28f739b8546e462595de9f50b.cjs",
+                "ts": "templates-zero/google-ads/syncs/campaign-budgets/be562792e287d00c9ffecc7114f6876e1a0b9ef28f739b8546e462595de9f50b.ts"
             }
         },
         {
@@ -2653,7 +2655,7 @@
                 "CampaignCriterion",
                 "SyncMetadata_google_ads_campaigncriteria"
             ],
-            "version": "1.0.3",
+            "version": "1.0.4",
             "webhookSubscriptions": [],
             "json_schema": {
                 "definitions": {
@@ -2716,8 +2718,8 @@
                 "checkpoints"
             ],
             "location": {
-                "js": "templates-zero/google-ads/syncs/campaign-criteria/ca7271babfbcdd18bf74d9ce7ba40def6ac9d615821144c726c84b836f523beb.cjs",
-                "ts": "templates-zero/google-ads/syncs/campaign-criteria/ca7271babfbcdd18bf74d9ce7ba40def6ac9d615821144c726c84b836f523beb.ts"
+                "js": "templates-zero/google-ads/syncs/campaign-criteria/ad50432c574844312021a2ed0b2c5d502db1063269a6311094afa49054759d50.cjs",
+                "ts": "templates-zero/google-ads/syncs/campaign-criteria/ad50432c574844312021a2ed0b2c5d502db1063269a6311094afa49054759d50.ts"
             }
         },
         {
@@ -2740,7 +2742,7 @@
                 "Campaign",
                 "SyncMetadata_google_ads_campaigns"
             ],
-            "version": "1.0.3",
+            "version": "1.0.4",
             "webhookSubscriptions": [],
             "json_schema": {
                 "definitions": {
@@ -2812,8 +2814,8 @@
                 "checkpoints"
             ],
             "location": {
-                "js": "templates-zero/google-ads/syncs/campaigns/01b9b361a6a2ddc40047e546118546dad8154515aa0f58f12b4dcb24c5aa4ced.cjs",
-                "ts": "templates-zero/google-ads/syncs/campaigns/01b9b361a6a2ddc40047e546118546dad8154515aa0f58f12b4dcb24c5aa4ced.ts"
+                "js": "templates-zero/google-ads/syncs/campaigns/40c57a8b923c8b7914be0ae017747fa95d4b8a706c78f606a8b7ea90d4b3ad00.cjs",
+                "ts": "templates-zero/google-ads/syncs/campaigns/40c57a8b923c8b7914be0ae017747fa95d4b8a706c78f606a8b7ea90d4b3ad00.ts"
             }
         },
         {
@@ -2836,7 +2838,7 @@
                 "ConversionAction",
                 "SyncMetadata_google_ads_conversionactions"
             ],
-            "version": "1.0.5",
+            "version": "1.0.6",
             "webhookSubscriptions": [],
             "json_schema": {
                 "definitions": {
@@ -2926,8 +2928,8 @@
                 "checkpoints"
             ],
             "location": {
-                "js": "templates-zero/google-ads/syncs/conversion-actions/af4eb57716949fb1c6bc9d6f16282f17057070a06b1311689d0bff1862b9364b.cjs",
-                "ts": "templates-zero/google-ads/syncs/conversion-actions/af4eb57716949fb1c6bc9d6f16282f17057070a06b1311689d0bff1862b9364b.ts"
+                "js": "templates-zero/google-ads/syncs/conversion-actions/1dfc26e2c54d3f67b3ace8113875dfc26853382760208a5f7024ab40069af896.cjs",
+                "ts": "templates-zero/google-ads/syncs/conversion-actions/1dfc26e2c54d3f67b3ace8113875dfc26853382760208a5f7024ab40069af896.ts"
             }
         },
         {
@@ -2950,7 +2952,7 @@
                 "KeywordCriterion",
                 "SyncMetadata_google_ads_keywordcriteria"
             ],
-            "version": "1.0.3",
+            "version": "1.0.4",
             "webhookSubscriptions": [],
             "json_schema": {
                 "definitions": {
@@ -3019,8 +3021,8 @@
                 "checkpoints"
             ],
             "location": {
-                "js": "templates-zero/google-ads/syncs/keyword-criteria/8dc9ea4f14d7552c947733b26a8ffe8248a26f6a6c0dcc1859b1a908a57f4467.cjs",
-                "ts": "templates-zero/google-ads/syncs/keyword-criteria/8dc9ea4f14d7552c947733b26a8ffe8248a26f6a6c0dcc1859b1a908a57f4467.ts"
+                "js": "templates-zero/google-ads/syncs/keyword-criteria/6c1866988da14df646ec31ed859ff2b4e2d9c437fc4599edd6d883249e691173.cjs",
+                "ts": "templates-zero/google-ads/syncs/keyword-criteria/6c1866988da14df646ec31ed859ff2b4e2d9c437fc4599edd6d883249e691173.ts"
             }
         }
     ],

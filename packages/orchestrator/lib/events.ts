@@ -1,7 +1,8 @@
 import EventEmitter from 'node:events';
+import { setTimeout as sleep } from 'node:timers/promises';
 
 import { stringifyTask } from '@nangohq/scheduler';
-import { metrics, retryWithBackoff } from '@nangohq/utils';
+import { metrics } from '@nangohq/utils';
 
 import { validateTask } from './clients/validate.js';
 import { envs } from './env.js';
@@ -12,12 +13,14 @@ import type { OrchestratorTask } from './clients/types.js';
 import type { Task } from '@nangohq/scheduler';
 import type knex from 'knex';
 
+type PgClient = EventEmitter & { query(sql: string, values?: string[]): Promise<unknown> };
+
 class PgEventEmitter extends EventEmitter {
     private knex: knex.Knex;
     private channel: string;
-    private client: any = null;
-    private connected: boolean = false;
-    private shouldReconnect: boolean = true;
+    private client: PgClient | null = null;
+    private reconnecting = false;
+    private readonly shutdown = new AbortController();
 
     constructor(
         knex: knex.Knex,
@@ -32,98 +35,108 @@ class PgEventEmitter extends EventEmitter {
     }
 
     async connect(): Promise<void> {
-        try {
-            if (this.connected) {
-                return; // Already connected, no need to reconnect
+        if (this.client || this.shutdown.signal.aborted) {
+            return;
+        }
+
+        const client: PgClient = await this.knex.client.acquireRawConnection();
+        if (this.shutdown.signal.aborted) {
+            await this.closeFailedClient(client);
+            return;
+        }
+
+        let connectionError: Error | undefined;
+        const onConnectionLost = (err: Error) => {
+            connectionError ??= err;
+            if (this.client === client) {
+                void this.reconnect(client, err);
             }
+        };
+        client.on('error', onConnectionLost);
+        client.on('end', () => onConnectionLost(new Error('PostgreSQL connection ended')));
+        client.on('notification', (notification: { payload?: string }) => {
+            if (this.client === client && notification.payload) {
+                super.emit(notification.payload);
+            }
+        });
 
-            this.client = await this.knex.client.acquireRawConnection();
-            await this.client.query(`LISTEN ${this.channel}`);
-            this.connected = true;
-
-            this.client.on('notification', (notification: { pid: number; channel: string; payload?: string }) => {
-                if (notification.payload) {
-                    super.emit(notification.payload);
-                }
-            });
-
-            this.client.on('error', (err: Error) => {
-                logger.error('PostgreSQL client error:', err);
-                this.connected = false;
-                super.emit('error', err);
-                this.reconnect();
-            });
-
-            this.client.on('end', () => {
-                logger.info('PostgreSQL connection ended');
-                this.connected = false;
-                this.reconnect();
-            });
-
-            super.emit('connected');
-            logger.info(`Successfully listening to channel: ${this.channel}`);
+        try {
+            await client.query(`LISTEN ${this.channel}`);
+            if (connectionError) {
+                throw connectionError;
+            }
         } catch (err) {
-            logger.error('PostgreSQL connection error:', err);
-            super.emit('error', err);
-            this.reconnect();
+            void this.closeFailedClient(client);
+            throw err;
+        }
+        if (this.shutdown.signal.aborted) {
+            await this.closeFailedClient(client);
+            return;
+        }
+
+        this.client = client;
+        super.emit('connected');
+        logger.info(`Successfully listening to channel: ${this.channel}`);
+    }
+
+    private async reconnect(client: PgClient, cause: unknown): Promise<void> {
+        if (this.client !== client) {
+            return;
+        }
+        this.client = null;
+        logger.error('PostgreSQL listener disconnected; emitting task events locally until reconnected:', cause);
+        void this.closeFailedClient(client);
+        if (this.reconnecting) {
+            return;
+        }
+
+        this.reconnecting = true;
+        try {
+            const { signal } = this.shutdown;
+            let delay = 100;
+            while (!this.client && !signal.aborted) {
+                try {
+                    await this.connect();
+                } catch (err) {
+                    if (signal.aborted) {
+                        break;
+                    }
+                    logger.error('Failed to reconnect to PostgreSQL:', err);
+                    await sleep(delay, undefined, { signal }).catch(() => undefined);
+                    delay = Math.min(delay * 2, 30_000);
+                }
+            }
+        } finally {
+            this.reconnecting = false;
         }
     }
 
-    private async reconnect(): Promise<void> {
-        if (!this.shouldReconnect) {
-            return;
-        }
+    private async closeFailedClient(client: PgClient): Promise<void> {
         try {
-            await retryWithBackoff(
-                () => {
-                    return this.connect();
-                },
-                {
-                    startingDelay: 100,
-                    timeMultiple: 3,
-                    numOfAttempts: 3
-                }
-            );
+            await this.knex.client.destroyRawConnection(client);
         } catch (err) {
-            logger.error('Failed to reconnect to PostgreSQL:', err);
+            logger.error(`Error closing PostgreSQL listener for ${this.channel}`, err);
         }
     }
 
     async disconnect(): Promise<void> {
-        if (this.client) {
+        this.shutdown.abort();
+        const client = this.client;
+        this.client = null;
+        if (client) {
             try {
-                this.shouldReconnect = false;
-
-                this.client.removeAllListeners('notification');
-                this.client.removeAllListeners('error');
-                this.client.removeAllListeners('end');
-
-                if (this.connected) {
-                    try {
-                        await this.client.query(`UNLISTEN ${this.channel}`);
-                    } catch (_err: unknown) {
-                        // Ignore errors during UNLISTEN
-                    }
-                }
-
-                await this.knex.client.releaseConnection(this.client);
-
-                this.connected = false;
-                this.client = null;
-
+                await this.knex.client.destroyRawConnection(client);
                 super.emit('disconnected');
                 logger.info(`Successfully disconnected from channel: ${this.channel}`);
             } catch (err) {
                 logger.error(`Error disconnecting from channel ${this.channel}`, err);
                 super.emit('disconnectError', err);
-                this.connected = false;
-                this.client = null;
             }
         }
     }
+
     override emit(event: string): boolean {
-        if (!this.connected) {
-            logger.warning(`Not connected to PostgreSQL, emitting event locally: ${String(event)}`);
+        if (!this.client) {
             return this.emitLocally(event);
         }
 
@@ -147,7 +160,8 @@ class PgEventEmitter extends EventEmitter {
     }
 
     private async notify(payload: string): Promise<void> {
-        if (!this.connected || !this.client) {
+        const client = this.client;
+        if (!client) {
             throw new Error('Not connected to PostgreSQL');
         }
 
@@ -160,11 +174,10 @@ class PgEventEmitter extends EventEmitter {
         }
 
         try {
-            await this.client.query('SELECT pg_notify($1, $2)', [this.channel, payload]);
+            await client.query('SELECT pg_notify($1, $2)', [this.channel, payload]);
         } catch (err: any) {
             if (err.code === 'ECONNRESET' || err.code === 'ENOTCONN') {
-                this.connected = false;
-                this.reconnect();
+                void this.reconnect(client, err);
             }
             throw err;
         }
