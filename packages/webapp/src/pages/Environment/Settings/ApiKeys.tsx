@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, ChevronRight, CircleCheck, Copy, Key, KeyRound, Plus, Trash2, TriangleAlert } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronRight, CircleCheck, CircleX, Copy, KeyRound, Plus, Trash2, TriangleAlert } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 
@@ -107,8 +107,8 @@ const ExpiryAlert: React.FC<{ expiry: ApiKeyExpiry; expiresAt: string | null; cr
     }
     const expired = expiry.status === 'expired';
     return (
-        <Alert variant={expired ? 'neutral' : 'warning'} size="wide">
-            {expired ? <Key /> : <TriangleAlert />}
+        <Alert variant={expired ? 'danger' : 'warning'} size="wide">
+            {expired ? <CircleX /> : <TriangleAlert />}
             <AlertTitle>{expired ? `This API key expired on ${formatFullDate(expiresAt)}` : `This API key expires ${expiry.timeLeft}`}</AlertTitle>
             <AlertDescription>
                 {expired
