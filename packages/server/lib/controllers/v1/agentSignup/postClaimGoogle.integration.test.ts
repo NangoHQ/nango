@@ -4,6 +4,7 @@ import db from '@nangohq/database';
 import { accountService, agentSignupService, productTracking, seeders, userService } from '@nangohq/shared';
 import { nanoid } from '@nangohq/utils';
 
+import { envs } from '../../../env.js';
 import { runServer } from '../../../utils/tests.js';
 
 import type { DBAgentSignup } from '@nangohq/types';
@@ -172,6 +173,23 @@ describe(`POST ${route}`, () => {
 
         expect(res.headers.get('location')).toBe('http://localhost:3003/claim/error?error=user_already_exists');
         expect(await agentSignupService.getAgentSignupByClaimToken(db.knex, claimToken)).toMatchObject({ claimed_at: null });
+    });
+
+    it('refuses a claim started before signup was disabled', async () => {
+        const { claimToken } = await agentSignup();
+        const email = `${nanoid()}@example.com`;
+        const started = await startClaim(claimToken);
+        envs.AUTH_ALLOW_SIGNUP = false;
+
+        try {
+            const res = await googleCallback({ ...started, email });
+
+            expect(res.headers.get('location')).toBe('http://localhost:3003/claim/error?error=forbidden');
+            expect(await userService.getUserByEmail(email)).toBeNull();
+            expect(await agentSignupService.getAgentSignupByClaimToken(db.knex, claimToken)).toMatchObject({ claimed_at: null });
+        } finally {
+            envs.AUTH_ALLOW_SIGNUP = true;
+        }
     });
 
     it('refuses a disposable email', async () => {

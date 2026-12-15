@@ -363,6 +363,11 @@ async function claimAgentSignupWithManagedUser({
     }
     delete req.session.agentSignupClaim;
 
+    if (!envs.AUTH_ALLOW_SIGNUP) {
+        refuseClaim('forbidden');
+        return null;
+    }
+
     const emailError = await getNewUserEmailError(authorizedUser.email, { rejectDisposable: true });
     if (emailError) {
         refuseClaim(emailError.error.code);
