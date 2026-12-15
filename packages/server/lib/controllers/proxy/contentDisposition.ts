@@ -6,7 +6,7 @@ const UNSAFE_HEADER_CHARS = /[^\t\x20-\x7e]/gu;
 /**
  * Makes a provider's Content-Disposition safe to forward (tab and visible ASCII only), since non-ASCII
  * header bytes can break the response. A non-ASCII filename is rewritten per RFC 6266 / RFC 8187:
- * `attachment; filename="Sao.pdf"; filename*=UTF-8''S%C3%A3o.pdf`
+ * `attachment; filename="S%C3%A3o.pdf"; filename*=UTF-8''S%C3%A3o.pdf`
  */
 export function sanitizeContentDisposition(value: string): string {
     if (!UNSAFE_HEADER_CHAR.test(value)) {
@@ -28,8 +28,9 @@ export function sanitizeContentDisposition(value: string): string {
     const source = hasExtendedFilename(value) ? filename : decodeLatin1AsUtf8(filename);
     // The library would drop everything before the last `/` or `\`
     const decoded = source.replace(/[/\\]/g, '_');
-    // The library's default fallback keeps unsafe latin1 characters such as "ã"
-    return percentEncodeUnsafe(contentDisposition(decoded, { type: parsed.type, fallback: asciiFallback(decoded) }));
+    // The fallback is percent-encoded too, so clients that only read `filename` can decode the exact name
+    const fallback = encodeURIComponent(decoded.toWellFormed());
+    return percentEncodeUnsafe(contentDisposition(decoded, { type: parsed.type, fallback }));
 }
 
 /** Node exposes header bytes as latin1: re-decode them as UTF-8 when they are valid UTF-8. */
@@ -44,14 +45,6 @@ function decodeLatin1AsUtf8(value: string): string {
 /** Quoted strings are blanked first, so a quoted filename can't fake a `filename*` parameter. */
 function hasExtendedFilename(value: string): boolean {
     return /;\s*filename\*\s*=/i.test(value.replace(/"(?:[^"\\]|\\.)*"/g, '""'));
-}
-
-/** "São Paulo.pdf" -> "Sao Paulo.pdf"; characters with no ASCII form, and `"` and `\`, become `_`. */
-function asciiFallback(filename: string): string {
-    return filename
-        .normalize('NFKD')
-        .replace(/\p{M}/gu, '')
-        .replace(/[^\x20-\x7e]|["\\]/gu, '_');
 }
 
 function percentEncodeUnsafe(value: string): string {

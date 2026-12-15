@@ -23,67 +23,64 @@ describe('sanitizeContentDisposition', () => {
         }
     });
 
-    it('rewrites a UTF-8 filename into an ASCII filename and an RFC 8187 filename*', () => {
+    it('rewrites a UTF-8 filename into a percent-encoded filename and an RFC 8187 filename*', () => {
         expect(sanitizeContentDisposition(asReceived('attachment; filename="Contrato São Paulo.pdf"'))).toBe(
-            `attachment; filename="Contrato Sao Paulo.pdf"; filename*=UTF-8''Contrato%20S%C3%A3o%20Paulo.pdf`
+            `attachment; filename="Contrato%20S%C3%A3o%20Paulo.pdf"; filename*=UTF-8''Contrato%20S%C3%A3o%20Paulo.pdf`
         );
     });
 
     it('keeps the inline type and drops other parameters', () => {
         expect(sanitizeContentDisposition(asReceived('inline; filename="Ünïcödé.txt"; size=12'))).toBe(
-            `inline; filename="Unicode.txt"; filename*=UTF-8''%C3%9Cn%C3%AFc%C3%B6d%C3%A9.txt`
+            `inline; filename="%C3%9Cn%C3%AFc%C3%B6d%C3%A9.txt"; filename*=UTF-8''%C3%9Cn%C3%AFc%C3%B6d%C3%A9.txt`
         );
     });
 
-    it('replaces characters with no ASCII form in the fallback filename', () => {
-        expect(sanitizeContentDisposition(asReceived('attachment; filename="報告書 (最終).pdf"'))).toBe(
-            `attachment; filename="___ (__).pdf"; filename*=UTF-8''%E5%A0%B1%E5%91%8A%E6%9B%B8%20%28%E6%9C%80%E7%B5%82%29.pdf`
-        );
+    it('lets a client that only reads filename decode the exact name', () => {
+        const names = ['한국어 계약서.pdf', 'किताब.pdf', 'São q̃.pdf'.normalize('NFD'), '100% año.pdf', 'say "olá" (1).pdf'];
+        for (const name of names) {
+            const header = sanitizeContentDisposition(asReceived(`attachment; filename="${name.replace(/"/g, '\\"')}"`));
+            const fallback = /filename="([^"]*)"/.exec(header)?.[1] ?? '';
+            expect(decodeURIComponent(fallback), name).toBe(name);
+        }
     });
 
-    it('encodes the RFC 8187 attr-chars that encodeURIComponent leaves alone', () => {
+    it('encodes the RFC 8187 attr-chars that encodeURIComponent leaves alone in filename*', () => {
         expect(sanitizeContentDisposition(asReceived(`attachment; filename="l'été (*).pdf"`))).toBe(
-            `attachment; filename="l'ete (*).pdf"; filename*=UTF-8''l%27%C3%A9t%C3%A9%20%28%2A%29.pdf`
-        );
-    });
-
-    it('replaces quotes in the fallback filename', () => {
-        expect(sanitizeContentDisposition(asReceived('attachment; filename="say \\"olá\\".pdf"'))).toBe(
-            `attachment; filename="say _ola_.pdf"; filename*=UTF-8''say%20%22ol%C3%A1%22.pdf`
+            `attachment; filename="l'%C3%A9t%C3%A9%20(*).pdf"; filename*=UTF-8''l%27%C3%A9t%C3%A9%20%28%2A%29.pdf`
         );
     });
 
     it('replaces path separators instead of dropping the start of the filename', () => {
         expect(sanitizeContentDisposition(asReceived('attachment; filename="Relatório/2024\\\\Q1.pdf"'))).toBe(
-            `attachment; filename="Relatorio_2024_Q1.pdf"; filename*=UTF-8''Relat%C3%B3rio_2024_Q1.pdf`
+            `attachment; filename="Relat%C3%B3rio_2024_Q1.pdf"; filename*=UTF-8''Relat%C3%B3rio_2024_Q1.pdf`
         );
     });
 
     it('does not split on a semicolon inside the quoted filename', () => {
         expect(sanitizeContentDisposition(asReceived('attachment; filename="a;ñ.pdf"'))).toBe(
-            `attachment; filename="a;n.pdf"; filename*=UTF-8''a%3B%C3%B1.pdf`
+            `attachment; filename="a%3B%C3%B1.pdf"; filename*=UTF-8''a%3B%C3%B1.pdf`
         );
     });
 
     it('uses an existing filename* and fixes the plain filename', () => {
         expect(sanitizeContentDisposition(asReceived(`attachment; filename="São.pdf"; filename*=UTF-8''S%C3%A3o.pdf`))).toBe(
-            `attachment; filename="Sao.pdf"; filename*=UTF-8''S%C3%A3o.pdf`
+            `attachment; filename="S%C3%A3o.pdf"; filename*=UTF-8''S%C3%A3o.pdf`
         );
     });
 
     it('does not re-decode an existing filename* that looks like UTF-8 mojibake', () => {
         // filename* decodes to "Â£.pdf", whose latin1 bytes happen to be valid UTF-8 for "£"
         expect(sanitizeContentDisposition(asReceived(`attachment; filename="£.pdf"; filename*=UTF-8''%C3%82%C2%A3.pdf`))).toBe(
-            `attachment; filename="A_.pdf"; filename*=UTF-8''%C3%82%C2%A3.pdf`
+            `attachment; filename="%C3%82%C2%A3.pdf"; filename*=UTF-8''%C3%82%C2%A3.pdf`
         );
         expect(sanitizeContentDisposition(asReceived(`attachment; filename*=UTF-8''%C3%83%C2%A9.pdf; filename="é.pdf"`))).toBe(
-            `attachment; filename="A_.pdf"; filename*=UTF-8''%C3%83%C2%A9.pdf`
+            `attachment; filename="%C3%83%C2%A9.pdf"; filename*=UTF-8''%C3%83%C2%A9.pdf`
         );
     });
 
     it('keeps real latin1 bytes as latin1 text', () => {
         // The provider really sent latin1: 0xE9 alone is not valid UTF-8
-        expect(sanitizeContentDisposition('attachment; filename="caf\xe9.pdf"')).toBe(`attachment; filename="cafe.pdf"; filename*=UTF-8''caf%C3%A9.pdf`);
+        expect(sanitizeContentDisposition('attachment; filename="caf\xe9.pdf"')).toBe(`attachment; filename="caf%C3%A9.pdf"; filename*=UTF-8''caf%C3%A9.pdf`);
     });
 
     it('percent-encodes a value with no filename', () => {

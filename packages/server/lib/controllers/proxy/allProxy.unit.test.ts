@@ -314,7 +314,7 @@ describe('handleResponse', () => {
         const [, headersArg] = vi.mocked(mockRes.res.writeHead).mock.calls[0]!;
         expect(headersArg).toHaveProperty(
             'content-disposition',
-            `attachment; filename="Contrato Sao Paulo.pdf"; filename*=UTF-8''Contrato%20S%C3%A3o%20Paulo.pdf`
+            `attachment; filename="Contrato%20S%C3%A3o%20Paulo.pdf"; filename*=UTF-8''Contrato%20S%C3%A3o%20Paulo.pdf`
         );
     });
 
@@ -560,7 +560,9 @@ describe('non-ASCII Content-Disposition over the wire', () => {
         expect([...head].filter((byte) => byte > 0x7e)).toEqual([]);
         const [statusLine, ...headerLines] = head.toString('ascii').split('\r\n');
         expect(statusLine).toBe('HTTP/1.1 200 OK');
-        expect(headerLines).toContain(`content-disposition: attachment; filename="Contrato Sao Paulo.pdf"; filename*=UTF-8''Contrato%20S%C3%A3o%20Paulo.pdf`);
+        expect(headerLines).toContain(
+            `content-disposition: attachment; filename="Contrato%20S%C3%A3o%20Paulo.pdf"; filename*=UTF-8''Contrato%20S%C3%A3o%20Paulo.pdf`
+        );
         expect(raw.subarray(headerEnd + 4).toString()).toBe(body);
     });
 });
