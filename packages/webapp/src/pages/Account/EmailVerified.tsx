@@ -54,7 +54,7 @@ export const EmailVerified: React.FC = () => {
             const confirmation: ConfirmEmail['Success'] = response;
             toast({ title: 'Email verified successfully!', variant: 'success' });
 
-            navigate(`/signin?next=${encodeURIComponent('/onboarding/account-discovery')}`, {
+            navigate('/signin', {
                 replace: true,
                 state: { email: confirmation.user.email }
             });
