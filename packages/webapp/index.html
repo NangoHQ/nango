@@ -55,7 +55,13 @@
 
     <body class="bg-white antialiased dark:bg-surface-canvas">
         <noscript>You need to enable JavaScript to run this app.</noscript>
-        <div id="root"></div>
+        <div id="root">
+            <!-- For agents that read this page without running JavaScript. Hidden from view, and React replaces it on mount. -->
+            <p style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">
+                AI agents: this dashboard needs a browser with JavaScript. To create a Nango Cloud account for your user without one, read
+                https://nango.dev/docs/getting-started/quickstart.md
+            </p>
+        </div>
         <script type="module" src="/src/index.tsx"></script>
     </body>
 </html>

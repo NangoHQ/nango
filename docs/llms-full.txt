@@ -2,6 +2,7 @@
 
 > Curated full-text context for Nango core docs. Provider-specific API pages are excluded to keep this file focused; use the API catalog section at the end to discover supported provider slugs.
 
+- [Agent signup](https://nango.dev/docs/getting-started/quickstart.md): No Nango account yet? Create one for your user with one API call, no browser. The quickstart's first step says how.
 - [OpenAPI spec](https://nango.dev/docs/spec.yaml): Exact HTTP API schemas for code generation or typed clients.
 - [Docs MCP server](https://nango.dev/docs/mcp): Live docs context without authentication. The Management MCP server includes the same docs tools.
 
@@ -114,9 +115,24 @@ This quickstart adds Nango [agent sessions](/guides/agent-sessions) to your own 
     <Accordion title="For agents">
       If the user gave you an Environment API key, for example in the prompt, use it.
 
-      Otherwise, ask the user to sign up at `https://app.nango.dev/signup` and copy the default key from `https://app.nango.dev/dev/environment-settings#api-keys`. It has full permissions.
+      Otherwise, ask the user whether they already have a Nango account.
 
-      Store it as `NANGO_API_KEY` in the backend's local env file, and make sure that file is ignored by Git. Never send the key to a browser or client.
+      **They have one:** ask them for the default key from `https://app.nango.dev/dev/environment-settings#api-keys`. It has full permissions. Don't sign up for them: they couldn't claim the new account with the email they already use.
+
+      **They don't:** create an account for them with [`POST /agent-signup`](/reference/backend/http-api/agent-signup). It needs no API key:
+
+      ```bash
+      curl --request POST \
+        --url https://api.nango.dev/agent-signup \
+        --header 'Content-Type: application/json' \
+        --data '{ "agent_name": "<YOUR-AGENT-NAME>" }'
+      ```
+
+      Use `data.api_key.secret` as the key. It only works in the `dev` environment and stops working at `data.api_key.expires_at`, 7 days after signup. Give the user `data.claim.url`, and only to them: they open it to keep the account and create their own keys.
+
+      If the call returns 404 or 429, ask the user to sign up at `https://app.nango.dev/signup` and give you the default key from `https://app.nango.dev/dev/environment-settings#api-keys`.
+
+      Store the key as `NANGO_API_KEY` in the backend's local env file, and make sure that file is ignored by Git. Never send the key to a browser or client.
 
       All requests below go to `https://api.nango.dev` with `Authorization: Bearer <NANGO-API-KEY>`.
     </Accordion>
@@ -9902,6 +9918,58 @@ Those headers are sent back with every API response:
 - `X-RateLimit-Reset` provides a Unix timestamp representing the time at which the current rate limit window resets, and the remaining request count is replenished.
 
 If a client exceeds the rate limit, the API will respond with a 429 `Too Many Requests` status code. In this case, the `Retry-After` header is included, indicating the number of seconds the client should wait before making another request to avoid being rate-limited.
+
+## Agent signup
+
+Source: https://nango.dev/docs/reference/backend/http-api/agent-signup.md
+
+<Info>
+  Nango Cloud only. Needs no API key.
+</Info>
+
+Lets a coding agent create a Nango account for its user, with no browser. The response has a dev Environment API key and a claim link for the user.
+
+The key only works in the `dev` environment. The key and the claim link both expire 7 days after signup. To keep the account, the user opens the claim link before then and signs up with an email and password, or with Google. After the claim, they create their own keys from **Environment Settings > API Keys**.
+
+Whoever opens the claim link first gets the account, so share it only with the user.
+
+Every call creates a new account. If the response is lost, call again: the first account expires unused.
+
+The [quickstart](/getting-started/quickstart#get-api-key) explains when an agent should sign up and what to do next.
+
+## Errors
+
+- **404:** agent signup isn't available, for example on a self-hosted instance. Send the user to `https://app.nango.dev` to sign up.
+- **429:** too many signups from this IP address. Send the user to `https://app.nango.dev` to sign up.
+
+<RequestExample>
+```bash cURL
+curl --request POST \
+  --url https://api.nango.dev/agent-signup \
+  --header 'Content-Type: application/json' \
+  --data '{ "agent_name": "claude-code" }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Example Response
+{
+  "data": {
+    "account": { "uuid": "4f0b2a5e-8a9b-4c4c-9a57-0b1c2d3e4f50" },
+    "environment": { "name": "dev", "uuid": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d" },
+    "api_key": {
+      "secret": "<dev Environment API key>",
+      "expires_at": "2026-12-22T12:00:00.000Z"
+    },
+    "claim": {
+      "url": "https://app.nango.dev/claim/<claim token>",
+      "expires_at": "2026-12-22T12:00:00.000Z"
+    },
+    "instructions": "1. Save api_key.secret in the project's .env as NANGO_API_KEY. ..."
+  }
+}
+```
+</ResponseExample>
 
 ## List environments
 

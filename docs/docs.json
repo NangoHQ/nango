@@ -609,6 +609,7 @@
                       "reference/backend/http-api/api-keys",
                       "reference/backend/http-api/authentication",
                       "reference/backend/http-api/rate-limits",
+                      "reference/backend/http-api/agent-signup",
                       {
                         "group": "Environments",
                         "pages": [

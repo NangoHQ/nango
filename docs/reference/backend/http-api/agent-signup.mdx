@@ -1,0 +1,52 @@
+---
+title: 'Agent signup'
+openapi: 'POST /agent-signup'
+---
+
+<Info>
+  Nango Cloud only. Needs no API key.
+</Info>
+
+Lets a coding agent create a Nango account for its user, with no browser. The response has a dev Environment API key and a claim link for the user.
+
+The key only works in the `dev` environment. The key and the claim link both expire 7 days after signup. To keep the account, the user opens the claim link before then and signs up with an email and password, or with Google. After the claim, they create their own keys from **Environment Settings > API Keys**.
+
+Whoever opens the claim link first gets the account, so share it only with the user.
+
+Every call creates a new account. If the response is lost, call again: the first account expires unused.
+
+The [quickstart](/getting-started/quickstart#get-api-key) explains when an agent should sign up and what to do next.
+
+## Errors
+
+- **404:** agent signup isn't available, for example on a self-hosted instance. Send the user to `https://app.nango.dev` to sign up.
+- **429:** too many signups from this IP address. Send the user to `https://app.nango.dev` to sign up.
+
+<RequestExample>
+```bash cURL
+curl --request POST \
+  --url https://api.nango.dev/agent-signup \
+  --header 'Content-Type: application/json' \
+  --data '{ "agent_name": "claude-code" }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Example Response
+{
+  "data": {
+    "account": { "uuid": "4f0b2a5e-8a9b-4c4c-9a57-0b1c2d3e4f50" },
+    "environment": { "name": "dev", "uuid": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d" },
+    "api_key": {
+      "secret": "<dev Environment API key>",
+      "expires_at": "2026-12-22T12:00:00.000Z"
+    },
+    "claim": {
+      "url": "https://app.nango.dev/claim/<claim token>",
+      "expires_at": "2026-12-22T12:00:00.000Z"
+    },
+    "instructions": "1. Save api_key.secret in the project's .env as NANGO_API_KEY. ..."
+  }
+}
+```
+</ResponseExample>
