@@ -3,6 +3,8 @@ import { Navigate, useLocation, useParams } from 'react-router-dom';
 import { PrivateRoute } from '@/components/patterns/PrivateRoute';
 import { RouteErrorPage } from '@/components/patterns/RouteErrorPage';
 import { SignedOutRoute } from '@/components/patterns/SignedOutRoute';
+import { Claim } from '@/pages/Account/Claim/Claim';
+import { ClaimError } from '@/pages/Account/Claim/ClaimError';
 import { EmailVerified } from '@/pages/Account/EmailVerified';
 import ForgotPassword from '@/pages/Account/ForgotPassword';
 import { InviteSignup } from '@/pages/Account/InviteSignup';
@@ -185,6 +187,15 @@ const authRoutes = (() => {
             {
                 path: '/signup/verification/:token',
                 element: <EmailVerified />
+            },
+            // A signed-in user can open a claim link: the page explains why they can't claim.
+            {
+                path: '/claim/error',
+                element: <ClaimError />
+            },
+            {
+                path: '/claim/:token',
+                element: <Claim />
             }
         );
     }

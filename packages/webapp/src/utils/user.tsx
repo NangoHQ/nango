@@ -25,7 +25,7 @@ export function useSignin() {
 let signingOut = false;
 
 // Keep this callable outside React: the query client's 401 handler has no component to call a hook from.
-export async function signout({ expired = false }: { expired?: boolean } = {}) {
+export async function signout({ expired = false, redirectTo = '/signin' }: { expired?: boolean; redirectTo?: string } = {}) {
     // No user loaded in this tab means a signed-out visitor, not an expiry.
     if (expired && !queryClient.getQueryData(userQueryKey)) {
         return;
@@ -38,7 +38,7 @@ export async function signout({ expired = false }: { expired?: boolean } = {}) {
     signingOut = true;
 
     // Read before the first await. Once the queries clear, PrivateRoute can move the page to /signin.
-    const target = expired ? signinPathWithNext(window.location, { expired: true }) : '/signin';
+    const target = expired ? signinPathWithNext(window.location, { expired: true }) : redirectTo;
 
     storage.clearSession();
     resetPlayground(); // playground selections belong to the session's account/env

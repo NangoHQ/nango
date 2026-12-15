@@ -29,6 +29,7 @@ describe('redactSensitiveText', () => {
         expect(redactSensitiveText('/signup/verification/verify-token')).toBe('/signup/verification/[redacted]');
         expect(redactSensitiveText('/verify-email/expired/expired-token')).toBe('/verify-email/expired/[redacted]');
         expect(redactSensitiveText(`/verify-email/${UUID}`)).toBe('/verify-email/[redacted]');
+        expect(redactSensitiveText('/claim/Xk3_q-9aZ')).toBe('/claim/[redacted]');
     });
 
     // Guards the pattern list against new token routes added to the router.
@@ -68,6 +69,7 @@ describe('redactSensitiveText', () => {
         expect(redactSensitiveText('/signup/verification?utm_source=email')).toBe('/signup/verification?utm_source=email');
         expect(redactSensitiveText('/verify-email/expired#top')).toBe('/verify-email/expired#top');
         expect(redactSensitiveText('a:href="/signup/verification"')).toBe('a:href="/signup/verification"');
+        expect(redactSensitiveText('/claim/error?error=claim_expired')).toBe('/claim/error?error=claim_expired');
     });
 
     // Sentry names transactions by the parameterized route pattern, never a real token.
@@ -96,6 +98,7 @@ describe('redactSensitiveText', () => {
     it('redacts non-jwt tokens from an encoded ?next= for every token route', () => {
         expect(redactSensitiveText(`/signin?next=%2Freset-password%2F${UUID}`)).toBe('/signin?next=%2Freset-password%2F[redacted]');
         expect(redactSensitiveText(`/signin?next=%2Fverify-email%2F${UUID}`)).toBe('/signin?next=%2Fverify-email%2F[redacted]');
+        expect(redactSensitiveText('/signin?next=%2Fclaim%2FXk3_q-9aZ&error=session_expired')).toBe('/signin?next=%2Fclaim%2F[redacted]&error=session_expired');
     });
 
     it('redacts a jwt anywhere, whatever the surrounding shape', () => {
