@@ -28,7 +28,7 @@ export const ScreenHeader: React.FC<{ back?: ScreenProps['back']; overlay?: bool
     const isAuthLink = useGlobal((state) => state.isAuthLink);
 
     return (
-        <header className={cn('flex items-center justify-between min-h-5 pt-6 px-8 shrink-0', overlay && 'absolute inset-x-0 top-0')}>
+        <header className={cn('flex items-center justify-between min-h-5 pt-6 px-8 shrink-0', overlay && 'absolute inset-x-0 top-0 bg-surface-panel')}>
             <BackButton back={back} />
 
             {!isAuthLink && (
