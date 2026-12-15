@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { deleteIndex, migrateMapping } from '../es/helpers.js';
 import { indexOperations } from '../es/schema.js';
@@ -24,8 +24,13 @@ const daysAgo = (n: number) => new Date(now - n * day);
 
 describe('insights', () => {
     beforeAll(async () => {
+        vi.useFakeTimers({ now, toFake: ['Date'] });
         await deleteIndex({ prefix: indexOperations.index });
         await migrateMapping();
+    });
+
+    afterAll(() => {
+        vi.useRealTimers();
     });
 
     it('should start the range at UTC midnight 13 days ago', () => {
