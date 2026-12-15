@@ -131,7 +131,7 @@ describe('triggerActionTool', () => {
             result: Err(
                 new ActionExecutionError({
                     code: 'invalid_input',
-                    message: 'Invalid input: input must not be a string. Pass a JSON value matching the input schema.'
+                    message: 'The input was a string. Retry with the JSON object or array specified by the schema, without encoding it as a string.'
                 })
             )
         });
@@ -139,7 +139,7 @@ describe('triggerActionTool', () => {
         expect(result.isErr()).toBe(true);
         if (result.isErr()) {
             expect(result.error).toBeInstanceOf(PublicMcpError);
-            expect(result.error.message).toContain('input must not be a string');
+            expect(result.error.message).toContain('Retry with the JSON object or array');
             expect((result.error as PublicMcpError).code).toBe('invalid_input');
         }
     });

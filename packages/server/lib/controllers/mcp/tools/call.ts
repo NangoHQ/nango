@@ -106,7 +106,7 @@ export const callToolsTool: ManagementMcpTool<CallToolOutput> = defineManagement
                 providerConfigKey: integration.unique_key,
                 actionName: args.name,
                 input: args.input,
-                rejectStringInput: true,
+                mcpInput: true,
                 isAsync: false,
                 retryMax: 0,
                 span

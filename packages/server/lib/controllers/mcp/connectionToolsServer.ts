@@ -134,6 +134,7 @@ function callToolRequestHandler(
             providerConfigKey: providerConfig.unique_key,
             actionName: name,
             input,
+            mcpInput: true,
             isAsync: false,
             retryMax: 3,
             span

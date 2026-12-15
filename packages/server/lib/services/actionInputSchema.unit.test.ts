@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { catalogStore, getCatalogTool, listCatalogTools } from '@nangohq/shared';
 
-import { expectsStructuredInput } from './actionInputSchema.js';
+import { expectsStructuredInput, hasUndeclaredInputField } from './actionInputSchema.js';
 
 import type { ResolvedLegacyAction } from '@nangohq/shared';
 import type { JSONSchema7 } from 'json-schema';
@@ -17,6 +17,21 @@ function deployed(schema: JSONSchema7 | null, model: string | null = 'Input'): E
 function withInput(input: unknown, definitions: Record<string, JSONSchema7> = {}) {
     return deployed({ definitions: { Input: input, ...definitions } } as JSONSchema7);
 }
+
+describe('hasUndeclaredInputField', () => {
+    const closed = { type: 'object', additionalProperties: false, properties: { meta: { type: 'object', additionalProperties: false } } };
+
+    it('checks only top-level fields and ignores inherited property names on the schema', () => {
+        expect(hasUndeclaredInputField(withInput(closed), { meta: { nested: true } })).toBe(false);
+        expect(hasUndeclaredInputField(withInput(closed), { constructor: true })).toBe(true);
+    });
+
+    it('skips pattern-based schemas and stops after 32 fields', () => {
+        expect(hasUndeclaredInputField(withInput({ ...closed, patternProperties: { '^x': {} } }), { x: 1 })).toBe(false);
+        const properties = Object.fromEntries(Array.from({ length: 32 }, (_, index) => [index, {}]));
+        expect(hasUndeclaredInputField(withInput({ ...closed, properties }), { ...properties, extra: true })).toBe(false);
+    });
+});
 
 describe('expectsStructuredInput', () => {
     it.each([

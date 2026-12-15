@@ -4,7 +4,7 @@ import { Err, Ok, truncateJson } from '@nangohq/utils';
 
 import { envs } from '../env.js';
 import { getOrchestrator } from '../utils/utils.js';
-import { expectsStructuredInput } from './actionInputSchema.js';
+import { expectsStructuredInput, hasUndeclaredInputField } from './actionInputSchema.js';
 
 import type { LogContextOrigin } from '@nangohq/logs';
 import type { CallerDebounce, DebouncedExecution, NangoError } from '@nangohq/shared';
@@ -56,7 +56,7 @@ export async function executeAction({
     providerConfigKey,
     actionName,
     input,
-    rejectStringInput,
+    mcpInput,
     isAsync,
     retryMax,
     span,
@@ -70,8 +70,8 @@ export async function executeAction({
     providerConfigKey: string;
     actionName: string;
     input?: unknown;
-    /** For MCP callers, where a string sent to an action that takes an object or an array is a JSON-encoding mistake. */
-    rejectStringInput?: boolean | undefined;
+    /** MCP callers receive guidance on stringified inputs and warnings for extra fields. */
+    mcpInput?: boolean | undefined;
     isAsync: boolean;
     retryMax: number;
     span: Span;
@@ -112,20 +112,7 @@ export async function executeAction({
             };
         }
 
-        if (rejectStringInput && typeof input === 'string' && expectsStructuredInput(resolved)) {
-            return {
-                logCtx,
-                functionSource,
-                functionVersion,
-                result: Err(
-                    new ActionExecutionError({
-                        code: 'invalid_input',
-                        message: 'Invalid input: input must not be a string. Pass a JSON value matching the input schema.'
-                    })
-                )
-            };
-        }
-
+        const rejected = mcpInput && typeof input === 'string' && expectsStructuredInput(resolved);
         const loggedSyncConfig = resolved.kind === 'deployed' ? { id: resolved.config.id, name: resolved.config.sync_name } : { name: resolved.tool.name };
 
         span.setTag('nango.actionName', actionName)
@@ -145,11 +132,25 @@ export async function executeAction({
                 meta: {
                     ...logMeta,
                     ...(debounce && { dedup_key: debounce.key }),
-                    ...truncateJson({ input: envs.NANGO_LOG_FUNCTION_INPUT ? input : 'REDACTED' })
+                    ...truncateJson({ input: !rejected && envs.NANGO_LOG_FUNCTION_INPUT ? input : 'REDACTED' })
                 }
             }
         );
         logCtx.attachSpan(new OtlpSpan(logCtx.operation));
+
+        if (rejected) {
+            const error = new ActionExecutionError({
+                code: 'invalid_input',
+                message: 'The input was a string. Retry with the JSON object or array specified by the schema, without encoding it as a string.'
+            });
+            await logCtx.error(error.message);
+            await logCtx.failed();
+            return { logCtx, functionSource, functionVersion, result: Err(error) };
+        }
+
+        if (mcpInput && hasUndeclaredInputField(resolved, input)) {
+            void logCtx.warn('The input contains fields outside the action schema. Nango passed the input through unchanged.');
+        }
 
         const actionResponse = await getOrchestrator().triggerAction({
             accountId: account.id,

@@ -247,7 +247,7 @@ export async function executeSessionTool({
             providerConfigKey: integrationId,
             actionName: toolName,
             input,
-            rejectStringInput: true,
+            mcpInput: true,
             isAsync: false,
             retryMax: RETRY_MAX,
             span,
