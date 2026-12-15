@@ -143,6 +143,37 @@ describe('Scheduler', () => {
             await localScheduler.stop();
         }
     });
+    it('should not create a retry if the FAILED transition does not commit', async () => {
+        let crashNextTransaction = false;
+        // the next transaction rolls back after its work is done, as if the process died before commit
+        const crashingDb = new Proxy(dbClient.db, {
+            get(target, prop, receiver) {
+                if (prop === 'transaction' && crashNextTransaction) {
+                    crashNextTransaction = false;
+                    return (cb: (trx: typeof target) => Promise<unknown>) =>
+                        target.transaction(async (trx) => {
+                            await cb(trx);
+                            throw new Error('crash before commit');
+                        });
+                }
+                return Reflect.get(target, prop, receiver);
+            }
+        });
+        const localScheduler = new Scheduler({ db: crashingDb, on: callbacks, onError: () => {} });
+        try {
+            const task = await immediate(localScheduler, { taskProps: { retryMax: 1, retryCount: 0 } });
+            (await localScheduler.dequeue({ groupKeyPattern: task.groupKey, limit: 1 })).unwrap();
+            crashNextTransaction = true;
+            await expect(localScheduler.fail({ taskId: task.id, error: { message: 'failure happened' } })).rejects.toThrow('crash before commit');
+
+            const [taskAfter] = (await localScheduler.searchTasks({ ids: [task.id] })).unwrap();
+            expect(taskAfter?.state).toBe('STARTED');
+            const retries = await dbClient.db.from(TASKS_TABLE).where('name', `${task.name}:1`);
+            expect(retries.length).toBe(0);
+        } finally {
+            await localScheduler.stop();
+        }
+    });
     it('should call callback when task is succeeded', async () => {
         const task = await immediate(scheduler);
         (await scheduler.dequeue({ groupKeyPattern: task.groupKey, limit: 1 })).unwrap();
