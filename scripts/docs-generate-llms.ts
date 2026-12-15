@@ -41,6 +41,11 @@ const resourceLinks: ResourceLink[] = [
 
 const agentResourceLinks: ResourceLink[] = [
     {
+        title: 'Agent signup',
+        url: `${baseUrl}/getting-started/quickstart.md`,
+        description: "No Nango account yet? Create one for your user with one API call, no browser. The quickstart's first step says how."
+    },
+    {
         title: 'OpenAPI spec',
         url: `${baseUrl}/spec.yaml`,
         description: 'Exact HTTP API schemas for code generation or typed clients.'

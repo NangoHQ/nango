@@ -17,9 +17,24 @@ This quickstart adds Nango [agent sessions](/guides/agent-sessions) to your own 
     <Accordion title="For agents">
       If the user gave you an Environment API key, for example in the prompt, use it.
 
-      Otherwise, ask the user to sign up at `https://app.nango.dev/signup` and copy the default key from `https://app.nango.dev/dev/environment-settings#api-keys`. It has full permissions.
+      Otherwise, ask the user whether they already have a Nango account.
 
-      Store it as `NANGO_API_KEY` in the backend's local env file, and make sure that file is ignored by Git. Never send the key to a browser or client.
+      **They have one:** ask them for the default key from `https://app.nango.dev/dev/environment-settings#api-keys`. It has full permissions. Don't sign up for them: they couldn't claim the new account with the email they already use.
+
+      **They don't:** create an account for them with [`POST /agent-signup`](/reference/backend/http-api/agent-signup). It needs no API key:
+
+      ```bash
+      curl --request POST \
+        --url https://api.nango.dev/agent-signup \
+        --header 'Content-Type: application/json' \
+        --data '{ "agent_name": "<YOUR-AGENT-NAME>" }'
+      ```
+
+      Use `data.api_key.secret` as the key, and don't print it in chat. It only works in the `dev` environment and stops working at `data.api_key.expires_at`, 7 days after signup. Give the user `data.claim.url`, and only to them: they open it to keep the account and create their own keys.
+
+      If the call returns 404 or 429, ask the user to sign up at `https://app.nango.dev/signup` and give you the default key from `https://app.nango.dev/dev/environment-settings#api-keys`.
+
+      Store the key as `NANGO_API_KEY` in the backend's local env file, and make sure that file is ignored by Git. Never send the key to a browser or client.
 
       All requests below go to `https://api.nango.dev` with `Authorization: Bearer <NANGO-API-KEY>`.
     </Accordion>

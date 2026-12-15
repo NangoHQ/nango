@@ -2,6 +2,7 @@
 
 > Nango is the tool calling layer for AI agents to act across 1,800+ APIs. These files are curated for agents: core docs are listed directly, while provider-specific API pages live in a compact catalog.
 
+- [Agent signup](https://nango.dev/docs/getting-started/quickstart.md): No Nango account yet? Create one for your user with one API call, no browser. The quickstart's first step says how.
 - [OpenAPI spec](https://nango.dev/docs/spec.yaml): Exact HTTP API schemas for code generation or typed clients.
 - [Docs MCP server](https://nango.dev/docs/mcp): Live docs context without authentication. The Management MCP server includes the same docs tools.
 
@@ -74,6 +75,7 @@ Nango's docs per API: replace `{slug}` with its slug from the API catalog:
 - [Backend: HTTP API: API keys](https://nango.dev/docs/reference/backend/http-api/api-keys.md): Manage Environment and Account API keys with scoped permissions for Nango.
 - [Backend: HTTP API: Authentication](https://nango.dev/docs/reference/backend/http-api/authentication.md)
 - [Backend: HTTP API: Rate limits](https://nango.dev/docs/reference/backend/http-api/rate-limits.md)
+- [Backend: HTTP API: Agent signup](https://nango.dev/docs/reference/backend/http-api/agent-signup.md)
 - [Backend: HTTP API: Environments: List environments](https://nango.dev/docs/reference/backend/http-api/environments/list.md)
 - [Backend: HTTP API: Environments: Get an environment](https://nango.dev/docs/reference/backend/http-api/environments/get.md)
 - [Backend: HTTP API: Environments: Create an environment](https://nango.dev/docs/reference/backend/http-api/environments/create.md)
