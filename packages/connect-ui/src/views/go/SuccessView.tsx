@@ -14,6 +14,7 @@ export const SuccessView: React.FC<{ integration: Integration; displayName: stri
 
     return (
         <Screen
+            centered={isAuthLink}
             action={
                 !isAuthLink && (
                     <Button size="lg" variant="secondary" onClick={() => triggerClose('click:finish')}>

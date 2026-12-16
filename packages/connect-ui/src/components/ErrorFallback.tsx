@@ -6,6 +6,7 @@ import { Button } from '@nangohq/design-system';
 
 import { APIError } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
+import { reportFailure } from '@/lib/sentry';
 import { useGlobal } from '@/lib/store';
 import { telemetry } from '@/lib/telemetry';
 import { cn } from '@/lib/utils';
@@ -22,6 +23,7 @@ export const ErrorFallback: React.FC<{ error?: unknown; onRetry?: () => void }> 
     useMount(() => {
         if (!expired) {
             telemetry('view:unknown_error');
+            reportFailure(error);
         }
     });
 

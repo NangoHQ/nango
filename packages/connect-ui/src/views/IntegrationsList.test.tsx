@@ -146,6 +146,22 @@ describe('IntegrationsList', () => {
         await inBothThemes((theme) => expectIconContrast([...container.querySelectorAll('svg.lucide-inbox')], `${theme} empty-state icon`));
     });
 
+    it('centres the empty state in the whole dialog, not below the Close button', async () => {
+        vi.mocked(getIntegrations).mockResolvedValue({ data: [] });
+        await renderApp({ route: '/integrations', seedStore: { isAuthLink: false } });
+        const heading = page.getByRole('heading', { name: 'No apps to connect' });
+        await expect.element(heading).toBeInTheDocument();
+        await expect.element(page.getByRole('button', { name: 'Close' })).toBeInTheDocument();
+
+        const dialog = page.getByRole('dialog').element().getBoundingClientRect();
+        const group = heading.element().parentElement?.parentElement;
+        if (!group) {
+            throw new Error('Empty state has no tile-and-title group');
+        }
+        const content = group.getBoundingClientRect();
+        expect(Math.abs(content.top + content.height / 2 - (dialog.top + dialog.height / 2))).toBeLessThan(2);
+    });
+
     it('traps keyboard focus within the dialog (cannot Tab out to the page)', async () => {
         await renderApp({ route: '/integrations' });
         await expect.element(page.getByRole('heading', { name: TITLE })).toBeInTheDocument();

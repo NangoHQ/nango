@@ -14,10 +14,19 @@ import type { SearchOperationsData } from '@nangohq/types';
 const Muted: React.FC = () => <span className="text-text-muted">—</span>;
 
 export const TimestampCell: React.FC<{ createdAt: string; now: Date }> = ({ createdAt, now }) => (
-    <span className="truncate type-code-regular-sm text-text-muted" title={formatDateToLogFormat(createdAt)}>
-        {formatOperationTime(createdAt, now)}
-    </span>
+    <span className="truncate type-code-regular-sm text-text-muted">{formatOperationTime(createdAt, now)}</span>
 );
+
+export function timestampTitle(operation: SearchOperationsData): string {
+    return formatDateToLogFormat(operation.createdAt);
+}
+
+export function finishedDuration(operation: SearchOperationsData): string | undefined {
+    if (operation.state === 'running' || !operation.startedAt || !operation.endedAt) {
+        return undefined;
+    }
+    return formatDuration(new Date(operation.endedAt).getTime() - new Date(operation.startedAt).getTime());
+}
 
 export const Elapsed: React.FC<{ startedAt: string }> = ({ startedAt }) => {
     const [now, setNow] = useState(() => Date.now());
@@ -33,15 +42,11 @@ export const DurationCell: React.FC<{ operation: SearchOperationsData }> = ({ op
             </span>
         );
     }
-    if (!operation.startedAt || !operation.endedAt) {
+    const duration = finishedDuration(operation);
+    if (!duration) {
         return <Muted />;
     }
-    const duration = formatDuration(new Date(operation.endedAt).getTime() - new Date(operation.startedAt).getTime());
-    return (
-        <span className="truncate type-code-regular-sm text-text-muted" title={duration}>
-            {duration}
-        </span>
-    );
+    return <span className="truncate type-code-regular-sm text-text-muted">{duration}</span>;
 };
 
 export const StatusCell: React.FC<{ operation: SearchOperationsData }> = ({ operation }) => <OperationStatus state={operation.state} />;
@@ -63,7 +68,7 @@ export const IntegrationCell: React.FC<{ operation: SearchOperationsData }> = ({
         return <Muted />;
     }
     return (
-        <span className="flex min-w-0 items-center gap-1.5" title={operation.integrationName}>
+        <span className="flex min-w-0 items-center gap-1.5">
             <Logo operation={operation} />
             <span className="truncate text-text-default">{operation.integrationName}</span>
         </span>
@@ -94,9 +99,5 @@ export const ConnectionCell: React.FC<{ operation: SearchOperationsData }> = ({ 
     if (!operation.connectionName) {
         return <Muted />;
     }
-    return (
-        <span className="truncate type-code-regular-sm text-text-secondary" title={operation.connectionName}>
-            {operation.connectionName}
-        </span>
-    );
+    return <span className="truncate type-code-regular-sm text-text-secondary">{operation.connectionName}</span>;
 };
