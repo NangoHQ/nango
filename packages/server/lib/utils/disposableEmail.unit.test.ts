@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { isDisposableEmail } from './disposableEmail.js';
 
 describe('isDisposableEmail', () => {
-    it.each(['a@1secmail.net', 'a@mailinator.com', 'a@maxxspace.com', 'a@MaxxSpace.COM'])('flags %s', (email) => {
+    it.each(['a@1secmail.net', 'a@mailinator.com', 'a@maxxspace.com', 'a@MaxxSpace.COM', 'a@uqu.me'])('flags %s', (email) => {
         expect(isDisposableEmail(email)).toBe(true);
     });
 
