@@ -225,7 +225,6 @@ describe('environment roles', () => {
     const globalUser = (role: GlobalRole) => user({ role, environment_roles: null });
     const environmentUser = (role: EnvironmentRoleName, environments: number[]) => user({ role: null, environment_roles: [{ role, environments }] });
 
-    // One environment per team, with a team admin limited to theirs.
     it('gives an environment admin full control of their environments, production included, and nothing else', () => {
         const teamAdmin = environmentUser('environment_admin', [5]);
         expect(principalCan(locals({ environment: prodEnv, user: teamAdmin }), 'environment:connections:delete')).toBe(true);
@@ -272,7 +271,6 @@ describe('environment roles', () => {
         expect(principalCan(locals({ environment: prodEnv, user: everywhere }), 'environment:connections:read_credentials')).toBe(false);
     });
 
-    // An empty list must never read as "every environment".
     it('gives a member with no role, or an environment role without environments, no access', () => {
         for (const columns of [
             { role: null, environment_roles: null },

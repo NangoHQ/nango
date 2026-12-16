@@ -7,13 +7,13 @@ export function hasEnvironmentRoles(role: UserRole): role is EnvironmentRoles {
     return Array.isArray(role);
 }
 
-/** How a member or invitation stores its role: exactly one of the two columns is set. */
+/** Exactly one column is set. */
 export interface UserRoleColumns {
     role: GlobalRole | null;
     environment_roles: EnvironmentRole[] | null;
 }
 
-/** Reads a member's or invitation's role from its columns. Null when they hold no role, which grants nothing. */
+/** Null when no role is held. */
 export function userRoleFromColumns(row: UserRoleColumns): UserRole | null {
     if (row.environment_roles && row.environment_roles.length > 0) {
         return row.environment_roles as EnvironmentRoles;
@@ -25,12 +25,11 @@ export function userRoleToColumns(role: UserRole): UserRoleColumns {
     return hasEnvironmentRoles(role) ? { role: null, environment_roles: role } : { role, environment_roles: null };
 }
 
-/** The role names a member holds, for display and analytics. */
 export function roleNames(role: UserRole): Role[] {
     return hasEnvironmentRoles(role) ? role.map((entry) => entry.role) : [role];
 }
 
-/** Where an environment role's environments are, as grant selectors. Empty when it covers none. */
+/** Empty when the role covers no environments. */
 export function environmentScopeToWhere(environments: EnvironmentScope): WhereSelector[] {
     switch (environments) {
         case 'all':
@@ -44,10 +43,7 @@ export function environmentScopeToWhere(environments: EnvironmentScope): WhereSe
     }
 }
 
-/**
- * The dashboard assigns one role at a time: an account-wide role, or one environment role with its environments.
- * These convert between that and a UserRole. A member with several environment roles shows the first.
- */
+/** The dashboard edits one role at a time; with several environment roles, it shows the first. */
 export function toSingleRole(role: UserRole): { role: Role; environments: EnvironmentScope } {
     if (hasEnvironmentRoles(role)) {
         const environments = role[0].environments;
@@ -56,7 +52,7 @@ export function toSingleRole(role: UserRole): { role: Role; environments: Enviro
     return { role, environments: [] };
 }
 
-/** Null when an environment role covers no environments, which isn't a role a member can be given. */
+/** Null for an environment role with no environments. */
 export function fromSingleRole(role: Role, environments: EnvironmentScope): AssignableUserRole | null {
     if (!isEnvironmentRole(role)) {
         return role;

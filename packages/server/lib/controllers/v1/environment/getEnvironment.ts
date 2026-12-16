@@ -60,7 +60,7 @@ export const getEnvironment = asyncWrapperWithEnvironment<GetEnvironment>(async 
     }
 
     const environmentVariables = await environmentService.getEnvironmentVariables(environment.id);
-    // Variable values, the HMAC key, OTLP header values and the managed key are secrets: without the scope to read them, show them masked, as listApiKeys does.
+    // Mask secrets the caller can't read.
     const canReadVariables = principalCan(res.locals, 'environment:variables:read');
     const canReadSecret = principalCan(res.locals, 'environment:settings:read_secret');
     if (!canReadSecret) {

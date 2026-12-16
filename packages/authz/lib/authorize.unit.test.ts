@@ -150,7 +150,6 @@ describe('limitWithin', () => {
         expect(authorize(p, 'environment:connections:delete', otherDev)).toBe(false);
     });
 
-    // A list narrows the role, it never widens it.
     it('intersects with the role, so listing a production environment grants nothing the role lacks', () => {
         const p = limited(ROLES.development_full_access, [5]);
         expect(authorize(p, 'environment:connections:read', prodEnv)).toBe(false);

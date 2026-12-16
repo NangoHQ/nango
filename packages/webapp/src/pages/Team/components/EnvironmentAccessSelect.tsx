@@ -19,11 +19,7 @@ function isGroup(value: string): value is EnvironmentGroup {
     return (GROUPS as string[]).includes(value);
 }
 
-/**
- * Picks the environments an environment role covers: a group, which includes environments created later, or specific ones.
- * Choosing a group clears specific environments, and the other way round. Other roles have no environments,
- * so the picker only renders for environment roles.
- */
+/** Environments for an environment role: a group or specific ones. Renders nothing for other roles. */
 export const EnvironmentAccessSelect: React.FC<{
     role: Role;
     value: EnvironmentScope;
@@ -50,7 +46,6 @@ export const EnvironmentAccessSelect: React.FC<{
         if (value.length === 0) {
             return 'Select environments';
         }
-        // Until the environments load, nothing can be named.
         if (value.length === 1 && environments) {
             return environments.find((env) => env.id === value[0])?.name ?? '1 environment';
         }
@@ -62,7 +57,7 @@ export const EnvironmentAccessSelect: React.FC<{
     }
 
     const onSelectedChange = (next: string[]) => {
-        // Choosing a group replaces whatever was chosen, and choosing a specific environment drops the group.
+        // A group replaces the selection; a specific environment drops the group.
         const addedGroup = next.find((option) => isGroup(option) && !selected.includes(option));
         if (addedGroup && isGroup(addedGroup)) {
             onChange(addedGroup);
@@ -72,7 +67,7 @@ export const EnvironmentAccessSelect: React.FC<{
     };
 
     return (
-        // A Radix popover, unlike a Base UI one, can be used inside the Radix dialogs this sits in.
+        // Radix popover: Base UI popups can't be clicked inside Radix dialogs.
         <ComboboxSelect
             allowMultiple
             modal

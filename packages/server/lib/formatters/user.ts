@@ -13,7 +13,7 @@ export function userToAPI(user: Pick<DBUser, 'id' | 'account_id' | 'email' | 'na
     };
 }
 
-/** The database checks that every member and invitation holds a role, so a missing one is a bug, not a state to show. */
+/** Throws: the database guarantees every row a role. */
 export function requireUserRole(row: Pick<DBUser, 'id' | 'role' | 'environment_roles'>): UserRole {
     const role = userRoleFromColumns(row);
     if (role === null) {

@@ -61,7 +61,7 @@ interface MultiProps<T extends string = string> extends ComboboxBaseProps<T> {
     defaultSelect?: T[];
     loading?: boolean;
     reorderOnSelect?: boolean;
-    /** Shows a full-width form field with this text as the trigger, instead of the filter button. */
+    /** Renders a form-field trigger with this text instead of the filter button. */
     fieldLabel?: string;
     value?: never;
     onValueChange?: never;
@@ -285,7 +285,6 @@ export function ComboboxSelect<T extends string = string>(props: ComboboxProps<T
             <button
                 type="button"
                 disabled={disabled}
-                // The text only shows the value, so name the field too.
                 aria-label={multiFieldLabel !== undefined && props.allowMultiple ? `${props.label}: ${multiFieldLabel}` : undefined}
                 className={cn(
                     'text-[14px] h-8 cursor-pointer flex w-full min-w-0 items-center justify-between gap-1.5 self-stretch rounded-ds-sm border-ds-1 border-border-input bg-surface-canvas px-2 py-0 text-body-medium-regular leading-[160%] tracking-normal outline-none transition-[background-color,border-color,color,box-shadow] focus-visible:border-focus-ring-default! focus-visible:shadow-[inset_0_0_0_0.5px_var(--focus-ring-default)] enabled:hover:border-border-input-hover hover:text-text-strong disabled:cursor-not-allowed disabled:opacity-50',

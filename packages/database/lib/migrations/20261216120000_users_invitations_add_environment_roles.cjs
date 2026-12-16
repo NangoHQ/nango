@@ -1,11 +1,7 @@
 exports.config = { transaction: false };
 
 /**
- * A member or invitation holds either one account-wide role, in `role`, or roles limited to environments, in `environment_roles`:
- * a non-empty JSON array of `{ role, environments }`. Exactly one of the two is set.
- * `role` keeps its check, which only allows the account-wide roles. The checks are added NOT VALID and validated separately,
- * so they don't hold a lock while they scan the table. Every step can be run again, so a failed run can be retried.
- * A JSON array rather than a join table: deleting an environment removes its id from these arrays.
+ * Adds `environment_roles` beside `role`; exactly one is set. Checks are added NOT VALID, then validated. Re-runnable.
  *
  * @param {import('knex').Knex} knex
  */

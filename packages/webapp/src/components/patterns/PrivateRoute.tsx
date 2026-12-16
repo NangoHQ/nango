@@ -58,9 +58,7 @@ export const PrivateRoute: React.FC = () => {
         }
 
         const matchedEnv = meta.environments.find(({ name }) => name === currentEnv);
-        // Where to send the user when the requested env is missing or off-limits, so the back home button works.
-        // Prefer the env the user was last in (still in the store when the URL names another), as Root does.
-        // Self-hosted may have no dev, and a limited user may not have access to it.
+        // Fallback: the last env used if accessible, else the first accessible one.
         const fallbackEnv = (exclude?: string) =>
             pickStartingEnvironment(
                 meta.environments.filter(({ name }) => name !== exclude),

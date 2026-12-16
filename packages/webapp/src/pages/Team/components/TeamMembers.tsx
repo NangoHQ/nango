@@ -57,8 +57,7 @@ const EditRoleDialog: React.FC<{ user: ApiUser; onClose: () => void }> = ({ user
 
     const { data: meta } = useMeta();
     const needsEnvironments = isEnvironmentRole(role) && Array.isArray(environments) && environments.length === 0;
-    // A member can still hold an environment role after its flag is turned off. The server then rejects any save
-    // that keeps one, so only a change to another role can go through.
+    // With the flag off, only a change to a global role can be saved.
     const environmentRolesBlocked = isEnvironmentRole(role) && meta?.data.environmentRoles !== 'enabled';
 
     const onSubmit = async () => {
@@ -372,12 +371,11 @@ const EnvironmentAccessBadge: React.FC<{ environments: EnvironmentScope }> = ({ 
     if (!Array.isArray(environments)) {
         return <Badge variant="outline">{ENVIRONMENT_GROUP_LABELS[environments]}</Badge>;
     }
-    // Wait for the environments to load before naming them.
     if (!meta) {
         return null;
     }
     const names = meta.data.environments.filter((env) => environments.includes(env.id)).map((env) => env.name);
-    // Deleting an environment removes it from roles, so a role can be left with none: it gives access to nothing.
+    // An emptied list grants nothing.
     return <Badge variant="outline">{names.length > 0 ? names.join(', ') : 'No environments'}</Badge>;
 };
 

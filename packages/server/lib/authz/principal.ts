@@ -68,10 +68,7 @@ export function buildPrincipal(locals: Partial<RequestLocals>): Principal | null
     return null;
 }
 
-/**
- * A user's grants. Each environment role applies only in the environments it covers, and a member holds the union of them.
- * Nothing is limited when RBAC does not apply, because every user is then an administrator.
- */
+/** A user's grants, each environment role narrowed to its environments. */
 export function grantsForUser(user: Pick<DBUser, 'role' | 'environment_roles'>, plan?: { has_rbac: boolean } | null): readonly Grant[] {
     if (!rbacApplies({ plan: plan ?? null })) {
         return ROLES.administrator;

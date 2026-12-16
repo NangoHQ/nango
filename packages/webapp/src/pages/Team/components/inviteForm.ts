@@ -19,7 +19,7 @@ export const inviteRowSchema = z.object({
     // max(255) mirrors the invite endpoint, so an over-long address fails here instead of as a 400.
     email: z.string().max(255).email('Please enter a valid email address'),
     role: z.enum(roleValues),
-    // Required for environment roles, ignored for the others: a group, or specific environments. max(100) mirrors the invite endpoint.
+    // Required for environment roles. max(100) matches the API.
     environments: z.union([z.enum(['all', 'production', 'non-production']), z.array(z.number().int().positive()).max(100)])
 });
 

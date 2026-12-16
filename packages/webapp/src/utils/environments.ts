@@ -3,10 +3,7 @@ export const PROD_ENVIRONMENT_NAME = 'prod';
 
 const DEV_ENVIRONMENT_NAME = 'dev';
 
-/**
- * The environment to land a user in: the preferred one if they can access it, otherwise the first they can access,
- * trying `dev` first, then other non-production environments, then production. Null when they can access none.
- */
+/** The preferred env if accessible, else dev, other non-prod, then prod. Null if none. */
 export function pickStartingEnvironment<T extends { name: string; is_production: boolean }>(
     environments: readonly T[],
     canAccess: (environment: T) => boolean,

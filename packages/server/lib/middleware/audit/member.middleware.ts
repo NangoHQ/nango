@@ -75,15 +75,11 @@ async function invitingAccount(req: Request<{ id: string }>): Promise<{ id: numb
     return (await accountService.getAccountById(db.knex, invitation.account_id)) ?? undefined;
 }
 
-/**
- * The requested role as recorded on the audit event. A well-formed role is recorded even when the endpoint then refuses it,
- * for example because environment roles are off for the team, so refused attempts stay visible. A malformed role never is.
- */
+/** The requested role, recorded even if the endpoint refuses it. Malformed roles aren't recorded. */
 function roleMetadata(value: unknown): string | EnvironmentRoles | undefined {
     const parsed = userRoleSchema.safeParse(value);
     if (!parsed.success) {
         return undefined;
     }
-    // The schema requires at least one environment role.
     return parsed.data as string | EnvironmentRoles;
 }

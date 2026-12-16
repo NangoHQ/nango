@@ -44,7 +44,7 @@ export const RoleSelect: React.FC<{
 }> = ({ value, onChange, hasRBAC = true, triggerClassName = 'w-40' }) => {
     const navigate = useNavigate();
     const { data: meta } = useMeta();
-    // Environment roles roll out behind a feature flag. While it's off they stay listed, disabled, with a way to ask for them.
+    // Shown disabled while the flag is off.
     const environmentRolesBlocked = meta?.data.environmentRoles !== 'enabled';
     const showEnvironmentRolesNotice = hasRBAC && meta?.data.environmentRoles === 'not_available';
 

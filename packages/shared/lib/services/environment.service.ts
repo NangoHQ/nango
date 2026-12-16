@@ -490,11 +490,7 @@ class EnvironmentService {
         return deleted;
     }
 
-    /**
-     * Removes a deleted environment from the specific environments of every member's and invitation's environment roles,
-     * so it never shows in the team list or the API. A role left with no environments grants nothing.
-     * Roles on a group of environments (all, production, non-production) are left as they are.
-     */
+    /** Removes a deleted environment from environment roles' lists. Groups are unaffected. */
     async removeFromEnvironmentRoles(trx: Knex, { environmentId }: { environmentId: number }): Promise<void> {
         for (const table of ['_nango_users', '_nango_invited_users']) {
             await trx.raw(

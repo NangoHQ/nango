@@ -9,7 +9,7 @@ export type PostInvite = ApiEndpoint<{
     Method: 'POST';
     Path: '/api/v1/invite';
     Querystring: { env: string };
-    /** role: an account-wide role, or a single environment role for now. Defaults to the instance's default role. */
+    /** Defaults to the instance's default role. */
     Body: { emails: string[]; role?: AssignableUserRole | undefined };
     Error: ApiError<'multiple_environment_roles_not_supported' | 'unknown_environment'>;
     Success: {

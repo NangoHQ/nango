@@ -34,14 +34,12 @@ export const Root: React.FC = () => {
             return;
         }
 
-        // Land in an environment the user can access: the last one they used, else dev, else another one.
-        // With none, PrivateRoute shows the unauthorized page.
+        // Land in an accessible env; with none, PrivateRoute shows the unauthorized page.
         const target =
             pickStartingEnvironment(meta.environments, (environment) => can('environment:settings:read', environment), env)?.name ??
             meta.environments[0]?.name ??
             env;
 
-        // showGettingStarted follows the stored env, which is still dev here when dev is the target.
         if (target === 'dev' && env === 'dev' && showGettingStarted && !meta.gettingStartedDismissed) {
             navigate('/dev/getting-started');
             return;

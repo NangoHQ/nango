@@ -72,7 +72,6 @@ export const InviteTeamMembers = () => {
         const results = await Promise.allSettled(
             invites.map((row) => {
                 const role = fromSingleRole(row.role, row.environments);
-                // The form requires environments for an environment role, so this only fails if validation was skipped.
                 return role ? inviteAsync({ emails: [row.email], role }) : Promise.reject(new Error('An environment role needs environments'));
             })
         );
@@ -144,7 +143,6 @@ export const InviteTeamMembers = () => {
                                                         value={field.value}
                                                         onChange={(nextRole) => {
                                                             field.onChange(nextRole);
-                                                            // The environments error only applies to environment roles, and only re-checks on submit.
                                                             form.clearErrors(`invites.${index}.environments`);
                                                         }}
                                                         hasRBAC={hasRBAC}

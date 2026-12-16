@@ -7,11 +7,7 @@ import type { Target, TargetEnvironment, WhereSelector } from './where.js';
 export interface Grant {
     can: ScopeSelector[];
     where: WhereSelector[];
-    /**
-     * Narrows `where`: when set, the target must also match at least one selector in every group.
-     * Used to limit a role to specific environments without changing what the role allows.
-     * Each limit applied adds a group, so limits combine without losing what they share, such as `env:production` and `env:5`.
-     */
+    /** Narrows `where`: the target must also match a selector in every group. */
     within?: WhereSelector[][];
 }
 
@@ -52,11 +48,7 @@ export function authorize(principal: Principal, scope: Scope, target: Target): b
     );
 }
 
-/**
- * Limits every environment grant to the given selectors, such as `env:9` or `env:production`. Account grants are left as they are.
- * An empty list means no limit, so callers that mean "nowhere" must not call this.
- * On a grant that is already limited, the target must then match both limits, which can only narrow it.
- */
+/** Limits environment grants to the selectors. An empty list means no limit. */
 export function limitWithin(grants: readonly Grant[], within: readonly WhereSelector[]): readonly Grant[] {
     if (within.length === 0) {
         return grants;

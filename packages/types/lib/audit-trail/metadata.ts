@@ -36,7 +36,6 @@ export interface AuditTrailQueriedMetadata extends AuditTrailFiltersMetadata {
 }
 
 export interface MemberInvitedMetadata {
-    /** A role name, or the environment roles the member is given. */
     role?: string | EnvironmentRoles;
 }
 
@@ -95,7 +94,6 @@ export interface SyncTriggeredMetadata extends SyncBaseMetadata {
 }
 
 export interface MemberRoleChangedMetadata {
-    /** A role name, or environment roles. */
     fromRole?: string | EnvironmentRoles;
     toRole?: string | EnvironmentRoles;
 }

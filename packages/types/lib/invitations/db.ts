@@ -10,7 +10,7 @@ export interface DBInvitation extends Timestamps {
     token: string;
     expires_at: Date;
     accepted: boolean;
-    /** Exactly one of role and environment_roles is set, as on a member. Both are copied to the member on accept. */
+    /** Exactly one of role and environment_roles is set. */
     role: GlobalRole | null;
     environment_roles: EnvironmentRole[] | null;
 }

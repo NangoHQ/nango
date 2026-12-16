@@ -413,7 +413,6 @@ describe('API Keys endpoints', () => {
             }
         });
 
-        // A key can write, so a read-only role sees it masked even when it can read credentials.
         it('should mask secrets for an environment reader', async () => {
             const { env, user } = await seeders.seedAccountEnvAndUser({ plan: { has_rbac: true } });
             await db

@@ -500,7 +500,6 @@ describe('Environment service', () => {
             await environmentService.softDelete(db.knex, { environmentId: removed.id });
 
             expect((await userService.getUserById(member.id))?.environment_roles).toStrictEqual([{ role: 'environment_admin', environments: [kept.id] }]);
-            // Left with no environments, which grants nothing until someone chooses new ones.
             expect((await userService.getUserById(lastOne.id))?.environment_roles).toStrictEqual([{ role: 'environment_viewer', environments: [] }]);
             expect((await userService.getUserById(onGroup.id))?.environment_roles).toStrictEqual([{ role: 'environment_reader', environments: 'production' }]);
             const storedInvitation = await db.knex<DBInvitation>('_nango_invited_users').where({ id: invitation!.id }).first();

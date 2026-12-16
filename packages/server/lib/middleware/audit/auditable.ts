@@ -159,7 +159,7 @@ export async function resolveDisplay(target: AuditTargetType, lookup: () => Prom
     return await resolveEnrichment('display', target, lookup);
 }
 
-/** Looks up a value for an audit event. On failure the event still records, without the value, and the failure is reported against `field`. */
+/** On failure, records the event without the value and reports the error. */
 export async function resolveEnrichment<T>(
     field: 'display' | 'metadata',
     target: AuditTargetType,

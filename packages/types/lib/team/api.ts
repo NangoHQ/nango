@@ -57,7 +57,6 @@ export type PatchTeamUser = ApiEndpoint<{
     Path: '/api/v1/team/users/:id';
     Querystring: { env: string };
     Params: { id: number };
-    /** role: an account-wide role, or a single environment role for now. */
     Body: { role: AssignableUserRole };
     Error: ApiError<'user_not_found'> | ApiError<'forbidden_self_demotion'> | ApiError<'multiple_environment_roles_not_supported' | 'unknown_environment'>;
     Success: {

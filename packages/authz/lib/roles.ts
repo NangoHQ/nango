@@ -4,9 +4,7 @@ import type { Grant } from './authorize.js';
 import type { Scope, ScopeSelector } from './scopes.js';
 import type { Role } from '@nangohq/types';
 
-/**
- * Everything an environment holds, read-only, except what reveals a secret or a credential.
- */
+/** Read-only, without secrets or credentials. */
 const VIEW_SCOPES: ScopeSelector[] = [
     'environment:integrations:list',
     'environment:integrations:list_functions',
@@ -22,10 +20,7 @@ const VIEW_SCOPES: ScopeSelector[] = [
     'environment:api_keys:list'
 ];
 
-/**
- * What viewing adds to reveal credentials and variable values.
- * Not `environment:settings:read_secret`: it reveals Nango's own keys (API keys, the secret key), which can write and delete, so a read-only role must not hold it.
- */
+/** Credentials and variable values. Not `settings:read_secret`: Nango's own keys can write. */
 const SECRET_SCOPES: ScopeSelector[] = [
     'environment:integrations:list_credentials',
     'environment:integrations:read_credentials',
@@ -34,19 +29,12 @@ const SECRET_SCOPES: ScopeSelector[] = [
     'environment:variables:read'
 ];
 
-/**
- * Everything in an environment except deleting it, which is environment management and stays with account admins.
- * Listed rather than `environment:*`, which would match `environment:delete`.
- */
+/** Every environment scope except `environment:delete`. */
 const ENVIRONMENT_ADMIN_SCOPES: Scope[] = [...PUBLIC_ENVIRONMENT_SCOPES, ...PRIVATE_SCOPES].filter(
     (scope) => scope.startsWith('environment:') && scope !== 'environment:delete'
 );
 
-/**
- * Roles that apply only in the environments listed on the member, and must have that list.
- * They hold nothing on the account, so nothing that could widen their own reach.
- * They ignore whether an environment is production: the list alone decides where they apply.
- */
+/** Roles that only apply in the environments listed on the member. */
 export const ENVIRONMENT_ROLES = ['environment_admin', 'environment_reader', 'environment_viewer'] as const satisfies readonly Role[];
 
 export function isEnvironmentRole(role: Role): role is (typeof ENVIRONMENT_ROLES)[number] {
@@ -62,7 +50,7 @@ export const ROLES: Record<Role, Grant[]> = {
         { can: ['account:*'], where: ['account'] }
     ],
 
-    // Environment roles reach every environment here, and are narrowed to the member's list (see ENVIRONMENT_ROLES).
+    // Narrowed to the member's environments at runtime.
     environment_admin: [{ can: ENVIRONMENT_ADMIN_SCOPES, where: ['env:*'] }],
     environment_reader: [{ can: [...VIEW_SCOPES, ...SECRET_SCOPES], where: ['env:*'] }],
     environment_viewer: [{ can: VIEW_SCOPES, where: ['env:*'] }],

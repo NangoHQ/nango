@@ -13,7 +13,7 @@ import type { Knex } from 'knex';
 const VERIFICATION_EMAIL_EXPIRATION = 2 * 24 * 60 * 60 * 1000;
 const envs = parseEnvs(ENVS);
 
-/** A role as the role columns of a member or invitation. environment_roles is JSONB, which the driver needs as a string. */
+/** `environment_roles` is JSONB, so it's stringified for the driver. */
 export function roleColumnsForInsert(role: UserRole): { role: DBUser['role']; environment_roles: string | null } {
     const columns = userRoleToColumns(role);
     return { role: columns.role, environment_roles: columns.environment_roles ? JSON.stringify(columns.environment_roles) : null };

@@ -32,7 +32,7 @@ export const userRoleMessage: Record<UserRoleError, string> = {
     unknown_environment: 'One or more environments do not exist in this team'
 };
 
-/** A role in a request body: an account-wide role, or environment roles that each cover a group of environments or at least one specific one. */
+/** A global role, or environment roles. */
 export const userRoleSchema = z.union([
     z.enum(globalRoles),
     z
@@ -48,15 +48,11 @@ export const userRoleSchema = z.union([
         .max(20)
 ]);
 
-/** Whether this account may assign environment roles: they are rolled out behind a feature flag. */
 export async function environmentRolesEnabled(account: { uuid: string }): Promise<boolean> {
     return await getFlags().hasEnvironmentRoles(account.uuid);
 }
 
-/**
- * Whether a member can take this role from an invitation now.
- * An invitation can outlive the flag being turned off for its team, so every path that accepts one checks again.
- */
+/** Rechecks the flag, which may have been turned off since the invitation was sent. */
 export async function invitedRoleAllowed(role: UserRole, account: { uuid: string } | null): Promise<boolean> {
     if (!Array.isArray(role)) {
         return true;
@@ -66,15 +62,11 @@ export async function invitedRoleAllowed(role: UserRole, account: { uuid: string
 
 export const environmentRolesDisabledError = { code: 'feature_disabled', message: 'Environment roles are not available for this team' } as const;
 
-/** The same answer as a status for the dashboard, which shows the roles either way and explains why they are blocked. */
 export async function getEnvironmentRolesAvailability(account: { uuid: string }): Promise<EnvironmentRolesAvailability> {
     return (await environmentRolesEnabled(account)) ? 'enabled' : 'not_available';
 }
 
-/**
- * Checks a role given to a member or invitation, and normalizes it for storage: specific environments sorted, without duplicates.
- * The dashboard assigns one environment role at a time, so more than one is refused for now.
- */
+/** Validates and normalizes a role. Only one environment role is allowed for now. */
 export async function resolveUserRole({
     accountId,
     role
@@ -104,6 +96,5 @@ export async function resolveUserRole({
             return { ok: false, error: 'unknown_environment' };
         }
     }
-    // The schema requires at least one entry.
     return { ok: true, role: normalized as UserRole };
 }
