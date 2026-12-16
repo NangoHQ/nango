@@ -55,6 +55,20 @@ export const GROWTH_ADDON_COPY = {
     features: 'Shared Slack channel, unlimited environments, RBAC, realtime logs export, SAML SSO, HIPAA, and 5-day integration delivery.'
 };
 
+const ENTERPRISE_CARD: S26PlanCard = {
+    code: 'enterprise',
+    price: 'Custom',
+    tagline: 'Volume discounts, self-hosting, custom terms.',
+    features: [
+        'Volume discounts with commitments',
+        'Includes Growth add-on',
+        'SCIM, audit trail, SLA',
+        'Enterprise support',
+        'Self-hosting & BYOC options available',
+        '2-day requested integration delivery'
+    ]
+};
+
 /** In the order they are offered. */
 export const S26_PLAN_CARDS: readonly S26PlanCard[] = [
     {
@@ -62,7 +76,7 @@ export const S26_PLAN_CARDS: readonly S26PlanCard[] = [
         price: '$0',
         priceSuffix: '/mo',
         tagline: 'Hard-capped limits, reset every month.',
-        features: ['10 connections', '10h compute time', '10GB data transfer', 'API auth with 1,600+ APIs', 'Pre-built tools, triggers & syncs', 'Logs']
+        features: ['10 connections', '10h compute time', '10GB data transfer', 'API auth with 1,800+ APIs', 'Pre-built tools, triggers & syncs', 'Logs']
     },
     {
         code: 'pay-as-you-go',
@@ -72,17 +86,42 @@ export const S26_PLAN_CARDS: readonly S26PlanCard[] = [
         features: ['$0.29 / connection / mo', '$0.72 / h of compute time', '$0.50 / GB data transfer', 'SOC 2 Type II'],
         addonTeaser: `${GROWTH_ADDON_COPY.title} available for ${GROWTH_ADDON_COPY.price}`
     },
+    ENTERPRISE_CARD
+];
+
+export const NEW_PRICING_PLAN_CARDS: readonly S26PlanCard[] = [
     {
-        code: 'enterprise',
-        price: 'Custom',
-        tagline: 'Volume discounts, self-hosting, custom terms.',
+        code: 'free',
+        price: '$0',
+        priceSuffix: '/mo',
+        tagline: 'Hard-capped limits, reset every month.',
         features: [
-            'Volume discounts with commitments',
-            'Includes Growth add-on',
-            'SCIM, audit trail, SLA',
-            'Enterprise support',
-            'Self-hosting & BYOC options available',
-            '2-day requested integration delivery'
+            '10 connections',
+            '10k tool calls',
+            '20k proxy requests',
+            '20k webhook forwards',
+            '10h sync compute',
+            '10GB sync data transfer',
+            'API auth with 1,800+ APIs',
+            'Pre-built tools, triggers & syncs',
+            'Logs'
         ]
-    }
+    },
+    {
+        code: 'pay-as-you-go',
+        price: '$50',
+        priceSuffix: '/mo minimum',
+        tagline: '$50 in credits per month included.',
+        features: [
+            '$0.29 / connection / mo',
+            '$0.001 / tool call',
+            '$0.0005 / proxy request',
+            '$0.0005 / webhook forward',
+            '$0.72 / h of sync compute',
+            '$0.50 / GB sync data transfer',
+            'SOC 2 Type II'
+        ],
+        addonTeaser: `${GROWTH_ADDON_COPY.title} available for ${GROWTH_ADDON_COPY.price}`
+    },
+    ENTERPRISE_CARD
 ];

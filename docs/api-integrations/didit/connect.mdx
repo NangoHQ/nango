@@ -1,0 +1,48 @@
+---
+title: 'Didit - How do I link my account?'
+sidebarTitle: 'Didit'
+---
+
+## Overview
+
+To authenticate with Didit, you need:
+
+1. **API Key** — a live or sandbox API key from the Didit Business Console.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Didit account. [Sign up](https://business.didit.me/sign-up) for free if you don't have one.
+
+### Step 1: Create an API key
+
+1. Log in to the [Didit Business Console](https://business.didit.me) and select your Application from the dropdown at the top.
+2. In the left sidebar, open **Developers** -> **API keys**. You can copy the **Primary** key, which has full access to the Application, or click **Create key** to give this integration its own key.
+
+<img src="/api-integrations/didit/api_keys_page.png" alt="Didit Business Console API keys page with the Primary key listed and the Create key button highlighted"/>
+
+3. Enter a **Name** and choose the **Environment**:
+    - **Live** for real verifications. Live keys start with `sk_live_`.
+    - **Sandbox** for test data that is never billed. Sandbox keys start with `sk_test_`.
+
+    Choose when the key expires, then click **Continue**.
+
+<img src="/api-integrations/didit/create_key_detail.png" alt="Didit Create API key dialog with a name entered, the Live environment selected and the Continue button highlighted"/>
+
+4. Choose the access, resources and optional workflow or IP limits the key needs, clicking **Continue** at each step, then click **Generate key** on the review step.
+5. Copy the secret key. Didit shows it only once.
+
+<img src="/api-integrations/didit/copy_secret_key.png" alt="Didit Create API key dialog on the Secret key step with the copy button highlighted"/>
+
+Keys created before the `sk_live_` and `sk_test_` format have no prefix and keep working.
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Didit.
+2. Enter your live or sandbox key in the **API Key** field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/didit/form.png" alt="Didit Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Didit.

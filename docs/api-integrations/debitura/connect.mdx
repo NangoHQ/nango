@@ -1,0 +1,37 @@
+---
+title: 'Debitura - How do I link my account?'
+sidebarTitle: 'Debitura'
+---
+
+## Overview
+
+To authenticate with Debitura, you need:
+
+1. **API Key** — a Debitura Customer API key.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Debitura client account. You can [create one for free](https://app.debitura.com/Onboarding); there is no setup fee or subscription.
+
+### Step 1: Create an API key
+
+1. Sign in to the Debitura Creditor Portal and open [API Configuration](https://app.debitura.com/CreditorApiKey).
+2. On the **API keys** tab, click **Create API key**.
+
+<img src="/api-integrations/debitura/api_keys_page.png" alt="Debitura API Configuration page with the API keys tab and the Create API key button"/>
+
+3. In the **Save your API key** dialog, copy the key, then click **Done**. The key is shown only once. Each key has full access to your client account.
+
+<img src="/api-integrations/debitura/api_key_created.png" alt="Debitura Save your API key dialog with the API key field and its copy button"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Debitura.
+2. Paste the key you copied in Step 1 into the **API Key** field.
+3. Submit the form. Nango checks the key before saving the connection and rejects a wrong one.
+
+<img src="/api-integrations/debitura/form.png" alt="Debitura Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Debitura.

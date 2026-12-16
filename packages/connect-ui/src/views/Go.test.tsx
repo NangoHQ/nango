@@ -318,6 +318,23 @@ describe('Go', () => {
             await expectAccessibleInBothThemes(await renderSuccess());
         });
 
+        it('centers its content in a link opened in its own tab, which has no Close button', async () => {
+            await renderApp({ route: '/go', seedStore: { ...seedStore, isAuthLink: true } });
+            await submitCredentials();
+            const heading = page.getByRole('heading', { name: 'GitHub connected' });
+            await expect.element(heading).toBeInTheDocument();
+
+            expect(page.getByRole('button', { name: 'Close' }).query()).toBeNull();
+            const group = heading.element().parentElement?.parentElement;
+            const area = heading.element().closest('.overflow-y-auto');
+            if (!group || !area) {
+                throw new Error('Success screen has no tile-and-title group or scroll area');
+            }
+            const content = group.getBoundingClientRect();
+            const box = area.getBoundingClientRect();
+            expect(Math.abs(content.top + content.height / 2 - (box.top + box.height / 2))).toBeLessThan(2);
+        });
+
         it('meets 3:1 non-text contrast for focus rings in light and dark mode', async () => {
             const container = await renderSuccess();
             await inBothThemes((theme) => expectFocusRingsContrast(container, theme));
@@ -400,6 +417,16 @@ describe('Go', () => {
             expect(page.getByRole('button', { name: 'Try again' }).query()).toBeNull();
             await userEvent.click(page.getByText('Close', { exact: true }));
             await vi.waitFor(() => expect(triggerClose).toHaveBeenCalledWith('click:close'));
+        });
+
+        it('offers no button when the connection limit is reached in a link opened in its own tab', async () => {
+            auth.mockRejectedValue(new AuthError('Resource capped', 'resource_capped'));
+            await renderApp({ route: '/go', seedStore: { ...seedStore, isAuthLink: true } });
+            await submitCredentials();
+
+            await expect.element(page.getByText("This app has reached its connection limit. Contact the app's support team.")).toBeInTheDocument();
+            expect(page.getByRole('button', { name: 'Close' }).query()).toBeNull();
+            expect(page.getByRole('button', { name: 'Try again' }).query()).toBeNull();
         });
 
         it('keeps the generic description for an unknown error', async () => {

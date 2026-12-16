@@ -14,7 +14,9 @@ import {
     isOnS26Pricing,
     LEGACY_USAGE_METRICS,
     NEAR_LIMIT_RATIO,
-    S26_USAGE_METRICS
+    NEW_PRICING_USAGE_METRICS,
+    S26_USAGE_METRICS,
+    showsNewPricingIntro
 } from './usage.js';
 
 import type { ApiPlan } from '@nangohq/types';
@@ -130,6 +132,34 @@ describe('billedUsageMetrics', () => {
 
     it('leaves an unscheduled account on its own metrics', () => {
         expect(billedUsageMetrics({ name: 'growth-v2' } as ApiPlan, false)).toEqual(LEGACY_USAGE_METRICS);
+    });
+});
+
+describe('new pricing', () => {
+    const plan = (name: ApiPlan['name'], isOnNew: boolean, createdAt = '2026-03-01T00:00:00Z') =>
+        ({ name, is_on_new_pricing: isOnNew, created_at: createdAt }) as ApiPlan;
+
+    it('shows the six new metrics to an account on the new version', () => {
+        expect(billedUsageMetrics(plan('pay-as-you-go', true))).toEqual([
+            'connections',
+            'tool_calls',
+            'proxy',
+            'webhook_forwards',
+            'sync_duration_seconds',
+            'sync_data_transfer'
+        ]);
+        expect(billedUsageMetrics(plan('free', true))).toEqual(NEW_PRICING_USAGE_METRICS);
+    });
+
+    it('keeps an account on the old version on its three metrics', () => {
+        expect(billedUsageMetrics(plan('pay-as-you-go', false))).toEqual(S26_USAGE_METRICS);
+    });
+
+    it('introduces the change to accounts that knew the old pricing, until the end of January 2027', () => {
+        expect(showsNewPricingIntro(plan('free', true), new Date('2027-01-31T12:00:00Z'))).toBe(true);
+        expect(showsNewPricingIntro(plan('free', true), new Date('2027-02-01T00:00:00Z'))).toBe(false);
+        expect(showsNewPricingIntro(plan('free', true, '2026-12-20T00:00:00Z'), new Date('2026-12-21T00:00:00Z'))).toBe(false);
+        expect(showsNewPricingIntro(plan('free', false), new Date('2026-12-21T00:00:00Z'))).toBe(false);
     });
 });
 

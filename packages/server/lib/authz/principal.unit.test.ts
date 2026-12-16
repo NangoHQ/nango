@@ -178,7 +178,7 @@ describe('principalCan', () => {
         it('keeps a wildcard out of the private scopes', () => {
             const l = locals({ environment: prodEnv, apiKeyPrincipal: key(['environment:*'], [5]) });
             expect(principalCan(l, 'environment:connections:read')).toBe(true);
-            expect(principalCan(l, 'environment:settings:update')).toBe(false);
+            expect(principalCan(l, 'environment:settings:read')).toBe(false);
         });
     });
 

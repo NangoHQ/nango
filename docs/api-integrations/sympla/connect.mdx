@@ -1,0 +1,39 @@
+---
+title: 'Sympla - How do I link my account?'
+sidebarTitle: 'Sympla'
+---
+
+## Overview
+
+To authenticate with Sympla, you need:
+
+1. **Access Token** - A Sympla API access token (chave de acesso), generated in your producer account.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A Sympla producer account. You can [create one](https://www.sympla.com.br/criar-conta) for free.
+
+### Step 1: Create an access token
+
+1. [Log in](https://www.sympla.com.br/auth/v2) to your Sympla account.
+2. Open the account menu (your initials, top right) and click **Minha conta**.
+3. Open the **Integrações** tab.
+4. Under **Chave de acesso da API (Token)**, enter a name for your app in the **Nome** field and click **+criar chave de acesso**.
+
+<img src="/api-integrations/sympla/integracoes_create_token.png" alt="Nome field and +criar chave de acesso button in the Integrações tab of Sympla's Minha Conta page"/>
+
+5. The new token appears in the list under **Chave**. Copy it with the copy icon.
+
+<img src="/api-integrations/sympla/token_created.png" alt="New access token listed under Chave in the Integrações tab of Sympla"/>
+
+### Step 2: Enter your access token in the Connect UI
+
+1. Open the form where you need to authenticate with Sympla.
+2. Enter your **Access Token** in the field provided.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/sympla/form.png" alt="Sympla connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Sympla.

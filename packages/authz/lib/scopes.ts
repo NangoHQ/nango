@@ -50,6 +50,8 @@ export const PUBLIC_ENVIRONMENT_SCOPES = [
     'environment:tools:call',
     // Proxy
     'environment:proxy',
+    // Settings
+    'environment:settings:update',
     // Variables
     'environment:variables:read',
     // Webhooks
@@ -112,9 +114,7 @@ export const PRIVATE_SCOPES = [
     'environment:api_keys:update',
     'environment:api_keys:delete',
     'environment:settings:read',
-    'environment:settings:update',
     'environment:variables:update',
-    'environment:webhooks:update',
 
     // ── Don't promote ──
     // Issuing account keys from an account key is self-perpetuating.

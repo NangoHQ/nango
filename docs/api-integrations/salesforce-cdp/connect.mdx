@@ -13,6 +13,7 @@ This guide will walk you through generating your encoded JWT within Salesforce.
 ### Prerequisites:
 
 - You must have a Salesforce account with an active Data Cloud subscription.
+- Your Salesforce user must have the **Create, Edit, and Delete External Client Apps** permission.
 
 ### Instructions:
 
@@ -27,22 +28,27 @@ openssl genrsa 2048 > host.key && chmod 400 host.key
 ```
 openssl req -new -x509 -nodes -sha256 -days 365 -key host.key -out host.crt
 ```
-- Now that you have created the above signed certificate, you will now need to create an app in Salesforce and upload the above signed certificate.  
-3. Login to your salesforce account and In the Setup, in the Quick Find box, enter apps, and then select **App Manager**.
+- Now that you have created the above signed certificate, you will now need to create an External Client App in Salesforce and upload the above signed certificate.
+
+<Note>
+Salesforce is [phasing out Connected Apps](https://help.salesforce.com/s/articleView?id=005228017&type=1), and new orgs can no longer create them. This guide uses an **External Client App**. If you already use a Connected App, see [Migrate to External Client App](/api-integrations/salesforce/salesforce-api-oauth-app-setup#already-using-a-connected-app-migrate-to-external-client-app).
+</Note>
+
+3. Log in to Salesforce. In **Setup**, enter **App Manager** in the **Quick Find** box, then select **App Manager**.
 <img src="/api-integrations/salesforce-cdp/app_manager.png" />
-4. Click **New Connected App**.
-5. For Connected App Name, enter an app name and your email address.
-6. Select **Enable OAuth Settings**.
-7. For **Callback URL**, enter `http://localhost:1717/OauthRedirect`.
-8. Select Use **digital signatures**, and then click **Browse**.
-9. Select your above self-signed certificate **(host.crt)**.
-10. Add the OAuth scopes that are necessary for your use case. For example, if your use case requires you to ingest content, add the **Manage Data Cloud Ingestion API data (cdp_ingest_api)** scope.
-11. Click **Save**.
-<img src="/api-integrations/salesforce-cdp/creating_app.png" />
-12. Click **Manage Consumer Details**.
-<img src="/api-integrations/salesforce-cdp/consumer_keys.png" />
-13. Copy the **Consumer Key** value. This value is also referred to as the **client ID**. You will use the client ID value when you are generaying your encoded (JWT) in the step below.
-8. Now that your certificate is registered with Salesforce, you need to generate an encoded JWT. You can use the code from the following script to generate your encoded JWT offline.
+4. Click **New External Client App**.
+5. Enter an app name and your contact email. For **Distribution State**, choose **Local**.
+6. In the **API (Enable OAuth Settings)** section, check **Enable OAuth**.
+7. For **Callback URL**, enter `https://api.nango.dev/oauth/callback`. Salesforce requires this field even though the JWT bearer flow doesn't use it.
+8. Under **Selected OAuth Scopes**, add the scopes your use case needs. For example, to ingest content, add **Manage Data Cloud Ingestion API data (cdp_ingest_api)**.
+9. Under **Flow Enablement**, check **Enable JWT Bearer Flow**, then click **Choose File** and upload your certificate (**host.crt**).
+<img src="/api-integrations/salesforce-jwt/enable_jwt.png" />
+10. Click **Create**.
+11. Go to the **Policies** tab and click **Edit**. Under **OAuth Policies**, set **Permitted Users** to **Admin approved users are pre-authorized**, then click **OK** and **Save**. Then click **App Policies**, select the profiles or permission sets of the users the JWT will act on behalf of, and click **Save**.
+12. Go to the **Settings** tab, expand **OAuth Settings**, and click **Consumer Key and Secret**. Verify your identity if prompted.
+<img src="/api-integrations/salesforce-jwt/client_credentials.png" />
+13. Copy the **Consumer Key**. This is your **client ID**, which you'll use to generate your encoded JWT in the next step.
+14. Now that your certificate is registered with Salesforce, generate an encoded JWT. You can use the following script to generate it offline.
 ```
 import { readFileSync } from 'fs';
 import jwt from 'jsonwebtoken';
@@ -101,9 +107,13 @@ generateJwtAssertion();
 
 
 ```
-- Run the script above in the same directory where your certificates were generated. It will prompt you for your **Client ID** obtained when creating a connected app and your **Username**, used when signing in to Salesforce. An encoded JWT will then be generated.
+- Run the script above in the same directory where your certificates were generated. It will prompt you for your **Client ID** from your External Client App and your **Username**, used when signing in to Salesforce. An encoded JWT will then be generated.
 
 **Note**: The generated **Encoded JWT** is valid for ten years. After this period, you will need to regenerate your encoded JWT and reauthenticate.
+
+<Note>
+From March 30, 2027, Salesforce requires PKCE, refresh token rotation, and a proof-of-possession control on apps installed in new orgs. This flow doesn't use refresh tokens, but check your app on the **Insights** page in Salesforce **Setup**. If Salesforce flags it as missing controls, restrict refresh tokens to Nango's IP addresses as described in [Restrict refresh tokens to Nango IP addresses](/api-integrations/salesforce/salesforce-api-oauth-app-setup#restrict-refresh-tokens-to-nango-ip-addresses). Nango's outbound IP addresses are listed under [Network access](/guides/platform/security#network-access).
+</Note>
 
 #### Step 2: Enter credentials in the Connect UI
 

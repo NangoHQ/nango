@@ -83,7 +83,7 @@ export const postPublicTbaAuthorization = asyncWrapperWithEnvironment<PostPublic
     const queryString = queryStringVal.data satisfies PostPublicTbaAuthorization['Querystring'];
     const { providerConfigKey } = paramVal.data satisfies PostPublicTbaAuthorization['Params'];
     const connectionConfig = resolveConnectionConfig({ params: queryString.params, connectSession, providerConfigKey });
-    let metadata: Metadata = {};
+    let metadata: Metadata | undefined = {};
     const webhookUrlOverride = resolveOutboundWebhookUrlOverride({ connectSession });
     let connectionId = queryString.connection_id || connectionService.generateConnectionId();
     const hmac = 'hmac' in queryString ? queryString.hmac : undefined;
@@ -158,7 +158,7 @@ export const postPublicTbaAuthorization = asyncWrapperWithEnvironment<PostPublic
                 return;
             }
             connectionId = connection?.connection_id;
-            metadata = connection.metadata ?? {};
+            metadata = undefined;
         }
 
         await logCtx.enrichOperation({ integrationId: config.id!, integrationName: config.unique_key, providerName: config.provider });
@@ -288,7 +288,12 @@ export const postPublicTbaAuthorization = asyncWrapperWithEnvironment<PostPublic
             logContextGetter
         );
 
-        metrics.increment(metrics.Types.AUTH_SUCCESS, 1, { auth_mode: provider.auth_mode, provider: config.provider, providerConfigKey: config.unique_key });
+        metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {
+            auth_mode: provider.auth_mode,
+            provider: config.provider,
+            providerConfigKey: config.unique_key,
+            environmentId: environment.id
+        });
 
         res.status(200).send({ connectionId, providerConfigKey });
     } catch (err) {
@@ -322,7 +327,8 @@ export const postPublicTbaAuthorization = asyncWrapperWithEnvironment<PostPublic
 
         metrics.increment(metrics.Types.AUTH_FAILURE, 1, {
             auth_mode: 'TBA',
-            ...(config ? { provider: config.provider, providerConfigKey: config.unique_key } : {})
+            ...(config ? { provider: config.provider, providerConfigKey: config.unique_key } : {}),
+            environmentId: environment.id
         });
 
         if (err instanceof ConnectionCreationCappedError) {
