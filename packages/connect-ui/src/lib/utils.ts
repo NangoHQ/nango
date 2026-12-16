@@ -60,6 +60,17 @@ export function getAllowedCallbackOrigin(apiURL: string): string | null {
     }
 }
 
+// crypto.randomUUID is missing before Safari 15.4 and Chrome 92, and outside secure contexts.
+export function randomUUID(): string {
+    if (typeof crypto.randomUUID === 'function') {
+        return crypto.randomUUID();
+    }
+
+    const hex = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
+    const variant = ((parseInt(hex.charAt(16), 16) & 0x3) | 0x8).toString(16);
+    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-${variant}${hex.slice(17, 20)}-${hex.slice(20)}`;
+}
+
 export function compactErrorDisplay(message: string): string {
     try {
         const parsed = JSON.parse(message);
