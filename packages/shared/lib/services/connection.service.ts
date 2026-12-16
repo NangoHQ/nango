@@ -1374,14 +1374,18 @@ export class ConnectionService {
                 }
 
                 if (endUserId) {
-                    // account_id leads the only end_users index on end_user_id, so it must be in the filter.
+                    const accountId = db.knex.select('account_id').from('_nango_environments').where('id', environmentId);
+                    // The end_users index leads with account_id, environment_id; ANY(ARRAY()) keeps both in its condition, IN (subquery) doesn't.
+                    // Any of the account's environments: copyConnections keeps the dev environment's end user.
                     subQuery.whereIn(
                         '_nango_connections.end_user_id',
                         db.knex
                             .select('end_users.id')
                             .from('end_users')
-                            .where('end_users.account_id', db.knex.select('account_id').from('_nango_environments').where('id', environmentId))
-                            .where('end_users.environment_id', environmentId)
+                            .where('end_users.account_id', accountId)
+                            .whereRaw('end_users.environment_id = ANY(ARRAY(?))', [
+                                db.knex.select('id').from('_nango_environments').where('account_id', accountId)
+                            ])
                             .where('end_users.end_user_id', endUserId)
                     );
                 }

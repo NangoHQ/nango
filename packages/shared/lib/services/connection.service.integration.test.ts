@@ -590,14 +590,17 @@ describe('Connection service integration tests', () => {
 
             const endUser = await createEndUser({ account, environment: env });
             const otherEndUser = await createEndUser({ account, environment: env });
-            const sameIdOtherEnv = await createEndUser({ account, environment: otherEnv });
-            await db.knex('end_users').where('id', sameIdOtherEnv.id).update({ end_user_id: endUser.endUserId });
+            const copiedEndUser = await createEndUser({ account, environment: otherEnv });
 
             const first = await createConnectionSeed({ env, provider: 'notion', endUser });
             const second = await createConnectionSeed({ env, provider: 'notion', endUser });
             await createConnectionSeed({ env, provider: 'notion', endUser: otherEndUser });
             await createConnectionSeed({ env, provider: 'notion' });
-            await createConnectionSeed({ env: otherEnv, provider: 'notion', endUser: sameIdOtherEnv });
+            await createConnectionSeed({ env: otherEnv, provider: 'notion', endUser: copiedEndUser });
+            const copied = await createConnectionSeed({ env, provider: 'notion', endUser: copiedEndUser });
+
+            const byCopiedEndUser = await connectionService.listConnections({ environmentId: env.id, endUserId: copiedEndUser.endUserId });
+            expect(byCopiedEndUser.map((c) => c.connection.connection_id)).toEqual([copied.connection_id]);
 
             const byEndUser = await connectionService.listConnections({ environmentId: env.id, endUserId: endUser.endUserId });
             expect(byEndUser.map((c) => c.connection.connection_id)).toEqual([second.connection_id, first.connection_id]);
