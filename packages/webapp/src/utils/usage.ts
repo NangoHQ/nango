@@ -79,8 +79,33 @@ export function isOnS26Pricing(plan: ApiPlan | null | undefined): boolean {
     return !!plan && PLANS_ON_S26_PRICING.includes(plan.name);
 }
 
-/** Selects displayed metrics. A scheduled migration shows the new set before billing changes. */
+export const NEW_PRICING_USAGE_METRICS: readonly UsageMetric[] = [
+    'connections',
+    'tool_calls',
+    'proxy',
+    'webhook_forwards',
+    'sync_duration_seconds',
+    'sync_data_transfer'
+];
+
+export const NEW_PRICING_NEW_METRICS: readonly UsageMetric[] = ['tool_calls', 'proxy', 'webhook_forwards'];
+
+export function isOnNewPricing(plan: ApiPlan | null | undefined): boolean {
+    return plan?.is_on_new_pricing === true;
+}
+
+const NEW_PRICING_LAUNCH = Date.UTC(2026, 11, 15);
+const NEW_PRICING_INTRO_ENDS = Date.UTC(2027, 1, 1);
+
+export function showsNewPricingIntro(plan: ApiPlan | null | undefined, now = new Date()): boolean {
+    return isOnNewPricing(plan) && !!plan && new Date(plan.created_at).getTime() < NEW_PRICING_LAUNCH && now.getTime() < NEW_PRICING_INTRO_ENDS;
+}
+
+/** A scheduled migration shows the new set before billing changes. */
 export function billedUsageMetrics(plan: ApiPlan | null | undefined, hasScheduledTransition = false): readonly UsageMetric[] {
+    if (isOnNewPricing(plan)) {
+        return NEW_PRICING_USAGE_METRICS;
+    }
     return isOnS26Pricing(plan) || hasScheduledTransition ? S26_USAGE_METRICS : LEGACY_USAGE_METRICS;
 }
 
@@ -93,7 +118,9 @@ const BYTES_PER_TB = 1000 * BYTES_PER_GB;
 /** Metrics that don't arrive as a count: compute in whole started seconds, transfer in bytes. */
 const METRIC_UNITS: Partial<Record<UsageMetric, 'hours' | 'bytes'>> = {
     function_duration_seconds: 'hours',
-    data_transfer: 'bytes'
+    data_transfer: 'bytes',
+    sync_duration_seconds: 'hours',
+    sync_data_transfer: 'bytes'
 };
 
 // No minimum: a whole number should read "1,500h", not "1,500.00h".

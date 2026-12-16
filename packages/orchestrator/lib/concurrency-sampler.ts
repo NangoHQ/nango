@@ -71,7 +71,7 @@ export class ConcurrencySampler {
                 }
             }
             for (const [environmentId, concurrency] of perEnvironment) {
-                metrics.distribution(metrics.Types.ORCH_CONCURRENCY_ACTIVE, concurrency, { environmentId });
+                metrics.distribution(metrics.Types.ORCH_CONCURRENCY_ACTIVE, concurrency, { environmentId: metrics.alwaysSend(environmentId) });
             }
         } else {
             // Self-hosted/BYOC concurrency is metered deployment-wide and metrics go to the hosted telemetry store.

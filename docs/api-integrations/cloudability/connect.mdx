@@ -1,0 +1,55 @@
+---
+title: 'Cloudability - How do I link my account?'
+sidebarTitle: 'Cloudability'
+---
+
+## Overview
+
+To authenticate with Cloudability, you need:
+
+1. **Region** — the Cloudability API host for your region.
+2. **API Key** — your personal Cloudability API key.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A [Cloudability](https://www.ibm.com/products/cloudability) user account. Any Cloudability user or administrator can get their own API key at no additional charge.
+
+The API key has the same permissions as your Cloudability user. Cloudability API keys are not supported in US Gov Cloud (Federal) environments.
+
+### Step 1: Choose your region
+
+Select the API host that matches the region your Cloudability organization is hosted in:
+
+| Region | Value to select |
+|--------|-----------------|
+| US | `api.cloudability.com` |
+| Europe | `api-eu.cloudability.com` |
+| APAC | `api-au.cloudability.com` |
+| Middle East | `api-me.cloudability.com` |
+| Canada | `api-ca.cloudability.com` |
+| India | `api-in.cloudability.com` |
+| Japan | `api-jp.cloudability.com` |
+| Singapore | `api-sg.cloudability.com` |
+
+If you don't know which region your organization uses, ask your Cloudability administrator.
+
+### Step 2: Get your API key
+
+1. Sign in to [Cloudability](https://app.apptio.com/cloudability). From the Cloudability Dashboard, select **Manage Profile**.
+2. Go to the **Preferences** tab. You can also open [https://app.apptio.com/cloudability#/settings/preferences](https://app.apptio.com/cloudability#/settings/preferences) directly.
+3. In the **Cloudability API** section, select **Enable Access**. Cloudability generates the API key and displays it in the **API KEY** field.
+4. Copy the API key.
+
+If access was already enabled, copy the key from the **API KEY** field. Select **Regenerate Key** only if you want to revoke the current key and generate a new one.
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Cloudability.
+2. Select your **Region** and enter your **API Key** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/cloudability/form.png" alt="Cloudability connection form in the Nango Connect UI with the Region and API Key fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to Cloudability.

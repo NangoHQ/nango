@@ -51,7 +51,7 @@ export const getPublicEnvironmentApiKey = asyncWrapper<GetPublicApiKey>(async (r
         return;
     }
 
-    const { id, uuid, display_name, scopes, secret, last_used_at, created_at } = found;
+    const { id, uuid, display_name, scopes, secret, last_used_at, expires_at, created_at } = found;
     res.status(200).send({
         data: {
             id,
@@ -60,6 +60,7 @@ export const getPublicEnvironmentApiKey = asyncWrapper<GetPublicApiKey>(async (r
             scopes: (scopes ?? []) as ApiKeyScope[],
             secret,
             last_used_at: last_used_at?.toISOString() ?? null,
+            expires_at: expires_at?.toISOString() ?? null,
             created_at: created_at.toISOString()
         }
     });

@@ -16,7 +16,7 @@ import { createSandboxApiKeyToken, decryptSandboxSigningSecret } from './sandbox
 import secretService from './secret.service.js';
 import userService from './user.service.js';
 
-import type { DBTeam, DBUser, Role } from '@nangohq/types';
+import type { DBCustomerKey, DBTeam, DBUser, Role } from '@nangohq/types';
 
 describe('Account service', () => {
     beforeAll(async () => {
@@ -437,6 +437,54 @@ describe('Account service', () => {
         const bySecretKey = await accountService.getAccountContext({ secretKey: environment!.secret_key });
 
         expect(bySecretKey).toBeNull();
+    });
+
+    describe('expiring customer keys', () => {
+        async function createExpiringKey(expiresAt: Date) {
+            const { account, env } = await seedAccountEnvAndUser();
+            return (
+                await customerKeyService.createApiKey(db.knex, { accountId: account.id, environmentId: env.id, displayName: `expiring-${uuid()}`, expiresAt })
+            ).unwrap();
+        }
+
+        it('resolves a key that has not expired yet', async () => {
+            const apiKey = await createExpiringKey(new Date(Date.now() + 60 * 1000));
+
+            expect(await accountService.getAccountContextByApiKey({ secretKey: apiKey.secret })).not.toBeNull();
+            expect(await accountService.getAccountContext({ secretKey: apiKey.secret })).not.toBeNull();
+        });
+
+        it('rejects an expired key without marking it as used', async () => {
+            const apiKey = await createExpiringKey(new Date(Date.now() - 1000));
+
+            expect(await accountService.getAccountContextByApiKey({ secretKey: apiKey.secret })).toBeNull();
+            expect(await accountService.getAccountContext({ secretKey: apiKey.secret })).toBeNull();
+            const row = await db.knex<DBCustomerKey>('customer_keys').select('last_used_at').where({ id: apiKey.id }).first();
+            expect(row?.last_used_at).toBeNull();
+        });
+
+        it('rejects a sandbox token whose parent key has expired', async () => {
+            const apiKey = await createExpiringKey(new Date(Date.now() + 60 * 1000));
+            const signingSecret = decryptSandboxSigningSecret(apiKey);
+            if (!signingSecret) {
+                throw new Error('Failed to decrypt sandbox signing secret');
+            }
+            const sandboxToken = createSandboxApiKeyToken({
+                parentApiKeyId: apiKey.id,
+                signingSecret,
+                purpose: 'dryrun',
+                dryrunId: '00000000-0000-4000-8000-000000000001',
+                expiresAt: new Date(Date.now() + 60 * 1000)
+            });
+            expect(await accountService.getAccountContext({ secretKey: sandboxToken })).not.toBeNull();
+
+            await db
+                .knex('customer_keys')
+                .where({ id: apiKey.id })
+                .update({ expires_at: new Date(Date.now() - 1000) });
+
+            expect(await accountService.getAccountContext({ secretKey: sandboxToken })).toBeNull();
+        });
     });
 
     it('should return null when matching customer key relation is not environment-scoped (no fallback to api_secrets)', async () => {

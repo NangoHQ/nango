@@ -1,0 +1,36 @@
+---
+title: 'Emailvalidation - How do I link my account?'
+sidebarTitle: 'Emailvalidation'
+---
+
+## Overview
+
+To authenticate with Emailvalidation, you need:
+
+1. **API Key** - An Emailvalidation API key that lets Nango call the API on behalf of your account.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- An Emailvalidation account. You can [sign up](https://app.emailvalidation.io/register) for the Free plan, which includes 1 API key and needs no credit card.
+
+### Step 1: Copy your API key
+
+1. Log in to the [Emailvalidation dashboard](https://app.emailvalidation.io/dashboard). If you just signed up, click the verification link Emailvalidation sent to your email address first.
+2. In the sidebar, under **Build**, click **API keys**.
+3. A live key named **Default Key** is already there. Click the copy button next to it to copy the key, which starts with `ema_`.
+
+<img src="/api-integrations/emailvalidation/api_keys_copy.png" alt="Copy button next to the live Default Key on the Emailvalidation API keys page"/>
+
+Sandbox keys work too: requests made with them return dummy data. You can create one in the dashboard on plans with at least two API keys (Medium and Large).
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Emailvalidation.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/emailvalidation/form.png" alt="Emailvalidation connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Emailvalidation.

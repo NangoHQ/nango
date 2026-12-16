@@ -158,7 +158,7 @@ describe('getLambdaTenantId', () => {
     });
 
     it('gives agent session query code a tenant of its own session', () => {
-        const nangoProps = { ...minimalNangoProps(), agentSessionResult: { sessionId: 'session-1', recordId: 'record-1' } };
+        const nangoProps = { ...minimalNangoProps(), agentSession: { id: 'session-1', input: { recordId: 'record-1' } } };
         expect(getLambdaTenantId(nangoProps)).toBe('agent-session-session-1');
     });
 });

@@ -394,7 +394,7 @@ export class ConnectionService {
         connectionConfig?: ConnectionConfig;
         webhookUrlOverride?: string | null | undefined;
         config: ProviderConfig;
-        metadata?: Metadata | null;
+        metadata?: Metadata | null | undefined;
         environment: DBEnvironment;
         tags?: Tags | undefined;
     }): Promise<ConnectionUpsertResponse[]> {
@@ -446,7 +446,7 @@ export class ConnectionService {
                     connection_config: encryptedConnection.connection_config,
                     webhook_url_override: encryptedConnection.webhook_url_override,
                     environment_id: encryptedConnection.environment_id,
-                    metadata: encryptedConnection.metadata,
+                    ...(metadata !== undefined && { metadata: encryptedConnection.metadata }),
                     credentials_expires_at: encryptedConnection.credentials_expires_at,
                     last_refresh_success: encryptedConnection.last_refresh_success,
                     last_refresh_failure: encryptedConnection.last_refresh_failure,
@@ -499,7 +499,7 @@ export class ConnectionService {
                         updated_at: new Date(),
                         connection_config: connectionConfig || storedConnection.connection_config,
                         webhook_url_override: webhookUrlOverride !== undefined ? webhookUrlOverride : (storedConnection.webhook_url_override ?? null),
-                        metadata: metadata || storedConnection.metadata || null,
+                        ...(metadata && { metadata }),
                         credentials_expires_at: expiresAt,
                         last_refresh_success: new Date(),
                         last_refresh_failure: null,
@@ -1327,6 +1327,7 @@ export class ConnectionService {
      * If you want the raw list, use something else
      */
     public async listConnections({
+        accountId,
         environmentId,
         connectionId,
         integrationIds,
@@ -1338,6 +1339,7 @@ export class ConnectionService {
         limit = 1000,
         page = 0
     }: {
+        accountId: number;
         environmentId: number;
         connectionId?: string | undefined;
         integrationIds?: string[] | undefined;
@@ -1373,13 +1375,24 @@ export class ConnectionService {
                     subQuery.whereRaw('_nango_connections.tags @> ?::jsonb', [JSON.stringify(tags)]);
                 }
 
-                // Filter by end user criteria or search
-                if (endUserId || endUserOrganizationId || search) {
-                    subQuery.leftJoin('end_users', 'end_users.id', '_nango_connections.end_user_id');
+                if (endUserId) {
+                    // The end_users index leads with account_id, environment_id; ANY(ARRAY()) keeps both in its condition, IN (subquery) doesn't.
+                    // Any of the account's environments: copyConnections keeps the dev environment's end user.
+                    subQuery.whereIn(
+                        '_nango_connections.end_user_id',
+                        db.knex
+                            .select('end_users.id')
+                            .from('end_users')
+                            .where('end_users.account_id', accountId)
+                            .whereRaw('end_users.environment_id = ANY(ARRAY(?))', [
+                                db.knex.select('id').from('_nango_environments').where('account_id', accountId)
+                            ])
+                            .where('end_users.end_user_id', endUserId)
+                    );
+                }
 
-                    if (endUserId) {
-                        subQuery.where('end_users.end_user_id', endUserId);
-                    }
+                if (endUserOrganizationId || search) {
+                    subQuery.leftJoin('end_users', 'end_users.id', '_nango_connections.end_user_id');
 
                     if (endUserOrganizationId) {
                         subQuery.where('end_users.organization_id', endUserOrganizationId);

@@ -1,0 +1,38 @@
+---
+title: 'Are.na - How do I link my account?'
+sidebarTitle: 'Are.na'
+---
+
+## Overview
+
+To authenticate with Are.na, you need:
+
+1. **Personal Access Token** - An Are.na personal access token that lets Nango call the Are.na API on behalf of your account.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- An Are.na account. Free accounts can create personal access tokens; you can [sign up](https://www.are.na/sign_up) for free.
+
+### Step 1: Create a personal access token
+
+1. Log in to [Are.na](https://www.are.na/login) and open [Developers -> Personal access tokens](https://www.are.na/developers/personal-access-tokens).
+2. Under **Create token**, enter a token name (for example, `nango`), then choose an **Expiration** and an **Access level**. **Read-only** tokens cannot make changes; choose read and write access if your integration needs to create or update content.
+3. Click **Create token**.
+
+<img src="/api-integrations/are-na/create_personal_access_token.png" alt="Create token form on the Are.na Personal access tokens page, with token name, Expiration and Access level fields"/>
+
+4. Copy the token. Are.na shows it only once.
+
+<img src="/api-integrations/are-na/copy_personal_access_token.png" alt="New Are.na personal access token with the copy button and a note that it is shown only once"/>
+
+### Step 2: Enter your personal access token in the Connect UI
+
+1. Open the form where you need to authenticate with Are.na.
+2. Enter your **Personal Access Token** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/are-na/form.png" alt="Are.na connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Are.na.
