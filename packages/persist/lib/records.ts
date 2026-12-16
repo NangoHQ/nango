@@ -7,6 +7,7 @@ import { Err, metrics, Ok, stringifyError } from '@nangohq/utils';
 
 import { logger } from './logger.js';
 import { pubsub } from './pubsub.js';
+import { KeyedWriteQueue } from './writeQueue.js';
 
 import type { FormattedRecord, UnencryptedRecordData, UpsertSummary } from '@nangohq/records';
 import type { DBEnvironment, DBPlan, MergingStrategy } from '@nangohq/types';
@@ -15,6 +16,10 @@ import type { Span } from 'dd-trace';
 
 export type PersistType = 'save' | 'delete' | 'update';
 export const recordsPath = '/environment/:environmentId/connection/:nangoConnectionId/sync/:syncId/job/:syncJobId/records';
+
+// A timed out write fails with a 500, which the runner's persist client retries with backoff.
+const WRITE_QUEUE_MAX_WAIT_MS = 30_000;
+const writeQueue = new KeyedWriteQueue(WRITE_QUEUE_MAX_WAIT_MS, (depth) => metrics.distribution(metrics.Types.PERSIST_WRITE_QUEUE_DEPTH, depth));
 
 export async function persistRecords({
     persistType,
@@ -116,7 +121,13 @@ export async function persistRecords({
         return Err(err);
     }
 
-    const persistResult = await persistFunction(formatting.value);
+    const queued = await writeQueue.run(`${connectionId}:${model}`, () => persistFunction(formatting.value));
+    if (queued.isOk()) {
+        metrics.duration(metrics.Types.PERSIST_WRITE_QUEUE_WAIT_MS, queued.value.waitMs);
+    } else {
+        metrics.increment(metrics.Types.PERSIST_WRITE_QUEUE_TIMEOUT);
+    }
+    const persistResult: Result<UpsertSummary> = queued.isOk() ? queued.value.value : Err(queued.error);
     if (persistResult.isOk()) {
         const summary = persistResult.value;
         const updatedResults = {

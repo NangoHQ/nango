@@ -1,0 +1,108 @@
+import { describe, expect, it } from 'vitest';
+
+import { KeyedWriteQueue, WriteQueueTimeoutError } from './writeQueue.js';
+
+function deferred(): { promise: Promise<void>; resolve: () => void } {
+    let resolve!: () => void;
+    const promise = new Promise<void>((r) => {
+        resolve = r;
+    });
+    return { promise, resolve };
+}
+
+async function flush(): Promise<void> {
+    await new Promise((resolve) => setImmediate(resolve));
+}
+
+describe('KeyedWriteQueue', () => {
+    it('runs writes on the same key one at a time, in arrival order', async () => {
+        const queue = new KeyedWriteQueue(1_000);
+        const order: number[] = [];
+        let running = 0;
+        let maxRunning = 0;
+
+        const write = (n: number) =>
+            queue.run('1:Model', async () => {
+                running++;
+                maxRunning = Math.max(maxRunning, running);
+                await flush();
+                order.push(n);
+                running--;
+                return n;
+            });
+
+        const results = await Promise.all([write(1), write(2), write(3)]);
+
+        expect(results.map((r) => r.unwrap().value)).toEqual([1, 2, 3]);
+        expect(order).toEqual([1, 2, 3]);
+        expect(maxRunning).toBe(1);
+    });
+
+    it('runs writes on different keys concurrently', async () => {
+        const queue = new KeyedWriteQueue(1_000);
+        const blocker = deferred();
+
+        const first = queue.run('1:Model', () => blocker.promise);
+        const other = await queue.run('2:Model', () => Promise.resolve('done'));
+
+        expect(other.unwrap().value).toBe('done');
+        blocker.resolve();
+        await first;
+    });
+
+    it('gives up after the max wait without letting the next write overlap the running one', async () => {
+        const queue = new KeyedWriteQueue(20);
+        const blocker = deferred();
+        let thirdStartedWhileFirstRunning = false;
+        let firstRunning = true;
+
+        const first = queue.run('1:Model', async () => {
+            await blocker.promise;
+            firstRunning = false;
+        });
+        const second = queue.run('1:Model', () => Promise.resolve('never'));
+        const secondResult = await second;
+
+        expect(secondResult.isErr()).toBe(true);
+        expect(secondResult.isErr() && secondResult.error).toBeInstanceOf(WriteQueueTimeoutError);
+
+        const third = queue.run('1:Model', () => {
+            thirdStartedWhileFirstRunning = firstRunning;
+            return Promise.resolve();
+        });
+        await flush();
+        blocker.resolve();
+        await first;
+        await third;
+
+        expect(thirdStartedWhileFirstRunning).toBe(false);
+    });
+
+    it('releases the key when a write throws and forgets idle keys', async () => {
+        const queue = new KeyedWriteQueue(1_000);
+
+        await expect(queue.run('1:Model', () => Promise.reject(new Error('boom')))).rejects.toThrow('boom');
+        const next = await queue.run('1:Model', () => Promise.resolve('ok'));
+        await flush();
+
+        expect(next.unwrap().value).toBe('ok');
+        expect(queue.size()).toBe(0);
+    });
+
+    it('reports how many writes on the same key are ahead when a write is queued', async () => {
+        const depths: number[] = [];
+        const queue = new KeyedWriteQueue(20, (depth) => depths.push(depth));
+        const blocker = deferred();
+
+        const first = queue.run('1:Model', () => blocker.promise);
+        const second = queue.run('1:Model', () => Promise.resolve());
+        const timedOut = await queue.run('1:Model', () => Promise.resolve());
+        await queue.run('2:Model', () => Promise.resolve());
+        blocker.resolve();
+        await Promise.all([first, second]);
+        await queue.run('1:Model', () => Promise.resolve());
+
+        expect(timedOut.isErr()).toBe(true);
+        expect(depths).toEqual([0, 1, 2, 0, 0]);
+    });
+});
