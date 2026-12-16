@@ -2,22 +2,10 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { seeders } from '@nangohq/shared';
 
-import { isError, isSuccess, runServer, shouldBeProtected } from '../../utils/tests.js';
+import { getConnectSessionToken, isError, isSuccess, runServer, shouldBeProtected } from '../../utils/tests.js';
 
 const route = '/connect/providers/:provider';
 let api: Awaited<ReturnType<typeof runServer>>;
-
-async function createSessionToken(): Promise<{ token: string; secretKey: string }> {
-    const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-    await seeders.createConfigSeed(env, 'hubspot', 'hubspot');
-    const res = await api.fetch('/connect/sessions', {
-        method: 'POST',
-        token: apiKey.secret,
-        body: { end_user: { id: 'knownId' }, allowed_integrations: ['hubspot'] }
-    });
-    isSuccess(res.json);
-    return { token: res.json.data.token, secretKey: apiKey.secret };
-}
 
 describe(`GET ${route}`, () => {
     beforeAll(async () => {
@@ -34,8 +22,8 @@ describe(`GET ${route}`, () => {
     });
 
     it('should refuse a secret key', async () => {
-        const { secretKey } = await createSessionToken();
-        const res = await api.fetch(route, { method: 'GET', token: secretKey, params: { provider: 'hubspot' } });
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'hubspot' } });
 
         isError(res.json);
         expect(res.json.error.code).toBe('invalid_connect_session_token_format');
@@ -43,7 +31,8 @@ describe(`GET ${route}`, () => {
     });
 
     it('should get one with a connect session token', async () => {
-        const { token } = await createSessionToken();
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
+        const token = await getConnectSessionToken(api, apiKey.secret);
         const res = await api.fetch(route, { method: 'GET', token, params: { provider: 'hubspot' } });
 
         isSuccess(res.json);
@@ -60,7 +49,8 @@ describe(`GET ${route}`, () => {
     });
 
     it('should localize with accept-language', async () => {
-        const { token } = await createSessionToken();
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
+        const token = await getConnectSessionToken(api, apiKey.secret);
         const res = await api.fetch(route, { method: 'GET', token, params: { provider: 'workday' }, headers: { 'accept-language': 'es' } });
 
         isSuccess(res.json);
@@ -68,7 +58,8 @@ describe(`GET ${route}`, () => {
     });
 
     it('should return 404', async () => {
-        const { token } = await createSessionToken();
+        const { apiKey } = await seeders.seedAccountEnvAndUser();
+        const token = await getConnectSessionToken(api, apiKey.secret);
         const res = await api.fetch(route, { method: 'GET', token, params: { provider: 'foobar' } });
 
         isError(res.json);
