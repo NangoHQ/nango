@@ -348,7 +348,12 @@ export async function startTurn({
         // Read after the starter setup, so an integration it creates is part of the list.
         integrationIds = await configService.listIntegrationKeys(db.knex, ctx.environment.id);
         pinned = newestConnectionPerIntegration(
-            await connectionService.listConnections({ environmentId: ctx.environment.id, integrationIds, tags: playgroundConnectionScope(ctx.user) })
+            await connectionService.listConnections({
+                accountId: ctx.environment.account_id,
+                environmentId: ctx.environment.id,
+                integrationIds,
+                tags: playgroundConnectionScope(ctx.user)
+            })
         );
     } catch (err) {
         return Err(new AgentPlaygroundError('session_creation_failed', 'Could not read the integrations and connections', { cause: err }));
