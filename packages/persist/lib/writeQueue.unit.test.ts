@@ -47,7 +47,7 @@ describe('KeyedWriteQueue', () => {
 
         expect(other.unwrap().value).toBe('done');
         blocker.resolve();
-        await first;
+        expect((await first).isOk()).toBe(true);
     });
 
     it('gives up after the max wait without letting the next write overlap the running one', async () => {
@@ -72,9 +72,8 @@ describe('KeyedWriteQueue', () => {
         });
         await flush();
         blocker.resolve();
-        await first;
-        await third;
-
+        expect((await first).isOk()).toBe(true);
+        expect((await third).isOk()).toBe(true);
         expect(thirdStartedWhileFirstRunning).toBe(false);
     });
 
