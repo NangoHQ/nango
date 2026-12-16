@@ -334,9 +334,7 @@ AUTH_SIGNUP_ALLOWED_DOMAINS=example.com,example.org
 
 Only an email on one of these domains can create a team, with a password or with Google or GitHub. A domain matches exactly, so `example.com` doesn't let in `eu.example.com`; list each one you need. Invited users can still join from any address. Password signups have to verify their email address before they can sign in, so typing an address on your domain isn't enough to get in.
 
-To keep particular domains out instead, list them in `AUTH_SIGNUP_BLOCKED_DOMAINS`. Nango already refuses signups from known disposable email providers; this refuses yours as well. It also matches exact domains and doesn't affect invitations, and a domain in both lists is blocked.
-
-Both take plain domains such as `example.com`, without `@`, `*.` or a scheme. Write an internationalized domain in its ASCII form (`xn--…`), as it appears in signup emails. The server refuses to start if either holds anything else, so a typo can't quietly open signup to everyone.
+It takes plain domains such as `example.com`, without `@`, `*.` or a scheme. Write an internationalized domain in its ASCII form (`xn--…`), as it appears in signup emails. The server refuses to start if it holds anything else, so a typo can't quietly open signup to everyone.
 
 ### Email
 

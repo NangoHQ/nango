@@ -571,14 +571,6 @@ describe('parse', () => {
         expect(res.AUTH_SIGNUP_ALLOWED_DOMAINS).toEqual(['example.com', 'example.org']);
     });
 
-    it('should parse AUTH_SIGNUP_BLOCKED_DOMAINS, defaulting to none', () => {
-        expect(parseEnvs(ENVS, {}).AUTH_SIGNUP_BLOCKED_DOMAINS).toEqual([]);
-        expect(parseEnvs(ENVS, { AUTH_SIGNUP_BLOCKED_DOMAINS: 'Spam.example, junk.example' }).AUTH_SIGNUP_BLOCKED_DOMAINS).toEqual([
-            'spam.example',
-            'junk.example'
-        ]);
-    });
-
     it('should treat a blank AUTH_SIGNUP_ALLOWED_DOMAINS as unset', () => {
         expect(parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_DOMAINS: '  ' }).AUTH_SIGNUP_ALLOWED_DOMAINS).toEqual([]);
     });

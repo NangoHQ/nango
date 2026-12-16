@@ -89,7 +89,6 @@ function signupRequest(body: Record<string, unknown>): Request {
 describe('signup', () => {
     afterEach(() => {
         envs.AUTH_SIGNUP_ALLOWED_DOMAINS = [];
-        envs.AUTH_SIGNUP_BLOCKED_DOMAINS = [];
     });
 
     beforeEach(() => {
@@ -297,23 +296,6 @@ describe('signup', () => {
             expect(mockGetUserByEmail).not.toHaveBeenCalled();
             expect(mockCreateAccount).not.toHaveBeenCalled();
             expect(mockCreateUser).not.toHaveBeenCalled();
-        });
-
-        it('rejects a blocked domain even when it is listed as allowed', async () => {
-            envs.AUTH_SIGNUP_BLOCKED_DOMAINS = ['example.com'];
-            const status = vi.fn().mockReturnThis();
-            const send = vi.fn().mockReturnThis();
-
-            await signup(
-                signupRequest({ email: 'someone@example.com', name: 'Someone', password: 'Password123!' }),
-                { status, send } as unknown as Response,
-                vi.fn()
-            );
-
-            expect(status).toHaveBeenCalledWith(400);
-            const payload = send.mock.calls[0]?.[0] as { error: { code: string } } | undefined;
-            expect(payload?.error.code).toBe('signup_domain_not_allowed');
-            expect(mockCreateAccount).not.toHaveBeenCalled();
         });
 
         it('lets a listed domain create a team, ignoring case', async () => {

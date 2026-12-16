@@ -1,19 +1,13 @@
 import { envs } from '../env.js';
 
-export interface SignupDomainRules {
-    /** Empty allows every domain. */
-    allowed: readonly string[];
-    blocked: readonly string[];
-}
-
 /**
- * Whether an email may create a new team under AUTH_SIGNUP_ALLOWED_DOMAINS and AUTH_SIGNUP_BLOCKED_DOMAINS.
+ * Whether an email may create a new team under AUTH_SIGNUP_ALLOWED_DOMAINS. An empty list allows every domain.
  * Matches the exact domain: `example.com` doesn't cover `eu.example.com`.
  */
-export function isSignupDomainAllowed(
-    email: string,
-    rules: SignupDomainRules = { allowed: envs.AUTH_SIGNUP_ALLOWED_DOMAINS, blocked: envs.AUTH_SIGNUP_BLOCKED_DOMAINS }
-): boolean {
+export function isSignupDomainAllowed(email: string, allowedDomains: readonly string[] = envs.AUTH_SIGNUP_ALLOWED_DOMAINS): boolean {
+    if (allowedDomains.length === 0) {
+        return true;
+    }
     const at = email.lastIndexOf('@');
     if (at === -1) {
         return false;
@@ -22,8 +16,5 @@ export function isSignupDomainAllowed(
         .slice(at + 1)
         .trim()
         .toLowerCase();
-    if (rules.blocked.includes(domain)) {
-        return false;
-    }
-    return rules.allowed.length === 0 || rules.allowed.includes(domain);
+    return allowedDomains.includes(domain);
 }
