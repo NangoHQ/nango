@@ -1327,6 +1327,7 @@ export class ConnectionService {
      * If you want the raw list, use something else
      */
     public async listConnections({
+        accountId,
         environmentId,
         connectionId,
         integrationIds,
@@ -1338,6 +1339,7 @@ export class ConnectionService {
         limit = 1000,
         page = 0
     }: {
+        accountId: number;
         environmentId: number;
         connectionId?: string | undefined;
         integrationIds?: string[] | undefined;
@@ -1374,7 +1376,6 @@ export class ConnectionService {
                 }
 
                 if (endUserId) {
-                    const accountId = db.knex.select('account_id').from('_nango_environments').where('id', environmentId);
                     // The end_users index leads with account_id, environment_id; ANY(ARRAY()) keeps both in its condition, IN (subquery) doesn't.
                     // Any of the account's environments: copyConnections keeps the dev environment's end user.
                     subQuery.whereIn(

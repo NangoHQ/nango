@@ -502,6 +502,7 @@ describe('Connection service integration tests', () => {
             const notion = await createConnectionSeed({ env, provider: 'notion' });
 
             const dbConnections = await connectionService.listConnections({
+                accountId: env.account_id,
                 environmentId: env.id
             });
 
@@ -521,6 +522,7 @@ describe('Connection service integration tests', () => {
             await createConnectionSeed({ env, provider: 'notion' });
 
             const dbConnections = await connectionService.listConnections({
+                accountId: env.account_id,
                 environmentId: env.id,
                 limit: 2,
                 page: 1
@@ -539,6 +541,7 @@ describe('Connection service integration tests', () => {
             await createConnectionSeed({ env, provider: 'notion' });
 
             const dbConnections = await connectionService.listConnections({
+                accountId: env.account_id,
                 environmentId: env.id,
                 integrationIds: ['google']
             });
@@ -556,6 +559,7 @@ describe('Connection service integration tests', () => {
             await createConnectionSeed({ env, provider: 'notion' });
 
             const dbConnections = await connectionService.listConnections({
+                accountId: env.account_id,
                 environmentId: env.id,
                 connectionId: notion.connection_id
             });
@@ -573,6 +577,7 @@ describe('Connection service integration tests', () => {
             await createConnectionSeed({ env, provider: 'notion' });
 
             const dbConnections = await connectionService.listConnections({
+                accountId: env.account_id,
                 environmentId: env.id,
                 search: notion.connection_id
             });
@@ -599,26 +604,36 @@ describe('Connection service integration tests', () => {
             await createConnectionSeed({ env: otherEnv, provider: 'notion', endUser: copiedEndUser });
             const copied = await createConnectionSeed({ env, provider: 'notion', endUser: copiedEndUser });
 
-            const byCopiedEndUser = await connectionService.listConnections({ environmentId: env.id, endUserId: copiedEndUser.endUserId });
+            const byCopiedEndUser = await connectionService.listConnections({
+                accountId: env.account_id,
+                environmentId: env.id,
+                endUserId: copiedEndUser.endUserId
+            });
             expect(byCopiedEndUser.map((c) => c.connection.connection_id)).toEqual([copied.connection_id]);
 
-            const byEndUser = await connectionService.listConnections({ environmentId: env.id, endUserId: endUser.endUserId });
+            const byEndUser = await connectionService.listConnections({ accountId: env.account_id, environmentId: env.id, endUserId: endUser.endUserId });
             expect(byEndUser.map((c) => c.connection.connection_id)).toEqual([second.connection_id, first.connection_id]);
             expect(byEndUser[0]?.end_user?.end_user_id).toBe(endUser.endUserId);
 
             const organizationId = endUser.organization?.organizationId;
             expect(organizationId).toBeDefined();
             const withOrganization = await connectionService.listConnections({
+                accountId: env.account_id,
                 environmentId: env.id,
                 endUserId: endUser.endUserId,
                 endUserOrganizationId: organizationId
             });
             expect(withOrganization.map((c) => c.connection.connection_id)).toEqual([second.connection_id, first.connection_id]);
 
-            const withSearch = await connectionService.listConnections({ environmentId: env.id, endUserId: endUser.endUserId, search: first.connection_id });
+            const withSearch = await connectionService.listConnections({
+                accountId: env.account_id,
+                environmentId: env.id,
+                endUserId: endUser.endUserId,
+                search: first.connection_id
+            });
             expect(withSearch.map((c) => c.connection.connection_id)).toEqual([first.connection_id]);
 
-            const unknown = await connectionService.listConnections({ environmentId: env.id, endUserId: 'unknown' });
+            const unknown = await connectionService.listConnections({ accountId: env.account_id, environmentId: env.id, endUserId: 'unknown' });
             expect(unknown).toEqual([]);
         });
 
@@ -638,6 +653,7 @@ describe('Connection service integration tests', () => {
             await createConnectionSeed({ env, provider: 'notion' });
 
             const dbConnections = await connectionService.listConnections({
+                accountId: env.account_id,
                 environmentId: env.id,
                 withError: true
             });
@@ -656,6 +672,7 @@ describe('Connection service integration tests', () => {
             await createConnectionSeed({ env, provider: 'notion', tags: {} });
 
             const dbConnections = await connectionService.listConnections({
+                accountId: env.account_id,
                 environmentId: env.id,
                 tags: { team: 'backend' }
             });
@@ -680,6 +697,7 @@ describe('Connection service integration tests', () => {
             const notionOK = await createConnectionSeed({ env, provider: 'notion' });
 
             const dbConnections = await connectionService.listConnections({
+                accountId: env.account_id,
                 environmentId: env.id,
                 withError: false
             });
@@ -713,6 +731,7 @@ describe('Connection service integration tests', () => {
             // Get a single page with limit 5 and withError=true
             // This should return all 5 errored connections, not just the first 5 connections
             const page = await connectionService.listConnections({
+                accountId: env.account_id,
                 environmentId: env.id,
                 withError: true,
                 limit: 5,
