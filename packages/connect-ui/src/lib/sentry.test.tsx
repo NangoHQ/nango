@@ -82,6 +82,7 @@ describe('Sentry reporting from the error screen', () => {
         expect(probe?.category).toBe('fetch');
         expect(probe?.data?.['url']).toBe('/sentry-probe');
         expect(event?.user).toBeUndefined();
+        expect(event?.sdk?.settings).toEqual({ infer_ip: 'never' });
         expect(event?.extra).toBeUndefined();
         expectNothingSecret();
     });

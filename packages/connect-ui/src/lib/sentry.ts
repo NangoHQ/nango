@@ -157,7 +157,10 @@ export function initSentry(options: Pick<BrowserOptions, 'dsn' | 'environment' |
         ...options,
         // BrowserSession sends a session envelope on every page load, errors or not.
         integrations: (defaults) => defaults.filter((integration) => integration.name !== 'BrowserSession'),
-        sendDefaultPii: false,
+        // Every category defaults to on, so each one this app could send is listed as off.
+        dataCollection: { userInfo: false, cookies: false, httpHeaders: false, httpBodies: [], urlQueryParams: false },
+        // classifyFailure matches the browser's exact fetch error text, so the SDK must leave error.message alone.
+        enhanceFetchErrorMessages: 'report-only',
         maxBreadcrumbs: 30,
         beforeBreadcrumb: filterBreadcrumb,
         beforeSend: scrubEvent
