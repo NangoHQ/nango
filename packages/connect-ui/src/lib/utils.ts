@@ -60,6 +60,11 @@ export function getAllowedCallbackOrigin(apiURL: string): string | null {
     }
 }
 
+// Other scripts on the host page can post strings or other primitives to this window.
+export function hasMessageType(data: unknown): data is { type: unknown } {
+    return typeof data === 'object' && data !== null && 'type' in data;
+}
+
 // crypto.randomUUID is missing before Safari 15.4 and Chrome 92, and outside secure contexts.
 export function randomUUID(): string {
     if (typeof crypto.randomUUID === 'function') {
