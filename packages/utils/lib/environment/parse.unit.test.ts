@@ -579,10 +579,27 @@ describe('parse', () => {
         ]);
     });
 
-    it('should throw on an email address in AUTH_SIGNUP_ALLOWED_DOMAINS', () => {
+    it('should treat a blank AUTH_SIGNUP_ALLOWED_DOMAINS as unset', () => {
+        expect(parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_DOMAINS: '  ' }).AUTH_SIGNUP_ALLOWED_DOMAINS).toEqual([]);
+    });
+
+    it.each(['admin@example.com', 'https://example.com', '*.example.com', '.example.com', 'example.com.', 'example..com', 'localhost', 'exa mple.com'])(
+        'should throw on %s in AUTH_SIGNUP_ALLOWED_DOMAINS',
+        (value) => {
+            expect(() => {
+                parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_DOMAINS: value });
+            }).toThrow(/Invalid domain in AUTH_SIGNUP_ALLOWED_DOMAINS/);
+        }
+    );
+
+    it('should throw on an AUTH_SIGNUP_ALLOWED_DOMAINS with only separators, rather than allow every domain', () => {
         expect(() => {
-            parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_DOMAINS: 'admin@example.com' });
-        }).toThrow(/Invalid domain in AUTH_SIGNUP_ALLOWED_DOMAINS/);
+            parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_DOMAINS: ', ,' });
+        }).toThrow(/AUTH_SIGNUP_ALLOWED_DOMAINS must include at least one domain/);
+    });
+
+    it('should accept an internationalized domain', () => {
+        expect(parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_DOMAINS: 'bücher.example' }).AUTH_SIGNUP_ALLOWED_DOMAINS).toEqual(['bücher.example']);
     });
 
     it('should default RUNNER_EGRESS_NANGO_PORTS to 80', () => {

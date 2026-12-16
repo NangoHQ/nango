@@ -241,7 +241,7 @@ export async function finalizeManagedAuthentication({
             let signupError: 'disposable_email' | 'signup_domain_not_allowed' | null = null;
             if (isDisposableEmail(authorizedUser.email)) {
                 signupError = 'disposable_email';
-            } else if (!isSignupDomainAllowed(authorizedUser.email, envs.AUTH_SIGNUP_ALLOWED_DOMAINS)) {
+            } else if (!isSignupDomainAllowed(authorizedUser.email)) {
                 signupError = 'signup_domain_not_allowed';
             }
             if (signupError) {

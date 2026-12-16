@@ -63,8 +63,8 @@ export const signup = asyncWrapper<PostSignup>(async (req, res) => {
     }
 
     // Also before the user lookup, so it can't be used to check whether an outside address has an account.
-    if (!token && envs.AUTH_ALLOW_SIGNUP && !isSignupDomainAllowed(email, envs.AUTH_SIGNUP_ALLOWED_DOMAINS)) {
-        res.status(403).send({ error: { code: 'signup_domain_not_allowed', message: signupDomainNotAllowedMessage } });
+    if (!token && envs.AUTH_ALLOW_SIGNUP && !isSignupDomainAllowed(email)) {
+        res.status(400).send({ error: { code: 'signup_domain_not_allowed', message: signupDomainNotAllowedMessage } });
         return;
     }
 

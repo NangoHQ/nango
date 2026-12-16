@@ -118,23 +118,35 @@ const auditTrailDataPlaneScopesSchema = z
         return [...scopes];
     });
 
-// A comma-separated list of email domains, lowercased. Unset or empty gives an empty list.
+// Labels separated by dots, at least two, none empty: what can follow the @ in an email address.
+const EMAIL_DOMAIN = /^[\p{L}\p{N}-]+(\.[\p{L}\p{N}-]+)+$/u;
+
+// A comma-separated list of email domains, lowercased. Unset or blank gives an empty list.
+// Anything else must be valid domains: an allow list that parsed to nothing would let every domain in.
 function emailDomainListSchema(name: string) {
     return z
         .string()
         .optional()
         .transform((s, ctx): string[] => {
+            const value = s?.trim() ?? '';
+            if (value === '') {
+                return [];
+            }
             const domains = new Set<string>();
-            for (const part of (s ?? '').split(',')) {
+            for (const part of value.split(',')) {
                 const domain = part.trim().toLowerCase();
                 if (domain === '') {
                     continue;
                 }
-                if (domain.includes('@') || /\s/.test(domain)) {
+                if (!EMAIL_DOMAIN.test(domain)) {
                     ctx.addIssue(`Invalid domain in ${name}: ${part}`);
                     return z.NEVER;
                 }
                 domains.add(domain);
+            }
+            if (domains.size === 0) {
+                ctx.addIssue(`${name} must include at least one domain, or be left unset`);
+                return z.NEVER;
             }
             return [...domains];
         });
