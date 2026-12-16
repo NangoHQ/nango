@@ -86,11 +86,9 @@ export const AppAuthCreateForm: React.FC<{ provider: ApiProviderListItem; onSubm
                 ) : (
                     <Tooltip>
                         <TooltipTrigger asChild>
-                            <span>
-                                <NavigationTrigger value="template" disabled>
-                                    Nango-managed app
-                                </NavigationTrigger>
-                            </span>
+                            <NavigationTrigger value="template" disabled>
+                                Nango-managed app
+                            </NavigationTrigger>
                         </TooltipTrigger>
                         <TooltipContent side="bottom">Nango doesn&apos;t have a managed app for this API yet</TooltipContent>
                     </Tooltip>
