@@ -336,7 +336,7 @@ Only an email on one of these domains can create a team, with a password or with
 
 To keep particular domains out instead, list them in `AUTH_SIGNUP_BLOCKED_DOMAINS`. Nango already refuses signups from known disposable email providers; this refuses yours as well. It also matches exact domains and doesn't affect invitations, and a domain in both lists is blocked.
 
-Both take plain domains such as `example.com`, without `@`, `*.` or a scheme. The server refuses to start if either holds anything else, so a typo can't quietly open signup to everyone.
+Both take plain domains such as `example.com`, without `@`, `*.` or a scheme. Write an internationalized domain in its ASCII form (`xn--…`), as it appears in signup emails. The server refuses to start if either holds anything else, so a typo can't quietly open signup to everyone.
 
 ### Email
 

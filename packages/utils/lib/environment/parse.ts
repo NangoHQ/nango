@@ -118,8 +118,8 @@ const auditTrailDataPlaneScopesSchema = z
         return [...scopes];
     });
 
-// Labels separated by dots, at least two, none empty: what can follow the @ in an email address.
-const EMAIL_DOMAIN = /^[\p{L}\p{N}-]+(\.[\p{L}\p{N}-]+)+$/u;
+// The email check signup applies, so a listed domain is valid exactly when a signup email can use it.
+const signupEmailSchema = z.string().email();
 
 // A comma-separated list of email domains, lowercased. Unset or blank gives an empty list.
 // Anything else must be valid domains: an allow list that parsed to nothing would let every domain in.
@@ -138,7 +138,7 @@ function emailDomainListSchema(name: string) {
                 if (domain === '') {
                     continue;
                 }
-                if (!EMAIL_DOMAIN.test(domain)) {
+                if (!signupEmailSchema.safeParse(`user@${domain}`).success) {
                     ctx.addIssue(`Invalid domain in ${name}: ${part}`);
                     return z.NEVER;
                 }

@@ -583,14 +583,24 @@ describe('parse', () => {
         expect(parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_DOMAINS: '  ' }).AUTH_SIGNUP_ALLOWED_DOMAINS).toEqual([]);
     });
 
-    it.each(['admin@example.com', 'https://example.com', '*.example.com', '.example.com', 'example.com.', 'example..com', 'localhost', 'exa mple.com'])(
-        'should throw on %s in AUTH_SIGNUP_ALLOWED_DOMAINS',
-        (value) => {
-            expect(() => {
-                parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_DOMAINS: value });
-            }).toThrow(/Invalid domain in AUTH_SIGNUP_ALLOWED_DOMAINS/);
-        }
-    );
+    // Each is a domain no signup email can have, so listing it could never match.
+    it.each([
+        'admin@example.com',
+        'https://example.com',
+        '*.example.com',
+        '.example.com',
+        'example.com.',
+        'example..com',
+        '-example.com',
+        'localhost',
+        '1.2.3.4',
+        'exa mple.com',
+        'bücher.example'
+    ])('should throw on %s in AUTH_SIGNUP_ALLOWED_DOMAINS', (value) => {
+        expect(() => {
+            parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_DOMAINS: value });
+        }).toThrow(/Invalid domain in AUTH_SIGNUP_ALLOWED_DOMAINS/);
+    });
 
     it('should throw on an AUTH_SIGNUP_ALLOWED_DOMAINS with only separators, rather than allow every domain', () => {
         expect(() => {
@@ -598,8 +608,8 @@ describe('parse', () => {
         }).toThrow(/AUTH_SIGNUP_ALLOWED_DOMAINS must include at least one domain/);
     });
 
-    it('should accept an internationalized domain', () => {
-        expect(parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_DOMAINS: 'bücher.example' }).AUTH_SIGNUP_ALLOWED_DOMAINS).toEqual(['bücher.example']);
+    it('should accept an internationalized domain in its ASCII (punycode) form, as signup emails use it', () => {
+        expect(parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_DOMAINS: 'xn--bcher-kva.example' }).AUTH_SIGNUP_ALLOWED_DOMAINS).toEqual(['xn--bcher-kva.example']);
     });
 
     it('should default RUNNER_EGRESS_NANGO_PORTS to 80', () => {
