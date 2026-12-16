@@ -1373,13 +1373,21 @@ export class ConnectionService {
                     subQuery.whereRaw('_nango_connections.tags @> ?::jsonb', [JSON.stringify(tags)]);
                 }
 
-                // Filter by end user criteria or search
-                if (endUserId || endUserOrganizationId || search) {
-                    subQuery.leftJoin('end_users', 'end_users.id', '_nango_connections.end_user_id');
+                if (endUserId) {
+                    // account_id leads the only end_users index on end_user_id, so it must be in the filter.
+                    subQuery.whereIn(
+                        '_nango_connections.end_user_id',
+                        db.knex
+                            .select('end_users.id')
+                            .from('end_users')
+                            .where('end_users.account_id', db.knex.select('account_id').from('_nango_environments').where('id', environmentId))
+                            .where('end_users.environment_id', environmentId)
+                            .where('end_users.end_user_id', endUserId)
+                    );
+                }
 
-                    if (endUserId) {
-                        subQuery.where('end_users.end_user_id', endUserId);
-                    }
+                if (endUserOrganizationId || search) {
+                    subQuery.leftJoin('end_users', 'end_users.id', '_nango_connections.end_user_id');
 
                     if (endUserOrganizationId) {
                         subQuery.where('end_users.organization_id', endUserOrganizationId);

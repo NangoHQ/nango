@@ -4,6 +4,7 @@ import db, { multipleMigrations } from '@nangohq/database';
 
 import { createConfigSeed, createConfigSeeds, createPreprovisionedProviderConfigSeed } from '../seeders/config.seeder.js';
 import { createConnectionSeed, createConnectionSeeds, getTestConnection } from '../seeders/connection.seeder.js';
+import { createEndUser } from '../seeders/endUser.seeder.js';
 import { createEnvironmentSeed } from '../seeders/environment.seeder.js';
 import { seedAccountEnvAndUser } from '../seeders/global.seeder.js';
 import { createSyncSeeds } from '../seeders/sync.seeder.js';
@@ -578,6 +579,44 @@ describe('Connection service integration tests', () => {
 
             const connectionIds = dbConnections.map((c) => c.connection.connection_id);
             expect(connectionIds).toEqual([notion.connection_id]);
+        });
+
+        it('should filter connections by end user', async () => {
+            const { account, env } = await seedAccountEnvAndUser();
+            const otherEnv = await createEnvironmentSeed(account.id);
+
+            await createConfigSeed(env, 'notion', 'notion');
+            await createConfigSeed(otherEnv, 'notion', 'notion');
+
+            const endUser = await createEndUser({ account, environment: env });
+            const otherEndUser = await createEndUser({ account, environment: env });
+            const sameIdOtherEnv = await createEndUser({ account, environment: otherEnv });
+            await db.knex('end_users').where('id', sameIdOtherEnv.id).update({ end_user_id: endUser.endUserId });
+
+            const first = await createConnectionSeed({ env, provider: 'notion', endUser });
+            const second = await createConnectionSeed({ env, provider: 'notion', endUser });
+            await createConnectionSeed({ env, provider: 'notion', endUser: otherEndUser });
+            await createConnectionSeed({ env, provider: 'notion' });
+            await createConnectionSeed({ env: otherEnv, provider: 'notion', endUser: sameIdOtherEnv });
+
+            const byEndUser = await connectionService.listConnections({ environmentId: env.id, endUserId: endUser.endUserId });
+            expect(byEndUser.map((c) => c.connection.connection_id)).toEqual([second.connection_id, first.connection_id]);
+            expect(byEndUser[0]?.end_user?.end_user_id).toBe(endUser.endUserId);
+
+            const organizationId = endUser.organization?.organizationId;
+            expect(organizationId).toBeDefined();
+            const withOrganization = await connectionService.listConnections({
+                environmentId: env.id,
+                endUserId: endUser.endUserId,
+                endUserOrganizationId: organizationId
+            });
+            expect(withOrganization.map((c) => c.connection.connection_id)).toEqual([second.connection_id, first.connection_id]);
+
+            const withSearch = await connectionService.listConnections({ environmentId: env.id, endUserId: endUser.endUserId, search: first.connection_id });
+            expect(withSearch.map((c) => c.connection.connection_id)).toEqual([first.connection_id]);
+
+            const unknown = await connectionService.listConnections({ environmentId: env.id, endUserId: 'unknown' });
+            expect(unknown).toEqual([]);
         });
 
         it('should return connections with errors', async () => {
