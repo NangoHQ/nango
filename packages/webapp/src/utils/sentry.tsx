@@ -68,6 +68,8 @@ Sentry.init({
     ],
     tracePropagationTargets: [/^https:\/\/api.nango\.dev/],
     tracesSampleRate: 0.1,
+    // beforeSendTransaction, which redacts auth tokens, only runs with static traces.
+    traceLifecycle: 'static',
     maxBreadcrumbs: 50,
     // Every category defaults to on. Sentry derives the browser and OS from User-Agent, so that header stays.
     dataCollection: {
