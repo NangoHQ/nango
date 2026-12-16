@@ -9,6 +9,7 @@ import {
     canonicalStyle,
     canonicalVariable,
     describeDiff,
+    figmaTextCase,
     hashOf,
     parseColor,
     parseCssShadows,
@@ -127,6 +128,12 @@ describe('buildDesiredState', () => {
     it('builds text styles bound to the typography variables', () => {
         const text = desired.styles.find((s) => s.name === 'text/md');
         expect(text).toMatchObject({ lineHeightPercent: 150, fontSize: { value: 14, alias: 'typography/fontSize/md' } });
+    });
+
+    it('maps textCase to the Figma text case, ORIGINAL when unset', () => {
+        expect(desired.styles.find((s) => s.name === 'text/md').textCase).toBe('ORIGINAL');
+        expect(figmaTextCase('uppercase')).toBe('UPPER');
+        expect(() => figmaTextCase('small-caps')).toThrow('Unsupported textCase: small-caps');
     });
 
     it('reports a token missing from one theme', () => {

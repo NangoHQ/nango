@@ -215,7 +215,7 @@ export function buildPrimitivesThemeBlock(tokens) {
 
 /**
  * Generate a CSS class for each composite typography token.
- * Each class sets font-family, font-size, font-weight, line-height, and letter-spacing.
+ * Each class sets font-family, font-size, font-weight, line-height, letter-spacing and, when given, text-transform.
  * Class names follow the pattern: .type-{token-name}, e.g. .type-heading-lg
  */
 export function buildTypographyBlock(tokens) {
@@ -227,13 +227,14 @@ export function buildTypographyBlock(tokens) {
             const value = t.$value ?? t.value;
             if (!value || typeof value !== 'object') return null;
 
-            const { fontFamily, fontWeight, fontSize, lineHeight, letterSpacing } = value;
+            const { fontFamily, fontWeight, fontSize, lineHeight, letterSpacing, textCase } = value;
             const props = [
                 fontFamily && `    font-family: ${fontFamily};`,
                 fontSize && `    font-size: ${fontSize};`,
                 fontWeight && `    font-weight: ${fontWeight};`,
                 lineHeight && `    line-height: ${lineHeight};`,
-                letterSpacing != null && `    letter-spacing: ${letterSpacing};`
+                letterSpacing != null && `    letter-spacing: ${letterSpacing};`,
+                textCase && textCase !== 'none' && `    text-transform: ${textCase};`
             ]
                 .filter(Boolean)
                 .join('\n');
