@@ -81,6 +81,7 @@ export const EnvironmentAccessSelect: React.FC<{
             options={options}
             selected={selected}
             onSelectedChange={onSelectedChange}
+            onClearAll={() => onChange([])}
             reorderOnSelect={false}
             loading={!environments}
             disabled={disabled || !environments}

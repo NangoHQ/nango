@@ -77,4 +77,19 @@ describe('EnvironmentAccessSelect', () => {
         act(() => option('All production environments').click());
         expect(onChange).toHaveBeenCalledWith('production');
     });
+
+    it('names the trigger after the field and its value', () => {
+        act(() => root.render(<EnvironmentAccessSelect role="environment_viewer" value={[2]} onChange={vi.fn()} />));
+        expect(container.querySelector('button')?.getAttribute('aria-label')).toBe('Environments: dev');
+    });
+
+    it('clears every environment', async () => {
+        const onChange = await openWith([1, 2]);
+        const clear = Array.from(document.body.querySelectorAll('button')).find((el) => el.textContent?.trim() === 'Clear all');
+        if (!clear) {
+            throw new Error('Clear all not found');
+        }
+        act(() => clear.click());
+        expect(onChange).toHaveBeenCalledWith([]);
+    });
 });
