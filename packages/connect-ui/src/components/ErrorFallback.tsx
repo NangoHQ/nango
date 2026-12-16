@@ -3,6 +3,7 @@ import { useMount } from 'react-use';
 
 import { APIError } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
+import { reportFailure } from '@/lib/sentry';
 import { telemetry } from '@/lib/telemetry';
 import { Screen } from './Screen';
 import { IconTile } from './Tile';
@@ -16,6 +17,7 @@ export const ErrorFallback: React.FC<{ error?: unknown }> = ({ error }) => {
     useMount(() => {
         if (!expired) {
             telemetry('view:unknown_error');
+            reportFailure(error);
         }
     });
 
