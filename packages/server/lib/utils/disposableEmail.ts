@@ -4,6 +4,7 @@ const blocklist = disposableEmailBlocklistSet();
 blocklist.add('maxxspace.com');
 blocklist.add('euploading.com');
 blocklist.add('uqu.me');
+blocklist.add('ethereal.email');
 
 export function isDisposableEmail(email: string): boolean {
     const domain = email.split('@').pop()?.trim().toLowerCase();
