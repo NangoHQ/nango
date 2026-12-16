@@ -112,7 +112,7 @@ export const GettingStarted: React.FC = () => {
                     ]}
                 />
                 <div className="shrink-0 w-[300px] flex flex-col gap-2.5">
-                    <h4 className="text-s leading-5 text-text-secondary uppercase">DISCOVER THE NANGO PLATFORM</h4>
+                    <h4 className="type-label-caps text-text-secondary">DISCOVER THE NANGO PLATFORM</h4>
 
                     <div className="flex flex-col gap-5">
                         <DocCard
