@@ -128,6 +128,13 @@ export function buildFlags(client: FeatureFlagsClient) {
             return client.isEnabled('v1-passthrough', { targetingKey: accountUuid, accountUuid }, true);
         },
         /**
+         * Whether this account can still create connections with its deprecated public key.
+         * Deprecation: default `true`; on cloud, Unleash turns it off per account.
+         */
+        isPublicKeyConnectionAllowed(accountUuid: string) {
+            return client.isEnabled('allow-public-key-connection', { targetingKey: accountUuid, accountUuid }, true);
+        },
+        /**
          * Whether the legacy Connection MCP server is available for this account.
          */
         isConnectionMcpEnabled(accountUuid: string) {
@@ -139,6 +146,13 @@ export function buildFlags(client: FeatureFlagsClient) {
          */
         isGithubAppConnectionCredentialsEnabled() {
             return client.isEnabled('github-app-connection-credentials', {}, false);
+        },
+        /**
+         * Whether writes also go to the ClickHouse cluster named by `CLICKHOUSE_MIRROR_URL`. Global. Default `true`;
+         * turning it off is the kill switch, no deploy needed.
+         */
+        isClickhouseMirrorEnabled() {
+            return client.isEnabled('clickhouse-mirror-writes', {}, true);
         }
     };
 }

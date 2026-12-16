@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 
+import { useFocusMainOnNavigation } from '../../hooks/useFocusMainOnNavigation';
 import { useMeta } from '../../hooks/useMeta';
 import { usePermissions } from '../../hooks/usePermissions';
 import { useUser } from '../../hooks/useUser';
@@ -18,6 +19,7 @@ export const PrivateRoute: React.FC = () => {
     const [ready, setReady] = useState(false);
     const { can } = usePermissions();
     const location = useLocation();
+    useFocusMainOnNavigation();
 
     const env = useStore((state) => state.env);
     const setStoredEnvs = useStore((state) => state.setEnvs);

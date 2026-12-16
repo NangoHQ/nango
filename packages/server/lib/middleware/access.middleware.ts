@@ -3,6 +3,7 @@ import path from 'node:path';
 import tracer from 'dd-trace';
 
 import db from '@nangohq/database';
+import { getFlags } from '@nangohq/feature-flags';
 import { jwtHeaderAlg } from '@nangohq/internal-auth';
 import { accountService, environmentService, errorManager, ErrorSourceEnum, getPlan, isSandboxApiKey, LogActionEnum, userService } from '@nangohq/shared';
 import {
@@ -611,7 +612,10 @@ export class AccessMiddleware {
                     return;
                 }
 
-                if (result.value.account.created_at > envs.PUBLIC_AUTHENTICATION_DEPRECATION_DATE) {
+                if (
+                    result.value.account.created_at > envs.PUBLIC_AUTHENTICATION_DEPRECATION_DATE ||
+                    !(await getFlags().isPublicKeyConnectionAllowed(result.value.account.uuid))
+                ) {
                     res.status(401).send({
                         error: {
                             code: 'deprecated_authentication',

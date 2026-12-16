@@ -9,6 +9,7 @@ import type { ApiBillingUsageMetric, UsageMetric } from '@nangohq/types';
 export interface UsageTableRow {
     metric: UsageMetric;
     label: string;
+    isNew?: boolean;
     charge?: UsageRowCharge;
     currentPlanCharge?: UsageRowCharge;
     usage: number;
@@ -109,6 +110,7 @@ export const UsageTable: React.FC<UsageTableProps> = ({
                     key={row.metric}
                     metric={row.metric}
                     label={row.label}
+                    isNew={row.isNew}
                     usage={row.usage}
                     limit={row.limit}
                     capsLoading={row.capsLoading}

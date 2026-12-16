@@ -6,13 +6,14 @@ import multer from 'multer';
 
 import { connectUrl, flagEnforceCLIVersion, metrics } from '@nangohq/utils';
 
-import { can, resolveEnvironment } from './authz/middleware.js';
+import { can, resolveEnvironment, resolveEnvironmentFromPath } from './authz/middleware.js';
 import { getAsyncActionResult } from './controllers/action/getAsyncActionResult.js';
 import { postPublicTriggerAction } from './controllers/action/postTriggerAction.js';
 import { deleteAgentSession } from './controllers/agent/deleteSession.js';
 import { getAgentSessionTools } from './controllers/agent/getTools.js';
 import { getAgentSessionMcp, postAgentSessionMcp } from './controllers/agent/mcp/sessionMcp.js';
 import { postAgentSessions } from './controllers/agent/postSessions.js';
+import { postAgentSignup } from './controllers/agentSignup/postAgentSignup.js';
 import appAuthController from './controllers/appAuth.controller.js';
 import { postPublicApiKeyAuthorization } from './controllers/auth/postApiKey.js';
 import { postPublicAwsSigV4Authorization } from './controllers/auth/postAwsSigV4.js';
@@ -109,6 +110,7 @@ import { postWebhook } from './controllers/webhook/environmentUuid/postWebhook.j
 import { envs } from './env.js';
 import { acceptLanguageMiddleware } from './middleware/accept-language.middleware.js';
 import authMiddleware from './middleware/access.middleware.js';
+import { agentSignupEnabled, agentSignupRateLimit } from './middleware/agentSignup.middleware.js';
 import {
     auditConnectionCreated,
     auditDeprecatedProviderConfigCredentialsRead,
@@ -207,7 +209,7 @@ function trackDeprecatedPublicEndpoint(endpoint: string, isInternal?: (req: Requ
         if (environment) {
             metrics.increment(metrics.Types.DEPRECATED_PUBLIC_ENDPOINT_USED, 1, {
                 accountId: account.id,
-                environmentId: environment.id,
+                environmentId: metrics.alwaysSend(environment.id),
                 endpoint,
                 source: getRequestSource(req),
                 ...(isInternal && { internal: isInternal(req) ? 'true' : 'false' })
@@ -285,6 +287,7 @@ publicAPI
     .route('/oauth/callback')
     .get(cookieParser(), auditConnectionCreated, trackConnectionAuthorize('OAUTH2'), oauthController.oauthCallback.bind(oauthController));
 publicAPI.route('/oauth/client-metadata/:environmentUuid/:providerConfigKey').get(getClientMetadata);
+publicAPI.route('/agent-signup').post(agentSignupEnabled, jsonContentTypeMiddleware, agentSignupRateLimit, postAgentSignup);
 publicAPI.route('/app-auth/connect').get(auditConnectionCreated, appAuthController.connect.bind(appAuthController));
 
 publicAPI.use('/oauth', jsonContentTypeMiddleware);
@@ -357,7 +360,15 @@ publicAPI.use('/environments', jsonContentTypeMiddleware);
 publicAPI.route('/environments').get(apiAuth, can('account:environments:list'), getPublicEnvironments);
 publicAPI.route('/environments/:environmentUuid').get(apiAuth, auditPublicEnvironmentCredentialsRead, can('account:environments:read'), getPublicEnvironment);
 publicAPI.route('/environments').post(apiAuth, auditPublicEnvironmentCreated, can('account:environments:create'), postPublicEnvironment);
-publicAPI.route('/environments/:environmentUuid').patch(apiAuth, auditPublicEnvironmentUpdated, can('account:environments:update'), patchPublicEnvironment);
+publicAPI
+    .route('/environments/:environmentUuid')
+    .patch(
+        apiAuth,
+        auditPublicEnvironmentUpdated,
+        resolveEnvironmentFromPath,
+        can('account:environments:update', 'environment:settings:update'),
+        patchPublicEnvironment
+    );
 publicAPI.route('/environments/:environmentUuid').delete(apiAuth, auditPublicEnvironmentDeleted, can('account:environments:delete'), deletePublicEnvironment);
 publicAPI
     .route('/environments/:environmentUuid/api-keys')

@@ -4,7 +4,6 @@ import { Search } from 'lucide-react';
 import { parseAsString, useQueryState } from 'nuqs';
 import { useEffect, useMemo, useRef } from 'react';
 import { Helmet } from 'react-helmet';
-import { useNavigate } from 'react-router-dom';
 
 import { CopyButton, InputGroup, InputGroupAddon, InputGroupInput, LinkButton } from '@nangohq/design-system';
 
@@ -24,8 +23,6 @@ import { track } from '@/utils/analytics';
 import { AuthBadge } from './components/AuthBadge';
 
 export const IntegrationsList = () => {
-    const navigate = useNavigate();
-
     const env = useStore((state) => state.env);
     const { data, isPending, error } = useListIntegrations(env);
     const [search, setSearch] = useSearchQueryState();
@@ -192,14 +189,11 @@ export const IntegrationsList = () => {
                     </TableHeader>
                     <TableBody>
                         {integrations.map((integration) => (
-                            <TableRow
-                                key={integration.unique_key}
-                                className="h-14 cursor-pointer"
-                                onClick={() => {
-                                    navigate(`/${env}/integrations/${integration.unique_key}`);
-                                }}
-                            >
-                                <TableCell className="text-text-strong text-body-small-semi">
+                            <TableRow key={integration.unique_key} className="h-14" href={`/${env}/integrations/${integration.unique_key}`}>
+                                <TableCell
+                                    className="text-text-strong text-body-small-semi"
+                                    rowLinkLabel={`${integration.display_name || integration.meta.displayName}, ${integration.unique_key}`}
+                                >
                                     <div className="flex gap-1.5 items-center">
                                         <IntegrationLogo provider={integration.provider} />
                                         {integration.display_name || integration.meta.displayName}

@@ -784,6 +784,11 @@ describe('createManagementMcpServer', () => {
             const scopedTools = withoutUnscopedTools(result.tools);
 
             expect(scopedTools.map((tool) => tool.name)).toStrictEqual(['actions_trigger', 'tools_call']);
+            for (const tool of scopedTools) {
+                expect(tool.inputSchema.properties?.['input']).toMatchObject({
+                    description: expect.stringContaining('Pass objects and arrays directly as JSON')
+                });
+            }
         } finally {
             await client.close();
             await server.close();
