@@ -561,6 +561,30 @@ describe('parse', () => {
         }).toThrow(/invalid Kubernetes label value/);
     });
 
+    it('should default AUTH_SIGNUP_ALLOWED_DOMAINS to every domain', () => {
+        const res = parseEnvs(ENVS, {});
+        expect(res.AUTH_SIGNUP_ALLOWED_DOMAINS).toEqual([]);
+    });
+
+    it('should parse a comma-separated AUTH_SIGNUP_ALLOWED_DOMAINS list', () => {
+        const res = parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_DOMAINS: ' Example.com, example.org,,example.com ' });
+        expect(res.AUTH_SIGNUP_ALLOWED_DOMAINS).toEqual(['example.com', 'example.org']);
+    });
+
+    it('should parse AUTH_SIGNUP_BLOCKED_DOMAINS, defaulting to none', () => {
+        expect(parseEnvs(ENVS, {}).AUTH_SIGNUP_BLOCKED_DOMAINS).toEqual([]);
+        expect(parseEnvs(ENVS, { AUTH_SIGNUP_BLOCKED_DOMAINS: 'Spam.example, junk.example' }).AUTH_SIGNUP_BLOCKED_DOMAINS).toEqual([
+            'spam.example',
+            'junk.example'
+        ]);
+    });
+
+    it('should throw on an email address in AUTH_SIGNUP_ALLOWED_DOMAINS', () => {
+        expect(() => {
+            parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_DOMAINS: 'admin@example.com' });
+        }).toThrow(/Invalid domain in AUTH_SIGNUP_ALLOWED_DOMAINS/);
+    });
+
     it('should default RUNNER_EGRESS_NANGO_PORTS to 80', () => {
         const res = parseEnvs(ENVS, {});
         expect(res.RUNNER_EGRESS_NANGO_PORTS).toEqual([80]);

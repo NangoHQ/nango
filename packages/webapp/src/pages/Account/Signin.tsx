@@ -55,6 +55,9 @@ export const Signin: React.FC = () => {
         if (error === 'disposable_email') {
             return 'Please sign up with a permanent email address.';
         }
+        if (error === 'signup_domain_not_allowed') {
+            return 'Signup is not open to this email domain. Ask a team administrator to invite you.';
+        }
         if (error === 'session_expired') {
             return 'Your session has expired. Please sign in again.';
         }

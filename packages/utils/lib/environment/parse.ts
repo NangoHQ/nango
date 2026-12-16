@@ -118,6 +118,28 @@ const auditTrailDataPlaneScopesSchema = z
         return [...scopes];
     });
 
+// A comma-separated list of email domains, lowercased. Unset or empty gives an empty list.
+function emailDomainListSchema(name: string) {
+    return z
+        .string()
+        .optional()
+        .transform((s, ctx): string[] => {
+            const domains = new Set<string>();
+            for (const part of (s ?? '').split(',')) {
+                const domain = part.trim().toLowerCase();
+                if (domain === '') {
+                    continue;
+                }
+                if (domain.includes('@') || /\s/.test(domain)) {
+                    ctx.addIssue(`Invalid domain in ${name}: ${part}`);
+                    return z.NEVER;
+                }
+                domains.add(domain);
+            }
+            return [...domains];
+        });
+}
+
 const runnerEgressNangoPodSelectorSchema = z
     .string()
     .optional()
@@ -278,6 +300,10 @@ const ENVS_SHAPE = z.object({
     NANGO_DASHBOARD_PASSWORD: z.string().optional(),
     LOCAL_NANGO_USER_ID: z.coerce.number().int().nonnegative().optional(),
     AUTH_ALLOW_SIGNUP: z.stringbool().optional().default(true),
+    // Email domains that may create a team when AUTH_ALLOW_SIGNUP is on. Empty allows every domain. Invitations are not affected.
+    AUTH_SIGNUP_ALLOWED_DOMAINS: emailDomainListSchema('AUTH_SIGNUP_ALLOWED_DOMAINS'),
+    // Email domains that may not create a team, on top of the built-in list of disposable email providers. Invitations are not affected.
+    AUTH_SIGNUP_BLOCKED_DOMAINS: emailDomainListSchema('AUTH_SIGNUP_BLOCKED_DOMAINS'),
     DEFAULT_USER_ROLE: z.enum(roles).optional().default('administrator'),
     AUTH_SHADOW_CACHE_TTL_MS: z.coerce.number().int().positive().optional().default(60_000), // 1 minute
     // In-process cache of the persist auth context (persist internal-secret route).
