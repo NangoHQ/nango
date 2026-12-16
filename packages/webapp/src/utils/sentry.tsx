@@ -55,7 +55,9 @@ Sentry.init({
     enabled: !import.meta.env.DEV,
     environment: globalEnv.environment,
     ignoreErrors: sentryIgnoreErrors,
-    integrations: [
+    integrations: (defaults) => [
+        // CultureContext sends the user's timezone, which places them in a region.
+        ...defaults.filter((integration) => integration.name !== 'CultureContext'),
         Sentry.reactRouterV6BrowserTracingIntegration({
             useEffect,
             useLocation,
