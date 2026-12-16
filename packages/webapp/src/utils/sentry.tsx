@@ -79,7 +79,7 @@ Sentry.init({
         httpBodies: []
     },
     // sentryIgnoreErrors and existing issue grouping match the browser's exact fetch error text.
-    enhanceFetchErrorMessages: 'report-only',
+    enhanceFetchErrorMessages: false,
     beforeSend(event) {
         if (event.extra) {
             delete event.extra['__serialized__'];
