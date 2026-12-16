@@ -278,6 +278,10 @@ const ENVS_SHAPE = z.object({
     NANGO_DASHBOARD_PASSWORD: z.string().optional(),
     LOCAL_NANGO_USER_ID: z.coerce.number().int().nonnegative().optional(),
     AUTH_ALLOW_SIGNUP: z.stringbool().optional().default(true),
+    AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: z
+        .string()
+        .optional()
+        .transform((s) => (s ?? '').split(',').flatMap((part) => part.trim().toLowerCase() || [])),
     DEFAULT_USER_ROLE: z.enum(roles).optional().default('administrator'),
     AUTH_SHADOW_CACHE_TTL_MS: z.coerce.number().int().positive().optional().default(60_000), // 1 minute
     // In-process cache of the persist auth context (persist internal-secret route).
