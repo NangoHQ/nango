@@ -16331,6 +16331,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `contentdrips` | Contentdrips | API_KEY | [docs](https://nango.dev/docs/api-integrations/contentdrips.md) | [connect](https://nango.dev/docs/api-integrations/contentdrips/connect.md) |  | design, marketing |
 | `contentful` | Contentful | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/contentful.md) |  |  | dev-tools, design, cms |
 | `contentstack` | Contentstack | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/contentstack.md) |  |  | cms |
+| `context` | Context.dev | API_KEY | [docs](https://nango.dev/docs/api-integrations/context.md) | [connect](https://nango.dev/docs/api-integrations/context/connect.md) |  | search, dev-tools |
 | `control-d` | Control D | API_KEY | [docs](https://nango.dev/docs/api-integrations/control-d.md) | [connect](https://nango.dev/docs/api-integrations/control-d/connect.md) |  | other |
 | `conversion-tools` | Conversion Tools | API_KEY | [docs](https://nango.dev/docs/api-integrations/conversion-tools.md) | [connect](https://nango.dev/docs/api-integrations/conversion-tools/connect.md) |  | productivity |
 | `convertapi` | ConvertAPI | API_KEY | [docs](https://nango.dev/docs/api-integrations/convertapi.md) | [connect](https://nango.dev/docs/api-integrations/convertapi/connect.md) |  | productivity |
