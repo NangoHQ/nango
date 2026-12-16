@@ -226,9 +226,17 @@ describe('Task', () => {
         // expire the task in a transaction that holds the row lock until committed
         const expirer = await db.transaction();
         await expirer.from(tasks.TASKS_TABLE).where('id', t.id).update({ state: 'EXPIRED', terminated: true });
+        const expirerPid = (await expirer.raw<{ rows: { pid: number }[] }>('SELECT pg_backend_pid() AS pid')).rows[0]!.pid;
         // succeed reads STARTED, validates, then waits on the row lock
         const succeeding = tasks.transitionState(db, { taskId: t.id, newState: 'SUCCEEDED', output: true });
-        await new Promise((resolve) => void setTimeout(resolve, 200));
+        // only commit once the update is blocked by the expirer, so validation has already seen STARTED
+        for (;;) {
+            const blocked = await db.raw<{ rows: unknown[] }>('SELECT pid FROM pg_stat_activity WHERE ? = ANY(pg_blocking_pids(pid))', [expirerPid]);
+            if (blocked.rows.length > 0) {
+                break;
+            }
+            await new Promise((resolve) => void setTimeout(resolve, 10));
+        }
         await expirer.commit();
 
         expect((await succeeding).isErr()).toBe(true);

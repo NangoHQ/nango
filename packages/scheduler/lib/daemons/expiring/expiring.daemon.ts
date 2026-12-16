@@ -72,8 +72,13 @@ export class ExpiringDaemon extends SchedulerDaemon {
                 await setTimeout(1000); // wait for 1s to prevent retrying too quickly
             }
         });
+        // the batch is already committed: a failing callback must not skip the remaining tasks
         for (const task of expiredTasks) {
-            this.onExpiring(task);
+            try {
+                this.onExpiring(task);
+            } catch (err) {
+                logger.error(`Error in expiring callback for task '${task.id}': ${stringifyError(err)}`);
+            }
         }
     }
 }
