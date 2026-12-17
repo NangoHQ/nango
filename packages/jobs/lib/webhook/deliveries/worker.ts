@@ -9,7 +9,7 @@ import { deliverOnce, toWebhookId } from '@nangohq/webhooks';
 import type { LogContextOrigin } from '@nangohq/logs';
 import type { DBExternalWebhook, DBWebhookDelivery, WebhookDeliveryEventType } from '@nangohq/types';
 
-const QUEUE_STATS_INTERVAL_MS = 30_000;
+const QUEUE_STATS_INTERVAL_MS = 10_000;
 
 const EVENTS = {
     'connection.created': { action: 'connection_create', operation: 'creation' },
