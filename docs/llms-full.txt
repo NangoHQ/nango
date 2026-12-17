@@ -16912,6 +16912,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `linkly` | Linkly | API_KEY | [docs](https://nango.dev/docs/api-integrations/linkly.md) | [connect](https://nango.dev/docs/api-integrations/linkly/connect.md) |  | marketing |
 | `linktwin` | LinkTwin | API_KEY | [docs](https://nango.dev/docs/api-integrations/linktwin.md) | [connect](https://nango.dev/docs/api-integrations/linktwin/connect.md) |  | marketing |
 | `linkup` | Linkup | API_KEY | [docs](https://nango.dev/docs/api-integrations/linkup.md) | [connect](https://nango.dev/docs/api-integrations/linkup/connect.md) |  | search |
+| `linkup-mcp` | Linkup (MCP) | API_KEY | [docs](https://nango.dev/docs/api-integrations/linkup-mcp.md) | [connect](https://nango.dev/docs/api-integrations/linkup-mcp/connect.md) |  | search, mcp |
 | `listclean` | Listclean | API_KEY | [docs](https://nango.dev/docs/api-integrations/listclean.md) | [connect](https://nango.dev/docs/api-integrations/listclean/connect.md) |  | marketing |
 | `listmonk` | Listmonk | BASIC | [docs](https://nango.dev/docs/api-integrations/listmonk.md) |  |  | marketing |
 | `listrak` | Listrak | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/listrak.md) | [connect](https://nango.dev/docs/api-integrations/listrak/connect.md) |  | marketing |

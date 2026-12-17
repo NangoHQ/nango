@@ -1769,6 +1769,7 @@
               "api-integrations/linkly",
               "api-integrations/linktwin",
               "api-integrations/linkup",
+              "api-integrations/linkup-mcp",
               "api-integrations/listclean",
               "api-integrations/listmonk",
               "api-integrations/listrak",
