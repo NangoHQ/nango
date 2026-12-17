@@ -1576,6 +1576,7 @@ export class ConnectionService {
         environmentId,
         orchestrator,
         preDeletionHook,
+        onDeleted,
         slackService
     }: {
         connection: DBConnectionDecrypted;
@@ -1584,9 +1585,12 @@ export class ConnectionService {
         orchestrator: Orchestrator;
         slackService: SlackService;
         preDeletionHook: () => Promise<void>;
+        /** Runs in the transaction of the deletion. The deletion is rolled back when it throws. */
+        onDeleted?: ((trx: Knex, props: { deletedAt: Date }) => Promise<void>) | undefined;
     }): Promise<number> {
         await preDeletionHook();
 
+        const deletedAt = new Date();
         const del = await db.knex.transaction(async (trx) => {
             const deleted = await trx
                 .from(`_nango_connections`)
@@ -1596,9 +1600,11 @@ export class ConnectionService {
                     environment_id: environmentId,
                     deleted: false
                 })
-                .update({ deleted: true, deleted_at: new Date() });
+                .update({ deleted: true, deleted_at: deletedAt });
 
             if (deleted > 0) {
+                await onDeleted?.(trx, { deletedAt });
+
                 const functionsDeletion = await functionLifecycle.softDeleteInstancesForConnection(trx, { connection });
                 if (functionsDeletion.isErr()) {
                     throw functionsDeletion.error;

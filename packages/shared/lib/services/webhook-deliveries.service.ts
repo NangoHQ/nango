@@ -1,10 +1,55 @@
+import { randomUUID } from 'node:crypto';
+
 import { Err, Ok } from '@nangohq/utils';
 
-import type { DBWebhookDelivery } from '@nangohq/types';
+import type { DBWebhookDelivery, WebhookDeliveryEventMetadata, WebhookDeliveryEventType } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { Knex } from 'knex';
 
 const TABLE = 'webhook_deliveries';
+
+/**
+ * Writes one row per target, all with the same event id. They are due now and expire 24 hours later.
+ */
+export async function create(
+    trx: Knex,
+    {
+        eventType,
+        accountId,
+        environmentId,
+        targets,
+        payload,
+        eventMetadata
+    }: {
+        eventType: WebhookDeliveryEventType;
+        accountId: number;
+        environmentId: number;
+        targets: DBWebhookDelivery['target'][];
+        payload: DBWebhookDelivery['payload'];
+        eventMetadata: WebhookDeliveryEventMetadata;
+    }
+): Promise<Result<void>> {
+    try {
+        const eventUuid = randomUUID();
+        await trx.from<DBWebhookDelivery>(TABLE).insert(
+            targets.map((target) => ({
+                event_uuid: eventUuid,
+                event_type: eventType,
+                account_id: accountId,
+                environment_id: environmentId,
+                target,
+                payload,
+                event_metadata: eventMetadata,
+                state: 'waiting' as const,
+                next_attempt_at: trx.fn.now(),
+                expires_at: trx.raw(`now() + interval '24 hours'`)
+            }))
+        );
+        return Ok(undefined);
+    } catch (err) {
+        return Err(new Error('failed_to_create_webhook_deliveries', { cause: err }));
+    }
+}
 
 /**
  * The claim counts the attempt and sets the time of the next retry, as if the attempt had already failed,

@@ -1,12 +1,13 @@
 import * as z from 'zod';
 
+import { getFlags } from '@nangohq/feature-flags';
 import { logContextGetter } from '@nangohq/logs';
 import { connectionService, productTracking, pubsub } from '@nangohq/shared';
 import { zodErrorToHTTP } from '@nangohq/utils';
 
 import { connectionIdSchema, envSchema, providerConfigKeySchema } from '../../../../helpers/validation.js';
 import { preConnectionDeletion } from '../../../../hooks/connection/on/pre-connection-deletion.js';
-import { connectionDeleted } from '../../../../hooks/hooks.js';
+import { connectionDeleted, writeConnectionDeletedWebhook } from '../../../../hooks/hooks.js';
 import { slackService } from '../../../../services/slack.js';
 import { asyncWrapperWithEnvironment } from '../../../../utils/asyncWrapper.js';
 import { getOrchestrator } from '../../../../utils/utils.js';
@@ -57,23 +58,27 @@ export const deleteConnection = asyncWrapperWithEnvironment<DeleteConnection>(as
             connection,
             logContextGetter
         });
+    const atLeastOnce = await getFlags().isAtLeastOnceWebhooksEnabled(team.uuid);
     const deleted = await connectionService.deleteConnection({
         connection,
         providerConfigKey: query.provider_config_key,
         environmentId: environment.id,
         slackService,
         orchestrator,
-        preDeletionHook
+        preDeletionHook,
+        onDeleted: atLeastOnce ? (trx, { deletedAt }) => writeConnectionDeletedWebhook(trx, { connection, environment, account: team, deletedAt }) : undefined
     });
 
     if (deleted > 0) {
         productTracking.track({ name: 'connections:connection_delete' });
-        void connectionDeleted({
-            connection,
-            environment,
-            account: team,
-            providerConfigKey: query.provider_config_key
-        });
+        if (!atLeastOnce) {
+            void connectionDeleted({
+                connection,
+                environment,
+                account: team,
+                providerConfigKey: query.provider_config_key
+            });
+        }
     }
 
     void pubsub.publisher.publish({

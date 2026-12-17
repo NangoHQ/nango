@@ -52,6 +52,58 @@ describe('webhook deliveries service', () => {
         return await createEnvironmentSeed(account.id, randomUUID());
     }
 
+    describe('create', () => {
+        it('writes one row per target, with the same event id, due now and expiring 24 hours later', async () => {
+            const payload = { type: 'auth', operation: 'deletion' };
+            const eventMetadata = { connection: { id: 1, name: 'conn' }, integration: { id: 2, name: 'github', provider: 'github' } };
+
+            (
+                await store.create(db.knex, {
+                    eventType: 'connection.deleted',
+                    accountId: account.id,
+                    environmentId: env.id,
+                    targets: ['primary', 'https://example.com/hook'],
+                    payload,
+                    eventMetadata
+                })
+            ).unwrap();
+
+            const rows: DBWebhookDelivery[] = await db.knex.from<DBWebhookDelivery>('webhook_deliveries').orderBy('id');
+            expect(rows.map((row) => row.target)).toStrictEqual(['primary', 'https://example.com/hook']);
+            expect(rows[0]!.event_uuid).toBe(rows[1]!.event_uuid);
+            for (const row of rows) {
+                expect(row).toMatchObject({
+                    event_type: 'connection.deleted',
+                    account_id: account.id,
+                    environment_id: env.id,
+                    payload,
+                    event_metadata: eventMetadata,
+                    state: 'waiting',
+                    attempts: 0,
+                    last_status_code: null
+                });
+                expect(row.next_attempt_at.getTime()).toBe(row.created_at.getTime());
+                expect(row.expires_at.getTime() - row.created_at.getTime()).toBe(24 * 60 * MINUTE_MS);
+            }
+        });
+
+        it('writes rows that the claim returns', async () => {
+            (
+                await store.create(db.knex, {
+                    eventType: 'connection.deleted',
+                    accountId: account.id,
+                    environmentId: env.id,
+                    targets: ['primary'],
+                    payload: {},
+                    eventMetadata: { connection: { id: 1, name: 'conn' } }
+                })
+            ).unwrap();
+
+            const claimed = (await store.claim(db.knex, { remainingByEnv: new Map(), envMaxConcurrency: 10, limit: 10 })).unwrap();
+            expect(claimed).toHaveLength(1);
+        });
+    });
+
     describe('claim', () => {
         const claim = async (opts: Partial<Parameters<typeof store.claim>[1]> = {}) =>
             (await store.claim(db.knex, { remainingByEnv: new Map(), envMaxConcurrency: 10, limit: 100, ...opts })).unwrap();

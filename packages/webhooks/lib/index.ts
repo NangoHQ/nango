@@ -1,6 +1,6 @@
 import { sendSync } from './sync.js';
 
-export { sendAuth } from './auth.js';
+export { buildAuthBody, getAuthDeliveryTargets, sendAuth } from './auth.js';
 export { sendAsyncActionWebhook } from './asyncAction.js';
 
 export { forwardWebhook } from './forward.js';
