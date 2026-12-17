@@ -170,6 +170,7 @@ export class WebhookDeliveryWorker {
 
             return await this.send({ url, type, eventUuid: row.event_uuid, body: row.payload, webhookType: 'auth', secret, logCtx });
         } catch (err) {
+            report(new Error('webhook_delivery_request_failed', { cause: err }), { id: row.id });
             void logCtx.error('Failed to send the webhook', { error: err });
             return { success: false, statusCode: null };
         }
