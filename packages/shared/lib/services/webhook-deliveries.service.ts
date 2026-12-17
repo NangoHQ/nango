@@ -7,8 +7,6 @@ import type { Knex } from 'knex';
 const TABLE = 'webhook_deliveries';
 
 /**
- * `remainingByEnv` lists the environments the caller is already sending for, with how many more rows each can take.
- *
  * The claim counts the attempt and sets the time of the next retry, as if the attempt had already failed,
  * so a caller that dies after the claim leaves the row ready for that retry.
  */
