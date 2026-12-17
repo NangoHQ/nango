@@ -21,7 +21,7 @@ const de: Translation = {
         openedDirectlyDescription:
             'Diese Seite funktioniert nur, wenn die von Ihnen verwendete App sie für Sie öffnet. Kehren Sie zu dieser App zurück und wählen Sie erneut „Verbinden“.',
         errorTitle: 'Etwas ist schiefgelaufen',
-        errorDescription: 'Laden Sie die Seite neu und versuchen Sie es erneut. Wenn das Problem weiterhin besteht, wenden Sie sich an den Support der App.'
+        errorDescription: 'Versuchen Sie es gleich noch einmal. Wenn das Problem weiterhin besteht, wenden Sie sich an den Support der App.'
     },
     integrationsList: {
         title: 'App zum Verbinden auswählen',
