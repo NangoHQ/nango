@@ -46770,40 +46770,6 @@ ticktick:
         base_url: https://api.ticktick.com
     docs: https://nango.dev/docs/api-integrations/ticktick
 
-tigris:
-    display_name: Tigris
-    categories:
-        - storage
-    auth_mode: BASIC
-    proxy:
-        base_url: https://t3.storage.dev
-        headers:
-            authorization: '${awsSigV4(${credentials.username}, ${credentials.password}, auto, s3, t3.storage.dev)}'
-            x-amz-date: '${now:YYYYMMDDTHHmmss[Z]}'
-        verification:
-            method: GET
-            endpoints:
-                - /
-    docs: https://nango.dev/docs/api-integrations/tigris
-    docs_connect: https://nango.dev/docs/api-integrations/tigris/connect
-    credentials:
-        username:
-            type: string
-            title: Access Key ID
-            description: Your Tigris Access Key ID.
-            secret: true
-            example: tid_kQwZ****************XpLm
-            pattern: '^tid_[A-Za-z0-9_-]+$'
-            doc_section: '#step-1-create-an-access-key'
-        password:
-            type: string
-            title: Secret Access Key
-            description: Your Tigris Secret Access Key.
-            secret: true
-            example: tsec_Hb7r****************q2Vn
-            pattern: '^tsec_[A-Za-z0-9_+/=-]+$'
-            doc_section: '#step-1-create-an-access-key'
-
 timecamp:
     display_name: TimeCamp
     categories:
