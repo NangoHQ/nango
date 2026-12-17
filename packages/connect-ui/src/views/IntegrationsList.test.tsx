@@ -203,4 +203,22 @@ describe('IntegrationsList', () => {
         await expect.element(page.getByRole('heading', { name: 'Something went wrong' })).toBeInTheDocument();
         expect(reportFailure).toHaveBeenCalledWith(error);
     });
+
+    it('fetches the only integration again from the error screen', async () => {
+        vi.mocked(getIntegrations).mockResolvedValue({ data: integrationsListResponse.data.slice(0, 1) });
+        vi.mocked(getProvider).mockRejectedValueOnce(new TypeError('Load failed'));
+
+        await renderApp({
+            route: '/integrations',
+            seedStore: { session: { allowed_integrations: ['github'] } as unknown as ConnectSessionOutput }
+        });
+        await expect.element(page.getByRole('heading', { name: 'Something went wrong' })).toBeInTheDocument();
+
+        await userEvent.click(page.getByRole('button', { name: 'Try again' }));
+
+        await vi.waitFor(() => {
+            expect(getProvider).toHaveBeenCalledTimes(2);
+            expect(useGlobal.getState().provider).toEqual(providerResponse.data);
+        });
+    });
 });
