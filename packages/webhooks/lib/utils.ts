@@ -16,6 +16,7 @@ import { axiosInstance as axios, Err, getLogger, networkError, Ok, redactHeaders
 import { CircuitBreakerPassThrough, CircuitBreakerRedis } from './circuitBreaker.js';
 import { envs } from './envs.js';
 
+import type { CircuitBreaker } from './circuitBreaker.js';
 import type { OutboundUrlPolicy } from '@nangohq/egress';
 import type { LogContext } from '@nangohq/logs';
 import type { MeteredBytes } from '@nangohq/shared';
@@ -100,11 +101,11 @@ export const NON_FORWARDABLE_HEADERS = [
     WEBHOOK_SIGNATURE_HEADER.toLowerCase()
 ];
 
-const circuitBreaker = await (async () => {
+async function createCircuitBreaker(id: string): Promise<CircuitBreaker> {
     if (envs.NANGO_REDIS_URL) {
         const redis = await getRedis(envs.NANGO_REDIS_URL);
         return new CircuitBreakerRedis({
-            id: 'webhooks',
+            id,
             redis,
             options: {
                 failureThreshold: envs.NANGO_WEBHOOK_CIRCUIT_BREAKER_FAILURE_THRESHOLD,
@@ -115,7 +116,11 @@ const circuitBreaker = await (async () => {
         });
     }
     return new CircuitBreakerPassThrough();
-})();
+}
+
+const circuitBreaker = await createCircuitBreaker('webhooks');
+// Separate from the breaker of deliver, so a URL failing on one path does not stop the other.
+const singleAttemptCircuitBreaker = await createCircuitBreaker('webhooks_single_attempt');
 
 function formatLogResponse(response: AxiosResponse): MessageHTTPResponse {
     return {
@@ -287,95 +292,28 @@ export const deliver = async ({
             return Err(new Error('Failed to stringify webhook body', { cause: bodyString.error }));
         }
 
-        const headers = {
-            ...filteredHeaders,
-            'X-Nango-Signature': getSignatureHeaderUnsafe(secret, bodyString.value),
-            'X-Nango-Hmac-Sha256': getHmacSignatureHeader(secret, bodyString.value),
-            [WEBHOOK_ID_HEADER]: webhookId,
-            'content-type': 'application/json',
-            'user-agent': userAgent
-        };
+        const headers = buildHeaders({ filteredHeaders, secret, bodyString: bodyString.value, webhookId });
 
         try {
             await retryFlexible(
                 async () => {
-                    const result = await circuitBreaker.execute(url, async () => {
-                        const createdAt = new Date();
-                        // Signed per attempt, so a delayed retry doesn't arrive looking stale.
-                        const timestamp = Math.floor(createdAt.getTime() / 1000);
-                        const attemptHeaders = {
-                            ...headers,
-                            [WEBHOOK_SIGNATURE_TIMESTAMP_HEADER]: String(timestamp),
-                            [WEBHOOK_SIGNATURE_HEADER]: getWebhookSignature({ secret, id: webhookId, timestamp, body: bodyString.value })
-                        };
-                        // Logged per attempt so a receiver's stale-signature rejection can be matched to the attempt's signature timestamp.
-                        const logRequest: MessageRow['request'] = {
-                            method: 'POST',
+                    const result = await circuitBreaker.execute(url, () =>
+                        sendAttempt({
                             url,
-                            headers: redactHeaders({
-                                headers: { ...filteredHeaders, [WEBHOOK_ID_HEADER]: webhookId, [WEBHOOK_SIGNATURE_TIMESTAMP_HEADER]: String(timestamp) }
-                            }),
-                            body
-                        };
-                        const attemptBytes: MeteredBytes = { sent: 0, received: 0 };
-                        const transport = createMeteringTransport({
-                            onBytes: (hop) => {
-                                attemptBytes.sent += hop.sent;
-                                attemptBytes.received += hop.received;
-                            },
-                            beforeRedirect: outbound.validateRedirect,
-                            maxRedirects: outbound.policy.maxRedirects
-                        });
-                        try {
-                            const res = await axios.post(url, bodyString.value, {
-                                headers: attemptHeaders,
-                                timeout: envs.NANGO_WEBHOOK_TIMEOUT_MS,
-                                transport,
-                                httpAgent: outbound.agents.httpAgent,
-                                httpsAgent: outbound.agents.httpsAgent,
-                                maxRedirects: outbound.policy.maxRedirects
-                            });
-
-                            void logCtx?.http(`POST ${url}`, { request: logRequest, response: formatLogResponse(res), context: 'webhook', createdAt });
-                            if (res.status >= 200 && res.status < 300) {
-                                void logCtx?.info(`Webhook "${webhookType}" sent successfully (${type} URL) ${endingMessage ? ` ${endingMessage}` : ''}`);
-                                return Ok(res);
-                            } else {
-                                void logCtx?.warn(
-                                    `Webhook "${webhookType}" sent successfully (${type} URL) but received a "${res.status}" response code${endingMessage ? ` ${endingMessage}` : ''}. Please send a 2xx on successful receipt.`
-                                );
-                                return Err(`non_2xx_status_${res.status}`);
-                            }
-                        } catch (err) {
-                            if (isAxiosError(err)) {
-                                void logCtx?.http(`POST ${logRequest.url}`, {
-                                    response: err.response ? formatLogResponse(err.response) : undefined,
-                                    request: logRequest,
-                                    context: 'webhook',
-                                    error: !err.response ? err : null,
-                                    level: 'error',
-                                    createdAt
-                                });
-                                return Err(err);
-                            } else {
-                                void logCtx?.http(`POST ${logRequest?.url}`, {
-                                    request: logRequest,
-                                    response: undefined,
-                                    context: 'webhook',
-                                    error: err,
-                                    level: 'error',
-                                    createdAt
-                                });
-                                return Err(new Error('unknown_error', { cause: err }));
-                            }
-                        } finally {
-                            try {
-                                onBytes?.(attemptBytes);
-                            } catch (err) {
-                                logger.error('onBytes callback failed', err);
-                            }
-                        }
-                    });
+                            type,
+                            webhookId,
+                            secret,
+                            body,
+                            bodyString: bodyString.value,
+                            headers,
+                            filteredHeaders,
+                            webhookType,
+                            endingMessage,
+                            logCtx,
+                            onBytes,
+                            outbound
+                        })
+                    );
 
                     if (result.isErr()) {
                         throw result.error;
@@ -404,6 +342,196 @@ export const deliver = async ({
     }
 
     return success ? Ok(undefined) : Err(new Error('Failed to send webhooks'));
+};
+
+function buildHeaders({
+    filteredHeaders,
+    secret,
+    bodyString,
+    webhookId
+}: {
+    filteredHeaders: Record<string, string>;
+    secret: DBAPISecret['secret'];
+    bodyString: string;
+    webhookId: string;
+}): Record<string, string> {
+    return {
+        ...filteredHeaders,
+        'X-Nango-Signature': getSignatureHeaderUnsafe(secret, bodyString),
+        'X-Nango-Hmac-Sha256': getHmacSignatureHeader(secret, bodyString),
+        [WEBHOOK_ID_HEADER]: webhookId,
+        'content-type': 'application/json',
+        'user-agent': userAgent
+    };
+}
+
+interface AttemptParams {
+    url: string;
+    type: string;
+    webhookId: string;
+    secret: DBAPISecret['secret'];
+    body: unknown;
+    bodyString: string;
+    headers: Record<string, string>;
+    filteredHeaders: Record<string, string>;
+    webhookType: WebhookTypes;
+    endingMessage?: string;
+    logCtx?: LogContext | undefined;
+    onBytes?: ((bytes: MeteredBytes) => void) | undefined;
+    outbound: WebhookOutbound;
+}
+
+async function sendAttempt({
+    url,
+    type,
+    webhookId,
+    secret,
+    body,
+    bodyString,
+    headers,
+    filteredHeaders,
+    webhookType,
+    endingMessage = '',
+    logCtx,
+    onBytes,
+    outbound
+}: AttemptParams): Promise<Result<AxiosResponse>> {
+    const createdAt = new Date();
+    // Signed per attempt, so a delayed retry doesn't arrive looking stale.
+    const timestamp = Math.floor(createdAt.getTime() / 1000);
+    const attemptHeaders = {
+        ...headers,
+        [WEBHOOK_SIGNATURE_TIMESTAMP_HEADER]: String(timestamp),
+        [WEBHOOK_SIGNATURE_HEADER]: getWebhookSignature({ secret, id: webhookId, timestamp, body: bodyString })
+    };
+    // Logged per attempt so a receiver's stale-signature rejection can be matched to the attempt's signature timestamp.
+    const logRequest: MessageRow['request'] = {
+        method: 'POST',
+        url,
+        headers: redactHeaders({
+            headers: { ...filteredHeaders, [WEBHOOK_ID_HEADER]: webhookId, [WEBHOOK_SIGNATURE_TIMESTAMP_HEADER]: String(timestamp) }
+        }),
+        body
+    };
+    const attemptBytes: MeteredBytes = { sent: 0, received: 0 };
+    const transport = createMeteringTransport({
+        onBytes: (hop) => {
+            attemptBytes.sent += hop.sent;
+            attemptBytes.received += hop.received;
+        },
+        beforeRedirect: outbound.validateRedirect,
+        maxRedirects: outbound.policy.maxRedirects
+    });
+    try {
+        const res = await axios.post(url, bodyString, {
+            headers: attemptHeaders,
+            timeout: envs.NANGO_WEBHOOK_TIMEOUT_MS,
+            transport,
+            httpAgent: outbound.agents.httpAgent,
+            httpsAgent: outbound.agents.httpsAgent,
+            maxRedirects: outbound.policy.maxRedirects
+        });
+
+        void logCtx?.http(`POST ${url}`, { request: logRequest, response: formatLogResponse(res), context: 'webhook', createdAt });
+        if (res.status >= 200 && res.status < 300) {
+            void logCtx?.info(`Webhook "${webhookType}" sent successfully (${type} URL) ${endingMessage ? ` ${endingMessage}` : ''}`);
+            return Ok(res);
+        } else {
+            void logCtx?.warn(
+                `Webhook "${webhookType}" sent successfully (${type} URL) but received a "${res.status}" response code${endingMessage ? ` ${endingMessage}` : ''}. Please send a 2xx on successful receipt.`
+            );
+            return Err(`non_2xx_status_${res.status}`);
+        }
+    } catch (err) {
+        if (isAxiosError(err)) {
+            void logCtx?.http(`POST ${logRequest.url}`, {
+                response: err.response ? formatLogResponse(err.response) : undefined,
+                request: logRequest,
+                context: 'webhook',
+                error: !err.response ? err : null,
+                level: 'error',
+                createdAt
+            });
+            return Err(err);
+        } else {
+            void logCtx?.http(`POST ${logRequest?.url}`, {
+                request: logRequest,
+                response: undefined,
+                context: 'webhook',
+                error: err,
+                level: 'error',
+                createdAt
+            });
+            return Err(new Error('unknown_error', { cause: err }));
+        }
+    } finally {
+        try {
+            onBytes?.(attemptBytes);
+        } catch (err) {
+            logger.error('onBytes callback failed', err);
+        }
+    }
+}
+
+/**
+ * Sends one request to one URL, without the retries of {@link deliver}. The caller owns the retry schedule
+ * and the event id, which must be the same on every attempt.
+ */
+export const deliverOnce = async ({
+    url,
+    type,
+    eventUuid,
+    body,
+    webhookType,
+    secret,
+    logCtx,
+    outbound = getDefaultWebhookOutbound()
+}: {
+    url: string;
+    type: string;
+    eventUuid: string;
+    body: unknown;
+    webhookType: WebhookTypes;
+    secret: DBAPISecret['secret'];
+    logCtx?: LogContext | undefined;
+    outbound?: WebhookOutbound;
+}): Promise<{ success: boolean; statusCode: number | null }> => {
+    if (!isOutboundUrlAllowed(url, outbound.policy)) {
+        void logCtx?.warn(`Skipping webhook delivery to denied URL (${type})`);
+        return { success: false, statusCode: null };
+    }
+
+    const bodyString = stringifyStable(body);
+    if (bodyString.isErr()) {
+        void logCtx?.error('Failed to stringify webhook body', { error: bodyString.error });
+        return { success: false, statusCode: null };
+    }
+
+    const webhookId = `ngo_${eventUuid}`;
+    const result = await singleAttemptCircuitBreaker.execute(url, () =>
+        sendAttempt({
+            url,
+            type,
+            webhookId,
+            secret,
+            body,
+            bodyString: bodyString.value,
+            headers: buildHeaders({ filteredHeaders: {}, secret, bodyString: bodyString.value, webhookId }),
+            filteredHeaders: {},
+            webhookType,
+            logCtx,
+            outbound
+        })
+    );
+
+    if (result.isOk()) {
+        return { success: true, statusCode: result.value.status };
+    }
+    if (!isAxiosError(result.error)) {
+        void logCtx?.warn(`Webhook "${webhookType}" not sent (${type} URL), reason: ${shouldRetry(result.error).reason}`);
+        return { success: false, statusCode: null };
+    }
+    return { success: false, statusCode: result.error.response?.status ?? null };
 };
 
 export function shouldRetry(err: unknown): { retry: boolean; reason: string } {
