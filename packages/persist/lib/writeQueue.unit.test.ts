@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import { KeyedWriteQueue, WriteQueueFullError, WriteQueueTimeoutError } from './writeQueue.js';
 
+import type { WriteQueueStats } from './writeQueue.js';
+
 function deferred(): { promise: Promise<void>; resolve: () => void } {
     let resolve!: () => void;
     const promise = new Promise<void>((r) => {
@@ -88,26 +90,30 @@ describe('KeyedWriteQueue', () => {
         expect(queue.size()).toBe(0);
     });
 
-    it('reports how many writes on the same key are ahead when a write is queued', async () => {
-        const depths: number[] = [];
-        const queue = new KeyedWriteQueue({ maxWaitMs: 20, maxDepth: 100, onQueued: (depth) => depths.push(depth) });
+    it('reports the writes pending and the keys in use as they change', async () => {
+        const stats: WriteQueueStats[] = [];
+        const queue = new KeyedWriteQueue({ maxWaitMs: 20, maxDepth: 100, onChange: (s) => stats.push(s) });
         const blocker = deferred();
 
         const first = queue.run('1:Model', () => blocker.promise);
-        const second = queue.run('1:Model', () => Promise.resolve());
         const timedOut = await queue.run('1:Model', () => Promise.resolve());
         await queue.run('2:Model', () => Promise.resolve());
         blocker.resolve();
-        await Promise.all([first, second]);
-        await queue.run('1:Model', () => Promise.resolve());
+        await first;
 
         expect(timedOut.isErr()).toBe(true);
-        expect(depths).toEqual([0, 1, 2, 0, 0]);
+        expect(stats).toEqual([
+            { pending: 1, keys: 1 },
+            { pending: 2, keys: 1 },
+            { pending: 1, keys: 1 },
+            { pending: 2, keys: 2 },
+            { pending: 1, keys: 1 },
+            { pending: 0, keys: 0 }
+        ]);
     });
 
     it('rejects a write right away when too many writes on the same key are already queued', async () => {
-        const depths: number[] = [];
-        const queue = new KeyedWriteQueue({ maxWaitMs: 1_000, maxDepth: 2, onQueued: (depth) => depths.push(depth) });
+        const queue = new KeyedWriteQueue({ maxWaitMs: 1_000, maxDepth: 2 });
         const blocker = deferred();
         let rejectedRan = false;
 
@@ -128,6 +134,5 @@ describe('KeyedWriteQueue', () => {
         expect((await second).isOk()).toBe(true);
         const afterDrain = await queue.run('1:Model', () => Promise.resolve('ok'));
         expect(afterDrain.unwrap().value).toBe('ok');
-        expect(depths).toEqual([0, 1, 0, 0]);
     });
 });

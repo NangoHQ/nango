@@ -26,7 +26,10 @@ const WRITE_QUEUE_WARN_AFTER_MS = 1_000;
 const writeQueue = new KeyedWriteQueue({
     maxWaitMs: WRITE_QUEUE_MAX_WAIT_MS,
     maxDepth: WRITE_QUEUE_MAX_DEPTH,
-    onQueued: (depth) => metrics.distribution(metrics.Types.PERSIST_WRITE_QUEUE_DEPTH, depth)
+    onChange: ({ pending, keys }) => {
+        metrics.gauge(metrics.Types.PERSIST_WRITE_QUEUE_PENDING, pending);
+        metrics.gauge(metrics.Types.PERSIST_WRITE_QUEUE_KEYS, keys);
+    }
 });
 
 export async function persistRecords({

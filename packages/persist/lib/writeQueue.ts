@@ -21,18 +21,26 @@ export class WriteQueueFullError extends Error {
  * Records writes for the same connection and model serialize on a Postgres advisory lock anyway,
  * so waiting here instead keeps the queue out of Postgres, where every waiter holds a backend and its memory.
  */
+export interface WriteQueueStats {
+    /** Writes queued or running, across every key. */
+    pending: number;
+    /** Keys with at least one write queued or running. */
+    keys: number;
+}
+
 export class KeyedWriteQueue {
     private readonly tails = new Map<string, Promise<void>>();
     private readonly depths = new Map<string, number>();
+    private pending = 0;
 
     private readonly maxWaitMs: number;
     private readonly maxDepth: number;
-    private readonly onQueued: (depth: number) => void;
+    private readonly onChange: (stats: WriteQueueStats) => void;
 
-    constructor({ maxWaitMs, maxDepth, onQueued = () => {} }: { maxWaitMs: number; maxDepth: number; onQueued?: (depth: number) => void }) {
+    constructor({ maxWaitMs, maxDepth, onChange = () => {} }: { maxWaitMs: number; maxDepth: number; onChange?: (stats: WriteQueueStats) => void }) {
         this.maxWaitMs = maxWaitMs;
         this.maxDepth = maxDepth;
-        this.onQueued = onQueued;
+        this.onChange = onChange;
     }
 
     async run<T>(key: string, fn: () => Promise<T>): Promise<Result<{ value: T; waitMs: number }>> {
@@ -41,7 +49,8 @@ export class KeyedWriteQueue {
             return Err(new WriteQueueFullError(key, depth));
         }
         this.depths.set(key, depth + 1);
-        this.onQueued(depth);
+        this.pending++;
+        this.onChange({ pending: this.pending, keys: this.depths.size });
 
         const previous = this.tails.get(key) ?? Promise.resolve();
         let release!: () => void;
@@ -73,6 +82,8 @@ export class KeyedWriteQueue {
             } else {
                 this.depths.delete(key);
             }
+            this.pending--;
+            this.onChange({ pending: this.pending, keys: this.depths.size });
         }
     }
 
