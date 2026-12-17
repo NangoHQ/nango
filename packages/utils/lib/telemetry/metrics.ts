@@ -46,6 +46,7 @@ export enum Types {
     PERSIST_WRITE_QUEUE_WAIT_MS = 'nango.persist.write_queue.wait_ms',
     PERSIST_WRITE_QUEUE_TIMEOUT = 'nango.persist.write_queue.timeout',
     PERSIST_WRITE_QUEUE_DEPTH = 'nango.persist.write_queue.depth',
+    PERSIST_WRITE_QUEUE_FULL = 'nango.persist.write_queue.full',
 
     POST_CONNECTION_SUCCESS = 'nango.postConnection.success',
     POST_CONNECTION_FAILURE = 'nango.postConnection.failure',

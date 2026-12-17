@@ -85,7 +85,7 @@ describe('Persist API', () => {
             if (key === mockSecretKey) {
                 return Promise.resolve(
                     Ok({
-                        account: { id: seed.account.id },
+                        account: { id: seed.account.id, uuid: seed.account.uuid },
                         environment: { id: seed.env.id, name: seed.env.name },
                         plan: { id: seed.plan.id, name: seed.plan.name, records_store: seed.plan.records_store }
                     })
@@ -94,7 +94,7 @@ describe('Persist API', () => {
             if (key === mockOtherTenantSecretKey) {
                 return Promise.resolve(
                     Ok({
-                        account: { id: otherTenantSeed.account.id },
+                        account: { id: otherTenantSeed.account.id, uuid: otherTenantSeed.account.uuid },
                         environment: { id: otherTenantSeed.env.id, name: otherTenantSeed.env.name },
                         plan: {
                             id: otherTenantSeed.plan.id,

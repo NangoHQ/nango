@@ -712,7 +712,7 @@ describe('Account service', () => {
             const result = (await accountService.getPersistAuthContext(secret.secret)).unwrap();
 
             expect(result).toStrictEqual({
-                account: { id: account.id },
+                account: { id: account.id, uuid: account.uuid },
                 environment: { id: env.id, name: env.name },
                 plan: { id: plan.id, name: 'free', records_store: plan.records_store }
             });
@@ -805,7 +805,7 @@ describe('Account service', () => {
             const result = (await accountService.getPersistAuthContextByEnvironmentId(env.id)).unwrap();
 
             expect(result).toStrictEqual({
-                account: { id: account.id },
+                account: { id: account.id, uuid: account.uuid },
                 environment: { id: env.id, name: env.name },
                 plan: { id: plan.id, name: 'free', records_store: plan.records_store }
             });

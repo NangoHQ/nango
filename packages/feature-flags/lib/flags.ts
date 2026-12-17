@@ -31,6 +31,13 @@ export function buildFlags(client: FeatureFlagsClient) {
             return client.isEnabled('attio-webhook-dedupe', { targetingKey: accountUuid, accountUuid }, false);
         },
         /**
+         * Whether persist queues record writes for the same connection and model before they reach the records DB.
+         * Default `false`.
+         */
+        isPersistWriteQueueEnabled(accountUuid: string) {
+            return client.isEnabled('persist-write-queue', { targetingKey: accountUuid, accountUuid }, false);
+        },
+        /**
          * Sets Datadog manual.keep on action execution traces for this environment,
          * raising ingestion priority during stall investigations. Default `false`.
          */

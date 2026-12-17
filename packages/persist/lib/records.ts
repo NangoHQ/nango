@@ -1,5 +1,6 @@
 import tracer from 'dd-trace';
 
+import { getFlags } from '@nangohq/feature-flags';
 import { logContextGetter } from '@nangohq/logs';
 import { format as recordsFormatter, records as recordsService } from '@nangohq/records';
 import { connectionService, errorManager, ErrorSourceEnum, getSyncConfigByJobId, LogActionEnum, updateSyncJobResult } from '@nangohq/shared';
@@ -7,8 +8,9 @@ import { Err, metrics, Ok, stringifyError } from '@nangohq/utils';
 
 import { logger } from './logger.js';
 import { pubsub } from './pubsub.js';
-import { KeyedWriteQueue } from './writeQueue.js';
+import { KeyedWriteQueue, WriteQueueFullError } from './writeQueue.js';
 
+import type { LogContextStateless } from '@nangohq/logs';
 import type { FormattedRecord, UnencryptedRecordData, UpsertSummary } from '@nangohq/records';
 import type { DBEnvironment, DBPlan, MergingStrategy } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
@@ -17,13 +19,20 @@ import type { Span } from 'dd-trace';
 export type PersistType = 'save' | 'delete' | 'update';
 export const recordsPath = '/environment/:environmentId/connection/:nangoConnectionId/sync/:syncId/job/:syncJobId/records';
 
-// A timed out write fails with a 500, which the runner's persist client retries with backoff.
+// A write that times out or finds the queue full fails with a 500, which the runner's persist client retries with backoff.
 const WRITE_QUEUE_MAX_WAIT_MS = 30_000;
-const writeQueue = new KeyedWriteQueue(WRITE_QUEUE_MAX_WAIT_MS, (depth) => metrics.distribution(metrics.Types.PERSIST_WRITE_QUEUE_DEPTH, depth));
+const WRITE_QUEUE_MAX_DEPTH = 50;
+const WRITE_QUEUE_WARN_AFTER_MS = 1_000;
+const writeQueue = new KeyedWriteQueue({
+    maxWaitMs: WRITE_QUEUE_MAX_WAIT_MS,
+    maxDepth: WRITE_QUEUE_MAX_DEPTH,
+    onQueued: (depth) => metrics.distribution(metrics.Types.PERSIST_WRITE_QUEUE_DEPTH, depth)
+});
 
 export async function persistRecords({
     persistType,
     accountId,
+    accountUuid,
     environment,
     connectionId,
     providerConfigKey,
@@ -37,6 +46,7 @@ export async function persistRecords({
 }: {
     persistType: PersistType;
     accountId: number;
+    accountUuid: string;
     environment: Pick<DBEnvironment, 'id' | 'name'>;
     connectionId: number;
     providerConfigKey: string;
@@ -121,13 +131,9 @@ export async function persistRecords({
         return Err(err);
     }
 
-    const queued = await writeQueue.run(`${connectionId}:${model}`, () => persistFunction(formatting.value));
-    if (queued.isOk()) {
-        metrics.duration(metrics.Types.PERSIST_WRITE_QUEUE_WAIT_MS, queued.value.waitMs);
-    } else {
-        metrics.increment(metrics.Types.PERSIST_WRITE_QUEUE_TIMEOUT);
-    }
-    const persistResult: Result<UpsertSummary> = queued.isOk() ? queued.value.value : Err(queued.error);
+    const persistResult = (await getFlags().isPersistWriteQueueEnabled(accountUuid))
+        ? await queueWrite({ key: `${connectionId}:${model}`, model: baseModel, logCtx, write: () => persistFunction(formatting.value) })
+        : await persistFunction(formatting.value);
     if (persistResult.isOk()) {
         const summary = persistResult.value;
         const updatedResults = {
@@ -258,4 +264,33 @@ export async function persistRecords({
         span.setTag('error', persistResult.error).finish();
         return Err(persistResult.error);
     }
+}
+
+async function queueWrite({
+    key,
+    model,
+    logCtx,
+    write
+}: {
+    key: string;
+    model: string;
+    logCtx: LogContextStateless;
+    write: () => Promise<Result<UpsertSummary>>;
+}): Promise<Result<UpsertSummary>> {
+    const queued = await writeQueue.run(key, write);
+    if (queued.isErr()) {
+        metrics.increment(queued.error instanceof WriteQueueFullError ? metrics.Types.PERSIST_WRITE_QUEUE_FULL : metrics.Types.PERSIST_WRITE_QUEUE_TIMEOUT);
+        void logCtx.warn(slowWriteWarning(model));
+        return Err(queued.error);
+    }
+
+    metrics.duration(metrics.Types.PERSIST_WRITE_QUEUE_WAIT_MS, queued.value.waitMs);
+    if (queued.value.waitMs >= WRITE_QUEUE_WARN_AFTER_MS) {
+        void logCtx.warn(slowWriteWarning(model), { waitMs: queued.value.waitMs });
+    }
+    return queued.value.value;
+}
+
+function slowWriteWarning(model: string): string {
+    return `Writes to model ${model} were queued because many concurrent writes target it on this connection. Save records in fewer, larger batchSave calls to avoid delays and retries.`;
 }

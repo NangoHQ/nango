@@ -9,6 +9,13 @@ export class WriteQueueTimeoutError extends Error {
     }
 }
 
+export class WriteQueueFullError extends Error {
+    constructor(key: string, maxDepth: number) {
+        super(`Too many concurrent writes on ${key}: ${maxDepth} are already waiting. Please retry.`);
+        this.name = 'WriteQueueFullError';
+    }
+}
+
 /**
  * Runs writes that share a key one at a time on this process.
  * Records writes for the same connection and model serialize on a Postgres advisory lock anyway,
@@ -18,13 +25,21 @@ export class KeyedWriteQueue {
     private readonly tails = new Map<string, Promise<void>>();
     private readonly depths = new Map<string, number>();
 
-    constructor(
-        private readonly maxWaitMs: number,
-        private readonly onQueued: (depth: number) => void = () => {}
-    ) {}
+    private readonly maxWaitMs: number;
+    private readonly maxDepth: number;
+    private readonly onQueued: (depth: number) => void;
+
+    constructor({ maxWaitMs, maxDepth, onQueued = () => {} }: { maxWaitMs: number; maxDepth: number; onQueued?: (depth: number) => void }) {
+        this.maxWaitMs = maxWaitMs;
+        this.maxDepth = maxDepth;
+        this.onQueued = onQueued;
+    }
 
     async run<T>(key: string, fn: () => Promise<T>): Promise<Result<{ value: T; waitMs: number }>> {
         const depth = this.depths.get(key) ?? 0;
+        if (depth >= this.maxDepth) {
+            return Err(new WriteQueueFullError(key, depth));
+        }
         this.depths.set(key, depth + 1);
         this.onQueued(depth);
 

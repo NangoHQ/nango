@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { KeyedWriteQueue, WriteQueueTimeoutError } from './writeQueue.js';
+import { KeyedWriteQueue, WriteQueueFullError, WriteQueueTimeoutError } from './writeQueue.js';
 
 function deferred(): { promise: Promise<void>; resolve: () => void } {
     let resolve!: () => void;
@@ -16,7 +16,7 @@ async function flush(): Promise<void> {
 
 describe('KeyedWriteQueue', () => {
     it('runs writes on the same key one at a time, in arrival order', async () => {
-        const queue = new KeyedWriteQueue(1_000);
+        const queue = new KeyedWriteQueue({ maxWaitMs: 1_000, maxDepth: 100 });
         const order: number[] = [];
         let running = 0;
         let maxRunning = 0;
@@ -39,7 +39,7 @@ describe('KeyedWriteQueue', () => {
     });
 
     it('runs writes on different keys concurrently', async () => {
-        const queue = new KeyedWriteQueue(1_000);
+        const queue = new KeyedWriteQueue({ maxWaitMs: 1_000, maxDepth: 100 });
         const blocker = deferred();
 
         const first = queue.run('1:Model', () => blocker.promise);
@@ -51,7 +51,7 @@ describe('KeyedWriteQueue', () => {
     });
 
     it('gives up after the max wait without letting the next write overlap the running one', async () => {
-        const queue = new KeyedWriteQueue(20);
+        const queue = new KeyedWriteQueue({ maxWaitMs: 20, maxDepth: 100 });
         const blocker = deferred();
         let thirdStartedWhileFirstRunning = false;
         let firstRunning = true;
@@ -78,7 +78,7 @@ describe('KeyedWriteQueue', () => {
     });
 
     it('releases the key when a write throws and forgets idle keys', async () => {
-        const queue = new KeyedWriteQueue(1_000);
+        const queue = new KeyedWriteQueue({ maxWaitMs: 1_000, maxDepth: 100 });
 
         await expect(queue.run('1:Model', () => Promise.reject(new Error('boom')))).rejects.toThrow('boom');
         const next = await queue.run('1:Model', () => Promise.resolve('ok'));
@@ -90,7 +90,7 @@ describe('KeyedWriteQueue', () => {
 
     it('reports how many writes on the same key are ahead when a write is queued', async () => {
         const depths: number[] = [];
-        const queue = new KeyedWriteQueue(20, (depth) => depths.push(depth));
+        const queue = new KeyedWriteQueue({ maxWaitMs: 20, maxDepth: 100, onQueued: (depth) => depths.push(depth) });
         const blocker = deferred();
 
         const first = queue.run('1:Model', () => blocker.promise);
@@ -103,5 +103,31 @@ describe('KeyedWriteQueue', () => {
 
         expect(timedOut.isErr()).toBe(true);
         expect(depths).toEqual([0, 1, 2, 0, 0]);
+    });
+
+    it('rejects a write right away when too many writes on the same key are already queued', async () => {
+        const depths: number[] = [];
+        const queue = new KeyedWriteQueue({ maxWaitMs: 1_000, maxDepth: 2, onQueued: (depth) => depths.push(depth) });
+        const blocker = deferred();
+        let rejectedRan = false;
+
+        const first = queue.run('1:Model', () => blocker.promise);
+        const second = queue.run('1:Model', () => Promise.resolve());
+        const rejected = await queue.run('1:Model', () => {
+            rejectedRan = true;
+            return Promise.resolve();
+        });
+        const otherKey = await queue.run('2:Model', () => Promise.resolve('done'));
+
+        expect(rejected.isErr() && rejected.error).toBeInstanceOf(WriteQueueFullError);
+        expect(rejectedRan).toBe(false);
+        expect(otherKey.unwrap().value).toBe('done');
+
+        blocker.resolve();
+        expect((await first).isOk()).toBe(true);
+        expect((await second).isOk()).toBe(true);
+        const afterDrain = await queue.run('1:Model', () => Promise.resolve('ok'));
+        expect(afterDrain.unwrap().value).toBe('ok');
+        expect(depths).toEqual([0, 1, 0, 0]);
     });
 });
