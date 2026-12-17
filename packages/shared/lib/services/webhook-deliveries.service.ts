@@ -1,0 +1,113 @@
+import { Err, Ok } from '@nangohq/utils';
+
+import type { DBWebhookDelivery } from '@nangohq/types';
+import type { Result } from '@nangohq/utils';
+import type { Knex } from 'knex';
+
+const TABLE = 'webhook_deliveries';
+
+/**
+ * `remainingByEnv` lists the environments the caller is already sending for, with how many more rows each can take.
+ *
+ * The claim counts the attempt and sets the time of the next retry, as if the attempt had already failed,
+ * so a caller that dies after the claim leaves the row ready for that retry.
+ */
+export async function claim(
+    db: Knex,
+    { remainingByEnv, envMaxConcurrency, limit }: { remainingByEnv: Map<number, number>; envMaxConcurrency: number; limit: number }
+): Promise<Result<DBWebhookDelivery[]>> {
+    try {
+        const res = await db.raw<{ rows: DBWebhookDelivery[] }>(
+            `WITH in_flight AS (
+                SELECT * FROM unnest(CAST(:environmentIds AS int[]), CAST(:remaining AS int[])) AS t(environment_id, remaining)
+            ), envs AS (
+                SELECT d.environment_id, COALESCE(f.remaining, :envMaxConcurrency) AS remaining
+                FROM ${TABLE} d
+                LEFT JOIN in_flight f ON f.environment_id = d.environment_id
+                WHERE d.next_attempt_at <= now()
+                  AND COALESCE(f.remaining, :envMaxConcurrency) > 0
+                GROUP BY d.environment_id, f.remaining
+                ORDER BY min(d.next_attempt_at)
+            ), picked AS (
+                SELECT d.id
+                FROM envs e
+                CROSS JOIN LATERAL (
+                    SELECT id
+                    FROM ${TABLE}
+                    WHERE environment_id = e.environment_id AND next_attempt_at <= now()
+                    ORDER BY next_attempt_at
+                    LIMIT e.remaining
+                    FOR UPDATE SKIP LOCKED
+                ) d
+                LIMIT :limit
+            )
+            UPDATE ${TABLE} w
+            SET state = 'sending',
+                attempts = w.attempts + 1,
+                next_attempt_at = now() + LEAST(interval '1 minute' * power(2, w.attempts), interval '1 hour') * (1 + random() * 0.1),
+                updated_at = now()
+            FROM picked
+            WHERE w.id = picked.id
+            RETURNING w.*`,
+            { environmentIds: [...remainingByEnv.keys()], remaining: [...remainingByEnv.values()], envMaxConcurrency, limit }
+        );
+        return Ok(res.rows);
+    } catch (err) {
+        return Err(new Error('failed_to_claim_webhook_deliveries', { cause: err }));
+    }
+}
+
+export async function remove(db: Knex, { id }: Pick<DBWebhookDelivery, 'id'>): Promise<Result<void>> {
+    try {
+        await db.from<DBWebhookDelivery>(TABLE).where({ id }).delete();
+        return Ok(undefined);
+    } catch (err) {
+        return Err(new Error('failed_to_delete_webhook_delivery', { cause: err }));
+    }
+}
+
+/**
+ * The next retry of the row was set by the claim.
+ * Does nothing when the row was claimed again since, which `attempts` tells.
+ */
+export async function release(
+    db: Knex,
+    { id, attempts, lastStatusCode }: Pick<DBWebhookDelivery, 'id' | 'attempts'> & { lastStatusCode: number | null }
+): Promise<Result<void>> {
+    try {
+        await db
+            .from<DBWebhookDelivery>(TABLE)
+            .where({ id, attempts, state: 'sending' })
+            .update({ state: 'waiting', last_status_code: lastStatusCode, updated_at: db.fn.now() });
+        return Ok(undefined);
+    } catch (err) {
+        return Err(new Error('failed_to_release_webhook_delivery', { cause: err }));
+    }
+}
+
+/** 0 when no row is due. */
+export async function oldestDueSeconds(db: Knex): Promise<Result<number>> {
+    try {
+        const res = await db.raw<{ rows: { seconds: number | null }[] }>(
+            `SELECT EXTRACT(EPOCH FROM now() - min(next_attempt_at))::float AS seconds FROM ${TABLE} WHERE next_attempt_at <= now()`
+        );
+        return Ok(res.rows[0]?.seconds ?? 0);
+    } catch (err) {
+        return Err(new Error('failed_to_get_oldest_due_webhook_delivery', { cause: err }));
+    }
+}
+
+/** Null when the environment is deleted. */
+export async function getEnvironment(db: Knex, { environmentId }: { environmentId: number }): Promise<Result<{ name: string; accountName: string } | null>> {
+    try {
+        const row = await db
+            .from('_nango_environments as e')
+            .join('_nango_accounts as a', 'a.id', 'e.account_id')
+            .where({ 'e.id': environmentId, 'e.deleted': false })
+            .select<{ name: string; accountName: string }>('e.name', 'a.name as accountName')
+            .first();
+        return Ok(row ?? null);
+    } catch (err) {
+        return Err(new Error('failed_to_get_webhook_delivery_environment', { cause: err }));
+    }
+}
