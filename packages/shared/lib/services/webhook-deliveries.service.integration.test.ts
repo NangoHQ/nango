@@ -58,13 +58,22 @@ describe('webhook deliveries service', () => {
 
         it('claims the rows that are due and leaves the others', async () => {
             const due = await insert();
-            const held = await insert({ state: 'pending_validation', next_attempt_at: new Date(Date.now() - 1000) });
             const later = await insert({ next_attempt_at: new Date(Date.now() + MINUTE_MS) });
 
             const claimed = await claim();
 
-            expect(claimed.map((row) => row.id).sort()).toStrictEqual([due.id, held.id].sort());
+            expect(claimed.map((row) => row.id)).toStrictEqual([due.id]);
             expect((await get(later.id))?.state).toBe('waiting');
+        });
+
+        it('claims a pending_validation row only once it is due', async () => {
+            const held = await insert({ state: 'pending_validation', next_attempt_at: new Date(Date.now() + MINUTE_MS) });
+            const heldTooLong = await insert({ state: 'pending_validation', next_attempt_at: new Date(Date.now() - 1000) });
+
+            const claimed = await claim();
+
+            expect(claimed.map((row) => row.id)).toStrictEqual([heldTooLong.id]);
+            expect((await get(held.id))?.state).toBe('pending_validation');
         });
 
         it('counts the attempt and sets the next retry a minute later', async () => {

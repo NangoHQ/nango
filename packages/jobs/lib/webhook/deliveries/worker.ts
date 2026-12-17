@@ -105,12 +105,6 @@ export class WebhookDeliveryWorker {
         const { operation, action } = EVENTS[row.event_type];
         const dimensions = { type: 'auth', operation };
 
-        if (row.expires_at.getTime() <= Date.now()) {
-            metrics.increment(metrics.Types.WEBHOOK_DELIVERY_FAILED, 1, dimensions);
-            (await webhookDeliveriesService.remove(db.knex, row)).unwrap();
-            return;
-        }
-
         const environment = (await webhookDeliveriesService.getEnvironment(db.knex, { environmentId: row.environment_id })).unwrap();
         if (!environment) {
             (await webhookDeliveriesService.remove(db.knex, row)).unwrap();
@@ -129,6 +123,14 @@ export class WebhookDeliveryWorker {
         const span = new OtlpSpan(logCtx.operation);
         span.setAttributes({ 'nango.webhook.id': webhookId, 'nango.webhook.attempt': row.attempts });
         logCtx.attachSpan(span);
+
+        if (row.expires_at.getTime() <= Date.now()) {
+            metrics.increment(metrics.Types.WEBHOOK_DELIVERY_FAILED, 1, dimensions);
+            void logCtx.error(`The delivery expired at ${row.expires_at.toISOString()} and was not sent again`);
+            await logCtx.failed();
+            (await webhookDeliveriesService.remove(db.knex, row)).unwrap();
+            return;
+        }
 
         const result = await this.request(row, logCtx);
 
