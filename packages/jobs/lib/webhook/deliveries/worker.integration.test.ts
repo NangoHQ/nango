@@ -69,7 +69,7 @@ describe('webhook deliveries', () => {
             return new WebhookDeliveryWorker({ maxConcurrency: 100, envMaxConcurrency: 10, claimIntervalMs: 1000, send, ...opts });
         }
 
-        // stop() waits for the attempts the claim started.
+        // stop() waits for the deliveries the claim started.
         async function claimAndWait(worker: WebhookDeliveryWorker): Promise<void> {
             await worker.claim();
             await worker.stop();
