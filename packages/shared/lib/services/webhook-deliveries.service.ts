@@ -10,7 +10,7 @@ const TABLE = 'webhook_deliveries';
 
 /**
  * Queues one event for delivery, to be sent now and retried for 24 hours.
- * Each target gets its own row, so that one failing URL is retried without sending again to the other.
+ * It writes one row per URL the event goes to. Each row is sent and retried on its own.
  */
 export async function create(
     trx: Knex,
