@@ -122,3 +122,4 @@ export { default as cryptolensCredentialsVerification } from './providers/crypto
 export { default as enforcedflowCredentialsVerification } from './providers/enforcedflow/credentials-verification.js';
 export { default as eversignCredentialsVerification } from './providers/eversign/credentials-verification.js';
 export { default as ceramicCredentialsVerification } from './providers/ceramic/credentials-verification.js';
+export { default as wandbCredentialsVerification } from './providers/wandb/credentials-verification.js';
