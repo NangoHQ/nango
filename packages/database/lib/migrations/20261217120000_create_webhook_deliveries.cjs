@@ -13,6 +13,7 @@ exports.up = async function (knex) {
             environment_id   INTEGER NOT NULL REFERENCES _nango_environments(id) ON DELETE CASCADE,
             target           TEXT NOT NULL,
             payload          JSONB NOT NULL,
+            event_metadata   JSONB,
             state            TEXT NOT NULL CONSTRAINT webhook_deliveries_state_check CHECK (state IN ('pending_validation', 'waiting', 'sending')),
             attempts         INTEGER NOT NULL DEFAULT 0,
             last_status_code INTEGER,
