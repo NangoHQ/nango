@@ -1,0 +1,34 @@
+---
+title: 'Kommo'
+sidebarTitle: 'Kommo'
+description: 'Integrate your application with the Kommo CRM API'
+---
+
+## Quickstart
+
+Connect to Kommo CRM with Nango using OAuth 2.0.
+
+<Steps>
+    <Step title="Create an integration">
+    In Nango, go to [Integrations](https://app.nango.dev/dev/integrations) -> _Configure New Integration_ -> _Kommo_, and enter your Kommo OAuth Client ID and Client Secret (callback URL: `https://api.nango.dev/oauth/callback`).
+    </Step>
+    <Step title="Authorize Kommo">
+    Go to [Connections](https://app.nango.dev/dev/connections) -> _Add Test Connection_ -> _Authorize_, enter your Kommo subdomain, and grant access.
+    </Step>
+    <Step title="Call the Kommo API">
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/api/v4/leads?limit=10" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+    </Tabs>
+    </Step>
+</Steps>
+
+Official docs: [Kommo API v4 documentation](https://developers.kommo.com/reference/kommo-api-reference)

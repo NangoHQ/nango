@@ -27871,6 +27871,36 @@ klazify:
             example: 9toP*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************tpal
             doc_section: '#step-1-copy-your-api-key'
 
+kommo:
+    display_name: Kommo
+    categories:
+        - crm
+    auth_mode: OAUTH2
+    authorization_url: https://www.kommo.com/oauth
+    token_url: https://${connectionConfig.subdomain}.kommo.com/oauth2/access_token
+    body_format: json
+    disable_pkce: true
+    authorization_params:
+        mode: popup
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    proxy:
+        base_url: https://${connectionConfig.subdomain}.kommo.com
+    docs: https://nango.dev/docs/api-integrations/kommo
+    docs_connect: https://nango.dev/docs/api-integrations/kommo/connect
+    connection_config:
+        subdomain:
+            type: string
+            title: Kommo Subdomain
+            description: The subdomain of your Kommo account (e.g. mycompany from mycompany.kommo.com)
+            pattern: '^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$'
+            example: mycompany
+            prefix: https://
+            suffix: .kommo.com
+            doc_section: '#step-1-finding-your-kommo-subdomain'
+
 konnektive:
     display_name: Konnektive
     categories:
