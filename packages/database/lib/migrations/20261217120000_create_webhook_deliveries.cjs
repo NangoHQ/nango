@@ -23,6 +23,7 @@ exports.up = async function (knex) {
         );
     `);
     await knex.raw(`CREATE INDEX IF NOT EXISTS idx_webhook_deliveries_due ON webhook_deliveries (environment_id, next_attempt_at);`);
+    await knex.raw(`CREATE INDEX IF NOT EXISTS idx_webhook_deliveries_next_attempt_at ON webhook_deliveries (next_attempt_at);`);
     await knex.raw(`CREATE INDEX IF NOT EXISTS idx_webhook_deliveries_account_id ON webhook_deliveries (account_id);`);
 };
 
