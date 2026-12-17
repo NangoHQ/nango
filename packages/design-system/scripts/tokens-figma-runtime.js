@@ -83,6 +83,7 @@ function canonicalFigmaStyle(state, kind, style) {
         s: num(style.fontSize),
         lh: style.lineHeight.unit === 'PERCENT' ? num(style.lineHeight.value) : `${style.lineHeight.unit}`,
         ls: style.letterSpacing.unit === 'PIXELS' ? num(style.letterSpacing.value) : `${style.letterSpacing.unit}`,
+        tc: style.textCase,
         b: [aliasName(bound.fontFamily), aliasName(bound.fontWeight), aliasName(bound.fontSize), aliasName(bound.letterSpacing)]
     };
 }
@@ -227,6 +228,7 @@ async function applyTokens(input) {
         style.fontSize = want.fontSize.value;
         style.lineHeight = { unit: 'PERCENT', value: want.lineHeightPercent };
         style.letterSpacing = { unit: 'PIXELS', value: want.letterSpacing.value };
+        style.textCase = want.textCase;
         for (const [field, binding] of [
             ['fontFamily', want.fontFamily],
             ['fontWeight', want.fontWeight],

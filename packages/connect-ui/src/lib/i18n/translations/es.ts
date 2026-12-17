@@ -20,7 +20,7 @@ const es: Translation = {
         openedDirectlyTitle: 'Ábrelo desde tu aplicación',
         openedDirectlyDescription: 'Esta página solo funciona cuando la aplicación que usas la abre por ti. Vuelve a esa aplicación y elige Conectar de nuevo.',
         errorTitle: 'Algo salió mal',
-        errorDescription: 'Recarga la página e inténtalo de nuevo. Si sigue ocurriendo, contacta con el soporte de la aplicación.'
+        errorDescription: 'Inténtalo de nuevo en un momento. Si sigue ocurriendo, contacta con el soporte de la aplicación.'
     },
     integrationsList: {
         title: 'Elige una aplicación para conectar',

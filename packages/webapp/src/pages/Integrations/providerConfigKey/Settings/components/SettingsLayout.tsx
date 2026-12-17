@@ -21,7 +21,7 @@ export const SettingsSection: React.FC<{ title: string; children: React.ReactNod
     return (
         <section className="flex w-full flex-col gap-4">
             <div className="flex flex-col gap-2">
-                <h2 className="type-text-regular-sm text-text-secondary uppercase">{title}</h2>
+                <h2 className="type-label-caps text-text-secondary">{title}</h2>
                 <div className="border-b-[0.5px] border-border-default" />
             </div>
             <div className="flex flex-col gap-6">{children}</div>

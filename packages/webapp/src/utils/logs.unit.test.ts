@@ -29,6 +29,15 @@ describe('getLogsUrl', () => {
         expect(url).toContain(`from=${new Date(2026, 10, 14).getTime()}`);
     });
 
+    it('links an explicit range', () => {
+        const from = new Date(Date.UTC(2026, 10, 28));
+        const to = new Date(Date.UTC(2026, 11, 12));
+        const url = getLogsUrl({ env: 'dev', from, to });
+        expect(url).toContain(`from=${from.getTime()}`);
+        expect(url).toContain(`to=${to.getTime()}`);
+        expect(url).not.toContain('live=');
+    });
+
     it('marks a link without a day as paused unless live', () => {
         expect(getLogsUrl({ env: 'dev' })).toContain('live=false');
         expect(getLogsUrl({ env: 'dev', live: true })).not.toContain('live=');

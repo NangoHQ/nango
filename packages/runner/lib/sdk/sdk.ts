@@ -1,5 +1,6 @@
 import { Nango } from '@nangohq/node';
-import { executeUncontrolledFetch, NangoActionBase, NangoSyncBase } from '@nangohq/runner-sdk';
+import { NangoActionBase, NangoSyncBase } from '@nangohq/runner-sdk';
+import { executeUncontrolledFetch } from '@nangohq/runner-sdk/host';
 import { enforceProxyOutboundUrlPolicy, getProxyConfiguration, ProxyError, ProxyRequest, resolvePolicyForRunner } from '@nangohq/shared';
 import {
     getCheckpointKey,

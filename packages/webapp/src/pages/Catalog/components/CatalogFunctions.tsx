@@ -10,6 +10,7 @@ import { DockedFunctionLayout } from '@/features/Functions/DockedFunctionLayout'
 import { FunctionList, FunctionListNoMatches, FunctionListRow } from '@/features/Functions/FunctionList';
 import { FunctionTypeTabs } from '@/features/Functions/FunctionTypeTabs';
 import { ToolHintBadges } from '@/features/Functions/ToolMetaItems';
+import { useQueryParamHref } from '@/hooks/useQueryParamHref';
 import { CatalogFunctionPanel } from './CatalogFunctionPanel';
 
 import type { DashboardProviderTemplatesSuccess } from '@nangohq/types';
@@ -37,6 +38,7 @@ export const CatalogFunctions: React.FC<CatalogFunctionsProps> = ({ templates, p
     const [rawType, setType] = useQueryState('type', parseAsStringLiteral(FUNCTION_TYPES));
     const [selectedName, setSelectedName] = useQueryState('function', parseAsString);
     const [search, setSearch] = useState('');
+    const queryParamHref = useQueryParamHref();
 
     const tabs = FUNCTION_TYPES.map((type) => ({
         type,
@@ -87,6 +89,7 @@ export const CatalogFunctions: React.FC<CatalogFunctionsProps> = ({ templates, p
                             selected={fn.name === selected?.name}
                             badges={fn.type === 'tool' && fn.meta && <ToolHintBadges tags={fn.meta.tags} />}
                             onSelect={() => void setSelectedName(fn.name === selectedName ? null : fn.name)}
+                            href={queryParamHref({ type: activeTab.type, function: fn.name })}
                         />
                     ))}
                 </FunctionList>

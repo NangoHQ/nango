@@ -89,6 +89,8 @@ function gen({
             case 'usage.connections':
             case 'usage.data_transfer':
                 return { type, attrs: { ...baseAttributes, ...attributes } };
+            case 'usage.tool_calls':
+                return { type, attrs: { ...baseAttributes, connectionId: '', toolName: 'nango_tool_search', ...attributes } };
             default:
                 throw new Error(`unsupported event type ${type satisfies never}`);
         }
@@ -115,6 +117,43 @@ const functionExecutionsFixtures: ClickhouseRawUsageEvent[] = genN({
     // Four events produce 8 started seconds, not ceil(4800 / 1000) = 5.
     attributes: { telemetryBag: { durationMs: 1200, customLogs: 5, proxyCalls: 1, memoryGb: 2 } }
 });
+
+// Seeded on their own day so they don't change the function_executions totals above.
+// Shared by tool_calls and sync_executions:
+//   account 1: 3 actions (1 failed) + 2 functions + 1 inline function → tool calls (6)
+//              2 tool searches + 1 create connection → tool calls (3)
+//              4 syncs + 1 webhook → sync executions (5)
+//              1 on-event → neither
+//   account 2: syncs only → sync executions (3), no tool calls row
+//   account 3: 2 functions → counted (2)
+//   account 4: 2 create connections only → counted (2)
+const toolCallsDay = '2026-05-08';
+const toolCallsFixtures: ClickhouseRawUsageEvent[] = [
+    ...genN({ n: 2, day: toolCallsDay, type: 'usage.function_executions', accountId: 1, attributes: { type: 'action', functionName: 'createIssue' } }),
+    ...genN({
+        n: 1,
+        day: toolCallsDay,
+        type: 'usage.function_executions',
+        accountId: 1,
+        attributes: { type: 'action', functionName: 'createIssue', success: false }
+    }),
+    ...genN({ n: 2, day: toolCallsDay, type: 'usage.function_executions', accountId: 1, attributes: { type: 'function', functionName: 'listIssues' } }),
+    ...genN({ n: 1, day: toolCallsDay, type: 'usage.function_executions', accountId: 1, attributes: { type: 'function', functionName: 'inline' } }),
+    ...genN({ n: 4, day: toolCallsDay, type: 'usage.function_executions', accountId: 1, attributes: { type: 'sync' } }),
+    ...genN({ n: 1, day: toolCallsDay, type: 'usage.function_executions', accountId: 1, attributes: { type: 'webhook' } }),
+    ...genN({ n: 1, day: toolCallsDay, type: 'usage.function_executions', accountId: 1, attributes: { type: 'on-event' } }),
+    ...genN({ n: 3, day: toolCallsDay, type: 'usage.function_executions', accountId: 2, attributes: { type: 'sync' } }),
+    ...genN({ n: 2, day: toolCallsDay, type: 'usage.function_executions', accountId: 3, attributes: { type: 'function', functionName: 'listIssues' } }),
+    ...genN({ n: 2, day: toolCallsDay, type: 'usage.tool_calls', accountId: 1, attributes: { integrationId: '' } }),
+    ...genN({
+        n: 1,
+        day: toolCallsDay,
+        type: 'usage.tool_calls',
+        accountId: 1,
+        attributes: { toolName: 'nango_create_connection' }
+    }),
+    ...genN({ n: 2, day: toolCallsDay, type: 'usage.tool_calls', accountId: 4, attributes: { toolName: 'nango_create_connection' } })
+];
 
 const webhookForwardsFixtures: ClickhouseRawUsageEvent[] = genN({ n: 8, day: targetDay, type: 'usage.webhook_forward', accountId: 1 });
 
@@ -186,15 +225,22 @@ function data_transfer_gen({
     package: pkg,
     callsite,
     egressedBytes,
-    ingressedBytes = 0
+    ingressedBytes = 0,
+    syncId
 }: {
     day: string;
     package: string;
     callsite: string;
     egressedBytes: number;
     ingressedBytes?: number;
+    syncId?: string;
 }): ClickhouseRawUsageEvent {
-    return gen({ day, type: 'usage.data_transfer', accountId: 1, attributes: { package: pkg, callsite, egressedBytes, ingressedBytes } });
+    return gen({
+        day,
+        type: 'usage.data_transfer',
+        accountId: 1,
+        attributes: { package: pkg, callsite, egressedBytes, ingressedBytes, ...(syncId ? { syncId } : {}) }
+    });
 }
 
 //   (runner, proxy)   egress=1000  → included
@@ -217,6 +263,23 @@ const dataTransferFixtures: ClickhouseRawUsageEvent[] = [
     data_transfer_gen({ day: otherDay, package: 'runner', callsite: 'proxy', egressedBytes: 100000 })
 ];
 
+// Seeded on their own day so they don't change the data_transfer totals above.
+//   sync (has syncId): runner proxy 1000 + persist_records 300 + persist_customer_logs 50 → included
+//                      runner persist_system_logs 999 → excluded (not billable)
+//   no syncId:         server get_/records 200 → included
+//                      runner proxy 700 (an action) + server proxy 500 → excluded
+// → count = 1000 + 300 + 50 + 200 = 1550.
+const syncDataTransferDay = '2026-05-09';
+const syncDataTransferFixtures: ClickhouseRawUsageEvent[] = [
+    data_transfer_gen({ day: syncDataTransferDay, package: 'runner', callsite: 'proxy', egressedBytes: 1000, syncId: 'sync-1' }),
+    data_transfer_gen({ day: syncDataTransferDay, package: 'runner', callsite: 'persist_records', egressedBytes: 300, syncId: 'sync-1' }),
+    data_transfer_gen({ day: syncDataTransferDay, package: 'runner', callsite: 'persist_customer_logs', egressedBytes: 50, syncId: 'sync-2' }),
+    data_transfer_gen({ day: syncDataTransferDay, package: 'runner', callsite: 'persist_system_logs', egressedBytes: 999, syncId: 'sync-1' }),
+    data_transfer_gen({ day: syncDataTransferDay, package: 'server', callsite: 'get_/records', egressedBytes: 200 }),
+    data_transfer_gen({ day: syncDataTransferDay, package: 'runner', callsite: 'proxy', egressedBytes: 700 }),
+    data_transfer_gen({ day: syncDataTransferDay, package: 'server', callsite: 'proxy', egressedBytes: 500 })
+];
+
 // ---------- tests ----------
 
 describe('billingEventsS3Export', () => {
@@ -231,12 +294,14 @@ describe('billingEventsS3Export', () => {
         clickhouse.addRaw([
             ...proxyFixtures,
             ...functionExecutionsFixtures,
+            ...toolCallsFixtures,
             ...webhookForwardsFixtures,
             ...billableActionsFixtures,
             ...marFixtures,
             ...recordsFixtures,
             ...connectionsFixtures,
-            ...dataTransferFixtures
+            ...dataTransferFixtures,
+            ...syncDataTransferFixtures
         ]);
         await clickhouse.flush();
     });
@@ -285,6 +350,71 @@ describe('billingEventsS3Export', () => {
                     'telemetry.durationSeconds': 8,
                     'telemetry.customLogs': 20,
                     'telemetry.compute': 9600
+                }
+            });
+        });
+    });
+
+    describe('tool_calls', () => {
+        it('counts action, function and meta tool runs per account, excluding other function types', async () => {
+            const { rows } = await runExport('tool_calls', toolCallsDay);
+
+            expect(rows).toHaveLength(3);
+            expect(rows).toContainEqual({
+                idempotency_key: `tool_calls:1:${toolCallsDay}`,
+                event_name: 'tool_calls',
+                external_customer_id: '1',
+                timestamp: `${toolCallsDay}T23:59:59.999Z`,
+                properties: { count: 9 }
+            });
+            expect(rows).toContainEqual({
+                idempotency_key: `tool_calls:4:${toolCallsDay}`,
+                event_name: 'tool_calls',
+                external_customer_id: '4',
+                timestamp: `${toolCallsDay}T23:59:59.999Z`,
+                properties: { count: 2 }
+            });
+            expect(rows).toContainEqual({
+                idempotency_key: `tool_calls:3:${toolCallsDay}`,
+                event_name: 'tool_calls',
+                external_customer_id: '3',
+                timestamp: `${toolCallsDay}T23:59:59.999Z`,
+                properties: { count: 2 }
+            });
+        });
+    });
+
+    // Counter with telemetry over syncs and webhook scripts. See toolCallsFixtures for the
+    // breakdown; each event carries the default telemetry (1ms, 1 log, 1GB).
+    describe('sync_executions', () => {
+        it('counts sync and webhook runs per account, excluding other function types', async () => {
+            const { rows } = await runExport('sync_executions', toolCallsDay);
+
+            expect(rows).toHaveLength(2);
+            expect(rows).toContainEqual({
+                idempotency_key: `sync_executions:1:${toolCallsDay}`,
+                event_name: 'sync_executions',
+                external_customer_id: '1',
+                timestamp: `${toolCallsDay}T23:59:59.999Z`,
+                properties: {
+                    count: 5,
+                    'telemetry.durationMs': 5,
+                    'telemetry.durationSeconds': 5,
+                    'telemetry.customLogs': 5,
+                    'telemetry.compute': 5
+                }
+            });
+            expect(rows).toContainEqual({
+                idempotency_key: `sync_executions:2:${toolCallsDay}`,
+                event_name: 'sync_executions',
+                external_customer_id: '2',
+                timestamp: `${toolCallsDay}T23:59:59.999Z`,
+                properties: {
+                    count: 3,
+                    'telemetry.durationMs': 3,
+                    'telemetry.durationSeconds': 3,
+                    'telemetry.customLogs': 3,
+                    'telemetry.compute': 3
                 }
             });
         });
@@ -383,6 +513,81 @@ describe('billingEventsS3Export', () => {
             const sortedExportSources = [...new Set(exportSourceProperties.map(({ source }) => source))].sort(compareSources);
             const sortedBillableViewSources = [...new Set(viewSources)].sort(compareSources);
             expect(sortedExportSources).toEqual(sortedBillableViewSources);
+        });
+    });
+
+    // Billable egress from syncs plus GET records. See syncDataTransferFixtures for the breakdown.
+    describe('sync_data_transfer', () => {
+        it('sums egress from syncs and GET records, with per-source breakdown', async () => {
+            const { rows } = await runExport('sync_data_transfer', syncDataTransferDay);
+            expect(rows).toHaveLength(1);
+            expect(rows[0]?.properties).toEqual({
+                count: 1550,
+                'server.get_/records': 200,
+                'runner.proxy': 1000,
+                'runner.uncontrolled_fetch': 0,
+                'runner.persist_customer_logs': 50,
+                'runner.persist_records': 300
+            });
+        });
+
+        it('flags traffic with a syncId as sync traffic', async () => {
+            const c = clickhouseClient();
+            if (!c) throw new Error('CLICKHOUSE_URL not set');
+            try {
+                const result = await c.query({
+                    query: `
+                        SELECT concat(package, '.', callsite) AS source, is_sync_traffic, SUM(egressed_bytes) AS egressed_bytes
+                        FROM ${database}.daily_data_transfer
+                        WHERE day = {day:Date}
+                        GROUP BY source, is_sync_traffic
+                        ORDER BY source, is_sync_traffic
+                    `,
+                    query_params: { day: syncDataTransferDay },
+                    format: 'JSONEachRow'
+                });
+                expect(await result.json()).toEqual([
+                    { source: 'runner.persist_customer_logs', is_sync_traffic: true, egressed_bytes: 50 },
+                    { source: 'runner.persist_records', is_sync_traffic: true, egressed_bytes: 300 },
+                    { source: 'runner.persist_system_logs', is_sync_traffic: true, egressed_bytes: 999 },
+                    { source: 'runner.proxy', is_sync_traffic: false, egressed_bytes: 700 },
+                    { source: 'runner.proxy', is_sync_traffic: true, egressed_bytes: 1000 },
+                    { source: 'server.get_/records', is_sync_traffic: false, egressed_bytes: 200 },
+                    { source: 'server.proxy', is_sync_traffic: false, egressed_bytes: 500 }
+                ]);
+            } finally {
+                await c.close();
+            }
+        });
+
+        it('leaves out traffic from before is_sync_traffic existed', async () => {
+            const c = clickhouseClient();
+            if (!c) throw new Error('CLICKHOUSE_URL not set');
+            try {
+                await c.insert({
+                    table: `${database}.daily_data_transfer`,
+                    values: [
+                        {
+                            day: '2030-02-01',
+                            account_id: 1,
+                            environment_id: 1,
+                            integration_id: 'test',
+                            connection_id: 'test',
+                            package: 'runner',
+                            callsite: 'proxy',
+                            value: 1,
+                            ingressed_bytes: 0,
+                            egressed_bytes: 1000
+                        }
+                    ],
+                    format: 'JSONEachRow'
+                });
+            } finally {
+                await c.close();
+            }
+
+            const { rows } = await runExport('sync_data_transfer', '2030-02-01');
+            expect(rows).toHaveLength(0);
         });
     });
 
