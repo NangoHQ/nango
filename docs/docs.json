@@ -1384,6 +1384,7 @@
               "api-integrations/eventbrite",
               "api-integrations/everflow",
               "api-integrations/everhour",
+              "api-integrations/everlaw-mcp",
               "api-integrations/eversign",
               "api-integrations/eway-crm",
               "api-integrations/exa",

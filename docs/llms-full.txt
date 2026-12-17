@@ -16527,6 +16527,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `eventzilla` | Eventzilla | API_KEY | [docs](https://nango.dev/docs/api-integrations/eventzilla.md) | [connect](https://nango.dev/docs/api-integrations/eventzilla/connect.md) |  | other |
 | `everflow` | Everflow | API_KEY | [docs](https://nango.dev/docs/api-integrations/everflow.md) | [connect](https://nango.dev/docs/api-integrations/everflow/connect.md) |  | marketing, analytics |
 | `everhour` | Everhour | API_KEY | [docs](https://nango.dev/docs/api-integrations/everhour.md) | [connect](https://nango.dev/docs/api-integrations/everhour/connect.md) |  | productivity |
+| `everlaw-mcp` | Everlaw (MCP) | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/everlaw-mcp.md) |  | [setup](https://nango.dev/docs/api-integrations/everlaw-mcp/how-to-register-your-own-everlaw-mcp-oauth-app.md) | legal, mcp |
 | `eversign` | Xodo Sign (eversign) | API_KEY | [docs](https://nango.dev/docs/api-integrations/eversign.md) | [connect](https://nango.dev/docs/api-integrations/eversign/connect.md) |  | legal |
 | `eway-crm` | eWay-CRM | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/eway-crm.md) | [connect](https://nango.dev/docs/api-integrations/eway-crm/connect.md) | [setup](https://nango.dev/docs/api-integrations/eway-crm/how-to-register-your-own-eway-crm-api-oauth-app.md) | crm |
 | `exa` | Exa | API_KEY | [docs](https://nango.dev/docs/api-integrations/exa.md) |  |  | analytics |

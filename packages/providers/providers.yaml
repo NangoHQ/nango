@@ -18163,6 +18163,30 @@ everhour:
             example: k3x9************************h5vd
             doc_section: '#step-1-copy-your-api-token'
 
+everlaw-mcp:
+    display_name: Everlaw (MCP)
+    categories:
+        - legal
+        - mcp
+    auth_mode: MCP_OAUTH2
+    client_registration: static
+    authorization_url: https://app.everlaw.com/oauth2/authorize
+    token_url: https://app.everlaw.com/oauth2/token
+    authorization_params:
+        response_type: code
+        resource: https://api.everlaw.com/v1/mcp
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    mcp_endpoint: /v1/mcp
+    proxy:
+        base_url: https://api.everlaw.com
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/everlaw-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/everlaw-mcp/how-to-register-your-own-everlaw-mcp-oauth-app
+
 eversign:
     display_name: Xodo Sign (eversign)
     categories:
