@@ -45,7 +45,7 @@ export async function claim(
                 ) d
                 LIMIT :limit
             )
-            -- 4. Count the attempt and set the next retry, which doubles from 1 minute up to 1 hour
+            -- 4. Count the attempt and set the next retry. The delay doubles from 1 minute up to 1 hour, plus up to 10% of jitter
             UPDATE ${TABLE} w
             SET state = 'sending',
                 attempts = w.attempts + 1,
