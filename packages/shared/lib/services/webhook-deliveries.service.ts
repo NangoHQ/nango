@@ -90,15 +90,17 @@ export async function release(
     }
 }
 
-/** 0 when no row is due. */
-export async function oldestDueSeconds(db: Knex): Promise<Result<number>> {
+/** `oldestDueSeconds` is 0 when no row is due. */
+export async function getQueueStats(db: Knex): Promise<Result<{ total: number; oldestDueSeconds: number }>> {
     try {
-        const res = await db.raw<{ rows: { seconds: number | null }[] }>(
-            `SELECT EXTRACT(EPOCH FROM now() - min(next_attempt_at))::float AS seconds FROM ${TABLE} WHERE next_attempt_at <= now()`
+        const res = await db.raw<{ rows: { total: number; oldest_due_seconds: number | null }[] }>(
+            `SELECT count(*)::int AS total,
+                    EXTRACT(EPOCH FROM now() - min(next_attempt_at) FILTER (WHERE next_attempt_at <= now()))::float AS oldest_due_seconds
+             FROM ${TABLE}`
         );
-        return Ok(res.rows[0]?.seconds ?? 0);
+        return Ok({ total: res.rows[0]?.total ?? 0, oldestDueSeconds: res.rows[0]?.oldest_due_seconds ?? 0 });
     } catch (err) {
-        return Err(new Error('failed_to_get_oldest_due_webhook_delivery', { cause: err }));
+        return Err(new Error('failed_to_get_webhook_deliveries_queue_stats', { cause: err }));
     }
 }
 

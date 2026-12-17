@@ -150,4 +150,24 @@ describe('webhook deliveries service', () => {
             expect(await get(row.id)).toMatchObject({ state: 'sending', last_status_code: null });
         });
     });
+
+    describe('getQueueStats', () => {
+        it('counts every row and gives the age of the oldest due one', async () => {
+            await insert({ next_attempt_at: new Date(Date.now() - 5 * MINUTE_MS) });
+            await insert({ next_attempt_at: new Date(Date.now() - 1000) });
+            await insert({ next_attempt_at: new Date(Date.now() + MINUTE_MS) });
+
+            const stats = (await store.getQueueStats(db.knex)).unwrap();
+
+            expect(stats.total).toBe(3);
+            expect(stats.oldestDueSeconds).toBeGreaterThanOrEqual(300);
+            expect(stats.oldestDueSeconds).toBeLessThan(330);
+        });
+
+        it('gives 0 for the oldest due row when no row is due', async () => {
+            await insert({ next_attempt_at: new Date(Date.now() + MINUTE_MS) });
+
+            expect((await store.getQueueStats(db.knex)).unwrap()).toStrictEqual({ total: 1, oldestDueSeconds: 0 });
+        });
+    });
 });
