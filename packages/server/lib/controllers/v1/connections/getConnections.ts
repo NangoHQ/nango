@@ -42,6 +42,7 @@ export const getConnections = asyncWrapperWithEnvironment<GetConnections>(async 
     const queryString = queryStringValues.data satisfies GetConnections['Querystring'];
 
     const connections = await connectionService.listConnections({
+        accountId: environment.account_id,
         environmentId: environment.id,
         limit: 20,
         page: queryString.page,

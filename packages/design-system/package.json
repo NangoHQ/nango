@@ -54,7 +54,7 @@
         "storybook": "10.6.3",
         "style-dictionary": "5.4.4",
         "tailwindcss": "4.3.1",
-        "vite": "8.3.5",
+        "vite": "8.3.8",
         "vitest": "4.1.12"
     }
 }

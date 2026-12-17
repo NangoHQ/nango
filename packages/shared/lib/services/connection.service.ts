@@ -1327,6 +1327,7 @@ export class ConnectionService {
      * If you want the raw list, use something else
      */
     public async listConnections({
+        accountId,
         environmentId,
         connectionId,
         integrationIds,
@@ -1338,6 +1339,7 @@ export class ConnectionService {
         limit = 1000,
         page = 0
     }: {
+        accountId: number;
         environmentId: number;
         connectionId?: string | undefined;
         integrationIds?: string[] | undefined;
@@ -1373,13 +1375,24 @@ export class ConnectionService {
                     subQuery.whereRaw('_nango_connections.tags @> ?::jsonb', [JSON.stringify(tags)]);
                 }
 
-                // Filter by end user criteria or search
-                if (endUserId || endUserOrganizationId || search) {
-                    subQuery.leftJoin('end_users', 'end_users.id', '_nango_connections.end_user_id');
+                if (endUserId) {
+                    // The end_users index leads with account_id, environment_id; ANY(ARRAY()) keeps both in its condition, IN (subquery) doesn't.
+                    // Any of the account's environments: copyConnections keeps the dev environment's end user.
+                    subQuery.whereIn(
+                        '_nango_connections.end_user_id',
+                        db.knex
+                            .select('end_users.id')
+                            .from('end_users')
+                            .where('end_users.account_id', accountId)
+                            .whereRaw('end_users.environment_id = ANY(ARRAY(?))', [
+                                db.knex.select('id').from('_nango_environments').where('account_id', accountId)
+                            ])
+                            .where('end_users.end_user_id', endUserId)
+                    );
+                }
 
-                    if (endUserId) {
-                        subQuery.where('end_users.end_user_id', endUserId);
-                    }
+                if (endUserOrganizationId || search) {
+                    subQuery.leftJoin('end_users', 'end_users.id', '_nango_connections.end_user_id');
 
                     if (endUserOrganizationId) {
                         subQuery.where('end_users.organization_id', endUserOrganizationId);

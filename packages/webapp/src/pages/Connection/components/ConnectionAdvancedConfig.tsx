@@ -64,7 +64,7 @@ export const ConnectionAdvancedConfig: React.FC<ConnectionAdvancedConfigProps> =
                         <div className="flex flex-col gap-8">
                             <div className="flex flex-col gap-5">
                                 <div className="flex items-center justify-between gap-2">
-                                    <h3 className="text-body-small-medium uppercase text-text-secondary">End User</h3>
+                                    <h3 className="type-label-caps text-text-secondary">End User</h3>
                                     <LinkButton asChild size="sm">
                                         <a href={CONNECT_SESSION_DOCS_URL} target="_blank" rel="noopener noreferrer">
                                             API reference
@@ -135,7 +135,7 @@ export const ConnectionAdvancedConfig: React.FC<ConnectionAdvancedConfigProps> =
                                 <Separator className="bg-border-muted" />
 
                                 <div className="flex flex-col gap-5">
-                                    <h3 className="text-body-small-medium uppercase text-text-secondary">Overrides</h3>
+                                    <h3 className="type-label-caps text-text-secondary">Overrides</h3>
                                     {isOauth2 && (
                                         <>
                                             <FormField
