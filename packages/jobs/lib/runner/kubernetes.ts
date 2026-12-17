@@ -611,10 +611,9 @@ class Kubernetes {
                 body: denyAll
             });
         } catch (err: any) {
-            if (this.alreadyExists(err)) {
-                return Ok(undefined);
+            if (!this.alreadyExists(err)) {
+                return Err(new Error('Failed to create default-deny network policy', { cause: err }));
             }
-            return Err(new Error('Failed to create default-deny network policy', { cause: err }));
         }
         const allowFromNango: k8s.V1NetworkPolicy = {
             metadata: { name: `allow-from-nango-${nodeId}` },
@@ -640,10 +639,9 @@ class Kubernetes {
                 body: allowFromNango
             });
         } catch (err: any) {
-            if (this.alreadyExists(err)) {
-                return Ok(undefined);
+            if (!this.alreadyExists(err)) {
+                return Err(new Error('Failed to create allow-from-nango network policy', { cause: err }));
             }
-            return Err(new Error('Failed to create allow-from-nango network policy', { cause: err }));
         }
 
         const allowEgressToNangoAndInternet: k8s.V1NetworkPolicy = {
@@ -660,10 +658,9 @@ class Kubernetes {
                 body: allowEgressToNangoAndInternet
             });
         } catch (err: any) {
-            if (this.alreadyExists(err)) {
-                return Ok(undefined);
+            if (!this.alreadyExists(err)) {
+                return Err(new Error('Failed to create allow-egress-to-nango-and-internet network policy', { cause: err }));
             }
-            return Err(new Error('Failed to create allow-egress-to-nango-and-internet network policy', { cause: err }));
         }
 
         return Ok(undefined);
@@ -712,6 +709,7 @@ class Kubernetes {
                 to: [{ ipBlock: { cidr: '169.254.20.10/32' } }],
                 ports: dnsPorts
             },
+            ...(envs.RUNNER_EGRESS_DNS_CIDRS.length > 0 ? [{ to: envs.RUNNER_EGRESS_DNS_CIDRS.map((cidr) => ({ ipBlock: { cidr } })), ports: dnsPorts }] : []),
             {
                 to: [
                     {
