@@ -11,6 +11,7 @@ import { linkNewTeamToBilling } from '../../../../utils/billing.js';
 import { isDisposableEmail } from '../../../../utils/disposableEmail.js';
 import { signupAcquisitionSchema } from '../../../../utils/signupAcquisition.js';
 import { signupAdvertisingFromRequest } from '../../../../utils/signupAdvertising.js';
+import { isSignupDomainAllowed } from '../../../../utils/signupDomain.js';
 import { loginOrStartPendingMfa } from '../mfa/login.js';
 import { isOAuthConsentReturnTo, safeReturnTo } from '../returnTo.js';
 
@@ -237,12 +238,18 @@ export async function finalizeManagedAuthentication({
                 return;
             }
 
+            let signupError: 'disposable_email' | 'signup_domain_not_allowed' | null = null;
             if (isDisposableEmail(authorizedUser.email)) {
+                signupError = 'disposable_email';
+            } else if (!isSignupDomainAllowed(authorizedUser.email)) {
+                signupError = 'signup_domain_not_allowed';
+            }
+            if (signupError) {
                 clearManagedAuthEmailVerification(req);
                 req.audit = { ...req.audit, managedSignup: false };
 
                 const signinUrl = new URL('/signin', basePublicUrl);
-                signinUrl.searchParams.set('error', 'disposable_email');
+                signinUrl.searchParams.set('error', signupError);
                 if (state?.returnTo) {
                     signinUrl.searchParams.set('next', state.returnTo);
                 }

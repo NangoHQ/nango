@@ -118,6 +118,40 @@ const auditTrailDataPlaneScopesSchema = z
         return [...scopes];
     });
 
+// The email check signup applies, so a listed domain is valid exactly when a signup email can use it.
+const signupEmailSchema = z.string().email();
+
+// A comma-separated list of email domains, lowercased. Unset or blank gives an empty list.
+// Anything else must be valid domains: an allow list that parsed to nothing would let every domain in.
+function emailDomainListSchema(name: string) {
+    return z
+        .string()
+        .optional()
+        .transform((s, ctx): string[] => {
+            const value = s?.trim() ?? '';
+            if (value === '') {
+                return [];
+            }
+            const domains = new Set<string>();
+            for (const part of value.split(',')) {
+                const domain = part.trim().toLowerCase();
+                if (domain === '') {
+                    continue;
+                }
+                if (!signupEmailSchema.safeParse(`user@${domain}`).success) {
+                    ctx.addIssue(`Invalid domain in ${name}: ${part}`);
+                    return z.NEVER;
+                }
+                domains.add(domain);
+            }
+            if (domains.size === 0) {
+                ctx.addIssue(`${name} must include at least one domain, or be left unset`);
+                return z.NEVER;
+            }
+            return [...domains];
+        });
+}
+
 const runnerEgressNangoPodSelectorSchema = z
     .string()
     .optional()
@@ -278,6 +312,8 @@ const ENVS_SHAPE = z.object({
     NANGO_DASHBOARD_PASSWORD: z.string().optional(),
     LOCAL_NANGO_USER_ID: z.coerce.number().int().nonnegative().optional(),
     AUTH_ALLOW_SIGNUP: z.stringbool().optional().default(true),
+    // Email domains that may create a team when AUTH_ALLOW_SIGNUP is on. Empty allows every domain. Invitations are not affected.
+    AUTH_SIGNUP_ALLOWED_DOMAINS: emailDomainListSchema('AUTH_SIGNUP_ALLOWED_DOMAINS'),
     DEFAULT_USER_ROLE: z.enum(roles).optional().default('administrator'),
     AUTH_SHADOW_CACHE_TTL_MS: z.coerce.number().int().positive().optional().default(60_000), // 1 minute
     // In-process cache of the persist auth context (persist internal-secret route).
