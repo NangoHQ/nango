@@ -4552,6 +4552,9 @@ atlassian-service-account-oauth2:
         connection_config:
             subdomain: ${connectionConfig.subdomain}
     post_connection_script: atlassianServicAccountPostConnection
+    webhook_routing_script: atlassianServiceAccountWebhookRouting
+    webhook_allowed_query_params:
+        - nangoConnectionId
     docs: https://nango.dev/docs/api-integrations/atlassian-service-account-oauth2
     docs_connect: https://nango.dev/docs/api-integrations/atlassian-service-account-oauth2/connect
     connection_config:
