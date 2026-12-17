@@ -123,3 +123,4 @@ export { default as enforcedflowCredentialsVerification } from './providers/enfo
 export { default as eversignCredentialsVerification } from './providers/eversign/credentials-verification.js';
 export { default as ceramicCredentialsVerification } from './providers/ceramic/credentials-verification.js';
 export { default as wandbCredentialsVerification } from './providers/wandb/credentials-verification.js';
+export { default as linkupMcpCredentialsVerification } from './providers/linkup-mcp/credentials-verification.js';
