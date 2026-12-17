@@ -273,7 +273,7 @@ export const deliver = async ({
 }): Promise<Result<void>> => {
     let success = true;
     // One id per event: identical across retries and across primary/secondary URLs, so receivers can dedupe.
-    const webhookId = `ngo_${crypto.randomUUID()}`;
+    const webhookId = toWebhookId(crypto.randomUUID());
 
     for (const webhook of webhooks) {
         const { url, type } = webhook;
@@ -473,6 +473,8 @@ async function sendAttempt({
     }
 }
 
+export const toWebhookId = (eventUuid: string): string => `ngo_${eventUuid}`;
+
 /**
  * Sends one request to one URL, without the retries of {@link deliver}. The caller owns the retry schedule
  * and the event id, which must be the same on every attempt.
@@ -507,7 +509,7 @@ export const deliverOnce = async ({
         return { success: false, statusCode: null };
     }
 
-    const webhookId = `ngo_${eventUuid}`;
+    const webhookId = toWebhookId(eventUuid);
     const result = await singleAttemptCircuitBreaker.execute(url, () =>
         sendAttempt({
             url,
