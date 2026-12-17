@@ -199,7 +199,8 @@ export const connectionCreationFailed = async (
 };
 
 /**
- * Writes the "connection deleted" webhook in the transaction that deletes the connection. A worker delivers it.
+ * Writes the "connection deleted" webhook in the same transaction that deletes the connection.
+ * The delivery is offloaded to a worker.
  */
 export const writeConnectionDeletedWebhook = async (
     trx: Knex,
