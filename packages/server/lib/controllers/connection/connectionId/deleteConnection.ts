@@ -7,7 +7,7 @@ import { zodErrorToHTTP } from '@nangohq/utils';
 
 import { connectionIdSchema, providerConfigKeySchema } from '../../../helpers/validation.js';
 import { preConnectionDeletion } from '../../../hooks/connection/on/pre-connection-deletion.js';
-import { connectionDeleted, writeConnectionDeletedWebhook } from '../../../hooks/hooks.js';
+import { connectionDeleted, prepareConnectionDeletedWebhook } from '../../../hooks/hooks.js';
 import { slackService } from '../../../services/slack.js';
 import { asyncWrapperWithEnvironment } from '../../../utils/asyncWrapper.js';
 import { getOrchestrator } from '../../../utils/utils.js';
@@ -58,6 +58,7 @@ export const deletePublicConnection = asyncWrapperWithEnvironment<DeletePublicCo
             logContextGetter
         });
     const atLeastOnce = await getFlags().isAtLeastOnceWebhooksEnabled(team.uuid);
+    const onDeleted = atLeastOnce ? await prepareConnectionDeletedWebhook({ connection, environment, account: team }) : undefined;
     const deleted = await connectionService.deleteConnection({
         connection,
         providerConfigKey: query.provider_config_key,
@@ -65,7 +66,7 @@ export const deletePublicConnection = asyncWrapperWithEnvironment<DeletePublicCo
         orchestrator,
         slackService,
         preDeletionHook,
-        onDeleted: atLeastOnce ? (trx, { deletedAt }) => writeConnectionDeletedWebhook(trx, { connection, environment, account: team, deletedAt }) : undefined
+        onDeleted
     });
 
     if (deleted > 0 && !atLeastOnce) {

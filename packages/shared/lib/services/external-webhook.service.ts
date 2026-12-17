@@ -18,8 +18,8 @@ const WEBHOOK_FIELDS = [
     'on_connection_deletion'
 ] as const satisfies readonly (keyof DBExternalWebhook)[];
 
-export async function get(id: number, trx: Knex = db.knex): Promise<DBExternalWebhook | null> {
-    const result = await trx.select('*').from<DBExternalWebhook>('_nango_external_webhooks').where({ environment_id: id }).first();
+export async function get(id: number): Promise<DBExternalWebhook | null> {
+    const result = await db.knex.select('*').from<DBExternalWebhook>('_nango_external_webhooks').where({ environment_id: id }).first();
 
     return result || null;
 }
