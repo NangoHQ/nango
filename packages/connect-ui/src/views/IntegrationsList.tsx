@@ -17,7 +17,7 @@ import { useGlobal } from '@/lib/store';
 import { telemetry } from '@/lib/telemetry';
 
 import type { TranslationKey } from '@/lib/i18n/context';
-import type { ApiPublicIntegration, AuthModeType, GetPublicProvider } from '@nangohq/types';
+import type { ApiPublicIntegration, AuthModeType, GetConnectProvider } from '@nangohq/types';
 
 export const IntegrationsList: React.FC = () => {
     return (
@@ -167,7 +167,7 @@ const Integration: React.FC<{ integration: ApiPublicIntegration }> = ({ integrat
     async function triggerAuth() {
         setLoading(true);
 
-        let provider: GetPublicProvider['Success'] | undefined;
+        let provider: GetConnectProvider['Success'] | undefined;
         try {
             provider = await getProvider({ provider: integration.provider });
         } catch (err) {
