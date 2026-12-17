@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import db, { multipleMigrations } from '@nangohq/database';
+import { logContextGetter } from '@nangohq/logs';
 import { seeders } from '@nangohq/shared';
 
 import { envs } from '../../env.js';
@@ -89,6 +90,25 @@ describe('webhook deliveries', () => {
             });
             expect(send.mock.calls[0]![0].secret).toBeTruthy();
             expect(await get(row.id)).toBeUndefined();
+        });
+
+        it('sets the connection and the integration of the event on the log operation', async () => {
+            const createLogCtx = vi.spyOn(logContextGetter, 'create');
+            const eventMetadata = { connection: { id: 12, name: 'conn-1' }, integration: { id: 34, name: 'github-prod', provider: 'github' } };
+            const row = await insert({ event_metadata: eventMetadata });
+
+            await claimAndWait(createWorker(vi.fn<typeof deliverOnce>().mockResolvedValue(delivered)));
+
+            expect(createLogCtx).toHaveBeenCalledWith(
+                { operation: { type: 'webhook', action: 'connection_create' } },
+                {
+                    account: { id: account.id, name: account.name },
+                    environment: { id: env.id, name: env.name },
+                    ...eventMetadata,
+                    meta: { webhookId: `ngo_${row.event_uuid}`, attempt: 1 }
+                }
+            );
+            createLogCtx.mockRestore();
         });
 
         it('sends to the URL stored on the row when it is not primary or secondary', async () => {

@@ -117,6 +117,7 @@ export class WebhookDeliveryWorker {
             {
                 account: { id: row.account_id, name: environment.accountName },
                 environment: { id: row.environment_id, name: environment.name },
+                ...(row.event_metadata && { connection: row.event_metadata.connection, integration: row.event_metadata.integration }),
                 meta: { webhookId, attempt: row.attempts }
             }
         );
