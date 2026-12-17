@@ -273,6 +273,19 @@ describe('startFunction', () => {
         expect(slackService.reportFailure).toHaveBeenCalledOnce();
     });
 
+    it('does not start a function of a suspended account', async () => {
+        vi.spyOn(shared.accountService, 'getAccountContext').mockResolvedValue({
+            account: { id: 1, name: 'test', suspended_at: new Date() },
+            environment: { id: 2, name: 'dev' },
+            plan: null
+        } as Awaited<ReturnType<typeof shared.accountService.getAccountContext>>);
+
+        expect((await startFunction(task())).isErr()).toBe(true);
+        expect(startScript).not.toHaveBeenCalled();
+        expect(slackService.reportFailure).not.toHaveBeenCalled();
+        expect(publish).not.toHaveBeenCalled();
+    });
+
     it('returns a script error', async () => {
         startScript.mockResolvedValue(Err(new Error('script failed')));
 

@@ -158,6 +158,11 @@ export class NangoError extends NangoInternalError {
                 this.message = 'User account is suspended.';
                 break;
 
+            case 'account_suspended':
+                this.status = 403;
+                this.message = 'This account is suspended.';
+                break;
+
             case 'missing_body':
                 this.status = 400;
                 this.message = 'Missing request body.';

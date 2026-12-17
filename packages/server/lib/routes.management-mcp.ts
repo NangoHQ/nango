@@ -3,6 +3,7 @@ import express from 'express';
 import { getManagementMcp, postManagementMcp } from './controllers/mcp/management.js';
 import { getManagementOAuthProtectedResourceMetadata, getOpenAIAppsChallenge, managementMcpAuth } from './controllers/mcp/managementAuth.js';
 import { envs } from './env.js';
+import { rejectSuspendedAccount } from './middleware/account-suspension.middleware.js';
 import { egressMeterMiddleware } from './middleware/egress-meter.middleware.js';
 import { withEnvironmentTarget } from './middleware/environment-target.middleware.js';
 import { jsonContentTypeMiddleware } from './middleware/json.middleware.js';
@@ -10,7 +11,7 @@ import { rateLimiterMiddleware } from './middleware/ratelimit.middleware.js';
 
 import type { Request, RequestHandler } from 'express';
 
-const apiAuth: RequestHandler[] = [managementMcpAuth, rateLimiterMiddleware, egressMeterMiddleware];
+const apiAuth: RequestHandler[] = [managementMcpAuth, rejectSuspendedAccount, rateLimiterMiddleware, egressMeterMiddleware];
 const bodyLimit = envs.NANGO_SERVER_PUBLIC_BODY_LIMIT;
 const managementMcpRouter = express.Router();
 

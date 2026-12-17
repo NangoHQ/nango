@@ -27,6 +27,9 @@ export async function startOnEvent(task: TaskOnEvent): Promise<Result<void>> {
         if (!accountContext) {
             throw new Error(`Account and environment not found`);
         }
+        if (accountContext.account.suspended_at) {
+            return Err(new Error('Account is suspended'));
+        }
         account = accountContext.account;
         environment = accountContext.environment;
         const plan = accountContext.plan;
