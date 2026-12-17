@@ -49640,6 +49640,34 @@ viewpoint-vista:
             pattern: '^[0-9]+$'
             example: '34509'
 
+village:
+    display_name: Village
+    categories:
+        - crm
+        - marketing
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.village.ai
+        headers:
+            authorization: Bearer ${apiKey}
+        retry:
+            after:
+                - 'retry-after'
+        verification:
+            method: GET
+            endpoints:
+                - /v2/user/me
+    docs: https://nango.dev/docs/api-integrations/village
+    docs_connect: https://nango.dev/docs/api-integrations/village/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Token
+            description: Your Village personal API token.
+            pattern: '^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$'
+            example: eyJhbGciOiJIUzI1NiIs********************
+            doc_section: '#step-1-copy-your-api-token'
+
 vincere:
     display_name: Vincere
     categories:
