@@ -42,7 +42,7 @@ export const FunctionMetadataList: React.FC<{ children: React.ReactNode }> = ({ 
 
 export const FunctionMetadataItem: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
     <>
-        <dt className="flex h-5 items-center type-label-xxs uppercase text-text-secondary">{label}</dt>
+        <dt className="flex h-5 items-center type-label-caps text-text-secondary">{label}</dt>
         <dd className="flex min-h-5 min-w-0 flex-col justify-center type-label-sm text-text-default">{children}</dd>
     </>
 );

@@ -8,15 +8,16 @@ import { providerNameSchema } from '../../helpers/validation.js';
 import providerService from '../../services/provider.service.js';
 import { asyncWrapper } from '../../utils/asyncWrapper.js';
 
-import type { GetPublicProvider } from '@nangohq/types';
+import type { GetConnectProvider } from '@nangohq/types';
 
-export const validationParams = z
+const validationParams = z
     .object({
         provider: providerNameSchema
     })
     .strict();
 
-export const getPublicProvider = asyncWrapper<GetPublicProvider>((req, res) => {
+// Internal, used by Connect UI only.
+export const getConnectProvider = asyncWrapper<GetConnectProvider>((req, res) => {
     const queryValue = requireEmptyQuery(req);
     if (queryValue) {
         res.status(400).send({ error: { code: 'invalid_query_params', errors: zodErrorToHTTP(queryValue.error) } });
@@ -31,7 +32,7 @@ export const getPublicProvider = asyncWrapper<GetPublicProvider>((req, res) => {
 
     const lang = res.locals['lang'];
 
-    const params: GetPublicProvider['Params'] = valParams.data;
+    const params: GetConnectProvider['Params'] = valParams.data;
     const result = providerService.get({ providerName: params.provider, language: lang });
     if (result.isErr()) {
         if (result.error.code === 'not_found') {

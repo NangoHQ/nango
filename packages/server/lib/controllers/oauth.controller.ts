@@ -9,7 +9,6 @@ import {
 } from '@modelcontextprotocol/client';
 import { OAuthClientInformationSchema, OAuthMetadataSchema } from '@modelcontextprotocol/core';
 import simpleOauth2 from 'simple-oauth2';
-import * as uuid from 'uuid';
 
 import db from '@nangohq/database';
 import { getFlags } from '@nangohq/feature-flags';
@@ -250,7 +249,7 @@ class OAuthController {
                 callbackUrl: callbackUrl,
                 authMode: provider.auth_mode,
                 codeVerifier: crypto.randomBytes(24).toString('hex'),
-                id: uuid.v1(),
+                id: crypto.randomUUID(),
                 connectSessionId: connectSession ? connectSession.id : null,
                 connectionConfig,
                 webhookUrlOverride: resolveOutboundWebhookUrlOverride({ connectSession: isConnectSession ? connectSession : undefined }),
