@@ -3001,6 +3001,21 @@ amazon:
     auth_mode: OAUTH2
     authorization_url: https://www.amazon.com/ap/oa
     token_url: https://api.amazon.${connectionConfig.extension}/auth/o2/token
+    allowed_hosts:
+        - amazon.com
+        - amazon.ca
+        - amazon.com.mx
+        - amazon.com.br
+        - amazon.co.uk
+        - amazon.de
+        - amazon.fr
+        - amazon.it
+        - amazon.es
+        - amazon.nl
+        - amazon.in
+        - amazon.co.jp
+        - amazon.com.au
+        - amazon.cn
     authorization_params:
         response_type: code
     token_params:
@@ -3017,7 +3032,21 @@ amazon:
             title: Domain Extension
             description: The domain extension for your Amazon account
             example: com
-            pattern: '^[a-z.]+$'
+            enum:
+                - com
+                - ca
+                - com.mx
+                - com.br
+                - co.uk
+                - de
+                - fr
+                - it
+                - es
+                - nl
+                - in
+                - co.jp
+                - com.au
+                - cn
 
 amazon-selling-partner:
     display_name: Amazon Selling Partner
