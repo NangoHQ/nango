@@ -33893,6 +33893,7 @@ nuvemshop:
         base_url: https://api.tiendanube.com
         headers:
             authentication: bearer ${accessToken}
+            user-agent: Nango/1.0 (+https://nango.dev; support@nango.dev)
     docs: https://nango.dev/docs/api-integrations/nuvemshop
     docs_connect: https://nango.dev/docs/api-integrations/nuvemshop/connect
     connection_config:

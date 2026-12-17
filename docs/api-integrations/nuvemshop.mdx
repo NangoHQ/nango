@@ -13,10 +13,10 @@ Connect to Nuvemshop / Tiendanube stores with Nango using OAuth 2.0.
     In Nango, go to [Integrations](https://app.nango.dev/dev/integrations) -> _Configure New Integration_ -> _Nuvemshop (Tiendanube)_, and enter your App ID (Client ID) and Client Secret from the Nuvemshop / Tiendanube Partner Portal (callback URL: `https://api.nango.dev/oauth/callback`).
     </Step>
     <Step title="Authorize a store">
-    Go to [Connections](https://app.nango.dev/dev/connections) -> _Add Test Connection_ -> _Authorize_ and approve the requested scopes. The store ID is captured in `connection_config.user_id` from the token response.
+    Go to [Connections](https://app.nango.dev/dev/connections) -> _Add Test Connection_, enter the numeric **App ID** (matching your Nuvemshop / Tiendanube app), then click _Authorize_ and approve the requested scopes. The store ID is captured in `connection_config.user_id` from the token response.
     </Step>
     <Step title="Call the Nuvemshop / Tiendanube API">
-    Every request requires a descriptive `User-Agent` header. Nango automatically injects `Authentication: bearer <access_token>`.
+    Nango automatically injects `Authentication: bearer <access_token>` and a default `User-Agent` header (which you can override with your own app name and contact URL/email).
 
     <Tabs>
         <Tab title="cURL">
