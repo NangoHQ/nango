@@ -70,16 +70,24 @@ Set `NANGO_FLAG_PROVIDER=env` and `NANGO_FEATURE_FLAG_TOOLS_CATALOG=true` on the
                                          └──────────── Nango commit SHA ────────────┘
     ```
 
-    Check out that commit and read the `integration-templates` commit from the last update to the bundled catalog metadata:
+    Check out that commit and read the `integration-templates` commit the bundled catalog metadata comes from:
 
     ```bash
     git clone https://github.com/NangoHQ/nango
     cd nango
     git checkout <NANGO-COMMIT-SHA>
+    cat packages/shared/catalog-commit.txt
+    ```
+
+    The output is the `integration-templates` commit to use in the next step.
+
+    If `catalog-commit.txt` doesn't exist, your image is older. Read the commit from the last update to the bundled catalog metadata instead:
+
+    ```bash
     git log -1 --format=%s -- packages/shared/catalog.json
     ```
 
-    The SHA at the end of the output is the `integration-templates` commit to use in the next step:
+    The SHA at the end of the output is the commit to use:
 
     ```
     chore(integration-templates): automatic update from https://github.com/NangoHQ/integration-templates/commit/<COMMIT-SHA>
@@ -164,7 +172,7 @@ Set `NANGO_FLAG_PROVIDER=env` and `NANGO_FEATURE_FLAG_TOOLS_CATALOG=true` on the
     Uploads overwrite existing files, so it's safe to run them again.
 
     <Note>
-    If your checkout has no `deploy:templates:prepare` script, your image predates it. Upload each provider's folder instead, for example on AWS:
+    If your checkout has no `deploy:templates:prepare` script, your image predates it. Upgrade your image to use the catalog's tools, then follow these steps again. To install the rest of the catalog on your current image in the meantime, upload each provider's folder, for example on AWS:
 
     ```bash
     for dir in integrations/*/; do
