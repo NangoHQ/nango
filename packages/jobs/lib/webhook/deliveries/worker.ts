@@ -1,0 +1,192 @@
+import tracer from 'dd-trace';
+
+import db from '@nangohq/database';
+import { logContextGetter, OtlpSpan } from '@nangohq/logs';
+import { customerKeyService, externalWebhookService, webhookDeliveriesService } from '@nangohq/shared';
+import { cancellableDaemon, metrics, report } from '@nangohq/utils';
+import { deliverOnce, toWebhookId } from '@nangohq/webhooks';
+
+import type { LogContextOrigin } from '@nangohq/logs';
+import type { DBExternalWebhook, DBWebhookDelivery, WebhookDeliveryEventType } from '@nangohq/types';
+
+const OLDEST_DUE_INTERVAL_MS = 30_000;
+
+const EVENTS = {
+    'connection.created': { action: 'connection_create', operation: 'creation' },
+    'connection.deleted': { action: 'connection_delete', operation: 'deletion' }
+} as const satisfies Record<WebhookDeliveryEventType, { action: string; operation: string }>;
+
+type Daemon = ReturnType<typeof cancellableDaemon>;
+
+export class WebhookDeliveryWorker {
+    private readonly maxConcurrency: number;
+    private readonly envMaxConcurrency: number;
+    private readonly claimIntervalMs: number;
+    private readonly send: typeof deliverOnce;
+
+    private readonly inFlight = new Map<number, number>();
+    private readonly attempts = new Set<Promise<void>>();
+    private daemons: Daemon[] = [];
+
+    constructor({
+        maxConcurrency,
+        envMaxConcurrency,
+        claimIntervalMs,
+        send = deliverOnce
+    }: {
+        maxConcurrency: number;
+        envMaxConcurrency: number;
+        claimIntervalMs: number;
+        send?: typeof deliverOnce;
+    }) {
+        this.maxConcurrency = maxConcurrency;
+        this.envMaxConcurrency = envMaxConcurrency;
+        this.claimIntervalMs = claimIntervalMs;
+        this.send = send;
+    }
+
+    start(): void {
+        if (this.daemons.length > 0) {
+            return;
+        }
+        this.daemons = [
+            cancellableDaemon({ tick: () => this.claim(), tickIntervalMs: this.claimIntervalMs, onError: (err) => report(err) }),
+            cancellableDaemon({ tick: () => this.reportOldestDue(), tickIntervalMs: OLDEST_DUE_INTERVAL_MS, onError: (err) => report(err) })
+        ];
+    }
+
+    async stop(): Promise<void> {
+        await Promise.all(this.daemons.map((daemon) => daemon.abort()));
+        this.daemons = [];
+        await Promise.all(this.attempts);
+    }
+
+    async claim(): Promise<void> {
+        const limit = this.maxConcurrency - this.attempts.size;
+        if (limit <= 0) {
+            return;
+        }
+
+        const remainingByEnv = new Map([...this.inFlight].map(([environmentId, count]) => [environmentId, this.envMaxConcurrency - count]));
+        const claimed = await tracer.trace('nango.jobs.daemon.webhookDeliveries', async (span) => {
+            const res = await webhookDeliveriesService.claim(db.knex, { remainingByEnv, envMaxConcurrency: this.envMaxConcurrency, limit });
+            span?.setTag('claimed', res.isOk() ? res.value.length : 0);
+            return res;
+        });
+        if (claimed.isErr()) {
+            throw claimed.error;
+        }
+
+        for (const row of claimed.value) {
+            this.inFlight.set(row.environment_id, (this.inFlight.get(row.environment_id) ?? 0) + 1);
+            const attempt = this.attempt(row)
+                .catch(async (err: unknown) => {
+                    report(new Error('webhook_delivery_attempt_failed', { cause: err }), { id: row.id });
+                    // The claim already set the next retry of the row, so it is retried even if this fails.
+                    const released = await webhookDeliveriesService.release(db.knex, { id: row.id, attempts: row.attempts, lastStatusCode: null });
+                    if (released.isErr()) {
+                        report(released.error, { id: row.id });
+                    }
+                })
+                .finally(() => {
+                    this.attempts.delete(attempt);
+                    const count = (this.inFlight.get(row.environment_id) ?? 1) - 1;
+                    if (count > 0) {
+                        this.inFlight.set(row.environment_id, count);
+                    } else {
+                        this.inFlight.delete(row.environment_id);
+                    }
+                });
+            this.attempts.add(attempt);
+        }
+    }
+
+    private async attempt(row: DBWebhookDelivery): Promise<void> {
+        const { operation, action } = EVENTS[row.event_type];
+        const dimensions = { type: 'auth', operation };
+
+        if (row.expires_at.getTime() <= Date.now()) {
+            metrics.increment(metrics.Types.WEBHOOK_DELIVERY_FAILED, 1, dimensions);
+            (await webhookDeliveriesService.remove(db.knex, row)).unwrap();
+            return;
+        }
+
+        const environment = (await webhookDeliveriesService.getEnvironment(db.knex, { environmentId: row.environment_id })).unwrap();
+        if (!environment) {
+            (await webhookDeliveriesService.remove(db.knex, row)).unwrap();
+            return;
+        }
+
+        const webhookId = toWebhookId(row.event_uuid);
+        const logCtx = await logContextGetter.create(
+            { operation: { type: 'webhook', action } },
+            {
+                account: { id: row.account_id, name: environment.accountName },
+                environment: { id: row.environment_id, name: environment.name },
+                meta: { webhookId, attempt: row.attempts }
+            }
+        );
+        const span = new OtlpSpan(logCtx.operation);
+        span.setAttributes({ 'nango.webhook.id': webhookId, 'nango.webhook.attempt': row.attempts });
+        logCtx.attachSpan(span);
+
+        const result = await this.request(row, logCtx);
+
+        if (result.success) {
+            metrics.increment(metrics.Types.WEBHOOK_OUTGOING_SUCCESS, 1, { ...dimensions, path: 'outbox' });
+            metrics.increment(metrics.Types.WEBHOOK_DELIVERY_SUCCESS, 1, dimensions);
+            await logCtx.success();
+            (await webhookDeliveriesService.remove(db.knex, row)).unwrap();
+            return;
+        }
+
+        metrics.increment(metrics.Types.WEBHOOK_OUTGOING_FAILED, 1, { ...dimensions, path: 'outbox' });
+        if (row.next_attempt_at.getTime() > row.expires_at.getTime()) {
+            metrics.increment(metrics.Types.WEBHOOK_DELIVERY_FAILED, 1, dimensions);
+            void logCtx.error(`The delivery failed after ${row.attempts} attempts and will not be retried`);
+            await logCtx.failed();
+            (await webhookDeliveriesService.remove(db.knex, row)).unwrap();
+            return;
+        }
+
+        void logCtx.warn(`Attempt ${row.attempts} failed, the next one is at ${row.next_attempt_at.toISOString()}`);
+        await logCtx.failed();
+        (await webhookDeliveriesService.release(db.knex, { id: row.id, attempts: row.attempts, lastStatusCode: result.statusCode })).unwrap();
+    }
+
+    private async request(row: DBWebhookDelivery, logCtx: LogContextOrigin): ReturnType<typeof deliverOnce> {
+        try {
+            const settings = await externalWebhookService.get(row.environment_id);
+            const { url, type } = resolveTarget(row.target, settings);
+            if (!url) {
+                void logCtx.error(`No ${type} is set on the environment`);
+                return { success: false, statusCode: null };
+            }
+
+            const secret = (await customerKeyService.getWebhookSigningKeyForEnv(db.knex, row.environment_id)).unwrap();
+
+            return await this.send({ url, type, eventUuid: row.event_uuid, body: row.payload, webhookType: 'auth', secret, logCtx });
+        } catch (err) {
+            void logCtx.error('Failed to send the webhook', { error: err });
+            return { success: false, statusCode: null };
+        }
+    }
+
+    private async reportOldestDue(): Promise<void> {
+        const seconds = await webhookDeliveriesService.oldestDueSeconds(db.knex);
+        if (seconds.isErr()) {
+            throw seconds.error;
+        }
+        metrics.gauge(metrics.Types.WEBHOOK_DELIVERY_OLDEST_DUE_SECONDS, seconds.value);
+    }
+}
+
+function resolveTarget(target: string, settings: DBExternalWebhook | null): { url: string | null; type: string } {
+    if (target === 'primary') {
+        return { url: settings?.primary_url ?? null, type: 'webhook url' };
+    }
+    if (target === 'secondary') {
+        return { url: settings?.secondary_url ?? null, type: 'secondary webhook url' };
+    }
+    return { url: target, type: 'webhook url' };
+}
