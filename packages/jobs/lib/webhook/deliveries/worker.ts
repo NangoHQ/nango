@@ -24,8 +24,8 @@ export class WebhookDeliveryWorker {
     private readonly claimIntervalMs: number;
     private readonly send: typeof deliverOnce;
 
-    private readonly inFlight = new Map<number, number>();
-    private readonly attempts = new Set<Promise<void>>();
+    private readonly inFlightByEnv = new Map<number, number>();
+    private readonly inFlight = new Set<Promise<void>>();
     private daemons: Daemon[] = [];
 
     constructor({
@@ -58,16 +58,16 @@ export class WebhookDeliveryWorker {
     async stop(): Promise<void> {
         await Promise.all(this.daemons.map((daemon) => daemon.abort()));
         this.daemons = [];
-        await Promise.all(this.attempts);
+        await Promise.all(this.inFlight);
     }
 
     async claim(): Promise<void> {
-        const limit = this.maxConcurrency - this.attempts.size;
+        const limit = this.maxConcurrency - this.inFlight.size;
         if (limit <= 0) {
             return;
         }
 
-        const remainingByEnv = new Map([...this.inFlight].map(([environmentId, count]) => [environmentId, this.envMaxConcurrency - count]));
+        const remainingByEnv = new Map([...this.inFlightByEnv].map(([environmentId, count]) => [environmentId, this.envMaxConcurrency - count]));
         const claimed = await tracer.trace('nango.jobs.daemon.webhookDeliveries', async (span) => {
             const res = await webhookDeliveriesService.claim(db.knex, { remainingByEnv, envMaxConcurrency: this.envMaxConcurrency, limit });
             span?.setTag('claimed', res.isOk() ? res.value.length : 0);
@@ -78,10 +78,10 @@ export class WebhookDeliveryWorker {
         }
 
         for (const row of claimed.value) {
-            this.inFlight.set(row.environment_id, (this.inFlight.get(row.environment_id) ?? 0) + 1);
-            const attempt = this.attempt(row)
+            this.inFlightByEnv.set(row.environment_id, (this.inFlightByEnv.get(row.environment_id) ?? 0) + 1);
+            const delivery = this.deliver(row)
                 .catch(async (err: unknown) => {
-                    report(new Error('webhook_delivery_attempt_failed', { cause: err }), { id: row.id });
+                    report(new Error('webhook_delivery_failed', { cause: err }), { id: row.id });
                     // The claim already set the next retry of the row, so it is retried even if this fails.
                     const released = await webhookDeliveriesService.release(db.knex, { id: row.id, attempts: row.attempts, lastStatusCode: null });
                     if (released.isErr()) {
@@ -89,19 +89,19 @@ export class WebhookDeliveryWorker {
                     }
                 })
                 .finally(() => {
-                    this.attempts.delete(attempt);
-                    const count = (this.inFlight.get(row.environment_id) ?? 1) - 1;
+                    this.inFlight.delete(delivery);
+                    const count = (this.inFlightByEnv.get(row.environment_id) ?? 1) - 1;
                     if (count > 0) {
-                        this.inFlight.set(row.environment_id, count);
+                        this.inFlightByEnv.set(row.environment_id, count);
                     } else {
-                        this.inFlight.delete(row.environment_id);
+                        this.inFlightByEnv.delete(row.environment_id);
                     }
                 });
-            this.attempts.add(attempt);
+            this.inFlight.add(delivery);
         }
     }
 
-    private async attempt(row: DBWebhookDelivery): Promise<void> {
+    private async deliver(row: DBWebhookDelivery): Promise<void> {
         const { operation, action } = EVENTS[row.event_type];
         const dimensions = { type: 'auth', operation };
 
