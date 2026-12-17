@@ -9,7 +9,8 @@ import type { Knex } from 'knex';
 const TABLE = 'webhook_deliveries';
 
 /**
- * Writes one row per target, all with the same event id. They are due now and expire 24 hours later.
+ * Queues one event for delivery, to be sent now and retried for 24 hours.
+ * Each target gets its own row, so that one failing URL is retried without sending again to the other.
  */
 export async function create(
     trx: Knex,

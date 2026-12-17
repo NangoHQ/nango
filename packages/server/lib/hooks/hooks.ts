@@ -221,7 +221,7 @@ export const prepareConnectionDeletedWebhook = async ({
         return;
     }
 
-    const providerConfig = (await configService.getProviderConfig(connection.provider_config_key, environment.id)) ?? undefined;
+    const providerConfig = (await configService.getProviderConfig(connection.provider_config_key, environment.id, db.knex)) ?? undefined;
     const provider = providerConfig && getProvider(providerConfig.provider);
     const body = buildAuthBody({ connection, environment, auth_mode: provider?.auth_mode ?? 'unknown', operation: 'deletion', providerConfig });
 
