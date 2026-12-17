@@ -205,22 +205,22 @@ import { isAllowedWebCorsOrigin } from './utils/cors.js';
 import type { Request, RequestHandler, Response } from 'express';
 
 let webAuth: RequestHandler[] = flagHasAuth
-    ? [passport.authenticate('session') as RequestHandler, authMiddleware.sessionAuth.bind(authMiddleware), rejectSuspendedAccount, rateLimiterMiddleware]
+    ? [passport.authenticate('session') as RequestHandler, authMiddleware.sessionAuth.bind(authMiddleware), rateLimiterMiddleware, rejectSuspendedAccount]
     : isBasicAuthEnabled
       ? [
             passport.authenticate('basic', { session: false }) as RequestHandler,
             authMiddleware.basicAuth.bind(authMiddleware),
-            rejectSuspendedAccount,
-            rateLimiterMiddleware
+            rateLimiterMiddleware,
+            rejectSuspendedAccount
         ]
-      : [authMiddleware.noAuth.bind(authMiddleware), rejectSuspendedAccount, rateLimiterMiddleware];
+      : [authMiddleware.noAuth.bind(authMiddleware), rateLimiterMiddleware, rejectSuspendedAccount];
 
 // For integration test, we want to bypass session auth
 if (isTest) {
     if (isCloud || isEnterprise || isProd || envs.NANGO_CLOUD || envs.NANGO_ENTERPRISE) {
         throw new Error('Refusing to start: the test auth bypass is enabled (VITEST=true) on a cloud, enterprise or production deployment');
     }
-    webAuth = [authMiddleware.testAuth.bind(authMiddleware), rejectSuspendedAccount, rateLimiterMiddleware];
+    webAuth = [authMiddleware.testAuth.bind(authMiddleware), rateLimiterMiddleware, rejectSuspendedAccount];
 }
 
 const web = express.Router();

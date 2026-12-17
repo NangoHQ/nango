@@ -164,33 +164,33 @@ import type { Request, RequestHandler } from 'express';
 
 const connectSessionAuth: RequestHandler[] = [
     authMiddleware.connectSessionAuth.bind(authMiddleware),
-    rejectSuspendedAccount,
     rateLimiterMiddleware,
+    rejectSuspendedAccount,
     egressMeterMiddleware
 ];
 const agentSessionAuth: RequestHandler[] = [
     authMiddleware.agentSessionAuth.bind(authMiddleware),
-    rejectSuspendedAccount,
     rateLimiterMiddleware,
+    rejectSuspendedAccount,
     egressMeterMiddleware
 ];
 const connectSessionAuthBody: RequestHandler[] = [
     authMiddleware.connectSessionAuthBody.bind(authMiddleware),
-    rejectSuspendedAccount,
     rateLimiterMiddleware,
+    rejectSuspendedAccount,
     egressMeterMiddleware
 ];
 const connectSessionOrApiAuth: RequestHandler[] = [
     authMiddleware.connectSessionOrSecretKeyAuth.bind(authMiddleware),
-    rejectSuspendedAccount,
     rateLimiterMiddleware,
+    rejectSuspendedAccount,
     egressMeterMiddleware
 ];
 const connectSessionOrEnvAuth: RequestHandler[] = [...connectSessionOrApiAuth, resolveEnvironment];
 const connectSessionOrPublicAuth: RequestHandler[] = [
     authMiddleware.connectSessionOrPublicKeyAuth.bind(authMiddleware),
-    rejectSuspendedAccount,
     rateLimiterMiddleware,
+    rejectSuspendedAccount,
     egressMeterMiddleware
 ];
 

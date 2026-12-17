@@ -8,6 +8,7 @@ import { envs } from '../env.js';
 import { authenticateUser, getConnectSessionToken, isSuccess, runServer } from '../utils/tests.js';
 
 let api: Awaited<ReturnType<typeof runServer>>;
+const adminUuid = envs.NANGO_ADMIN_UUID;
 
 const suspended = { error: { code: 'account_suspended', message: 'This account is suspended.', payload: {} } };
 
@@ -24,6 +25,7 @@ describe('account suspension', () => {
     });
     afterEach(() => {
         flags.hasAdminCapabilities = false;
+        envs.NANGO_ADMIN_UUID = adminUuid;
         envs.NANGO_IMPERSONATION_MFA_REQUIRED = true;
     });
 
@@ -83,6 +85,8 @@ describe('account suspension', () => {
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
         expect(res.json.data.account.id).toBe(target.account.id);
+        expect(res.json.data.account).not.toHaveProperty('suspended_at');
+        expect(res.json.data.account).not.toHaveProperty('suspended_reason');
     });
 
     it('rejects an incoming webhook', async () => {

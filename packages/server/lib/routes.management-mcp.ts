@@ -11,7 +11,7 @@ import { rateLimiterMiddleware } from './middleware/ratelimit.middleware.js';
 
 import type { Request, RequestHandler } from 'express';
 
-const apiAuth: RequestHandler[] = [managementMcpAuth, rejectSuspendedAccount, rateLimiterMiddleware, egressMeterMiddleware];
+const apiAuth: RequestHandler[] = [managementMcpAuth, rateLimiterMiddleware, rejectSuspendedAccount, egressMeterMiddleware];
 const bodyLimit = envs.NANGO_SERVER_PUBLIC_BODY_LIMIT;
 const managementMcpRouter = express.Router();
 

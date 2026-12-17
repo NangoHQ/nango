@@ -63,6 +63,7 @@ export async function startAction(task: TaskAction): Promise<Result<void>> {
             throw new Error(`Account and environment not found`);
         }
         if (accountContext.account.suspended_at) {
+            await logContextGetter.get({ id: task.activityLogId, accountId: accountContext.account.id }).failed();
             return Err(new Error('Account is suspended'));
         }
         account = accountContext.account;
