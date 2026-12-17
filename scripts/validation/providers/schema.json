@@ -297,6 +297,19 @@
                     "additionalProperties": false,
                     "required": ["base_url"],
                     "properties": {
+                        "aws_sigv4": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["region", "service"],
+                            "properties": {
+                                "region": {
+                                    "type": "string"
+                                },
+                                "service": {
+                                    "type": "string"
+                                }
+                            }
+                        },
                         "base_url": {
                             "type": "string"
                         },

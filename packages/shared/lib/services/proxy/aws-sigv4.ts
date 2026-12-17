@@ -7,7 +7,7 @@ interface SignRequestInput {
     method: string;
     headers: Record<string, string>;
     body?: string | Buffer | null;
-    credentials: AwsSigV4Credentials;
+    credentials: Pick<AwsSigV4Credentials, 'access_key_id' | 'secret_access_key' | 'region' | 'service'> & { session_token?: string | undefined };
     now?: Date;
 }
 

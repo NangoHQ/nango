@@ -841,6 +841,78 @@ describe('buildProxyHeaders', () => {
         expect(result['content-type']).toBe('application/x-amz-json-1.0');
     });
 
+    it('signs BASIC credentials with AWS SigV4 when the provider sets proxy.aws_sigv4 (e.g. Tigris)', () => {
+        const config = getDefaultProxy({
+            provider: {
+                auth_mode: 'BASIC',
+                proxy: { base_url: 'https://t3.storage.dev', aws_sigv4: { region: 'auto', service: 's3' } }
+            },
+            method: 'PUT',
+            endpoint: '/my-bucket/a.txt',
+            data: 'hello',
+            headers: {
+                'content-type': 'text/plain',
+                'x-amz-meta-owner': 'nango'
+            }
+        });
+
+        const result = buildProxyHeaders({
+            config,
+            url: 'https://t3.storage.dev/my-bucket/a.txt',
+            connection: getTestConnection({
+                credentials: { type: 'BASIC', username: 'tid_EXAMPLE', password: 'tsec_EXAMPLE' }
+            })
+        });
+
+        expect(result['authorization']).toMatch(/^AWS4-HMAC-SHA256 Credential=tid_EXAMPLE\/\d{8}\/auto\/s3\/aws4_request, /);
+        expect(result['authorization']).not.toContain('Basic');
+        // S3 verifies the body against x-amz-content-sha256, and every x-amz-* header the caller sends must be signed.
+        expect(result['x-amz-content-sha256']).toBe(crypto.createHash('sha256').update('hello').digest('hex'));
+        expect(result['authorization']).toMatch(/SignedHeaders=[^,]*\bx-amz-content-sha256\b/);
+        expect(result['authorization']).toMatch(/SignedHeaders=[^,]*\bx-amz-meta-owner\b/);
+        expect(result['authorization']).toMatch(/SignedHeaders=[^,]*\bcontent-type\b/);
+        expect(result['x-amz-meta-owner']).toBe('nango');
+    });
+
+    it('leaves a caller-signed request alone when the provider sets proxy.aws_sigv4', () => {
+        const config = getDefaultProxy({
+            provider: {
+                auth_mode: 'BASIC',
+                proxy: { base_url: 'https://t3.storage.dev', aws_sigv4: { region: 'auto', service: 's3' } }
+            },
+            baseUrlOverride: 'https://iam.storage.dev',
+            headers: {
+                authorization: 'AWS4-HMAC-SHA256 Credential=tid_EXAMPLE/20261217/auto/iam/aws4_request, SignedHeaders=host;x-amz-date, Signature=abc',
+                'x-amz-date': '20261217T120000Z'
+            }
+        });
+
+        const result = buildProxyHeaders({
+            config,
+            url: 'https://iam.storage.dev/?Action=ListUsers',
+            connection: getTestConnection({ credentials: { type: 'BASIC', username: 'tid_EXAMPLE', password: 'tsec_EXAMPLE' } })
+        });
+
+        expect(result['authorization']).toBe(
+            'AWS4-HMAC-SHA256 Credential=tid_EXAMPLE/20261217/auto/iam/aws4_request, SignedHeaders=host;x-amz-date, Signature=abc'
+        );
+        expect(result['x-amz-date']).toBe('20261217T120000Z');
+        expect(result['x-amz-content-sha256']).toBeUndefined();
+    });
+
+    it('keeps Basic auth for BASIC providers without proxy.aws_sigv4', () => {
+        const config = getDefaultProxy({ provider: { auth_mode: 'BASIC', proxy: { base_url: 'https://example.com' } } });
+
+        const result = buildProxyHeaders({
+            config,
+            url: 'https://example.com/',
+            connection: getTestConnection({ credentials: { type: 'BASIC', username: 'user', password: 'pass' } })
+        });
+
+        expect(result['authorization']).toBe(`Basic ${Buffer.from('user:pass').toString('base64')}`);
+        expect(result['x-amz-content-sha256']).toBeUndefined();
+    });
+
     it('does not throw on a request body containing a bare "%" for a provider whose header templates never reference the canonical-params replacers', () => {
         const config = getDefaultProxy({
             method: 'PUT',
