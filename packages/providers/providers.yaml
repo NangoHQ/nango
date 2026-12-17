@@ -48591,6 +48591,31 @@ unipile:
             pattern: '^[0-9]+$'
             example: '13113'
 
+unirate:
+    display_name: UniRate API
+    categories:
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.unirateapi.com
+        query:
+            api_key: ${apiKey}
+        headers:
+            accept: application/json
+        verification:
+            method: GET
+            endpoints:
+                - /api/currencies
+    docs: https://nango.dev/docs/api-integrations/unirate
+    docs_connect: https://nango.dev/docs/api-integrations/unirate/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: The API key of your UniRate API account.
+            pattern: '^\S+$'
+            doc_section: '#step-1-copy-your-api-key'
+
 updown-io:
     display_name: updown.io
     categories:
