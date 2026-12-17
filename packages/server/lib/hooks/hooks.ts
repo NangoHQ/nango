@@ -211,6 +211,7 @@ export const prepareConnectionDeletedWebhook = async ({
     environment: DBEnvironment;
     account: DBTeam;
 }): Promise<((trx: Knex, props: { deletedAt: Date }) => Promise<void>) | undefined> => {
+    // Read before the transaction to keep it short. A change of the settings made in between is not seen.
     const webhookSettings = await externalWebhookService.get(environment.id);
     if (!webhookSettings) {
         return;
