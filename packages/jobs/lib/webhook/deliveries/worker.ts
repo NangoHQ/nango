@@ -24,7 +24,7 @@ export class WebhookDeliveryWorker {
     private readonly claimIntervalMs: number;
     private readonly send: typeof deliverOnce;
 
-    private readonly inFlightByEnv = new Map<number, number>();
+    private readonly inFlightCountByEnv = new Map<number, number>();
     private readonly inFlight = new Set<Promise<void>>();
     private daemons: Daemon[] = [];
 
@@ -67,7 +67,7 @@ export class WebhookDeliveryWorker {
             return;
         }
 
-        const remainingByEnv = new Map([...this.inFlightByEnv].map(([environmentId, count]) => [environmentId, this.envMaxConcurrency - count]));
+        const remainingByEnv = new Map([...this.inFlightCountByEnv].map(([environmentId, count]) => [environmentId, this.envMaxConcurrency - count]));
         const claimed = await tracer.trace('nango.jobs.daemon.webhookDeliveries', async (span) => {
             const res = await webhookDeliveriesService.claim(db.knex, { remainingByEnv, envMaxConcurrency: this.envMaxConcurrency, limit });
             span?.setTag('claimed', res.isOk() ? res.value.length : 0);
@@ -78,7 +78,7 @@ export class WebhookDeliveryWorker {
         }
 
         for (const row of claimed.value) {
-            this.inFlightByEnv.set(row.environment_id, (this.inFlightByEnv.get(row.environment_id) ?? 0) + 1);
+            this.inFlightCountByEnv.set(row.environment_id, (this.inFlightCountByEnv.get(row.environment_id) ?? 0) + 1);
             const delivery = this.deliver(row)
                 .catch(async (err: unknown) => {
                     report(new Error('webhook_delivery_failed', { cause: err }), { id: row.id });
@@ -90,11 +90,11 @@ export class WebhookDeliveryWorker {
                 })
                 .finally(() => {
                     this.inFlight.delete(delivery);
-                    const count = (this.inFlightByEnv.get(row.environment_id) ?? 1) - 1;
+                    const count = (this.inFlightCountByEnv.get(row.environment_id) ?? 1) - 1;
                     if (count > 0) {
-                        this.inFlightByEnv.set(row.environment_id, count);
+                        this.inFlightCountByEnv.set(row.environment_id, count);
                     } else {
-                        this.inFlightByEnv.delete(row.environment_id);
+                        this.inFlightCountByEnv.delete(row.environment_id);
                     }
                 });
             this.inFlight.add(delivery);
