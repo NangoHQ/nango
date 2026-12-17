@@ -1,10 +1,13 @@
 import { disposableEmailBlocklistSet } from 'disposable-email-domains-js';
 
-const blocklist = disposableEmailBlocklistSet();
-blocklist.add('maxxspace.com');
-blocklist.add('euploading.com');
+import { envs } from '../env.js';
+
+const publicBlocklist = disposableEmailBlocklistSet();
 
 export function isDisposableEmail(email: string): boolean {
     const domain = email.split('@').pop()?.trim().toLowerCase();
-    return domain ? blocklist.has(domain) : false;
+    if (!domain) {
+        return false;
+    }
+    return publicBlocklist.has(domain) || envs.AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS.includes(domain);
 }

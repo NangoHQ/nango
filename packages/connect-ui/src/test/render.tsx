@@ -8,6 +8,7 @@ import { I18nProvider } from '@/lib/i18n';
 import { routeTree } from '@/lib/routes';
 import { useGlobal } from '@/lib/store';
 
+import type { ConnectSessionOutput } from '@nangohq/types';
 import type { RenderResult } from 'vitest-browser-react';
 
 type StorePatch = Partial<ReturnType<typeof useGlobal.getState>>;
@@ -20,7 +21,7 @@ const STORE_DEFAULTS: StorePatch = {
     integration: null,
     isDirty: false,
     isSingleIntegration: false,
-    session: null,
+    session: {} as ConnectSessionOutput,
     nango: null,
     apiURL: 'https://api.nango.dev',
     isEmbedded: false,

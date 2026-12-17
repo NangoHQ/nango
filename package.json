@@ -1,7 +1,7 @@
 {
     "name": "@nangohq/nango",
     "type": "module",
-    "version": "0.72.8",
+    "version": "0.72.10",
     "workspaces": [
         "packages/*",
         "scripts"
@@ -125,11 +125,11 @@
         },
         "compression": "1.8.2",
         "@xmldom/xmldom": "0.8.15",
-        "axios": "1.20.0",
+        "axios": "1.22.0",
         "joi": "17.13.9",
         "valibot": "1.5.0",
         "follow-redirects": "1.16.2",
-        "vite": "8.3.5",
+        "vite": "8.3.8",
         "ws": "8.23.1",
         "zod": "4.6.7"
     }

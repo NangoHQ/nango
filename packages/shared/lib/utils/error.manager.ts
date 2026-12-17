@@ -42,28 +42,36 @@ class ErrorManager {
         }
     }
 
+    public nangoErrResponse(err: NangoError): { status: number; error: Record<string, unknown> } {
+        if (err.type === 'script_http_error') {
+            return {
+                status: 424,
+                error: {
+                    payload: err.payload,
+                    code: err.type,
+                    ...(err.additional_properties && 'upstream_response' in err.additional_properties
+                        ? { upstream: err.additional_properties['upstream_response'] }
+                        : {})
+                }
+            };
+        }
+        if (!err.message) {
+            return {
+                status: err.status || 500,
+                error: { code: err.type || 'unknown_error', payload: err.payload, additional_properties: err.additional_properties }
+            };
+        }
+        return {
+            status: err.status || 500,
+            error: { message: err.message, code: err.type, payload: err.payload, additional_properties: err.additional_properties }
+        };
+    }
+
     public errResFromNangoErr(res: Response, err: NangoError | null) {
         if (err) {
             logger.error('Response error', { err });
-            if (err.type === 'script_http_error') {
-                res.status(424).json({
-                    error: {
-                        payload: err.payload,
-                        code: err.type,
-                        ...(err.additional_properties && 'upstream_response' in err.additional_properties
-                            ? { upstream: err.additional_properties['upstream_response'] }
-                            : {})
-                    }
-                });
-            } else if (!err.message) {
-                res.status(err.status || 500).send({
-                    error: { code: err.type || 'unknown_error', payload: err.payload, additional_properties: err.additional_properties }
-                });
-            } else {
-                res.status(err.status || 500).send({
-                    error: { message: err.message, code: err.type, payload: err.payload, additional_properties: err.additional_properties }
-                });
-            }
+            const { status, error } = this.nangoErrResponse(err);
+            res.status(status).send({ error });
         } else {
             res.status(500).json({ error: { code: 'unknown_empty_error' } });
         }

@@ -33,7 +33,7 @@ export const dsTwMergeConfig = {
                     type: [
                         {
                             text: ['regular-xs', 'regular-sm', 'regular-md', 'medium-xs', 'medium-sm', 'medium-md'],
-                            label: ['xxs', 'xs', 'sm', 'md', 'lg'],
+                            label: ['xxs', 'xs', 'sm', 'md', 'lg', 'caps'],
                             heading: ['sm', 'md', 'lg'],
                             code: ['regular-xs', 'regular-sm', 'medium-xs', 'medium-sm', 'medium-md']
                         }

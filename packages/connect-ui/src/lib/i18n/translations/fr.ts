@@ -21,7 +21,7 @@ const fr: Translation = {
         openedDirectlyDescription:
             "Cette page ne fonctionne que lorsque l'application que vous utilisez l'ouvre pour vous. Retournez dans cette application et choisissez à nouveau Se connecter.",
         errorTitle: "Une erreur s'est produite",
-        errorDescription: "Actualisez la page et réessayez. Si le problème persiste, contactez le support de l'application."
+        errorDescription: "Réessayez dans un instant. Si le problème persiste, contactez le support de l'application."
     },
     integrationsList: {
         title: 'Choisissez une application à connecter',

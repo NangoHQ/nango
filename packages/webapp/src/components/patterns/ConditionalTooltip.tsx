@@ -28,7 +28,16 @@ export const ConditionalTooltip: React.FC<ConditionalTooltipProps & TooltipProps
     return (
         <TooltipSuppressedContext.Provider value={true}>
             <Tooltip {...props}>
-                <TooltipTrigger asChild={asChild}>{children}</TooltipTrigger>
+                <TooltipTrigger asChild>
+                    {asChild ? (
+                        children
+                    ) : (
+                        // The wrapped control is usually disabled, so this span is what keyboard focus lands on to read the reason.
+                        <span tabIndex={0} className="inline-block rounded-ds-sm focus-default">
+                            {children}
+                        </span>
+                    )}
+                </TooltipTrigger>
                 <TooltipContent side={side}>{content}</TooltipContent>
             </Tooltip>
         </TooltipSuppressedContext.Provider>
