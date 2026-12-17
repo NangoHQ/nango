@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 
 import { getIntegrations, getProvider } from '@/lib/api';
+import { reportFailure } from '@/lib/sentry';
 import { useGlobal } from '@/lib/store';
 import { expectAccessibleInBothThemes } from '@/test/a11y';
 import { expectFocusRingsContrast, expectIconContrast, inBothThemes } from '@/test/contrast';
@@ -16,6 +17,7 @@ vi.mock('@/lib/api', async (importActual) => {
     const actual = await importActual<typeof ApiModule>();
     return { ...actual, getIntegrations: vi.fn(), getProvider: vi.fn() };
 });
+vi.mock('@/lib/sentry', () => ({ reportFailure: vi.fn() }));
 
 const TITLE = 'Choose an app to connect';
 
@@ -148,5 +150,16 @@ describe('IntegrationsList', () => {
             await userEvent.tab();
             expect(dialog?.contains(document.activeElement)).toBe(true);
         }
+    });
+
+    it('shows the error screen and reports the load error itself', async () => {
+        const error = new Error('boom');
+        vi.mocked(getIntegrations).mockRejectedValue(error);
+
+        await renderApp({ route: '/integrations' });
+
+        await expect.element(page.getByRole('heading', { name: 'Something went wrong' })).toBeInTheDocument();
+        expect(reportFailure).toHaveBeenCalledTimes(1);
+        expect(reportFailure).toHaveBeenCalledWith(error);
     });
 });

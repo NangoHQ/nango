@@ -23,7 +23,7 @@ export const IntegrationsList: React.FC = () => {
     return (
         <QueryErrorResetBoundary>
             {({ reset }) => (
-                <ErrorBoundary fallbackRender={ErrorFallback} onReset={reset}>
+                <ErrorBoundary FallbackComponent={ErrorFallback} onReset={reset}>
                     <Suspense fallback={<LoadingView />}>
                         <Integrations />
                     </Suspense>
