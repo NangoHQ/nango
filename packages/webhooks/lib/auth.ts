@@ -136,10 +136,10 @@ export async function sendAuth({
     });
 
     if (res.isErr()) {
-        metrics.increment(metrics.Types.WEBHOOK_OUTGOING_FAILED, 1, { type: 'auth', operation });
+        metrics.increment(metrics.Types.WEBHOOK_OUTGOING_FAILED, 1, { type: 'auth', operation, path: 'hook' });
         await logCtx.failed();
     } else {
-        metrics.increment(metrics.Types.WEBHOOK_OUTGOING_SUCCESS, 1, { type: 'auth', operation });
+        metrics.increment(metrics.Types.WEBHOOK_OUTGOING_SUCCESS, 1, { type: 'auth', operation, path: 'hook' });
         await logCtx.success();
     }
 }
