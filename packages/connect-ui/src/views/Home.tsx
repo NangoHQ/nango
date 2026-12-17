@@ -26,7 +26,7 @@ export const Home: React.FC = () => {
         useGlobal();
     const [noSessionToken, setNoSessionToken] = useState(false);
 
-    const { data, error } = useQuery({ enabled: sessionToken !== null, queryKey: ['sessionToken'], queryFn: getConnectSession });
+    const { data, error, isFetching, refetch } = useQuery({ enabled: sessionToken !== null, queryKey: ['sessionToken'], queryFn: getConnectSession });
     const apiURL = useSearchParam('apiURL');
     const themeParam = useSearchParam('theme');
     const isEmbedded = useSearchParam('embedded');
@@ -116,7 +116,7 @@ export const Home: React.FC = () => {
         if (data) {
             setSession(data.data);
             updateSettings(data.data.connectUISettings, themeOverride);
-            void navigate({ to: '/integrations' });
+            void navigate({ to: '/integrations', search: true });
         }
     }, [data]);
 
@@ -128,8 +128,8 @@ export const Home: React.FC = () => {
         return () => clearTimeout(timeout);
     }, [sessionToken, noSessionToken]);
 
-    if (error) {
-        return <ErrorFallback error={error} />;
+    if (error && !isFetching) {
+        return <ErrorFallback error={error} onRetry={() => void refetch()} />;
     }
 
     if (noSessionToken) {

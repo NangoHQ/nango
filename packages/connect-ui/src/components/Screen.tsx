@@ -56,7 +56,7 @@ const BackButton: React.FC<{ back?: ScreenProps['back'] }> = ({ back }) => {
     }
     return (
         <LinkButton asChild leftIcon={icon} size="sm" tone="neutral">
-            <Link to={back.to} onClick={back.onClick}>
+            <Link search to={back.to} onClick={back.onClick}>
                 {t('common.back')}
             </Link>
         </LinkButton>

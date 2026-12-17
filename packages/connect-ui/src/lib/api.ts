@@ -65,15 +65,27 @@ export async function fetchApi<TEndpoint extends Endpoint<{ Path: any; Success: 
     const sessionToken = useGlobal.getState().sessionToken;
     headers.append('Authorization', `Bearer ${sessionToken}`);
 
-    const res = await fetch(url, {
-        method: method || 'GET',
-        body: opts?.body && JSON.stringify(opts.body),
-        headers
-    });
+    let res: Response;
+    try {
+        res = await fetch(url, {
+            method: method || 'GET',
+            body: opts?.body && JSON.stringify(opts.body),
+            headers
+        });
+    } catch (err) {
+        throw new NetworkError(err);
+    }
 
     let json: TEndpoint['Reply'] | undefined;
     if (res.status !== 204) {
-        json = (await res.json()) as TEndpoint['Reply'];
+        try {
+            json = (await res.json()) as TEndpoint['Reply'];
+        } catch (err) {
+            // A proxy or load balancer answers 502/503 with an HTML page; keep its status.
+            if (res.ok) {
+                throw err instanceof TypeError ? new NetworkError(err) : err;
+            }
+        }
     }
     if (res.status !== 200 || isError(json)) {
         throw new APIError({ res, json });
@@ -94,6 +106,21 @@ export class APIError extends Error {
         super('err');
         this.details = details;
     }
+}
+
+export class NetworkError extends Error {
+    original: unknown;
+    constructor(original: unknown) {
+        super('network_error');
+        this.original = original;
+    }
+}
+
+export function isTransientError(error: unknown): boolean {
+    if (error instanceof APIError) {
+        return error.details.res.status >= 500;
+    }
+    return error instanceof NetworkError;
 }
 
 /******************

@@ -3001,6 +3001,21 @@ amazon:
     auth_mode: OAUTH2
     authorization_url: https://www.amazon.com/ap/oa
     token_url: https://api.amazon.${connectionConfig.extension}/auth/o2/token
+    allowed_hosts:
+        - amazon.com
+        - amazon.ca
+        - amazon.com.mx
+        - amazon.com.br
+        - amazon.co.uk
+        - amazon.de
+        - amazon.fr
+        - amazon.it
+        - amazon.es
+        - amazon.nl
+        - amazon.in
+        - amazon.co.jp
+        - amazon.com.au
+        - amazon.cn
     authorization_params:
         response_type: code
     token_params:
@@ -3017,7 +3032,21 @@ amazon:
             title: Domain Extension
             description: The domain extension for your Amazon account
             example: com
-            pattern: '^[a-z.]+$'
+            enum:
+                - com
+                - ca
+                - com.mx
+                - com.br
+                - co.uk
+                - de
+                - fr
+                - it
+                - es
+                - nl
+                - in
+                - co.jp
+                - com.au
+                - cn
 
 amazon-selling-partner:
     display_name: Amazon Selling Partner
@@ -3506,6 +3535,37 @@ apaleo:
             after:
                 - 'retry-after'
     docs: https://nango.dev/docs/api-integrations/apaleo
+
+apaleo-cc:
+    display_name: Apaleo (Client Credentials)
+    categories:
+        - other
+    auth_mode: OAUTH2_CC
+    token_url: https://identity.apaleo.com/connect/token
+    token_request_auth_method: basic
+    token_params:
+        grant_type: client_credentials
+    proxy:
+        base_url: https://api.apaleo.com
+        retry:
+            after:
+                - 'retry-after'
+    docs: https://nango.dev/docs/api-integrations/apaleo-cc
+    docs_connect: https://nango.dev/docs/api-integrations/apaleo-cc/connect
+    credentials:
+        client_id:
+            type: string
+            title: Client ID
+            description: Your Apaleo custom app client ID.
+            pattern: '^[A-Za-z0-9]+(-[A-Za-z0-9]+)?-[A-Za-z0-9_]{3,30}$'
+            example: MXPL**********SYNC
+            doc_section: '#step-1-create-a-custom-app'
+        client_secret:
+            type: string
+            title: Client Secret
+            description: Your Apaleo custom app client secret.
+            secret: true
+            doc_section: '#step-1-create-a-custom-app'
 
 apiframe:
     display_name: Apiframe
@@ -9167,6 +9227,37 @@ carta-mcp:
         headers:
             accept: application/json,text/event-stream
     docs: https://nango.dev/docs/api-integrations/carta-mcp
+
+cartesia:
+    display_name: Cartesia
+    categories:
+        - other
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.cartesia.ai
+        headers:
+            authorization: Bearer ${apiKey}
+            cartesia-version: ${connectionConfig.version} || 2026-08-14
+        verification:
+            method: GET
+            endpoints:
+                - /models
+    docs: https://nango.dev/docs/api-integrations/cartesia
+    docs_connect: https://nango.dev/docs/api-integrations/cartesia/connect
+    connection_config:
+        version:
+            type: string
+            title: ''
+            description: ''
+            automated: true
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Cartesia standard API key.
+            pattern: '^sk_car_[A-Za-z0-9]+$'
+            example: sk_car_Q7mP****************x3Kd
+            doc_section: '#step-1-create-an-api-key'
 
 castingwords:
     display_name: CastingWords
@@ -18845,6 +18936,36 @@ faraday:
             example: prod_fdysec_7c1e****************b94a
             doc_section: '#step-1-copy-your-api-key'
 
+faraday-mcp:
+    display_name: Faraday (MCP)
+    categories:
+        - mcp
+    auth_mode: MCP_OAUTH2
+    client_registration: dynamic
+    authorization_url: https://mcp.faraday.ai/authorize
+    token_url: https://mcp.faraday.ai/oauth/token
+    registration_url: https://mcp.faraday.ai/oauth/register
+    token_request_auth_method: none
+    authorization_params:
+        response_type: code
+        resource: https://mcp.faraday.ai/mcp
+    registration_params:
+        response_types:
+            - code
+        grant_types:
+            - authorization_code
+            - refresh_token
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    mcp_endpoint: /mcp
+    proxy:
+        base_url: https://mcp.faraday.ai
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/faraday-mcp
+
 fashn:
     display_name: FASHN
     categories:
@@ -20730,6 +20851,33 @@ fortnox:
     proxy:
         base_url: https://api.fortnox.se/3
     docs: https://nango.dev/docs/api-integrations/fortnox
+
+frejun:
+    display_name: FreJun
+    categories:
+        - communication
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.frejun.ai
+        headers:
+            x-api-key: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/v1/voice/calls?limit=1
+        retry:
+            after:
+                - 'retry-after'
+    docs: https://nango.dev/docs/api-integrations/frejun
+    docs_connect: https://nango.dev/docs/api-integrations/frejun/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Teler test or live API key.
+            pattern: '^tr_[a-z]+_[a-z0-9]{32,}$'
+            example: tr_test_7c2e****************a91f
+            doc_section: '#step-1-copy-your-api-key'
 
 freshbooks:
     display_name: FreshBooks
@@ -28844,6 +28992,30 @@ linkup:
             example: lk_8fQ2***********************************9xTb
             doc_section: '#step-1-create-an-api-key'
 
+linkup-mcp:
+    display_name: Linkup (MCP)
+    categories:
+        - search
+        - mcp
+    auth_mode: API_KEY
+    mcp_endpoint: /mcp
+    proxy:
+        base_url: https://mcp.linkup.so
+        headers:
+            authorization: Bearer ${apiKey}
+            accept: application/json,text/event-stream
+    credentials_verification_script: linkupMcpCredentialsVerification
+    docs: https://nango.dev/docs/api-integrations/linkup-mcp
+    docs_connect: https://nango.dev/docs/api-integrations/linkup-mcp/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Linkup API key
+            pattern: '^lk_[A-Za-z0-9]+$'
+            example: lk_Q7mZ****************c2Wd
+            doc_section: '#step-1-create-an-api-key'
+
 livesession:
     display_name: LiveSession
     categories:
@@ -33840,6 +34012,32 @@ ocr-space:
             pattern: '^[A-Za-z0-9]+$'
             doc_section: '#step-1-get-your-api-key'
 
+octanner:
+    display_name: O.C. Tanner (Culture Cloud)
+    categories:
+        - hr
+    auth_mode: OAUTH2_CC
+    token_url: https://api.octanner.io/v1/oauth2/token
+    token_request_auth_method: basic
+    token_params:
+        grant_type: client_credentials
+    proxy:
+        base_url: https://api.octanner.io
+    docs: https://nango.dev/docs/api-integrations/octanner
+    docs_connect: https://nango.dev/docs/api-integrations/octanner/connect
+    credentials:
+        client_id:
+            type: string
+            title: Client Key
+            description: Your O.C. Tanner client key.
+            doc_section: '#step-1-get-your-client-key-and-secret'
+        client_secret:
+            type: string
+            title: Client Secret
+            description: Your O.C. Tanner client secret.
+            secret: true
+            doc_section: '#step-1-get-your-client-key-and-secret'
+
 octopus-deploy:
     display_name: Octopus Deploy
     categories:
@@ -36790,6 +36988,44 @@ privatus-analytics:
             pattern: '^pat_[A-Za-z0-9_-]+$'
             example: pat_Xq7m***********************************9vKd
             doc_section: '#step-1-create-an-api-token'
+
+procas:
+    display_name: PROCAS
+    categories:
+        - accounting
+    auth_mode: BASIC
+    proxy:
+        base_url: https://data.procas.com/ProcasData
+        connection_config:
+            companyCode: ${connectionConfig.companyCode}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/${connectionConfig.companyCode}
+    docs: https://nango.dev/docs/api-integrations/procas
+    docs_connect: https://nango.dev/docs/api-integrations/procas/connect
+    connection_config:
+        companyCode:
+            type: string
+            title: Company Code
+            description: Your PROCAS company code.
+            pattern: '^[A-Za-z0-9_-]+$'
+            example: SAMPLE
+            order: 1
+            doc_section: '#step-2-find-your-company-code'
+    credentials:
+        username:
+            type: string
+            title: Username
+            description: The username you use to log in to PROCAS.
+            doc_section: '#step-1-enable-api-access-for-your-user'
+        password:
+            type: string
+            title: Password
+            description: The password you use to log in to PROCAS.
+            secret: true
+            example: Pq7w********Zk4m
+            doc_section: '#step-1-enable-api-access-for-your-user'
 
 process-street:
     display_name: Process Street
@@ -49496,6 +49732,42 @@ vwo:
             pattern: '^[0-9a-f]{64}$'
             example: 7fe29f36****************************************************80f9
             doc_section: '#step-1-generate-an-api-token'
+
+wandb:
+    display_name: Weights & Biases
+    categories:
+        - dev-tools
+        - analytics
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://${connectionConfig.hostname}
+        headers:
+            authorization: Basic ${base64(api:${apiKey})}
+        retry:
+            after:
+                - 'ratelimit-reset'
+            remaining: 'ratelimit-remaining'
+    credentials_verification_script: wandbCredentialsVerification
+    docs: https://nango.dev/docs/api-integrations/wandb
+    docs_connect: https://nango.dev/docs/api-integrations/wandb/connect
+    connection_config:
+        hostname:
+            type: string
+            title: W&B Host
+            description: Your W&B API host, e.g. api.forge.coreweave.com.
+            format: hostname
+            prefix: https://
+            example: api.forge.coreweave.com
+            doc_section: '#step-1-find-your-api-host'
+            order: 1
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: A W&B personal, organization or service account API key.
+            pattern: '^(?:wandb_v1_[A-Za-z0-9_]{40,}|(?:[A-Za-z0-9_]+-)?[A-Za-z0-9]{40})$'
+            example: wandb_v1_Qm7d****************Tx2K
+            doc_section: '#step-2-create-an-api-key'
 
 wappalyzer:
     display_name: Wappalyzer

@@ -20,7 +20,7 @@ const ja: Translation = {
         openedDirectlyTitle: 'アプリから開いてください',
         openedDirectlyDescription: 'このページは、お使いのアプリから開いた場合にのみ機能します。そのアプリに戻り、もう一度「接続」を選択してください。',
         errorTitle: '問題が発生しました',
-        errorDescription: 'ページを再読み込みして、もう一度お試しください。問題が続く場合は、アプリのサポートにお問い合わせください。'
+        errorDescription: 'しばらくしてからもう一度お試しください。問題が続く場合は、アプリのサポートにお問い合わせください。'
     },
     integrationsList: {
         title: '接続するアプリを選択',

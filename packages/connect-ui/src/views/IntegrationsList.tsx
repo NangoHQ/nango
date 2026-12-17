@@ -1,4 +1,4 @@
-import { QueryErrorResetBoundary, useSuspenseQuery } from '@tanstack/react-query';
+import { QueryErrorResetBoundary, queryOptions, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { ArrowRight, CircleAlert, Inbox, Search, SearchX } from 'lucide-react';
 import { Suspense, useEffect, useMemo, useState } from 'react';
@@ -7,7 +7,7 @@ import { useEffectOnce } from 'react-use';
 
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@nangohq/design-system';
 
-import { ErrorFallback } from '@/components/ErrorFallback';
+import { BoundaryErrorFallback } from '@/components/ErrorFallback';
 import { LoadingView } from '@/components/LoadingView';
 import { Screen } from '@/components/Screen';
 import { IconTile } from '@/components/Tile';
@@ -19,11 +19,15 @@ import { telemetry } from '@/lib/telemetry';
 import type { TranslationKey } from '@/lib/i18n/context';
 import type { ApiPublicIntegration, AuthModeType, GetConnectProvider } from '@nangohq/types';
 
+function providerQuery(provider: string) {
+    return queryOptions({ queryKey: ['provider', provider], queryFn: () => getProvider({ provider }) });
+}
+
 export const IntegrationsList: React.FC = () => {
     return (
         <QueryErrorResetBoundary>
             {({ reset }) => (
-                <ErrorBoundary FallbackComponent={ErrorFallback} onReset={reset}>
+                <ErrorBoundary FallbackComponent={BoundaryErrorFallback} onReset={reset}>
                     <Suspense fallback={<LoadingView />}>
                         <Integrations />
                     </Suspense>
@@ -34,6 +38,7 @@ export const IntegrationsList: React.FC = () => {
 };
 
 const Integrations: React.FC = () => {
+    const queryClient = useQueryClient();
     const navigate = useNavigate();
     const { t } = useI18n();
     const store = useGlobal();
@@ -45,9 +50,9 @@ const Integrations: React.FC = () => {
     useEffect(() => {
         async function call() {
             const integration = data.data[0];
-            const provider = await getProvider({ provider: integration.provider });
+            const provider = await queryClient.fetchQuery(providerQuery(integration.provider));
             store.set(provider.data, integration);
-            await navigate({ to: '/go' });
+            await navigate({ to: '/go', search: true });
         }
         if (isSingleIntegration) {
             store.setIsSingleIntegration(true);
@@ -161,6 +166,7 @@ function authModeLabelKey(authMode: AuthModeType | undefined): TranslationKey | 
 }
 
 const Integration: React.FC<{ integration: ApiPublicIntegration }> = ({ integration }) => {
+    const queryClient = useQueryClient();
     const store = useGlobal();
     const navigate = useNavigate();
     const { t } = useI18n();
@@ -174,7 +180,7 @@ const Integration: React.FC<{ integration: ApiPublicIntegration }> = ({ integrat
 
         let provider: GetConnectProvider['Success'] | undefined;
         try {
-            provider = await getProvider({ provider: integration.provider });
+            provider = await queryClient.fetchQuery(providerQuery(integration.provider));
         } catch (err) {
             if (err instanceof APIError) {
                 setError(() => {
@@ -191,7 +197,7 @@ const Integration: React.FC<{ integration: ApiPublicIntegration }> = ({ integrat
         telemetry('click:integration', { integration: integration.unique_key });
         store.set(provider.data, integration);
         setLoading(false);
-        await navigate({ to: '/go' });
+        await navigate({ to: '/go', search: true });
     }
 
     const onClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
