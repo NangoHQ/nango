@@ -28864,7 +28864,7 @@ linkup-mcp:
             type: string
             title: API Key
             description: Your Linkup API key
-            pattern: '^lk_[A-Za-z0-9]{32,}$'
+            pattern: '^lk_[A-Za-z0-9]+$'
             example: lk_Q7mZ****************c2Wd
             doc_section: '#step-1-create-an-api-key'
 
