@@ -19,8 +19,11 @@ export async function claim(
     try {
         const res = await db.raw<{ rows: DBWebhookDelivery[] }>(
             `WITH in_flight AS (
+                -- 1. The environments the caller is already sending for, with how many more rows each can take
                 SELECT * FROM unnest(CAST(:environmentIds AS int[]), CAST(:remaining AS int[])) AS t(environment_id, remaining)
             ), envs AS (
+                -- 2. The environments with due rows that can take more, the one with the oldest due row first.
+                --    An environment the caller is not sending for can take the full cap
                 SELECT d.environment_id, COALESCE(f.remaining, :envMaxConcurrency) AS remaining
                 FROM ${TABLE} d
                 LEFT JOIN in_flight f ON f.environment_id = d.environment_id
@@ -29,6 +32,7 @@ export async function claim(
                 GROUP BY d.environment_id, f.remaining
                 ORDER BY min(d.next_attempt_at)
             ), picked AS (
+                -- 3. For each of them its oldest due rows, as many as it can take, skipping the rows another pod is claiming
                 SELECT d.id
                 FROM envs e
                 CROSS JOIN LATERAL (
@@ -41,6 +45,7 @@ export async function claim(
                 ) d
                 LIMIT :limit
             )
+            -- 4. Count the attempt and set the next retry, which doubles from 1 minute up to 1 hour
             UPDATE ${TABLE} w
             SET state = 'sending',
                 attempts = w.attempts + 1,
