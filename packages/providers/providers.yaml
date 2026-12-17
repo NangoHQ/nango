@@ -2754,6 +2754,7 @@ alta-mcp:
     authorization_url: https://api.altahq.com/authorize
     token_url: https://api.altahq.com/token
     registration_url: https://api.altahq.com/register
+    token_request_auth_method: none
     default_scopes:
         - offline_access
     authorization_params:
