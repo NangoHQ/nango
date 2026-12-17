@@ -53,6 +53,9 @@ openssl rsa -in rsa_key.p8 -pubout -out rsa_key.pub
 ```
 cat rsa_key.p8
 ```
+
+<Note>Encrypted private keys (`-----BEGIN ENCRYPTED PRIVATE KEY-----`) are supported. Enter the key's passphrase in the **Private Key Passphrase** field. Leave it empty for unencrypted keys.</Note>
+
 #### Step 5: Uploading your Public Key
 1. From your Snowflake account, navigate to **Projects** > **Worksheets** then click on the **+** button from the top right corner. 
 <img src="/api-integrations/snowflake-jwt/projects.png" />
@@ -64,7 +67,7 @@ ALTER USER <your_username> SET RSA_PUBLIC_KEY = '<public_key_contents>';
 
 Once you have your **Subdomain**, **Account Identifier**, **User Name** and **Private Key**:
 1. Open the form where you need to authenticate with Snowflake (JWT).
-2. Enter your  **Subdomain**, **Account Identifier**, **User Name** and **Private Key** in their designated fields.
+2. Enter your  **Subdomain**, **Account Identifier**, **User Name** and **Private Key** in their designated fields. If your private key is encrypted, also enter its **Private Key Passphrase**.
 3. Submit the form, and you should be successfully authenticated.
 
 <img src="/api-integrations/snowflake-jwt/form.png" style={{maxWidth: "450px" }}/>
