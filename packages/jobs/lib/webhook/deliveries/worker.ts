@@ -9,7 +9,7 @@ import { deliverOnce, toWebhookId } from '@nangohq/webhooks';
 import type { LogContextOrigin } from '@nangohq/logs';
 import type { DBExternalWebhook, DBWebhookDelivery, WebhookDeliveryEventType } from '@nangohq/types';
 
-const OLDEST_DUE_INTERVAL_MS = 30_000;
+const QUEUE_STATS_INTERVAL_MS = 30_000;
 
 const EVENTS = {
     'connection.created': { action: 'connection_create', operation: 'creation' },
@@ -51,7 +51,7 @@ export class WebhookDeliveryWorker {
         }
         this.daemons = [
             cancellableDaemon({ tick: () => this.claim(), tickIntervalMs: this.claimIntervalMs, onError: (err) => report(err) }),
-            cancellableDaemon({ tick: () => this.reportOldestDue(), tickIntervalMs: OLDEST_DUE_INTERVAL_MS, onError: (err) => report(err) })
+            cancellableDaemon({ tick: () => this.reportQueueStats(), tickIntervalMs: QUEUE_STATS_INTERVAL_MS, onError: (err) => report(err) })
         ];
     }
 
@@ -175,12 +175,13 @@ export class WebhookDeliveryWorker {
         }
     }
 
-    private async reportOldestDue(): Promise<void> {
-        const seconds = await webhookDeliveriesService.oldestDueSeconds(db.knex);
-        if (seconds.isErr()) {
-            throw seconds.error;
+    private async reportQueueStats(): Promise<void> {
+        const stats = await webhookDeliveriesService.getQueueStats(db.knex);
+        if (stats.isErr()) {
+            throw stats.error;
         }
-        metrics.gauge(metrics.Types.WEBHOOK_DELIVERY_OLDEST_DUE_SECONDS, seconds.value);
+        metrics.gauge(metrics.Types.WEBHOOK_DELIVERY_QUEUED, stats.value.total);
+        metrics.gauge(metrics.Types.WEBHOOK_DELIVERY_OLDEST_DUE_SECONDS, stats.value.oldestDueSeconds);
     }
 }
 
