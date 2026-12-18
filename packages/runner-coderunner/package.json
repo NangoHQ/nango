@@ -1,0 +1,10 @@
+{
+    "name": "@nangohq/runner-coderunner",
+    "version": "0.72.10",
+    "private": true,
+    "type": "module",
+    "dependencies": {
+        "@nangohq/runner-sdk": "0.72.10",
+        "zod": "4.6.7"
+    }
+}
