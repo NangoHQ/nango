@@ -48344,6 +48344,11 @@ twitter-v2:
         base_url: https://api.twitter.com
     docs: https://nango.dev/docs/api-integrations/twitter-v2
     setup_guide_url: https://nango.dev/docs/api-integrations/twitter-v2/how-to-register-your-own-twitter-v2-api-oauth-app
+    webhook_routing_script: twitterV2WebhookRouting
+    webhook_get_verification: true
+    webhook_allowed_query_params:
+        - crc_token
+        - nonce
 
 twitter-oauth2-cc:
     display_name: Twitter (Client Credentials)
