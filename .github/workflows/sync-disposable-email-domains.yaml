@@ -26,6 +26,7 @@ jobs:
             - run: npm ci
 
             - name: Download the upstream list
+              shell: bash
               run: |
                   curl -fsSL https://disposable.github.io/disposable-email-domains/domains.txt \
                     | tr -d '\r' \
