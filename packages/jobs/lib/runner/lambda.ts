@@ -198,7 +198,6 @@ class Lambda {
                     new PutFunctionEventInvokeConfigCommand({
                         FunctionName: pvResult.FunctionName,
                         Qualifier: envs.LAMBDA_FUNCTION_ALIAS,
-                        // Same five minutes as the task token buffer. A queued invoke that waits longer is dropped.
                         MaximumEventAgeInSeconds: TASK_TOKEN_DISPATCH_BUFFER_SECS,
                         ...(envs.LAMBDA_FAILURE_DESTINATION
                             ? {
