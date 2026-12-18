@@ -54,7 +54,7 @@ Integrations for MCP servers, such as [Notion (MCP)](/api-integrations/notion-mc
 
 When the session is created, Nango lists the tools of each connected MCP server in the toolset and adds them alongside its Nango tools.
 
-Google Calendar (MCP) and Gmail (MCP) also publish their tool lists without authentication. Include either integration in the toolset to search or pin its tools before the user connects. The session reports `connected: false` and `mcp_server: "available"`. Running a tool still requires a connection.
+For integrations without a connection, Nango tries `tools/list` without credentials if the server has a fixed HTTPS URL. Servers such as Google Calendar (MCP) and Gmail (MCP) return a public list. You can search or pin those tools before the user connects. The session reports `connected: false` and `mcp_server: "available"`. Running a tool still requires a connection.
 
 MCP tools work like other session tools:
 
@@ -74,7 +74,7 @@ MCP tools work like other session tools:
 
 `allow`, `deny` and `pinned_tools` name a tool exactly as the server lists it. In the session, the tool gets a name like a Nango tool's, such as `notion-mcp__notion-search`. Agents call it by the name the tool list or `nango_tool_search` gives.
 
-The session keeps its tool list once discovered. Create a new session to pick up changes. Nango caches public lists for up to five minutes.
+Nango caches public lists for up to five minutes. If the user connects during the session, Nango requests the list again with their credentials the next time the session is used. The authenticated list replaces the public one and can include different tools. Create a new session to pick up later changes.
 
 ### When a server can't be listed
 
@@ -89,7 +89,7 @@ A connected server that fails or does not answer `tools/list` within 10 seconds 
 }
 ```
 
-If a public list is unavailable, Nango omits `mcp_server` and creates the session without those tools. If the user connects during the session, Nango requests the list with their credentials the next time the session is used.
+Public discovery requires a complete JSON response to a single request within two seconds. Otherwise, Nango omits `mcp_server` and waits for a connection to list the tools.
 
 ### Running MCP server tools
 

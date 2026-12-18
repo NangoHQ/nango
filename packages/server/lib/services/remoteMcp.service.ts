@@ -96,18 +96,20 @@ export function mcpEndpointOf(provider: string): string | undefined {
     return getProvider(provider)?.mcp_endpoint;
 }
 
-// Only provider-defined, account-independent catalogs may be shared across sessions.
+// Only anonymous requests to fixed provider URLs can share a response.
 // Cache the in-flight request too, so concurrent session creations share one public listing.
 const publicLists = new Map<string, { expiresAt: number; tools: Promise<RemoteMcpTool[] | undefined> }>();
 const PUBLIC_LIST_TTL_MS = 5 * 60_000;
+const FAILED_PROBE_TTL_MS = 60_000;
 
 export async function listPublicRemoteTools(provider: string): Promise<RemoteMcpTool[] | undefined> {
     const config = getProvider(provider);
-    if (!config?.mcp_public_tool_list || !config.proxy?.base_url || !config.mcp_endpoint) {
+    if (!config?.proxy?.base_url || !config.mcp_endpoint) {
         return undefined;
     }
 
-    const url = config.proxy.base_url + config.mcp_endpoint;
+    // Never interpolate connection settings or use a tenant-supplied server URL.
+    const url = config.proxy.base_url.replace(/\/$/, '') + config.mcp_endpoint;
     if (!url.startsWith('https://') || url.includes('$')) {
         return undefined;
     }
@@ -117,13 +119,13 @@ export async function listPublicRemoteTools(provider: string): Promise<RemoteMcp
         return await cached.tools;
     }
 
-    const tools = fetchPublicTools(url);
-    publicLists.set(url, { expiresAt: Date.now() + PUBLIC_LIST_TTL_MS, tools });
-    const listed = await tools;
-    if (!listed) {
-        publicLists.delete(url);
+    const entry = { expiresAt: Date.now() + PUBLIC_LIST_TTL_MS, tools: fetchPublicTools(url) };
+    publicLists.set(url, entry);
+    const tools = await entry.tools;
+    if (!tools) {
+        entry.expiresAt = Date.now() + FAILED_PROBE_TTL_MS;
     }
-    return listed;
+    return tools;
 }
 
 async function fetchPublicTools(url: string): Promise<RemoteMcpTool[] | undefined> {
@@ -131,14 +133,19 @@ async function fetchPublicTools(url: string): Promise<RemoteMcpTool[] | undefine
         const { data } = await axios.post<{ jsonrpc: string; id: number; result: unknown }>(
             url,
             { jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} },
-            { maxRedirects: 0, maxContentLength: MAX_MCP_PROXY_RESPONSE_BYTES, signal: AbortSignal.timeout(5000) }
+            {
+                headers: { Accept: 'application/json, text/event-stream' },
+                maxRedirects: 0,
+                maxContentLength: MAX_MCP_PROXY_RESPONSE_BYTES,
+                signal: AbortSignal.timeout(2000)
+            }
         );
         if (data.jsonrpc !== '2.0' || data.id !== 1) {
             return undefined;
         }
         const listed = ListToolsResultSchema.parse(data.result);
-        // A partial list would incorrectly reject references to tools on later pages.
-        return listed.nextCursor ? undefined : listed.tools.map(toRemoteTool);
+        // Only expose complete, single-response catalogs.
+        return listed.nextCursor || !listed.tools.length ? undefined : listed.tools.map(toRemoteTool);
     } catch {
         // Leave the server pending so a later connection can still discover its tools.
         return undefined;

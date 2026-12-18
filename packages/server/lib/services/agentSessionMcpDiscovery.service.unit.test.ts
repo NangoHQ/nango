@@ -1,9 +1,11 @@
+import axios from 'axios';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { Ok } from '@nangohq/utils';
 
+import { toolsetSummary } from '../formatters/agentSession.js';
 import * as agentSessionService from './agentSession.service.js';
-import { hasPendingMcpServers, withMcpToolsDiscovered } from './agentSessionMcpDiscovery.service.js';
+import { hasPendingMcpServers, withMcpToolsDiscovered, withPublicMcpTools } from './agentSessionMcpDiscovery.service.js';
 import { buildSessionTools } from './agentSessionToolCatalog.service/index.js';
 import * as remoteMcpService from './remoteMcp.service.js';
 
@@ -12,7 +14,7 @@ import type { AgentSession, AgentSessionCompiledToolset, AgentSessionResolvedCon
 
 const inputSchema = { type: 'object', properties: {} };
 
-const TOOLSET: AgentSessionCompiledToolset = {
+const TOOLSET = {
     'notion-mcp': {
         provider: 'notion-mcp',
         pinned: [],
@@ -20,7 +22,7 @@ const TOOLSET: AgentSessionCompiledToolset = {
         mcpServer: { status: 'pending', allow: '*', deny: ['delete_page'], pinnedNames: ['search'] }
     },
     'linear-mcp': { provider: 'linear-mcp', pinned: [], searchable: [], mcpServer: { status: 'pending', allow: '*', deny: [], pinnedNames: [] } }
-};
+} satisfies AgentSessionCompiledToolset;
 
 const NOTION_CREATED_IN_SESSION = { integrationId: 'notion-mcp', provider: 'notion-mcp', connectionId: 'notion-new', internalConnectionId: 10, configId: 20 };
 
@@ -134,5 +136,107 @@ describe('withMcpToolsDiscovered', () => {
 
         expect(await discover(current)).toBe(current);
         expect(discoverMcpTools).not.toHaveBeenCalled();
+    });
+});
+
+describe('public MCP discovery at session creation', () => {
+    const annotations = { readOnlyHint: true };
+    const tools = ['search', 'preview', 'delete_page'].map((name) => ({ name, inputSchema, annotations }));
+    const response = { data: { jsonrpc: '2.0', id: 1, result: { tools } } };
+    const pending = { status: 'pending', allow: '*', deny: [], pinnedNames: [] } as const;
+
+    afterEach(() => {
+        vi.restoreAllMocks();
+        vi.useRealTimers();
+    });
+
+    it('shares an anonymous request across integrations but applies each policy independently', async () => {
+        vi.useFakeTimers();
+        const post = vi.spyOn(axios, 'post').mockResolvedValue(response);
+        const current = session(
+            {},
+            {
+                calendar: {
+                    provider: 'google-calendar-mcp',
+                    pinned: [],
+                    searchable: [],
+                    mcpServer: { ...pending, pinnedNames: ['search'], deny: ['delete_page'] }
+                },
+                readonly: { provider: 'google-calendar-mcp', pinned: [], searchable: [], mcpServer: { ...pending, allow: ['preview', 'private_tool'] } }
+            }
+        );
+        const compiled = await withPublicMcpTools(current);
+        expect(post).toHaveBeenCalledWith(
+            'https://calendarmcp.googleapis.com/mcp/v1',
+            { jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} },
+            expect.objectContaining({ maxRedirects: 0, headers: { Accept: 'application/json, text/event-stream' } })
+        );
+        expect(toolsetSummary(compiled, {})).toEqual({
+            calendar: { connected: false, tools_pinned: 1, tools_searchable: 1, mcp_server: 'available' },
+            readonly: { connected: false, tools_pinned: 0, tools_searchable: 1, mcp_server: 'available' }
+        });
+        expect(compiled['calendar']?.pinned).toMatchObject([{ name: 'search', mcp: { inputSchema, annotations } }]);
+        expect(compiled['calendar']?.searchable).toMatchObject([{ name: 'preview' }]);
+        expect(compiled['readonly']?.searchable).toMatchObject([{ name: 'preview' }]);
+        await withPublicMcpTools(current);
+        expect(post).toHaveBeenCalledTimes(1);
+        vi.advanceTimersByTime(5 * 60_000);
+        await withPublicMcpTools(current);
+        expect(post).toHaveBeenCalledTimes(2);
+    });
+
+    it('replaces public tools with the authenticated list and keeps names for tools in both', async () => {
+        const post = vi.spyOn(axios, 'post').mockResolvedValue(response);
+        const compiled = await withPublicMcpTools(session({}, { 'notion-mcp': TOOLSET['notion-mcp'] }));
+        expect(post).toHaveBeenCalledWith('https://mcp.notion.com/mcp', expect.anything(), expect.anything());
+        expect(compiled['notion-mcp']?.searchable).toMatchObject([{ name: 'preview' }]);
+        const authenticatedSchema = { type: 'object', properties: { query: { type: 'string' } } };
+        listsNotion({
+            status: 'available',
+            tools: [
+                { name: 'search', inputSchema: authenticatedSchema },
+                { name: 'private_tool', inputSchema },
+                { name: 'delete_page', inputSchema }
+            ]
+        });
+        storesWhatItIsGiven(compiled);
+        const after = await discover(session({ 'notion-mcp': NOTION_CREATED_IN_SESSION }, compiled));
+        expect(after.compiledToolset['notion-mcp']?.pinned).toMatchObject([
+            { name: 'search', slug: 'notion-mcp__search', mcp: { inputSchema: authenticatedSchema } }
+        ]);
+        expect(after.compiledToolset['notion-mcp']?.searchable).toMatchObject([{ name: 'private_tool' }]);
+        expect(hasPendingMcpServers(after)).toBe(false);
+    });
+
+    it('backs off after auth errors and ignores incomplete or invalid responses', async () => {
+        vi.useFakeTimers();
+        const current = session({}, { mail: { provider: 'google-mail-mcp', pinned: [], searchable: [], mcpServer: pending } });
+        const post = vi
+            .spyOn(axios, 'post')
+            .mockRejectedValueOnce(new Error('401'))
+            .mockResolvedValueOnce({ data: { jsonrpc: '2.0', id: 1, result: { tools, nextCursor: 'more' } } })
+            .mockResolvedValueOnce({ data: { jsonrpc: '2.0', id: 1, result: { tools: [{}] } } })
+            .mockResolvedValueOnce(response);
+        for (let i = 0; i < 3; i++) {
+            expect(await withPublicMcpTools(current)).toBe(current.compiledToolset);
+            expect(await withPublicMcpTools(current)).toBe(current.compiledToolset);
+            expect(post).toHaveBeenCalledTimes(i + 1);
+            vi.advanceTimersByTime(60_000);
+        }
+        expect((await withPublicMcpTools(current))['mail']?.searchable).toHaveLength(3);
+    });
+
+    it('skips dynamic URLs and never probes an already connected server', async () => {
+        const post = vi.spyOn(axios, 'post').mockRejectedValue(new Error('unexpected request'));
+        const current = session(
+            {},
+            {
+                generic: { provider: 'mcp-generic', pinned: [], searchable: [], mcpServer: pending },
+                scoped: { provider: 'supabase-mcp', pinned: [], searchable: [], mcpServer: pending },
+                connected: { provider: 'linear-mcp', pinned: [], searchable: [], mcpServer: 'unavailable' }
+            }
+        );
+        expect(await withPublicMcpTools(current)).toBe(current.compiledToolset);
+        expect(post).not.toHaveBeenCalled();
     });
 });

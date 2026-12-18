@@ -1,8 +1,6 @@
 import { functionLookupService, getProvider } from '@nangohq/shared';
 import { Err, Ok } from '@nangohq/utils';
 
-import { listPublicRemoteTools } from './remoteMcp.service.js';
-
 import type { McpServerDiscovery } from './agentSessionMcpDiscovery.service.js';
 import type { RemoteMcpTool } from './remoteMcp.service.js';
 import type { ToolsetInventoryRow } from '@nangohq/shared';
@@ -68,34 +66,12 @@ export async function compileToolset({
     const named = namedIntegrations({ toolset, pinnedTools, connectedIntegrations });
     const functions = await functionLookupService.findToolsetInventory({ environmentId, providerConfigKeys: named });
 
-    // Use the same validation, allow/deny rules and pinning as authenticated discovery.
-    const servers = new Map(mcpServers);
-    const connected = new Set(connectedIntegrations);
-    const disconnected = new Map<string, string>();
-    for (const row of functions) {
-        if (
-            !connected.has(row.integration_id) &&
-            !servers.has(row.integration_id) &&
-            (toolset === ALLOW_ALL || (toolset && Object.hasOwn(toolset, row.integration_id)))
-        ) {
-            disconnected.set(row.integration_id, row.provider);
-        }
-    }
-    await Promise.all(
-        [...disconnected].map(async ([integrationId, provider]) => {
-            const tools = await listPublicRemoteTools(provider);
-            if (tools) {
-                servers.set(integrationId, { status: 'available', tools });
-            }
-        })
-    );
-
     return compileToolsetFromFunctions({
         toolset,
         pinnedTools,
         connectedIntegrations,
         functions,
-        mcpServers: servers,
+        mcpServers,
         hasMcpServer: (provider) => getProvider(provider)?.mcp_endpoint !== undefined
     });
 }
@@ -220,12 +196,15 @@ export function withDiscoveredMcpTools({
         return integration;
     }
 
+    // A public listing may differ from what the connected account can access.
+    const pinned = integration.pinned.filter((tool) => !tool.mcp);
+    const searchable = integration.searchable.filter((tool) => !tool.mcp);
     if (discovery.status === 'unavailable') {
-        return { ...integration, mcpServer: 'unavailable' };
+        return { ...integration, pinned, searchable, mcpServer: 'unavailable' };
     }
 
     // The compiled tools are the deployed actions, which keep their name over a server tool.
-    const taken = new Set([...integration.pinned, ...integration.searchable].map((tool) => tool.name));
+    const taken = new Set([...pinned, ...searchable].map((tool) => tool.name));
     const pinnedNames = new Set(policy.pinnedNames);
     const allowed = discovery.tools
         .filter((tool) => !taken.has(tool.name) && isAllowed(tool.name, policy))
@@ -233,8 +212,8 @@ export function withDiscoveredMcpTools({
 
     return {
         ...integration,
-        pinned: [...integration.pinned, ...allowed.filter((tool) => pinnedNames.has(tool.name))],
-        searchable: [...integration.searchable, ...allowed.filter((tool) => !pinnedNames.has(tool.name))],
+        pinned: [...pinned, ...allowed.filter((tool) => pinnedNames.has(tool.name))],
+        searchable: [...searchable, ...allowed.filter((tool) => !pinnedNames.has(tool.name))],
         mcpServer: 'available'
     };
 }

@@ -6,10 +6,18 @@ import { report } from '@nangohq/utils';
 import * as agentSessionService from './agentSession.service.js';
 import { withAddedToolSlugs } from './agentSessionToolCatalog.service/index.js';
 import * as agentSessionToolsetService from './agentSessionToolset.service.js';
-import { listRemoteTools, mcpEndpointOf, withRemoteMcpSession } from './remoteMcp.service.js';
+import { listPublicRemoteTools, listRemoteTools, mcpEndpointOf, withRemoteMcpSession } from './remoteMcp.service.js';
 
 import type { RemoteMcpTool } from './remoteMcp.service.js';
-import type { AgentSession, AgentSessionResolvedConnection, DBEnvironment, DBPlan, DBTeam } from '@nangohq/types';
+import type {
+    AgentSession,
+    AgentSessionCompiledIntegration,
+    AgentSessionCompiledToolset,
+    AgentSessionResolvedConnection,
+    DBEnvironment,
+    DBPlan,
+    DBTeam
+} from '@nangohq/types';
 import type { Span } from 'dd-trace';
 
 const TOOL_LIST_TIMEOUT_MS = 10_000;
@@ -71,6 +79,29 @@ async function discoverServer({
             return { status: 'unavailable' };
         }
     });
+}
+
+// Probe only integrations the compiled policy actually includes. Keep the policy pending
+// so an authenticated listing can replace the public one, including any changed schemas.
+export async function withPublicMcpTools(session: Pick<AgentSession, 'compiledToolset' | 'metaTools'>): Promise<AgentSessionCompiledToolset> {
+    const added = new Map<string, AgentSessionCompiledIntegration>();
+    await Promise.all(
+        Object.entries(session.compiledToolset).map(async ([integrationId, integration]) => {
+            const policy = agentSessionToolsetService.pendingMcpServerOf(integration);
+            if (!policy) {
+                return;
+            }
+            const tools = await listPublicRemoteTools(integration.provider);
+            if (tools) {
+                const listed = agentSessionToolsetService.withDiscoveredMcpTools({ integration, discovery: { status: 'available', tools } });
+                added.set(integrationId, { ...listed, mcpServer: policy });
+            }
+        })
+    );
+    if (added.size === 0) {
+        return session.compiledToolset;
+    }
+    return { ...session.compiledToolset, ...withAddedToolSlugs({ session, added: Object.fromEntries(added) }) };
 }
 
 export function hasPendingMcpServers(session: AgentSession): boolean {

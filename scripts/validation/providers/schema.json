@@ -513,10 +513,6 @@
                 "mcp_server_url": {
                     "type": "string"
                 },
-                "mcp_public_tool_list": {
-                    "type": "boolean",
-                    "description": "The static MCP endpoint returns the same complete JSON tools/list without credentials for every account."
-                },
                 "mcp_endpoint": {
                     "type": "string",
                     "pattern": "^/"

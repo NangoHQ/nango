@@ -1,10 +1,6 @@
-import axios from 'axios';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
-import { functionLookupService } from '@nangohq/shared';
-
-import { toolsetSummary } from '../formatters/agentSession.js';
-import { compileToolset, compileToolsetFromFunctions, withDiscoveredMcpTools } from './agentSessionToolset.service.js';
+import { compileToolsetFromFunctions, withDiscoveredMcpTools } from './agentSessionToolset.service.js';
 
 import type { McpServerDiscovery } from './agentSessionMcpDiscovery.service.js';
 import type { AgentSessionToolsetCompilationError } from './agentSessionToolset.service.js';
@@ -462,83 +458,5 @@ describe('MCP servers connected mid-session', () => {
         const listed: AgentSessionCompiledIntegration = { provider: 'notion-mcp', pinned: [], searchable: [], mcpServer: 'available' };
 
         expect(withDiscoveredMcpTools({ integration: listed, discovery: { status: 'available', tools: [mcpTool('search')] } })).toBe(listed);
-    });
-});
-
-describe('public MCP catalogs at session creation', () => {
-    const inputSchema = { type: 'object', properties: {} };
-    const annotations = { readOnlyHint: true };
-    const tools = ['list_events', 'create_event', 'delete_event'].map((name) => ({ name, inputSchema, annotations }));
-    const params = { environmentId: 1, connectedIntegrations: [], toolset: '*' as const, pinnedTools: undefined };
-
-    afterEach(() => {
-        vi.restoreAllMocks();
-        vi.useRealTimers();
-    });
-
-    it('shares only the public listing, applying each disconnected integration policy separately', async () => {
-        vi.useFakeTimers();
-        vi.spyOn(functionLookupService, 'findToolsetInventory').mockResolvedValue([
-            { ...emptyIntegration('calendar'), provider: 'google-calendar-mcp' },
-            { ...emptyIntegration('readonly'), provider: 'google-calendar-mcp' },
-            emptyIntegration('notion-mcp')
-        ]);
-        const post = vi.spyOn(axios, 'post').mockResolvedValue({ data: { jsonrpc: '2.0', id: 1, result: { tools } } });
-        const compiled = (
-            await compileToolset({
-                ...params,
-                toolset: {
-                    calendar: { allow: '*', deny: ['delete_event'] },
-                    readonly: { allow: ['list_events'], deny: [] },
-                    'notion-mcp': { allow: '*', deny: [] }
-                },
-                pinnedTools: { calendar: ['list_events'] }
-            })
-        ).unwrap();
-
-        expect(post).toHaveBeenCalledWith(
-            'https://calendarmcp.googleapis.com/mcp/v1',
-            { jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} },
-            expect.objectContaining({ maxRedirects: 0 })
-        );
-        expect(toolsetSummary(compiled, {})).toEqual({
-            calendar: { connected: false, tools_pinned: 1, tools_searchable: 1, mcp_server: 'available' },
-            readonly: { connected: false, tools_pinned: 0, tools_searchable: 1, mcp_server: 'available' },
-            'notion-mcp': { connected: false, tools_pinned: 0, tools_searchable: 0 }
-        });
-        expect(compiled['calendar']?.pinned).toMatchObject([{ name: 'list_events', mcp: { inputSchema, annotations } }]);
-        expect(compiled['calendar']?.searchable).toMatchObject([{ name: 'create_event' }]);
-        expect(compiled['readonly']?.searchable).toMatchObject([{ name: 'list_events' }]);
-        expect((await compileToolset(params)).unwrap()['calendar']?.searchable).toHaveLength(3);
-        expect(post).toHaveBeenCalledTimes(1);
-        vi.advanceTimersByTime(5 * 60_000);
-        await compileToolset(params);
-        expect(post).toHaveBeenCalledTimes(2);
-    });
-
-    it('keeps failed or incomplete listings pending for authenticated discovery and retries on a new session', async () => {
-        vi.spyOn(functionLookupService, 'findToolsetInventory').mockResolvedValue([emptyIntegration('google-mail-mcp')]);
-        const post = vi
-            .spyOn(axios, 'post')
-            .mockRejectedValueOnce(new Error('timeout'))
-            .mockResolvedValueOnce({ data: { jsonrpc: '2.0', id: 1, result: { tools, nextCursor: 'more' } } });
-        for (let i = 0; i < 2; i++) {
-            expect((await compileToolset(params)).unwrap()['google-mail-mcp']).toMatchObject({ searchable: [], mcpServer: { status: 'pending' } });
-        }
-        expect(post).toHaveBeenCalledTimes(2);
-    });
-
-    it('never falls back to public tools for a connected integration', async () => {
-        vi.spyOn(functionLookupService, 'findToolsetInventory').mockResolvedValue([emptyIntegration('google-mail-mcp')]);
-        const post = vi.spyOn(axios, 'post').mockRejectedValue(new Error('unexpected request'));
-        const compiled = (
-            await compileToolset({
-                ...params,
-                connectedIntegrations: ['google-mail-mcp'],
-                mcpServers: new Map([['google-mail-mcp', { status: 'unavailable' }]])
-            })
-        ).unwrap();
-        expect(compiled['google-mail-mcp']).toMatchObject({ searchable: [], mcpServer: 'unavailable' });
-        expect(post).not.toHaveBeenCalled();
     });
 });
