@@ -1,5 +1,5 @@
 export type WebhookDeliveryEventType = 'connection.created' | 'connection.deleted';
-export type WebhookDeliveryState = 'pending_validation' | 'waiting' | 'sending';
+export type WebhookDeliveryState = 'pending' | 'waiting' | 'sending';
 
 /** What the event is about. The worker puts it on the log operation of each attempt. */
 export interface WebhookDeliveryEventMetadata {
