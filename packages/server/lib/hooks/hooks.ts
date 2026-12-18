@@ -337,7 +337,7 @@ async function queueAuthWebhook(
         targets,
         payload: { ...body, success: true, occurredAt: occurredAt.toISOString() },
         state,
-        eventMetadata: {
+        eventContext: {
             connection: { id: connection.id, name: connection.connection_id },
             ...(providerConfig?.id && { integration: { id: providerConfig.id, name: providerConfig.unique_key, provider: providerConfig.provider } })
         }

@@ -96,7 +96,7 @@ describe(`DELETE ${endpoint}`, () => {
                     account_id: account.id,
                     environment_id: env.id,
                     state: 'waiting',
-                    event_metadata: {
+                    event_context: {
                         connection: { id: connection.id, name: connection.connection_id },
                         integration: { id: integration.id, name: 'github', provider: 'github' }
                     }

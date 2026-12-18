@@ -94,8 +94,8 @@ describe('webhook deliveries', () => {
 
         it('sets the connection and the integration of the event on the log operation', async () => {
             const createLogCtx = vi.spyOn(logContextGetter, 'create');
-            const eventMetadata = { connection: { id: 12, name: 'conn-1' }, integration: { id: 34, name: 'github-prod', provider: 'github' } };
-            const row = await insert({ event_metadata: eventMetadata });
+            const eventContext = { connection: { id: 12, name: 'conn-1' }, integration: { id: 34, name: 'github-prod', provider: 'github' } };
+            const row = await insert({ event_context: eventContext });
 
             await claimAndWait(createWorker(vi.fn<typeof deliverOnce>().mockResolvedValue(delivered)));
 
@@ -104,7 +104,7 @@ describe('webhook deliveries', () => {
                 {
                     account: { id: account.id, name: account.name },
                     environment: { id: env.id, name: env.name },
-                    ...eventMetadata,
+                    ...eventContext,
                     meta: { webhookId: `ngo_${row.event_uuid}`, attempt: 1 }
                 }
             );

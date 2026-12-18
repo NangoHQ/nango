@@ -55,7 +55,7 @@ describe('webhook deliveries service', () => {
             environmentId,
             targets: ['primary', 'secondary'],
             payload: {},
-            eventMetadata: { connection: { id: connectionId, name: 'conn' } },
+            eventContext: { connection: { id: connectionId, name: 'conn' } },
             state: 'pending'
         });
     }
@@ -67,7 +67,7 @@ describe('webhook deliveries service', () => {
     describe('create', () => {
         it('writes one row per target, with the same event id, due now and expiring 24 hours later', async () => {
             const payload = { type: 'auth', operation: 'deletion' };
-            const eventMetadata = { connection: { id: 1, name: 'conn' }, integration: { id: 2, name: 'github', provider: 'github' } };
+            const eventContext = { connection: { id: 1, name: 'conn' }, integration: { id: 2, name: 'github', provider: 'github' } };
 
             (
                 await store.create(db.knex, {
@@ -76,7 +76,7 @@ describe('webhook deliveries service', () => {
                     environmentId: env.id,
                     targets: ['primary', 'https://example.com/hook'],
                     payload,
-                    eventMetadata,
+                    eventContext,
                     state: 'waiting'
                 })
             ).unwrap();
@@ -90,7 +90,7 @@ describe('webhook deliveries service', () => {
                     account_id: account.id,
                     environment_id: env.id,
                     payload,
-                    event_metadata: eventMetadata,
+                    event_context: eventContext,
                     state: 'waiting',
                     attempts: 0,
                     last_status_code: null
@@ -108,7 +108,7 @@ describe('webhook deliveries service', () => {
                     environmentId: env.id,
                     targets: ['primary'],
                     payload: {},
-                    eventMetadata: { connection: { id: 1, name: 'conn' } },
+                    eventContext: { connection: { id: 1, name: 'conn' } },
                     state: 'waiting'
                 })
             ).unwrap();
@@ -134,7 +134,7 @@ describe('webhook deliveries service', () => {
             (await createPending({ connectionId: 1 })).unwrap();
             (await createPending({ connectionId: 2 })).unwrap();
             (await createPending({ connectionId: 1, environmentId: (await otherEnvironment()).id })).unwrap();
-            const sending = await insert({ state: 'sending', event_metadata: { connection: { id: 1, name: 'conn' } } });
+            const sending = await insert({ state: 'sending', event_context: { connection: { id: 1, name: 'conn' } } });
 
             (await store.releasePending(db.knex, { environmentId: env.id, connectionId: 1 })).unwrap();
 
@@ -148,12 +148,12 @@ describe('webhook deliveries service', () => {
         it('removePending deletes them and leaves the other rows', async () => {
             (await createPending({ connectionId: 1 })).unwrap();
             (await createPending({ connectionId: 2 })).unwrap();
-            const waiting = await insert({ state: 'waiting', event_metadata: { connection: { id: 1, name: 'conn' } } });
+            const waiting = await insert({ state: 'waiting', event_context: { connection: { id: 1, name: 'conn' } } });
 
             (await store.removePending(db.knex, { environmentId: env.id, connectionId: 1 })).unwrap();
 
             const rows: DBWebhookDelivery[] = await db.knex.from<DBWebhookDelivery>('webhook_deliveries').orderBy('id');
-            expect(rows.map((row) => [row.state, row.event_metadata?.connection.id])).toStrictEqual([
+            expect(rows.map((row) => [row.state, row.event_context?.connection.id])).toStrictEqual([
                 ['pending', 2],
                 ['pending', 2],
                 ['waiting', 1]

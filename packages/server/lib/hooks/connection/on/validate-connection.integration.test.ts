@@ -27,7 +27,7 @@ describe('handleValidateConnectionFailure', () => {
                     environmentId: env.id,
                     targets: ['primary'],
                     payload: {},
-                    eventMetadata: { connection: { id, name: connection_id } },
+                    eventContext: { connection: { id, name: connection_id } },
                     state: 'pending'
                 })
             ).unwrap();
@@ -46,6 +46,6 @@ describe('handleValidateConnectionFailure', () => {
 
         expect(await db.knex.from<DBConnection>('_nango_connections').where({ id: connection.id })).toStrictEqual([]);
         const rows = await db.knex.from<DBWebhookDelivery>('webhook_deliveries').where({ environment_id: env.id });
-        expect(rows.map((row) => row.event_metadata?.connection.id)).toStrictEqual([other.id]);
+        expect(rows.map((row) => row.event_context?.connection.id)).toStrictEqual([other.id]);
     });
 });

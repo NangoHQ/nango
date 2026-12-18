@@ -499,7 +499,7 @@ describe(`POST ${endpoint}`, () => {
                         account_id: account.id,
                         environment_id: env.id,
                         state: 'waiting',
-                        event_metadata: {
+                        event_context: {
                             connection: { id: connection!.id, name: 'a' },
                             integration: { id: integration.id, name: 'unauthenticated', provider: 'unauthenticated' }
                         }
