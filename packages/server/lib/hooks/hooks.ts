@@ -263,7 +263,7 @@ export const prepareConnectionCreatedWebhook = async ({
 };
 
 /**
- * Returns what writes the "connection deleted" webhook in the same transaction that deletes the connection,
+ * Returns what writes the "connection deleted" webhook, to be called in the transaction that deletes the connection,
  * or nothing when the environment does not send it. The delivery is offloaded to a worker.
  */
 export const prepareConnectionDeletedWebhook = async ({

@@ -12,7 +12,6 @@ import { search as searchInstances, upsert as upsertInstances } from '../models/
 import { ensureForConnection, softDeleteInstancesForConnection } from './connection.js';
 
 import type { Orchestrator } from '../../../clients/orchestrator.js';
-import type { SlackService } from '../../notification/slack.service.js';
 import type { FunctionConfigUpsert } from '../models/functions.js';
 import type { DBConnectionDecrypted } from '@nangohq/types';
 
@@ -115,21 +114,17 @@ describe('connectionService.deleteConnection', () => {
         ).unwrap();
         const deleteFunctionSchedules = vi.fn<Orchestrator['deleteFunctionSchedules']>().mockResolvedValue(Ok(undefined));
         const orchestrator = { deleteFunctionSchedules } as unknown as Orchestrator;
-        const slackService = {
-            closeOpenNotificationForConnection: vi.fn().mockResolvedValue(undefined)
-        } as unknown as SlackService;
         const decryptedConnection = {
             ...connection,
             credentials: { type: 'API_KEY', apiKey: 'test' }
         } satisfies DBConnectionDecrypted;
 
-        await connectionService.deleteConnection({
+        await connectionService.deleteConnection(db.knex, {
             connection: decryptedConnection,
             providerConfigKey: integrationKey,
             environmentId: env.id,
             orchestrator,
-            slackService,
-            preDeletionHook: () => Promise.resolve()
+            deletedAt: new Date()
         });
 
         expect(deleteFunctionSchedules).toHaveBeenCalledWith({
