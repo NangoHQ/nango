@@ -11,3 +11,11 @@ export interface RuntimeAdapter {
     }): Promise<Result<boolean>>;
     cancel(params: { taskId: string; nangoProps: NangoProps }): Promise<Result<boolean>>;
 }
+
+// Another run of this sync holds the conflict lock: skip, don't fail
+export class SyncConflictError extends Error {
+    constructor() {
+        super('Another run of this sync is still in progress');
+        this.name = 'SyncConflictError';
+    }
+}
