@@ -1,15 +1,12 @@
-import { InputGroup, InputGroupAddon, InputGroupInput } from '@nangohq/design-system';
-
+import { CopyInput } from '@/components/patterns/CopyInput';
 import { EditableInput } from '@/components/patterns/EditableInput';
 import { ScopesInput } from '@/components/patterns/ScopesInput';
-import { CopyButton } from '@/components/ui/CopyButton';
 import { usePatchIntegration } from '@/hooks/useIntegration';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useToast } from '@/hooks/useToast';
 import { validateNotEmpty, validateUrl } from '@/pages/Integrations/utils';
 import { useStore } from '@/store';
 import { APIError } from '@/utils/api';
-import { defaultCallback } from '@/utils/cloud';
 import { SettingsField } from './SettingsLayout';
 
 import type { ApiEnvironment, GetIntegration, PatchIntegration } from '@nangohq/types';
@@ -24,7 +21,7 @@ export const McpGenericSettings: React.FC<{ data: GetIntegration['Success']['dat
     const canEdit = can('environment:integrations:update', environment);
     const { mutateAsync: patchIntegration } = usePatchIntegration(env, integration.unique_key);
 
-    const callbackUrl = environment.callback_url || defaultCallback();
+    const callbackUrl = environment.callback_url;
 
     const onSave = async (field: Partial<PatchIntegration['Body']>) => {
         try {
@@ -66,12 +63,7 @@ export const McpGenericSettings: React.FC<{ data: GetIntegration['Success']['dat
     return (
         <div className="flex flex-col gap-6">
             <SettingsField label="Callback URL" htmlFor="callback_url">
-                <InputGroup>
-                    <InputGroupInput disabled value={callbackUrl} />
-                    <InputGroupAddon align="inline-end">
-                        <CopyButton text={callbackUrl} />
-                    </InputGroupAddon>
-                </InputGroup>
+                <CopyInput id="callback_url" value={callbackUrl} copyLabel="Copy callback URL" />
             </SettingsField>
 
             <SettingsField label="OAuth client name" htmlFor="client_name">

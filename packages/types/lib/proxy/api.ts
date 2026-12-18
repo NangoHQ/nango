@@ -4,7 +4,22 @@ import type { DBConnectionDecrypted } from '../connection/db.js';
 import type { DBIntegrationDecrypted } from '../integration/db.js';
 import type { HTTP_METHOD } from '../nangoYaml/index.js';
 import type { Provider } from '../providers/provider.js';
-import type { AxiosResponse } from 'axios';
+import type { HttpResponse } from '../runner/sdk/http.js';
+
+export type ProxyErrorCode =
+    | 'missing_api_url'
+    | 'missing_provider'
+    | 'unsupported_auth'
+    | 'unknown_provider'
+    | 'unsupported_provider'
+    | 'invalid_proxy_url'
+    | 'invalid_query_params'
+    | 'unknown_error'
+    | 'failed_to_get_connection'
+    | 'invalid_certificate_or_key_format'
+    | 'proxy_redirect_to_denied_host'
+    | 'base_url_override_disabled'
+    | 'base_url_override_not_allowed';
 
 export interface ProxyFile {
     fieldname: string;
@@ -102,7 +117,7 @@ export interface PaginationBase {
     response_path?: string;
     limit_name_in_request: string;
     in_body?: boolean;
-    on_page?: (paginationState: { nextPageParam?: string | number | undefined; response: AxiosResponse }) => Promise<void>;
+    on_page?: (paginationState: { nextPageParam?: string | number | undefined; response: HttpResponse<any> }) => Promise<void>;
 }
 
 export type Pagination = CursorPagination | LinkPagination | OffsetPagination;

@@ -141,6 +141,18 @@ export class OrbClient implements BillingClient {
         }
     }
 
+    async getPlanVersion(subscriptionId: string): Promise<Result<number>> {
+        try {
+            const sub = await this.orbSDK.subscriptions.fetch(subscriptionId);
+            if (!sub.plan) {
+                return Err(new Error('failed_to_get_plan_version', { cause: 'subscription has no plan' }));
+            }
+            return Ok(sub.plan.version);
+        } catch (err) {
+            return Err(new Error('failed_to_get_plan_version', { cause: err }));
+        }
+    }
+
     async getOverdueInvoices(accountId: number): Promise<Result<BillingOverdueInvoices>> {
         try {
             // A day of grace while Orb's own charge retries play out. Orb rejects a timestamp here and

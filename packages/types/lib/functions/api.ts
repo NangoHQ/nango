@@ -3,7 +3,16 @@ import type { AuditPolicy } from '../audit-trail/event.js';
 import type { FunctionCapabilities, FunctionLimits, FunctionRequires, FunctionTags, FunctionTriggerDefinition } from '../function/config.js';
 import type { ToolTags } from '../function/tool.js';
 import type { FunctionSource } from '../syncConfigs/db.js';
-import type { FunctionListType, FunctionType, ListedNangoFunction, NangoActionFunction, NangoFunctionTemplate, NangoSyncFunction } from './domain.js';
+import type {
+    FunctionListType,
+    FunctionType,
+    ListedNangoFunction,
+    ListedNangoToolFunction,
+    NangoActionFunction,
+    NangoFunctionTemplate,
+    NangoSyncFunction,
+    NangoToolFunction
+} from './domain.js';
 import type { JSONSchema7 } from 'json-schema';
 
 export type RunnableFunctionType = Extract<FunctionType, 'action' | 'sync'> | 'tool' | 'function';
@@ -215,7 +224,7 @@ export type PostFunctionDeployment = ApiEndpoint<{
     Method: 'POST';
     Path: '/functions/deployments';
     Body: FunctionDeploymentBody;
-    Error: ApiError<FunctionErrorCode> | ApiError<'template_not_found' | 'ambiguous_function' | 'plan_limit' | 'template_already_deployed'>;
+    Error: ApiError<FunctionErrorCode> | ApiError<'template_not_found' | 'ambiguous_function' | 'template_already_deployed' | 'legacy_actions_deprecated'>;
     // Both variants return the same shape. `function` deploys are async (status waiting/running, poll for the result);
     // `template` deploys run synchronously, so the response already carries a terminal status (success/failed).
     Success: FunctionDeploymentCreateSuccess;
@@ -304,6 +313,15 @@ export type FunctionInvocationErrorCode =
     | 'validation_error'
     | 'invalid_invocation';
 
+/** What Nango knows about the first call that used a dedup key. */
+export type DedupKeyOriginalCall =
+    | { status: 'succeeded'; completed_at: string; output: unknown }
+    | { status: 'failed'; completed_at?: string | undefined; error: unknown };
+
+export interface DedupKeyAlreadyUsedError {
+    error: { code: 'dedup_key_already_used'; message: string; original: DedupKeyOriginalCall };
+}
+
 // Function output can be any json value or `{ id, statusUrl }`.
 // ApiEndpoint definition is not flexible enough to support any json value.
 // TODO: fix ApiEndpoint definition to support any json value
@@ -385,7 +403,14 @@ export type GetFunctionInvocation = ApiEndpoint<{
     Path: '/connections/:connectionId/functions/:functionUuid/invocations/:id';
     Params: { connectionId: string; functionUuid: string; id: string };
     Error: ApiError<
-        'invalid_uri_params' | 'not_found' | 'function_not_found' | 'connection_not_found' | 'function_failed' | 'function_runtime_error' | 'server_error'
+        | 'invalid_uri_params'
+        | 'invalid_invocation'
+        | 'not_found'
+        | 'function_not_found'
+        | 'connection_not_found'
+        | 'function_failed'
+        | 'function_runtime_error'
+        | 'server_error'
     >;
     Success: FunctionInvocationSuccess;
 }>;
@@ -413,7 +438,14 @@ export interface FunctionDeletionSuccess {
 }
 
 export interface ProviderTemplatesSuccess {
-    data: (NangoSyncFunction | NangoActionFunction)[];
+    data: (NangoSyncFunction | NangoActionFunction | NangoToolFunction)[];
+}
+
+// Optional: PR previews and REMOTE_API dashboards run against a separately deployed API that may not send it.
+export type NangoToolFunctionTemplate = NangoToolFunction & { meta?: ListedNangoToolFunction['meta'] };
+
+export interface DashboardProviderTemplatesSuccess {
+    data: (NangoSyncFunction | NangoActionFunction | NangoToolFunctionTemplate)[];
 }
 
 export type GetIntegrationFunctions = ApiEndpoint<{
@@ -451,7 +483,7 @@ export type GetProviderTemplates = ApiEndpoint<{
     Path: '/api/v1/providers/:providerConfigKey/templates';
     Querystring: { env: string };
     Params: { providerConfigKey: string };
-    Success: ProviderTemplatesSuccess;
+    Success: DashboardProviderTemplatesSuccess;
 }>;
 
 export type GetPublicIntegrationFunctions = ApiEndpoint<{
@@ -488,11 +520,11 @@ export type PostToolCall = ApiEndpoint<{
     Method: 'POST';
     Path: '/connections/:connectionId/tools/:name/calls';
     Params: { connectionId: string; name: string };
-    Headers: { 'provider-config-key'?: string | undefined };
+    Headers: { 'provider-config-key'?: string | undefined; 'nango-dedup-key'?: string | undefined };
     Body: {
         input?: unknown | undefined;
     };
-    Error: ApiError<FunctionInvocationErrorCode | 'function_runtime_error' | 'ambiguous_connection'>;
+    Error: ApiError<FunctionInvocationErrorCode | 'function_runtime_error' | 'ambiguous_connection'> | DedupKeyAlreadyUsedError;
     Success: FunctionInvocationSuccess;
 }>;
 
@@ -507,15 +539,15 @@ export type GetPublicProviderTemplates = ApiEndpoint<{
 type ProviderTemplateCodeError =
     | ApiError<'unknown_function'>
     | ApiError<'source_unavailable'>
-    | ApiError<'ambiguous_function', undefined, { matches: { type: FunctionType; name: string }[] }>;
+    | ApiError<'ambiguous_function', undefined, { matches: { type: FunctionListType; name: string }[] }>;
 
 export type GetPublicProviderTemplateCode = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
     Method: 'GET';
     Path: '/providers/:provider/templates/:name/code';
     Params: { provider: string; name: string };
-    Querystring: { type?: FunctionType | undefined };
-    Success: { type: FunctionType; code: string };
+    Querystring: { type?: FunctionListType | undefined };
+    Success: { type: FunctionListType; code: string };
     Error: ProviderTemplateCodeError;
 }>;
 
@@ -524,8 +556,8 @@ export type GetProviderTemplateCode = ApiEndpoint<{
     Method: 'GET';
     Path: '/api/v1/providers/:providerConfigKey/templates/:name/code';
     Params: { providerConfigKey: string; name: string };
-    Querystring: { env: string; type?: FunctionType | undefined };
-    Success: { type: FunctionType; code: string };
+    Querystring: { env: string; type?: FunctionListType | undefined };
+    Success: { type: FunctionListType; code: string };
     Error: ProviderTemplateCodeError;
 }>;
 

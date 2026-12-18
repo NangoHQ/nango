@@ -1,11 +1,47 @@
 import { describe, expect, it } from 'vitest';
 
-import { findCatalogFunctions } from './functions.js';
+import { listCatalogEntries } from './actions.js';
+import { findCatalogFunctions, getCatalogSyncLocation } from './functions.js';
+
+/** Path of a catalog sync's versioned file: `templates-zero/<provider>/syncs/<name>/<hash>.<ext>`. */
+function syncKey(provider: string, name: string, ext: 'cjs' | 'ts'): unknown {
+    return expect.stringMatching(new RegExp(`^templates-zero/${provider}/syncs/${name}/[0-9a-f]{64}\\.${ext}$`));
+}
+
+describe('getCatalogSyncLocation', () => {
+    it("returns a sync's location in the catalog", () => {
+        expect(getCatalogSyncLocation('github', 'issues')).toStrictEqual({ js: syncKey('github', 'issues', 'cjs'), ts: syncKey('github', 'issues', 'ts') });
+    });
+
+    it("returns an alias's location, which points at its target's files", () => {
+        expect(getCatalogSyncLocation('airtable-pat', 'bases')).toStrictEqual({
+            js: syncKey('airtable', 'bases', 'cjs'),
+            ts: syncKey('airtable', 'bases', 'ts')
+        });
+    });
+
+    it('returns null for unknown providers or syncs', () => {
+        expect(getCatalogSyncLocation('github', 'this-sync-does-not-exist')).toBeNull();
+        expect(getCatalogSyncLocation('this-provider-does-not-exist', 'issues')).toBeNull();
+    });
+});
 
 describe('findCatalogFunctions', () => {
-    it('finds a sync', () => {
+    it.skip('finds a tool at its published location', () => {
+        const definition = listCatalogEntries('replicate').find((entry) => entry.type === 'tool');
+        if (definition?.type !== 'tool') {
+            throw new Error('Expected a catalog tool fixture');
+        }
+        const expected = { type: 'tool', name: definition.name, sourceLocation: definition.location.ts };
+
+        expect(findCatalogFunctions({ provider: definition.provider, name: definition.name })).toContainEqual(expected);
+        expect(findCatalogFunctions({ provider: definition.provider, name: definition.name, type: 'tool' })).toStrictEqual([expected]);
+        expect(findCatalogFunctions({ provider: definition.provider, name: definition.name, type: 'action' })).toStrictEqual([]);
+    });
+
+    it("finds a sync's versioned file", () => {
         expect(findCatalogFunctions({ provider: 'github', name: 'issues' })).toStrictEqual([
-            { type: 'sync', name: 'issues', sourceLocation: 'templates-zero/github/syncs/issues.ts' }
+            { type: 'sync', name: 'issues', sourceLocation: syncKey('github', 'issues', 'ts') }
         ]);
     });
 
@@ -24,7 +60,7 @@ describe('findCatalogFunctions', () => {
 
     it('resolves aliased providers to the folder they point to', () => {
         expect(findCatalogFunctions({ provider: 'airtable-pat', name: 'bases' })).toStrictEqual([
-            { type: 'sync', name: 'bases', sourceLocation: 'templates-zero/airtable/syncs/bases.ts' }
+            { type: 'sync', name: 'bases', sourceLocation: syncKey('airtable', 'bases', 'ts') }
         ]);
     });
 

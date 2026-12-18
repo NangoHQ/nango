@@ -26,7 +26,6 @@ describe('deployTemplateTool', () => {
         expect(deploySpy).toHaveBeenCalledWith({
             account: context.account,
             environment: context.environment,
-            plan: context.plan,
             body: { type: 'template', integration_id: 'airtable', template: 'tables', function_type: 'sync' }
         });
     });
@@ -64,6 +63,32 @@ describe('deployTemplateTool', () => {
         expect(result.isErr()).toBe(true);
         if (result.isErr()) {
             expect(result.error).toBeInstanceOf(PublicMcpError);
+        }
+    });
+
+    it('returns the deprecation message publicly', async () => {
+        const message = 'Actions are deprecated. Use createTool instead.';
+        vi.spyOn(functionDeploymentService, 'deployTemplate').mockResolvedValue(Err(new functionDeploymentService.LegacyActionsDeprecatedError()));
+        const result = await deployTemplateTool.handler({ integration_id: 'github', template: 'legacy', function_type: 'action' }, context);
+        expect(result.isErr()).toBe(true);
+        if (result.isErr()) {
+            expect(result.error).toBeInstanceOf(PublicMcpError);
+            expect(result.error.message).toBe(message);
+        }
+    });
+
+    it("returns why a template's files couldn't be copied publicly", async () => {
+        const message = "Couldn't copy templates-zero/airtable/syncs/tables/abc.cjs from the templates bucket.";
+        vi.spyOn(functionDeploymentService, 'deployTemplate').mockResolvedValue(
+            Err(new functionDeploymentService.FunctionDeploymentServiceError({ code: 'template_files_unavailable', message }))
+        );
+
+        const result = await deployTemplateTool.handler({ integration_id: 'airtable', template: 'tables' }, context);
+
+        expect(result.isErr()).toBe(true);
+        if (result.isErr()) {
+            expect(result.error).toBeInstanceOf(PublicMcpError);
+            expect(result.error.message).toBe(message);
         }
     });
 

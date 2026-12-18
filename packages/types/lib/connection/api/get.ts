@@ -34,6 +34,8 @@ export type GetConnections = ApiEndpoint<{
         env: string;
         integrationIds?: string[] | undefined;
         search?: string | undefined;
+        /** Matches the `end_user_email` tag exactly. */
+        endUserEmail?: string | undefined;
         withError?: boolean | undefined;
         page?: number | undefined;
     };
@@ -150,7 +152,7 @@ export type ApiPublicConnectionFull = Pick<DBConnection, 'id' | 'connection_id' 
     credentials: ApiPublicAllAuthCredentials;
 };
 export type GetPublicConnection = ApiEndpoint<{
-    Audit: { kind: 'no-audit'; reason: 'non-auditable' };
+    Audit: AuditPolicy<'connection', 'credentials_read', 'environment', 'read_credentials'>;
     Method: 'GET';
     Params: {
         connectionId: string;

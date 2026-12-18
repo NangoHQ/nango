@@ -1,0 +1,79 @@
+---
+title: 'Infisical'
+sidebarTitle: 'Infisical'
+description: 'Integrate your application with the Infisical API'
+---
+
+## 🚀 Quickstart
+
+Connect to Infisical with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _Infisical_.
+    </Step>
+    <Step id="authorize-infisical" title="Authorize Infisical">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your Infisical host and the Client ID and Client Secret of a machine identity. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-infisical-api" title="Call the Infisical API">
+    Let's make your first request to the Infisical API to get the details of the connected machine identity. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/v1/identities/details" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/v1/identities/details',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Paths are relative to `https://<INFISICAL-HOST>/api`, such as `https://app.infisical.com/api`, and start with the API version, such as `/v1`. Nango exchanges the Client ID and Client Secret for an access token, adds it to every request, and gets a new one before it expires.
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Infisical integration guides
+
+- [How do I link my account?](/api-integrations/infisical/connect)  
+Create a machine identity with Universal Auth and enter its credentials in the Connect UI.
+
+Official docs: [Infisical API reference](https://infisical.com/docs/api-reference/overview/introduction)
+
+## 🧩 Pre-built syncs & tools for Infisical
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/infisical/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---

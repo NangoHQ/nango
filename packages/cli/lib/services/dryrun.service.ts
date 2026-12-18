@@ -13,22 +13,16 @@ import { serializeError } from 'serialize-error';
 import * as unzipper from 'unzipper';
 import * as zod from 'zod';
 
-import {
-    ActionError,
-    BASE_VARIANT,
-    InvalidActionInputSDKError,
-    InvalidActionOutputSDKError,
-    SDKError,
-    validateCheckpoint,
-    validateData
-} from '@nangohq/runner-sdk';
+import { BASE_VARIANT } from '@nangohq/runner-sdk';
+import { ActionError, InvalidActionInputSDKError, InvalidActionOutputSDKError, SDKError } from '@nangohq/runner-sdk/errors';
+import { validateCheckpoint, validateData } from '@nangohq/runner-sdk/host';
 
 import * as nangoScript from '../sdkScripts.js';
 import { getConfig, getConnection, parseSecretKey, printDebug, resolveHostport } from '../utils.js';
 import { displayValidationError } from '../utils/errors.js';
 import { Err, Ok } from '../utils/result.js';
-import { tsToJsPath } from '../zeroYaml/compile.js';
 import { parseIntegrationDefinitions } from '../zeroYaml/definitions.js';
+import { tsToJsPath } from '../zeroYaml/project-path.js';
 import { ReadableError } from '../zeroYaml/utils.js';
 import { installBotbuilderZodCompat } from './botbuilderZod.js';
 import { DiagnosticsMonitor, formatDiagnostics } from './diagnostics-monitor.service.js';

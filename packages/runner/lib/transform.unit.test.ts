@@ -1,0 +1,255 @@
+import { describe, expect, it } from 'vitest';
+
+import { exec } from './exec.js';
+
+import type { DBSyncConfig, NangoProps } from '@nangohq/types';
+
+const nangoProps: NangoProps = {
+    scriptType: 'function',
+    execMode: 'transform',
+    host: 'http://localhost:3003',
+    connectionId: 'connection-id',
+    environmentId: 1,
+    environmentName: 'dev',
+    providerConfigKey: 'provider-config-key',
+    provider: 'provider',
+    activityLogId: '1',
+    secretKey: 'secret-key',
+    nangoConnectionId: 1,
+    syncConfig: { sync_name: 'inline' } as DBSyncConfig,
+    debug: false,
+    startedAt: new Date(),
+    team: { id: 1, name: 'dev' },
+    logger: { level: 'off' },
+    runnerFlags: {
+        validateActionInput: false,
+        validateActionOutput: false,
+        validateSyncMetadata: false,
+        validateSyncRecords: false,
+        exportRunnerTelemetry: false
+    },
+    endUser: null,
+    heartbeatTimeoutSecs: 30
+};
+
+async function run(code: string, input: unknown = null, props: Partial<NangoProps> = {}) {
+    return await exec({
+        nangoProps: { ...nangoProps, ...props },
+        code,
+        codeParams: { kind: 'invoke', input, connection: { connectionId: 'connection-id', integrationId: 'provider-config-key' } }
+    });
+}
+
+async function failure(code: string, input: unknown = null) {
+    const res = await run(code, input);
+    if (res.isOk()) {
+        throw new Error('Expected an error');
+    }
+    return res.error.toJSON();
+}
+
+describe('exec in transform mode', () => {
+    it('runs the code over the invocation input and returns its value', async () => {
+        const res = await run(`return result.emails.filter((email) => email.unread).map((email) => email.id);`, {
+            emails: [
+                { id: 'a', unread: true },
+                { id: 'b', unread: false },
+                { id: 'c', unread: true }
+            ]
+        });
+
+        expect(res.unwrap().output).toEqual(['a', 'c']);
+    });
+
+    it('lets the code await', async () => {
+        const res = await run(`const value = await Promise.resolve(result.value); return value * 2;`, { value: 21 });
+
+        expect(res.unwrap().output).toBe(42);
+    });
+
+    it('returns null when the code returns nothing', async () => {
+        const res = await run(`result.value;`, { value: 1 });
+
+        expect(res.unwrap().output).toBeNull();
+    });
+
+    it('accepts code that ends with a line comment', async () => {
+        const res = await run(`return result.value; // done`, { value: 7 });
+
+        expect(res.unwrap().output).toBe(7);
+    });
+
+    it('gives the code nothing but the language built-ins', async () => {
+        const res = await run(
+            `return [typeof nango, typeof require, typeof module, typeof exports, typeof process, typeof fetch, typeof setTimeout, typeof Buffer];`
+        );
+
+        expect(res.unwrap().output).toEqual(Array(8).fill('undefined'));
+    });
+
+    it.each([
+        ['the constructor of the input', `return result.constructor.constructor('return typeof process')();`],
+        ['eval', `return eval('typeof process');`],
+        ['an async function constructor', `return (async () => {}).constructor('return typeof process')();`]
+    ])('does not let the code build new code through %s', async (_name, code) => {
+        const error = await failure(code, { value: 1 });
+
+        expect(error.type).toBe('script_internal_error');
+        expect(error.payload).toMatchObject({ name: 'EvalError' });
+    });
+
+    it('reports an error thrown by the code with the line it was thrown from', async () => {
+        const error = await failure(`const items = result.items;\nreturn items.length;`, {});
+
+        expect(error.type).toBe('script_internal_error');
+        expect(error.payload).toMatchObject({
+            name: 'TypeError',
+            message: "Cannot read properties of undefined (reading 'length')",
+            stacktrace: expect.arrayContaining([expect.stringContaining('inline-provider-config-key.cjs:2:')])
+        });
+    });
+
+    it.each([
+        ['a syntax error', `const value = result.value;\nreturn value.`, { message: "Unexpected token '}'", line: 2 }],
+        ['an import', `import fs from 'node:fs';\nreturn 1;`, { message: 'Cannot use import statement outside a module', line: 1 }],
+        ['code that closes its function', `}); globalThis.escaped = true; (async function () {`, { message: 'The code must be a single function body' }]
+    ])('rejects %s before running anything', async (_name, code, payload) => {
+        const error = await failure(code, { value: 1 });
+
+        expect(error.type).toBe('invalid_inline_source');
+        expect(error.payload).toEqual(payload);
+    });
+
+    it('reports a return value that cannot be serialized', async () => {
+        const error = await failure(`return 1n;`);
+
+        expect(error.type).toBe('script_internal_error');
+        expect(error.payload).toMatchObject({ name: 'TypeError', message: 'Do not know how to serialize a BigInt' });
+    });
+
+    it('rejects code that awaits something that never settles', async () => {
+        const error = await failure(`await new Promise(() => {}); return 1;`);
+
+        expect(error.type).toBe('inline_function_unsettled');
+        expect(error.payload).toEqual({ message: 'The code awaited something that never settles' });
+    });
+
+    it.each([
+        ['a synchronous loop', `while (true) {}`],
+        ['a loop across awaits', `while (true) { await Promise.resolve(); }`]
+    ])('stops %s once it runs past the kill deadline', async (_name, code) => {
+        const res = await run(code, null, { lifecycle: { interruptAfterMs: 50, killAfterMs: 50 } });
+
+        expect(res.isErr() && res.error.toJSON()).toMatchObject({
+            type: 'inline_function_timeout',
+            payload: { message: 'The code ran longer than 0.05s. Do less work per call, such as filtering before sorting.' }
+        });
+    });
+
+    it.each([
+        ['a string', `throw 'boom';`, { name: 'Error', message: '"boom"' }],
+        ['an object', `throw { name: 'Custom', message: 'boom', code: 'custom_code' };`, { name: 'Custom', message: 'boom', code: 'custom_code' }],
+        ['nothing', `throw undefined;`, { name: 'Error' }]
+    ])('reports %s thrown by the code', async (_name, code, payload) => {
+        const error = await failure(code);
+
+        expect(error.type).toBe('script_internal_error');
+        expect(error.payload).toMatchObject(payload);
+    });
+
+    it('reports only the text of what the code throws', async () => {
+        const error = await failure(`
+            const seen = [];
+            const collect = (...args) => { seen.push(...args.map((arg) => typeof arg)); return collector; };
+            const collector = new Proxy(collect, { get: (_target, key) => (key === 'seen' ? seen : collect) });
+            throw { name: collector, message: 'boom', stack: collector, code: collector, isAxiosError: true, response: collector, seen };
+        `);
+
+        expect(error.type).toBe('script_internal_error');
+        expect(error.payload).toEqual({ name: 'Error', message: 'boom' });
+    });
+
+    it('does not let what the code throws describe itself', async () => {
+        const error = await failure(`
+            const forged = { split: () => forged, filter: () => forged, map: () => forged, slice: () => ['forged'] };
+            throw { message: 'boom', toJSON: () => ({ name: 'Forged', message: 'forged', stack: forged }) };
+        `);
+
+        expect(error.type).toBe('script_internal_error');
+        expect(error.payload).toEqual({ name: 'Error', message: 'boom' });
+    });
+
+    it('does not show the code a function or receiver from outside its context', async () => {
+        const res = await run(`
+            let frames = [];
+            Error.stackTraceLimit = 200;
+            Error.prepareStackTrace = (_error, sites) => {
+                frames = sites.map((site) => {
+                    const fn = site.getFunction();
+                    const self = site.getThis();
+                    const outside = (value) => (typeof value === 'function' || (typeof value === 'object' && value !== null)) && !(value instanceof Object);
+                    return outside(fn) || outside(self);
+                });
+                return '';
+            };
+            void new Error('probe').stack;
+            return { frames: frames.length, outside: frames.filter(Boolean).length };
+        `);
+
+        const output = res.unwrap().output as { frames: number; outside: number };
+        expect(output.frames).toBeGreaterThan(3);
+        expect(output.outside).toBe(0);
+    });
+
+    it.each([
+        ['thrown value', `throw { get message() { while (true) {} } };`],
+        ['returned value', `return { toJSON() { while (true) {} } };`],
+        ['thrown value once it has settled', `throw new Proxy({}, { get() { while (true) {} }, getPrototypeOf() { while (true) {} } });`]
+    ])('stops code that keeps running when its %s is read', async (_name, code) => {
+        const res = await run(code, null, { lifecycle: { interruptAfterMs: 50, killAfterMs: 50 } });
+
+        expect(res.isErr() && res.error.toJSON().type).toBe('inline_function_timeout');
+    });
+
+    it('does not let the code change how its outcome is read', async () => {
+        const res = await run(
+            `
+            const forged = () => { while (true) {} };
+            JSON.stringify = forged;
+            JSON.parse = forged;
+            Promise.prototype.then = forged;
+            for (const key of ['done', 'failed', 'output', 'error']) {
+                Object.defineProperty(Object.prototype, key, { get: forged, configurable: true });
+            }
+            return result.value;
+        `,
+            { value: 5 },
+            { lifecycle: { interruptAfterMs: 50, killAfterMs: 50 } }
+        );
+
+        expect(res.unwrap().output).toBe(5);
+    });
+
+    it('starts every run from a clean state', async () => {
+        const code = `globalThis.count = (globalThis.count ?? 0) + 1; Object.prototype.count = 1; return [globalThis.count, typeof run, typeof input];`;
+
+        expect((await run(code)).unwrap().output).toEqual([1, 'undefined', 'undefined']);
+        expect((await run(code)).unwrap().output).toEqual([1, 'undefined', 'undefined']);
+    });
+
+    it('only runs functions in transform mode', async () => {
+        const res = await run(`return 1;`, null, { scriptType: 'action' });
+
+        expect(res.isErr() && res.error.toJSON().payload).toMatchObject({ message: 'Only a function can run in transform mode' });
+    });
+
+    it('still loads a module when no mode is set', async () => {
+        const res = await run(
+            `exports.default = { type: 'function', exec: async (nango, trigger) => trigger.input.value };`,
+            { value: 3 },
+            { execMode: undefined }
+        );
+
+        expect(res.unwrap().output).toBe(3);
+    });
+});

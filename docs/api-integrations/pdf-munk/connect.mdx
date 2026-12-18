@@ -1,0 +1,41 @@
+---
+title: 'PDF Munk - How do I link my account?'
+sidebarTitle: 'PDF Munk'
+---
+
+## Overview
+
+To authenticate with PDF Munk, you need:
+
+1. **API Key** - a PDF Munk API key.
+
+This guide shows you how to get it.
+
+### Prerequisites
+
+- A PDF Munk account. You can [sign up](https://pdfmunk.com/sign-up) for the free plan; no credit card is required.
+
+### Step 1: Create an API key
+
+1. Sign in to the [PDF Munk dashboard](https://pdfmunk.com/dashboard).
+2. In the left sidebar, open **API Keys**, then click **Create New Key**.
+
+<img src="/api-integrations/pdf-munk/api_keys_tab.png" alt="PDF Munk dashboard API Keys page with the Create New Key button"/>
+
+3. Enter a **Name** for the key, for example `Nango`, and click **Create**.
+
+<img src="/api-integrations/pdf-munk/create_api_key_dialog.png" alt="PDF Munk Create API Key dialog with the Name field and the Create button"/>
+
+4. In the **New API Key Created** dialog, click the copy button next to the **API Key**. Copy it now: PDF Munk shows the key only once.
+
+<img src="/api-integrations/pdf-munk/api_key_created.png" alt="PDF Munk New API Key Created dialog with the copy button next to the API key"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with PDF Munk.
+2. Enter your key in the **API Key** field.
+3. Submit the form. The connection is saved without checking the key: if the key is wrong, the first API request returns an authentication error.
+
+<img src="/api-integrations/pdf-munk/form.png" alt="PDF Munk Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to PDF Munk.

@@ -1,13 +1,13 @@
 import archiver from 'archiver';
 
 import { nangoConfigFile } from '@nangohq/nango-yaml';
-import { isCloud, isEnterprise, isLocal, isTest, report, useRemoteStorage } from '@nangohq/utils';
+import { env, isCloud, isEnterprise, isLocal, isTest, report, useRemoteStorage } from '@nangohq/utils';
 
 import { envs } from '../../env.js';
 import { NangoError } from '../../utils/error.js';
 import errorManager from '../../utils/error.manager.js';
 import localFileService from './local.service.js';
-import { createObjectStore, resolveObjectStoreConfig } from './storage/index.js';
+import { copyObject, createObjectStore, resolveObjectStoreConfig, resolveTemplatesObjectStoreConfig } from './storage/index.js';
 
 import type { ServiceResponse } from '../../models/Generic.js';
 import type { ObjectStore } from './storage/index.js';
@@ -17,6 +17,7 @@ import type { Readable } from 'node:stream';
 
 class RemoteFileService {
     private store: ObjectStore | undefined;
+    private templatesStore: ObjectStore | undefined;
     private useRemote: boolean;
 
     publicRoute = 'integration-templates';
@@ -38,6 +39,27 @@ class RemoteFileService {
         return this.store;
     }
 
+    /**
+     * Integration templates (`templates-zero/`) come from their own bucket when AWS_TEMPLATES_BUCKET_NAME is set,
+     * otherwise from the integrations bucket, as before.
+     */
+    private getTemplatesStore(): ObjectStore {
+        if (!this.templatesStore) {
+            const config = resolveTemplatesObjectStoreConfig(envs);
+            this.templatesStore = config ? createObjectStore(config) : this.getStore();
+        }
+        return this.templatesStore;
+    }
+
+    private isTemplatesKey(key: string): boolean {
+        return key.startsWith(`${this.publicZeroYamlRoute}/`);
+    }
+
+    /** Every `templates-zero/` key goes to the templates store, every other key to the integrations store. */
+    private getStoreFor(key: string): ObjectStore {
+        return this.isTemplatesKey(key) ? this.getTemplatesStore() : this.getStore();
+    }
+
     async upload({
         content,
         destinationPath,
@@ -54,7 +76,7 @@ class RemoteFileService {
         }
 
         try {
-            await this.getStore().put(destinationPath, content);
+            await this.getStoreFor(destinationPath).put(destinationPath, content);
 
             return destinationPath;
         } catch (err) {
@@ -69,13 +91,13 @@ class RemoteFileService {
             return true;
         }
 
-        return !(await this.getStore().hasSameContent(objectKey, content));
+        return !(await this.getStoreFor(objectKey).hasSameContent(objectKey, content));
     }
 
     /**
      * Copy
-     * @desc copy an existing public integration file to user's location in remote storage,
-     * on local copy to the set local destination
+     * @desc copy between full object keys (including across template/integration stores).
+     * When a local destination is supplied, preserve local-development template copying.
      */
     async copy({
         sourcePath,
@@ -88,14 +110,13 @@ class RemoteFileService {
          * sic
          * Destination when not uploading to remote storage
          * This method handles when remote storage is not enabled (like locally)
-         * TODO: We probably need to do it outside but until now it's like this
          */
-        destinationLocalFileName: string;
+        destinationLocalFileName?: string;
     }): Promise<string | null> {
-        const sourceKey = `${this.publicZeroYamlRoute}/${sourcePath}`;
+        const sourceKey = sourcePath;
         try {
-            if (this.useRemote) {
-                await this.getStore().copy(sourceKey, destinationPath);
+            if (this.useRemote || !destinationLocalFileName) {
+                await copyObject({ from: this.getStoreFor(sourceKey), to: this.getStoreFor(destinationPath), sourceKey, destinationKey: destinationPath });
 
                 return destinationPath;
             } else {
@@ -112,13 +133,30 @@ class RemoteFileService {
         }
     }
 
+    private async withFallback<T>(fileName: string, get: (key: string) => Promise<T>): Promise<T> {
+        const fallbackKey = fileName.replace(/^[^/]+/, env);
+        if (!/^[^/]+\/account\//.test(fileName) || !fileName.includes('/functions/') || fallbackKey === fileName) {
+            return get(fileName);
+        }
+
+        try {
+            const result = await get(fileName);
+            if (result !== null) {
+                return result;
+            }
+        } catch {
+            // Bundle artifacts may have moved from the customer prefix to the infrastructure prefix.
+        }
+        return get(fallbackKey);
+    }
+
     getFile(fileName: string): Promise<string> {
-        return this.getStore().get(fileName);
+        return this.withFallback(fileName, (key) => this.getStoreFor(key).get(key));
     }
 
     async getStream(fileName: string): Promise<ServiceResponse<Readable | null>> {
         try {
-            const body = await this.getStore().getStream(fileName);
+            const body = await this.withFallback(fileName, (key) => this.getStoreFor(key).getStream(key));
 
             if (body) {
                 return { success: true, error: null, response: body };
@@ -135,7 +173,18 @@ class RemoteFileService {
             return;
         }
 
-        await this.getStore().delete(fileNames);
+        // One delete per store; when templates share the integrations bucket, that's still a single call.
+        const keysByStore = new Map<ObjectStore, string[]>();
+        for (const key of fileNames) {
+            const store = this.getStoreFor(key);
+            const keys = keysByStore.get(store);
+            if (keys) {
+                keys.push(key);
+            } else {
+                keysByStore.set(store, [key]);
+            }
+        }
+        await Promise.all([...keysByStore].map(([store, keys]) => store.delete(keys)));
     }
 
     async zipAndSendPublicFiles({

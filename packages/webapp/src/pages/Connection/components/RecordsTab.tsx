@@ -1,7 +1,7 @@
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { ArrowUpRight, ChevronLeft, ExternalLink, Info, Loader, Search } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useLocalStorage } from 'react-use';
 
 import {
@@ -42,7 +42,7 @@ import { cn, formatDateToUSFormat } from '@/utils/utils';
 
 import type { ConnectionRecordModel, NangoRecord } from '@nangohq/types';
 
-const RECORDS_DOCS_URL = 'https://nango.dev/docs/implementation-guides/use-cases/syncs/implement-a-sync';
+const RECORDS_DOCS_URL = 'https://nango.dev/docs/guides/syncs/sync-functions';
 const RECORDS_PAGE_SIZE = 20;
 const RECORD_ROW_HEIGHT_PX = 44;
 const RECORD_HEADER_HEIGHT_PX = 44;
@@ -50,7 +50,6 @@ const LOAD_MORE_SENTINEL_HEIGHT_PX = 48;
 
 export const RecordsTab = () => {
     const env = useStore((state) => state.env);
-    const navigate = useNavigate();
     const { connectionData, providerConfigKey } = useConnectionContext();
     const { connection } = connectionData;
     const [isDocsBannerDismissed, setIsDocsBannerDismissed] = useLocalStorage(LocalStorageKeys.RecordsDocsBannerDismissed, false);
@@ -60,11 +59,6 @@ export const RecordsTab = () => {
         isLoading: isModelsLoading,
         error: modelsError
     } = useConnectionRecordModels({ env, provider_config_key: providerConfigKey }, { connectionId: connection.connection_id });
-
-    const handleSelectModel = (model: ConnectionRecordModel) => {
-        const params = model.variant ? `?variant=${encodeURIComponent(model.variant)}` : '';
-        navigate(`${encodeURIComponent(model.model)}${params}`);
-    };
 
     return (
         <ConnectionTabLayout connectionData={connectionData}>
@@ -78,7 +72,7 @@ export const RecordsTab = () => {
                 {!modelsError && !isModelsLoading && models && models.length > 0 && (
                     <>
                         {!isDocsBannerDismissed && <RecordsDocsBanner onClose={() => setIsDocsBannerDismissed(true)} />}
-                        <RecordModelsTable models={models} onSelect={handleSelectModel} />
+                        <RecordModelsTable models={models} />
                     </>
                 )}
             </div>
@@ -116,7 +110,12 @@ const RecordsDocsBanner = ({ onClose }: { onClose: () => void }) => {
     );
 };
 
-const RecordModelsTable = ({ models, onSelect }: { models: ConnectionRecordModel[]; onSelect: (model: ConnectionRecordModel) => void }) => {
+function modelPath(model: ConnectionRecordModel): string {
+    const params = model.variant ? `?variant=${encodeURIComponent(model.variant)}` : '';
+    return `${encodeURIComponent(model.model)}${params}`;
+}
+
+const RecordModelsTable = ({ models }: { models: ConnectionRecordModel[] }) => {
     return (
         <Table>
             <TableHeader>
@@ -130,8 +129,8 @@ const RecordModelsTable = ({ models, onSelect }: { models: ConnectionRecordModel
                     const modelKey = getModelKey(model);
 
                     return (
-                        <TableRow key={modelKey} className="cursor-pointer" onClick={() => onSelect(model)}>
-                            <TableCell>{formatModelLabel(model)}</TableCell>
+                        <TableRow key={modelKey} href={modelPath(model)}>
+                            <TableCell rowLinkLabel={formatModelLabel(model)}>{formatModelLabel(model)}</TableCell>
                             <TableCell>{formatCount(model.count)}</TableCell>
                         </TableRow>
                     );

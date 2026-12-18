@@ -30,25 +30,11 @@ import type {
     OAuth2ClientCredentials,
     ProviderOAuth1,
     ProxyBodyValue,
+    ProxyErrorCode,
     UserProvidedProxyConfiguration
 } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { AxiosRequestConfig } from 'axios';
-
-type ProxyErrorCode =
-    | 'missing_api_url'
-    | 'missing_provider'
-    | 'unsupported_auth'
-    | 'unknown_provider'
-    | 'unsupported_provider'
-    | 'invalid_proxy_url'
-    | 'invalid_query_params'
-    | 'unknown_error'
-    | 'failed_to_get_connection'
-    | 'invalid_certificate_or_key_format'
-    | 'proxy_redirect_to_denied_host'
-    | 'base_url_override_disabled'
-    | 'base_url_override_not_allowed';
 
 export interface RetryReason {
     retry: boolean;
@@ -433,6 +419,37 @@ export function enforceProxyOutboundUrlPolicy({
     }
 }
 
+// Zoho hosts follow <service>.zoho.<extension>, but Canada's are <service>.zohocloud.ca
+// (e.g. desk.zohocloud.ca), and <service>.zoho.ca doesn't serve the API.
+function applyProxyHostOverrides(base: string): string {
+    let host: string;
+    try {
+        host = new URL(base).host;
+    } catch {
+        return base;
+    }
+    if (!host.endsWith('.zoho.ca')) {
+        return base;
+    }
+    return base.replace(`//${host}`, `//${host.slice(0, -'.zoho.ca'.length)}.zohocloud.ca`);
+}
+
+/**
+ * Strip the base from an absolute endpoint that starts with it, so it isn't duplicated.
+ * Only strips at a real boundary — end of string, or the next char is a path/query/fragment delimiter — so a
+ * different host that merely shares the prefix (e.g. https://api.example.com.evil.com) isn't wrongly rewritten.
+ */
+function stripBasePrefix(endpoint: string, base: string): string {
+    if (!endpoint.startsWith(base)) {
+        return endpoint;
+    }
+    const rest = endpoint.slice(base.length);
+    if (rest === '' || rest[0] === '/' || rest[0] === '?' || rest[0] === '#') {
+        return rest.replace(/^\/+/, '');
+    }
+    return endpoint;
+}
+
 /**
  * Construct URL
  */
@@ -473,13 +490,9 @@ export function buildProxyURL({
     let normalizedEndpoint = apiEndpoint.replace(/^\/+/, '');
 
     // If the endpoint is absolute and starts with the effective base, strip the base to avoid duplicating it.
-    // Only strip at a real boundary — end of string, or the next char is a path/query/fragment delimiter — so a
-    // different host that merely shares the prefix (e.g. https://api.example.com.evil.com) isn't wrongly rewritten.
-    if (normalizedBase && !normalizedBase.includes('${') && normalizedEndpoint.startsWith(normalizedBase)) {
-        const rest = normalizedEndpoint.slice(normalizedBase.length);
-        if (rest === '' || rest[0] === '/' || rest[0] === '?' || rest[0] === '#') {
-            normalizedEndpoint = rest.replace(/^\/+/, '');
-        }
+    // A templated base (e.g. https://desk.zoho.${connectionConfig.extension}/api) can only be matched once it's resolved, below.
+    if (normalizedBase && !normalizedBase.includes('${')) {
+        normalizedEndpoint = stripBasePrefix(normalizedEndpoint, normalizedBase);
     }
 
     const baseFormatted = interpolateProxyUrlParts(normalizedBase);
@@ -493,9 +506,12 @@ export function buildProxyURL({
     const resolvedBase = baseFormatted
         ? config.baseUrlOverride
             ? interpolateProxyTemplate(baseFormatted, replacers, config, connection, 'caller_base_url_override', tracking)
-            : interpolateIfNeeded(baseFormatted, replacers)
+            : applyProxyHostOverrides(interpolateIfNeeded(baseFormatted, replacers))
         : '';
-    const resolvedEndpoint = endpointFormatted ? interpolateProxyTemplate(endpointFormatted, replacers, config, connection, 'caller_endpoint', tracking) : '';
+    let resolvedEndpoint = endpointFormatted ? interpolateProxyTemplate(endpointFormatted, replacers, config, connection, 'caller_endpoint', tracking) : '';
+    if (resolvedBase && normalizedBase?.includes('${')) {
+        resolvedEndpoint = stripBasePrefix(resolvedEndpoint, resolvedBase);
+    }
     const fullEndpoint = [resolvedBase, resolvedEndpoint].filter(Boolean).join('/');
 
     let url = new URL(fullEndpoint);

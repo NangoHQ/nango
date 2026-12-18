@@ -15,7 +15,7 @@
     "license": "SEE LICENSE IN LICENSE FILE IN GIT REPOSITORY",
     "dependencies": {
         "@nangohq/egress": "file:../egress",
-        "@types/oidc-provider": "9.12.0",
+        "@types/oidc-provider": "9.13.1",
         "jose": "6.2.12",
         "knex": "3.1.0",
         "oidc-provider": "9.12.2",
@@ -24,7 +24,7 @@
     },
     "devDependencies": {
         "@nangohq/database": "file:../database",
-        "vitest": "4.1.11"
+        "vitest": "4.1.12"
     },
     "files": [
         "dist/**/*"

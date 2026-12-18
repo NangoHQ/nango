@@ -5,6 +5,7 @@ import { getPersistAPIUrl } from '@nangohq/shared';
 import { Err, Ok, stringifyError } from '@nangohq/utils';
 
 import { logger } from '../logger.js';
+import { runnerBearer } from '../runner-bearer.js';
 import { httpFetch, httpStreamNDJson } from './http.js';
 
 import type {
@@ -13,12 +14,14 @@ import type {
     DeleteHardAllRecordsSuccess,
     DeleteOutdatedRecordsSuccess,
     DeleteRecordsSuccess,
+    GetAgentSessionResultSuccess,
     GetCheckpointSuccess,
     GetCursorSuccess,
     GetRecordsSuccess,
     GetTaskAbortSuccess,
     HasLockSuccess,
     MergingStrategy,
+    NangoProps,
     PostRecordsSuccess,
     PutCheckpointSuccess,
     PutRecordsSuccess,
@@ -40,11 +43,11 @@ const deleteHardAllRecordsTerminalLineSchema = z.discriminatedUnion('status', [
 
 export class PersistClient {
     private baseUrl: string;
-    private secretKey: string;
+    private bearer: string;
     private userAgent: string;
 
-    constructor({ secretKey }: { secretKey: string }) {
-        this.secretKey = secretKey;
+    constructor(props: Pick<NangoProps, 'secretKey' | 'taskAuthToken'>) {
+        this.bearer = runnerBearer(props);
         this.baseUrl = getPersistAPIUrl();
         this.userAgent = getUserAgent('sdk');
     }
@@ -91,7 +94,7 @@ export class PersistClient {
         const response = await httpFetch(url, {
             method,
             headers: {
-                Authorization: `Bearer ${this.secretKey}`,
+                Authorization: `Bearer ${this.bearer}`,
                 'Content-Type': 'application/json'
             },
             body,
@@ -252,7 +255,7 @@ export class PersistClient {
         const response = await httpFetch(`${this.baseUrl}${path}`, {
             method: 'DELETE',
             headers: {
-                Authorization: `Bearer ${this.secretKey}`,
+                Authorization: `Bearer ${this.bearer}`,
                 'Content-Type': 'application/json',
                 // Tells persist it can stream an NDJSON response. Older runners/lambdas that
                 // don't send this get a single buffered JSON response instead. Remove this
@@ -321,7 +324,7 @@ export class PersistClient {
         const response = await httpFetch(`${this.baseUrl}${path}`, {
             method: 'DELETE',
             headers: {
-                Authorization: `Bearer ${this.secretKey}`,
+                Authorization: `Bearer ${this.bearer}`,
                 'Content-Type': 'application/json',
                 // Tells persist it can stream an NDJSON response. Older runners/lambdas that
                 // don't send this get a single buffered JSON response instead. Remove this
@@ -423,6 +426,28 @@ export class PersistClient {
         });
         if (res.isErr()) {
             return Err(new Error(`Failed to get records: ${res.error.message}`));
+        }
+        return res;
+    }
+
+    public async getAgentSessionResult({
+        environmentId,
+        nangoConnectionId,
+        sessionId,
+        recordId
+    }: {
+        environmentId: number;
+        nangoConnectionId: number;
+        sessionId: string;
+        recordId: string;
+    }): Promise<Result<GetAgentSessionResultSuccess>> {
+        const res = await this.fetch<GetAgentSessionResultSuccess>({
+            method: 'GET',
+            path: `/environment/${environmentId}/connection/${nangoConnectionId}/agent-session-result/${sessionId}`,
+            params: { recordId }
+        });
+        if (res.isErr()) {
+            return Err(new Error(`Failed to get agent session result: ${res.error.message}`));
         }
         return res;
     }

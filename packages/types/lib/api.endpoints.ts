@@ -19,9 +19,10 @@ import type {
 } from './account/api.js';
 import type { GetAsyncActionResult, GetPublicV1, PostInternalInvokeFunction, PostPublicTriggerAction } from './action/api.js';
 import type { PostImpersonate } from './admin/http.api.js';
-import type { DeleteAgentSession, PostAgentSessions } from './agent/api.js';
+import type { DeleteAgentSession, GetAgentSessionTools, PostAgentSessions } from './agent/api.js';
 import type { GetAgentSessionMcp, PostAgentSessionMcp } from './agent/mcp.api.js';
 import type { PostAgentPlaygroundChat } from './agent/playground.api.js';
+import type { PostAgentSignup } from './agentSignup/api.js';
 import type { EndpointMethod } from './api.js';
 import type { GetAuditTrail, GetAuditTrailExport } from './audit-trail/api.js';
 import type {
@@ -36,10 +37,12 @@ import type {
     PostPublicTwoStepAuthorization,
     PostPublicUnauthenticatedAuthorization
 } from './auth/http.api.js';
+import type { GetPublicCatalogFunction, GetPublicCatalogFunctions, GetPublicCatalogProvider, GetPublicCatalogProviders } from './catalog/api.js';
 import type { PostCliTelemetry } from './cli/api.js';
 import type { GetPublicClientMetadata } from './clientMetadata/http.api.js';
 import type {
     DeleteConnectSession,
+    GetConnectProvider,
     GetConnectSession,
     PostConnectSessions,
     PostInternalConnectSessions,
@@ -120,13 +123,8 @@ import type {
     PostFunctionVariant,
     PostToolCall
 } from './functions/api.js';
-import type {
-    GetAgentGettingStarted,
-    GetGettingStarted,
-    PatchGettingStarted,
-    PostAgentGettingStartedDismiss,
-    PostAgentGettingStartedRestart
-} from './gettingStarted/api.js';
+import type { GetAgentGettingStarted, PostAgentGettingStartedDismiss, PostAgentGettingStartedRestart } from './gettingStarted/api.js';
+import type { GetInstallation } from './installation/api.js';
 import type {
     DeleteIntegration,
     DeletePublicIntegration,
@@ -158,7 +156,6 @@ import type {
     GetSpendAlert,
     GetUpcomingInvoice,
     PostPlanChange,
-    PostPlanExtendTrial,
     PutBillingInvoicingDetails,
     PutSpendAlert
 } from './plans/http.api.js';
@@ -197,11 +194,17 @@ export type PublicApiEndpoints =
     | PostPublicBasicAuthorization
     | GetPublicProviders
     | GetPublicProvider
+    | GetPublicCatalogProviders
+    | GetPublicCatalogProvider
+    | GetPublicCatalogFunctions
+    | GetPublicCatalogFunction
     | GetPublicListIntegrations
     | GetPublicIntegration
     | DeletePublicIntegration
     | PostConnectSessions
     | PostAgentSessions
+    | PostAgentSignup
+    | GetAgentSessionTools
     | DeleteAgentSession
     | PostAgentSessionMcp
     | GetAgentSessionMcp
@@ -211,6 +214,7 @@ export type PublicApiEndpoints =
     | GetPublicConnections
     | GetPublicConnection
     | GetConnectSession
+    | GetConnectProvider
     | DeleteConnectSession
     | PostDeployInternal
     | PostPublicBillAuthorization
@@ -289,7 +293,6 @@ export type PrivateApiEndpoints =
     | PostLogout
     | GetTeam
     | PutTeam
-    | PostPlanExtendTrial
     | PostPlanChange
     | PutBillingInvoicingDetails
     | GetOverdueInvoices
@@ -337,6 +340,7 @@ export type PrivateApiEndpoints =
     | GetConnectionRecords
     | GetConnectionSyncs
     | GetInvite
+    | GetInstallation
     | GetMeta
     | GetEmailByExpiredToken
     | GetEmailByUuid
@@ -369,11 +373,9 @@ export type PrivateApiEndpoints =
     | GetSharedCredentialsProvider
     | PostSharedCredentialsProvider
     | PatchSharedCredentialsProvider
-    | GetGettingStarted
     | GetAgentGettingStarted
     | PostAgentGettingStartedRestart
     | PostAgentGettingStartedDismiss
-    | PatchGettingStarted
     | GetConnectUISettings
     | PutConnectUISettings
     | GetProviders

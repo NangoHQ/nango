@@ -1,0 +1,43 @@
+---
+title: 'OpnForm - How do I link my account?'
+sidebarTitle: 'OpnForm'
+---
+
+## Overview
+
+To authenticate with OpnForm, you need:
+
+1. **Access Token** - an OpnForm personal access token.
+
+This guide shows you how to create one.
+
+### Prerequisites
+
+- An OpnForm account. The free plan includes API access; [sign up here](https://opnform.com/register).
+
+### Step 1: Create an access token
+
+1. Sign in to OpnForm and open **Settings** -> [Access Tokens](https://opnform.com/home?user-settings=access-tokens).
+2. Click **Create New Token**.
+
+<img src="/api-integrations/opnform/access_tokens_page.png" alt="OpnForm Access Tokens settings with the Create New Token button"/>
+
+3. Enter a descriptive name for the token.
+4. Under **Abilities**, select only the abilities your integration needs, for example **Forms – Read**, **Workspaces – Read** and **Workspace Users – Read** for read-only access.
+5. Click **Create Token**.
+
+<img src="/api-integrations/opnform/create_token_dialog.png" alt="OpnForm Create an access token dialog with a name, read abilities checked and the Create Token button"/>
+
+6. Click the copy button to copy the token. OpnForm shows it only once, so copy it before you close the dialog.
+
+<img src="/api-integrations/opnform/token_created.png" alt="OpnForm dialog showing the new access token and its copy button"/>
+
+### Step 2: Enter your access token in the Connect UI
+
+1. Open the form where you need to authenticate with OpnForm.
+2. Enter your **Access Token** in the designated field.
+3. Submit the form. Nango checks the token with OpnForm and rejects it if it is wrong.
+
+<img src="/api-integrations/opnform/form.png" alt="Nango Connect UI form for entering the OpnForm access token" style={{maxWidth: "450px" }}/>
+
+You are now connected to OpnForm.

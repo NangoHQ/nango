@@ -16,7 +16,7 @@ import { createSandboxApiKeyToken, decryptSandboxSigningSecret } from './sandbox
 import secretService from './secret.service.js';
 import userService from './user.service.js';
 
-import type { DBTeam, DBUser, Role } from '@nangohq/types';
+import type { DBCustomerKey, DBTeam, DBUser, Role } from '@nangohq/types';
 
 describe('Account service', () => {
     beforeAll(async () => {
@@ -439,6 +439,54 @@ describe('Account service', () => {
         expect(bySecretKey).toBeNull();
     });
 
+    describe('expiring customer keys', () => {
+        async function createExpiringKey(expiresAt: Date) {
+            const { account, env } = await seedAccountEnvAndUser();
+            return (
+                await customerKeyService.createApiKey(db.knex, { accountId: account.id, environmentId: env.id, displayName: `expiring-${uuid()}`, expiresAt })
+            ).unwrap();
+        }
+
+        it('resolves a key that has not expired yet', async () => {
+            const apiKey = await createExpiringKey(new Date(Date.now() + 60 * 1000));
+
+            expect(await accountService.getAccountContextByApiKey({ secretKey: apiKey.secret })).not.toBeNull();
+            expect(await accountService.getAccountContext({ secretKey: apiKey.secret })).not.toBeNull();
+        });
+
+        it('rejects an expired key without marking it as used', async () => {
+            const apiKey = await createExpiringKey(new Date(Date.now() - 1000));
+
+            expect(await accountService.getAccountContextByApiKey({ secretKey: apiKey.secret })).toBeNull();
+            expect(await accountService.getAccountContext({ secretKey: apiKey.secret })).toBeNull();
+            const row = await db.knex<DBCustomerKey>('customer_keys').select('last_used_at').where({ id: apiKey.id }).first();
+            expect(row?.last_used_at).toBeNull();
+        });
+
+        it('rejects a sandbox token whose parent key has expired', async () => {
+            const apiKey = await createExpiringKey(new Date(Date.now() + 60 * 1000));
+            const signingSecret = decryptSandboxSigningSecret(apiKey);
+            if (!signingSecret) {
+                throw new Error('Failed to decrypt sandbox signing secret');
+            }
+            const sandboxToken = createSandboxApiKeyToken({
+                parentApiKeyId: apiKey.id,
+                signingSecret,
+                purpose: 'dryrun',
+                dryrunId: '00000000-0000-4000-8000-000000000001',
+                expiresAt: new Date(Date.now() + 60 * 1000)
+            });
+            expect(await accountService.getAccountContext({ secretKey: sandboxToken })).not.toBeNull();
+
+            await db
+                .knex('customer_keys')
+                .where({ id: apiKey.id })
+                .update({ expires_at: new Date(Date.now() - 1000) });
+
+            expect(await accountService.getAccountContext({ secretKey: sandboxToken })).toBeNull();
+        });
+    });
+
     it('should return null when matching customer key relation is not environment-scoped (no fallback to api_secrets)', async () => {
         const account = await createTestAccount();
         const environment = (await environmentService.createEnvironment(db.knex, { accountId: account.id, name: uuid() })).unwrap().environment;
@@ -822,6 +870,41 @@ describe('Account service', () => {
         it('should return null for an unknown id', async () => {
             const result = (await accountService.getPersistAuthContextByEnvironmentId(2147483647)).unwrap();
             expect(result).toBeNull();
+        });
+    });
+
+    describe('getTaskTokenAccountContext', () => {
+        const secretFields = ['secret_key', 'pending_secret_key', 'hmac_key', 'otlp_settings'] as const;
+
+        it('returns and caches an environment without secret columns', async () => {
+            const previous = envs.AUTH_TASK_TOKEN_CONTEXT_CACHE_ENABLED;
+            (envs as { AUTH_TASK_TOKEN_CONTEXT_CACHE_ENABLED: boolean }).AUTH_TASK_TOKEN_CONTEXT_CACHE_ENABLED = true;
+            try {
+                const { env } = await seedAccountEnvAndUser();
+                const first = (await accountService.getTaskTokenAccountContext(env.id)).unwrap();
+                expect(first?.account.id).toBe(env.account_id);
+                expect(first?.environment.id).toBe(env.id);
+                expect(first?.environment.name).toBe(env.name);
+                for (const field of secretFields) {
+                    expect(first?.environment).not.toHaveProperty(field);
+                }
+
+                await db.knex('_nango_environments').where({ id: env.id }).update({ name: 'renamed-after-cache' });
+                const second = (await accountService.getTaskTokenAccountContext(env.id)).unwrap();
+                expect(second?.environment.name).toBe(env.name);
+                for (const field of secretFields) {
+                    expect(second?.environment).not.toHaveProperty(field);
+                }
+            } finally {
+                (envs as { AUTH_TASK_TOKEN_CONTEXT_CACHE_ENABLED: boolean }).AUTH_TASK_TOKEN_CONTEXT_CACHE_ENABLED = previous;
+            }
+        });
+
+        it('returns null for a deleted environment and an unknown id', async () => {
+            const { env } = await seedAccountEnvAndUser();
+            await db.knex('_nango_environments').where({ id: env.id }).update({ deleted: true, deleted_at: new Date() });
+            expect((await accountService.getTaskTokenAccountContext(env.id)).unwrap()).toBeNull();
+            expect((await accountService.getTaskTokenAccountContext(2147483647)).unwrap()).toBeNull();
         });
     });
 

@@ -30,13 +30,12 @@ const DESCRIPTIONS: Record<string, string> = {
     'type-label-sm': 'metadata, helper text',
     'type-label-xs': 'tag content, inline status',
     'type-label-xxs': 'finest micro labels — use sparingly',
+    'type-label-caps': 'uppercase labels: table headers, nav and menu groups',
     'type-code-regular-sm': 'inline code, IDs, slugs',
     'type-code-regular-xs': 'small inline code',
-    'type-code-regular-xxs': 'finest mono',
     'type-code-medium-md': 'emphasized code',
     'type-code-medium-sm': 'emphasized inline code',
-    'type-code-medium-xs': 'emphasized small inline code',
-    'type-code-medium-xxs': 'emphasized finest mono'
+    'type-code-medium-xs': 'emphasized small inline code'
 };
 
 interface TypeEntry {

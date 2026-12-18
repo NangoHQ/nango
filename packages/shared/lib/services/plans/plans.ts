@@ -1,6 +1,4 @@
-import ms from 'ms';
-
-import { Err, flagHasPlan, Ok } from '@nangohq/utils';
+import { env, Err, flagHasPlan, NodeEnv, Ok } from '@nangohq/utils';
 
 import {
     API_RATE_LIMIT_SIZES,
@@ -16,8 +14,6 @@ import {
 import type { DBEnvironment, DBPlan, DBTeam, PlanDefinition } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { Knex } from 'knex';
-
-export const TRIAL_DURATION = ms('15days');
 
 const BIGINT_COLUMNS = ['connections_max', 'data_transfer_max'] as const;
 type BigintColumn = (typeof BIGINT_COLUMNS)[number];
@@ -47,18 +43,6 @@ function normalizePlan(plan: PgPlan): DBPlan {
         normalized[field] = normalizeSafeInteger(plan[field], field);
     }
     return normalized;
-}
-
-function getTrialStartFields(
-    plan: Pick<DBPlan, 'trial_start_at' | 'trial_extension_count'>
-): Pick<DBPlan, 'trial_start_at' | 'trial_end_at' | 'trial_end_notified_at' | 'trial_extension_count' | 'trial_expired'> {
-    return {
-        trial_start_at: plan.trial_start_at || new Date(),
-        trial_end_at: new Date(Date.now() + TRIAL_DURATION),
-        trial_end_notified_at: null,
-        trial_extension_count: plan.trial_extension_count + 1,
-        trial_expired: false
-    };
 }
 
 export async function getPlan(
@@ -166,44 +150,6 @@ export async function updatePlanByTeam(
     }
 }
 
-export async function startTrial(db: Knex, plan: DBPlan): Promise<Result<boolean>> {
-    return await updatePlan(db, {
-        id: plan.id,
-        ...getTrialStartFields(plan)
-    });
-}
-
-export async function getTrialsApproachingExpiration(db: Knex, { daysLeft }: { daysLeft: number }): Promise<Result<DBPlan[]>> {
-    const dateThreshold = new Date();
-    dateThreshold.setDate(dateThreshold.getDate() + daysLeft);
-    try {
-        const res = await db
-            .from<PgPlan>('plans')
-            .select('plans.*')
-            .join('_nango_accounts', '_nango_accounts.id', 'plans.account_id')
-            .where('trial_end_at', '<=', dateThreshold.toISOString())
-            .whereNull('trial_end_notified_at')
-            .where('plans.auto_idle', true);
-        return Ok(res.map((plan) => normalizePlan(plan)));
-    } catch (err) {
-        return Err(new Error('failed_to_get_trials', { cause: err }));
-    }
-}
-
-export async function getExpiredTrials(db: Knex): Promise<Result<DBPlan[]>> {
-    try {
-        const plans = await db
-            .from<PgPlan>('plans')
-            .select('*')
-            .where('plans.trial_end_at', '<=', db.raw('NOW()'))
-            .where((b) => b.where('plans.trial_expired', false).orWhereNull('plans.trial_expired'))
-            .where('plans.auto_idle', true);
-        return Ok(plans.map((plan) => normalizePlan(plan)));
-    } catch (err) {
-        return Err(new Error('failed_to_get_expired_trials', { cause: err }));
-    }
-}
-
 function isPlanUnchanged(currentPlan: DBPlan, newPlan: PlanDefinition): boolean {
     return currentPlan.name === newPlan.code;
 }
@@ -264,6 +210,35 @@ export async function setGrowthAddon(
     return Ok(undefined);
 }
 
+// Orb numbers plan versions separately in production and in test mode (every other environment).
+const NEW_PRICING_PLAN_VERSIONS: Record<'test' | 'production', Partial<Record<DBPlan['name'], number>>> = {
+    test: { 'pay-as-you-go': 3, free: 7 },
+    production: { 'pay-as-you-go': 2, free: 5 }
+};
+
+export function isOnNewPricing(plan: Pick<DBPlan, 'name' | 'orb_plan_version'>, environment: string = env): boolean {
+    if (plan.orb_plan_version === null) {
+        return false;
+    }
+    const firstVersion = NEW_PRICING_PLAN_VERSIONS[environment === NodeEnv.Prod ? 'production' : 'test'][plan.name];
+    return firstVersion !== undefined && plan.orb_plan_version >= firstVersion;
+}
+
+export async function setOrbPlanVersion(db: Knex, { accountId, version }: { accountId: number; version: number }): Promise<Result<void>> {
+    const current = await getPlan(db, { accountId });
+    if (current.isErr()) {
+        return Err(current.error);
+    }
+    if (current.value.orb_plan_version === version) {
+        return Ok(undefined);
+    }
+    const updated = await updatePlanByTeam(db, { account_id: accountId, orb_plan_version: version });
+    if (updated.isErr()) {
+        return Err(updated.error);
+    }
+    return Ok(undefined);
+}
+
 /** Returns the persisted before/after state when the plan changed, or null when it was already current. */
 export async function handlePlanChanged(
     db: Knex,
@@ -310,16 +285,6 @@ export async function handlePlanChanged(
         orb_future_plan_at: null,
         ...(orbCustomerId ? { orb_customer_id: orbCustomerId } : {}),
         ...(isCurrentFree && isNewPaid ? { orb_subscribed_at: new Date() } : {}),
-        ...(currentPlan.auto_idle && mergedFlags.auto_idle === false
-            ? {
-                  trial_start_at: null,
-                  trial_end_at: null,
-                  trial_end_notified_at: null,
-                  trial_extension_count: 0,
-                  trial_expired: null
-              }
-            : {}),
-        ...(isDowngrade && !isNewPaid ? getTrialStartFields(currentPlan) : {}),
         ...mergedFlags
     });
 
@@ -375,11 +340,7 @@ function mergePlanFlags({ currentPlan, newPlanDefinition }: { currentPlan: DBPla
             case 'orb_future_plan':
             case 'orb_future_plan_at':
             case 'orb_subscribed_at':
-            case 'trial_start_at':
-            case 'trial_end_at':
-            case 'trial_extension_count':
-            case 'trial_end_notified_at':
-            case 'trial_expired':
+            case 'orb_plan_version':
             case 'fleet_node_routing_override':
             case 'records_store':
             case 'created_at':
@@ -391,8 +352,7 @@ function mergePlanFlags({ currentPlan, newPlanDefinition }: { currentPlan: DBPla
                 break;
             // BOOLEAN FLAGS - keep override if false
             case 'has_records_autopruning':
-            case 'has_overdue_invoices_banner':
-            case 'auto_idle': {
+            case 'has_overdue_invoices_banner': {
                 overrides[key] = !currentPlan[key] ? false : newPlanDefinition.flags[key];
                 break;
             }

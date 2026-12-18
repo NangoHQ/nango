@@ -28,7 +28,7 @@ import { hmacCheck } from '../../utils/hmac.js';
 
 import type { LogContext } from '@nangohq/logs';
 import type { Config as ProviderConfig } from '@nangohq/shared';
-import type { PostPublicSignatureAuthorization, ProviderSignature } from '@nangohq/types';
+import type { Metadata, PostPublicSignatureAuthorization, ProviderSignature } from '@nangohq/types';
 import type { NextFunction } from 'express';
 
 const bodyValidation = z
@@ -83,6 +83,7 @@ export const postPublicSignatureAuthorization = asyncWrapperWithEnvironment<Post
     const queryString: PostPublicSignatureAuthorization['Querystring'] = queryStringVal.data;
     const { providerConfigKey }: PostPublicSignatureAuthorization['Params'] = paramsVal.data;
     const connectionConfig = resolveConnectionConfig({ params: queryString.params, connectSession, providerConfigKey });
+    let metadata: Metadata | undefined = {};
     const webhookUrlOverride = resolveOutboundWebhookUrlOverride({ connectSession });
     let connectionId = queryString.connection_id || connectionService.generateConnectionId();
     const hmac = 'hmac' in queryString ? queryString.hmac : undefined;
@@ -153,6 +154,7 @@ export const postPublicSignatureAuthorization = asyncWrapperWithEnvironment<Post
                 return;
             }
             connectionId = connection?.connection_id;
+            metadata = undefined;
         }
 
         await logCtx.enrichOperation({ integrationId: config.id!, integrationName: config.unique_key, providerName: config.provider });
@@ -183,7 +185,7 @@ export const postPublicSignatureAuthorization = asyncWrapperWithEnvironment<Post
             credentials,
             connectionConfig,
             webhookUrlOverride,
-            metadata: {},
+            metadata,
             config,
             environment,
             tags: connectSession?.tags
@@ -262,7 +264,12 @@ export const postPublicSignatureAuthorization = asyncWrapperWithEnvironment<Post
             logContextGetter
         );
 
-        metrics.increment(metrics.Types.AUTH_SUCCESS, 1, { auth_mode: provider.auth_mode, provider: config.provider, providerConfigKey: config.unique_key });
+        metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {
+            auth_mode: provider.auth_mode,
+            provider: config.provider,
+            providerConfigKey: config.unique_key,
+            environmentId: environment.id
+        });
 
         res.status(200).send({ connectionId, providerConfigKey });
     } catch (err) {
@@ -296,7 +303,8 @@ export const postPublicSignatureAuthorization = asyncWrapperWithEnvironment<Post
 
         metrics.increment(metrics.Types.AUTH_FAILURE, 1, {
             auth_mode: 'SIGNATURE',
-            ...(config ? { provider: config.provider, providerConfigKey: config.unique_key } : {})
+            ...(config ? { provider: config.provider, providerConfigKey: config.unique_key } : {}),
+            environmentId: environment.id
         });
 
         if (err instanceof ConnectionCreationCappedError) {

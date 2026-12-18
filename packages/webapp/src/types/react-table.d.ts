@@ -1,11 +1,11 @@
 import '@tanstack/react-table';
 
+import type { RowData } from '@tanstack/react-table';
+
 declare module '@tanstack/react-table' {
-    interface ColumnMeta {
-        // Logs table: column grows to fill leftover row space, and is the last to shrink/truncate.
+    interface ColumnMeta<TData extends RowData, TValue> {
         canGrow?: boolean;
-        // Logs table: column is allowed to shrink (and truncate) first when the row runs out of horizontal space.
-        canShrink?: boolean;
         widthPercentage?: number;
+        cellTitle?: (row: TData) => string | undefined;
     }
 }

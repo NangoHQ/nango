@@ -3,13 +3,12 @@ import cors from 'cors';
 import express from 'express';
 import passport from 'passport';
 
-import { flagHasAuth, flagHasManagedAuth, flagHasUsage, isBasicAuthEnabled, isCloud, isEnterprise, isTest } from '@nangohq/utils';
+import { flagHasAuth, flagHasManagedAuth, flagHasUsage, isBasicAuthEnabled, isCloud, isEnterprise, isProd, isTest } from '@nangohq/utils';
 
 import { can } from './authz/middleware.js';
 import { setupAuth } from './clients/auth.client.js';
 import connectionController from './controllers/connection.controller.js';
 import environmentController from './controllers/environment.controller.js';
-import flowController from './controllers/flow.controller.js';
 import syncController from './controllers/sync.controller.js';
 import { createAccountApiKey } from './controllers/v1/account/apiKeys/createApiKey.js';
 import { deleteAccountApiKey } from './controllers/v1/account/apiKeys/deleteApiKey.js';
@@ -81,8 +80,7 @@ import { patchFlowFrequency } from './controllers/v1/flows/id/patchFrequency.js'
 import { postPreBuiltDeploy } from './controllers/v1/flows/preBuilt/postDeploy.js';
 import { putUpgradePreBuilt } from './controllers/v1/flows/preBuilt/putUpgrade.js';
 import { postInvokeFunction } from './controllers/v1/functions/postInvoke.js';
-import { getGettingStarted } from './controllers/v1/gettingStarted/getGettingStarted.js';
-import { patchGettingStarted } from './controllers/v1/gettingStarted/patchGettingStarted.js';
+import { getInstallation } from './controllers/v1/installation/getInstallation.js';
 import { getIntegrations } from './controllers/v1/integrations/getIntegrations.js';
 import { postIntegration } from './controllers/v1/integrations/postIntegration.js';
 import { deleteIntegration } from './controllers/v1/integrations/providerConfigKey/deleteIntegration.js';
@@ -118,7 +116,6 @@ import { putSpendAlert } from './controllers/v1/plans/billing/putSpendAlert.js';
 import { postPlanChange } from './controllers/v1/plans/change/postChange.js';
 import { getCurrentPlan } from './controllers/v1/plans/getCurrent.js';
 import { getPlans } from './controllers/v1/plans/getPlans.js';
-import { postPlanExtendTrial } from './controllers/v1/plans/trial/postPlanExtendTrial.js';
 import { getBillingUsage } from './controllers/v1/plans/usage/getBillingUsage.js';
 import { getBillingUsageTopDimensionValues } from './controllers/v1/plans/usage/getBillingUsageTopDimensionValues.js';
 import { getUsage } from './controllers/v1/plans/usage/getUsage.js';
@@ -126,7 +123,6 @@ import { getProviderItem } from './controllers/v1/providers/getProvider.js';
 import { getProvidersList } from './controllers/v1/providers/getProviders.js';
 import { getProviderTemplateCode } from './controllers/v1/providers/providerConfigKey/templates/getCode.js';
 import { getProviderTemplates } from './controllers/v1/providers/providerConfigKey/templates/getTemplates.js';
-import { deleteStripePaymentMethod } from './controllers/v1/stripe/payment_methods/deletePaymentMethod.js';
 import { getStripePaymentMethods } from './controllers/v1/stripe/payment_methods/getPaymentMethods.js';
 import { postStripeCollectPayment } from './controllers/v1/stripe/payment_methods/postCollectPayment.js';
 import { postStripeWebhooks } from './controllers/v1/stripe/postWebhooks.js';
@@ -138,7 +134,9 @@ import { patchTeamUser } from './controllers/v1/team/users/patchTeamUser.js';
 import { getUser } from './controllers/v1/user/getUser.js';
 import { putUserPassword } from './controllers/v1/user/password/putPassword.js';
 import { patchUser } from './controllers/v1/user/patchUser.js';
+import { envs } from './env.js';
 import authMiddleware from './middleware/access.middleware.js';
+import { rejectSuspendedAccount } from './middleware/account-suspension.middleware.js';
 import { agentPlaygroundRateLimit } from './middleware/agentPlaygroundRateLimit.middleware.js';
 import {
     auditAccountApiKeyCreated,
@@ -157,11 +155,9 @@ import {
     auditAuthSignup,
     auditBillingDetailsChanged,
     auditBillingPaymentMethodAdded,
-    auditBillingPaymentMethodRemoved,
     auditBillingPlanChanged,
     auditBillingSpendAlertChanged,
     auditBillingSpendAlertRemoved,
-    auditBillingTrialExtended,
     auditConnectionCredentialsRead,
     auditConnectionDeleted,
     auditConnectionMetadataUpdated,
@@ -209,14 +205,22 @@ import { isAllowedWebCorsOrigin } from './utils/cors.js';
 import type { Request, RequestHandler, Response } from 'express';
 
 let webAuth: RequestHandler[] = flagHasAuth
-    ? [passport.authenticate('session') as RequestHandler, authMiddleware.sessionAuth.bind(authMiddleware), rateLimiterMiddleware]
+    ? [passport.authenticate('session') as RequestHandler, authMiddleware.sessionAuth.bind(authMiddleware), rateLimiterMiddleware, rejectSuspendedAccount]
     : isBasicAuthEnabled
-      ? [passport.authenticate('basic', { session: false }) as RequestHandler, authMiddleware.basicAuth.bind(authMiddleware), rateLimiterMiddleware]
-      : [authMiddleware.noAuth.bind(authMiddleware), rateLimiterMiddleware];
+      ? [
+            passport.authenticate('basic', { session: false }) as RequestHandler,
+            authMiddleware.basicAuth.bind(authMiddleware),
+            rateLimiterMiddleware,
+            rejectSuspendedAccount
+        ]
+      : [authMiddleware.noAuth.bind(authMiddleware), rateLimiterMiddleware, rejectSuspendedAccount];
 
 // For integration test, we want to bypass session auth
 if (isTest) {
-    webAuth = [authMiddleware.testAuth.bind(authMiddleware), rateLimiterMiddleware];
+    if (isCloud || isEnterprise || isProd || envs.NANGO_CLOUD || envs.NANGO_ENTERPRISE) {
+        throw new Error('Refusing to start: the test auth bypass is enabled (VITEST=true) on a cloud, enterprise or production deployment');
+    }
+    webAuth = [authMiddleware.testAuth.bind(authMiddleware), rateLimiterMiddleware, rejectSuspendedAccount];
 }
 
 const web = express.Router();
@@ -275,6 +279,7 @@ if (flagHasManagedAuth) {
 
 // --- Protected
 web.route('/meta').get(webAuth, getMeta);
+web.route('/installation').get(webAuth, can('account:installation:read'), getInstallation);
 web.route('/account/onboarding/hear-about-us').get(webAuth, getOnboardingHearAboutUs);
 web.route('/account/onboarding/hear-about-us').post(webAuth, postOnboardingHearAboutUs);
 web.route('/account/onboarding/account-discovery').get(webAuth, getOnboardingAccountDiscovery);
@@ -301,7 +306,6 @@ web.route('/invite/:id').delete(webAuth, auditMemberInviteDeclined, declineInvit
 // Plans
 web.route('/plans').get(webAuth, getPlans);
 web.route('/plans/current').get(webAuth, getCurrentPlan);
-web.route('/plans/trial/extension').post(webAuth, auditBillingTrialExtended, can('account:plan:update'), postPlanExtendTrial);
 web.route('/plans/usage').get(webAuth, getUsage);
 web.route('/plans/billing-usage').get(webAuth, getBillingUsage);
 web.route('/plans/billing-usage/top-dimension-values').get(webAuth, getBillingUsageTopDimensionValues);
@@ -321,7 +325,7 @@ web.route('/environments').post(webAuth, auditEnvironmentCreated, can('account:e
 web.route('/environments/').patch(webAuth, auditEnvironmentUpdated, can('environment:settings:update'), patchEnvironment);
 web.route('/environments/').delete(webAuth, auditEnvironmentDeleted, can('environment:delete'), deleteEnvironment);
 web.route('/environments/current').get(webAuth, can('environment:settings:read'), getEnvironment);
-web.route('/environments/webhook').patch(webAuth, auditEnvironmentWebhooksUpdated, can('environment:webhooks:update'), patchWebhook);
+web.route('/environments/webhook').patch(webAuth, auditEnvironmentWebhooksUpdated, can('environment:settings:update'), patchWebhook);
 web.route('/environments/variables').post(webAuth, auditEnvironmentVariablesChanged, can('environment:variables:update'), postEnvironmentVariables);
 
 // API Key management
@@ -405,13 +409,10 @@ web.route('/flows/:id/disable').patch(webAuth, auditSyncDisabled, can('environme
 web.route('/flows/:id/enable').patch(webAuth, auditSyncEnabled, can('environment:syncs:update'), patchFlowEnable);
 web.route('/flows/:id/frequency').patch(webAuth, auditSyncFrequencyChanged, can('environment:syncs:update'), patchFlowFrequency);
 web.route('/flows/:id/download').get(webAuth, can('environment:functions:read'), getFlowDownload);
-web.route('/flow/:flowName').get(webAuth, can('environment:functions:read'), flowController.getFlow.bind(syncController));
 
 web.route('/functions/invoke').post(webAuth, can('environment:syncs:execute'), postInvokeFunction);
 
 // Getting Started
-web.route('/getting-started').get(webAuth, getGettingStarted);
-web.route('/getting-started').patch(webAuth, patchGettingStarted);
 web.route('/agent-getting-started').get(webAuth, getAgentGettingStarted);
 web.route('/agent-getting-started/restart').post(webAuth, postAgentGettingStartedRestart);
 web.route('/agent-getting-started/dismiss').post(webAuth, postAgentGettingStartedDismiss);
@@ -429,12 +430,6 @@ web.route('/logs/insights').post(webAuth, can('environment:logs:read'), postInsi
 if (flagHasUsage) {
     web.route('/stripe/payment_methods').get(webAuth, can('account:billing:payment_methods:list'), getStripePaymentMethods);
     web.route('/stripe/payment_methods').post(webAuth, auditBillingPaymentMethodAdded, can('account:billing:payment_methods:create'), postStripeCollectPayment);
-    web.route('/stripe/payment_methods').delete(
-        webAuth,
-        auditBillingPaymentMethodRemoved,
-        can('account:billing:payment_methods:delete'),
-        deleteStripePaymentMethod
-    );
     web.route('/stripe/webhooks').post(rateLimiterMiddleware, postStripeWebhooks);
 
     web.route('/orb/webhooks').post((_req, _res, next) => {

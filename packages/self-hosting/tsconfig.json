@@ -9,6 +9,15 @@
             "path": "../clickhouse-migrations"
         },
         {
+            "path": "../database"
+        },
+        {
+            "path": "../feature-flags"
+        },
+        {
+            "path": "../hosted-telemetry"
+        },
+        {
             "path": "../license"
         },
         {

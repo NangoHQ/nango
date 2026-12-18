@@ -1,10 +1,9 @@
 import { Check, Loader2, Pencil, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupTextarea } from '@nangohq/design-system';
+import { CopyButton, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupTextarea } from '@nangohq/design-system';
 
 import { PermissionGate } from '@/components/patterns/PermissionGate';
-import { CopyButton } from '../ui/CopyButton';
 import { ConditionalTooltip } from './ConditionalTooltip';
 
 export interface EditableInputProps {
@@ -21,6 +20,7 @@ export interface EditableInputProps {
     disabled?: boolean | string;
     canEdit?: boolean; // Permission to edit
     canRead?: boolean; // Permission to read
+    mono?: boolean;
 }
 
 export const EditableInput: React.FC<EditableInputProps> = ({
@@ -36,7 +36,8 @@ export const EditableInput: React.FC<EditableInputProps> = ({
     hintText,
     disabled,
     canEdit = true,
-    canRead = true
+    canRead = true,
+    mono = false
 }) => {
     const [editing, setEditing] = useState(false);
     const [referenceValue, setReferenceValue] = useState(initialValue);
@@ -45,6 +46,8 @@ export const EditableInput: React.FC<EditableInputProps> = ({
     const [error, setError] = useState<string | null>(null);
     const inputRef = useRef<HTMLInputElement>(null);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
+    const editButtonRef = useRef<HTMLButtonElement>(null);
+    const returnFocusRef = useRef(false);
 
     const onEditClicked = () => {
         setEditing(true);
@@ -64,6 +67,13 @@ export const EditableInput: React.FC<EditableInputProps> = ({
         el.setSelectionRange(end, end);
     }, [editing, onEditingChange]);
 
+    // The Edit button only exists again once editing ends and the save has settled.
+    useEffect(() => {
+        if (editing || loading || !returnFocusRef.current) return;
+        returnFocusRef.current = false;
+        editButtonRef.current?.focus();
+    }, [editing, loading]);
+
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const newValue = e.target.value;
         setValue(newValue);
@@ -76,6 +86,7 @@ export const EditableInput: React.FC<EditableInputProps> = ({
     };
 
     const onCancelClicked = () => {
+        returnFocusRef.current = true;
         setEditing(false);
         setValue(referenceValue);
         setError(null);
@@ -97,6 +108,7 @@ export const EditableInput: React.FC<EditableInputProps> = ({
             }
         }
 
+        returnFocusRef.current = true;
         setLoading(true);
         setEditing(false);
         setError(null);
@@ -117,7 +129,7 @@ export const EditableInput: React.FC<EditableInputProps> = ({
     return (
         // In read mode the control is editable-looking but not editable, so drop the text caret cursor.
         <div className={`flex flex-col gap-2 ${!editing ? '[&_input]:cursor-default [&_textarea]:cursor-default' : ''}`}>
-            <InputGroup>
+            <InputGroup readOnlyStyle="editable">
                 {textArea && (!secret || editing) ? (
                     <InputGroupTextarea
                         ref={textareaRef}
@@ -127,6 +139,8 @@ export const EditableInput: React.FC<EditableInputProps> = ({
                         rows={6}
                         // Read-only (not disabled) so the field still looks editable at rest; editing is gated by the pencil.
                         readOnly={!editing}
+                        // Keyboard users reach the pencil instead; a focused read-only field looks typeable.
+                        tabIndex={editing ? undefined : -1}
                         onKeyDown={(e) => {
                             if (!editing) return;
                             if (e.key === 'Escape') onCancelClicked();
@@ -137,12 +151,14 @@ export const EditableInput: React.FC<EditableInputProps> = ({
                     <InputGroupInput
                         ref={inputRef}
                         id={id}
+                        mono={mono}
                         value={displayValue}
                         placeholder={editing ? placeHolder : undefined}
                         onChange={handleChange}
                         type={secret && !editing ? 'password' : 'text'}
                         // Read-only (not disabled) so the field still looks editable at rest; editing is gated by the pencil.
                         readOnly={!editing}
+                        tabIndex={editing ? undefined : -1}
                         onKeyDown={(e) => {
                             if (!editing) return;
                             if (e.key === 'Enter') void onSaveClicked();
@@ -160,7 +176,7 @@ export const EditableInput: React.FC<EditableInputProps> = ({
                         <ConditionalTooltip condition={!!disabled && typeof disabled === 'string'} content={disabled} side="bottom">
                             <PermissionGate condition={canEdit} tooltipSide="bottom">
                                 {(allowed) => (
-                                    <InputGroupButton label="Edit" disabled={!!disabled || !allowed} onClick={onEditClicked} size="icon-sm">
+                                    <InputGroupButton ref={editButtonRef} label="Edit" disabled={!!disabled || !allowed} onClick={onEditClicked} size="icon-sm">
                                         <Pencil className="size-3.5" />
                                     </InputGroupButton>
                                 )}
@@ -168,7 +184,7 @@ export const EditableInput: React.FC<EditableInputProps> = ({
                         </ConditionalTooltip>
                         <InputGroupAddon align="inline-end">
                             <PermissionGate condition={canRead || !secret} tooltipSide="bottom">
-                                {(allowed) => <CopyButton disabled={!allowed} text={value} className="size-6 p-0" />}
+                                {(allowed) => <CopyButton disabled={!allowed} value={value} />}
                             </PermissionGate>
                         </InputGroupAddon>
                     </>

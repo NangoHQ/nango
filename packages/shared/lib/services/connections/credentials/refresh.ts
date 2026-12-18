@@ -18,8 +18,8 @@ import type { LogContext, LogContextGetter, LogContextStateless } from '@nangohq
 import type {
     ConnectionConfig,
     DBConnectionDecrypted,
-    DBEnvironment,
     DBTeam,
+    EnvironmentWithoutSecrets,
     IntegrationConfig,
     Provider,
     RefreshableCredentials,
@@ -31,14 +31,14 @@ import type { Result } from '@nangohq/utils';
 
 interface RefreshProps {
     account: DBTeam;
-    environment: DBEnvironment;
+    environment: EnvironmentWithoutSecrets;
     connection: DBConnectionDecrypted;
     integration: IntegrationConfig;
     logContextGetter: LogContextGetter;
     instantRefresh: boolean;
     onRefreshSuccess: (args: {
         connection: DBConnectionDecrypted;
-        environment: DBEnvironment;
+        environment: EnvironmentWithoutSecrets;
         config: ProviderConfig;
         account: DBTeam;
         provider: Provider;
@@ -47,7 +47,7 @@ interface RefreshProps {
         connection: DBConnectionDecrypted;
         logCtx: LogContext;
         authError: { type: string; description: string };
-        environment: DBEnvironment;
+        environment: EnvironmentWithoutSecrets;
         provider: Provider;
         config: ProviderConfig;
         account: DBTeam;
@@ -130,7 +130,10 @@ export async function refreshOrTestCredentials(props: RefreshProps): Promise<Res
             case 'CUSTOM':
             case 'OAUTH1':
             case undefined: {
-                metrics.increment(metrics.Types.REFRESH_CONNECTIONS_UNKNOWN, 1, { providerConfigKey: props.integration.unique_key });
+                metrics.increment(metrics.Types.REFRESH_CONNECTIONS_UNKNOWN, 1, {
+                    providerConfigKey: props.integration.unique_key,
+                    environmentId: props.environment.id
+                });
                 res = Ok(props.connection);
                 break;
             }
@@ -227,7 +230,7 @@ async function refreshCredentials(
         );
         logCtx.merge(logsBuffer);
 
-        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_FAILED, 1, { providerConfigKey: integration.unique_key });
+        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_FAILED, 1, { providerConfigKey: integration.unique_key, environmentId: environment.id });
         void logCtx.error('Failed to refresh credentials', err);
         await logCtx.failed();
 
@@ -253,7 +256,7 @@ async function refreshCredentials(
 
     const value = refreshRes.value;
     if (value.refreshed) {
-        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_SUCCESS, 1, { providerConfigKey: integration.unique_key });
+        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_SUCCESS, 1, { providerConfigKey: integration.unique_key, environmentId: environment.id });
         await onRefreshSuccess({
             connection: value.connection,
             environment,
@@ -262,7 +265,7 @@ async function refreshCredentials(
             provider
         });
     } else {
-        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_FRESH, 1, { providerConfigKey: integration.unique_key });
+        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_FRESH, 1, { providerConfigKey: integration.unique_key, environmentId: environment.id });
     }
 
     return Ok(value.connection);
@@ -305,7 +308,7 @@ async function testCredentials(
         void logCtx.error('Failed to verify connection', result.error);
         await logCtx.failed();
 
-        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_FAILED, 1, { providerConfigKey: integration.unique_key });
+        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_FAILED, 1, { providerConfigKey: integration.unique_key, environmentId: environment.id });
         await onRefreshFailed({
             connection: oldConnection,
             logCtx,
@@ -346,7 +349,7 @@ async function testCredentials(
             );
         }
 
-        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_SUCCESS, 1, { providerConfigKey: integration.unique_key });
+        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_SUCCESS, 1, { providerConfigKey: integration.unique_key, environmentId: environment.id });
         await onRefreshSuccess({
             connection: oldConnection,
             environment,
@@ -357,7 +360,7 @@ async function testCredentials(
 
         return Ok(connection);
     } else {
-        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_UNKNOWN, 1, { providerConfigKey: integration.unique_key });
+        metrics.increment(metrics.Types.REFRESH_CONNECTIONS_UNKNOWN, 1, { providerConfigKey: integration.unique_key, environmentId: environment.id });
     }
 
     return Ok(oldConnection);
@@ -684,12 +687,16 @@ export async function shouldRefreshCredentials({
     // -- At this stage credentials need a refresh whether it's forced or because they are expired
 
     if (credentials.type === 'OAUTH2') {
-        // normally we refresh using a refresh_token for OAUTH2 providers, but microsoft-admin uses the client_credentials flow and shopline-oauth
+        // normally we refresh using a refresh_token for OAUTH2 providers, but microsoft-admin(-cert) uses the client_credentials flow and shopline-oauth
         // re-signs a fresh request with the app's credentials instead — neither returns a refresh_token, so we allow refresh for them regardless.
         if (credentials.refresh_token) {
             return { should: true, reason: 'expired_oauth2_with_refresh_token' };
         }
-        if (providerConfig.provider === 'microsoft-admin' || providerConfig.provider === 'shopline-oauth') {
+        if (
+            providerConfig.provider === 'microsoft-admin' ||
+            providerConfig.provider === 'microsoft-admin-cert' ||
+            providerConfig.provider === 'shopline-oauth'
+        ) {
             return { should: true, reason: 'expired_oauth2_reauth_no_refresh_token' };
         }
         // We can't refresh since we don't have a refresh token even if we force it

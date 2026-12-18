@@ -7,7 +7,7 @@ description: 'Reference for the webhooks Nango sends to your app — setup, type
 Nango POSTs webhooks to your app to notify it of important events: a new connection was created, a sync run finished, a deprecated async action completed, or an external webhook was forwarded. This page covers how to receive and verify webhooks from Nango, plus the payloads for auth, sync, and deprecated async action webhooks.
 
 <Info>
-To process webhooks coming **from external APIs** (not from Nango), see [Process external webhooks](/getting-started/use-cases/webhooks-from-external-apis). To forward external API webhooks through Nango to your app, see [Webhook forwarding](/guides/platform/webhook-forwarding).
+To process webhooks coming **from external APIs** (not from Nango), see [Process external webhooks](/guides/triggers/overview). To forward external API webhooks through Nango to your app, see [Webhook forwarding](/guides/triggers/webhook-forwarding).
 </Info>
 
 ## Set up webhooks from Nango
@@ -74,7 +74,7 @@ You can also set or edit `webhook_url_override` from:
 
 ## Verifying webhooks from Nango
 
-Validate webhooks from Nango by looking at the `X-Nango-Hmac-Sha256` header.
+Validate webhooks from Nango by looking at the `X-Nango-Hmac-Sha256` header. For extra protection against replayed webhooks, see [rejecting replayed webhooks](#rejecting-replayed-webhooks).
 
 It's an HMAC-SHA256 hash of the webhook payload, using the webhook signing key found in **Environment Settings > Webhooks > Signing key** in the Nango UI.
 
@@ -214,11 +214,25 @@ Verify the signature with the **webhook signing key** from **Environment Setting
 
 Only accept a webhook if the `X-Nango-Hmac-Sha256` header value matches the webhook signature.
 
+### Rejecting replayed webhooks
+
+To reject stale deliveries and avoid processing the same webhook twice, use Nango's signed timestamp and webhook ID. Nango signs the ID, signature timestamp, and raw request body together. Each delivery attempt gets a fresh signature timestamp, and the webhook ID stays the same across retries.
+
+| Header | Value |
+|---|---|
+| `X-Nango-Webhook-Id` | Unique webhook ID, such as `ngo_6f1c...` |
+| `X-Nango-Webhook-Signature-Timestamp` | Unix time in seconds when this attempt was signed and sent. It changes on every retry, so don't use it to order events. |
+| `X-Nango-Webhook-Signature` | `v1,<signature>`, where `<signature>` is the base64-encoded HMAC-SHA256 |
+
+1. **Verify the signature.** Use your webhook signing key to verify `X-Nango-Webhook-Signature` over `{id}.{timestamp}.{body}`. Use the raw request body before parsing it.
+2. **Check the signature timestamp.** Reject the request if `X-Nango-Webhook-Signature-Timestamp` falls outside your allowed time window.
+3. **Check the webhook ID.** If you've already processed that ID, return a successful response and skip processing it again.
+
 ### Rotating the webhook signing key
 
 Rotate the key from **Environment Settings > Webhooks > Signing key** with **Rotate key**, or with the [rotate webhook signing key](/reference/backend/http-api/environments/rotate-webhook-signing-key) API.
 
-For up to 5 minutes after a rotation, webhooks are signed with either the old or the new key. Accept both during that window, then drop the old key.
+For up to 5 minutes after a rotation, webhooks are signed with either the old or the new key. Accept both during that window, then drop the old key. This applies to `X-Nango-Webhook-Signature` too: try each key.
 
 ## Types of Nango webhooks
 
@@ -347,7 +361,7 @@ Payload received following a connection deletion:
 
 ### Sync webhooks
 
-Sync webhooks are sent when a [sync function](/guides/functions/syncs/sync-functions) execution finishes, whether successful or not.
+Sync webhooks are sent when a [sync function](/guides/syncs/sync-functions) execution finishes, whether successful or not.
 
 Payload received following a successful sync execution:
 
@@ -375,7 +389,7 @@ Payload received following a successful sync execution:
 }
 ```
 
-`modifiedAfter` is an ISO-8601 timestamp marking the start of the last run. To read the changed records, use cursor-based fetching as described in [Records cache → Cursors and sync progress](/guides/functions/syncs/records-cache#cursors-and-sync-progress).
+`modifiedAfter` is an ISO-8601 timestamp marking the start of the last run. To read the changed records, use cursor-based fetching as described in [Records cache → Cursors and sync progress](/guides/syncs/records-cache#cursors-and-sync-progress).
 
 **Distinguishing full vs incremental syncs:** use `checkpoints` instead of the deprecated `syncType` field. `checkpoints.from`/`checkpoints.to` are checkpoint objects (`Record<string, string | number | boolean>`) as saved by the sync function via `saveCheckpoint()` — not strings — and either can be `null`. The `checkpoints` field itself can also be missing or `null`, so guard against that before reading nested fields:
 
@@ -428,11 +442,13 @@ Payload received following a failed sync execution:
 
 ### Async action webhooks (deprecated)
 
-Existing users of deprecated async actions can enable **Async action completed** in **Environment Settings**. The webhook identifies the execution to poll; see the [legacy completion webhook contract](/guides/functions/action-functions#completion-webhook).
+Existing users of deprecated async actions can enable **Async action completed** in **Environment Settings**. The webhook identifies the execution to poll; see the [legacy completion webhook contract](/guides/platform/functions/action-functions#completion-webhook).
 
 ### External webhook forwarding
 
-Forwarded external webhooks use the same webhook URLs, signing, retries, and logs as other Nango webhooks. See [Webhook forwarding](/guides/platform/webhook-forwarding) for setup, routing behavior, and payload shapes.
+Forwarded external webhooks use the same webhook URLs, signing, retries, and logs as other Nango webhooks. See [Webhook forwarding](/guides/triggers/webhook-forwarding) for setup, routing behavior, and payload shapes.
+
+<a id="webhook-retries-debugging"></a>
 
 ## Webhook retries & debugging
 
@@ -450,7 +466,7 @@ You can also use the [OpenTelemetry exporter](/guides/platform/observability#ope
 
 ## Related guides
 
-- [Webhook forwarding](/guides/platform/webhook-forwarding) - forward external provider webhooks through Nango.
-- [Webhook functions](/guides/functions/webhook-functions) - process provider webhooks inside Nango.
-- [Event functions](/guides/functions/event-functions) - react to connection lifecycle events.
+- [Webhook forwarding](/guides/triggers/webhook-forwarding) - forward external provider webhooks through Nango.
+- [Webhook functions](/guides/triggers/webhook-functions) - process provider webhooks inside Nango.
+- [Event functions](/guides/platform/functions/event-functions) - react to connection lifecycle events.
 - [Observability](/guides/platform/observability) - monitor webhook operations and retries.

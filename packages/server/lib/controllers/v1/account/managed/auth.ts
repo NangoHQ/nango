@@ -1,18 +1,20 @@
+import * as z from 'zod';
+
 import db from '@nangohq/database';
 import { acceptInvitation, accountService, expirePreviousInvitations, getInvitation, userService, validateInvitation } from '@nangohq/shared';
-import { basePublicUrl, flagHasUsage, nanoid, report } from '@nangohq/utils';
+import { basePublicUrl, Err, flagHasUsage, nanoid, Ok, report } from '@nangohq/utils';
 
 import { envs } from '../../../../env.js';
 import { parseAnalyticsSessionId } from '../../../../middleware/productTracking.middleware.js';
 import { identifyAccountMembership } from '../../../../services/accountAnalytics.service.js';
-import { linkBillingCustomer, linkBillingFreeSubscription } from '../../../../utils/billing.js';
+import { linkNewTeamToBilling } from '../../../../utils/billing.js';
 import { isDisposableEmail } from '../../../../utils/disposableEmail.js';
 import { signupAcquisitionSchema } from '../../../../utils/signupAcquisition.js';
 import { signupAdvertisingFromRequest } from '../../../../utils/signupAdvertising.js';
 import { loginOrStartPendingMfa } from '../mfa/login.js';
 import { isOAuthConsentReturnTo, safeReturnTo } from '../returnTo.js';
 
-import type { DBInvitation, DBTeam, SignupAcquisition } from '@nangohq/types';
+import type { DBInvitation, DBTeam, Result, SignupAcquisition } from '@nangohq/types';
 import type { User, WorkOS } from '@workos-inc/node';
 import type { Request, Response } from 'express';
 
@@ -21,7 +23,7 @@ interface FinalizeManagedAuthParams {
     res: Response;
     authorizedUser: User;
     organizationId?: string | undefined;
-    workos: Pick<WorkOS, 'organizations'>;
+    workos: Pick<WorkOS, 'get'>;
     state?: string | undefined;
     responseMode?: 'json' | 'redirect';
 }
@@ -207,19 +209,27 @@ export async function finalizeManagedAuthentication({
             isNewTeam = false;
             account = (await accountService.getAccountById(db.knex, invitation.account_id))!;
         } else if (organizationId) {
-            const organization = await workos.organizations.getOrganization(organizationId);
+            // The organization's WorkOS external ID, set by Nango in the WorkOS dashboard to the account UUID,
+            // decides which account SSO users join.
+            const linkedAccount = await getAccountLinkedToOrganization(workos, organizationId);
+            if (linkedAccount.isErr()) {
+                report(linkedAccount.error, { organizationId });
+                if (linkedAccount.error.reason === 'workos_request_failed') {
+                    res.status(500).send({ error: { code: 'server_error', message: 'Failed to load SSO organization' } });
+                    return;
+                }
 
-            const resAccount = await accountService.getOrCreateAccount(
-                organization.name,
-                state?.acquisition,
-                signupAdvertisingFromRequest(req, authorizedUser.email)
-            );
-            if (!resAccount) {
-                res.status(500).send({ error: { code: 'error_creating_account', message: 'Failed to create account' } });
+                clearManagedAuthEmailVerification(req);
+                req.audit = { ...req.audit, managedSignup: false };
+
+                const signinUrl = new URL('/signin', basePublicUrl);
+                signinUrl.searchParams.set('error', 'sso_organization_not_linked');
+                respondWithSuccess(res, signinUrl.href, responseMode);
                 return;
             }
 
-            account = resAccount;
+            account = linkedAccount.value;
+            isNewTeam = false;
             await expirePreviousInvitations({ accountId: account.id, email: authorizedUser.email, trx: db.knex });
         } else {
             if (!envs.AUTH_ALLOW_SIGNUP) {
@@ -271,15 +281,7 @@ export async function finalizeManagedAuthentication({
         void identifyAccountMembership(account.id);
 
         if (isNewTeam && flagHasUsage) {
-            const linkOrbCustomerRes = await linkBillingCustomer(account, user);
-            if (linkOrbCustomerRes.isErr()) {
-                report(linkOrbCustomerRes.error);
-            } else {
-                const linkOrbSubscriptionRes = await linkBillingFreeSubscription(account);
-                if (linkOrbSubscriptionRes.isErr()) {
-                    report(linkOrbSubscriptionRes.error);
-                }
-            }
+            await linkNewTeamToBilling(account, user);
         }
     }
 
@@ -318,6 +320,46 @@ export async function finalizeManagedAuthentication({
     req.audit = { ...req.audit, managedSignup: isNewUser };
 
     respondWithSuccess(res, `${basePublicUrl}${destination}`, responseMode);
+}
+
+const workosOrganizationSchema = z.object({ external_id: z.string().uuid().nullish() });
+
+type OrganizationLinkFailure = 'workos_request_failed' | 'invalid_organization_payload' | 'external_id_missing' | 'account_not_found';
+
+class OrganizationLinkError extends Error {
+    constructor(
+        public readonly reason: OrganizationLinkFailure,
+        options?: { cause?: unknown }
+    ) {
+        super(`sso_organization_not_linked: ${reason}`, options);
+        this.name = 'OrganizationLinkError';
+    }
+}
+
+/**
+ * WorkOS SDK 6.x drops `external_id` from organizations, so read the raw API response.
+ */
+async function getAccountLinkedToOrganization(workos: Pick<WorkOS, 'get'>, organizationId: string): Promise<Result<DBTeam, OrganizationLinkError>> {
+    let data: unknown;
+    try {
+        ({ data } = await workos.get<unknown>(`/organizations/${encodeURIComponent(organizationId)}`));
+    } catch (err) {
+        return Err(new OrganizationLinkError('workos_request_failed', { cause: err }));
+    }
+
+    const parsed = workosOrganizationSchema.safeParse(data);
+    if (!parsed.success) {
+        return Err(new OrganizationLinkError('invalid_organization_payload', { cause: parsed.error }));
+    }
+    if (!parsed.data.external_id) {
+        return Err(new OrganizationLinkError('external_id_missing'));
+    }
+
+    const account = await accountService.getAccountByUUID(parsed.data.external_id);
+    if (!account) {
+        return Err(new OrganizationLinkError('account_not_found'));
+    }
+    return Ok(account);
 }
 
 function respondWithSuccess(res: Response, url: string, responseMode: 'json' | 'redirect') {

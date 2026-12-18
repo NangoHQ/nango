@@ -81,6 +81,7 @@ export interface BaseProvider {
     token_params?: Record<string, string>;
     authorization_url_replacements?: Record<string, string>;
     redirect_uri_metadata?: string[];
+    allowed_hosts?: string[]; // hosts (and subdomains) the OAuth authorization, token and refresh URLs may use
     token_response_metadata?: string[];
     webhook_response_metadata?: string[];
     authorization_code_param_in_webhook?: string;
@@ -93,6 +94,7 @@ export interface BaseProvider {
     webhook_user_defined_secret?: boolean;
     webhook_signature_enforced?: boolean;
     webhook_allowed_query_params?: string[];
+    webhook_get_verification?: boolean;
     post_connection_script?: string;
     pre_connection_deletion_script?: string;
     credentials_verification_script?: string;

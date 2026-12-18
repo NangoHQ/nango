@@ -3,6 +3,8 @@ import path from 'node:path';
 import tracer from 'dd-trace';
 
 import db from '@nangohq/database';
+import { getFlags } from '@nangohq/feature-flags';
+import { jwtHeaderAlg } from '@nangohq/internal-auth';
 import { accountService, environmentService, errorManager, ErrorSourceEnum, getPlan, isSandboxApiKey, LogActionEnum, userService } from '@nangohq/shared';
 import {
     Err,
@@ -30,10 +32,29 @@ import type { NextFunction, Request, Response } from 'express';
 
 const logger = getLogger('AccessMiddleware');
 
+/**
+ * The token from an EdDSA Authorization header. Anything else returns undefined so the secret path can run.
+ *
+ * Copied from persist's auth middleware. It stays a copy: internal-auth exports `jwtHeaderAlg` and not
+ * a bearer parser, and this change adds no new export there.
+ */
+export function eddsaBearerToken(header: string | undefined): string | undefined {
+    if (!header) {
+        return undefined;
+    }
+    const match = /^Bearer\s+(\S+)$/i.exec(header.trim());
+    const token = match?.[1];
+    if (!token || jwtHeaderAlg(token) !== 'EdDSA') {
+        return undefined;
+    }
+    return token;
+}
+
 const keyRegex = /^[0-9A-F]{8}-[0-9A-F]{4}-[4][0-9A-F]{3}-[89AB][0-9A-F]{3}-[0-9A-F]{12}$/i;
 const ignoreEnvPaths = [
     '/api/v1/environments',
     '/api/v1/meta',
+    '/api/v1/installation',
     '/api/v1/audit-trail',
     '/api/v1/audit-trail/export',
     '/api/v1/user',
@@ -126,6 +147,12 @@ export class AccessMiddleware {
             const authorizationHeader = req.get('authorization');
             if (!authorizationHeader) {
                 return Err('missing_auth_header');
+            }
+
+            // An EdDSA bearer is a task capability token, not a customer secret. Routes that did not
+            // opt in through withTaskCapability reject it here, before any secret lookup.
+            if (eddsaBearerToken(authorizationHeader)) {
+                return Err('unknown_account');
             }
 
             const secret = authorizationHeader.split('Bearer ').pop();
@@ -585,7 +612,10 @@ export class AccessMiddleware {
                     return;
                 }
 
-                if (result.value.account.created_at > envs.PUBLIC_AUTHENTICATION_DEPRECATION_DATE) {
+                if (
+                    result.value.account.created_at > envs.PUBLIC_AUTHENTICATION_DEPRECATION_DATE ||
+                    !(await getFlags().isPublicKeyConnectionAllowed(result.value.account.uuid))
+                ) {
                     res.status(401).send({
                         error: {
                             code: 'deprecated_authentication',

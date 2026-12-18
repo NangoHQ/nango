@@ -36,4 +36,11 @@ describe('metaToolsSummary', () => {
             nango_create_connection: { enabled: false, tags: {} }
         });
     });
+
+    it('reports nango_query_result only when the session was created with it', () => {
+        const metaTools = { nangoToolSearch: true, nangoExecute: true, nangoProxy: false, nangoCreateConnection: { enabled: false, tags: {} } };
+
+        expect(metaToolsSummary(metaTools)).not.toHaveProperty('nango_query_result');
+        expect(metaToolsSummary({ ...metaTools, nangoQueryResult: false })).toMatchObject({ nango_query_result: false });
+    });
 });

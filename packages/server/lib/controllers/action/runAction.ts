@@ -1,10 +1,11 @@
 import { errorManager } from '@nangohq/shared';
 
 import { executeAction } from '../../services/action.service.js';
+import { sendDedupKeyAlreadyUsed } from '../functions/invocation.js';
 
 import type { ActionExecutionErrorCode } from '../../services/action.service.js';
 import type { LogContextOrigin } from '@nangohq/logs';
-import type { DBEnvironment, DBTeam } from '@nangohq/types';
+import type { DBTeam, EnvironmentWithoutSecrets } from '@nangohq/types';
 import type { Span } from 'dd-trace';
 import type { Response } from 'express';
 
@@ -13,6 +14,7 @@ const httpErrors: Record<Exclude<ActionExecutionErrorCode, 'action_failed'>, { s
     unknown_provider: { status: 400, code: 'unknown_provider' },
     unknown_action: { status: 404, code: 'not_found' },
     disabled_action: { status: 404, code: 'disabled_resource' },
+    invalid_input: { status: 400, code: 'invalid_input' },
     internal_error: { status: 500, code: 'internal_server_error' }
 };
 
@@ -36,7 +38,7 @@ export async function runAction({
     span
 }: {
     account: DBTeam;
-    environment: DBEnvironment;
+    environment: EnvironmentWithoutSecrets;
     connectionId: string;
     providerConfigKey: string;
     actionName: string;
@@ -61,6 +63,8 @@ export async function runAction({
     if (result.isOk()) {
         if ('statusUrl' in result.value) {
             res.status(202).location(result.value.statusUrl).json(result.value);
+        } else if ('debounced' in result.value) {
+            sendDedupKeyAlreadyUsed({ res, debounced: result.value.debounced, publicFailure: (err) => errorManager.nangoErrResponse(err).error });
         } else {
             res.status(200).json(result.value.data);
         }

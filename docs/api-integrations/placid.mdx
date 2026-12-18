@@ -1,0 +1,77 @@
+---
+title: 'Placid'
+sidebarTitle: 'Placid'
+description: 'Integrate your application with the Placid API'
+---
+
+## 🚀 Quickstart
+
+Connect to Placid with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _Placid_.
+    </Step>
+    <Step id="authorize-placid" title="Authorize Placid">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your Placid API token. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-placid-api" title="Call the Placid API">
+    Let's make your first request to the Placid API to list the templates in your project. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/rest/templates" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/rest/templates',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Placid integration guides
+
+- [How do I link my account?](/api-integrations/placid/connect)  
+Create an API token to connect your Placid project.
+
+Official docs: [Placid REST API](https://placid.app/docs/2.0/rest/)
+
+## 🧩 Pre-built syncs & tools for Placid
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/placid/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---

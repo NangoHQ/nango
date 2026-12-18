@@ -1,7 +1,6 @@
 import db from '@nangohq/database';
 import { Err, isCloud, nanoid, Ok } from '@nangohq/utils';
 
-import { gettingStartedService } from '../index.js';
 import { deleteByConfigId as deleteSyncConfigByConfigId, deleteSyncFilesForConfig } from '../services/sync/config/config.service.js';
 import { getEncryptionManager } from '../utils/encryption.manager.js';
 import { NangoError } from '../utils/error.js';
@@ -149,7 +148,7 @@ class ConfigService {
 
     async createProviderConfig(config: DBCreateIntegration, provider: Provider): Promise<IntegrationConfig | null> {
         const configToInsert = getEncryptionManager().encryptProviderConfig(config as ProviderConfig);
-        configToInsert.missing_fields = this.validateProviderConfig(provider.auth_mode, config as ProviderConfig);
+        configToInsert.missing_fields = this.validateProviderConfig(provider.auth_mode, config as ProviderConfig, provider);
         if (!configToInsert.oauth_scopes && provider.default_scopes?.length) {
             configToInsert.oauth_scopes = provider.default_scopes.join(',');
         }
@@ -245,8 +244,6 @@ class ConfigService {
         // TODO: might be useless since we are dropping the data after a while
         await deleteSyncConfigByConfigId(id);
 
-        await gettingStartedService.deleteMetaByIntegrationId(db.knex, id);
-
         const updated = await db.knex.from<ProviderConfig>(`_nango_configs`).where({ id, deleted: false }).update({ deleted: true, deleted_at: new Date() });
         if (updated <= 0) {
             return false;
@@ -262,7 +259,7 @@ class ConfigService {
 
     async editProviderConfig(config: ProviderConfig, provider: Provider): Promise<DBIntegrationCrypted> {
         const encrypted = getEncryptionManager().encryptProviderConfig(config);
-        encrypted.missing_fields = this.validateProviderConfig(provider.auth_mode, config);
+        encrypted.missing_fields = this.validateProviderConfig(provider.auth_mode, config, provider);
         encrypted.updated_at = new Date();
 
         const res = await db.knex
@@ -363,11 +360,15 @@ class ConfigService {
         }
     ];
 
-    validateProviderConfig(authMode: AuthModeType, providerConfig: ProviderConfig): string[] {
+    validateProviderConfig(authMode: AuthModeType, providerConfig: ProviderConfig, provider?: Provider): string[] {
         if (providerConfig.shared_credentials_id) {
             return [];
         }
-        return this.VALIDATION_RULES.flatMap((rule) => (rule.modes.includes(authMode) && !rule.isValid(providerConfig) ? [rule.field] : []));
+        // public OAuth 2.0 clients need no client secret.
+        const publicClient = provider?.auth_mode === 'OAUTH2' && provider.token_request_auth_method === 'none';
+        return this.VALIDATION_RULES.flatMap((rule) =>
+            rule.modes.includes(authMode) && !(publicClient && rule.field === 'oauth_client_secret') && !rule.isValid(providerConfig) ? [rule.field] : []
+        );
     }
 }
 

@@ -50,11 +50,43 @@ describe('parse', () => {
         expect(() => parseEnvs(ENVS, { LOCAL_NANGO_USER_ID: '-1' })).toThrowError(/LOCAL_NANGO_USER_ID/);
     });
 
+    it('rejects an audit batch window the visibility timeout cannot cover', () => {
+        // 30 s visibility leaves 10 s after the 20 s write, half of it for the delete: 5 s.
+        expect(parseEnvs(ENVS, {}).NANGO_AUDIT_CONSUMER_BATCH_MAX_WAIT_MS).toBe(5000);
+        expect(() => parseEnvs(ENVS, { NANGO_AUDIT_CONSUMER_BATCH_MAX_WAIT_MS: '5001' })).toThrowError(/NANGO_AUDIT_CONSUMER_BATCH_MAX_WAIT_MS/);
+        expect(
+            parseEnvs(ENVS, { NANGO_AUDIT_CONSUMER_BATCH_MAX_WAIT_MS: '10000', NANGO_AUDIT_CONSUMER_VISIBILITY_TIMEOUT_SECONDS: '60' })
+                .NANGO_AUDIT_CONSUMER_BATCH_MAX_WAIT_MS
+        ).toBe(10000);
+    });
+
+    it('parses the audit trail data-plane scopes', () => {
+        expect(parseEnvs(ENVS, {}).FLAG_AUDIT_TRAIL_DATA_PLANE_SCOPES).toEqual(['read_credentials']);
+        expect(parseEnvs(ENVS, { FLAG_AUDIT_TRAIL_DATA_PLANE_SCOPES: '' }).FLAG_AUDIT_TRAIL_DATA_PLANE_SCOPES).toEqual(['read_credentials']);
+        expect(parseEnvs(ENVS, { FLAG_AUDIT_TRAIL_DATA_PLANE_SCOPES: 'all' }).FLAG_AUDIT_TRAIL_DATA_PLANE_SCOPES).toEqual(['read_credentials']);
+        expect(parseEnvs(ENVS, { FLAG_AUDIT_TRAIL_DATA_PLANE_SCOPES: 'none' }).FLAG_AUDIT_TRAIL_DATA_PLANE_SCOPES).toEqual([]);
+        expect(parseEnvs(ENVS, { FLAG_AUDIT_TRAIL_DATA_PLANE_SCOPES: ' read_credentials ' }).FLAG_AUDIT_TRAIL_DATA_PLANE_SCOPES).toEqual(['read_credentials']);
+        expect(() => parseEnvs(ENVS, { FLAG_AUDIT_TRAIL_DATA_PLANE_SCOPES: 'read_records' })).toThrowError(/FLAG_AUDIT_TRAIL_DATA_PLANE_SCOPES/);
+        expect(() => parseEnvs(ENVS, { FLAG_AUDIT_TRAIL_DATA_PLANE_SCOPES: 'none,read_credentials' })).toThrowError(/FLAG_AUDIT_TRAIL_DATA_PLANE_SCOPES/);
+    });
+
     it('should parse the throttled immediate limit', () => {
         expect(parseEnvs(ENVS, { ORCHESTRATOR_THROTTLED_IMMEDIATE_PER_MIN: '123' }).ORCHESTRATOR_THROTTLED_IMMEDIATE_PER_MIN).toBe(123);
         // 0 disables throttling
         expect(parseEnvs(ENVS, { ORCHESTRATOR_THROTTLED_IMMEDIATE_PER_MIN: '0' }).ORCHESTRATOR_THROTTLED_IMMEDIATE_PER_MIN).toBe(0);
         expect(() => parseEnvs(ENVS, { ORCHESTRATOR_THROTTLED_IMMEDIATE_PER_MIN: '-1' })).toThrowError();
+    });
+
+    it('accepts the templates bucket settings unset or non-empty, and rejects empty or blank strings', () => {
+        expect(parseEnvs(ENVS, {}).AWS_TEMPLATES_BUCKET_NAME).toBeUndefined();
+        expect(parseEnvs(ENVS, { AWS_TEMPLATES_BUCKET_NAME: 'templates', AWS_TEMPLATES_REGION: 'us-west-2' })).toMatchObject({
+            AWS_TEMPLATES_BUCKET_NAME: 'templates',
+            AWS_TEMPLATES_REGION: 'us-west-2'
+        });
+        expect(() => parseEnvs(ENVS, { AWS_TEMPLATES_BUCKET_NAME: '' })).toThrowError(/AWS_TEMPLATES_BUCKET_NAME/);
+        expect(() => parseEnvs(ENVS, { AWS_TEMPLATES_REGION: '' })).toThrowError(/AWS_TEMPLATES_REGION/);
+        expect(() => parseEnvs(ENVS, { AWS_TEMPLATES_BUCKET_NAME: '  ' })).toThrowError(/AWS_TEMPLATES_BUCKET_NAME/);
+        expect(parseEnvs(ENVS, { AWS_TEMPLATES_BUCKET_NAME: ' templates ' }).AWS_TEMPLATES_BUCKET_NAME).toBe('templates');
     });
 
     it('rejects NANGO_INTERNAL_AUTH_REQUIRED=1', () => {
@@ -64,6 +96,7 @@ describe('parse', () => {
     it('defaults NANGO_INTERNAL_AUTH_REQUIRED to false', () => {
         const res = parseEnvs(ENVS, {});
         expect(res.NANGO_INTERNAL_AUTH_REQUIRED).toBe(false);
+        expect(res.NANGO_INTERNAL_AUTH_OMIT_SECRET_KEY).toBe(false);
         expect(res.NANGO_INTERNAL_AUTH_TOKEN).toBeUndefined();
         expect(res.NANGO_INTERNAL_AUTH_SIGNING_KEY).toBeUndefined();
         expect(res).not.toHaveProperty('NANGO_INTERNAL_AUTH_TOKEN_FILE');
@@ -173,6 +206,20 @@ describe('parse', () => {
     it('parses NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY', () => {
         expect(parseEnvs(ENVS, { NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY: 'true' }).NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY).toBe(true);
         expect(parseEnvs(ENVS, { NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY: 'false' }).NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY).toBe(false);
+    });
+
+    it('defaults NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS to no overrides', () => {
+        expect(parseEnvs(ENVS, {}).NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS).toEqual({});
+        expect(parseEnvs(ENVS, { NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS: ' ' }).NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS).toEqual({});
+    });
+
+    it('parses NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS', () => {
+        const res = parseEnvs(ENVS, { NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS: '{"environmentId": true, "accountId": false}' });
+        expect(res.NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS).toEqual({ environmentId: true, accountId: false });
+    });
+
+    it.each(['not json', '["environmentId"]', '{"environmentId": "true"}', '{"": true}'])('rejects NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS=%s', (value) => {
+        expect(() => parseEnvs(ENVS, { NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS: value })).toThrow();
     });
 
     it('should parse the management MCP server URL', () => {
@@ -514,9 +561,9 @@ describe('parse', () => {
         }).toThrow(/invalid Kubernetes label value/);
     });
 
-    it('should default RUNNER_EGRESS_NANGO_PORTS to 80', () => {
+    it('should default RUNNER_EGRESS_NANGO_PORTS to the jobs, persist, and server pod ports', () => {
         const res = parseEnvs(ENVS, {});
-        expect(res.RUNNER_EGRESS_NANGO_PORTS).toEqual([80]);
+        expect(res.RUNNER_EGRESS_NANGO_PORTS).toEqual([3005, 3007, 8080]);
     });
 
     it('should parse a comma-separated RUNNER_EGRESS_NANGO_PORTS list', () => {
@@ -534,6 +581,31 @@ describe('parse', () => {
         expect(() => {
             parseEnvs(ENVS, { RUNNER_EGRESS_NANGO_PORTS: '80,not-a-port' });
         }).toThrow('Invalid port in RUNNER_EGRESS_NANGO_PORTS');
+    });
+
+    it('should default RUNNER_EGRESS_DNS_CIDRS to none', () => {
+        const res = parseEnvs(ENVS, {});
+        expect(res.RUNNER_EGRESS_DNS_CIDRS).toEqual([]);
+    });
+
+    it('should parse a JSON array of RUNNER_EGRESS_DNS_CIDRS', () => {
+        const res = parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '["172.20.0.10/32", "fd00::a/128", "172.20.0.10/32"]' });
+        expect(res.RUNNER_EGRESS_DNS_CIDRS).toEqual(['172.20.0.10/32', 'fd00::a/128']);
+    });
+
+    it('should throw on an invalid CIDR in RUNNER_EGRESS_DNS_CIDRS', () => {
+        expect(() => {
+            parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '["172.20.0.10"]' });
+        }).toThrow('RUNNER_EGRESS_DNS_CIDRS contains an invalid CIDR');
+    });
+
+    it('should throw when RUNNER_EGRESS_DNS_CIDRS is not a JSON array', () => {
+        expect(() => {
+            parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '172.20.0.10/32' });
+        }).toThrow('Invalid JSON in RUNNER_EGRESS_DNS_CIDRS');
+        expect(() => {
+            parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '"172.20.0.10/32"' });
+        }).toThrow('RUNNER_EGRESS_DNS_CIDRS must be a JSON array of CIDRs');
     });
 
     it('should default NANGO_LOGS_PROVIDER to elasticsearch', () => {
@@ -644,6 +716,70 @@ describe('parse', () => {
         }).toThrow('NANGO_PROXY_BASE_URL_OVERRIDE_DENYLIST');
     });
 
+    describe('EMAIL_PROVIDER', () => {
+        it('should leave EMAIL_PROVIDER undefined when unset, without requiring any provider env', () => {
+            const res = parseEnvs(ENVS, {});
+            expect(res.EMAIL_PROVIDER).toBeUndefined();
+        });
+
+        it('should reject an unknown provider', () => {
+            expect(() => parseEnvs(ENVS, { EMAIL_PROVIDER: 'sendgrid' })).toThrow('EMAIL_PROVIDER');
+        });
+
+        const missingCases = [
+            { provider: 'mailgun', missing: 'MAILGUN_API_KEY' },
+            { provider: 'smtp', missing: 'SMTP_URL' },
+            { provider: 'http', missing: 'EMAIL_HTTP_URL' },
+            { provider: 'ses', missing: 'AWS_REGION' },
+            { provider: 'ses', missing: 'EMAIL_SES_FROM' }
+        ];
+        for (const { provider, missing } of missingCases) {
+            it(`should throw when EMAIL_PROVIDER=${provider} is set without ${missing}`, () => {
+                expect(() => parseEnvs(ENVS, { EMAIL_PROVIDER: provider })).toThrow(`${missing} is required when EMAIL_PROVIDER=${provider}`);
+            });
+        }
+
+        it('should default EMAIL_SES_TIMEOUT_MS to 10 seconds', () => {
+            expect(parseEnvs(ENVS, {}).EMAIL_SES_TIMEOUT_MS).toBe(10_000);
+        });
+
+        it('should parse EMAIL_SES_TIMEOUT_MS and reject non-positive values', () => {
+            expect(parseEnvs(ENVS, { EMAIL_SES_TIMEOUT_MS: '5000' }).EMAIL_SES_TIMEOUT_MS).toBe(5000);
+            expect(() => parseEnvs(ENVS, { EMAIL_SES_TIMEOUT_MS: '0' })).toThrow('EMAIL_SES_TIMEOUT_MS');
+        });
+
+        it('should accept EMAIL_PROVIDER=ses with AWS_REGION and EMAIL_SES_FROM', () => {
+            const res = parseEnvs(ENVS, { EMAIL_PROVIDER: 'ses', AWS_REGION: 'us-east-1', EMAIL_SES_FROM: 'noreply@example.com' });
+            expect(res.EMAIL_PROVIDER).toBe('ses');
+        });
+
+        const unusedHttpCases = ['ses', 'smtp', 'mailgun', 'none'];
+        for (const provider of unusedHttpCases) {
+            it(`should ignore a half-configured HTTP provider when EMAIL_PROVIDER=${provider}`, () => {
+                const res = parseEnvs(ENVS, {
+                    EMAIL_PROVIDER: provider,
+                    EMAIL_HTTP_URL: 'https://api.example.com/send',
+                    AWS_REGION: 'us-east-1',
+                    EMAIL_SES_FROM: 'noreply@example.com',
+                    SMTP_URL: 'smtp://localhost',
+                    MAILGUN_API_KEY: 'key'
+                });
+                expect(res.EMAIL_PROVIDER).toBe(provider);
+            });
+        }
+
+        it('should still require EMAIL_HTTP_BODY when EMAIL_PROVIDER=http', () => {
+            expect(() => parseEnvs(ENVS, { EMAIL_PROVIDER: 'http', EMAIL_HTTP_URL: 'https://api.example.com/send' })).toThrow(
+                'EMAIL_HTTP_BODY is required when EMAIL_HTTP_URL is set'
+            );
+        });
+
+        it('should accept EMAIL_PROVIDER=none without any provider env', () => {
+            const res = parseEnvs(ENVS, { EMAIL_PROVIDER: 'none' });
+            expect(res.EMAIL_PROVIDER).toBe('none');
+        });
+    });
+
     describe('EMAIL_HTTP_*', () => {
         const body = JSON.stringify({ from: '{{from}}', subject: '{{subject}}' });
 
@@ -701,6 +837,21 @@ describe('parse', () => {
         it('should accept a custom EMAIL_HTTP_TIMEOUT_MS', () => {
             const res = parseEnvs(ENVS, { EMAIL_HTTP_TIMEOUT_MS: '30000' });
             expect(res.EMAIL_HTTP_TIMEOUT_MS).toBe(30_000);
+        });
+    });
+
+    describe('AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS', () => {
+        it('should default to an empty list', () => {
+            expect(parseEnvs(ENVS, {}).AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS).toStrictEqual([]);
+        });
+
+        it('should split, trim, lowercase and drop empty entries', () => {
+            const res = parseEnvs(ENVS, { AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: ' One.example ,,two.example, ' });
+            expect(res.AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS).toStrictEqual(['one.example', 'two.example']);
+        });
+
+        it.each(['@one.example', 'https://one.example', '*.one.example', 'localhost'])('should reject %s', (value) => {
+            expect(() => parseEnvs(ENVS, { AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: value })).toThrow();
         });
     });
 

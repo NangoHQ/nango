@@ -1,0 +1,48 @@
+---
+title: 'Stannp - How do I link my account?'
+sidebarTitle: 'Stannp'
+---
+
+## Overview
+
+To authenticate with Stannp, you need:
+
+1. **Region** - the Stannp API host for the region of your account.
+2. **API Key** - the API key of your Stannp account.
+
+This guide will show you how to find them.
+
+### Prerequisites
+
+- A Stannp account. You can [register for free](https://app-us1.stannp.com/register).
+
+### Step 1: Find your region
+
+Stannp has a separate API host for each region. Select the value that matches the region of your Stannp account:
+
+| Region | Value to select |
+|--------|-----------------|
+| United States | `api-us1.stannp.com` |
+| UK and Europe | `api-eu1.stannp.com` |
+| Canada | `api-ca1.stannp.com` |
+
+### Step 2: Copy your API key
+
+1. Log in to the Stannp platform.
+2. In the left sidebar, open **Settings** and select **API Settings**.
+
+<img src="/api-integrations/stannp/api_settings_menu.png" alt="Stannp sidebar with Settings open and API Settings highlighted"/>
+
+3. Copy the key shown in the **API key** box. The refresh icon next to it regenerates the key if it is ever compromised.
+
+<img src="/api-integrations/stannp/api_key_copy.png" alt="Stannp API Settings page with the API key box highlighted"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Stannp.
+2. Select your **Region** and paste your **API Key** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/stannp/form.png" alt="Stannp connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Stannp.

@@ -149,6 +149,11 @@ describe('agentSessionMetaToolsSchema', () => {
         });
     });
 
+    it('maps nango_query_result like the other on and off meta tools', () => {
+        expect(agentSessionMetaToolsSchema.parse({ nango_query_result: true }).metaTools).toStrictEqual({ nangoQueryResult: true });
+        expect(agentSessionMetaToolsSchema.parse({ nango_query_result: { enabled: false } }).metaTools).toStrictEqual({ nangoQueryResult: false });
+    });
+
     it('keeps the tags nango_create_connection was configured with', () => {
         expect(agentSessionMetaToolsSchema.parse({ nango_create_connection: { enabled: true, tags: { enduser: '74' } } }).metaTools).toStrictEqual({
             nangoCreateConnection: { enabled: true, tags: { enduser: '74' } }

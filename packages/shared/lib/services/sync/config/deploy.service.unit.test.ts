@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import db from '@nangohq/database';
 import { logContextGetter } from '@nangohq/logs';
+import { metrics } from '@nangohq/utils';
 
 import { Orchestrator } from '../../../clients/orchestrator.js';
 import { getTestTeam } from '../../../seeders/account.seeder.js';
@@ -307,6 +308,82 @@ describe('Sync config create', () => {
         expect(success).toBe(false);
         expect(error?.type).toBe('file_upload_error');
         expect(mockFailed).toHaveBeenCalledOnce();
+    });
+
+    it('always sends providerConfigKey on the security scan metric when a deploy script is rejected', async () => {
+        const syncs: CleanedIncomingFlowConfig[] = [
+            {
+                syncName: 'test-sync',
+                type: 'sync',
+                providerConfigKey: 'google',
+                fileBody: { js: 'module.exports = () => Error.constructor("return this.process")().env;', ts: 'integrations.ts' },
+                models: ['Model_1'],
+                runs: 'every 6h',
+                version: '1',
+                track_deletes: false,
+                endpoints: []
+            }
+        ];
+
+        vi.spyOn(logContextGetter, 'create').mockResolvedValue({
+            failed: vi.fn().mockResolvedValue(undefined),
+            success: vi.fn().mockResolvedValue(undefined),
+            error: vi.fn().mockResolvedValue(undefined),
+            info: vi.fn().mockResolvedValue(undefined),
+            debug: vi.fn().mockResolvedValue(undefined),
+            enrichOperation: vi.fn().mockResolvedValue(undefined)
+        } as any);
+        vi.spyOn(configService, 'listProviderConfigs').mockResolvedValue([
+            {
+                id: 1,
+                unique_key: 'google',
+                display_name: null,
+                provider: 'google',
+                oauth_client_id: '123',
+                oauth_client_secret: '123',
+                post_connection_scripts: null,
+                environment_id: 1,
+                created_at: new Date(),
+                updated_at: new Date(),
+                missing_fields: [],
+                forward_webhooks: true,
+                shared_credentials_id: null
+            }
+        ] as any);
+        vi.spyOn(SyncConfigService, 'getSyncAndActionConfigByParams').mockResolvedValue(null);
+        vi.spyOn(SyncService, 'getSyncsByProviderConfigKey').mockResolvedValue([]);
+        vi.spyOn(db.knex, 'from').mockReturnValue({
+            where: vi.fn().mockReturnValue({
+                select: vi.fn().mockReturnValue({
+                    orderBy: vi.fn().mockResolvedValue([])
+                })
+            })
+        } as any);
+        const increment = vi.spyOn(metrics, 'increment').mockImplementation(() => undefined);
+
+        const { success, error } = await DeployConfigService.deploy({
+            account,
+            environment,
+            flows: syncs,
+            logContextGetter,
+            orchestrator: mockOrchestrator,
+            debug,
+            sdkVersion: '0.0.0-yaml',
+            onEventScriptsByProvider: [],
+            source: 'repo',
+            scope: { kind: 'environment' }
+        });
+
+        expect(success).toBe(false);
+        expect(error?.type).toBe('deploy_script_security_rejected');
+        const call = increment.mock.calls.find(([name]) => name === metrics.Types.DEPLOY_SECURITY_SCAN);
+        // Under the default policy, only the wrapped providerConfigKey survives.
+        expect(metrics.applyDimensionPolicy(call?.[2])).toEqual({
+            result: 'rejected',
+            rule: 'constructor_string_call',
+            syncName: 'test-sync',
+            providerConfigKey: 'google'
+        });
     });
 
     it('uploads files for a new function when checkIfChanged returns false (orphaned S3 file from failed first deploy)', async () => {

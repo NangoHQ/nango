@@ -15,7 +15,7 @@ import {
     getEndUserByConnectionId,
     LogActionEnum,
     NangoError,
-    resolveRunnableTool,
+    resolveLegacyAction,
     secretService
 } from '@nangohq/shared';
 import { Err, Ok, tagTraceUser } from '@nangohq/utils';
@@ -62,6 +62,10 @@ export async function startAction(task: TaskAction): Promise<Result<void>> {
         if (!accountContext) {
             throw new Error(`Account and environment not found`);
         }
+        if (accountContext.account.suspended_at) {
+            await logContextGetter.get({ id: task.activityLogId, accountId: accountContext.account.id }).failed();
+            return Err(new Error('Account is suspended'));
+        }
         account = accountContext.account;
         environment = accountContext.environment;
         const plan = accountContext.plan;
@@ -76,7 +80,7 @@ export async function startAction(task: TaskAction): Promise<Result<void>> {
 
         const integration = providerConfig;
         const resolved = await tracer.trace('action.prepare.syncConfig', async () =>
-            resolveRunnableTool({
+            resolveLegacyAction({
                 accountUuid: accountContext.account.uuid,
                 environmentId: integration.environment_id,
                 integration: integration,

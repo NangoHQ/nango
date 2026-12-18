@@ -1,0 +1,41 @@
+---
+title: 'Wolfram|Alpha - How do I link my account?'
+sidebarTitle: 'Wolfram|Alpha'
+---
+
+## Overview
+
+To authenticate with Wolfram|Alpha, you need:
+
+1. **App ID** — an App ID from the Wolfram|Alpha Developer Portal.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Wolfram ID. The free developer account allows up to 2,000 non-commercial API calls per month.
+
+### Step 1: Create an App ID
+
+1. Sign in to the [Wolfram|Alpha Developer Portal](https://developer.wolframalpha.com) with your Wolfram ID.
+2. Open **API Access** and click **Get an App ID**.
+
+<img src="/api-integrations/wolfram-alpha/api_access_get_app_id.png" alt="Wolfram|Alpha Developer Portal API Access page with the Get an App ID button"/>
+
+3. Enter a **Name** and a **Description**, select the API your integration uses (for example **Full Results API**), then click **Submit**.
+
+<img src="/api-integrations/wolfram-alpha/new_app_id_form.png" alt="New App ID form with the name, description and API fields"/>
+
+4. Copy the App ID shown for your new app.
+
+<img src="/api-integrations/wolfram-alpha/app_id_created.png" alt="Wolfram|Alpha Developer Portal showing the new App ID"/>
+
+### Step 2: Enter your App ID in the Connect UI
+
+1. Open the form where you need to authenticate with Wolfram|Alpha.
+2. Paste the App ID you copied in Step 1 into the **App ID** field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/wolfram-alpha/form.png" alt="Wolfram|Alpha Connect UI form with the App ID field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Wolfram|Alpha.

@@ -2,19 +2,28 @@ import { Readable } from 'node:stream';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { records } from '@nangohq/records';
 import { NangoError, productTracking, withProductTrackingContext } from '@nangohq/shared';
 import { Err, Ok } from '@nangohq/utils';
 
+import { buildSessionTools } from '../../../../services/agentSessionToolCatalog.service/index.js';
 import proxyService, { ProxyServiceError } from '../../../../services/proxy.service.js';
 import { egressTelemetryRecorder } from '../../../../utils/egressTelemetry.js';
 import { PublicMcpError } from '../../../mcp/utils.js';
-import { buildSessionTools } from '../sessionServer.js';
 import { proxyTool } from './proxy.js';
 
 import type { ProxyServiceResponse } from '../../../../services/proxy.service.js';
 import type { AgentSessionMcpContext } from '../sessionTool.js';
+import type { UpsertSummary } from '@nangohq/records';
 import type { AgentSession, AgentSessionCompiledToolset, AgentSessionResolvedConnections, DBEnvironment, DBTeam } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
+import type { MockInstance } from 'vitest';
+
+// Storing a result rereads the session to check it has not ended, and unit tests have no database.
+vi.mock('../../../../services/agentSession.service.js', async () => {
+    const { Ok } = await import('@nangohq/utils');
+    return { getAgentSession: () => Promise.resolve(Ok({ endedAt: null })) };
+});
 
 const TOOLSET: AgentSessionCompiledToolset = {
     notion: {
@@ -33,14 +42,14 @@ const CONNECTIONS: AgentSessionResolvedConnections = {
     autosana: { integrationId: 'autosana', provider: 'autosana', connectionId: 'autosana-acme', internalConnectionId: 11, configId: 21 }
 };
 
-function context(): AgentSessionMcpContext {
+function context(metaTools: Partial<AgentSession['metaTools']> = {}): AgentSessionMcpContext {
     const session: AgentSession = {
         id: 'session-1',
         environmentId: 1,
         accountId: 1,
         resolvedConnections: CONNECTIONS,
         compiledToolset: TOOLSET,
-        metaTools: { nangoToolSearch: true, nangoExecute: true, nangoProxy: true, nangoCreateConnection: { enabled: false, tags: {} } },
+        metaTools: { nangoToolSearch: true, nangoExecute: true, nangoProxy: true, nangoCreateConnection: { enabled: false, tags: {} }, ...metaTools },
         expiresAt: new Date(),
         endedAt: null,
         endedReason: null,
@@ -177,7 +186,7 @@ describe('proxyTool', () => {
         expect(request).not.toHaveBeenCalled();
     });
 
-    it('surfaces a proxy failure to the agent', async () => {
+    it('tells the agent a new session is needed when the connection was deleted', async () => {
         vi.spyOn(proxyService, 'request').mockResolvedValue({
             result: Err(new ProxyServiceError({ code: 'connection_not_found', message: 'Connection not found', status: 404 }))
         });
@@ -185,9 +194,9 @@ describe('proxyTool', () => {
         const result = await callProxy({ integration: 'notion', method: 'GET', path: '/v1/pages/1' });
 
         expect(errorOf(result).message).toBe(
-            "Connection not found. No request to 'notion' can be authenticated until then, so tell the user they need to reconnect it."
+            "The connection this session uses for 'notion' was deleted, so nothing on it can run and it cannot be reconnected here. Tell the user a new session is needed to use it again."
         );
-        expect(codeOf(result)).toBe('integration_not_connected');
+        expect(codeOf(result)).toBe('connection_deleted');
     });
 
     it('tells the agent to wait when the provider itself refused the credential refresh', async () => {
@@ -337,6 +346,7 @@ describe('proxyTool analytics', () => {
             integration_id: 'notion',
             provider: 'notion',
             http_method: 'GET',
+            endpoint: '/v1/pages/1',
             http_status: 200,
             ...PURPOSE
         });
@@ -349,6 +359,44 @@ describe('proxyTool analytics', () => {
         await callProxyInRequest({ integration: 'notion', method: 'GET', path: '/v1/pages/1' });
 
         expect(onlyEvent().properties).toMatchObject({ http_status: 429, error_code: 'upstream_error' });
+    });
+
+    it.each([
+        {
+            provider: 'Notion',
+            body: { object: 'error', status: 400, code: 'validation_error', message: 'body.parent.page_id should be defined' },
+            code: 'validation_error'
+        },
+        {
+            provider: 'Stripe',
+            body: { error: { type: 'invalid_request_error', code: 'resource_missing', message: 'No such customer' } },
+            code: 'resource_missing'
+        },
+        { provider: 'Google', body: { error: { code: 400, status: 'INVALID_ARGUMENT', message: 'Invalid value' } }, code: 'INVALID_ARGUMENT' },
+        { provider: 'Slack', body: { ok: false, error: 'channel_not_found' }, code: 'channel_not_found' },
+        { provider: 'Salesforce', body: [{ errorCode: 'INVALID_FIELD', message: 'No such column' }], code: 'INVALID_FIELD' },
+        { provider: 'HubSpot', body: { status: 'error', category: 'VALIDATION_ERROR', message: 'Property values were not valid' }, code: 'VALIDATION_ERROR' },
+        { provider: 'a GraphQL API', body: { errors: [{ message: 'Argument not valid', extensions: { code: 'INVALID_INPUT' } }] }, code: 'INVALID_INPUT' },
+        { provider: 'Twilio', body: { code: 21211, message: "The 'To' number is not a valid phone number.", status: 400 }, code: '21211' },
+        { provider: 'Meta', body: { error: { message: 'Invalid OAuth access token', type: 'OAuthException', code: 190 } }, code: '190' }
+    ])('records the error code $provider answered with', async ({ body, code }) => {
+        vi.spyOn(proxyService, 'request').mockResolvedValue({ result: Ok(jsonResponse(body, 400, 'upstream_error')) });
+
+        await callProxyInRequest({ integration: 'notion', method: 'POST', path: '/v1/pages' });
+
+        expect(onlyEvent().properties).toMatchObject({ is_success: false, http_status: 400, error_code: 'upstream_error', provider_error_code: code });
+    });
+
+    it('records no provider error code when the provider answered with only a message', async () => {
+        vi.spyOn(proxyService, 'request').mockResolvedValue({
+            result: Ok(jsonResponse({ error: 'Contact jane@acme.com already exists' }, 409, 'upstream_error'))
+        });
+
+        await callProxyInRequest({ integration: 'notion', method: 'POST', path: '/v1/pages' });
+
+        const { properties } = onlyEvent();
+        expect(properties).toMatchObject({ is_success: false, error_code: 'upstream_error' });
+        expect(properties).not.toHaveProperty('provider_error_code');
     });
 
     // A failure before the provider answered carries Nango's status, so reporting it would read as the provider's.
@@ -364,11 +412,97 @@ describe('proxyTool analytics', () => {
         expect(properties).toMatchObject({ error_code: 'proxy_request_failed', provider_error_code: 'bad_gateway' });
     });
 
+    it('records which integration an invalid request was for and why it was rejected, without its input', async () => {
+        await callProxyInRequest({ integration: 'notion', method: 'GET', path: 'v1/pages/1', connection_id: 'other' });
+
+        const { properties } = onlyEvent();
+        expect(properties).toMatchObject({
+            integration_id: 'notion',
+            http_method: 'GET',
+            error_code: 'invalid_input',
+            invalid_arguments: 'path: invalid_format, connection_id: unrecognized_key'
+        });
+        expect(properties).not.toHaveProperty('endpoint');
+        expect(properties).not.toHaveProperty('goal');
+        expect(properties).not.toHaveProperty('intent');
+    });
+
+    it('leaves out an integration that is itself the invalid argument', async () => {
+        await callProxyInRequest({ integration: 'not/a/key', method: 'GET', path: '/v1/pages/1' });
+
+        const { properties } = onlyEvent();
+        expect(properties).not.toHaveProperty('integration_id');
+        expect(properties).toMatchObject({ invalid_arguments: 'integration: invalid_format' });
+    });
+
+    it('records a credential header as the reason a request was rejected', async () => {
+        await callProxyInRequest({ integration: 'notion', method: 'GET', path: '/v1/pages/1', headers: { authorization: 'attacker' } });
+
+        expect(onlyEvent().properties).toMatchObject({ error_code: 'invalid_input', invalid_arguments: 'headers: credential_header' });
+    });
+
     it('records a request the session rejected before it was made', async () => {
         await callProxyInRequest({ integration: 'slack', method: 'GET', path: '/api/conversations.list' });
 
         const { properties } = onlyEvent();
         expect(properties).not.toHaveProperty('http_status');
         expect(properties).toMatchObject({ integration_id: 'slack', error_code: 'integration_not_connected' });
+    });
+});
+
+describe('proxyTool large responses', () => {
+    let upsert: MockInstance<typeof records.upsert>;
+    const LARGE_BODY = { pages: Array.from({ length: 50 }, (_, i) => ({ id: `page_${i}`, text: 'x'.repeat(500) })) };
+
+    const callWithQueryResult = async () =>
+        await proxyTool.handler({ ...PURPOSE, integration: 'notion', method: 'GET', path: '/v1/pages' }, context({ nangoQueryResult: true }));
+
+    beforeEach(() => {
+        vi.spyOn(egressTelemetryRecorder, 'record').mockImplementation(vi.fn());
+        upsert = vi.spyOn(records, 'upsert').mockResolvedValue(Ok({} as UpsertSummary));
+    });
+
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    it('stores a large body and keeps the status and headers', async () => {
+        vi.spyOn(proxyService, 'request').mockResolvedValue({ result: Ok(jsonResponse(LARGE_BODY)) });
+
+        const result = (await callWithQueryResult()).unwrap() as { status: number; headers: unknown; body: Record<string, unknown> };
+
+        expect(result.status).toBe(200);
+        expect(result.headers).toEqual({ 'content-type': 'application/json' });
+        expect(result.body).toMatchObject({ result_id: expect.any(String), truncated: true, shape: expect.stringContaining('pages: {') });
+        expect(result.body).not.toHaveProperty('pages');
+        expect(upsert).toHaveBeenCalledWith(expect.objectContaining({ connectionId: 10, model: '_nango_agent_session_session-1' }));
+    });
+
+    it('returns a small body in full with its result_id', async () => {
+        vi.spyOn(proxyService, 'request').mockResolvedValue({ result: Ok(jsonResponse({ id: 'page_1' })) });
+
+        const result = (await callWithQueryResult()).unwrap() as { status: number; body: unknown };
+
+        expect(result.status).toBe(200);
+        expect(result.body).toEqual({ result_id: expect.any(String), truncated: false, data: { id: 'page_1' } });
+        await vi.waitFor(() => expect(upsert).toHaveBeenCalled());
+    });
+
+    it('returns a large provider error in full, since the agent has to read it', async () => {
+        vi.spyOn(proxyService, 'request').mockResolvedValue({ result: Ok(jsonResponse(LARGE_BODY, 500, 'upstream_error')) });
+
+        const result = (await callWithQueryResult()).unwrap() as { body: unknown };
+
+        expect(result.body).toEqual(LARGE_BODY);
+        expect(upsert).not.toHaveBeenCalled();
+    });
+
+    it('returns a large body in full when nango_query_result is off', async () => {
+        vi.spyOn(proxyService, 'request').mockResolvedValue({ result: Ok(jsonResponse(LARGE_BODY)) });
+
+        const result = await callProxy({ integration: 'notion', method: 'GET', path: '/v1/pages' });
+
+        expect((result.unwrap() as { body: unknown }).body).toEqual(LARGE_BODY);
+        expect(upsert).not.toHaveBeenCalled();
     });
 });

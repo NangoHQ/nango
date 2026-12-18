@@ -1,0 +1,63 @@
+---
+title: 'Peaka - How do I link my account?'
+sidebarTitle: 'Peaka'
+---
+
+## Overview
+
+To authenticate with Peaka, you need:
+
+1. **Region** — the Peaka API host for the zone your account is hosted in.
+2. **API Key** — a Peaka API key or Project API key.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A Peaka account. Peaka has a [free plan](https://www.peaka.com/pricing/).
+
+### Step 1: Find your region
+
+Peaka hosts its API in two zones, the United States (US) and Europe (EU). Your region is the zone your Peaka account is hosted in. In [Peaka Studio](https://peaka.studio), open a project and go to **Project Settings** → **API keys**: the page shows the base URL for your account. Select the value that matches its host:
+
+| Zone | Value to select |
+|------|-----------------|
+| US | `partner.peaka.studio` |
+| EU | `eu.partner.peaka.studio` |
+
+See [Servers](https://docs.peaka.com/api-reference/servers) for details on the zones.
+
+### Step 2: Create an API key
+
+Peaka has two kinds of key, and both work with Nango:
+
+- **API key** (called Partner API Key in the Peaka API docs) — reaches the workspaces and projects you select when you create it.
+- **Project API key** — limited to the resources of a single project.
+
+To create an API key:
+
+1. In Peaka Studio, open **Access** → **API keys** in the sidebar and click **New API Key**.
+
+<img src="/api-integrations/peaka/api_keys_page.png" alt="Peaka Studio API keys page with the New API Key button"/>
+
+2. Enter a name and choose an expiry. Under **Resource access**, select **All workspaces and projects** (or the ones you need) and a permission preset such as **Read-only**, then click **Create key**.
+
+<img src="/api-integrations/peaka/create_api_key_dialog.png" alt="Create API key dialog in Peaka Studio with the name, expiry, resource access and permission preset"/>
+
+3. Copy the key with the copy icon. It is only shown once.
+
+<img src="/api-integrations/peaka/api_key_created.png" alt="Key created dialog in Peaka Studio with the copy icon next to the new key"/>
+
+To create a Project API key instead, open the project, go to **Project Settings** → **API keys**, click **New API Key**, enter a name, pick a permission preset and click **Create key**. Copy the key from the dialog.
+
+The permissions you give the key decide what Nango can read or change in Peaka.
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Peaka.
+2. Select your **Region** and enter your **API Key** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/peaka/form.png" alt="Peaka connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Peaka.

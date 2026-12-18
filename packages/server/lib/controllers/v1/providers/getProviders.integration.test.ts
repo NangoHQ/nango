@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { seeders } from '@nangohq/shared';
+import { catalogStore, seeders } from '@nangohq/shared';
 
 import { isSuccess, runServer, shouldBeProtected, shouldRequireQueryEnv } from '../../../utils/tests.js';
 
@@ -42,13 +42,13 @@ describe(`GET ${route}`, () => {
             token: apiKey.secret
         });
         isSuccess(templates.json);
-        const expectedActions = templates.json.data.filter((fn) => fn.type === 'action').length;
+        const expectedTools = templates.json.data.filter((fn) => fn.type === 'action' || fn.type === 'tool').length;
         const expectedSyncs = templates.json.data.filter((fn) => fn.type === 'sync').length;
-        expect(expectedActions).toBeGreaterThan(0);
+        expect(expectedTools).toBeGreaterThan(0);
         expect(expectedSyncs).toBeGreaterThan(0);
 
         const github = res.json.data.find((provider) => provider.name === 'github');
-        expect(github?.functionCounts).toStrictEqual({ actions: expectedActions, syncs: expectedSyncs });
+        expect(github?.functionCounts).toStrictEqual({ tools: expectedTools, syncs: expectedSyncs });
     });
 
     it('should return zero counts for a provider with no templates', async () => {
@@ -56,7 +56,9 @@ describe(`GET ${route}`, () => {
         const res = await api.fetch(route, { method: 'GET', query: { env: 'dev' }, token: apiKey.secret });
 
         isSuccess(res.json);
-        const provider = res.json.data.find((item) => item.name === '3cx');
-        expect(provider?.functionCounts).toStrictEqual({ actions: 0, syncs: 0 });
+        const withTemplates = new Set(catalogStore.listProviders());
+        const provider = res.json.data.find((item) => !withTemplates.has(item.name));
+        expect(provider).toBeDefined();
+        expect(provider?.functionCounts).toStrictEqual({ tools: 0, syncs: 0 });
     });
 });

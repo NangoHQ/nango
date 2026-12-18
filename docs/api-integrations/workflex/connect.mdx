@@ -1,0 +1,38 @@
+---
+title: 'WorkFlex - How do I link my account?'
+sidebarTitle: 'WorkFlex'
+---
+
+## Overview
+
+To authenticate with WorkFlex, you need:
+
+1. **Client ID** and **Client Secret** — the WorkFlex OpenAPI credentials for your WorkFlex tenant.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A WorkFlex account. WorkFlex has no self-service signup: [book a demo](https://www.workflex.com/en-uk/book-a-demo) to become a customer.
+
+### Step 1: Get your Client ID and Client Secret
+
+WorkFlex has no dashboard page for API credentials. Its Customer Success team activates the OpenAPI and issues them:
+
+1. Contact your dedicated WorkFlex Customer Success Manager.
+2. Ask them to activate the OpenAPI for your WorkFlex tenant.
+3. WorkFlex sends you a **Client ID** and a **Client Secret**. Store them somewhere secure.
+
+<Tip>
+Need a testing environment? Your Customer Success Manager can set one up for you.
+</Tip>
+
+### Step 2: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with WorkFlex.
+2. Enter your **Client ID** and **Client Secret**.
+3. Submit the form. Nango requests an access token from WorkFlex, so wrong credentials are rejected right away.
+
+<img src="/api-integrations/workflex/form.png" alt="Nango Connect UI form with Client ID and Client Secret fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to WorkFlex.

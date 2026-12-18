@@ -92,11 +92,13 @@ describe('Public environment API key management', () => {
 
         it('should list keys without their secrets and filter by exact display name', async () => {
             const { account, env } = await seedAccount();
+            const expiresAt = new Date(Date.now() + 60 * 60 * 1000);
             const apiKey = (
                 await customerKeyService.createApiKey(db.knex, {
                     accountId: account.id,
                     environmentId: env.id,
-                    displayName: 'readable-key'
+                    displayName: 'readable-key',
+                    expiresAt
                 })
             ).unwrap();
             const accountKey = await createAccountKey(account.id, ['account:environments:api_keys:list']);
@@ -118,6 +120,7 @@ describe('Public environment API key management', () => {
                         display_name: apiKey.display_name,
                         scopes: ['environment:*'],
                         last_used_at: null,
+                        expires_at: expiresAt.toISOString(),
                         created_at: apiKey.created_at.toISOString()
                     }
                 ]
@@ -436,11 +439,13 @@ describe('Public environment API key management', () => {
 
         it('should return a key and its secret with the read scope', async () => {
             const { account, env } = await seedAccount();
+            const expiresAt = new Date(Date.now() + 60 * 60 * 1000);
             const apiKey = (
                 await customerKeyService.createApiKey(db.knex, {
                     accountId: account.id,
                     environmentId: env.id,
-                    displayName: 'readable-secret-key'
+                    displayName: 'readable-secret-key',
+                    expiresAt
                 })
             ).unwrap();
             const accountKey = await createAccountKey(account.id, ['account:environments:api_keys:read']);
@@ -461,6 +466,7 @@ describe('Public environment API key management', () => {
                     scopes: ['environment:*'],
                     secret: apiKey.secret,
                     last_used_at: null,
+                    expires_at: expiresAt.toISOString(),
                     created_at: apiKey.created_at.toISOString()
                 }
             });
@@ -572,6 +578,7 @@ describe('Public environment API key management', () => {
                     display_name: 'after-rename',
                     scopes: ['environment:deploy'],
                     last_used_at: null,
+                    expires_at: null,
                     created_at: key.created_at.toISOString()
                 }
             });

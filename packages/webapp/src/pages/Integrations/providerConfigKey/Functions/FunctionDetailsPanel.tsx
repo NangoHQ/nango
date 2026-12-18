@@ -1,12 +1,13 @@
-import { ExternalLink, Play, Trash2 } from 'lucide-react';
+import { ArrowUpRight, Play, Trash2, X } from 'lucide-react';
 import { useCallback, useMemo } from 'react';
 
-import { Badge, Button } from '@nangohq/design-system';
+import { CopyButton, IconButton, LinkButton } from '@nangohq/design-system';
 
-import { CodeBlock } from '@/components/ui/CodeBlock';
-import { CopyButton } from '@/components/ui/CopyButton';
 import { Separator } from '@/components/ui/Separator';
-import { Spinner } from '@/components/ui/Spinner';
+import { FunctionCodeBlock } from '@/features/Functions/FunctionCodeBlock';
+import { FunctionMetadataItem, FunctionMetadataList, FunctionPanel, FunctionPanelHeader, FunctionSchemaTabs } from '@/features/Functions/FunctionPanel';
+import { FunctionScopesItem } from '@/features/Functions/FunctionScopesItem';
+import { ToolMetaItems } from '@/features/Functions/ToolMetaItems';
 import { useConfirmDialog } from '@/hooks/useConfirmDialog';
 import { useDeleteIntegrationFunction } from '@/hooks/useIntegration';
 import { useGetIntegrationFunctionCode, useGetTemplateFunctionCode } from '@/hooks/useIntegrationFunctions';
@@ -15,19 +16,20 @@ import { useStore } from '@/store';
 import { APIError } from '@/utils/api';
 import { openPlaygroundWithContext, useCanRunFunctions } from '@/utils/playground';
 import { toFunctionDetails } from './functionDetails.utils';
-import { CompactEmptyState, FunctionPanel, FunctionPanelHeader, FunctionSchemaTabs } from './FunctionPanel';
 import { FunctionSourceLabel } from './FunctionSourceLabel';
 
 import type { DetailsFunction, FunctionDetails } from './functionDetails.utils';
 import type { ApiIntegration } from '@nangohq/types';
 
+const MIGRATE_FROM_ACTIONS_URL = 'https://nango.dev/docs/guides/platform/migrations/migrate-from-actions';
+
 interface FunctionDetailsPanelProps {
     fn: DetailsFunction;
     integration: ApiIntegration;
-    onDeleted: () => void;
+    onClose: () => void;
 }
 
-export const FunctionDetailsPanel: React.FC<FunctionDetailsPanelProps> = ({ fn: rawFunction, integration, onDeleted }) => {
+export const FunctionDetailsPanel: React.FC<FunctionDetailsPanelProps> = ({ fn: rawFunction, integration, onClose }) => {
     const env = useStore((state) => state.env);
     const canOpenPlayground = useCanRunFunctions();
     const { toast } = useToast();
@@ -43,7 +45,7 @@ export const FunctionDetailsPanel: React.FC<FunctionDetailsPanelProps> = ({ fn: 
         try {
             await deleteFunction();
             toast({ title: `Function "${fn.name}" has been deleted`, variant: 'success' });
-            onDeleted();
+            onClose();
         } catch (err) {
             const errorCode = err instanceof APIError ? (err.json as { error?: { code?: string } }).error?.code : undefined;
             toast({
@@ -52,9 +54,10 @@ export const FunctionDetailsPanel: React.FC<FunctionDetailsPanelProps> = ({ fn: 
                 variant: 'error'
             });
         }
-    }, [deleteFunction, fn.name, onDeleted, toast]);
+    }, [deleteFunction, fn.name, onClose, toast]);
 
     const { source, pullCommand } = fn;
+    const isOwn = source === 'repo' || source === 'standalone';
 
     return (
         <FunctionPanel>
@@ -62,91 +65,92 @@ export const FunctionDetailsPanel: React.FC<FunctionDetailsPanelProps> = ({ fn: 
                 name={fn.name}
                 description={fn.description}
                 actions={
-                    (canOpenPlayground || deletion) && (
-                        <>
-                            {canOpenPlayground && (
-                                <Button
-                                    variant="link-accent"
-                                    size="xs"
-                                    disabled={!fn.runType}
-                                    onClick={() => {
-                                        if (!fn.runType) return;
-                                        openPlaygroundWithContext({
-                                            source: 'function',
-                                            integration: integration.unique_key,
-                                            functionName: fn.name,
-                                            functionType: fn.runType
-                                        });
-                                    }}
-                                >
-                                    <Play />
-                                    Test run this function
-                                </Button>
-                            )}
-                            {canOpenPlayground && deletion && <Separator orientation="vertical" />}
-                            {deletion && (
-                                <Button
-                                    variant="link-neutral-danger"
-                                    size="xs"
-                                    loading={isDeleting}
-                                    onClick={() =>
-                                        void confirm({
-                                            title: 'Delete function?',
-                                            description: deletion.description,
-                                            confirmButtonText: 'Delete function',
-                                            confirmVariant: 'danger',
-                                            onConfirm: onDelete
-                                        })
-                                    }
-                                >
-                                    <Trash2 />
-                                    Delete
-                                </Button>
-                            )}
-                        </>
-                    )
+                    <>
+                        {canOpenPlayground && (
+                            <LinkButton
+                                size="sm"
+                                disabled={!fn.runType}
+                                onClick={() => {
+                                    if (!fn.runType) return;
+                                    openPlaygroundWithContext({
+                                        source: 'function',
+                                        integration: integration.unique_key,
+                                        functionName: fn.name,
+                                        functionType: fn.runType
+                                    });
+                                }}
+                            >
+                                <Play />
+                                Test run
+                            </LinkButton>
+                        )}
+                        {canOpenPlayground && deletion && <Separator orientation="vertical" />}
+                        {deletion && (
+                            <LinkButton
+                                tone="neutral-danger"
+                                size="sm"
+                                loading={isDeleting}
+                                onClick={() =>
+                                    void confirm({
+                                        title: 'Delete function?',
+                                        description: deletion.description,
+                                        confirmButtonText: 'Delete function',
+                                        confirmVariant: 'danger',
+                                        onConfirm: onDelete
+                                    })
+                                }
+                            >
+                                <Trash2 />
+                                Delete
+                            </LinkButton>
+                        )}
+                        {(canOpenPlayground || deletion) && <Separator orientation="vertical" />}
+                        <IconButton variant="ghost" size="sm" label="Close" onClick={onClose}>
+                            <X />
+                        </IconButton>
+                    </>
                 }
             />
 
             <div className="pb-6">
-                <div className="grid grid-cols-2 gap-3 border-b border-border-default p-3">
-                    <Metadata label="Type">
-                        <Badge case="capitalize">{fn.typeLabel}</Badge>
-                    </Metadata>
-                    {fn.frequency && <Metadata label="Frequency">{fn.frequency}</Metadata>}
-                    <Metadata label="Source">
+                <FunctionMetadataList>
+                    <FunctionMetadataItem label="Source">
                         <FunctionSourceLabel source={source} />
-                    </Metadata>
-                    {fn.scopes && fn.scopes.length > 0 && (
-                        <Metadata label={fn.scopesMatch === 'any' ? 'Requires one of these scopes' : 'Required scopes'} className="col-span-2">
-                            <div className="flex flex-wrap gap-2">
-                                {fn.scopes.map((scope) => (
-                                    <Badge key={scope} variant="secondary">
-                                        {scope}
-                                    </Badge>
-                                ))}
+                    </FunctionMetadataItem>
+                    {fn.implementation === 'action' && isOwn && (
+                        <FunctionMetadataItem label="Type">
+                            <div className="flex items-center gap-2">
+                                <span className="type-label-sm text-text-default">
+                                    Action <span className="text-text-secondary">(deprecated)</span>
+                                </span>
+                                <LinkButton asChild size="sm">
+                                    <a href={MIGRATE_FROM_ACTIONS_URL} target="_blank" rel="noreferrer">
+                                        Migrate to a tool <ArrowUpRight />
+                                    </a>
+                                </LinkButton>
                             </div>
-                        </Metadata>
+                        </FunctionMetadataItem>
                     )}
-                </div>
+                    {fn.frequency && <FunctionMetadataItem label="Frequency">{fn.frequency}</FunctionMetadataItem>}
+                    <FunctionScopesItem scopes={fn.scopes} match={fn.scopesMatch} />
+                    {fn.toolMeta && <ToolMetaItems meta={fn.toolMeta} />}
+                </FunctionMetadataList>
 
                 <div className="border-b-[0.5px] border-border-default p-3">
                     <div className="flex flex-col gap-1 bg-surface-panel-muted p-3">
                         <div className="flex min-h-4.5 flex-wrap items-center justify-between gap-x-2 gap-y-1">
                             <span className="type-text-medium-xs text-text-default">Customize this function</span>
                             {(source === 'catalog' || source === 'tools-catalog' || source === 'template') && (
-                                <Button asChild variant="link-accent" size="xs">
-                                    <a href="https://nango.dev/docs/guides/functions/functions-guide#guide" target="_blank" rel="noreferrer">
-                                        Learn about custom functions <ExternalLink />
+                                <LinkButton asChild size="sm">
+                                    <a href="https://nango.dev/docs/guides/platform/functions/functions-guide#guide" target="_blank" rel="noreferrer">
+                                        Learn about custom functions <ArrowUpRight />
                                     </a>
-                                </Button>
+                                </LinkButton>
                             )}
                         </div>
                         <div className="flex items-center gap-2 rounded-ds-lg bg-surface-panel px-3 py-2.5">
-                            <span className="min-w-0 flex-1 type-code-medium-xs text-text-secondary">
-                                {pullCommand ?? 'Pulling tools is not supported yet.'}
-                            </span>
-                            {pullCommand && <CopyButton text={pullCommand} />}
+                            <span className="min-w-0 flex-1 type-code-medium-xs text-text-secondary">{pullCommand}</span>
+                            <CopyButton size="sm" inline value={pullCommand} />
                         </div>
                     </div>
                 </div>
@@ -161,13 +165,6 @@ export const FunctionDetailsPanel: React.FC<FunctionDetailsPanelProps> = ({ fn: 
         </FunctionPanel>
     );
 };
-
-const Metadata: React.FC<{ label: string; className?: string; children: React.ReactNode }> = ({ label, className, children }) => (
-    <div className={`flex min-w-0 items-center gap-2 ${className ?? ''}`}>
-        <span className="shrink-0 type-label-xxs uppercase text-text-secondary">{label}</span>
-        <div className="min-w-0 type-label-sm text-text-default">{children}</div>
-    </div>
-);
 
 const FunctionCode: React.FC<{ fn: FunctionDetails; integration: ApiIntegration }> = ({ fn, integration }) => {
     const env = useStore((state) => state.env);
@@ -199,15 +196,5 @@ const FunctionCode: React.FC<{ fn: FunctionDetails; integration: ApiIntegration 
     const codeError = isDeployedCode ? deployedCodeError : templateCodeError;
     const code = isDeployedCode ? codeData?.code : templateCode?.code;
 
-    if (codePending) {
-        return (
-            <div className="flex h-48 items-center justify-center">
-                <Spinner className="size-5 text-text-muted" />
-            </div>
-        );
-    }
-    if (codeError || !code) {
-        return <CompactEmptyState>Failed to load source code.</CompactEmptyState>;
-    }
-    return <CodeBlock title={`${fn.name}.ts`} language="typescript" code={code} />;
+    return <FunctionCodeBlock name={fn.name} code={code} pending={codePending} failed={Boolean(codeError)} />;
 };

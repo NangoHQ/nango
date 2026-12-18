@@ -24,7 +24,7 @@ import { hmacCheck } from '../../utils/hmac.js';
 
 import type { LogContext } from '@nangohq/logs';
 import type { Config as ProviderConfig } from '@nangohq/shared';
-import type { PostPublicTwoStepAuthorization, ProviderTwoStep } from '@nangohq/types';
+import type { Metadata, PostPublicTwoStepAuthorization, ProviderTwoStep } from '@nangohq/types';
 import type { NextFunction } from 'express';
 
 const bodyValidation = z.looseObject({});
@@ -73,6 +73,7 @@ export const postPublicTwoStepAuthorization = asyncWrapperWithEnvironment<PostPu
     const queryString: PostPublicTwoStepAuthorization['Querystring'] = queryStringVal.data;
     const { providerConfigKey }: PostPublicTwoStepAuthorization['Params'] = paramsVal.data;
     let connectionConfig = resolveConnectionConfig({ params: queryString.params, connectSession, providerConfigKey });
+    let metadata: Metadata | undefined = {};
     const webhookUrlOverride = resolveOutboundWebhookUrlOverride({ connectSession });
     let connectionId = queryString.connection_id || connectionService.generateConnectionId();
     const hmac = 'hmac' in queryString ? queryString.hmac : undefined;
@@ -143,6 +144,7 @@ export const postPublicTwoStepAuthorization = asyncWrapperWithEnvironment<PostPu
                 return;
             }
             connectionId = connection?.connection_id;
+            metadata = undefined;
         }
 
         await logCtx.enrichOperation({ integrationId: config.id!, integrationName: config.unique_key, providerName: config.provider });
@@ -175,7 +177,7 @@ export const postPublicTwoStepAuthorization = asyncWrapperWithEnvironment<PostPu
             credentials,
             connectionConfig,
             webhookUrlOverride,
-            metadata: {},
+            metadata,
             config,
             environment,
             tags: connectSession?.tags
@@ -256,7 +258,12 @@ export const postPublicTwoStepAuthorization = asyncWrapperWithEnvironment<PostPu
             undefined
         );
 
-        metrics.increment(metrics.Types.AUTH_SUCCESS, 1, { auth_mode: provider.auth_mode, provider: config.provider, providerConfigKey: config.unique_key });
+        metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {
+            auth_mode: provider.auth_mode,
+            provider: config.provider,
+            providerConfigKey: config.unique_key,
+            environmentId: environment.id
+        });
 
         res.status(200).send({ connectionId, providerConfigKey });
     } catch (err) {
@@ -290,7 +297,8 @@ export const postPublicTwoStepAuthorization = asyncWrapperWithEnvironment<PostPu
 
         metrics.increment(metrics.Types.AUTH_FAILURE, 1, {
             auth_mode: 'TWO_STEP',
-            ...(config ? { provider: config.provider, providerConfigKey: config.unique_key } : {})
+            ...(config ? { provider: config.provider, providerConfigKey: config.unique_key } : {}),
+            environmentId: environment.id
         });
 
         if (err instanceof ConnectionCreationCappedError) {

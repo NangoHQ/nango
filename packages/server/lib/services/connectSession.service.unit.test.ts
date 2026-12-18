@@ -58,6 +58,7 @@ describe('createConnectSession', () => {
         expect(result.isOk()).toBe(true);
         if (result.isOk()) {
             expect(result.value).toStrictEqual({
+                sessionId: 10,
                 token: 'session-token',
                 connectLink: expect.stringContaining('session-token'),
                 expiresAt

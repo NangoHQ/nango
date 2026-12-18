@@ -1,14 +1,11 @@
-import { InputGroup, InputGroupAddon, InputGroupInput } from '@nangohq/design-system';
-
+import { CopyInput } from '@/components/patterns/CopyInput';
 import { EditableInput } from '@/components/patterns/EditableInput';
-import { CopyButton } from '@/components/ui/CopyButton';
 import { InfoTooltip } from '@/components/ui/InfoTooltip';
 import { usePatchIntegration } from '@/hooks/useIntegration';
 import { useToast } from '@/hooks/useToast';
 import { NangoProvidedInput } from '@/pages/Integrations/components/NangoProvidedInput';
 import { validateNotEmpty, validateUrl } from '@/pages/Integrations/utils';
 import { useStore } from '@/store';
-import { defaultCallback } from '@/utils/cloud';
 import { AppPrivateKeyInput } from './AppPrivateKeyInput';
 import { SettingsField } from './SettingsLayout';
 
@@ -23,7 +20,7 @@ export const AppAuthSettings: React.FC<{ data: GetIntegration['Success']['data']
     const { mutateAsync: patchIntegration } = usePatchIntegration(env, integration.unique_key);
 
     const isSharedCredentials = Boolean(integration.shared_credentials_id);
-    const setupUrl = (environment.callback_url || defaultCallback()).replace('oauth/callback', 'app-auth/connect');
+    const setupUrl = environment.callback_url.replace('oauth/callback', 'app-auth/connect');
 
     const onSave = async (field: Partial<PatchIntegration['Body']>) => {
         try {
@@ -51,12 +48,7 @@ export const AppAuthSettings: React.FC<{ data: GetIntegration['Success']['data']
                     </InfoTooltip>
                 }
             >
-                <InputGroup>
-                    <InputGroupInput disabled value={setupUrl} />
-                    <InputGroupAddon align="inline-end">
-                        <CopyButton text={setupUrl} />
-                    </InputGroupAddon>
-                </InputGroup>
+                <CopyInput id="setup_url" value={setupUrl} copyLabel="Copy setup URL" />
             </SettingsField>
 
             <SettingsField label="App ID" htmlFor="app_id" info={<InfoTooltip size="sm">Obtain the app id from the app page.</InfoTooltip>}>

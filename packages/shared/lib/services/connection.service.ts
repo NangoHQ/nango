@@ -82,6 +82,7 @@ import type {
     DBEndUser,
     DBEnvironment,
     DBTeam,
+    EnvironmentWithoutSecrets,
     JwtCredentials,
     MaybePromise,
     Metadata,
@@ -393,7 +394,7 @@ export class ConnectionService {
         connectionConfig?: ConnectionConfig;
         webhookUrlOverride?: string | null | undefined;
         config: ProviderConfig;
-        metadata?: Metadata | null;
+        metadata?: Metadata | null | undefined;
         environment: DBEnvironment;
         tags?: Tags | undefined;
     }): Promise<ConnectionUpsertResponse[]> {
@@ -445,7 +446,7 @@ export class ConnectionService {
                     connection_config: encryptedConnection.connection_config,
                     webhook_url_override: encryptedConnection.webhook_url_override,
                     environment_id: encryptedConnection.environment_id,
-                    metadata: encryptedConnection.metadata,
+                    ...(metadata !== undefined && { metadata: encryptedConnection.metadata }),
                     credentials_expires_at: encryptedConnection.credentials_expires_at,
                     last_refresh_success: encryptedConnection.last_refresh_success,
                     last_refresh_failure: encryptedConnection.last_refresh_failure,
@@ -498,7 +499,7 @@ export class ConnectionService {
                         updated_at: new Date(),
                         connection_config: connectionConfig || storedConnection.connection_config,
                         webhook_url_override: webhookUrlOverride !== undefined ? webhookUrlOverride : (storedConnection.webhook_url_override ?? null),
-                        metadata: metadata || storedConnection.metadata || null,
+                        ...(metadata && { metadata }),
                         credentials_expires_at: expiresAt,
                         last_refresh_success: new Date(),
                         last_refresh_failure: null,
@@ -655,7 +656,11 @@ export class ConnectionService {
 
     public async search(
         db: Knex,
-        { environmentId, filter, limit }: { environmentId: number; filter: { connectionId?: string; integrationId?: string | undefined }; limit?: number }
+        {
+            environmentId,
+            filter,
+            limit
+        }: { environmentId: number; filter: { connectionId?: string; integrationId?: string | undefined; provider?: string | undefined }; limit?: number }
     ): Promise<Result<DBConnection[]>> {
         try {
             const query = db.from<DBConnection>('_nango_connections').select('*').where({ environment_id: environmentId, deleted: false }).orderBy('id');
@@ -664,6 +669,17 @@ export class ConnectionService {
             }
             if (filter.integrationId !== undefined) {
                 query.where('provider_config_key', filter.integrationId);
+            }
+            if (filter.provider !== undefined) {
+                query.whereExists(
+                    db
+                        .select(db.raw('1'))
+                        .from('_nango_configs')
+                        .whereRaw('_nango_configs.id = _nango_connections.config_id')
+                        .whereRaw('_nango_configs.environment_id = _nango_connections.environment_id')
+                        .where('_nango_configs.provider', filter.provider)
+                        .where('_nango_configs.deleted', false)
+                );
             }
             if (limit !== undefined) {
                 query.limit(limit);
@@ -797,7 +813,7 @@ export class ConnectionService {
         refreshGithubAppJwtToken = false
     }: {
         account: DBTeam;
-        environment: DBEnvironment;
+        environment: EnvironmentWithoutSecrets;
         connectionId: string;
         integrationId: string;
         forceRefresh?: boolean;
@@ -1124,6 +1140,7 @@ export class ConnectionService {
                 'providers_shared_credentials.credentials as shared_credentials'
             )
             .where('_nango_connections.deleted', false)
+            .andWhere('_nango_environments.deleted', false)
             .andWhere((builder) => builder.where('refresh_exhausted', false).orWhereNull('refresh_exhausted'))
             .andWhere((builder) => builder.where('last_fetched_at', '<', dateThreshold).orWhereNull('last_fetched_at'))
             .orderBy('_nango_connections.id', 'asc')
@@ -1310,6 +1327,7 @@ export class ConnectionService {
      * If you want the raw list, use something else
      */
     public async listConnections({
+        accountId,
         environmentId,
         connectionId,
         integrationIds,
@@ -1321,6 +1339,7 @@ export class ConnectionService {
         limit = 1000,
         page = 0
     }: {
+        accountId: number;
         environmentId: number;
         connectionId?: string | undefined;
         integrationIds?: string[] | undefined;
@@ -1356,13 +1375,24 @@ export class ConnectionService {
                     subQuery.whereRaw('_nango_connections.tags @> ?::jsonb', [JSON.stringify(tags)]);
                 }
 
-                // Filter by end user criteria or search
-                if (endUserId || endUserOrganizationId || search) {
-                    subQuery.leftJoin('end_users', 'end_users.id', '_nango_connections.end_user_id');
+                if (endUserId) {
+                    // The end_users index leads with account_id, environment_id; ANY(ARRAY()) keeps both in its condition, IN (subquery) doesn't.
+                    // Any of the account's environments: copyConnections keeps the dev environment's end user.
+                    subQuery.whereIn(
+                        '_nango_connections.end_user_id',
+                        db.knex
+                            .select('end_users.id')
+                            .from('end_users')
+                            .where('end_users.account_id', accountId)
+                            .whereRaw('end_users.environment_id = ANY(ARRAY(?))', [
+                                db.knex.select('id').from('_nango_environments').where('account_id', accountId)
+                            ])
+                            .where('end_users.end_user_id', endUserId)
+                    );
+                }
 
-                    if (endUserId) {
-                        subQuery.where('end_users.end_user_id', endUserId);
-                    }
+                if (endUserOrganizationId || search) {
+                    subQuery.leftJoin('end_users', 'end_users.id', '_nango_connections.end_user_id');
 
                     if (endUserOrganizationId) {
                         subQuery.where('end_users.organization_id', endUserOrganizationId);
@@ -2092,6 +2122,7 @@ export class ConnectionService {
         integrationConfig?: Record<string, string> | null
     ): Promise<ServiceResponse<TwoStepCredentials>> {
         const preconfiguredFields = getPreconfiguredTwoStepFields(provider, integrationConfig);
+        const ownPreconfiguredValues = pickDefinedFields(dynamicCredentials, preconfiguredFields);
         dynamicCredentials = applyIntegrationConfigToTwoStepCredentials(provider, dynamicCredentials, integrationConfig);
 
         if (provider.signature) {
@@ -2351,6 +2382,13 @@ export class ConnectionService {
                     parsedCreds[key] = value;
                 }
             }
+            Object.assign(parsedCreds, ownPreconfiguredValues);
+            for (const field of preconfiguredFields) {
+                const schema = provider.integration_config?.[field];
+                if (parsedCreds[field] === undefined && schema?.optional && !schema.secret) {
+                    parsedCreds[field] = integrationConfig![field];
+                }
+            }
 
             for (const [key, value] of Object.entries(extractedHeaderValues)) {
                 if (!RESERVED_CRED_KEYS.has(key)) {
@@ -2608,6 +2646,7 @@ export class ConnectionService {
                     }[]
                 >(db.knex.raw(`_nango_environments.account_id as "accountId"`), db.knex.raw(`count(_nango_connections.id) AS "count"`))
                 .whereNull('_nango_connections.deleted_at')
+                .andWhere('_nango_environments.deleted', false)
                 .groupBy('_nango_environments.account_id');
 
             if (res) {
@@ -2640,6 +2679,7 @@ export class ConnectionService {
                         { connection: DBConnectionAsJSONRow; account: DBTeam; environment: DBEnvironment; cursor: number }[]
                     >(db.knex.raw('row_to_json(_nango_connections.*) as connection'), db.knex.raw('row_to_json(_nango_environments.*) as environment'), db.knex.raw('row_to_json(_nango_accounts.*) as account'), '_nango_connections.id as cursor')
                     .where('_nango_connections.deleted', false)
+                    .andWhere('_nango_environments.deleted', false)
                     .orderBy('_nango_connections.id', 'asc')
                     .limit(batchSize);
 
@@ -2693,8 +2733,19 @@ export class ConnectionService {
     }
 }
 
+function pickDefinedFields(values: Record<string, unknown>, fields: Set<string>): Record<string, unknown> {
+    const picked: Record<string, unknown> = {};
+    for (const field of fields) {
+        if (values[field] !== undefined) {
+            picked[field] = values[field];
+        }
+    }
+    return picked;
+}
+
 // Names of `integration_config` fields that have a value set on the integration itself (`custom`) —
-// these take precedence over anything submitted per-connection and must never be persisted onto a connection.
+// these take precedence over anything submitted per-connection. A connection's own value for the field is kept
+// as is; the integration's value is only persisted as a fallback for optional, non-secret fields.
 export function getPreconfiguredTwoStepFields(provider: ProviderTwoStep, integrationConfig: Record<string, string> | null | undefined): Set<string> {
     if (!integrationConfig || !provider.integration_config) {
         return new Set();

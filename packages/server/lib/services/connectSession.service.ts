@@ -23,7 +23,7 @@ import type { SetOptional } from 'type-fest';
 import type * as z from 'zod';
 
 const CONNECT_SESSIONS_TABLE = 'connect_sessions';
-const CONNECT_SESSION_TTL_MS = 30 * 60 * 1000;
+export const CONNECT_SESSION_TTL_MS = 30 * 60 * 1000;
 
 export interface DBConnectSession {
     readonly id: number;
@@ -243,6 +243,7 @@ export interface CreateConnectSessionParams {
 }
 
 export interface CreatedConnectSession {
+    sessionId: number;
     token: string;
     connectLink: string;
     expiresAt: Date;
@@ -356,7 +357,7 @@ export async function createConnectSession(params: CreateConnectSessionParams): 
                 );
             }
 
-            return Ok({ token, connectLink: buildConnectUiSessionLink(token), expiresAt: storedPrivateKey.expiresAt });
+            return Ok({ sessionId: session.value.id, token, connectLink: buildConnectUiSessionLink(token), expiresAt: storedPrivateKey.expiresAt });
         });
     } catch (err) {
         if (err instanceof ConnectionCreationCappedError) {
