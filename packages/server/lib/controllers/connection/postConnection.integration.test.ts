@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 
 import db from '@nangohq/database';
 import { getFlags } from '@nangohq/feature-flags';
-import { externalWebhookService, seeders, webhookDeliveriesService } from '@nangohq/shared';
+import { connectionService, externalWebhookService, seeders, webhookDeliveriesService } from '@nangohq/shared';
 import { Err } from '@nangohq/utils';
 import { sendAuth } from '@nangohq/webhooks';
 
@@ -589,6 +589,19 @@ describe(`POST ${endpoint}`, () => {
 
                 await vi.waitFor(() => expect(sendAuth).toHaveBeenCalled());
                 expect(vi.mocked(sendAuth).mock.calls.map(([props]) => props.operation)).toStrictEqual(['override']);
+                expect(await getDeliveries(env)).toHaveLength(2);
+            });
+
+            it('writes no delivery when a concurrent request created the connection first', async () => {
+                enableFlag();
+                const { env, secret } = await seed({ settings: allOn, provider: 'anrok' });
+                const body = { provider_config_key: 'anrok', connection_id: 'a', credentials: { type: 'API_KEY', apiKey: '123' } } as const;
+                isSuccess((await api.fetch(endpoint, { method: 'POST', token: secret, body })).json);
+
+                vi.spyOn(connectionService, 'checkIfConnectionExists').mockResolvedValue(null);
+                isSuccess((await api.fetch(endpoint, { method: 'POST', token: secret, body })).json);
+
+                expect(await getConnections(env)).toHaveLength(1);
                 expect(await getDeliveries(env)).toHaveLength(2);
             });
         });

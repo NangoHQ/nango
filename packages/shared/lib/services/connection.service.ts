@@ -440,7 +440,7 @@ export class ConnectionService {
                 tags: tags ?? exists?.tags ?? {}
             });
 
-            const [connection] = await trx
+            const [upserted] = await trx
                 .from<DBConnection>(`_nango_connections`)
                 .insert(encryptedConnection)
                 .onConflict(['connection_id', 'provider_config_key', 'environment_id', 'deleted_at'])
@@ -463,12 +463,14 @@ export class ConnectionService {
                     updated_at: new Date(),
                     tags: encryptedConnection.tags
                 })
-                .returning('*');
-            if (!exists) {
-                await onCreated?.(trx, { connection: connection! });
+                // xmax is 0 only on a row that this statement inserted. A concurrent request can have created it since the read above.
+                .returning<(DBConnection & { inserted: boolean })[]>(['*', trx.raw('(xmax = 0) as inserted')]);
+            const { inserted, ...connection } = upserted!;
+            if (inserted) {
+                await onCreated?.(trx, { connection });
             }
 
-            return [{ connection: connection!, operation: exists ? 'override' : 'creation' }];
+            return [{ connection, operation: exists ? 'override' : 'creation' }];
         });
     }
 
