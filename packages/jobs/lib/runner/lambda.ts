@@ -278,6 +278,8 @@ class Lambda {
                 JOBS_SERVICE_URL: envs.LAMBDA_JOBS_SERVICE_URL || '',
                 PROVIDERS_URL: envs.LAMBDA_PROVIDERS_URL || '',
                 NANGO_TELEMETRY_SDK: String(envs.NANGO_TELEMETRY_SDK),
+                DD_ENV: envs.DD_ENV || '',
+                DD_SITE: envs.DD_SITE || '',
                 NANGO_PROXY_BASE_URL_OVERRIDE_ENABLED: String(envs.NANGO_PROXY_BASE_URL_OVERRIDE_ENABLED),
                 ...(envs.NANGO_PROXY_BASE_URL_OVERRIDE_DENYLIST.length > 0
                     ? { NANGO_PROXY_BASE_URL_OVERRIDE_DENYLIST: JSON.stringify(envs.NANGO_PROXY_BASE_URL_OVERRIDE_DENYLIST) }
