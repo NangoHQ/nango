@@ -17,7 +17,11 @@ import { metrics, stringifyError, zodErrorToHTTP } from '@nangohq/utils';
 
 import { connectionConfigParamsSchema, connectionCredential, connectionIdSchema, providerConfigKeySchema } from '../../helpers/validation.js';
 import { handleValidateConnectionFailure, validateConnection } from '../../hooks/connection/on/validate-connection.js';
-import { connectionCreated as connectionCreatedHook, connectionCreationFailed as connectionCreationFailedHook } from '../../hooks/hooks.js';
+import {
+    connectionCreated as connectionCreatedHook,
+    connectionCreationFailed as connectionCreationFailedHook,
+    prepareConnectionCreatedWebhook
+} from '../../hooks/hooks.js';
 import { asyncWrapperWithEnvironment } from '../../utils/asyncWrapper.js';
 import { errorRestrictConnectionId, isIntegrationAllowed, resolveConnectionConfig, resolveOutboundWebhookUrlOverride } from '../../utils/auth.js';
 import { hmacCheck } from '../../utils/hmac.js';
@@ -171,7 +175,15 @@ export const postPublicTwoStepAuthorization = asyncWrapperWithEnvironment<PostPu
             ...tokenMetadata
         };
 
+        const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+            account,
+            environment,
+            providerConfig: config,
+            auth_mode: 'TWO_STEP',
+            endUser: res.locals.endUser
+        });
         const [updatedConnection] = await connectionService.upsertAuthConnection({
+            onCreated: queueCreatedWebhook,
             connectionId,
             providerConfigKey,
             credentials,
@@ -255,7 +267,7 @@ export const postPublicTwoStepAuthorization = asyncWrapperWithEnvironment<PostPu
             account,
             config,
             logContextGetter,
-            undefined
+            { webhookQueued: Boolean(queueCreatedWebhook) }
         );
 
         metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {

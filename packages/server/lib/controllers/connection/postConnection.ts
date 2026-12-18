@@ -33,7 +33,7 @@ import {
 } from '../../helpers/validation.js';
 import { noteConnectionUpsert } from '../../hooks/auditConnection.js';
 import { handleValidateConnectionFailure, validateConnection } from '../../hooks/connection/on/validate-connection.js';
-import { connectionCreated, connectionRefreshSuccess, testConnectionCredentials } from '../../hooks/hooks.js';
+import { connectionCreated, connectionRefreshSuccess, prepareConnectionCreatedWebhook, testConnectionCredentials } from '../../hooks/hooks.js';
 import { asyncWrapperWithEnvironment } from '../../utils/asyncWrapper.js';
 
 import type {
@@ -178,6 +178,13 @@ export const postPublicConnection = asyncWrapperWithEnvironment<PostPublicConnec
 
     let updatedConnection: ConnectionUpsertResponse | undefined;
 
+    const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+        account,
+        environment,
+        providerConfig: integration,
+        auth_mode: provider.auth_mode,
+        endUser: undefined
+    });
     const connCreatedHook = (res: ConnectionUpsertResponse) => {
         void connectionCreated(
             {
@@ -190,7 +197,8 @@ export const postPublicConnection = asyncWrapperWithEnvironment<PostPublicConnec
             },
             account,
             integration,
-            logContextGetter
+            logContextGetter,
+            { webhookQueued: Boolean(queueCreatedWebhook) }
         );
     };
 
@@ -206,6 +214,7 @@ export const postPublicConnection = asyncWrapperWithEnvironment<PostPublicConnec
             const creation = await handleConnectionCreation(
                 res,
                 connectionService.importOAuthConnection({
+                    onCreated: queueCreatedWebhook,
                     connectionId,
                     providerConfigKey: body.provider_config_key,
                     metadata: body.metadata || {},
@@ -253,6 +262,7 @@ export const postPublicConnection = asyncWrapperWithEnvironment<PostPublicConnec
             const creation = await handleConnectionCreation(
                 res,
                 connectionService.importApiAuthConnection({
+                    onCreated: queueCreatedWebhook,
                     connectionId,
                     providerConfigKey: body.provider_config_key,
                     metadata: body.metadata || {},
@@ -315,6 +325,7 @@ export const postPublicConnection = asyncWrapperWithEnvironment<PostPublicConnec
             const creation = await handleConnectionCreation(
                 res,
                 connectionService.upsertConnection({
+                    onCreated: queueCreatedWebhook,
                     connectionId,
                     providerConfigKey: body.provider_config_key,
                     parsedRawCredentials: credentialsRes.value,
@@ -362,6 +373,7 @@ export const postPublicConnection = asyncWrapperWithEnvironment<PostPublicConnec
             const creation = await handleConnectionCreation(
                 res,
                 connectionService.upsertConnection({
+                    onCreated: queueCreatedWebhook,
                     connectionId,
                     providerConfigKey: body.provider_config_key,
                     parsedRawCredentials: credentialsRes.value,
@@ -416,6 +428,7 @@ export const postPublicConnection = asyncWrapperWithEnvironment<PostPublicConnec
             const creation = await handleConnectionCreation(
                 res,
                 connectionService.upsertAuthConnection({
+                    onCreated: queueCreatedWebhook,
                     connectionId,
                     providerConfigKey: body.provider_config_key,
                     credentials: body.credentials,
@@ -446,6 +459,7 @@ export const postPublicConnection = asyncWrapperWithEnvironment<PostPublicConnec
             const creation = await handleConnectionCreation(
                 res,
                 connectionService.upsertUnauthConnection({
+                    onCreated: queueCreatedWebhook,
                     connectionId,
                     providerConfigKey: body.provider_config_key,
                     environment,

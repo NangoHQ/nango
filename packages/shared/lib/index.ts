@@ -56,6 +56,7 @@ export {
     type ConnectionMatchCandidate,
     type ConnectionWithDetails,
     type GetConnectionErrorCode,
+    type OnConnectionCreated,
     type RetrievedConnection
 } from './services/connection.service.js';
 export * from './services/invitations.js';

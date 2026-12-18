@@ -19,6 +19,7 @@ import { handleValidateConnectionFailure, validateConnection } from '../../hooks
 import {
     connectionCreated as connectionCreatedHook,
     connectionCreationFailed as connectionCreationFailedHook,
+    prepareConnectionCreatedWebhook,
     testConnectionCredentials
 } from '../../hooks/hooks.js';
 import { asyncWrapperWithEnvironment } from '../../utils/asyncWrapper.js';
@@ -199,7 +200,15 @@ export const postPublicTbaAuthorization = asyncWrapperWithEnvironment<PostPublic
             return;
         }
 
+        const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+            account,
+            environment,
+            providerConfig: config,
+            auth_mode: 'TBA',
+            endUser: res.locals.endUser
+        });
         const [updatedConnection] = await connectionService.upsertAuthConnection({
+            onCreated: queueCreatedWebhook,
             connectionId,
             providerConfigKey,
             credentials: tbaCredentials,
@@ -285,7 +294,8 @@ export const postPublicTbaAuthorization = asyncWrapperWithEnvironment<PostPublic
             },
             account,
             config,
-            logContextGetter
+            logContextGetter,
+            { webhookQueued: Boolean(queueCreatedWebhook) }
         );
 
         metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {

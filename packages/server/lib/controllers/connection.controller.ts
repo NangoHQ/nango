@@ -16,7 +16,7 @@ import { flags, zodErrorToHTTP } from '@nangohq/utils';
 import { webhookUrlSchema } from '../helpers/validation.js';
 import { noteConnectionUpsert } from '../hooks/auditConnection.js';
 import { preConnectionDeletion } from '../hooks/connection/on/pre-connection-deletion.js';
-import { connectionCreated as connectionCreatedHook, connectionRefreshSuccess } from '../hooks/hooks.js';
+import { connectionCreated as connectionCreatedHook, connectionRefreshSuccess, prepareConnectionCreatedWebhook } from '../hooks/hooks.js';
 import { slackService } from '../services/slack.js';
 import { requireEnvironment } from '../utils/asyncWrapper.js';
 import { getOrchestrator } from '../utils/utils.js';
@@ -219,6 +219,13 @@ class ConnectionController {
                 return;
             }
 
+            const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+                account,
+                environment,
+                providerConfig: integration,
+                auth_mode: provider.auth_mode,
+                endUser: undefined
+            });
             let updatedConnection: ConnectionUpsertResponse | undefined;
 
             let runHook = false;
@@ -294,11 +301,13 @@ class ConnectionController {
                         },
                         account,
                         integration,
-                        logContextGetter
+                        logContextGetter,
+                        { webhookQueued: Boolean(queueCreatedWebhook) }
                     );
                 };
 
                 const [imported] = await connectionService.importOAuthConnection({
+                    onCreated: queueCreatedWebhook,
                     connectionId,
                     providerConfigKey: provider_config_key,
                     metadata,
@@ -366,11 +375,13 @@ class ConnectionController {
                         },
                         account,
                         integration,
-                        logContextGetter
+                        logContextGetter,
+                        { webhookQueued: Boolean(queueCreatedWebhook) }
                     );
                 };
 
                 const [imported] = await connectionService.importOAuthConnection({
+                    onCreated: queueCreatedWebhook,
                     connectionId,
                     providerConfigKey: provider_config_key,
                     metadata,
@@ -424,11 +435,13 @@ class ConnectionController {
                         },
                         account,
                         integration,
-                        logContextGetter
+                        logContextGetter,
+                        { webhookQueued: Boolean(queueCreatedWebhook) }
                     );
                 };
 
                 const [imported] = await connectionService.importOAuthConnection({
+                    onCreated: queueCreatedWebhook,
                     connectionId,
                     providerConfigKey: provider_config_key,
                     metadata,
@@ -476,10 +489,12 @@ class ConnectionController {
                         },
                         account,
                         integration,
-                        logContextGetter
+                        logContextGetter,
+                        { webhookQueued: Boolean(queueCreatedWebhook) }
                     );
                 };
                 const [imported] = await connectionService.importApiAuthConnection({
+                    onCreated: queueCreatedWebhook,
                     connectionId,
                     providerConfigKey: provider_config_key,
                     metadata,
@@ -526,11 +541,13 @@ class ConnectionController {
                         },
                         account,
                         integration,
-                        logContextGetter
+                        logContextGetter,
+                        { webhookQueued: Boolean(queueCreatedWebhook) }
                     );
                 };
 
                 const [imported] = await connectionService.importApiAuthConnection({
+                    onCreated: queueCreatedWebhook,
                     connectionId,
                     providerConfigKey: provider_config_key,
                     metadata,
@@ -580,6 +597,7 @@ class ConnectionController {
                 }
 
                 const [imported] = await connectionService.upsertConnection({
+                    onCreated: queueCreatedWebhook,
                     connectionId,
                     providerConfigKey: provider_config_key,
                     parsedRawCredentials: credentialsRes.value,
@@ -627,6 +645,7 @@ class ConnectionController {
                 }
 
                 const [imported] = await connectionService.upsertAuthConnection({
+                    onCreated: queueCreatedWebhook,
                     connectionId,
                     providerConfigKey: provider_config_key,
                     credentials: tbaCredentials,
@@ -647,6 +666,7 @@ class ConnectionController {
                 }
             } else if (provider.auth_mode === 'NONE') {
                 const [imported] = await connectionService.upsertUnauthConnection({
+                    onCreated: queueCreatedWebhook,
                     connectionId,
                     providerConfigKey: provider_config_key,
                     environment,
@@ -684,7 +704,8 @@ class ConnectionController {
                     },
                     account,
                     integration,
-                    logContextGetter
+                    logContextGetter,
+                    { webhookQueued: Boolean(queueCreatedWebhook) }
                 );
             }
 

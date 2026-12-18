@@ -16,7 +16,11 @@ import { metrics, stringifyError, zodErrorToHTTP } from '@nangohq/utils';
 
 import { connectionConfigParamsSchema, connectionCredential, connectionIdSchema, providerConfigKeySchema } from '../../helpers/validation.js';
 import { handleValidateConnectionFailure, validateConnection } from '../../hooks/connection/on/validate-connection.js';
-import { connectionCreated as connectionCreatedHook, connectionCreationFailed as connectionCreationFailedHook } from '../../hooks/hooks.js';
+import {
+    connectionCreated as connectionCreatedHook,
+    connectionCreationFailed as connectionCreationFailedHook,
+    prepareConnectionCreatedWebhook
+} from '../../hooks/hooks.js';
 import { asyncWrapperWithEnvironment } from '../../utils/asyncWrapper.js';
 import { errorRestrictConnectionId, isIntegrationAllowed, resolveConnectionConfig, resolveOutboundWebhookUrlOverride } from '../../utils/auth.js';
 import { hmacCheck } from '../../utils/hmac.js';
@@ -138,7 +142,15 @@ export const postPublicOauthOutboundAuthorization = asyncWrapperWithEnvironment<
             pendingLog: logCtx.id
         };
 
+        const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+            account,
+            environment,
+            providerConfig: config,
+            auth_mode: 'OAUTH2',
+            endUser: res.locals.endUser
+        });
         const [updatedConnection] = await connectionService.upsertConnection({
+            onCreated: queueCreatedWebhook,
             connectionId,
             providerConfigKey,
             parsedRawCredentials: { type: 'OAUTH2' } as any,
@@ -223,7 +235,8 @@ export const postPublicOauthOutboundAuthorization = asyncWrapperWithEnvironment<
             },
             account,
             config,
-            logContextGetter
+            logContextGetter,
+            { webhookQueued: Boolean(queueCreatedWebhook) }
         );
 
         metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {

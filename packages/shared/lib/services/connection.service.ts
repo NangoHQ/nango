@@ -222,6 +222,9 @@ const defaultRefreshOrTestCredentials: RefreshOrTestCredentials = async (props) 
     return await refreshOrTestCredentials(props);
 };
 
+/** Runs in the transaction that creates the connection. The creation is rolled back when it throws. */
+export type OnConnectionCreated = (trx: Knex, props: { connection: DBConnection }) => Promise<void>;
+
 export class ConnectionService {
     constructor(private readonly dependencies?: ConnectionServiceDependencies) {}
 
@@ -295,7 +298,8 @@ export class ConnectionService {
         webhookUrlOverride,
         environmentId,
         metadata,
-        tags
+        tags,
+        onCreated
     }: {
         connectionId: string;
         providerConfigKey: string;
@@ -305,6 +309,7 @@ export class ConnectionService {
         environmentId: number;
         metadata?: Metadata | null;
         tags?: Tags | undefined;
+        onCreated?: OnConnectionCreated | undefined;
     }): Promise<ConnectionUpsertResponse[]> {
         const config_id = await configService.getIdByProviderConfigKey(environmentId, providerConfigKey);
 
@@ -364,6 +369,7 @@ export class ConnectionService {
                 tags: tags ?? {}
             });
             const connection = await trx.from<DBConnection>(`_nango_connections`).insert(data).returning('*');
+            await onCreated?.(trx, { connection: connection[0]! });
 
             return [{ connection: connection[0]!, operation: 'creation' }];
         });
@@ -378,7 +384,8 @@ export class ConnectionService {
         metadata,
         config,
         environment,
-        tags
+        tags,
+        onCreated
     }: {
         connectionId: string;
         providerConfigKey: string;
@@ -397,6 +404,7 @@ export class ConnectionService {
         metadata?: Metadata | null | undefined;
         environment: DBEnvironment;
         tags?: Tags | undefined;
+        onCreated?: OnConnectionCreated | undefined;
     }): Promise<ConnectionUpsertResponse[]> {
         return await db.knex.transaction(async (trx) => {
             const exists = await this.findExistingConnectionOrLockCreation(trx, {
@@ -456,6 +464,9 @@ export class ConnectionService {
                     tags: encryptedConnection.tags
                 })
                 .returning('*');
+            if (!exists) {
+                await onCreated?.(trx, { connection: connection! });
+            }
 
             return [{ connection: connection!, operation: exists ? 'override' : 'creation' }];
         });
@@ -468,7 +479,8 @@ export class ConnectionService {
         connectionConfig,
         webhookUrlOverride,
         environment,
-        tags
+        tags,
+        onCreated
     }: {
         connectionId: string;
         providerConfigKey: string;
@@ -477,6 +489,7 @@ export class ConnectionService {
         webhookUrlOverride?: string | null | undefined;
         environment: DBEnvironment;
         tags?: Tags | undefined;
+        onCreated?: OnConnectionCreated | undefined;
     }): Promise<ConnectionUpsertResponse[]> {
         const config_id = await configService.getIdByProviderConfigKey(environment.id, providerConfigKey); // TODO remove that
         const expiresAt = getExpiresAtFromCredentials({});
@@ -533,6 +546,7 @@ export class ConnectionService {
                     tags: tags ?? {}
                 })
                 .returning('*');
+            await onCreated?.(trx, { connection: connection[0]! });
 
             return [{ connection: connection[0]!, operation: 'creation' }];
         });
@@ -547,6 +561,7 @@ export class ConnectionService {
         webhookUrlOverride,
         parsedRawCredentials,
         connectionCreatedHook,
+        onCreated,
         tags
     }: {
         connectionId: string;
@@ -557,6 +572,7 @@ export class ConnectionService {
         webhookUrlOverride?: string | null | undefined;
         parsedRawCredentials: OAuth2Credentials | OAuth1Credentials | OAuth2ClientCredentials;
         connectionCreatedHook: (res: ConnectionUpsertResponse) => MaybePromise<void>;
+        onCreated?: OnConnectionCreated | undefined;
         tags?: Tags;
     }) {
         const [importedConnection] = await this.upsertConnection({
@@ -567,7 +583,8 @@ export class ConnectionService {
             webhookUrlOverride,
             environmentId: environment.id,
             metadata,
-            tags
+            tags,
+            onCreated
         });
 
         if (importedConnection) {
@@ -586,6 +603,7 @@ export class ConnectionService {
         webhookUrlOverride,
         credentials,
         connectionCreatedHook,
+        onCreated,
         tags
     }: {
         connectionId: string;
@@ -596,6 +614,7 @@ export class ConnectionService {
         webhookUrlOverride?: string | null | undefined;
         credentials: BasicApiCredentials | ApiKeyCredentials;
         connectionCreatedHook: (res: ConnectionUpsertResponse) => MaybePromise<void>;
+        onCreated?: OnConnectionCreated | undefined;
         tags?: Tags;
     }) {
         const config = await configService.getProviderConfig(providerConfigKey, environment.id);
@@ -614,7 +633,8 @@ export class ConnectionService {
             metadata,
             config,
             environment,
-            tags
+            tags,
+            onCreated
         });
 
         if (importedConnection) {
@@ -1847,7 +1867,8 @@ export class ConnectionService {
         logCtx: LogContext,
         connectionCreatedHook: (res: ConnectionUpsertResponse) => MaybePromise<void>,
         tags?: Tags,
-        webhookUrlOverride?: string | null
+        webhookUrlOverride?: string | null,
+        onCreated?: OnConnectionCreated
     ): Promise<Result<ConnectionUpsertResponse | undefined, AuthCredentialsError>> {
         const create = await githubAppClient.createCredentials({
             integration,
@@ -1868,7 +1889,8 @@ export class ConnectionService {
             connectionConfig,
             webhookUrlOverride,
             environmentId: integration.environment_id,
-            tags
+            tags,
+            onCreated
         });
 
         if (updatedConnection) {

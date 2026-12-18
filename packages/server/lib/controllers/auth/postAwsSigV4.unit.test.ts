@@ -128,7 +128,8 @@ vi.mock('../../hooks/connection/on/validate-connection.js', () => ({
 
 vi.mock('../../hooks/hooks.js', () => ({
     connectionCreated: mockConnectionCreated,
-    connectionCreationFailed: mockConnectionCreationFailed
+    connectionCreationFailed: mockConnectionCreationFailed,
+    prepareConnectionCreatedWebhook: vi.fn()
 }));
 
 vi.mock('../../utils/auth.js', async () => {

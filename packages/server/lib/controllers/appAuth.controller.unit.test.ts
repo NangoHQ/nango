@@ -77,7 +77,8 @@ vi.mock('../clients/publisher.client.js', () => ({
 
 vi.mock('../hooks/hooks.js', () => ({
     connectionCreated: mockConnectionCreated,
-    connectionCreationFailed: mockConnectionCreationFailed
+    connectionCreationFailed: mockConnectionCreationFailed,
+    prepareConnectionCreatedWebhook: vi.fn()
 }));
 
 vi.mock('../services/connectSession.service.js', () => ({

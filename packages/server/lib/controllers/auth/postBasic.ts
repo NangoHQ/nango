@@ -25,6 +25,7 @@ import { handleValidateConnectionFailure, validateConnection } from '../../hooks
 import {
     connectionCreated as connectionCreatedHook,
     connectionCreationFailed as connectionCreationFailedHook,
+    prepareConnectionCreatedWebhook,
     testConnectionCredentials
 } from '../../hooks/hooks.js';
 import { asyncWrapperWithEnvironment } from '../../utils/asyncWrapper.js';
@@ -169,7 +170,15 @@ export const postPublicBasicAuthorization = asyncWrapperWithEnvironment<PostPubl
             return;
         }
 
+        const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+            account,
+            environment,
+            providerConfig: config,
+            auth_mode: 'BASIC',
+            endUser: res.locals.endUser
+        });
         const [updatedConnection] = await connectionService.upsertAuthConnection({
+            onCreated: queueCreatedWebhook,
             connectionId,
             providerConfigKey,
             credentials,
@@ -251,7 +260,8 @@ export const postPublicBasicAuthorization = asyncWrapperWithEnvironment<PostPubl
             },
             account,
             config,
-            logContextGetter
+            logContextGetter,
+            { webhookQueued: Boolean(queueCreatedWebhook) }
         );
 
         metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {

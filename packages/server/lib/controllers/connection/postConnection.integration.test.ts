@@ -1,8 +1,17 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { seeders } from '@nangohq/shared';
+import db from '@nangohq/database';
+import { getFlags } from '@nangohq/feature-flags';
+import { externalWebhookService, seeders, webhookDeliveriesService } from '@nangohq/shared';
+import { Err } from '@nangohq/utils';
+import { sendAuth } from '@nangohq/webhooks';
 
 import { isError, isSuccess, runServer, shouldBeProtected } from '../../utils/tests.js';
+
+import type { DBConnection, DBEnvironment, DBExternalWebhook, DBWebhookDelivery } from '@nangohq/types';
+import type * as WebhooksModule from '@nangohq/webhooks';
+
+vi.mock('@nangohq/webhooks', async (importOriginal) => ({ ...(await importOriginal<typeof WebhooksModule>()), sendAuth: vi.fn() }));
 
 let api: Awaited<ReturnType<typeof runServer>>;
 
@@ -14,6 +23,10 @@ describe(`POST ${endpoint}`, () => {
     });
     afterAll(() => {
         api.server.close();
+    });
+    afterEach(() => {
+        vi.restoreAllMocks();
+        vi.mocked(sendAuth).mockClear();
     });
 
     it('should be protected', async () => {
@@ -434,6 +447,165 @@ describe(`POST ${endpoint}`, () => {
                     display_name: 'Test User'
                 }
             });
+        });
+    });
+
+    describe('connection created webhook', () => {
+        const allOn = { primary_url: 'https://webhook.invalid/primary', secondary_url: 'https://webhook.invalid/secondary', on_auth_creation: true };
+
+        function enableFlag() {
+            return vi.spyOn(getFlags(), 'isAtLeastOnceWebhooksEnabled').mockResolvedValue(true);
+        }
+
+        async function seed({ settings, provider = 'unauthenticated' }: { settings?: Partial<DBExternalWebhook>; provider?: string } = {}) {
+            const { account, env, apiKey } = await seeders.seedAccountEnvAndUser();
+            const integration = await seeders.createConfigSeed(env, provider, provider);
+            if (settings) {
+                (await externalWebhookService.upsert(db.knex, { environment_id: env.id, data: settings })).unwrap();
+            }
+            return { account, env, secret: apiKey.secret, integration };
+        }
+
+        async function getDeliveries(env: DBEnvironment): Promise<DBWebhookDelivery[]> {
+            return await db.knex.from<DBWebhookDelivery>('webhook_deliveries').where({ environment_id: env.id }).orderBy('id');
+        }
+
+        async function getConnections(env: DBEnvironment): Promise<DBConnection[]> {
+            return await db.knex.from<DBConnection>('_nango_connections').where({ environment_id: env.id });
+        }
+
+        describe('with at-least-once webhooks', () => {
+            it('writes one delivery per URL of the environment with the connection', async () => {
+                const flag = enableFlag();
+                const { account, env, secret, integration } = await seed({ settings: allOn });
+
+                const res = await api.fetch(endpoint, {
+                    method: 'POST',
+                    token: secret,
+                    body: { provider_config_key: 'unauthenticated', connection_id: 'a', credentials: { type: 'NONE' }, tags: { team: 'a' } }
+                });
+
+                isSuccess(res.json);
+                expect(flag).toHaveBeenCalledWith(account.uuid);
+                const [connection] = await getConnections(env);
+
+                const rows = await getDeliveries(env);
+                expect(rows.map((row) => row.target)).toStrictEqual(['primary', 'secondary']);
+                expect(rows[0]!.event_uuid).toBe(rows[1]!.event_uuid);
+                for (const row of rows) {
+                    expect(row).toMatchObject({
+                        event_type: 'connection.created',
+                        account_id: account.id,
+                        environment_id: env.id,
+                        state: 'waiting',
+                        event_metadata: {
+                            connection: { id: connection!.id, name: 'a' },
+                            integration: { id: integration.id, name: 'unauthenticated', provider: 'unauthenticated' }
+                        }
+                    });
+                    expect(row.payload).toStrictEqual({
+                        from: 'nango',
+                        type: 'auth',
+                        connectionId: 'a',
+                        providerConfigKey: 'unauthenticated',
+                        authMode: 'NONE',
+                        provider: 'unauthenticated',
+                        environment: env.name,
+                        operation: 'creation',
+                        tags: { team: 'a' },
+                        success: true,
+                        occurredAt: connection!.created_at.toISOString()
+                    });
+                }
+            });
+
+            it.each([
+                { provider: 'github', credentials: { type: 'OAUTH2', access_token: '123' } },
+                { provider: 'anrok', credentials: { type: 'API_KEY', apiKey: '123' } }
+            ] as const)('writes the delivery of a $credentials.type connection', async ({ provider, credentials }) => {
+                enableFlag();
+                const { env, secret } = await seed({ settings: allOn, provider });
+
+                const res = await api.fetch(endpoint, { method: 'POST', token: secret, body: { provider_config_key: provider, credentials } });
+
+                isSuccess(res.json);
+                const rows = await getDeliveries(env);
+                expect(rows.map((row) => row.event_type)).toStrictEqual(['connection.created', 'connection.created']);
+                expect(rows[0]!.payload).toMatchObject({ operation: 'creation', authMode: credentials.type, provider });
+            });
+
+            it('writes one delivery to the webhook URL of the connection when it has one', async () => {
+                enableFlag();
+                const { env, secret } = await seed({ settings: allOn });
+
+                const res = await api.fetch(endpoint, {
+                    method: 'POST',
+                    token: secret,
+                    body: { provider_config_key: 'unauthenticated', credentials: { type: 'NONE' }, webhook_url_override: 'https://webhook.invalid/override' }
+                });
+
+                isSuccess(res.json);
+                const rows = await getDeliveries(env);
+                expect(rows.map((row) => row.target)).toStrictEqual(['https://webhook.invalid/override']);
+            });
+
+            it('writes no delivery when the environment does not send creation webhooks', async () => {
+                enableFlag();
+                const { env, secret } = await seed({ settings: { ...allOn, on_auth_creation: false } });
+
+                const res = await api.fetch(endpoint, {
+                    method: 'POST',
+                    token: secret,
+                    body: { provider_config_key: 'unauthenticated', credentials: { type: 'NONE' } }
+                });
+
+                isSuccess(res.json);
+                expect(await getDeliveries(env)).toStrictEqual([]);
+            });
+
+            it('does not create the connection when the delivery cannot be written', async () => {
+                enableFlag();
+                vi.spyOn(webhookDeliveriesService, 'create').mockResolvedValue(Err(new Error('failed_to_create_webhook_deliveries')));
+                const { env, secret } = await seed({ settings: allOn });
+
+                const res = await api.fetch(endpoint, {
+                    method: 'POST',
+                    token: secret,
+                    body: { provider_config_key: 'unauthenticated', credentials: { type: 'NONE' } }
+                });
+
+                expect(res.res.status).toBe(500);
+                expect(await getConnections(env)).toStrictEqual([]);
+                expect(await getDeliveries(env)).toStrictEqual([]);
+            });
+
+            it('sends the webhook of an override from the request and not the one of the creation', async () => {
+                enableFlag();
+                const { env, secret } = await seed({ settings: allOn, provider: 'anrok' });
+                const body = { provider_config_key: 'anrok', connection_id: 'a', credentials: { type: 'API_KEY', apiKey: '123' } } as const;
+
+                isSuccess((await api.fetch(endpoint, { method: 'POST', token: secret, body })).json);
+                isSuccess((await api.fetch(endpoint, { method: 'POST', token: secret, body })).json);
+
+                await vi.waitFor(() => expect(sendAuth).toHaveBeenCalled());
+                expect(vi.mocked(sendAuth).mock.calls.map(([props]) => props.operation)).toStrictEqual(['override']);
+                expect(await getDeliveries(env)).toHaveLength(2);
+            });
+        });
+
+        it('sends the webhook from the request when at-least-once webhooks are off', async () => {
+            const { env, secret } = await seed({ settings: allOn });
+
+            const res = await api.fetch(endpoint, {
+                method: 'POST',
+                token: secret,
+                body: { provider_config_key: 'unauthenticated', credentials: { type: 'NONE' } }
+            });
+
+            isSuccess(res.json);
+            await vi.waitFor(() => expect(sendAuth).toHaveBeenCalled());
+            expect(vi.mocked(sendAuth).mock.calls.map(([props]) => props.operation)).toStrictEqual(['creation']);
+            expect(await getDeliveries(env)).toStrictEqual([]);
         });
     });
 });
