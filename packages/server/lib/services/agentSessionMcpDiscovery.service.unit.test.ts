@@ -1,5 +1,5 @@
-import axios from 'axios';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import axios, { AxiosError, CanceledError } from 'axios';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Ok } from '@nangohq/utils';
 
@@ -11,6 +11,16 @@ import * as remoteMcpService from './remoteMcp.service.js';
 
 import type { RemoteMcpTool } from './remoteMcp.service.js';
 import type { AgentSession, AgentSessionCompiledToolset, AgentSessionResolvedConnections, DBEnvironment, DBTeam } from '@nangohq/types';
+
+const trace = vi.hoisted(() => ({ setTag: vi.fn(), start: vi.fn() }));
+vi.mock('dd-trace', () => ({
+    default: {
+        trace: (name: string, fn: (span: { setTag: typeof trace.setTag }) => unknown) => {
+            trace.start(name);
+            return fn({ setTag: trace.setTag });
+        }
+    }
+}));
 
 const inputSchema = { type: 'object', properties: {} };
 
@@ -142,8 +152,12 @@ describe('withMcpToolsDiscovered', () => {
 describe('public MCP discovery at session creation', () => {
     const annotations = { readOnlyHint: true };
     const tools = ['search', 'preview', 'delete_page'].map((name) => ({ name, inputSchema, annotations }));
-    const response = { data: { jsonrpc: '2.0', id: 1, result: { tools } } };
+    const response = { status: 200, data: { jsonrpc: '2.0', id: 1, result: { tools } } };
     const pending = { status: 'pending', allow: '*', deny: [], pinnedNames: [] } as const;
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+    });
 
     afterEach(() => {
         vi.restoreAllMocks();
@@ -178,9 +192,15 @@ describe('public MCP discovery at session creation', () => {
         expect(compiled['calendar']?.pinned).toMatchObject([{ name: 'search', mcp: { inputSchema, annotations } }]);
         expect(compiled['calendar']?.searchable).toMatchObject([{ name: 'preview' }]);
         expect(compiled['readonly']?.searchable).toMatchObject([{ name: 'preview' }]);
+        vi.advanceTimersByTime(60 * 60_000 - 1);
         await withPublicMcpTools(current);
         expect(post).toHaveBeenCalledTimes(1);
-        vi.advanceTimersByTime(5 * 60_000);
+        expect(trace.start).toHaveBeenCalledExactlyOnceWith('server.agentSession.mcpPublicDiscovery');
+        expect(trace.setTag).toHaveBeenCalledWith('nango.provider', 'google-calendar-mcp');
+        expect(trace.setTag).toHaveBeenCalledWith('nango.outcome', 'available');
+        expect(trace.setTag).toHaveBeenCalledWith('http.status_code', 200);
+        expect(trace.setTag).toHaveBeenCalledWith('nango.tool_count', 3);
+        vi.advanceTimersByTime(1);
         await withPublicMcpTools(current);
         expect(post).toHaveBeenCalledTimes(2);
     });
@@ -189,7 +209,7 @@ describe('public MCP discovery at session creation', () => {
         { provider: 'linear-mcp', listed: tools },
         { provider: 'slack-mcp', listed: [] }
     ])('reports successful public discovery with no visible tools for $provider', async ({ provider, listed }) => {
-        vi.spyOn(axios, 'post').mockResolvedValue({ data: { jsonrpc: '2.0', id: 1, result: { tools: listed } } });
+        vi.spyOn(axios, 'post').mockResolvedValue({ status: 200, data: { jsonrpc: '2.0', id: 1, result: { tools: listed } } });
         const current = session(
             {},
             {
@@ -228,21 +248,42 @@ describe('public MCP discovery at session creation', () => {
         expect(hasPendingMcpServers(after)).toBe(false);
     });
 
-    it('backs off after auth errors and ignores incomplete or invalid responses', async () => {
+    it('caches unsupported responses for six hours and transient failures for five minutes', async () => {
         vi.useFakeTimers();
         const current = session({}, { mail: { provider: 'google-mail-mcp', pinned: [], searchable: [], mcpServer: pending } });
-        const post = vi
-            .spyOn(axios, 'post')
-            .mockRejectedValueOnce(new Error('401'))
-            .mockResolvedValueOnce({ data: { jsonrpc: '2.0', id: 1, result: { tools, nextCursor: 'more' } } })
-            .mockResolvedValueOnce({ data: { jsonrpc: '2.0', id: 1, result: { tools: [{}] } } })
-            .mockResolvedValueOnce(response);
-        for (let i = 0; i < 3; i++) {
+        const post = vi.spyOn(axios, 'post');
+        const checkFailure = async (outcome: string, ttl: number) => {
+            vi.clearAllMocks();
             expect(await withPublicMcpTools(current)).toBe(current.compiledToolset);
+            vi.advanceTimersByTime(ttl - 1);
             expect(await withPublicMcpTools(current)).toBe(current.compiledToolset);
-            expect(post).toHaveBeenCalledTimes(i + 1);
-            vi.advanceTimersByTime(60_000);
+            expect(post).toHaveBeenCalledTimes(1);
+            expect(trace.start).toHaveBeenCalledTimes(1);
+            expect(trace.setTag).toHaveBeenCalledWith('nango.outcome', outcome);
+            vi.advanceTimersByTime(1);
+        };
+
+        for (const status of [401, 403, 404, 405]) {
+            post.mockResolvedValueOnce({ status });
+            await checkFailure('unsupported', 6 * 60 * 60_000);
+            expect(trace.setTag).toHaveBeenCalledWith('http.status_code', status);
         }
+        const fiveMinutes = 5 * 60_000;
+        for (const status of [429, 500, 503]) {
+            post.mockResolvedValueOnce({ status });
+            await checkFailure('http_error', fiveMinutes);
+        }
+        post.mockRejectedValueOnce(new CanceledError('timeout'));
+        await checkFailure('timeout', fiveMinutes);
+        post.mockRejectedValueOnce(new AxiosError('connection reset'));
+        await checkFailure('network_error', fiveMinutes);
+        post.mockResolvedValueOnce({ status: 200, data: { jsonrpc: '2.0', id: 1, error: { code: -32601 } } });
+        await checkFailure('rpc_error', fiveMinutes);
+        post.mockResolvedValueOnce({ status: 200, data: { jsonrpc: '2.0', id: 1, result: { tools, nextCursor: 'more' } } });
+        await checkFailure('paginated', fiveMinutes);
+        post.mockResolvedValueOnce({ status: 200, data: { jsonrpc: '2.0', id: 1, result: { tools: [{}] } } });
+        await checkFailure('invalid_response', fiveMinutes);
+        post.mockResolvedValueOnce(response);
         expect((await withPublicMcpTools(current))['mail']?.searchable).toHaveLength(3);
     });
 
