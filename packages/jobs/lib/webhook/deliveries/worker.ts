@@ -79,6 +79,7 @@ export class WebhookDeliveryWorker {
         }
 
         for (const row of claimed.value) {
+            metrics.duration(metrics.Types.WEBHOOK_DELIVERY_LAG_MS, row.lag_ms, { type: 'auth', operation: EVENTS[row.event_type].operation });
             this.inFlightCountByEnv.set(row.environment_id, (this.inFlightCountByEnv.get(row.environment_id) ?? 0) + 1);
             const delivery = this.deliver(row)
                 .catch(async (err: unknown) => {
