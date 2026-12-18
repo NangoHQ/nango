@@ -34000,6 +34000,35 @@ ntfy:
             example: tk_q7m2*********************x8kd
             doc_section: '#step-2-create-an-access-token'
 
+nuvemshop:
+    display_name: Nuvemshop (Tiendanube)
+    categories:
+        - e-commerce
+    auth_mode: OAUTH2
+    authorization_url: https://www.tiendanube.com/apps/${connectionConfig.app_id}/authorize
+    token_url: https://www.tiendanube.com/apps/authorize/token
+    body_format: json
+    disable_pkce: true
+    token_params:
+        grant_type: authorization_code
+    token_response_metadata:
+        - user_id
+    proxy:
+        base_url: https://api.tiendanube.com
+        headers:
+            authentication: bearer ${accessToken}
+            user-agent: Nango/1.0 (+https://nango.dev; support@nango.dev)
+    docs: https://nango.dev/docs/api-integrations/nuvemshop
+    docs_connect: https://nango.dev/docs/api-integrations/nuvemshop/connect
+    connection_config:
+        app_id:
+            type: string
+            title: Nuvemshop / Tiendanube App ID
+            description: The numeric App ID (Client ID) of your Nuvemshop / Tiendanube OAuth application
+            pattern: '^[0-9]+$'
+            example: '12345'
+            doc_section: '#step-1-finding-your-nuvemshop-app-id'
+
 numverify:
     display_name: Numverify
     categories:
