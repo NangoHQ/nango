@@ -45,7 +45,7 @@ describe('Connection service integration tests', () => {
             const config = await createConfigSeed(env, `capped-${Math.random().toString(36).slice(2, 10)}`, 'unauthenticated');
 
             await expect(
-                connectionService.upsertUnauthConnection({
+                connectionService.upsertUnauthConnection(db.knex, {
                     connectionId: 'new-connection',
                     providerConfigKey: config.unique_key,
                     environment: env
@@ -67,7 +67,7 @@ describe('Connection service integration tests', () => {
             const existing = await createConnectionSeed({ env, provider: config.unique_key, connectionId: 'existing-connection' });
             await db.knex('plans').where({ id: plan.id }).update({ connections_max: 1 });
 
-            const [updated] = await connectionService.upsertConnection({
+            const [updated] = await connectionService.upsertConnection(db.knex, {
                 connectionId: existing.connection_id,
                 providerConfigKey: config.unique_key,
                 environmentId: env.id,
@@ -84,7 +84,7 @@ describe('Connection service integration tests', () => {
 
             const attempts = await Promise.allSettled(
                 Array.from({ length: 5 }, (_, index) =>
-                    connectionService.upsertUnauthConnection({
+                    connectionService.upsertUnauthConnection(db.knex, {
                         connectionId: `concurrent-connection-${index}`,
                         providerConfigKey: config.unique_key,
                         environment: env
@@ -109,7 +109,7 @@ describe('Connection service integration tests', () => {
                 await continueCapCheck.promise;
             });
 
-            const connectionCreation = connectionService.upsertUnauthConnection({
+            const connectionCreation = connectionService.upsertUnauthConnection(db.knex, {
                 connectionId: 'uncapped-connection',
                 providerConfigKey: config.unique_key,
                 environment: env
@@ -133,7 +133,7 @@ describe('Connection service integration tests', () => {
             const env = await createEnvironmentSeed();
             const config = await createConfigSeed(env, `unauth-md-${Math.random().toString(36).slice(2, 10)}`, 'unauthenticated');
             const connectionId = `conn-md-${Math.random().toString(36).slice(2, 10)}`;
-            const [created] = await connectionService.upsertUnauthConnection({
+            const [created] = await connectionService.upsertUnauthConnection(db.knex, {
                 connectionId,
                 providerConfigKey: config.unique_key,
                 metadata: { v: 'before' },
@@ -147,7 +147,7 @@ describe('Connection service integration tests', () => {
                 return existing;
             });
             try {
-                await connectionService.upsertUnauthConnection({ connectionId, providerConfigKey: config.unique_key, environment: env });
+                await connectionService.upsertUnauthConnection(db.knex, { connectionId, providerConfigKey: config.unique_key, environment: env });
             } finally {
                 spy.mockRestore();
             }
@@ -250,7 +250,7 @@ describe('Connection service integration tests', () => {
             const connectionId = `conn-md-${Math.random().toString(36).slice(2, 10)}`;
             const credentials = { type: 'API_KEY' as const, apiKey: 'sk-test-import-key' };
 
-            await connectionService.upsertAuthConnection({
+            await connectionService.upsertAuthConnection(db.knex, {
                 connectionId,
                 providerConfigKey: config.unique_key,
                 credentials,
@@ -265,7 +265,7 @@ describe('Connection service integration tests', () => {
             expect(first.response!.metadata).toEqual({ restletEndpoint: 'https://example.com/rest' });
             expect((first.response!.connection_config as Record<string, string>)['onlyInConfig']).toBe('config-value');
 
-            await connectionService.upsertAuthConnection({
+            await connectionService.upsertAuthConnection(db.knex, {
                 connectionId,
                 providerConfigKey: config.unique_key,
                 credentials,
@@ -289,7 +289,7 @@ describe('Connection service integration tests', () => {
             const connectionId = `conn-md-${Math.random().toString(36).slice(2, 10)}`;
             const credentials = { type: 'API_KEY' as const, apiKey: 'sk-test-import-key' };
 
-            const [created] = await connectionService.upsertAuthConnection({
+            const [created] = await connectionService.upsertAuthConnection(db.knex, {
                 connectionId,
                 providerConfigKey: config.unique_key,
                 credentials,
@@ -299,7 +299,7 @@ describe('Connection service integration tests', () => {
             });
             await connectionService.replaceMetadata([created!.connection.id], { customer: 'updated' }, db.knex);
 
-            await connectionService.upsertAuthConnection({
+            await connectionService.upsertAuthConnection(db.knex, {
                 connectionId,
                 providerConfigKey: config.unique_key,
                 credentials: { ...credentials, apiKey: 'sk-test-rotated' },

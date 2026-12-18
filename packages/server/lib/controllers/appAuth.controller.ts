@@ -187,8 +187,7 @@ class AppAuthController {
                 auth_mode: 'APP',
                 endUser: connectSession?.connectSession.endUser ?? undefined
             });
-            const [updatedConnection] = await connectionService.upsertConnection({
-                onCreated: queueCreatedWebhook,
+            const upsertParams: Parameters<typeof connectionService.upsertConnection>[1] = {
                 connectionId,
                 providerConfigKey,
                 parsedRawCredentials,
@@ -196,6 +195,11 @@ class AppAuthController {
                 webhookUrlOverride: resolvedWebhookUrlOverride,
                 environmentId: environment.id,
                 tags
+            };
+            const [updatedConnection] = await db.knex.transaction(async (trx) => {
+                const upserted = await connectionService.upsertConnection(trx, upsertParams);
+                await queueCreatedWebhook?.(trx, upserted);
+                return upserted;
             });
             if (!updatedConnection) {
                 void logCtx.error('Failed to create connection');

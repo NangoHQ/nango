@@ -211,19 +211,22 @@ export const postPublicConnection = asyncWrapperWithEnvironment<PostPublicConnec
         case 'OAUTH2':
         case 'OAUTH2_CC':
         case 'OAUTH1': {
+            const upsertParams: Parameters<typeof connectionService.importOAuthConnection>[1] = {
+                connectionId,
+                providerConfigKey: body.provider_config_key,
+                metadata: body.metadata || {},
+                environment,
+                connectionConfig: body.connection_config || {},
+                webhookUrlOverride,
+                parsedRawCredentials: { ...body.credentials, raw: body.credentials },
+                tags: mergedTags
+            };
             const creation = await handleConnectionCreation(
                 res,
-                connectionService.importOAuthConnection({
-                    onCreated: queueCreatedWebhook,
-                    connectionId,
-                    providerConfigKey: body.provider_config_key,
-                    metadata: body.metadata || {},
-                    environment,
-                    connectionConfig: body.connection_config || {},
-                    webhookUrlOverride,
-                    parsedRawCredentials: { ...body.credentials, raw: body.credentials },
-                    connectionCreatedHook: connCreatedHook,
-                    tags: mergedTags
+                db.knex.transaction(async (trx) => {
+                    const upserted = await connectionService.importOAuthConnection(trx, upsertParams);
+                    await queueCreatedWebhook?.(trx, upserted);
+                    return upserted;
                 })
             );
             if (!creation) {
@@ -232,6 +235,7 @@ export const postPublicConnection = asyncWrapperWithEnvironment<PostPublicConnec
             const [imported] = creation;
 
             if (imported) {
+                connCreatedHook(imported);
                 updatedConnection = imported;
             }
 
@@ -259,19 +263,22 @@ export const postPublicConnection = asyncWrapperWithEnvironment<PostPublicConnec
                 return;
             }
 
+            const upsertParams: Parameters<typeof connectionService.importApiAuthConnection>[1] = {
+                connectionId,
+                providerConfigKey: body.provider_config_key,
+                metadata: body.metadata || {},
+                environment,
+                credentials: body.credentials,
+                connectionConfig,
+                webhookUrlOverride,
+                tags: mergedTags
+            };
             const creation = await handleConnectionCreation(
                 res,
-                connectionService.importApiAuthConnection({
-                    onCreated: queueCreatedWebhook,
-                    connectionId,
-                    providerConfigKey: body.provider_config_key,
-                    metadata: body.metadata || {},
-                    environment,
-                    credentials: body.credentials,
-                    connectionConfig,
-                    webhookUrlOverride,
-                    connectionCreatedHook: connCreatedHook,
-                    tags: mergedTags
+                db.knex.transaction(async (trx) => {
+                    const upserted = await connectionService.importApiAuthConnection(trx, upsertParams);
+                    await queueCreatedWebhook?.(trx, upserted);
+                    return upserted;
                 })
             );
             if (!creation) {
@@ -280,6 +287,7 @@ export const postPublicConnection = asyncWrapperWithEnvironment<PostPublicConnec
             const [imported] = creation;
 
             if (imported) {
+                connCreatedHook(imported);
                 updatedConnection = imported;
             }
             break;
@@ -322,19 +330,23 @@ export const postPublicConnection = asyncWrapperWithEnvironment<PostPublicConnec
                 return;
             }
 
+            const upsertParams: Parameters<typeof connectionService.upsertConnection>[1] = {
+                connectionId,
+                providerConfigKey: body.provider_config_key,
+                parsedRawCredentials: credentialsRes.value,
+                // Webhook lookup and dispatch of connection-level apps rely on these
+                connectionConfig: configOverride ? { ...body.connection_config, ...connectionConfig } : body.connection_config || {},
+                webhookUrlOverride,
+                environmentId: environment.id,
+                metadata: body.metadata || {},
+                tags: mergedTags
+            };
             const creation = await handleConnectionCreation(
                 res,
-                connectionService.upsertConnection({
-                    onCreated: queueCreatedWebhook,
-                    connectionId,
-                    providerConfigKey: body.provider_config_key,
-                    parsedRawCredentials: credentialsRes.value,
-                    // Webhook lookup and dispatch of connection-level apps rely on these
-                    connectionConfig: configOverride ? { ...body.connection_config, ...connectionConfig } : body.connection_config || {},
-                    webhookUrlOverride,
-                    environmentId: environment.id,
-                    metadata: body.metadata || {},
-                    tags: mergedTags
+                db.knex.transaction(async (trx) => {
+                    const upserted = await connectionService.upsertConnection(trx, upsertParams);
+                    await queueCreatedWebhook?.(trx, upserted);
+                    return upserted;
                 })
             );
             if (!creation) {
@@ -370,18 +382,22 @@ export const postPublicConnection = asyncWrapperWithEnvironment<PostPublicConnec
                 return;
             }
 
+            const upsertParams: Parameters<typeof connectionService.upsertConnection>[1] = {
+                connectionId,
+                providerConfigKey: body.provider_config_key,
+                parsedRawCredentials: credentialsRes.value,
+                connectionConfig: body.connection_config || {},
+                webhookUrlOverride,
+                environmentId: environment.id,
+                metadata: body.metadata || {},
+                tags: mergedTags
+            };
             const creation = await handleConnectionCreation(
                 res,
-                connectionService.upsertConnection({
-                    onCreated: queueCreatedWebhook,
-                    connectionId,
-                    providerConfigKey: body.provider_config_key,
-                    parsedRawCredentials: credentialsRes.value,
-                    connectionConfig: body.connection_config || {},
-                    webhookUrlOverride,
-                    environmentId: environment.id,
-                    metadata: body.metadata || {},
-                    tags: mergedTags
+                db.knex.transaction(async (trx) => {
+                    const upserted = await connectionService.upsertConnection(trx, upsertParams);
+                    await queueCreatedWebhook?.(trx, upserted);
+                    return upserted;
                 })
             );
             if (!creation) {
@@ -425,23 +441,27 @@ export const postPublicConnection = asyncWrapperWithEnvironment<PostPublicConnec
                 return;
             }
 
+            const upsertParams: Parameters<typeof connectionService.upsertAuthConnection>[1] = {
+                connectionId,
+                providerConfigKey: body.provider_config_key,
+                credentials: body.credentials,
+                connectionConfig: {
+                    ...body.connection_config,
+                    oauth_client_id: integration.oauth_client_id,
+                    oauth_client_secret: integration.oauth_client_secret
+                },
+                webhookUrlOverride,
+                metadata: body.metadata || {},
+                config: integration,
+                environment,
+                tags: mergedTags
+            };
             const creation = await handleConnectionCreation(
                 res,
-                connectionService.upsertAuthConnection({
-                    onCreated: queueCreatedWebhook,
-                    connectionId,
-                    providerConfigKey: body.provider_config_key,
-                    credentials: body.credentials,
-                    connectionConfig: {
-                        ...body.connection_config,
-                        oauth_client_id: integration.oauth_client_id,
-                        oauth_client_secret: integration.oauth_client_secret
-                    },
-                    webhookUrlOverride,
-                    metadata: body.metadata || {},
-                    config: integration,
-                    environment,
-                    tags: mergedTags
+                db.knex.transaction(async (trx) => {
+                    const upserted = await connectionService.upsertAuthConnection(trx, upsertParams);
+                    await queueCreatedWebhook?.(trx, upserted);
+                    return upserted;
                 })
             );
             if (!creation) {
@@ -456,17 +476,21 @@ export const postPublicConnection = asyncWrapperWithEnvironment<PostPublicConnec
             break;
         }
         case 'NONE': {
+            const upsertParams: Parameters<typeof connectionService.upsertUnauthConnection>[1] = {
+                connectionId,
+                providerConfigKey: body.provider_config_key,
+                environment,
+                metadata: body.metadata || {},
+                connectionConfig: body.connection_config || {},
+                webhookUrlOverride,
+                tags: mergedTags
+            };
             const creation = await handleConnectionCreation(
                 res,
-                connectionService.upsertUnauthConnection({
-                    onCreated: queueCreatedWebhook,
-                    connectionId,
-                    providerConfigKey: body.provider_config_key,
-                    environment,
-                    metadata: body.metadata || {},
-                    connectionConfig: body.connection_config || {},
-                    webhookUrlOverride,
-                    tags: mergedTags
+                db.knex.transaction(async (trx) => {
+                    const upserted = await connectionService.upsertUnauthConnection(trx, upsertParams);
+                    await queueCreatedWebhook?.(trx, upserted);
+                    return upserted;
                 })
             );
             if (!creation) {

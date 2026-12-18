@@ -177,8 +177,7 @@ export const postPublicBasicAuthorization = asyncWrapperWithEnvironment<PostPubl
             auth_mode: 'BASIC',
             endUser: res.locals.endUser
         });
-        const [updatedConnection] = await connectionService.upsertAuthConnection({
-            onCreated: queueCreatedWebhook,
+        const upsertParams: Parameters<typeof connectionService.upsertAuthConnection>[1] = {
             connectionId,
             providerConfigKey,
             credentials,
@@ -188,6 +187,11 @@ export const postPublicBasicAuthorization = asyncWrapperWithEnvironment<PostPubl
             config,
             environment,
             tags: connectSession?.tags
+        };
+        const [updatedConnection] = await db.knex.transaction(async (trx) => {
+            const upserted = await connectionService.upsertAuthConnection(trx, upsertParams);
+            await queueCreatedWebhook?.(trx, upserted);
+            return upserted;
         });
         if (!updatedConnection) {
             res.status(500).send({ error: { code: 'server_error', message: 'failed to create connection' } });

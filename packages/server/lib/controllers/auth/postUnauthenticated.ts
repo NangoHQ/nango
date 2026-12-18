@@ -133,14 +133,18 @@ export const postPublicUnauthenticated = asyncWrapperWithEnvironment<PostPublicU
             auth_mode: 'NONE',
             endUser: res.locals.endUser
         });
-        const [updatedConnection] = await connectionService.upsertUnauthConnection({
-            onCreated: queueCreatedWebhook,
+        const upsertParams: Parameters<typeof connectionService.upsertUnauthConnection>[1] = {
             connectionId,
             providerConfigKey,
             connectionConfig,
             webhookUrlOverride,
             environment,
             tags: connectSession?.tags
+        };
+        const [updatedConnection] = await db.knex.transaction(async (trx) => {
+            const upserted = await connectionService.upsertUnauthConnection(trx, upsertParams);
+            await queueCreatedWebhook?.(trx, upserted);
+            return upserted;
         });
 
         if (!updatedConnection) {

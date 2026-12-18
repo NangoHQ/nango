@@ -30,12 +30,13 @@ import postConnection from './connection/post-connection.js';
 
 import type { Knex } from '@nangohq/database';
 import type { LogContext, LogContextGetter, LogContextStateless } from '@nangohq/logs';
-import type { Config, OnConnectionCreated } from '@nangohq/shared';
+import type { Config } from '@nangohq/shared';
 import type {
     ApiKeyCredentials,
     ApplicationConstructedProxyConfiguration,
     BasicApiCredentials,
     ConnectionConfig,
+    ConnectionUpsertResponse,
     DBConnection,
     DBConnectionDecrypted,
     DBEnvironment,
@@ -218,8 +219,9 @@ export const connectionCreationFailed = async (
 };
 
 /**
- * Returns what writes the "connection created" webhook in the same transaction that creates the connection,
- * or nothing when at-least-once webhooks are off for the account. The delivery is offloaded to a worker.
+ * Returns what writes the "connection created" webhook, to be called in the transaction that upserts the connection,
+ * or nothing when at-least-once webhooks are off for the account. It writes nothing when the connection already existed.
+ * The delivery is offloaded to a worker.
  */
 export const prepareConnectionCreatedWebhook = async ({
     account,
@@ -230,7 +232,7 @@ export const prepareConnectionCreatedWebhook = async ({
 }: Pick<RecentlyCreatedConnection, 'environment' | 'auth_mode' | 'endUser'> & {
     account: DBTeam;
     providerConfig: IntegrationConfig;
-}): Promise<OnConnectionCreated | undefined> => {
+}): Promise<((trx: Knex, upserted: (ConnectionUpsertResponse | undefined)[]) => Promise<void>) | undefined> => {
     if (!(await getFlags().isAtLeastOnceWebhooksEnabled(account.uuid))) {
         return;
     }
@@ -238,10 +240,11 @@ export const prepareConnectionCreatedWebhook = async ({
     // Read before the transaction to keep it short. A change of the settings made in between is not seen.
     const webhookSettings = await externalWebhookService.get(environment.id);
 
-    return async (trx, { connection }) => {
-        if (!webhookSettings) {
+    return async (trx, [upserted]) => {
+        if (!webhookSettings || upserted?.operation !== 'creation') {
             return;
         }
+        const { connection } = upserted;
 
         const targets = getAuthDeliveryTargets({ webhookSettings, webhookUrlOverride: connection.webhook_url_override, operation: 'creation' });
         if (targets.length === 0) {

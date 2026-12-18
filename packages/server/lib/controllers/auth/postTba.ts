@@ -207,8 +207,7 @@ export const postPublicTbaAuthorization = asyncWrapperWithEnvironment<PostPublic
             auth_mode: 'TBA',
             endUser: res.locals.endUser
         });
-        const [updatedConnection] = await connectionService.upsertAuthConnection({
-            onCreated: queueCreatedWebhook,
+        const upsertParams: Parameters<typeof connectionService.upsertAuthConnection>[1] = {
             connectionId,
             providerConfigKey,
             credentials: tbaCredentials,
@@ -222,6 +221,11 @@ export const postPublicTbaAuthorization = asyncWrapperWithEnvironment<PostPublic
             config,
             environment,
             tags: connectSession?.tags
+        };
+        const [updatedConnection] = await db.knex.transaction(async (trx) => {
+            const upserted = await connectionService.upsertAuthConnection(trx, upsertParams);
+            await queueCreatedWebhook?.(trx, upserted);
+            return upserted;
         });
         if (!updatedConnection) {
             res.status(500).send({ error: { code: 'server_error', message: 'failed to create connection' } });

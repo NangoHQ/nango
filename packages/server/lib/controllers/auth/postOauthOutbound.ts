@@ -149,8 +149,7 @@ export const postPublicOauthOutboundAuthorization = asyncWrapperWithEnvironment<
             auth_mode: 'OAUTH2',
             endUser: res.locals.endUser
         });
-        const [updatedConnection] = await connectionService.upsertConnection({
-            onCreated: queueCreatedWebhook,
+        const upsertParams: Parameters<typeof connectionService.upsertConnection>[1] = {
             connectionId,
             providerConfigKey,
             parsedRawCredentials: { type: 'OAUTH2' } as any,
@@ -158,6 +157,11 @@ export const postPublicOauthOutboundAuthorization = asyncWrapperWithEnvironment<
             webhookUrlOverride,
             environmentId: environment.id,
             tags: connectSession?.tags
+        };
+        const [updatedConnection] = await db.knex.transaction(async (trx) => {
+            const upserted = await connectionService.upsertConnection(trx, upsertParams);
+            await queueCreatedWebhook?.(trx, upserted);
+            return upserted;
         });
 
         if (!updatedConnection) {
