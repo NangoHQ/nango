@@ -1,10 +1,13 @@
 import { Err, Ok } from '@nangohq/utils';
 
+import type { Knex } from '@nangohq/database';
 import type { DBWebhookDelivery } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
-import type { Knex } from 'knex';
 
 const TABLE = 'webhook_deliveries';
+
+/** A claimed row with the names used to log it. `environment_name` is null when the environment is deleted. */
+export type ClaimedWebhookDelivery = DBWebhookDelivery & ({ environment_name: string; account_name: string } | { environment_name: null; account_name: null });
 
 /**
  * The claim counts the attempt and sets the time of the next retry, as if the attempt had already failed,
@@ -13,15 +16,16 @@ const TABLE = 'webhook_deliveries';
 export async function claim(
     db: Knex,
     { remainingByEnv, envMaxConcurrency, limit }: { remainingByEnv: Map<number, number>; envMaxConcurrency: number; limit: number }
-): Promise<Result<DBWebhookDelivery[]>> {
+): Promise<Result<ClaimedWebhookDelivery[]>> {
     try {
-        const res = await db.raw<{ rows: DBWebhookDelivery[] }>(
+        const res = await db.raw<{ rows: ClaimedWebhookDelivery[] }>(
             `WITH in_flight AS (
                 -- 1. The environments the caller is already sending for, with how many more rows each can take
                 SELECT * FROM unnest(CAST(:environmentIds AS int[]), CAST(:remaining AS int[])) AS t(environment_id, remaining)
             ), envs AS (
                 -- 2. The environments with due rows that can take more, the one with the oldest due row first.
-                --    An environment the caller is not sending for can take the full cap
+                --    An environment the caller is not sending for can take the full cap.
+                --    No more environments than rows to claim, since each gets at least one
                 SELECT d.environment_id, COALESCE(f.remaining, :envMaxConcurrency) AS remaining
                 FROM ${TABLE} d
                 LEFT JOIN in_flight f ON f.environment_id = d.environment_id
@@ -29,29 +33,42 @@ export async function claim(
                   AND COALESCE(f.remaining, :envMaxConcurrency) > 0
                 GROUP BY d.environment_id, f.remaining
                 ORDER BY min(d.next_attempt_at)
-            ), picked AS (
-                -- 3. For each of them its oldest due rows, as many as it can take, skipping the rows another pod is claiming
-                SELECT d.id
+                LIMIT :limit
+            ), candidates AS (
+                -- 3. For each of them its oldest due rows, as many as it can take, skipping the rows another pod is claiming.
+                --    Each row gets its position among the rows of its environment
+                SELECT e.environment_id, d.id, d.next_attempt_at, d.position
                 FROM envs e
                 CROSS JOIN LATERAL (
-                    SELECT id
-                    FROM ${TABLE}
-                    WHERE environment_id = e.environment_id AND next_attempt_at <= now()
-                    ORDER BY next_attempt_at
-                    LIMIT e.remaining
-                    FOR UPDATE SKIP LOCKED
+                    SELECT due.id, due.next_attempt_at, row_number() OVER (ORDER BY due.next_attempt_at) AS position
+                    FROM (
+                        SELECT id, next_attempt_at
+                        FROM ${TABLE}
+                        WHERE environment_id = e.environment_id AND next_attempt_at <= now()
+                        ORDER BY next_attempt_at
+                        LIMIT e.remaining
+                        FOR UPDATE SKIP LOCKED
+                    ) due
                 ) d
+            ), picked AS (
+                -- 4. The first row of every environment, then the second of every environment, and so on,
+                --    so that one environment cannot take all the rows of a claim
+                SELECT id, environment_id
+                FROM candidates
+                ORDER BY position, next_attempt_at
                 LIMIT :limit
             )
-            -- 4. Count the attempt and set the next retry. The delay doubles from 1 minute up to 1 hour, plus up to 10% of jitter
+            -- 5. Count the attempt and set the next retry. The delay doubles from 1 minute up to 1 hour, plus up to 10% of jitter
             UPDATE ${TABLE} w
             SET state = 'sending',
                 attempts = w.attempts + 1,
                 next_attempt_at = now() + LEAST(interval '1 minute' * power(2, w.attempts), interval '1 hour') * (1 + random() * 0.1),
                 updated_at = now()
             FROM picked
+            LEFT JOIN _nango_environments e ON e.id = picked.environment_id AND e.deleted = false
+            LEFT JOIN _nango_accounts a ON a.id = e.account_id
             WHERE w.id = picked.id
-            RETURNING w.*`,
+            RETURNING w.*, e.name AS environment_name, a.name AS account_name`,
             { environmentIds: [...remainingByEnv.keys()], remaining: [...remainingByEnv.values()], envMaxConcurrency, limit }
         );
         return Ok(res.rows);
@@ -99,20 +116,5 @@ export async function getQueueStats(db: Knex): Promise<Result<{ total: number; o
         return Ok({ total: res.rows[0]?.total ?? 0, oldestDueSeconds: res.rows[0]?.oldest_due_seconds ?? 0 });
     } catch (err) {
         return Err(new Error('failed_to_get_webhook_deliveries_queue_stats', { cause: err }));
-    }
-}
-
-/** Null when the environment is deleted. */
-export async function getEnvironment(db: Knex, { environmentId }: { environmentId: number }): Promise<Result<{ name: string; accountName: string } | null>> {
-    try {
-        const row = await db
-            .from('_nango_environments as e')
-            .join('_nango_accounts as a', 'a.id', 'e.account_id')
-            .where({ 'e.id': environmentId, 'e.deleted': false })
-            .select<{ name: string; accountName: string }>('e.name', 'a.name as accountName')
-            .first();
-        return Ok(row ?? null);
-    } catch (err) {
-        return Err(new Error('failed_to_get_webhook_delivery_environment', { cause: err }));
     }
 }
