@@ -1494,12 +1494,12 @@ describe('buildProxyURL', () => {
     });
 
     describe('zoho-desk regional base URL', () => {
-        const zohoDeskProxy = () => {
+        const zohoDeskProxy = (endpoint = '/test') => {
             const provider = getProvider('zoho-desk');
             if (!provider) {
                 throw new Error('unknown provider zoho-desk');
             }
-            return getDefaultProxy({ endpoint: '/test', provider });
+            return getDefaultProxy({ endpoint, provider });
         };
         const zohoConnection = (connection_config: Record<string, string>) =>
             getTestConnection({
@@ -1527,6 +1527,22 @@ describe('buildProxyURL', () => {
             const url = buildProxyURL({ config: zohoDeskProxy(), connection: zohoConnection({}) });
 
             expect(url).toBe('https://desk.zoho.com/api/test');
+        });
+
+        it.each([
+            ['com', 'https://desk.zoho.com/api/v1/tickets?limit=10', 'https://desk.zoho.com/api/v1/tickets?limit=10'],
+            ['eu', 'https://desk.zoho.eu/api/v1/tickets', 'https://desk.zoho.eu/api/v1/tickets'],
+            ['ca', 'https://desk.zohocloud.ca/api/v1/tickets', 'https://desk.zohocloud.ca/api/v1/tickets']
+        ])('does not duplicate the regional base when the endpoint is absolute (extension %s)', (extension, endpoint, expected) => {
+            const url = buildProxyURL({ config: zohoDeskProxy(endpoint), connection: zohoConnection({ extension }) });
+
+            expect(url).toBe(expected);
+        });
+
+        it('does not strip a resolved base that only shares a prefix with the endpoint host', () => {
+            const url = buildProxyURL({ config: zohoDeskProxy('https://desk.zoho.com/apix/v1'), connection: zohoConnection({ extension: 'com' }) });
+
+            expect(url).toBe('https://desk.zoho.com/api/https://desk.zoho.com/apix/v1');
         });
 
         it('leaves www.zohoapis.ca untouched for Canadian Zoho connections', () => {

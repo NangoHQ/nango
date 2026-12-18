@@ -436,6 +436,22 @@ function applyProxyHostOverrides(base: string): string {
 }
 
 /**
+ * Strip the base from an absolute endpoint that starts with it, so it isn't duplicated.
+ * Only strips at a real boundary — end of string, or the next char is a path/query/fragment delimiter — so a
+ * different host that merely shares the prefix (e.g. https://api.example.com.evil.com) isn't wrongly rewritten.
+ */
+function stripBasePrefix(endpoint: string, base: string): string {
+    if (!endpoint.startsWith(base)) {
+        return endpoint;
+    }
+    const rest = endpoint.slice(base.length);
+    if (rest === '' || rest[0] === '/' || rest[0] === '?' || rest[0] === '#') {
+        return rest.replace(/^\/+/, '');
+    }
+    return endpoint;
+}
+
+/**
  * Construct URL
  */
 export function buildProxyURL({
@@ -475,13 +491,9 @@ export function buildProxyURL({
     let normalizedEndpoint = apiEndpoint.replace(/^\/+/, '');
 
     // If the endpoint is absolute and starts with the effective base, strip the base to avoid duplicating it.
-    // Only strip at a real boundary — end of string, or the next char is a path/query/fragment delimiter — so a
-    // different host that merely shares the prefix (e.g. https://api.example.com.evil.com) isn't wrongly rewritten.
-    if (normalizedBase && !normalizedBase.includes('${') && normalizedEndpoint.startsWith(normalizedBase)) {
-        const rest = normalizedEndpoint.slice(normalizedBase.length);
-        if (rest === '' || rest[0] === '/' || rest[0] === '?' || rest[0] === '#') {
-            normalizedEndpoint = rest.replace(/^\/+/, '');
-        }
+    // A templated base (e.g. https://desk.zoho.${connectionConfig.extension}/api) can only be matched once it's resolved, below.
+    if (normalizedBase && !normalizedBase.includes('${')) {
+        normalizedEndpoint = stripBasePrefix(normalizedEndpoint, normalizedBase);
     }
 
     const baseFormatted = interpolateProxyUrlParts(normalizedBase);
@@ -497,7 +509,10 @@ export function buildProxyURL({
             ? interpolateProxyTemplate(baseFormatted, replacers, config, connection, 'caller_base_url_override', tracking)
             : applyProxyHostOverrides(interpolateIfNeeded(baseFormatted, replacers))
         : '';
-    const resolvedEndpoint = endpointFormatted ? interpolateProxyTemplate(endpointFormatted, replacers, config, connection, 'caller_endpoint', tracking) : '';
+    let resolvedEndpoint = endpointFormatted ? interpolateProxyTemplate(endpointFormatted, replacers, config, connection, 'caller_endpoint', tracking) : '';
+    if (resolvedBase && normalizedBase?.includes('${')) {
+        resolvedEndpoint = stripBasePrefix(resolvedEndpoint, resolvedBase);
+    }
     const fullEndpoint = [resolvedBase, resolvedEndpoint].filter(Boolean).join('/');
 
     let url = new URL(fullEndpoint);
