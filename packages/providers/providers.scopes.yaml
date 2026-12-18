@@ -4372,13 +4372,14 @@ google-chat:
     - openid
     - profile
 
-# source: https://developers.google.com/workspace/chat/api/guides/configure-mcp-server (Chat MCP server scopes)
+# source: https://developers.google.com/workspace/chat/api/guides/configure-mcp-server (Chat MCP server scopes; chat.spaces is only needed for create_conversation with historyOn)
 google-chat-mcp:
     - https://www.googleapis.com/auth/chat.memberships
     - https://www.googleapis.com/auth/chat.memberships.readonly
     - https://www.googleapis.com/auth/chat.messages.create
     - https://www.googleapis.com/auth/chat.messages.reactions.create
     - https://www.googleapis.com/auth/chat.messages.readonly
+    - https://www.googleapis.com/auth/chat.spaces
     - https://www.googleapis.com/auth/chat.spaces.create
     - https://www.googleapis.com/auth/chat.spaces.readonly
     - https://www.googleapis.com/auth/chat.users.readstate

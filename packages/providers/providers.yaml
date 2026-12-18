@@ -23065,10 +23065,6 @@ google-contacts-mcp:
         - mcp
     alias: google
     mcp_endpoint: /v1
-    default_scopes:
-        - https://www.googleapis.com/auth/directory.readonly
-        - https://www.googleapis.com/auth/userinfo.profile
-        - https://www.googleapis.com/auth/contacts.readonly
     proxy:
         base_url: https://people.googleapis.com/mcp
         headers:
@@ -23093,16 +23089,6 @@ google-chat-mcp:
         - mcp
     alias: google
     mcp_endpoint: /v1
-    default_scopes:
-        - https://www.googleapis.com/auth/chat.spaces.readonly
-        - https://www.googleapis.com/auth/chat.memberships.readonly
-        - https://www.googleapis.com/auth/chat.messages.readonly
-        - https://www.googleapis.com/auth/chat.messages.create
-        - https://www.googleapis.com/auth/chat.users.readstate
-        - https://www.googleapis.com/auth/chat.users.spacesettings
-        - https://www.googleapis.com/auth/chat.memberships
-        - https://www.googleapis.com/auth/chat.messages.reactions.create
-        - https://www.googleapis.com/auth/chat.spaces.create
     proxy:
         base_url: https://chatmcp.googleapis.com/mcp
         headers:
@@ -23127,11 +23113,6 @@ google-docs-mcp:
         - mcp
     alias: google
     mcp_endpoint: /v1
-    default_scopes:
-        - https://www.googleapis.com/auth/drive.readonly
-        - https://www.googleapis.com/auth/drive.file
-        - https://www.googleapis.com/auth/documents.readonly
-        - https://www.googleapis.com/auth/documents
     proxy:
         base_url: https://docsmcp.googleapis.com/mcp
         headers:
@@ -23218,11 +23199,6 @@ google-sheet-mcp:
         - mcp
     alias: google
     mcp_endpoint: /v1
-    default_scopes:
-        - https://www.googleapis.com/auth/drive.readonly
-        - https://www.googleapis.com/auth/drive.file
-        - https://www.googleapis.com/auth/spreadsheets.readonly
-        - https://www.googleapis.com/auth/spreadsheets
     proxy:
         base_url: https://sheetsmcp.googleapis.com/mcp
         headers:
@@ -23248,11 +23224,6 @@ google-slides-mcp:
         - mcp
     alias: google
     mcp_endpoint: /v1
-    default_scopes:
-        - https://www.googleapis.com/auth/drive.readonly
-        - https://www.googleapis.com/auth/drive.file
-        - https://www.googleapis.com/auth/presentations.readonly
-        - https://www.googleapis.com/auth/presentations
     proxy:
         base_url: https://slidesmcp.googleapis.com/mcp
         headers:
@@ -23280,9 +23251,6 @@ google-drive-mcp:
         - mcp
     alias: google
     mcp_endpoint: /v1
-    default_scopes:
-        - https://www.googleapis.com/auth/drive.readonly
-        - https://www.googleapis.com/auth/drive.file
     proxy:
         base_url: https://drivemcp.googleapis.com/mcp
         headers:
@@ -23328,9 +23296,6 @@ google-tasks-mcp:
         - mcp
     alias: google
     mcp_endpoint: /v1
-    default_scopes:
-        - https://www.googleapis.com/auth/tasks.readonly
-        - https://www.googleapis.com/auth/tasks
     proxy:
         base_url: https://tasksmcp.googleapis.com/mcp
         headers:
