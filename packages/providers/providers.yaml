@@ -52045,7 +52045,7 @@ zoho-desk:
         - ticketing
     alias: zoho
     proxy:
-        base_url: https://desk.zoho.com/api
+        base_url: https://desk.zoho.${connectionConfig.extension}/api || https://desk.zoho.com/api
     docs: https://nango.dev/docs/api-integrations/zoho-desk
     docs_connect: https://nango.dev/docs/api-integrations/zoho-desk/connect
     connection_config:

@@ -420,6 +420,21 @@ export function enforceProxyOutboundUrlPolicy({
     }
 }
 
+// Zoho hosts follow <service>.zoho.<extension>, but Canada's are <service>.zohocloud.ca
+// (e.g. desk.zohocloud.ca), and <service>.zoho.ca doesn't serve the API.
+function applyProxyHostOverrides(base: string): string {
+    let host: string;
+    try {
+        host = new URL(base).host;
+    } catch {
+        return base;
+    }
+    if (!host.endsWith('.zoho.ca')) {
+        return base;
+    }
+    return base.replace(`//${host}`, `//${host.slice(0, -'.zoho.ca'.length)}.zohocloud.ca`);
+}
+
 /**
  * Construct URL
  */
@@ -480,7 +495,7 @@ export function buildProxyURL({
     const resolvedBase = baseFormatted
         ? config.baseUrlOverride
             ? interpolateProxyTemplate(baseFormatted, replacers, config, connection, 'caller_base_url_override', tracking)
-            : interpolateIfNeeded(baseFormatted, replacers)
+            : applyProxyHostOverrides(interpolateIfNeeded(baseFormatted, replacers))
         : '';
     const resolvedEndpoint = endpointFormatted ? interpolateProxyTemplate(endpointFormatted, replacers, config, connection, 'caller_endpoint', tracking) : '';
     const fullEndpoint = [resolvedBase, resolvedEndpoint].filter(Boolean).join('/');
