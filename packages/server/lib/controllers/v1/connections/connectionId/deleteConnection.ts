@@ -1,5 +1,6 @@
 import * as z from 'zod';
 
+import db from '@nangohq/database';
 import { getFlags } from '@nangohq/feature-flags';
 import { logContextGetter } from '@nangohq/logs';
 import { connectionService, productTracking, pubsub } from '@nangohq/shared';
@@ -51,24 +52,29 @@ export const deleteConnection = asyncWrapperWithEnvironment<DeleteConnection>(as
         return;
     }
 
-    const preDeletionHook = () =>
-        preConnectionDeletion({
-            team,
-            environment,
-            connection,
-            logContextGetter
-        });
-    const atLeastOnce = await getFlags().isAtLeastOnceWebhooksEnabled(team.uuid);
-    const onDeleted = atLeastOnce ? await prepareConnectionDeletedWebhook({ connection, environment, account: team }) : undefined;
-    const deleted = await connectionService.deleteConnection({
+    await preConnectionDeletion({
+        team,
+        environment,
         connection,
-        providerConfigKey: query.provider_config_key,
-        environmentId: environment.id,
-        slackService,
-        orchestrator,
-        preDeletionHook,
-        onDeleted
+        logContextGetter
     });
+    const atLeastOnce = await getFlags().isAtLeastOnceWebhooksEnabled(team.uuid);
+    const queueDeletedWebhook = atLeastOnce ? await prepareConnectionDeletedWebhook({ connection, environment, account: team }) : undefined;
+    const deletedAt = new Date();
+    const deleted = await db.knex.transaction(async (trx) => {
+        const count = await connectionService.deleteConnection(trx, {
+            connection,
+            providerConfigKey: query.provider_config_key,
+            environmentId: environment.id,
+            orchestrator,
+            deletedAt
+        });
+        if (count > 0) {
+            await queueDeletedWebhook?.(trx, { deletedAt });
+        }
+        return count;
+    });
+    await connectionService.afterConnectionDeleted({ connection, environmentId: environment.id, orchestrator, slackService });
 
     if (deleted > 0) {
         productTracking.track({ name: 'connections:connection_delete' });

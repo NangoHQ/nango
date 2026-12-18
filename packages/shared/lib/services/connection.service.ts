@@ -1570,67 +1570,70 @@ export class ConnectionService {
             );
     }
 
-    public async deleteConnection({
+    /**
+     * Soft-deletes the connection with its function instances and their schedules.
+     * `afterConnectionDeleted` has to be called once the transaction is committed.
+     */
+    public async deleteConnection(
+        trx: Knex,
+        {
+            connection,
+            providerConfigKey,
+            environmentId,
+            orchestrator,
+            deletedAt
+        }: {
+            connection: DBConnectionDecrypted;
+            providerConfigKey: string;
+            environmentId: number;
+            orchestrator: Orchestrator;
+            deletedAt: Date;
+        }
+    ): Promise<number> {
+        const deleted = await trx
+            .from(`_nango_connections`)
+            .where({
+                connection_id: connection.connection_id,
+                provider_config_key: providerConfigKey,
+                environment_id: environmentId,
+                deleted: false
+            })
+            .update({ deleted: true, deleted_at: deletedAt });
+
+        if (deleted > 0) {
+            const functionsDeletion = await functionLifecycle.softDeleteInstancesForConnection(trx, { connection });
+            if (functionsDeletion.isErr()) {
+                throw functionsDeletion.error;
+            }
+
+            const instanceIds = functionsDeletion.value.map((instance) => instance.id);
+            if (instanceIds.length > 0) {
+                const schedulesDeletion = await orchestrator.deleteFunctionSchedules({
+                    environmentId: connection.environment_id,
+                    instanceIds
+                });
+                if (schedulesDeletion.isErr()) {
+                    throw schedulesDeletion.error;
+                }
+            }
+        }
+
+        return deleted;
+    }
+
+    public async afterConnectionDeleted({
         connection,
-        providerConfigKey,
         environmentId,
         orchestrator,
-        preDeletionHook,
-        onDeleted,
         slackService
     }: {
         connection: DBConnectionDecrypted;
-        providerConfigKey: string;
         environmentId: number;
         orchestrator: Orchestrator;
         slackService: SlackService;
-        preDeletionHook: () => Promise<void>;
-        /** Runs in the transaction of the deletion. The deletion is rolled back when it throws. */
-        onDeleted?: ((trx: Knex, props: { deletedAt: Date }) => Promise<void>) | undefined;
-    }): Promise<number> {
-        await preDeletionHook();
-
-        const deletedAt = new Date();
-        const del = await db.knex.transaction(async (trx) => {
-            const deleted = await trx
-                .from(`_nango_connections`)
-                .where({
-                    connection_id: connection.connection_id,
-                    provider_config_key: providerConfigKey,
-                    environment_id: environmentId,
-                    deleted: false
-                })
-                .update({ deleted: true, deleted_at: deletedAt });
-
-            if (deleted > 0) {
-                await onDeleted?.(trx, { deletedAt });
-
-                const functionsDeletion = await functionLifecycle.softDeleteInstancesForConnection(trx, { connection });
-                if (functionsDeletion.isErr()) {
-                    throw functionsDeletion.error;
-                }
-
-                const instanceIds = functionsDeletion.value.map((instance) => instance.id);
-                if (instanceIds.length > 0) {
-                    const schedulesDeletion = await orchestrator.deleteFunctionSchedules({
-                        environmentId: connection.environment_id,
-                        instanceIds
-                    });
-                    if (schedulesDeletion.isErr()) {
-                        throw schedulesDeletion.error;
-                    }
-                }
-            }
-
-            return deleted;
-        });
-
-        // TODO: move the following side effects to a post deletion hook
-        // so we can remove the orchestrator dependencies
+    }): Promise<void> {
         await syncManager.softDeleteSyncsByConnection(connection, orchestrator);
         await slackService.closeOpenNotificationForConnection({ connectionId: connection.id, environmentId });
-
-        return del;
     }
 
     public async ensureFunctionInstances({
