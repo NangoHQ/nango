@@ -97,6 +97,9 @@ export async function startSync(task: TaskSync, startScriptFn = startScript): Pr
         if (!accountContext) {
             throw new Error(`Account and environment not found`);
         }
+        if (accountContext.account.suspended_at) {
+            return Err(new Error('Account is suspended'));
+        }
         team = accountContext.account;
         environment = accountContext.environment;
         const plan = accountContext.plan;

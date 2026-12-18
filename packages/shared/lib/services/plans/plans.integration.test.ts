@@ -84,7 +84,7 @@ describe('handlePlanChanged', () => {
 
     it('resets the flags when pay-as-you-go downgrades to free', async () => {
         const { account } = await seedAccountEnvAndUser({
-            plan: { name: 'pay-as-you-go', connections_max: null, data_transfer_max: null }
+            plan: { name: 'pay-as-you-go', connections_max: null, data_transfer_max: 5_000_000_000 }
         });
 
         const res = await handlePlanChanged(db.knex, account, {
@@ -96,7 +96,7 @@ describe('handlePlanChanged', () => {
         const updated = (await getPlan(db.knex, { accountId: account.id })).unwrap();
         expect(updated.name).toBe('free');
         expect(updated.connections_max).toBe(10);
-        expect(updated.data_transfer_max).toBe(10_000_000_000);
+        expect(updated.data_transfer_max).toBeNull();
     });
 
     it('keeps the growth feature set through a plan change while the add-on is active', async () => {

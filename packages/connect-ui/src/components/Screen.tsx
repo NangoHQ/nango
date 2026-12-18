@@ -23,12 +23,12 @@ export interface ScreenProps {
     children?: React.ReactNode;
 }
 
-export const ScreenHeader: React.FC<{ back?: ScreenProps['back'] }> = ({ back }) => {
+export const ScreenHeader: React.FC<{ back?: ScreenProps['back']; overlay?: boolean }> = ({ back, overlay }) => {
     const { t } = useI18n();
     const isAuthLink = useGlobal((state) => state.isAuthLink);
 
     return (
-        <header className="flex items-center justify-between min-h-5 pt-6 px-8 shrink-0">
+        <header className={cn('flex items-center justify-between min-h-5 pt-6 px-8 shrink-0', overlay && 'absolute inset-x-0 top-0 bg-surface-panel')}>
             <BackButton back={back} />
 
             {!isAuthLink && (
@@ -56,7 +56,7 @@ const BackButton: React.FC<{ back?: ScreenProps['back'] }> = ({ back }) => {
     }
     return (
         <LinkButton asChild leftIcon={icon} size="sm" tone="neutral">
-            <Link to={back.to} onClick={back.onClick}>
+            <Link search to={back.to} onClick={back.onClick}>
                 {t('common.back')}
             </Link>
         </LinkButton>
@@ -68,8 +68,8 @@ export const Screen: React.FC<ScreenProps> = ({ back, tile, title, description, 
     const overflows = useOverflows(scrollRef);
 
     return (
-        <div className="flex flex-col flex-1 min-h-0">
-            {!hideHeader && <ScreenHeader back={back} />}
+        <div className="relative flex flex-col flex-1 min-h-0">
+            {!hideHeader && <ScreenHeader back={back} overlay={centered} />}
             <div ref={scrollRef} className={cn('flex-1 min-h-0', fill ? 'flex flex-col' : 'overflow-y-auto')}>
                 <div className={cn('flex flex-col gap-6 px-11', fill ? 'flex-1 min-h-0' : 'min-h-full', centered ? 'justify-center py-11' : 'py-6')}>
                     <div className={cn('flex items-center', inlineHeader ? 'flex-row gap-2' : 'flex-col gap-6')}>

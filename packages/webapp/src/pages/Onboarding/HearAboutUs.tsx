@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Helmet } from 'react-helmet';
 import { useNavigate } from 'react-router-dom';
 
-import { Button } from '@nangohq/design-system';
+import { Button, LinkButton } from '@nangohq/design-system';
 
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useOnboardingHearAboutUs, usePostOnboardingHearAboutUs } from '../../hooks/useAuth';
@@ -83,9 +83,9 @@ export const HearAboutUs: React.FC = () => {
 
             <span className="text-body-medium-regular text-text-muted">
                 Not sure?{' '}
-                <span className="text-text-strong underline hover:text-text-secondary cursor-pointer" onClick={() => submit('skipped')}>
+                <LinkButton tone="neutral" disabled={isPending} onClick={() => void submit('skipped')}>
                     Skip for now
-                </span>
+                </LinkButton>
             </span>
         </DefaultLayout>
     );

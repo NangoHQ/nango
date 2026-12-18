@@ -89,15 +89,52 @@ export interface TableRowProps extends React.ComponentProps<'tr'> {
     details?: React.ReactNode;
     /** Cells stick at `--table-sticky-top` plus `--table-header-height`, which the consumer sets. */
     stickyCells?: boolean;
+    /** Lets the row open in a new tab or be copied as a link. A plain click still goes to the row's onClick. */
+    href?: string | undefined;
 }
 
-const RowContext = React.createContext<{ interactive: boolean; selected: boolean; sticky: boolean }>({ interactive: false, selected: false, sticky: false });
+const RowContext = React.createContext<{ interactive: boolean; selected: boolean; sticky: boolean; href: string | undefined }>({
+    interactive: false,
+    selected: false,
+    sticky: false,
+    href: undefined
+});
+
+const tableRowLinkCellClassName = 'table-row-link-cell';
+
+/** Goes in every cell of the row, on a cell with `tableRowLinkCellClassName`. */
+const TableRowLink: React.FC<{ href: string }> = ({ href }) => (
+    <a
+        href={href}
+        data-slot="table-row-link"
+        tabIndex={-1}
+        aria-hidden
+        className="absolute inset-0"
+        onFocus={(event) => {
+            // A mouse click focuses the link, which screen readers can't see, so the row it belongs to takes focus.
+            const row = event.currentTarget.closest('tr');
+            if (row?.hasAttribute('tabindex')) {
+                row.focus({ preventScroll: true });
+            } else {
+                event.currentTarget.blur();
+            }
+        }}
+        onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                // The browser opens the link; the row must not also select it.
+                event.stopPropagation();
+                return;
+            }
+            event.preventDefault();
+        }}
+    />
+);
 
 const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
-    ({ className, style, interactive = false, selected = false, flash = false, offset, details, stickyCells = false, children, ...props }, ref) => {
+    ({ className, style, interactive = false, selected = false, flash = false, offset, details, stickyCells = false, href, children, ...props }, ref) => {
         const { variant, grid } = React.useContext(TableContext);
         const inHeader = React.useContext(HeaderContext);
-        const rowContext = React.useMemo(() => ({ interactive, selected, sticky: stickyCells }), [interactive, selected, stickyCells]);
+        const rowContext = React.useMemo(() => ({ interactive, selected, sticky: stickyCells, href }), [interactive, selected, stickyCells, href]);
         return (
             <RowContext.Provider value={rowContext}>
                 <tr
@@ -176,32 +213,38 @@ export interface TableCellProps extends Omit<React.ComponentProps<'td'>, 'align'
     align?: CellAlign;
 }
 
-const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(({ className, fullWidth = false, align = 'start', colSpan, ...props }, ref) => {
-    const { variant, grid } = React.useContext(TableContext);
-    const { interactive, selected, sticky } = React.useContext(RowContext);
-    return (
-        <td
-            ref={ref}
-            data-slot="table-cell"
-            colSpan={fullWidth && !grid ? 1000 : colSpan}
-            className={cn(
-                cellClasses(variant, grid, align),
-                'type-text-regular-sm',
-                variant === 'default' ? 'min-h-9' : 'min-h-8',
-                interactive && !selected && 'group-hover/row:bg-state-hover-subtle',
-                selected && 'bg-state-selected',
-                sticky && 'sticky top-[calc(var(--table-sticky-top,0px)+var(--table-header-height,0px))] z-[5]',
-                'group-focus-visible/row:first:shadow-[inset_2px_0_0_var(--color-text-strong)] group-data-selected/row:first:shadow-[inset_2px_0_0_var(--color-text-strong)]',
-                !grid && variant === 'default' && 'h-9',
-                !grid && variant === 'bordered' && 'h-8 border-b border-border-muted group-last/row:border-b-0',
-                fullWidth && 'whitespace-normal',
-                fullWidth && grid && 'col-span-full block',
-                className
-            )}
-            {...props}
-        />
-    );
-});
+const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
+    ({ className, fullWidth = false, align = 'start', colSpan, children, ...props }, ref) => {
+        const { variant, grid } = React.useContext(TableContext);
+        const { interactive, selected, sticky, href } = React.useContext(RowContext);
+        return (
+            <td
+                ref={ref}
+                data-slot="table-cell"
+                colSpan={fullWidth && !grid ? 1000 : colSpan}
+                className={cn(
+                    cellClasses(variant, grid, align),
+                    'type-text-regular-sm',
+                    variant === 'default' ? 'min-h-9' : 'min-h-8',
+                    interactive && !selected && 'group-hover/row:bg-state-hover-subtle',
+                    selected && 'bg-state-selected',
+                    href !== undefined && tableRowLinkCellClassName,
+                    sticky && 'sticky top-[calc(var(--table-sticky-top,0px)+var(--table-header-height,0px))] z-[5]',
+                    'group-focus-visible/row:first:shadow-[inset_2px_0_0_var(--color-text-strong)] group-data-selected/row:first:shadow-[inset_2px_0_0_var(--color-text-strong)]',
+                    !grid && variant === 'default' && 'h-9',
+                    !grid && variant === 'bordered' && 'h-8 border-b border-border-muted group-last/row:border-b-0',
+                    fullWidth && 'whitespace-normal',
+                    fullWidth && grid && 'col-span-full block',
+                    className
+                )}
+                {...props}
+            >
+                {href !== undefined && <TableRowLink href={href} />}
+                {children}
+            </td>
+        );
+    }
+);
 TableCell.displayName = 'TableCell';
 
 export interface TableSortButtonProps extends Omit<React.ComponentProps<'button'>, 'children'> {
@@ -236,4 +279,4 @@ const TableSortButton = React.forwardRef<HTMLButtonElement, TableSortButtonProps
 });
 TableSortButton.displayName = 'TableSortButton';
 
-export { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableSortButton };
+export { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableRowLink, TableSortButton, tableRowLinkCellClassName };

@@ -79,6 +79,7 @@ export type {
 };
 export type { HTTP_METHOD, NangoSyncEndpointV2 };
 export type { NangoRecord, RecordLastAction, RecordMetadata };
+export type { DedupKeyOriginalCall } from '@nangohq/types';
 
 export type {
     ApiProvider,

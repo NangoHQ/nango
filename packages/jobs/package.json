@@ -38,7 +38,7 @@
         "@nangohq/usage": "file:../usage",
         "@nangohq/utils": "file:../utils",
         "@nangohq/webhooks": "file:../webhooks",
-        "axios": "1.20.0",
+        "axios": "1.22.0",
         "dd-trace": "5.134.0",
         "express": "5.1.0",
         "get-port": "7.1.0",
