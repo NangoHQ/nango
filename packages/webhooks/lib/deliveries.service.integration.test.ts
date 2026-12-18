@@ -3,10 +3,9 @@ import { randomUUID } from 'node:crypto';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import db, { multipleMigrations } from '@nangohq/database';
+import { seeders } from '@nangohq/shared';
 
-import { createEnvironmentSeed } from '../seeders/environment.seeder.js';
-import { seedAccountEnvAndUser } from '../seeders/global.seeder.js';
-import * as store from './webhook-deliveries.service.js';
+import * as store from './deliveries.service.js';
 
 import type { DBEnvironment, DBTeam, DBWebhookDelivery } from '@nangohq/types';
 
@@ -18,7 +17,7 @@ describe('webhook deliveries service', () => {
 
     beforeAll(async () => {
         await multipleMigrations();
-        ({ account, env } = await seedAccountEnvAndUser());
+        ({ account, env } = await seeders.seedAccountEnvAndUser());
     });
 
     beforeEach(async () => {
@@ -49,7 +48,7 @@ describe('webhook deliveries service', () => {
     }
 
     async function otherEnvironment(): Promise<DBEnvironment> {
-        return await createEnvironmentSeed(account.id, randomUUID());
+        return await seeders.createEnvironmentSeed(account.id, randomUUID());
     }
 
     describe('create', () => {
@@ -173,6 +172,42 @@ describe('webhook deliveries service', () => {
 
             const limited = await claim({ limit: 3 });
             expect(limited).toHaveLength(3);
+        });
+
+        it('takes rows from every environment in turn when the limit is under what they could take', async () => {
+            const other = await otherEnvironment();
+            const third = await otherEnvironment();
+            // The rows of env are the oldest, so without taking turns they would fill the claim.
+            for (let i = 0; i < 4; i++) {
+                await insert({ next_attempt_at: new Date(Date.now() - 10 * MINUTE_MS) });
+                await insert({ environment_id: other.id });
+                await insert({ environment_id: third.id });
+            }
+
+            const claimed = await claim({ limit: 6 });
+
+            expect(claimed).toHaveLength(6);
+            for (const environment of [env, other, third]) {
+                expect(claimed.filter((row) => row.environment_id === environment.id)).toHaveLength(2);
+            }
+        });
+
+        it('returns the names of the environment and of the account', async () => {
+            await insert();
+
+            const [claimed] = await claim();
+
+            expect(claimed).toMatchObject({ environment_id: env.id, environment_name: env.name, account_name: account.name });
+        });
+
+        it('claims the row of a deleted environment, without names', async () => {
+            const deleted = await otherEnvironment();
+            await db.knex.from('_nango_environments').where({ id: deleted.id }).update({ deleted: true, deleted_at: new Date() });
+            await insert({ environment_id: deleted.id });
+
+            const [claimed] = await claim();
+
+            expect(claimed).toMatchObject({ environment_id: deleted.id, environment_name: null, account_name: null });
         });
 
         it('takes what an environment in flight can still take, and nothing when it is at its cap', async () => {

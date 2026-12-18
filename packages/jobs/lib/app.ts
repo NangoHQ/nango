@@ -73,7 +73,7 @@ try {
     const webhookDeliveryWorker = new WebhookDeliveryWorker({
         maxConcurrency: envs.WEBHOOK_DELIVERY_MAX_CONCURRENCY,
         envMaxConcurrency: envs.WEBHOOK_DELIVERY_ENV_MAX_CONCURRENCY,
-        claimIntervalMs: envs.WEBHOOK_DELIVERY_CLAIM_INTERVAL_MS
+        tickIntervalMs: envs.WEBHOOK_DELIVERY_TICK_INTERVAL_MS
     });
 
     // We are using a setTimeout because we don't want overlapping setInterval if the DB is down

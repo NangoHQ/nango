@@ -17,7 +17,6 @@ import secretService from './services/secret.service.js';
 import sharedCredentialsService from './services/shared-credentials.service.js';
 import syncManager, { RunSyncCommandError, syncCommandToOperation } from './services/sync/manager.service.js';
 import userService from './services/user.service.js';
-import * as webhookDeliveriesService from './services/webhook-deliveries.service.js';
 import { getEncryptionManager, pbkdf2 } from './utils/encryption.manager.js';
 import errorManager, { ErrorSourceEnum } from './utils/error.manager.js';
 
@@ -118,7 +117,6 @@ export {
     errorManager,
     errorNotificationService,
     externalWebhookService,
-    webhookDeliveriesService,
     generateSlackConnectionId,
     getEncryptionManager,
     hmacService,
