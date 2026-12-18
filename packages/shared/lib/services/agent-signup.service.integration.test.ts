@@ -13,7 +13,8 @@ import {
     createAgentSignup,
     getAgentSignupByClaimToken,
     getAgentSignupState,
-    hasClaimedAgentSignup
+    hasClaimedAgentSignup,
+    hashClaimToken
 } from './agent-signup.service.js';
 import customerKeyService from './customerKey.service.js';
 import userService from './user.service.js';
@@ -212,7 +213,11 @@ describe('Agent signup service', () => {
             const { account, claimToken } = await signUp();
             const user = claimingUser();
 
-            const { account: claimedAccount, user: createdUser, signup } = (await claimAgentSignupWithNewUser(db.knex, { claimToken, user })).unwrap();
+            const {
+                account: claimedAccount,
+                user: createdUser,
+                signup
+            } = (await claimAgentSignupWithNewUser(db.knex, { claimTokenHash: hashClaimToken(claimToken), user })).unwrap();
 
             expect(createdUser).toMatchObject({ email: user.email, account_id: account.id, email_verified: false, account_discovery_pending: false });
             expect(createdUser.email_verification_token).toEqual(expect.any(String));
@@ -223,7 +228,7 @@ describe('Agent signup service', () => {
         it('refuses an unknown token', async () => {
             const user = claimingUser();
 
-            expect(claimRefusal(await claimAgentSignupWithNewUser(db.knex, { claimToken: 'unknown', user }))).toBe('not_found');
+            expect(claimRefusal(await claimAgentSignupWithNewUser(db.knex, { claimTokenHash: hashClaimToken('unknown'), user }))).toBe('not_found');
             expect(await userService.getUserByEmail(user.email)).toBeNull();
         });
 
@@ -232,16 +237,16 @@ describe('Agent signup service', () => {
             await expire(signup);
             const user = claimingUser();
 
-            expect(claimRefusal(await claimAgentSignupWithNewUser(db.knex, { claimToken, user }))).toBe('expired');
+            expect(claimRefusal(await claimAgentSignupWithNewUser(db.knex, { claimTokenHash: hashClaimToken(claimToken), user }))).toBe('expired');
             expect(await userService.getUserByEmail(user.email)).toBeNull();
         });
 
         it('refuses a signup that was already claimed', async () => {
             const { claimToken } = await signUp();
-            (await claimAgentSignupWithNewUser(db.knex, { claimToken, user: claimingUser() })).unwrap();
+            (await claimAgentSignupWithNewUser(db.knex, { claimTokenHash: hashClaimToken(claimToken), user: claimingUser() })).unwrap();
             const user = claimingUser();
 
-            expect(claimRefusal(await claimAgentSignupWithNewUser(db.knex, { claimToken, user }))).toBe('claimed');
+            expect(claimRefusal(await claimAgentSignupWithNewUser(db.knex, { claimTokenHash: hashClaimToken(claimToken), user }))).toBe('claimed');
             expect(await userService.getUserByEmail(user.email)).toBeNull();
         });
 
@@ -253,7 +258,9 @@ describe('Agent signup service', () => {
                 return createUser(args);
             });
 
-            const results = await Promise.all([claimingUser(), claimingUser()].map((user) => claimAgentSignupWithNewUser(db.knex, { claimToken, user })));
+            const results = await Promise.all(
+                [claimingUser(), claimingUser()].map((user) => claimAgentSignupWithNewUser(db.knex, { claimTokenHash: hashClaimToken(claimToken), user }))
+            );
 
             expect(results.map(claimRefusal).sort()).toEqual(['claimed', null]);
             expect(await userService.countUsers(account.id)).toBe(1);
@@ -264,7 +271,7 @@ describe('Agent signup service', () => {
             vi.spyOn(accountService, 'renameAfterUser').mockResolvedValueOnce(null);
             const user = claimingUser();
 
-            expect(claimRefusal(await claimAgentSignupWithNewUser(db.knex, { claimToken, user }))).toBeInstanceOf(Error);
+            expect(claimRefusal(await claimAgentSignupWithNewUser(db.knex, { claimTokenHash: hashClaimToken(claimToken), user }))).toBeInstanceOf(Error);
             expect(await userService.getUserByEmail(user.email)).toBeNull();
             expect(await getAgentSignupByClaimToken(db.knex, claimToken)).toMatchObject({ claimed_at: null });
         });
@@ -273,7 +280,7 @@ describe('Agent signup service', () => {
     describe('hasClaimedAgentSignup', () => {
         it('is true only for the user who claimed a signup', async () => {
             const { account, claimToken } = await signUp();
-            const { user } = (await claimAgentSignupWithNewUser(db.knex, { claimToken, user: claimingUser() })).unwrap();
+            const { user } = (await claimAgentSignupWithNewUser(db.knex, { claimTokenHash: hashClaimToken(claimToken), user: claimingUser() })).unwrap();
             const colleague = await seedUser(account.id);
 
             expect(await hasClaimedAgentSignup(db.knex, user.id)).toBe(true);
