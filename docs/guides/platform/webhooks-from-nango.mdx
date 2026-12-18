@@ -260,6 +260,7 @@ Payload received following a connection creation:
     "provider": "<your-provider-key>",
     "environment": "DEV | PROD | ...",
     "success": true,
+    "occurredAt": "<timestamp>",
     "tags": {
         "end_user_id": "<your-end-user-id>",
         "end_user_email": "<your-end-user-email>",
@@ -273,6 +274,8 @@ Payload received following a connection creation:
 
   Use `tags` to reconcile and save the connection ID with the user/org/workspace that initiated the connection.
 </Warning>
+
+`occurredAt` is an ISO-8601 timestamp of when the connection was created, or deleted on a `deletion` webhook. It is only set on successful `creation` and `deletion` webhooks. See [connection created and deleted webhooks](#connection-created-and-deleted-webhooks) for how to use it.
 
 All `authMode` values can be found [here](https://github.com/NangoHQ/nango/blob/master/packages/types/lib/auth/api.ts). The `authMode` value depends on the `provider` value.
 
@@ -347,6 +350,7 @@ Payload received following a connection deletion:
     "provider": "<your-provider-key>",
     "environment": "DEV | PROD | ...",
     "success": true,
+    "occurredAt": "<timestamp>",
     "tags": {
         "end_user_id": "<your-end-user-id>",
         "end_user_email": "<your-end-user-email>",
@@ -452,9 +456,20 @@ Forwarded external webhooks use the same webhook URLs, signing, retries, and log
 
 ## Webhook retries & debugging
 
-Nango retries each webhook with non-2xx responses 2 times with exponential backoff (starting delay: 100ms, time multiple: 2, view details in the [code](https://github.com/NangoHQ/nango/blob/master/packages/webhooks/lib/utils.ts)).
+Nango retries each webhook with non-2xx responses 2 times with exponential backoff (starting delay: 100ms, time multiple: 2, view details in the [code](https://github.com/NangoHQ/nango/blob/master/packages/webhooks/lib/utils.ts)). [Connection created and deleted webhooks](#connection-created-and-deleted-webhooks) are retried for 24 hours instead.
 
 Webhooks time out after 20 seconds.
+
+### Connection created and deleted webhooks
+
+Successful `creation` and `deletion` [auth webhooks](#auth-webhooks) are delivered at least once. Nango records them in the same database transaction as the connection change, so a connection is never created or deleted without its webhook being queued.
+
+Nango retries them for 24 hours, until your endpoint answers with a 2xx. Any other response is retried, including 4xx, as is a timeout or a connection error. The first retry comes about 1 minute after the failed attempt. The wait doubles after each attempt, up to 1 hour. After 24 hours the webhook is dropped.
+
+Your endpoint has to handle two consequences:
+
+- **The same webhook can arrive more than once.** `X-Nango-Webhook-Id` is the same on every attempt. Store the IDs you have processed, and answer a repeated one with a 2xx without processing it again. See [rejecting replayed webhooks](#rejecting-replayed-webhooks).
+- **Webhooks can arrive out of order.** A retried `creation` can arrive after the `deletion` of the same connection. Order them with `occurredAt`, which is the same on every attempt, and ignore a webhook that is older than the last one you processed for that connection.
 
 Each webhook attempt is logged in Nango's [logs](/guides/platform/observability).
 
