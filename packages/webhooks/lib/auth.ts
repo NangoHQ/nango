@@ -32,6 +32,65 @@ const AUTH_OPERATION_TO_LOG_ACTION = {
     deletion: 'connection_delete'
 } as const;
 
+type AuthConnection = DBConnection | (Pick<DBConnection, 'connection_id' | 'provider_config_key'> & Partial<Pick<DBConnection, 'webhook_url_override'>>); // Either a true connection or a fake one
+
+export function buildAuthBody({
+    connection,
+    environment,
+    auth_mode,
+    operation,
+    endUser,
+    providerConfig
+}: {
+    connection: AuthConnection;
+    environment: { name: string };
+    auth_mode: AuthModeType | 'unknown';
+    operation: AuthOperationType;
+    endUser?: InternalEndUser | null | undefined;
+    providerConfig?: IntegrationConfig | undefined;
+}): NangoAuthWebhookBodyBase {
+    return {
+        from: 'nango',
+        type: 'auth',
+        connectionId: connection.connection_id,
+        providerConfigKey: connection.provider_config_key,
+        authMode: auth_mode,
+        provider: providerConfig?.provider || 'unknown',
+        environment: environment.name,
+        operation,
+        tags: 'tags' in connection ? (connection.tags ?? undefined) : undefined,
+        endUser: endUser
+            ? {
+                  endUserId: endUser.endUserId,
+                  endUserEmail: endUser.email,
+                  organizationId: endUser.organization?.organizationId,
+                  tags: endUser.tags || {}
+              }
+            : undefined
+    };
+}
+
+/**
+ * Where a successful auth webhook goes, as written in the `target` of a delivery row.
+ * Empty when the settings of the environment say not to send it.
+ */
+export function getAuthDeliveryTargets({
+    webhookSettings,
+    webhookUrlOverride,
+    operation
+}: {
+    webhookSettings: DBExternalWebhook;
+    webhookUrlOverride: string | null | undefined;
+    operation: keyof typeof AUTH_OPERATION_TO_TYPE;
+}): string[] {
+    const settings = resolveWebhookSettings(webhookSettings, webhookUrlOverride);
+    if (!shouldSend({ success: true, type: AUTH_OPERATION_TO_TYPE[operation], webhookSettings: settings })) {
+        return [];
+    }
+    const overridden = settings !== webhookSettings;
+    return [...(settings.primary_url ? [overridden ? settings.primary_url : 'primary'] : []), ...(settings.secondary_url ? ['secondary'] : [])];
+}
+
 export async function sendAuth({
     connection,
     environment,
@@ -45,7 +104,7 @@ export async function sendAuth({
     providerConfig,
     account
 }: {
-    connection: DBConnection | (Pick<DBConnection, 'connection_id' | 'provider_config_key'> & Partial<Pick<DBConnection, 'webhook_url_override'>>); // Either a true connection or a fake one
+    connection: AuthConnection;
     environment: { id: number; name: string };
     secret: DBAPISecret['secret'];
     webhookSettings: DBExternalWebhook | null;
@@ -74,25 +133,7 @@ export async function sendAuth({
     let successBody = {} as NangoAuthWebhookBodySuccess;
     let errorBody = {} as NangoAuthWebhookBodyError;
 
-    const body: NangoAuthWebhookBodyBase = {
-        from: 'nango',
-        type: 'auth',
-        connectionId: connection.connection_id,
-        providerConfigKey: connection.provider_config_key,
-        authMode: auth_mode,
-        provider: providerConfig?.provider || 'unknown',
-        environment: environment.name,
-        operation,
-        tags: 'tags' in connection ? (connection.tags ?? undefined) : undefined,
-        endUser: endUser
-            ? {
-                  endUserId: endUser.endUserId,
-                  endUserEmail: endUser.email,
-                  organizationId: endUser.organization?.organizationId,
-                  tags: endUser.tags || {}
-              }
-            : undefined
-    };
+    const body = buildAuthBody({ connection, environment, auth_mode, operation, endUser, providerConfig });
 
     if (success) {
         successBody = {

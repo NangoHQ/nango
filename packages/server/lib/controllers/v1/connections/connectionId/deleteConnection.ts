@@ -1,12 +1,14 @@
 import * as z from 'zod';
 
+import db from '@nangohq/database';
+import { getFlags } from '@nangohq/feature-flags';
 import { logContextGetter } from '@nangohq/logs';
 import { connectionService, productTracking, pubsub } from '@nangohq/shared';
 import { zodErrorToHTTP } from '@nangohq/utils';
 
 import { connectionIdSchema, envSchema, providerConfigKeySchema } from '../../../../helpers/validation.js';
 import { preConnectionDeletion } from '../../../../hooks/connection/on/pre-connection-deletion.js';
-import { connectionDeleted } from '../../../../hooks/hooks.js';
+import { connectionDeleted, prepareConnectionDeletedWebhook } from '../../../../hooks/hooks.js';
 import { slackService } from '../../../../services/slack.js';
 import { asyncWrapperWithEnvironment } from '../../../../utils/asyncWrapper.js';
 import { getOrchestrator } from '../../../../utils/utils.js';
@@ -50,30 +52,40 @@ export const deleteConnection = asyncWrapperWithEnvironment<DeleteConnection>(as
         return;
     }
 
-    const preDeletionHook = () =>
-        preConnectionDeletion({
-            team,
-            environment,
-            connection,
-            logContextGetter
-        });
-    const deleted = await connectionService.deleteConnection({
+    await preConnectionDeletion({
+        team,
+        environment,
         connection,
-        providerConfigKey: query.provider_config_key,
-        environmentId: environment.id,
-        slackService,
-        orchestrator,
-        preDeletionHook
+        logContextGetter
     });
+    const atLeastOnce = await getFlags().isAtLeastOnceWebhooksEnabled(team.uuid);
+    const queueDeletedWebhook = atLeastOnce ? await prepareConnectionDeletedWebhook({ connection, environment, account: team }) : undefined;
+    const deletedAt = new Date();
+    const deleted = await db.knex.transaction(async (trx) => {
+        const count = await connectionService.deleteConnection(trx, {
+            connection,
+            providerConfigKey: query.provider_config_key,
+            environmentId: environment.id,
+            deletedAt
+        });
+        if (count > 0) {
+            await queueDeletedWebhook?.(trx, { deletedAt });
+            await connectionService.deleteFunctionsOfConnection(trx, { connection, orchestrator });
+        }
+        return count;
+    });
+    await connectionService.afterConnectionDeleted({ connection, environmentId: environment.id, orchestrator, slackService });
 
     if (deleted > 0) {
         productTracking.track({ name: 'connections:connection_delete' });
-        void connectionDeleted({
-            connection,
-            environment,
-            account: team,
-            providerConfigKey: query.provider_config_key
-        });
+        if (!atLeastOnce) {
+            void connectionDeleted({
+                connection,
+                environment,
+                account: team,
+                providerConfigKey: query.provider_config_key
+            });
+        }
     }
 
     void pubsub.publisher.publish({

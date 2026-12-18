@@ -12,7 +12,6 @@ import { search as searchInstances, upsert as upsertInstances } from '../models/
 import { ensureForConnection, softDeleteInstancesForConnection } from './connection.js';
 
 import type { Orchestrator } from '../../../clients/orchestrator.js';
-import type { SlackService } from '../../notification/slack.service.js';
 import type { FunctionConfigUpsert } from '../models/functions.js';
 import type { DBConnectionDecrypted } from '@nangohq/types';
 
@@ -92,9 +91,9 @@ describe('connectionService.ensureFunctionInstances', () => {
     });
 });
 
-describe('connectionService.deleteConnection', () => {
+describe('connectionService.deleteFunctionsOfConnection', () => {
     it('unschedules function instances', async () => {
-        const { env, integrationKey, connection, config } = await seed();
+        const { env, connection, config } = await seed();
         const instances = (
             await upsertInstances(db.knex, [
                 {
@@ -115,22 +114,12 @@ describe('connectionService.deleteConnection', () => {
         ).unwrap();
         const deleteFunctionSchedules = vi.fn<Orchestrator['deleteFunctionSchedules']>().mockResolvedValue(Ok(undefined));
         const orchestrator = { deleteFunctionSchedules } as unknown as Orchestrator;
-        const slackService = {
-            closeOpenNotificationForConnection: vi.fn().mockResolvedValue(undefined)
-        } as unknown as SlackService;
         const decryptedConnection = {
             ...connection,
             credentials: { type: 'API_KEY', apiKey: 'test' }
         } satisfies DBConnectionDecrypted;
 
-        await connectionService.deleteConnection({
-            connection: decryptedConnection,
-            providerConfigKey: integrationKey,
-            environmentId: env.id,
-            orchestrator,
-            slackService,
-            preDeletionHook: () => Promise.resolve()
-        });
+        await connectionService.deleteFunctionsOfConnection(db.knex, { connection: decryptedConnection, orchestrator });
 
         expect(deleteFunctionSchedules).toHaveBeenCalledWith({
             environmentId: env.id,

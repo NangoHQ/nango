@@ -17,7 +17,7 @@ import {
     syncManager
 } from '@nangohq/shared';
 import { Err, isHosted, Ok, report } from '@nangohq/utils';
-import { sendAuth as sendAuthWebhook } from '@nangohq/webhooks';
+import { buildAuthBody, getAuthDeliveryTargets, sendAuth as sendAuthWebhook, webhookDeliveriesService } from '@nangohq/webhooks';
 
 import { envs } from '../env.js';
 import * as agentGettingStartedService from '../services/agentGettingStarted.service.js';
@@ -27,6 +27,7 @@ import executeVerificationScript from './connection/credentials-verification-scr
 import { postConnectionCreation } from './connection/on/post-connection-creation.js';
 import postConnection from './connection/post-connection.js';
 
+import type { Knex } from '@nangohq/database';
 import type { LogContext, LogContextGetter, LogContextStateless } from '@nangohq/logs';
 import type { Config } from '@nangohq/shared';
 import type {
@@ -194,6 +195,52 @@ export const connectionCreationFailed = async (
             });
         }
     }
+};
+
+/**
+ * Returns what writes the "connection deleted" webhook, to be called in the transaction that deletes the connection,
+ * or nothing when the environment does not send it. The delivery is offloaded to a worker.
+ */
+export const prepareConnectionDeletedWebhook = async ({
+    connection,
+    environment,
+    account
+}: {
+    connection: DBConnectionDecrypted;
+    environment: DBEnvironment;
+    account: DBTeam;
+}): Promise<((trx: Knex, props: { deletedAt: Date }) => Promise<void>) | undefined> => {
+    // Read before the transaction to keep it short. A change of the settings made in between is not seen.
+    const webhookSettings = await externalWebhookService.get(environment.id);
+    if (!webhookSettings) {
+        return;
+    }
+
+    const targets = getAuthDeliveryTargets({ webhookSettings, webhookUrlOverride: connection.webhook_url_override, operation: 'deletion' });
+    if (targets.length === 0) {
+        return;
+    }
+
+    const providerConfig = (await configService.getProviderConfig(connection.provider_config_key, environment.id, db.knex)) ?? undefined;
+    const provider = providerConfig && getProvider(providerConfig.provider);
+    const body = buildAuthBody({ connection, environment, auth_mode: provider?.auth_mode ?? 'unknown', operation: 'deletion', providerConfig });
+
+    return async (trx, { deletedAt }) => {
+        const created = await webhookDeliveriesService.create(trx, {
+            eventType: 'connection.deleted',
+            accountId: account.id,
+            environmentId: environment.id,
+            targets,
+            payload: { ...body, success: true, occurredAt: deletedAt.toISOString() },
+            eventContext: {
+                connection: { id: connection.id, name: connection.connection_id },
+                ...(providerConfig?.id && { integration: { id: providerConfig.id, name: providerConfig.unique_key, provider: providerConfig.provider } })
+            }
+        });
+        if (created.isErr()) {
+            throw created.error;
+        }
+    };
 };
 
 export const connectionDeleted = async ({

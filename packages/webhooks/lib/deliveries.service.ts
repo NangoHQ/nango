@@ -1,7 +1,9 @@
+import { randomUUID } from 'node:crypto';
+
 import { Err, Ok } from '@nangohq/utils';
 
 import type { Knex } from '@nangohq/database';
-import type { DBWebhookDelivery } from '@nangohq/types';
+import type { DBWebhookDelivery, WebhookDeliveryEventContext, WebhookDeliveryEventType } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 
 const TABLE = 'webhook_deliveries';
@@ -14,6 +16,50 @@ export type ClaimedWebhookDelivery = DBWebhookDelivery & { lag_ms: number } & (
         | { environment_name: string; account_name: string }
         | { environment_name: null; account_name: null }
     );
+
+/**
+ * Queues one event for delivery, to be sent now and retried for 24 hours.
+ * It writes one row per URL the event goes to. Each row is sent and retried on its own.
+ */
+export async function create(
+    trx: Knex,
+    {
+        eventType,
+        accountId,
+        environmentId,
+        targets,
+        payload,
+        eventContext
+    }: {
+        eventType: WebhookDeliveryEventType;
+        accountId: number;
+        environmentId: number;
+        targets: DBWebhookDelivery['target'][];
+        payload: DBWebhookDelivery['payload'];
+        eventContext: WebhookDeliveryEventContext;
+    }
+): Promise<Result<void>> {
+    try {
+        const eventUuid = randomUUID();
+        await trx.from<DBWebhookDelivery>(TABLE).insert(
+            targets.map((target) => ({
+                event_uuid: eventUuid,
+                event_type: eventType,
+                account_id: accountId,
+                environment_id: environmentId,
+                target,
+                payload,
+                event_context: eventContext,
+                state: 'waiting' as const,
+                next_attempt_at: trx.fn.now(),
+                expires_at: trx.raw(`now() + interval '24 hours'`)
+            }))
+        );
+        return Ok(undefined);
+    } catch (err) {
+        return Err(new Error('failed_to_create_webhook_deliveries', { cause: err }));
+    }
+}
 
 /**
  * The claim counts the attempt and sets the time of the next retry, as if the attempt had already failed,
