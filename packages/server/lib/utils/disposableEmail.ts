@@ -9,5 +9,5 @@ export function isDisposableEmail(email: string): boolean {
     if (!domain) {
         return false;
     }
-    return publicBlocklist.has(domain) || envs.AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS.includes(domain);
+    return publicBlocklist.has(domain) || envs.AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS.some((blocked) => domain === blocked || domain.endsWith(`.${blocked}`));
 }
