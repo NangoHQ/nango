@@ -20902,7 +20902,6 @@ frejun:
             type: string
             title: API Key
             description: Your Teler test or live API key.
-            pattern: '^tr_[a-z]+_[a-z0-9]{32,}$'
             example: tr_test_7c2e****************a91f
             doc_section: '#step-1-copy-your-api-key'
 
