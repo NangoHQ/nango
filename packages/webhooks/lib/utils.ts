@@ -119,8 +119,6 @@ async function createCircuitBreaker(id: string): Promise<CircuitBreaker> {
 }
 
 const circuitBreaker = await createCircuitBreaker('webhooks');
-// Separate from the breaker of deliver, so a URL failing on one path does not stop the other.
-const singleAttemptCircuitBreaker = await createCircuitBreaker('webhooks_single_attempt');
 
 function formatLogResponse(response: AxiosResponse): MessageHTTPResponse {
     return {
@@ -476,8 +474,9 @@ async function sendAttempt({
 export const toWebhookId = (eventUuid: string): string => `ngo_${eventUuid}`;
 
 /**
- * Sends one request to one URL, without the retries of {@link deliver}. The caller owns the retry schedule
- * and the event id, which must be the same on every attempt.
+ * Sends one request to one URL, without the retries and the circuit breaker of {@link deliver}. The caller owns
+ * the retry schedule and the event id, which must be the same on every attempt.
+ * A failure with `retry: false` fails the same way on every attempt.
  */
 export const deliverOnce = async ({
     url,
@@ -493,47 +492,42 @@ export const deliverOnce = async ({
     type: string;
     eventUuid: string;
     body: unknown;
-    webhookType: WebhookTypes;
+    // A forwarded webhook is metered and carries the headers of the provider, which this does not do.
+    webhookType: Exclude<WebhookTypes, 'forward'>;
     secret: DBAPISecret['secret'];
     logCtx?: LogContext | undefined;
     outbound?: WebhookOutbound;
-}): Promise<{ success: boolean; statusCode: number | null }> => {
+}): Promise<{ success: true; statusCode: number } | { success: false; statusCode: number | null; retry: boolean }> => {
     if (!isOutboundUrlAllowed(url, outbound.policy)) {
         void logCtx?.warn(`Skipping webhook delivery to denied URL (${type})`);
-        return { success: false, statusCode: null };
+        return { success: false, statusCode: null, retry: false };
     }
 
     const bodyString = stringifyStable(body);
     if (bodyString.isErr()) {
         void logCtx?.error('Failed to stringify webhook body', { error: bodyString.error });
-        return { success: false, statusCode: null };
+        return { success: false, statusCode: null, retry: false };
     }
 
     const webhookId = toWebhookId(eventUuid);
-    const result = await singleAttemptCircuitBreaker.execute(url, () =>
-        sendAttempt({
-            url,
-            type,
-            webhookId,
-            secret,
-            body,
-            bodyString: bodyString.value,
-            headers: buildHeaders({ filteredHeaders: {}, secret, bodyString: bodyString.value, webhookId }),
-            filteredHeaders: {},
-            webhookType,
-            logCtx,
-            outbound
-        })
-    );
+    const result = await sendAttempt({
+        url,
+        type,
+        webhookId,
+        secret,
+        body,
+        bodyString: bodyString.value,
+        headers: buildHeaders({ filteredHeaders: {}, secret, bodyString: bodyString.value, webhookId }),
+        filteredHeaders: {},
+        webhookType,
+        logCtx,
+        outbound
+    });
 
     if (result.isOk()) {
         return { success: true, statusCode: result.value.status };
     }
-    if (!isAxiosError(result.error)) {
-        void logCtx?.warn(`Webhook "${webhookType}" not sent (${type} URL), reason: ${shouldRetry(result.error).reason}`);
-        return { success: false, statusCode: null };
-    }
-    return { success: false, statusCode: result.error.response?.status ?? null };
+    return { success: false, statusCode: isAxiosError(result.error) ? (result.error.response?.status ?? null) : null, retry: true };
 };
 
 export function shouldRetry(err: unknown): { retry: boolean; reason: string } {
