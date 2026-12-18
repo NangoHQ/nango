@@ -91,11 +91,6 @@ RUN rm -rf \
       /var/lang/bin/npx \
       /var/lang/bin/corepack
 
-# Do not use root to run the app
-# BUT it does not work with secret mount (could not find a solution yet)
-# TODO: fix this
-# USER node
-
 WORKDIR ${LAMBDA_TASK_ROOT}
 
 # Code
