@@ -2,12 +2,13 @@ import tracer from 'dd-trace';
 
 import db from '@nangohq/database';
 import { logContextGetter, OtlpSpan } from '@nangohq/logs';
-import { customerKeyService, externalWebhookService, webhookDeliveriesService } from '@nangohq/shared';
+import { customerKeyService, externalWebhookService } from '@nangohq/shared';
 import { cancellableDaemon, metrics, report } from '@nangohq/utils';
-import { deliverOnce, toWebhookId } from '@nangohq/webhooks';
+import { deliverOnce, toWebhookId, webhookDeliveriesService } from '@nangohq/webhooks';
 
 import type { LogContextOrigin } from '@nangohq/logs';
 import type { DBExternalWebhook, DBWebhookDelivery, WebhookDeliveryEventType } from '@nangohq/types';
+import type { ClaimedWebhookDelivery } from '@nangohq/webhooks';
 
 const QUEUE_STATS_INTERVAL_MS = 10_000;
 
@@ -101,12 +102,11 @@ export class WebhookDeliveryWorker {
         }
     }
 
-    private async deliver(row: DBWebhookDelivery): Promise<void> {
+    private async deliver(row: ClaimedWebhookDelivery): Promise<void> {
         const { operation, action } = EVENTS[row.event_type];
         const dimensions = { type: 'auth', operation };
 
-        const environment = (await webhookDeliveriesService.getEnvironment(db.knex, { environmentId: row.environment_id })).unwrap();
-        if (!environment) {
+        if (row.environment_name === null) {
             (await webhookDeliveriesService.remove(db.knex, row)).unwrap();
             return;
         }
@@ -115,8 +115,8 @@ export class WebhookDeliveryWorker {
         const logCtx = await logContextGetter.create(
             { operation: { type: 'webhook', action } },
             {
-                account: { id: row.account_id, name: environment.accountName },
-                environment: { id: row.environment_id, name: environment.name },
+                account: { id: row.account_id, name: row.account_name },
+                environment: { id: row.environment_id, name: row.environment_name },
                 ...(row.event_context && { connection: row.event_context.connection, integration: row.event_context.integration }),
                 meta: { webhookId, attempt: row.attempts }
             }
