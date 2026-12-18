@@ -452,6 +452,34 @@ export class PersistClient {
         return res;
     }
 
+    /** `body` is the result already serialized, since the caller measured it. */
+    public async postAgentSessionResult({
+        environmentId,
+        nangoConnectionId,
+        sessionId,
+        recordId,
+        toolName,
+        body
+    }: {
+        environmentId: number;
+        nangoConnectionId: number;
+        sessionId: string;
+        recordId: string;
+        toolName: string;
+        body: string;
+    }): Promise<Result<void>> {
+        const res = await this.fetch<void>({
+            method: 'POST',
+            path: `/environment/${environmentId}/connection/${nangoConnectionId}/agent-session-result/${sessionId}`,
+            params: { recordId, toolName },
+            body
+        });
+        if (res.isErr()) {
+            return Err(new Error(`Failed to store agent session result: ${res.error.message}`));
+        }
+        return res;
+    }
+
     public async getCheckpoint({
         environmentId,
         nangoConnectionId,
