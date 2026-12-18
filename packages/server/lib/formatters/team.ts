@@ -6,6 +6,8 @@ export function teamToApi({
     signup_advertising: _signupAdvertising,
     first_paid_plan_at: _firstPaidPlanAt,
     first_integration_at: _firstIntegrationAt,
+    suspended_at: _suspendedAt,
+    suspended_reason: _suspendedReason,
     ...team
 }: DBTeam): ApiTeam {
     return {

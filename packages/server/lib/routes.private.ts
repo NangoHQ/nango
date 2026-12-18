@@ -136,6 +136,7 @@ import { putUserPassword } from './controllers/v1/user/password/putPassword.js';
 import { patchUser } from './controllers/v1/user/patchUser.js';
 import { envs } from './env.js';
 import authMiddleware from './middleware/access.middleware.js';
+import { rejectSuspendedAccount } from './middleware/account-suspension.middleware.js';
 import { agentPlaygroundRateLimit } from './middleware/agentPlaygroundRateLimit.middleware.js';
 import {
     auditAccountApiKeyCreated,
@@ -204,17 +205,22 @@ import { isAllowedWebCorsOrigin } from './utils/cors.js';
 import type { Request, RequestHandler, Response } from 'express';
 
 let webAuth: RequestHandler[] = flagHasAuth
-    ? [passport.authenticate('session') as RequestHandler, authMiddleware.sessionAuth.bind(authMiddleware), rateLimiterMiddleware]
+    ? [passport.authenticate('session') as RequestHandler, authMiddleware.sessionAuth.bind(authMiddleware), rateLimiterMiddleware, rejectSuspendedAccount]
     : isBasicAuthEnabled
-      ? [passport.authenticate('basic', { session: false }) as RequestHandler, authMiddleware.basicAuth.bind(authMiddleware), rateLimiterMiddleware]
-      : [authMiddleware.noAuth.bind(authMiddleware), rateLimiterMiddleware];
+      ? [
+            passport.authenticate('basic', { session: false }) as RequestHandler,
+            authMiddleware.basicAuth.bind(authMiddleware),
+            rateLimiterMiddleware,
+            rejectSuspendedAccount
+        ]
+      : [authMiddleware.noAuth.bind(authMiddleware), rateLimiterMiddleware, rejectSuspendedAccount];
 
 // For integration test, we want to bypass session auth
 if (isTest) {
     if (isCloud || isEnterprise || isProd || envs.NANGO_CLOUD || envs.NANGO_ENTERPRISE) {
         throw new Error('Refusing to start: the test auth bypass is enabled (VITEST=true) on a cloud, enterprise or production deployment');
     }
-    webAuth = [authMiddleware.testAuth.bind(authMiddleware), rateLimiterMiddleware];
+    webAuth = [authMiddleware.testAuth.bind(authMiddleware), rateLimiterMiddleware, rejectSuspendedAccount];
 }
 
 const web = express.Router();
