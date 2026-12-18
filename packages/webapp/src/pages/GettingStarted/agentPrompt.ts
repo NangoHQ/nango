@@ -1,3 +1,5 @@
+import { getApiKeyExpiry } from '@/pages/Environment/Settings/api-key-expiry';
+
 import type { ApiKeyListItem } from '@/hooks/useApiKeys';
 
 export const QUICKSTART_URL = 'https://nango.dev/docs/getting-started/quickstart.md';
@@ -23,6 +25,6 @@ export function getInstallPrompt({ apiKey, apiUrl }: { apiKey: string | null; ap
  * partway through, so without a full-access key the prompt leaves the key out and the agent asks for one.
  */
 export function pickPromptApiKey(keys: ApiKeyListItem[]): ApiKeyListItem | null {
-    const fullAccess = keys.filter((key) => key.scopes.includes(FULL_ACCESS_SCOPE));
+    const fullAccess = keys.filter((key) => key.scopes.includes(FULL_ACCESS_SCOPE) && getApiKeyExpiry(key.expires_at).status !== 'expired');
     return fullAccess.find((key) => key.display_name === DEFAULT_API_KEY_NAME) ?? fullAccess[0] ?? null;
 }

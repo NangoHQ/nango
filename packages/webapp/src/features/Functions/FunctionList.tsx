@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
+import { createContext, useContext } from 'react';
 
-import { LinkButton } from '@nangohq/design-system';
+import { LinkButton, TableRowLink, tableRowLinkCellClassName } from '@nangohq/design-system';
 
 import { cn } from '@/utils/utils';
 
@@ -51,7 +52,7 @@ export const FunctionList: React.FC<FunctionListProps> = ({ title, columns = [],
 );
 
 const ColumnHead: React.FC<{ className?: string | undefined; children: string }> = ({ className, children }) => (
-    <th className={cn('px-3 py-2 text-left type-label-xs uppercase text-text-muted', className)}>{children}</th>
+    <th className={cn('px-3 py-2 text-left type-label-caps text-text-muted', className)}>{children}</th>
 );
 
 interface FunctionListRowProps {
@@ -59,44 +60,56 @@ interface FunctionListRowProps {
     description?: string | undefined;
     selected: boolean;
     onSelect: () => void;
+    href: string;
     badges?: React.ReactNode;
     children?: React.ReactNode;
 }
 
-export const FunctionListRow: React.FC<FunctionListRowProps> = ({ name, description, selected, onSelect, badges, children }) => (
-    <tr
-        tabIndex={0}
-        aria-selected={selected}
-        onClick={onSelect}
-        onKeyDown={(event) => {
-            // Enter on the row's own copy or switch button must keep doing that button's job.
-            if (event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' ')) {
-                return;
-            }
-            event.preventDefault();
-            onSelect();
-        }}
-        className={cn(
-            'cursor-pointer border-b-ds-hairline border-border-default transition-colors last:border-b-0 focus-inset',
-            selected ? 'bg-surface-canvas' : 'hover:bg-state-hover'
-        )}
-    >
-        <td className={cn('max-w-0 py-2 pr-3', selected ? 'border-l-ds-2 border-l-interactive-selected-fill pl-2.5' : 'pl-3')}>
-            <div className="flex min-w-0 flex-col gap-0.5">
-                <div className="flex min-w-0 items-center gap-1">
-                    <span className="truncate type-code-medium-md text-text-strong">{name}</span>
-                    {badges && <span className="flex shrink-0 items-center gap-1 pl-1 empty:hidden">{badges}</span>}
+const RowHrefContext = createContext<string | undefined>(undefined);
+
+export const FunctionListRow: React.FC<FunctionListRowProps> = ({ name, description, selected, onSelect, href, badges, children }) => (
+    <RowHrefContext.Provider value={href}>
+        <tr
+            tabIndex={0}
+            aria-selected={selected}
+            onClick={onSelect}
+            onKeyDown={(event) => {
+                // Enter on the row's own copy or switch button must keep doing that button's job.
+                if (event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' ')) {
+                    return;
+                }
+                event.preventDefault();
+                onSelect();
+            }}
+            className={cn(
+                'cursor-pointer border-b-ds-hairline border-border-default transition-colors last:border-b-0 focus-inset',
+                selected ? 'bg-surface-canvas' : 'hover:bg-state-hover'
+            )}
+        >
+            <td className={cn('max-w-0 py-2 pr-3', tableRowLinkCellClassName, selected ? 'border-l-ds-2 border-l-interactive-selected-fill pl-2.5' : 'pl-3')}>
+                <TableRowLink href={href} />
+                <div className="flex min-w-0 flex-col gap-0.5">
+                    <div className="flex min-w-0 items-center gap-1">
+                        <span className="truncate type-code-medium-md text-text-strong">{name}</span>
+                        {badges && <span className="flex shrink-0 items-center gap-1 pl-1 empty:hidden">{badges}</span>}
+                    </div>
+                    {description && <span className="truncate type-text-regular-xs text-text-secondary">{description}</span>}
                 </div>
-                {description && <span className="truncate type-text-regular-xs text-text-secondary">{description}</span>}
-            </div>
-        </td>
-        {children}
-    </tr>
+            </td>
+            {children}
+        </tr>
+    </RowHrefContext.Provider>
 );
 
-export const FunctionListCell: React.FC<{ className?: string; children: React.ReactNode }> = ({ className, children }) => (
-    <td className={cn('px-3 py-2', className)}>{children}</td>
-);
+export const FunctionListCell: React.FC<{ className?: string; children: React.ReactNode }> = ({ className, children }) => {
+    const href = useContext(RowHrefContext);
+    return (
+        <td className={cn('px-3 py-2', href !== undefined && tableRowLinkCellClassName, className)}>
+            {href !== undefined && <TableRowLink href={href} />}
+            {children}
+        </td>
+    );
+};
 
 interface FunctionListNoMatchesProps {
     query: string;

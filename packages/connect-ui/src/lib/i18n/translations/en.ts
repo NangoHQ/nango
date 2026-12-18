@@ -18,7 +18,7 @@ const en = {
         openedDirectlyTitle: 'Open this from your app',
         openedDirectlyDescription: 'This page only works when the app you use opens it for you. Go back to that app and choose Connect again.',
         errorTitle: 'Something went wrong',
-        errorDescription: "Refresh the page and try again. If it keeps happening, contact the app's support team."
+        errorDescription: "Try again in a moment. If it keeps happening, contact the app's support team."
     },
     integrationsList: {
         title: 'Choose an app to connect',

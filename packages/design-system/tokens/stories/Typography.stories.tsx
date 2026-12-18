@@ -30,6 +30,7 @@ const DESCRIPTIONS: Record<string, string> = {
     'type-label-sm': 'metadata, helper text',
     'type-label-xs': 'tag content, inline status',
     'type-label-xxs': 'finest micro labels — use sparingly',
+    'type-label-caps': 'uppercase labels: table headers, nav and menu groups',
     'type-code-regular-sm': 'inline code, IDs, slugs',
     'type-code-regular-xs': 'small inline code',
     'type-code-medium-md': 'emphasized code',

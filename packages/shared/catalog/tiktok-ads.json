@@ -5313,7 +5313,7 @@
                 "ActionInput_tiktok_ads_listadvertisers",
                 "ActionOutput_tiktok_ads_listadvertisers"
             ],
-            "version": "1.0.2",
+            "version": "1.1.0",
             "json_schema": {
                 "definitions": {
                     "ActionInput_tiktok_ads_listadvertisers": {

@@ -307,30 +307,6 @@ export const analyticsEventCatalogue = defineCatalogue({
         })
     },
 
-    'onboarding:connect_button_click': {
-        surface: 'app',
-        insight: 'How many accounts start the Getting Started flow by connecting GitHub',
-        fires: 'When someone clicks to connect GitHub on the Getting Started page',
-        properties: none
-    },
-    'onboarding:connection_create': {
-        surface: 'app',
-        insight: 'How many accounts that start Getting Started get through the GitHub connect flow',
-        fires: 'When the GitHub connection on the Getting Started page is created',
-        properties: none
-    },
-    'onboarding:run_complete': {
-        surface: 'app',
-        insight: 'How many accounts run the Getting Started code snippet, and how often it fails',
-        fires: 'When the Getting Started code snippet returns a result or an error',
-        properties: z.object({ is_success: z.boolean() })
-    },
-    'onboarding:create_button_click': {
-        surface: 'app',
-        insight: 'How many accounts finish Getting Started and go on to set up their own integration',
-        fires: 'When someone clicks to set up their own integration at the end of Getting Started',
-        properties: none
-    },
     'onboarding:copy_prompt_button_click': {
         surface: 'app',
         insight: 'How many accounts start adding Nango to their own agent from Getting Started',
@@ -592,6 +568,12 @@ export const analyticsEventCatalogue = defineCatalogue({
             advertising_google_click_id: z.string().optional(),
             advertising_google_click_timestamp: z.string().optional()
         })
+    },
+    'auth:agent_signup_create': {
+        surface: 'server',
+        insight: 'How many accounts agents create each week, and which agents, as the first step of the agent signup funnel',
+        fires: 'After an agent creates an account through agent signup',
+        properties: z.object({ agent_name: z.string().optional() })
     },
     'auth:user_create': {
         surface: 'server',

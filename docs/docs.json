@@ -254,6 +254,66 @@
       "destination": "/reference/frontend/frontend-sdk"
     },
     {
+      "source": "/reference/api/connection/list",
+      "destination": "/reference/backend/http-api/connections/list"
+    },
+    {
+      "source": "/reference/api/connections/get",
+      "destination": "/reference/backend/http-api/connections/get"
+    },
+    {
+      "source": "/reference/api-keys",
+      "destination": "/reference/backend/http-api/api-keys"
+    },
+    {
+      "source": "/implementation-guides/platform/functions/rate-limits",
+      "destination": "/guides/platform/functions/rate-limits"
+    },
+    {
+      "source": "/implementation-guides/platform/webhooks-from-nango",
+      "destination": "/guides/platform/webhooks-from-nango"
+    },
+    {
+      "source": "/implementation-guides/use-cases/actions/async-actions",
+      "destination": "/guides/platform/functions/action-functions#asynchronous-calls"
+    },
+    {
+      "source": "/implementation-guides/building-integrations/functions-setup",
+      "destination": "/guides/platform/functions/functions-guide"
+    },
+    {
+      "source": "/implementation-guides/building-integrations/customize-integration-template",
+      "destination": "/guides/platform/functions/functions-guide#extend-a-template"
+    },
+    {
+      "source": "/implementation-guides/use-cases/tool-calling/vercel-sdk",
+      "destination": "/guides/agent-sessions"
+    },
+    {
+      "source": "/implementation-guides/ai-tool-calling/vercel-sdk",
+      "destination": "/guides/agent-sessions"
+    },
+    {
+      "source": "/implementation-guides/platform/contribute-new-api",
+      "destination": "/integrations/contribute-or-request-api"
+    },
+    {
+      "source": "/guides/platform/customer-configuration",
+      "destination": "/getting-started/use-cases/customer-configuration"
+    },
+    {
+      "source": "/guides/self-hosting/free-self-hosting/gcp",
+      "destination": "/guides/platform/self-hosting/self-hosting#free-self-hosting"
+    },
+    {
+      "source": "/api-integrations/notion/how-to-register-your-own-notion-oauth-app",
+      "destination": "/api-integrations/notion/how-to-register-your-own-notion-api-oauth-app"
+    },
+    {
+      "source": "/integrations/integration-templates/ashby",
+      "destination": "/api-integrations/ashby"
+    },
+    {
       "source": "/guides/platform/migrations/migrate-to-zero-yaml",
       "destination": "/guides/platform/functions/functions-guide"
     },
@@ -805,6 +865,7 @@
               "api-integrations/anthropic-admin",
               "api-integrations/anvil",
               "api-integrations/anydb",
+              "api-integrations/apaleo-cc",
               "api-integrations/api-sports",
               "api-integrations/api2pdf",
               "api-integrations/apiframe",
@@ -1015,6 +1076,7 @@
               "api-integrations/carbone",
               "api-integrations/carta",
               "api-integrations/carta-mcp",
+              "api-integrations/cartesia",
               "api-integrations/castingwords",
               "api-integrations/cch-axcess",
               "api-integrations/cdw",
@@ -1325,6 +1387,7 @@
               "api-integrations/eventbrite",
               "api-integrations/everflow",
               "api-integrations/everhour",
+              "api-integrations/everlaw-mcp",
               "api-integrations/eversign",
               "api-integrations/eway-crm",
               "api-integrations/exa",
@@ -1349,6 +1412,7 @@
               "api-integrations/falai",
               "api-integrations/fanvue",
               "api-integrations/faraday",
+              "api-integrations/faraday-mcp",
               "api-integrations/fashn",
               "api-integrations/fathom",
               "api-integrations/fathom-oauth",
@@ -1420,6 +1484,7 @@
               "api-integrations/freeagent",
               "api-integrations/freeagent-sandbox",
               "api-integrations/freepik",
+              "api-integrations/frejun",
               "api-integrations/freshbooks",
               "api-integrations/freshdesk",
               "api-integrations/freshdesk-mcp",
@@ -1710,6 +1775,7 @@
               "api-integrations/linkly",
               "api-integrations/linktwin",
               "api-integrations/linkup",
+              "api-integrations/linkup-mcp",
               "api-integrations/listclean",
               "api-integrations/listmonk",
               "api-integrations/listrak",
@@ -1885,6 +1951,7 @@
               "api-integrations/nyne-ai",
               "api-integrations/ocean-io",
               "api-integrations/ocr-space",
+              "api-integrations/octanner",
               "api-integrations/octopus-deploy",
               "api-integrations/odoo",
               "api-integrations/odoo-api-key",
@@ -2023,6 +2090,7 @@
               "api-integrations/private-api-generic",
               "api-integrations/privatus-analytics",
               "api-integrations/prive",
+              "api-integrations/procas",
               "api-integrations/process-street",
               "api-integrations/procore",
               "api-integrations/productboard",
@@ -2419,6 +2487,7 @@
               "api-integrations/vwo",
               "api-integrations/wakatime",
               "api-integrations/walmart",
+              "api-integrations/wandb",
               "api-integrations/wappalyzer",
               "api-integrations/wave-accounting",
               "api-integrations/wealthbox",

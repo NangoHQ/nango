@@ -21,6 +21,11 @@ export const badgeVariants = cva(
                 warning: 'bg-status-warning-bg text-status-warning-text',
                 danger: 'bg-status-danger-bg text-status-danger-text'
             },
+            // Figma "Shape". Pill sets sans text/regular/xs, like a status next to a name.
+            shape: {
+                default: '',
+                pill: 'type-text-regular-xs rounded-ds-full px-2'
+            },
             // Text casing. Figma renders labels as-authored; `capitalize` is opt-in.
             case: {
                 normal: '',
@@ -29,6 +34,7 @@ export const badgeVariants = cva(
         },
         defaultVariants: {
             variant: 'default',
+            shape: 'default',
             case: 'normal'
         }
     }
@@ -38,9 +44,9 @@ export interface BadgeProps extends React.ComponentProps<'span'>, VariantProps<t
     asChild?: boolean;
 }
 
-const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(({ className, variant, case: textCase, asChild = false, ...props }, ref) => {
+const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(({ className, variant, shape, case: textCase, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : 'span';
-    return <Comp ref={ref} data-slot="badge" className={cn(badgeVariants({ variant, case: textCase }), className)} {...props} />;
+    return <Comp ref={ref} data-slot="badge" className={cn(badgeVariants({ variant, shape, case: textCase }), className)} {...props} />;
 });
 Badge.displayName = 'Badge';
 

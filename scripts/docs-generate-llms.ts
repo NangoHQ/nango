@@ -173,11 +173,11 @@ async function renderLlmsTxt(documentation: NavGroup, apiOverview: NavGroup, cha
         ...renderAgentResourceLinks(),
         '',
         `Full core-docs context: ${baseUrl}/llms-full.txt`,
-        `API and integration catalog: ${apiCatalogUrl}`,
+        `API catalog, with slugs and managed OAuth apps: ${apiCatalogUrl}`,
         '',
-        'Use provider URLs by replacing `{slug}` with a slug from the API catalog:',
-        `- Main provider page: ${baseUrl}/api-integrations/{slug}.md`,
-        `- Connect guide when available: ${baseUrl}/api-integrations/{slug}/connect.md`,
+        "Nango's docs per API: replace `{slug}` with its slug from the API catalog:",
+        `- Docs page: ${baseUrl}/api-integrations/{slug}.md`,
+        `- End-user connect guide, when available: ${baseUrl}/api-integrations/{slug}/connect.md`,
         ''
     ];
 

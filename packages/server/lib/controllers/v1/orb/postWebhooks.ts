@@ -1,6 +1,6 @@
 import { billing } from '@nangohq/billing';
 import db from '@nangohq/database';
-import { accountService, handlePlanChanged, updatePlanByTeam } from '@nangohq/shared';
+import { accountService, getPlan, handlePlanChanged, setOrbPlanVersion, updatePlanByTeam } from '@nangohq/shared';
 import { Err, getLogger, Ok, report } from '@nangohq/utils';
 
 import { envs } from '../../../env.js';
@@ -53,6 +53,10 @@ interface SubscriptionEvent extends BaseWebhookEvent {
     };
 }
 
+interface SubscriptionPlanVersionChangedEvent extends SubscriptionEvent {
+    type: 'subscription.plan_version_changed';
+}
+
 interface SubscriptionStartedEvent extends SubscriptionEvent {
     type: 'subscription.started';
 }
@@ -80,12 +84,41 @@ interface SubscriptionPlanChangedScheduledEvent extends SubscriptionEvent {
     };
 }
 
-type Webhooks = SubscriptionStartedEvent | SubscriptionPlanChangedEvent | SubscriptionPlanChangedScheduledEvent | SubscriptionCostExceededEvent;
+type Webhooks =
+    | SubscriptionStartedEvent
+    | SubscriptionPlanChangedEvent
+    | SubscriptionPlanVersionChangedEvent
+    | SubscriptionPlanChangedScheduledEvent
+    | SubscriptionCostExceededEvent;
 
-const handledTypes = new Set<string>(['subscription.started', 'subscription.plan_changed', 'subscription.plan_change_scheduled', 'subscription.cost_exceeded']);
+const handledTypes = new Set<string>([
+    'subscription.started',
+    'subscription.plan_changed',
+    'subscription.plan_version_changed',
+    'subscription.plan_change_scheduled',
+    'subscription.cost_exceeded'
+]);
 
 function isHandled(body: BaseWebhookEvent): body is Webhooks {
     return handledTypes.has(body.type);
+}
+
+// Webhooks can arrive late or out of order, so the version comes from Orb, not the event body.
+async function refreshPlanVersion(accountId: number, subscriptionId: string): Promise<Result<void>> {
+    const plan = await getPlan(db.knex, { accountId });
+    if (plan.isErr()) {
+        return Err(plan.error);
+    }
+    // Accounts can hold stray subscriptions; only the one on the plan row decides the version.
+    if (plan.value.orb_subscription_id !== subscriptionId) {
+        return Ok(undefined);
+    }
+
+    const version = await billing.getPlanVersion(subscriptionId);
+    if (version.isErr()) {
+        return Err(version.error);
+    }
+    return await setOrbPlanVersion(db.knex, { accountId, version: version.value });
 }
 
 export async function handleWebhook(body: BaseWebhookEvent): Promise<Result<void>> {
@@ -134,7 +167,16 @@ export async function handleWebhook(body: BaseWebhookEvent): Promise<Result<void
                 trackPlanUpdate({ team, planChange, isScheduled: true });
             }
 
-            return Ok(undefined);
+            return await refreshPlanVersion(team.id, body.subscription.id);
+        }
+
+        case 'subscription.plan_version_changed': {
+            const teamId = body.subscription.customer.external_customer_id;
+            if (!teamId) {
+                return Err('Received a customer without external id');
+            }
+
+            return await refreshPlanVersion(parseInt(teamId, 10), body.subscription.id);
         }
 
         case 'subscription.plan_change_scheduled': {

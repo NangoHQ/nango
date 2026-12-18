@@ -7,6 +7,7 @@ import { Screen } from '@/components/Screen';
 import { IntegrationTile } from '@/components/Tile';
 import { triggerClose } from '@/lib/events';
 import { useI18n } from '@/lib/i18n';
+import { useGlobal } from '@/lib/store';
 import { compactErrorDisplay } from '@/lib/utils';
 
 import type { Integration } from './formDefinition';
@@ -34,20 +35,25 @@ export const FailedView: React.FC<{
     const { t } = useI18n();
     const [showErrorDetails, setShowErrorDetails] = useState(false);
     const details = error ? compactErrorDisplay(error) : null;
+    const isAuthLink = useGlobal((state) => state.isAuthLink);
+
+    let action: React.ReactNode = (
+        <Button size="lg" variant="secondary" onClick={onRetry}>
+            {t('common.tryAgain')}
+        </Button>
+    );
+    if (reason === 'limit') {
+        action = !isAuthLink && (
+            <Button size="lg" variant="secondary" onClick={() => triggerClose('click:close')}>
+                {t('common.close')}
+            </Button>
+        );
+    }
 
     return (
         <Screen
-            action={
-                reason === 'limit' ? (
-                    <Button size="lg" variant="secondary" onClick={() => triggerClose('click:close')}>
-                        {t('common.close')}
-                    </Button>
-                ) : (
-                    <Button size="lg" variant="secondary" onClick={onRetry}>
-                        {t('common.tryAgain')}
-                    </Button>
-                )
-            }
+            centered={!action}
+            action={action}
             back={{ onClick: onRetry }}
             description={describeFailure(reason, t, displayName)}
             tile={<IntegrationTile logo={integration.logo} name={displayName} status="error" />}

@@ -6,11 +6,11 @@
 - [Docs MCP server](https://nango.dev/docs/mcp): Live docs context without authentication. The Management MCP server includes the same docs tools.
 
 Full core-docs context: https://nango.dev/docs/llms-full.txt
-API and integration catalog: https://nango.dev/api-integrations.md
+API catalog, with slugs and managed OAuth apps: https://nango.dev/api-integrations.md
 
-Use provider URLs by replacing `{slug}` with a slug from the API catalog:
-- Main provider page: https://nango.dev/docs/api-integrations/{slug}.md
-- Connect guide when available: https://nango.dev/docs/api-integrations/{slug}/connect.md
+Nango's docs per API: replace `{slug}` with its slug from the API catalog:
+- Docs page: https://nango.dev/docs/api-integrations/{slug}.md
+- End-user connect guide, when available: https://nango.dev/docs/api-integrations/{slug}/connect.md
 
 ## Getting started
 
@@ -154,7 +154,7 @@ Use provider URLs by replacing `{slug}` with a slug from the API catalog:
 
 ## APIs and integrations
 
-- [API catalog](https://nango.dev/api-integrations.md): 1803 APIs with their slugs, auth modes, categories, tool and sync counts, and whether they have a Nango-managed OAuth app.
+- [API catalog](https://nango.dev/api-integrations.md): 1812 APIs with their slugs, auth modes, categories, tool and sync counts, and whether they have a Nango-managed OAuth app.
 - Provider-specific pages are intentionally not expanded here so core Nango guides remain easy for agents to find.
 
 ## Resources

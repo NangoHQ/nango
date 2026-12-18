@@ -23,3 +23,15 @@ export const Default: Story = {
         </div>
     )
 };
+
+export const Pill: Story = {
+    render: () => (
+        <div className="flex flex-wrap items-center gap-6">
+            {VARIANTS.map((variant) => (
+                <Badge key={variant} variant={variant} shape="pill" case="capitalize">
+                    {variant}
+                </Badge>
+            ))}
+        </div>
+    )
+};
