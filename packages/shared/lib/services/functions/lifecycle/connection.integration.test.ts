@@ -91,9 +91,9 @@ describe('connectionService.ensureFunctionInstances', () => {
     });
 });
 
-describe('connectionService.deleteConnection', () => {
+describe('connectionService.deleteFunctionsOfConnection', () => {
     it('unschedules function instances', async () => {
-        const { env, integrationKey, connection, config } = await seed();
+        const { env, connection, config } = await seed();
         const instances = (
             await upsertInstances(db.knex, [
                 {
@@ -119,13 +119,7 @@ describe('connectionService.deleteConnection', () => {
             credentials: { type: 'API_KEY', apiKey: 'test' }
         } satisfies DBConnectionDecrypted;
 
-        await connectionService.deleteConnection(db.knex, {
-            connection: decryptedConnection,
-            providerConfigKey: integrationKey,
-            environmentId: env.id,
-            orchestrator,
-            deletedAt: new Date()
-        });
+        await connectionService.deleteFunctionsOfConnection(db.knex, { connection: decryptedConnection, orchestrator });
 
         expect(deleteFunctionSchedules).toHaveBeenCalledWith({
             environmentId: env.id,

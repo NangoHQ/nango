@@ -65,11 +65,11 @@ export const deletePublicConnection = asyncWrapperWithEnvironment<DeletePublicCo
             connection,
             providerConfigKey: query.provider_config_key,
             environmentId: environment.id,
-            orchestrator,
             deletedAt
         });
         if (count > 0) {
             await queueDeletedWebhook?.(trx, { deletedAt });
+            await connectionService.deleteFunctionsOfConnection(trx, { connection, orchestrator });
         }
         return count;
     });

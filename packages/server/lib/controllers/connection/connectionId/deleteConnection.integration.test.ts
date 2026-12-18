@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 
 import db from '@nangohq/database';
 import { getFlags } from '@nangohq/feature-flags';
-import { externalWebhookService, seeders } from '@nangohq/shared';
+import { connectionService, externalWebhookService, seeders } from '@nangohq/shared';
 import { Err } from '@nangohq/utils';
 import { webhookDeliveriesService } from '@nangohq/webhooks';
 
@@ -151,12 +151,15 @@ describe(`DELETE ${endpoint}`, () => {
         it('does not delete the connection when the delivery cannot be written', async () => {
             enableFlag();
             vi.spyOn(webhookDeliveriesService, 'create').mockResolvedValue(Err(new Error('failed_to_create_webhook_deliveries')));
+            const deleteFunctions = vi.spyOn(connectionService, 'deleteFunctionsOfConnection');
             const { env, secret, connection } = await seed({ settings: allOn });
 
             const res = await deleteConnection({ secret, connection });
 
             expect(res.res.status).toBe(500);
             expect(await isDeleted(connection)).toBe(false);
+            // Their schedules would not come back with the rollback.
+            expect(deleteFunctions).not.toHaveBeenCalled();
             expect(await getDeliveries(env)).toStrictEqual([]);
         });
     });
