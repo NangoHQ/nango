@@ -144,9 +144,13 @@ export class WebhookDeliveryWorker {
         }
 
         metrics.increment(metrics.Types.WEBHOOK_OUTGOING_FAILED, 1, { ...dimensions, path: 'outbox' });
-        if (row.next_attempt_at.getTime() > row.expires_at.getTime()) {
+        if (!result.retry || row.next_attempt_at.getTime() > row.expires_at.getTime()) {
             metrics.increment(metrics.Types.WEBHOOK_DELIVERY_FAILED, 1, dimensions);
-            void logCtx.error(`The delivery failed after ${row.attempts} attempts and will not be retried`);
+            void logCtx.error(
+                result.retry
+                    ? `The delivery failed after ${row.attempts} attempts and will not be retried`
+                    : 'The delivery cannot be sent and will not be retried'
+            );
             await logCtx.failed();
             (await webhookDeliveriesService.remove(db.knex, row)).unwrap();
             return;
@@ -163,7 +167,7 @@ export class WebhookDeliveryWorker {
             const { url, type } = resolveTarget(row.target, settings);
             if (!url) {
                 void logCtx.error(`No ${type} is set on the environment`);
-                return { success: false, statusCode: null };
+                return { success: false, statusCode: null, retry: true };
             }
 
             const secret = (await customerKeyService.getWebhookSigningKeyForEnv(db.knex, row.environment_id)).unwrap();
@@ -172,7 +176,7 @@ export class WebhookDeliveryWorker {
         } catch (err) {
             report(new Error('webhook_delivery_request_failed', { cause: err }), { id: row.id });
             void logCtx.error('Failed to send the webhook', { error: err });
-            return { success: false, statusCode: null };
+            return { success: false, statusCode: null, retry: true };
         }
     }
 
