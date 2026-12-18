@@ -5,10 +5,12 @@ import { acceptInvitation, accountService, expirePreviousInvitations, getInvitat
 import { basePublicUrl, Err, flagHasUsage, nanoid, Ok, report } from '@nangohq/utils';
 
 import { envs } from '../../../../env.js';
+import { requireUserRole } from '../../../../formatters/user.js';
 import { parseAnalyticsSessionId } from '../../../../middleware/productTracking.middleware.js';
 import { identifyAccountMembership } from '../../../../services/accountAnalytics.service.js';
 import { linkNewTeamToBilling } from '../../../../utils/billing.js';
 import { isDisposableEmail } from '../../../../utils/disposableEmail.js';
+import { environmentRolesDisabledError, invitedRoleAllowed } from '../../../../utils/rbac.js';
 import { signupAcquisitionSchema } from '../../../../utils/signupAcquisition.js';
 import { signupAdvertisingFromRequest } from '../../../../utils/signupAdvertising.js';
 import { loginOrStartPendingMfa } from '../mfa/login.js';
@@ -208,6 +210,10 @@ export async function finalizeManagedAuthentication({
             // Invitation takes priority over org membership — user joins the invited team
             isNewTeam = false;
             account = (await accountService.getAccountById(db.knex, invitation.account_id))!;
+            if (!(await invitedRoleAllowed(requireUserRole(invitation), account))) {
+                res.status(403).send({ error: environmentRolesDisabledError });
+                return;
+            }
         } else if (organizationId) {
             // The organization's WorkOS external ID, set by Nango in the WorkOS dashboard to the account UUID,
             // decides which account SSO users join.
@@ -272,7 +278,7 @@ export async function finalizeManagedAuthentication({
             account_id: account.id,
             email_verified: true,
             account_discovery_pending,
-            role: invitation ? invitation.role : envs.DEFAULT_USER_ROLE
+            role: invitation ? requireUserRole(invitation) : envs.DEFAULT_USER_ROLE
         });
         if (!user) {
             res.status(500).send({ error: { code: 'error_creating_user', message: 'There was a problem creating the user. Please reach out to support.' } });
