@@ -3,7 +3,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 import db from '@nangohq/database';
 import { getFlags } from '@nangohq/feature-flags';
 import { connectionService, externalWebhookService, seeders, webhookDeliveriesService } from '@nangohq/shared';
-import { Err } from '@nangohq/utils';
+import { Err, Ok } from '@nangohq/utils';
 import { sendAuth } from '@nangohq/webhooks';
 
 import { isError, isSuccess, runServer, shouldBeProtected } from '../../utils/tests.js';
@@ -489,6 +489,7 @@ describe(`POST ${endpoint}`, () => {
                 expect(flag).toHaveBeenCalledWith(account.uuid);
                 const [connection] = await getConnections(env);
 
+                await vi.waitFor(async () => expect((await getDeliveries(env)).map((row) => row.state)).toStrictEqual(['waiting', 'waiting']));
                 const rows = await getDeliveries(env);
                 expect(rows.map((row) => row.target)).toStrictEqual(['primary', 'secondary']);
                 expect(rows[0]!.event_uuid).toBe(rows[1]!.event_uuid);
@@ -516,7 +517,25 @@ describe(`POST ${endpoint}`, () => {
                         success: true,
                         occurredAt: connection!.created_at.toISOString()
                     });
+                    expect(row.next_attempt_at.getTime()).toBeLessThanOrEqual(Date.now());
                 }
+            });
+
+            it('writes the delivery as pending, to be sent 10 minutes later when it is never released', async () => {
+                enableFlag();
+                vi.spyOn(webhookDeliveriesService, 'releasePending').mockResolvedValue(Ok(undefined));
+                const { env, secret } = await seed({ settings: allOn });
+
+                const res = await api.fetch(endpoint, {
+                    method: 'POST',
+                    token: secret,
+                    body: { provider_config_key: 'unauthenticated', credentials: { type: 'NONE' } }
+                });
+
+                isSuccess(res.json);
+                const rows = await getDeliveries(env);
+                expect(rows.map((row) => row.state)).toStrictEqual(['pending', 'pending']);
+                expect(rows[0]!.next_attempt_at.getTime() - rows[0]!.created_at.getTime()).toBe(10 * 60_000);
             });
 
             it.each([

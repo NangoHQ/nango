@@ -48,6 +48,18 @@ describe('webhook deliveries service', () => {
         return await db.knex.from<DBWebhookDelivery>('webhook_deliveries').where({ id }).first();
     }
 
+    async function createPending({ connectionId, environmentId = env.id }: { connectionId: number; environmentId?: number }) {
+        return await store.create(db.knex, {
+            eventType: 'connection.created',
+            accountId: account.id,
+            environmentId,
+            targets: ['primary', 'secondary'],
+            payload: {},
+            eventMetadata: { connection: { id: connectionId, name: 'conn' } },
+            state: 'pending'
+        });
+    }
+
     async function otherEnvironment(): Promise<DBEnvironment> {
         return await createEnvironmentSeed(account.id, randomUUID());
     }
@@ -64,7 +76,8 @@ describe('webhook deliveries service', () => {
                     environmentId: env.id,
                     targets: ['primary', 'https://example.com/hook'],
                     payload,
-                    eventMetadata
+                    eventMetadata,
+                    state: 'waiting'
                 })
             ).unwrap();
 
@@ -95,12 +108,57 @@ describe('webhook deliveries service', () => {
                     environmentId: env.id,
                     targets: ['primary'],
                     payload: {},
-                    eventMetadata: { connection: { id: 1, name: 'conn' } }
+                    eventMetadata: { connection: { id: 1, name: 'conn' } },
+                    state: 'waiting'
                 })
             ).unwrap();
 
             const claimed = (await store.claim(db.knex, { remainingByEnv: new Map(), envMaxConcurrency: 10, limit: 10 })).unwrap();
             expect(claimed).toHaveLength(1);
+        });
+
+        it('writes pending rows that are due 10 minutes later', async () => {
+            (await createPending({ connectionId: 1 })).unwrap();
+
+            const rows: DBWebhookDelivery[] = await db.knex.from<DBWebhookDelivery>('webhook_deliveries');
+            expect(rows.map((row) => row.state)).toStrictEqual(['pending', 'pending']);
+            for (const row of rows) {
+                expect(row.next_attempt_at.getTime() - row.created_at.getTime()).toBe(10 * MINUTE_MS);
+            }
+            expect((await store.claim(db.knex, { remainingByEnv: new Map(), envMaxConcurrency: 10, limit: 10 })).unwrap()).toStrictEqual([]);
+        });
+    });
+
+    describe('pending rows of a connection', () => {
+        it('releasePending makes them due now and leaves the other rows as they are', async () => {
+            (await createPending({ connectionId: 1 })).unwrap();
+            (await createPending({ connectionId: 2 })).unwrap();
+            (await createPending({ connectionId: 1, environmentId: (await otherEnvironment()).id })).unwrap();
+            const sending = await insert({ state: 'sending', event_metadata: { connection: { id: 1, name: 'conn' } } });
+
+            (await store.releasePending(db.knex, { environmentId: env.id, connectionId: 1 })).unwrap();
+
+            const rows: DBWebhookDelivery[] = await db.knex.from<DBWebhookDelivery>('webhook_deliveries').orderBy('id');
+            expect(rows.map((row) => row.state)).toStrictEqual(['waiting', 'waiting', 'pending', 'pending', 'pending', 'pending', 'sending']);
+            expect((await get(sending.id))?.next_attempt_at).toStrictEqual(sending.next_attempt_at);
+            const claimed = (await store.claim(db.knex, { remainingByEnv: new Map(), envMaxConcurrency: 10, limit: 10 })).unwrap();
+            expect(claimed.map((row) => row.id).sort()).toStrictEqual([rows[0]!.id, rows[1]!.id, sending.id].sort());
+        });
+
+        it('removePending deletes them and leaves the other rows', async () => {
+            (await createPending({ connectionId: 1 })).unwrap();
+            (await createPending({ connectionId: 2 })).unwrap();
+            const waiting = await insert({ state: 'waiting', event_metadata: { connection: { id: 1, name: 'conn' } } });
+
+            (await store.removePending(db.knex, { environmentId: env.id, connectionId: 1 })).unwrap();
+
+            const rows: DBWebhookDelivery[] = await db.knex.from<DBWebhookDelivery>('webhook_deliveries').orderBy('id');
+            expect(rows.map((row) => [row.state, row.event_metadata?.connection.id])).toStrictEqual([
+                ['pending', 2],
+                ['pending', 2],
+                ['waiting', 1]
+            ]);
+            expect(rows[2]!.id).toBe(waiting.id);
         });
     });
 

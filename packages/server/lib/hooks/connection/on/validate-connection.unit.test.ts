@@ -5,21 +5,32 @@ import { Err, Ok } from '@nangohq/utils';
 
 import { getValidateConnectionFailureMessage, handleValidateConnectionFailure, validateConnection } from './validate-connection.js';
 
+import type * as DatabaseModule from '@nangohq/database';
 import type { LogContext } from '@nangohq/logs';
 import type * as SharedModule from '@nangohq/shared';
 import type { DBConnection, DBEnvironment, DBTeam, Provider } from '@nangohq/types';
 
-const { mockHardDelete, mockMarkConnectionAuthFailed, mockReconnectionFailed, mockSearch, mockGetByConfig, mockInvoke, mockTriggerOnEventScript } = vi.hoisted(
-    () => ({
-        mockHardDelete: vi.fn(),
-        mockMarkConnectionAuthFailed: vi.fn(),
-        mockReconnectionFailed: vi.fn(),
-        mockSearch: vi.fn(),
-        mockGetByConfig: vi.fn(),
-        mockInvoke: vi.fn(),
-        mockTriggerOnEventScript: vi.fn()
-    })
-);
+const {
+    trx,
+    mockHardDelete,
+    mockRemovePending,
+    mockMarkConnectionAuthFailed,
+    mockReconnectionFailed,
+    mockSearch,
+    mockGetByConfig,
+    mockInvoke,
+    mockTriggerOnEventScript
+} = vi.hoisted(() => ({
+    trx: {},
+    mockHardDelete: vi.fn(),
+    mockRemovePending: vi.fn(),
+    mockMarkConnectionAuthFailed: vi.fn(),
+    mockReconnectionFailed: vi.fn(),
+    mockSearch: vi.fn(),
+    mockGetByConfig: vi.fn(),
+    mockInvoke: vi.fn(),
+    mockTriggerOnEventScript: vi.fn()
+}));
 
 vi.mock('@nangohq/shared', async () => {
     const actual: typeof SharedModule = await vi.importActual('@nangohq/shared');
@@ -31,8 +42,15 @@ vi.mock('@nangohq/shared', async () => {
             markConnectionAuthFailed: mockMarkConnectionAuthFailed
         },
         functionConfigService: { search: mockSearch },
-        onEventScriptService: { getByConfig: mockGetByConfig }
+        onEventScriptService: { getByConfig: mockGetByConfig },
+        webhookDeliveriesService: { removePending: mockRemovePending }
     };
+});
+
+vi.mock('@nangohq/database', async () => {
+    const actual: typeof DatabaseModule = await vi.importActual('@nangohq/database');
+
+    return { ...actual, default: { knex: { transaction: (run: (trx: unknown) => Promise<void>) => run(trx) } } };
 });
 
 vi.mock('../../hooks.js', () => ({
@@ -159,6 +177,7 @@ describe('handleValidateConnectionFailure', () => {
 
     it('hard deletes on creation', async () => {
         const error = new NangoError('on_event_script_failure', { message: 'Invalid' });
+        mockRemovePending.mockResolvedValue(Ok(undefined));
 
         const message = await handleValidateConnectionFailure({
             operation: 'creation',
@@ -172,7 +191,8 @@ describe('handleValidateConnectionFailure', () => {
         });
 
         expect(message).toBe('Invalid');
-        expect(mockHardDelete).toHaveBeenCalledWith(42);
+        expect(mockRemovePending).toHaveBeenCalledWith(trx, { environmentId: 1, connectionId: 42 });
+        expect(mockHardDelete).toHaveBeenCalledWith(42, trx);
         expect(mockMarkConnectionAuthFailed).not.toHaveBeenCalled();
         expect(mockReconnectionFailed).not.toHaveBeenCalled();
     });

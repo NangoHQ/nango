@@ -2749,8 +2749,8 @@ export class ConnectionService {
             .limit(limit);
     }
 
-    async hardDelete(id: number): Promise<number> {
-        return await db.knex.from<DBConnection>('_nango_connections').where('id', id).delete();
+    async hardDelete(id: number, trx: Knex = db.knex): Promise<number> {
+        return await trx.from<DBConnection>('_nango_connections').where('id', id).delete();
     }
 
     async trackExecution(id: number): Promise<Result<void>> {

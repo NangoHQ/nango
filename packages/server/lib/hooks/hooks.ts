@@ -112,7 +112,7 @@ export const connectionCreated = async (
     }: {
         initiateSync?: boolean;
         runPostConnectionScript?: boolean;
-        /** The webhook of a creation was written with the connection, so it is not sent from here. */
+        /** The webhook of a creation was written with the connection. It is released from here, not sent. */
         webhookQueued?: boolean;
     } = {}
 ): Promise<void> => {
@@ -140,7 +140,15 @@ export const connectionCreated = async (
         }
     }
 
-    const webhookSettings = webhookQueued && operation === 'creation' ? null : await externalWebhookService.get(environment.id);
+    const queued = webhookQueued && operation === 'creation';
+    if (queued) {
+        const released = await webhookDeliveriesService.releasePending(db.knex, { environmentId: environment.id, connectionId: connection.id });
+        if (released.isErr()) {
+            report(new Error('connection_created_webhook_release_failed', { cause: released.error }), { id: connection.id });
+        }
+    }
+
+    const webhookSettings = queued ? null : await externalWebhookService.get(environment.id);
 
     if (webhookSettings) {
         const webhookSigningKey = await customerKeyService.getWebhookSigningKeyForEnv(db.knex, environment.id);
@@ -249,7 +257,8 @@ export const prepareConnectionCreatedWebhook = async ({
             providerConfig,
             targets,
             body: buildAuthBody({ connection, environment, auth_mode, operation: 'creation', endUser, providerConfig }),
-            occurredAt: connection.created_at
+            occurredAt: connection.created_at,
+            state: 'pending'
         });
     };
 };
@@ -291,7 +300,8 @@ export const prepareConnectionDeletedWebhook = async ({
             providerConfig,
             targets,
             body,
-            occurredAt: deletedAt
+            occurredAt: deletedAt,
+            state: 'waiting'
         });
     };
 };
@@ -306,7 +316,8 @@ async function queueAuthWebhook(
         providerConfig,
         targets,
         body,
-        occurredAt
+        occurredAt,
+        state
     }: {
         eventType: WebhookDeliveryEventType;
         account: DBTeam;
@@ -316,6 +327,7 @@ async function queueAuthWebhook(
         targets: string[];
         body: NangoAuthWebhookBodyBase;
         occurredAt: Date;
+        state: 'pending' | 'waiting';
     }
 ): Promise<void> {
     const created = await webhookDeliveriesService.create(trx, {
@@ -324,6 +336,7 @@ async function queueAuthWebhook(
         environmentId: environment.id,
         targets,
         payload: { ...body, success: true, occurredAt: occurredAt.toISOString() },
+        state,
         eventMetadata: {
             connection: { id: connection.id, name: connection.connection_id },
             ...(providerConfig?.id && { integration: { id: providerConfig.id, name: providerConfig.unique_key, provider: providerConfig.provider } })
