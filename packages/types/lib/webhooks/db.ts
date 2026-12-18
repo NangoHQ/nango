@@ -2,7 +2,7 @@ export type WebhookDeliveryEventType = 'connection.created' | 'connection.delete
 export type WebhookDeliveryState = 'pending' | 'waiting' | 'sending';
 
 /** What the event is about. The worker puts it on the log operation of each attempt. */
-export interface WebhookDeliveryEventMetadata {
+export interface WebhookDeliveryEventContext {
     connection: { id: number; name: string };
     integration: { id: number; name: string; provider: string };
 }
@@ -16,7 +16,7 @@ export interface DBWebhookDelivery {
     /** 'primary' or 'secondary' for the URLs of the environment, otherwise the URL itself. */
     target: string;
     payload: Record<string, unknown>;
-    event_metadata: WebhookDeliveryEventMetadata | null;
+    event_context: WebhookDeliveryEventContext | null;
     state: WebhookDeliveryState;
     attempts: number;
     last_status_code: number | null;
