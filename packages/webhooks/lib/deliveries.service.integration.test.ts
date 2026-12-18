@@ -250,6 +250,15 @@ describe('webhook deliveries service', () => {
             }
         });
 
+        it('returns how long the row was due', async () => {
+            await insert({ next_attempt_at: new Date(Date.now() - 5 * MINUTE_MS) });
+
+            const [claimed] = await claim();
+
+            expect(claimed!.lag_ms).toBeGreaterThan(5 * MINUTE_MS - 1000);
+            expect(claimed!.lag_ms).toBeLessThan(6 * MINUTE_MS);
+        });
+
         it('returns the names of the environment and of the account', async () => {
             await insert();
 
@@ -305,7 +314,7 @@ describe('webhook deliveries service', () => {
             const stats = (await store.getQueueStats(db.knex)).unwrap();
 
             expect(stats.total).toBe(3);
-            expect(stats.oldestDueSeconds).toBeGreaterThanOrEqual(300);
+            expect(stats.oldestDueSeconds).toBeGreaterThan(299);
             expect(stats.oldestDueSeconds).toBeLessThan(330);
         });
 
