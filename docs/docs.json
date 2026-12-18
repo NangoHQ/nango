@@ -2051,6 +2051,7 @@
               "api-integrations/pingboard",
               "api-integrations/pingone",
               "api-integrations/pingone-cc",
+              "api-integrations/pinheat",
               "api-integrations/pinterest",
               "api-integrations/pipedream",
               "api-integrations/pipedream-oauth2-cc",

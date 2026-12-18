@@ -17194,6 +17194,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `pingboard` | Pingboard | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/pingboard.md) |  |  | productivity |
 | `pingone` | PingOne | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/pingone.md) | [connect](https://nango.dev/docs/api-integrations/pingone/connect.md) |  | dev-tools, iam |
 | `pingone-cc` | PingOne (Client Credentials) | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/pingone-cc.md) | [connect](https://nango.dev/docs/api-integrations/pingone-cc/connect.md) |  | dev-tools, iam |
+| `pinheat` | PinHeat | API_KEY | [docs](https://nango.dev/docs/api-integrations/pinheat.md) | [connect](https://nango.dev/docs/api-integrations/pinheat/connect.md) |  | marketing, analytics |
 | `pinterest` | Pinterest | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/pinterest.md) |  |  | design, marketing, social, video |
 | `pipedream` | Pipedream (API Key) | API_KEY | [docs](https://nango.dev/docs/api-integrations/pipedream.md) | [connect](https://nango.dev/docs/api-integrations/pipedream/connect.md) |  | dev-tools, productivity |
 | `pipedream-oauth2-cc` | Pipedream (Client Credentials) | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/pipedream-oauth2-cc.md) | [connect](https://nango.dev/docs/api-integrations/pipedream-oauth2-cc/connect.md) |  | dev-tools, productivity |
