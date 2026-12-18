@@ -88,6 +88,7 @@ export interface BaseProvider {
     docs: string;
     docs_connect?: string;
     mcp_endpoint?: string;
+    mcp_public_tool_list?: boolean;
     setup_guide_url?: string;
     token_expiration_buffer?: number; // In seconds.
     webhook_routing_script?: string;

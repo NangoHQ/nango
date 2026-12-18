@@ -8,13 +8,15 @@ import {
     StreamableHTTPClientTransport,
     UnauthorizedError
 } from '@modelcontextprotocol/client';
+import { ListToolsResultSchema } from '@modelcontextprotocol/core';
+import axios from 'axios';
 import { ZodError } from 'zod';
 
 import { getProvider } from '@nangohq/shared';
 import { Err, Ok } from '@nangohq/utils';
 
 import { completeProxyResponse } from './mcpProxy.service.js';
-import { MAX_MCP_PROXY_RESPONSE_SIZE_LABEL, ProxyResponseFormatError, readProxyResponseBody } from './mcpProxyResponse.js';
+import { MAX_MCP_PROXY_RESPONSE_BYTES, MAX_MCP_PROXY_RESPONSE_SIZE_LABEL, ProxyResponseFormatError, readProxyResponseBody } from './mcpProxyResponse.js';
 import proxyService from './proxy.service.js';
 
 import type { ProxyServiceError } from './proxy.service.js';
@@ -92,6 +94,55 @@ export interface RemoteMcpRun<T> {
 
 export function mcpEndpointOf(provider: string): string | undefined {
     return getProvider(provider)?.mcp_endpoint;
+}
+
+// Only provider-defined, account-independent catalogs may be shared across sessions.
+// Cache the in-flight request too, so concurrent session creations share one public listing.
+const publicLists = new Map<string, { expiresAt: number; tools: Promise<RemoteMcpTool[] | undefined> }>();
+const PUBLIC_LIST_TTL_MS = 5 * 60_000;
+
+export async function listPublicRemoteTools(provider: string): Promise<RemoteMcpTool[] | undefined> {
+    const config = getProvider(provider);
+    if (!config?.mcp_public_tool_list || !config.proxy?.base_url || !config.mcp_endpoint) {
+        return undefined;
+    }
+
+    const url = config.proxy.base_url + config.mcp_endpoint;
+    if (!url.startsWith('https://') || url.includes('$')) {
+        return undefined;
+    }
+
+    const cached = publicLists.get(url);
+    if (cached && cached.expiresAt > Date.now()) {
+        return await cached.tools;
+    }
+
+    const tools = fetchPublicTools(url);
+    publicLists.set(url, { expiresAt: Date.now() + PUBLIC_LIST_TTL_MS, tools });
+    const listed = await tools;
+    if (!listed) {
+        publicLists.delete(url);
+    }
+    return listed;
+}
+
+async function fetchPublicTools(url: string): Promise<RemoteMcpTool[] | undefined> {
+    try {
+        const { data } = await axios.post<{ jsonrpc: string; id: number; result: unknown }>(
+            url,
+            { jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} },
+            { maxRedirects: 0, maxContentLength: MAX_MCP_PROXY_RESPONSE_BYTES, signal: AbortSignal.timeout(5000) }
+        );
+        if (data.jsonrpc !== '2.0' || data.id !== 1) {
+            return undefined;
+        }
+        const listed = ListToolsResultSchema.parse(data.result);
+        // A partial list would incorrectly reject references to tools on later pages.
+        return listed.nextCursor ? undefined : listed.tools.map(toRemoteTool);
+    } catch {
+        // Leave the server pending so a later connection can still discover its tools.
+        return undefined;
+    }
 }
 
 /**

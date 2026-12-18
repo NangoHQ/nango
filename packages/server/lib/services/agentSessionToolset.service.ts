@@ -1,6 +1,8 @@
 import { functionLookupService, getProvider } from '@nangohq/shared';
 import { Err, Ok } from '@nangohq/utils';
 
+import { listPublicRemoteTools } from './remoteMcp.service.js';
+
 import type { McpServerDiscovery } from './agentSessionMcpDiscovery.service.js';
 import type { RemoteMcpTool } from './remoteMcp.service.js';
 import type { ToolsetInventoryRow } from '@nangohq/shared';
@@ -66,12 +68,34 @@ export async function compileToolset({
     const named = namedIntegrations({ toolset, pinnedTools, connectedIntegrations });
     const functions = await functionLookupService.findToolsetInventory({ environmentId, providerConfigKeys: named });
 
+    // Use the same validation, allow/deny rules and pinning as authenticated discovery.
+    const servers = new Map(mcpServers);
+    const connected = new Set(connectedIntegrations);
+    const disconnected = new Map<string, string>();
+    for (const row of functions) {
+        if (
+            !connected.has(row.integration_id) &&
+            !servers.has(row.integration_id) &&
+            (toolset === ALLOW_ALL || (toolset && Object.hasOwn(toolset, row.integration_id)))
+        ) {
+            disconnected.set(row.integration_id, row.provider);
+        }
+    }
+    await Promise.all(
+        [...disconnected].map(async ([integrationId, provider]) => {
+            const tools = await listPublicRemoteTools(provider);
+            if (tools) {
+                servers.set(integrationId, { status: 'available', tools });
+            }
+        })
+    );
+
     return compileToolsetFromFunctions({
         toolset,
         pinnedTools,
         connectedIntegrations,
         functions,
-        mcpServers,
+        mcpServers: servers,
         hasMcpServer: (provider) => getProvider(provider)?.mcp_endpoint !== undefined
     });
 }

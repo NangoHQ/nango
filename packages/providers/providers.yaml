@@ -23039,6 +23039,7 @@ google-calendar-mcp:
         - mcp
     alias: google-calendar
     mcp_endpoint: /v1
+    mcp_public_tool_list: true
     proxy:
         base_url: https://calendarmcp.googleapis.com/mcp
         headers:
@@ -23142,6 +23143,7 @@ google-mail-mcp:
         - mcp
     alias: google
     mcp_endpoint: /v1
+    mcp_public_tool_list: true
     proxy:
         base_url: https://gmailmcp.googleapis.com/mcp
         headers:
