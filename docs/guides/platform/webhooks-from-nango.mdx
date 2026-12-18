@@ -462,7 +462,7 @@ Webhooks time out after 20 seconds.
 
 ### Connection created and deleted webhooks
 
-Successful `creation` and `deletion` [auth webhooks](#auth-webhooks) are delivered at least once. Nango records them in the same database transaction as the connection change, so a connection is never created or deleted without its webhook being queued.
+Successful `creation` and `deletion` [auth webhooks](#auth-webhooks) are delivered at least once.
 
 Nango retries them for 24 hours, until your endpoint answers with a 2xx. Any other response is retried, including 4xx, as is a timeout or a connection error. The first retry comes about 1 minute after the failed attempt. The wait doubles after each attempt, up to 1 hour. After 24 hours the webhook is dropped.
 
