@@ -17535,6 +17535,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `thrivecart-api-key` | ThriveCart (API Key) | API_KEY | [docs](https://nango.dev/docs/api-integrations/thrivecart-api-key.md) |  |  | e-commerce, payment |
 | `thrivecart-oauth` | ThriveCart (OAuth) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/thrivecart-oauth.md) |  |  | e-commerce, payment |
 | `ticktick` | TickTick | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/ticktick.md) |  |  | productivity, ticketing |
+| `tigris` | Tigris | BASIC | [docs](https://nango.dev/docs/api-integrations/tigris.md) | [connect](https://nango.dev/docs/api-integrations/tigris/connect.md) |  | storage |
 | `tiktok-accounts` | TikTok Accounts | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/tiktok-accounts.md) |  |  | social |
 | `tiktok-ads` | TikTok Ads | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/tiktok-ads.md) |  |  | social |
 | `tiktok-personal` | TikTok Personal | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/tiktok-personal.md) |  |  | social |
