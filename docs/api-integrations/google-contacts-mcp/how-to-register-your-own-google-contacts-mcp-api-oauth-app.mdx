@@ -25,9 +25,9 @@ This guide shows you how to register your own app with Google to obtain your OAu
     1. Go to **Google Auth Platform** > **Branding**, enter an app name and a user support email, and fill in the contact information.
     2. Under **Audience**, choose **Internal** to limit the app to users in your Google Workspace organization, or **External** if Internal isn't available. If you chose **External**, click **Add users** and add your test users.
     3. Under **Data Access**, click **Add or Remove Scopes**, then under **Manually add scopes** paste the scopes your integration needs, for example:
-       - `https://www.googleapis.com/auth/contacts.readonly`
        - `https://www.googleapis.com/auth/directory.readonly`
        - `https://www.googleapis.com/auth/userinfo.profile`
+       - `https://www.googleapis.com/auth/contacts.readonly`
     4. Click **Add to Table**, then **Update**, then **Save**.
   </Step>
   <Step id="create-oauth-client" title="Create the OAuth client">

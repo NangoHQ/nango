@@ -20,7 +20,7 @@ Connect to the Google Slides MCP server with Nango using your **Google account**
     <Tabs>
         <Tab title="cURL">
             ```bash
-            curl -X POST "https://api.nango.dev/proxy/mcp/v1" \
+            curl -X POST "https://api.nango.dev/proxy/v1" \
               -H "Authorization: Bearer <NANGO-API-KEY>" \
               -H "Provider-Config-Key: <INTEGRATION-ID>" \
               -H "Connection-Id: <CONNECTION-ID>" \
@@ -40,7 +40,7 @@ Connect to the Google Slides MCP server with Nango using your **Google account**
         const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
 
         const res = await nango.post({
-            endpoint: '/mcp/v1',
+            endpoint: '/v1',
             providerConfigKey: '<INTEGRATION-ID>',
             connectionId: '<CONNECTION-ID>',
             data: {
@@ -79,6 +79,6 @@ Official docs: [Google Slides MCP server](https://developers.google.com/workspac
 
 ## API gotchas
 
-- Google's Slides MCP server takes this connection's OAuth token: send MCP requests to `/mcp/v1` through this connection.
+- Google's Slides MCP server takes this connection's OAuth token: send MCP requests to `/v1` through this connection.
 
 ---

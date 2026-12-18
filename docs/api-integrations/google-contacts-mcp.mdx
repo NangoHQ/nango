@@ -20,7 +20,7 @@ Connect to the Google Contacts (People API) MCP server with Nango using your **G
     <Tabs>
         <Tab title="cURL">
             ```bash
-            curl -X POST "https://api.nango.dev/proxy/mcp/v1" \
+            curl -X POST "https://api.nango.dev/proxy/v1" \
               -H "Authorization: Bearer <NANGO-API-KEY>" \
               -H "Provider-Config-Key: <INTEGRATION-ID>" \
               -H "Connection-Id: <CONNECTION-ID>" \
@@ -40,7 +40,7 @@ Connect to the Google Contacts (People API) MCP server with Nango using your **G
         const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
 
         const res = await nango.post({
-            endpoint: '/mcp/v1',
+            endpoint: '/v1',
             providerConfigKey: '<INTEGRATION-ID>',
             connectionId: '<CONNECTION-ID>',
             data: {
