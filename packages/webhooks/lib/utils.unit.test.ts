@@ -349,7 +349,7 @@ describe('deliverOnce', () => {
 
         const result = await deliverOnce(params);
 
-        expect(result).toStrictEqual({ success: false, statusCode: 500 });
+        expect(result).toStrictEqual({ success: false, statusCode: 500, retry: true });
         expect(postSpy).toHaveBeenCalledTimes(1);
     });
 
@@ -358,16 +358,32 @@ describe('deliverOnce', () => {
 
         const result = await deliverOnce(params);
 
-        expect(result).toStrictEqual({ success: false, statusCode: null });
+        expect(result).toStrictEqual({ success: false, statusCode: null, retry: true });
         expect(postSpy).toHaveBeenCalledTimes(1);
     });
 
-    it('sends nothing to a URL the outbound policy denies', async () => {
+    it('sends nothing to a URL the outbound policy denies and reports it as not worth a retry', async () => {
         postSpy = vi.spyOn(axiosInstance, 'post').mockResolvedValue(okResponse);
 
         const result = await deliverOnce({ ...event, url: 'http://169.254.169.254/webhook' });
 
-        expect(result).toStrictEqual({ success: false, statusCode: null });
+        expect(result).toStrictEqual({ success: false, statusCode: null, retry: false });
+        expect(postSpy).not.toHaveBeenCalled();
+    });
+
+    it('sends nothing when the body cannot be serialized and reports it as not worth a retry', async () => {
+        postSpy = vi.spyOn(axiosInstance, 'post').mockResolvedValue(okResponse);
+
+        const result = await deliverOnce({
+            ...params,
+            body: {
+                get broken() {
+                    throw new Error('not serializable');
+                }
+            }
+        });
+
+        expect(result).toStrictEqual({ success: false, statusCode: null, retry: false });
         expect(postSpy).not.toHaveBeenCalled();
     });
 });
