@@ -14,6 +14,10 @@ export function isDisposableEmail(email: string): boolean {
     if (!domain) {
         return false;
     }
+    // Bounds the quadratic suffix walk below: z.string().email() has no length limit.
+    if (domain.length > 253) {
+        return true;
+    }
     const labels = domain.split('.');
     for (let i = 0; i < labels.length - 1; i++) {
         const candidate = labels.slice(i).join('.');

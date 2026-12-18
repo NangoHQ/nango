@@ -27,6 +27,12 @@ describe('isDisposableEmail', () => {
         expect(isDisposableEmail(email)).toBe(false);
     });
 
+    it('flags a domain longer than DNS allows without walking its labels', () => {
+        const start = performance.now();
+        expect(isDisposableEmail(`a@${'a.'.repeat(200_000)}com`)).toBe(true);
+        expect(performance.now() - start).toBeLessThan(100);
+    });
+
     it.each(['maxxspace.com', 'euploading.com', 'uqu.me', 'ethereal.email'])('flags %s from the public list alone', (domain) => {
         expect(isDisposableEmail(`a@${domain}`)).toBe(true);
     });
