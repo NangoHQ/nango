@@ -62,8 +62,8 @@ describe('webhook deliveries', () => {
     }
 
     describe('worker', () => {
-        const delivered = { success: true, statusCode: 200 };
-        const rejected = { success: false, statusCode: 500 };
+        const delivered = { success: true, statusCode: 200 } as const;
+        const rejected = { success: false, statusCode: 500, retry: true } as const;
 
         function createWorker(send: typeof deliverOnce, opts: { maxConcurrency?: number; envMaxConcurrency?: number } = {}) {
             return new WebhookDeliveryWorker({ maxConcurrency: 100, envMaxConcurrency: 10, claimIntervalMs: 1000, send, ...opts });
@@ -148,6 +148,16 @@ describe('webhook deliveries', () => {
             await claimAndWait(createWorker(send));
 
             expect(await get(row.id)).toMatchObject({ state: 'waiting', attempts: 1, last_status_code: null });
+        });
+
+        it('deletes the row when the attempt fails in a way that a retry cannot fix', async () => {
+            const send = vi.fn<typeof deliverOnce>().mockResolvedValue({ success: false, statusCode: null, retry: false });
+            const row = await insert();
+
+            await claimAndWait(createWorker(send));
+
+            expect(send).toHaveBeenCalledTimes(1);
+            expect(await get(row.id)).toBeUndefined();
         });
 
         it('deletes the row when the attempt fails and the next retry falls after expires_at', async () => {
