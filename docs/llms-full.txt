@@ -17621,6 +17621,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `vestaboard` | Vestaboard | API_KEY | [docs](https://nango.dev/docs/api-integrations/vestaboard.md) | [connect](https://nango.dev/docs/api-integrations/vestaboard/connect.md) |  | other |
 | `videoask` | VideoAsk | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/videoask.md) |  | [setup](https://nango.dev/docs/api-integrations/videoask/how-to-register-your-own-videoask-api-oauth-app.md) | video |
 | `viewpoint-vista` | Viewpoint Vista | API_KEY | [docs](https://nango.dev/docs/api-integrations/viewpoint-vista.md) | [connect](https://nango.dev/docs/api-integrations/viewpoint-vista/connect.md) |  | erp, accounting |
+| `village` | Village | API_KEY | [docs](https://nango.dev/docs/api-integrations/village.md) | [connect](https://nango.dev/docs/api-integrations/village/connect.md) |  | crm, marketing |
 | `vimeo` | Vimeo (OAuth) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/vimeo.md) |  |  | video |
 | `vimeo-basic` | Vimeo (Basic Auth) | BASIC | [docs](https://nango.dev/docs/api-integrations/vimeo-basic.md) |  |  | video |
 | `vincere` | Vincere | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/vincere.md) | [connect](https://nango.dev/docs/api-integrations/vincere/connect.md) | [setup](https://nango.dev/docs/api-integrations/vincere/how-to-register-your-own-vincere-api-oauth-app.md) | hr, ats |

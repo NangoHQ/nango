@@ -1,0 +1,93 @@
+---
+title: 'Village'
+sidebarTitle: 'Village'
+description: 'Integrate your application with the Village API'
+---
+
+## 🚀 Quickstart
+
+Connect to Village with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to [Integrations](https://app.nango.dev/dev/integrations) -> _Configure New Integration_ -> _Village_.
+    </Step>
+    <Step title="Authorize Village">
+    Go to [Connections](https://app.nango.dev/dev/connections) -> _Add Test Connection_ -> _Authorize_, then enter your Village API token. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step title="Call the Village API">
+    Let's make your first request to the Village API to fetch the connected user. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), [integration ID](https://app.nango.dev/dev/integrations), and [connection ID](https://app.nango.dev/dev/connections):
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/v2/user/me" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/v2/user/me',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+
+    </Tabs>
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the [Logs](https://app.nango.dev/dev/logs) tab in Nango to inspect requests.
+    </Step>
+
+    <Step title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+
+        To obtain your own credentials, follow the setup guide linked below.
+    </Step>
+</Steps>
+
+## 📚 Village Integration Guides
+
+Nango-maintained guides for common use cases.
+
+- [How do I link my Village account?](/api-integrations/village/connect)  
+  Learn how to copy your Village API token and connect it to Nango
+
+Official docs: [Village API reference](https://docs.village.ai/api-reference/introduction) ([OpenAPI spec](https://docs.village.ai/api-reference/openapi.json))
+
+## API gotchas
+
+- Village authenticates with a personal API token sent as `Authorization: Bearer <token>`. Nango adds the header for you. The token acts as the Village user who created it, so a connection reads that user's network. See [Authentication](https://docs.village.ai/api-reference/authentication).
+- Search, enrichment and paths endpoints use `POST` with a JSON body, even for lookups.
+- `POST /v2/people/search` and `POST /v2/companies/search` take a plain-language `prompt`, for example `"CTOs at fintech startups in Berlin"`. By default they search the user's network. Send `"scope": "global"` to search everyone. A search can take 20 to 60 seconds, so set a long enough timeout on the request.
+- Enrich a person from a LinkedIn URL with `POST /v2/people/enrich` and a company from its domain with `POST /v2/companies/enrich`. `POST /v2/people/enrich/emails` finds a person's email addresses, and `POST /v2/people/enrich/by-email` finds the person behind an email address.
+- `POST /v2/people/paths` and `POST /v2/companies/paths` return warm introduction paths to a person or company through the connected user's network.
+- Most calls spend credits. A lookup that finds nothing is free. `402` means the account is out of credits. See the [price sheet](https://docs.village.ai/api-reference/price-sheet).
+- Most errors return `{ "error": { "type", "title", "status", "detail", "trace_id" }, "metadata" }`. Include the `trace_id` when you contact Village support.
+- A `429` carries a `Retry-After` header with the number of seconds to wait. Nango waits for it before retrying. Responses also include `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset`. See [Rate limits](https://docs.village.ai/api-reference/rate-limits).
+- Regenerating the token in Village invalidates the old one, and calls with it return `401`. Update the connection with the new token.
+
+## 🧩 Pre-built syncs & tools for Village
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/village/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---
