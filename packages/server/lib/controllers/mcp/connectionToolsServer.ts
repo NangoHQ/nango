@@ -134,6 +134,7 @@ function callToolRequestHandler(
             providerConfigKey: providerConfig.unique_key,
             actionName: name,
             input,
+            mcpInput: true,
             isAsync: false,
             retryMax: 3,
             span
@@ -183,6 +184,8 @@ function callToolRequestHandler(
                         providerConfig.unique_key
                     );
                 }
+                // Tool arguments are always an object here, so invalid_input cannot be returned.
+                case 'invalid_input':
                 case 'internal_error':
                     return connectionToolError(
                         `Tool '${name}' could not be run. Trying once more is reasonable, and tell the user if it keeps failing.`,

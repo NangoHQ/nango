@@ -114,7 +114,7 @@ export const OAuthCreateForm: React.FC<Props> = ({ provider, onSubmit }) => {
                     <NavigationTrigger value="template">Nango-managed OAuth app</NavigationTrigger>
                 ) : (
                     <Tooltip>
-                        <TooltipTrigger>
+                        <TooltipTrigger asChild>
                             <NavigationTrigger value="template" disabled>
                                 Nango-managed OAuth app
                             </NavigationTrigger>

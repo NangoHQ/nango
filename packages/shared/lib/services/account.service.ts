@@ -338,7 +338,8 @@ class AccountService {
         foundUs = '',
         isSignup = true,
         acquisition,
-        advertising
+        advertising,
+        trx: parentTrx = db.knex
     }: {
         name: string;
         email?: string | undefined;
@@ -346,8 +347,9 @@ class AccountService {
         isSignup?: boolean;
         acquisition?: SignupAcquisition | undefined;
         advertising?: SignupAdvertising | undefined;
+        trx?: Knex;
     }): Promise<DBTeam | null> {
-        const account = await db.knex.transaction(async (trx) => {
+        const account = await parentTrx.transaction(async (trx) => {
             const emailTeamName = emailToTeamName({ email });
             const teamName = `${emailTeamName || name}'s Team`;
             const result = await trx.from<DBTeam>(`_nango_accounts`).insert({ name: teamName, found_us: foundUs }).returning('*');

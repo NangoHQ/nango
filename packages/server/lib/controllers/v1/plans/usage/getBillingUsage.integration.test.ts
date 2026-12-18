@@ -551,6 +551,37 @@ describe(`GET ${route}`, () => {
             expect(res.json.error.code).toBe('invalid_query_params');
         });
 
+        it('accepts an empty integration on tool calls, which some of them have', async () => {
+            const { apiKey } = await seedAccount();
+            const res = await api.fetch(route, {
+                token: apiKey.secret,
+                query: {
+                    env: 'dev',
+                    from: day0.toISOString(),
+                    to: end.toISOString(),
+                    metrics: ['tool_calls'],
+                    filter: { tool_calls: 'integration_id:' }
+                } as any
+            });
+            expect(res.res.status).toBe(200);
+        });
+
+        it('rejects an empty value anywhere else', async () => {
+            const { apiKey } = await seedAccount();
+            const cases = [
+                { metric: 'proxy', filter: 'integration_id:' },
+                { metric: 'tool_calls', filter: 'environment_id:' }
+            ];
+            for (const { metric, filter } of cases) {
+                const res = await api.fetch(route, {
+                    token: apiKey.secret,
+                    query: { env: 'dev', from: day0.toISOString(), to: end.toISOString(), metrics: [metric], filter: { [metric]: filter } } as any
+                });
+                isError(res.json);
+                expect(res.res.status).toBe(400);
+            }
+        });
+
         it('filter + breakdown on DIFFERENT dims (counter) — series sum to the filtered total', async () => {
             const { apiKey } = await seedAccount();
             const res = await api.fetch(route, {

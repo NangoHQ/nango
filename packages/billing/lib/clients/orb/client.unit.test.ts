@@ -180,3 +180,27 @@ describe('OrbClient.getPeriodCosts', () => {
         expect(result?.malformedMetrics).toEqual(['records']);
     });
 });
+
+function clientFetching(fetch: ReturnType<typeof vi.fn>) {
+    const client = new OrbClient();
+    (client as unknown as { orbSDK: { subscriptions: { fetch: typeof fetch } } }).orbSDK = { subscriptions: { fetch } };
+    return client;
+}
+
+describe('OrbClient.getPlanVersion', () => {
+    it("returns the subscription's plan version", async () => {
+        const fetch = vi.fn().mockResolvedValue({ plan: { version: 3 } });
+        expect((await clientFetching(fetch).getPlanVersion('sub_1')).unwrap()).toBe(3);
+        expect(fetch).toHaveBeenCalledWith('sub_1');
+    });
+
+    it('errors when the subscription has no plan', async () => {
+        const fetch = vi.fn().mockResolvedValue({ plan: null });
+        expect((await clientFetching(fetch).getPlanVersion('sub_1')).isErr()).toBe(true);
+    });
+
+    it('errors when Orb fails', async () => {
+        const fetch = vi.fn().mockRejectedValue(new Orb.NotFoundError(404, { status: 404 }, 'not found', {}));
+        expect((await clientFetching(fetch).getPlanVersion('sub_1')).isErr()).toBe(true);
+    });
+});
