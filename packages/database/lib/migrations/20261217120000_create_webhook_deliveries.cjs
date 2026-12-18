@@ -14,7 +14,7 @@ exports.up = async function (knex) {
             target           TEXT NOT NULL,
             payload          JSONB NOT NULL,
             event_metadata   JSONB,
-            state            TEXT NOT NULL CONSTRAINT webhook_deliveries_state_check CHECK (state IN ('pending_validation', 'waiting', 'sending')),
+            state            TEXT NOT NULL CONSTRAINT webhook_deliveries_state_check CHECK (state IN ('pending', 'waiting', 'sending')),
             attempts         INTEGER NOT NULL DEFAULT 0,
             last_status_code INTEGER,
             next_attempt_at  TIMESTAMPTZ NOT NULL,
