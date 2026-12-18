@@ -69,8 +69,14 @@ function buildCanonicalUri(pathname: string, service: string): string {
         return '/';
     }
     // AWS SigV4 requires the canonical URI to be URI-encoded once for S3 and twice for every other service.
+    // URL.pathname leaves characters such as ( ) ! ' + = , ; : @ $ & as is, but S3 signs them encoded, so each
+    // segment is decoded and encoded again: already-encoded segments stay the same, and raw ones get encoded.
     if (service === 's3') {
-        return pathname.startsWith('/') ? pathname : `/${pathname}`;
+        const encoded = pathname
+            .split('/')
+            .map((segment) => encodeRfc3986(safeDecodeUriComponent(segment)))
+            .join('/');
+        return encoded.startsWith('/') ? encoded : `/${encoded}`;
     }
     const canonical = pathname
         .split('/')
@@ -119,6 +125,14 @@ function getSignatureKey(secret: string, dateStamp: string, regionName: string, 
     const kRegion = crypto.createHmac('sha256', kDate).update(regionName).digest();
     const kService = crypto.createHmac('sha256', kRegion).update(serviceName).digest();
     return crypto.createHmac('sha256', kService).update('aws4_request').digest();
+}
+
+function safeDecodeUriComponent(value: string): string {
+    try {
+        return decodeURIComponent(value);
+    } catch {
+        return value;
+    }
 }
 
 function encodeRfc3986(value: string): string {
