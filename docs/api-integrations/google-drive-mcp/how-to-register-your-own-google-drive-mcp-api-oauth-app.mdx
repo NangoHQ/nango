@@ -1,0 +1,49 @@
+---
+title: 'How to register your own Google Drive (MCP) OAuth app'
+sidebarTitle: 'Google Drive (MCP) Setup'
+description: 'Register an OAuth app with Google for the Drive MCP server and connect it to Nango'
+---
+
+This guide shows you how to register your own app with Google to obtain your OAuth credentials (client id & secret). These are required to let your users grant your app access to their Google Drive data through the Drive MCP server.
+
+<Steps>
+  <Step id="create-google-cloud-account" title="Create a Google Cloud account">
+    If you don't already have one, sign up for a [Google Cloud account](https://console.cloud.google.com/) with your Google Account.
+  </Step>
+  <Step id="create-project" title="Create a project">
+    1. Go to the [Google Cloud console](https://console.cloud.google.com/).
+    2. Click the project dropdown at the top of the page, then click **New Project**.
+    3. Enter a **Project name**, click **Create**, and select the new project.
+  </Step>
+  <Step id="enable-apis" title="Enable the APIs">
+    1. Go to the [API Library](https://console.cloud.google.com/apis/library).
+    2. Search for **Google Drive API** (`drive.googleapis.com`) and click **Enable**.
+    3. Search for **Drive MCP API** (`drivemcp.googleapis.com`) and click **Enable**.
+
+    <Note>Enable both APIs in the project that owns your OAuth client.</Note>
+  </Step>
+  <Step id="configure-oauth-consent-screen" title="Configure the OAuth consent screen">
+    1. Go to **Google Auth Platform** > **Branding** and fill in the required app information.
+    2. Under **Audience**, choose **Internal** to limit the app to users in your Google Workspace organization, or **External** for any Google user. If you chose **External**, add test users: only they can connect until the app is published.
+    3. Under **Data Access**, click **Add or Remove Scopes**, then under **Manually add scopes** paste the scopes your integration needs, for example:
+       - `https://www.googleapis.com/auth/drive.readonly`
+       - `https://www.googleapis.com/auth/drive.file`
+  </Step>
+  <Step id="create-oauth-client" title="Create the OAuth client">
+    1. Go to [**Google Auth Platform** > **Clients** > **Create Client**](https://console.cloud.google.com/auth/clients/create).
+    2. Select **Web application** as the application type and enter a **Name**.
+    3. In the **Authorized redirect URIs** section, click **+ Add URI** and add `https://api.nango.dev/oauth/callback`.
+    4. Select **Use this client for an AI-powered agent**. The Drive MCP server requires it.
+    5. Click **Create** and copy your **Client ID** and **Client Secret**. You'll need them when configuring your integration in Nango.
+  </Step>
+  <Step id="publish-app" title="Publish your app">
+    To let users outside your test users connect, go to **Google Auth Platform** > **Audience** and click **Publish app**. If Google asks you to verify your app, [follow our guide](/api-integrations/google-shared/google-security-review).
+  </Step>
+  <Step id="next" title="Next">
+    Follow the [_Quickstart_](/getting-started/quickstart).
+  </Step>
+</Steps>
+
+For more details, see Google's [Configure the Drive MCP server](https://developers.google.com/workspace/drive/api/guides/configure-mcp-server) guide.
+
+---

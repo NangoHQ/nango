@@ -1,0 +1,47 @@
+---
+title: 'How to register your own Google Contacts (MCP) OAuth app'
+sidebarTitle: 'Google Contacts (MCP) Setup'
+description: 'Register an OAuth app with Google for the People API MCP server and connect it to Nango'
+---
+
+This guide shows you how to register your own app with Google to obtain your OAuth credentials (client id & secret). These are required to let your users grant your app access to their Google contacts through the People API MCP server.
+
+<Steps>
+  <Step id="create-google-cloud-account" title="Create a Google Cloud account">
+    If you don't already have one, sign in to the [Google Cloud console](https://console.cloud.google.com/) with your Google Account.
+  </Step>
+  <Step id="create-project" title="Create a project">
+    1. Go to the [Google Cloud console](https://console.cloud.google.com/).
+    2. Click the project dropdown at the top of the page, then click **New Project**.
+    3. Enter a **Project name**, click **Create**, and select the new project.
+  </Step>
+  <Step id="enable-apis" title="Enable the People API">
+    1. Go to the [API Library](https://console.cloud.google.com/apis/library).
+    2. Search for **People API** (`people.googleapis.com`) and click **Enable**.
+
+    <Note>The People API serves its MCP server directly on `people.googleapis.com`, so there is no separate MCP API to enable.</Note>
+  </Step>
+  <Step id="configure-oauth-consent-screen" title="Configure the OAuth consent screen">
+    1. Go to **Google Auth Platform** > **Branding**, enter an app name and a user support email, and fill in the contact information.
+    2. Under **Audience**, choose **Internal** to limit the app to users in your Google Workspace organization, or **External** if Internal isn't available. If you chose **External**, click **Add users** and add your test users.
+    3. Under **Data Access**, click **Add or Remove Scopes**, then under **Manually add scopes** paste the scopes your integration needs, for example:
+       - `https://www.googleapis.com/auth/contacts.readonly`
+       - `https://www.googleapis.com/auth/directory.readonly`
+       - `https://www.googleapis.com/auth/userinfo.profile`
+    4. Click **Add to Table**, then **Update**, then **Save**.
+  </Step>
+  <Step id="create-oauth-client" title="Create the OAuth client">
+    1. Go to [**Google Auth Platform** > **Clients** > **Create Client**](https://console.cloud.google.com/auth/clients/create).
+    2. Select **Web application** as the application type and enter a **Name**.
+    3. In the **Authorized redirect URIs** section, click **+ Add URI** and add `https://api.nango.dev/oauth/callback`.
+    4. Select **Use this client for an AI-powered agent**. Without it, requests to the MCP server fail with an invalid token error.
+    5. Click **Create** and copy your **Client ID** and **Client Secret**. You'll need them when configuring your integration in Nango.
+  </Step>
+  <Step id="next" title="Next">
+    Follow the [_Quickstart_](/getting-started/quickstart).
+  </Step>
+</Steps>
+
+For more details, see Google's [Configure the People API MCP server](https://developers.google.com/people/v1/configure-mcp-server) guide.
+
+---
