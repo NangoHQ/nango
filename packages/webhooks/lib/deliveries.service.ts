@@ -6,8 +6,14 @@ import type { Result } from '@nangohq/utils';
 
 const TABLE = 'webhook_deliveries';
 
-/** A claimed row with the names used to log it. `environment_name` is null when the environment is deleted. */
-export type ClaimedWebhookDelivery = DBWebhookDelivery & ({ environment_name: string; account_name: string } | { environment_name: null; account_name: null });
+/**
+ * A claimed row with the names used to log it. `environment_name` is null when the environment is deleted.
+ * `lag_ms` is how long the row was due before it was claimed.
+ */
+export type ClaimedWebhookDelivery = DBWebhookDelivery & { lag_ms: number } & (
+        | { environment_name: string; account_name: string }
+        | { environment_name: null; account_name: null }
+    );
 
 /**
  * The claim counts the attempt and sets the time of the next retry, as if the attempt had already failed,
@@ -53,7 +59,7 @@ export async function claim(
             ), picked AS (
                 -- 4. The first row of every environment, then the second of every environment, and so on,
                 --    so that one environment cannot take all the rows of a claim
-                SELECT id, environment_id
+                SELECT id, environment_id, next_attempt_at AS due_at
                 FROM candidates
                 ORDER BY position, next_attempt_at
                 LIMIT :limit
@@ -68,7 +74,8 @@ export async function claim(
             LEFT JOIN _nango_environments e ON e.id = picked.environment_id AND e.deleted = false
             LEFT JOIN _nango_accounts a ON a.id = e.account_id
             WHERE w.id = picked.id
-            RETURNING w.*, e.name AS environment_name, a.name AS account_name`,
+            RETURNING w.*, e.name AS environment_name, a.name AS account_name,
+                      (EXTRACT(EPOCH FROM now() - picked.due_at) * 1000)::float AS lag_ms`,
             { environmentIds: [...remainingByEnv.keys()], remaining: [...remainingByEnv.values()], envMaxConcurrency, limit }
         );
         return Ok(res.rows);
