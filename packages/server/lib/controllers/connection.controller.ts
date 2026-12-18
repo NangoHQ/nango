@@ -89,13 +89,15 @@ class ConnectionController {
                 logContextGetter
             });
             await db.knex.transaction(async (trx) => {
-                await connectionService.deleteConnection(trx, {
+                const count = await connectionService.deleteConnection(trx, {
                     connection,
                     providerConfigKey: integration_key,
                     environmentId: info!.environmentId,
-                    orchestrator,
                     deletedAt: new Date()
                 });
+                if (count > 0) {
+                    await connectionService.deleteFunctionsOfConnection(trx, { connection, orchestrator });
+                }
             });
             await connectionService.afterConnectionDeleted({ connection, environmentId: info!.environmentId, orchestrator, slackService });
 

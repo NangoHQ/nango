@@ -1593,8 +1593,8 @@ export class ConnectionService {
     }
 
     /**
-     * Soft-deletes the connection with its function instances and their schedules.
-     * `afterConnectionDeleted` has to be called once the transaction is committed.
+     * Soft-deletes the connection. When it returns 1, `deleteFunctionsOfConnection` has to be called in the same transaction,
+     * and `afterConnectionDeleted` once it is committed.
      */
     public async deleteConnection(
         trx: Knex,
@@ -1602,17 +1602,15 @@ export class ConnectionService {
             connection,
             providerConfigKey,
             environmentId,
-            orchestrator,
             deletedAt
         }: {
             connection: DBConnectionDecrypted;
             providerConfigKey: string;
             environmentId: number;
-            orchestrator: Orchestrator;
             deletedAt: Date;
         }
     ): Promise<number> {
-        const deleted = await trx
+        return await trx
             .from(`_nango_connections`)
             .where({
                 connection_id: connection.connection_id,
@@ -1621,26 +1619,31 @@ export class ConnectionService {
                 deleted: false
             })
             .update({ deleted: true, deleted_at: deletedAt });
+    }
 
-        if (deleted > 0) {
-            const functionsDeletion = await functionLifecycle.softDeleteInstancesForConnection(trx, { connection });
-            if (functionsDeletion.isErr()) {
-                throw functionsDeletion.error;
-            }
-
-            const instanceIds = functionsDeletion.value.map((instance) => instance.id);
-            if (instanceIds.length > 0) {
-                const schedulesDeletion = await orchestrator.deleteFunctionSchedules({
-                    environmentId: connection.environment_id,
-                    instanceIds
-                });
-                if (schedulesDeletion.isErr()) {
-                    throw schedulesDeletion.error;
-                }
-            }
+    /**
+     * Soft-deletes the function instances of the connection and their schedules.
+     * The schedules are not restored by a rollback, so this is the last write of the transaction.
+     */
+    public async deleteFunctionsOfConnection(
+        trx: Knex,
+        { connection, orchestrator }: { connection: DBConnectionDecrypted; orchestrator: Orchestrator }
+    ): Promise<void> {
+        const functionsDeletion = await functionLifecycle.softDeleteInstancesForConnection(trx, { connection });
+        if (functionsDeletion.isErr()) {
+            throw functionsDeletion.error;
         }
 
-        return deleted;
+        const instanceIds = functionsDeletion.value.map((instance) => instance.id);
+        if (instanceIds.length > 0) {
+            const schedulesDeletion = await orchestrator.deleteFunctionSchedules({
+                environmentId: connection.environment_id,
+                instanceIds
+            });
+            if (schedulesDeletion.isErr()) {
+                throw schedulesDeletion.error;
+            }
+        }
     }
 
     public async afterConnectionDeleted({
