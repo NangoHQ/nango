@@ -1,7 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import db, { multipleMigrations } from '@nangohq/database';
-import { NangoError, seeders, webhookDeliveriesService } from '@nangohq/shared';
+import { NangoError, seeders } from '@nangohq/shared';
+import { webhookDeliveriesService } from '@nangohq/webhooks';
 
 import { handleValidateConnectionFailure } from './validate-connection.js';
 

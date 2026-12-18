@@ -42,10 +42,13 @@ vi.mock('@nangohq/shared', async () => {
             markConnectionAuthFailed: mockMarkConnectionAuthFailed
         },
         functionConfigService: { search: mockSearch },
-        onEventScriptService: { getByConfig: mockGetByConfig },
-        webhookDeliveriesService: { removePending: mockRemovePending }
+        onEventScriptService: { getByConfig: mockGetByConfig }
     };
 });
+
+vi.mock('@nangohq/webhooks', () => ({
+    webhookDeliveriesService: { removePending: mockRemovePending }
+}));
 
 vi.mock('@nangohq/database', async () => {
     const actual: typeof DatabaseModule = await vi.importActual('@nangohq/database');

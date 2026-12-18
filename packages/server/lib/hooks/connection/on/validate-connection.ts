@@ -1,6 +1,7 @@
 import db from '@nangohq/database';
-import { connectionService, functionConfigService, getFunctionMaxConcurrency, onEventScriptService, webhookDeliveriesService } from '@nangohq/shared';
+import { connectionService, functionConfigService, getFunctionMaxConcurrency, onEventScriptService } from '@nangohq/shared';
 import { Err, Ok } from '@nangohq/utils';
+import { webhookDeliveriesService } from '@nangohq/webhooks';
 
 import { envs } from '../../../env.js';
 import { getOrchestrator } from '../../../utils/utils.js';
