@@ -1154,7 +1154,7 @@ const ENVS_SHAPE = z.object({
     // WEBHOOK DELIVERY WORKER
     WEBHOOK_DELIVERY_MAX_CONCURRENCY: z.coerce.number().int().positive().optional().default(100),
     WEBHOOK_DELIVERY_ENV_MAX_CONCURRENCY: z.coerce.number().int().positive().optional().default(10),
-    WEBHOOK_DELIVERY_CLAIM_INTERVAL_MS: z.coerce.number().int().positive().optional().default(1000),
+    WEBHOOK_DELIVERY_TICK_INTERVAL_MS: z.coerce.number().int().positive().optional().default(1000),
 
     // WEBHOOK INGRESS
     WEBHOOK_INGRESS_USE_DISPATCH_QUEUE: z.stringbool().optional().default(false),

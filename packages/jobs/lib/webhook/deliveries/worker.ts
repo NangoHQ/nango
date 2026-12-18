@@ -2,12 +2,13 @@ import tracer from 'dd-trace';
 
 import db from '@nangohq/database';
 import { logContextGetter, OtlpSpan } from '@nangohq/logs';
-import { customerKeyService, externalWebhookService, webhookDeliveriesService } from '@nangohq/shared';
+import { customerKeyService, externalWebhookService } from '@nangohq/shared';
 import { cancellableDaemon, metrics, report } from '@nangohq/utils';
-import { deliverOnce, toWebhookId } from '@nangohq/webhooks';
+import { deliverOnce, toWebhookId, webhookDeliveriesService } from '@nangohq/webhooks';
 
 import type { LogContextOrigin } from '@nangohq/logs';
 import type { DBExternalWebhook, DBWebhookDelivery, WebhookDeliveryEventType } from '@nangohq/types';
+import type { ClaimedWebhookDelivery } from '@nangohq/webhooks';
 
 const QUEUE_STATS_INTERVAL_MS = 10_000;
 
@@ -21,7 +22,7 @@ type Daemon = ReturnType<typeof cancellableDaemon>;
 export class WebhookDeliveryWorker {
     private readonly maxConcurrency: number;
     private readonly envMaxConcurrency: number;
-    private readonly claimIntervalMs: number;
+    private readonly tickIntervalMs: number;
     private readonly send: typeof deliverOnce;
 
     private readonly inFlightCountByEnv = new Map<number, number>();
@@ -31,17 +32,17 @@ export class WebhookDeliveryWorker {
     constructor({
         maxConcurrency,
         envMaxConcurrency,
-        claimIntervalMs,
+        tickIntervalMs,
         send = deliverOnce
     }: {
         maxConcurrency: number;
         envMaxConcurrency: number;
-        claimIntervalMs: number;
+        tickIntervalMs: number;
         send?: typeof deliverOnce;
     }) {
         this.maxConcurrency = maxConcurrency;
         this.envMaxConcurrency = envMaxConcurrency;
-        this.claimIntervalMs = claimIntervalMs;
+        this.tickIntervalMs = tickIntervalMs;
         this.send = send;
     }
 
@@ -50,7 +51,7 @@ export class WebhookDeliveryWorker {
             return;
         }
         this.daemons = [
-            cancellableDaemon({ tick: () => this.claim(), tickIntervalMs: this.claimIntervalMs, onError: (err) => report(err) }),
+            cancellableDaemon({ tick: () => this.claim(), tickIntervalMs: this.tickIntervalMs, onError: (err) => report(err) }),
             cancellableDaemon({ tick: () => this.reportQueueStats(), tickIntervalMs: QUEUE_STATS_INTERVAL_MS, onError: (err) => report(err) })
         ];
     }
@@ -101,12 +102,11 @@ export class WebhookDeliveryWorker {
         }
     }
 
-    private async deliver(row: DBWebhookDelivery): Promise<void> {
+    private async deliver(row: ClaimedWebhookDelivery): Promise<void> {
         const { operation, action } = EVENTS[row.event_type];
         const dimensions = { type: 'auth', operation };
 
-        const environment = (await webhookDeliveriesService.getEnvironment(db.knex, { environmentId: row.environment_id })).unwrap();
-        if (!environment) {
+        if (row.environment_name === null) {
             (await webhookDeliveriesService.remove(db.knex, row)).unwrap();
             return;
         }
@@ -115,8 +115,8 @@ export class WebhookDeliveryWorker {
         const logCtx = await logContextGetter.create(
             { operation: { type: 'webhook', action } },
             {
-                account: { id: row.account_id, name: environment.accountName },
-                environment: { id: row.environment_id, name: environment.name },
+                account: { id: row.account_id, name: row.account_name },
+                environment: { id: row.environment_id, name: row.environment_name },
                 ...(row.event_context && { connection: row.event_context.connection, integration: row.event_context.integration }),
                 meta: { webhookId, attempt: row.attempts }
             }

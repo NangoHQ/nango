@@ -15,11 +15,10 @@ import {
     NangoError,
     ProxyRequest,
     pubsub,
-    syncManager,
-    webhookDeliveriesService
+    syncManager
 } from '@nangohq/shared';
 import { Err, isHosted, Ok, report } from '@nangohq/utils';
-import { buildAuthBody, getAuthDeliveryTargets, sendAuth as sendAuthWebhook } from '@nangohq/webhooks';
+import { buildAuthBody, getAuthDeliveryTargets, sendAuth as sendAuthWebhook, webhookDeliveriesService } from '@nangohq/webhooks';
 
 import { envs } from '../env.js';
 import * as agentGettingStartedService from '../services/agentGettingStarted.service.js';

@@ -2,8 +2,9 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 
 import db from '@nangohq/database';
 import { getFlags } from '@nangohq/feature-flags';
-import { externalWebhookService, seeders, webhookDeliveriesService } from '@nangohq/shared';
+import { externalWebhookService, seeders } from '@nangohq/shared';
 import { Err } from '@nangohq/utils';
+import { webhookDeliveriesService } from '@nangohq/webhooks';
 
 import { runServer, shouldBeProtected } from '../../../utils/tests.js';
 
