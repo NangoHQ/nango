@@ -66,7 +66,7 @@ describe('webhook deliveries', () => {
         const rejected = { success: false, statusCode: 500, retry: true } as const;
 
         function createWorker(send: typeof deliverOnce, opts: { maxConcurrency?: number; envMaxConcurrency?: number } = {}) {
-            return new WebhookDeliveryWorker({ maxConcurrency: 100, envMaxConcurrency: 10, claimIntervalMs: 1000, send, ...opts });
+            return new WebhookDeliveryWorker({ maxConcurrency: 100, envMaxConcurrency: 10, tickIntervalMs: 1000, send, ...opts });
         }
 
         // stop() waits for the deliveries the claim started.

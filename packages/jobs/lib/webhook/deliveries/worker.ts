@@ -21,7 +21,7 @@ type Daemon = ReturnType<typeof cancellableDaemon>;
 export class WebhookDeliveryWorker {
     private readonly maxConcurrency: number;
     private readonly envMaxConcurrency: number;
-    private readonly claimIntervalMs: number;
+    private readonly tickIntervalMs: number;
     private readonly send: typeof deliverOnce;
 
     private readonly inFlightCountByEnv = new Map<number, number>();
@@ -31,17 +31,17 @@ export class WebhookDeliveryWorker {
     constructor({
         maxConcurrency,
         envMaxConcurrency,
-        claimIntervalMs,
+        tickIntervalMs,
         send = deliverOnce
     }: {
         maxConcurrency: number;
         envMaxConcurrency: number;
-        claimIntervalMs: number;
+        tickIntervalMs: number;
         send?: typeof deliverOnce;
     }) {
         this.maxConcurrency = maxConcurrency;
         this.envMaxConcurrency = envMaxConcurrency;
-        this.claimIntervalMs = claimIntervalMs;
+        this.tickIntervalMs = tickIntervalMs;
         this.send = send;
     }
 
@@ -50,7 +50,7 @@ export class WebhookDeliveryWorker {
             return;
         }
         this.daemons = [
-            cancellableDaemon({ tick: () => this.claim(), tickIntervalMs: this.claimIntervalMs, onError: (err) => report(err) }),
+            cancellableDaemon({ tick: () => this.claim(), tickIntervalMs: this.tickIntervalMs, onError: (err) => report(err) }),
             cancellableDaemon({ tick: () => this.reportQueueStats(), tickIntervalMs: QUEUE_STATS_INTERVAL_MS, onError: (err) => report(err) })
         ];
     }
