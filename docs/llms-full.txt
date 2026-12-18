@@ -76,7 +76,7 @@ Nango runs on Nango Cloud, in your own cloud account (BYOC), or self-hosted.
   </Card>
 
   <Card title="Efficient tool runtime" icon="server" href="/guides/agent-sessions">
-    Tool search, 80%-leaner large responses, fine-grained governance, retries, tenant isolation.
+    Tool search, 80% fewer tokens on large responses, fine-grained governance, retries, and tenant isolation.
   </Card>
 
   <Card title="Self-improving tools" icon="arrows-spin">
