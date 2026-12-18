@@ -309,7 +309,7 @@ export class ConnectionService {
             tags?: Tags | undefined;
         }
     ): Promise<ConnectionUpsertResponse[]> {
-        const config_id = await configService.getIdByProviderConfigKey(environmentId, providerConfigKey);
+        const config_id = await configService.getIdByProviderConfigKey(environmentId, providerConfigKey, db);
 
         return await db.transaction(async (trx) => {
             const storedConnection = await this.findExistingConnectionOrLockCreation(trx, { connectionId, providerConfigKey, environmentId });
@@ -488,7 +488,7 @@ export class ConnectionService {
             tags?: Tags | undefined;
         }
     ): Promise<ConnectionUpsertResponse[]> {
-        const config_id = await configService.getIdByProviderConfigKey(environment.id, providerConfigKey); // TODO remove that
+        const config_id = await configService.getIdByProviderConfigKey(environment.id, providerConfigKey, db); // TODO remove that
         const expiresAt = getExpiresAtFromCredentials({});
 
         return await db.transaction(async (trx) => {
@@ -606,7 +606,7 @@ export class ConnectionService {
             tags?: Tags;
         }
     ) {
-        const config = await configService.getProviderConfig(providerConfigKey, environment.id);
+        const config = await configService.getProviderConfig(providerConfigKey, environment.id, db);
 
         if (!config) {
             logger.error('Unknown provider');
