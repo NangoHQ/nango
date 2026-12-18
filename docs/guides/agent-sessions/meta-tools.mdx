@@ -115,7 +115,7 @@ See [Build re-authorization](/guides/auth/setup#build-reauthorization) for the g
 
 ## nango_query_result
 
-Keep large tool results out of the agent's context. Instead of reading a long response, the agent runs JavaScript over it and gets back only what it needs, such as a filtered list, a count, or a few fields.
+Use [about 80% fewer tokens](/guides/agent-sessions#large-tool-responses) on large results. Instead of reading a long response, the agent runs JavaScript over it and gets back only what it needs, such as a filtered list, a count, or a few fields.
 
 `nango_query_result` is on by default. Turn it off to return every result in full:
 

@@ -16,7 +16,7 @@ Nango is the tool calling layer for AI agents.
 
 It makes your agents powerful with tools, and smart with context, across [1,800+ APIs](/integrations/overview).
 
-Your agent gets a catalog of 27,000+ pre-built tools with built-in auth, Nango-managed OAuth apps, a token-efficient execution engine for fast and secure tool calls, and built-in governance, observability, and audit logs for every call.
+Your agent gets a catalog of 27,000+ pre-built tools with built-in auth, Nango-managed OAuth apps, a [token-efficient](/guides/agent-sessions#large-tool-responses) execution engine for fast and secure tool calls, and built-in governance, observability, and audit logs for every call.
 
 ## Why it matters
 
@@ -76,7 +76,7 @@ Nango runs on Nango Cloud, in your own cloud account (BYOC), or self-hosted.
   </Card>
 
   <Card title="Efficient tool runtime" icon="server" href="/guides/agent-sessions">
-    Tool search, token-efficient responses, fine-grained governance, retries, and tenant isolation.
+    Tool search, 80%-leaner large responses, fine-grained governance, retries, tenant isolation.
   </Card>
 
   <Card title="Self-improving tools" icon="arrows-spin">
@@ -405,7 +405,7 @@ Description: Connect your AI agent to 1,800+ APIs.
 Agent sessions are an optimized interface for AI agents to use integrations. Connect your agent to Nango once through MCP to access 1,800+ APIs.
 
 - **27,000+ ready-to-use tools.** Nango keeps them up to date and improves them using insights from hundreds of millions of production calls.
-- **Fewer tokens.** On-demand tool search and concise tool responses keep the agent's context small.
+- **Fewer tokens.** Tools load on demand, and large tool responses use about 80% fewer tokens.
 - **You control access.** Choose whose accounts the agent uses and what it can do. The agent never sees provider API credentials.
 - **Traceable calls.** See what the agent called and why in Nango Logs.
 
@@ -609,6 +609,25 @@ Your backend creates a session and gives the agent an MCP URL and a scoped token
   Your agent can now use every tool the session exposes.
   </Step>
 </Steps>
+
+## Large tool responses
+
+Over a 30-day period, 24% of agent sessions on Nango had at least one large tool response. Those responses made up 49% of all tool response tokens. [`nango_query_result`](/guides/agent-sessions/meta-tools#nango_query_result) cuts their token use by 79% to 87%.
+
+When a large response goes to the model in full:
+- It fills the context, and every later turn costs more
+- The model has to count and filter long lists by reading them, so it makes more mistakes
+- If the client cuts the response at a size limit, the model never sees part of the data
+
+`nango_query_result` is on by default. Nango stores any response over 16 KB and sends the agent only its shape and a sample. The agent runs code on the stored response and gets back just what it needs, such as a count, a filtered list, or a few fields.
+
+We ran 40 tasks based on real agent tasks on Nango, each with and without `nango_query_result`. Results on tasks with responses over 16 KB:
+
+| Model | Correct answers | Tokens per task | Cost per task |
+| --- | --- | --- | --- |
+| Sonnet 5.5 | 90% → 99% | 87% fewer | 86% lower |
+| Haiku 5.5 | 70% → 87% | 80% fewer | 96% lower |
+| GPT-6 Luna | 45% → 86% | 79% fewer | 83% lower |
 
 ## Session basics
 
@@ -1017,7 +1036,7 @@ See [Build re-authorization](/guides/auth/setup#build-reauthorization) for the g
 
 ## nango_query_result
 
-Keep large tool results out of the agent's context. Instead of reading a long response, the agent runs JavaScript over it and gets back only what it needs, such as a filtered list, a count, or a few fields.
+Use [about 80% fewer tokens](/guides/agent-sessions#large-tool-responses) on large results. Instead of reading a long response, the agent runs JavaScript over it and gets back only what it needs, such as a filtered list, a count, or a few fields.
 
 `nango_query_result` is on by default. Turn it off to return every result in full:
 
