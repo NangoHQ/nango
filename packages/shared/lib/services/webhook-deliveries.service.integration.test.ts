@@ -55,7 +55,7 @@ describe('webhook deliveries service', () => {
     describe('create', () => {
         it('writes one row per target, with the same event id, due now and expiring 24 hours later', async () => {
             const payload = { type: 'auth', operation: 'deletion' };
-            const eventMetadata = { connection: { id: 1, name: 'conn' }, integration: { id: 2, name: 'github', provider: 'github' } };
+            const eventContext = { connection: { id: 1, name: 'conn' }, integration: { id: 2, name: 'github', provider: 'github' } };
 
             (
                 await store.create(db.knex, {
@@ -64,7 +64,7 @@ describe('webhook deliveries service', () => {
                     environmentId: env.id,
                     targets: ['primary', 'https://example.com/hook'],
                     payload,
-                    eventMetadata
+                    eventContext
                 })
             ).unwrap();
 
@@ -77,7 +77,7 @@ describe('webhook deliveries service', () => {
                     account_id: account.id,
                     environment_id: env.id,
                     payload,
-                    event_metadata: eventMetadata,
+                    event_context: eventContext,
                     state: 'waiting',
                     attempts: 0,
                     last_status_code: null
@@ -95,7 +95,7 @@ describe('webhook deliveries service', () => {
                     environmentId: env.id,
                     targets: ['primary'],
                     payload: {},
-                    eventMetadata: { connection: { id: 1, name: 'conn' } }
+                    eventContext: { connection: { id: 1, name: 'conn' } }
                 })
             ).unwrap();
 

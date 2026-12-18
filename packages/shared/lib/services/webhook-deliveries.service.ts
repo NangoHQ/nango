@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 
 import { Err, Ok } from '@nangohq/utils';
 
-import type { DBWebhookDelivery, WebhookDeliveryEventMetadata, WebhookDeliveryEventType } from '@nangohq/types';
+import type { DBWebhookDelivery, WebhookDeliveryEventContext, WebhookDeliveryEventType } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { Knex } from 'knex';
 
@@ -20,14 +20,14 @@ export async function create(
         environmentId,
         targets,
         payload,
-        eventMetadata
+        eventContext
     }: {
         eventType: WebhookDeliveryEventType;
         accountId: number;
         environmentId: number;
         targets: DBWebhookDelivery['target'][];
         payload: DBWebhookDelivery['payload'];
-        eventMetadata: WebhookDeliveryEventMetadata;
+        eventContext: WebhookDeliveryEventContext;
     }
 ): Promise<Result<void>> {
     try {
@@ -40,7 +40,7 @@ export async function create(
                 environment_id: environmentId,
                 target,
                 payload,
-                event_metadata: eventMetadata,
+                event_context: eventContext,
                 state: 'waiting' as const,
                 next_attempt_at: trx.fn.now(),
                 expires_at: trx.raw(`now() + interval '24 hours'`)

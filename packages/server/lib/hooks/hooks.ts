@@ -233,7 +233,7 @@ export const prepareConnectionDeletedWebhook = async ({
             environmentId: environment.id,
             targets,
             payload: { ...body, success: true, occurredAt: deletedAt.toISOString() },
-            eventMetadata: {
+            eventContext: {
                 connection: { id: connection.id, name: connection.connection_id },
                 ...(providerConfig?.id && { integration: { id: providerConfig.id, name: providerConfig.unique_key, provider: providerConfig.provider } })
             }
