@@ -592,7 +592,7 @@ describe(`POST ${endpoint}`, () => {
                 expect(await getDeliveries(env)).toHaveLength(2);
             });
 
-            it('writes no delivery when a concurrent request created the connection first', async () => {
+            it('treats the connection as overridden when a concurrent request created it first', async () => {
                 enableFlag();
                 const { env, secret } = await seed({ settings: allOn, provider: 'anrok' });
                 const body = { provider_config_key: 'anrok', connection_id: 'a', credentials: { type: 'API_KEY', apiKey: '123' } } as const;
@@ -603,6 +603,8 @@ describe(`POST ${endpoint}`, () => {
 
                 expect(await getConnections(env)).toHaveLength(1);
                 expect(await getDeliveries(env)).toHaveLength(2);
+                await vi.waitFor(() => expect(sendAuth).toHaveBeenCalled());
+                expect(vi.mocked(sendAuth).mock.calls.map(([props]) => props.operation)).toStrictEqual(['override']);
             });
         });
 

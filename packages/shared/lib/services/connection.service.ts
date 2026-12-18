@@ -470,7 +470,7 @@ export class ConnectionService {
                 await onCreated?.(trx, { connection });
             }
 
-            return [{ connection, operation: exists ? 'override' : 'creation' }];
+            return [{ connection, operation: inserted ? 'creation' : 'override' }];
         });
     }
 
