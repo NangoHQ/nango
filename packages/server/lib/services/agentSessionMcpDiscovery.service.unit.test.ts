@@ -185,6 +185,26 @@ describe('public MCP discovery at session creation', () => {
         expect(post).toHaveBeenCalledTimes(2);
     });
 
+    it.each([
+        { provider: 'linear-mcp', listed: tools },
+        { provider: 'slack-mcp', listed: [] }
+    ])('reports successful public discovery with no visible tools for $provider', async ({ provider, listed }) => {
+        vi.spyOn(axios, 'post').mockResolvedValue({ data: { jsonrpc: '2.0', id: 1, result: { tools: listed } } });
+        const current = session(
+            {},
+            {
+                integration: { provider, pinned: [], searchable: [], mcpServer: { ...pending, deny: tools.map((tool) => tool.name) } }
+            }
+        );
+
+        const compiled = await withPublicMcpTools(current);
+
+        expect(toolsetSummary(compiled, {})).toEqual({
+            integration: { connected: false, tools_pinned: 0, tools_searchable: 0, mcp_server: 'available' }
+        });
+        expect(hasPendingMcpServers({ ...current, compiledToolset: compiled })).toBe(true);
+    });
+
     it('replaces public tools with the authenticated list and keeps names for tools in both', async () => {
         const post = vi.spyOn(axios, 'post').mockResolvedValue(response);
         const compiled = await withPublicMcpTools(session({}, { 'notion-mcp': TOOLSET['notion-mcp'] }));

@@ -40,9 +40,11 @@ export function toolsetSummary(
                 connected: Object.hasOwn(resolvedConnections, integrationId),
                 tools_pinned: integration.pinned.length,
                 tools_searchable: integration.searchable.length,
-                // Public tools can be available while authenticated discovery is still pending.
-                ...(integration.pinned.some((tool) => tool.mcp) || integration.searchable.some((tool) => tool.mcp) ? { mcp_server: 'available' as const } : {}),
-                ...(typeof integration.mcpServer === 'string' ? { mcp_server: integration.mcpServer } : {})
+                ...(typeof integration.mcpServer === 'string'
+                    ? { mcp_server: integration.mcpServer }
+                    : integration.mcpServer?.publicToolsListed
+                      ? { mcp_server: 'available' as const }
+                      : {})
             }
         ])
     );

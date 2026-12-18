@@ -94,7 +94,7 @@ export async function withPublicMcpTools(session: Pick<AgentSession, 'compiledTo
             const tools = await listPublicRemoteTools(integration.provider);
             if (tools) {
                 const listed = agentSessionToolsetService.withDiscoveredMcpTools({ integration, discovery: { status: 'available', tools } });
-                added.set(integrationId, { ...listed, mcpServer: policy });
+                added.set(integrationId, { ...listed, mcpServer: { ...policy, publicToolsListed: true } });
             }
         })
     );

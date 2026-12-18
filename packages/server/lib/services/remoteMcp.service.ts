@@ -145,7 +145,7 @@ async function fetchPublicTools(url: string): Promise<RemoteMcpTool[] | undefine
         }
         const listed = ListToolsResultSchema.parse(data.result);
         // Only expose complete, single-response catalogs.
-        return listed.nextCursor || !listed.tools.length ? undefined : listed.tools.map(toRemoteTool);
+        return listed.nextCursor ? undefined : listed.tools.map(toRemoteTool);
     } catch {
         // Leave the server pending so a later connection can still discover its tools.
         return undefined;
