@@ -116,6 +116,7 @@ interface PersistAuthContextRow {
     environment_id: number;
     environment_name: string;
     account_id: number;
+    account_uuid: string;
     plan_id: number | null;
     plan_name: DBPlan['name'] | null;
     records_store: DBPlan['records_store'] | null;
@@ -159,7 +160,7 @@ function planFromRow(plan: DBPlan): DBPlan {
 
 function persistAuthContextFromRow(row: PersistAuthContextRow): PersistAuthContext {
     return {
-        account: { id: row.account_id },
+        account: { id: row.account_id, uuid: row.account_uuid },
         environment: { id: row.environment_id, name: row.environment_name },
         plan:
             row.plan_id !== null && row.plan_name !== null && row.records_store !== null
@@ -964,7 +965,7 @@ class AccountService {
                     return null;
                 }
                 return {
-                    account: { id: envMatch.context.account.id },
+                    account: { id: envMatch.context.account.id, uuid: envMatch.context.account.uuid },
                     environment: { id: envMatch.context.environment.id, name: envMatch.context.environment.name },
                     plan: envMatch.context.plan
                         ? { id: envMatch.context.plan.id, name: envMatch.context.plan.name, records_store: envMatch.context.plan.records_store }
@@ -1016,6 +1017,7 @@ class AccountService {
                 '_nango_environments.id as environment_id',
                 '_nango_environments.name as environment_name',
                 '_nango_accounts.id as account_id',
+                '_nango_accounts.uuid as account_uuid',
                 'plans.id as plan_id',
                 'plans.name as plan_name',
                 'plans.records_store as records_store'

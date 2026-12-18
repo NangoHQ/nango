@@ -41,6 +41,7 @@ const handler = async (_req: EndpointRequest, res: EndpointResponse<DeleteRecord
         persistType: 'delete',
         environment,
         accountId: account.id,
+        accountUuid: account.uuid,
         connectionId: nangoConnectionId,
         providerConfigKey,
         syncId,
