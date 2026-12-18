@@ -92,6 +92,7 @@ export enum Types {
     WEBHOOK_DELIVERY_FAILED = 'nango.webhook.delivery.failed',
     WEBHOOK_DELIVERY_QUEUED = 'nango.webhook.delivery.queued',
     WEBHOOK_DELIVERY_OLDEST_DUE_SECONDS = 'nango.webhook.delivery.oldest_due_seconds',
+    WEBHOOK_DELIVERY_LAG_MS = 'nango.webhook.delivery.lag_ms',
     WEBHOOK_ASYNC_ACTION_SUCCESS = 'nango.webhook.async_action.success',
     WEBHOOK_ASYNC_ACTION_FAILED = 'nango.webhook.async_action.failed',
     WEBHOOK_INCOMING_PAYLOAD_SIZE_BYTES = 'nango.webhook.incoming.payloadSizeBytes',
