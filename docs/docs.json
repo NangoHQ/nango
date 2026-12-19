@@ -1707,6 +1707,7 @@
               "api-integrations/itglue",
               "api-integrations/jamf",
               "api-integrations/jamf-basic",
+              "api-integrations/jamframe",
               "api-integrations/jamie",
               "api-integrations/jazzhr",
               "api-integrations/jfrog",

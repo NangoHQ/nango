@@ -26853,6 +26853,31 @@ jamf-basic:
             description: Your Jamf Pro password
             secret: true
 
+jamframe:
+    display_name: JamFrame
+    categories:
+        - design
+        - marketing
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.jamframe.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: POST
+            endpoints:
+                - /v1/auth
+    docs: https://nango.dev/docs/api-integrations/jamframe
+    docs_connect: https://nango.dev/docs/api-integrations/jamframe/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your JamFrame API key.
+            pattern: '^jf_live_[A-Za-z0-9]+$'
+            example: jf_live_Xxp4************************i7ZM
+            doc_section: '#step-1-create-an-api-key'
+
 jamie:
     display_name: Jamie
     categories:
