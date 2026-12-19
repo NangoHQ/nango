@@ -31704,6 +31704,29 @@ minimax:
             description: The API key for securely accessing the MiniMax API.
             doc_section: '#step-2-generate-an-api-key'
 
+mint:
+    display_name: Mint
+    categories:
+        - design
+        - gaming
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.mint.gg
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/me
+    docs: https://nango.dev/docs/api-integrations/mint
+    docs_connect: https://nango.dev/docs/api-integrations/mint/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your live Mint API key from Mint Platform.
+            doc_section: '#step-1-create-an-api-key'
+
 mip-cloud:
     display_name: MIP Cloud
     categories:
