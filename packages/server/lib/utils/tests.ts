@@ -207,6 +207,40 @@ export async function getConnectSessionToken(api: Awaited<ReturnType<typeof runS
     return token;
 }
 
+// Needs a WorkOS mock whose `getAuthorizationUrl` puts `state` in the returned URL.
+export async function startManagedLogin(
+    api: Awaited<ReturnType<typeof runServer>>,
+    { body = {}, session }: { body?: Record<string, unknown>; session?: string } = {}
+): Promise<{ session: string; state: string }> {
+    const res = await fetch(`${api.url}/api/v1/account/managed/signup`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', ...(session ? { Cookie: session } : {}) },
+        body: JSON.stringify({ provider: 'GoogleOAuth', ...body })
+    });
+    if (res.status !== 200) {
+        throw new Error(`Managed signup failed with ${res.status}: ${await res.text()}`);
+    }
+    const { data } = (await res.json()) as { data: { url: string } };
+    const state = new URL(data.url).searchParams.get('state');
+    const cookie = res.headers.getSetCookie()[0]?.split(';')[0] ?? session;
+    if (!state || !cookie) {
+        throw new Error('Managed signup returned no state or session cookie');
+    }
+    return { session: cookie, state };
+}
+
+export function managedCallback(
+    api: Awaited<ReturnType<typeof runServer>>,
+    { code = 'oauth_code_123', login, headers = {} }: { code?: string; login?: { session: string; state: string }; headers?: Record<string, string> }
+): Promise<Response> {
+    const params = new URLSearchParams({ code });
+    if (login) params.set('state', login.state);
+    return fetch(`${api.url}/api/v1/login/callback?${params.toString()}`, {
+        redirect: 'manual',
+        headers: { ...headers, ...(login ? { Cookie: [headers['Cookie'], login.session].filter(Boolean).join('; ') } : {}) }
+    });
+}
+
 export async function authenticateUser(api: Awaited<ReturnType<typeof runServer>>, user: DBUser, password: string = 'Password123!'): Promise<string> {
     const { res } = await api.fetch('/api/v1/account/signin', {
         method: 'POST',

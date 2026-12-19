@@ -1,15 +1,15 @@
+import { randomBytes, timingSafeEqual } from 'node:crypto';
+
 import * as z from 'zod';
 
 import db from '@nangohq/database';
 import { acceptInvitation, accountService, expirePreviousInvitations, getInvitation, userService, validateInvitation } from '@nangohq/shared';
-import { basePublicUrl, Err, flagHasUsage, nanoid, Ok, report } from '@nangohq/utils';
+import { basePublicUrl, baseUrl, Err, flagHasUsage, nanoid, Ok, report } from '@nangohq/utils';
 
 import { envs } from '../../../../env.js';
-import { parseAnalyticsSessionId } from '../../../../middleware/productTracking.middleware.js';
 import { identifyAccountMembership } from '../../../../services/accountAnalytics.service.js';
 import { linkNewTeamToBilling } from '../../../../utils/billing.js';
 import { isDisposableEmail } from '../../../../utils/disposableEmail.js';
-import { signupAcquisitionSchema } from '../../../../utils/signupAcquisition.js';
 import { signupAdvertisingFromRequest } from '../../../../utils/signupAdvertising.js';
 import { loginOrStartPendingMfa } from '../mfa/login.js';
 import { isOAuthConsentReturnTo, safeReturnTo } from '../returnTo.js';
@@ -24,7 +24,7 @@ interface FinalizeManagedAuthParams {
     authorizedUser: User;
     organizationId?: string | undefined;
     workos: Pick<WorkOS, 'get'>;
-    state?: string | undefined;
+    continuation: ManagedAuthContinuation;
     responseMode?: 'json' | 'redirect';
 }
 
@@ -43,55 +43,51 @@ interface ManagedAuthVerificationRequiredError {
     };
 }
 
-export interface InviteAccountState {
+export interface ManagedAuthContinuation {
     token?: string | undefined;
     returnTo?: string | undefined;
     acquisition?: SignupAcquisition | undefined;
     analyticsSessionId?: string | undefined;
 }
 
-const MAX_MANAGED_AUTH_STATE_LENGTH = 16384;
+export const managedAuthCallbackUrl = `${baseUrl}/api/v1/login/callback`;
 
-function encodeBoundedState(state: InviteAccountState): string {
-    if (!Object.keys(state).length) return '';
-    const encoded = Buffer.from(JSON.stringify(state)).toString('base64');
-    return encoded.length <= MAX_MANAGED_AUTH_STATE_LENGTH ? encoded : '';
+const MANAGED_AUTH_LOGIN_TTL_MS = 10 * 60 * 1000;
+
+export function buildManagedAuthContinuation(input: ManagedAuthContinuation): ManagedAuthContinuation {
+    const continuation: ManagedAuthContinuation = {};
+    if (input.token) continuation.token = input.token;
+    else if (input.returnTo) continuation.returnTo = safeReturnTo(input.returnTo);
+    if (input.acquisition) continuation.acquisition = input.acquisition;
+    if (input.analyticsSessionId) continuation.analyticsSessionId = input.analyticsSessionId;
+    return continuation;
 }
 
-export function encodeManagedAuthState(state: InviteAccountState): string {
-    const continuation: InviteAccountState = {};
-    if (state.token) continuation.token = state.token;
-    else if (state.returnTo) continuation.returnTo = state.returnTo;
-    if (state.analyticsSessionId) continuation.analyticsSessionId = state.analyticsSessionId;
-
-    if (state.acquisition) {
-        const withAcquisition = encodeBoundedState({ ...continuation, acquisition: state.acquisition });
-        if (withAcquisition) return withAcquisition;
-    }
-    // Optional analytics must never displace the signup continuation.
-    return encodeBoundedState(continuation);
+// The nonce is the OAuth `state`: without it any page could finish a login in the victim's browser.
+export async function startManagedAuthLogin(req: Request, continuation: ManagedAuthContinuation): Promise<string> {
+    const nonce = randomBytes(32).toString('base64url');
+    req.session.managedAuthLogin = { nonce, createdAt: Date.now(), continuation };
+    await saveSession(req);
+    return nonce;
 }
 
-export function parseManagedAuthState(state: string): InviteAccountState | null {
-    try {
-        if (state.length > MAX_MANAGED_AUTH_STATE_LENGTH) return null;
-        const parsed = JSON.parse(Buffer.from(state, 'base64').toString('utf8')) as unknown;
-        if (!parsed || typeof parsed !== 'object') return null;
-        const candidate = parsed as Record<string, unknown>;
-        if (candidate['token'] !== undefined && typeof candidate['token'] !== 'string') return null;
-        if (candidate['returnTo'] !== undefined && typeof candidate['returnTo'] !== 'string') return null;
-
-        const result: InviteAccountState = {};
-        if (typeof candidate['token'] === 'string') result.token = candidate['token'];
-        else if (typeof candidate['returnTo'] === 'string') result.returnTo = safeReturnTo(candidate['returnTo']);
-        const acquisition = signupAcquisitionSchema.parse(candidate['acquisition']);
-        if (acquisition) result.acquisition = acquisition;
-        const analyticsSessionId = parseAnalyticsSessionId(candidate['analyticsSessionId']);
-        if (analyticsSessionId) result.analyticsSessionId = analyticsSessionId;
-        return Object.keys(result).length ? result : null;
-    } catch {
+export function consumeManagedAuthLogin(req: Request, state: string): ManagedAuthContinuation | null {
+    const login = req.session.managedAuthLogin;
+    if (!login) {
         return null;
     }
+    if (Date.now() - login.createdAt > MANAGED_AUTH_LOGIN_TTL_MS) {
+        delete req.session.managedAuthLogin;
+        return null;
+    }
+
+    const expected = Buffer.from(login.nonce);
+    const received = Buffer.from(state);
+    if (expected.length !== received.length || !timingSafeEqual(expected, received)) {
+        return null;
+    }
+    delete req.session.managedAuthLogin;
+    return login.continuation;
 }
 
 export function clearManagedAuthEmailVerification(req: Request) {
@@ -130,10 +126,14 @@ export async function saveSession(req: Request): Promise<void> {
     });
 }
 
-export async function setManagedAuthEmailVerification(req: Request, verification: ManagedAuthEmailVerificationData, state?: string): Promise<void> {
+export async function setManagedAuthEmailVerification(
+    req: Request,
+    verification: ManagedAuthEmailVerificationData,
+    continuation: ManagedAuthContinuation
+): Promise<void> {
     req.session.managedAuthEmailVerification = {
         ...verification,
-        state
+        continuation
     };
     await saveSession(req);
 }
@@ -160,15 +160,14 @@ export async function finalizeManagedAuthentication({
     authorizedUser,
     organizationId,
     workos,
-    state: encodedState,
+    continuation: state,
     responseMode = 'redirect'
 }: FinalizeManagedAuthParams): Promise<void> {
-    const state = parseManagedAuthState(encodedState || '');
-    if (state?.analyticsSessionId) {
+    if (state.analyticsSessionId) {
         res.locals['analyticsSessionId'] = state.analyticsSessionId;
     }
     let invitation: DBInvitation | null = null;
-    if (state?.token) {
+    if (state.token) {
         const validatedInvitation = validateInvitation(await getInvitation(state.token), authorizedUser.email);
         if (validatedInvitation.isErr()) {
             res.status(400).send({ error: { code: validatedInvitation.error.code, message: validatedInvitation.error.message } });
@@ -182,7 +181,7 @@ export async function finalizeManagedAuthentication({
     let user = await userService.getUserByEmail(authorizedUser.email);
     // Google identifies the user at this point. An OAuth consent request may only continue for an
     // existing Nango user, so stop before the normal managed-auth flow creates an account.
-    if (!user && isOAuthConsentReturnTo(state?.returnTo)) {
+    if (!user && isOAuthConsentReturnTo(state.returnTo)) {
         clearManagedAuthEmailVerification(req);
         req.audit = { ...req.audit, managedSignup: false };
 
@@ -243,7 +242,7 @@ export async function finalizeManagedAuthentication({
 
                 const signinUrl = new URL('/signin', basePublicUrl);
                 signinUrl.searchParams.set('error', 'disposable_email');
-                if (state?.returnTo) {
+                if (state.returnTo) {
                     signinUrl.searchParams.set('next', state.returnTo);
                 }
                 respondWithSuccess(res, signinUrl.href, responseMode);
@@ -253,7 +252,7 @@ export async function finalizeManagedAuthentication({
             const resAccount = await accountService.createAccount({
                 name,
                 email: authorizedUser.email,
-                acquisition: state?.acquisition,
+                acquisition: state.acquisition,
                 advertising: signupAdvertisingFromRequest(req, authorizedUser.email)
             });
             if (!resAccount) {
@@ -287,7 +286,7 @@ export async function finalizeManagedAuthentication({
 
     clearManagedAuthEmailVerification(req);
 
-    let destination = state?.token ? '/' : (state?.returnTo ?? '/');
+    let destination = state.token ? '/' : (state.returnTo ?? '/');
     try {
         if (invitation && isNewUser) {
             // New user with an invitation: created directly in the invited team, auto-accept and proceed
@@ -295,7 +294,7 @@ export async function finalizeManagedAuthentication({
         } else if (invitation) {
             // Existing user with an invitation: let them explicitly accept or decline on the invite page
             destination = `/signup/${invitation.token}`;
-        } else if (user.account_discovery_pending && (!state?.returnTo || state.returnTo === '/')) {
+        } else if (user.account_discovery_pending && (!state.returnTo || state.returnTo === '/')) {
             // Only reaching onboarding clears the flag, so a destination defers this to the next sign-in.
             destination = '/onboarding/account-discovery';
         }

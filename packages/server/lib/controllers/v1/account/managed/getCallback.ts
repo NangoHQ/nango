@@ -6,7 +6,7 @@ import { basePublicUrl, getLogger } from '@nangohq/utils';
 import { getWorkOSClient } from '../../../../clients/workos.client.js';
 import { envs } from '../../../../env.js';
 import { asyncWrapper } from '../../../../utils/asyncWrapper.js';
-import { finalizeManagedAuthentication, getManagedAuthEmailVerificationFromError, setManagedAuthEmailVerification } from './auth.js';
+import { consumeManagedAuthLogin, finalizeManagedAuthentication, getManagedAuthEmailVerificationFromError, setManagedAuthEmailVerification } from './auth.js';
 
 import type { GetManagedCallback } from '@nangohq/types';
 
@@ -28,6 +28,15 @@ export const getManagedCallback = asyncWrapper<GetManagedCallback>(async (req, r
     }
 
     const query: GetManagedCallback['Querystring'] = val.data;
+    const sessionExpiredUrl = `${basePublicUrl}/signin?error=sso_session_expired`;
+
+    // No state means an IdP-initiated SSO login, which no browser session started.
+    const continuation = query.state ? consumeManagedAuthLogin(req, query.state) : null;
+    if (query.state && !continuation) {
+        res.redirect(sessionExpiredUrl);
+        return;
+    }
+
     const workos = getWorkOSClient();
 
     // Check the request against WorkOS
@@ -43,17 +52,21 @@ export const getManagedCallback = asyncWrapper<GetManagedCallback>(async (req, r
     } catch (err) {
         const isInvalidGrant = err instanceof Error && (err as { error?: string }).error === 'invalid_grant';
         if (isInvalidGrant) {
-            res.redirect(`${basePublicUrl}/signin?error=sso_session_expired`);
+            res.redirect(sessionExpiredUrl);
             return;
         }
 
         const verification = getManagedAuthEmailVerificationFromError(err);
         if (verification) {
+            if (!continuation) {
+                res.redirect(sessionExpiredUrl);
+                return;
+            }
             const span = tracer.scope().active();
             if (span) {
                 span.setTag('workos.flow', 'email_verification');
             }
-            await setManagedAuthEmailVerification(req, verification, query.state);
+            await setManagedAuthEmailVerification(req, verification, continuation);
             res.redirect(`${basePublicUrl}/signin/verify`);
             return;
         }
@@ -82,13 +95,24 @@ export const getManagedCallback = asyncWrapper<GetManagedCallback>(async (req, r
         throw err;
     }
 
+    if (!continuation) {
+        if (!organizationId) {
+            res.redirect(sessionExpiredUrl);
+            return;
+        }
+
+        // A user click restarts the login, so a silent IdP cannot sign this browser into an attacker's org.
+        res.redirect(`${basePublicUrl}/signin?sso_organization=${encodeURIComponent(organizationId)}`);
+        return;
+    }
+
     await finalizeManagedAuthentication({
         req,
         res,
         authorizedUser,
         organizationId,
         workos,
-        state: query.state,
+        continuation,
         responseMode: 'redirect'
     });
 });
