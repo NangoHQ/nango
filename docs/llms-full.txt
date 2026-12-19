@@ -17397,6 +17397,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `sentry-oauth` | Sentry (Public Integrations) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/sentry-oauth.md) | [connect](https://nango.dev/docs/api-integrations/sentry-oauth/connect.md) |  | dev-tools, analytics |
 | `seqera` | Seqera | API_KEY | [docs](https://nango.dev/docs/api-integrations/seqera.md) | [connect](https://nango.dev/docs/api-integrations/seqera/connect.md) |  | dev-tools |
 | `serpapi` | SerpApi | API_KEY | [docs](https://nango.dev/docs/api-integrations/serpapi.md) | [connect](https://nango.dev/docs/api-integrations/serpapi/connect.md) |  | search |
+| `serpbit` | Serpbit | API_KEY | [docs](https://nango.dev/docs/api-integrations/serpbit.md) | [connect](https://nango.dev/docs/api-integrations/serpbit/connect.md) |  | search |
 | `serphouse` | SERPHouse | API_KEY | [docs](https://nango.dev/docs/api-integrations/serphouse.md) | [connect](https://nango.dev/docs/api-integrations/serphouse/connect.md) |  | search, marketing |
 | `serply` | Serply | API_KEY | [docs](https://nango.dev/docs/api-integrations/serply.md) | [connect](https://nango.dev/docs/api-integrations/serply/connect.md) |  | search |
 | `serpstack` | Serpstack | API_KEY | [docs](https://nango.dev/docs/api-integrations/serpstack.md) | [connect](https://nango.dev/docs/api-integrations/serpstack/connect.md) |  | search |

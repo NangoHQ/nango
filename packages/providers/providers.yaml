@@ -42474,6 +42474,30 @@ sedna-basic:
             title: Tenant
             description: The tenant name to your sedna account
 
+serpbit:
+    display_name: Serpbit
+    categories:
+        - search
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.serpbit.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/browser/usage
+    docs: https://nango.dev/docs/api-integrations/serpbit
+    docs_connect: https://nango.dev/docs/api-integrations/serpbit/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Serpbit API key
+            pattern: '^sb_live_[A-Za-z0-9]{32}$'
+            example: sb_live_k3Rf************************w8Tz
+            doc_section: '#step-1-create-an-api-key'
+
 serphouse:
     display_name: SERPHouse
     categories:

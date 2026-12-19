@@ -2253,6 +2253,7 @@
               "api-integrations/sentry-oauth",
               "api-integrations/seqera",
               "api-integrations/serpapi",
+              "api-integrations/serpbit",
               "api-integrations/serphouse",
               "api-integrations/serply",
               "api-integrations/serpstack",
