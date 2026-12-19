@@ -3,6 +3,7 @@ export { default as githubAppWebhookRouting } from './github-app-webhook-routing
 export { default as gitlabWebhookRouting } from './gitlab-webhook-routing.js';
 export { default as hubspotWebhookRouting } from './hubspot-webhook-routing.js';
 export { default as jiraWebhookRouting } from './jira-webhook-routing.js';
+export { default as atlassianServiceAccountWebhookRouting } from './atlassian-service-account-webhook-routing.js';
 export { default as linearWebhookRouting } from './linear-webhook-routing.js';
 export { default as salesforceWebhookRouting } from './salesforce-webhook-routing.js';
 export { default as slackWebhookRouting } from './slack-webhook-routing.js';
@@ -50,6 +51,7 @@ export { default as granolaWebhookRouting } from './granola-webhook-routing.js';
 export { default as zoomWebhookRouting } from './zoom-webhook-routing.js';
 export { default as zoomCcWebhookRouting } from './zoom-cc-webhook-routing.js';
 export { default as haloPsaWebhookRouting } from './halo-psa-webhook-routing.js';
+export { default as acumaticaWebhookRouting } from './acumatica-webhook-routing.js';
 export { default as intercomWebhookRouting } from './intercom-webhook-routing.js';
 export { default as woocommerceWebhookRouting } from './woocommerce-webhook-routing.js';
 export { default as commandAlkonWebhookRouting } from './command-alkon-webhook-routing.js';

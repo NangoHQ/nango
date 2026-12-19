@@ -9,7 +9,7 @@ import { Switch } from '@/components/ui/Switch';
 import { useApiGetBillingPeriodCosts, useApiGetBillingUsage, useApiGetProjectedCosts, useCurrentPlan } from '@/hooks/usePlan';
 import { useStore } from '@/store';
 import { track } from '@/utils/analytics';
-import { billedUsageMetrics, LEGACY_USAGE_METRICS, S26_USAGE_METRICS } from '@/utils/usage';
+import { billedUsageMetrics, LEGACY_USAGE_METRICS, NEW_PRICING_NEW_METRICS, S26_USAGE_METRICS, showsNewPricingIntro } from '@/utils/usage';
 import { hasMonthlySpend, isLegacyPlan } from '../planVisibility';
 import { buildProjectedCharges, buildUsageRowCharges } from '../usageCharges';
 import { usePlanTransition } from '../usePlanTransition';
@@ -35,6 +35,8 @@ export const Usage: React.FC<{ showInvoicesLink: boolean }> = ({ showInvoicesLin
     const transition = usePlanTransition();
     const isMigrating = transition !== null;
     const metrics = billedUsageMetrics(plan, isMigrating);
+    const showsIntro = showsNewPricingIntro(plan);
+    const isNewMetric = (metric: UsageMetric) => showsIntro && NEW_PRICING_NEW_METRICS.includes(metric);
 
     // Calculate timeframe for the selected month
     const timeframe = useMemo(() => monthTimeframe(selectedMonth, 0), [selectedMonth]);
@@ -83,7 +85,8 @@ export const Usage: React.FC<{ showInvoicesLink: boolean }> = ({ showInvoicesLin
     if (isFree) {
         return (
             <div className="w-full flex flex-col gap-4">
-                <FreeUsage metrics={metrics} />
+                <FreeUsage metrics={metrics} isNewMetric={isNewMetric} />
+                {showsIntro && <NewPricingNote isFree />}
             </div>
         );
     }
@@ -97,6 +100,7 @@ export const Usage: React.FC<{ showInvoicesLink: boolean }> = ({ showInvoicesLin
         limit: null,
         capsLoading: isLoading,
         data: usage?.data.usage[metric],
+        isNew: isNewMetric(metric),
         ...extra
     });
 
@@ -172,6 +176,8 @@ export const Usage: React.FC<{ showInvoicesLink: boolean }> = ({ showInvoicesLin
                       : {})}
             />
 
+            {showsIntro && <NewPricingNote isFree={false} />}
+
             {isMigrating && (
                 <div className="flex items-center gap-2 px-1">
                     <Switch
@@ -211,6 +217,28 @@ export const Usage: React.FC<{ showInvoicesLink: boolean }> = ({ showInvoicesLin
                 </Alert>
             )}
         </div>
+    );
+};
+
+const NewPricingNote: React.FC<{ isFree: boolean }> = ({ isFree }) => {
+    const change = isFree ? 'get their own limits from January 1' : 'now have their own price';
+    const sentence = `Tool calls, proxy requests and webhook forwards ${change}, and compute and data transfer count syncs only.`;
+    return (
+        <p className="flex items-start gap-2 px-1 text-text-secondary type-text-regular-sm">
+            <Info className="size-4 shrink-0 mt-0.5" />
+            <span>
+                {sentence}{' '}
+                <a
+                    href="https://nango.dev/pricing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-0.5 text-text-brand font-medium"
+                >
+                    What changed
+                    <ArrowUpRight className="size-3.5" />
+                </a>
+            </span>
+        </p>
     );
 };
 

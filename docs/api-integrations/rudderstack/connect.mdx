@@ -1,0 +1,71 @@
+---
+title: 'RudderStack - How do I link my account?'
+sidebarTitle: 'RudderStack'
+---
+
+## Overview
+
+To authenticate with RudderStack, you need:
+
+1. **Region** — the API host of the region your workspace is hosted in.
+2. **Access Token** — a workspace-level Service Access Token or a Personal Access Token.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A RudderStack account. You can sign up at [app.rudderstack.com](https://app.rudderstack.com/signup).
+- The Admin role in your organization to create a Service Access Token.
+
+### Step 1: Find your region
+
+RudderStack hosts workspaces in the US (the default) and the EU, and in India on the Enterprise plan. Select the **Region** that matches your workspace:
+
+| Workspace region | Value to select |
+|------------------|-----------------|
+| US | `api.rudderstack.com` |
+| EU | `api.eu.rudderstack.com` |
+| India | `api.in.rudderstack.com` |
+
+To check where your workspace is hosted, look at your data plane URL at the top of the **Connections** page in the [RudderStack dashboard](https://app.rudderstack.com/).
+
+### Step 2: Generate an access token
+
+RudderStack recommends a workspace-level **Service Access Token** for production use. A **Personal Access Token** also works, but RudderStack recommends it for development or testing only.
+
+#### Service Access Token
+
+1. Sign in to the [RudderStack dashboard](https://app.rudderstack.com/) as an Admin.
+2. Go to **Settings** > **Access Management** and open the **Service Access Tokens** tab.
+3. Select the **Workspace** tab and click **Generate new token**.
+
+<img src="/api-integrations/rudderstack/service_access_tokens_page.png" alt="RudderStack Access Management page with the Service Access Tokens tab, the Workspace tab and the Generate new token button"/>
+
+4. Enter a token name, choose the workspace and click **Next**.
+
+<img src="/api-integrations/rudderstack/name_token_select_workspace.png" alt="RudderStack Name your token and select workspace dialog with the Next button"/>
+
+5. Configure the workspace access policy. It cannot be edited later. Then click **Generate**.
+6. Copy the token and store it somewhere safe. It is not shown again after you click **Close**.
+
+<img src="/api-integrations/rudderstack/copy_service_access_token.png" alt="RudderStack dialog showing the new Service Access Token with the copy button"/>
+
+Use a workspace token, not an organization token: organization-level Service Access Tokens only work with the Audit Logs API, the Organization Usage API and SSO SCIM.
+
+#### Personal Access Token
+
+1. In the [RudderStack dashboard](https://app.rudderstack.com/), go to **Settings** > **Your Profile**, scroll to **Personal Access Tokens** and click **Generate new token**.
+2. Enter a token name, then choose the workspace and a scope (**Read-Only** or **Read-Write**). Click **Generate**.
+3. Copy the token and store it somewhere safe. It is not shown again after you close the window.
+
+<img src="/api-integrations/rudderstack/personal_access_token_created.png" alt="RudderStack New Personal Access Token dialog with the copy button"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with RudderStack.
+2. Select your **Region**, then enter your **Access Token**.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/rudderstack/form.png" alt="RudderStack connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to RudderStack.

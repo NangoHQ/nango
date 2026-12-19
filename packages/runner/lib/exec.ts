@@ -9,7 +9,8 @@ import * as soap from 'soap';
 import * as unzipper from 'unzipper';
 import * as zod from 'zod';
 
-import { ActionError, ExecutionError, SDKError } from '@nangohq/runner-sdk';
+import { ActionError, SDKError } from '@nangohq/runner-sdk/errors';
+import { ExecutionError } from '@nangohq/runner-sdk/host';
 import { Err, errorToObject, isEnterprise, Ok, truncateJson } from '@nangohq/utils';
 
 import { botbuilder } from './botbuilder.js';

@@ -1,0 +1,51 @@
+---
+title: 'HelpDesk - How do I link my account?'
+sidebarTitle: 'HelpDesk'
+---
+
+## Overview
+
+To authenticate with HelpDesk, you need:
+
+1. **Account ID** — the ID of the HelpDesk account that creates the token.
+2. **Personal Access Token** — a token you create in your HelpDesk settings.
+
+HelpDesk uses the Account ID as the username and the token as the password. This guide shows you how to create both.
+
+### Prerequisites
+
+- A [HelpDesk](https://www.helpdesk.com/) account. The 14-day free trial needs no credit card.
+
+### Step 1: Create a personal access token
+
+1. Log in to [HelpDesk](https://accounts.livechat.com) with your HelpDesk credentials. HelpDesk opens in the Text app.
+2. Go to **Settings** > **Integrations** > **API access**.
+3. Open the **Personal access tokens** tab and click **Create token**.
+
+<img src="/api-integrations/helpdesk/personal_access_tokens_tab.png" alt="HelpDesk API access settings with the Personal access tokens tab and the Create token button"/>
+
+4. Enter a name for the token, for example `Nango`.
+5. Under the access scopes, expand **Accounts and organization** and set **My account** > **Account details** to **View** (`accounts--my:ro`). Add any other scopes your integration needs: you can't change them after you create the token.
+6. Click **Create token**.
+
+<img src="/api-integrations/helpdesk/create_token_scopes.png" alt="Create personal access token form with the access scopes and the Create token button"/>
+
+### Step 2: Copy your Account ID and token
+
+1. Click the copy icon next to **Account ID** to copy your Account ID.
+2. Under the **Token** tab, click **Copy** to copy your Personal Access Token.
+
+<img src="/api-integrations/helpdesk/token_created.png" alt="Personal access token created screen with the Account ID and the Token copy button"/>
+
+<Tip>Store the token securely: HelpDesk shows it only once, and you can't see it again after you close the window.</Tip>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with HelpDesk.
+2. Paste the Account ID you copied in Step 2 into the **Account ID** field.
+3. Paste the token you copied in Step 2 into the **Personal Access Token** field.
+4. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/helpdesk/form.png" alt="HelpDesk Connect UI form with the Account ID and Personal Access Token fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to HelpDesk.

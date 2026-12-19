@@ -1,7 +1,7 @@
 // Relative, not `@/`: the root vitest config has no alias, and this module is reachable from a unit test.
 import { formatKeyToLabel } from '../../utils/utils';
 
-import type { FilterMenuOption } from '@/components/ui/FilterMenu';
+import type { FilterMenuOption } from '@nangohq/design-system';
 import type { ApiAuditTrailEvent, AuditAction, AuditActionOf, AuditEventKey, AuditResource } from '@nangohq/types';
 
 /**

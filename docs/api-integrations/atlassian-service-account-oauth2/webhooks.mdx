@@ -1,0 +1,65 @@
+---
+title: 'How to set up webhooks with an Atlassian service account on Nango'
+sidebarTitle: 'Webhooks'
+description: 'Learn how to receive real-time Jira events for Atlassian service account connections in your app using Nango webhooks'
+---
+
+## How it works
+
+1. Jira sends a POST request to your Nango webhook URL when a subscribed event happens, signed with the webhook's secret.
+2. Nango looks up the connection named by the `nangoConnectionId` query param on the webhook URL and verifies the `X-Hub-Signature` header against that connection's own webhook secret.
+3. Nango routes the event to that connection, using the payload's `webhookEvent` field as the webhook type.
+
+Service accounts can't register Jira dynamic webhooks through the REST API: Atlassian only allows that for OAuth 2.0 (3LO) and Connect apps. So a Jira admin on each customer's site creates an **admin webhook** once, and it doesn't expire. That admin can see the webhook's secret, so each connection needs its own webhook in Jira and its own `webhookSecret` in Nango. Deliveries without a valid signature are rejected.
+
+## Setup
+
+### 1. Get your Nango webhook URL
+
+In the Nango dashboard, open your service account integration and copy the **Webhook URL**. Append `?nangoConnectionId=<CONNECTION-ID>` for the connection you are registering the webhook for. URL-encode the connection ID if it contains characters like `+`, `/` or spaces.
+
+### 2. Set the webhook secret in Nango
+
+Generate a random secret for this connection, for example with `openssl rand -hex 32`, and store it as `webhookSecret` in the connection's metadata:
+
+```bash
+curl -X PATCH "https://api.nango.dev/connections/metadata" \
+  -H "Authorization: Bearer <NANGO-API-KEY>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "connection_id": "<CONNECTION-ID>",
+    "provider_config_key": "<INTEGRATION-ID>",
+    "metadata": { "webhookSecret": "<WEBHOOK-SECRET>" }
+  }'
+```
+
+Use a Nango **Environment API key** from **Environment Settings > API Keys** with the `environment:connections:update` scope. See [Update connection metadata](/reference/backend/http-api/connections/update-metadata) for the full reference.
+
+### 3. Register the webhook in Jira
+
+In the customer's Jira site, a Jira admin goes to **Settings** → **System** → **WebHooks** and creates a webhook:
+
+- **URL**: the Nango webhook URL with `nangoConnectionId` from step 1
+- **Secret**: the secret from step 2
+- **Events**: the events you need, optionally with a JQL filter for issue events
+
+<Note>
+Jira doesn't show the secret again after the webhook is created. If you lose it, generate a new one and update both the Jira webhook and the connection's `webhookSecret`.
+</Note>
+
+<Note>
+There is no webhook secret to set on the integration's Settings page. Nango only verifies against the connection's `webhookSecret`.
+</Note>
+
+## Handle the webhook
+
+Once routed, you have two options:
+
+- **Forward it to your app**: Nango forwards the event to your webhook URL with connection attribution. See [External webhook forwarding](/guides/triggers/webhook-forwarding).
+- **Process it in a sync**: run a sync when the webhook arrives using `webhookSubscriptions` and `onWebhook`. Subscribe to event types like `jira:issue_updated`. See [Real-time syncs](/guides/syncs/realtime-syncs).
+
+## Rollback strategy
+
+Delete the webhook in Jira, then clear `webhookSecret` from the connection's metadata.
+
+<Tip>Need help getting started? Join us in the [community](https://nango.dev/slack).</Tip>

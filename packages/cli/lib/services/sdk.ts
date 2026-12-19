@@ -2,7 +2,9 @@ import { isAxiosError } from 'axios';
 import chalk from 'chalk';
 
 import { Nango } from '@nangohq/node';
-import { BASE_VARIANT, executeUncontrolledFetch, InvalidRecordSDKError, NangoActionBase, NangoSyncBase } from '@nangohq/runner-sdk';
+import { BASE_VARIANT, NangoActionBase, NangoSyncBase } from '@nangohq/runner-sdk';
+import { InvalidRecordSDKError } from '@nangohq/runner-sdk/errors';
+import { executeUncontrolledFetch } from '@nangohq/runner-sdk/host';
 
 import { getCliTlsProps } from '../tls.js';
 

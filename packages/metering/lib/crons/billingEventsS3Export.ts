@@ -32,7 +32,10 @@ export interface MetricSpec {
     eventName:
         | 'proxy'
         | 'function_executions'
+        | 'sync_executions'
+        | 'tool_calls'
         | 'data_transfer'
+        | 'sync_data_transfer'
         | 'webhook_forwards'
         | 'billable_actions'
         | 'monthly_active_records'
@@ -76,6 +79,43 @@ export const METRICS: MetricSpec[] = [
                 ) AS properties
             FROM ${database}.daily_function_executions_v2
             WHERE day = toDate('${day}')
+            GROUP BY account_id, day
+        `
+    },
+    {
+        eventName: 'sync_executions',
+        select: (day, database) => `
+            SELECT
+                account_id, day,
+                map(
+                    'count',                     toFloat64(SUM(value)),
+                    'telemetry.durationMs',      toFloat64(SUM(duration_ms)),
+                    'telemetry.durationSeconds', toFloat64(SUM(duration_seconds)),
+                    'telemetry.customLogs',      toFloat64(SUM(custom_logs)),
+                    'telemetry.compute',         toFloat64(SUM(compute_gbms))
+                ) AS properties
+            FROM ${database}.daily_function_executions_v2
+            WHERE day = toDate('${day}')
+              AND function_type IN ('sync', 'webhook')
+            GROUP BY account_id, day
+        `
+    },
+    {
+        eventName: 'tool_calls',
+        select: (day, database) => `
+            SELECT
+                account_id, day,
+                map('count', toFloat64(SUM(value))) AS properties
+            FROM (
+                SELECT account_id, day, value
+                FROM ${database}.daily_function_executions_v2
+                WHERE day = toDate('${day}')
+                  AND function_type IN ('action', 'function')
+                UNION ALL
+                SELECT account_id, day, value
+                FROM ${database}.daily_tool_calls
+                WHERE day = toDate('${day}')
+            )
             GROUP BY account_id, day
         `
     },
@@ -174,6 +214,25 @@ export const METRICS: MetricSpec[] = [
                 ) AS properties
             FROM ${database}.daily_billable_data_transfer
             WHERE day = toDate('${day}')
+            GROUP BY account_id, day
+        `
+    },
+    {
+        eventName: 'sync_data_transfer',
+        select: (day, database) => `
+            SELECT
+                account_id, day,
+                map(
+                    'count',                        toFloat64(SUM(egressed_bytes)),
+                    'server.get_/records',          toFloat64(SUMIf(egressed_bytes, source = 'server.get_/records')),
+                    'runner.proxy',                 toFloat64(SUMIf(egressed_bytes, source = 'runner.proxy')),
+                    'runner.uncontrolled_fetch',    toFloat64(SUMIf(egressed_bytes, source = 'runner.uncontrolled_fetch')),
+                    'runner.persist_customer_logs', toFloat64(SUMIf(egressed_bytes, source = 'runner.persist_customer_logs')),
+                    'runner.persist_records',       toFloat64(SUMIf(egressed_bytes, source = 'runner.persist_records'))
+                ) AS properties
+            FROM ${database}.daily_billable_data_transfer
+            WHERE day = toDate('${day}')
+              AND (is_sync_traffic OR source = 'server.get_/records')
             GROUP BY account_id, day
         `
     }

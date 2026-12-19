@@ -26,14 +26,22 @@ describe('metricsSupportingDimension', () => {
     });
 
     it('returns only the function metrics for function_name / function_type', () => {
-        const fnMetrics = ['function_executions', 'function_compute_gbms', 'function_duration_seconds', 'function_logs'];
+        const fnMetrics = ['function_executions', 'function_compute_gbms', 'function_duration_seconds', 'function_logs', 'sync_duration_seconds'];
         expect(metricsSupportingDimension('function_name').sort()).toEqual([...fnMetrics].sort());
         expect(metricsSupportingDimension('function_type').sort()).toEqual([...fnMetrics].sort());
     });
 
     it('returns the metrics that carry a success flag', () => {
         expect(metricsSupportingDimension('success').sort()).toEqual(
-            ['proxy', 'webhook_forwards', 'function_executions', 'function_compute_gbms', 'function_duration_seconds', 'function_logs'].sort()
+            [
+                'proxy',
+                'webhook_forwards',
+                'function_executions',
+                'function_compute_gbms',
+                'function_duration_seconds',
+                'function_logs',
+                'sync_duration_seconds'
+            ].sort()
         );
     });
 });
@@ -50,6 +58,10 @@ describe('formatDimensionValue', () => {
         expect(formatDimensionValue('model', 'gpt-4o')).toBe('gpt-4o');
         expect(formatDimensionValue('function_type', 'sync')).toBe('sync');
         expect(formatDimensionValue('function_name', 'action')).toBe('action');
+    });
+
+    it('names the empty integration', () => {
+        expect(formatDimensionValue('integration_id', '')).toBe('No integration');
     });
 
     it('shows the action function type as tool', () => {
@@ -85,6 +97,11 @@ describe('parseFilterParam', () => {
         expect(parseFilterParam('no-colon', allowed)).toBeNull();
         expect(parseFilterParam(':leading-colon', allowed)).toBeNull(); // empty dimension
         expect(parseFilterParam('success:', allowed)).toBeNull(); // empty value
+    });
+
+    it('keeps an empty integration, which some tool calls have', () => {
+        expect(parseFilterParam('integration_id:', allowed)).toEqual({ dimension: 'integration_id', value: '' });
+        expect(parseFilterParam('connection_id:', allowed)).toBeNull();
     });
 
     it('returns null for a dimension the metric does not support', () => {

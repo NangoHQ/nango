@@ -13,7 +13,9 @@ export interface DBTeam extends Timestamps {
     first_paid_plan_at?: Date | null;
     /** When the account created its first integration. Claimed once, like first_paid_plan_at. Internal only. */
     first_integration_at?: Date | null;
+    suspended_at?: Date | null;
+    suspended_reason?: string | null;
 }
 
 /** Account columns that stay on the server and never reach the API. */
-export type DBTeamInternalKeys = 'has_baa' | 'signup_advertising' | 'first_paid_plan_at' | 'first_integration_at';
+export type DBTeamInternalKeys = 'has_baa' | 'signup_advertising' | 'first_paid_plan_at' | 'first_integration_at' | 'suspended_at' | 'suspended_reason';

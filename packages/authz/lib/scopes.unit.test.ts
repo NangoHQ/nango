@@ -33,7 +33,8 @@ describe('isEnvironmentScopeSelector', () => {
         ['environment:integrations:*', true],
         ['environment:syncs:*', true],
         ['environment:variables:*', true],
-        ['environment:settings:*', false],
+        ['environment:settings:*', true],
+        ['environment:api_keys:*', false],
         ['environment:nope:*', false],
         ['environment:conn*', false],
         ['account:*', false]
