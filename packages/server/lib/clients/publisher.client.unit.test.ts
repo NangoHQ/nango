@@ -113,4 +113,14 @@ describe('Publisher', () => {
         expect(ws.send).toHaveBeenCalledTimes(2); // connection_ack + error
         expect(publisher1.unsubscribe).toHaveBeenCalledTimes(1);
     });
+
+    it('records how the flow ended for connection authorize tracking', async () => {
+        const failed = { ...mockRes({ status: 200 }), locals: {} };
+        await publisher1.notifyErr(failed, undefined, 'provider-key', 'connection-id', { type: 'token_error', message: 'nope' });
+        expect(failed.locals).toEqual({ authOutcome: { isSuccess: false, errorCode: 'token_error' } });
+
+        const succeeded = { ...mockRes({ status: 200 }), locals: {} };
+        await publisher1.notifySuccess({ res: succeeded, wsClientId: undefined, providerConfigKey: 'provider-key', connectionId: 'connection-id' });
+        expect(succeeded.locals).toEqual({ authOutcome: { isSuccess: true } });
+    });
 });

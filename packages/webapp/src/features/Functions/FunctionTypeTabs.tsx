@@ -25,7 +25,7 @@ export function FunctionTypeTabs<T extends string>({ tabs, value, onChange, chil
                     onChange(tab.value);
                 }
             }}
-            className="flex flex-col gap-3 w-full"
+            className="flex min-h-0 w-full flex-1 flex-col gap-3"
         >
             <TabsPrimitive.List aria-label="Function type" className="flex items-center gap-1">
                 {tabs.map((tab) => {
@@ -48,7 +48,7 @@ export function FunctionTypeTabs<T extends string>({ tabs, value, onChange, chil
                     );
                 })}
             </TabsPrimitive.List>
-            <TabsPrimitive.Content value={value} tabIndex={-1} className="flex flex-col gap-3 focus:outline-none">
+            <TabsPrimitive.Content value={value} tabIndex={-1} className="flex min-h-0 flex-1 flex-col gap-3 focus:outline-none">
                 {children}
             </TabsPrimitive.Content>
         </TabsPrimitive.Root>

@@ -2397,7 +2397,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-power-bi-oauth2-cc/syncs/datasets/049690292e954e9c395f569cd6cc874e6ccf27db38d156eedf69d6a8e8770e87.cjs",
+                "ts": "templates-zero/microsoft-power-bi-oauth2-cc/syncs/datasets/049690292e954e9c395f569cd6cc874e6ccf27db38d156eedf69d6a8e8770e87.ts"
+            }
         },
         {
             "type": "sync",
@@ -2459,7 +2463,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-power-bi-oauth2-cc/syncs/workspaces/f8992b39ab3c656580e6b0f3418b963675fb56cd8de5630196ed39eb15930b8e.cjs",
+                "ts": "templates-zero/microsoft-power-bi-oauth2-cc/syncs/workspaces/f8992b39ab3c656580e6b0f3418b963675fb56cd8de5630196ed39eb15930b8e.ts"
+            }
         }
     ],
     "onEventScripts": {

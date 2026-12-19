@@ -11,13 +11,15 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { EmptyCard } from '@/components/ui/EmptyCard';
 import { InfoTooltip } from '@/components/ui/InfoTooltip';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { DockedFunctionLayout } from '@/features/Functions/DockedFunctionLayout';
 import { FunctionList, FunctionListCell, FunctionListNoMatches, FunctionListRow } from '@/features/Functions/FunctionList';
 import { FunctionTypeTabs } from '@/features/Functions/FunctionTypeTabs';
-import { SlidingPanelLayout } from '@/features/Functions/SlidingPanelLayout';
+import { ToolHintBadges } from '@/features/Functions/ToolMetaItems';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useInfiniteScroll } from '@/hooks/useInfiniteScroll';
 import { useGetIntegrationFunction, useGetIntegrationFunctions, useGetIntegrationTemplates } from '@/hooks/useIntegrationFunctions';
 import { useMeta } from '@/hooks/useMeta';
+import { useQueryParamHref } from '@/hooks/useQueryParamHref';
 import { useSearchQueryState } from '@/hooks/useSearchQueryState';
 import { useStore } from '@/store';
 import { track } from '@/utils/analytics';
@@ -148,6 +150,7 @@ export const FunctionsTab: React.FC<FunctionsTabProps> = ({ integration, onFunct
     const [rawType, setType] = useQueryState('type', parseAsString.withDefault(''));
     // The open panel is the URL, so a reload or a shared link restores it. Old `/functions/:name` links redirect here.
     const [selectedFunctionName, setSelectedFunctionName] = useQueryState('function', parseAsString);
+    const queryParamHref = useQueryParamHref();
 
     // Unfiltered totals for the tabs, including templates that are not deployed yet. Search only narrows the active list.
     const toolsCount = useGetIntegrationFunctions({ env, providerConfigKey: integration.unique_key, type: 'tool', limit: 1 });
@@ -340,7 +343,7 @@ export const FunctionsTab: React.FC<FunctionsTabProps> = ({ integration, onFunct
         );
     } else {
         listBody = (
-            <SlidingPanelLayout
+            <DockedFunctionLayout
                 selected={selectedFunction}
                 getKey={(fn) => ('enabled' in fn ? functionRowKey(fn) : templateRowKey(fn))}
                 renderPanel={(fn) => <FunctionDetailsPanel fn={fn} integration={integration} onClose={() => void setSelectedFunctionName(null)} />}
@@ -365,6 +368,7 @@ export const FunctionsTab: React.FC<FunctionsTabProps> = ({ integration, onFunct
                                     description={row.template.description}
                                     selected={row.template.name === selectedFunctionName}
                                     onSelect={() => onRowClick(row.template.name, false)}
+                                    href={queryParamHref({ type: typeFilter, function: row.template.name })}
                                 >
                                     <FunctionListCell>
                                         <FunctionSourceLabel source="template" />
@@ -383,7 +387,9 @@ export const FunctionsTab: React.FC<FunctionsTabProps> = ({ integration, onFunct
                                 name={row.fn.name}
                                 description={row.fn.description}
                                 selected={row.fn.name === selectedFunctionName}
+                                badges={row.fn.type === 'tool' && <ToolHintBadges tags={row.fn.meta.tags} />}
                                 onSelect={() => onRowClick(row.fn.name, row.fn.id !== null)}
+                                href={queryParamHref({ type: typeFilter, function: row.fn.name })}
                             >
                                 <FunctionListCell>
                                     <FunctionSourceLabel source={row.fn.source} />
@@ -397,7 +403,9 @@ export const FunctionsTab: React.FC<FunctionsTabProps> = ({ integration, onFunct
                         );
                     })}
                 </FunctionList>
-            </SlidingPanelLayout>
+                <div ref={sentinelRef} aria-hidden />
+                {isFetchingNextPage && <Skeleton className="h-13 w-full" />}
+            </DockedFunctionLayout>
         );
     }
 
@@ -447,9 +455,6 @@ export const FunctionsTab: React.FC<FunctionsTabProps> = ({ integration, onFunct
             </div>
 
             {listBody}
-
-            <div ref={sentinelRef} aria-hidden />
-            {isFetchingNextPage && <Skeleton className="h-13 w-full" />}
         </FunctionTypeTabs>
     );
 };

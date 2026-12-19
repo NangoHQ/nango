@@ -2031,7 +2031,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/one-drive-personal/syncs/folder-children/0879388863e70d2f5e5727d990e2e23ec79ddf5b10a53fe92e931dc720a32d7b.cjs",
+                "ts": "templates-zero/one-drive-personal/syncs/folder-children/0879388863e70d2f5e5727d990e2e23ec79ddf5b10a53fe92e931dc720a32d7b.ts"
+            }
         },
         {
             "type": "sync",
@@ -2094,7 +2098,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/one-drive-personal/syncs/user-files-selection/7117540658d3a967b15a4ed4a71ecebc87eee252acad2875a0b68b4780cc5ccb.cjs",
+                "ts": "templates-zero/one-drive-personal/syncs/user-files-selection/7117540658d3a967b15a4ed4a71ecebc87eee252acad2875a0b68b4780cc5ccb.ts"
+            }
         },
         {
             "type": "sync",
@@ -2173,7 +2181,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/one-drive-personal/syncs/user-files/cde22a10b633cd1ec935af6c3ef8506e4821741d851f5619c4b2027f05079c2b.cjs",
+                "ts": "templates-zero/one-drive-personal/syncs/user-files/cde22a10b633cd1ec935af6c3ef8506e4821741d851f5619c4b2027f05079c2b.ts"
+            }
         }
     ],
     "onEventScripts": {

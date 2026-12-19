@@ -7,6 +7,7 @@ import type {
     FunctionListType,
     FunctionType,
     ListedNangoFunction,
+    ListedNangoToolFunction,
     NangoActionFunction,
     NangoFunctionTemplate,
     NangoSyncFunction,
@@ -312,6 +313,15 @@ export type FunctionInvocationErrorCode =
     | 'validation_error'
     | 'invalid_invocation';
 
+/** What Nango knows about the first call that used a dedup key. */
+export type DedupKeyOriginalCall =
+    | { status: 'succeeded'; completed_at: string; output: unknown }
+    | { status: 'failed'; completed_at?: string | undefined; error: unknown };
+
+export interface DedupKeyAlreadyUsedError {
+    error: { code: 'dedup_key_already_used'; message: string; original: DedupKeyOriginalCall };
+}
+
 // Function output can be any json value or `{ id, statusUrl }`.
 // ApiEndpoint definition is not flexible enough to support any json value.
 // TODO: fix ApiEndpoint definition to support any json value
@@ -431,6 +441,13 @@ export interface ProviderTemplatesSuccess {
     data: (NangoSyncFunction | NangoActionFunction | NangoToolFunction)[];
 }
 
+// Optional: PR previews and REMOTE_API dashboards run against a separately deployed API that may not send it.
+export type NangoToolFunctionTemplate = NangoToolFunction & { meta?: ListedNangoToolFunction['meta'] };
+
+export interface DashboardProviderTemplatesSuccess {
+    data: (NangoSyncFunction | NangoActionFunction | NangoToolFunctionTemplate)[];
+}
+
 export type GetIntegrationFunctions = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
     Method: 'GET';
@@ -466,7 +483,7 @@ export type GetProviderTemplates = ApiEndpoint<{
     Path: '/api/v1/providers/:providerConfigKey/templates';
     Querystring: { env: string };
     Params: { providerConfigKey: string };
-    Success: ProviderTemplatesSuccess;
+    Success: DashboardProviderTemplatesSuccess;
 }>;
 
 export type GetPublicIntegrationFunctions = ApiEndpoint<{
@@ -503,11 +520,11 @@ export type PostToolCall = ApiEndpoint<{
     Method: 'POST';
     Path: '/connections/:connectionId/tools/:name/calls';
     Params: { connectionId: string; name: string };
-    Headers: { 'provider-config-key'?: string | undefined };
+    Headers: { 'provider-config-key'?: string | undefined; 'nango-dedup-key'?: string | undefined };
     Body: {
         input?: unknown | undefined;
     };
-    Error: ApiError<FunctionInvocationErrorCode | 'function_runtime_error' | 'ambiguous_connection'>;
+    Error: ApiError<FunctionInvocationErrorCode | 'function_runtime_error' | 'ambiguous_connection'> | DedupKeyAlreadyUsedError;
     Success: FunctionInvocationSuccess;
 }>;
 

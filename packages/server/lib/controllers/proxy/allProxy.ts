@@ -8,6 +8,7 @@ import { connectionIdSchema, providerConfigKeySchema } from '../../helpers/valid
 import proxyService from '../../services/proxy.service.js';
 import { asyncWrapperWithEnvironment } from '../../utils/asyncWrapper.js';
 import { egressTelemetryRecorder } from '../../utils/egressTelemetry.js';
+import { sanitizeContentDisposition } from './contentDisposition.js';
 
 import type { ProxyServiceError, ProxyServiceResponse } from '../../services/proxy.service.js';
 import type { ServerEgressCallsite } from '../../utils/egressTelemetry.js';
@@ -67,11 +68,18 @@ export function shouldForwardResponseHeader(header: string, value: unknown, opti
     return !PROXY_RESPONSE_HEADER_DENYLIST.has(lowered) && !lowered.startsWith('access-control-');
 }
 
+function sanitizeForwardedHeader(header: string, value: ForwardableHeaderValue): ForwardableHeaderValue {
+    if (header.toLowerCase() !== 'content-disposition' || typeof value !== 'string') {
+        return value;
+    }
+    return sanitizeContentDisposition(value);
+}
+
 export function filterProxyResponseHeaders(headers: Record<string, unknown> | object, options?: { allowContentLength?: boolean }): OutgoingHttpHeaders {
     const filtered: OutgoingHttpHeaders = {};
     for (const [header, value] of Object.entries(headers)) {
         if (shouldForwardResponseHeader(header, value, options)) {
-            filtered[header] = value;
+            filtered[header] = sanitizeForwardedHeader(header, value);
         }
     }
     return filtered;
@@ -80,7 +88,7 @@ export function filterProxyResponseHeaders(headers: Record<string, unknown> | ob
 function applyFilteredResponseHeaders(res: Response, headers: Record<string, unknown> | object, options?: { allowContentLength?: boolean }) {
     for (const [header, value] of Object.entries(headers)) {
         if (shouldForwardResponseHeader(header, value, options)) {
-            res.setHeader(header, value);
+            res.setHeader(header, sanitizeForwardedHeader(header, value));
         }
     }
 }

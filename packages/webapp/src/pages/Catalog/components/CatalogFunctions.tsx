@@ -6,12 +6,14 @@ import { LinkButton } from '@nangohq/design-system';
 
 import { SearchField } from '@/components/patterns/SearchField';
 import { EmptyCard } from '@/components/ui/EmptyCard';
+import { DockedFunctionLayout } from '@/features/Functions/DockedFunctionLayout';
 import { FunctionList, FunctionListNoMatches, FunctionListRow } from '@/features/Functions/FunctionList';
 import { FunctionTypeTabs } from '@/features/Functions/FunctionTypeTabs';
-import { SlidingPanelLayout } from '@/features/Functions/SlidingPanelLayout';
+import { ToolHintBadges } from '@/features/Functions/ToolMetaItems';
+import { useQueryParamHref } from '@/hooks/useQueryParamHref';
 import { CatalogFunctionPanel } from './CatalogFunctionPanel';
 
-import type { ProviderTemplatesSuccess } from '@nangohq/types';
+import type { DashboardProviderTemplatesSuccess } from '@nangohq/types';
 
 const FUNCTIONS_GUIDE_URL = 'https://nango.dev/docs/guides/platform/functions/functions-guide';
 const PROXY_GUIDE_URL = 'https://nango.dev/docs/guides/auth/proxy-requests';
@@ -25,7 +27,7 @@ const TAB_LABELS: Record<FunctionTypeTab, { singular: string; plural: string }> 
 };
 
 interface CatalogFunctionsProps {
-    templates: ProviderTemplatesSuccess['data'];
+    templates: DashboardProviderTemplatesSuccess['data'];
     provider: string;
     displayName: string;
     isMcp: boolean;
@@ -36,6 +38,7 @@ export const CatalogFunctions: React.FC<CatalogFunctionsProps> = ({ templates, p
     const [rawType, setType] = useQueryState('type', parseAsStringLiteral(FUNCTION_TYPES));
     const [selectedName, setSelectedName] = useQueryState('function', parseAsString);
     const [search, setSearch] = useState('');
+    const queryParamHref = useQueryParamHref();
 
     const tabs = FUNCTION_TYPES.map((type) => ({
         type,
@@ -63,7 +66,7 @@ export const CatalogFunctions: React.FC<CatalogFunctionsProps> = ({ templates, p
         >
             <SearchField value={search} placeholder={`Search ${labels.plural.toLowerCase()}`} onChange={setSearch} />
 
-            <SlidingPanelLayout
+            <DockedFunctionLayout
                 selected={selected}
                 getKey={(fn) => `${fn.type}:${fn.name}`}
                 renderPanel={(fn) => (
@@ -84,11 +87,13 @@ export const CatalogFunctions: React.FC<CatalogFunctionsProps> = ({ templates, p
                             name={fn.name}
                             description={fn.description}
                             selected={fn.name === selected?.name}
+                            badges={fn.type === 'tool' && fn.meta && <ToolHintBadges tags={fn.meta.tags} />}
                             onSelect={() => void setSelectedName(fn.name === selectedName ? null : fn.name)}
+                            href={queryParamHref({ type: activeTab.type, function: fn.name })}
                         />
                     ))}
                 </FunctionList>
-            </SlidingPanelLayout>
+            </DockedFunctionLayout>
         </FunctionTypeTabs>
     );
 };

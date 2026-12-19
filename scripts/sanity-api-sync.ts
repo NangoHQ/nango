@@ -44,7 +44,7 @@ const providersPath = 'packages/providers/providers.yaml';
 
 const providers = yaml.load(await fs.readFile(providersPath, 'utf8')) as Record<string, Provider>;
 
-const docsPaths = ['docs/integrations/all', 'docs/api-integrations'];
+const docsPaths = ['docs/api-integrations'];
 
 const neededProviders: Record<string, Provider> = {};
 let hasWarnings = false;

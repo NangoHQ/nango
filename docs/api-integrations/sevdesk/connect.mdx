@@ -1,0 +1,41 @@
+---
+title: 'sevdesk - How do I link my account?'
+sidebarTitle: 'sevdesk'
+---
+
+## Overview
+
+To authenticate with sevdesk, you need:
+
+1. **API Token** - The API token of your sevdesk administrator user, which lets Nango call the sevdesk API on behalf of your account.
+
+This guide will show you how to find it.
+
+### Prerequisites
+
+- A sevdesk account with API access. The REST API is included in the Buchhaltung Pro plan, and trial accounts get the highest tariff, so you can also [start a trial](https://sevdesk.de/register/).
+- Access to the administrator user. Only the administrator has an API token.
+
+### Step 1: Copy your API token
+
+1. Log in to [sevdesk](https://my.sevdesk.de/) as the administrator.
+2. In the left sidebar, go to **Einstellungen** (Settings) -> **Benutzer** (Users), then click the user whose type is **Administrator**.
+
+<img src="/api-integrations/sevdesk/users_page.png" alt="sevdesk Benutzer (Users) page listing the Administrator user"/>
+
+3. In the **Benutzer bearbeiten** (Edit user) dialog, click **Einblenden** (Show) next to **API-Token** and confirm with your password.
+4. Copy the 32-character token, then close the dialog with **Abbrechen** (Cancel). You don't need to save anything.
+
+<img src="/api-integrations/sevdesk/api_token_revealed.png" alt="API-Token field in the sevdesk Benutzer bearbeiten dialog"/>
+
+<Note>The token doesn't expire: it lasts as long as the sevdesk user exists.</Note>
+
+### Step 2: Enter your API token in the Connect UI
+
+1. Open the form where you need to authenticate with sevdesk.
+2. Enter your **API Token** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/sevdesk/form.png" alt="sevdesk connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to sevdesk.

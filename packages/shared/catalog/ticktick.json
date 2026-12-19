@@ -5349,7 +5349,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/ticktick/syncs/projects/792df388cb19b372984844ab6a10048d7120e3e76f46b5dea1b3afb2f41ae9d6.cjs",
+                "ts": "templates-zero/ticktick/syncs/projects/792df388cb19b372984844ab6a10048d7120e3e76f46b5dea1b3afb2f41ae9d6.ts"
+            }
         },
         {
             "type": "sync",
@@ -5733,7 +5737,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/ticktick/syncs/tasks/33ec50b7359b5aeddfbf90287dd633b2969ed30d546cb3c795e4b013b7faa2ec.cjs",
+                "ts": "templates-zero/ticktick/syncs/tasks/33ec50b7359b5aeddfbf90287dd633b2969ed30d546cb3c795e4b013b7faa2ec.ts"
+            }
         }
     ],
     "onEventScripts": {

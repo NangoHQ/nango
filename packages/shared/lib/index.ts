@@ -21,7 +21,6 @@ import { getEncryptionManager, pbkdf2 } from './utils/encryption.manager.js';
 import errorManager, { ErrorSourceEnum } from './utils/error.manager.js';
 
 export { accountGroupProperties, isInternalAccount, productTracking, withProductTrackingContext } from './utils/productTracking.js';
-export { FREE_PLAN_CODES, conversionAdvertising, firstIntegrationProperties, firstPaidPlanProperties, isPaidPlan } from './utils/conversionAdvertising.js';
 export * as billClient from './auth/bill.js';
 export * as githubAppClient from './auth/githubApp.js';
 export * as jwtClient from './auth/jwt.js';
@@ -31,6 +30,7 @@ export * from './services/connections/credentials/refresh.js';
 export * from './services/sandbox-api-key.js';
 export * from './services/agentSessionResults.js';
 export * from './services/functions/index.js';
+export type { CallerDebounce, DebouncedExecution } from './clients/orchestrator.js';
 export * from './services/on-event-scripts.service.js';
 export * from './services/sync/sync.service.js';
 export * from './services/sync/job.service.js';
@@ -44,7 +44,7 @@ export type { CreateEnvironmentSettings, UpdateEnvironmentSettings } from './ser
 export type { RunSyncCommandErrorCode, RunSyncCommandResult } from './services/sync/manager.service.js';
 export * from './services/tags.service.js';
 export * from './services/tags/schema.js';
-export * as gettingStartedService from './services/getting-started.service.js';
+export * as agentSignupService from './services/agent-signup.service.js';
 export { MFAError, recordMFALoginRefused, recordMFAVerifyFailure, recordMFAVerifySuccess } from './services/mfa.service.js';
 export { CustomerKeyError, MAX_API_KEYS_PER_ACCOUNT } from './services/customerKey.service.js';
 export type { ApiKeyRef, CustomerKeySearch } from './services/customerKey.service.js';

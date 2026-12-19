@@ -96,7 +96,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/google/syncs/workspace-org-units/78cad479054199191b3ff41264c8656f9314d0408e0cc6149856c1f955f6e160.cjs",
+                "ts": "templates-zero/google/syncs/workspace-org-units/78cad479054199191b3ff41264c8656f9314d0408e0cc6149856c1f955f6e160.ts"
+            }
         },
         {
             "type": "sync",
@@ -163,7 +167,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/google/syncs/workspace-user-access-tokens/9ebe07f300214d8078b54db07bf22a2997b1588801176fadf0f204f7220ce1af.cjs",
+                "ts": "templates-zero/google/syncs/workspace-user-access-tokens/9ebe07f300214d8078b54db07bf22a2997b1588801176fadf0f204f7220ce1af.ts"
+            }
         },
         {
             "type": "sync",
@@ -331,7 +339,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/google/syncs/workspace-users/61c2cc2883ce6034b4865b45c34011bfaffa46e827e53a4a0b7ea728ff948793.cjs",
+                "ts": "templates-zero/google/syncs/workspace-users/61c2cc2883ce6034b4865b45c34011bfaffa46e827e53a4a0b7ea728ff948793.ts"
+            }
         }
     ],
     "onEventScripts": {

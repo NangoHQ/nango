@@ -98,7 +98,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/coupa-compass/syncs/sync-accounts/dea1623c2e968f15dd2af250127e4fa8b16b06fecd722414d8593e7a5ad2d03b.cjs",
+                "ts": "templates-zero/coupa-compass/syncs/sync-accounts/dea1623c2e968f15dd2af250127e4fa8b16b06fecd722414d8593e7a5ad2d03b.ts"
+            }
         },
         {
             "type": "sync",
@@ -221,7 +225,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/coupa-compass/syncs/sync-approvals/76f14bf2a6766f89f08cf85d9f123178d817ec44b2dd6b5d916421c8e1964525.cjs",
+                "ts": "templates-zero/coupa-compass/syncs/sync-approvals/76f14bf2a6766f89f08cf85d9f123178d817ec44b2dd6b5d916421c8e1964525.ts"
+            }
         },
         {
             "type": "sync",
@@ -357,7 +365,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/coupa-compass/syncs/sync-attachments/42055331da1a11755d14ecbcaa844dfefbd6dae574ba7d2f0b911747f2abb85e.cjs",
+                "ts": "templates-zero/coupa-compass/syncs/sync-attachments/42055331da1a11755d14ecbcaa844dfefbd6dae574ba7d2f0b911747f2abb85e.ts"
+            }
         },
         {
             "type": "sync",
@@ -526,7 +538,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/coupa-compass/syncs/sync-contracts/c6bc8f3980f61ef71bad09b7d7d8fa1a4746fea66be4457e5ccd0093756c3d7a.cjs",
+                "ts": "templates-zero/coupa-compass/syncs/sync-contracts/c6bc8f3980f61ef71bad09b7d7d8fa1a4746fea66be4457e5ccd0093756c3d7a.ts"
+            }
         },
         {
             "type": "sync",
@@ -607,7 +623,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/coupa-compass/syncs/sync-departments/1ba01b62946756623fb1b3b390fbe45477de26f7b30352b88b6539db6f5b2a07.cjs",
+                "ts": "templates-zero/coupa-compass/syncs/sync-departments/1ba01b62946756623fb1b3b390fbe45477de26f7b30352b88b6539db6f5b2a07.ts"
+            }
         },
         {
             "type": "sync",
@@ -745,7 +765,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/coupa-compass/syncs/sync-expense-lines/133c9d3fbc3f5c1684101524f18c2375ad6d8f425d106cec93277324ebb516ec.cjs",
+                "ts": "templates-zero/coupa-compass/syncs/sync-expense-lines/133c9d3fbc3f5c1684101524f18c2375ad6d8f425d106cec93277324ebb516ec.ts"
+            }
         },
         {
             "type": "sync",
@@ -895,7 +919,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/coupa-compass/syncs/sync-expense-reports/32af29a947139fa26ac63dd5adac63ccf41be922732ccd71d23086df7e421b5e.cjs",
+                "ts": "templates-zero/coupa-compass/syncs/sync-expense-reports/32af29a947139fa26ac63dd5adac63ccf41be922732ccd71d23086df7e421b5e.ts"
+            }
         },
         {
             "type": "sync",
@@ -1057,7 +1085,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/coupa-compass/syncs/sync-invoice-payables/03304b73a6da28c500021ca62727c7601ca43207f17b115668f79d5428374b5f.cjs",
+                "ts": "templates-zero/coupa-compass/syncs/sync-invoice-payables/03304b73a6da28c500021ca62727c7601ca43207f17b115668f79d5428374b5f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1207,7 +1239,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/coupa-compass/syncs/sync-invoices/1ad8b8e175a3e11b412defd973e96633384cb09dafd6b0ebeda1a80f9a9ffc70.cjs",
+                "ts": "templates-zero/coupa-compass/syncs/sync-invoices/1ad8b8e175a3e11b412defd973e96633384cb09dafd6b0ebeda1a80f9a9ffc70.ts"
+            }
         },
         {
             "type": "sync",
@@ -1330,7 +1366,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/coupa-compass/syncs/sync-items/815a513acd31bee84e91e25a86d0b4508f61c4b926338e76a56e48104628be50.cjs",
+                "ts": "templates-zero/coupa-compass/syncs/sync-items/815a513acd31bee84e91e25a86d0b4508f61c4b926338e76a56e48104628be50.ts"
+            }
         },
         {
             "type": "sync",
@@ -1473,7 +1513,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/coupa-compass/syncs/sync-lookup-values/dc00c1fda6827f0c12bb1a3ecb25a4d3c47ac3e6e00495b686c08ce29949aa0f.cjs",
+                "ts": "templates-zero/coupa-compass/syncs/sync-lookup-values/dc00c1fda6827f0c12bb1a3ecb25a4d3c47ac3e6e00495b686c08ce29949aa0f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1661,7 +1705,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/coupa-compass/syncs/sync-payments/4122800195d973fe058c9ff2407e2e5ff60105efeb8e1b88fd9f7922d9bc4d64.cjs",
+                "ts": "templates-zero/coupa-compass/syncs/sync-payments/4122800195d973fe058c9ff2407e2e5ff60105efeb8e1b88fd9f7922d9bc4d64.ts"
+            }
         },
         {
             "type": "sync",
@@ -1839,7 +1887,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/coupa-compass/syncs/sync-purchase-order-lines/be60db586d19b83b4d59288146f1f0dca1375dde92510a2f24e991278fd989be.cjs",
+                "ts": "templates-zero/coupa-compass/syncs/sync-purchase-order-lines/be60db586d19b83b4d59288146f1f0dca1375dde92510a2f24e991278fd989be.ts"
+            }
         },
         {
             "type": "sync",
@@ -1995,7 +2047,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/coupa-compass/syncs/sync-purchase-orders/5c8b59d75c587ec34ded910b3c0bb0e38687889dc418395ea301542dc4ce407f.cjs",
+                "ts": "templates-zero/coupa-compass/syncs/sync-purchase-orders/5c8b59d75c587ec34ded910b3c0bb0e38687889dc418395ea301542dc4ce407f.ts"
+            }
         },
         {
             "type": "sync",
@@ -2126,7 +2182,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/coupa-compass/syncs/sync-receiving-transactions/7b8a64fb421f1aed7369a8e31bce42f737e2f00f138f07b398cb01a567c7c1e9.cjs",
+                "ts": "templates-zero/coupa-compass/syncs/sync-receiving-transactions/7b8a64fb421f1aed7369a8e31bce42f737e2f00f138f07b398cb01a567c7c1e9.ts"
+            }
         },
         {
             "type": "sync",
@@ -2263,7 +2323,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/coupa-compass/syncs/sync-requisitions/dd33bd3d9172a709c1e8ee3899e3efe215df71d0018623b602b2428123bec625.cjs",
+                "ts": "templates-zero/coupa-compass/syncs/sync-requisitions/dd33bd3d9172a709c1e8ee3899e3efe215df71d0018623b602b2428123bec625.ts"
+            }
         },
         {
             "type": "sync",
@@ -2372,7 +2436,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/coupa-compass/syncs/sync-supplier-items/07a01939d415b4fcd9dd77e6b3ae058787e2a224930017ada4434e6b29e67d97.cjs",
+                "ts": "templates-zero/coupa-compass/syncs/sync-supplier-items/07a01939d415b4fcd9dd77e6b3ae058787e2a224930017ada4434e6b29e67d97.ts"
+            }
         },
         {
             "type": "sync",
@@ -2464,7 +2532,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/coupa-compass/syncs/sync-suppliers/54307261824aff30bf31395ba9268e6968e6d03a5748259bcd29e41ec23e2d43.cjs",
+                "ts": "templates-zero/coupa-compass/syncs/sync-suppliers/54307261824aff30bf31395ba9268e6968e6d03a5748259bcd29e41ec23e2d43.ts"
+            }
         },
         {
             "type": "sync",
@@ -2569,7 +2641,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/coupa-compass/syncs/sync-users/cc20bd1472dd1bb4994ebc95c7473c5836829ac7449d0fbf7d4f7ad0632d6ec0.cjs",
+                "ts": "templates-zero/coupa-compass/syncs/sync-users/cc20bd1472dd1bb4994ebc95c7473c5836829ac7449d0fbf7d4f7ad0632d6ec0.ts"
+            }
         }
     ],
     "onEventScripts": {

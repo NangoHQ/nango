@@ -66,6 +66,7 @@ const SAFE_CUSTOMER_KEY_COLUMNS = [
     'display_name',
     'scopes',
     'last_used_at',
+    'expires_at',
     'deleted_at',
     'created_at',
     'updated_at'
@@ -121,12 +122,14 @@ class CustomerKeyService {
             accountId,
             environmentId,
             displayName,
-            scopes
+            scopes,
+            expiresAt
         }: {
             accountId: number;
             environmentId?: number;
             displayName: string;
             scopes: string[];
+            expiresAt?: Date | undefined;
         }
     ): Promise<Result<DBCustomerKey>> {
         try {
@@ -153,6 +156,7 @@ class CustomerKeyService {
                 hashed: hashed.value,
                 ...sandboxSigningSecret,
                 last_used_at: null,
+                expires_at: expiresAt ?? null,
                 deleted_at: null
             } satisfies Partial<DBCustomerKey>;
 
@@ -231,12 +235,14 @@ class CustomerKeyService {
             accountId,
             environmentId,
             displayName,
-            scopes = ['environment:*']
+            scopes = ['environment:*'],
+            expiresAt
         }: {
             accountId: number;
             environmentId: number;
             displayName: string;
             scopes?: string[];
+            expiresAt?: Date | undefined;
         }
     ): Promise<Result<DBCustomerKey>> {
         try {
@@ -275,7 +281,8 @@ class CustomerKeyService {
                     accountId,
                     environmentId,
                     displayName,
-                    scopes
+                    scopes,
+                    expiresAt
                 });
                 if (inserted.isErr()) {
                     throw inserted.error;

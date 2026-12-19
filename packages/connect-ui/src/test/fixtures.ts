@@ -11,6 +11,7 @@ export const integrationFixtures = [
         forward_webhooks: false,
         missing_fields: [],
         logo: 'https://app.nango.dev/images/template-logos/github.svg',
+        auth_mode: 'OAUTH2',
         created_at: TIMESTAMP,
         updated_at: TIMESTAMP
     },
@@ -21,6 +22,7 @@ export const integrationFixtures = [
         forward_webhooks: false,
         missing_fields: [],
         logo: 'https://app.nango.dev/images/template-logos/slack.svg',
+        auth_mode: 'API_KEY',
         created_at: TIMESTAMP,
         updated_at: TIMESTAMP
     }

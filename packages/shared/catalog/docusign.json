@@ -8355,7 +8355,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/docusign/syncs/brands/2a4dfe8c853618d14eecb247b96b4a56bd551aade5cf45a901d6351ab003343b.cjs",
+                "ts": "templates-zero/docusign/syncs/brands/2a4dfe8c853618d14eecb247b96b4a56bd551aade5cf45a901d6351ab003343b.ts"
+            }
         },
         {
             "type": "sync",
@@ -8481,7 +8485,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/docusign/syncs/connect-configurations/604f197b13de5bf76d0096553553c6bd7b9b930290024ce8821324f85e31de22.cjs",
+                "ts": "templates-zero/docusign/syncs/connect-configurations/604f197b13de5bf76d0096553553c6bd7b9b930290024ce8821324f85e31de22.ts"
+            }
         },
         {
             "type": "sync",
@@ -8563,7 +8571,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/docusign/syncs/custom-fields/3031bd4184be02f8d4d8d7ec3fefe4311c2faaf5535e92c3e3e01d2d5d276de8.cjs",
+                "ts": "templates-zero/docusign/syncs/custom-fields/3031bd4184be02f8d4d8d7ec3fefe4311c2faaf5535e92c3e3e01d2d5d276de8.ts"
+            }
         },
         {
             "type": "sync",
@@ -8672,7 +8684,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/docusign/syncs/envelopes/a5aafae1408f6120b673972716ce64b54b816183955b66cab44fccc649baa294.cjs",
+                "ts": "templates-zero/docusign/syncs/envelopes/a5aafae1408f6120b673972716ce64b54b816183955b66cab44fccc649baa294.ts"
+            }
         },
         {
             "type": "sync",
@@ -8755,7 +8771,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/docusign/syncs/folders/b2d707b5d72278b50dfc06d49133b6bcd225e27be4bd3d75d23c88f2465a818d.cjs",
+                "ts": "templates-zero/docusign/syncs/folders/b2d707b5d72278b50dfc06d49133b6bcd225e27be4bd3d75d23c88f2465a818d.ts"
+            }
         },
         {
             "type": "sync",
@@ -8827,7 +8847,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/docusign/syncs/groups/77d2f102e27c1e2d9a1bf262aed8194b161a03c6d9adbf6a5a24c110ff51b827.cjs",
+                "ts": "templates-zero/docusign/syncs/groups/77d2f102e27c1e2d9a1bf262aed8194b161a03c6d9adbf6a5a24c110ff51b827.ts"
+            }
         },
         {
             "type": "sync",
@@ -8892,7 +8916,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/docusign/syncs/permission-profiles/c2a191adf1198b1f7ec5097013362ef35b9dc14fff5ecb0368637c3432264c00.cjs",
+                "ts": "templates-zero/docusign/syncs/permission-profiles/c2a191adf1198b1f7ec5097013362ef35b9dc14fff5ecb0368637c3432264c00.ts"
+            }
         },
         {
             "type": "sync",
@@ -8960,7 +8988,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/docusign/syncs/signing-groups/23b1ea877ee3a9e9476d7bfe7194c51e2a84605a79d831590db886a82a1f32e4.cjs",
+                "ts": "templates-zero/docusign/syncs/signing-groups/23b1ea877ee3a9e9476d7bfe7194c51e2a84605a79d831590db886a82a1f32e4.ts"
+            }
         },
         {
             "type": "sync",
@@ -9032,7 +9064,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/docusign/syncs/templates/33a41e926ec50edfcf90b21cab9466f84dd9889de38f214cd6b30a86897e2daf.cjs",
+                "ts": "templates-zero/docusign/syncs/templates/33a41e926ec50edfcf90b21cab9466f84dd9889de38f214cd6b30a86897e2daf.ts"
+            }
         },
         {
             "type": "sync",
@@ -9099,7 +9135,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/docusign/syncs/users/02f86e8e630eb54db665d17f40bfbaac8bdc1606974379ca87d4659456001723.cjs",
+                "ts": "templates-zero/docusign/syncs/users/02f86e8e630eb54db665d17f40bfbaac8bdc1606974379ca87d4659456001723.ts"
+            }
         }
     ],
     "onEventScripts": {

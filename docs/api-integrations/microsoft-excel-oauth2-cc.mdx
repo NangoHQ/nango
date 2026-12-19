@@ -82,7 +82,7 @@ import PreBuiltUseCases from "/snippets/generated/microsoft-excel-oauth2-cc/PreB
 ## API gotchas
 
 - With an app-only token there's no signed-in user, so `/me/...` endpoints don't work.
-- The Excel workbook API (`/workbook/...` under `/v1.0/sites/{site-id}/drive/items/{fileId}` or `/v1.0/users/{id}/drive/...`) does not support application permissions — Microsoft Graph requires a signed-in user for these endpoints. If you need workbook access (worksheets, ranges, tables), use the [delegated Microsoft Excel integration](/integrations/all/microsoft-excel) instead. This client-credentials integration only works for app-only-compatible Graph endpoints (e.g. site/drive metadata), not workbook content.
+- The Excel workbook API (`/workbook/...` under `/v1.0/sites/{site-id}/drive/items/{fileId}` or `/v1.0/users/{id}/drive/...`) does not support application permissions — Microsoft Graph requires a signed-in user for these endpoints. If you need workbook access (worksheets, ranges, tables), use the [delegated Microsoft Excel integration](/api-integrations/microsoft-excel) instead. This client-credentials integration only works for app-only-compatible Graph endpoints (e.g. site/drive metadata), not workbook content.
 - Application permissions (not delegated) must be granted and admin-consented in Entra ID — see the [connect guide](/api-integrations/microsoft-excel-oauth2-cc/connect) for common permission names.
 
 ---

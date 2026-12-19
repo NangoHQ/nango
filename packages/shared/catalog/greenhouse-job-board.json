@@ -46,7 +46,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/greenhouse-job-board/syncs/sync-degrees/07bf6eb13d656894367a64be662805b31af129ef7bfaa0bff9e7a5cc8c504292.cjs",
+                "ts": "templates-zero/greenhouse-job-board/syncs/sync-degrees/07bf6eb13d656894367a64be662805b31af129ef7bfaa0bff9e7a5cc8c504292.ts"
+            }
         },
         {
             "type": "sync",
@@ -147,7 +151,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/greenhouse-job-board/syncs/sync-departments/99e2de7ff5d5510e81daf61a84e1eeca017cc1ca95988aab55ccd54463b1ccb6.cjs",
+                "ts": "templates-zero/greenhouse-job-board/syncs/sync-departments/99e2de7ff5d5510e81daf61a84e1eeca017cc1ca95988aab55ccd54463b1ccb6.ts"
+            }
         },
         {
             "type": "sync",
@@ -193,7 +201,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/greenhouse-job-board/syncs/sync-disciplines/811b75983412c133325e69cec8a4a9e156f21b24ea83bc55bba1c84411a61629.cjs",
+                "ts": "templates-zero/greenhouse-job-board/syncs/sync-disciplines/811b75983412c133325e69cec8a4a9e156f21b24ea83bc55bba1c84411a61629.ts"
+            }
         },
         {
             "type": "sync",
@@ -390,7 +402,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/greenhouse-job-board/syncs/sync-job-posts/c488fccbb929eb77915973b014458f4a3dde1c6f6a08a98458517426f0813800.cjs",
+                "ts": "templates-zero/greenhouse-job-board/syncs/sync-job-posts/c488fccbb929eb77915973b014458f4a3dde1c6f6a08a98458517426f0813800.ts"
+            }
         },
         {
             "type": "sync",
@@ -528,7 +544,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/greenhouse-job-board/syncs/sync-offices/34d742ebf7cb59443be632836ff7508089fe7b36ae4b2ad34a24c10848da0c33.cjs",
+                "ts": "templates-zero/greenhouse-job-board/syncs/sync-offices/34d742ebf7cb59443be632836ff7508089fe7b36ae4b2ad34a24c10848da0c33.ts"
+            }
         },
         {
             "type": "sync",
@@ -614,7 +634,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/greenhouse-job-board/syncs/sync-prospect-post-sections/2e9f0ba004d5b7f35f2749aadf6a601622d73193a62bbac0cc30f50cbdd05fa1.cjs",
+                "ts": "templates-zero/greenhouse-job-board/syncs/sync-prospect-post-sections/2e9f0ba004d5b7f35f2749aadf6a601622d73193a62bbac0cc30f50cbdd05fa1.ts"
+            }
         },
         {
             "type": "sync",
@@ -660,7 +684,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/greenhouse-job-board/syncs/sync-schools/af4ebe6e4e1ad786466a32d475bb1c3e1a45246cd886266ec3c44ba62743a5b7.cjs",
+                "ts": "templates-zero/greenhouse-job-board/syncs/sync-schools/af4ebe6e4e1ad786466a32d475bb1c3e1a45246cd886266ec3c44ba62743a5b7.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -87,7 +87,7 @@ for (const [date, added] of months) {
             const provider = latestProviders[endpoint.integration];
 
             console.log(``);
-            console.log(`- [${provider ? provider.display_name : endpoint.integration}](/integrations/all/${endpoint.integration})`);
+            console.log(`- [${provider ? provider.display_name : endpoint.integration}](/api-integrations/${endpoint.integration})`);
             previousIntegration = endpoint.integration;
         }
 

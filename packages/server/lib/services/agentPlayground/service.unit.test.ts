@@ -25,6 +25,7 @@ import type { AgentPlaygroundSessionCreated, AgentSession, DBSyncConfig } from '
 
 const executeAction = vi.hoisted(() => vi.fn());
 vi.mock('../action.service.js', () => ({ executeAction }));
+vi.mock('../agentGettingStarted.service.js', () => ({ recordToolCall: () => Promise.resolve() }));
 
 const usage = {
     inputTokens: { total: 1, noCache: 1, cacheRead: undefined, cacheWrite: undefined },

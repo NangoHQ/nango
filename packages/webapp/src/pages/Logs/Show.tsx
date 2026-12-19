@@ -29,7 +29,7 @@ function toolbarCount(state: LogsListState, total: number): React.ReactNode {
     return (
         <span>
             {formatQuantity(total)}
-            <span className="sr-only @min-[1180px]:not-sr-only"> {total === 1 ? 'operation' : 'operations'} found</span>
+            <span className="sr-only"> {total === 1 ? 'operation' : 'operations'}</span> found
         </span>
     );
 }
@@ -102,7 +102,7 @@ export const LogsShow: React.FC = () => {
                         <McpBanner />
                     </div>
                 )}
-                <div className="@container px-5">
+                <div className="px-5">
                     <OperationsToolbar count={toolbarCount(listState, total)} />
                 </div>
                 <DockedPanelLayout>

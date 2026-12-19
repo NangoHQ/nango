@@ -105,7 +105,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlas-so/syncs/sync-accounts/055d73479415d6ff40ec1630cf90c332d252ae91e1de30cc7e48128848f29aa5.cjs",
+                "ts": "templates-zero/atlas-so/syncs/sync-accounts/055d73479415d6ff40ec1630cf90c332d252ae91e1de30cc7e48128848f29aa5.ts"
+            }
         },
         {
             "type": "sync",
@@ -156,7 +160,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlas-so/syncs/sync-canned-responses/bb9cb62339fd155a17c6d3b51659cccb6646778787019f25fb11d49e8a731cdf.cjs",
+                "ts": "templates-zero/atlas-so/syncs/sync-canned-responses/bb9cb62339fd155a17c6d3b51659cccb6646778787019f25fb11d49e8a731cdf.ts"
+            }
         },
         {
             "type": "sync",
@@ -315,7 +323,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlas-so/syncs/sync-conversation-messages/16f545f862dd20f303d747beb62ffb9b3da6021550ed7e8aecd6d690c619ca36.cjs",
+                "ts": "templates-zero/atlas-so/syncs/sync-conversation-messages/16f545f862dd20f303d747beb62ffb9b3da6021550ed7e8aecd6d690c619ca36.ts"
+            }
         },
         {
             "type": "sync",
@@ -591,7 +603,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlas-so/syncs/sync-conversations/fa7010cffc160c7ee59a11006e983634742eed0c5450f87d5bcc3347ad66b02b.cjs",
+                "ts": "templates-zero/atlas-so/syncs/sync-conversations/fa7010cffc160c7ee59a11006e983634742eed0c5450f87d5bcc3347ad66b02b.ts"
+            }
         },
         {
             "type": "sync",
@@ -691,7 +707,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlas-so/syncs/sync-csat-surveys/98c22135d483a3b300155b3d1b7e020cc04c18baed0ae8e17a4dccfbc900496c.cjs",
+                "ts": "templates-zero/atlas-so/syncs/sync-csat-surveys/98c22135d483a3b300155b3d1b7e020cc04c18baed0ae8e17a4dccfbc900496c.ts"
+            }
         },
         {
             "type": "sync",
@@ -808,7 +828,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlas-so/syncs/sync-custom-events/51a12140d84b6a69c65a0ab26efd3d3f5554cc5c6096d17bc0f4d186ae0e8c9c.cjs",
+                "ts": "templates-zero/atlas-so/syncs/sync-custom-events/51a12140d84b6a69c65a0ab26efd3d3f5554cc5c6096d17bc0f4d186ae0e8c9c.ts"
+            }
         },
         {
             "type": "sync",
@@ -1187,7 +1211,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlas-so/syncs/sync-custom-fields/9541985608199cd4f531bbc0d8a199a31cd7380ecba97c74f86e742a283628b2.cjs",
+                "ts": "templates-zero/atlas-so/syncs/sync-custom-fields/9541985608199cd4f531bbc0d8a199a31cd7380ecba97c74f86e742a283628b2.ts"
+            }
         },
         {
             "type": "sync",
@@ -1423,7 +1451,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlas-so/syncs/sync-customers/e80e9bc2f153545619894615e78a5b71f1189a53ae074199d2d044252419ef89.cjs",
+                "ts": "templates-zero/atlas-so/syncs/sync-customers/e80e9bc2f153545619894615e78a5b71f1189a53ae074199d2d044252419ef89.ts"
+            }
         },
         {
             "type": "sync",
@@ -1577,7 +1609,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlas-so/syncs/sync-helpcenter-articles/1c6ca7a53c982911cf35b9d6058db6f408c7f926c74c26a79c028f0eb1311067.cjs",
+                "ts": "templates-zero/atlas-so/syncs/sync-helpcenter-articles/1c6ca7a53c982911cf35b9d6058db6f408c7f926c74c26a79c028f0eb1311067.ts"
+            }
         },
         {
             "type": "sync",
@@ -1682,7 +1718,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlas-so/syncs/sync-helpcenter-categories/7b259f372cbc5f1d960f81c6dcbece7e7831bbfeec0c0c41aece8cc0078798d1.cjs",
+                "ts": "templates-zero/atlas-so/syncs/sync-helpcenter-categories/7b259f372cbc5f1d960f81c6dcbece7e7831bbfeec0c0c41aece8cc0078798d1.ts"
+            }
         },
         {
             "type": "sync",
@@ -1924,7 +1964,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlas-so/syncs/sync-session-recordings/547792eb05e70e37776d0ecd8ce989548be786cf81f31824c05256aa474565eb.cjs",
+                "ts": "templates-zero/atlas-so/syncs/sync-session-recordings/547792eb05e70e37776d0ecd8ce989548be786cf81f31824c05256aa474565eb.ts"
+            }
         },
         {
             "type": "sync",
@@ -2182,7 +2226,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/atlas-so/syncs/sync-sidebars/f53ee80582abefb174b69eff43879ded3aaeb282157c439f41cee2ae745bc3bb.cjs",
+                "ts": "templates-zero/atlas-so/syncs/sync-sidebars/f53ee80582abefb174b69eff43879ded3aaeb282157c439f41cee2ae745bc3bb.ts"
+            }
         },
         {
             "type": "sync",
@@ -2428,7 +2476,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlas-so/syncs/sync-sla-rules/ad6113e6544a8f2d0cccdbfa1258e7a15a73b7f02b9bd344f9f63bf4043f8136.cjs",
+                "ts": "templates-zero/atlas-so/syncs/sync-sla-rules/ad6113e6544a8f2d0cccdbfa1258e7a15a73b7f02b9bd344f9f63bf4043f8136.ts"
+            }
         },
         {
             "type": "sync",
@@ -2484,7 +2536,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlas-so/syncs/sync-tag-groups/705281e4dc5e6bb472543e6136165a3782de821cdb113524270944843088af5d.cjs",
+                "ts": "templates-zero/atlas-so/syncs/sync-tag-groups/705281e4dc5e6bb472543e6136165a3782de821cdb113524270944843088af5d.ts"
+            }
         },
         {
             "type": "sync",
@@ -2562,7 +2618,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlas-so/syncs/sync-tags/6ed3655fb908acb901bad363a2e1499a747b1ebc5ebd14f6dcbb9a514c590ab9.cjs",
+                "ts": "templates-zero/atlas-so/syncs/sync-tags/6ed3655fb908acb901bad363a2e1499a747b1ebc5ebd14f6dcbb9a514c590ab9.ts"
+            }
         },
         {
             "type": "sync",
@@ -2676,7 +2736,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlas-so/syncs/sync-users/ac6d9b567915f911e0b076f4cce840bd102385707c2da03f20dec624b9c779f1.cjs",
+                "ts": "templates-zero/atlas-so/syncs/sync-users/ac6d9b567915f911e0b076f4cce840bd102385707c2da03f20dec624b9c779f1.ts"
+            }
         },
         {
             "type": "sync",
@@ -2826,7 +2890,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlas-so/syncs/sync-webhook-execution-logs/268212a6abd43c9f245c69f1792a5198f1c467a8946f29013b0fc451697d6b8b.cjs",
+                "ts": "templates-zero/atlas-so/syncs/sync-webhook-execution-logs/268212a6abd43c9f245c69f1792a5198f1c467a8946f29013b0fc451697d6b8b.ts"
+            }
         },
         {
             "type": "sync",
@@ -2940,7 +3008,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlas-so/syncs/sync-webhooks/cd1b93b36124930c275f9aea4163b9279f6860b5e09d7f4e576f750e9610e99b.cjs",
+                "ts": "templates-zero/atlas-so/syncs/sync-webhooks/cd1b93b36124930c275f9aea4163b9279f6860b5e09d7f4e576f750e9610e99b.ts"
+            }
         },
         {
             "type": "sync",
@@ -3030,7 +3102,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlas-so/syncs/sync-whatsapp-templates/5feb4ae09cff1be5ac5d3eb5d968638879fa8f47b495a5da0578caeb8fdbeaed.cjs",
+                "ts": "templates-zero/atlas-so/syncs/sync-whatsapp-templates/5feb4ae09cff1be5ac5d3eb5d968638879fa8f47b495a5da0578caeb8fdbeaed.ts"
+            }
         }
     ],
     "onEventScripts": {

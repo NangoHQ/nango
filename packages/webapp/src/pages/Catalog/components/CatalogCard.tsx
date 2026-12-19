@@ -14,14 +14,16 @@ interface CatalogCardProps {
     provider: ApiProviderListItem;
     env: string;
     isConfigured: boolean;
+    linkState?: unknown;
 }
 
-export const CatalogCard = memo(function CatalogCard({ provider, env, isConfigured }: CatalogCardProps) {
+export const CatalogCard = memo(function CatalogCard({ provider, env, isConfigured, linkState }: CatalogCardProps) {
     const { instantSetup } = provider;
 
     return (
         <Link
             to={`/${env}/catalog/${provider.name}`}
+            state={linkState}
             onClick={() => trackCatalogCardClick({ provider: provider.name, is_instant_setup: instantSetup !== null, is_configured: isConfigured })}
             className="group flex min-w-0 items-center gap-3 rounded-ds-md border-ds-hairline border-border-default bg-surface-panel p-3 transition-colors hover:border-border-strong focus-default"
         >

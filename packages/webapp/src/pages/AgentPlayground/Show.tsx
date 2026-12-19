@@ -27,6 +27,7 @@ import { useMeta } from '@/hooks/useMeta';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useUser } from '@/hooks/useUser';
 import DashboardLayout from '@/layout/DashboardLayout';
+import { returnsToGettingStarted, returnToGettingStartedState } from '@/pages/GettingStarted/returnToGettingStarted';
 import { useStore } from '@/store';
 import { deleteAgentPlaygroundChat, openAgentPlaygroundChat, saveAgentPlaygroundChat } from '@/store/agentPlaygroundChat';
 import { analyticsSessionHeaders, track } from '@/utils/analytics';
@@ -37,11 +38,13 @@ import { describeChatError } from './chatError';
 import { HeroIllustration } from './components/HeroIllustration';
 import { IntegrationSetupNotice } from './components/IntegrationSetupNotice';
 import { Markdown } from './components/Markdown';
+import { OwnAgentLink, useOwnAgentLink } from './components/OwnAgentLink';
 import { PlaygroundBlocked } from './components/PlaygroundBlocked';
 import { SessionNotice } from './components/SessionNotice';
 import { ToolCallCard } from './components/ToolCallCard';
 import { ToolCallGroup } from './components/ToolCallGroup';
 import { readPlaygroundDraft } from './draft';
+import { playgroundChatProperties, reachedIntegration } from './gettingStartedLink';
 import { hasReplyContent, hasVisibleContent, markStopped, outcomeDisplay, setReplyOutcome } from './replyOutcome';
 import { continueOncePerSetUp, createdIntegrationIds, isSetUpPart, providersToAdd, setUpApps, setUpResults } from './setUpTool';
 import { providerName, STARTER_PROMPTS } from './starterPrompts';
@@ -71,7 +74,10 @@ export const AgentPlayground: React.FC = () => {
     useEffect(() => {
         if (readPlaygroundDraft(location.state) !== undefined) {
             // Clears the draft, so a reload doesn't open another new chat with it.
-            void navigate(location.pathname + location.search, { replace: true, state: null });
+            void navigate(location.pathname + location.search, {
+                replace: true,
+                state: returnsToGettingStarted(location.state) ? returnToGettingStartedState() : null
+            });
         }
     }, [location, navigate]);
 
@@ -196,6 +202,14 @@ const Chat: React.FC<{ env: string; draft: PlaygroundDraft | undefined; toolbarS
     const awaitingApproval = lastMessage?.role === 'assistant' && pendingApprovals(lastMessage).length > 0;
     const answeredApprovalPending =
         lastMessage?.role === 'assistant' && lastMessage.parts.some((part) => part.type === 'dynamic-tool' && part.state === 'approval-responded');
+    const ownAgentLink = useOwnAgentLink(env);
+    const ownAgentLinkDestination =
+        ownAgentLink.destination && reachedIntegration(messages, !busy && !awaitingApproval && !answeredApprovalPending) ? ownAgentLink.destination : undefined;
+    useEffect(() => {
+        if (ownAgentLinkDestination) {
+            track('playground:own_agent_link_view', { ...playgroundChatProperties(chatId, sessionId.current), destination: ownAgentLinkDestination });
+        }
+    }, [ownAgentLinkDestination, chatId]);
     const send = (text: string, starterProvider?: string): boolean => {
         const trimmed = text.trim();
         if (!trimmed || busy || awaitingApproval) {
@@ -327,7 +341,7 @@ const Chat: React.FC<{ env: string; draft: PlaygroundDraft | undefined; toolbarS
         if (pinnedToBottom.current) {
             bottom.current?.scrollIntoView({ block: 'end' });
         }
-    }, [messages]);
+    }, [messages, ownAgentLinkDestination]);
 
     const firstSession = messages.flatMap((message) => [
         ...(message.metadata?.sessionCreated ? [message.metadata.sessionCreated] : []),
@@ -476,6 +490,19 @@ const Chat: React.FC<{ env: string; draft: PlaygroundDraft | undefined; toolbarS
                 <div ref={bottom} />
             </div>
 
+            {ownAgentLinkDestination && (
+                <OwnAgentLink
+                    env={env}
+                    destination={ownAgentLinkDestination}
+                    onClick={() =>
+                        track('playground:own_agent_link_click', {
+                            ...playgroundChatProperties(chatId, sessionId.current),
+                            destination: ownAgentLinkDestination
+                        })
+                    }
+                    onDismiss={ownAgentLink.dismissDocsLink}
+                />
+            )}
             {composer}
         </div>
     );

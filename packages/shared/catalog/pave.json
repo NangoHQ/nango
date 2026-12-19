@@ -140,7 +140,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pave/syncs/sync-merit-cycle-employees/2766c3f3d778d23ff190bcf460ffb95765192de6daf904c973e29be96eeefefc.cjs",
+                "ts": "templates-zero/pave/syncs/sync-merit-cycle-employees/2766c3f3d778d23ff190bcf460ffb95765192de6daf904c973e29be96eeefefc.ts"
+            }
         },
         {
             "type": "sync",
@@ -198,7 +202,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pave/syncs/sync-merit-cycle-exchange-rates/57ae07148aa41bc8395b3d1ebeb8d916107dc132ff86a2fea2b36cc3bd13579d.cjs",
+                "ts": "templates-zero/pave/syncs/sync-merit-cycle-exchange-rates/57ae07148aa41bc8395b3d1ebeb8d916107dc132ff86a2fea2b36cc3bd13579d.ts"
+            }
         },
         {
             "type": "sync",
@@ -275,7 +283,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pave/syncs/sync-merit-cycles/3aae49ce609b5e81ee32686c1245b219bcc82f3baa6a7d8af502a566f9da15b5.cjs",
+                "ts": "templates-zero/pave/syncs/sync-merit-cycles/3aae49ce609b5e81ee32686c1245b219bcc82f3baa6a7d8af502a566f9da15b5.ts"
+            }
         }
     ],
     "onEventScripts": {

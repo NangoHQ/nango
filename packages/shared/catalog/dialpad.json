@@ -181,7 +181,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/dialpad/syncs/users/5a4db4220fdebd37d6f6a00b253f34b9d8bb30216adb36e74d26b03863a5665c.cjs",
+                "ts": "templates-zero/dialpad/syncs/users/5a4db4220fdebd37d6f6a00b253f34b9d8bb30216adb36e74d26b03863a5665c.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -103,7 +103,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/justworks/syncs/sync-companies/45943a39ee9ee60adb31f75017f3b09fb841720ea75add14e6fc748be7b2359d.cjs",
+                "ts": "templates-zero/justworks/syncs/sync-companies/45943a39ee9ee60adb31f75017f3b09fb841720ea75add14e6fc748be7b2359d.ts"
+            }
         },
         {
             "type": "sync",
@@ -186,7 +190,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/justworks/syncs/sync-deductions/5ca6a129d656df8c2b460876625b955058d5ecaadc3a3c6a6624fcb3975de8ff.cjs",
+                "ts": "templates-zero/justworks/syncs/sync-deductions/5ca6a129d656df8c2b460876625b955058d5ecaadc3a3c6a6624fcb3975de8ff.ts"
+            }
         },
         {
             "type": "sync",
@@ -370,7 +378,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/justworks/syncs/sync-members/54d2628ac70a471c4147d77e5d44cb91fac5f3ee62001f756bed7f0f1b655162.cjs",
+                "ts": "templates-zero/justworks/syncs/sync-members/54d2628ac70a471c4147d77e5d44cb91fac5f3ee62001f756bed7f0f1b655162.ts"
+            }
         },
         {
             "type": "sync",
@@ -453,7 +465,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/justworks/syncs/sync-payrolls/02277fd39035972334f31f7fc431d592d9cef335f29f832a4d58229570678bf2.cjs",
+                "ts": "templates-zero/justworks/syncs/sync-payrolls/02277fd39035972334f31f7fc431d592d9cef335f29f832a4d58229570678bf2.ts"
+            }
         },
         {
             "type": "sync",
@@ -645,7 +661,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/justworks/syncs/sync-paystubs/4ecd5b96d4c9ef5e78cfb68ab447d95543a85c11b58153b6833d3d27a30647da.cjs",
+                "ts": "templates-zero/justworks/syncs/sync-paystubs/4ecd5b96d4c9ef5e78cfb68ab447d95543a85c11b58153b6833d3d27a30647da.ts"
+            }
         },
         {
             "type": "sync",
@@ -712,7 +732,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/justworks/syncs/sync-time-off-policies/2e44f673be33f6e4d1bffc9f95c312583c13478732e537cc87f74c9a29f1c148.cjs",
+                "ts": "templates-zero/justworks/syncs/sync-time-off-policies/2e44f673be33f6e4d1bffc9f95c312583c13478732e537cc87f74c9a29f1c148.ts"
+            }
         },
         {
             "type": "sync",
@@ -813,7 +837,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/justworks/syncs/sync-time-off-requests/83d8b31a2623c709f062d45ec2a8e8f6b692ce85dee6a88c6d0d560d2528cc5d.cjs",
+                "ts": "templates-zero/justworks/syncs/sync-time-off-requests/83d8b31a2623c709f062d45ec2a8e8f6b692ce85dee6a88c6d0d560d2528cc5d.ts"
+            }
         }
     ],
     "onEventScripts": {

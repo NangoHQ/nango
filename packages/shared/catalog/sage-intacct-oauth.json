@@ -111,7 +111,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/sage-intacct-oauth/syncs/accounts/07fd46ae806be17fc2b466687555161a01d5e84d489ba0a8d0a2d84c040af142.cjs",
+                "ts": "templates-zero/sage-intacct-oauth/syncs/accounts/07fd46ae806be17fc2b466687555161a01d5e84d489ba0a8d0a2d84c040af142.ts"
+            }
         }
     ],
     "onEventScripts": {

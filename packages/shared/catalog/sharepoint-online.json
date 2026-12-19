@@ -6729,7 +6729,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sharepoint-online/syncs/content-types/cd2e9717427715bbdb075e2f009d58dcc935adb53e42fed3738d601d0197a7d7.cjs",
+                "ts": "templates-zero/sharepoint-online/syncs/content-types/cd2e9717427715bbdb075e2f009d58dcc935adb53e42fed3738d601d0197a7d7.ts"
+            }
         },
         {
             "type": "sync",
@@ -6827,7 +6831,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sharepoint-online/syncs/drive-item-versions/8e5f1f52ff4793bdaa3c73883d383870dd8900e2f175ff0d350ad74febc4cc6b.cjs",
+                "ts": "templates-zero/sharepoint-online/syncs/drive-item-versions/8e5f1f52ff4793bdaa3c73883d383870dd8900e2f175ff0d350ad74febc4cc6b.ts"
+            }
         },
         {
             "type": "sync",
@@ -6918,7 +6926,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sharepoint-online/syncs/drive-items/b54480aa6ea8b98367f9ba6c6bac000b49cf906c28cc0a4c5e47a656f39996d4.cjs",
+                "ts": "templates-zero/sharepoint-online/syncs/drive-items/b54480aa6ea8b98367f9ba6c6bac000b49cf906c28cc0a4c5e47a656f39996d4.ts"
+            }
         },
         {
             "type": "sync",
@@ -6999,7 +7011,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sharepoint-online/syncs/drives/c1306615566ccdfc3c93301542d7d46aac4cacbe5af1501a8f4fafd418271835.cjs",
+                "ts": "templates-zero/sharepoint-online/syncs/drives/c1306615566ccdfc3c93301542d7d46aac4cacbe5af1501a8f4fafd418271835.ts"
+            }
         },
         {
             "type": "sync",
@@ -7080,7 +7096,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sharepoint-online/syncs/list-columns/c979486b36647ded8ac0790afd9759965dac666568667bf27008ef51e7b6179f.cjs",
+                "ts": "templates-zero/sharepoint-online/syncs/list-columns/c979486b36647ded8ac0790afd9759965dac666568667bf27008ef51e7b6179f.ts"
+            }
         },
         {
             "type": "sync",
@@ -7163,7 +7183,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sharepoint-online/syncs/list-items/dfb97680d073e4daf303bac786c6efb92887f841fd0596b851b82e562015daa7.cjs",
+                "ts": "templates-zero/sharepoint-online/syncs/list-items/dfb97680d073e4daf303bac786c6efb92887f841fd0596b851b82e562015daa7.ts"
+            }
         },
         {
             "type": "sync",
@@ -7253,7 +7277,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sharepoint-online/syncs/lists/726d052cbdf6f79abf72a5c1e312a38225334560758c6089f78b806c9676f01d.cjs",
+                "ts": "templates-zero/sharepoint-online/syncs/lists/726d052cbdf6f79abf72a5c1e312a38225334560758c6089f78b806c9676f01d.ts"
+            }
         },
         {
             "type": "sync",
@@ -7390,7 +7418,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sharepoint-online/syncs/permissions/4d713af920a28d08ea6467a399f07081a550ac7a59e866565fb063c7a21a1c1f.cjs",
+                "ts": "templates-zero/sharepoint-online/syncs/permissions/4d713af920a28d08ea6467a399f07081a550ac7a59e866565fb063c7a21a1c1f.ts"
+            }
         },
         {
             "type": "sync",
@@ -7489,7 +7521,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sharepoint-online/syncs/shared-sites-selection/efcced33f2548eea63addec442831b56b5de57220ad059655f904e5ad3cf4461.cjs",
+                "ts": "templates-zero/sharepoint-online/syncs/shared-sites-selection/efcced33f2548eea63addec442831b56b5de57220ad059655f904e5ad3cf4461.ts"
+            }
         },
         {
             "type": "sync",
@@ -7701,7 +7737,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sharepoint-online/syncs/site-columns/cede4fe72624484e2778b2bb46129ab81372fe7ca604addd3b592b43507072c1.cjs",
+                "ts": "templates-zero/sharepoint-online/syncs/site-columns/cede4fe72624484e2778b2bb46129ab81372fe7ca604addd3b592b43507072c1.ts"
+            }
         },
         {
             "type": "sync",
@@ -7769,7 +7809,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sharepoint-online/syncs/site-pages/dccaa5acb212faedbd0203e3f907226c413b98c59536f2326ab390c426966c09.cjs",
+                "ts": "templates-zero/sharepoint-online/syncs/site-pages/dccaa5acb212faedbd0203e3f907226c413b98c59536f2326ab390c426966c09.ts"
+            }
         },
         {
             "type": "sync",
@@ -7861,7 +7905,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sharepoint-online/syncs/sites/ee8c8723579c4763378afcc18ff3c712ad5eec502a97aaa327e256ce77187201.cjs",
+                "ts": "templates-zero/sharepoint-online/syncs/sites/ee8c8723579c4763378afcc18ff3c712ad5eec502a97aaa327e256ce77187201.ts"
+            }
         },
         {
             "type": "sync",
@@ -7928,7 +7976,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sharepoint-online/syncs/subsites/6e8ce0636e8fea5aa342fcee851acfcbd04d0e9430b7e3fc52891d51218e7355.cjs",
+                "ts": "templates-zero/sharepoint-online/syncs/subsites/6e8ce0636e8fea5aa342fcee851acfcbd04d0e9430b7e3fc52891d51218e7355.ts"
+            }
         },
         {
             "type": "sync",
@@ -8048,7 +8100,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sharepoint-online/syncs/user-files-selection/0e015e0cfc31f7822ca855832aa88cef32b774f13dc529af59b346b42fede3bc.cjs",
+                "ts": "templates-zero/sharepoint-online/syncs/user-files-selection/0e015e0cfc31f7822ca855832aa88cef32b774f13dc529af59b346b42fede3bc.ts"
+            }
         },
         {
             "type": "sync",
@@ -8139,7 +8195,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sharepoint-online/syncs/user-files/d17b03a3df5f3ce2d63ddcca5e41dd193392ce52fcc5125f582697c41196d3b0.cjs",
+                "ts": "templates-zero/sharepoint-online/syncs/user-files/d17b03a3df5f3ce2d63ddcca5e41dd193392ce52fcc5125f582697c41196d3b0.ts"
+            }
         }
     ],
     "onEventScripts": {

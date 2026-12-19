@@ -22,12 +22,13 @@ export interface ColorInputProps extends Omit<InputProps, 'type' | 'value'> {
     className?: string;
     placeholder?: string;
     label?: string;
+    emptyColor?: string;
 }
 
 export const ColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
-    ({ value = '', className, placeholder = '#000000', disabled, label, ...props }, ref) => {
-        // Use the display value for the preview, fallback to a default color if invalid
-        const previewColor = value && isValidCSSColor(value) ? value : '#000000';
+    ({ value = '', className, placeholder = '#000000', disabled, label, emptyColor = 'transparent', ...props }, ref) => {
+        const isValid = Boolean(value) && isValidCSSColor(value);
+        const previewColor = isValid ? value : emptyColor;
 
         return (
             <InputGroup>
@@ -36,7 +37,7 @@ export const ColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
                     <div
                         className={cn('size-3.5 rounded-ds-xs border-ds-hairline border-border-strong', disabled && 'opacity-50')}
                         style={{ backgroundColor: previewColor }}
-                        title={`Color preview: ${previewColor}`}
+                        title={`Color preview: ${isValid ? value : placeholder}`}
                     />
                 </InputGroupAddon>
             </InputGroup>

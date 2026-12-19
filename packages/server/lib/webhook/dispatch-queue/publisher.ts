@@ -110,16 +110,25 @@ export class DispatchQueuePublisher {
 
                 const provider = firstMessage.provider;
                 const providerConfigKey = firstMessage.connection.provider_config_key;
+                const environmentId = firstMessage.connection.environment_id;
 
                 if (enqueued > 0) {
-                    metrics.increment(metrics.Types.WEBHOOK_DISPATCH_PUBLISH_SUCCESS, enqueued, { provider, providerConfigKey });
+                    metrics.increment(metrics.Types.WEBHOOK_DISPATCH_PUBLISH_SUCCESS, enqueued, {
+                        provider,
+                        providerConfigKey,
+                        environmentId
+                    });
                 }
                 if (failed > 0) {
                     const error = new Error(`Failed to enqueue ${failed} webhook dispatch message${failed === 1 ? '' : 's'}`);
                     span.setTag('error', error);
                     span.setTag('nango.partialFailure', true);
 
-                    metrics.increment(metrics.Types.WEBHOOK_DISPATCH_PUBLISH_FAILURE, failed, { provider, providerConfigKey });
+                    metrics.increment(metrics.Types.WEBHOOK_DISPATCH_PUBLISH_FAILURE, failed, {
+                        provider,
+                        providerConfigKey,
+                        environmentId
+                    });
                 }
 
                 return { enqueued, failed, failedActivityLogIds };

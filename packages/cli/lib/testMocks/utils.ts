@@ -6,11 +6,13 @@ import parseLinksHeader from 'parse-link-header';
 import { vi } from 'vitest';
 
 import { getProvider } from '@nangohq/providers';
-import { ActionError, PaginationService } from '@nangohq/runner-sdk';
+import { cursor, link, offset, validateConfiguration } from '@nangohq/runner-sdk/coderunner';
+import { ActionError as RunnerActionError } from '@nangohq/runner-sdk/errors';
 
 import { FILTER_HEADERS as FILTER_HEADERS_UNIFIED, isAxiosDefaultContentTypeForMockIdentity } from '../services/response-collector.service.js';
 
 import type {
+    ActionError,
     Checkpoint,
     CursorPagination,
     LinkPagination,
@@ -770,7 +772,7 @@ class NangoActionMock {
     private fixtureProvider: Promise<FixtureProvider>;
 
     log: Mock<LogMockFn>;
-    ActionError: typeof ActionError = ActionError;
+    ActionError: typeof ActionError = RunnerActionError;
     getConnection: Mock<() => Promise<unknown>>;
     getMetadata: Mock<() => Promise<unknown>>;
     updateMetadata: Mock<() => Promise<unknown>>;
@@ -887,7 +889,7 @@ class NangoActionMock {
         // For legacy mocks, use the legacy (bugged) pagination implementation to avoid breaking existing tests
         if (fixtureProvider.isUnifiedMocks()) {
             const paginationConfig = args.paginate as Pagination;
-            PaginationService.validateConfiguration(paginationConfig);
+            validateConfiguration(paginationConfig);
             const proxyAdapter = async (config: UserProvidedProxyConfiguration): Promise<AxiosResponse> => {
                 const response = await this.proxyData(config);
                 return {
@@ -901,11 +903,11 @@ class NangoActionMock {
 
             switch (paginationConfig.type) {
                 case 'cursor':
-                    return yield* PaginationService.cursor(args, paginationConfig, updatedBodyOrParams, paginateInBody, proxyAdapter);
+                    return yield* cursor(args, paginationConfig, updatedBodyOrParams, paginateInBody, proxyAdapter);
                 case 'link':
-                    return yield* PaginationService.link(args, paginationConfig, updatedBodyOrParams, paginateInBody, proxyAdapter);
+                    return yield* link(args, paginationConfig, updatedBodyOrParams, paginateInBody, proxyAdapter);
                 case 'offset':
-                    return yield* PaginationService.offset(args, paginationConfig, updatedBodyOrParams, paginateInBody, proxyAdapter);
+                    return yield* offset(args, paginationConfig, updatedBodyOrParams, paginateInBody, proxyAdapter);
                 default:
                     throw new Error(`Invalid pagination type: ${(paginationConfig as Pagination).type}`);
             }

@@ -72,7 +72,7 @@ describe('OAuthController.oauthCallback', () => {
             const oauth2Callback = vi.spyOn(oauthController as unknown as { oauth2Callback: () => Promise<void> }, 'oauth2Callback').mockResolvedValue();
 
             const req = { query: { state: 'state-1' }, cookies: {}, get: () => undefined } as unknown as Request;
-            await oauthController.oauthCallback(req, {} as Response, vi.fn());
+            await oauthController.oauthCallback(req, { locals: {} } as unknown as Response, vi.fn());
 
             return { notifyErr, oauth2Callback };
         }

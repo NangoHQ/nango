@@ -14972,7 +14972,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/sentry/syncs/alert-rules/04a3a799f0d7f5ae40f2c422386372bdfc47ad30f4a665453bbc125341c81864.cjs",
+                "ts": "templates-zero/sentry/syncs/alert-rules/04a3a799f0d7f5ae40f2c422386372bdfc47ad30f4a665453bbc125341c81864.ts"
+            }
         },
         {
             "type": "sync",
@@ -15137,7 +15141,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sentry/syncs/events/eff6f2427cb46eb2b50afa877352cc3a27b4314a2172c4062efbca0c63603ca8.cjs",
+                "ts": "templates-zero/sentry/syncs/events/eff6f2427cb46eb2b50afa877352cc3a27b4314a2172c4062efbca0c63603ca8.ts"
+            }
         },
         {
             "type": "sync",
@@ -15365,7 +15373,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/sentry/syncs/issues/b45aa61318f09bde6c3212ade9db2bf066875018aed389587e9662efb71d1ade.cjs",
+                "ts": "templates-zero/sentry/syncs/issues/b45aa61318f09bde6c3212ade9db2bf066875018aed389587e9662efb71d1ade.ts"
+            }
         },
         {
             "type": "sync",
@@ -15549,7 +15561,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/sentry/syncs/members/c43cb0cf180796b1084bffa5a276a4637ee562806f1bd625fcfa376330ec4dbc.cjs",
+                "ts": "templates-zero/sentry/syncs/members/c43cb0cf180796b1084bffa5a276a4637ee562806f1bd625fcfa376330ec4dbc.ts"
+            }
         },
         {
             "type": "sync",
@@ -15887,7 +15903,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/sentry/syncs/monitors/b24e5a5134b72d37c147102fa5445749710d10cb029eb14f75cdc2257b8e66ec.cjs",
+                "ts": "templates-zero/sentry/syncs/monitors/b24e5a5134b72d37c147102fa5445749710d10cb029eb14f75cdc2257b8e66ec.ts"
+            }
         },
         {
             "type": "sync",
@@ -16063,7 +16083,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/sentry/syncs/project-keys/bc9aae20b0b910be8d4a13bc313a42ccb16a94a741d4a2453f3fc481eca5f112.cjs",
+                "ts": "templates-zero/sentry/syncs/project-keys/bc9aae20b0b910be8d4a13bc313a42ccb16a94a741d4a2453f3fc481eca5f112.ts"
+            }
         },
         {
             "type": "sync",
@@ -16386,7 +16410,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/sentry/syncs/projects/d47f633d303fa8ed1249fd8b066f78eb5ec839c20d0afa168f31262a5e53224d.cjs",
+                "ts": "templates-zero/sentry/syncs/projects/d47f633d303fa8ed1249fd8b066f78eb5ec839c20d0afa168f31262a5e53224d.ts"
+            }
         },
         {
             "type": "sync",
@@ -16554,7 +16582,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/sentry/syncs/releases/3f3a554420cc93b887418ffec00bae180b2cd2f71f5da25bccd372d323a8c472.cjs",
+                "ts": "templates-zero/sentry/syncs/releases/3f3a554420cc93b887418ffec00bae180b2cd2f71f5da25bccd372d323a8c472.ts"
+            }
         },
         {
             "type": "sync",
@@ -16661,7 +16693,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/sentry/syncs/teams/8074d4e5f8a120b1974250d8e27e223a1931f17b6df38886e5117d94c2b54ec6.cjs",
+                "ts": "templates-zero/sentry/syncs/teams/8074d4e5f8a120b1974250d8e27e223a1931f17b6df38886e5117d94c2b54ec6.ts"
+            }
         }
     ],
     "onEventScripts": {

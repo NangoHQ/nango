@@ -25,9 +25,10 @@ interface ProviderCalloutProps {
     env: string;
     canAddAnother: boolean;
     addAnotherCustom: boolean;
+    linkState?: unknown;
 }
 
-export const ProviderCallout: React.FC<ProviderCalloutProps> = ({ state, displayName, provider, env, canAddAnother, addAnotherCustom }) => {
+export const ProviderCallout: React.FC<ProviderCalloutProps> = ({ state, displayName, provider, env, canAddAnother, addAnotherCustom, linkState }) => {
     if (state.kind === 'none') {
         return null;
     }
@@ -52,6 +53,7 @@ export const ProviderCallout: React.FC<ProviderCalloutProps> = ({ state, display
                     {canAddAnother && (
                         <AlertButtonLink
                             to={`/${env}/catalog/${provider}/add${addAnotherCustom ? '?app=custom' : ''}`}
+                            state={linkState}
                             onClick={() => trackSetupButtonClick(provider, 'callout', addAnotherCustom ? 'advanced' : 'form')}
                         >
                             <Plus /> Add another

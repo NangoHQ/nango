@@ -187,7 +187,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/freepik/syncs/sync-icons/eb366b9c79608e65e47440ace3465b529e2661c299940ad5fe619f4cbb52b862.cjs",
+                "ts": "templates-zero/freepik/syncs/sync-icons/eb366b9c79608e65e47440ace3465b529e2661c299940ad5fe619f4cbb52b862.ts"
+            }
         },
         {
             "type": "sync",
@@ -248,7 +252,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/freepik/syncs/sync-image-expansion-tasks/dce809b2c65dc1bcc804337c9de3b0e360a94fa1269b47fb4a14237a0be4eb39.cjs",
+                "ts": "templates-zero/freepik/syncs/sync-image-expansion-tasks/dce809b2c65dc1bcc804337c9de3b0e360a94fa1269b47fb4a14237a0be4eb39.ts"
+            }
         },
         {
             "type": "sync",
@@ -327,7 +335,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/freepik/syncs/sync-image-generation-tasks/16a541dbb85c0cad5e151d4ec9ca27f4d3eaa93bb6196a2dfba9b72955417bbf.cjs",
+                "ts": "templates-zero/freepik/syncs/sync-image-generation-tasks/16a541dbb85c0cad5e151d4ec9ca27f4d3eaa93bb6196a2dfba9b72955417bbf.ts"
+            }
         },
         {
             "type": "sync",
@@ -388,7 +400,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/freepik/syncs/sync-image-upscaling-tasks/12734d2c23dc9d20732ad160965c561507cd598fb4a9e619dbc4d7356435ee8c.cjs",
+                "ts": "templates-zero/freepik/syncs/sync-image-upscaling-tasks/12734d2c23dc9d20732ad160965c561507cd598fb4a9e619dbc4d7356435ee8c.ts"
+            }
         },
         {
             "type": "sync",
@@ -449,7 +465,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/freepik/syncs/sync-kling-3-video-tasks/c6f513972df1e3baf9af51cddb215ba446927e0040ef0ae3a53f32b951cdd262.cjs",
+                "ts": "templates-zero/freepik/syncs/sync-kling-3-video-tasks/c6f513972df1e3baf9af51cddb215ba446927e0040ef0ae3a53f32b951cdd262.ts"
+            }
         },
         {
             "type": "sync",
@@ -508,7 +528,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/freepik/syncs/sync-lyria-music-generation-tasks/fc604287b18f7115d2a10440ee513032e49812a54ebe83aa86a4791d271d40ff.cjs",
+                "ts": "templates-zero/freepik/syncs/sync-lyria-music-generation-tasks/fc604287b18f7115d2a10440ee513032e49812a54ebe83aa86a4791d271d40ff.ts"
+            }
         },
         {
             "type": "sync",
@@ -661,7 +685,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/freepik/syncs/sync-music/8773cced32a3c771851a69b8039d3a628f308b82138d26227d41bfee6faf2f49.cjs",
+                "ts": "templates-zero/freepik/syncs/sync-music/8773cced32a3c771851a69b8039d3a628f308b82138d26227d41bfee6faf2f49.ts"
+            }
         },
         {
             "type": "sync",
@@ -722,7 +750,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/freepik/syncs/sync-mystic-image-generation-tasks/cd97238f7ba3b70a66a2590f3fe19f45d4f922724efa6e10fe4a21f6eaba00ea.cjs",
+                "ts": "templates-zero/freepik/syncs/sync-mystic-image-generation-tasks/cd97238f7ba3b70a66a2590f3fe19f45d4f922724efa6e10fe4a21f6eaba00ea.ts"
+            }
         },
         {
             "type": "sync",
@@ -783,7 +815,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/freepik/syncs/sync-precision-image-upscaling-tasks/eb751c13b942e9b3bc7e4efd55d56542aff2efa229b6d1244c84813966f07721.cjs",
+                "ts": "templates-zero/freepik/syncs/sync-precision-image-upscaling-tasks/eb751c13b942e9b3bc7e4efd55d56542aff2efa229b6d1244c84813966f07721.ts"
+            }
         },
         {
             "type": "sync",
@@ -843,7 +879,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/freepik/syncs/sync-prompt-improvement-tasks/5876ea929ee271dfcef86391b0f211ac2c58360a10e7558cc2d43867eb21cdb7.cjs",
+                "ts": "templates-zero/freepik/syncs/sync-prompt-improvement-tasks/5876ea929ee271dfcef86391b0f211ac2c58360a10e7558cc2d43867eb21cdb7.ts"
+            }
         },
         {
             "type": "sync",
@@ -1092,7 +1132,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/freepik/syncs/sync-resources/c77166b3a8720a687a26c6fa24c86ff5de2e205ba2fc0d02553dd0fc9fae53e3.cjs",
+                "ts": "templates-zero/freepik/syncs/sync-resources/c77166b3a8720a687a26c6fa24c86ff5de2e205ba2fc0d02553dd0fc9fae53e3.ts"
+            }
         },
         {
             "type": "sync",
@@ -1151,7 +1195,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/freepik/syncs/sync-sound-effect-generation-tasks/7588979df99361b6173b598dc15026d1a5471b06b79591e38a355ff59d382e51.cjs",
+                "ts": "templates-zero/freepik/syncs/sync-sound-effect-generation-tasks/7588979df99361b6173b598dc15026d1a5471b06b79591e38a355ff59d382e51.ts"
+            }
         },
         {
             "type": "sync",
@@ -1295,7 +1343,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/freepik/syncs/sync-sound-effects/c3f9d7dfd9ea0fcfd26e4d8b210de95ccd3612e0609d9d208bf750f8278a040e.cjs",
+                "ts": "templates-zero/freepik/syncs/sync-sound-effects/c3f9d7dfd9ea0fcfd26e4d8b210de95ccd3612e0609d9d208bf750f8278a040e.ts"
+            }
         },
         {
             "type": "sync",
@@ -1373,7 +1425,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/freepik/syncs/sync-video-tasks/c35c0aa44feb56ef43f76469ea284c997f8a4c756f4b06bce758ee5973657e4d.cjs",
+                "ts": "templates-zero/freepik/syncs/sync-video-tasks/c35c0aa44feb56ef43f76469ea284c997f8a4c756f4b06bce758ee5973657e4d.ts"
+            }
         },
         {
             "type": "sync",
@@ -1434,7 +1490,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/freepik/syncs/sync-video-tasks-veo-3-1/84ae5b947d00feb7b8c26a228f2d0e8931fe2d6cdb114467a67ee90fd896bb81.cjs",
+                "ts": "templates-zero/freepik/syncs/sync-video-tasks-veo-3-1/84ae5b947d00feb7b8c26a228f2d0e8931fe2d6cdb114467a67ee90fd896bb81.ts"
+            }
         },
         {
             "type": "sync",
@@ -1495,7 +1555,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/freepik/syncs/sync-video-upscaling-tasks/a9e4a164dd07d277ba1420dfac962266b8fc1628578d77c2670bb58250e3124c.cjs",
+                "ts": "templates-zero/freepik/syncs/sync-video-upscaling-tasks/a9e4a164dd07d277ba1420dfac962266b8fc1628578d77c2670bb58250e3124c.ts"
+            }
         },
         {
             "type": "sync",
@@ -1682,7 +1746,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/freepik/syncs/sync-videos/018364bc5b3a77f3e51f8236c2c02da0863c985ef3b0650e6caf7e49b1877704.cjs",
+                "ts": "templates-zero/freepik/syncs/sync-videos/018364bc5b3a77f3e51f8236c2c02da0863c985ef3b0650e6caf7e49b1877704.ts"
+            }
         },
         {
             "type": "sync",
@@ -1741,7 +1809,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/freepik/syncs/sync-voiceover-tasks/776dd7763b77321263a6780af05dce8ad39fdd7d7ae71c3762b106e8ce78b80e.cjs",
+                "ts": "templates-zero/freepik/syncs/sync-voiceover-tasks/776dd7763b77321263a6780af05dce8ad39fdd7d7ae71c3762b106e8ce78b80e.ts"
+            }
         }
     ],
     "onEventScripts": {

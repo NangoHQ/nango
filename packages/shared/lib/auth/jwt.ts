@@ -4,7 +4,7 @@ import { axiosInstance as axios, Err, Ok } from '@nangohq/utils';
 
 import { assertSafeOAuthUrl, getOAuthAxiosRequestConfig } from '../services/proxy/outbound-policy.js';
 import { AuthCredentialsError } from '../utils/error.js';
-import { formatPem, interpolateObject, interpolateString, stripCredential } from '../utils/utils.js';
+import { decryptPrivateKey, formatPem, interpolateObject, interpolateString, stripCredential } from '../utils/utils.js';
 
 import type { JwtCredentials, ProviderJwt, ProviderTwoStep } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
@@ -39,7 +39,16 @@ export function createCredentials({
         }
         const now = Math.floor(Date.now() / 1000);
         const mergedConnectionConfig = { ...(dynamicCredentials['connectionConfig'] as Record<string, any> | undefined), ...connectionConfig };
-        const replacers = { ...dynamicCredentials, connectionConfig: mergedConnectionConfig };
+        const replacers: Record<string, unknown> = { ...dynamicCredentials, connectionConfig: mergedConnectionConfig };
+        // Passphrase-protected keys are stored as provided and only decrypted in memory for signing.
+        const rawPrivateKey = dynamicCredentials['privateKey'];
+        if (typeof rawPrivateKey === 'string' && /-----BEGIN ENCRYPTED PRIVATE KEY-----/.test(rawPrivateKey.replace(/\\n/g, '\n'))) {
+            const passphrase = dynamicCredentials['privateKeyPassphrase'];
+            if (typeof passphrase !== 'string' || !passphrase) {
+                throw new Error('The private key is encrypted, provide its passphrase in privateKeyPassphrase');
+            }
+            replacers['privateKey'] = decryptPrivateKey(rawPrivateKey, passphrase);
+        }
         const isUnresolved = (value: string) => /\$\{[^{}]*\}/.test(value);
         const resolvePayloadArray = (values: any[]): { value: string[]; hasContent: boolean } => {
             const resolved = values.flatMap((item) => {

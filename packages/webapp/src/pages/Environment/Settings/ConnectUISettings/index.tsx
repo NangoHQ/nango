@@ -31,6 +31,9 @@ const UpgradeNote: React.FC = () => (
 
 const OS_DARK_QUERY = '(prefers-color-scheme: dark)';
 
+// Must match the token Connect UI falls back to when no brand color is saved.
+const NANGO_DEFAULT_COLOR = 'var(--interactive-primary)';
+
 function previewThemeFor(theme: Theme | undefined): PreviewTheme {
     if (theme === 'light' || theme === 'dark') {
         return theme;
@@ -215,11 +218,14 @@ const ConnectUISettingsForm: React.FC<{ saved: ConnectUISettingsValues }> = ({ s
                                             <ColorInput
                                                 id={field.name}
                                                 aria-label={separateDark ? 'Light mode brand color' : undefined}
-                                                value={field.state.value}
+                                                emptyColor={NANGO_DEFAULT_COLOR}
+                                                placeholder="Nango default"
+                                                value={field.state.value ?? ''}
                                                 onChange={(e) => {
-                                                    field.handleChange(e.target.value);
+                                                    const value = e.target.value || undefined;
+                                                    field.handleChange(value);
                                                     if (!separateDark) {
-                                                        form.setFieldValue('theme.dark.primary', e.target.value);
+                                                        form.setFieldValue('theme.dark.primary', value);
                                                     }
                                                 }}
                                                 onBlur={field.handleBlur}
@@ -252,8 +258,10 @@ const ConnectUISettingsForm: React.FC<{ saved: ConnectUISettingsValues }> = ({ s
                                                 <ColorInput
                                                     id={field.name}
                                                     aria-label="Dark mode brand color"
-                                                    value={field.state.value}
-                                                    onChange={(e) => field.handleChange(e.target.value)}
+                                                    emptyColor={NANGO_DEFAULT_COLOR}
+                                                    placeholder="Nango default"
+                                                    value={field.state.value ?? ''}
+                                                    onChange={(e) => field.handleChange(e.target.value || undefined)}
                                                     onBlur={field.handleBlur}
                                                     disabled={themeLocked}
                                                 />

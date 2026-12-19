@@ -3503,7 +3503,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft/syncs/applications/5fccdeb5e1312e81013fd6f83b990792774dba40592a120c9df7e261fe622674.cjs",
+                "ts": "templates-zero/microsoft/syncs/applications/5fccdeb5e1312e81013fd6f83b990792774dba40592a120c9df7e261fe622674.ts"
+            }
         },
         {
             "type": "sync",
@@ -3558,7 +3562,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft/syncs/directory-roles/25503118272730b5c4cb0b08a8c768b8642ef7d6698762b263806a92fccfa9c5.cjs",
+                "ts": "templates-zero/microsoft/syncs/directory-roles/25503118272730b5c4cb0b08a8c768b8642ef7d6698762b263806a92fccfa9c5.ts"
+            }
         },
         {
             "type": "sync",
@@ -3677,7 +3685,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft/syncs/groups/c0b625fde347fd43287ad65e7a976c001cf06883efa6f95d401a212175223cbf.cjs",
+                "ts": "templates-zero/microsoft/syncs/groups/c0b625fde347fd43287ad65e7a976c001cf06883efa6f95d401a212175223cbf.ts"
+            }
         },
         {
             "type": "sync",
@@ -3819,7 +3831,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft/syncs/organizations/d48f8bd22f37c68fe53e9943fcc2e38af81a6bea9facc716f300a50fd9af778e.cjs",
+                "ts": "templates-zero/microsoft/syncs/organizations/d48f8bd22f37c68fe53e9943fcc2e38af81a6bea9facc716f300a50fd9af778e.ts"
+            }
         },
         {
             "type": "sync",
@@ -3874,7 +3890,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft/syncs/service-principals/24c1c58011e6b056bd9fb7292c650939bb8867a86a54da7d92bf88628c5ecb60.cjs",
+                "ts": "templates-zero/microsoft/syncs/service-principals/24c1c58011e6b056bd9fb7292c650939bb8867a86a54da7d92bf88628c5ecb60.ts"
+            }
         },
         {
             "type": "sync",
@@ -3963,7 +3983,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft/syncs/users/2d83b3a78994fc9f56f0ff0bb45dc1842d0acdf47257cb534931b492d78b9281.cjs",
+                "ts": "templates-zero/microsoft/syncs/users/2d83b3a78994fc9f56f0ff0bb45dc1842d0acdf47257cb534931b492d78b9281.ts"
+            }
         }
     ],
     "onEventScripts": {

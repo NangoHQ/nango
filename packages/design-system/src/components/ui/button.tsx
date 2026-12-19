@@ -63,7 +63,7 @@ export const buttonVariants = cva(
                     'focus-visible:shadow-focus-outline-default'
                 ],
                 'outline-filled-selected': [
-                    'bg-surface-raised text-text-strong border-text-strong',
+                    'bg-surface-raised text-text-strong border-border-emphasis',
                     'hover:bg-linear-to-b hover:from-interactive-outline-hover hover:to-interactive-outline-hover',
                     'active:bg-linear-to-b active:from-interactive-outline-active active:to-interactive-outline-active',
                     'disabled:bg-interactive-disabled disabled:bg-none disabled:text-text-disabled disabled:border-transparent',

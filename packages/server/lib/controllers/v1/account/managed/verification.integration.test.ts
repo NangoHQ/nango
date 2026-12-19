@@ -370,6 +370,7 @@ describe(`POST ${route}`, () => {
             lgpd: false,
             ccpa: true,
             observedAt: now,
+            google: { clickType: 'wbraid', clickId: 'synthetic_google', clickAt: now - 1000 },
             opprefAt: now - 60_000,
             oppref: 'synthetic_google_flow'
         };
@@ -383,6 +384,8 @@ describe(`POST ${route}`, () => {
                 expect.objectContaining({
                     name: 'auth:account_create',
                     eventProperties: expect.objectContaining({
+                        advertising_google_click_type: 'wbraid',
+                        advertising_google_click_id: 'synthetic_google',
                         advertising_oppref: 'synthetic_google_flow',
                         advertising_consent_method: 'implied'
                     })

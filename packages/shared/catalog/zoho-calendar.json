@@ -136,7 +136,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-calendar/syncs/sync-bookings/6698c1bb4bac8369f87e4df1fdc0dc3cb5340a166da80139900fa6950d68cb38.cjs",
+                "ts": "templates-zero/zoho-calendar/syncs/sync-bookings/6698c1bb4bac8369f87e4df1fdc0dc3cb5340a166da80139900fa6950d68cb38.ts"
+            }
         },
         {
             "type": "sync",
@@ -279,7 +283,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoho-calendar/syncs/sync-branches/1acb10ce8f469e30d1478fdeb035bf951736e8987b1b0347a9e4414596d40ee4.cjs",
+                "ts": "templates-zero/zoho-calendar/syncs/sync-branches/1acb10ce8f469e30d1478fdeb035bf951736e8987b1b0347a9e4414596d40ee4.ts"
+            }
         },
         {
             "type": "sync",
@@ -365,7 +373,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoho-calendar/syncs/sync-calendars/9735b758cdbdea24f6870f10f22e19151caf0aff98a8f7cd05fc2c5f121d9832.cjs",
+                "ts": "templates-zero/zoho-calendar/syncs/sync-calendars/9735b758cdbdea24f6870f10f22e19151caf0aff98a8f7cd05fc2c5f121d9832.ts"
+            }
         },
         {
             "type": "sync",
@@ -502,7 +514,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-calendar/syncs/sync-events/7b488ef9a7b4a3f230b84422eb3d13b4cdea0b5724e450ca3012bd58459aed08.cjs",
+                "ts": "templates-zero/zoho-calendar/syncs/sync-events/7b488ef9a7b4a3f230b84422eb3d13b4cdea0b5724e450ca3012bd58459aed08.ts"
+            }
         },
         {
             "type": "sync",
@@ -619,7 +635,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoho-calendar/syncs/sync-favorite-resources/b41e04165f3574687227f2e553931043045fe8bf2ee401525e347727fa964772.cjs",
+                "ts": "templates-zero/zoho-calendar/syncs/sync-favorite-resources/b41e04165f3574687227f2e553931043045fe8bf2ee401525e347727fa964772.ts"
+            }
         },
         {
             "type": "sync",
@@ -680,7 +700,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoho-calendar/syncs/sync-features/7ff78f6dcb292a8f48fb7247947201726c67a3b1ba46074bbbb9889b7417e732.cjs",
+                "ts": "templates-zero/zoho-calendar/syncs/sync-features/7ff78f6dcb292a8f48fb7247947201726c67a3b1ba46074bbbb9889b7417e732.ts"
+            }
         },
         {
             "type": "sync",
@@ -724,7 +748,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoho-calendar/syncs/sync-group-calendars/b8d43fd9d82f9bd089cd5633e12f7a14ff2ce724f531f21a01d0e5b3993135c9.cjs",
+                "ts": "templates-zero/zoho-calendar/syncs/sync-group-calendars/b8d43fd9d82f9bd089cd5633e12f7a14ff2ce724f531f21a01d0e5b3993135c9.ts"
+            }
         },
         {
             "type": "sync",
@@ -891,7 +919,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoho-calendar/syncs/sync-resources/e457ac2a68248ee1daec1305f58cc2eae12f5905ea70df9a63fbe16fbee7038b.cjs",
+                "ts": "templates-zero/zoho-calendar/syncs/sync-resources/e457ac2a68248ee1daec1305f58cc2eae12f5905ea70df9a63fbe16fbee7038b.ts"
+            }
         },
         {
             "type": "sync",
@@ -988,7 +1020,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoho-calendar/syncs/sync-user-booking-settings/9c40137a48dcd3458b94a8eceebce259841908fd7e25f6f80b353d658e41ef5c.cjs",
+                "ts": "templates-zero/zoho-calendar/syncs/sync-user-booking-settings/9c40137a48dcd3458b94a8eceebce259841908fd7e25f6f80b353d658e41ef5c.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -597,7 +597,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/checkr-partner/syncs/background-checks/c05416f780376a733f4f6b207a00f6ffec83da3916b8cb9a906fb16ca461223d.cjs",
+                "ts": "templates-zero/checkr-partner/syncs/background-checks/c05416f780376a733f4f6b207a00f6ffec83da3916b8cb9a906fb16ca461223d.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1936,7 +1936,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/workday-refresh-token/syncs/organizations/231bc912b5647241e4642fb60901136cee19fe823cb5af4683e331766d2789e5.cjs",
+                "ts": "templates-zero/workday-refresh-token/syncs/organizations/231bc912b5647241e4642fb60901136cee19fe823cb5af4683e331766d2789e5.ts"
+            }
         },
         {
             "type": "sync",
@@ -2024,7 +2028,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/workday-refresh-token/syncs/workers/a25d89e8089f55ba04b78c70fd5678bd9a2340d5f47cb600054041d8487e78e4.cjs",
+                "ts": "templates-zero/workday-refresh-token/syncs/workers/a25d89e8089f55ba04b78c70fd5678bd9a2340d5f47cb600054041d8487e78e4.ts"
+            }
         }
     ],
     "onEventScripts": {

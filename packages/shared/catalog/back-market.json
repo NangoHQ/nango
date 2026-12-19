@@ -88,7 +88,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/back-market/syncs/sync-backbox-listings/2594cef8e84ce1134d001a60e06d1135ce4764c12abfe95d84fb608795b81813.cjs",
+                "ts": "templates-zero/back-market/syncs/sync-backbox-listings/2594cef8e84ce1134d001a60e06d1135ce4764c12abfe95d84fb608795b81813.ts"
+            }
         },
         {
             "type": "sync",
@@ -198,7 +202,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/back-market/syncs/sync-buyback-listings/5c350537278cc8b2f02ab909503959f749554c01061b47555d6359e5f2e980ba.cjs",
+                "ts": "templates-zero/back-market/syncs/sync-buyback-listings/5c350537278cc8b2f02ab909503959f749554c01061b47555d6359e5f2e980ba.ts"
+            }
         },
         {
             "type": "sync",
@@ -274,7 +282,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/back-market/syncs/sync-buyback-order-messages/9cf18bb47b2f843f0d2814b6af12e5f224b8f2b4ad1568a5fe93356688cfb782.cjs",
+                "ts": "templates-zero/back-market/syncs/sync-buyback-order-messages/9cf18bb47b2f843f0d2814b6af12e5f224b8f2b4ad1568a5fe93356688cfb782.ts"
+            }
         },
         {
             "type": "sync",
@@ -619,7 +631,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/back-market/syncs/sync-buyback-orders/4f8bdf17cfd8c6f361b3423311af9e34c6b7c8f0e3d518767f083b07399b80ea.cjs",
+                "ts": "templates-zero/back-market/syncs/sync-buyback-orders/4f8bdf17cfd8c6f361b3423311af9e34c6b7c8f0e3d518767f083b07399b80ea.ts"
+            }
         },
         {
             "type": "sync",
@@ -720,7 +736,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/back-market/syncs/sync-care-folders/e54c894bd88668210a6c882884fd3a1d699ea78e41d0d0ea011dd07fc1dc735f.cjs",
+                "ts": "templates-zero/back-market/syncs/sync-care-folders/e54c894bd88668210a6c882884fd3a1d699ea78e41d0d0ea011dd07fc1dc735f.ts"
+            }
         },
         {
             "type": "sync",
@@ -833,7 +853,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/back-market/syncs/sync-categories/80846cd29d5cda552be81fd06efe2319b56fb179bd3225cdff3f8b152f1343c6.cjs",
+                "ts": "templates-zero/back-market/syncs/sync-categories/80846cd29d5cda552be81fd06efe2319b56fb179bd3225cdff3f8b152f1343c6.ts"
+            }
         },
         {
             "type": "sync",
@@ -1060,7 +1084,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/back-market/syncs/sync-deliveries/4106b4085a772c269b19acc463a483798d779e17b9b444d663bb7d90aab427c7.cjs",
+                "ts": "templates-zero/back-market/syncs/sync-deliveries/4106b4085a772c269b19acc463a483798d779e17b9b444d663bb7d90aab427c7.ts"
+            }
         },
         {
             "type": "sync",
@@ -1228,7 +1256,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/back-market/syncs/sync-listings/670bb549dedc1ebfe6dfcefebdb6cefc5d4907219ed276f3da3b357aeebccb48.cjs",
+                "ts": "templates-zero/back-market/syncs/sync-listings/670bb549dedc1ebfe6dfcefebdb6cefc5d4907219ed276f3da3b357aeebccb48.ts"
+            }
         },
         {
             "type": "sync",
@@ -1420,7 +1452,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/back-market/syncs/sync-orders/a26ce7e41f736026aab777ad3501de35997341746db7ce055ec42de47dd4975d.cjs",
+                "ts": "templates-zero/back-market/syncs/sync-orders/a26ce7e41f736026aab777ad3501de35997341746db7ce055ec42de47dd4975d.ts"
+            }
         },
         {
             "type": "sync",
@@ -1565,7 +1601,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/back-market/syncs/sync-product-returns/45932b9660c2cd1aa0985e0411a9492d6b90e64b53217fdb2e2ab1fe88d30fb4.cjs",
+                "ts": "templates-zero/back-market/syncs/sync-product-returns/45932b9660c2cd1aa0985e0411a9492d6b90e64b53217fdb2e2ab1fe88d30fb4.ts"
+            }
         }
     ],
     "onEventScripts": {

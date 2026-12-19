@@ -17,6 +17,7 @@ import { useProviders } from '@/hooks/useProviders';
 import { useToast } from '@/hooks/useToast';
 import DashboardLayout from '@/layout/DashboardLayout';
 import { TryInPlaygroundButton } from '@/pages/AgentPlayground/components/TryInPlaygroundButton';
+import { useForwardGettingStarted } from '@/pages/GettingStarted/returnToGettingStarted';
 import { useStore } from '@/store';
 import { getDisplayName } from '../Integrations/utils';
 import PageNotFound from '../PageNotFound';
@@ -48,6 +49,7 @@ export const CatalogProviderShow: React.FC = () => {
     const { data: templatesData, isPending: templatesPending, error: templatesError } = useGetProviderTemplates({ env, provider: providerName });
     const { mutateAsync: postIntegration } = usePostIntegration(env);
     const navigate = useNavigate();
+    const forwardGettingStarted = useForwardGettingStarted();
     const { toast } = useToast();
     const [settingUp, setSettingUp] = useState(false);
 
@@ -128,7 +130,7 @@ export const CatalogProviderShow: React.FC = () => {
                                         className="max-w-72 items-start"
                                         onSelect={() => {
                                             trackSetupButtonClick(provider.name, source, 'advanced');
-                                            void navigate(`/${env}/catalog/${provider.name}/add?app=custom`);
+                                            void navigate(`/${env}/catalog/${provider.name}/add?app=custom`, { state: forwardGettingStarted });
                                         }}
                                     >
                                         <CustomSetupIcon authMode={provider.authMode} />
@@ -150,6 +152,7 @@ export const CatalogProviderShow: React.FC = () => {
                 ) : (
                     <ButtonLink
                         to={`/${env}/catalog/${provider.name}/add`}
+                        state={forwardGettingStarted}
                         variant="primary"
                         size={size}
                         disabled={!allowed}
@@ -165,7 +168,7 @@ export const CatalogProviderShow: React.FC = () => {
     const categories = getVisibleCategories(provider);
 
     return (
-        <DashboardLayout hasPageHeading breadcrumbLabel={provider.displayName} className="flex flex-col gap-6">
+        <DashboardLayout hasPageHeading breadcrumbLabel={provider.displayName} className="flex h-full flex-col gap-6">
             <Helmet>
                 <title>{provider.displayName} - Catalog - Nango</title>
             </Helmet>
@@ -206,6 +209,7 @@ export const CatalogProviderShow: React.FC = () => {
                 provider={provider.name}
                 env={env}
                 canAddAnother={canSetUp}
+                linkState={forwardGettingStarted}
                 addAnotherCustom={hasNangoManagedIntegration && hasCustomSetup(provider)}
             />
 

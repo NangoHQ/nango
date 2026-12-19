@@ -26,7 +26,6 @@ export { resolveAuditAttribution } from './auditable.js';
 export {
     auditBillingDetailsChanged,
     auditBillingPaymentMethodAdded,
-    auditBillingPaymentMethodRemoved,
     auditBillingPlanChanged,
     auditBillingSpendAlertChanged,
     auditBillingSpendAlertRemoved

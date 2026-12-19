@@ -1,0 +1,86 @@
+---
+title: 'Cloudflare (OAuth)'
+sidebarTitle: 'Cloudflare (OAuth)'
+description: 'Integrate your application with the Cloudflare API using OAuth'
+---
+
+## 🚀 Quickstart
+
+Connect to Cloudflare with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to the **Integrations** tab -> _Configure New Integration_ -> _Cloudflare (OAuth)_. Enter the client ID and client secret of your Cloudflare OAuth client (see the setup guide below). Keep the default scopes `offline_access` and `account-settings.read`, and add the ID of every other scope you selected on the client (for example `workers-scripts.read`).
+    </Step>
+    <Step title="Authorize Cloudflare">
+    Go to the **Connections** tab -> _Add Test Connection_ -> _Authorize_, then log in to Cloudflare and consent. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step title="Call the Cloudflare API">
+    Let's make your first request to the Cloudflare API (list accounts). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID (from the **Integrations** tab), and connection ID (from the **Connections** tab):
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/v4/accounts" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/v4/accounts',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(JSON.stringify(res.data, null, 2));
+        ```
+        </Tab>
+
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+
+        To obtain your own credentials, follow the setup guide linked below.
+    </Step>
+</Steps>
+
+## 📚 Cloudflare (OAuth) integration guides
+
+Nango-maintained guides for common use cases.
+
+- [How to register your own Cloudflare OAuth app](/api-integrations/cloudflare-oauth/how-to-register-your-own-cloudflare-oauth-api-oauth-app)
+Register an OAuth client with Cloudflare and obtain credentials to connect it to Nango
+
+Official docs: [Cloudflare API docs](https://developers.cloudflare.com/api/)
+
+## 🧩 Pre-built syncs & tools for Cloudflare (OAuth)
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/cloudflare-oauth/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- For an API token permission that has no OAuth scope ([List OAuth scopes](https://developers.cloudflare.com/api/iam/oauth-scopes/methods/list/) returns those that exist), use the `cloudflare` integration, which connects with a Cloudflare API token.
+
+---
