@@ -20902,7 +20902,6 @@ frejun:
             type: string
             title: API Key
             description: Your Teler test or live API key.
-            pattern: '^tr_[a-z]+_[a-z0-9]{32,}$'
             example: tr_test_7c2e****************a91f
             doc_section: '#step-1-copy-your-api-key'
 
@@ -23058,6 +23057,20 @@ google-contacts:
     docs: https://nango.dev/docs/api-integrations/google-contacts
     setup_guide_url: https://nango.dev/docs/api-integrations/google-contacts/how-to-register-your-own-google-contacts-api-oauth-app
 
+google-contacts-mcp:
+    display_name: Google Contacts (MCP)
+    categories:
+        - crm
+        - mcp
+    alias: google
+    mcp_endpoint: /v1
+    proxy:
+        base_url: https://people.googleapis.com/mcp
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/google-contacts-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/google-contacts-mcp/how-to-register-your-own-google-contacts-mcp-api-oauth-app
+
 google-chat:
     display_name: Google Chat
     alias: google
@@ -23068,6 +23081,20 @@ google-chat:
     docs: https://nango.dev/docs/api-integrations/google-chat
     setup_guide_url: https://nango.dev/docs/api-integrations/google-chat/how-to-register-your-own-google-chat-api-oauth-app
 
+google-chat-mcp:
+    display_name: Google Chat (MCP)
+    categories:
+        - communication
+        - mcp
+    alias: google
+    mcp_endpoint: /v1
+    proxy:
+        base_url: https://chatmcp.googleapis.com/mcp
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/google-chat-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/google-chat-mcp/how-to-register-your-own-google-chat-mcp-api-oauth-app
+
 google-docs:
     display_name: Google Docs
     categories:
@@ -23077,6 +23104,20 @@ google-docs:
         base_url: https://docs.googleapis.com
     docs: https://nango.dev/docs/api-integrations/google-docs
     setup_guide_url: https://nango.dev/docs/api-integrations/google-docs/how-to-register-your-own-google-docs-api-oauth-app
+
+google-docs-mcp:
+    display_name: Google Docs (MCP)
+    categories:
+        - productivity
+        - mcp
+    alias: google
+    mcp_endpoint: /v1
+    proxy:
+        base_url: https://docsmcp.googleapis.com/mcp
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/google-docs-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/google-docs-mcp/how-to-register-your-own-google-docs-mcp-api-oauth-app
 
 google-mail:
     display_name: Gmail
@@ -23150,6 +23191,20 @@ google-sheet:
     docs: https://nango.dev/docs/api-integrations/google-sheet
     setup_guide_url: https://nango.dev/docs/api-integrations/google-sheet/how-to-register-your-own-google-sheet-api-oauth-app
 
+google-sheet-mcp:
+    display_name: Google Sheets (MCP)
+    categories:
+        - productivity
+        - mcp
+    alias: google
+    mcp_endpoint: /v1
+    proxy:
+        base_url: https://sheetsmcp.googleapis.com/mcp
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/google-sheet-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/google-sheet-mcp/how-to-register-your-own-google-sheet-mcp-api-oauth-app
+
 google-slides:
     display_name: Google Slides
     nango_managed_app: true
@@ -23160,6 +23215,20 @@ google-slides:
         base_url: https://slides.googleapis.com
     docs: https://nango.dev/docs/api-integrations/google-slides
     setup_guide_url: https://nango.dev/docs/api-integrations/google-slides/how-to-register-your-own-google-slides-api-oauth-app
+
+google-slides-mcp:
+    display_name: Google Slides (MCP)
+    categories:
+        - productivity
+        - mcp
+    alias: google
+    mcp_endpoint: /v1
+    proxy:
+        base_url: https://slidesmcp.googleapis.com/mcp
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/google-slides-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/google-slides-mcp/how-to-register-your-own-google-slides-mcp-api-oauth-app
 
 google-drive:
     display_name: Google Drive
@@ -23173,6 +23242,20 @@ google-drive:
     webhook_user_defined_secret: true
     docs: https://nango.dev/docs/api-integrations/google-drive
     setup_guide_url: https://nango.dev/docs/api-integrations/google-drive/how-to-register-your-own-google-drive-api-oauth-app
+
+google-drive-mcp:
+    display_name: Google Drive (MCP)
+    categories:
+        - storage
+        - mcp
+    alias: google
+    mcp_endpoint: /v1
+    proxy:
+        base_url: https://drivemcp.googleapis.com/mcp
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/google-drive-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/google-drive-mcp/how-to-register-your-own-google-drive-mcp-api-oauth-app
 
 google-forms:
     display_name: Google Forms
@@ -23204,6 +23287,20 @@ google-tasks:
         base_url: https://tasks.googleapis.com
     docs: https://nango.dev/docs/api-integrations/google-tasks
     setup_guide_url: https://nango.dev/docs/api-integrations/google-tasks/how-to-register-your-own-google-tasks-api-oauth-app
+
+google-tasks-mcp:
+    display_name: Google Tasks (MCP)
+    categories:
+        - productivity
+        - mcp
+    alias: google
+    mcp_endpoint: /v1
+    proxy:
+        base_url: https://tasksmcp.googleapis.com/mcp
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/google-tasks-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/google-tasks-mcp/how-to-register-your-own-google-tasks-mcp-api-oauth-app
 
 google-meet:
     display_name: Google Meet
@@ -42591,6 +42688,58 @@ servicetitan:
             order: 3
             doc_section: '#step-3-get-the-app-key'
 
+servicetitan-leads:
+    display_name: ServiceTitan Leads
+    categories:
+        - crm
+        - marketing
+    auth_mode: OAUTH2_CC
+    token_url: https://${connectionConfig.identityHost}/connect/token
+    allowed_hosts:
+        - servicetitan.com
+        - st.dev
+    token_params:
+        grant_type: client_credentials
+    proxy:
+        base_url: https://${connectionConfig.environment}
+    docs: https://nango.dev/docs/api-integrations/servicetitan-leads
+    docs_connect: https://nango.dev/docs/api-integrations/servicetitan-leads/connect
+    connection_config:
+        environment:
+            type: string
+            title: Environment
+            description: ServiceTitan Leads booking API host.
+            format: hostname
+            enum:
+                - leads-booking-api.servicetitan.com
+                - leads-booking-api-demo.st.dev
+            prefix: https://
+            order: 1
+            doc_section: '#step-2-select-your-environment'
+        identityHost:
+            type: string
+            title: Identity Host
+            description: ServiceTitan Leads token host matching the environment.
+            format: hostname
+            enum:
+                - leads-identity.servicetitan.com
+                - marketing-integrations-identity-demo.st.dev
+            prefix: https://
+            order: 2
+            doc_section: '#step-2-select-your-environment'
+    credentials:
+        client_id:
+            type: string
+            title: Client ID
+            description: Your ServiceTitan Leads client ID.
+            doc_section: '#step-1-get-your-client-credentials'
+        client_secret:
+            type: string
+            title: Client Secret
+            description: Your ServiceTitan Leads client secret.
+            secret: true
+            doc_section: '#step-1-get-your-client-credentials'
+
 setmore:
     display_name: Setmore
     categories:
@@ -52070,7 +52219,7 @@ zoho-desk:
         - ticketing
     alias: zoho
     proxy:
-        base_url: https://desk.zoho.com/api
+        base_url: https://desk.zoho.${connectionConfig.extension}/api || https://desk.zoho.com/api
     docs: https://nango.dev/docs/api-integrations/zoho-desk
     docs_connect: https://nango.dev/docs/api-integrations/zoho-desk/connect
     connection_config:

@@ -58,6 +58,9 @@ export const postPreBuiltDeploy = asyncWrapperWithEnvironment<PostPreBuiltDeploy
             case 'template_not_found':
                 res.status(400).send({ error: { code: 'invalid_body', message: 'No template exists for this provider and script name' } });
                 return;
+            case 'template_files_unavailable':
+                res.status(503).send({ error: { code: 'template_files_unavailable', message: outcome.cause?.message } });
+                return;
             default:
                 res.status(503).send({ error: { code: 'failed_to_deploy', errors: outcome.cause ? [outcome.cause] : [] } });
                 return;
