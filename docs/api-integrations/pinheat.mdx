@@ -1,0 +1,86 @@
+---
+title: 'PinHeat'
+sidebarTitle: 'PinHeat'
+description: 'Integrate your application with the PinHeat API'
+---
+
+## 🚀 Quickstart
+
+Connect to PinHeat with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _PinHeat_.
+    </Step>
+    <Step id="authorize-pinheat" title="Authorize PinHeat">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your PinHeat API key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-pinheat-api" title="Call the PinHeat API">
+    Let's make your first request to the PinHeat API to read your points balance. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/account" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/account',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 PinHeat integration guides
+
+- [How do I link my account?](/api-integrations/pinheat/connect)  
+Create an API key in your PinHeat dashboard to connect your account.
+
+Official docs: [PinHeat API documentation](https://pinheat.com/docs/api)
+
+## 🧩 Pre-built syncs & tools for PinHeat
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/pinheat/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- PinHeat is a Google Maps rank tracker: a scan checks where a business ranks for a keyword from every point of a grid around it. Find the business with `POST /places`, then pass one of the returned objects, unchanged, as `place` to `POST /scans`.
+- Starting a scan spends points from the account: one per grid point, so a 7×7 scan costs 49. Points are taken when the scan starts, and searches that fail are refunded. Without enough points, `POST /scans` returns `402` and nothing is charged. Reading scans, `GET /account` and business lookups are free.
+- `grid` must be one of `3`, `5`, `7`, `9`, `11`, `13` or `15`, and `spacing_km` one of `0.5`, `1`, `2`, `3` or `5`. Other values return `400`.
+- Scans finish in 1 to 5 minutes. Poll `GET /scans/{id}` until `status` is `done`; each point has its `rank`, which is `null` when the business isn't in the top 100.
+- `429` means a daily limit was reached, such as 300 business lookups a day, so retrying right away doesn't help.
+- The report page in a scan's `url` is public to anyone with the link.
+
+---
