@@ -242,6 +242,16 @@ describe('buildTypographyBlock', () => {
         expect(buildTypographyBlock(tokens)).toContain('letter-spacing: 0em');
     });
 
+    it('maps textCase to text-transform, and skips none', () => {
+        const token = (textCase) => ({
+            name: 'label-caps',
+            $type: 'typography',
+            $value: { fontFamily: 'Geist', fontSize: '11px', fontWeight: '400', lineHeight: '1.35', textCase }
+        });
+        expect(buildTypographyBlock([token('uppercase')])).toContain('text-transform: uppercase;');
+        expect(buildTypographyBlock([token('none')])).not.toContain('text-transform');
+    });
+
     it('generates multiple classes separated by a blank line', () => {
         const tokens = [
             { name: 'heading-lg', $type: 'typography', $value: { fontFamily: 'Geist', fontSize: '24px', fontWeight: '400', lineHeight: '1.2' } },

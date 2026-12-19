@@ -1,11 +1,19 @@
-import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
+import { createRootRoute, createRoute, createRouter, redirect } from '@tanstack/react-router';
 
-import { ErrorFallbackGlobal } from '@/components/ErrorFallback';
+import { ErrorFallbackGlobal, RouteErrorFallback } from '@/components/ErrorFallback';
 import { Layout } from '@/components/Layout';
 import { useGlobal } from '@/lib/store';
 import { Go } from '@/views/Go';
 import { Home } from '@/views/Home';
 import { IntegrationsList } from '@/views/IntegrationsList';
+
+// A reload or copied link arrives with an empty store; `search: true` carries the token back to `Home`, which loads the session.
+function requireSession() {
+    if (!useGlobal.getState().session) {
+        // oxlint-disable-next-line typescript/only-throw-error -- TanStack Router redirects by catching the thrown object.
+        throw redirect({ to: '/', search: true });
+    }
+}
 
 // Only `Home` fetches the connect session, so on any other route nothing will deliver a theme.
 function resolveThemeWithoutSession() {
@@ -13,6 +21,11 @@ function resolveThemeWithoutSession() {
     if (!theme) {
         setTheme('system');
     }
+}
+
+function beforeLoadWithSession() {
+    requireSession();
+    resolveThemeWithoutSession();
 }
 
 const rootRoute = createRootRoute({
@@ -29,14 +42,14 @@ export const indexRoute = createRoute({
 export const integrationsRoute = createRoute({
     getParentRoute: () => rootRoute,
     path: '/integrations',
-    beforeLoad: resolveThemeWithoutSession,
+    beforeLoad: beforeLoadWithSession,
     component: IntegrationsList
 });
 
 export const goRouter = createRoute({
     getParentRoute: () => rootRoute,
     path: '/go',
-    beforeLoad: resolveThemeWithoutSession,
+    beforeLoad: beforeLoadWithSession,
     component: Go
 });
 
@@ -49,4 +62,8 @@ export function basepathFromDocumentBaseURI(baseURI: string): string | undefined
     return pathname === '/' ? undefined : pathname.replace(/\/$/, '');
 }
 
-export const router = createRouter({ routeTree, basepath: basepathFromDocumentBaseURI(document.baseURI) });
+export const router = createRouter({
+    routeTree,
+    basepath: basepathFromDocumentBaseURI(document.baseURI),
+    defaultErrorComponent: RouteErrorFallback
+});

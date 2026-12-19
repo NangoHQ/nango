@@ -69,7 +69,7 @@ The webapp uses both Radix and Base UI (`@base-ui/react`).
 - For hover-to-open, use `onPointerEnter`, not only `onMouseEnter`.
 - A tab panel is not a Tab stop: Tab goes from the tabs to the first control inside. `TabsContent` and `NavigationContent` default to `tabIndex={-1}`. On a raw Radix `Tabs.Content`, set it yourself. A panel that can have nothing focusable inside takes `tabIndex={0}` back, with `focus-default` so focus shows.
 
-Reference implementation: `components/patterns/FilterSelect.tsx`.
+Reference implementation: `FilterNavMenu` in `packages/design-system/src/components/ui/filter-nav-menu.tsx`.
 
 ## Standard behaviour over workarounds
 

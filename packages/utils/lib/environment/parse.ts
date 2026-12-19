@@ -4,6 +4,7 @@ import * as z from 'zod';
 
 import { DEFAULT_NANGO_PROXY_BASE_URL_OVERRIDE_DENYLIST, mergeProxyBaseUrlOverrideDenylist } from '../proxy/baseUrlOverrideDenylist.js';
 import { roles } from '../roles.js';
+import { highCardinalityDimensionsSchema } from '../telemetry/highCardinalityDimensions.js';
 
 import type { AuditTrailDataPlaneScope, InternalAuthPublicKey } from '@nangohq/types';
 
@@ -13,7 +14,7 @@ export const DEFAULT_RUNNER_EGRESS_NANGO_POD_SELECTOR = {
     matchExpressions: [{ key: 'app.kubernetes.io/component', operator: 'In' as const, values: ['persist', 'jobs', 'server'] }]
 };
 
-export const DEFAULT_RUNNER_EGRESS_NANGO_PORTS = [80];
+export const DEFAULT_RUNNER_EGRESS_NANGO_PORTS = [3005, 3007, 8080];
 
 /** Kubernetes qualified name: 1–63 chars, alphanumeric, with `-`, `_`, `.` in the middle. */
 const K8S_LABEL_NAME = /^[A-Za-z0-9]([-A-Za-z0-9_.]*[A-Za-z0-9])?$/;
@@ -86,6 +87,30 @@ const runnerEgressNangoPortsSchema = z
         }
         return [...ports].sort((a, b) => a - b);
     });
+
+const cidrSchema = z.union([z.cidrv4(), z.cidrv6()]);
+
+const runnerEgressDnsCidrsSchema = z
+    .string()
+    .optional()
+    .transform((s, ctx) => {
+        if (s === undefined || s.trim() === '') {
+            return [];
+        }
+        try {
+            return JSON.parse(s) as unknown;
+        } catch {
+            ctx.addIssue('Invalid JSON in RUNNER_EGRESS_DNS_CIDRS');
+            return z.NEVER;
+        }
+    })
+    .pipe(
+        z.array(
+            z.string().refine((cidr) => cidrSchema.safeParse(cidr).success, { message: 'RUNNER_EGRESS_DNS_CIDRS contains an invalid CIDR' }),
+            { error: 'RUNNER_EGRESS_DNS_CIDRS must be a JSON array of CIDRs' }
+        )
+    )
+    .transform((cidrs) => [...new Set(cidrs)]);
 
 // A Record, so adding a scope to the type fails to compile until it is listed here.
 const AUDIT_TRAIL_DATA_PLANE_SCOPES: Record<AuditTrailDataPlaneScope, true> = { read_credentials: true };
@@ -277,6 +302,24 @@ const ENVS_SHAPE = z.object({
     NANGO_DASHBOARD_PASSWORD: z.string().optional(),
     LOCAL_NANGO_USER_ID: z.coerce.number().int().nonnegative().optional(),
     AUTH_ALLOW_SIGNUP: z.stringbool().optional().default(true),
+    AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: z
+        .string()
+        .optional()
+        .transform((s, ctx) => {
+            const domains: string[] = [];
+            for (const part of (s ?? '').split(',')) {
+                const domain = part.trim().toLowerCase();
+                if (domain === '') {
+                    continue;
+                }
+                if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(domain)) {
+                    ctx.addIssue(`Invalid domain in AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: ${part.trim()}`);
+                    return z.NEVER;
+                }
+                domains.push(domain);
+            }
+            return domains;
+        }),
     DEFAULT_USER_ROLE: z.enum(roles).optional().default('administrator'),
     AUTH_SHADOW_CACHE_TTL_MS: z.coerce.number().int().positive().optional().default(60_000), // 1 minute
     // In-process cache of the persist auth context (persist internal-secret route).
@@ -308,6 +351,8 @@ const ENVS_SHAPE = z.object({
     NANGO_SERVER_KEEP_ALIVE_TIMEOUT: z.coerce.number().optional().default(61_000),
     DEFAULT_RATE_LIMIT_PER_MIN: z.coerce.number().min(1).optional().default(200),
     NANGO_CATALOG_CODE_RATE_LIMIT_PER_DAY: z.coerce.number().int().min(0).optional().default(500),
+    AGENT_SIGNUP_ENABLED: z.stringbool().optional().default(false),
+    AGENT_SIGNUP_RATE_LIMIT_PER_DAY: z.coerce.number().int().min(1).optional().default(5),
     NANGO_CACHE_ENV_KEYS: z.stringbool().optional().default(false),
     NANGO_SERVER_WEBSOCKETS_PATH: z.string().optional(),
     NANGO_ADMIN_INVITE_TOKEN: z.string().optional(),
@@ -578,6 +623,7 @@ const ENVS_SHAPE = z.object({
     RUNNER_NAMESPACE: z.string().optional().default('nango'),
     RUNNER_EGRESS_NANGO_POD_SELECTOR: runnerEgressNangoPodSelectorSchema,
     RUNNER_EGRESS_NANGO_PORTS: runnerEgressNangoPortsSchema,
+    RUNNER_EGRESS_DNS_CIDRS: runnerEgressDnsCidrsSchema,
     RUNNER_HTTP_LOG_SAMPLE_PCT: z.coerce.number().optional(),
     NAMESPACE_PER_RUNNER: z.stringbool().optional().default(false),
     RUNNER_CLIENT_HEADERS_TIMEOUT_MS: z.coerce.number().optional().default(10_000),
@@ -654,7 +700,6 @@ const ENVS_SHAPE = z.object({
     ORB_WEBHOOKS_SECRET: z.string().optional(),
     ORB_MAX_RETRIES: z.coerce.number().optional().default(3),
     BILLING_EVENTS_S3_BUCKET: z.string().optional(),
-    BILLING_EVENTS_S3_WRITER_ROLE_ARN: z.string().optional(),
     BILLING_EVENTS_S3_REGION: z.string().optional().default('us-west-2'),
     // DLQ bucket Orb writes to when it can't ingest a billing event. Watched by the
     // metering DLQ monitor cron (CRON_BILLING_EVENTS_S3_DLQ_MONITOR_MINUTE).
@@ -662,6 +707,7 @@ const ENVS_SHAPE = z.object({
 
     // ClickHouse
     CLICKHOUSE_URL: z.string().optional(),
+    CLICKHOUSE_MIRROR_URL: z.string().optional(),
     CLICKHOUSE_USAGE_INGEST_BATCH_SIZE: z.coerce.number().optional().default(10_000),
     CLICKHOUSE_USAGE_INGEST_BATCH_INTERVAL_MS: z.coerce.number().optional().default(5_000),
     CLICKHOUSE_USAGE_INGEST_MAX_QUEUE_SIZE: z.coerce.number().optional().default(500_000),
@@ -1214,7 +1260,9 @@ const ENVS_SHAPE = z.object({
     NANGO_CLOUD: z.stringbool().optional().default(false),
     NANGO_ENTERPRISE: z.stringbool().optional().default(false),
     NANGO_TELEMETRY_SDK: z.stringbool().optional().default(false),
+    // Deprecated: use NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS={"providerConfigKey": true}
     NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY: z.stringbool().optional().default(false),
+    NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS: highCardinalityDimensionsSchema,
     NANGO_ADMIN_KEY: z.string().optional(),
     NANGO_INTEGRATIONS_FULL_PATH: z.string().optional(),
     LOG_LEVEL: z.enum(['info', 'debug', 'warn', 'error']).optional().default('info')

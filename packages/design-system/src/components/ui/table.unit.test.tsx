@@ -106,6 +106,64 @@ describe('Table', () => {
         act(() => container.querySelector<HTMLElement>('[data-slot="table-cell"]')!.click());
         expect(clicks).toBe(1);
     });
+
+    it('links every cell of a row with an href, leaving a plain click to the row', () => {
+        let clicks = 0;
+        render(
+            <Table>
+                <TableBody>
+                    <TableRow interactive href="/logs?operationId=1" onClick={() => clicks++}>
+                        <TableCell>a</TableCell>
+                        <TableCell>b</TableCell>
+                    </TableRow>
+                </TableBody>
+            </Table>
+        );
+        const links = container.querySelectorAll<HTMLAnchorElement>('[data-slot="table-row-link"]');
+        expect(links).toHaveLength(2);
+        expect(links[0]!.getAttribute('href')).toBe('/logs?operationId=1');
+
+        const plain = new MouseEvent('click', { bubbles: true, cancelable: true });
+        act(() => {
+            links[0]!.dispatchEvent(plain);
+        });
+        expect(plain.defaultPrevented).toBe(true);
+        expect(clicks).toBe(1);
+
+        const modified = new MouseEvent('click', { bubbles: true, cancelable: true, metaKey: true });
+        act(() => {
+            links[0]!.dispatchEvent(modified);
+        });
+        expect(modified.defaultPrevented).toBe(false);
+        expect(clicks).toBe(1);
+    });
+
+    it('hands focus from a row link to its row', () => {
+        render(
+            <Table>
+                <TableBody>
+                    <TableRow interactive tabIndex={0} href="/logs?operationId=1">
+                        <TableCell>a</TableCell>
+                    </TableRow>
+                </TableBody>
+            </Table>
+        );
+        act(() => container.querySelector<HTMLAnchorElement>('[data-slot="table-row-link"]')!.focus());
+        expect(document.activeElement).toBe(row());
+    });
+
+    it('renders no link without an href', () => {
+        render(
+            <Table>
+                <TableBody>
+                    <TableRow interactive>
+                        <TableCell>a</TableCell>
+                    </TableRow>
+                </TableBody>
+            </Table>
+        );
+        expect(container.querySelector('[data-slot="table-row-link"]')).toBeNull();
+    });
 });
 
 describe('TableSortButton', () => {

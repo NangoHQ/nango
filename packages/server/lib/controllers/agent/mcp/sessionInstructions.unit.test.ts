@@ -182,6 +182,13 @@ describe('buildSessionInstructions', () => {
         expect(withoutProxy).not.toContain('`body.data`');
     });
 
+    it('tells the agent to get everything it needs in one query instead of reading a result back in parts', () => {
+        const instructions = buildSessionInstructions(session({ metaTools: { ...ALL_META_TOOLS, nangoQueryResult: true } }));
+
+        expect(instructions).toContain('get everything the task needs in one query and return only that, instead of reading the result back in parts.');
+        expect(instructions).not.toContain('To read more of a result');
+    });
+
     it('asks for a goal and intent on nango_query_result only when the session has it', () => {
         const withQuery = buildSessionInstructions(session({ metaTools: { ...ALL_META_TOOLS, nangoQueryResult: true } }));
         const withoutQuery = buildSessionInstructions(session({ metaTools: { ...ALL_META_TOOLS, nangoToolSearch: false } }));
