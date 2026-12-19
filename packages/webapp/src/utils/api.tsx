@@ -1,5 +1,6 @@
 import { toast } from 'sonner';
 
+import { mockLogsResponse } from '../features/metricsMockLogs';
 import { analyticsSessionHeaders } from './analytics';
 import { globalEnv } from './env';
 
@@ -7,6 +8,10 @@ import type { ApiError } from '@nangohq/types';
 
 export async function apiFetch(input: string | URL | Request, init?: RequestInit) {
     const url = new URL(input as string, globalEnv.dashboardApiUrl);
+    const mocked = mockLogsResponse(url, init);
+    if (mocked) {
+        return mocked;
+    }
     return await fetch(url, {
         ...init,
         headers: {

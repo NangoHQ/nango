@@ -8,7 +8,6 @@ import { Button, LinkButton } from '@nangohq/design-system';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useIsDevToolsEnabled } from '@/features/DevToolPanel';
 import { buildScenarioHistogram, useMetricsScenario } from '@/features/metricsScenarios';
-import { MetricsScenarioSwitcher } from '@/features/MetricsScenarioSwitcher';
 import { usePostInsights } from '@/hooks/useLogs';
 import DashboardLayout from '@/layout/DashboardLayout';
 import { useStore } from '@/store';
@@ -49,13 +48,11 @@ export const Homepage: React.FC = () => {
 };
 
 const MetricsLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    const devToolsEnabled = useIsDevToolsEnabled();
     return (
         <DashboardLayout
             width="wide"
             actions={
                 <div className="flex items-center gap-2">
-                    {devToolsEnabled && <MetricsScenarioSwitcher />}
                     <span className="type-text-regular-sm text-text-secondary">Last 14 days · UTC</span>
                 </div>
             }
