@@ -492,7 +492,7 @@ program
     .command('dev')
     .description('Watch tsc files while developing.')
     .action(async function (this: Command) {
-        const { debug, dependencyUpdate } = this.opts();
+        const { debug, dependencyUpdate, interactive } = this.opts<GlobalOptions>();
         const fullPath = process.cwd();
 
         const precheck = await verificationService.ensureZeroYaml({ fullPath, debug });
@@ -505,7 +505,7 @@ program
             return;
         }
 
-        await dev({ fullPath, debug });
+        await dev({ fullPath, debug, interactive });
     });
 
 program
