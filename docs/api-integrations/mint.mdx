@@ -1,0 +1,86 @@
+---
+title: 'Mint'
+sidebarTitle: 'Mint'
+description: 'Integrate your application with the Mint API'
+---
+
+## 🚀 Quickstart
+
+Connect to Mint with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _Mint_.
+    </Step>
+    <Step id="authorize-mint" title="Authorize Mint">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your Mint API key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-mint-api" title="Call the Mint API">
+    Let's make your first request to the Mint API to read the account behind the key. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/v1/me" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/v1/me',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Mint integration guides
+
+- [How do I link my account?](/api-integrations/mint/connect)  
+Create a live API key in Mint Platform to connect your Mint account.
+
+Official docs: [Mint API overview](https://docs.mint.gg/developers/api-overview) and [OpenAPI contract](https://api.mint.gg/openapi.json)
+
+## 🧩 Pre-built syncs & tools for Mint
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/mint/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- Generation is asynchronous. `POST` generation routes such as `/v1/models:generate` and `/v1/modeler:generate` return an operation. Poll `GET /v1/operations/{operationId}` with backoff and honor `Retry-After`. Handle every terminal status, including `partially_succeeded`, `billing_required` and `preview_ready`.
+- Generation, conversion and other derivative routes spend the connected account's Credits. Read `GET /v1/usage` and get a free estimate from `POST /v1/pricing:estimate` before starting paid work. `/v1/modeler:generate` accepts `maxCredits` to cap a single job.
+- Mint creates a request key for normal mutations. Send an `Idempotency-Key` header only if your integration retries an uncertain mutation, and reuse the same key and body for every retry of that request.
+- Download URLs are short-lived. Read files from `GET /v1/assets/{assetType}/{assetId}/artifact-manifest` instead of storing URLs, and persist asset IDs from `operation.resource`.
+- Rate limits are shared across all API keys of one Mint account: 600 authenticated requests per minute and 30 paid-work starts per minute. On `429`, wait for `Retry-After`.
+- Errors use RFC 9457 problem responses. Validation failures list each invalid field in `errors[].path`; fix them instead of retrying unchanged input.
+
+---

@@ -17029,6 +17029,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `mindbody` | Mindbody | API_KEY | [docs](https://nango.dev/docs/api-integrations/mindbody.md) | [connect](https://nango.dev/docs/api-integrations/mindbody/connect.md) |  | productivity |
 | `minerstat` | Minerstat | API_KEY | [docs](https://nango.dev/docs/api-integrations/minerstat.md) | [connect](https://nango.dev/docs/api-integrations/minerstat/connect.md) |  | analytics |
 | `minimax` | MiniMax | API_KEY | [docs](https://nango.dev/docs/api-integrations/minimax.md) | [connect](https://nango.dev/docs/api-integrations/minimax/connect.md) |  | productivity, dev-tools |
+| `mint` | Mint | API_KEY | [docs](https://nango.dev/docs/api-integrations/mint.md) | [connect](https://nango.dev/docs/api-integrations/mint/connect.md) |  | design, gaming |
 | `mip-cloud` | MIP Cloud | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/mip-cloud.md) | [connect](https://nango.dev/docs/api-integrations/mip-cloud/connect.md) |  | accounting |
 | `mip-on-premise` | MIP On Premise | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/mip-on-premise.md) | [connect](https://nango.dev/docs/api-integrations/mip-on-premise/connect.md) |  | accounting |
 | `miro` | Miro | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/miro.md) |  |  | design, productivity |
