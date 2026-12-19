@@ -100,6 +100,14 @@ class MalformedAuthorizationResponseIssuerError extends Error {
     }
 }
 
+/** Params Nango builds for MCP OAuth; extra authorization params can't replace them. */
+const RESERVED_OAUTH_KEYS = new Set(['response_type', 'code_challenge', 'code_challenge_method', 'state', 'redirect_uri', 'scope', 'client_id']);
+/**
+ * The generic MCP flow also keeps the discovered `resource`. `MCP_OAUTH2` templates set `resource` in their
+ * authorization params, so it can't be in RESERVED_OAUTH_KEYS.
+ */
+const RESERVED_MCP_GENERIC_KEYS = new Set([...RESERVED_OAUTH_KEYS, 'resource']);
+
 class OAuthController {
     public async oauthRequest(req: Request, res: Response<any, RequestLocals>, _next: NextFunction) {
         const { account, connectSession } = res.locals;
@@ -351,6 +359,7 @@ class OAuthController {
                     req,
                     res,
                     connectionConfig,
+                    authorizationParams,
                     callbackUrl,
                     environment,
                     logCtx
@@ -1004,9 +1013,8 @@ class OAuthController {
 
             const simpleOAuthClient = new simpleOauth2.AuthorizationCode(oauth2Client.getSimpleOAuth2ClientConfig(config, provider, connectionConfig));
 
-            const reservedOAuthKeys = new Set(['response_type', 'code_challenge', 'code_challenge_method', 'state', 'redirect_uri', 'scope', 'client_id']);
             const providerAuthParams = Object.fromEntries(
-                Object.entries(interpolateObjectValues(provider.authorization_params || {}, connectionConfig)).filter(([key]) => !reservedOAuthKeys.has(key))
+                Object.entries(interpolateObjectValues(provider.authorization_params || {}, connectionConfig)).filter(([key]) => !RESERVED_OAUTH_KEYS.has(key))
             );
             const authParams = {
                 ...providerAuthParams,
@@ -1079,6 +1087,7 @@ class OAuthController {
         req,
         res,
         connectionConfig,
+        authorizationParams,
         callbackUrl,
         environment,
         logCtx
@@ -1089,6 +1098,7 @@ class OAuthController {
         req: Request;
         res: Response;
         connectionConfig: Record<string, string>;
+        authorizationParams: Record<string, string | undefined>;
         callbackUrl: string;
         environment: DBEnvironment;
         logCtx: LogContext;
@@ -1174,6 +1184,18 @@ class OAuthController {
                 ...(resource && { resource })
             });
 
+            const authorizationUrl = new URL(authResult.authorizationUrl.href);
+            for (const [key, value] of Object.entries(authorizationParams)) {
+                if (RESERVED_MCP_GENERIC_KEYS.has(key)) {
+                    continue;
+                }
+                if (value === undefined) {
+                    authorizationUrl.searchParams.delete(key);
+                } else {
+                    authorizationUrl.searchParams.set(key, value);
+                }
+            }
+
             session.connectionConfig = {
                 ...session.connectionConfig,
                 oauth_metadata: JSON.stringify(metadata),
@@ -1186,7 +1208,7 @@ class OAuthController {
             await oAuthSessionService.create(session);
 
             void logCtx.info('Redirecting to authorization URL', {
-                authorizationUrl: authResult.authorizationUrl.href,
+                authorizationUrl: authorizationUrl.href,
                 providerConfigKey,
                 connectionId,
                 scopes: scopes || ''
@@ -1198,7 +1220,7 @@ class OAuthController {
                 httpOnly: true,
                 sameSite: req.secure ? 'none' : 'lax'
             });
-            res.redirect(authResult.authorizationUrl.href);
+            res.redirect(authorizationUrl.href);
         } catch (err) {
             const prettyError = stringifyError(err, { pretty: true });
 
