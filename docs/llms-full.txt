@@ -16849,6 +16849,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `itglue` | IT Glue | API_KEY | [docs](https://nango.dev/docs/api-integrations/itglue.md) | [connect](https://nango.dev/docs/api-integrations/itglue/connect.md) |  | productivity, other |
 | `jamf` | Jamf Pro (Client Credentials) | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/jamf.md) |  |  | other |
 | `jamf-basic` | Jamf Pro (Basic Auth) | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/jamf-basic.md) |  |  | other |
+| `jamframe` | JamFrame | API_KEY | [docs](https://nango.dev/docs/api-integrations/jamframe.md) | [connect](https://nango.dev/docs/api-integrations/jamframe/connect.md) |  | design, marketing |
 | `jamie` | Jamie | API_KEY | [docs](https://nango.dev/docs/api-integrations/jamie.md) | [connect](https://nango.dev/docs/api-integrations/jamie/connect.md) |  | productivity |
 | `jazzhr` | JazzHR | API_KEY | [docs](https://nango.dev/docs/api-integrations/jazzhr.md) | [connect](https://nango.dev/docs/api-integrations/jazzhr/connect.md) |  | hr, ats |
 | `jfrog` | JFrog | API_KEY | [docs](https://nango.dev/docs/api-integrations/jfrog.md) | [connect](https://nango.dev/docs/api-integrations/jfrog/connect.md) |  | dev-tools |
