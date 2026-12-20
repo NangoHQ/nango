@@ -34967,6 +34967,9 @@ orla-mcp:
     authorization_url: https://app.orla.finance/api/oauth/authorize
     token_url: https://app.orla.finance/api/oauth/token
     registration_url: https://app.orla.finance/api/oauth/register
+    default_scopes:
+        - orla.read
+        - orla.write
     authorization_params:
         response_type: code
     token_params:
