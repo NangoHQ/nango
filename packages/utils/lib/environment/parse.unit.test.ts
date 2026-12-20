@@ -840,6 +840,21 @@ describe('parse', () => {
         });
     });
 
+    describe('AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS', () => {
+        it('should default to an empty list', () => {
+            expect(parseEnvs(ENVS, {}).AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS).toStrictEqual([]);
+        });
+
+        it('should split, trim, lowercase and drop empty entries', () => {
+            const res = parseEnvs(ENVS, { AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: ' One.example ,,two.example, ' });
+            expect(res.AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS).toStrictEqual(['one.example', 'two.example']);
+        });
+
+        it.each(['@one.example', 'https://one.example', '*.one.example', 'localhost'])('should reject %s', (value) => {
+            expect(() => parseEnvs(ENVS, { AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: value })).toThrow();
+        });
+    });
+
     describe('WEBHOOK_INGRESS_USE_DISPATCH_QUEUE', () => {
         it('should default to false', () => {
             const res = parseEnvs(ENVS, {});

@@ -4372,6 +4372,19 @@ google-chat:
     - openid
     - profile
 
+# source: https://developers.google.com/workspace/chat/api/guides/configure-mcp-server (Chat MCP server scopes; chat.spaces is only needed for create_conversation with historyOn)
+google-chat-mcp:
+    - https://www.googleapis.com/auth/chat.memberships
+    - https://www.googleapis.com/auth/chat.memberships.readonly
+    - https://www.googleapis.com/auth/chat.messages.create
+    - https://www.googleapis.com/auth/chat.messages.reactions.create
+    - https://www.googleapis.com/auth/chat.messages.readonly
+    - https://www.googleapis.com/auth/chat.spaces
+    - https://www.googleapis.com/auth/chat.spaces.create
+    - https://www.googleapis.com/auth/chat.spaces.readonly
+    - https://www.googleapis.com/auth/chat.users.readstate
+    - https://www.googleapis.com/auth/chat.users.spacesettings
+
 # source: https://developers.google.com/workspace/classroom/guides/auth + https://classroom.googleapis.com/$discovery/rest?version=v1
 google-classroom:
     - https://www.googleapis.com/auth/classroom.addons.student
@@ -4431,6 +4444,12 @@ google-contacts:
     - openid
     - profile
 
+# source: https://developers.google.com/people/v1/configure-mcp-server (People API MCP server scopes)
+google-contacts-mcp:
+    - https://www.googleapis.com/auth/contacts.readonly
+    - https://www.googleapis.com/auth/directory.readonly
+    - https://www.googleapis.com/auth/userinfo.profile
+
 # source: https://accounts.google.com/.well-known/openid-configuration (scopes_supported) + https://developers.google.com/workspace/docs/api/auth
 google-docs:
     - email
@@ -4441,6 +4460,13 @@ google-docs:
     - https://www.googleapis.com/auth/drive.readonly
     - openid
     - profile
+
+# source: https://developers.google.com/workspace/docs/api/guides/configure-mcp-server (Docs MCP server scopes)
+google-docs-mcp:
+    - https://www.googleapis.com/auth/documents
+    - https://www.googleapis.com/auth/documents.readonly
+    - https://www.googleapis.com/auth/drive.file
+    - https://www.googleapis.com/auth/drive.readonly
 
 # source: https://accounts.google.com/.well-known/openid-configuration (scopes_supported) + https://developers.google.com/drive/api/guides/api-specific-auth
 google-drive:
@@ -4460,6 +4486,11 @@ google-drive:
     - https://www.googleapis.com/auth/drive.scripts
     - openid
     - profile
+
+# source: https://developers.google.com/workspace/drive/api/guides/configure-mcp-server (Drive MCP server scopes)
+google-drive-mcp:
+    - https://www.googleapis.com/auth/drive.file
+    - https://www.googleapis.com/auth/drive.readonly
 
 # source: https://accounts.google.com/.well-known/openid-configuration (scopes_supported) + https://developers.google.com/workspace/forms/api/reference/rest/v1/forms/get#authorization-scopes
 google-forms:
@@ -4538,6 +4569,13 @@ google-sheet:
     - https://www.googleapis.com/auth/spreadsheets
     - https://www.googleapis.com/auth/spreadsheets.readonly
 
+# source: https://developers.google.com/workspace/sheets/api/guides/configure-mcp-server (Sheets MCP server scopes)
+google-sheet-mcp:
+    - https://www.googleapis.com/auth/drive.file
+    - https://www.googleapis.com/auth/drive.readonly
+    - https://www.googleapis.com/auth/spreadsheets
+    - https://www.googleapis.com/auth/spreadsheets.readonly
+
 # source: https://developers.google.com/workspace/slides/api/scopes
 google-slides:
     - https://www.googleapis.com/auth/drive
@@ -4546,8 +4584,20 @@ google-slides:
     - https://www.googleapis.com/auth/presentations
     - https://www.googleapis.com/auth/presentations.readonly
 
+# source: https://developers.google.com/workspace/slides/api/guides/configure-mcp-server (Slides MCP server scopes)
+google-slides-mcp:
+    - https://www.googleapis.com/auth/drive.file
+    - https://www.googleapis.com/auth/drive.readonly
+    - https://www.googleapis.com/auth/presentations
+    - https://www.googleapis.com/auth/presentations.readonly
+
 # source: https://developers.google.com/tasks/reference/rest (Tasks API scopes)
 google-tasks:
+    - https://www.googleapis.com/auth/tasks
+    - https://www.googleapis.com/auth/tasks.readonly
+
+# source: https://developers.google.com/workspace/tasks/guides/configure-mcp-server (Tasks MCP server scopes)
+google-tasks-mcp:
     - https://www.googleapis.com/auth/tasks
     - https://www.googleapis.com/auth/tasks.readonly
 

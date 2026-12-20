@@ -302,6 +302,24 @@ const ENVS_SHAPE = z.object({
     NANGO_DASHBOARD_PASSWORD: z.string().optional(),
     LOCAL_NANGO_USER_ID: z.coerce.number().int().nonnegative().optional(),
     AUTH_ALLOW_SIGNUP: z.stringbool().optional().default(true),
+    AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: z
+        .string()
+        .optional()
+        .transform((s, ctx) => {
+            const domains: string[] = [];
+            for (const part of (s ?? '').split(',')) {
+                const domain = part.trim().toLowerCase();
+                if (domain === '') {
+                    continue;
+                }
+                if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(domain)) {
+                    ctx.addIssue(`Invalid domain in AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: ${part.trim()}`);
+                    return z.NEVER;
+                }
+                domains.push(domain);
+            }
+            return domains;
+        }),
     DEFAULT_USER_ROLE: z.enum(roles).optional().default('administrator'),
     AUTH_SHADOW_CACHE_TTL_MS: z.coerce.number().int().positive().optional().default(60_000), // 1 minute
     // In-process cache of the persist auth context (persist internal-secret route).
