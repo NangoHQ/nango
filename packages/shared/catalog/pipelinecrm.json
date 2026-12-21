@@ -11278,7 +11278,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pipelinecrm/syncs/calendar_entries/5cfdbcf59ab1861ef93cb76b3b9098c47ec8954d4ba715f56658b95da31d1d4b.cjs",
+                "ts": "templates-zero/pipelinecrm/syncs/calendar_entries/5cfdbcf59ab1861ef93cb76b3b9098c47ec8954d4ba715f56658b95da31d1d4b.ts"
+            }
         },
         {
             "type": "sync",
@@ -11468,7 +11472,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pipelinecrm/syncs/companies/f445ff2c261c94a4110c26d8894abf5db343e4cc49c14cf047e90512fcf0321e.cjs",
+                "ts": "templates-zero/pipelinecrm/syncs/companies/f445ff2c261c94a4110c26d8894abf5db343e4cc49c14cf047e90512fcf0321e.ts"
+            }
         },
         {
             "type": "sync",
@@ -11570,7 +11578,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pipelinecrm/syncs/deals/e1470c246465a4563ea0459f767c908a5a2400f6b102dcd4d1cad42924012764.cjs",
+                "ts": "templates-zero/pipelinecrm/syncs/deals/e1470c246465a4563ea0459f767c908a5a2400f6b102dcd4d1cad42924012764.ts"
+            }
         },
         {
             "type": "sync",
@@ -11644,7 +11656,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pipelinecrm/syncs/documents/ca858176ed4b32a986799ee3bf5203486eaaf39031fea2fba771b216d5cdb6d0.cjs",
+                "ts": "templates-zero/pipelinecrm/syncs/documents/ca858176ed4b32a986799ee3bf5203486eaaf39031fea2fba771b216d5cdb6d0.ts"
+            }
         },
         {
             "type": "sync",
@@ -11776,7 +11792,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pipelinecrm/syncs/notes/715dd3a0f21bb598b6b672279b96a3f77ec0a5a7bc8d8ba99d6f3252af32474e.cjs",
+                "ts": "templates-zero/pipelinecrm/syncs/notes/715dd3a0f21bb598b6b672279b96a3f77ec0a5a7bc8d8ba99d6f3252af32474e.ts"
+            }
         },
         {
             "type": "sync",
@@ -11851,7 +11871,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pipelinecrm/syncs/people/80cc651081c6a836cc0f434b7968fb563a5aa91c030837f8d18af38a21c65c4c.cjs",
+                "ts": "templates-zero/pipelinecrm/syncs/people/80cc651081c6a836cc0f434b7968fb563a5aa91c030837f8d18af38a21c65c4c.ts"
+            }
         },
         {
             "type": "sync",
@@ -11918,7 +11942,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pipelinecrm/syncs/teams/37142e67ebf243a6367b1630dc57807ad189efa153b4f9309ace893684ba281e.cjs",
+                "ts": "templates-zero/pipelinecrm/syncs/teams/37142e67ebf243a6367b1630dc57807ad189efa153b4f9309ace893684ba281e.ts"
+            }
         },
         {
             "type": "sync",
@@ -12002,7 +12030,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/pipelinecrm/syncs/users/01d1789806553998894d6fa74d40b31c4bf4153cb305b14e13025b3b9ed616f2.cjs",
+                "ts": "templates-zero/pipelinecrm/syncs/users/01d1789806553998894d6fa74d40b31c4bf4153cb305b14e13025b3b9ed616f2.ts"
+            }
         }
     ],
     "onEventScripts": {

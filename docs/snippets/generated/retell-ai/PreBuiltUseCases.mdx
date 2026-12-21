@@ -1,3 +1,128 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-agents` | Make unique agent summaries and their authoritative root environment tags available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-apps` | Make integration App identities, categories, connection health, tenant metadata and CRM field mappings available as records, without credentials. | [Sync](/guides/syncs/sync-functions) |
+| `sync-batch-tests` | Make batch simulation test job statuses and aggregate counts available for a selected response engine. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calls` | Make call history identities, lifecycle, agent references, timing, business analysis, metadata, costs and recording references available as records. This dataset does not include transcripts or live room access tokens. | [Sync](/guides/syncs/sync-functions) |
+| `sync-chats` | Make chat history identities, lifecycle state, agent references, timing, metadata, custom attributes, business analysis and costs available as records. Transcript content is not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make the organization's contacts available as records, including names, do-not-call state, CRM linkage, tags, custom values, contact memory, and conversation activity timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversation-flow-components` | Make shared component identities, linked flows and structured reusable graph definitions available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversation-flows` | Make conversation flow response-engine versions and their structured graph configurations available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-export-requests` | Make export request identities, lifecycle states and available output URLs available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-knowledge-bases` | Make workspace knowledge bases, source metadata, indexing states and refresh settings available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-phone-numbers` | Make workspace phone number identities, types, routing and telephony configuration available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-retell-llms` | Make Retell LLM response-engine identities, versions, publication states and structured configurations available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-test-case-definitions` | Make simulation test definitions for a selected response engine available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-test-runs` | Make simulation runs for a selected batch test job, their outcomes and captured definitions available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-voices` | Make the connection's available voice catalog and preview metadata available as records. | [Sync](/guides/syncs/sync-functions) |
+| `add-community-voice-to-library` | Add an existing community voice from a supported provider to the Retell voice library. | [Tool](/guides/tools/customize-tools) |
+| `add-sources-to-knowledge-base` | Add text, URLs or documents to an existing knowledge base without replacing existing sources. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-phone-calls` | Submit immediate or scheduled outbound calls with per-recipient agent and variable choices. | [Tool](/guides/tools/customize-tools) |
+| `batch-run-test-cases` | Submit up to 1000 simulation definitions for asynchronous execution against one response engine. | [Tool](/guides/tools/customize-tools) |
+| `clone-voice` | Create a cloned library voice from original audio samples. | [Tool](/guides/tools/customize-tools) |
+| `create-agent` | Create a voice agent with an existing response engine, voice and optional transfer/storage settings. | [Tool](/guides/tools/customize-tools) |
+| `create-agent-version` | Create a new draft version of a voice or chat agent from an existing numeric base version. | [Tool](/guides/tools/customize-tools) |
+| `create-app` | Create an App connection to an external system, with optional caller-managed credentials and CRM mapping settings. | [Tool](/guides/tools/customize-tools) |
+| `create-chat` | Create a persistent API chat session with a chat agent and optional version/variables. | [Tool](/guides/tools/customize-tools) |
+| `create-chat-agent` | Create a text-chat agent with an existing engine and optional auto-close/storage settings. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact with phone, names, memory, tags and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `create-conversation-flow` | Create a conversation-flow response engine from a typed graph of conversation and end nodes. | [Tool](/guides/tools/customize-tools) |
+| `create-conversation-flow-component` | Create a reusable shared conversation-flow component from conversation and end nodes. | [Tool](/guides/tools/customize-tools) |
+| `create-knowledge-base` | Create a knowledge base from text, URLs and documents with optional daily refresh and immutable chunk settings. | [Tool](/guides/tools/customize-tools) |
+| `create-phone-call` | Start an outbound phone call with optional agent selection, prompt variables, DNC enforcement and a provider retry key. | [Tool](/guides/tools/customize-tools) |
+| `create-retell-llm` | Create a prompt-based Retell LLM response engine for attachment to agents. | [Tool](/guides/tools/customize-tools) |
+| `create-sms-chat` | Start an outbound SMS conversation and send the initial message generated by a chat agent. | [Tool](/guides/tools/customize-tools) |
+| `create-test-case-definition` | Create a reusable simulation definition with user behavior, metrics, variables and tool mocks. | [Tool](/guides/tools/customize-tools) |
+| `create-web-call` | Create a browser call and return join credentials, transport, ICE servers and token expiry. | [Tool](/guides/tools/customize-tools) |
+| `delete-agent` | Delete an agent and all its versions. | [Tool](/guides/tools/customize-tools) |
+| `delete-agent-version` | Delete a specified version of an agent without requesting deletion of the entire agent. | [Tool](/guides/tools/customize-tools) |
+| `delete-app` | Delete an App connection, optionally even while referenced. A CRM configuration link to the App is cleared. | [Tool](/guides/tools/customize-tools) |
+| `delete-call` | Delete a call and its associated data. | [Tool](/guides/tools/customize-tools) |
+| `delete-chat` | Delete an existing chat rather than merely ending its session. | [Tool](/guides/tools/customize-tools) |
+| `delete-chat-agent` | Delete a chat agent and all its versions. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a Retell contact. CRM-linked contacts cannot be deleted while two-way sync is active. | [Tool](/guides/tools/customize-tools) |
+| `delete-conversation-flow` | Delete a conversation flow and every version, optionally allowing agents to retain broken references. | [Tool](/guides/tools/customize-tools) |
+| `delete-conversation-flow-component` | Delete a shared conversation flow component. Retell creates local copies in all linked conversation flows. | [Tool](/guides/tools/customize-tools) |
+| `delete-knowledge-base` | Delete an existing knowledge base. | [Tool](/guides/tools/customize-tools) |
+| `delete-knowledge-base-source` | Delete one source from a knowledge base and return the knowledge base's resulting processing state. | [Tool](/guides/tools/customize-tools) |
+| `delete-phone-number` | Delete an existing Retell phone number resource. | [Tool](/guides/tools/customize-tools) |
+| `delete-retell-llm` | Delete a Retell LLM response engine and all its versions, optionally despite agent references. | [Tool](/guides/tools/customize-tools) |
+| `delete-test-case-definition` | Delete a stored test case definition. | [Tool](/guides/tools/customize-tools) |
+| `end-chat` | End an ongoing chat so it can no longer generate new responses, without requesting deletion of the chat. | [Tool](/guides/tools/customize-tools) |
+| `generate-agent-playground-completion` | Generate a stateless agent turn from full history and optional tool mocks without persisting conversation state. | [Tool](/guides/tools/customize-tools) |
+| `get-agent` | Get a voice agent's selected version, identity, response engine, voice and interaction settings. | [Tool](/guides/tools/customize-tools) |
+| `get-api-key-info` | Get the organization and non-secret display name associated with the API key used by this connection. | [Tool](/guides/tools/customize-tools) |
+| `get-app` | Get an App connection's provider, health, tenant information, non-secret authentication metadata and CRM mappings. | [Tool](/guides/tools/customize-tools) |
+| `get-app-tool-schema` | Get the next configuration schema for an App tool template using the parameters resolved so far. | [Tool](/guides/tools/customize-tools) |
+| `get-batch-test` | Get one batch test job's state, aggregate results and response-engine reference. | [Tool](/guides/tools/customize-tools) |
+| `get-call` | Get a phone or web call's state, transcript, analysis, recordings and diagnostic references. | [Tool](/guides/tools/customize-tools) |
+| `get-chat` | Get a chat's state, transcript, structured message and tool events, analysis and cost. | [Tool](/guides/tools/customize-tools) |
+| `get-chat-agent` | Get a chat agent version's identity, response-engine reference and operational settings. | [Tool](/guides/tools/customize-tools) |
+| `get-concurrency` | Get the organization's current call concurrency, normal and burst limits, purchased capacity and inbound reservation. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Retrieve a contact using its Retell ID or its phone number. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-analysis-backfill-status` | Get the organization's contact analysis data backfill status and available progress counters. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-import-status` | Read status and progress counts for the organization's current or latest contact import. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-sync-status` | Read the status and progress counts of the organization's provider-side CRM contact synchronization job. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation-flow` | Read a conversation flow's graph, prompts, tools, and model settings at a selected version. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation-flow-component` | Read a shared conversation flow component's graph, tools, and linked flows. | [Tool](/guides/tools/customize-tools) |
+| `get-crm-config` | Read the organization's CRM linkage, custom contact field definitions, tags, contact-memory prompt, and analysis write-back mappings. | [Tool](/guides/tools/customize-tools) |
+| `get-crm-schema` | Read the available contact fields from the linked CRM or a specified CRM App. | [Tool](/guides/tools/customize-tools) |
+| `get-knowledge-base` | Read a knowledge base's processing state, source metadata, chunk settings, and refresh configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-live-call-listening-access` | Issue short-lived subscribe-only media access for listening to an ongoing call from a compatible client. | [Tool](/guides/tools/customize-tools) |
+| `get-phone-number` | Read a phone number's type, agent routing, country restrictions, fallback destination, and non-secret SIP trunk settings. | [Tool](/guides/tools/customize-tools) |
+| `get-retell-llm` | Read a Retell LLM response engine's prompts, model configuration, tools, variables, and publication state. | [Tool](/guides/tools/customize-tools) |
+| `get-test-case-definition` | Read a simulation test case's prompts, response engine, evaluation metrics, dynamic variables, and tool mocks. | [Tool](/guides/tools/customize-tools) |
+| `get-test-run` | Read a test run's current status, explanation, transcript snapshot, and frozen test definition. | [Tool](/guides/tools/customize-tools) |
+| `get-voice` | Read a voice's provider, annotations, avatar, and preview audio URL. | [Tool](/guides/tools/customize-tools) |
+| `import-contacts` | Submit CSV contacts for asynchronous creation and phone-matched updates with explicit mappings and optional tags. | [Tool](/guides/tools/customize-tools) |
+| `import-phone-number` | Register an existing custom-telephony number and SIP trunk with Retell, optionally assigning weighted inbound and outbound voice agents and country restrictions. | [Tool](/guides/tools/customize-tools) |
+| `list-agent-mcp-tools` | List the tools exposed by a configured MCP server for an agent version, optionally within a component. | [Tool](/guides/tools/customize-tools) |
+| `list-agent-versions` | Return one page of stored versions for a voice or chat agent. | [Tool](/guides/tools/customize-tools) |
+| `list-agents` | Return one page of unique voice and chat agents, optionally filtered by name/ID text, channel, or transfer-agent role. | [Tool](/guides/tools/customize-tools) |
+| `list-app-usages` | Return one page of agents and knowledge bases referencing an integration App. | [Tool](/guides/tools/customize-tools) |
+| `list-apps` | Return one page of the organization's integration Apps, including connection health and non-secret configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-batch-tests` | Return one page of batch simulation test jobs for an LLM or conversation-flow response engine. | [Tool](/guides/tools/customize-tools) |
+| `list-calls` | Return one page of call records with optional business, lifecycle, performance, and analysis filters. | [Tool](/guides/tools/customize-tools) |
+| `list-chats` | Return one page of chat history records without transcripts, optionally filtered by lifecycle, agents, phone numbers, business attributes, or analysis. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-conversations` | Return one page of a contact's calls and chats merged into a most-recent-first conversation timeline. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | Return one page of contacts, optionally narrowed by text, contact attributes, tags, or custom fields. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-flow-components` | List one page of shared conversation flow components and their reusable flow definitions. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-flows` | List one page of conversation flow response engines with their structured graph configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-export-requests` | List one page of call and chat export requests, processing states and available download URLs. | [Tool](/guides/tools/customize-tools) |
+| `list-knowledge-bases` | List the workspace's knowledge bases, indexing states, source references and chunking settings. | [Tool](/guides/tools/customize-tools) |
+| `list-phone-numbers` | List one page of workspace phone numbers, routing assignments and telephony settings. | [Tool](/guides/tools/customize-tools) |
+| `list-retell-llms` | List one page of Retell LLM response engines, versions, publication states and structured configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-test-case-definitions` | List one page of simulation test case definitions for a Retell LLM or conversation flow. | [Tool](/guides/tools/customize-tools) |
+| `list-test-runs` | List one page of simulation runs belonging to a batch test job, including outcomes and captured test definitions. | [Tool](/guides/tools/customize-tools) |
+| `list-voices` | List all voices available to the connection, including voice providers, annotations and preview URLs. | [Tool](/guides/tools/customize-tools) |
+| `publish-agent-version` | Publish an existing draft version in place, optionally recording a title and description. | [Tool](/guides/tools/customize-tools) |
+| `purchase-phone-number` | Purchase a US or Canadian number with optional weighted voice-agent routing and country restrictions. | [Tool](/guides/tools/customize-tools) |
+| `register-phone-call` | Register a new call with an agent for custom telephony, returning the issued call identity rather than dialing a destination. | [Tool](/guides/tools/customize-tools) |
+| `repair-agent` | Repair a voice or chat agent draft by removing references to deleted workspace resources and remapping inaccessible voices. | [Tool](/guides/tools/customize-tools) |
+| `rerun-call-analysis` | Request another charged post-call analysis for a specific call and return the analysis state supplied by Retell. | [Tool](/guides/tools/customize-tools) |
+| `rerun-chat-analysis` | Request another charged post-chat analysis for a specific chat and return the analysis supplied by Retell. | [Tool](/guides/tools/customize-tools) |
+| `run-test-case` | Submit one simulation definition for asynchronous execution against a selected response engine. | [Tool](/guides/tools/customize-tools) |
+| `search-community-voices` | Find community voices by name, description or provider voice ID, optionally within one supported voice provider. | [Tool](/guides/tools/customize-tools) |
+| `send-chat-message` | Submit a user message to an ongoing API chat and return newly generated agent messages and tool events. | [Tool](/guides/tools/customize-tools) |
+| `start-contact-analysis-backfill` | Submit historical recomputation of mapped contact fields or contact memory from phone calls and SMS chats. | [Tool](/guides/tools/customize-tools) |
+| `start-contact-sync` | Start the organization's linked CRM contact sync immediately and return its current job status without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `stop-call` | Stop an ongoing call without deleting its call-history identity. | [Tool](/guides/tools/customize-tools) |
+| `take-over-live-call` | Stop AI responses and allow an already joined live-listen participant to speak directly to the caller. | [Tool](/guides/tools/customize-tools) |
+| `test-app-auth` | Probe an integration App's stored credentials and record the outcome in its connection status. | [Tool](/guides/tools/customize-tools) |
+| `update-agent` | Partially update a voice agent draft's identity, response engine, voice, interaction behavior, privacy and contact-memory settings. | [Tool](/guides/tools/customize-tools) |
+| `update-app` | Partially update an integration App's name, tenant settings, caller-managed credentials or CRM mappings. | [Tool](/guides/tools/customize-tools) |
+| `update-call` | Update a call's stored business metadata, defined custom attributes or sensitive-data storage restriction. | [Tool](/guides/tools/customize-tools) |
+| `update-chat` | Update stored chat metadata, defined custom attributes, storage restrictions or dynamic-variable overrides. | [Tool](/guides/tools/customize-tools) |
+| `update-chat-agent` | Partially update a chat agent draft's response engine, reference metadata, conversation closure, privacy, analysis and contact-memory settings. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially update an existing contact's name, calling preference, shared memory, assigned tags, or custom field values. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation-flow` | Modify a conversation flow's graph, prompts, model settings, retrieval settings, tools, embedded components, or canvas annotations at a selected version. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation-flow-component` | Update a reusable shared conversation flow component's name, graph, tools, MCP connections, or canvas annotations. The result identifies flows linked to the shared component when Retell supplies them. | [Tool](/guides/tools/customize-tools) |
+| `update-crm-config` | Update organization-wide CRM linkage, custom contact fields, tags, analysis mappings, column order, or the shared contact-memory rewrite prompt. Linking or unlinking a CRM changes the organization's CRM synchronization behavior. | [Tool](/guides/tools/customize-tools) |
+| `update-live-call` | Change runtime call variables, replace metadata, tighten storage policy, inject context, or request a new response on an ongoing call. Metadata and storage changes also persist to the call record. | [Tool](/guides/tools/customize-tools) |
+| `update-phone-number` | Update a phone number's label, weighted voice/SMS agent routing, country restrictions, fallback destination, or outbound SIP trunk settings. SIP codec preferences apply only to custom numbers. | [Tool](/guides/tools/customize-tools) |
+| `update-retell-llm` | Update an existing Retell LLM response engine's prompts, model configuration, retrieval, default variables, tools, MCP connections, or legacy state program. | [Tool](/guides/tools/customize-tools) |
+| `update-test-case-definition` | Modify a simulation test case's prompt, response engine, evaluation metrics, variables, simulator model, or structured tool mocks without executing the simulation. | [Tool](/guides/tools/customize-tools) |
+| `upload-asset` | Upload an image or audio asset, including custom hold music. | [Tool](/guides/tools/customize-tools) |
+| `upload-contact-import-file` | Privately upload a CSV contact file and return the upload ID needed to create a contact import. Uploading alone does not import or modify contacts. | [Tool](/guides/tools/customize-tools) |

@@ -1247,7 +1247,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/avalara/syncs/transactions/c4e73b65ff088a81591a159f6757aee16d16cf9ebfba7a2c4fb386f6bd8776ec.cjs",
+                "ts": "templates-zero/avalara/syncs/transactions/c4e73b65ff088a81591a159f6757aee16d16cf9ebfba7a2c4fb386f6bd8776ec.ts"
+            }
         }
     ],
     "onEventScripts": {

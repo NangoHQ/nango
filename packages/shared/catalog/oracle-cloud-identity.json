@@ -75,7 +75,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oracle-cloud-identity/syncs/sync-app-roles/e9ebe4a645ac97a28532993aac4461dca2867ee6fd1be3d59810a2b00186ae8f.cjs",
+                "ts": "templates-zero/oracle-cloud-identity/syncs/sync-app-roles/e9ebe4a645ac97a28532993aac4461dca2867ee6fd1be3d59810a2b00186ae8f.ts"
+            }
         },
         {
             "type": "sync",
@@ -145,7 +149,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oracle-cloud-identity/syncs/sync-apps/30edcd82b784b4caf1c2697f861c16ee22b9d04948d77871e44c9d8194db4d8c.cjs",
+                "ts": "templates-zero/oracle-cloud-identity/syncs/sync-apps/30edcd82b784b4caf1c2697f861c16ee22b9d04948d77871e44c9d8194db4d8c.ts"
+            }
         },
         {
             "type": "sync",
@@ -281,7 +289,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oracle-cloud-identity/syncs/sync-devices/43bb558c53e024d3fe1776221e3b2f5e7a93e98b7588f96a9c75633617a4fc3b.cjs",
+                "ts": "templates-zero/oracle-cloud-identity/syncs/sync-devices/43bb558c53e024d3fe1776221e3b2f5e7a93e98b7588f96a9c75633617a4fc3b.ts"
+            }
         },
         {
             "type": "sync",
@@ -335,7 +347,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oracle-cloud-identity/syncs/sync-dynamic-resource-groups/d9b835b8574b38808bef83f6210942b9c229459bdd644eab23079942d81c9bab.cjs",
+                "ts": "templates-zero/oracle-cloud-identity/syncs/sync-dynamic-resource-groups/d9b835b8574b38808bef83f6210942b9c229459bdd644eab23079942d81c9bab.ts"
+            }
         },
         {
             "type": "sync",
@@ -422,7 +438,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oracle-cloud-identity/syncs/sync-grants/7cbe818da3524b5b5c9f1df330d277f1f82e55dc701b0b7dd9e9c6919e3fb7d7.cjs",
+                "ts": "templates-zero/oracle-cloud-identity/syncs/sync-grants/7cbe818da3524b5b5c9f1df330d277f1f82e55dc701b0b7dd9e9c6919e3fb7d7.ts"
+            }
         },
         {
             "type": "sync",
@@ -488,7 +508,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oracle-cloud-identity/syncs/sync-groups/aaf6709bf6fd581026725d94f22ee9d8daf6331ad5214b129e175d92f1388404.cjs",
+                "ts": "templates-zero/oracle-cloud-identity/syncs/sync-groups/aaf6709bf6fd581026725d94f22ee9d8daf6331ad5214b129e175d92f1388404.ts"
+            }
         },
         {
             "type": "sync",
@@ -604,7 +628,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/oracle-cloud-identity/syncs/sync-users/d0ef07168091f862e4cdd849c6f3419a96779d705cafb21639f9f179f17c2c30.cjs",
+                "ts": "templates-zero/oracle-cloud-identity/syncs/sync-users/d0ef07168091f862e4cdd849c6f3419a96779d705cafb21639f9f179f17c2c30.ts"
+            }
         }
     ],
     "onEventScripts": {

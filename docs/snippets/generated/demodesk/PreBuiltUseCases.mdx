@@ -1,3 +1,44 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-groups` | Make readable company groups and their membership visibility and recording-access settings available as records. Personal groups are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `sync-meeting-types` | Make the connected user's meeting types, also called demo templates, available as records for booking-page and scheduling integrations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-meetings` | Make meetings visible to the connected user available with lifecycle state, scheduling information, host and meeting-type references, and recording tokens. Requires a seat with access to the meeting dashboard. | [Sync](/guides/syncs/sync-functions) |
+| `sync-recordings` | Make recordings visible to the connected user available with media status, processing state, visibility policy, scheduling references, and stored CRM links. Private only-me recordings remain subject to owner access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make active users visible to the connection available as a replicated dataset, including profile, permission level, language and time-zone fields. | [Sync](/guides/syncs/sync-functions) |
+| `add-group-member` | Add a company user, including a newly invited user, to a restricted group. Requires a company administrator or a manager belonging to the group. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-recording-transcripts` | Get transcripts for 1–100 distinct recording tokens in one native batch request, optionally translated, preserving each recording's readiness state. | [Tool](/guides/tools/customize-tools) |
+| `cancel-meeting` | Cancel a scheduled meeting before it has started, rather than deleting its record. | [Tool](/guides/tools/customize-tools) |
+| `create-account` | Create a whitelabel customer account and return its company administrator API key. Requires the partnership master key on the connection. | [Tool](/guides/tools/customize-tools) |
+| `create-company` | Create a company with its name, country, and timezone using a company administrator connection. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a restricted or shared company group and configure additional recording visibility. Requires a company administrator. | [Tool](/guides/tools/customize-tools) |
+| `create-meeting` | Schedule a meeting directly for a host using an authenticated connection, with a name, start instant, timezone, duration, and optional shared URLs and phone settings. | [Tool](/guides/tools/customize-tools) |
+| `create-meeting-booking` | Book a customer meeting on a public booking page with a selected advisor and local start time. Return the confirmed meeting link. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a user in the connected administrator's company, optionally setting scheduling availability, position and permission level. Returns the new user's API key as sensitive credential material. | [Tool](/guides/tools/customize-tools) |
+| `create-user-authentication-token` | Request a whitelabel login token for the user represented by the connection's user API key. Returns sensitive authentication material, not a completed browser login. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Permanently delete a company group, remove its memberships, and move its meeting types and templates to General. Requires a company administrator or a manager belonging to the group. | [Tool](/guides/tools/customize-tools) |
+| `delete-meeting` | Delete a meeting record by its internal identifier. Recovery, calendar effects, and recording effects are not documented; do not assume deletion is reversible. | [Tool](/guides/tools/customize-tools) |
+| `delete-recording` | Permanently delete a recording and schedule erasure of its media and transcript, removing derived AI artifacts. Scorecards remain but lose their recording link. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Delete an identified user using an authorized administrator or user connection. Recovery and effects on associated meetings and recordings are not documented. | [Tool](/guides/tools/customize-tools) |
+| `get-company-settings` | Get the company's transcription vocabulary. Requires a company administrator. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the profile, company permission level and group memberships of the user represented by the connection. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user-settings` | Get the connected user's recording, transcription, email, language and time-zone preferences. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get one readable company group and its recording-access settings. | [Tool](/guides/tools/customize-tools) |
+| `get-meeting` | Get meeting details using its public meeting token, including lifecycle state, scheduling information, and participants. | [Tool](/guides/tools/customize-tools) |
+| `get-recording` | Get a recording's metadata, host, participants, groups, CRM references, and derived statistics by public recording token. | [Tool](/guides/tools/customize-tools) |
+| `get-recording-transcript` | Get a recording's transcript in structured or plain-text form, optionally translated into a requested language. Report processing or empty states without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `list-booking-slots` | List available slots for a meeting type over a local-time range in an explicit timezone. No authentication is required. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of readable company groups, optionally matching part of a group name. | [Tool](/guides/tools/customize-tools) |
+| `list-meeting-types` | List meeting types, also called demo templates, available to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-meetings` | List one page of visible meetings with optional schedule, team, name, date, group, recording, and meeting-type filters. | [Tool](/guides/tools/customize-tools) |
+| `list-recording-scorecards` | List non-deleted scorecards associated with a recording, including questions, scoring criteria, weights, comments, and native timestamp references. | [Tool](/guides/tools/customize-tools) |
+| `list-recording-summaries` | List generated summaries associated with a recording, including ordinary content, optional HTML, prompt metadata, language, and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `list-recordings` | List one page of visible recordings with optional processing, host, meeting, date, and advanced property filters. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of active users visible to the connection, optionally matching a partial name or email. | [Tool](/guides/tools/customize-tools) |
+| `remove-group-member` | Remove a user from a restricted company group and its meeting types, including blocked users during offboarding. | [Tool](/guides/tools/customize-tools) |
+| `update-company-settings` | Replace the company's transcription vocabulary for future transcripts. Requires a company administrator. | [Tool](/guides/tools/customize-tools) |
+| `update-current-user-settings` | Partially update the connected user's recording, transcription, email, language and time-zone preferences. Recording-rule changes also reset recording choices for individual upcoming meetings. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Partially update group settings. Managers who belong to the group may rename it; visibility and recording-access changes require a company administrator. | [Tool](/guides/tools/customize-tools) |
+| `update-meeting` | Partially update a scheduled meeting's display name without replacing its other properties. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially update a user's profile, scheduling availability, business position or permission level. Administrator authority may be required for changes to other users or privileges. | [Tool](/guides/tools/customize-tools) |

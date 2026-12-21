@@ -2911,7 +2911,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/mixpanel/syncs/annotations/4278cca8e1521494dd05132d1f7152a9cff4a9f451b2c9bd77229a3c0c863c18.cjs",
+                "ts": "templates-zero/mixpanel/syncs/annotations/4278cca8e1521494dd05132d1f7152a9cff4a9f451b2c9bd77229a3c0c863c18.ts"
+            }
         },
         {
             "type": "sync",
@@ -2982,7 +2986,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/mixpanel/syncs/events/71a785a6dbcfd5bc0b45242b4a3c2ba7328f4480129c8249e5b687936b8690e6.cjs",
+                "ts": "templates-zero/mixpanel/syncs/events/71a785a6dbcfd5bc0b45242b4a3c2ba7328f4480129c8249e5b687936b8690e6.ts"
+            }
         },
         {
             "type": "sync",
@@ -3034,7 +3042,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mixpanel/syncs/lexicon-schemas/dd5ba56d933db2567ff6cbbcc532267c3d3c84e638b80e325035866807e678f8.cjs",
+                "ts": "templates-zero/mixpanel/syncs/lexicon-schemas/dd5ba56d933db2567ff6cbbcc532267c3d3c84e638b80e325035866807e678f8.ts"
+            }
         },
         {
             "type": "sync",
@@ -3091,7 +3103,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mixpanel/syncs/lookup-tables/d9636b77efe44667f26163ac116c19d24c2fcaac4f6b18b443e74b40464a3006.cjs",
+                "ts": "templates-zero/mixpanel/syncs/lookup-tables/d9636b77efe44667f26163ac116c19d24c2fcaac4f6b18b443e74b40464a3006.ts"
+            }
         },
         {
             "type": "sync",
@@ -3171,7 +3187,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/mixpanel/syncs/project-service-accounts/c291ecb36002a0741632c5159ce5bd0578516f50fd834f67f3db8d53f7788029.cjs",
+                "ts": "templates-zero/mixpanel/syncs/project-service-accounts/c291ecb36002a0741632c5159ce5bd0578516f50fd834f67f3db8d53f7788029.ts"
+            }
         }
     ],
     "onEventScripts": {

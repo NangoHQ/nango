@@ -1,0 +1,41 @@
+---
+title: 'LinkTwin - How do I link my account?'
+sidebarTitle: 'LinkTwin'
+---
+
+## Overview
+
+To authenticate with LinkTwin, you need:
+
+1. **API Key** — a LinkTwin API key.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A LinkTwin account. If you don't have one, you can [create a free account](https://linktw.in/user/register): API access comes on every plan, including Free.
+
+### Step 1: Create an API key
+
+1. [Sign in](https://linktw.in/user/login) to LinkTwin.
+2. In the left sidebar, open **Tools & Integrations** -> **Webhooks** ([direct link](https://linktw.in/user/tools/webhooks#api-keys)), scroll to the **API keys** section and click **New API key**.
+
+<img src="/api-integrations/linktwin/api_keys_section.png" alt="LinkTwin API keys section with the New API key button highlighted"/>
+
+3. Enter a name for the key and choose its **Access**: **Read only** allows only GET requests, so choose **Full access** if your integration needs to create or change links. Then click **Create key**.
+
+<img src="/api-integrations/linktwin/create_api_key_dialog.png" alt="LinkTwin New API key dialog with a name entered, Read only access selected and the Create key button highlighted"/>
+
+4. Click **Copy** to copy the key before you click **Done**.
+
+<img src="/api-integrations/linktwin/api_key_created.png" alt="LinkTwin dialog showing the new API key with the Copy button highlighted"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with LinkTwin.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/linktwin/form.png" alt="LinkTwin connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to LinkTwin.

@@ -1,3 +1,123 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-activity-logs` | Make subscription audit entries available as a dataset with actor, entity, source, outcome and decoded context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-billing-attempts` | Make renewal billing attempt records available, covering processed, skipped, failed, and queued renewals. Initial checkout orders are not billing attempts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customer-retention-activities` | Make cancellation and pause retention activity records available with customer context, actions, reasons, discount descriptions, and structured offer metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customers` | Make subscription customer summaries available as a dataset with identity, contact information, subscription counts, lifetime value and next order time. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-swaps` | Make the shop's product swap automation configurations available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-quick-checkout-links` | Make the shop's quick checkout links available as identifiable records with usable checkout URLs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-selling-plans` | Make the store's flat selling plan catalog available with parent group references and delivery and billing cadence. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscription-groups` | Make subscription group identities, plan references, and product eligibility assignments available as a replicated catalog. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscription-order-one-time-products` | Make the stored billing-attempt-associated one-time product records for a configured subscription contract available as a dataset. These legacy records do not guarantee inclusion in generated orders. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscriptions` | Make subscription lifecycle, customer, frequency, billing and cancellation records available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `add-customer-payment-profile` | Associate an external gateway payment profile with a Shopify customer for subscription billing. | [Tool](/guides/tools/customize-tools) |
+| `add-product-to-subscription` | Add a recurring or next-order-only product to an existing subscription, using normal pricing or an explicit custom price override. | [Tool](/guides/tools/customize-tools) |
+| `add-product-to-subscription-group` | Enable subscription eligibility for one Shopify product or one specific variant in an existing group, preserving existing assignments. | [Tool](/guides/tools/customize-tools) |
+| `add-subscription-discount-code` | Apply an existing Shopify discount code to future orders of a subscription. | [Tool](/guides/tools/customize-tools) |
+| `add-subscription-one-time-product` | Add a non-recurring product variant to a subscription's next order using the current product-mix operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-products-to-subscription` | Add multiple recurring products to one subscription using native sequential batch processing and standard pricing. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-products-to-subscription-group` | Add multiple Shopify products or variants to a group's existing eligibility assignments in one synchronous operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-products-to-subscription-group-asynchronously` | Submit a background job to add multiple products or variants to a subscription group. The tool completes on submission, not assignment completion. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-products-from-all-subscription-groups` | Remove selected Shopify products or variants from every subscription group's eligibility assignments in the store. Existing active subscriptions are unaffected; failures can leave some groups changed. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-products-from-subscription` | Remove an ordered set of product lines from one subscription. Processing stops at the first failure and earlier removals persist. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-products-from-subscription-group` | Remove selected product and variant associations, a collection's products, or all eligibility assignments from one subscription group. Existing active subscriptions are unaffected. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-bundle-product-associations` | Submit association additions and removals for up to 10 active bundles in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-line-item-attributes-across-subscriptions` | Replace line-item attributes across up to 25 explicitly selected subscription contracts. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-products-in-subscription` | Replace multiple recurring variants and optionally add or remove one-time variants within one subscription contract. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-subscription-billing-intervals` | Submit a background billing interval change for selected subscriptions or all shop subscriptions; acceptance is not completion. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-subscription-delivery-methods` | Submit a delivery-method change for selected subscriptions or all shop subscriptions, using a Shopify option or custom title/code. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-subscription-delivery-prices` | Submit a common numeric delivery-price change across selected subscriptions or all shop subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-subscription-line-item-attributes` | Replace custom attribute lists for up to 25 line items in one subscription contract using the native multiple-line operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-subscription-products` | Submit old-to-new variant replacement across selected subscriptions or all matching active shop subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `cancel-subscription` | Cancel a subscription immediately, ending future billing and delivery cycles and cancelling pending scheduled orders. | [Tool](/guides/tools/customize-tools) |
+| `copy-subscription` | Create a new subscription from selected source lines while retaining those lines in the original contract. | [Tool](/guides/tools/customize-tools) |
+| `create-build-a-box-bundle` | Create a Build-A-Box bundle with product-selection, subscription, inventory, and storefront options. | [Tool](/guides/tools/customize-tools) |
+| `create-bundle-discount-code` | Generate a Shopify discount code for a bundle checkout using the bundle token and cart selection. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-portal-link` | Generate a temporary password-free customer subscription portal access link by customer ID or email. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-portal-token` | Generate a time-limited customer portal authentication token by customer ID or email. | [Tool](/guides/tools/customize-tools) |
+| `create-delivery-profile` | Create a subscription delivery profile with zones, location assignments, fixed or carrier rates and optional price or weight conditions. | [Tool](/guides/tools/customize-tools) |
+| `create-product-swap` | Create an automation that replaces subscription products on specified billing cycles. | [Tool](/guides/tools/customize-tools) |
+| `create-subscription` | Create a Shopify subscription contract with products, billing and delivery schedules, address, payment policy, and optional custom cycle pricing. | [Tool](/guides/tools/customize-tools) |
+| `create-subscription-discount` | Create and apply a custom percentage, fixed-amount or price-override discount to future subscription orders. | [Tool](/guides/tools/customize-tools) |
+| `create-subscription-group` | Create a subscription group containing selling plans with configurable cadence, discount tiers, trials, membership restrictions and delivery dates. Optionally assign products, a collection, or the active store catalog. | [Tool](/guides/tools/customize-tools) |
+| `delete-build-a-box-bundle` | Permanently delete a Build-A-Box bundle configuration. It cannot be recovered, and the provider can block deletion when subscriptions are associated with it. | [Tool](/guides/tools/customize-tools) |
+| `delete-product-swap` | Permanently remove a swap automation without reversing swaps already performed. | [Tool](/guides/tools/customize-tools) |
+| `get-build-a-box-bundle` | Get the administrative configuration of a Build-A-Box bundle by its Appstle identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-build-a-box-bundle-by-handle` | Get a storefront bundle's configuration, product catalog, and associated subscription plan information using its human-readable handle. | [Tool](/guides/tools/customize-tools) |
+| `get-bundle-settings` | Get a subscription bundle builder settings record, including interface labels, colors, HTML, redirects, and product-display controls. | [Tool](/guides/tools/customize-tools) |
+| `get-cancellation-settings` | Read cancellation, pause and retention configuration, optionally in a requested language. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Get the profile of a known subscription customer. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-portal-css` | Read custom CSS for subscription and bundling interfaces. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-portal-settings` | Read the portal settings record, including feature flags, labels, numeric configuration and decoded customization. | [Tool](/guides/tools/customize-tools) |
+| `get-product-swap` | Get a product swap rule, including decoded variant mappings and trigger settings. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription` | Get a subscription contract's current status, line items, discounts, and billing and delivery policies. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription-analytics` | Get lifetime successful-order counts and revenue metrics for one subscription contract. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription-current-cycle` | Get the current billing cycle number used to track subscription progress. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription-group` | Get a subscription group's selling plans and product eligibility assignments. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription-group-product-addition-status` | Check the shop's background product-addition status and whether it belongs to the requested subscription group. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription-latest-fulfillments` | Get the fulfillment-order information returned for a subscription's latest successful order, falling back to the origin order. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription-product-swap-preview` | Preview the projected variants for the next ten billing cycles of a subscription contract. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription-source-data` | Get the unprocessed Shopify contract object for debugging synchronization or accessing fields outside normalized contract tools. | [Tool](/guides/tools/customize-tools) |
+| `list-activity-logs` | List one page of subscription activity logs with optional affected-entity, event, source and outcome filters. | [Tool](/guides/tools/customize-tools) |
+| `list-billing-attempts-report` | Return one page of renewal billing attempts with associated contract and customer context, filtered by billing status and optional time and retry criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-payment-methods` | Read masked Shopify customer payment instruments, optionally including revoked methods. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-retention-activities` | List one filtered page of cancellation and pause retention activities, including actions, reasons, discounts, and primary/fallback offer context. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-subscription-history` | List one provider page of a customer's active and historical subscription contracts. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-subscription-ids` | List valid customer contract IDs, including retained inactive subscriptions but excluding hidden and hard-deleted records. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-subscriptions` | Read detailed valid customer subscription records, including lifecycle, billing, delivery frequency and decoded contract content. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | List one page of customers with subscriptions, optionally filtered by name, exact email or multiple active subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `list-past-billing-attempts` | List one page of processed renewal billing attempts, including successful, failed, and skipped renewals. Initial checkout orders and queued renewals are excluded. | [Tool](/guides/tools/customize-tools) |
+| `list-product-swaps` | List configured product swap automations for the connected shop. | [Tool](/guides/tools/customize-tools) |
+| `list-quick-checkout-links` | Browse one page of the shop's quick checkout links. | [Tool](/guides/tools/customize-tools) |
+| `list-selling-plan-billing-intervals` | List the configured billing and delivery frequency options for specified selling plans. | [Tool](/guides/tools/customize-tools) |
+| `list-selling-plans` | List the store's selling plans as a flat catalog with their parent groups, delivery cadence and primary discount tier. | [Tool](/guides/tools/customize-tools) |
+| `list-subscription-delivery-options` | List delivery profiles, legacy methods and current eligible market quotes for a subscription contract. | [Tool](/guides/tools/customize-tools) |
+| `list-subscription-groups` | List subscription groups in the connected store, with their plan identities and product eligibility. | [Tool](/guides/tools/customize-tools) |
+| `list-subscription-order-one-time-products` | List all stored billing-attempt-associated one-time product records for one subscription contract. | [Tool](/guides/tools/customize-tools) |
+| `list-subscriptions` | Browse one page of subscription contracts using customer, order, product, lifecycle and date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-upcoming-billing-attempts` | List the upcoming queued renewals for a subscription contract or customer, earliest billing date first. | [Tool](/guides/tools/customize-tools) |
+| `list-upcoming-subscription-order-one-time-products` | List stored one-time product records associated with a subscription's earliest queued billing attempt. | [Tool](/guides/tools/customize-tools) |
+| `move-subscription-lines-to-new-subscription` | Move selected lines from an existing subscription into a new contract that inherits its settings. | [Tool](/guides/tools/customize-tools) |
+| `remove-product-from-subscription` | Remove a product line from future subscription orders, with explicit control over line-specific discount cleanup. | [Tool](/guides/tools/customize-tools) |
+| `remove-product-from-subscription-group` | Remove one product or variant eligibility association from a group without changing existing subscriptions or deleting catalog products. | [Tool](/guides/tools/customize-tools) |
+| `remove-subscription-discount` | Remove one contract discount from future subscription pricing without changing existing orders. | [Tool](/guides/tools/customize-tools) |
+| `remove-subscription-one-time-product` | Remove an unfulfilled one-time variant from a subscription's current product mix. | [Tool](/guides/tools/customize-tools) |
+| `remove-subscription-order-one-time-product` | Permanently remove a stored one-time product selection from a specific unprocessed billing attempt. | [Tool](/guides/tools/customize-tools) |
+| `restore-billing-attempt` | Return a skipped renewal to QUEUED so it will process on its scheduled billing date. | [Tool](/guides/tools/customize-tools) |
+| `send-customer-portal-magic-link` | Send a shop-templated portal-access email to an existing subscription customer. | [Tool](/guides/tools/customize-tools) |
+| `send-immediate-billing-request` | Request immediate processing of a renewal, bypassing its scheduled date. This can charge the customer's payment method and create a Shopify order; the result is an acknowledgement, not a payment outcome. | [Tool](/guides/tools/customize-tools) |
+| `send-subscription-payment-method-update-email` | Request Shopify's secure payment-method update email for the subscription customer. | [Tool](/guides/tools/customize-tools) |
+| `sync-customer-from-shopify` | Refresh one customer's Appstle subscription information from current Shopify data. | [Tool](/guides/tools/customize-tools) |
+| `update-billing-attempt` | Partially modify the date, note, retry flag, or order attributes of a queued billing attempt belonging to the connected shop. | [Tool](/guides/tools/customize-tools) |
+| `update-billing-attempt-order-note` | Replace the customer note on a queued renewal so it is included in the Shopify order when created. | [Tool](/guides/tools/customize-tools) |
+| `update-billing-attempt-schedule` | Move a queued renewal's scheduled billing instant, optionally shifting all future orders by the same offset. | [Tool](/guides/tools/customize-tools) |
+| `update-billing-attempt-to-skipped` | Skip a selected queued renewal without cancelling its subscription or affecting future orders. | [Tool](/guides/tools/customize-tools) |
+| `update-build-a-box-bundle` | Partially modify a Build-A-Box bundle's selection rules, visibility flag, inventory options, or storefront presentation while preserving its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-bundle-product-associations` | Add and remove child product and variant associations for source products in one active bundle. | [Tool](/guides/tools/customize-tools) |
+| `update-next-billing-attempt-to-skipped` | Find and skip the earliest queued renewal for a subscription contract without requiring its billing attempt id. | [Tool](/guides/tools/customize-tools) |
+| `update-product-swap` | Partially modify an existing swap rule while preserving unspecified settings. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-attributes` | Merge selected custom attributes into a subscription or replace its entire custom-attribute list. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-billing-date` | Change the next billing instant, optionally shifting future queued orders, and send the provider's confirmation email. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-billing-interval` | Change billing frequency, with provider-managed repricing, selling-plan matching, scheduling and potentially delivery-frequency changes. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-bundle-products` | Replace selected child variants within a fixed-price Build-a-Box parent line of a subscription. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-delivery-address` | Replace a subscription's delivery address configuration, including shipping, local delivery, or pickup selection. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-delivery-interval` | Change the calendar delivery interval used to schedule a subscription's future deliveries. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-delivery-method` | Select an eligible Shopify delivery option or customize the display/code of a subscription's existing delivery method. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-delivery-price` | Set the fixed delivery price for future subscription orders in the shop's base currency. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-delivery-price-override` | Enable preservation of the current custom delivery price or restore automatic Shopify shipping-price synchronization. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-frequency` | Change subscription frequency using a strict compatible option or the explicitly selected legacy selling-plan behavior. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-group` | Partially modify a group's name and existing selling plans, including discounts, trials, member restrictions, billing cadence, and delivery anchors. Selling plans cannot be added or removed by this task. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-line-item` | Partially change a subscription line's quantity, price, product variant, or selling plan name. Changes can succeed independently rather than atomically. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-line-item-attributes` | Replace the custom attributes on one subscription line item with an explicit complete list. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-line-item-price` | Change a subscription line's base unit price for future orders while preserving up to two existing discount cycles and applying provider prepaid multipliers. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-line-item-pricing-policy` | Replace a subscription line's base price and cycle discount schedule for future orders, with up to two percentage, fixed-reduction, or fixed-price tiers. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-line-item-quantity` | Set a line's absolute quantity for future subscription orders, subject to product and Build-a-Box limits. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-line-item-selling-plan` | Apply an active selling plan to a subscription line by ID or exact customer-facing name, changing future schedule, billing and plan pricing as the provider permits. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-min-cycles` | Set or remove the minimum completed-order commitment before a customer can cancel a subscription. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-order-note` | Replace or clear the plain-text note attached to future orders generated by a subscription. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-payment-method` | Change a subscription to use another valid payment method already associated with its Shopify customer. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-product` | Replace one recurring subscription line with a selected product variant and quantity. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-status` | Change a subscription to active, paused, or permanently cancelled, with the provider's lifecycle notifications and scheduling effects. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-widget-scripts` | Request regeneration and CDN deployment of subscription widget JavaScript for the connected shop. | [Tool](/guides/tools/customize-tools) |

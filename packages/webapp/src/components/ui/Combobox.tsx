@@ -48,6 +48,7 @@ interface SingleProps<T extends string = string> extends ComboboxBaseProps<T> {
     defaultSelect?: never;
     loading?: never;
     onSelectedChange?: never;
+    fieldLabel?: never;
 }
 
 interface MultiProps<T extends string = string> extends ComboboxBaseProps<T> {
@@ -60,6 +61,8 @@ interface MultiProps<T extends string = string> extends ComboboxBaseProps<T> {
     defaultSelect?: T[];
     loading?: boolean;
     reorderOnSelect?: boolean;
+    /** Renders a form-field trigger with this text instead of the filter button. */
+    fieldLabel?: string;
     value?: never;
     onValueChange?: never;
     placeholder?: never;
@@ -235,68 +238,74 @@ export function ComboboxSelect<T extends string = string>(props: ComboboxProps<T
 
     const showCheckbox = props.allowMultiple ? true : (singleShowCheckbox ?? true);
 
-    const trigger = props.allowMultiple ? (
-        <Button
-            loading={props.loading}
-            disabled={disabled || options.length === 0}
-            variant="ghost"
-            size="md"
-            className={cn(
-                'border-ds-hairline border-border-input',
-                isDirty && 'bg-state-pressed',
-                open ? 'bg-surface-panel-inset' : 'hover:bg-state-hover',
-                className
-            )}
-        >
-            {props.label}{' '}
-            {props.selected.length > 0 && (
-                <span className="text-text-strong text-body-small-semi bg-surface-panel-inset rounded-full h-5 min-w-5 flex items-center justify-center gap-1 px-2">
-                    {props.selected.length}
-                    {multiOnClearAll && (
-                        <span
-                            role="button"
-                            aria-label="Clear filter"
-                            className="flex items-center justify-center text-text-muted hover:text-text-strong"
-                            onClick={(e) => {
-                                e.stopPropagation();
-                                multiOnClearAll();
-                            }}
-                            onKeyDown={(e) => {
-                                if (e.key === 'Enter' || e.key === ' ') {
+    const multiFieldLabel = props.allowMultiple ? props.fieldLabel : undefined;
+
+    const trigger =
+        props.allowMultiple && multiFieldLabel === undefined ? (
+            <Button
+                loading={props.loading}
+                disabled={disabled || options.length === 0}
+                variant="ghost"
+                size="md"
+                className={cn(
+                    'border-ds-hairline border-border-input',
+                    isDirty && 'bg-state-pressed',
+                    open ? 'bg-surface-panel-inset' : 'hover:bg-state-hover',
+                    className
+                )}
+            >
+                {props.label}{' '}
+                {props.selected.length > 0 && (
+                    <span className="text-text-strong text-body-small-semi bg-surface-panel-inset rounded-full h-5 min-w-5 flex items-center justify-center gap-1 px-2">
+                        {props.selected.length}
+                        {multiOnClearAll && (
+                            <span
+                                role="button"
+                                aria-label="Clear filter"
+                                className="flex items-center justify-center text-text-muted hover:text-text-strong"
+                                onClick={(e) => {
                                     e.stopPropagation();
-                                    e.preventDefault();
                                     multiOnClearAll();
-                                }
-                            }}
-                        >
-                            <X className="size-3" />
-                        </span>
-                    )}
-                </span>
-            )}
-        </Button>
-    ) : (
-        <button
-            type="button"
-            disabled={disabled}
-            className={cn(
-                'text-[14px] h-8 cursor-pointer flex w-full min-w-0 items-center justify-between gap-1.5 self-stretch rounded-ds-sm border-ds-1 border-border-input bg-surface-canvas px-2 py-0 text-body-medium-regular leading-[160%] tracking-normal outline-none transition-[background-color,border-color,color,box-shadow] focus-visible:border-focus-ring-default! focus-visible:shadow-[inset_0_0_0_0.5px_var(--focus-ring-default)] enabled:hover:border-border-input-hover hover:text-text-strong disabled:cursor-not-allowed disabled:opacity-50',
-                selectedOption ? 'text-text-strong' : 'text-text-secondary',
-                open ? 'bg-surface-panel-inset' : 'hover:bg-state-hover',
-                className
-            )}
-        >
-            {selectedOption ? (
-                <span className="flex items-center gap-2 min-w-0">
-                    <ItemLabel opt={selectedOption} />
-                    {selectedOption.tag}
-                </span>
-            ) : (
-                <span className="truncate">{props.placeholder}</span>
-            )}
-            <ChevronsUpDown className="size-3 shrink-0 text-text-secondary" />
-        </button>
-    );
+                                }}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                        e.stopPropagation();
+                                        e.preventDefault();
+                                        multiOnClearAll();
+                                    }
+                                }}
+                            >
+                                <X className="size-3" />
+                            </span>
+                        )}
+                    </span>
+                )}
+            </Button>
+        ) : (
+            <button
+                type="button"
+                disabled={disabled}
+                aria-label={multiFieldLabel !== undefined && props.allowMultiple ? `${props.label}: ${multiFieldLabel}` : undefined}
+                className={cn(
+                    'text-[14px] h-8 cursor-pointer flex w-full min-w-0 items-center justify-between gap-1.5 self-stretch rounded-ds-sm border-ds-1 border-border-input bg-surface-canvas px-2 py-0 text-body-medium-regular leading-[160%] tracking-normal outline-none transition-[background-color,border-color,color,box-shadow] focus-visible:border-focus-ring-default! focus-visible:shadow-[inset_0_0_0_0.5px_var(--focus-ring-default)] enabled:hover:border-border-input-hover hover:text-text-strong disabled:cursor-not-allowed disabled:opacity-50',
+                    selectedOption || multiFieldLabel !== undefined ? 'text-text-strong' : 'text-text-secondary',
+                    open ? 'bg-surface-panel-inset' : 'hover:bg-state-hover',
+                    className
+                )}
+            >
+                {multiFieldLabel !== undefined ? (
+                    <span className="truncate">{multiFieldLabel}</span>
+                ) : selectedOption ? (
+                    <span className="flex items-center gap-2 min-w-0">
+                        <ItemLabel opt={selectedOption} />
+                        {selectedOption.tag}
+                    </span>
+                ) : (
+                    <span className="truncate">{props.placeholder}</span>
+                )}
+                <ChevronsUpDown className="size-3 shrink-0 text-text-secondary" />
+            </button>
+        );
 
     const renderOptionRow = (opt: ComboboxOption<T> | ComboboxChildOption<T>, isChild: boolean) => {
         const isParentWithChildren = !isChild && 'children' in opt && opt.children?.length;
@@ -363,7 +372,7 @@ export function ComboboxSelect<T extends string = string>(props: ComboboxProps<T
         <Popover open={open} onOpenChange={setOpen} modal={modal}>
             <PopoverTrigger asChild>{trigger}</PopoverTrigger>
             <PopoverContent
-                align={props.allowMultiple ? 'end' : 'start'}
+                align={props.allowMultiple && multiFieldLabel === undefined ? 'end' : 'start'}
                 sideOffset={0}
                 className={cn(
                     'z-[70] flex w-[var(--radix-popover-trigger-width)] flex-col items-start overflow-hidden rounded-[4px] border border-border-muted bg-surface-overlay shadow-lg p-1 pb-0',
@@ -420,37 +429,6 @@ export function ComboboxSelect<T extends string = string>(props: ComboboxProps<T
                 {footer && <div className="w-full border-t border-border-muted px-1 py-2">{footer}</div>}
             </PopoverContent>
         </Popover>
-    );
-}
-
-interface SingleSelectFilterProps<T extends string> {
-    value: T | null;
-    onChange: (value: T | null) => void;
-    options: ComboboxOption<T>[];
-    /** Trigger text when nothing is selected. */
-    placeholderLabel: string;
-    /** Trigger text when a value is selected. */
-    selectedLabel: string;
-    dropdownTitle?: string;
-}
-
-/**
- * A single-value filter that reuses the multi-select trigger (pill + count badge + clear).
- * Picking an option replaces the current value rather than accumulating.
- */
-export function SingleSelectFilter<T extends string>({ value, onChange, options, placeholderLabel, selectedLabel, dropdownTitle }: SingleSelectFilterProps<T>) {
-    return (
-        <ComboboxSelect<T>
-            allowMultiple
-            label={value ? selectedLabel : placeholderLabel}
-            dropdownTitle={dropdownTitle}
-            options={options}
-            selected={value ? [value] : []}
-            onSelectedChange={(next) => onChange(next.find((v) => v !== value) ?? null)}
-            onClearAll={() => onChange(null)}
-            reorderOnSelect={false}
-            showSearch={false}
-        />
     );
 }
 

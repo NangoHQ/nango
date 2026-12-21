@@ -1,3 +1,31 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-paired-devices` | Make the connected user's paired-device records available as a dataset with battery status, product identity, capabilities and last mobile-application sync time. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscribers` | Make existing notification subscriber records from a configured Google Cloud project available as a dataset, including endpoint configuration and lifecycle state but never authorization secrets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscriptions` | Make existing active user notification subscriptions under a configured subscriber available as a dataset, including public health user IDs and subscribed data types. | [Sync](/guides/syncs/sync-functions) |
+| `batch-delete-data-points` | Submit deletion of up to 100 identifiable health data points, including across data types, and return an honest aggregate processing receipt. | [Tool](/guides/tools/customize-tools) |
+| `create-data-point` | Submit a new identifiable health data point and return whether its creation has completed or is still processing. | [Tool](/guides/tools/customize-tools) |
+| `delete-data-point` | Submit deletion of one identifiable health data point and return its processing status. No restore capability is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-subscriber` | Request deletion of a notification endpoint registration, optionally including its user subscriptions. Reports whether the provider has completed deletion or is still processing it. | [Tool](/guides/tools/customize-tools) |
+| `delete-subscription` | Delete an existing user notification subscription, stopping notifications for that user to its subscriber. This removes the registration, not the user's health records. | [Tool](/guides/tools/customize-tools) |
+| `download-shl-resource` | Download the exact resource body addressed by an external SMART Health Link ID and opaque resource token. Returns binary-safe content, without claiming decryption or clinical interpretation. | [Tool](/guides/tools/customize-tools) |
+| `export-exercise-tcx` | Export one exercise's activity data as a TCX XML document, optionally allowing data without GPS. | [Tool](/guides/tools/customize-tools) |
+| `get-data-point` | Get one identifiable health data point by its data type and opaque point ID. | [Tool](/guides/tools/customize-tools) |
+| `get-identity` | Get the connected user's Google Health identifier and, when available, the legacy Fitbit identifier for migration matching. | [Tool](/guides/tools/customize-tools) |
+| `get-irn-profile` | Get the connected user's Irregular Rhythm Notifications onboarding and enrollment state and the latest analyzable-data sync instant. | [Tool](/guides/tools/customize-tools) |
+| `get-paired-device` | Get one paired device's battery, last synchronization and supported-feature details. | [Tool](/guides/tools/customize-tools) |
+| `get-profile` | Get the connected user's age, membership date and available stride-length profile values. | [Tool](/guides/tools/customize-tools) |
+| `get-settings` | Get the connected user's measurement-unit preferences, timezone, locale and stride-mode settings. | [Tool](/guides/tools/customize-tools) |
+| `get-shl-manifest` | Retrieve a SMART Health Link manifest for a known external link ID and named recipient, with optional passcode and embedded-payload size preference. | [Tool](/guides/tools/customize-tools) |
+| `list-daily-data-point-rollups` | List one page of health aggregates over local civil-day windows rather than elapsed-time windows. | [Tool](/guides/tools/customize-tools) |
+| `list-data-point-rollups` | List one page of health metric aggregates over fixed elapsed-time windows. | [Tool](/guides/tools/customize-tools) |
+| `list-data-points` | List one page of recorded health data points for a data type, optionally restricted by observation time and source family. | [Tool](/guides/tools/customize-tools) |
+| `list-paired-devices` | List one page of the connected user's paired first-party devices, including battery, synchronization and feature information. | [Tool](/guides/tools/customize-tools) |
+| `list-reconciled-data-points` | List one page of the provider's reconciled health stream combining measurements from multiple sources. | [Tool](/guides/tools/customize-tools) |
+| `list-subscribers` | Inspect one page of notification subscribers registered in a Google Cloud project, including endpoint, state, and data-type configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-subscriptions` | Inspect one page of active user notification subscriptions for a subscriber, optionally selecting users and data types. | [Tool](/guides/tools/customize-tools) |
+| `update-data-point` | Submit partial changes to an existing identifiable health data point and return its processing receipt. | [Tool](/guides/tools/customize-tools) |
+| `update-profile` | Partially update the connected user's manually configured running and walking stride lengths. Age, membership date and automatic stride calculations cannot be changed. | [Tool](/guides/tools/customize-tools) |
+| `update-settings` | Partially update the connected user's writable measurement-unit preferences without changing other account settings. | [Tool](/guides/tools/customize-tools) |

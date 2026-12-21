@@ -2817,7 +2817,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lemlist/syncs/campaign-leads/c4e6dc633a9acf6804749333eb6972d356eb57815dd028d0e36c0002b2315afc.cjs",
+                "ts": "templates-zero/lemlist/syncs/campaign-leads/c4e6dc633a9acf6804749333eb6972d356eb57815dd028d0e36c0002b2315afc.ts"
+            }
         },
         {
             "type": "sync",
@@ -2887,7 +2891,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lemlist/syncs/campaigns/9e06ef733f26c06a7e4fd20e1a0b017da95ad0fc062d8406bb75196683a32364.cjs",
+                "ts": "templates-zero/lemlist/syncs/campaigns/9e06ef733f26c06a7e4fd20e1a0b017da95ad0fc062d8406bb75196683a32364.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1,3 +1,17 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-companies` | Make available company discovery summaries matching an explicitly selected set of company domains, without silently purchasing full company enrichment. | [Sync](/guides/syncs/sync-functions) |
+| `sync-people` | Make available RocketReach people discovery summaries for an explicitly selected set of employer domains. Records are search matches, not purchased verified contact enrichment. | [Sync](/guides/syncs/sync-functions) |
+| `batch-enrich-people` | Submit a bounded native batch of people for asynchronous enrichment and profile-list association. Return submission acceptance, not completed contact results. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-person-lookup-statuses` | Read one snapshot of lookup states and available contact results for up to 100 people without initiating new enrichment. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Retrieve the connected account's identity, plan, credit usage, and rate-limit balances without exposing its API key. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Retrieve purchased company enrichment by RocketReach ID, domain, LinkedIn URL, company name, or ticker using the chosen credit system. | [Tool](/guides/tools/customize-tools) |
+| `get-person` | Look up and enrich a person by a RocketReach ID or known identity information. Return the current lookup state and available contact and professional data without waiting indefinitely for enrichment. | [Tool](/guides/tools/customize-tools) |
+| `get-person-and-company` | Retrieve a classic person lookup together with the current employer's company enrichment in one combined task. The person lookup can initially be incomplete. | [Tool](/guides/tools/customize-tools) |
+| `get-person-lookup-status` | Read one person's current enrichment state and available contact results without starting another lookup. | [Tool](/guides/tools/customize-tools) |
+| `rotate-api-key` | Generate a replacement account API key, immediately invalidating the previous key. Only one key can be active. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Find one page of company matches using identity, industry, location, financial, technology, intent, growth, and business-signal criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-people` | Find one page of possible person matches using personal, professional, healthcare, employer, and business-signal criteria. Search summaries and previews are not purchased verified contact information. | [Tool](/guides/tools/customize-tools) |
+| `verify-email` | Check whether one email address can receive mail and return the provider's deliverability status, component checks, MX host, and verification credits charged. | [Tool](/guides/tools/customize-tools) |

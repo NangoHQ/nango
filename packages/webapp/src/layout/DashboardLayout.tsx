@@ -2,10 +2,12 @@ import React from 'react';
 
 import { SidebarInset, SidebarProvider } from '@/components/ui/Sidebar';
 import { FunctionPlaygroundDrawer } from '@/features/Playground';
+import { MAIN_CONTENT_ID } from '@/hooks/useFocusMainOnNavigation';
 import { useViewport } from '@/hooks/useViewport';
 import { AppHeader } from '@/layout/AppHeader';
 import { cn } from '@/utils/utils';
 import { AppSidebar } from './AppSidebar';
+import { SkipLink } from './SkipLink';
 
 // Caps include the `p-5` padding, so `narrow` leaves 768px of content.
 const WIDTH_CLASSES = {
@@ -33,8 +35,9 @@ const DashboardLayout = React.forwardRef<HTMLDivElement, DashboardLayoutProps>(
 
         return (
             <SidebarProvider>
+                <SkipLink />
                 <AppSidebar />
-                <SidebarInset className="max-h-screen overflow-hidden">
+                <SidebarInset id={MAIN_CONTENT_ID} tabIndex={-1} className="max-h-screen overflow-hidden">
                     <AppHeader actions={actions} breadcrumbIsHeading={!pageHeader && !hasPageHeading} breadcrumbLabel={breadcrumbLabel} />
                     {pageHeader}
                     <div className="flex min-h-0 flex-1">

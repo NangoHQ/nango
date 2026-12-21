@@ -1,3 +1,137 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-buyer-taxonomy-nodes` | Make buyer categories available as individual records retaining the full hierarchy relationships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ledger-entries` | Make a selected shop's payment-account ledger postings available for reconciliation. | [Sync](/guides/syncs/sync-functions) |
+| `sync-listing-files` | Metadata for digital files associated with listings in a selected shop, without file bytes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-listing-images` | Image references and display metadata for listings in a selected shop, without image bytes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-listing-inventories` | Make inventory records for the connected shop's listings available, including nested products, offerings, variation selections, and inventory dependency rules. | [Sync](/guides/syncs/sync-functions) |
+| `sync-listing-personalization` | Make the connected shop's listing personalization configurations available, with complete buyer-facing questions and options. | [Sync](/guides/syncs/sync-functions) |
+| `sync-listing-properties` | Structured property assignments for listings in a selected shop, retaining property IDs, value labels, value IDs and measurement scales. | [Sync](/guides/syncs/sync-functions) |
+| `sync-listing-translations` | Make stored language-specific titles, descriptions, and tags for the connected shop's listings available as translation records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-listing-variation-images` | Make variation-value-to-image associations for the connected shop's listings available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-listing-videos` | Make metadata and URLs for videos associated with the connected shop's listings available as listing-video records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payments` | Make Etsy Payments records associated with a selected shop's ledger postings available for reconciliation. This dataset does not promise payments that have not yet appeared in that ledger. | [Sync](/guides/syncs/sync-functions) |
+| `sync-processing-profiles` | Make one shop's processing profiles available with readiness states and provider-calculated day durations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-production-partners` | Make a selected shop's production partners available as partner records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-receipts` | Make a shop's purchase receipts available as records with status, buyer context, fulfillment, totals, and order messages. Etsy may withhold buyer email or address information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-return-policies` | Make a shop's listing-level return policies available as records containing return and exchange acceptance and deadline days. | [Sync](/guides/syncs/sync-functions) |
+| `sync-seller-taxonomy-nodes` | Make seller categories available as individual records with their hierarchy relationships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shipping-carriers` | Make shipping carriers and their domestic and international mail classes available as reference records for a configured origin country. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shipping-profile-destinations` | Make a shop's shipping-profile destination rates, geographic selectors, and delivery-estimate settings available as individual records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shipping-profile-upgrades` | Make a shop's optional shipping upgrades available as records with parent profiles, named domestic/international applicability, surcharges, and delivery estimates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shipping-profiles` | Make a shop's shipping-profile settings available as normalized records, including manual and calculated profiles. Destination rates and optional upgrades are separate datasets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shop-holiday-preferences` | Make one US or Canadian shop's observed holidays and order-processing preferences available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shop-listings` | A replicated catalog of a selected shop's listing records, including lifecycle state, product content, pricing and fulfillment references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shop-reviews` | Make a selected shop's transaction reviews available as records, retaining privacy-driven omissions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shop-sections` | Make a shop's organizational sections available as records with title, display rank, owner, and active listing count. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shops` | Make explicitly selected shops' identity, storefront text, and key operating settings available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transactions` | Make a shop's purchased line-item transactions available as normalized records with product selection, buyer personalization, prices, and fulfillment instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-addresses` | Make the connected user's postal addresses available as records, including recipient, postal details, and default-shipping status. | [Sync](/guides/syncs/sync-functions) |
+| `add-listing-file` | Associate an existing file with a listing. On a physical listing this converts it to digital and removes shipping costs and product/inventory variations. | [Tool](/guides/tools/customize-tools) |
+| `add-listing-video` | Associate an existing video from the same shop with a listing, including re-associating a previously removed video. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-listing-inventories` | Get inventory records for up to 100 known listings in one native batch request. One missing listing fails the entire request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-listing-shipping-profiles` | Get shipping profile assignments and profile summaries for up to 100 known listings. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-listings` | Get up to 100 known listings in one native request, optionally with converted or buyer-facing prices. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-payments` | Retrieve payments for up to 100 known IDs within one shop. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-payments-for-ledger-entries` | Retrieve the payment records associated with up to 100 shop ledger entries, where applicable. | [Tool](/guides/tools/customize-tools) |
+| `create-draft-listing` | Create an unpublished shop listing with product content, price, classification, fulfillment references and optional compliance details. | [Tool](/guides/tools/customize-tools) |
+| `create-listing-translation` | Create a stored translation of a listing's title, description, and tags in a chosen language. | [Tool](/guides/tools/customize-tools) |
+| `create-processing-profile` | Create a shop processing profile describing product readiness and processing duration. Creating it does not assign it to product offerings. | [Tool](/guides/tools/customize-tools) |
+| `create-receipt-shipment` | Record shipment or tracking for a receipt and have Etsy send a shipping notification to the buyer. Regional access may require an approved fulfillment partner. | [Tool](/guides/tools/customize-tools) |
+| `create-return-policy` | Create a listing-level return policy in a shop with explicit return, exchange, and deadline terms. | [Tool](/guides/tools/customize-tools) |
+| `create-shipping-profile` | Create a manual shipping profile with its first destination, rates, delivery estimate, and optional processing-time settings. Calculated profiles cannot be created through the API. | [Tool](/guides/tools/customize-tools) |
+| `create-shipping-profile-destination` | Create a destination rate and delivery estimate on an existing shipping profile, including an explicit everywhere destination. | [Tool](/guides/tools/customize-tools) |
+| `create-shipping-profile-upgrade` | Create an optional domestic or international shipping upgrade with a buyer-facing name, surcharges, and a delivery estimate. | [Tool](/guides/tools/customize-tools) |
+| `create-shop-section` | Create a new named organizational section in a shop. | [Tool](/guides/tools/customize-tools) |
+| `delete-listing` | Delete an eligible listing. Recovery or restoration of a deleted listing is not established by this API. | [Tool](/guides/tools/customize-tools) |
+| `delete-listing-file` | Delete a file from a listing. Deleting the last digital file converts the listing to physical. | [Tool](/guides/tools/customize-tools) |
+| `delete-listing-personalization` | Delete the personalization configuration from one listing without deleting the listing. | [Tool](/guides/tools/customize-tools) |
+| `delete-listing-property` | Delete one property's assignment from a listing without deleting the taxonomy property definition. | [Tool](/guides/tools/customize-tools) |
+| `delete-processing-profile` | Delete a processing profile that is not linked to active offerings. No restoration capability is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-return-policy` | Delete an existing return policy that has no associated listings. No recovery operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-shipping-profile` | Delete an entire shop shipping profile. The API documents no restore operation or guarantee of recoverability. | [Tool](/guides/tools/customize-tools) |
+| `delete-shipping-profile-destination` | Delete a destination rate and remove that destination option from every listing using its shipping profile. The final destination cannot be deleted. | [Tool](/guides/tools/customize-tools) |
+| `delete-shipping-profile-upgrade` | Delete an optional shipping upgrade and remove that option from every listing using its shipping profile. | [Tool](/guides/tools/customize-tools) |
+| `delete-shop-section` | Delete an organizational section from a shop. No section restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `disable-listing` | Change a listing to inactive without deleting its identity or content. | [Tool](/guides/tools/customize-tools) |
+| `enable-listing` | Make a draft or inactive listing active, or reactivate a sold-out listing according to Etsy's activation rules. | [Tool](/guides/tools/customize-tools) |
+| `get-application-access` | Check whether the connected application can access Etsy's API and return its application ID. | [Tool](/guides/tools/customize-tools) |
+| `get-connection-scopes` | Return the scopes allowed for the connected Etsy token without exposing the token itself. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the connected user's Etsy user and shop identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-ledger-entry` | Get one shop payment-account ledger entry for reconciliation. | [Tool](/guides/tools/customize-tools) |
+| `get-listing` | Get a listing's content, availability, price, and catalog references by its ID. | [Tool](/guides/tools/customize-tools) |
+| `get-listing-file` | Get metadata for one digital listing file, or null for Etsy's documented physical-listing empty result. | [Tool](/guides/tools/customize-tools) |
+| `get-listing-image` | Get an image's content URLs, display position, accessibility text, dimensions and creation time. | [Tool](/guides/tools/customize-tools) |
+| `get-listing-inventory` | Get a listing's products, offerings, variation values, and inventory dependency rules. SKU visibility depends on ownership. | [Tool](/guides/tools/customize-tools) |
+| `get-listing-offering` | Get one product offering's price, quantity, visibility, deletion state, and processing profile. | [Tool](/guides/tools/customize-tools) |
+| `get-listing-personalization` | Get the buyer-facing personalization questions configured on a listing. | [Tool](/guides/tools/customize-tools) |
+| `get-listing-product` | Get one inventory product, its variation selections, and its offerings. | [Tool](/guides/tools/customize-tools) |
+| `get-listing-property` | Get one assigned property by listing ID and property ID, using the listing's property collection when the direct lookup is unavailable. | [Tool](/guides/tools/customize-tools) |
+| `get-listing-translation` | Get the translated title, description, and tags for one listing and language. | [Tool](/guides/tools/customize-tools) |
+| `get-listing-video` | Get one listing video's metadata and URLs, or null when Etsy returns an explicitly empty successful result. | [Tool](/guides/tools/customize-tools) |
+| `get-payment` | Get an Etsy Payments payment by ID within a shop. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-for-ledger-entry` | Get payments related to one shop ledger entry, when applicable. | [Tool](/guides/tools/customize-tools) |
+| `get-processing-profile` | Get one shop processing profile by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-receipt` | Get an individual purchase receipt's status, totals, shipping address, gifts, refunds, and recorded shipments. | [Tool](/guides/tools/customize-tools) |
+| `get-return-policy` | Get one shop-owned listing-level return policy. | [Tool](/guides/tools/customize-tools) |
+| `get-shipping-profile` | Get the settings of one shipping profile in a shop, whether manual or calculated. | [Tool](/guides/tools/customize-tools) |
+| `get-shop` | Get shop identity, storefront messages, languages, location, and selected operating settings by shop ID or owner user ID. | [Tool](/guides/tools/customize-tools) |
+| `get-shop-section` | Get one shop section's title, display rank, owner, and active listing count. | [Tool](/guides/tools/customize-tools) |
+| `get-transaction` | Get one purchased line-item transaction, including its product selection, price, and fulfillment times. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get the profile of the authenticated user or a linked buyer. Primary email additionally depends on case-by-case app permission. | [Tool](/guides/tools/customize-tools) |
+| `get-user-address` | Get one postal address belonging to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-active-listings` | Browse one page of active Etsy listings, optionally filtered by search terms, category, destination, location, and price. | [Tool](/guides/tools/customize-tools) |
+| `list-active-shop-listings` | Browse or keyword-filter one page of a specific shop's active listings. | [Tool](/guides/tools/customize-tools) |
+| `list-buyer-taxonomy-nodes` | Return the complete buyer category hierarchy as a flat collection with parent and path references. | [Tool](/guides/tools/customize-tools) |
+| `list-buyer-taxonomy-properties` | List a buyer category's supported product properties, scales, allowed values, and automatic values. | [Tool](/guides/tools/customize-tools) |
+| `list-featured-shop-listings` | Get one page of a shop's featured listings and their featured positions. | [Tool](/guides/tools/customize-tools) |
+| `list-ledger-entries` | List one page of a shop's payment-account ledger entries within a creation-time range. | [Tool](/guides/tools/customize-tools) |
+| `list-listing-files` | Get metadata for all digital files associated with a listing. | [Tool](/guides/tools/customize-tools) |
+| `list-listing-images` | Get all image references and useful display metadata for a listing. | [Tool](/guides/tools/customize-tools) |
+| `list-listing-properties` | Get the structured property values assigned to a listing. | [Tool](/guides/tools/customize-tools) |
+| `list-listing-reviews` | List one page of reviews for a listing, optionally bounded by creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-listing-variation-images` | List the associations between variation values and existing images on one listing. | [Tool](/guides/tools/customize-tools) |
+| `list-listing-videos` | List video URLs, thumbnails, dimensions, and lifecycle states for one listing. | [Tool](/guides/tools/customize-tools) |
+| `list-processing-profiles` | List one page of processing profiles available in a shop. | [Tool](/guides/tools/customize-tools) |
+| `list-production-partners` | List all production partners available in a shop. | [Tool](/guides/tools/customize-tools) |
+| `list-receipt-listings` | Get one page of listings associated with a shop receipt. | [Tool](/guides/tools/customize-tools) |
+| `list-receipt-payments` | Return the payments associated with a specific receipt in a shop. | [Tool](/guides/tools/customize-tools) |
+| `list-receipts` | List one page of a shop's purchase receipts, optionally filtered by creation, modification, payment, shipment, delivery, or cancellation. | [Tool](/guides/tools/customize-tools) |
+| `list-return-policies` | List a shop's existing listing-level return policies in one unpaginated collection. | [Tool](/guides/tools/customize-tools) |
+| `list-return-policy-listings` | Get the listings associated with one shop return policy. | [Tool](/guides/tools/customize-tools) |
+| `list-seller-taxonomy-nodes` | Return the complete seller category hierarchy with parent and path references. | [Tool](/guides/tools/customize-tools) |
+| `list-seller-taxonomy-properties` | List a seller category's product properties, scales, values, and attribute or variation eligibility. | [Tool](/guides/tools/customize-tools) |
+| `list-shipping-carriers` | List available shipping carriers and their domestic and international mail classes for an origin country. | [Tool](/guides/tools/customize-tools) |
+| `list-shipping-profile-destinations` | List one page of destination rates and delivery-estimate settings for a shipping profile. | [Tool](/guides/tools/customize-tools) |
+| `list-shipping-profile-upgrades` | List optional shipping upgrades, their surcharges, and delivery-estimate settings for a shipping profile. | [Tool](/guides/tools/customize-tools) |
+| `list-shipping-profiles` | List a shop's shipping profiles, including manual and calculated profile settings. Destinations and upgrades are separate resources. | [Tool](/guides/tools/customize-tools) |
+| `list-shop-holiday-preferences` | List holidays available to a shop and whether it processes orders on each. Currently supported only for US and Canadian shops. | [Tool](/guides/tools/customize-tools) |
+| `list-shop-listings` | List one page of a shop owner's listings in a selected lifecycle state, including drafts and inactive records. | [Tool](/guides/tools/customize-tools) |
+| `list-shop-reviews` | List one page of reviews for a shop, optionally bounded by creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-shop-section-listings` | Get one page of listings belonging to selected sections of a shop. | [Tool](/guides/tools/customize-tools) |
+| `list-shop-sections` | List all sections in a shop, including titles, display ranks, and active listing counts. | [Tool](/guides/tools/customize-tools) |
+| `list-transactions` | List purchased line-item transactions for a shop, one listing, or one receipt. Shop and listing queries return one page; a receipt query returns its complete unpaginated transaction collection. | [Tool](/guides/tools/customize-tools) |
+| `list-user-addresses` | List one page of postal addresses belonging to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `move-return-policy-listings` | Move all listings from one return policy to another in the same shop, then delete the source policy. | [Tool](/guides/tools/customize-tools) |
+| `remove-listing-image` | Remove an image from a listing while Etsy retains a copy that may be restored by image ID. | [Tool](/guides/tools/customize-tools) |
+| `remove-listing-video` | Remove a video from a listing while Etsy retains a server copy that can be associated again. | [Tool](/guides/tools/customize-tools) |
+| `restore-listing-image` | Re-associate a previously deleted image with its listing without re-uploading the original bytes. | [Tool](/guides/tools/customize-tools) |
+| `search-shops` | Search for shops by name and return one page of matching shop summaries. | [Tool](/guides/tools/customize-tools) |
+| `update-listing` | Partially modify listing content, classification, associations, measurements, renewal settings, or EU compliance information without changing its lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `update-listing-inventory` | Replace a listing's desired product and offering configuration, including prices, quantities, SKUs, variation selections, and processing-profile dependencies. | [Tool](/guides/tools/customize-tools) |
+| `update-listing-property` | Populate or replace one listing property's values and optionally select its measurement scale. | [Tool](/guides/tools/customize-tools) |
+| `update-listing-translation` | Replace the title, description, and tags of an existing language-specific listing translation. | [Tool](/guides/tools/customize-tools) |
+| `update-listing-variation-images` | Replace all variation-value-to-image associations on one listing. Existing image files and products are not deleted. | [Tool](/guides/tools/customize-tools) |
+| `update-processing-profile` | Replace a processing profile's readiness and processing duration values without changing its offering relationships. | [Tool](/guides/tools/customize-tools) |
+| `update-receipt` | Partially update a shop receipt's paid or shipped status. This records status; it does not collect payment or create a tracking entry. | [Tool](/guides/tools/customize-tools) |
+| `update-return-policy` | Replace an existing return policy's return, exchange, and deadline terms. Listings using the policy are subject to the resulting terms. | [Tool](/guides/tools/customize-tools) |
+| `update-shipping-profile` | Partially update a shipping profile's name, origin, or processing-time settings without replacing its destination rates or upgrades. | [Tool](/guides/tools/customize-tools) |
+| `update-shipping-profile-destination` | Partially update a destination's rates, geographic selector, or delivery estimate on a shared shipping profile. | [Tool](/guides/tools/customize-tools) |
+| `update-shipping-profile-upgrade` | Partially update an optional shipping upgrade and propagate its settings to listings that use the shared profile. | [Tool](/guides/tools/customize-tools) |
+| `update-shop` | Partially update a shop's supported storefront text in its primary language. Additional policy text is only supported for EU shops. | [Tool](/guides/tools/customize-tools) |
+| `update-shop-holiday-preference` | Update whether a US or Canadian shop processes orders on one observed holiday. | [Tool](/guides/tools/customize-tools) |
+| `update-shop-section` | Replace a shop section's title while retaining the section identity. | [Tool](/guides/tools/customize-tools) |
+| `upload-listing-file` | Upload a new binary file for a digital listing. | [Tool](/guides/tools/customize-tools) |
+| `upload-listing-image` | Upload a new binary image to a listing, optionally replacing the image at a selected rank. | [Tool](/guides/tools/customize-tools) |

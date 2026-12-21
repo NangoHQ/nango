@@ -55,7 +55,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fiserv-api-key/syncs/sync-adjustment-reference-data/7b77f3ca7523a10adcd06fb51d132bc814e918a25804c0b3cdc9b7ddc193ccc6.cjs",
+                "ts": "templates-zero/fiserv-api-key/syncs/sync-adjustment-reference-data/7b77f3ca7523a10adcd06fb51d132bc814e918a25804c0b3cdc9b7ddc193ccc6.ts"
+            }
         },
         {
             "type": "sync",
@@ -172,7 +176,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fiserv-api-key/syncs/sync-adjustments/653126fb84d6b4af5987eeac7d6e9e350eb8ebfdfbc3a095a33570600d8bad33.cjs",
+                "ts": "templates-zero/fiserv-api-key/syncs/sync-adjustments/653126fb84d6b4af5987eeac7d6e9e350eb8ebfdfbc3a095a33570600d8bad33.ts"
+            }
         },
         {
             "type": "sync",
@@ -290,7 +298,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fiserv-api-key/syncs/sync-disputes/05b514164bf6f023c916ea42c35ae8dfc94b9098397d4522af2894a40a89b6e1.cjs",
+                "ts": "templates-zero/fiserv-api-key/syncs/sync-disputes/05b514164bf6f023c916ea42c35ae8dfc94b9098397d4522af2894a40a89b6e1.ts"
+            }
         },
         {
             "type": "sync",
@@ -385,7 +397,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fiserv-api-key/syncs/sync-funding-rejects/a872d787d61e552f8ac2839acddaada5e8b7a9c7faa34278c11e21429a5401b3.cjs",
+                "ts": "templates-zero/fiserv-api-key/syncs/sync-funding-rejects/a872d787d61e552f8ac2839acddaada5e8b7a9c7faa34278c11e21429a5401b3.ts"
+            }
         },
         {
             "type": "sync",
@@ -465,7 +481,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fiserv-api-key/syncs/sync-payment-urls/716e0e93137a24b0721719e27a5dc94bf6b96fbb4370e7ff9cdfa67d189867f8.cjs",
+                "ts": "templates-zero/fiserv-api-key/syncs/sync-payment-urls/716e0e93137a24b0721719e27a5dc94bf6b96fbb4370e7ff9cdfa67d189867f8.ts"
+            }
         }
     ],
     "onEventScripts": {

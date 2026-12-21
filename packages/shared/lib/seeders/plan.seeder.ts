@@ -15,6 +15,7 @@ export function getTestPlan(override?: Partial<DBPlan>): DBPlan {
         orb_future_plan: null,
         orb_future_plan_at: null,
         orb_subscribed_at: null,
+        orb_plan_version: null,
         environments_max: 2,
         sync_frequency_secs_min: 60,
         connections_max: 1000,

@@ -1,3 +1,47 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-agent-models` | Make the public Agent API model catalog available as model records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-batches` | Make organization offline Agent batch job records available with lifecycle, aggregate counts, and output/error file references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-member-usage-analytics` | Make daily credit or query usage attributed to organization members available as records. Requires an organization analytics API key. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orchestrator-models` | Make the available Orchestrator model catalog and its base token prices available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-skill-revisions` | Make stored skills' revision metadata available as records, with explicit parent-skill references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-skills` | Make the connected Project's skills and their active-revision metadata available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-usage-analytics` | Make complete UTC organization usage buckets for a selected dataset available as records. Requires an organization analytics API key. | [Sync](/guides/syncs/sync-functions) |
+| `answer-questions` | Evaluate named yes/no, choice, and rubric-score questions against shared content and return probabilities without inventing certainty. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-agent-responses` | Submit independent Agent requests as a durable offline batch, either from typed requests or an existing batch input file. Returns the batch job immediately; answers are produced asynchronously. | [Tool](/guides/tools/customize-tools) |
+| `batch-search-web` | Search up to five related queries in one native request and return the provider's aggregate ranked results. | [Tool](/guides/tools/customize-tools) |
+| `cancel-agent-response` | Request asynchronous cancellation of a running durable Agent response. Acknowledgment does not mean execution has already stopped. | [Tool](/guides/tools/customize-tools) |
+| `cancel-batch` | Request cancellation of an eligible offline Agent batch while preserving completed results and their charges. | [Tool](/guides/tools/customize-tools) |
+| `count-message-tokens` | Count the input tokens a prompt would consume through the Orchestrator Messages interface, without generating an answer. | [Tool](/guides/tools/customize-tools) |
+| `create-agent-response` | Start a durable Agent response, optionally continuing a completed response, using a chosen model or effort configuration. Returns the admitted response without waiting for research to finish. | [Tool](/guides/tools/customize-tools) |
+| `create-api-key` | Generate a new API authentication token, optionally named. The secret is returned once and cannot be retrieved again. | [Tool](/guides/tools/customize-tools) |
+| `create-chat-completion` | Generate a short Sonar answer from a conversation, with optional search-source controls and structured output. | [Tool](/guides/tools/customize-tools) |
+| `create-contextualized-embeddings` | Generate chunk vectors that share context within each document, while preserving document and chunk identity. | [Tool](/guides/tools/customize-tools) |
+| `create-embeddings` | Generate directly usable signed-integer or binary vectors for up to 512 independent texts. | [Tool](/guides/tools/customize-tools) |
+| `create-model-response` | Generate one Orchestrator model turn from a conversation, optionally requesting structured output or custom function calls. This does not execute the requested functions. | [Tool](/guides/tools/customize-tools) |
+| `create-skill` | Create a reusable skill from an existing ZIP bundle containing SKILL.md. The skill's name and description come from that file. | [Tool](/guides/tools/customize-tools) |
+| `create-skill-revision` | Upload a complete replacement skill bundle as a new revision, conditional on the current revision token. | [Tool](/guides/tools/customize-tools) |
+| `delete-api-key` | Permanently revoke an existing Perplexity API key. The revoked key cannot be recovered. | [Tool](/guides/tools/customize-tools) |
+| `delete-batch-file` | Delete one batch input, output, or error file. Existing batches created from an input file are unaffected; no restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-skill` | Delete a skill only if its current revision still matches the supplied token. No recovery or restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `download-agent-response-file` | Download the exact original bytes of a file shared by an Agent response. | [Tool](/guides/tools/customize-tools) |
+| `download-batch-file` | Download the exact bytes of a bounded batch input, output, or error file. | [Tool](/guides/tools/customize-tools) |
+| `get-agent-response` | Get a stored Agent response snapshot, including progress, readable answer text, citations, and structured output events. | [Tool](/guides/tools/customize-tools) |
+| `get-batch` | Get an offline Agent batch's state, aggregate counts, usage, and result-file references. | [Tool](/guides/tools/customize-tools) |
+| `get-batch-file` | Get metadata for an existing batch input, output, or error file without downloading its contents. | [Tool](/guides/tools/customize-tools) |
+| `get-orchestrator-model` | Get one available Orchestrator model and its base token prices. | [Tool](/guides/tools/customize-tools) |
+| `get-skill` | Get a skill's active revision or a specified historical revision, including the latest token for conditional writes. | [Tool](/guides/tools/customize-tools) |
+| `get-skill-download-url` | Get a short-lived URL for downloading an active or specified skill revision as its original ZIP bundle. | [Tool](/guides/tools/customize-tools) |
+| `list-agent-models` | List the public model catalog available through the Agent API. | [Tool](/guides/tools/customize-tools) |
+| `list-agent-response-files` | List metadata for files a particular Agent response shared from its sandbox. | [Tool](/guides/tools/customize-tools) |
+| `list-batch-files` | List one page of batch input, output, and error file metadata for the organization. | [Tool](/guides/tools/customize-tools) |
+| `list-batches` | List one page of the organization's offline Agent batch jobs, newest first. | [Tool](/guides/tools/customize-tools) |
+| `list-member-usage-analytics` | Read one page of daily credit or query usage attributed to organization members. Requires an administrator-issued organization analytics API key. | [Tool](/guides/tools/customize-tools) |
+| `list-orchestrator-models` | List the available Orchestrator models and their base token prices, sorted by model ID. | [Tool](/guides/tools/customize-tools) |
+| `list-skill-revisions` | List one page of a skill's revisions, newest first. | [Tool](/guides/tools/customize-tools) |
+| `list-skills` | List one page of skills in the connected Project, newest first. | [Tool](/guides/tools/customize-tools) |
+| `list-usage-analytics` | Read one chronological page of complete UTC usage buckets for an organization dataset, optionally restricted to a member where supported. Requires an organization analytics API key issued by an organization administrator. | [Tool](/guides/tools/customize-tools) |
+| `search-web` | Find ranked web pages or professional profiles and their extracted content without generating an answer. | [Tool](/guides/tools/customize-tools) |
+| `upload-batch-file` | Prepare and upload independent Agent prompts as a validated batch input file without starting a batch job. | [Tool](/guides/tools/customize-tools) |

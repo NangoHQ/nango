@@ -104,7 +104,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sap-success-factors/syncs/employees/1ba8f225daebd483c70e07e6684ade51f64b2e9de9b6eb23303a1534fb2915f4.cjs",
+                "ts": "templates-zero/sap-success-factors/syncs/employees/1ba8f225daebd483c70e07e6684ade51f64b2e9de9b6eb23303a1534fb2915f4.ts"
+            }
         },
         {
             "type": "sync",
@@ -223,7 +227,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sap-success-factors/syncs/groups/4b51af0a82d56533a2f0457a918a4bcc1762d1dd32a241b61c83d679686223cd.cjs",
+                "ts": "templates-zero/sap-success-factors/syncs/groups/4b51af0a82d56533a2f0457a918a4bcc1762d1dd32a241b61c83d679686223cd.ts"
+            }
         },
         {
             "type": "sync",
@@ -352,7 +360,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sap-success-factors/syncs/locations/9eb0568cdbdbc68d2edbc202ad2a409a1540d1c0ff46a7eddb5d2a74cc211a94.cjs",
+                "ts": "templates-zero/sap-success-factors/syncs/locations/9eb0568cdbdbc68d2edbc202ad2a409a1540d1c0ff46a7eddb5d2a74cc211a94.ts"
+            }
         },
         {
             "type": "sync",
@@ -726,7 +738,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sap-success-factors/syncs/unified-employees/14ef67a1024353806e8fb502b8e5e164fa6a63fa40b3620fe7f44c7f5d7bdeac.cjs",
+                "ts": "templates-zero/sap-success-factors/syncs/unified-employees/14ef67a1024353806e8fb502b8e5e164fa6a63fa40b3620fe7f44c7f5d7bdeac.ts"
+            }
         }
     ],
     "onEventScripts": {

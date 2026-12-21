@@ -1,0 +1,45 @@
+---
+title: 'Labs64 NetLicensing - How do I link my account?'
+sidebarTitle: 'Labs64 NetLicensing'
+---
+
+## Overview
+
+To authenticate with Labs64 NetLicensing, you need:
+
+1. **API Key** — a NetLicensing API key.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A NetLicensing vendor account. You can [sign up](https://ui.netlicensing.io/#/register) for the free Community plan.
+
+### Step 1: Create an API key
+
+1. Sign in to the [NetLicensing Management Console](https://ui.netlicensing.io).
+2. Open the account menu in the top right and choose **Settings**.
+
+<img src="/api-integrations/netlicensing/open_settings.png" alt="NetLicensing Management Console with the account menu open and Settings highlighted"/>
+
+3. On the **API Access** tab, click **Add API Key**.
+
+<img src="/api-integrations/netlicensing/api_access_tab.png" alt="NetLicensing Settings page on the API Access tab with the Add API Key button"/>
+
+4. Enter a name for the key and choose its **API Key Role**. The default **Licensee** role only allows license validation; choose **Analytics** or a higher role to read data. Leave the other fields empty and click **Create**.
+
+<img src="/api-integrations/netlicensing/create_api_key.png" alt="NetLicensing Create API Key page with a name entered, the Analytics role selected and the Create button highlighted"/>
+
+5. Back on the **API Access** tab, copy the **API Key** value from the new key's row.
+
+<img src="/api-integrations/netlicensing/api_key_created.png" alt="NetLicensing API Access tab listing the new API key with the Analytics role"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Labs64 NetLicensing.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/netlicensing/form.png" alt="Labs64 NetLicensing connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Labs64 NetLicensing.

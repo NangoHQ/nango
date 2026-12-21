@@ -7,6 +7,7 @@ import { flagHasPlan, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 import { principalCan } from '../../authz/principal.js';
 import { envSchema, webhookUrlSchema } from '../../helpers/validation.js';
 import { asyncWrapper } from '../../utils/asyncWrapper.js';
+import { canExportOtel } from '../../utils/otel.js';
 import { sendPostEnvironmentError } from '../shared/environments/postEnvironmentErrors.js';
 
 import type { CreateEnvironmentSettings } from '@nangohq/shared';
@@ -85,7 +86,7 @@ export const postPublicEnvironment = asyncWrapper<PostPublicEnvironment>(async (
 
     const settings = makeCreateEnvironmentSettings(account.id, body, plan);
 
-    if (settings.otlpSettings && flagHasPlan && !plan?.has_otel) {
+    if (settings.otlpSettings && !canExportOtel(plan)) {
         res.status(403).send({
             error: {
                 code: 'forbidden',

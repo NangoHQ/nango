@@ -1,3 +1,110 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-channels` | Make accessible channel identities, names, owning applications, and channel permissions available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-fulfillment-centers` | Make physical fulfillment locations available as records with operational eligibility, account access, region, timezone, and service-specific addresses. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inventory-history-events` | Make inventory movement events available as records, including source and destination quantity changes, lot information, and business references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inventory-items` | Make inventory catalog records available, including SKUs, measurements, lot tracking, and variant characteristics. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inventory-levels` | Make stock levels available as one record per inventory item, with reported aggregate quantities and fulfillment-center and lot breakdowns. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Make invoice summaries available as records, including calendar invoice dates, amounts, categories, and running balances. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lot-exclusions` | Make inventory lot exclusions available as records, including their inventory references, associated lot date, and soft-deletion state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Make order identities, lifecycle, references, product quantities, recipient and shipment relationships available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | Make product-level catalog records available, including ownership, categorization, variant references, and source timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-receiving-fulfillment-centers` | Replicated receiving-enabled fulfillment centers with destination addresses, contact details, and timezone designations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-return-orders` | Return orders with inventory, requested and completed processing actions, lot details, lifecycle history, shipment references, and billing. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shipments` | Make shipment identities, parent relationships, fulfillment state, tracking and milestones available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transactions` | Make billing transactions available as records, including charges, invoice and business references, taxes, and invoicing status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-unidentified-receiving-orders` | Merchant unidentified receiving orders, including linked and unlinked records, identification images, comments, barcodes, and warehouse receiving order references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-variants` | Make SKU-level variant records available with containing product, inventory references, stock quantity, measurements, lot settings, bundle composition, and source timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-warehouse-receiving-orders` | Warehouse receiving orders with lifecycle state, destination, arrival and synchronization timestamps, inventory quantity aggregates, and status history. | [Sync](/guides/syncs/sync-functions) |
+| `add-unidentified-receiving-order-to-warehouse-receiving-order` | Link a merchant-owned unidentified receiving order to its matching warehouse receiving order. | [Tool](/guides/tools/customize-tools) |
+| `batch-cancel-shipments` | Attempt cancellation of up to 50 shipments in a native batch. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-variants` | Create up to 50 new SKU variants in one existing product using the native multiple-variant operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-shipments-tracking` | Get tracking status, delivery estimates, carrier legs, and event history for up to 25 known shipment IDs or carrier tracking numbers in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-hold-shipments` | Place manual holds on up to 50 shipments with one inventory-reservation choice. | [Tool](/guides/tools/customize-tools) |
+| `batch-merge-variants` | Merge up to 50 source variants into one target variant, consolidating their inventory. | [Tool](/guides/tools/customize-tools) |
+| `batch-move-variants` | Move up to 50 existing variants from their current products into one existing destination product. | [Tool](/guides/tools/customize-tools) |
+| `batch-move-variants-to-new-product` | Create a new destination product and move 1–50 existing variants into it. | [Tool](/guides/tools/customize-tools) |
+| `batch-release-shipments-hold` | Remove merchant holds from up to 50 shipments and report remaining operational holds. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-shipments-instructions` | Partially update or clear packing and SKU instructions on up to 250 eligible shipments. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-shipments-shipping-service` | Replace shipping service on up to 50 shipments with one service-level ID and reason. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-shipments-tracking-upload` | Set one tracking-upload acknowledgment value on up to 50 shipments. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-variants` | Partially modify up to 50 variants within one product using the native variant-update operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-warehouse-receiving-order-boxes-tracking` | Update tracking numbers and one common delivering carrier on up to 25 boxes in one receiving order. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-warehouse-receiving-orders-external-sync` | Enable or disable the external synchronization flag for up to 25 warehouse receiving orders in one native request. | [Tool](/guides/tools/customize-tools) |
+| `cancel-order` | Attempt to cancel an order and every associated shipment, reporting partial outcomes. | [Tool](/guides/tools/customize-tools) |
+| `cancel-return-order` | Request cancellation of an existing return order while retaining its identity and history. | [Tool](/guides/tools/customize-tools) |
+| `cancel-shipment` | Cancel one eligible shipment, optionally scoped to its parent order. | [Tool](/guides/tools/customize-tools) |
+| `cancel-warehouse-receiving-order` | Cancel an eligible warehouse receiving order without deleting its historical identity. | [Tool](/guides/tools/customize-tools) |
+| `convert-variant-to-bundle` | Convert an existing variant into a bundle product using explicit component variants and quantities. | [Tool](/guides/tools/customize-tools) |
+| `create-lot-exclusion` | Create a lot exclusion that prevents the specified inventory lot from being fulfilled. | [Tool](/guides/tools/customize-tools) |
+| `create-order` | Create a DTC, B2B or DropShip order and queue it for fulfillment. | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create a regular or bundle product with initial SKU variants and optional taxonomy and quarantine status. | [Tool](/guides/tools/customize-tools) |
+| `create-return-order` | Create a customer inventory return with a unique RMA reference, destination, and requested processing actions. | [Tool](/guides/tools/customize-tools) |
+| `create-variant` | Create one new SKU variant in an existing product. | [Tool](/guides/tools/customize-tools) |
+| `create-warehouse-receiving-order` | Create an inbound warehouse receiving order with boxes, inventory quantities, packaging, and a destination. | [Tool](/guides/tools/customize-tools) |
+| `delete-lot-exclusion` | Soft-delete an inventory lot exclusion, removing that fulfillment block. The exclusion can later be restored. | [Tool](/guides/tools/customize-tools) |
+| `delete-product-bundle` | Delete a bundle product by ID. Regular products are not eligible; recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook-subscription` | Remove an existing webhook subscription so that it is no longer registered for notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `download-warehouse-receiving-order-box-labels` | Download the PDF containing box labels for one warehouse receiving order. | [Tool](/guides/tools/customize-tools) |
+| `estimate-order-delivery-date` | Estimate delivery and order-by instants by shipping service and fulfillment center using product-page or checkout information. | [Tool](/guides/tools/customize-tools) |
+| `estimate-order-fulfillment-cost` | Estimate standard DTC fulfillment pricing, packaged weight and fulfillment-center assignment. | [Tool](/guides/tools/customize-tools) |
+| `get-inventory-item` | Get one inventory item's catalog attributes, measurements, and variant configuration by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-inventory-levels` | Get current stock quantities for one inventory item, aggregated or broken down by fulfillment location or lot. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Get an order's lifecycle, recipient, products, retailer information and shipment relationships. | [Tool](/guides/tools/customize-tools) |
+| `get-order-store-data` | Get original source-store order data, preserving custom fields and metadata as parsed JSON. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Get a product's identity, categorization, timestamps, and variant identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-return-order` | Get a return order's inventory, requested and completed actions, lifecycle history, shipment references, and billing information. | [Tool](/guides/tools/customize-tools) |
+| `get-shipment` | Get detailed shipment lifecycle, tracking, recipient, allocation, exceptions and packaging. | [Tool](/guides/tools/customize-tools) |
+| `get-shipment-tracking` | Get current status, carrier details, delivery estimates, and event history for one shipment using a ShipBob shipment ID or carrier tracking number. | [Tool](/guides/tools/customize-tools) |
+| `get-unidentified-receiving-order` | Get one unidentified receiving order, including identification images and any warehouse receiving order link. | [Tool](/guides/tools/customize-tools) |
+| `get-variant` | Get the current identity, inventory, status, and measurement summary of a known variant within a product. | [Tool](/guides/tools/customize-tools) |
+| `get-warehouse-receiving-order` | Get receiving status, destination, aggregate inventory quantities, packing information, and status history for one warehouse receiving order. | [Tool](/guides/tools/customize-tools) |
+| `get-warehouse-receiving-order-distributions` | Get inventory placement distributions for a receiving order in an account enrolled in the Inventory Placement Program (IPP). | [Tool](/guides/tools/customize-tools) |
+| `hold-shipment` | Place a manual hold on one eligible shipment, optionally deallocating committed inventory. | [Tool](/guides/tools/customize-tools) |
+| `list-allergens` | List supported allergen identifiers, stable keys, and display names. | [Tool](/guides/tools/customize-tools) |
+| `list-cancelled-orders` | List one page of fully cancelled order identities and associated shipment IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-channels` | List one page of channels accessible to the connected user, including their granted permissions and owning application. | [Tool](/guides/tools/customize-tools) |
+| `list-fulfillment-centers` | List physical fulfillment locations, their access and operational eligibility, and service-specific addresses. | [Tool](/guides/tools/customize-tools) |
+| `list-inventory-items` | List one page of inventory catalog records and their product attributes, not stock quantities. | [Tool](/guides/tools/customize-tools) |
+| `list-inventory-levels` | List one page of current stock levels, either aggregated across locations or broken down by location or lot. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-transactions` | List one page of billing transactions associated with a known invoice. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List one page of invoices, optionally filtered by invoice date and category. | [Tool](/guides/tools/customize-tools) |
+| `list-lot-exclusions` | List an inventory item's fulfillment lot exclusions, including their soft-deletion state. | [Tool](/guides/tools/customize-tools) |
+| `list-order-shipments` | List an order's shipments with state, tracking and fulfillment-center information. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | Browse one page of orders filtered by identity, creation, updates or tracking. | [Tool](/guides/tools/customize-tools) |
+| `list-packaging-requirements` | List packaging requirements with taxonomy, category, and material compatibility. | [Tool](/guides/tools/customize-tools) |
+| `list-product-variants` | Retrieve a product's SKU variants with identifiers, inventory, measurements, customs data, bundle composition, and fulfillment settings. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | List one page of products, optionally finding matches by name, SKU, barcode, inventory, channel, taxonomy, and variant attributes. | [Tool](/guides/tools/customize-tools) |
+| `list-receiving-fulfillment-centers` | List fulfillment centers eligible to receive inventory, including their addresses and contact details. | [Tool](/guides/tools/customize-tools) |
+| `list-return-orders` | List one page of return-order summaries with inventory, shipment, RMA, lifecycle, handling-action, and date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-shipment-line-items` | List current inventory lines, lots, committed quantities, variants and serials. | [Tool](/guides/tools/customize-tools) |
+| `list-shipment-logs` | List operational events and status-change logs for a shipment. | [Tool](/guides/tools/customize-tools) |
+| `list-shipment-timeline` | List chronological shipment status updates and their times. | [Tool](/guides/tools/customize-tools) |
+| `list-shipping-methods` | List one page of shipping methods configured for the merchant, including activity and service level. | [Tool](/guides/tools/customize-tools) |
+| `list-taxonomies` | List available product taxonomy nodes, optionally using ShipBob's search filter, with parent and child context. | [Tool](/guides/tools/customize-tools) |
+| `list-transaction-fees` | List available billing transaction fee names for transaction searches and interpretation. | [Tool](/guides/tools/customize-tools) |
+| `list-unidentified-receiving-orders` | List one page of unlinked or linked unidentified receiving orders with identifying barcodes, comments, and images. | [Tool](/guides/tools/customize-tools) |
+| `list-warehouse-receiving-order-boxes` | List every box and its inventory contents for a warehouse receiving order, including processing counts, lot information, and tracking. | [Tool](/guides/tools/customize-tools) |
+| `list-warehouse-receiving-orders` | List one page of warehouse receiving orders with status, destination, purchase order, creation/completion, and external synchronization filters. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-subscriptions` | Inspect one page of existing notification subscriptions, including endpoints, enabled state, and event topics, without creating or renewing subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `merge-variant` | Merge one source variant into a target variant, consolidating its inventory into the target. | [Tool](/guides/tools/customize-tools) |
+| `move-variant` | Move one existing variant to an existing product, changing its containing-product association rather than creating a copy. | [Tool](/guides/tools/customize-tools) |
+| `release-shipment-hold` | Remove Manual and Auto Processing Pause holds while preserving operational holds. | [Tool](/guides/tools/customize-tools) |
+| `restore-lot-exclusion` | Restore a soft-deleted lot exclusion, reinstating the block on fulfilling that inventory lot. | [Tool](/guides/tools/customize-tools) |
+| `search-inventory-history-events` | Find one page of inventory movement and quantity-change events for a fulfillment center within a range of at most 90 days. | [Tool](/guides/tools/customize-tools) |
+| `search-transactions` | Find one page of billing transactions by charge-date range, invoice, reference, fee, classification, and invoicing status. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Partially modify a product's name, type, or assigned taxonomy without changing unmentioned fields. | [Tool](/guides/tools/customize-tools) |
+| `update-return-order` | Replace the editable return request fields, including all inventory lines and requested actions, on an existing return. | [Tool](/guides/tools/customize-tools) |
+| `update-shipment-address` | Partially update destination and recipient contact fields, optionally bypassing address verification. | [Tool](/guides/tools/customize-tools) |
+| `update-shipment-fulfillment-center` | Override a shipment's selected fulfillment center. | [Tool](/guides/tools/customize-tools) |
+| `update-shipment-instructions` | Partially update or clear packing and SKU instructions on one eligible non-DTC shipment. | [Tool](/guides/tools/customize-tools) |
+| `update-shipment-line-items` | Replace a shipment's complete inventory-line list with one consistent automatic or manual lot-selection policy. | [Tool](/guides/tools/customize-tools) |
+| `update-shipment-line-items-by-sku` | Replace the complete line-item list of a shipment, resolving inventory items from variant or seller SKUs. | [Tool](/guides/tools/customize-tools) |
+| `update-shipment-shipping-service` | Replace a shipment's shipping service with a recorded reason. | [Tool](/guides/tools/customize-tools) |
+| `update-shipment-tracking-upload` | Set whether a shipment's tracking was uploaded to the originating external system. | [Tool](/guides/tools/customize-tools) |
+| `update-variant` | Partially modify a variant's identity, measurements, customs, classification, lot tracking, packaging, return handling, channel metadata, or fulfillment settings. | [Tool](/guides/tools/customize-tools) |
+| `update-warehouse-receiving-order` | Modify selected receiving-order fields; supplying boxes replaces the complete box set and its contents. | [Tool](/guides/tools/customize-tools) |
+| `update-warehouse-receiving-order-box-tracking` | Update the tracking number and delivering carrier on one numbered box of a receiving order. | [Tool](/guides/tools/customize-tools) |
+| `update-warehouse-receiving-order-external-sync` | Enable or disable the provider's external synchronization flag on one receiving order. | [Tool](/guides/tools/customize-tools) |

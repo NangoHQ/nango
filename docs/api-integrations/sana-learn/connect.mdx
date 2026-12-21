@@ -1,0 +1,38 @@
+---
+title: 'Sana Learn - How do I link my account?'
+sidebarTitle: 'Sana Learn'
+---
+
+## Overview
+
+To connect with Sana Learn, you need:
+
+1. **Sana Subdomain** - the part of your Sana Learn address before `.sana.ai`.
+2. **Client ID** and **Client Secret** - the credentials of a Sana Learn API client.
+
+## Prerequisites
+
+- A Sana Learn account with permission to create an API client.
+
+## Instructions
+
+### Step 1: Find your Sana subdomain
+
+Look at the address you use to open Sana Learn. If it is `https://acme.sana.ai`, your subdomain is `acme`. Enter only the subdomain, without `https://` or `.sana.ai`.
+
+### Step 2: Create an API client
+
+1. In Sana Learn, go to **Settings** and select **API**.
+2. In the **API clients** section, select **Add key**.
+3. Enter a name and description for your API client.
+4. After creation, copy the **Client ID** and **Client Secret**.
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Sana Learn.
+2. Enter your **Sana Subdomain**, **Client ID**, and **Client Secret**.
+3. Click **Connect**. Nango requests an access token with these credentials, so a wrong subdomain, client ID or client secret is rejected.
+
+<img src="/api-integrations/sana-learn/form.png" alt="Nango Connect UI form for entering Sana Learn API client credentials" style={{maxWidth: "450px" }}/>
+
+You are now connected to Sana Learn.

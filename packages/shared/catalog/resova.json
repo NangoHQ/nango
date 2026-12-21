@@ -146,7 +146,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/resova/syncs/sync-availability-instances/0417914f2b3167a721470e153cc71bb11cfa180a27a99dacf04fa6e4a78a2a42.cjs",
+                "ts": "templates-zero/resova/syncs/sync-availability-instances/0417914f2b3167a721470e153cc71bb11cfa180a27a99dacf04fa6e4a78a2a42.ts"
+            }
         },
         {
             "type": "sync",
@@ -211,7 +215,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/resova/syncs/sync-gift-vouchers/7be3647850f840189f4531215d56a1e3707640236ed9ce1e171f624d4c8035fe.cjs",
+                "ts": "templates-zero/resova/syncs/sync-gift-vouchers/7be3647850f840189f4531215d56a1e3707640236ed9ce1e171f624d4c8035fe.ts"
+            }
         },
         {
             "type": "sync",
@@ -291,7 +299,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/resova/syncs/sync-item-booking-questions/438cabe0a945eb5fc49edea10dbe7790ae41fc4cc5127ac6d6c203fb42306e74.cjs",
+                "ts": "templates-zero/resova/syncs/sync-item-booking-questions/438cabe0a945eb5fc49edea10dbe7790ae41fc4cc5127ac6d6c203fb42306e74.ts"
+            }
         },
         {
             "type": "sync",
@@ -338,7 +350,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/resova/syncs/sync-item-categories/459d53508e68da3d53fbd3bb075acdd90904406a0c4f4a5edab23d76c2500043.cjs",
+                "ts": "templates-zero/resova/syncs/sync-item-categories/459d53508e68da3d53fbd3bb075acdd90904406a0c4f4a5edab23d76c2500043.ts"
+            }
         },
         {
             "type": "sync",
@@ -396,7 +412,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/resova/syncs/sync-item-extras/48880b2ee3e9494b5ff9e3ee2c6bf06d3cb51a608d8646976366f195a25b9267.cjs",
+                "ts": "templates-zero/resova/syncs/sync-item-extras/48880b2ee3e9494b5ff9e3ee2c6bf06d3cb51a608d8646976366f195a25b9267.ts"
+            }
         },
         {
             "type": "sync",
@@ -454,7 +474,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/resova/syncs/sync-item-reviews/0fa3e2bef6ed6b691bfdc14e1a0cc3f1715b7cb0cf175df6e2c186868000e2a2.cjs",
+                "ts": "templates-zero/resova/syncs/sync-item-reviews/0fa3e2bef6ed6b691bfdc14e1a0cc3f1715b7cb0cf175df6e2c186868000e2a2.ts"
+            }
         },
         {
             "type": "sync",
@@ -608,7 +632,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/resova/syncs/sync-items/487cb91df3a8340e3661cdf20e02ca50ce2b62113f8c0de19b6dbbd94b20b931.cjs",
+                "ts": "templates-zero/resova/syncs/sync-items/487cb91df3a8340e3661cdf20e02ca50ce2b62113f8c0de19b6dbbd94b20b931.ts"
+            }
         },
         {
             "type": "sync",
@@ -719,7 +747,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/resova/syncs/sync-transaction-bookings/92f000e8879e1e0653be6f8189b32c97177ce3517e82e5a3d5d645f1747d08a9.cjs",
+                "ts": "templates-zero/resova/syncs/sync-transaction-bookings/92f000e8879e1e0653be6f8189b32c97177ce3517e82e5a3d5d645f1747d08a9.ts"
+            }
         },
         {
             "type": "sync",
@@ -823,7 +855,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/resova/syncs/sync-transaction-payments/b79f764f3bdadc2fb42d78394215b8f1820374b3d6b085422819ea1c5d9f9f52.cjs",
+                "ts": "templates-zero/resova/syncs/sync-transaction-payments/b79f764f3bdadc2fb42d78394215b8f1820374b3d6b085422819ea1c5d9f9f52.ts"
+            }
         },
         {
             "type": "sync",
@@ -895,7 +931,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/resova/syncs/sync-transaction-purchases/768e380bd11e5b6b665e73488a725c06f7b5e62a0a9811ec9f09d4ada4ebb42c.cjs",
+                "ts": "templates-zero/resova/syncs/sync-transaction-purchases/768e380bd11e5b6b665e73488a725c06f7b5e62a0a9811ec9f09d4ada4ebb42c.ts"
+            }
         },
         {
             "type": "sync",
@@ -995,7 +1035,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/resova/syncs/sync-transactions/6142c7d2173397d5a234d071e3e9ec6455a2b5b7012d032afa9f86d7c58f85e5.cjs",
+                "ts": "templates-zero/resova/syncs/sync-transactions/6142c7d2173397d5a234d071e3e9ec6455a2b5b7012d032afa9f86d7c58f85e5.ts"
+            }
         }
     ],
     "onEventScripts": {

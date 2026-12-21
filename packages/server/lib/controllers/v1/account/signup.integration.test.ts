@@ -106,65 +106,87 @@ describe('POST /api/v1/account/signup', () => {
         track.mockRestore();
     });
 
-    it('tracks only the user for an invite signup even when acquisition is sent', async () => {
+    it('tracks only the user for an invited signup even with a valid shared Google cookie', async () => {
         const { account, user: inviter } = await seeders.seedAccountEnvAndUser();
         const email = `${nanoid()}@example.com`;
         const invitation = await inviteEmail({ email, name: email, accountId: account.id, invitedByUserId: inviter.id, role: 'administrator', trx: db.knex });
-        const track = vi.spyOn(productTracking, 'track');
-
-        const res = await api.fetch(route, {
-            method: 'POST',
-            body: { email, name: 'Foobar', password: 'aZ1-foobar!!', token: invitation!.token, acquisition: { acquisition_utm_source: 'facebook' } }
-        });
-        expect(res.res.status).toBe(200);
-
-        const names = track.mock.calls.map(([event]) => event.name);
-        expect(names).toStrictEqual(['auth:user_create']);
-        track.mockRestore();
-    });
-    it.each(['denied', 'withdrawn', 'gpc'] as const)('allows signup without advertising fields when consent is %s', async (scenario) => {
-        const previous = envs.SIGNUP_AD_CONTEXT_ENABLED;
-        const previousCookieName = envs.SIGNUP_AD_CONTEXT_COOKIE_NAME;
+        const previous = { enabled: envs.SIGNUP_AD_CONTEXT_ENABLED, name: envs.SIGNUP_AD_CONTEXT_COOKIE_NAME };
         envs.SIGNUP_AD_CONTEXT_ENABLED = true;
         envs.SIGNUP_AD_CONTEXT_COOKIE_NAME = 'nango_signup_ads_test';
-        const track = vi.spyOn(productTracking, 'track');
         const now = Date.now();
         const context = {
             version: 1,
-            marketing: scenario !== 'denied',
+            marketing: true,
             gpc: false,
             method: 'explicit',
             gdpr: true,
             lgpd: false,
             ccpa: false,
             observedAt: now,
-            fbclidAt: now,
-            fbclid: 'synthetic_meta',
-            opprefAt: now,
-            oppref: 'synthetic_openai'
+            google: { clickType: 'gclid', clickId: 'synthetic_google', clickAt: now - 1000 }
         };
-        const headers: Record<string, string> = {};
-        if (scenario !== 'withdrawn') headers['Cookie'] = `${envs.SIGNUP_AD_CONTEXT_COOKIE_NAME}=${encodeURIComponent(JSON.stringify(context))}`;
-        if (scenario === 'gpc') headers['sec-gpc'] = '1';
+        const track = vi.spyOn(productTracking, 'track');
         try {
             const res = await api.fetch(route, {
                 method: 'POST',
-                body: { email: `${nanoid()}@example.com`, name: 'Consent fixture', password: 'aZ1-foobar!!' },
-                headers
+                headers: { Cookie: `nango_signup_ads_test=${encodeURIComponent(JSON.stringify(context))}` },
+                body: { email, name: 'Foobar', password: 'aZ1-foobar!!', token: invitation!.token, acquisition: { acquisition_utm_source: 'facebook' } }
             });
             expect(res.res.status).toBe(200);
-            const accountEvents = track.mock.calls.filter(([event]) => event.name === 'auth:account_create');
-            expect(accountEvents).toHaveLength(1);
-            const fields = Object.keys(accountEvents[0]?.[0].eventProperties ?? {});
-            expect(fields.filter((key) => key.startsWith('advertising_') || key.startsWith('is_advertising_'))).toEqual([]);
+            expect(track.mock.calls.map(([event]) => event.name)).toStrictEqual(['auth:user_create']);
         } finally {
-            envs.SIGNUP_AD_CONTEXT_ENABLED = previous;
-            envs.SIGNUP_AD_CONTEXT_COOKIE_NAME = previousCookieName;
+            envs.SIGNUP_AD_CONTEXT_ENABLED = previous.enabled;
+            envs.SIGNUP_AD_CONTEXT_COOKIE_NAME = previous.name;
             track.mockRestore();
         }
     });
+    it.each(['denied', 'withdrawn', 'gpc', 'missing-version', 'invalid-version'] as const)(
+        'allows signup without advertising fields when consent is %s',
+        async (scenario) => {
+            const previous = envs.SIGNUP_AD_CONTEXT_ENABLED;
+            const previousCookieName = envs.SIGNUP_AD_CONTEXT_COOKIE_NAME;
+            envs.SIGNUP_AD_CONTEXT_ENABLED = true;
+            envs.SIGNUP_AD_CONTEXT_COOKIE_NAME = 'nango_signup_ads_test';
+            const track = vi.spyOn(productTracking, 'track');
+            const now = Date.now();
+            const context = {
+                version: scenario === 'missing-version' ? undefined : scenario === 'invalid-version' ? 2 : 1,
+                marketing: scenario !== 'denied',
+                gpc: false,
+                method: 'explicit',
+                gdpr: true,
+                lgpd: false,
+                ccpa: false,
+                observedAt: now,
+                google: { clickType: 'wbraid', clickId: 'synthetic_google', clickAt: now - 1000 },
+                fbclidAt: now,
+                fbclid: 'synthetic_meta',
+                opprefAt: now,
+                oppref: 'synthetic_openai'
+            };
+            const headers: Record<string, string> = {};
+            if (scenario !== 'withdrawn') headers['Cookie'] = `${envs.SIGNUP_AD_CONTEXT_COOKIE_NAME}=${encodeURIComponent(JSON.stringify(context))}`;
+            if (scenario === 'gpc') headers['sec-gpc'] = '1';
+            try {
+                const res = await api.fetch(route, {
+                    method: 'POST',
+                    body: { email: `${nanoid()}@example.com`, name: 'Consent fixture', password: 'aZ1-foobar!!' },
+                    headers
+                });
+                expect(res.res.status).toBe(200);
+                const accountEvents = track.mock.calls.filter(([event]) => event.name === 'auth:account_create');
+                expect(accountEvents).toHaveLength(1);
+                const fields = Object.keys(accountEvents[0]?.[0].eventProperties ?? {});
+                expect(fields.filter((key) => key.startsWith('advertising_') || key.startsWith('is_advertising_'))).toEqual([]);
+            } finally {
+                envs.SIGNUP_AD_CONTEXT_ENABLED = previous;
+                envs.SIGNUP_AD_CONTEXT_COOKIE_NAME = previousCookieName;
+                track.mockRestore();
+            }
+        }
+    );
 
-    it('passes permitted cookie context on one account event, without creating another conversion on retry', async () => {
+    it.each([false, true])('preserves v1 context and deduplicates signup retries (Google click present: %s)', async (withGoogle) => {
         const previous = envs.SIGNUP_AD_CONTEXT_ENABLED;
         const previousCookieName = envs.SIGNUP_AD_CONTEXT_COOKIE_NAME;
         envs.SIGNUP_AD_CONTEXT_ENABLED = true;
@@ -180,6 +202,7 @@ describe('POST /api/v1/account/signup', () => {
             lgpd: false,
             ccpa: false,
             observedAt: now,
+            google: withGoogle ? { clickType: 'wbraid', clickId: 'synthetic_google', clickAt: now - 1000 } : undefined,
             fbclidAt: now - 60_000,
             fbclid: 'synthetic_meta',
             opprefAt: now - 30_000,
@@ -200,6 +223,18 @@ describe('POST /api/v1/account/signup', () => {
                     })
                 })
             );
+            const properties = track.mock.calls.find(([event]) => event.name === 'auth:account_create')?.[0].eventProperties;
+            if (withGoogle) {
+                expect(properties).toMatchObject({
+                    advertising_google_click_type: 'wbraid',
+                    advertising_google_click_id: 'synthetic_google'
+                });
+            } else {
+                expect(Object.keys(properties ?? {}).filter((key) => key.startsWith('advertising_google_'))).toEqual([]);
+            }
+            const user = await userService.getUserByEmail(body.email);
+            const account = await db.knex('_nango_accounts').select('signup_advertising').where({ id: user!.account_id }).first();
+            expect(account?.signup_advertising).toBeNull();
             const second = await api.fetch(route, { method: 'POST', body, headers });
             expect(second.res.status).toBe(400);
             expect(track.mock.calls.filter(([e]) => e.name === 'auth:account_create')).toHaveLength(1);

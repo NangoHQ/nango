@@ -24,7 +24,7 @@ describe('createConnectSessionTool', () => {
         const expiresAt = new Date('2026-01-01T00:30:00.000Z');
         const createSpy = vi
             .spyOn(connectSessionService, 'createConnectSession')
-            .mockResolvedValue(Ok({ token: 'session-token', connectLink: 'https://connect.example.com/session-token', expiresAt }));
+            .mockResolvedValue(Ok({ sessionId: 1, token: 'session-token', connectLink: 'https://connect.example.com/session-token', expiresAt }));
 
         const result = await createConnectSessionTool.handler(
             {
@@ -86,7 +86,7 @@ describe('createConnectSessionTool', () => {
     it('accepts top-level tags without an end user', async () => {
         const createSpy = vi
             .spyOn(connectSessionService, 'createConnectSession')
-            .mockResolvedValue(Ok({ token: 'session-token', connectLink: 'https://connect.example.com/session-token', expiresAt: new Date() }));
+            .mockResolvedValue(Ok({ sessionId: 1, token: 'session-token', connectLink: 'https://connect.example.com/session-token', expiresAt: new Date() }));
 
         const result = await createConnectSessionTool.handler({ tags: { Team: 'platform' } }, context);
 

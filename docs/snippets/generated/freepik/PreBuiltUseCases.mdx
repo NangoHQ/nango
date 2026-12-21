@@ -1,3 +1,82 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-icons` | Make available icon catalog metadata, including author attribution, style, family, creation time, free-SVG availability, tags, and thumbnails. | [Sync](/guides/syncs/sync-functions) |
+| `sync-image-expansion-tasks` | Make available Flux Pro image-expansion task identities, current states, and generated image references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-image-generation-tasks` | Make image generation task records available for Flux 2 Pro, Flux Dev, Flux Kontext Pro, GPT Image 2, Nano Banana Pro and Seedream 4.5, including model, status and available output URLs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-image-upscaling-tasks` | Make available creative image-upscaling task identities, current states, and generated image references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-kling-3-video-tasks` | Make Kling 3 video generation task records and available result URLs available as an account dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lyria-music-generation-tasks` | Make provider-visible Lyria 3 task identities, lifecycle states and artifact URLs available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-music` | Make accessible stock music catalog metadata available as records, including track identity, artist name, tags, duration, premium state, links and statistics. | [Sync](/guides/syncs/sync-functions) |
+| `sync-mystic-image-generation-tasks` | Make provider-visible Mystic task identities, lifecycle states and image result URLs available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-precision-image-upscaling-tasks` | Make the account's Precision V2 image upscaling task records, states, and available image outputs available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-prompt-improvement-tasks` | Make provider-visible prompt improvement task identities, states and available result strings available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-resources` | Make API-visible stock resource metadata available as records, including identity, preview, author, licenses and available format metadata. The dataset reflects the provider's accessible search window, not a guarantee of the entire stock catalog. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sound-effect-generation-tasks` | Make provider-visible sound effect generation task identities, states and artifact URLs available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sound-effects` | Make accessible stock sound effect metadata available as records, including category hierarchy, tags, duration, audio URL and statistics. | [Sync](/guides/syncs/sync-functions) |
+| `sync-video-tasks` | Make available video-generation task identities, model context, states, and output references for Kling 2.5 Pro, Kling 2.6 Pro, MiniMax Hailuo 2.3 1080p, Seedance Pro 1080p, and Veo 3.1 image-to-video. | [Sync](/guides/syncs/sync-functions) |
+| `sync-video-tasks-veo-3-1` | Make available Veo 3.1 text-to-video task records, including their provider identifiers, statuses and available generated media URLs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-video-upscaling-tasks` | Make video upscaling task states and available output URLs available as an account dataset, preserving all preview and master results. | [Sync](/guides/syncs/sync-functions) |
+| `sync-videos` | Make stock-video catalog records matching a configured text query available as a dataset, including metadata useful for discovery and video lookup. This is not the entire Freepik catalog or a media-byte archive. | [Sync](/guides/syncs/sync-functions) |
+| `sync-voiceover-tasks` | Make ElevenLabs Turbo 2.5 voiceover task states and available audio result URLs available as an account dataset. | [Sync](/guides/syncs/sync-functions) |
+| `classify-image` | Analyze an image and return the provider's probabilities for AI-generated and non-AI classifications. Scores are evidence, not a definitive provenance determination. | [Tool](/guides/tools/customize-tools) |
+| `create-icon-generation-task` | Submit a text prompt to generate an icon in PNG or SVG format and return its task status and any available result URLs. | [Tool](/guides/tools/customize-tools) |
+| `create-icon-preview-task` | Submit a prompt for an icon preview and return its generation task and any preview URLs. | [Tool](/guides/tools/customize-tools) |
+| `create-image-expansion-task` | Submit an image for Flux Pro expansion and return its task immediately. Requested margins guide the expansion but do not guarantee exact output dimensions. | [Tool](/guides/tools/customize-tools) |
+| `create-image-generation-task` | Submit asynchronous image generation with Flux 2 Pro, Flux Dev, Flux Kontext Pro, GPT Image 2, Nano Banana Pro or Seedream 4.5. Preserve model-specific tuning, reference-image and output choices. | [Tool](/guides/tools/customize-tools) |
+| `create-image-upscaling-task` | Submit an image for creative upscaling with selected scale, engine, style, and detail controls. Return the asynchronous task rather than waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `create-images-classic` | Generate one to four images from one text prompt using Classic fast, returning original image bytes encoded as base64 and generation metadata. | [Tool](/guides/tools/customize-tools) |
+| `create-kling-3-video-task` | Submit text-to-video or image-guided video generation using Kling 3 Pro, including optional multi-shot scenes and native audio. Returns a task receipt, not a finished video. | [Tool](/guides/tools/customize-tools) |
+| `create-lyria-music-generation-task` | Start original music generation with Lyria 3 from text and optional mood-reference images. | [Tool](/guides/tools/customize-tools) |
+| `create-mystic-image-generation-task` | Start Mystic image generation from text, optional style or structure references, and configurable model and styling controls. | [Tool](/guides/tools/customize-tools) |
+| `create-precision-image-upscaling-task` | Submit an image for Precision V2 upscaling and return its task. Enhancement may add or alter visual details; it does not overwrite the source image. | [Tool](/guides/tools/customize-tools) |
+| `create-prompt-improvement-task` | Start improving a prompt for image or video generation, or request a creative prompt from empty text. | [Tool](/guides/tools/customize-tools) |
+| `create-sound-effect-generation-task` | Start generating a sound effect from text with chosen duration, looping and prompt influence. | [Tool](/guides/tools/customize-tools) |
+| `create-video-task` | Submit video generation using Kling 2.5 Pro, Kling 2.6 Pro, MiniMax Hailuo 2.3 1080p, Seedance Pro 1080p, or Veo 3.1. Return the task immediately, preserving each model's meaningful generation controls. | [Tool](/guides/tools/customize-tools) |
+| `create-video-task-veo-3-1` | Submit a text prompt for a four-, six- or eight-second Veo 3.1 video with optional generated audio, returning an asynchronous task. | [Tool](/guides/tools/customize-tools) |
+| `create-video-upscaling-task` | Submit a public video for AI upscaling, optionally producing a ProRes master and H.264 preview. Returns a task without waiting for processing. | [Tool](/guides/tools/customize-tools) |
+| `create-voiceover-task` | Submit ordinary text for speech synthesis using ElevenLabs Turbo 2.5 and a chosen voice. Returns a task receipt without waiting for the audio. | [Tool](/guides/tools/customize-tools) |
+| `get-icon` | Get one icon's metadata, attribution, previews, and related icons by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-icon-download-link` | Obtain a provider download URL and filename for an icon in a chosen format and, for PNG, a chosen size. Download entitlement and provider limits apply. | [Tool](/guides/tools/customize-tools) |
+| `get-image-expansion-task` | Get one Flux Pro image-expansion task's current state and generated image URLs. | [Tool](/guides/tools/customize-tools) |
+| `get-image-generation-task` | Get the current status and available image URLs for one task from one of the six supported image generation models. | [Tool](/guides/tools/customize-tools) |
+| `get-image-upscaling-task` | Get one creative image-upscaling task's current state and generated image URLs. | [Tool](/guides/tools/customize-tools) |
+| `get-kling-3-video-task` | Get the current processing state and available result URLs of one Kling 3 video generation task. | [Tool](/guides/tools/customize-tools) |
+| `get-lyria-music-generation-task` | Check one Lyria 3 music generation task and obtain available artifact URLs. | [Tool](/guides/tools/customize-tools) |
+| `get-music` | Get detailed stock music metadata, including artist biography, genre and mood metadata, duration and usage statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-music-download-link` | Obtain a direct CDN download link for one stock music track; does not transfer the audio bytes. | [Tool](/guides/tools/customize-tools) |
+| `get-mystic-image-generation-task` | Get a Mystic task's state and available generated image URLs. | [Tool](/guides/tools/customize-tools) |
+| `get-precision-image-upscaling-task` | Get the current state and available image URLs of one Precision V2 upscaling task. | [Tool](/guides/tools/customize-tools) |
+| `get-prompt-improvement-task` | Get the current state and available result strings of one prompt improvement task. | [Tool](/guides/tools/customize-tools) |
+| `get-resource` | Get a stock resource's detailed metadata, preview, author, license, available files and related resource identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-resource-download-link` | Obtain the default download link for a resource, optionally resizing a photo's longest side while preserving aspect ratio. | [Tool](/guides/tools/customize-tools) |
+| `get-resource-format-download-links` | Obtain download links for one resource in a selected format, retaining all files the provider returns for that format. | [Tool](/guides/tools/customize-tools) |
+| `get-sound-effect` | Get one stock sound effect's category hierarchy, tags, duration, audio link and statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-sound-effect-download-link` | Obtain a direct CDN download link for one stock sound effect without transferring audio bytes. | [Tool](/guides/tools/customize-tools) |
+| `get-sound-effect-generation-task` | Check one sound effect generation task and obtain available artifact URLs. | [Tool](/guides/tools/customize-tools) |
+| `get-video` | Get a stock video's catalog metadata, author, previews, and downloadable file options by its known video ID. | [Tool](/guides/tools/customize-tools) |
+| `get-video-task` | Get one video-generation task's current state and generated output URLs using its model and identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-video-task-veo-3-1` | Get the current status and available output URLs for one Veo 3.1 text-to-video generation task. | [Tool](/guides/tools/customize-tools) |
+| `get-video-upscaling-task` | Get one video upscaling task's current state and available output URLs. | [Tool](/guides/tools/customize-tools) |
+| `get-voiceover-task` | Get one voiceover task's current speech synthesis state and available audio URLs. | [Tool](/guides/tools/customize-tools) |
+| `list-image-expansion-tasks` | List the Flux Pro image-expansion tasks and their current states returned for the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-image-generation-tasks` | List the task identifiers and statuses returned by one image generation model for the connected account. | [Tool](/guides/tools/customize-tools) |
+| `list-image-upscaling-tasks` | List creative image-upscaling task identities and current states available to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-kling-3-video-tasks` | List the connected user's Kling 3 video generation tasks. | [Tool](/guides/tools/customize-tools) |
+| `list-lyria-music-generation-tasks` | List provider-visible Lyria 3 music generation tasks, states and available artifacts. | [Tool](/guides/tools/customize-tools) |
+| `list-music` | Browse or search one page of stock music, filtered by genre, mood, premium inclusion and relative creation period. | [Tool](/guides/tools/customize-tools) |
+| `list-mystic-image-generation-tasks` | List provider-visible Mystic image generation tasks and their lifecycle states. | [Tool](/guides/tools/customize-tools) |
+| `list-precision-image-upscaling-tasks` | List the precision image upscaling tasks available to the connected account. | [Tool](/guides/tools/customize-tools) |
+| `list-prompt-improvement-tasks` | List the prompt improvement tasks visible to the connected account and their current states. | [Tool](/guides/tools/customize-tools) |
+| `list-resources` | Browse or search one page of stock resources with language, ordering and typed content, orientation and license filters. | [Tool](/guides/tools/customize-tools) |
+| `list-sound-effect-generation-tasks` | List provider-visible sound effect generation jobs, their states and available artifacts. | [Tool](/guides/tools/customize-tools) |
+| `list-sound-effects` | Browse or search one page of stock sound effects by text, category and premium inclusion. | [Tool](/guides/tools/customize-tools) |
+| `list-video-tasks` | List video-generation task identities and current states for one chosen model. | [Tool](/guides/tools/customize-tools) |
+| `list-video-tasks-veo-3-1` | List available Veo 3.1 text-to-video task identifiers and statuses for the connected account. | [Tool](/guides/tools/customize-tools) |
+| `list-video-upscaling-tasks` | List available video upscaling tasks and their processing states. | [Tool](/guides/tools/customize-tools) |
+| `list-videos` | Browse one catalog author's stock videos without a text query, one provider page at a time. | [Tool](/guides/tools/customize-tools) |
+| `list-voiceover-tasks` | List the account's ElevenLabs Turbo 2.5 voiceover task states and available result URLs. | [Tool](/guides/tools/customize-tools) |
+| `remove-image-background` | Remove the background from an image URL and return temporary full-resolution and preview links without altering the source image. | [Tool](/guides/tools/customize-tools) |
+| `render-icon` | Request a PNG or SVG rendering of an existing generated icon task and return its status and result URLs. | [Tool](/guides/tools/customize-tools) |
+| `search-videos` | Find stock videos matching a text query and return one provider page of catalog records. | [Tool](/guides/tools/customize-tools) |

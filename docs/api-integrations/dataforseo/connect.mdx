@@ -1,0 +1,50 @@
+---
+title: 'DataForSEO - How do I link my account?'
+sidebarTitle: 'DataForSEO'
+---
+
+## Overview
+
+To authenticate with DataForSEO, you need:
+
+1. **API Login** - The API login shown in your DataForSEO dashboard.
+2. **API Password** - The API password DataForSEO generated for your account.
+3. **Environment** - The DataForSEO host to connect to: production or Sandbox.
+
+This guide will show you how to find them.
+
+### Prerequisites
+
+- A DataForSEO account. You can [create one for free](https://app.dataforseo.com/register); new accounts get a $1 credit for API testing.
+
+### Step 1: Find your API credentials
+
+1. Log in to the [DataForSEO dashboard](https://app.dataforseo.com/login) and click **API Access** in the left sidebar.
+
+<img src="/api-integrations/dataforseo/api_access_menu.png" alt="API Access item in the DataForSEO dashboard's left sidebar"/>
+
+2. Under **API credentials**, copy the **API login**. Enter it in the **API Login** field.
+3. Copy the **API password**. Enter it in the **API Password** field.
+
+<img src="/api-integrations/dataforseo/api_credentials.png" alt="API credentials section of the DataForSEO API Access page with the API login and API password fields"/>
+
+<Note>DataForSEO generates the API password automatically. It is different from the password you use to log in to the dashboard.</Note>
+
+### Step 2: Choose your environment
+
+Select the host to connect to in the **Environment** field:
+
+| Environment | Value to select |
+|-------------|-----------------|
+| Production | `api.dataforseo.com` |
+| [Sandbox](https://docs.dataforseo.com/v3/appendix/sandbox/), a technical environment for developers to use the API without unnecessary expenses | `sandbox.dataforseo.com` |
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with DataForSEO.
+2. Select your **Environment**, then enter your **API Login** and **API Password** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/dataforseo/form.png" alt="DataForSEO connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to DataForSEO.

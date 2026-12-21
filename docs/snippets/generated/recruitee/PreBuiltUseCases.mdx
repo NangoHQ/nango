@@ -1,3 +1,35 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-candidate-notes` | Make candidate-linked notes visible to the connection available as replicated records, with readable content, audience and pin state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidate-tags` | Make company candidate tag definitions and provider usage counts available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidates` | Make company candidate identities, contact information, hiring and privacy state, and document references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-departments` | Make company departments, localized names and association counts available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Make company billing invoices, credit notes and legacy invoices available as replicated records, preserving document-type identity and monetary precision. | [Sync](/guides/syncs/sync-functions) |
+| `sync-locations` | Make company work locations, addresses, archive instants and localized labels available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `batch-delete-candidate-tags` | Request company-wide deletion of up to 100 candidate tags using the native multiple-ID operation. The result acknowledges the aggregate request, not individual tag outcomes. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate` | Create a candidate, optionally associating the candidate with job offers. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate-note` | Create a candidate note from ordinary text with optional attachment associations and explicit visibility. | [Tool](/guides/tools/customize-tools) |
+| `create-offer` | Create a Recruitee job offer from a requisition. This is a recruiting job resource, not an employment offer letter. | [Tool](/guides/tools/customize-tools) |
+| `delete-candidate` | Delete a candidate from the connected company. The documentation does not establish whether this is reversible. | [Tool](/guides/tools/customize-tools) |
+| `delete-candidate-tag` | Delete a candidate tag from the company, not merely remove it from one candidate. Reversibility is not documented. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate` | Get a candidate's identity, contact details, document links, hiring and privacy state. | [Tool](/guides/tools/customize-tools) |
+| `get-localization-settings` | Get Recruitee's proposed time format and first day of the week; this does not modify stored preferences. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-notes` | List notes visible to the connected user for one candidate, including readable content, audience and pin state. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-tags` | List one page of company candidate tags, optionally matching text and sorting by name or usage count. | [Tool](/guides/tools/customize-tools) |
+| `list-candidates` | List one page of candidates, optionally matching names or offers and filtering qualification, deletion state, IDs or creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-countries` | List country region codes, localized names and telephone calling codes for requested locales. | [Tool](/guides/tools/customize-tools) |
+| `list-departments` | List company departments with localized names and job and talent-pool counts. | [Tool](/guides/tools/customize-tools) |
+| `list-eeo-answers` | List the available EEO answer choices grouped by question category, not candidate responses. | [Tool](/guides/tools/customize-tools) |
+| `list-eeo-job-categories` | List available EEO job-category labels. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List one page of company invoices and credit notes, retaining document type, monetary precision and billing status. Requires access to company billing records. | [Tool](/guides/tools/customize-tools) |
+| `list-locations` | List one page of company work locations, with optional name/address matching and archive-state filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-offer-pipeline-templates` | List the hiring pipeline templates available for one job offer, optionally filtered by title. | [Tool](/guides/tools/customize-tools) |
+| `pin-note` | Pin an existing note without replacing its content or associations. | [Tool](/guides/tools/customize-tools) |
+| `unpin-note` | Remove an existing note's pin without deleting the note. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate` | Partially update candidate contact information or request reparsing of the current CV, which can replace previously extracted profile data. | [Tool](/guides/tools/customize-tools) |
+| `update-note` | Partially update an existing note's text or audience; replacing text replaces its current rich content. | [Tool](/guides/tools/customize-tools) |
+| `update-offer` | Replace the salary configuration of an existing Recruitee job offer without requesting changes to other job fields. | [Tool](/guides/tools/customize-tools) |
+| `upload-candidate-cover-letter` | Replace a candidate's cover-letter file without treating its binary contents as ordinary cover-letter text. | [Tool](/guides/tools/customize-tools) |
+| `upload-candidate-cv` | Replace a candidate's CV file, optionally reparsing it to replace previously extracted profile data. | [Tool](/guides/tools/customize-tools) |

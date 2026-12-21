@@ -107,7 +107,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-cloud-storage/syncs/sync-anywhere-caches/4d3d21b806def6eeb922c783419bcd93d865f37cf4722f8ee9c9df6af814df23.cjs",
+                "ts": "templates-zero/google-cloud-storage/syncs/sync-anywhere-caches/4d3d21b806def6eeb922c783419bcd93d865f37cf4722f8ee9c9df6af814df23.ts"
+            }
         },
         {
             "type": "sync",
@@ -227,7 +231,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/google-cloud-storage/syncs/sync-bucket-acl-entries/4cab29b4b82bc3d2f2c52e55aee621b8644f186d6791f88f3f372a74e4bf8f15.cjs",
+                "ts": "templates-zero/google-cloud-storage/syncs/sync-bucket-acl-entries/4cab29b4b82bc3d2f2c52e55aee621b8644f186d6791f88f3f372a74e4bf8f15.ts"
+            }
         },
         {
             "type": "sync",
@@ -338,7 +346,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-cloud-storage/syncs/sync-bucket-operations/21f37c7a132a4d81f543912fbf7e21b750c4dde339a06142d8276404e6902eaa.cjs",
+                "ts": "templates-zero/google-cloud-storage/syncs/sync-bucket-operations/21f37c7a132a4d81f543912fbf7e21b750c4dde339a06142d8276404e6902eaa.ts"
+            }
         },
         {
             "type": "sync",
@@ -484,7 +496,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-cloud-storage/syncs/sync-buckets/023260a578b233ebe533e3cc3f8b618456c613981f577cd0d99e147bae3a5fc7.cjs",
+                "ts": "templates-zero/google-cloud-storage/syncs/sync-buckets/023260a578b233ebe533e3cc3f8b618456c613981f577cd0d99e147bae3a5fc7.ts"
+            }
         },
         {
             "type": "sync",
@@ -607,7 +623,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-cloud-storage/syncs/sync-default-object-acl-entries/5a97fd5a55e0f4251cf19e66ae94ad37c2f6422dcfb577afd905916a151f1d46.cjs",
+                "ts": "templates-zero/google-cloud-storage/syncs/sync-default-object-acl-entries/5a97fd5a55e0f4251cf19e66ae94ad37c2f6422dcfb577afd905916a151f1d46.ts"
+            }
         },
         {
             "type": "sync",
@@ -759,7 +779,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-cloud-storage/syncs/sync-feature-configurations/15d0c59743076d5085c12e808b196573d52d8e70259472e5cfe310e038a66a47.cjs",
+                "ts": "templates-zero/google-cloud-storage/syncs/sync-feature-configurations/15d0c59743076d5085c12e808b196573d52d8e70259472e5cfe310e038a66a47.ts"
+            }
         },
         {
             "type": "sync",
@@ -904,7 +928,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-cloud-storage/syncs/sync-folder-intelligence-configurations/31971654e3d8090e16c5b527dd5346e3be23643a39d9a36b460eb1d30b063bfa.cjs",
+                "ts": "templates-zero/google-cloud-storage/syncs/sync-folder-intelligence-configurations/31971654e3d8090e16c5b527dd5346e3be23643a39d9a36b460eb1d30b063bfa.ts"
+            }
         },
         {
             "type": "sync",
@@ -996,7 +1024,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-cloud-storage/syncs/sync-folders/2d98e2827294585a60ad054f9182db85dcb0fe5f261f3f7782a8a90b1cd0dc4a.cjs",
+                "ts": "templates-zero/google-cloud-storage/syncs/sync-folders/2d98e2827294585a60ad054f9182db85dcb0fe5f261f3f7782a8a90b1cd0dc4a.ts"
+            }
         },
         {
             "type": "sync",
@@ -1098,7 +1130,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-cloud-storage/syncs/sync-hmac-keys/2dec7f075b5b78f1edec2bd9ed7c23fd79afb43255b12716fe831086a9002f57.cjs",
+                "ts": "templates-zero/google-cloud-storage/syncs/sync-hmac-keys/2dec7f075b5b78f1edec2bd9ed7c23fd79afb43255b12716fe831086a9002f57.ts"
+            }
         },
         {
             "type": "sync",
@@ -1385,7 +1421,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-cloud-storage/syncs/sync-intelligence-findings/069d7a28069975d1e6d1488e2d520823838e3f5ae39fe0ad45c6d0a0ff60ab12.cjs",
+                "ts": "templates-zero/google-cloud-storage/syncs/sync-intelligence-findings/069d7a28069975d1e6d1488e2d520823838e3f5ae39fe0ad45c6d0a0ff60ab12.ts"
+            }
         },
         {
             "type": "sync",
@@ -1478,7 +1518,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-cloud-storage/syncs/sync-managed-folders/49382a9e294cc86c7fd515aaa6bdb612d0bab9e326cb5dc745eb2072dc394ce0.cjs",
+                "ts": "templates-zero/google-cloud-storage/syncs/sync-managed-folders/49382a9e294cc86c7fd515aaa6bdb612d0bab9e326cb5dc745eb2072dc394ce0.ts"
+            }
         },
         {
             "type": "sync",
@@ -1585,7 +1629,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/google-cloud-storage/syncs/sync-notification-configurations/4feca3960ec55b84ad17e1dcd96a86b3444b3cf3ae80d4590b47e0f74de4773d.cjs",
+                "ts": "templates-zero/google-cloud-storage/syncs/sync-notification-configurations/4feca3960ec55b84ad17e1dcd96a86b3444b3cf3ae80d4590b47e0f74de4773d.ts"
+            }
         },
         {
             "type": "sync",
@@ -1826,7 +1874,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-cloud-storage/syncs/sync-objects/d574f9cc301496b5074c8cfe3e2f5682977241963b06aef8a6554c61046aeb86.cjs",
+                "ts": "templates-zero/google-cloud-storage/syncs/sync-objects/d574f9cc301496b5074c8cfe3e2f5682977241963b06aef8a6554c61046aeb86.ts"
+            }
         },
         {
             "type": "sync",
@@ -1950,7 +2002,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-cloud-storage/syncs/sync-organization-intelligence-configurations/ab35643238b58dc7ab069b41550f7bd8e197bba51a8da99f856e204d1ffc32c8.cjs",
+                "ts": "templates-zero/google-cloud-storage/syncs/sync-organization-intelligence-configurations/ab35643238b58dc7ab069b41550f7bd8e197bba51a8da99f856e204d1ffc32c8.ts"
+            }
         },
         {
             "type": "sync",
@@ -2078,7 +2134,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-cloud-storage/syncs/sync-project-intelligence-configurations/28745e9306a15bc0264cff2046118190cb166aa495f860b766c582a4386eceb4.cjs",
+                "ts": "templates-zero/google-cloud-storage/syncs/sync-project-intelligence-configurations/28745e9306a15bc0264cff2046118190cb166aa495f860b766c582a4386eceb4.ts"
+            }
         }
     ],
     "onEventScripts": {

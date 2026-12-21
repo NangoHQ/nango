@@ -1,3 +1,21 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-infographics` | Make infographic catalog metadata available as replicated records, including preview images, content links, timestamps, industries, and attributions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-market-insights` | Make Market Insights content metadata available as replicated records, including covered periods, regions, timestamps, and attributions. This is content metadata, not the separate UUID-identified indicator time-series dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-statistics` | Make statistic catalog metadata available as replicated records, including content links, release/update instants, attributions, regions, industries, and preview images. Chart values are available on demand through Get statistic. | [Sync](/guides/syncs/sync-functions) |
+| `sync-studies` | Make study catalog metadata available as replicated records, including content links, release/update instants, covered periods, industries, regions, and attributions. Original report files remain available through report-file tools. | [Sync](/guides/syncs/sync-functions) |
+| `ask-research-question` | Submit a natural-language question for asynchronous AI research and return the token used to retrieve progress and the answer. | [Tool](/guides/tools/customize-tools) |
+| `download-report` | Download one report in an explicitly selected available format, returning its original bytes as base64. | [Tool](/guides/tools/customize-tools) |
+| `get-consumer-insight-cross-table` | Retrieve a survey cross-table for selected question or answer IDs, optionally segmented by another selector and filtered by target group, country, and survey year. | [Tool](/guides/tools/customize-tools) |
+| `get-market-insight-indicator` | Retrieve a market indicator's chart and time-series data for up to five geographic regions. | [Tool](/guides/tools/customize-tools) |
+| `get-report-files` | Get the available PDF, PowerPoint, and Excel file references for one report content ID. | [Tool](/guides/tools/customize-tools) |
+| `get-research-answer` | Get the current processing state and any available AI research answer, key facts, and source citations for a submitted question. | [Tool](/guides/tools/customize-tools) |
+| `get-statistic` | Retrieve a statistic's metadata, attributions, preview images, and structured chart data. | [Tool](/guides/tools/customize-tools) |
+| `list-infographics` | Browse one page of infographics with optional topic, platform, publication period, and ordering. | [Tool](/guides/tools/customize-tools) |
+| `list-market-insights` | Browse one page of Market Insights content metadata by topic, platform, publication period, and ordering. These numeric content IDs are distinct from indicator UUIDs. | [Tool](/guides/tools/customize-tools) |
+| `list-statistics` | Browse one page of statistics, optionally filtered by topic, platform, publication period, and premium status. | [Tool](/guides/tools/customize-tools) |
+| `list-studies` | Browse one page of study metadata with topic, platform, publication-period, premium, and ordering filters. | [Tool](/guides/tools/customize-tools) |
+| `search-market-insight-indicators` | Find market indicators, covered dates, industries, and available geographic codes for subsequent time-series retrieval. | [Tool](/guides/tools/customize-tools) |
+| `search-statistics` | Find one page of statistics using a multilingual topic query, with optional publication and premium filters. | [Tool](/guides/tools/customize-tools) |

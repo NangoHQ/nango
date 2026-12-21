@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import db from '@nangohq/database';
-import { environmentService, seeders } from '@nangohq/shared';
+import { environmentService, getGlobalOAuthCallbackUrl, seeders } from '@nangohq/shared';
 
 import { authenticateUser, isError, isSuccess, runServer, shouldBeProtected } from '../../../utils/tests.js';
 
@@ -120,6 +120,30 @@ describe(`PATCH ${endpoint}`, () => {
         isSuccess(res.json);
         expect(res.json.data).toMatchObject({ id: env.id, name: env.name, hmac_key: 'private-hmac-key', hmac_enabled: true });
         expect(await environmentService.getByIdWithoutSecrets(env.id)).toMatchObject({ hmac_key: 'private-hmac-key', hmac_enabled: true });
+    });
+
+    it('resets a custom callback URL to the server default', async () => {
+        const { env, account, user } = await seeders.seedAccountEnvAndUser();
+        (
+            await environmentService.updateEnvironment(db.knex, {
+                accountId: account.id,
+                environmentUuid: env.uuid,
+                callbackUrl: 'https://example.com/oauth/callback'
+            })
+        ).unwrap();
+        const session = await authenticateUser(api, user);
+        const res = await api.fetch(endpoint, {
+            method: 'PATCH',
+            // @ts-expect-error query params are required
+            query: { env: env.name },
+            session,
+            body: { callback_url: null }
+        });
+        expect(res.res.status).toBe(200);
+        isSuccess(res.json);
+        expect(res.json.data.callback_url).toBe(getGlobalOAuthCallbackUrl());
+        expect(res.json.data.default_callback_url).toBe(getGlobalOAuthCallbackUrl());
+        expect((await environmentService.getByIdWithoutSecrets(env.id))?.callback_url).toBeNull();
     });
 
     it('applies the shared production-name restriction', async () => {

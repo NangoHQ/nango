@@ -72,7 +72,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-calendar-event-types/6d50251b6209afb1dd67c81b4aedae68da3913ee8720c3c2a3ff60a18892874b.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-calendar-event-types/6d50251b6209afb1dd67c81b4aedae68da3913ee8720c3c2a3ff60a18892874b.ts"
+            }
         },
         {
             "type": "sync",
@@ -280,7 +284,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-calendar-events/50f424013d73bffffee87d560705b8d753324dce881a010be0d8d7e785164456.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-calendar-events/50f424013d73bffffee87d560705b8d753324dce881a010be0d8d7e785164456.ts"
+            }
         },
         {
             "type": "sync",
@@ -339,7 +347,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-economic-changes/e7a5fa1db594057727c3f26b4a0d4f01244b967a327b2d2e2af34d537c6eef8f.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-economic-changes/e7a5fa1db594057727c3f26b4a0d4f01244b967a327b2d2e2af34d537c6eef8f.ts"
+            }
         },
         {
             "type": "sync",
@@ -411,7 +423,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-economic-updates/3d3dec8bcb7fdf145bbeb9ae5fa67868d021ef5a6b47a13a0d1f2e231a307521.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-economic-updates/3d3dec8bcb7fdf145bbeb9ae5fa67868d021ef5a6b47a13a0d1f2e231a307521.ts"
+            }
         },
         {
             "type": "sync",
@@ -472,7 +488,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-eurostat-observations/5e23597dc3e9beec534bb9292adc55ccc18eceadee3e2d4a8dc1623a15990e4f.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-eurostat-observations/5e23597dc3e9beec534bb9292adc55ccc18eceadee3e2d4a8dc1623a15990e4f.ts"
+            }
         },
         {
             "type": "sync",
@@ -563,7 +583,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-eurostat-series/f0da6a9fbfe062aad83fbff893526ea8a15eaf970d4f1c55cabfd87a5b5070e0.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-eurostat-series/f0da6a9fbfe062aad83fbff893526ea8a15eaf970d4f1c55cabfd87a5b5070e0.ts"
+            }
         },
         {
             "type": "sync",
@@ -624,7 +648,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-financial-observations/49ccbd2af12a57c81884b5d1152d28c456ffe6794c8ac9dc3f7873dde6caf193.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-financial-observations/49ccbd2af12a57c81884b5d1152d28c456ffe6794c8ac9dc3f7873dde6caf193.ts"
+            }
         },
         {
             "type": "sync",
@@ -707,7 +735,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-fred-observations/846430d8c999218fcf06d6d61db09765daa4cab978783993542fc551a00557bf.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-fred-observations/846430d8c999218fcf06d6d61db09765daa4cab978783993542fc551a00557bf.ts"
+            }
         },
         {
             "type": "sync",
@@ -754,7 +786,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-gis-collections/dac3ebfd2bf6c57c5366b0d1221bc55a5546318c1c4f8941c6afb2dfdef1d28e.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-gis-collections/dac3ebfd2bf6c57c5366b0d1221bc55a5546318c1c4f8941c6afb2dfdef1d28e.ts"
+            }
         },
         {
             "type": "sync",
@@ -858,7 +894,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-historical-observations/8bf1df55e9ff0859a4a65e7ce85ef6eff49380657fbaf8a5b16ad5bf05cf3f1d.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-historical-observations/8bf1df55e9ff0859a4a65e7ce85ef6eff49380657fbaf8a5b16ad5bf05cf3f1d.ts"
+            }
         },
         {
             "type": "sync",
@@ -928,7 +968,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-indicator-descriptions/cf41fc7f708e019cad192086317ae704e6c50a53f54bec6fd40d458d428a9fbf.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-indicator-descriptions/cf41fc7f708e019cad192086317ae704e6c50a53f54bec6fd40d458d428a9fbf.ts"
+            }
         },
         {
             "type": "sync",
@@ -976,7 +1020,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-indicators/7901fd5d772a30fd952f23ccccf958fa30fd47ef7f78bbf0811c98db5e4c8419.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-indicators/7901fd5d772a30fd952f23ccccf958fa30fd47ef7f78bbf0811c98db5e4c8419.ts"
+            }
         },
         {
             "type": "sync",
@@ -1052,7 +1100,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-ipos/0f37bcd01cb1be6e1036678228b6482fe167beb84648082698b4677c0f0fcebf.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-ipos/0f37bcd01cb1be6e1036678228b6482fe167beb84648082698b4677c0f0fcebf.ts"
+            }
         },
         {
             "type": "sync",
@@ -1141,7 +1193,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-market-forecasts/2a64c17436bf1f2d302ee0b3c559459b103d69ca4350efff064a75c5cc1a1d77.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-market-forecasts/2a64c17436bf1f2d302ee0b3c559459b103d69ca4350efff064a75c5cc1a1d77.ts"
+            }
         },
         {
             "type": "sync",
@@ -1346,7 +1402,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-market-observations/9e308aa5727b1e4f3724f9bd7099af9771e102d5f8f3568a9cdb96aafbf414fd.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-market-observations/9e308aa5727b1e4f3724f9bd7099af9771e102d5f8f3568a9cdb96aafbf414fd.ts"
+            }
         },
         {
             "type": "sync",
@@ -1436,7 +1496,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-market-symbology/41c00090a82d6fbab099d416dec4a2a8d1eba884cff04c94fd94f1d160c8860e.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-market-symbology/41c00090a82d6fbab099d416dec4a2a8d1eba884cff04c94fd94f1d160c8860e.ts"
+            }
         },
         {
             "type": "sync",
@@ -1508,7 +1572,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-news/b4e7b6d356aa483516c35fdff5ea124970cbb222121448f0a8a38d34efa9213e.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-news/b4e7b6d356aa483516c35fdff5ea124970cbb222121448f0a8a38d34efa9213e.ts"
+            }
         },
         {
             "type": "sync",
@@ -1598,7 +1666,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-stock-descriptions/fcd8ecc19d81f84d697fa330777a3ce1009af7ac6cff05a37de1a52d1ca9b0e7.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-stock-descriptions/fcd8ecc19d81f84d697fa330777a3ce1009af7ac6cff05a37de1a52d1ca9b0e7.ts"
+            }
         },
         {
             "type": "sync",
@@ -1642,7 +1714,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-world-bank-categories/912424d60e220f504b59cb58ae8120e04f2b61de11897540cd1f4aeb7b05437b.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-world-bank-categories/912424d60e220f504b59cb58ae8120e04f2b61de11897540cd1f4aeb7b05437b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1764,7 +1840,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-world-bank-indicators/803140a2b983a2ec7a95b7c0b4aec6e3bd7e6958c4bfeb3541735e1ce16c9f8c.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-world-bank-indicators/803140a2b983a2ec7a95b7c0b4aec6e3bd7e6958c4bfeb3541735e1ce16c9f8c.ts"
+            }
         },
         {
             "type": "sync",
@@ -1837,7 +1917,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-world-bank-observations/d86772c12a34b64d9caf27b128bc2cab0e496e2d9b80f8eafb18c9a98a20864f.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-world-bank-observations/d86772c12a34b64d9caf27b128bc2cab0e496e2d9b80f8eafb18c9a98a20864f.ts"
+            }
         }
     ],
     "onEventScripts": {

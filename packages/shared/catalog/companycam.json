@@ -63,7 +63,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/companycam/syncs/sync-checklist-templates/7eae7d5101003c5a1fc0bedde7c4e96d30265f6c9fc89f4274d76ce7458fca0d.cjs",
+                "ts": "templates-zero/companycam/syncs/sync-checklist-templates/7eae7d5101003c5a1fc0bedde7c4e96d30265f6c9fc89f4274d76ce7458fca0d.ts"
+            }
         },
         {
             "type": "sync",
@@ -497,7 +501,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/companycam/syncs/sync-checklists/2b1e79ffd05778e3014415711e61dcddbda73ec0decb4570defed05fd80e6c24.cjs",
+                "ts": "templates-zero/companycam/syncs/sync-checklists/2b1e79ffd05778e3014415711e61dcddbda73ec0decb4570defed05fd80e6c24.ts"
+            }
         },
         {
             "type": "sync",
@@ -578,7 +586,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/companycam/syncs/sync-groups/950a9f5f53ad6cf0dceabb283df182154de5d561ca5456247dcce353625b2910.cjs",
+                "ts": "templates-zero/companycam/syncs/sync-groups/950a9f5f53ad6cf0dceabb283df182154de5d561ca5456247dcce353625b2910.ts"
+            }
         },
         {
             "type": "sync",
@@ -656,7 +668,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/companycam/syncs/sync-photo-comments/d49fa4472ce183a1c2def881bdd7710413341d909752ded97f0ba458ee5b7f35.cjs",
+                "ts": "templates-zero/companycam/syncs/sync-photo-comments/d49fa4472ce183a1c2def881bdd7710413341d909752ded97f0ba458ee5b7f35.ts"
+            }
         },
         {
             "type": "sync",
@@ -731,7 +747,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/companycam/syncs/sync-photo-tags/55c307d0914740786292a8fca7e1d0dc00167898419309ec9dbcf7de717b143f.cjs",
+                "ts": "templates-zero/companycam/syncs/sync-photo-tags/55c307d0914740786292a8fca7e1d0dc00167898419309ec9dbcf7de717b143f.ts"
+            }
         },
         {
             "type": "sync",
@@ -891,7 +911,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/companycam/syncs/sync-photos/bed7d235bb0e76a0ae7d0b06e88202e4797348eac490f22b0f22bfb78c348071.cjs",
+                "ts": "templates-zero/companycam/syncs/sync-photos/bed7d235bb0e76a0ae7d0b06e88202e4797348eac490f22b0f22bfb78c348071.ts"
+            }
         },
         {
             "type": "sync",
@@ -989,7 +1013,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/companycam/syncs/sync-project-assigned-users/4df242d7183408678169862c7d9b7eb1676a4bcaf81f4b4a4ec3ea3b8986d168.cjs",
+                "ts": "templates-zero/companycam/syncs/sync-project-assigned-users/4df242d7183408678169862c7d9b7eb1676a4bcaf81f4b4a4ec3ea3b8986d168.ts"
+            }
         },
         {
             "type": "sync",
@@ -1436,7 +1464,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/companycam/syncs/sync-project-checklists/7eaaf1ef5b4333b0b224e2367468e0648a249f3255b3a87aa305ee8f84f6e83b.cjs",
+                "ts": "templates-zero/companycam/syncs/sync-project-checklists/7eaaf1ef5b4333b0b224e2367468e0648a249f3255b3a87aa305ee8f84f6e83b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1508,7 +1540,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/companycam/syncs/sync-project-collaborators/b81ce4dd8d5bd2a708ac23d21af773bafc3fd45ab7ab77adc438022c9d728d15.cjs",
+                "ts": "templates-zero/companycam/syncs/sync-project-collaborators/b81ce4dd8d5bd2a708ac23d21af773bafc3fd45ab7ab77adc438022c9d728d15.ts"
+            }
         },
         {
             "type": "sync",
@@ -1594,7 +1630,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/companycam/syncs/sync-project-comments/c185440601400bd49e088e91b9eb59d11a74b5f8bfcd68a8dc2209a96255d2c0.cjs",
+                "ts": "templates-zero/companycam/syncs/sync-project-comments/c185440601400bd49e088e91b9eb59d11a74b5f8bfcd68a8dc2209a96255d2c0.ts"
+            }
         },
         {
             "type": "sync",
@@ -1682,7 +1722,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/companycam/syncs/sync-project-documents/4f5f2b7b8a482cffaf2d7e3d011382b99b710a8a2d5ff37990bf24f8fd6ee93a.cjs",
+                "ts": "templates-zero/companycam/syncs/sync-project-documents/4f5f2b7b8a482cffaf2d7e3d011382b99b710a8a2d5ff37990bf24f8fd6ee93a.ts"
+            }
         },
         {
             "type": "sync",
@@ -1780,7 +1824,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/companycam/syncs/sync-project-invitations/1886679d37e405464ada7246377b8fe2036d1081c0fdc5a8cf81599a3641f1e3.cjs",
+                "ts": "templates-zero/companycam/syncs/sync-project-invitations/1886679d37e405464ada7246377b8fe2036d1081c0fdc5a8cf81599a3641f1e3.ts"
+            }
         },
         {
             "type": "sync",
@@ -1855,7 +1903,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/companycam/syncs/sync-project-labels/a1331d55f3746649e140e15388a5b6c2349307f59a2746c2c35c2a1cf00886ea.cjs",
+                "ts": "templates-zero/companycam/syncs/sync-project-labels/a1331d55f3746649e140e15388a5b6c2349307f59a2746c2c35c2a1cf00886ea.ts"
+            }
         },
         {
             "type": "sync",
@@ -2085,7 +2137,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/companycam/syncs/sync-projects/7757b7b4ed730bf84db54604305fe6dbcc4346f79c48edd690079bd106361db1.cjs",
+                "ts": "templates-zero/companycam/syncs/sync-projects/7757b7b4ed730bf84db54604305fe6dbcc4346f79c48edd690079bd106361db1.ts"
+            }
         },
         {
             "type": "sync",
@@ -2150,7 +2206,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/companycam/syncs/sync-tags/0b828651099c4b4319ec88b7794ec2ed62a9c91e45f1e1af99df402146c7ec56.cjs",
+                "ts": "templates-zero/companycam/syncs/sync-tags/0b828651099c4b4319ec88b7794ec2ed62a9c91e45f1e1af99df402146c7ec56.ts"
+            }
         },
         {
             "type": "sync",
@@ -2261,7 +2321,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/companycam/syncs/sync-users/6ba399fc6ed3a401fddf22f528b0523eb6082c7a328f8c39e794217b0d5d1b61.cjs",
+                "ts": "templates-zero/companycam/syncs/sync-users/6ba399fc6ed3a401fddf22f528b0523eb6082c7a328f8c39e794217b0d5d1b61.ts"
+            }
         },
         {
             "type": "sync",
@@ -2428,7 +2492,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/companycam/syncs/sync-videos/77fb9851cd5ae995cb28aa9134868e8dbf2755d65e4d0bf1973bc047513b031b.cjs",
+                "ts": "templates-zero/companycam/syncs/sync-videos/77fb9851cd5ae995cb28aa9134868e8dbf2755d65e4d0bf1973bc047513b031b.ts"
+            }
         }
     ],
     "onEventScripts": {

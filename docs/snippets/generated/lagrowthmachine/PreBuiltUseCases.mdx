@@ -1,3 +1,73 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-audiences` | Make non-deleted workspace audience records, their origins, and import state available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-campaigns` | Make workspace campaign records and detailed campaign settings available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversations` | Make workspace conversation metadata available as records, including lead and identity references, lifecycle state, and last-message activity. | [Sync](/guides/syncs/sync-functions) |
+| `sync-identities` | Make connected workspace sending identities and their profile metadata available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-identity-preferences` | Make identity AI-content personalization preferences available as records with category, key, channel scope, value, and owning identity. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lead-logs` | Make the activity logs of a configured lead available as records, optionally restricted to one identity. | [Sync](/guides/syncs/sync-functions) |
+| `sync-members` | Make the connection workspace's member IDs and display names available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-recent-conversation-messages` | Make the provider-accessible recent conversation messages and system entries available as records. The source exposes only the latest 25 entries per conversation, not complete message history. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspaces` | Make accessible workspaces, their plan information and connected-identity counts available as records. | [Sync](/guides/syncs/sync-functions) |
+| `add-lead-to-audience` | Associate an existing lead with an audience, creating the audience if its name or ID is not matched. | [Tool](/guides/tools/customize-tools) |
+| `archive-conversation` | Remove a conversation from the active inbox by archiving it. It can be restored without deleting its messages. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-lead-from-audiences` | Remove one lead from up to 100 named audiences, or from all its audiences, using the native multi-audience removal. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-lead-statuses` | Apply a campaign action or qualification tag to one lead across up to 100 selected campaigns, or all eligible campaigns. | [Tool](/guides/tools/customize-tools) |
+| `complete-call-manual-task` | Mark a campaign's manual call task complete and record whether the lead was reached, optionally applying a campaign qualification tag. | [Tool](/guides/tools/customize-tools) |
+| `complete-message-manual-task` | Provide content for a campaign's pending custom-message task, complete the task, and release the campaign action to send it to the lead. | [Tool](/guides/tools/customize-tools) |
+| `copy-campaign` | Create an unlaunched draft copy of a workspace campaign or public catalog campaign, including its sequence and messages. | [Tool](/guides/tools/customize-tools) |
+| `copy-shared-campaign` | Copy a code-shared campaign into the connected workspace as a new unlaunched draft without an audience. | [Tool](/guides/tools/customize-tools) |
+| `create-audience` | Create an empty CLASSIC audience in the connected workspace. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign-step-message` | Create a new message and attach it to an empty campaign step, affecting only pending actions. | [Tool](/guides/tools/customize-tools) |
+| `create-lead-enrichment-request` | Start a credit-based request for a lead's professional email, LinkedIn profile, phone, or combined email and profile. Existing-lead enrichment writes results onto that lead. | [Tool](/guides/tools/customize-tools) |
+| `delete-identity-preference` | Delete one saved AI-content personalization preference from an identity. No restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-inbox-webhook` | Delete an existing inbox webhook registration so future inbox events are no longer sent to its URL. | [Tool](/guides/tools/customize-tools) |
+| `disable-campaign-sharing-by-code` | Revoke a campaign's access code immediately, leaving previously made copies unaffected. | [Tool](/guides/tools/customize-tools) |
+| `enable-campaign-sharing-by-code` | Enable code-based preview and copying of a campaign's sequence and messages, without sharing its leads or statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-audience` | Get one workspace audience and its last import progress. | [Tool](/guides/tools/customize-tools) |
+| `get-authenticated-member` | Get the stable member ID and email of the person behind the connection credentials. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign` | Get a workspace campaign's lifecycle, audience summary, identity and detailed settings. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-stats` | Get a campaign's engagement analytics, including lifecycle counts, qualification breakdowns, channel metrics and per-template performance. | [Tool](/guides/tools/customize-tools) |
+| `get-credits` | Get the workspace credit balance, including the expiring portion, and its CRM and browser-extension access flags. | [Tool](/guides/tools/customize-tools) |
+| `get-lead` | Get one lead by its ID, including its audience memberships, involved campaigns, and recent successful campaign activity. | [Tool](/guides/tools/customize-tools) |
+| `get-lead-enrichment-result` | Read the current state and available data of a previously submitted lead enrichment request. | [Tool](/guides/tools/customize-tools) |
+| `get-linkedin-post` | Retrieve a public LinkedIn post's content, author, images, posting instant and engagement counts. Each successful call costs one enrichment credit. | [Tool](/guides/tools/customize-tools) |
+| `get-shared-campaign` | Preview a campaign shared by access code, including its action inventory and text message content. | [Tool](/guides/tools/customize-tools) |
+| `import-audience-leads-from-linkedin` | Queue a LinkedIn lead import into an existing or newly named audience, optionally keeping supported sources importing over time. | [Tool](/guides/tools/customize-tools) |
+| `import-website-visitor` | Import one already identified visitor from RB2B, Warmly or Vector into a lead and audience using the provider's native visitor mapping. This submits visitor data; it does not create or register a webhook. | [Tool](/guides/tools/customize-tools) |
+| `list-audience-leads` | Read one page of full lead records belonging to an audience. | [Tool](/guides/tools/customize-tools) |
+| `list-audiences` | List all non-deleted workspace audiences with their source and import progress. | [Tool](/guides/tools/customize-tools) |
+| `list-campaign-lead-stats` | Read one page of a campaign's lead status, qualification, relation state and outreach activity counters. | [Tool](/guides/tools/customize-tools) |
+| `list-campaign-messages` | List the email, LinkedIn and Twitter text message templates configured in a campaign. | [Tool](/guides/tools/customize-tools) |
+| `list-campaign-steps` | List a campaign's message-bearing steps in sequence order, including steps that do not yet have a message. | [Tool](/guides/tools/customize-tools) |
+| `list-campaigns` | List one page of workspace campaigns, optionally filtered by status and case-insensitive campaign name. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | Browse one page of all workspace conversations, newest message first. | [Tool](/guides/tools/customize-tools) |
+| `list-identities` | List the connected workspace identities used to send LinkedIn and email campaign messages. | [Tool](/guides/tools/customize-tools) |
+| `list-identity-preferences` | List the AI-content personalization preferences of an identity, optionally restricted to a category. | [Tool](/guides/tools/customize-tools) |
+| `list-inbox-webhooks` | Inspect existing inbox webhook registrations, their destination URLs and campaign filters. | [Tool](/guides/tools/customize-tools) |
+| `list-lead-conversations` | List all inbox conversation summaries for one lead, optionally restricted to an identity. | [Tool](/guides/tools/customize-tools) |
+| `list-lead-logs` | Get one newest-first page of a lead's activity logs, optionally restricted to an identity. | [Tool](/guides/tools/customize-tools) |
+| `list-members` | List the members of the connection's workspace with their IDs and display names. | [Tool](/guides/tools/customize-tools) |
+| `list-public-campaigns` | List reusable public, recommended or featured campaign templates. | [Tool](/guides/tools/customize-tools) |
+| `list-recent-conversation-messages` | Read the 25 most recent messages and system entries in a conversation, returned oldest first within that window. | [Tool](/guides/tools/customize-tools) |
+| `list-workspaces` | List the authenticated person's accessible workspaces and identify the workspace currently selected by the connection. | [Tool](/guides/tools/customize-tools) |
+| `pause-campaign` | Pause a RUNNING campaign and put its leads' scheduled actions on hold. | [Tool](/guides/tools/customize-tools) |
+| `remove-lead-from-audience` | Remove one lead's membership in one audience without deleting the lead. | [Tool](/guides/tools/customize-tools) |
+| `reply-email` | Send an email reply to an existing lead in an existing conversation, using a specific source message or the latest email thread. | [Tool](/guides/tools/customize-tools) |
+| `restore-archived-conversation` | Bring an archived conversation back into the active inbox. | [Tool](/guides/tools/customize-tools) |
+| `resume-campaign` | Resume a PAUSED campaign, scheduling pending outreach actions again under the workspace's plan rules. | [Tool](/guides/tools/customize-tools) |
+| `search-conversations` | Find workspace inbox conversations using lead text, relationships, message activity, lifecycle states, and member-specific flags. | [Tool](/guides/tools/customize-tools) |
+| `search-crm-contacts` | Look up a contact in each CRM connected to the workspace, returning match or ambiguity information with contact, deal and activity details. | [Tool](/guides/tools/customize-tools) |
+| `search-lead` | Find the first lead matching an email, CRM ID, LinkedIn identifier, or full name and company in the current workspace. This is a single-match lookup, not a paginated collection search. | [Tool](/guides/tools/customize-tools) |
+| `send-linkedin-message` | Queue a text or MP3 voice message to an existing lead in an existing LinkedIn conversation, with optional file attachments. | [Tool](/guides/tools/customize-tools) |
+| `snooze-conversation` | Temporarily remove a conversation from the active inbox until a specified future instant. | [Tool](/guides/tools/customize-tools) |
+| `unsnooze-conversation` | Bring a snoozed conversation back to the active inbox immediately. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign` | Partially update one campaign's name, audience, enrichment and CRM/sequence behavior settings. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-message` | Replace an existing campaign message body and optionally its email subject, affecting pending actions only. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation-note` | Replace, clear, or append to the post-it note attached to an inbox conversation. | [Tool](/guides/tools/customize-tools) |
+| `update-lead` | Apply selected profile changes to one existing lead without creating a lead. | [Tool](/guides/tools/customize-tools) |
+| `update-lead-status` | Change a known lead's campaign state or qualification tag in one campaign, including pause, resume, stop, conversion, and resubscription. | [Tool](/guides/tools/customize-tools) |
+| `upsert-identity-preference` | Create or replace an identity preference matched by category, key and channel, and return its saved record. | [Tool](/guides/tools/customize-tools) |
+| `upsert-lead` | Create a lead or update an existing lead, optionally adding it to an audience. Identifier-based matching follows the workspace's duplicate merge setting; it is not an atomic unique-key upsert. | [Tool](/guides/tools/customize-tools) |

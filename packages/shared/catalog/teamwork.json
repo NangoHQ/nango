@@ -108,7 +108,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/teamwork/syncs/sync-milestones/7ba3df4e4756c84c24c0e7fa3154202aefed95062ba3c69e53621dc9f5a9d1cf.cjs",
+                "ts": "templates-zero/teamwork/syncs/sync-milestones/7ba3df4e4756c84c24c0e7fa3154202aefed95062ba3c69e53621dc9f5a9d1cf.ts"
+            }
         },
         {
             "type": "sync",
@@ -209,7 +213,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/teamwork/syncs/sync-people/a1e4fdf67602cfbea76a3629c63d0420a0e0ff5fbefa23defbb86dc13f3b7593.cjs",
+                "ts": "templates-zero/teamwork/syncs/sync-people/a1e4fdf67602cfbea76a3629c63d0420a0e0ff5fbefa23defbb86dc13f3b7593.ts"
+            }
         },
         {
             "type": "sync",
@@ -302,7 +310,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/teamwork/syncs/sync-projects/7ef0c4113303653a10be66ee2ed8841b3e6243220b82606ad4fddcf3dff907f3.cjs",
+                "ts": "templates-zero/teamwork/syncs/sync-projects/7ef0c4113303653a10be66ee2ed8841b3e6243220b82606ad4fddcf3dff907f3.ts"
+            }
         },
         {
             "type": "sync",
@@ -363,7 +375,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/teamwork/syncs/sync-tags/4041d4b6f398f4e30e7eb283fd06332ad3a23ece2c3769e771189656e0c594e0.cjs",
+                "ts": "templates-zero/teamwork/syncs/sync-tags/4041d4b6f398f4e30e7eb283fd06332ad3a23ece2c3769e771189656e0c594e0.ts"
+            }
         },
         {
             "type": "sync",
@@ -513,7 +529,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/teamwork/syncs/sync-tasks/552f105faf8e34077e4e5e34b2ff871152bd74c23a0978ef3e88b1749aad13fd.cjs",
+                "ts": "templates-zero/teamwork/syncs/sync-tasks/552f105faf8e34077e4e5e34b2ff871152bd74c23a0978ef3e88b1749aad13fd.ts"
+            }
         },
         {
             "type": "sync",
@@ -629,7 +649,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/teamwork/syncs/sync-time-entries/066a5dfacbfc9539b6bc2b82a59b7ef5b0ba44f2510ad564ab61c043f01fca55.cjs",
+                "ts": "templates-zero/teamwork/syncs/sync-time-entries/066a5dfacbfc9539b6bc2b82a59b7ef5b0ba44f2510ad564ab61c043f01fca55.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1,3 +1,63 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-datasets` | Accessible dataset metadata for a configured project, including hidden datasets, location, labels and table defaults. | [Sync](/guides/syncs/sync-functions) |
+| `sync-jobs` | Visible job execution metadata for a configured project, including state, creator, final failure and exact usage counters. Provider history is available for six months. | [Sync](/guides/syncs/sync-functions) |
+| `sync-models` | ML model catalog metadata for a configured project/dataset, including type, labels, expiration and encryption key. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Accessible project metadata for BigQuery-enabled projects. | [Sync](/guides/syncs/sync-functions) |
+| `sync-routines` | A dataset-scoped inventory of routine identities, kinds, languages, resource hashes, and creation and modification instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-row-access-policies` | A table-scoped dataset of row access policy identities, SQL predicates, resource hashes, and metadata instants; membership is not included. | [Sync](/guides/syncs/sync-functions) |
+| `sync-table-rows` | A schema-aware dataset of rows from one configured table, identified by caller-selected unique key columns. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tables` | Make table inventory and schema metadata for a configured BigQuery dataset available as replicated records, including table types, view SQL, lifecycle instants, and reported storage counts. Records describe metadata, not table rows. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-table-rows` | Append up to 500 rows to one table using one native streaming insertion request, with index-correlated row errors. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-row-access-policies` | Delete up to 100 specified row access policies from one table with one native batch request. | [Tool](/guides/tools/customize-tools) |
+| `cancel-job` | Request cancellation and return immediately with the reported job state; cancellation can still incur costs. | [Tool](/guides/tools/customize-tools) |
+| `create-dataset` | Create an empty dataset with metadata, table defaults, encryption, conditional identity grants, and optional linked/external catalog source. | [Tool](/guides/tools/customize-tools) |
+| `create-model-export-job` | Submit ML model export to Cloud Storage in SavedModel or XGBoost format. | [Tool](/guides/tools/customize-tools) |
+| `create-query-execution` | Execute SQL with a short wait, returning one decoded page or an unfinished job reference. SQL can modify data, IAM and administrative settings. | [Tool](/guides/tools/customize-tools) |
+| `create-query-job` | Submit SQL with destination-table, scheduling, session and execution-budget controls, returning job acceptance without waiting for execution. | [Tool](/guides/tools/customize-tools) |
+| `create-routine` | Create a function or stored procedure in a dataset, including remote, Spark, Python, aggregate, table-valued, and data-masking routines. | [Tool](/guides/tools/customize-tools) |
+| `create-row-access-policy` | Create a table row access policy with a SQL filter and optional initial grantees. Requires row policy creation, policy administration, and table-data access. | [Tool](/guides/tools/customize-tools) |
+| `create-table` | Create an empty BigQuery table, a logical or materialized view, or a table referencing external data in an existing dataset. | [Tool](/guides/tools/customize-tools) |
+| `create-table-copy-job` | Submit one destination table-copy job, explicitly selecting copy, snapshot, clone or restore. Ordinary copy may combine source tables. | [Tool](/guides/tools/customize-tools) |
+| `create-table-export-job` | Submit a table export to Cloud Storage with explicit format/compression, returning job acceptance rather than files. | [Tool](/guides/tools/customize-tools) |
+| `create-table-import-job` | Submit a load job importing existing Cloud Storage files into a BigQuery table, without waiting for ingestion. | [Tool](/guides/tools/customize-tools) |
+| `create-table-row` | Append one JSON row to a BigQuery table using streaming insertion, optionally creating a template instance table. | [Tool](/guides/tools/customize-tools) |
+| `delete-dataset` | Delete a dataset, optionally cascading to its tables. Default refuses a dataset containing tables. | [Tool](/guides/tools/customize-tools) |
+| `delete-job-metadata` | Delete top-level job metadata and all child-job metadata. Direct child metadata deletion is prohibited. | [Tool](/guides/tools/customize-tools) |
+| `delete-model` | Delete one ML model from its dataset; no model-specific restore operation is provided. | [Tool](/guides/tools/customize-tools) |
+| `delete-routine` | Delete a routine definition from its dataset. This does not delete the dataset or table data. | [Tool](/guides/tools/customize-tools) |
+| `delete-row-access-policy` | Delete one row access policy while retaining the table and its rows. Optionally permit deletion of the last policy, which widens access. | [Tool](/guides/tools/customize-tools) |
+| `delete-table` | Delete a table resource from its dataset. All data contained in the table is deleted; this tool makes no promise of recoverability. | [Tool](/guides/tools/customize-tools) |
+| `get-dataset` | Get a dataset's identity, defaults, metadata, and complete explicit access policy, including conditional grants. | [Tool](/guides/tools/customize-tools) |
+| `get-job` | Get job state, final failure, SQL when applicable, warnings and key execution/cost statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-model` | Get ML model metadata, inference/training column types, training-run summaries, remote linkage and encryption settings. | [Tool](/guides/tools/customize-tools) |
+| `get-project-service-account` | Get the BigQuery service-account email used for a project's KMS interactions. Requires bigquery.jobs.create on the project. | [Tool](/guides/tools/customize-tools) |
+| `get-query-validation` | Dry-run SQL validation with a processed-byte estimate, without executing SQL. | [Tool](/guides/tools/customize-tools) |
+| `get-routine` | Inspect a known routine's definition, typed signature, specialized execution configuration, and build state. | [Tool](/guides/tools/customize-tools) |
+| `get-routine-iam-permissions` | Return which specified permissions BigQuery reports for the connected caller on a routine, for advisory UI and workflow decisions only. | [Tool](/guides/tools/customize-tools) |
+| `get-routine-iam-policy` | Read the IAM bindings, conditions, audit configuration, and concurrency token of a routine's directly attached policy. | [Tool](/guides/tools/customize-tools) |
+| `get-row-access-policy` | Get a known table row access policy's predicate and metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-row-access-policy-iam-permissions` | Obtain the connected caller's advisory allowed subset of explicitly named permissions on a row access policy. | [Tool](/guides/tools/customize-tools) |
+| `get-row-access-policy-iam-policy` | Inspect the directly attached IAM bindings, conditions and audit settings controlling a row access policy's row subset. | [Tool](/guides/tools/customize-tools) |
+| `get-table` | Get a table's definition, schema, lifecycle metadata, and available storage statistics. This retrieves metadata, not table rows. | [Tool](/guides/tools/customize-tools) |
+| `get-table-iam-permissions` | Test which of a supplied set of IAM permissions the connection reports having on a table. Intended for permission-aware user interfaces and diagnostics, never authorization enforcement. | [Tool](/guides/tools/customize-tools) |
+| `get-table-iam-policy` | Get the IAM policy attached to a table, including conditional role bindings and any returned audit logging configuration. This is the resource policy, not a complete inventory of inherited access. | [Tool](/guides/tools/customize-tools) |
+| `list-datasets` | List a page of accessible dataset summaries, optionally including hidden datasets or label filters. | [Tool](/guides/tools/customize-tools) |
+| `list-jobs` | List a reverse-chronological page of jobs with state/time/parent filters and optional administrative all-user visibility. | [Tool](/guides/tools/customize-tools) |
+| `list-models` | List a page of ML model summaries within a dataset. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List one page of accessible projects with BigQuery enabled. | [Tool](/guides/tools/customize-tools) |
+| `list-query-results` | Read one decoded page from an existing query job or report that results are not yet ready. | [Tool](/guides/tools/customize-tools) |
+| `list-routines` | List one page of routine summaries in a dataset, optionally restricted to a routine kind. | [Tool](/guides/tools/customize-tools) |
+| `list-row-access-policies` | List one page of row access policy definitions on a table. | [Tool](/guides/tools/customize-tools) |
+| `list-table-rows` | Read one page of table rows as column-named objects, with schema-aware values and optional column projection. | [Tool](/guides/tools/customize-tools) |
+| `list-tables` | List one page of table resource summaries in a dataset, including views and external tables. | [Tool](/guides/tools/customize-tools) |
+| `restore-dataset` | Restore the most recently deleted eligible dataset version within time travel. Requires datasets.create on project and datasets.get on dataset. | [Tool](/guides/tools/customize-tools) |
+| `update-dataset` | Partially modify dataset metadata/access or explicitly replace a selected section, including authorized-resource grants and conditional policies. | [Tool](/guides/tools/customize-tools) |
+| `update-model` | Partially update model metadata, expiration, labels, or KMS key of an already encrypted model, without retraining. | [Tool](/guides/tools/customize-tools) |
+| `update-routine` | Partially modify a routine's source, signature, or execution settings while retaining omitted settings. | [Tool](/guides/tools/customize-tools) |
+| `update-routine-iam-policy` | Replace a routine's direct role bindings and optionally its audit logging configuration using an existing policy concurrency token. | [Tool](/guides/tools/customize-tools) |
+| `update-row-access-policy` | Replace a row access policy's SQL filter without renaming the policy or modifying table rows. | [Tool](/guides/tools/customize-tools) |
+| `update-table` | Modify selected table settings or explicitly replace the table metadata definition. Supports schema changes, external-source schema autodetection, logical-view SQL, materialized-view refresh settings, partitioning, labels, expiration, tags, and encryption settings subject to BigQuery restrictions. | [Tool](/guides/tools/customize-tools) |
+| `update-table-iam-policy` | Replace selected top-level sections of a table's attached IAM policy, including conditional role bindings and audit logging configuration. Existing entries in a supplied section that are omitted from the replacement are removed. | [Tool](/guides/tools/customize-tools) |

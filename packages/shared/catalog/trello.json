@@ -3978,7 +3978,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trello/syncs/actions/e6606b4faceededfeb280a96d1991174c0226b43d9b0e09f8e53ee41efaa404f.cjs",
+                "ts": "templates-zero/trello/syncs/actions/e6606b4faceededfeb280a96d1991174c0226b43d9b0e09f8e53ee41efaa404f.ts"
+            }
         },
         {
             "type": "sync",
@@ -4055,7 +4059,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trello/syncs/attachments/9fd0b73c29b4a915c6b035955d5fecd6355b36bc0b3a077f17805a395f031631.cjs",
+                "ts": "templates-zero/trello/syncs/attachments/9fd0b73c29b4a915c6b035955d5fecd6355b36bc0b3a077f17805a395f031631.ts"
+            }
         },
         {
             "type": "sync",
@@ -4142,7 +4150,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trello/syncs/boards/b3b96aa252522f4e57f2713a5490a3311b5653ba9059eb61908d53bb4269f5d4.cjs",
+                "ts": "templates-zero/trello/syncs/boards/b3b96aa252522f4e57f2713a5490a3311b5653ba9059eb61908d53bb4269f5d4.ts"
+            }
         },
         {
             "type": "sync",
@@ -4269,7 +4281,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trello/syncs/cards/ce26b9d6d51e6f7211501d10a145c5391650a5c770cfb37820596d52c88e7666.cjs",
+                "ts": "templates-zero/trello/syncs/cards/ce26b9d6d51e6f7211501d10a145c5391650a5c770cfb37820596d52c88e7666.ts"
+            }
         },
         {
             "type": "sync",
@@ -4352,7 +4368,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trello/syncs/checklists/609f144d2f17002edbc3c2742b12147cd99742371b04324f0778a1de124dfd82.cjs",
+                "ts": "templates-zero/trello/syncs/checklists/609f144d2f17002edbc3c2742b12147cd99742371b04324f0778a1de124dfd82.ts"
+            }
         },
         {
             "type": "sync",
@@ -4438,7 +4458,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trello/syncs/custom-fields/c77ca15223bf4cbfbdc193bc09222ea1ec9ba0276ac9d4553ac707e11ed4f254.cjs",
+                "ts": "templates-zero/trello/syncs/custom-fields/c77ca15223bf4cbfbdc193bc09222ea1ec9ba0276ac9d4553ac707e11ed4f254.ts"
+            }
         },
         {
             "type": "sync",
@@ -4498,7 +4522,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trello/syncs/labels/3aa5ab60254003ad3bba05a4436ffd2b7f5a635e7e225ba5b97dabbe9a1240e3.cjs",
+                "ts": "templates-zero/trello/syncs/labels/3aa5ab60254003ad3bba05a4436ffd2b7f5a635e7e225ba5b97dabbe9a1240e3.ts"
+            }
         },
         {
             "type": "sync",
@@ -4559,7 +4587,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trello/syncs/lists/1ccb8de8dcd42fea949f3086804558979136b8b6ec43919ea69a7b3d388c65fb.cjs",
+                "ts": "templates-zero/trello/syncs/lists/1ccb8de8dcd42fea949f3086804558979136b8b6ec43919ea69a7b3d388c65fb.ts"
+            }
         },
         {
             "type": "sync",
@@ -4621,7 +4653,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trello/syncs/members/b5158970daf7ae2d0039cc15e12270f50c4decd63bc38b561a6608e472cbae9e.cjs",
+                "ts": "templates-zero/trello/syncs/members/b5158970daf7ae2d0039cc15e12270f50c4decd63bc38b561a6608e472cbae9e.ts"
+            }
         },
         {
             "type": "sync",
@@ -4690,7 +4726,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/trello/syncs/organizations/1f08700a05e9ee5998914f422b6f40a69ee76d8dee6abf83a4f88d5be929f95c.cjs",
+                "ts": "templates-zero/trello/syncs/organizations/1f08700a05e9ee5998914f422b6f40a69ee76d8dee6abf83a4f88d5be929f95c.ts"
+            }
         }
     ],
     "onEventScripts": {

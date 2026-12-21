@@ -1069,7 +1069,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/exa/syncs/configured-search-results/c1fbeda952ec2c42bc64f95b20c78e2493ef28ef5b010998655827fdcf84a744.cjs",
+                "ts": "templates-zero/exa/syncs/configured-search-results/c1fbeda952ec2c42bc64f95b20c78e2493ef28ef5b010998655827fdcf84a744.ts"
+            }
         }
     ],
     "onEventScripts": {

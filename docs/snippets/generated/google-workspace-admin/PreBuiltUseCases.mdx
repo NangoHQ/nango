@@ -1,3 +1,151 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-application-specific-passwords` | Makes a configured user's application-specific password metadata available as records. No password secrets are included. | [Sync](/guides/syncs/sync-functions) |
+| `sync-audit-activities` | Makes application-scoped Workspace audit activities available as records, preserving each activity's event grouping and application-specific event data. | [Sync](/guides/syncs/sync-functions) |
+| `sync-buildings` | Make the connected customer's buildings, floors, postal addresses and geographic centers available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calendar-resources` | Make the connected account's room and other calendar-resource metadata available as replicated records, including location, capacity and feature associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-chromeos-devices` | Makes the connected Workspace account's ChromeOS inventory available as device records, including organizational placement, annotations, versions, and enrollment metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customer-usage-reports` | Make customer-level usage metrics for a configured reporting-date interval available as replicated metric records, including provider availability warnings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customers` | Make the configured customer's account and contact information available as a replicated customer record. | [Sync](/guides/syncs/sync-functions) |
+| `sync-domain-aliases` | Make a customer's domain aliases, parent-domain associations, and verification states available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-domains` | A replicated collection of the connected customer's domains, verification states, primary-domain flags, and associated aliases. | [Sync](/guides/syncs/sync-functions) |
+| `sync-entity-usage-reports` | A replicated dataset of entity usage records for a selected reporting date and entity category, retaining typed metrics and source availability warnings. The frozen API supports gplus_communities. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-members` | A replicated collection of direct memberships for a selected group, including member identity, role, status and delivery preference when available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | A replicated collection of Google Groups in the connected customer account, including display information, external identifiers, aliases and exact direct-member counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-mobile-devices` | A replicated collection of user-owned mobile devices in the connected customer account, with current owner information, inventory, security state and Android applications. Company-owned inventory is not included. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organizational-units` | Make the connected Workspace customer's organizational-unit hierarchy available as records, including unit identities, paths, descriptions, parent relationships, and provider version tags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-print-servers` | Make a customer's Chrome print server configurations available as replicated server records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-printer-models` | Make the supported ChromeOS printer model catalog available as replicated reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-printers` | Make a customer's Chrome printer configurations and their configuration issues available as replicated printer records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-privileges` | Make the connected customer's available administrator-privilege catalog available as records, retaining service identifiers, organizational-unit scoping support, and parent privilege relationships. This dataset represents available privileges, not privileges assigned to administrators. | [Sync](/guides/syncs/sync-functions) |
+| `sync-role-assignments` | Make the connected customer's direct administrator role assignments available as replicated records, including assignee, scope, condition and expiration. This is a grant inventory, not a computed effective-permission dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-roles` | Make the connected customer's administrative role definitions available as records, including privilege pairs and system-role flags. This dataset describes roles, not role assignments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-aliases` | Make per-user email-alias associations available as replicated records keyed by owning user and alias address. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-application-tokens` | Make third-party application token metadata for an explicitly selected set of users available as records. Includes application identity and granted scopes, not bearer-token secrets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-schemas` | Make the connected customer's custom user-profile schema definitions available as records, including field types, visibility, and indexing settings. User attribute values are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-usage-reports` | Make per-user daily usage records for a configured reporting date available as replicated data, including typed metric values and report-availability warnings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make directory user identities, organization, account lifecycle and administrator flags, aliases, guest identity, and custom fields available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `add-alias-to-group` | Associate an additional email alias with an existing Google Group. Requires group management administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `add-alias-to-user` | Associate an additional email alias with an existing user without replacing the user's primary email. | [Tool](/guides/tools/customize-tools) |
+| `add-member-to-group` | Add a user or another group as a direct member of a Google Group, optionally choosing its role and mail delivery preference. Requires group membership management authority. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-print-servers` | Create up to 50 Chrome print server configurations for one customer, preserving successful resources and provider-reported failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-printers` | Create up to 50 Chrome printer configurations for one customer with separate successful resources and provider-reported failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-print-servers` | Delete up to 100 stored Chrome print server configurations for one customer, returning actual successful IDs and failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-printers` | Permanently delete up to 100 Chrome printer configurations for one customer and return actual successful IDs and failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-move-chromeos-devices` | Moves up to 50 ChromeOS devices into one organizational unit using the native multiple-device operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-chromeos-device-statuses` | Disables, re-enables, or deprovisions up to 50 ChromeOS devices with individual provider-reported outcomes. | [Tool](/guides/tools/customize-tools) |
+| `cancel-audit-notification-channel` | Stops an existing Reports audit notification channel without creating or renewing notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `cancel-directory-notification-channel` | Stops an existing Directory notification channel. Does not create, renew, or register notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `create-building` | Create a building and its floor inventory in the connected Workspace account. Requires calendar-resource administration authority. | [Tool](/guides/tools/customize-tools) |
+| `create-calendar-resource` | Provision a bookable room or other calendar resource in the connected Workspace account. Requires calendar-resource administration authority. | [Tool](/guides/tools/customize-tools) |
+| `create-domain` | Create a domain in a Google Workspace customer account. Requires domain-provisioning administrator authority; creation does not itself establish domain verification. | [Tool](/guides/tools/customize-tools) |
+| `create-domain-alias` | Provision a domain alias associated with a primary or secondary domain in a customer account. Requires domain-management authority. | [Tool](/guides/tools/customize-tools) |
+| `create-feature` | Create a reusable calendar-resource feature in the connected account's feature catalog. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a Google Group with its primary email, display information, and optional external identifiers. Requires an administrator role containing Admin API Groups permissions. | [Tool](/guides/tools/customize-tools) |
+| `create-guest-user` | Create an external guest with the subset of Workspace capabilities available to guests. This provider feature is in Open Beta and requires appropriate user-provisioning authority. | [Tool](/guides/tools/customize-tools) |
+| `create-organizational-unit` | Create an organizational unit under an existing parent. Requires administrator authority to manage organizational units; the account hierarchy is limited to 35 levels. | [Tool](/guides/tools/customize-tools) |
+| `create-print-server` | Create a Chrome print server configuration under the root or a specified organizational unit. Requires printer-management authority. | [Tool](/guides/tools/customize-tools) |
+| `create-printer` | Create a Chrome printer configuration under the root or a specified organizational unit. Requires printer-management authority. | [Tool](/guides/tools/customize-tools) |
+| `create-role` | Create a custom administrative role with a name, description, and explicit set of privileges. Requires an administrator authorized to manage roles. | [Tool](/guides/tools/customize-tools) |
+| `create-role-assignment` | Grant an existing administrator role to a user, group or service account, optionally limited to an organizational unit, supported group conditions or an expiration. Requires delegated-role administration authority. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a managed Workspace user, optionally applying the organization's configured policy for conflicting unmanaged accounts. Requires an administrator allowed to provision users; delegated administrators cannot perform this task. | [Tool](/guides/tools/customize-tools) |
+| `create-user-backup-codes` | Generate a new backup verification-code set and return the currently valid codes for an authorized recovery task. | [Tool](/guides/tools/customize-tools) |
+| `create-user-schema` | Create a customer-wide schema defining custom fields on user profiles. Requires an administrator authorized to manage user schemas. | [Tool](/guides/tools/customize-tools) |
+| `delete-application-specific-password` | Deletes a user's application-specific password so it can no longer be used. This tool cannot restore the deleted password. | [Tool](/guides/tools/customize-tools) |
+| `delete-building` | Delete one building from the connected account. No restore operation or recoverability guarantee is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-calendar-resource` | Delete one room or other calendar resource. Recoverability and effects on existing bookings are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-domain` | Delete a domain from a customer account with domain-provisioning administrator authority. No restore or recoverability guarantee is provided. | [Tool](/guides/tools/customize-tools) |
+| `delete-domain-alias` | Delete a customer's domain alias resource and its parent-domain association. A same-resource restore is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-feature` | Delete a calendar-resource feature from the connected account's catalog. No restore or recoverability guarantee is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Delete a Google Group, not the user or child-group accounts associated with its memberships. Requires Admin API Groups administrator authority; no restore guarantee is offered. | [Tool](/guides/tools/customize-tools) |
+| `delete-mobile-device` | Delete a mobile device's directory record with mobile-device management authority. This is distinct from requesting a remote wipe. | [Tool](/guides/tools/customize-tools) |
+| `delete-mobile-device-data` | Request remote erasure of device data or managed-account data on a mobile device. Requires mobile-device action authority; the account-only variant and exact token mappings require validation. | [Tool](/guides/tools/customize-tools) |
+| `delete-organizational-unit` | Remove an organizational unit from the customer's hierarchy. Requires administrator management authority. No recovery or cascading deletion behavior is guaranteed. | [Tool](/guides/tools/customize-tools) |
+| `delete-print-server` | Delete one stored Chrome print server configuration. No restore operation is provided; the physical print server is not removed. | [Tool](/guides/tools/customize-tools) |
+| `delete-printer` | Permanently delete one Chrome printer configuration from the customer. This does not delete a physical printer or its documents. | [Tool](/guides/tools/customize-tools) |
+| `delete-role` | Delete an administrative role from the connected customer. Requires role-management authority; system or assigned roles may have provider restrictions. | [Tool](/guides/tools/customize-tools) |
+| `delete-role-assignment` | Revoke one delegated administrator role grant by deleting its assignment. Does not delete the role or assignee. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Delete a Workspace user account. Google also exposes undelete, but restoration eligibility and retention limits must not be assumed. | [Tool](/guides/tools/customize-tools) |
+| `delete-user-application-tokens` | Delete all access tokens issued by one user for one application. Requires user-security administrative authority and disrupts that application's authorized access for the user. | [Tool](/guides/tools/customize-tools) |
+| `delete-user-backup-codes` | Revoke the user's entire current backup verification-code set without generating replacement codes. | [Tool](/guides/tools/customize-tools) |
+| `delete-user-photo` | Remove a user's stored profile photo without deleting the user account. | [Tool](/guides/tools/customize-tools) |
+| `delete-user-schema` | Delete a custom user-profile schema definition from the connected customer. This is a destructive administrative operation and may remove associated custom profile data. | [Tool](/guides/tools/customize-tools) |
+| `delete-user-sessions` | Sign a user out of all web and device sessions and reset their sign-in cookies, requiring authentication again. | [Tool](/guides/tools/customize-tools) |
+| `disable-mobile-device` | Request an administrative block on a mobile device's managed access. Requires mobile-device action authority; exact blocking support and token are provisional. | [Tool](/guides/tools/customize-tools) |
+| `disable-user-two-step-verification` | Turn off 2-Step Verification for a user. This security-sensitive administrative action requires user-security management authority and reduces the user's sign-in protection. | [Tool](/guides/tools/customize-tools) |
+| `get-application-specific-password` | Gets metadata for one application-specific password belonging to a user, without exposing its secret. | [Tool](/guides/tools/customize-tools) |
+| `get-building` | Retrieve one building in the connected Workspace account. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar-resource` | Retrieve one bookable room or other calendar resource by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-chromeos-device` | Gets a ChromeOS device's inventory, support information, diagnostic reports, and available file links. | [Tool](/guides/tools/customize-tools) |
+| `get-chromeos-device-command` | Gets a previously issued ChromeOS command's state, timing, options, and execution result, including decoded remote desktop information when available. | [Tool](/guides/tools/customize-tools) |
+| `get-chromeos-device-count` | Returns the total number of ChromeOS devices matching an inventory query and organizational-unit restriction. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Get a Google Workspace customer's account and contact information. Requires authority to view customer information. | [Tool](/guides/tools/customize-tools) |
+| `get-domain` | Get a customer's domain, verification state, primary-domain state, and associated domain aliases. | [Tool](/guides/tools/customize-tools) |
+| `get-domain-alias` | Get one domain alias's parent association, verification state, and creation information. | [Tool](/guides/tools/customize-tools) |
+| `get-feature` | Retrieve one calendar-resource feature catalog entry. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get a Google Group's properties by immutable ID, primary email, or alias. Requires Admin API Groups administrator permission. | [Tool](/guides/tools/customize-tools) |
+| `get-group-member` | Get a direct group member's properties and mail-delivery preference. | [Tool](/guides/tools/customize-tools) |
+| `get-group-membership` | Check whether a user belongs to a group directly or through nested groups. Nested checks require the user and group to be in the same domain. | [Tool](/guides/tools/customize-tools) |
+| `get-mobile-device` | Get a user-owned mobile device's inventory, owner information and security state. Requires mobile-device administrator read authority. | [Tool](/guides/tools/customize-tools) |
+| `get-organizational-unit` | Retrieve one organizational unit by its unique ID or full path. Requires administrator authority to view the customer's organizational units. | [Tool](/guides/tools/customize-tools) |
+| `get-print-server` | Get one Chrome print server's stored configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-printer` | Get one Chrome printer's configuration and provider-reported configuration issues. | [Tool](/guides/tools/customize-tools) |
+| `get-role` | Get one administrative role and its privilege set by immutable role ID. | [Tool](/guides/tools/customize-tools) |
+| `get-role-assignment` | Retrieve one delegated administrator role assignment, including scope, conditions and expiration when available. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a Workspace user's identity, account status, security indicators, organization, recovery details, aliases, and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `get-user-application-token` | Get metadata about an application's access token issued by a user, including granted scopes and application characteristics. Requires user-security administrative authority; no bearer secret is returned. | [Tool](/guides/tools/customize-tools) |
+| `get-user-photo` | Retrieve a user's stored thumbnail photo content and metadata in a standard binary representation. | [Tool](/guides/tools/customize-tools) |
+| `get-user-schema` | Get a custom user-profile schema definition by its name or immutable ID. | [Tool](/guides/tools/customize-tools) |
+| `list-application-specific-passwords` | Lists metadata for a user's application-specific passwords. Does not return password secrets. | [Tool](/guides/tools/customize-tools) |
+| `list-audit-activities` | Returns one page of audit activities for a Workspace application, optionally restricted by actor, time, event, organizational unit, or specialized audit filters. | [Tool](/guides/tools/customize-tools) |
+| `list-buildings` | Browse one page of the connected account's buildings. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-resources` | Browse or filter one page of calendar resources, with optional resource sorting. | [Tool](/guides/tools/customize-tools) |
+| `list-chromeos-devices` | Returns one page of ChromeOS device inventory, optionally filtered by query and organizational unit. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-usage-reports` | Get one page of customer-level usage statistics for a calendar date, with optional application-metric selection and data-availability warnings. | [Tool](/guides/tools/customize-tools) |
+| `list-domain-aliases` | List a customer's domain aliases, optionally restricted to one parent domain. | [Tool](/guides/tools/customize-tools) |
+| `list-domains` | List all domains and their aliases for a customer account. | [Tool](/guides/tools/customize-tools) |
+| `list-entity-usage-reports` | Get one page of daily entity usage reports, preserving typed metrics and data-availability warnings. The frozen API supports entityType gplus_communities; historical-service availability is not guaranteed. | [Tool](/guides/tools/customize-tools) |
+| `list-features` | Browse one page of the connected account's calendar-resource feature catalog. | [Tool](/guides/tools/customize-tools) |
+| `list-group-aliases` | List the alias associations returned for a Google Group. | [Tool](/guides/tools/customize-tools) |
+| `list-group-members` | List one page of members of a group, optionally including indirect memberships and filtering by role. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of Google Groups across a customer, in a domain, or for a user's memberships, optionally narrowed by a group query. Requires Admin API Groups permission. | [Tool](/guides/tools/customize-tools) |
+| `list-mobile-devices` | List one page of user-owned mobile devices, with optional device query and ordering. This endpoint does not provide a company-owned device inventory. | [Tool](/guides/tools/customize-tools) |
+| `list-organizational-units` | List an account's organizational units, either across a subtree or immediately under a parent. Requires administrator authority to view organizational units. | [Tool](/guides/tools/customize-tools) |
+| `list-print-servers` | List one page of Chrome print server configurations, with optional organizational-unit visibility and configuration filters. | [Tool](/guides/tools/customize-tools) |
+| `list-printer-models` | List one page of printer models currently supported for ChromeOS configuration, optionally filtered by manufacturer. | [Tool](/guides/tools/customize-tools) |
+| `list-printers` | List one page of Chrome printer configurations, optionally scoped to printers owned or inherited by an organizational unit. | [Tool](/guides/tools/customize-tools) |
+| `list-privileges` | List the customer's available administrator privileges, including service identifiers, organizational-unit scoping support, and privilege-tree relationships. Requires administrator authority to view delegated role privileges. | [Tool](/guides/tools/customize-tools) |
+| `list-role-assignments` | Browse one page of administrator role assignments, optionally filtered by assignee and role, including indirect group grants when requested. | [Tool](/guides/tools/customize-tools) |
+| `list-roles` | List one page of the connected customer's administrative roles, including system-role flags and granted privileges. | [Tool](/guides/tools/customize-tools) |
+| `list-user-aliases` | List the email aliases associated with a user in one unpaginated result. | [Tool](/guides/tools/customize-tools) |
+| `list-user-application-tokens` | List the third-party application token metadata issued by one user, including granted scopes. Returns metadata, not bearer-token secrets; requires user-security administrative authority. | [Tool](/guides/tools/customize-tools) |
+| `list-user-backup-codes` | Retrieve a user's current valid, unused backup verification codes. These are sensitive authentication secrets. | [Tool](/guides/tools/customize-tools) |
+| `list-user-schemas` | List all custom user-profile schema definitions for the connected customer in one unpaginated response. | [Tool](/guides/tools/customize-tools) |
+| `list-user-usage-reports` | Retrieve one page of daily usage properties and statistics for all users or a selected user, preserving typed parameter values and provider warnings. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | Browse one page of current or deleted directory users, optionally matching a user-field query and sorting by email or name. | [Tool](/guides/tools/customize-tools) |
+| `move-chromeos-device` | Moves one ChromeOS device into a target organizational unit, preserving its device identity and content. | [Tool](/guides/tools/customize-tools) |
+| `move-organizational-unit` | Move an existing organizational unit under a different parent while preserving its name and description. Requires administrator management authority and a valid hierarchy no deeper than 35 levels. | [Tool](/guides/tools/customize-tools) |
+| `remove-alias-from-group` | Remove an editable email alias association from a Google Group without deleting the group. | [Tool](/guides/tools/customize-tools) |
+| `remove-alias-from-user` | Remove an editable email-alias association from a user without deleting the user account. | [Tool](/guides/tools/customize-tools) |
+| `remove-member-from-group` | Remove a user's or child group's direct membership in a group without deleting the member account or child group. | [Tool](/guides/tools/customize-tools) |
+| `restore-deleted-user` | Attempt to restore a deleted Workspace user into a selected organizational unit. Requires a super administrator rather than a delegated administrator and remains subject to Google's restoration eligibility. | [Tool](/guides/tools/customize-tools) |
+| `send-chromeos-device-command` | Submits a remote command to a ChromeOS device and returns its command ID. Submission does not establish execution success. | [Tool](/guides/tools/customize-tools) |
+| `update-building` | Partially modify a building's name, description, floor inventory, postal address or coordinates. Requires calendar-resource administration authority. | [Tool](/guides/tools/customize-tools) |
+| `update-calendar-resource` | Partially modify a room or other calendar resource, including location, descriptions, capacity and feature associations. | [Tool](/guides/tools/customize-tools) |
+| `update-chromeos-device` | Partially updates a ChromeOS device's administrator annotations or organizational placement while leaving omitted properties unchanged. | [Tool](/guides/tools/customize-tools) |
+| `update-chromeos-device-status` | Disables, re-enables, or deprovisions one ChromeOS device. Deprovisioning stops policy synchronization and requires wiping before re-enrollment; re-enabling can consume a license. | [Tool](/guides/tools/customize-tools) |
+| `update-customer` | Partially update a customer's account language, primary domain, and contact information. Requires customer-management authority. | [Tool](/guides/tools/customize-tools) |
+| `update-feature` | Change the name of an existing calendar-resource feature catalog entry. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Partially update a group's primary email, display name, description, or external identifiers. Requires Admin API Groups administrator permission. | [Tool](/guides/tools/customize-tools) |
+| `update-group-member` | Partially change an existing direct member's role or mail-delivery preference without changing which account is a member. | [Tool](/guides/tools/customize-tools) |
+| `update-mobile-device-approval` | Request administrator approval of a mobile device. Requires mobile-device action authority; support and exact action token are provisional. | [Tool](/guides/tools/customize-tools) |
+| `update-organizational-unit` | Partially update an organizational unit's name or description without changing its parent. Requires administrator authority to manage organizational units. | [Tool](/guides/tools/customize-tools) |
+| `update-print-server` | Partially update a Chrome print server's display name, description, or URI without changing its identity or owning OU. | [Tool](/guides/tools/customize-tools) |
+| `update-printer` | Partially update or clear editable Chrome printer configuration fields. Printer identity and owning OU are not changed. | [Tool](/guides/tools/customize-tools) |
+| `update-role` | Partially modify a custom administrative role's name, description, or complete privilege set. Requires role-management administrative authority. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially modify a user's name, primary email, organization, recovery information, password, visibility, suspension, archive state, or custom fields. Omitted fields are preserved; supplied collections replace the whole collection. | [Tool](/guides/tools/customize-tools) |
+| `update-user-schema` | Partially modify a custom user-profile schema, including replacing its complete set of field definitions. Removing definitions may affect custom profile data and requires schema-management authority. | [Tool](/guides/tools/customize-tools) |
+| `update-user-super-administrator-status` | Grant or remove a user's super-administrator status. This security-sensitive task requires super-administrator authority and cannot be performed by a delegated administrator. | [Tool](/guides/tools/customize-tools) |
+| `upload-user-photo` | Upload or replace a user's profile photo. Google downsizes uploaded photos to 96 by 96 pixels. | [Tool](/guides/tools/customize-tools) |

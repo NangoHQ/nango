@@ -3172,7 +3172,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/exact-online/syncs/contacts/b8fd293c71bda69637fa33f7312b7036d3ce54ea57418654d91384bb9637eb57.cjs",
+                "ts": "templates-zero/exact-online/syncs/contacts/b8fd293c71bda69637fa33f7312b7036d3ce54ea57418654d91384bb9637eb57.ts"
+            }
         },
         {
             "type": "sync",
@@ -3241,7 +3245,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/exact-online/syncs/customers/6d460fe9ddbf21c12b9d752600051cd59fb6676e6511f6bca737d52b9aa200d9.cjs",
+                "ts": "templates-zero/exact-online/syncs/customers/6d460fe9ddbf21c12b9d752600051cd59fb6676e6511f6bca737d52b9aa200d9.ts"
+            }
         },
         {
             "type": "sync",
@@ -3308,7 +3316,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/exact-online/syncs/divisions/7fff94deb2cae4baec7bf2bc6b6779335d6ff5ad4bea88049f15ce894e03bee9.cjs",
+                "ts": "templates-zero/exact-online/syncs/divisions/7fff94deb2cae4baec7bf2bc6b6779335d6ff5ad4bea88049f15ce894e03bee9.ts"
+            }
         },
         {
             "type": "sync",
@@ -3364,7 +3376,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/exact-online/syncs/document-attachments/3163d8acffbff7a86402a03cde2ea7c73aea5ae8f090b21b113a9587adf6cea2.cjs",
+                "ts": "templates-zero/exact-online/syncs/document-attachments/3163d8acffbff7a86402a03cde2ea7c73aea5ae8f090b21b113a9587adf6cea2.ts"
+            }
         },
         {
             "type": "sync",
@@ -3418,7 +3434,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/exact-online/syncs/documents/b112800b7ead3e846f3fd6081e96af6b6f1c62a4ed53dfc1c1b6111625bff62b.cjs",
+                "ts": "templates-zero/exact-online/syncs/documents/b112800b7ead3e846f3fd6081e96af6b6f1c62a4ed53dfc1c1b6111625bff62b.ts"
+            }
         },
         {
             "type": "sync",
@@ -3487,7 +3507,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/exact-online/syncs/financial-transactions/da252c9e78acebf0a2098bde69b9992cf037620ae7ddfbc9f42a3da78df843f2.cjs",
+                "ts": "templates-zero/exact-online/syncs/financial-transactions/da252c9e78acebf0a2098bde69b9992cf037620ae7ddfbc9f42a3da78df843f2.ts"
+            }
         },
         {
             "type": "sync",
@@ -3541,7 +3565,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/exact-online/syncs/gl-accounts/8a375d886a3a63e877d5e3533b97de301363650ef25ed9578a377edd1ee5274f.cjs",
+                "ts": "templates-zero/exact-online/syncs/gl-accounts/8a375d886a3a63e877d5e3533b97de301363650ef25ed9578a377edd1ee5274f.ts"
+            }
         },
         {
             "type": "sync",
@@ -3594,7 +3622,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/exact-online/syncs/item-groups/56c0f74feae3a1650f4089fce35297a5b72bb8e489e864b806ef7f447f47770b.cjs",
+                "ts": "templates-zero/exact-online/syncs/item-groups/56c0f74feae3a1650f4089fce35297a5b72bb8e489e864b806ef7f447f47770b.ts"
+            }
         },
         {
             "type": "sync",
@@ -3661,7 +3693,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/exact-online/syncs/items/98836d4a72f7fbea8406e702ebdb990ca6392e06f945005cc531565c93955a60.cjs",
+                "ts": "templates-zero/exact-online/syncs/items/98836d4a72f7fbea8406e702ebdb990ca6392e06f945005cc531565c93955a60.ts"
+            }
         },
         {
             "type": "sync",
@@ -3715,7 +3751,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/exact-online/syncs/journals/f1197c7c0f9e228deaa8b06af4a7c283208a827c31fb7e3c63c2d1f777b798a3.cjs",
+                "ts": "templates-zero/exact-online/syncs/journals/f1197c7c0f9e228deaa8b06af4a7c283208a827c31fb7e3c63c2d1f777b798a3.ts"
+            }
         },
         {
             "type": "sync",
@@ -3774,7 +3814,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/exact-online/syncs/payments/89db944c791db9ed47a30c6e805d58c2aafcb2e6c51a8d8c0a891d406a4fd1d7.cjs",
+                "ts": "templates-zero/exact-online/syncs/payments/89db944c791db9ed47a30c6e805d58c2aafcb2e6c51a8d8c0a891d406a4fd1d7.ts"
+            }
         },
         {
             "type": "sync",
@@ -3841,7 +3885,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/exact-online/syncs/purchase-invoices/0006057d6300c44092d990eed378739f85dfd171d218c520b333f13af88b27fc.cjs",
+                "ts": "templates-zero/exact-online/syncs/purchase-invoices/0006057d6300c44092d990eed378739f85dfd171d218c520b333f13af88b27fc.ts"
+            }
         },
         {
             "type": "sync",
@@ -3904,7 +3952,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/exact-online/syncs/sales-invoices/1acd4cb7b209f65e3e3aa9e9144517b323e8c738ffc44d2beebca294f890a607.cjs",
+                "ts": "templates-zero/exact-online/syncs/sales-invoices/1acd4cb7b209f65e3e3aa9e9144517b323e8c738ffc44d2beebca294f890a607.ts"
+            }
         },
         {
             "type": "sync",
@@ -3958,7 +4010,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/exact-online/syncs/sales-orders/f0a6c3dd634d085cede40f7ca75dc7a571298eb3c2f7be291628135ec5a8f714.cjs",
+                "ts": "templates-zero/exact-online/syncs/sales-orders/f0a6c3dd634d085cede40f7ca75dc7a571298eb3c2f7be291628135ec5a8f714.ts"
+            }
         },
         {
             "type": "sync",
@@ -4019,7 +4075,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/exact-online/syncs/transaction-lines/b169d8d6744c9445b7153d38ad091c59afb48314cc73354757324087ff0495c6.cjs",
+                "ts": "templates-zero/exact-online/syncs/transaction-lines/b169d8d6744c9445b7153d38ad091c59afb48314cc73354757324087ff0495c6.ts"
+            }
         },
         {
             "type": "sync",
@@ -4067,7 +4127,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/exact-online/syncs/vat-codes/caf25ae84972948b52257e395898583a1bce1580ca6d98dddbd4b9e10e0c12c1.cjs",
+                "ts": "templates-zero/exact-online/syncs/vat-codes/caf25ae84972948b52257e395898583a1bce1580ca6d98dddbd4b9e10e0c12c1.ts"
+            }
         }
     ],
     "onEventScripts": {

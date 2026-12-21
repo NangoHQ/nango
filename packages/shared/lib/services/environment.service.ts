@@ -1,10 +1,10 @@
 import * as z from 'zod';
 
 import db from '@nangohq/database';
-import { Err, Ok, report, useLambdaKeepWarm } from '@nangohq/utils';
+import { Err, Ok, report, stringToHash, useLambdaKeepWarm } from '@nangohq/utils';
 
 import { PROD_ENVIRONMENT_NAME } from '../constants.js';
-import { configService, externalWebhookService, getGlobalOAuthCallbackUrl } from '../index.js';
+import { externalWebhookService, getGlobalOAuthCallbackUrl } from '../index.js';
 import { LogActionEnum } from '../models/Telemetry.js';
 import { getEncryptionManager } from '../utils/encryption.manager.js';
 import errorManager, { ErrorSourceEnum } from '../utils/error.manager.js';
@@ -13,7 +13,6 @@ import customerKeyService from './customerKey.service.js';
 import { getPlan, lambdaKeepWarmProvisionedConcurrencyMultiplier } from './plans/plans.js';
 import secretService from './secret.service.js';
 
-import type { Orchestrator } from '../index.js';
 import type { Knex } from '@nangohq/database';
 import type { ApiWebhooks, DBEnvironment, DBEnvironmentVariable, DBExternalWebhook, DBPlan, SdkLogger } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
@@ -61,7 +60,7 @@ export type UpdateEnvironmentSettings = {
     environmentUuid: string;
     name?: string;
     isProduction?: boolean;
-    callbackUrl?: string;
+    callbackUrl?: string | null;
     hmacKey?: string;
     hmacEnabled?: boolean;
     slackNotifications?: boolean;
@@ -478,19 +477,52 @@ class EnvironmentService {
         return { level };
     }
 
-    async softDelete({ environmentId, orchestrator }: { environmentId: number; orchestrator: Orchestrator }): Promise<void> {
-        const configs = await configService.listProviderConfigs(db.knex, environmentId);
-        for (const config of configs) {
-            // This handles deleting connections and syncs down the line
-            await configService.deleteProviderConfig({
-                id: config.id!,
-                environmentId,
-                providerConfigKey: config.unique_key,
-                orchestrator
-            });
-        }
+    async acquireDeletionLock(trx: Knex, { environmentId }: { environmentId: number }): Promise<void> {
+        const lockKey = stringToHash(`environment_deletion:${environmentId}`);
+        await trx.raw('SELECT pg_advisory_xact_lock(?) as lock_environment_deletion', [lockKey]);
+    }
 
-        await db.knex.from<DBEnvironment>(TABLE).where({ id: environmentId, deleted: false }).update({ deleted: true, deleted_at: new Date() });
+    async softDelete(trx: Knex, { environmentId }: { environmentId: number }): Promise<number> {
+        const deleted = await trx.from<DBEnvironment>(TABLE).where({ id: environmentId, deleted: false }).update({ deleted: true, deleted_at: new Date() });
+        if (deleted > 0) {
+            await this.removeFromEnvironmentRoles(trx, { environmentId });
+        }
+        return deleted;
+    }
+
+    /** Removes a deleted environment from environment roles' lists. Groups are unaffected. */
+    async removeFromEnvironmentRoles(trx: Knex, { environmentId }: { environmentId: number }): Promise<void> {
+        for (const table of ['_nango_users', '_nango_invited_users']) {
+            await trx.raw(
+                `
+                UPDATE ${table} AS member
+                SET environment_roles = (
+                    SELECT jsonb_agg(
+                        CASE
+                            WHEN jsonb_typeof(entry.value->'environments') = 'array' THEN jsonb_set(
+                                entry.value,
+                                '{environments}',
+                                COALESCE(
+                                    (
+                                        SELECT jsonb_agg(id.value ORDER BY id.ordinality)
+                                        FROM jsonb_array_elements(entry.value->'environments') WITH ORDINALITY AS id(value, ordinality)
+                                        WHERE id.value <> to_jsonb(?::integer)
+                                    ),
+                                    '[]'::jsonb
+                                )
+                            )
+                            ELSE entry.value
+                        END
+                        ORDER BY entry.ordinality
+                    )
+                    FROM jsonb_array_elements(member.environment_roles) WITH ORDINALITY AS entry(value, ordinality)
+                )
+                WHERE member.account_id = (SELECT account_id FROM ${TABLE} WHERE id = ?)
+                  AND member.environment_roles @> ?::jsonb
+                `,
+                [environmentId, environmentId, JSON.stringify([{ environments: [environmentId] }])]
+            );
+        }
     }
 
     async getSoftDeleted({ limit, olderThan }: { limit: number; olderThan: number }): Promise<DBEnvironment[]> {

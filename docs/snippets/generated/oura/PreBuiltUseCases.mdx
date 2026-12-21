@@ -1,3 +1,101 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-daily-activities` | Make the connected user's daily activity summaries available as records, including all documented activity metrics, contributor scores, classifications, and MET samples. | [Sync](/guides/syncs/sync-functions) |
+| `sync-daily-cardiovascular-ages` | Make daily cardiovascular-age predictions and pulse-wave velocities available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-daily-readiness-summaries` | Make daily readiness scores, contributor scores and temperature deviations available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-daily-resilience-summaries` | Make daily resilience classifications and stress/recovery contributors available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-daily-sleep-summaries` | Make daily sleep score summaries and contributor scores available as records, separate from individual sleep sessions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-daily-spo2-summaries` | Make daily oxygen-saturation averages and breathing disturbance indices available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-daily-stress-summaries` | Make daily stress classifications and high stress/recovery durations available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-enhanced-tags` | Make enhanced tags available as records, preserving text-only/custom states, comments and optional durations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-personal-info` | Make the connected user's personal-information record available, including available demographics and body measurements. | [Sync](/guides/syncs/sync-functions) |
+| `sync-rest-mode-periods` | Make rest-mode periods and their tagged episodes available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ring-configurations` | Make the connected user's ring configurations available as records, including hardware, design, size, firmware and setup instant. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sandbox-daily-activities` | Make sandbox daily activity records available as a replicated test dataset, including energy, movement, contributors, and MET samples. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sandbox-daily-cardiovascular-ages` | Replicate sandbox daily cardiovascular age predictions for integration testing. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sandbox-daily-readiness-summaries` | Replicate sandbox readiness scores, contributors, and temperature deviations for integration testing. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sandbox-daily-resilience-summaries` | Replicate sandbox daily resilience levels and contributors for integration testing. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sandbox-daily-sleep-summaries` | Replicate sandbox daily sleep scores and contributors, separately from individual sleep periods. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sandbox-daily-spo2-summaries` | Replicate sandbox daily oxygen saturation averages and breathing disturbance indices. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sandbox-daily-stress-summaries` | Replicate sandbox daily stress classifications and zone durations for testing. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sandbox-enhanced-tags` | Replicate sandbox enhanced tags with event dates, times, and ordinary text. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sandbox-rest-mode-periods` | Replicate sandbox rest mode periods and embedded tagged episodes for integration testing. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sandbox-ring-configurations` | Replicate sandbox ring hardware, appearance, firmware, and setup metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sandbox-sessions` | Replicate sandbox recorded sessions with mood and measurement series for integration testing. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sandbox-sleep-periods` | Replicate sandbox individual sleep periods with measurements, decoded classifications, and embedded readiness details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sandbox-workouts` | Make sandbox workout test records, including activity, timing, energy and distance, available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sessions` | Make the connected user's recorded sessions, moods, and available physiological sample series available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sleep-periods` | Make the connected user's sleep periods, durations, decoded stages, sample series, and associated readiness details available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sleep-times` | Make sleep-time recommendations, availability statuses and optimal local bedtime windows available as replicated records from the selected environment. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Make tag records, including note text and selected tag values, available as a replicated dataset from the selected environment. Use separate Nango connections for production and sandbox; keep environment fixed per dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vo2-max-estimates` | Make VO2 max estimates and their creation instants available as replicated records from the selected environment. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workouts` | Make the connected Oura user's workout records available as a replicated dataset, including workout dates, activity, timing, intensity, source, labels, energy, and distance. | [Sync](/guides/syncs/sync-functions) |
+| `delete-webhook-subscription` | Delete an existing notification subscription for the connected application. This removes the registration, not the underlying user health records; no restore operation is available in this contract. | [Tool](/guides/tools/customize-tools) |
+| `get-daily-activity` | Get one daily activity summary by its Oura document identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-daily-cardiovascular-age` | Get one daily cardiovascular-age prediction by document ID. | [Tool](/guides/tools/customize-tools) |
+| `get-daily-readiness-summary` | Get one daily readiness summary by document ID. | [Tool](/guides/tools/customize-tools) |
+| `get-daily-resilience-summary` | Get one daily resilience level and its contributors by document ID. | [Tool](/guides/tools/customize-tools) |
+| `get-daily-sleep-summary` | Get one daily sleep score summary and its contributors by document ID. | [Tool](/guides/tools/customize-tools) |
+| `get-daily-spo2-summary` | Get one daily oxygen-saturation summary by document ID. | [Tool](/guides/tools/customize-tools) |
+| `get-daily-stress-summary` | Get one daily stress classification and zone durations by document ID. | [Tool](/guides/tools/customize-tools) |
+| `get-enhanced-tag` | Get one enhanced tag, including its custom name, comment and duration endpoints. | [Tool](/guides/tools/customize-tools) |
+| `get-latest-heart-rate-sample` | Get the most recent heart-rate sample available to the connected account. | [Tool](/guides/tools/customize-tools) |
+| `get-latest-ring-battery-sample` | Get the most recent available ring battery observation and its charging flags. | [Tool](/guides/tools/customize-tools) |
+| `get-personal-info` | Get the connected user's personal information, including available demographics and body measurements. | [Tool](/guides/tools/customize-tools) |
+| `get-rest-mode-period` | Get one rest-mode period and its episodes by document ID. | [Tool](/guides/tools/customize-tools) |
+| `get-ring-configuration` | Get one ring configuration by its document ID. | [Tool](/guides/tools/customize-tools) |
+| `get-sandbox-daily-activity` | Get one sandbox daily activity record by its opaque ID. | [Tool](/guides/tools/customize-tools) |
+| `get-sandbox-daily-cardiovascular-age` | Get one sandbox cardiovascular age prediction by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-sandbox-daily-readiness-summary` | Get one sandbox daily readiness score and contributors by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-sandbox-daily-resilience-summary` | Get one sandbox resilience level and contributor scores by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-sandbox-daily-sleep-summary` | Get one sandbox daily sleep score and contributors by summary ID. | [Tool](/guides/tools/customize-tools) |
+| `get-sandbox-daily-spo2-summary` | Get one sandbox daily oxygen saturation aggregate by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-sandbox-daily-stress-summary` | Get one sandbox daily stress summary and zone durations by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-sandbox-enhanced-tag` | Get one sandbox enhanced tag, including its text and duration, by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-sandbox-rest-mode-period` | Get one sandbox rest mode period and its tagged episodes by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-sandbox-ring-configuration` | Get one sandbox ring configuration, including hardware and firmware metadata, by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-sandbox-session` | Get one sandbox recorded session with mood and sampled measurements by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-sandbox-workout` | Get one sandbox workout test record by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-session` | Get one recorded session with its mood and available physiological samples. | [Tool](/guides/tools/customize-tools) |
+| `get-sleep-period` | Get one sleep period with stages, durations, sample series and readiness details, from user data or the sandbox. | [Tool](/guides/tools/customize-tools) |
+| `get-sleep-time` | Get one sleep-time recommendation and its available optimal local bedtime window. | [Tool](/guides/tools/customize-tools) |
+| `get-tag` | Get one tag record with its note text, selected tags, calendar day and timestamp. | [Tool](/guides/tools/customize-tools) |
+| `get-vo2-max-estimate` | Get one VO2 max estimate by its ID from user data or the sandbox. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-subscription` | Inspect one existing webhook subscription using the connected application's client credentials. | [Tool](/guides/tools/customize-tools) |
+| `get-workout` | Get one workout belonging to the connected Oura user, including its activity, timing, source, intensity, label, and available measurements. | [Tool](/guides/tools/customize-tools) |
+| `list-daily-activities` | List one page of the connected user's daily activity summaries, including scores, energy expenditure, activity durations, and sampled METs. | [Tool](/guides/tools/customize-tools) |
+| `list-daily-cardiovascular-ages` | List one page of daily cardiovascular-age predictions and pulse-wave velocities. | [Tool](/guides/tools/customize-tools) |
+| `list-daily-readiness-summaries` | List one page of readiness scores, contributors, and temperature deviations. | [Tool](/guides/tools/customize-tools) |
+| `list-daily-resilience-summaries` | List one page of daily resilience levels and their stress and recovery contributors. | [Tool](/guides/tools/customize-tools) |
+| `list-daily-sleep-summaries` | List one page of daily sleep scores and their contributors, rather than individual sleep sessions. | [Tool](/guides/tools/customize-tools) |
+| `list-daily-spo2-summaries` | List one page of daily oxygen-saturation averages and breathing disturbance indices. | [Tool](/guides/tools/customize-tools) |
+| `list-daily-stress-summaries` | List one page of daily stress classifications and time in high stress and recovery zones. | [Tool](/guides/tools/customize-tools) |
+| `list-enhanced-tags` | List one page of enhanced tags, including text-only and custom tags and tags with durations. | [Tool](/guides/tools/customize-tools) |
+| `list-heart-rate-samples` | List one page of heart-rate samples within an optional instant range. | [Tool](/guides/tools/customize-tools) |
+| `list-rest-mode-periods` | List one page of rest-mode periods with their associated episodes and tags. | [Tool](/guides/tools/customize-tools) |
+| `list-ring-battery-samples` | List one page of ring battery observations, including charging and charger-placement flags when available. | [Tool](/guides/tools/customize-tools) |
+| `list-ring-configurations` | List one page of the connected user's ring configurations, including hardware, design, size, firmware and setup time. | [Tool](/guides/tools/customize-tools) |
+| `list-sandbox-daily-activities` | Browse one page of sandbox daily activity records, optionally restricted by calendar date. | [Tool](/guides/tools/customize-tools) |
+| `list-sandbox-daily-cardiovascular-ages` | Browse one page of sandbox cardiovascular age predictions by calendar date. | [Tool](/guides/tools/customize-tools) |
+| `list-sandbox-daily-readiness-summaries` | Browse one page of sandbox readiness scores and their contributors by date. | [Tool](/guides/tools/customize-tools) |
+| `list-sandbox-daily-resilience-summaries` | Browse one page of sandbox resilience levels and contributors by date. | [Tool](/guides/tools/customize-tools) |
+| `list-sandbox-daily-sleep-summaries` | Browse one page of sandbox daily sleep scores and contributors, distinct from individual sleep periods. | [Tool](/guides/tools/customize-tools) |
+| `list-sandbox-daily-spo2-summaries` | Browse one page of sandbox daily oxygen saturation aggregates and breathing disturbance indices. | [Tool](/guides/tools/customize-tools) |
+| `list-sandbox-daily-stress-summaries` | Browse one page of sandbox daily stress summaries and zone durations. | [Tool](/guides/tools/customize-tools) |
+| `list-sandbox-enhanced-tags` | Browse one page of sandbox enhanced tags, including comments and optional event durations. | [Tool](/guides/tools/customize-tools) |
+| `list-sandbox-heart-rate-samples` | Browse one page of sandbox heart-rate samples within optional instant bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-sandbox-rest-mode-periods` | Browse one page of sandbox rest mode periods and their tagged episodes. | [Tool](/guides/tools/customize-tools) |
+| `list-sandbox-ring-battery-samples` | Browse one page of sandbox ring battery percentages and charging states within optional instant bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-sandbox-ring-configurations` | Browse one page of sandbox ring configurations, hardware, and firmware information. | [Tool](/guides/tools/customize-tools) |
+| `list-sandbox-sessions` | Browse one page of sandbox recorded sessions, including mood and sampled measurements. | [Tool](/guides/tools/customize-tools) |
+| `list-sandbox-sleep-periods` | Browse one page of sandbox individual sleep periods with durations, stage classifications, measurements, and readiness details. | [Tool](/guides/tools/customize-tools) |
+| `list-sandbox-workouts` | List one page of workout test records from Oura's sandbox, including activity, timing, energy and distance. | [Tool](/guides/tools/customize-tools) |
+| `list-sessions` | List one page of recorded breathing, meditation, nap, and other sessions for the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-sleep-periods` | List one page of the connected user's sleep periods with sleep stages, durations, physiological samples, and readiness details. | [Tool](/guides/tools/customize-tools) |
+| `list-sleep-times` | List one page of sleep-time recommendations and optimal bedtime windows from user data or the sandbox. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List one page of tag records, including note text and selected tags, from user data or the sandbox. | [Tool](/guides/tools/customize-tools) |
+| `list-vo2-max-estimates` | List one page of VO2 max estimates from connected-user data or the sandbox. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-subscriptions` | Inspect the existing webhook subscriptions belonging to the connected Oura application. Requires application client credentials, not merely a user's data token. | [Tool](/guides/tools/customize-tools) |
+| `list-workouts` | List one page of the connected Oura user's workouts, optionally bounded by calendar dates. Return full workout records and an opaque continuation cursor when more results are available. | [Tool](/guides/tools/customize-tools) |

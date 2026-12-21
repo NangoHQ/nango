@@ -1,3 +1,56 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-hotels` | Make hotel-property listings and quoted stay prices available for a configured city query, stay dates, and currency; occupancy is two adults and no children. | [Sync](/guides/syncs/sync-functions) |
+| `sync-maps-places` | Make enriched Google Maps place records available for a configured business or location search. | [Sync](/guides/syncs/sync-functions) |
+| `sync-maps-reviews` | Make reviews and owner responses available for one configured Google Maps place. | [Sync](/guides/syncs/sync-functions) |
+| `sync-news-articles` | Make publisher-linked news articles available for a configured keyword or Knowledge Graph entity and locale. | [Sync](/guides/syncs/sync-functions) |
+| `sync-play-store-apps` | Make full Android app metadata available for a configured set of package identifiers and storefront locale. | [Sync](/guides/syncs/sync-functions) |
+| `sync-play-store-reviews` | Make an Android app's reviews, installed versions, and developer replies available for a configured package and locale. | [Sync](/guides/syncs/sync-functions) |
+| `sync-walmart-products` | Make product details, store-specific prices, and stock available for configured Walmart items at one US store or ZIP. | [Sync](/guides/syncs/sync-functions) |
+| `sync-youtube-comments` | Make top-level comments available for one configured YouTube video, with author identities, text, likes, and reply counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-youtube-videos` | Make full metadata available for a configured set of YouTube videos, including channel identity, publication time, description, and chapters. | [Sync](/guides/syncs/sync-functions) |
+| `add-items-to-lowes-cart` | Add a small set of items to a Lowes cart in a specified store and ZIP context through the synchronous gateway. | [Tool](/guides/tools/customize-tools) |
+| `download-file` | Download a file or image through Scrape.do while preserving its original bytes. | [Tool](/guides/tools/customize-tools) |
+| `get-amazon-page-html` | Get the HTML source of an Amazon URL with optional delivery, language, currency and device targeting. | [Tool](/guides/tools/customize-tools) |
+| `get-amazon-product` | Get structured product details for an ASIN in a selected Amazon marketplace and delivery context. | [Tool](/guides/tools/customize-tools) |
+| `get-amazon-seller` | Get a seller's published profile, headline positive-feedback percentage and marketplace-dependent business details. | [Tool](/guides/tools/customize-tools) |
+| `get-google-ai-mode-answer` | Get a Google AI Mode answer with ordered content blocks, citations and shopping recommendations for a query. | [Tool](/guides/tools/customize-tools) |
+| `get-google-ai-overview` | Consume a deferred search session key to get its complete or unavailable Google AI Overview. | [Tool](/guides/tools/customize-tools) |
+| `get-google-shopping-product` | Get a Google Shopping product page and its first seller offers using a catalog ID, rich product token or legacy product ID, preserving mode and variant scope. | [Tool](/guides/tools/customize-tools) |
+| `get-google-trends` | Get Google Trends interest over time, regional interest, related queries or related topics for a keyword with explicit geographic, time and property context. | [Tool](/guides/tools/customize-tools) |
+| `get-maps-place` | Get an enriched Google Maps place, including contact information, local hours, images, menu, and popularity. | [Tool](/guides/tools/customize-tools) |
+| `get-play-store-app` | Get an Android app's description, version, download bucket, pricing, screenshots, and developer information. | [Tool](/guides/tools/customize-tools) |
+| `get-restaurant-ordering-providers` | Get a restaurant's Google Food pickup and delivery providers, links, ETA labels and fees. | [Tool](/guides/tools/customize-tools) |
+| `get-walmart-page` | Get original Walmart HTML or parsed endpoint JSON through a US or Canadian store-scoped session. | [Tool](/guides/tools/customize-tools) |
+| `get-walmart-product` | Get a Walmart item's store-specific price, stock, descriptions, seller, fulfillment, and specifications. | [Tool](/guides/tools/customize-tools) |
+| `get-web-page` | Retrieve a website as text or Markdown, optionally rendering JavaScript and collecting network, frame, and websocket diagnostics. | [Tool](/guides/tools/customize-tools) |
+| `get-web-page-screenshot` | Capture a rendered webpage viewport, full page, or selected element as image bytes. | [Tool](/guides/tools/customize-tools) |
+| `get-youtube-video` | Get a video's metadata, full description, channel, chapters, publication time, end-screen cards, and collection navigation tokens. | [Tool](/guides/tools/customize-tools) |
+| `list-amazon-chart-products` | Get one page of an Amazon Best Sellers or New Releases chart, joining complete ranked membership with available product-card details. | [Tool](/guides/tools/customize-tools) |
+| `list-amazon-deals` | Browse one page of Amazon deals with optional category, price, refinement and ordering filters. | [Tool](/guides/tools/customize-tools) |
+| `list-amazon-offers` | List the seller offers returned for an ASIN, including prices, shipping, seller reputation, fulfillment and Buy Box status. | [Tool](/guides/tools/customize-tools) |
+| `list-amazon-products` | Browse one page of products from an Amazon category or seller catalog without requiring a keyword query. | [Tool](/guides/tools/customize-tools) |
+| `list-google-shopping-offers` | Read one catalog seller-offer page, starting from a region-specific catalog ID or continuing with an opaque cursor. | [Tool](/guides/tools/customize-tools) |
+| `list-google-trending-searches` | List the current Google Trends trending-search collection for a country, with time-window, category, order and activity filters. | [Tool](/guides/tools/customize-tools) |
+| `list-hotel-offers` | Get the ranked vendor quotes for one hotel search result and the same stay dates and currency. | [Tool](/guides/tools/customize-tools) |
+| `list-maps-reviews` | List one page of place reviews with sorting, fuzzy keyword or topic filtering, translations, and owner responses. | [Tool](/guides/tools/customize-tools) |
+| `list-news-articles` | List a Google News page selected by keywords, entity, topic, section, story, or publication, preserving article clusters and navigation choices. | [Tool](/guides/tools/customize-tools) |
+| `list-play-store-apps` | List one page of Android apps by keyword, category, chart, device, and family age range. | [Tool](/guides/tools/customize-tools) |
+| `list-play-store-reviews` | List one page of an Android app's reviews and developer replies in most-relevant order. | [Tool](/guides/tools/customize-tools) |
+| `list-youtube-comment-replies` | List one page of replies in a YouTube comment thread. | [Tool](/guides/tools/customize-tools) |
+| `list-youtube-comments` | List one page of top-level video comments in the default or a returned sorting order. | [Tool](/guides/tools/customize-tools) |
+| `list-youtube-related-videos` | List one page of a video's sidebar suggestions. | [Tool](/guides/tools/customize-tools) |
+| `search-amazon-products` | Search one page of Amazon product listings, optionally within a seller or category, with localized pricing and refinements. | [Tool](/guides/tools/customize-tools) |
+| `search-google` | Get one localized Google search-results page with organic matches, ads, related content, local/knowledge context and optional AI Overview state. | [Tool](/guides/tools/customize-tools) |
+| `search-google-flights` | Search one-way or round-trip flight listings with fares, segments, layovers, emissions and route price insights. Does not book travel. | [Tool](/guides/tools/customize-tools) |
+| `search-google-shopping` | Search one Google Shopping page with organic products, sponsored ads, reusable filters and categorized product groups. | [Tool](/guides/tools/customize-tools) |
+| `search-hotels` | Search one page of hotel or vacation-rental properties and stay prices for the provider's fixed occupancy of two adults and no children. | [Tool](/guides/tools/customize-tools) |
+| `search-maps-places` | Find one page of Google Maps places with location, contact details, ratings, and lookup identifiers. | [Tool](/guides/tools/customize-tools) |
+| `search-walmart-products` | Search the currently accessible Walmart result page for one US store or ZIP, including prices, stock, and sponsored placements. | [Tool](/guides/tools/customize-tools) |
+| `search-youtube-results` | Search one YouTube result page containing videos, channels, playlists, Shorts, advertisements, and discovery shelves. | [Tool](/guides/tools/customize-tools) |
+| `send-chatgpt-prompt` | Send one standalone prompt to ChatGPT and get a complete Markdown reply, rendered HTML, citations and shopping data. | [Tool](/guides/tools/customize-tools) |
+| `send-gemini-prompt` | Send one standalone prompt to Gemini and return its Markdown reply, optional grounding URLs and model label. | [Tool](/guides/tools/customize-tools) |
+| `send-web-page-actions` | Run an ordered browser interaction script and return the resulting page and per-action outcomes. | [Tool](/guides/tools/customize-tools) |
+| `send-website-request` | Send a POST with ordinary text or structured JSON to an authorized target website and return its response. | [Tool](/guides/tools/customize-tools) |

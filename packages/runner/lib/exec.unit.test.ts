@@ -78,7 +78,7 @@ describe('Exec', () => {
             syncJobId: undefined,
             syncConfig: { sync_name: 'inline' } as DBSyncConfig
         };
-        const nangoProps = { ...propsWithoutRef, agentSessionResult: ref };
+        const nangoProps = { ...propsWithoutRef, agentSession: { id: ref.sessionId, input: { recordId: ref.recordId } } };
         const code = `
         exports.default = {
             type: 'function',

@@ -1,3 +1,70 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-clients` | Make workspace clients available as records, including archive state, notes, permissions, and external integration references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make organization groups available with user assignments, workspace assignments, and current-user permissions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-users` | Make organization-user memberships available with identity, role, activity flags, group assignments, and workspace assignment summaries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-project-users` | Make workspace project-user associations available with user/group references, manager status, and custom rate and cost values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make accessible workspace projects available with lifecycle, client association, billing settings, estimates, permissions, and recurrence data. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Make workspace tags available as records, including names, ownership, permissions, and external links. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make workspace tasks available with project ownership, completion state, assignment, estimates, tracked time, and external references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-time-entries` | Make the connected user's available time entries accessible as records with normalized timing, running state, project/task references, tags, expenses, and sharing. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspace-memberships` | Make workspace membership associations available with global user references, direct/group access, administrative state, and visible financial settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspace-users` | Make the global user roster for a selected workspace available, preserving role, joining, and deactivation state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspaces` | Make the connected user's accessible workspace identities, settings, subscription flags, and access metadata available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `add-user-to-project` | Associate a user with a project, optionally making them a manager and setting custom billing rate and labor cost. | [Tool](/guides/tools/customize-tools) |
+| `archive-client` | Archive a client and its related projects in a premium workspace. | [Tool](/guides/tools/customize-tools) |
+| `archive-project` | Change a project from active to archived without deleting its identity or time entries. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-time-entries` | Apply common typed changes to up to 100 time entries in one workspace and return provider-reported successes and failures. Processing is partial and has no rollback. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-timesheets` | Apply review-state changes to up to 20 timesheets in one workspace, retaining actual returned status and provider errors for each processed target. | [Tool](/guides/tools/customize-tools) |
+| `create-client` | Create a client in a workspace with optional notes and an external reference. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a project, including optional client association, privacy, billing, estimates, templates, and recurrence settings. Some settings require a paid plan or administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a named tag in a workspace. Organization or workspace administrator authority is required. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a task in a project, with optional estimate, user assignment, external reference, and initial completion state. | [Tool](/guides/tools/customize-tools) |
+| `create-time-entry` | Record completed work using a start instant and either a stop instant or a duration. Supports project, task, tags, expenses, billable status, and sharing. | [Tool](/guides/tools/customize-tools) |
+| `delete-client` | Delete a workspace client. Recovery and effects on associated resources are not established; use archive when deletion is unnecessary. | [Tool](/guides/tools/customize-tools) |
+| `delete-project` | Delete a project and explicitly choose whether its time entries are deleted or unassigned. | [Tool](/guides/tools/customize-tools) |
+| `delete-tag` | Delete a workspace tag. Requires organization or workspace administrator authority; recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-task` | Delete a task from its project. Recoverability and effects on historical time-entry references are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-time-entry` | Delete one workspace time entry. Recoverability and downstream reporting effects are not documented. | [Tool](/guides/tools/customize-tools) |
+| `get-client` | Get a client by its workspace and client identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-current-time-entry` | Get the connected user's currently running time entry, or null when no timer is running. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the connected user's profile and accessible workspace and organization identifiers without returning API credentials. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Get organization identity, current-user authority, limits, and subscription state, preserving billing dates as calendar dates. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Get a workspace project's settings, lifecycle state, budget, recurrence, and external references. | [Tool](/guides/tools/customize-tools) |
+| `get-project-summary` | Get a project's date-bounded tracked time, billable amounts, labor costs, rate breakdown, and graph. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get one task by its workspace, project, and task identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-time-entry` | Get a time entry accessible to the connected user, including timing, tags, and sharing details. | [Tool](/guides/tools/customize-tools) |
+| `get-time-entry-totals` | Get aggregate detailed-report totals across matching time entries, optionally including a day/week/month graph, without fetching individual report pages. | [Tool](/guides/tools/customize-tools) |
+| `get-workspace` | Get one workspace's identity, settings, subscription flags, and the connected user's access information. | [Tool](/guides/tools/customize-tools) |
+| `list-clients` | List a workspace's clients, optionally filtering by archive state and a case-insensitive name substring. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List an organization's groups, including assigned users and workspaces, ordered by name. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-users` | List one page of organization users with name/email, activity, administrator, group, and workspace filters. Requires organization-user visibility. | [Tool](/guides/tools/customize-tools) |
+| `list-project-tasks` | List the task collection of a known project, optionally restricted to active tasks. | [Tool](/guides/tools/customize-tools) |
+| `list-project-users` | List workspace project-user associations, optionally including group-derived members and custom rates or labor costs. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List one page of workspace projects with lifecycle, assignment, client, and billing filters. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List one page of workspace tags, optionally matching a name. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List one page of workspace tasks with optional project, state, name, and date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-time-entries` | List one response of the connected user's latest time entries or entries selected by start-time and modification filters. | [Tool](/guides/tools/customize-tools) |
+| `list-timesheet-time-entries` | List the time entries within one premium timesheet timeframe for review. | [Tool](/guides/tools/customize-tools) |
+| `list-timesheets` | List one page of premium workspace timesheets for review, with member, approver, setup, status, and start-date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-workspace-memberships` | List workspace membership records, including direct or group-derived access, roles, rates, costs, and permission flags when visible. | [Tool](/guides/tools/customize-tools) |
+| `list-workspace-users` | List global user identities associated with a workspace, including role and activation state. | [Tool](/guides/tools/customize-tools) |
+| `list-workspaces` | List the connected user's workspaces, optionally restricted to workspace or membership changes since an instant. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-project` | Remove a project-user association without deleting the user or the project. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-workspace` | Remove a workspace membership without deleting the global user account. Administrator authority may be required. | [Tool](/guides/tools/customize-tools) |
+| `restore-project` | Make an archived project active again; this does not restore a deleted project. | [Tool](/guides/tools/customize-tools) |
+| `search-time-entries` | Search one page of detailed workspace time-entry reporting, including audit-duration filters, grouping, rounding, and optional billing amounts. | [Tool](/guides/tools/customize-tools) |
+| `search-time-entry-summaries` | Get a grouped time-entry summary report with optional subgroups, rate distinctions, time-entry references, and premium audit criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-weekly-time-entries` | Search the time data used by a weekly workspace report, with calendar-date, user, project, task, tag, billable, and duration filters. | [Tool](/guides/tools/customize-tools) |
+| `start-time-entry` | Start a live time entry in a workspace, optionally assigning project, task, tags, and sharing recipients. | [Tool](/guides/tools/customize-tools) |
+| `stop-time-entry` | Stop a running time entry using Toggl's stop action and return its resulting timing. | [Tool](/guides/tools/customize-tools) |
+| `update-client` | Partially update a client's name, notes, or external reference without changing its archive state. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Partially modify project settings, including privacy, billing, estimates, timeframe, templates, and recurrence. Paid features and administrator restrictions may apply. | [Tool](/guides/tools/customize-tools) |
+| `update-tag` | Rename an existing workspace tag without changing its identity. Requires organization or workspace administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially update a task's name, state, user, estimate, or external reference. Set active to false to mark it done or true to reopen it. | [Tool](/guides/tools/customize-tools) |
+| `update-time-entry` | Partially update an entry's description, timing, project, task, billable status, expenses, sharing, or tags while preserving omitted values. | [Tool](/guides/tools/customize-tools) |
+| `update-timesheet` | Change one timesheet's provider review status, optionally recording a rejection explanation or overriding ordinary approval flow. Requires premium and the corresponding review authority. | [Tool](/guides/tools/customize-tools) |
+| `update-workspace` | Partially update a workspace's name, reporting and project defaults, premium rate settings, or administrator list. Administrative authority and an eligible subscription may be required. | [Tool](/guides/tools/customize-tools) |
+| `update-workspace-membership` | Administratively change a workspace membership's role, deactivation state, rate, labor cost, working hours, or granular cost/rate permissions. Some fields require paid features. | [Tool](/guides/tools/customize-tools) |

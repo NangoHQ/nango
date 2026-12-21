@@ -1,5 +1,5 @@
 import { createClient } from '@clickhouse/client';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { migrate } from '../clickhouse/migrate.js';
 import { AuditClient } from '../client.js';
@@ -18,20 +18,16 @@ let client: ClickHouseClient;
 let store: ClickhouseAuditStore;
 
 // Known ids so the read assertions below are deterministic.
-async function insertEvent({
-    id,
-    accountId,
-    occurredAt,
-    resource = 'connection',
-    action = 'deleted'
-}: {
+interface EventSpec {
     id: string;
     accountId: number;
     occurredAt: string;
     resource?: string;
     action?: string;
-}) {
-    const event = {
+}
+
+function eventFor({ id, accountId, occurredAt, resource = 'connection', action = 'deleted' }: EventSpec) {
+    return {
         id,
         version: '2026-07-16',
         occurredAt,
@@ -45,9 +41,12 @@ async function insertEvent({
         context: {},
         outcome: 'success'
     };
+}
+
+async function insertEvent(spec: EventSpec) {
     await client.insert({
         table: `${database}.audit_trail_events`,
-        values: [{ event: JSON.stringify(event), retention_days: 365 }],
+        values: [{ event: JSON.stringify(eventFor(spec)), retention_days: 365 }],
         format: 'JSONEachRow'
     });
 }
@@ -191,7 +190,7 @@ describe('AuditClient.record through ClickhouseAuditStore', () => {
 describe('ClickhouseAuditStore.count bounding', () => {
     it('reports a floor once the scan hits its cap, rather than an exact figure', async () => {
         // The store caps its scan at the export ceiling; a smaller cap keeps the fixture cheap.
-        const bounded = new ClickhouseAuditStore(client, undefined, 3);
+        const bounded = new ClickhouseAuditStore(client, { countScanLimit: 3 });
         for (let i = 0; i < 5; i++) {
             await insertEvent({ id: `99999999-9999-9999-9999-99999999999${i}`, accountId: 12, occurredAt: at(7000 + i) });
         }
@@ -256,6 +255,78 @@ describe('ClickhouseAuditStore.list deduplication', () => {
             expect(second.nextCursor).toBeNull();
         } finally {
             await client.command({ query: `SYSTEM START MERGES ${database}.audit_trail_events` });
+        }
+    });
+});
+
+describe('ClickhouseAuditStore mirror', () => {
+    const mirrorDatabase = 'audit_store_mirror_test';
+    const on = () => Promise.resolve(true);
+    let mirror: ClickHouseClient;
+
+    const storedIn = async (db: string, id: string): Promise<number> => {
+        const res = await client.query({
+            query: `SELECT count() AS n FROM ${db}.audit_trail_events WHERE id = {id:UUID}`,
+            format: 'JSONEachRow',
+            query_params: { id }
+        });
+        const [row] = await res.json<{ n: string }>();
+        return Number(row!.n);
+    };
+
+    beforeAll(async () => {
+        const url = process.env['CLICKHOUSE_URL']!;
+        const admin = createClient({ url });
+        await admin.command({ query: `DROP DATABASE IF EXISTS ${mirrorDatabase}` });
+        await admin.close();
+        (await migrate({ clickhouseUrl: url, database: mirrorDatabase })).unwrap();
+        mirror = createClient({ url, database: mirrorDatabase });
+    });
+
+    afterAll(async () => {
+        await mirror.close();
+    });
+
+    it('stores the batch on both sides', async () => {
+        const id = 'bbbbbbbb-0000-0000-0000-000000000001';
+        const mirrored = new ClickhouseAuditStore(client, { mirror: { client: mirror, enabled: on } });
+
+        (await mirrored.recordMany([{ event: JSON.stringify(eventFor({ id, accountId: 20, occurredAt: at(0) })) }], { dedupToken: 'mirror-1' })).unwrap();
+
+        expect(await storedIn(database, id)).toBe(1);
+        expect(await storedIn(mirrorDatabase, id)).toBe(1);
+    });
+
+    it('stores the batch on the primary alone while the switch is off', async () => {
+        const id = 'bbbbbbbb-0000-0000-0000-000000000003';
+        const mirrored = new ClickhouseAuditStore(client, { mirror: { client: mirror, enabled: () => Promise.resolve(false) } });
+        const insert = vi.spyOn(mirror, 'insert');
+        try {
+            (await mirrored.recordMany([{ event: JSON.stringify(eventFor({ id, accountId: 20, occurredAt: at(0) })) }], { dedupToken: 'mirror-3' })).unwrap();
+            await new Promise(setImmediate);
+
+            expect(await storedIn(database, id)).toBe(1);
+            expect(insert).not.toHaveBeenCalled();
+            expect(await storedIn(mirrorDatabase, id)).toBe(0);
+        } finally {
+            insert.mockRestore();
+        }
+    });
+
+    it('stores the batch on the primary when the mirror cannot take it', async () => {
+        const id = 'bbbbbbbb-0000-0000-0000-000000000002';
+        const nowhere = createClient({ url: process.env['CLICKHOUSE_URL']!, database: 'audit_store_mirror_test_nowhere' });
+        const mirrored = new ClickhouseAuditStore(client, { mirror: { client: nowhere, enabled: on } });
+        const insert = vi.spyOn(nowhere, 'insert');
+        try {
+            (await mirrored.recordMany([{ event: JSON.stringify(eventFor({ id, accountId: 20, occurredAt: at(0) })) }], { dedupToken: 'mirror-2' })).unwrap();
+
+            expect(await storedIn(database, id)).toBe(1);
+            expect(insert).toHaveBeenCalledOnce();
+            await expect(insert.mock.results[0]!.value).rejects.toThrow();
+            expect(await storedIn(mirrorDatabase, id)).toBe(0);
+        } finally {
+            await nowhere.close();
         }
     });
 });

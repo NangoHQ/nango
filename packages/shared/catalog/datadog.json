@@ -12394,7 +12394,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/datadog/syncs/case_projects/cf9f02add6fb6efda0c4c9e35804ae2470ff11086133f16538ea3825ff540be2.cjs",
+                "ts": "templates-zero/datadog/syncs/case_projects/cf9f02add6fb6efda0c4c9e35804ae2470ff11086133f16538ea3825ff540be2.ts"
+            }
         },
         {
             "type": "sync",
@@ -12462,7 +12466,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/datadog/syncs/dashboards/19967e23f0c8585404241aaac706f0dc04658976656968a31a1e95c349bb8bbf.cjs",
+                "ts": "templates-zero/datadog/syncs/dashboards/19967e23f0c8585404241aaac706f0dc04658976656968a31a1e95c349bb8bbf.ts"
+            }
         },
         {
             "type": "sync",
@@ -12539,7 +12547,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/datadog/syncs/events/7bab51f48ed813d92b38a9e043cc100e075592c8efae182cd503c85db146d6b0.cjs",
+                "ts": "templates-zero/datadog/syncs/events/7bab51f48ed813d92b38a9e043cc100e075592c8efae182cd503c85db146d6b0.ts"
+            }
         },
         {
             "type": "sync",
@@ -12604,7 +12616,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/datadog/syncs/hosts/e8c7f27522f248661587efa7b072a0f00319651c9ecab14563c235d30eeb4eeb.cjs",
+                "ts": "templates-zero/datadog/syncs/hosts/e8c7f27522f248661587efa7b072a0f00319651c9ecab14563c235d30eeb4eeb.ts"
+            }
         },
         {
             "type": "sync",
@@ -12703,7 +12719,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/datadog/syncs/monitors/2143645190d5e767313b1e157111759a56c2bf034c7e2dec91603f7e03173068.cjs",
+                "ts": "templates-zero/datadog/syncs/monitors/2143645190d5e767313b1e157111759a56c2bf034c7e2dec91603f7e03173068.ts"
+            }
         },
         {
             "type": "sync",
@@ -12761,7 +12781,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/datadog/syncs/notebooks/1fc2bef213155c9cb6211dbf83e0a6a8aa854be3ae5b8c5fddb8b300f75381a7.cjs",
+                "ts": "templates-zero/datadog/syncs/notebooks/1fc2bef213155c9cb6211dbf83e0a6a8aa854be3ae5b8c5fddb8b300f75381a7.ts"
+            }
         },
         {
             "type": "sync",
@@ -12811,7 +12835,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/datadog/syncs/roles/637b9a894929f68581b5618efd193373b629e15b8176df61cfc6385446244c44.cjs",
+                "ts": "templates-zero/datadog/syncs/roles/637b9a894929f68581b5618efd193373b629e15b8176df61cfc6385446244c44.ts"
+            }
         },
         {
             "type": "sync",
@@ -12884,7 +12912,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/datadog/syncs/rum_applications/219b4b72b2feffa0496a14f63e63de43c3fa6857b50b25fa94cd605adc0a7e6d.cjs",
+                "ts": "templates-zero/datadog/syncs/rum_applications/219b4b72b2feffa0496a14f63e63de43c3fa6857b50b25fa94cd605adc0a7e6d.ts"
+            }
         },
         {
             "type": "sync",
@@ -12935,7 +12967,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/datadog/syncs/service_definitions/97d77d204a40c60b0cbc5683d5d41085565ed6375d20f4fdbc8b03d55c17a3fe.cjs",
+                "ts": "templates-zero/datadog/syncs/service_definitions/97d77d204a40c60b0cbc5683d5d41085565ed6375d20f4fdbc8b03d55c17a3fe.ts"
+            }
         },
         {
             "type": "sync",
@@ -12998,7 +13034,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/datadog/syncs/slos/2f2edac2903cf831eafbf09d67722d806f31224f382454973b0d6442d2827640.cjs",
+                "ts": "templates-zero/datadog/syncs/slos/2f2edac2903cf831eafbf09d67722d806f31224f382454973b0d6442d2827640.ts"
+            }
         },
         {
             "type": "sync",
@@ -13095,7 +13135,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/datadog/syncs/synthetic_tests/c4e7e8355d42cde727924a6ee9bbfe2ef7d61a9acd95ecfade5edac0a676b3ab.cjs",
+                "ts": "templates-zero/datadog/syncs/synthetic_tests/c4e7e8355d42cde727924a6ee9bbfe2ef7d61a9acd95ecfade5edac0a676b3ab.ts"
+            }
         },
         {
             "type": "sync",
@@ -13171,7 +13215,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/datadog/syncs/teams/4937f837412dd70164c9513698e3747c2efef3655074f3f0816b6d7e27267cfe.cjs",
+                "ts": "templates-zero/datadog/syncs/teams/4937f837412dd70164c9513698e3747c2efef3655074f3f0816b6d7e27267cfe.ts"
+            }
         },
         {
             "type": "sync",
@@ -13236,7 +13284,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/datadog/syncs/users/8b3fd9e5eca39feb237bde9d235a66b47d4e79ba47c9045c890da8cfc25894e7.cjs",
+                "ts": "templates-zero/datadog/syncs/users/8b3fd9e5eca39feb237bde9d235a66b47d4e79ba47c9045c890da8cfc25894e7.ts"
+            }
         }
     ],
     "onEventScripts": {

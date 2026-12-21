@@ -1,3 +1,73 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-address-book-entries` | Replicated saved postal addresses owned by website contacts, with default-shipping state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contact-transaction-summaries` | Replicated asynchronously calculated order and donation metrics keyed by website contact. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Replicated website contacts with primary email, marketing state and default shipping-address reference. | [Sync](/guides/syncs/sync-functions) |
+| `sync-discounts` | Replicated website discount schedules, activation and eligibility/reward identities, usage restrictions and redemption state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-fulfillment-options` | Replicated fulfillment option identifiers, channels and carrier services available for discounts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inventory` | Replicated product-variant inventory records, including finite quantities and unlimited-stock state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Replicated website orders with customer references, purchased items, monetary totals, payment state and shipment details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | Make the connected website's product catalog available as records with images, variant identifiers, prices and stock. | [Sync](/guides/syncs/sync-functions) |
+| `sync-profiles` | Make website profiles available with identity, marketing preference, address and asynchronously calculated commerce summaries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-store-pages` | Make the connected website's store-page records available as a replicated dataset, including identifiers, titles, URL slugs, and enabled states. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transaction-documents` | Make order and donation financial documents available with totals, payments, refunds, gateway fees, discounts, sales, shipping and taxes. | [Sync](/guides/syncs/sync-functions) |
+| `add-image-to-product-variant` | Assign an existing product image to one variant of the same product, replacing an existing assignment when present. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-contact-transaction-summaries` | Retrieve commerce summaries for up to 1000 contact identifiers in one native analytics request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-inventory-items` | Retrieve real-time inventory for up to 50 known product variants. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-products` | Retrieve up to 50 products by their known IDs in one native multiple-ID request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-profiles` | Retrieve up to 50 known website profiles in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-transaction-documents` | Retrieve financial summaries for up to 50 known transaction document IDs in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-inventory-items` | Apply up to 50 native stock adjustments across distinct variants. | [Tool](/guides/tools/customize-tools) |
+| `create-address-book-entry` | Create a saved contact address, optionally making it the default shipping address. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a website contact with a primary email and explicit marketing preference. | [Tool](/guides/tools/customize-tools) |
+| `create-discount` | Create an automatic or promo-code discount with eligibility rules, reward and activation schedule. | [Tool](/guides/tools/customize-tools) |
+| `create-order` | Create a Squarespace order using an existing third-party sales-channel sale, with explicit stock and notification behavior. | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create a physical, service or gift-card product with its initial variants on a store page. | [Tool](/guides/tools/customize-tools) |
+| `create-product-variant` | Create a priced variant of an existing product, subject to product-type and attribute requirements. | [Tool](/guides/tools/customize-tools) |
+| `delete-address-book-entry` | Delete one saved contact address. If it is default, Squarespace assigns another remaining entry as default. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a contact from the website. Recovery and effects on historical commerce records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-discount` | Delete a website-owned discount, including one with rule types unsupported by the current API. | [Tool](/guides/tools/customize-tools) |
+| `delete-product` | Delete a specified product from the connected catalog. No restore capability or recoverability guarantee is established. | [Tool](/guides/tools/customize-tools) |
+| `delete-product-image` | Delete one image belonging to a product. Provider recovery and effects on variant image references are not established. | [Tool](/guides/tools/customize-tools) |
+| `delete-product-variant` | Delete one variant without deleting its parent product. The product's only remaining variant cannot be deleted. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook-subscription` | Delete an existing webhook subscription to stop its future event notifications. Requires OAuth and does not create or renew registrations. | [Tool](/guides/tools/customize-tools) |
+| `get-address-book-entry` | Retrieve one saved address belonging to a contact. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Look up one contact, including its persisted marketing state and default shipping address. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-transaction-summary` | Retrieve asynchronously calculated order and donation totals for one contact. | [Tool](/guides/tools/customize-tools) |
+| `get-discount` | Retrieve a discount's eligibility, reward, activation, scheduling and redemption settings. | [Tool](/guides/tools/customize-tools) |
+| `get-inventory-item` | Retrieve real-time stock information for one product variant. | [Tool](/guides/tools/customize-tools) |
+| `get-member` | Get basic profile details for the Squarespace member who owns the connection's OAuth token. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Look up an order's customer, purchased items, totals, payment and fulfillment state. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Retrieve a product and its images, variants, pricing and shipping measurements by product ID. | [Tool](/guides/tools/customize-tools) |
+| `get-product-image-processing-status` | Return the current queued, processing, ready or error state of an uploaded product image. | [Tool](/guides/tools/customize-tools) |
+| `get-profile` | Retrieve one website profile, including its address and asynchronously calculated commerce summary. | [Tool](/guides/tools/customize-tools) |
+| `get-transaction-document` | Retrieve one order or donation's financial document, including payments, refunds, processing fees, sales, shipping and taxes. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-subscription` | Inspect an existing webhook subscription's destination, topics and ownership without creating or renewing it. Requires OAuth. | [Tool](/guides/tools/customize-tools) |
+| `get-website` | Get identity, URL, and regional configuration details for the website associated with the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-address-book-entries` | Browse one page of a contact's saved addresses, including its default shipping address reference. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | Browse one page of website contacts. | [Tool](/guides/tools/customize-tools) |
+| `list-discounts` | Browse one page of discounts with optional text, lifecycle, rule, trigger and usage filters. | [Tool](/guides/tools/customize-tools) |
+| `list-fulfillment-options` | List website fulfillment option identifiers and available carrier services for discount configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-inventory` | Browse one page of real-time inventory for product variants. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | Browse one page of orders by customer, modification window, fulfillment status and payment states. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | Return one page of products, optionally filtered by modification time, product type, or the provider's product query. | [Tool](/guides/tools/customize-tools) |
+| `list-profiles` | Return one page of website profiles with optional customer/account or email filtering and ordering. | [Tool](/guides/tools/customize-tools) |
+| `list-store-pages` | List one page of store pages on the connected website, including their titles, URL slugs, and enabled states. | [Tool](/guides/tools/customize-tools) |
+| `list-transaction-documents` | Return one page of financial transaction documents grouped per order or donation, optionally filtered by modification time or order ID. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-subscriptions` | Inspect the website's existing webhook subscriptions without creating or renewing notification registrations. Requires an OAuth connection. | [Tool](/guides/tools/customize-tools) |
+| `remove-image-from-product-variant` | Clear a product variant's image assignment while retaining the image in the product's image collection. | [Tool](/guides/tools/customize-tools) |
+| `search-contacts` | Find one page of contacts by name/email, marketing state, commerce counts, amounts and transaction dates. | [Tool](/guides/tools/customize-tools) |
+| `send-webhook-test-notification` | Send one test event to an existing webhook subscription's destination and return the destination's response status code. Requires OAuth. | [Tool](/guides/tools/customize-tools) |
+| `update-address-book-entry` | Replace a saved address with a complete new address while retaining its entry identity. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially modify a contact's name, locale, primary email or marketing preference. | [Tool](/guides/tools/customize-tools) |
+| `update-discount` | Replace a discount's complete editable configuration while retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-inventory-item` | Increment, decrement, set finite stock, or mark one variant's stock unlimited. | [Tool](/guides/tools/customize-tools) |
+| `update-order-fulfillment` | Mark an order fulfilled, optionally recording shipments and requesting a customer notification email. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Partially modify product information, visibility, SEO, digital-product pricing or variant attribute names. | [Tool](/guides/tools/customize-tools) |
+| `update-product-image` | Replace or clear a product image's alternative text without replacing image bytes. | [Tool](/guides/tools/customize-tools) |
+| `update-product-image-order` | Place a product image after another image of the same product, or request the first position. | [Tool](/guides/tools/customize-tools) |
+| `update-product-variant` | Partially change a variant's identifiers, pricing, attribute selections or shipping measurements, without changing stock through this operation. | [Tool](/guides/tools/customize-tools) |
+| `update-webhook-subscription-secret` | Replace the signing secret of an existing webhook subscription, immediately invalidating its previous secret. Requires OAuth. | [Tool](/guides/tools/customize-tools) |
+| `upload-product-image` | Upload image bytes as a new image belonging to a product, returning its image ID without waiting indefinitely for processing. | [Tool](/guides/tools/customize-tools) |

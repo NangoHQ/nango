@@ -1,3 +1,113 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-activities` | Make activity records available with work dates, time or expense quantities, pricing visibility, and billing associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-allocations` | Make payment and credit-memo allocation records available with amounts, related financial IDs, and voiding information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-bills` | Make bill identities, lifecycle states, financial summaries, client and matter associations, and billing dates available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calendar-entries` | Make calendar-entry records available, preserving recurring-series rules, all-day local dates, original start timezone, and matter/calendar references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calendars` | Make calendars available with names, resource types, current-user permissions, and visibility preferences. | [Sync](/guides/syncs/sync-functions) |
+| `sync-clio-payments-payments` | Make Clio Payments payment records available with processing states, amounts, currencies, confirmations, and related financial IDs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-communications` | Make communication logs available as records with their subject, body, participants, matter, and communication time. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make people and companies available as contact records with primary contact channels, company references, custom values, and billing defaults. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversation-messages` | Make secure conversation messages available as records with body, conversation and document references, and message timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversations` | Make secure conversation metadata available with subject, lifecycle/read state, matter references, counts and current-user membership context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-credit-memos` | Make credit memos available with recorded date, credited amount, contact reference, discount and void state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-documents` | Make document metadata available with location, business references, latest-version identity, completion state and lifecycle timestamps; file bytes are not part of the dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-folders` | Make folder metadata and hierarchy associations available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-line-items` | Make bill line item records, references, quantities, and calculated amounts available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-matter-contacts` | Make contacts in matter context available as records, preserving client and relationship distinctions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-matters` | Make matter identities, client references, lifecycle states, staffing, billing method, and lifecycle dates available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notes` | Make matter and contact note records available with their content representation, parent references, author, and dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-outstanding-client-balances` | Make provider-calculated outstanding client balances available with currency, matter references, and payment and due-date context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-practice-areas` | Make the practice area directory available with names, codes, category keys, and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-relationships` | Make Clio's accessible matter-contact relationship records available as a replicated dataset, including endpoint references, description, revision, and creation and modification instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make accessible Clio task records available as a replicated dataset, including content, dates, workflow, references, primary participant, and the complete firm-user assignment set. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make Clio's accessible user directory available as a replicated dataset of identity, roles, login enablement, preferences, and associated resource references, including co-counsel users when accessible. | [Sync](/guides/syncs/sync-functions) |
+| `archive-conversation` | Archive a secure conversation in Clio's applicable user context without deleting its messages. | [Tool](/guides/tools/customize-tools) |
+| `create-activity` | Record a time entry, expense, hard cost, soft cost, or fixed fee, including required billing codes and optional timer start. | [Tool](/guides/tools/customize-tools) |
+| `create-calendar-entry` | Create a timed or all-day calendar entry, optionally recurring, with attendees, matter, external properties, and a Zoom meeting request. | [Tool](/guides/tools/customize-tools) |
+| `create-communication` | Record an email or phone communication in Clio, optionally linked to a matter and participants. This creates a log; it does not deliver an email or place a call. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a person or company with communication channels, postal addresses, custom and KYC values, and client billing defaults. | [Tool](/guides/tools/customize-tools) |
+| `create-folder` | Create a folder within a folder, contact folder, or matter folder. | [Tool](/guides/tools/customize-tools) |
+| `create-matter` | Create a legal matter for a client with its initial status, staffing, practice area, and dates. | [Tool](/guides/tools/customize-tools) |
+| `create-note` | Create a plain-text or rich-text note on a matter or contact. | [Tool](/guides/tools/customize-tools) |
+| `create-relationship` | Create a relationship record connecting a contact to a matter, with a description of their relationship. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a task assigned to one contact or up to ten firm users, with text or rich-text instructions, workflow status, visibility, and an optional fixed or cascading due date. | [Tool](/guides/tools/customize-tools) |
+| `delete-activity` | Delete one activity record. Recovery through this integration is not supported. | [Tool](/guides/tools/customize-tools) |
+| `delete-bill` | Delete a draft or pending-approval bill, or void an unpaid bill, using Clio's state-dependent action. Bills with recorded payments are not eligible. | [Tool](/guides/tools/customize-tools) |
+| `delete-calendar-entry` | Delete an entry record or remove a single or future recurring occurrence scope, without deleting its calendar or matter. | [Tool](/guides/tools/customize-tools) |
+| `delete-communication` | Delete a recorded communication log. Recovery and effects on related time entries are not established. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a person or company contact. The documented operation does not establish reversibility or cascading effects. | [Tool](/guides/tools/customize-tools) |
+| `delete-document` | Move a document to trash. Clio permanently deletes trashed documents after 30 days. | [Tool](/guides/tools/customize-tools) |
+| `delete-folder` | Move a folder to the trash. Clio permanently deletes trashed folders after 30 days. | [Tool](/guides/tools/customize-tools) |
+| `delete-line-item` | Delete a line item from an editable bill. Recovery and effects on the original activity are not established by the documentation. | [Tool](/guides/tools/customize-tools) |
+| `delete-matter` | Delete a matter record. The documentation does not establish recovery or cascading effects on related records. | [Tool](/guides/tools/customize-tools) |
+| `delete-note` | Delete a note record. Recovery and effects on associated time entries are not established by the documentation. | [Tool](/guides/tools/customize-tools) |
+| `delete-relationship` | Delete the relationship record connecting a contact and matter, without requesting deletion of the contact or matter. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-task` | Delete one task record. This is distinct from completing a task, and recovery is not established by the reference. | [Tool](/guides/tools/customize-tools) |
+| `get-activity` | Get a known activity with its work date, quantities, billing state, and related resource IDs. | [Tool](/guides/tools/customize-tools) |
+| `get-allocation` | Get one allocation's amount, applied date, parent payment or credit memo, and bill associations. | [Tool](/guides/tools/customize-tools) |
+| `get-bill` | Get a bill's identity, lifecycle, financial totals, dates, associations, and revision. | [Tool](/guides/tools/customize-tools) |
+| `get-bill-preview` | Get a bill's pre-rendered HTML preview, including the CSS and document declaration needed for rendering. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar-entry` | Get one calendar entry or addressable occurrence with its schedule, original timezone, associations, and revision. | [Tool](/guides/tools/customize-tools) |
+| `get-clio-payments-payment` | Get a Clio Payments payment's processing state, amount, confirmation, and associated financial IDs. | [Tool](/guides/tools/customize-tools) |
+| `get-communication` | Get a recorded email or phone communication and its participants and related records. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Retrieve a person or company, including communication channels, addresses, custom values, compliance values, and billing configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation` | Retrieve secure conversation metadata, membership context and first/last message references. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation-message` | Get a secure conversation message, its conversation context, and attachment reference. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-memo` | Retrieve a credit memo with its contact, responsible user, void state and allocation details. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the Clio user represented by the connection, including identity, access flags, preferences, and associated resource references. | [Tool](/guides/tools/customize-tools) |
+| `get-document` | Get document metadata, associations, application properties, and latest version identity and completion state. | [Tool](/guides/tools/customize-tools) |
+| `get-folder` | Get a folder's metadata, associations, and external properties by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-matter` | Get a matter's identity, client, status, staffing, billing references, dates, and custom field values. | [Tool](/guides/tools/customize-tools) |
+| `get-note` | Get a note's content, author, parent reference, dates, and revision. | [Tool](/guides/tools/customize-tools) |
+| `get-relationship` | Get one matter–contact relationship by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get a task's content, workflow, due date, primary assignee, and complete firm-user assignment set. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get one Clio user's identity, access flags, roles, preferences, and associated resource references. | [Tool](/guides/tools/customize-tools) |
+| `list-activities` | List one page of time, expense, hard-cost, soft-cost, and fixed-fee activities, optionally matching notes or billing criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-allocations` | List one page of payment and credit-memo allocations, including voided allocations when requested. | [Tool](/guides/tools/customize-tools) |
+| `list-bills` | List one page of bills by client, matter, number, lifecycle state, due dates, or overdue status. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-entries` | List one page of calendar entries, optionally expanded into recurring occurrences, for a calendar, matter, time window, or text match. | [Tool](/guides/tools/customize-tools) |
+| `list-calendars` | List one page of calendars and the connected user's permissions, visibility, and calendar type. | [Tool](/guides/tools/customize-tools) |
+| `list-clio-payments-payments` | List one page of Clio Payments payment records by bill, contact, or payment-processing state. | [Tool](/guides/tools/customize-tools) |
+| `list-communications` | List one page of communication logs, optionally matching text, participants, a matter, or a communication type. This reads recorded communications; it does not send email. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of people and companies, optionally matching text, client status, sharing access, or custom fields. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-messages` | List one page of secure messages in a conversation, optionally matching body text. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | List one page of secure conversations with matter, contact, read, archive, and access-context filters. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-memos` | List one page of credit memos, optionally for a contact or updated after an instant. | [Tool](/guides/tools/customize-tools) |
+| `list-documents` | List one page of document metadata, optionally by folder hierarchy, matter, contact, category, name, lock state, or upload/deletion state. | [Tool](/guides/tools/customize-tools) |
+| `list-folder-contents` | Browse one page of documents and folders inside a folder or the account root. | [Tool](/guides/tools/customize-tools) |
+| `list-folders` | List one page of folders, optionally matching names, associations, hierarchy, or external properties. | [Tool](/guides/tools/customize-tools) |
+| `list-line-items` | List one page of bill line items, optionally filtered by bill, matter, activity, kind, or text. | [Tool](/guides/tools/customize-tools) |
+| `list-matter-contacts` | List one page of a matter's client and related contacts, including relationship descriptions and primary contact details. | [Tool](/guides/tools/customize-tools) |
+| `list-matters` | List one page of matters with optional client, lifecycle, staffing, practice-area, date, or text criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | List one page of matter or contact notes, optionally matching subject/body text or time-entry association. | [Tool](/guides/tools/customize-tools) |
+| `list-outstanding-client-balances` | List one page of outstanding client balances with currency, unpaid matter references, and payment/due-date context. | [Tool](/guides/tools/customize-tools) |
+| `list-practice-areas` | List one page of practice areas, optionally by name or code, including matter-specific Legal Aid UK eligibility filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-relationships` | List one page of matter–contact relationships, optionally restricted to a contact, matter, IDs, or modification and creation times. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List one page of tasks, optionally matching name or description and filtering by assignment, matter, workflow, due dates, visibility, or other task criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of Clio users, including optional filters for enablement, setup, role, subscription type, co-counsel inclusion, name, IDs, and creation or modification time. | [Tool](/guides/tools/customize-tools) |
+| `move-document` | Move a document into a folder, matter folder, or contact folder while retaining its document identity and content. | [Tool](/guides/tools/customize-tools) |
+| `move-folder` | Relocate an existing folder to another folder, contact folder, or matter folder. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-conversation` | Send a secure message within an existing conversation, deriving its subject and default recipient context internally. | [Tool](/guides/tools/customize-tools) |
+| `restore-conversation` | Return an archived secure conversation to unarchived state in Clio's applicable user context. | [Tool](/guides/tools/customize-tools) |
+| `restore-document` | Restore a retained trashed document to usable state without creating another document. | [Tool](/guides/tools/customize-tools) |
+| `restore-folder` | Restore a trashed folder before Clio permanently deletes it. | [Tool](/guides/tools/customize-tools) |
+| `send-conversation-message` | Start a secure conversation by sending a new message to specified Clio contacts or users, optionally with a document attachment. | [Tool](/guides/tools/customize-tools) |
+| `update-activity` | Partially modify an activity's work details, pricing, associations, billing codes, taxes, or eligible timer state. | [Tool](/guides/tools/customize-tools) |
+| `update-bill` | Partially update bill information, due-date policy, discounts, interest, tax rates, currency, and theme without mixing lifecycle transitions into ordinary edits. | [Tool](/guides/tools/customize-tools) |
+| `update-bill-sent-status` | Record that a bill was sent by an external or manual method. This does not deliver the bill to the client. | [Tool](/guides/tools/customize-tools) |
+| `update-bill-state` | Request a bill lifecycle transition, subject to Clio's currently allowed target states and billing permissions. | [Tool](/guides/tools/customize-tools) |
+| `update-calendar-entry` | Partially edit a calendar entry, reschedule it, change recurrence or its owning calendar, and edit attendee or external-property associations. | [Tool](/guides/tools/customize-tools) |
+| `update-communication` | Partially modify a recorded communication, including participant and application-property changes. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially update a person or company, nested contact details, compliance values, and billing defaults without replacing omitted data. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-avatar` | Replace or remove a contact's avatar image. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation` | Partially change a secure conversation's matter association or read status without editing its message content. | [Tool](/guides/tools/customize-tools) |
+| `update-document` | Partially edit document metadata and application properties, including explicit category removal and filename-extension version behavior. | [Tool](/guides/tools/customize-tools) |
+| `update-folder` | Partially update a folder's name, category, or external metadata. | [Tool](/guides/tools/customize-tools) |
+| `update-line-item` | Partially modify a bill line item, with an explicit choice to also update its original activity. | [Tool](/guides/tools/customize-tools) |
+| `update-matter` | Partially update a matter, including lifecycle, staffing, custom data, billing rates, budgets, compliance, split payers, and statute or task settings. Some changes require specific firm features or elevated permissions. | [Tool](/guides/tools/customize-tools) |
+| `update-note` | Partially update note subject, body format/content, or calendar date without changing its parent. | [Tool](/guides/tools/customize-tools) |
+| `update-relationship` | Partially update a relationship's contact, matter, or description, optionally checking its current revision. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially update a task, including replacing its complete assignment set, changing workflow status, visibility, content, or fixed and cascading scheduling. | [Tool](/guides/tools/customize-tools) |

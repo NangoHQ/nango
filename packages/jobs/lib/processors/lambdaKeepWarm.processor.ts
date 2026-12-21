@@ -6,7 +6,7 @@ import { getLogger, report, useLambdaKeepWarm } from '@nangohq/utils';
 import { envs } from '../env.js';
 import { invokeLambdaReadinessCheckEvent } from '../runner/lambda.js';
 import { getLambdaFleet } from '../runtime/runtimes.js';
-import { getLambdaTenantIdFromAccountEnv, getRoutingIdFromPlan } from '../utils/lambda.js';
+import { getLambdaTenantIdForAgentSession, getLambdaTenantIdFromAccountEnv, getRoutingIdFromPlan } from '../utils/lambda.js';
 
 import type { Transport } from '@nangohq/pubsub';
 import type { Event } from '@nangohq/types';
@@ -52,7 +52,7 @@ async function processKeepWarm(event: LambdaKeepWarmInvokeEvent): Promise<void> 
         return;
     }
 
-    const { accountId, environmentId, provisionedConcurrency } = event.payload;
+    const { accountId, environmentId, provisionedConcurrency, agentSessionId } = event.payload;
 
     const planRes = await getPlan(db.readOnly, { accountId });
     if (planRes.isErr()) {
@@ -81,14 +81,14 @@ async function processKeepWarm(event: LambdaKeepWarmInvokeEvent): Promise<void> 
         return;
     }
 
-    const tenantId = getLambdaTenantIdFromAccountEnv(accountId, environmentId);
+    const tenantId = agentSessionId ? getLambdaTenantIdForAgentSession(agentSessionId) : getLambdaTenantIdFromAccountEnv(accountId, environmentId);
     const n = Math.max(1, Math.floor(provisionedConcurrency));
 
     const results = await Promise.all(Array.from({ length: n }, () => invokeLambdaReadinessCheckEvent({ functionArn: url, tenantId })));
 
     for (const r of results) {
         if (r.isErr()) {
-            report(new Error('lambda_keep_warm_invoke_failed', { cause: r.error }), { accountId, environmentId });
+            report(new Error('lambda_keep_warm_invoke_failed', { cause: r.error }), { accountId, environmentId, tenantId });
         }
     }
 }

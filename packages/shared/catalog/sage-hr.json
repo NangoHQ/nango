@@ -99,7 +99,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sage-hr/syncs/sync-applicants/e6c1fafab4134e90a09d8342379fe5b9ee4f92fcb52b310f558c17cd9051befb.cjs",
+                "ts": "templates-zero/sage-hr/syncs/sync-applicants/e6c1fafab4134e90a09d8342379fe5b9ee4f92fcb52b310f558c17cd9051befb.ts"
+            }
         },
         {
             "type": "sync",
@@ -158,7 +162,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/sage-hr/syncs/sync-document-categories/2888e8067fd64b804bebe44d42a1f660d8034e82fe3fff67a5d6090602c5ab77.cjs",
+                "ts": "templates-zero/sage-hr/syncs/sync-document-categories/2888e8067fd64b804bebe44d42a1f660d8034e82fe3fff67a5d6090602c5ab77.ts"
+            }
         },
         {
             "type": "sync",
@@ -282,7 +290,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sage-hr/syncs/sync-employee-compensations/18ff2e960b8743ebdcca23ec63223e37042c9eb52cd403c44c3f2ae2d8c131a1.cjs",
+                "ts": "templates-zero/sage-hr/syncs/sync-employee-compensations/18ff2e960b8743ebdcca23ec63223e37042c9eb52cd403c44c3f2ae2d8c131a1.ts"
+            }
         },
         {
             "type": "sync",
@@ -398,7 +410,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sage-hr/syncs/sync-employee-custom-fields/0ee08440b2f8e0213a422da3fff2ffbf8eb0bd124ce0d052e714cf2d301c3f18.cjs",
+                "ts": "templates-zero/sage-hr/syncs/sync-employee-custom-fields/0ee08440b2f8e0213a422da3fff2ffbf8eb0bd124ce0d052e714cf2d301c3f18.ts"
+            }
         },
         {
             "type": "sync",
@@ -476,7 +492,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/sage-hr/syncs/sync-employee-time-off-balances/059cd2a7e7725ecaf048346eaaf7e875705e104cdeb45ba86c4194a93e273cc4.cjs",
+                "ts": "templates-zero/sage-hr/syncs/sync-employee-time-off-balances/059cd2a7e7725ecaf048346eaaf7e875705e104cdeb45ba86c4194a93e273cc4.ts"
+            }
         },
         {
             "type": "sync",
@@ -719,7 +739,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sage-hr/syncs/sync-employees/6db0e64f0678c65496f319c66524a2ad7150377d92b83bbac48e5f101cda42fd.cjs",
+                "ts": "templates-zero/sage-hr/syncs/sync-employees/6db0e64f0678c65496f319c66524a2ad7150377d92b83bbac48e5f101cda42fd.ts"
+            }
         },
         {
             "type": "sync",
@@ -809,7 +833,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sage-hr/syncs/sync-individual-time-off-allowances/40c7ac4f8171322e6b7217dc96c93742ddfd3e8c1d12aec3dc31217aa1cd06da.cjs",
+                "ts": "templates-zero/sage-hr/syncs/sync-individual-time-off-allowances/40c7ac4f8171322e6b7217dc96c93742ddfd3e8c1d12aec3dc31217aa1cd06da.ts"
+            }
         },
         {
             "type": "sync",
@@ -901,7 +929,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sage-hr/syncs/sync-kit-days/92a1609cedd7c9434b7674dd9a25e608dc5ea52efa67ab79125fabe7f697ad4e.cjs",
+                "ts": "templates-zero/sage-hr/syncs/sync-kit-days/92a1609cedd7c9434b7674dd9a25e608dc5ea52efa67ab79125fabe7f697ad4e.ts"
+            }
         },
         {
             "type": "sync",
@@ -945,7 +977,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/sage-hr/syncs/sync-offboarding-task-categories/d9b0425f97e70251f0103cfc9318caa7c86425bfc0d5f64d31f4ce671dd8c991.cjs",
+                "ts": "templates-zero/sage-hr/syncs/sync-offboarding-task-categories/d9b0425f97e70251f0103cfc9318caa7c86425bfc0d5f64d31f4ce671dd8c991.ts"
+            }
         },
         {
             "type": "sync",
@@ -989,7 +1025,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/sage-hr/syncs/sync-onboarding-task-categories/f4bab28b0ef94b952a7693a6c11e1ace58c746521ef6a00bb75246fc88b28eb8.cjs",
+                "ts": "templates-zero/sage-hr/syncs/sync-onboarding-task-categories/f4bab28b0ef94b952a7693a6c11e1ace58c746521ef6a00bb75246fc88b28eb8.ts"
+            }
         },
         {
             "type": "sync",
@@ -1049,7 +1089,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sage-hr/syncs/sync-positions/2122b0d4221c97fda44bb9a35f0262eb519a96aff4d5c7d20b1457e8db0b38e1.cjs",
+                "ts": "templates-zero/sage-hr/syncs/sync-positions/2122b0d4221c97fda44bb9a35f0262eb519a96aff4d5c7d20b1457e8db0b38e1.ts"
+            }
         },
         {
             "type": "sync",
@@ -1349,7 +1393,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/sage-hr/syncs/sync-quarterly-goal-progress/d4f1918d5b0860b1488fa911c73eb7bf04bb831adb345637dc9e591897ecd358.cjs",
+                "ts": "templates-zero/sage-hr/syncs/sync-quarterly-goal-progress/d4f1918d5b0860b1488fa911c73eb7bf04bb831adb345637dc9e591897ecd358.ts"
+            }
         },
         {
             "type": "sync",
@@ -1435,7 +1483,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sage-hr/syncs/sync-recruitment-positions/48f31677953034fc8b0835f1346285383af434c58128b4345758c3e7cbfa9bd4.cjs",
+                "ts": "templates-zero/sage-hr/syncs/sync-recruitment-positions/48f31677953034fc8b0835f1346285383af434c58128b4345758c3e7cbfa9bd4.ts"
+            }
         },
         {
             "type": "sync",
@@ -1499,7 +1551,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sage-hr/syncs/sync-teams/653022de0ec26c65829742594b9874f073084e2623ae3cc8b2df1cd82a71d2cb.cjs",
+                "ts": "templates-zero/sage-hr/syncs/sync-teams/653022de0ec26c65829742594b9874f073084e2623ae3cc8b2df1cd82a71d2cb.ts"
+            }
         },
         {
             "type": "sync",
@@ -1547,7 +1603,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sage-hr/syncs/sync-termination-reasons/46c7c4e865d5ee98284048142af92a34207931e9349fdb5778123d1bfdd5b430.cjs",
+                "ts": "templates-zero/sage-hr/syncs/sync-termination-reasons/46c7c4e865d5ee98284048142af92a34207931e9349fdb5778123d1bfdd5b430.ts"
+            }
         },
         {
             "type": "sync",
@@ -1630,7 +1690,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sage-hr/syncs/sync-time-off-policies/19f76a5b78d05ff15cb9f74c605d1677a4a9c7dce164ef9a3ed4ed59815963fe.cjs",
+                "ts": "templates-zero/sage-hr/syncs/sync-time-off-policies/19f76a5b78d05ff15cb9f74c605d1677a4a9c7dce164ef9a3ed4ed59815963fe.ts"
+            }
         },
         {
             "type": "sync",
@@ -1783,7 +1847,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sage-hr/syncs/sync-time-off-requests/4466141f01d13bf51180f0ae99e880e7e009f100fdd5c12a0890193dc9b4cff4.cjs",
+                "ts": "templates-zero/sage-hr/syncs/sync-time-off-requests/4466141f01d13bf51180f0ae99e880e7e009f100fdd5c12a0890193dc9b4cff4.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1,3 +1,24 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-channels` | Make the bot-visible channel metadata of explicitly selected teams available, retaining each channel's team provenance. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversation-members` | Make the channel account memberships of explicitly selected bot conversations available as records, retaining conversation provenance and directory references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Make details of explicitly selected Teams teams available, including display names and their Microsoft Entra group references. | [Sync](/guides/syncs/sync-functions) |
+| `batch-import-conversation-activities` | Upload a bounded transcript of past activities for a client to render in an existing conversation. The provider returns an aggregate resource reference, not per-activity outcomes. | [Tool](/guides/tools/customize-tools) |
+| `delete-activity` | Remove an existing activity, including a message, from its conversation where the channel permits deletion. No restore operation is available through this integration. | [Tool](/guides/tools/customize-tools) |
+| `download-attachment` | Download the exact bytes of one attachment view, returned as base64. This bounded tool supports views up to 5 MiB. | [Tool](/guides/tools/customize-tools) |
+| `get-attachment` | Get attachment metadata and the available original or thumbnail views, without downloading file content. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation-member` | Get a specific user's or bot's channel account details within a conversation. | [Tool](/guides/tools/customize-tools) |
+| `get-openid-metadata` | Get authentication-discovery metadata for the Bot Connector or the Microsoft account authority used by the Bot Framework Emulator. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Get a known Teams team's name and Microsoft Entra group reference through the bot's team context. | [Tool](/guides/tools/customize-tools) |
+| `list-activity-members` | List the user and bot accounts associated with a particular activity, rather than the full conversation roster. | [Tool](/guides/tools/customize-tools) |
+| `list-channels` | List the channels returned by the bot service for a known team. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-members` | List one page of a conversation's user and bot accounts. A compatibility mode uses the channel's unpaginated membership endpoint. | [Tool](/guides/tools/customize-tools) |
+| `list-signing-keys` | Get the public JSON Web Keys advertised by the Connector or Emulator authority, preserving cryptographic parameters and Connector endorsements. | [Tool](/guides/tools/customize-tools) |
+| `remove-conversation-member` | Remove a user or bot from a conversation. Removing its last member also deletes the conversation. | [Tool](/guides/tools/customize-tools) |
+| `reply-message` | Send a bot reply in the context of an existing activity, including text or rich-card attachments. | [Tool](/guides/tools/customize-tools) |
+| `send-activity` | Send a non-message Bot Framework activity, such as typing, an event, invocation, lifecycle signal, or reaction, to a conversation, optionally in reply context. | [Tool](/guides/tools/customize-tools) |
+| `send-message` | Send a bot message to an existing conversation, with ordinary text and optional file or rich-card attachments. | [Tool](/guides/tools/customize-tools) |
+| `update-activity` | Replace the editable content of a bot activity in a conversation, including message text and rich cards. This is complete content replacement, not a partial patch. | [Tool](/guides/tools/customize-tools) |
+| `upload-attachment` | Upload a file of up to 5 MiB and an optional thumbnail into the conversation's channel blob storage. Upload alone does not send a message. | [Tool](/guides/tools/customize-tools) |

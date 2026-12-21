@@ -1,3 +1,355 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-aplus-content-document-asins` | Make A+ Content document-to-product associations and available catalog eligibility/publication metadata available for configured marketplaces. | [Sync](/guides/syncs/sync-functions) |
+| `sync-aplus-content-documents` | Make A+ Content documents and management metadata available as records for configured Amazon marketplaces, preserving ordered module content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-aplus-content-publish-records` | Make the A+ Content publishing contexts reported for configured marketplace/ASIN pairs available as records. This is not a timestamped publication audit log. | [Sync](/guides/syncs/sync-functions) |
+| `sync-aplus-media` | Make metadata, composite statuses, accessibility descriptions, issues and pairings for explicitly selected A+ media assets available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-awd-inbound-shipments` | Make AWD inbound shipment status, order references, transport references, and SKU receipt quantities available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-awd-outbound-orders` | Make AWD outbound order lifecycle records, inventory quantities, shipment details, and execution issues available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-awd-replenishment-orders` | Make AWD-to-FBA replenishment orders available with their lifecycle, requested/eligible/shipped products, validation failures, and outbound shipment summaries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-catalog-items` | Make catalog records available for an explicitly selected assortment of ASINs and marketplaces, including localized summaries and optional product datasets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-data-kiosk-queries` | Make retained Data Kiosk query-job metadata available, including query text, status, processing times, document references and result continuation. | [Sync](/guides/syncs/sync-functions) |
+| `sync-direct-fulfillment-packing-slips` | Make original packing-slip PDFs available by direct-fulfillment purchase order. | [Sync](/guides/syncs/sync-functions) |
+| `sync-direct-fulfillment-purchase-orders` | Make vendor direct-fulfillment purchase-order identities, current status, shipment deadlines and line quantities available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-direct-fulfillment-shipping-labels` | Make printable direct-fulfillment shipping-label sets and package tracking references available by purchase order. | [Sync](/guides/syncs/sync-functions) |
+| `sync-external-fulfillment-returns` | Make external-fulfillment return-item records available with lifecycle state, SKU and quantity, location references, reason, RMA, and creation/update instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-external-fulfillment-shipments` | Make external-fulfillment shipment business records available with lifecycle, location/channel, order references, line identities, package identities, and shipping timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-feeds` | Make retained feed metadata, processing state, and report-document references available for selected feed types. | [Sync](/guides/syncs/sync-functions) |
+| `sync-fulfillment-orders` | Make fulfillment order identities, lifecycle state, receipt and status times, channels and product quantities available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inbound-plans` | Replicated inbound plans with origin, destination marketplaces, lifecycle and workflow-summary relationships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inbound-shipment-pallets` | Make available the pallet package records for a configured inbound shipment. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inbound-shipments` | Replicated selected-placement inbound shipments with identity, lifecycle, origin/destination and scheduling references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Make marketplace invoice headers available as bookkeeping records, including party identities, financial breakdowns, and invoice lifecycle dates. Records contain header data, not invoice line items. | [Sync](/guides/syncs/sync-functions) |
+| `sync-listings` | Make seller listing records available with per-store summaries, product-specific attributes, issues, offers, availability, procurement, and relationships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-marketplace-participations` | A replicated collection of the connected seller's marketplace participation records, including marketplace identity, locale, currency, storefront name and seller listing-status flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notification-subscriptions` | Make existing subscription registrations for configured notification types available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Make customer orders and their operational products and fulfillment quantities available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payouts` | Make seller payout identities, amounts, account references and status history available as financial records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-types` | Available product-type names, localized labels, marketplace availability and discovery versions for configured marketplaces. | [Sync](/guides/syncs/sync-functions) |
+| `sync-promotions` | Promotion identity, published lifecycle, schedule, selection references and divergent revision metadata in a configured marketplace. | [Sync](/guides/syncs/sync-functions) |
+| `sync-remittances` | Make marketplace-scoped remittance payment headers available with exact amounts, payment references, and native status. Invoice lines remain a separate callable collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-replenishment-offers` | Current replenishment offer identity, eligibility, price, inventory, enrollment, funding discounts and delivery forecasts in a configured marketplace. | [Sync](/guides/syncs/sync-functions) |
+| `sync-report-schedules` | Recurring report-generation identities, types, marketplace coverage, periods, options and next creation instants for configured report types. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reports` | Report request states, coverage times and document/schedule references for configured report types; excludes report contents. | [Sync](/guides/syncs/sync-functions) |
+| `sync-service-jobs` | Make service-job identities, lifecycle states, work requirements, order references, and appointment windows available as a replicated collection for configured marketplaces. | [Sync](/guides/syncs/sync-functions) |
+| `sync-supply-sources` | Make seller supply-source identities, aliases, lifecycle states and timezone configuration available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-support-cases` | Make the connected seller's support-case directory, workflow state and associated email addresses available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tax-invoice-exports` | Make tax invoice export job identities, generation state, document references and errors available as replicated metadata records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tax-invoices` | Make marketplace tax invoice identities, issuance times, classifications, transaction references and issuance errors available as replicated metadata records, not full invoice documents. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vendor-purchase-order-statuses` | Make current vendor order progress and line-level confirmation and receiving summaries available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vendor-purchase-orders` | Make vendor purchase orders and their current ordered lines available, preserving canceled quantities and lifecycle distinctions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vendor-shipments` | Make vendor shipment identities, current status, parties, pickup schedules and carrier references available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vendor-transport-labels` | Make individual printable vendor transport labels available with shipment and tracking references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-wallet-accounts` | A replicated collection of seller wallet bank accounts, including verification details and their reported balance categories, identified within marketplace context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-wallet-transactions` | A replicated collection of wallet transactions with lifecycle, source and destination bank details, requested and final amounts, exchange rates and fees. | [Sync](/guides/syncs/sync-functions) |
+| `sync-wallet-transfer-schedules` | A replicated collection of wallet financial transfer schedules, with timing, payment preferences, account snapshots, lifecycle state and reported failure history. | [Sync](/guides/syncs/sync-functions) |
+| `add-sandbox-inventory` | Add test units to one sandbox SKU; this is not physical FBA replenishment. | [Tool](/guides/tools/customize-tools) |
+| `archive-supply-source` | Irreversibly archive a supply source, making it inactive. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-sandbox-inventory` | Add units to up to 50 sandbox items in one native request, returning an honest aggregate acknowledgement. | [Tool](/guides/tools/customize-tools) |
+| `batch-cancel-vendor-shipments` | Request cancellation of up to ten vendor transportation requests in one native transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-direct-fulfillment-order-scenarios` | Request sandbox test-order scenarios for up to 20 vendor/warehouse pairs in one native submission. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-direct-fulfillment-shipping-labels` | Submit asynchronous label requests for up to ten direct-fulfillment purchase orders using default packing. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-easy-ship-packages` | Schedule up to 100 Easy Ship orders, optionally requesting preferred slots, and return scheduled packages, rejected orders, and the printable-document ZIP URL. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-external-fulfillment-packages` | Register packing details for up to 50 packages within one external-fulfillment shipment. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-external-fulfillment-shipping-labels` | Generate or regenerate labels for up to 50 packages in one external-fulfillment shipment, retaining each package's actual outcome. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-vendor-shipments` | Submit up to ten basic vendor shipment requests in one native asynchronous transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-competitive-summaries` | Get compact competitive price and offer comparisons for up to 20 product-marketplace pairs. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-external-fulfillment-inventory` | Get up to 10 SKU/location inventory balances, preserving individual response status and seller-action issues. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-featured-offer-expected-prices` | Get pre-promotion featured-offer price estimates for up to 40 seller-SKU targets with independent errors and computation states. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-fulfillment-offers` | Get per-product delivery estimates for up to 20 Amazon SKUs in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-listing-pricing` | Get compact own-listing prices for up to 20 ASINs or seller SKUs in one marketplace. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-pricing-offers` | Get compact lowest-priced offer comparisons for up to 20 ASIN or seller-SKU targets with independent errors. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-product-fee-estimates` | Estimate selling fees for up to 20 proposed offers in one native batch, mixing ASINs, seller SKUs and marketplaces. | [Tool](/guides/tools/customize-tools) |
+| `batch-send-direct-fulfillment-invoices` | Submit up to 20 vendor direct-fulfillment invoices in one native request and receive one aggregate transaction ID. | [Tool](/guides/tools/customize-tools) |
+| `batch-send-direct-fulfillment-purchase-order-acknowledgements` | Submit acknowledgement decisions for up to 20 vendor purchase orders in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-send-direct-fulfillment-shipment-confirmations` | Submit up to ten direct-fulfillment shipment confirmations in one native transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-send-vendor-invoices` | Submit up to ten ordinary vendor invoices or credit notes in one asynchronous transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-send-vendor-purchase-order-acknowledgements` | Submit acknowledgement dispositions for up to ten ordinary vendor purchase orders in one transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-send-vendor-shipment-confirmations` | Submit up to ten original or replacement shipment-level vendor confirmations in one transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-direct-fulfillment-inventory-items` | Submit up to 100 item inventory updates for a vendor warehouse, either partially or as a complete warehouse inventory replacement. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-direct-fulfillment-shipment-statuses` | Report up to ten VOC package tracking events in one native asynchronous submission. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-easy-ship-package-handovers` | Replace handover slots for up to 100 scheduled Easy Ship packages in one marketplace. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-external-fulfillment-inventory` | Submit absolute quantities for up to 10 external-fulfillment SKU/location balances in one native batch. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-inbound-item-prep-details` | Submit preparation category and preparation type replacements for up to 100 merchant SKUs in one marketplace. | [Tool](/guides/tools/customize-tools) |
+| `cancel-awd-inbound-order` | Cancel an AWD inbound order and its associated shipment. | [Tool](/guides/tools/customize-tools) |
+| `cancel-data-kiosk-query` | Cancel an IN_QUEUE or IN_PROGRESS Data Kiosk query. Already-cancelled jobs are a no-op and remain visible. | [Tool](/guides/tools/customize-tools) |
+| `cancel-feed` | Cancel a feed still IN_QUEUE without deleting its history or rolling back processed business changes. | [Tool](/guides/tools/customize-tools) |
+| `cancel-fulfillment-order` | Request that Amazon stop attempting to fulfill an order; acceptance does not guarantee that already-progressed shipments can be stopped. | [Tool](/guides/tools/customize-tools) |
+| `cancel-inbound-plan` | Submit cancellation of an inbound plan; carrier charges can apply outside applicable void windows. | [Tool](/guides/tools/customize-tools) |
+| `cancel-legacy-fulfillment-order` | Request cancellation of a legacy fulfillment order without deleting its historical identity. | [Tool](/guides/tools/customize-tools) |
+| `cancel-report` | Cancel a queued report request without deleting its record. | [Tool](/guides/tools/customize-tools) |
+| `cancel-report-schedule` | Cancel recurring report generation without claiming to cancel existing report requests. | [Tool](/guides/tools/customize-tools) |
+| `cancel-self-ship-appointment` | Submit cancellation of the self-ship warehouse appointment for an inbound shipment in MX, BR, EG, SA, AE, or IN. | [Tool](/guides/tools/customize-tools) |
+| `cancel-service-job` | Cancel a service job with a service-program cancellation reason. | [Tool](/guides/tools/customize-tools) |
+| `cancel-service-resource-reservation` | Cancel an existing resource-capacity reservation. | [Tool](/guides/tools/customize-tools) |
+| `cancel-vendor-shipment` | Request cancellation of an ordinary vendor shipment's transportation request; this does not delete its purchase orders. | [Tool](/guides/tools/customize-tools) |
+| `create-aplus-content-document` | Create an A+ Content document with ordered marketing modules for an Amazon marketplace. Creation does not submit it for approval or establish publication. | [Tool](/guides/tools/customize-tools) |
+| `create-aplus-media` | Register an uploaded image or video as an A+ media asset, or reuse an existing asset, optionally creating video-image pairings. Identical existing asset/pairing metadata is returned without creating duplicates. | [Tool](/guides/tools/customize-tools) |
+| `create-awd-inbound-order` | Create a draft AWD inbound order containing cases or pallets. Creation does not confirm the order or dispatch inventory. | [Tool](/guides/tools/customize-tools) |
+| `create-awd-outbound-order` | Create an AWD outbound draft from product units or configured packages and start Amazon's eligibility validation. | [Tool](/guides/tools/customize-tools) |
+| `create-awd-replenishment-order` | Create an AWD-to-FBA replenishment order for specified product units, with manual or automatic confirmation. | [Tool](/guides/tools/customize-tools) |
+| `create-data-kiosk-query` | Submit a GraphQL Data Kiosk query or request the next result page as a new asynchronous query job. | [Tool](/guides/tools/customize-tools) |
+| `create-direct-fulfillment-container-label` | Create a carrier label for a pallet containing previously labeled direct-fulfillment packages. | [Tool](/guides/tools/customize-tools) |
+| `create-direct-fulfillment-order-scenarios` | Request sandbox direct-fulfillment test orders for one vendor and warehouse pair. | [Tool](/guides/tools/customize-tools) |
+| `create-direct-fulfillment-shipping-labels` | Create and return package shipping labels for one direct-fulfillment purchase order. | [Tool](/guides/tools/customize-tools) |
+| `create-easy-ship-package` | Schedule an Easy Ship order for a selected handover slot. This updates the order status and generates the shipping label and supported compliance documents. | [Tool](/guides/tools/customize-tools) |
+| `create-external-fulfillment-invoice` | Request invoice generation for an external-fulfillment shipment and return its document in a usable text or exact binary representation. | [Tool](/guides/tools/customize-tools) |
+| `create-external-fulfillment-package` | Register one package's measurements, packed shipment lines, compliance data, and handling requirements within an external-fulfillment shipment. | [Tool](/guides/tools/customize-tools) |
+| `create-external-fulfillment-sandbox-location` | Onboard a test location and merchant configuration in the external-fulfillment sandbox, optionally enabling selected channels. | [Tool](/guides/tools/customize-tools) |
+| `create-external-fulfillment-sandbox-shipment` | Create a simulated external-fulfillment shipment with selected channel, shipping method, line-item multiplicity, and order attributes. | [Tool](/guides/tools/customize-tools) |
+| `create-external-fulfillment-shipping-label` | Generate or regenerate a shipping label for one external-fulfillment package using a selected shipping option and optional third-party tracking. | [Tool](/guides/tools/customize-tools) |
+| `create-feed` | Submit a previously uploaded document for asynchronous feed processing, which can update or delete business data according to feed contents. | [Tool](/guides/tools/customize-tools) |
+| `create-fulfillment-order` | Submit an order to fulfill inventory from Amazon's network, either held or released for shipment. Submission can be asynchronous and does not establish delivery. | [Tool](/guides/tools/customize-tools) |
+| `create-government-invoice-request` | Submit an asynchronous Brazilian government invoice creation request for a shipment, optionally including registered carrier information. | [Tool](/guides/tools/customize-tools) |
+| `create-inbound-delivery-window-options` | Submit generation of delivery-window choices for an inbound shipment. | [Tool](/guides/tools/customize-tools) |
+| `create-inbound-item-labels` | Create downloadable printable label documents for selected merchant SKUs and quantities in a marketplace. | [Tool](/guides/tools/customize-tools) |
+| `create-inbound-plan` | Submit a new inbound plan for one marketplace with its origin and items, returning plan and operation identifiers. | [Tool](/guides/tools/customize-tools) |
+| `create-inbound-shipment-content-update-previews` | Submit complete intended contents to preview transportation costs and shipment changes for a shipment with a confirmed carrier. | [Tool](/guides/tools/customize-tools) |
+| `create-inbound-transportation-options` | Request carrier choices and quotes for a placement option using shipment readiness, pallet, contact and freight information. | [Tool](/guides/tools/customize-tools) |
+| `create-legacy-fulfillment-order` | Create a fulfillment order through the legacy fulfillment interface for integrations that require its marketplace and feature-constraint model. | [Tool](/guides/tools/customize-tools) |
+| `create-packing-options` | Submit generation of available packing choices for an inbound plan. | [Tool](/guides/tools/customize-tools) |
+| `create-payout` | Initiate an eligible on-demand payout to the seller's default deposit method for a marketplace and account type. | [Tool](/guides/tools/customize-tools) |
+| `create-placement-options` | Submit placement-choice generation, optionally requesting custom warehouse allocations for India. | [Tool](/guides/tools/customize-tools) |
+| `create-report` | Request a report for selected marketplaces and optional data boundaries, returning an identifier without waiting for generation. | [Tool](/guides/tools/customize-tools) |
+| `create-restricted-data-token` | Issue a short-lived Restricted Data Token for explicit restricted resources, optionally delegated to another application. | [Tool](/guides/tools/customize-tools) |
+| `create-sandbox-inventory-item` | Create product details in sandbox inventory, without affecting production listings or physical stock. | [Tool](/guides/tools/customize-tools) |
+| `create-self-ship-appointment-slots` | Request generation of warehouse appointment slot choices for a shipment in MX, BR, EG, SA, AE, or IN. | [Tool](/guides/tools/customize-tools) |
+| `create-service-document-upload-destination` | Create an upload destination and obtain the URL, headers, and client-side encryption material required to transfer a service fulfillment document. This does not upload the document. | [Tool](/guides/tools/customize-tools) |
+| `create-service-job-appointment` | Create an appointment window for an existing service job. | [Tool](/guides/tools/customize-tools) |
+| `create-service-resource-reservation` | Reserve resource capacity for an appointment, travel, vacation, break, or training interval, optionally recurring. | [Tool](/guides/tools/customize-tools) |
+| `create-supply-source` | Create a seller supply source with its unique code, alias and physical address. | [Tool](/guides/tools/customize-tools) |
+| `create-tax-invoice-export` | Create an asynchronous Brazilian tax invoice export request for XML invoices matching selected criteria. Returns the request ID, not the completed archive. | [Tool](/guides/tools/customize-tools) |
+| `create-upload-destination` | Create a destination for exact file bytes to be used by another Selling Partner resource, returning the upload URL, headers and destination ID. | [Tool](/guides/tools/customize-tools) |
+| `create-vendor-shipment` | Submit a new ordinary vendor shipment and transportation request for asynchronous processing. | [Tool](/guides/tools/customize-tools) |
+| `delete-app-notifications-by-template` | Remove the application's app notifications selected by one notification template, with a required business deletion reason. | [Tool](/guides/tools/customize-tools) |
+| `delete-listing` | Submit deletion of a seller's listing contribution for one SKU in one marketplace. This is not deletion of the shared Amazon catalog product. | [Tool](/guides/tools/customize-tools) |
+| `delete-sandbox-inventory-item` | Delete a marketplace's sandbox inventory item, without affecting production stock. | [Tool](/guides/tools/customize-tools) |
+| `delete-wallet-transfer-schedule` | Delete a wallet transfer schedule. This does not delete account transaction history or reverse transfers already initiated; restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `disable-aplus-content-document` | Request suspension of visible A+ Content without deleting the authored document or its ASIN relations. | [Tool](/guides/tools/customize-tools) |
+| `enable-wallet-transfer-schedule` | Enable an existing wallet transfer schedule without changing its bank instructions, timing, preference or history. | [Tool](/guides/tools/customize-tools) |
+| `get-aplus-content-document` | Get an A+ Content document's authored modules and metadata using its current reference key. | [Tool](/guides/tools/customize-tools) |
+| `get-aplus-content-document-validation` | Check whether an authored A+ Content document is valid, optionally for a chosen set of product ASINs, without saving or submitting it. | [Tool](/guides/tools/customize-tools) |
+| `get-aplus-media` | Get an A+ image or video asset's metadata, composite processing/review statuses, issues and related media, optionally restricted to one pairing. | [Tool](/guides/tools/customize-tools) |
+| `get-awd-inbound-eligibility` | Check whether the proposed cases are eligible for an AWD inbound order, including package-level and order-level explanations. | [Tool](/guides/tools/customize-tools) |
+| `get-awd-inbound-order` | Retrieve an AWD inbound order, its package contents, origin, lifecycle status, and any assigned destination. | [Tool](/guides/tools/customize-tools) |
+| `get-awd-inbound-shipment` | Retrieve an AWD inbound shipment, including addresses, transport references, package configurations, and SKU-level expected and received quantities. | [Tool](/guides/tools/customize-tools) |
+| `get-awd-inbound-shipment-label-page-types` | Get the generation status and available label page types for an AWD inbound shipment. | [Tool](/guides/tools/customize-tools) |
+| `get-awd-inbound-shipment-labels` | Request or retrieve the status and temporary PDF download URL for an AWD shipment's box labels. | [Tool](/guides/tools/customize-tools) |
+| `get-awd-outbound-order` | Get an AWD outbound order's lifecycle, requested and eligible inventory, shipped inventory, execution errors, and shipment details. | [Tool](/guides/tools/customize-tools) |
+| `get-awd-replenishment-order` | Retrieve an AWD-to-FBA replenishment order, including requested, eligible, and shipped products, validation reasons, and outbound shipment summaries. | [Tool](/guides/tools/customize-tools) |
+| `get-brazil-shipment-invoice-status` | Get the current processing status of a Brazilian FBA outbound shipment invoice. | [Tool](/guides/tools/customize-tools) |
+| `get-browse-node-return-topics` | Get the leading return-feedback topics for products in a browse node and the provider-selected reporting interval. | [Tool](/guides/tools/customize-tools) |
+| `get-browse-node-return-trends` | Get aggregate return-topic trends for products in a browse node, including each returned reporting interval. | [Tool](/guides/tools/customize-tools) |
+| `get-browse-node-review-topics` | Get up to ten positive and ten negative review topics for a browse node, with subtopics, snippets and benchmark metrics. | [Tool](/guides/tools/customize-tools) |
+| `get-browse-node-review-trends` | Get the past six months of positive and negative topic occurrence trends for a browse node and its top-product cohort. | [Tool](/guides/tools/customize-tools) |
+| `get-catalog-item` | Get a catalog item by ASIN for selected marketplaces, with selectable item datasets and localized summaries. | [Tool](/guides/tools/customize-tools) |
+| `get-catalog-item-browse-node` | Get the browse node associated with an ASIN for customer-feedback analysis. | [Tool](/guides/tools/customize-tools) |
+| `get-catalog-item-review-topics` | Get a child ASIN's positive and negative review topics, snippets, subtopics, and parent, sibling and browse-node benchmarks. | [Tool](/guides/tools/customize-tools) |
+| `get-catalog-item-review-trends` | Get a child ASIN's past six months of positive and negative review-topic occurrence, including available parent and browse-node comparisons. | [Tool](/guides/tools/customize-tools) |
+| `get-competitive-summary` | Get featured offers, reference prices, lowest Consumer offers, and similar ASINs for one product-marketplace pair. | [Tool](/guides/tools/customize-tools) |
+| `get-data-kiosk-document` | Get metadata and a short-lived download URL for a Data Kiosk data or error document. | [Tool](/guides/tools/customize-tools) |
+| `get-data-kiosk-query` | Get a Data Kiosk query job's status, query text, processing timestamps, document IDs and next-result-page cursor. | [Tool](/guides/tools/customize-tools) |
+| `get-delivery-challan-document` | Get a delivery challan document's download URL for PCP transportation in India. | [Tool](/guides/tools/customize-tools) |
+| `get-delivery-invoice-status` | Get invoice processing status for one order, shipment, or invoice access key, preserving individual and aggregate invoicing states. | [Tool](/guides/tools/customize-tools) |
+| `get-direct-fulfillment-customer-invoice` | Get the original customer invoice document for a direct-fulfillment purchase order. | [Tool](/guides/tools/customize-tools) |
+| `get-direct-fulfillment-order-scenarios` | Get a sandbox generation transaction's current status and generated scenario order IDs when available. | [Tool](/guides/tools/customize-tools) |
+| `get-direct-fulfillment-packing-slip` | Get the original PDF packing slip for one direct-fulfillment purchase order. | [Tool](/guides/tools/customize-tools) |
+| `get-direct-fulfillment-purchase-order` | Get a vendor purchase order's fulfillment parties, shipment requirements, item quantities, prices and customization links. | [Tool](/guides/tools/customize-tools) |
+| `get-direct-fulfillment-shipping-label` | Get the shipping-label set and package tracking details for one direct-fulfillment purchase order. | [Tool](/guides/tools/customize-tools) |
+| `get-direct-fulfillment-transaction` | Get the current processing status and reported errors for a direct-fulfillment submission. | [Tool](/guides/tools/customize-tools) |
+| `get-easy-ship-package` | Get a scheduled Easy Ship package's measurements, handover window, lifecycle status, items, tracking, and invoice metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-external-fulfillment-inventory` | Get sellable and reserved quantities and the current sequence number for one SKU at one external-fulfillment location. | [Tool](/guides/tools/customize-tools) |
+| `get-external-fulfillment-invoice` | Get the existing invoice document for an external-fulfillment shipment. | [Tool](/guides/tools/customize-tools) |
+| `get-external-fulfillment-return` | Get one external-fulfillment return item, including its reason, lifecycle, tracking, marketplace references, and delivery-verification details. | [Tool](/guides/tools/customize-tools) |
+| `get-external-fulfillment-shipment` | Get one external-fulfillment shipment with its lifecycle, order references, fulfillment line items, package identities, and shipping requirements. | [Tool](/guides/tools/customize-tools) |
+| `get-fba-item-eligibility-preview` | Check an ASIN's eligibility for FBA inbound or commingling and return the eligibility decision and provider reason codes. | [Tool](/guides/tools/customize-tools) |
+| `get-featured-offer-expected-price` | Get a pre-promotion listing-price estimate at or below which one seller offer may become featured. | [Tool](/guides/tools/customize-tools) |
+| `get-feed` | Get one feed's processing state, timestamps, marketplace scope, and available report-document ID. | [Tool](/guides/tools/customize-tools) |
+| `get-feed-document` | Get a short-lived download URL and compression metadata for an existing feed document, usually a processing report; does not download its contents. | [Tool](/guides/tools/customize-tools) |
+| `get-fulfillment-offers` | Get estimated delivery options and offer expiration for one Amazon SKU without creating an order. | [Tool](/guides/tools/customize-tools) |
+| `get-fulfillment-order` | Get a fulfillment order's status, line quantities, recipient address, shipment and package tracking details. | [Tool](/guides/tools/customize-tools) |
+| `get-fulfillment-order-preview` | Estimate planned shipments, service options, weights and fees for a proposed Multi-Channel Fulfillment order without submitting it. | [Tool](/guides/tools/customize-tools) |
+| `get-government-invoice-document` | Get a short-lived signed URL for a shipment's government invoice document in the requested original format. | [Tool](/guides/tools/customize-tools) |
+| `get-government-invoice-request-status` | Get the processing status, issuance errors and authorized government invoice identifier for a shipment's invoice request. | [Tool](/guides/tools/customize-tools) |
+| `get-inbound-item-compliance-details` | Get inbound tax compliance details for one merchant SKU in a marketplace. | [Tool](/guides/tools/customize-tools) |
+| `get-inbound-item-prep-details` | Get preparation requirements and ownership constraints for one merchant SKU in a marketplace. | [Tool](/guides/tools/customize-tools) |
+| `get-inbound-operation-status` | Get the current status and processing problems of an asynchronous inbound operation. | [Tool](/guides/tools/customize-tools) |
+| `get-inbound-plan` | Get top-level inbound plan information and shipment, packing-option and placement-option summaries. | [Tool](/guides/tools/customize-tools) |
+| `get-inbound-shipment` | Get shipment identity, origin/destination, lifecycle, tracking, scheduling, contact and freight details. | [Tool](/guides/tools/customize-tools) |
+| `get-inbound-shipment-content-update-preview` | Get complete proposed items/boxes and transportation cost implications of a shipment update preview. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Get an invoice header and one page of its detailed line items, including matching variances and charge breakdowns. | [Tool](/guides/tools/customize-tools) |
+| `get-legacy-fulfillment-order` | Read a legacy fulfillment order, its line quantities and shipment tracking details. | [Tool](/guides/tools/customize-tools) |
+| `get-listing` | Get a seller listing by SKU with summaries, attributes, issues, offers, availability, procurement, and relationships. | [Tool](/guides/tools/customize-tools) |
+| `get-listing-pricing` | Get the connected seller's current offer prices for one ASIN or seller SKU. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Get one customer order and its products, with optional buyer, delivery address, proceeds and package details. | [Tool](/guides/tools/customize-tools) |
+| `get-order-messaging-preferences` | Get the buyer's preferred language for messages about an Amazon order. | [Tool](/guides/tools/customize-tools) |
+| `get-order-metrics` | Get order/item/unit counts, total sales and average unit prices over a filtered interval grouped by granularity and timezone. | [Tool](/guides/tools/customize-tools) |
+| `get-pricing-offers` | Get a lowest-priced offer snapshot for one product, identified by ASIN or the connected seller's SKU. | [Tool](/guides/tools/customize-tools) |
+| `get-product-delivery-offers` | Get delivery offers for a single merchant SKU and quantity using an origin country and destination IP address. | [Tool](/guides/tools/customize-tools) |
+| `get-product-fee-estimate` | Estimate selling fees for one proposed offer identified by ASIN or seller SKU. | [Tool](/guides/tools/customize-tools) |
+| `get-product-type-definition` | Get a product type's requirements, version, presentation groups and schema download references in one marketplace. | [Tool](/guides/tools/customize-tools) |
+| `get-promotion` | Get a promotion's published business configuration, targeting, validation issues and divergent revision summary. | [Tool](/guides/tools/customize-tools) |
+| `get-remittance` | Get one payment's remittance header, exact amounts, state, and business references; invoice lines are separate. | [Tool](/guides/tools/customize-tools) |
+| `get-replenishment-metrics` | Get aggregate Subscribe & Save performance or forecast analytics, including retention, lifetime value, revenue and funding conversion. | [Tool](/guides/tools/customize-tools) |
+| `get-report` | Get processing state, coverage times and document reference for one report request. | [Tool](/guides/tools/customize-tools) |
+| `get-report-document` | Get a short-lived report document download URL and compression metadata without downloading the report. | [Tool](/guides/tools/customize-tools) |
+| `get-report-schedule` | Get recurring report-generation settings and next creation time for one schedule. | [Tool](/guides/tools/customize-tools) |
+| `get-seller-account` | Get the connected seller's business identity, selling plan, primary contact and marketplace participation. | [Tool](/guides/tools/customize-tools) |
+| `get-service-job` | Get a service job's scope, buyer, location, associated items, payments, appointments, technicians, and proof-of-appointment details. | [Tool](/guides/tools/customize-tools) |
+| `get-shipment-input-requirements` | Get shipment-level and item-level seller inputs required by a shipping service, commonly for international shipments. | [Tool](/guides/tools/customize-tools) |
+| `get-shipment-tracking` | Get shipment milestones and time-based estimates using an available logistics or carrier identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-supply-source` | Get a supply source's identity, lifecycle and operational configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-support-case` | Get a support case's details and callback appointments. | [Tool](/guides/tools/customize-tools) |
+| `get-tax-invoice` | Get the available metadata for one tax invoice, not its full XML document. | [Tool](/guides/tools/customize-tools) |
+| `get-tax-invoice-attributes` | Get marketplace-specific invoice types, statuses, transaction types and transaction identifier names for tax invoicing. | [Tool](/guides/tools/customize-tools) |
+| `get-tax-invoice-export` | Get one tax invoice export request's state, generation times, error information and available document IDs. | [Tool](/guides/tools/customize-tools) |
+| `get-tax-invoice-export-document` | Get an export document's ID and short-lived download URL for its ZIP archive of invoices. | [Tool](/guides/tools/customize-tools) |
+| `get-vendor-purchase-order` | Get the current ordinary vendor purchase order, including line quantities, prices and fulfillment windows. | [Tool](/guides/tools/customize-tools) |
+| `get-vendor-purchase-order-status` | Get open/closed status and line-level acknowledgement and receiving progress for a known vendor purchase order. | [Tool](/guides/tools/customize-tools) |
+| `get-vendor-shipment` | Get one vendor shipment's current routing, status, party and carrier references. | [Tool](/guides/tools/customize-tools) |
+| `get-vendor-transaction` | Get the processing status and diagnostic errors for an ordinary vendor submission. | [Tool](/guides/tools/customize-tools) |
+| `get-wallet-account` | Get bank and verification details for one Seller Wallet account. | [Tool](/guides/tools/customize-tools) |
+| `get-wallet-transaction` | Get a wallet transaction's status, bank details, amounts, fees and completion information. | [Tool](/guides/tools/customize-tools) |
+| `get-wallet-transfer-preview` | Preview potential transfer fees, exchange rates and destination amount without initiating a transaction. | [Tool](/guides/tools/customize-tools) |
+| `get-wallet-transfer-schedule` | Get one wallet transfer schedule, its timing, bank details, payment preference and reported failures. | [Tool](/guides/tools/customize-tools) |
+| `list-aplus-content-document-asins` | List one page of ASINs related to an A+ Content document, including available catalog and publication-context metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-aplus-content-documents` | List one provider-sized page of A+ Content document metadata assigned to the connected selling partner in a marketplace. | [Tool](/guides/tools/customize-tools) |
+| `list-awd-inbound-shipments` | List one page of AWD inbound shipment summaries with optional status and inclusive update-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-awd-inventory` | List one page of AWD inventory by seller SKU, including available, reserved, replenishment, and expiration details when available. | [Tool](/guides/tools/customize-tools) |
+| `list-awd-outbound-orders` | List one page of AWD outbound orders, optionally filtered by an inclusive update-time interval. | [Tool](/guides/tools/customize-tools) |
+| `list-awd-replenishment-orders` | List one page of AWD-to-FBA replenishment orders, optionally filtered by inclusive update-time bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-balances` | Return one page of current or historical financial balances with recursive sub-balances and exact signed amounts. | [Tool](/guides/tools/customize-tools) |
+| `list-data-kiosk-queries` | List one page of retained Data Kiosk query jobs filtered by processing status and creation interval. | [Tool](/guides/tools/customize-tools) |
+| `list-direct-fulfillment-purchase-orders` | List one page of vendor direct-fulfillment purchase orders within a required creation window. | [Tool](/guides/tools/customize-tools) |
+| `list-direct-fulfillment-shipping-labels` | Browse one page of direct-fulfillment order label sets created in a window of at most seven days. | [Tool](/guides/tools/customize-tools) |
+| `list-easy-ship-handover-slots` | List available pickup and drop-off handover slots for an Easy Ship order and specified package measurements. | [Tool](/guides/tools/customize-tools) |
+| `list-eligible-shipping-services` | Compare shipping service offers for one merchant-fulfilled order package, including adjusted prices, delivery estimates, label choices, and unavailable-service reasons. | [Tool](/guides/tools/customize-tools) |
+| `list-expected-payouts` | List one page of upcoming payout expectations and their risk or scheduling status. | [Tool](/guides/tools/customize-tools) |
+| `list-external-fulfillment-returns` | List one page of external-fulfillment return items filtered by location, RMA, status, tracking, or creation/update time. | [Tool](/guides/tools/customize-tools) |
+| `list-external-fulfillment-shipments` | List one page of external-fulfillment shipment summaries in a selected lifecycle state, optionally filtered by location, channel, marketplace, and update time. | [Tool](/guides/tools/customize-tools) |
+| `list-external-fulfillment-shipping-options` | List shipping options and the recommended option for one package, including handover windows and drop-off location details. | [Tool](/guides/tools/customize-tools) |
+| `list-feeds` | Return one page of retained feed jobs selected by type, marketplace, processing state, and creation interval. | [Tool](/guides/tools/customize-tools) |
+| `list-financial-summaries` | Return one page of financial period or settlement summaries with net proceeds and recursive exact monetary breakdowns. | [Tool](/guides/tools/customize-tools) |
+| `list-fulfillment-orders` | List one provider-sized page of fulfillment orders, optionally updated after an instant. | [Tool](/guides/tools/customize-tools) |
+| `list-inbound-boxes` | List one page of inbound boxes, optionally restricted to a packing group or shipment. | [Tool](/guides/tools/customize-tools) |
+| `list-inbound-delivery-window-options` | List one page of previously generated delivery window options for an inbound shipment, including availability and incentives. | [Tool](/guides/tools/customize-tools) |
+| `list-inbound-item-compliance-details` | Read inbound tax compliance details for specified merchant SKUs in one marketplace. | [Tool](/guides/tools/customize-tools) |
+| `list-inbound-item-prep-details` | Read preparation categories, types and ownership constraints for specified merchant SKUs in one marketplace. | [Tool](/guides/tools/customize-tools) |
+| `list-inbound-items` | List one page of plan-wide or packing-group items, including preparation instructions and fees. | [Tool](/guides/tools/customize-tools) |
+| `list-inbound-plan-pallets` | List one page of pallet packages in an inbound plan. | [Tool](/guides/tools/customize-tools) |
+| `list-inbound-plans` | List one page of inbound plan summaries with optional lifecycle and ordering criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-inbound-shipment-content-update-previews` | List one page of content-change preview summaries with expiration and transportation costs. | [Tool](/guides/tools/customize-tools) |
+| `list-inbound-shipment-items` | List one page of SKU quantities, expiration dates, labeling ownership, and preparation instructions in an inbound shipment. | [Tool](/guides/tools/customize-tools) |
+| `list-inbound-shipment-pallets` | List one page of pallet packages for an inbound shipment, retaining dimensions, weights, counts and stackability. | [Tool](/guides/tools/customize-tools) |
+| `list-inbound-transportation-options` | List one page of generated carrier choices for an inbound shipment or placement option, including quotes, expiration, appointments and prerequisites. | [Tool](/guides/tools/customize-tools) |
+| `list-inventory-summaries` | Return one page of marketplace FBA inventory summaries with detailed quantities, optionally filtered to seller SKUs or recent quantity changes. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List one page of invoice headers for a marketplace, including amounts, parties, lifecycle status, and bookkeeping dates. | [Tool](/guides/tools/customize-tools) |
+| `list-listing-restrictions` | List restrictions on a seller offering an ASIN in specified marketplaces, including condition-specific reasons and links for resolving them. | [Tool](/guides/tools/customize-tools) |
+| `list-listings` | List one page of a seller's listings, optionally narrowed by product identifiers, relationships, dates, statuses, or issue severity. | [Tool](/guides/tools/customize-tools) |
+| `list-marketplace-participations` | List marketplaces where the seller can list items, including locale, currency, storefront name and participation status. | [Tool](/guides/tools/customize-tools) |
+| `list-notification-subscriptions` | Inspect one page of existing notification subscriptions for a notification type. | [Tool](/guides/tools/customize-tools) |
+| `list-order-message-types` | List the buyer-message purposes currently available for a specified Amazon order, with the provider's input schema when supplied. | [Tool](/guides/tools/customize-tools) |
+| `list-order-solicitation-actions` | List the buyer-solicitation actions currently available for an Amazon order. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | List one page of order summaries with seller, buyer-email, payment, invoice, pickup, supply-source and delivery-window filters. | [Tool](/guides/tools/customize-tools) |
+| `list-packing-options` | List one page of generated packing choices with group IDs, costs, expiry and allowed configurations. | [Tool](/guides/tools/customize-tools) |
+| `list-payment-methods` | List the seller's payment methods in a marketplace, optionally restricted to method types. | [Tool](/guides/tools/customize-tools) |
+| `list-payouts` | List one page of seller payouts, their amounts, transfer status and history. | [Tool](/guides/tools/customize-tools) |
+| `list-placement-options` | List one page of placement choices with shipment splits, fees, discounts and expiry. | [Tool](/guides/tools/customize-tools) |
+| `list-promotion-selection-items` | List one page of products, benefits, budgets and validation issues for an ITEMS selection revision. | [Tool](/guides/tools/customize-tools) |
+| `list-remittance-items` | Return one page of invoice-level remittance items with payment terms, withholding, net payments, and amount breakdowns. | [Tool](/guides/tools/customize-tools) |
+| `list-remittances` | Return one page of marketplace remittance payment headers for a payment-time interval. | [Tool](/guides/tools/customize-tools) |
+| `list-replenishment-offer-metrics` | List per-offer Subscribe & Save performance or forecast metrics for one reporting period. | [Tool](/guides/tools/customize-tools) |
+| `list-replenishment-offers` | List Subscribe & Save offers with enrollment, discounts, inventory, subscriber demand and delivery health. | [Tool](/guides/tools/customize-tools) |
+| `list-report-schedules` | List recurring generation schedules for specified report types. | [Tool](/guides/tools/customize-tools) |
+| `list-reports` | List one page of report requests by type, processing state, marketplace and creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-return-reason-codes` | List valid return reason codes for a seller SKU, optionally choosing marketplace context and translated descriptions. | [Tool](/guides/tools/customize-tools) |
+| `list-self-ship-appointment-slots` | List one page of generated warehouse drop-off appointment slots for an inbound shipment in supported self-ship marketplaces. | [Tool](/guides/tools/customize-tools) |
+| `list-service-job-appointment-slots` | List available appointment windows and their resource capacity for a service job, or for a service ASIN and store. | [Tool](/guides/tools/customize-tools) |
+| `list-service-jobs` | List one page of service jobs filtered by creation or update time, status, orders, products, skills, stores, or scheduled interval. | [Tool](/guides/tools/customize-tools) |
+| `list-service-resource-capacity-ranges` | List one page of resource capacity grouped by category and represented as time ranges. | [Tool](/guides/tools/customize-tools) |
+| `list-service-resource-fixed-capacity-slots` | List one page of a service resource's capacity in equal-duration time slots. | [Tool](/guides/tools/customize-tools) |
+| `list-supply-sources` | List one page of the seller's supply sources and their addresses. | [Tool](/guides/tools/customize-tools) |
+| `list-support-case-contacts` | Read one page of a case's email, chat and phone communications, including attachment links. | [Tool](/guides/tools/customize-tools) |
+| `list-support-cases` | List one page of support cases for the connected selling partner. | [Tool](/guides/tools/customize-tools) |
+| `list-tax-invoice-exports` | List one page of tax invoice export jobs matching marketplace, creation-time and status filters. | [Tool](/guides/tools/customize-tools) |
+| `list-tax-invoices` | List one page of tax invoice metadata matching marketplace, issuance-time and transaction filters. This does not return full invoice XML. | [Tool](/guides/tools/customize-tools) |
+| `list-transactions` | Return one page of financial transactions by posting interval or order/event-group reference, including exact amounts, items, typed contexts, and recursive breakdowns. | [Tool](/guides/tools/customize-tools) |
+| `list-vehicles` | List one page of Amazon automotive vehicle catalog records for a marketplace and vehicle type. | [Tool](/guides/tools/customize-tools) |
+| `list-vendor-purchase-order-statuses` | Browse one page of order progress summaries filtered by status, confirmation, receiving, warehouse or time window. | [Tool](/guides/tools/customize-tools) |
+| `list-vendor-purchase-orders` | Browse one page of vendor purchase orders by creation or change window, state, vendor code or canceled-line criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-vendor-shipments` | Browse one page of vendor shipment summaries by routing, warehouse, state and a selected business time window. | [Tool](/guides/tools/customize-tools) |
+| `list-vendor-transport-labels` | Browse one page of printable vendor transport-label sets with shipment and tracking references. | [Tool](/guides/tools/customize-tools) |
+| `list-wallet-account-balances` | Read the available, locked and total balance categories returned for a wallet account. | [Tool](/guides/tools/customize-tools) |
+| `list-wallet-accounts` | List the seller's Seller Wallet bank accounts for a marketplace. | [Tool](/guides/tools/customize-tools) |
+| `list-wallet-transactions` | List one page of transactions and their financial and lifecycle details for a wallet account. | [Tool](/guides/tools/customize-tools) |
+| `list-wallet-transfer-schedules` | List one page of transfer schedules, their payment preferences, bank details and failure history for a wallet account. | [Tool](/guides/tools/customize-tools) |
+| `search-aplus-content-publish-records` | Find one page of A+ Content publishing records for a product ASIN in an Amazon marketplace. | [Tool](/guides/tools/customize-tools) |
+| `search-catalog-items` | Search one page of Amazon catalog items by keywords or product identifiers, with marketplace, brand, and classification choices. | [Tool](/guides/tools/customize-tools) |
+| `search-orders` | Find one page of customer orders and products by time window, marketplace, fulfillment status and fulfillment party. | [Tool](/guides/tools/customize-tools) |
+| `search-product-types` | Discover available Amazon product types, optionally by keywords or a proposed product title. | [Tool](/guides/tools/customize-tools) |
+| `search-promotions` | Find promotion summaries by lifecycle, product, category, schedule, modification time and revision-matching policy. | [Tool](/guides/tools/customize-tools) |
+| `send-aplus-content-document-for-approval` | Submit an existing A+ Content document for Amazon review, approval and publishing. The result acknowledges submission, not completion of moderation or visibility. | [Tool](/guides/tools/customize-tools) |
+| `send-app-notification` | Send a templated app notification to the connected seller in Seller Central. | [Tool](/guides/tools/customize-tools) |
+| `send-brazil-shipment-invoice` | Submit a SEFAZ-approved invoice XML document for a Brazilian FBA outbound shipment. Requires the application's Tax Invoicing role and selling-partner authorization. | [Tool](/guides/tools/customize-tools) |
+| `send-delivery-invoice` | Submit an outbound shipment invoice document for an order or shipment in EasyShip, FbaOnSite, or SelfShip. | [Tool](/guides/tools/customize-tools) |
+| `send-direct-fulfillment-invoice` | Submit a vendor invoice for direct-fulfillment purchase-order lines and receive its processing transaction ID. | [Tool](/guides/tools/customize-tools) |
+| `send-direct-fulfillment-purchase-order-acknowledgement` | Submit a vendor acknowledgement decision and quantities for one purchase order. | [Tool](/guides/tools/customize-tools) |
+| `send-direct-fulfillment-shipment-confirmation` | Submit one direct-fulfillment shipment confirmation or floor-denial notice for asynchronous processing. | [Tool](/guides/tools/customize-tools) |
+| `send-order-message` | Send one purpose-specific message to the buyer for an Amazon order: request customization, delivery, order, or Home Service details; share a digital access key, invoice, legal disclosure, unexpected problem, or warranty information. | [Tool](/guides/tools/customize-tools) |
+| `send-product-review-and-seller-feedback-solicitation` | Ask an order's buyer for a product review and seller feedback using Amazon's solicitation. | [Tool](/guides/tools/customize-tools) |
+| `send-vendor-purchase-order-acknowledgement` | Accept, backorder or reject quantities on an ordinary vendor purchase order. | [Tool](/guides/tools/customize-tools) |
+| `send-vendor-shipment-confirmation` | Submit an original or complete replacement vendor shipment confirmation for asynchronous processing. | [Tool](/guides/tools/customize-tools) |
+| `update-aplus-content-document` | Replace the authored contents of an existing A+ Content document in a marketplace. This does not itself request approval or publishing. | [Tool](/guides/tools/customize-tools) |
+| `update-aplus-content-document-asins` | Replace the complete set of ASINs associated with one A+ Content document. Removing an ASIN also suspends the content from that product. | [Tool](/guides/tools/customize-tools) |
+| `update-aplus-media` | Update exactly one kind of A+ media metadata: a standalone image title, a video-image pairing title, or video accessibility descriptions by locale. | [Tool](/guides/tools/customize-tools) |
+| `update-app-notification-feedback` | Record that the seller completed the action associated with an app notification. | [Tool](/guides/tools/customize-tools) |
+| `update-awd-inbound-order` | Partially modify the editable attributes of a DRAFT AWD inbound order, replacing any supplied package list, origin address, or destination preferences. | [Tool](/guides/tools/customize-tools) |
+| `update-awd-inbound-order-confirmation` | Confirm a DRAFT AWD inbound order so it can proceed to an assigned inbound shipment. | [Tool](/guides/tools/customize-tools) |
+| `update-awd-inbound-shipment-transport` | Submit the complete transport tracking-entry list for an AWD inbound shipment. | [Tool](/guides/tools/customize-tools) |
+| `update-awd-outbound-order` | Partially modify an AWD outbound order's product-unit list or partial-order preference while it is DRAFT, ELIGIBLE, or INELIGIBLE. Updating restarts eligibility validation. | [Tool](/guides/tools/customize-tools) |
+| `update-awd-outbound-order-confirmation` | Confirm an ELIGIBLE AWD outbound order for shipment execution to its destination node. | [Tool](/guides/tools/customize-tools) |
+| `update-awd-replenishment-order-confirmation` | Confirm an ELIGIBLE AWD replenishment order to proceed with replenishment into FBA. | [Tool](/guides/tools/customize-tools) |
+| `update-direct-fulfillment-inventory-item` | Submit a partial inventory update for one vendor item in one warehouse. | [Tool](/guides/tools/customize-tools) |
+| `update-direct-fulfillment-shipment-status` | Report one package tracking status event for a Vendor-Own-Carrier direct-fulfillment shipment, providing customer visibility. | [Tool](/guides/tools/customize-tools) |
+| `update-easy-ship-package-handover` | Replace the handover slot for one scheduled Easy Ship package without changing its contents or identity. | [Tool](/guides/tools/customize-tools) |
+| `update-external-fulfillment-inventory` | Submit an absolute inventory quantity for one SKU at one external-fulfillment location using its latest sequence number. | [Tool](/guides/tools/customize-tools) |
+| `update-external-fulfillment-package` | Partially modify an existing package's measurements, packed lines, labels, or handling while preserving omitted package fields. | [Tool](/guides/tools/customize-tools) |
+| `update-external-fulfillment-package-status` | Report a package's shipping or delivery status using the appropriate Seller Flex or Self Delivery program semantics. | [Tool](/guides/tools/customize-tools) |
+| `update-external-fulfillment-sandbox-shipment` | Simulate a marketplace-side shipment status, invoice-availability event, or transport-capacity change in the external-fulfillment sandbox. | [Tool](/guides/tools/customize-tools) |
+| `update-external-fulfillment-shipment-confirmation` | Confirm an external-fulfillment shipment for fulfillment using its shipment line-item identities. | [Tool](/guides/tools/customize-tools) |
+| `update-external-fulfillment-shipment-rejection` | Reject a shipment for fulfillment with a rejection reference and per-line reasons. SmartConnect currently does not support partial cancellation. | [Tool](/guides/tools/customize-tools) |
+| `update-fulfillment-order` | Update only the hold or shipment action of a held fulfillment order. Recipient addresses, products and quantities are not editable through this operation. | [Tool](/guides/tools/customize-tools) |
+| `update-fulfillment-sandbox-order-status` | Request an order-level fulfillment status transition in Amazon's sandbox testing environment only. | [Tool](/guides/tools/customize-tools) |
+| `update-fulfillment-sandbox-package` | Update one fulfillment package's status, tracking and delivery information in Amazon's sandbox only. Does not modify production packages. | [Tool](/guides/tools/customize-tools) |
+| `update-inbound-delivery-window-option-selection` | Submit the expected arrival window selection for an inbound shipment after placement confirmation. | [Tool](/guides/tools/customize-tools) |
+| `update-inbound-item-compliance-details` | Submit a partial update of an item's inbound tax compliance details for the India marketplace. | [Tool](/guides/tools/customize-tools) |
+| `update-inbound-item-prep-details` | Replace the preparation category and preparation types for one merchant SKU in a marketplace. | [Tool](/guides/tools/customize-tools) |
+| `update-inbound-packing-information` | Submit complete box-level packing information for specified packing groups or shipments in one plan. | [Tool](/guides/tools/customize-tools) |
+| `update-inbound-plan-name` | Replace only an inbound plan's human-readable name. | [Tool](/guides/tools/customize-tools) |
+| `update-inbound-shipment-content-update-preview-selection` | Submit acceptance of a preview's content changes and transportation cost changes. | [Tool](/guides/tools/customize-tools) |
+| `update-inbound-shipment-name` | Replace the human-readable name of an existing inbound shipment without changing its identity or contents. | [Tool](/guides/tools/customize-tools) |
+| `update-inbound-shipment-source-address` | Replace an inbound shipment's source address before carrier confirmation, invalidating existing transportation choices. | [Tool](/guides/tools/customize-tools) |
+| `update-inbound-shipment-tracking-details` | Submit small-parcel box tracking or freight tracking details for an inbound shipment. | [Tool](/guides/tools/customize-tools) |
+| `update-inbound-transportation-option-selections` | Submit all shipment carrier selections for an inbound plan, locking its transportation choices against further generation or confirmation. | [Tool](/guides/tools/customize-tools) |
+| `update-legacy-fulfillment-order` | Submit the complete desired editable legacy order configuration, including its action, items and destination. This is not a partial patch. | [Tool](/guides/tools/customize-tools) |
+| `update-legacy-fulfillment-sandbox-order-status` | Simulate a legacy fulfillment order status transition in the sandbox only. | [Tool](/guides/tools/customize-tools) |
+| `update-listing` | Partially modify top-level listing attributes using named add, replace, merge, or delete changes, optionally in validation-only mode. | [Tool](/guides/tools/customize-tools) |
+| `update-order-pickup-status` | Mark an order or selected item quantities ready for pickup, picked up or refused pickup. | [Tool](/guides/tools/customize-tools) |
+| `update-order-shipment-confirmation` | Confirm one customer-order package with shipped items, carrier, tracking number and shipping instant. | [Tool](/guides/tools/customize-tools) |
+| `update-order-verification` | Update a regulated order's verification state or submit permitted prescription, interim-progress or approved-alternative details. | [Tool](/guides/tools/customize-tools) |
+| `update-packing-option-selection` | Submit selection of a packing option for an inbound plan. | [Tool](/guides/tools/customize-tools) |
+| `update-placement-option-selection` | Submit confirmation of an inbound plan's placement split and destinations; confirmed placement cannot be changed for that plan. | [Tool](/guides/tools/customize-tools) |
+| `update-service-job-appointment` | Reschedule an existing service-job appointment to a new window with a rescheduling reason. | [Tool](/guides/tools/customize-tools) |
+| `update-service-job-appointment-fulfillment` | Update arrival estimates, actual fulfillment times, fulfillment resources, and proof-document references for an active service-job appointment. | [Tool](/guides/tools/customize-tools) |
+| `update-service-job-appointment-resources` | Assign the intended resource list to an active service-job appointment, overwriting its existing assignments. | [Tool](/guides/tools/customize-tools) |
+| `update-service-job-completion` | Mark a service job complete according to Amazon's service lifecycle. | [Tool](/guides/tools/customize-tools) |
+| `update-service-resource-reservation` | Replace the type and availability definition of an existing service-resource reservation. | [Tool](/guides/tools/customize-tools) |
+| `update-service-resource-schedule` | Submit an availability schedule definition for one service resource, including capacities and optional recurrence rules. | [Tool](/guides/tools/customize-tools) |
+| `update-supply-source` | Partially update a supply source's alias, timezone, capability support, contacts, handling times and local weekly operating hours. | [Tool](/guides/tools/customize-tools) |
+| `update-supply-source-status` | Change a supply source between Active and Inactive without archiving it. | [Tool](/guides/tools/customize-tools) |
+| `update-wallet-transfer-schedule` | Partially modify a wallet transfer schedule's transaction direction, timing or payment preference while retaining other schedule data. | [Tool](/guides/tools/customize-tools) |
+| `upload-feed-document` | Upload an existing textual feed document and return its ID for later submission; uploading alone does not apply business changes. | [Tool](/guides/tools/customize-tools) |
+| `upsert-report-schedule` | Create a recurring generation schedule or cancel and replace the matching report-type/marketplace schedule. | [Tool](/guides/tools/customize-tools) |
+| `upsert-self-ship-appointment` | Book or reschedule an inbound shipment's warehouse drop-off appointment to a selected self-ship slot in a supported marketplace. | [Tool](/guides/tools/customize-tools) |

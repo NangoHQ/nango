@@ -3485,7 +3485,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/airtable/syncs/bases/cb734cedb0bc2360837459cfdaf5d538633b031f125742bdcf87c7aabc0675db.cjs",
+                "ts": "templates-zero/airtable/syncs/bases/cb734cedb0bc2360837459cfdaf5d538633b031f125742bdcf87c7aabc0675db.ts"
+            }
         },
         {
             "type": "sync",
@@ -3593,7 +3597,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/airtable/syncs/records/b98f8de19c6a26cfb6bd927381a00d73bdb04cd19a78843ad0b5cda4a3a661e0.cjs",
+                "ts": "templates-zero/airtable/syncs/records/b98f8de19c6a26cfb6bd927381a00d73bdb04cd19a78843ad0b5cda4a3a661e0.ts"
+            }
         },
         {
             "type": "sync",
@@ -3713,7 +3721,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/airtable/syncs/tables/ba2bd8a8928bec3102b778aa9349049bcea9ab4f686ab3dced85bd13b4caa8aa.cjs",
+                "ts": "templates-zero/airtable/syncs/tables/ba2bd8a8928bec3102b778aa9349049bcea9ab4f686ab3dced85bd13b4caa8aa.ts"
+            }
         },
         {
             "type": "sync",
@@ -3776,7 +3788,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/airtable/syncs/views/7417a02c5e235f0d64d508eee0cf63480f7b7df538e92bb73a5b448896ba5d67.cjs",
+                "ts": "templates-zero/airtable/syncs/views/7417a02c5e235f0d64d508eee0cf63480f7b7df538e92bb73a5b448896ba5d67.ts"
+            }
         },
         {
             "type": "sync",
@@ -3893,7 +3909,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/airtable/syncs/webhooks/25f659cafb6f93f0d945e7a00ebd44899e450799b1abfa05670738b04b65b7ba.cjs",
+                "ts": "templates-zero/airtable/syncs/webhooks/25f659cafb6f93f0d945e7a00ebd44899e450799b1abfa05670738b04b65b7ba.ts"
+            }
         }
     ],
     "onEventScripts": {

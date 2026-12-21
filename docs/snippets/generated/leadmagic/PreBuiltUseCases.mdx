@@ -1,3 +1,108 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-batch-clients` | Make organization client-segment records available with their names, contact information, billing attributes and custom fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-batches` | Make organization enrichment-batch records available with their current status, progress, consumed credits, client reference and metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-bulk-job-results` | Make row-level results of the connected account's bulk jobs available as replicated records, preserving product-specific input/output data, costs, and failures. | [Sync](/guides/syncs/sync-functions) |
+| `sync-bulk-jobs` | Make the connected account's bulk jobs available as replicated records with lifecycle states, row and item counts, credit consumption, and timing. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Make company database intelligence available as replicated records, including identity, company size, headquarters, revenue, funding, and technology coverage. | [Sync](/guides/syncs/sync-functions) |
+| `sync-credit-budgets` | Make the connected account's credit-budget configurations available as records, including scope, cap, period, and alert settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-daily-metrics` | Make daily account performance records available with requests, credits, latency percentiles and the provider error-rate measure. | [Sync](/guides/syncs/sync-functions) |
+| `sync-daily-usage` | Make daily account usage records available with chargeable requests, credits and distinct products used. | [Sync](/guides/syncs/sync-functions) |
+| `sync-external-batch-providers` | Make nonsecret organization external-enrichment-provider configuration records available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-jobs` | Make job-search posting records available as a replicated dataset, including posting identity, employer, application link, publication time and available description and salary details. Source access is credit-metered. | [Sync](/guides/syncs/sync-functions) |
+| `sync-people` | Make available professional identities matching configured discovery criteria, including names, current role, employer, location, and contact-availability indicators. The dataset contains people with a usable professional profile identity, not email addresses or phone numbers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-suppression-lists` | Make account suppression-list metadata available as records, including identifier, entry count and creation instant. Records do not contain original addresses or membership hashes. | [Sync](/guides/syncs/sync-functions) |
+| `add-email-to-suppression-list` | Add one ordinary email address to an existing suppression list; LeadMagic hashes it server-side. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-emails-to-suppression-list` | Add up to 1000 ordinary email addresses to one existing suppression list using its native multiple-email operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-emails-from-suppression-list` | Remove up to 1000 email addresses from one suppression list through the native multiple-email operation. | [Tool](/guides/tools/customize-tools) |
+| `cancel-bulk-job` | Cancel a queued or processing bulk job. This is a lifecycle cancellation, not deletion of its record. | [Tool](/guides/tools/customize-tools) |
+| `create-batch` | Submit 1–500 records for asynchronous enrichment using one or more products. Returns the batch reference, not completed enrichment results. | [Tool](/guides/tools/customize-tools) |
+| `create-batch-client` | Create an organization-scoped client for grouping enrichment work and storing client contact and billing attributes. | [Tool](/guides/tools/customize-tools) |
+| `create-bulk-job` | Create an asynchronous enrichment job from structured rows, CSV, a public data file, or browser-rendering input. Returns the submitted job, not completed enrichments. | [Tool](/guides/tools/customize-tools) |
+| `create-credit-budget` | Create a credit budget that caps spending for a specified scope and optionally configures email alerts. | [Tool](/guides/tools/customize-tools) |
+| `create-external-batch-provider` | Register an HTTPS external enrichment endpoint and its authentication, request, response-mapping and health-check configuration. | [Tool](/guides/tools/customize-tools) |
+| `create-local-leads-search` | Queue a paid asynchronous search for local businesses across business keywords and locations. | [Tool](/guides/tools/customize-tools) |
+| `create-suppression-list` | Create a named suppression list from up to 1000 ordinary email addresses. LeadMagic hashes the addresses server-side. | [Tool](/guides/tools/customize-tools) |
+| `delete-credit-budget` | Hard-delete a configured credit budget, removing that spending restriction. | [Tool](/guides/tools/customize-tools) |
+| `delete-suppression-list` | Delete an entire suppression list and its suppression membership. | [Tool](/guides/tools/customize-tools) |
+| `disable-bulk-job-processing` | Pause processing of a queued or running bulk job without deleting its identity or results. | [Tool](/guides/tools/customize-tools) |
+| `download-bulk-job-results` | Download the complete CSV results of a completed bulk job containing at most 1,000 submitted rows. | [Tool](/guides/tools/customize-tools) |
+| `enable-bulk-job-processing` | Resume processing of a paused bulk job. | [Tool](/guides/tools/customize-tools) |
+| `export-jobs` | Export a bounded, nonpaginated set of matching job postings as usable JSON records. This operation consumes credits on every plan. | [Tool](/guides/tools/customize-tools) |
+| `get-account-dashboard` | Get current account credits, request limits, concurrency, and current-period usage statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-analytics-summary` | Get lifetime account statistics, optionally filtered by calendar-date bounds. | [Tool](/guides/tools/customize-tools) |
+| `get-b2b-ad` | Get creative, advertiser, and targeting details for one B2B advertisement. The lookup consumes credits. | [Tool](/guides/tools/customize-tools) |
+| `get-batch` | Get the current status, progress, cost, and metadata of one enrichment batch without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `get-batch-client-metrics` | Get aggregate enrichment-batch usage and success metrics for one client segment. | [Tool](/guides/tools/customize-tools) |
+| `get-batch-cost-preview` | Estimate credits, USD cost, and budget impact for up to 500 enrichment items without reserving or consuming credits. | [Tool](/guides/tools/customize-tools) |
+| `get-bulk-capabilities` | Get the current bulk enrichment product and capability manifest. | [Tool](/guides/tools/customize-tools) |
+| `get-bulk-job` | Get a bulk job's current lifecycle state, processing counts, timing, priority, and configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-bulk-submission-validation` | Validate bulk enrichment source data and configuration without persisting or processing a job. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-metrics` | Get aggregate enrichment-batch usage and success metrics for a campaign. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get one rich company database record by its known website domain. | [Tool](/guides/tools/customize-tools) |
+| `get-company-funding` | Get a company's funding history and financial intelligence, including acquisitions, company context, news, and related developments. | [Tool](/guides/tools/customize-tools) |
+| `get-company-profile` | Look up one company profile by domain, name, or business profile reference and return live-or-stored company intelligence with its reported source. | [Tool](/guides/tools/customize-tools) |
+| `get-company-technographics` | Get the technologies and related sub-technologies detected for a company domain. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-balance` | Get the connected account's current LeadMagic credit balance. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-budget` | Get one configured credit budget by its known identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-history` | Get daily credit consumption and aggregate chargeability statistics for the last 1–90 days. | [Tool](/guides/tools/customize-tools) |
+| `get-day-breakdown` | Get account usage and credit consumption by product for one reporting date. | [Tool](/guides/tools/customize-tools) |
+| `get-email-validation` | Check an email address for deliverability and return the provider's validation, mail infrastructure, and company enrichment. | [Tool](/guides/tools/customize-tools) |
+| `get-job-change` | Compare a person's employment history with an expected employer, preserving ambiguous and unknown outcomes. Costs three credits per check, or zero when the profile cannot be resolved. | [Tool](/guides/tools/customize-tools) |
+| `get-job-dataset-stats` | Get free public-safe totals and freshness information for the job-search index. | [Tool](/guides/tools/customize-tools) |
+| `get-job-search-catalogs` | Get the job-search reference catalogs together, including seniority choices. | [Tool](/guides/tools/customize-tools) |
+| `get-job-search-filter-identifiers` | Resolve human-readable job-filter values into canonical identifiers without retrieving or charging for job rows. | [Tool](/guides/tools/customize-tools) |
+| `get-local-leads-search-preview` | Resolve a local business search grid and preview its cost and remaining daily capacity without charging or queueing. | [Tool](/guides/tools/customize-tools) |
+| `get-person-profile` | Get a person's professional profile, including current company, work history, education, certifications, honors, and tenure summaries. | [Tool](/guides/tools/customize-tools) |
+| `get-search-stats` | Get cached search coverage, top dimensions and filter capabilities for jobs, companies and people. | [Tool](/guides/tools/customize-tools) |
+| `get-suppression-list` | Get metadata for one suppression list by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-usage-summary` | Get recent daily API usage, chargeability, credits, and distinct-product statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-work-email` | Retrieve a person's work email using their known professional profile URL or slug. | [Tool](/guides/tools/customize-tools) |
+| `list-batch-client-webhooks` | Inspect existing delivery webhooks configured for a client. Does not create, renew or modify notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `list-batch-clients` | List the organization's client segments and their stored business attributes. | [Tool](/guides/tools/customize-tools) |
+| `list-batches` | List a page of the organization's enrichment batches, optionally filtered by product, status, or client. | [Tool](/guides/tools/customize-tools) |
+| `list-bulk-job-errors` | List one page of failed bulk job rows and their diagnostic details. | [Tool](/guides/tools/customize-tools) |
+| `list-bulk-job-events` | List the most recent events from a bulk job's append-only event log. | [Tool](/guides/tools/customize-tools) |
+| `list-bulk-job-results` | List one page of row-level bulk job results with original inputs, enriched outputs, costs, and failure details. | [Tool](/guides/tools/customize-tools) |
+| `list-bulk-jobs` | List one page of the account's bulk enrichment jobs, newest first, optionally filtered by status or product. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | Browse one page of company database records without search criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-budget-statuses` | List current spending-cap and remaining-credit status for all configured budgets. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-budgets` | List all configured credit budgets for the connected account. | [Tool](/guides/tools/customize-tools) |
+| `list-daily-metrics` | List daily request, credit, error-rate, and latency metrics for a recent reporting window. | [Tool](/guides/tools/customize-tools) |
+| `list-employees` | List a bounded set of employees at a company with professional profiles, job titles, and locations. | [Tool](/guides/tools/customize-tools) |
+| `list-external-batch-providers` | Inspect external enrichment providers registered by the organization, without exposing credential values. | [Tool](/guides/tools/customize-tools) |
+| `list-job-company-types` | List the company types available for filtering job postings. | [Tool](/guides/tools/customize-tools) |
+| `list-job-countries` | List supported country identifiers and names for job filters. | [Tool](/guides/tools/customize-tools) |
+| `list-job-industries` | List industries available for filtering job postings. | [Tool](/guides/tools/customize-tools) |
+| `list-job-regions` | List geographic regions available for filtering jobs. | [Tool](/guides/tools/customize-tools) |
+| `list-job-types` | List employment types available for job filtering, such as full time and contract. | [Tool](/guides/tools/customize-tools) |
+| `list-product-metrics` | List usage, credit consumption, and success statistics by product for a recent period. | [Tool](/guides/tools/customize-tools) |
+| `list-suppression-list-emails` | Browse one page of stored email hashes in a suppression list. Original email addresses cannot be recovered from this result. | [Tool](/guides/tools/customize-tools) |
+| `list-suppression-lists` | List all suppression-list metadata for the connected account. | [Tool](/guides/tools/customize-tools) |
+| `remove-email-from-suppression-list` | Remove one email address's membership from an existing suppression list without deleting the list. | [Tool](/guides/tools/customize-tools) |
+| `search-b2b-ads` | Find B2B advertisements run by a company, including creative content and advertiser information. This consumes one base credit plus one credit per returned ad. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Search for companies by text intent and structured company criteria, returning one stable cursor page. | [Tool](/guides/tools/customize-tools) |
+| `search-company-competitors` | Find competitors for a company and return company, financial, funding, operating, and social intelligence. | [Tool](/guides/tools/customize-tools) |
+| `search-google-ads` | Find a company's Google advertisements with creative variants and observed calendar dates. Returned ads consume credits. | [Tool](/guides/tools/customize-tools) |
+| `search-job-companies` | Find company suggestions and company cards in the job-search index. | [Tool](/guides/tools/customize-tools) |
+| `search-job-locations` | Find country, region, state and city suggestions for exact job-search filters. | [Tool](/guides/tools/customize-tools) |
+| `search-job-occupations` | Find canonical occupation-taxonomy identifiers and labels for job filters. | [Tool](/guides/tools/customize-tools) |
+| `search-job-roles` | Find role suggestions mapped to occupation-taxonomy identifiers. | [Tool](/guides/tools/customize-tools) |
+| `search-job-tags` | Find job tags and available occupation-taxonomy context for filtering postings. | [Tool](/guides/tools/customize-tools) |
+| `search-job-titles` | Find title suggestions and their available occupation-taxonomy metadata. | [Tool](/guides/tools/customize-tools) |
+| `search-jobs` | Find one page of job postings using friendly title, occupation, company, location, tag, salary and date filters. Search results consume credits. | [Tool](/guides/tools/customize-tools) |
+| `search-jobs-by-description` | Search a page of jobs using description keywords and the Jobs Finder filters, including exact company employee bounds. | [Tool](/guides/tools/customize-tools) |
+| `search-lookalike-companies` | Find one similarity-ranked page of companies from a seed domain, company name, or description, with supported company filters. | [Tool](/guides/tools/customize-tools) |
+| `search-meta-ads` | Find a company's Meta advertisements with normalized creative text, dates, and media links. Returned ads consume credits. | [Tool](/guides/tools/customize-tools) |
+| `search-mobile-numbers` | Find a person's mobile phone number using a professional profile or a known work or personal email. | [Tool](/guides/tools/customize-tools) |
+| `search-people` | Search professional people using company, role, text, location, and contact-availability criteria, returning one stable cursor page without email addresses or phone numbers. | [Tool](/guides/tools/customize-tools) |
+| `search-person-profiles` | Find a person's professional profile reference using their work or personal email address. | [Tool](/guides/tools/customize-tools) |
+| `search-personal-emails` | Find personal email addresses associated with a person's professional profile. | [Tool](/guides/tools/customize-tools) |
+| `search-role-holders` | Find the person associated with a requested job title at a company. | [Tool](/guides/tools/customize-tools) |
+| `search-work-emails` | Find a work email using a person's name and company, or their professional profile, with validation results and explicit control over unrelated-domain matches. | [Tool](/guides/tools/customize-tools) |
+| `update-batch-metadata` | Modify a batch's metadata or client association during the provider's mutable window. Does not change enrichment item inputs. | [Tool](/guides/tools/customize-tools) |
+| `update-bulk-job-execution` | Restart a bulk job in full, for failed rows, or from a specified row or shard position. | [Tool](/guides/tools/customize-tools) |
+| `update-bulk-job-priority` | Replace the processing priority of a queued or running bulk job. | [Tool](/guides/tools/customize-tools) |
+| `update-credit-budget` | Partially modify a credit budget's cap, period, or alert settings without changing its scope. | [Tool](/guides/tools/customize-tools) |

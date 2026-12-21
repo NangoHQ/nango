@@ -1,0 +1,82 @@
+---
+title: 'WhoisFreaks'
+sidebarTitle: 'WhoisFreaks'
+description: 'Integrate your application with the WhoisFreaks API'
+---
+
+## 🚀 Quickstart
+
+Connect to WhoisFreaks with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _WhoisFreaks_.
+    </Step>
+    <Step id="authorize-whoisfreaks" title="Authorize WhoisFreaks">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your WhoisFreaks API key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-whoisfreaks-api" title="Call the WhoisFreaks API">
+    Let's make your first request to the WhoisFreaks API: get your account's credit usage. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/v1.0/whoisapi/usage" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/v1.0/whoisapi/usage',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 WhoisFreaks integration guides
+
+- [How do I link my account?](/api-integrations/whoisfreaks/connect)  
+Copy the API key from your WhoisFreaks billing dashboard to connect your account.
+
+Official docs: [WhoisFreaks API documentation](https://whoisfreaks.com/documentation)
+
+## 🧩 Pre-built syncs & tools for WhoisFreaks
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/whoisfreaks/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- Database and feed downloads are on the fixed host `https://files.whoisfreaks.com`: call them with `baseUrlOverride` set to `https://files.whoisfreaks.com`; Nango keeps the connection's credentials and headers. See [Newly Registered Domains Documentation](https://whoisfreaks.com/documentation/newly-registered-domains).
+- Nango sends the key as the `X-API-KEY` header on every call. Calls that need it another way can read it from the connection's credentials (`credentials.apiKey`) and send it as the `apiKey` query parameter on the request themselves.
+
+---

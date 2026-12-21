@@ -1860,7 +1860,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-powerpoint-oauth2-cc/syncs/presentations/912a8662a8fa491f5c70d48be3bdfe401be76b2dcee30f299482cb118c675bde.cjs",
+                "ts": "templates-zero/microsoft-powerpoint-oauth2-cc/syncs/presentations/912a8662a8fa491f5c70d48be3bdfe401be76b2dcee30f299482cb118c675bde.ts"
+            }
         }
     ],
     "onEventScripts": {

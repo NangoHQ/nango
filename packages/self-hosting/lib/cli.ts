@@ -18,6 +18,7 @@ import {
 import { issueLicense } from './cloud/services/licensing.service.js';
 
 import type { RegistryDb } from './cloud/services/db.js';
+import type { LicenseBillableConnections } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 
 const SIGNING_KEY_ID = 'alias/nango-license-signing';
@@ -42,6 +43,10 @@ function parse() {
             stage: { type: 'string' },
             telemetry: { type: 'boolean' },
             alerts: { type: 'string' },
+            'billable-connections': { type: 'boolean' },
+            'billable-connections-tag': { type: 'string' },
+            'billable-connections-skip-tag': { type: 'string' },
+            'billable-connections-skip-value': { type: 'string', multiple: true },
             'expires-at': { type: 'string' },
             'grace-until': { type: 'string' },
             installation: { type: 'string' },
@@ -76,6 +81,25 @@ function date(name: string, value: string | undefined): Date {
 }
 
 const ALERTS = ['off', 'slack', 'oncall'] as const;
+
+function billableConnections(): LicenseBillableConnections | null | undefined {
+    const { 'billable-connections-tag': tag, 'billable-connections-skip-tag': skipTag, 'billable-connections-skip-value': skipValues } = values;
+    const given = tag !== undefined || skipTag !== undefined || skipValues !== undefined;
+    if (values['billable-connections'] === false) {
+        if (given) {
+            throw new Error('--no-billable-connections cannot go with the other --billable-connections options');
+        }
+        return null;
+    }
+    if (!given) {
+        return undefined;
+    }
+    const hasSkip = skipTag !== undefined || skipValues !== undefined;
+    return {
+        tag: required('billable-connections-tag', tag),
+        ...(hasSkip && { skip: { tag: required('billable-connections-skip-tag', skipTag), values: skipValues ?? [] } })
+    };
+}
 
 const installation = (db: RegistryDb, { includeDeleted = false }: { includeDeleted?: boolean } = {}) =>
     requireInstallation(db, { uuid: required('installation', values.installation), includeDeleted });
@@ -112,8 +136,12 @@ customer list    [--all]`,
     installation: {
         usage: `installation create  --customer <name> --name <name> --mode byoc|self_managed --stage production|staging|development
                      [--no-telemetry] [--alerts off|slack|oncall]
+                     [--billable-connections-tag <tag key>
+                      [--billable-connections-skip-tag <tag key> --billable-connections-skip-value <tag value> ...]]
 installation update  --installation <uuid> [--name <name>] [--mode byoc|self_managed] [--stage production|staging|development]
                      [--telemetry|--no-telemetry] [--alerts off|slack|oncall]
+                     [--billable-connections-tag ... as in create, replacing what is set | --no-billable-connections]
+                     a change reaches the installation with its next license
 installation delete  --installation <uuid> [--yes]   deactivates its license and deletes its keys
 installation list    [--customer <name>] [--all]`,
         verbs: {
@@ -124,7 +152,8 @@ installation list    [--customer <name>] [--all]`,
                     mode: oneOf('mode', values.mode, INSTALLATION_MODES),
                     stage: oneOf('stage', values.stage, INSTALLATION_STAGES),
                     ...(values.telemetry !== undefined && { telemetry: values.telemetry }),
-                    ...(values.alerts && { alerts: oneOf('alerts', values.alerts, ALERTS) })
+                    ...(values.alerts && { alerts: oneOf('alerts', values.alerts, ALERTS) }),
+                    billableConnections: billableConnections()
                 }),
             update: async (db) =>
                 updateInstallation(db, {
@@ -133,7 +162,8 @@ installation list    [--customer <name>] [--all]`,
                     ...(values.mode && { mode: oneOf('mode', values.mode, INSTALLATION_MODES) }),
                     ...(values.stage && { stage: oneOf('stage', values.stage, INSTALLATION_STAGES) }),
                     ...(values.telemetry !== undefined && { telemetry: values.telemetry }),
-                    ...(values.alerts && { alerts: oneOf('alerts', values.alerts, ALERTS) })
+                    ...(values.alerts && { alerts: oneOf('alerts', values.alerts, ALERTS) }),
+                    billableConnections: billableConnections()
                 }),
             delete: async (db) => {
                 const row = (await installation(db)).unwrap();

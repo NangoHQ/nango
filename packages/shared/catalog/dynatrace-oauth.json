@@ -3250,7 +3250,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/dynatrace-oauth/syncs/account-policies/c2293b6b3b576fe3cf34c283895e1e8e2519b20118de3f70742ea3b393ee3b57.cjs",
+                "ts": "templates-zero/dynatrace-oauth/syncs/account-policies/c2293b6b3b576fe3cf34c283895e1e8e2519b20118de3f70742ea3b393ee3b57.ts"
+            }
         },
         {
             "type": "sync",
@@ -3298,7 +3302,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/dynatrace-oauth/syncs/environments/dd52c110f234ff8810b3b8da9d213f0946dea9a1c5b001be26b1a0259f439e73.cjs",
+                "ts": "templates-zero/dynatrace-oauth/syncs/environments/dd52c110f234ff8810b3b8da9d213f0946dea9a1c5b001be26b1a0259f439e73.ts"
+            }
         },
         {
             "type": "sync",
@@ -3360,7 +3368,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/dynatrace-oauth/syncs/groups/b6c036759a4c3153a1e6959ba0ea033448b17b3520670874e9cf11e3bea48462.cjs",
+                "ts": "templates-zero/dynatrace-oauth/syncs/groups/b6c036759a4c3153a1e6959ba0ea033448b17b3520670874e9cf11e3bea48462.ts"
+            }
         },
         {
             "type": "sync",
@@ -3470,7 +3482,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/dynatrace-oauth/syncs/platform-tokens/69d188a9ec1aaaea7a9c0bad65c0e9e029a3334185f42bb439eba7e0b5a85ecb.cjs",
+                "ts": "templates-zero/dynatrace-oauth/syncs/platform-tokens/69d188a9ec1aaaea7a9c0bad65c0e9e029a3334185f42bb439eba7e0b5a85ecb.ts"
+            }
         },
         {
             "type": "sync",
@@ -3539,7 +3555,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/dynatrace-oauth/syncs/service-users/eadc63065ef355719af18290a50346e77409e9c91521a0cd53615ca4864a4e47.cjs",
+                "ts": "templates-zero/dynatrace-oauth/syncs/service-users/eadc63065ef355719af18290a50346e77409e9c91521a0cd53615ca4864a4e47.ts"
+            }
         },
         {
             "type": "sync",
@@ -3597,7 +3617,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/dynatrace-oauth/syncs/users/2edbf2dce043810959552e3aa3a775cbc247d5fe479481bea81943ea16b6ec68.cjs",
+                "ts": "templates-zero/dynatrace-oauth/syncs/users/2edbf2dce043810959552e3aa3a775cbc247d5fe479481bea81943ea16b6ec68.ts"
+            }
         }
     ],
     "onEventScripts": {

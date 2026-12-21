@@ -3,12 +3,13 @@ import * as z from 'zod';
 
 import db from '@nangohq/database';
 import { environmentService, productTracking } from '@nangohq/shared';
-import { flagHasPlan, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
+import { requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
 import { principalCan } from '../../../authz/principal.js';
 import { environmentToApi } from '../../../formatters/environment.js';
 import { envSchema } from '../../../helpers/validation.js';
 import { asyncWrapperWithEnvironment } from '../../../utils/asyncWrapper.js';
+import { canExportOtel, isClearingOtlpSettings } from '../../../utils/otel.js';
 import { sendUpdateEnvironmentError as sendError } from '../../shared/environments/updateEnvironmentErrors.js';
 
 import type { UpdateEnvironmentSettings } from '@nangohq/shared';
@@ -18,7 +19,7 @@ const validationBody = z
     .object({
         name: envSchema.optional(),
         is_production: z.boolean().optional(),
-        callback_url: z.string().url().optional(),
+        callback_url: z.string().url().nullable().optional(),
         hmac_key: z.string().min(0).max(1000).optional(),
         hmac_enabled: z.boolean().optional(),
         slack_notifications: z.boolean().optional(),
@@ -57,7 +58,7 @@ export const patchEnvironment = asyncWrapperWithEnvironment<PatchEnvironment>(as
         return;
     }
     const hasOtlpSettings = body.otlp_endpoint !== undefined || body.otlp_headers !== undefined;
-    if (hasOtlpSettings && flagHasPlan && !plan!.has_otel) {
+    if (hasOtlpSettings && !isClearingOtlpSettings({ endpoint: body.otlp_endpoint, headers: body.otlp_headers }) && !canExportOtel(plan)) {
         res.status(403).send({
             error: {
                 code: 'forbidden',

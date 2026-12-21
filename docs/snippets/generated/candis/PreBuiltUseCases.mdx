@@ -1,3 +1,44 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-exports` | Make organization export-job records available with their current status, posting count and initiation time. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Make organization invoices available across OPEN, APPROVED and EXPORTED states, including accounting bookings, payment facts and source document references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organizations` | Make the connected organization's identifier and display name available as a one-record dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-purchase-requests` | Make the connected organization's purchase requests available with lifecycle status, supplier details, monetary amounts, delivery datetime, and accounting dimensions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reimbursement-items` | Make the connected organization's approved and exported reimbursement items available, including financial postings, contact payment details, hospitality guests, per diem breakdowns, and mileage calculations. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-additional-delivery-costs` | Submit up to 100 additional delivery cost definitions from an external accounting system. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-contacts` | Submit up to 100 creditor and debtor contacts for creation. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-cost-dimensions` | Submit up to 100 cost centers, cost objects or custom cost dimensions for creation. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-payment-conditions` | Submit up to 100 named payment conditions with due-day offsets and optional discounts. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-tax-codes` | Submit up to 100 tax codes and their rates for creation. | [Tool](/guides/tools/customize-tools) |
+| `batch-import-goods-receipts` | Submit up to 100 externally sourced goods receipts with gross totals and typed line items. This Candis capability is in beta. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-additional-delivery-costs` | Submit partial allocation, description and archive-state changes for up to 100 additional delivery cost definitions. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-contacts` | Submit partial changes for up to 100 existing contacts, including archive-state changes. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-cost-dimensions` | Submit names and activation or archive-state changes for up to 100 existing cost dimensions. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-general-ledger-accounts` | Submit label and archive-state changes for up to 100 existing general ledger accounts. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-goods-receipt-lines` | Submit replacement line collections for up to 100 existing goods receipts, preserving their headers. This provider capability is in beta. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-goods-receipts` | Submit partial header and lifecycle changes for up to 100 externally sourced goods receipts. The provider capability is in beta. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-payment-conditions` | Submit due offsets, discounts and activation-state changes for up to 100 existing payment conditions. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-purchase-order-lines` | Submit complete replacement line collections for up to 100 existing purchase orders, preserving their headers. This capability is in beta. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-purchase-orders` | Submit sparse header and lifecycle changes for up to 100 existing purchase orders. This provider capability is in beta. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-tax-codes` | Submit rates, labels and archive-state changes for up to 100 existing tax codes. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-purchase-orders` | Submit up to 100 externally sourced purchase orders, creating missing order numbers and updating existing ones within the organization. This capability is in beta. | [Tool](/guides/tools/customize-tools) |
+| `create-export` | Initiate an export for documents, reimbursement items or card transactions and return the export job immediately. | [Tool](/guides/tools/customize-tools) |
+| `download-file` | Download the exact original PDF or XML bytes for a known Candis file. | [Tool](/guides/tools/customize-tools) |
+| `get-export` | Get current status and basic details for a known export. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Get the identifier and name of the organization associated with the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-export-postings` | Return the posting results of one export, including successful document, card and reimbursement postings and failed entity identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-exports` | Return one page of past and in-progress exports for an organization. | [Tool](/guides/tools/customize-tools) |
+| `list-import-logs` | Get the current processing status and one page of record-level events for a known import request. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | Return one page of organization invoices with status and date-range filters, accounting bookings and payment information. | [Tool](/guides/tools/customize-tools) |
+| `list-purchase-requests` | List one page of the connected organization's purchase requests, including amounts, supplier details, accounting dimensions, and lifecycle status. | [Tool](/guides/tools/customize-tools) |
+| `list-reimbursement-items` | List one page of reimbursement items with contact and booking information, monetary values, and hospitality, per diem, or mileage details. | [Tool](/guides/tools/customize-tools) |
+| `update-additional-delivery-cost` | Submit a description, allocation or archive-state change for one existing additional delivery cost definition. | [Tool](/guides/tools/customize-tools) |
+| `update-cost-dimension` | Submit a name or activation-state change for one existing cost dimension. | [Tool](/guides/tools/customize-tools) |
+| `update-general-ledger-account` | Submit a label or archive-state change for one existing general ledger account. | [Tool](/guides/tools/customize-tools) |
+| `update-goods-receipt` | Submit a lifecycle or vendor-reference change for one existing externally sourced goods receipt. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice-payment` | Record whether an invoice is paid, with the payment instant when marking it paid. This does not initiate a payment. | [Tool](/guides/tools/customize-tools) |
+| `update-payment-condition` | Submit partial term or activation-state changes for one named payment condition. | [Tool](/guides/tools/customize-tools) |
+| `update-purchase-order` | Submit a lifecycle or vendor-reference change for one existing source purchase order. | [Tool](/guides/tools/customize-tools) |
+| `update-tax-code` | Submit partial changes to one existing tax code's rate, label or archive flag. | [Tool](/guides/tools/customize-tools) |

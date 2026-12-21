@@ -1,3 +1,69 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-accounts` | Make CRM-sourced workspace accounts available as records, including registered CRM custom fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-call-dispositions` | Make workspace Nooks SEP call disposition definitions available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calls` | Make retained Nooks SEP call records available with call timing, duration, recording URLs, and attribution IDs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-email-templates` | Make active and archived workspace Templates-page templates available with full content and sharing metadata. Sequence-step copies are outside this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-emails` | Make email records exposed by the email collection available with content, engagement and sequence attribution. Unsent drafts are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-mailboxes` | Make workspace email aliases available as records with owning users and default-alias flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-prospects` | Make workspace prospects available as records, including account/enrollment identities and registered CRM custom fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sequence-enrollments` | Replicated prospects' sequence enrollments with progression state, ownership, account and step associations, and lifecycle timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sequence-steps` | Replicated sequence steps with ordering, timing, action, nullable template references, A/B status, and lifetime channel analytics. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sequences` | Make workspace sales sequences available with lifecycle, ownership, sharing, step identities, tags, follow-up attribution and lifetime analytics. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Replicated catalog of all workspace tags, including unattached tags, with names and lifecycle timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Replicated outreach tasks with action, completion and status, priority, due instant, ownership, and nullable sequence associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Replicated workspace users with active seat assignments, including contact details and nullable CRM user mappings. | [Sync](/guides/syncs/sync-functions) |
+| `archive-sequence` | Archive a sequence by making it inactive without deleting its identity or content. | [Tool](/guides/tools/customize-tools) |
+| `batch-import-prospects-from-crm` | Import or refresh up to 100 Salesforce or HubSpot records into Nooks prospects, returning documented per-record successes and failures. | [Tool](/guides/tools/customize-tools) |
+| `create-account-note` | Create a note in Salesforce or HubSpot on a CRM-backed Nooks account and return its Nooks and CRM identities. | [Tool](/guides/tools/customize-tools) |
+| `create-email-draft` | Create a one-off email draft and manual email task for a prospect on behalf of a workspace user, without sending. | [Tool](/guides/tools/customize-tools) |
+| `create-prospect-note` | Create a Salesforce or HubSpot note on a CRM-backed prospect and return both note identities. | [Tool](/guides/tools/customize-tools) |
+| `create-sequence` | Create an empty sequence container with owner, timing model, sharing, lifecycle state and existing tags. Steps are configured in Nooks. | [Tool](/guides/tools/customize-tools) |
+| `create-sequence-enrollment` | Enroll a prospect on behalf of a workspace user, optionally choosing scheduling, starting step, sending mailbox, enrichment, and personalized email content. | [Tool](/guides/tools/customize-tools) |
+| `create-sequence-step` | Create an interval-based sequence step, optionally supplying email content or manual-email AI personalization. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a workspace tag, or return the existing tag with the same name case-insensitively. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a one-off outreach task for a prospect and workspace user; Nooks automatically validates and syncs it to CRM. | [Tool](/guides/tools/customize-tools) |
+| `delete-sequence-enrollment` | Unenroll a prospect by deleting the identified enrollment and canceling its pending tasks. | [Tool](/guides/tools/customize-tools) |
+| `delete-sequence-step` | Delete a sequence step, allowing Nooks to handle in-flight tasks and affected enrollment progression. | [Tool](/guides/tools/customize-tools) |
+| `delete-task-permanently` | Permanently delete a task; for an active sequence enrollment, Nooks advances to the next step or finishes the sequence before deletion. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get a workspace account by its Nooks ID, optionally including registered CRM custom fields. | [Tool](/guides/tools/customize-tools) |
+| `get-authenticated-principal` | Get the workspace, acting user and granted scope information for the current Nooks credential. | [Tool](/guides/tools/customize-tools) |
+| `get-call` | Get a Nooks SEP call, including recording location, duration, timing, and related resource IDs. | [Tool](/guides/tools/customize-tools) |
+| `get-call-disposition` | Get one Nooks SEP call disposition definition by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-email` | Get one email by ID, including unsent drafts and queued sends. | [Tool](/guides/tools/customize-tools) |
+| `get-email-template` | Get a template's full subject and HTML source by its Nooks ID. | [Tool](/guides/tools/customize-tools) |
+| `get-mailbox` | Get one mailbox alias and its owner/default status by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-prospect` | Get one prospect and its account, enrollment IDs and optional registered CRM custom fields. | [Tool](/guides/tools/customize-tools) |
+| `get-sequence` | Get a sequence with complete tags, step IDs, parent attribution, sharing and lifetime engagement analytics. | [Tool](/guides/tools/customize-tools) |
+| `get-sequence-enrollment` | Get one prospect's enrollment and current sequence progression state. | [Tool](/guides/tools/customize-tools) |
+| `get-sequence-step` | Get one sequence step's configuration, template reference, A/B status, and lifetime analytics. | [Tool](/guides/tools/customize-tools) |
+| `get-tag` | Get a workspace tag by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get an outreach task's state, due instant, priority, ownership, and sequence associations. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a workspace user by Nooks user ID, including their optional CRM mapping. | [Tool](/guides/tools/customize-tools) |
+| `import-prospect-from-crm` | Import or refresh one CRM record as a Nooks prospect using its external Salesforce or HubSpot ID. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List one page of CRM-sourced workspace accounts, optionally filtered by identity, company attributes, or update time. | [Tool](/guides/tools/customize-tools) |
+| `list-call-dispositions` | List one page of Nooks SEP call disposition definitions. | [Tool](/guides/tools/customize-tools) |
+| `list-calls` | List one page of retained Nooks SEP calls with call-time, ingestion-time, update-time, and relationship filters. | [Tool](/guides/tools/customize-tools) |
+| `list-egress-ip-addresses` | List Nooks public outbound IPv4 addresses for firewall allowlisting. | [Tool](/guides/tools/customize-tools) |
+| `list-email-templates` | List one page of workspace Templates-page templates with full content, filtered by owner, archive state or update time. | [Tool](/guides/tools/customize-tools) |
+| `list-emails` | List one page of non-draft email records with content, engagement, and sequence attribution. | [Tool](/guides/tools/customize-tools) |
+| `list-mailboxes` | List one page of workspace mailbox aliases, optionally for a specific user. | [Tool](/guides/tools/customize-tools) |
+| `list-prospects` | List one page of prospects using exact identity, email, account, sequence-enrollment and update filters. | [Tool](/guides/tools/customize-tools) |
+| `list-sequence-enrollments` | List one page of prospects' sequence enrollments, optionally filtered by sequence, prospect, account, state, or update time. | [Tool](/guides/tools/customize-tools) |
+| `list-sequence-steps` | List one page of sequence steps, including timing, template references, A/B status, and lifetime channel analytics. | [Tool](/guides/tools/customize-tools) |
+| `list-sequences` | List one page of sales sequences, including ownership, sharing, tags, follow-up attribution and lifetime channel analytics. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List one page of workspace tags or resolve an exact tag name case-insensitively. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List one page of outreach tasks with relationship, action, status, priority, due-time, completion, and enrollment-state filters. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of workspace users with active seat assignments, optionally matching name, email, CRM user ID, or update range. | [Tool](/guides/tools/customize-tools) |
+| `restore-sequence` | Reactivate an archived sequence while retaining its existing identity, configuration and content. | [Tool](/guides/tools/customize-tools) |
+| `send-email` | Create and submit a new one-off email for a prospect through a workspace user's mailbox, subject to Nooks deliverability safeguards. | [Tool](/guides/tools/customize-tools) |
+| `update-sequence` | Partially update a sequence's name and/or replace its complete tag membership without changing its lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `update-sequence-enrollment-email-overrides` | Replace the complete desired set of email overrides on an existing enrollment, including reverting omitted steps and unsent drafts to templates. | [Tool](/guides/tools/customize-tools) |
+| `update-sequence-enrollment-status` | Mark an enrollment finished, stopping progression and cleaning up pending tasks without deleting the enrollment. | [Tool](/guides/tools/customize-tools) |
+| `update-sequence-step` | Partially update a sequence step's same-channel action, wait duration, name, instructions, email content, or manual-email AI personalization. | [Tool](/guides/tools/customize-tools) |
+| `update-sequence-step-order` | Replace a sequence's entire step order with a complete ordered list of its existing step IDs. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially reschedule, reassign, reprioritize, or edit the note of an existing task. | [Tool](/guides/tools/customize-tools) |
+| `update-task-to-completed` | Mark a task completed, triggering CRM sync and advancing a sequence task's prospect to the next step. | [Tool](/guides/tools/customize-tools) |
+| `update-task-to-skipped` | Skip an outreach task without performing its action; sequence tasks advance to the next step. | [Tool](/guides/tools/customize-tools) |

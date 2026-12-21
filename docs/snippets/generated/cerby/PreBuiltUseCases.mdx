@@ -1,3 +1,97 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-account-user-access` | Make the account-scoped owner/shared-user access view available as records linking an account and a user, with account role and user details. Does not assert grant provenance or comprehensive effective-access evaluation. | [Sync](/guides/syncs/sync-functions) |
+| `sync-accounts` | Make workspace account metadata and security posture available as account records. Does not replicate passwords, TOTP codes, passkey material, or backup-code contents. | [Sync](/guides/syncs/sync-functions) |
+| `sync-collections` | Make workspace collection records available with identity, name, roles, status and audit metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-integration-asset-unmatched-users` | Make unmatched external user permission records for one configured integration asset available for reconciliation. | [Sync](/guides/syncs/sync-functions) |
+| `sync-integration-asset-users` | Make users and reported entitlements for one configured integration asset available as access records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-integration-assets` | Make integration child assets and their assignment, application, and pending-action metadata available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-integration-entitlements` | Make the assignable entitlement catalog for integrations available as scoped permission records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-integration-unmatched-users` | Make integration-level unmatched external identities and their proxy permission metadata available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-integration-users` | Make integration-scoped Cerby user access, assigned entitlements, and external custom fields available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-integrations` | Make workspace integration identities, application labels, and creation and modification metadata available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-secret-metadata` | Make workspace secret identities, titles, lifecycle, version, and ownership metadata available without replicating secret bodies. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Make workspace team records available, including management type, workspace and team timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make workspace user records available with identity, guest status, workspace role, lifecycle, terms acceptance and returned MFA metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vaults` | Make workspace vault inventory records available with encryption scheme, state, creator provenance and timestamps. Does not include encryption keys or stored content. | [Sync](/guides/syncs/sync-functions) |
+| `add-account-to-collection` | Associate an existing account with a collection without creating a new account. | [Tool](/guides/tools/customize-tools) |
+| `add-integration-asset-user` | Request asset access with explicit entitlements for a user who already has access to the parent integration. | [Tool](/guides/tools/customize-tools) |
+| `add-integration-team` | Invite a team to an integration, granting every member the same account role and external entitlements. | [Tool](/guides/tools/customize-tools) |
+| `add-integration-user` | Invite one Cerby user to an integration with an account role, external entitlements, and optional custom field mappings. | [Tool](/guides/tools/customize-tools) |
+| `add-member-to-team` | Add an existing workspace user to a self-managed team with a member or admin role. | [Tool](/guides/tools/customize-tools) |
+| `add-secret-member` | Grant a user or team an owner or collaborator role on a secret and include a custom sharing message. | [Tool](/guides/tools/customize-tools) |
+| `add-secret-to-collection` | Associate an existing secret with a collection without creating or rewriting its content. | [Tool](/guides/tools/customize-tools) |
+| `add-team-to-account` | Grant an existing workspace team access to an account with an explicit account role and an optional sharing message. Does not create the team or update an existing team grant. | [Tool](/guides/tools/customize-tools) |
+| `add-team-to-collection` | Grant an existing team shared access to a collection with an explicit collection role and optional message. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-account` | Grant an existing workspace user access to an account with a selected account role and an optional sharing message. Does not create the user or update an existing access grant. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-collection` | Grant an existing workspace user shared access to a collection with an explicit collection role and optional message. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-integration-users` | Submit one native invitation request for up to 100 Cerby users sharing an integration role, entitlement set, and optional custom fields. | [Tool](/guides/tools/customize-tools) |
+| `create-collection` | Create a named workspace collection, optionally nested in an existing parent collection. | [Tool](/guides/tools/customize-tools) |
+| `create-secret` | Create a text secret in a cloud vault, with an explicit identity-challenge policy and optional expiration. | [Tool](/guides/tools/customize-tools) |
+| `create-team` | Create a self-managed team in the connected workspace. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a local or guest user in the workspace. Local users require a non-federated workspace; guest users require the guest feature. | [Tool](/guides/tools/customize-tools) |
+| `delete-collection-permanently` | Permanently delete an existing collection. | [Tool](/guides/tools/customize-tools) |
+| `delete-secret` | Delete a workspace secret by ID. The documentation does not establish permanent erasure or a supported restore operation. | [Tool](/guides/tools/customize-tools) |
+| `delete-team` | Delete a self-managed team from the workspace. Recovery and effects on resources owned by the team are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Delete a workspace user by ID. Cerby also acknowledges success when the user does not exist; recovery and owned-resource effects are not specified. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get the metadata and security settings of one account by its workspace account ID, without retrieving credentials. | [Tool](/guides/tools/customize-tools) |
+| `get-account-totp-codes` | Get the current and next TOTP login codes for one account, including their expiration instants. Codes are sensitive and time-limited. | [Tool](/guides/tools/customize-tools) |
+| `get-collection` | Retrieve a collection's identity, name, lifecycle, roles and audit information. | [Tool](/guides/tools/customize-tools) |
+| `get-integration` | Retrieve an integration by its workspace-scoped ID. | [Tool](/guides/tools/customize-tools) |
+| `get-integration-asset-user` | Retrieve a known user's access record and reported entitlements on one integration asset. | [Tool](/guides/tools/customize-tools) |
+| `get-integration-user` | Retrieve a user within an integration, including assigned entitlement details and external custom fields. | [Tool](/guides/tools/customize-tools) |
+| `get-job` | Retrieve the current status, context, and diagnostic information for an automation job. | [Tool](/guides/tools/customize-tools) |
+| `get-secret` | Retrieve a secret's plaintext content and metadata by its workspace ID. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Get a team's name, management type, workspace, and timestamps by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get one workspace user's profile, lifecycle status and any returned MFA metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-account-passwords` | Retrieve one page of plaintext password records for an account. The result contains sensitive credentials and may affect the account's password-retrieval activity metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-account-users` | List one page of users who own or have shared access to a particular account, including their account and workspace roles. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List one page of workspace accounts, optionally restricted to applications or account status. Returns account metadata, not passwords or TOTP codes. | [Tool](/guides/tools/customize-tools) |
+| `list-collection-accounts` | List one page of accounts contained in a collection, with identity and access-security metadata but no password content. | [Tool](/guides/tools/customize-tools) |
+| `list-collection-secrets` | List one page of secret metadata contained in a collection, without retrieving secret bodies. | [Tool](/guides/tools/customize-tools) |
+| `list-collection-teams` | List one page of teams with shared access to a collection. | [Tool](/guides/tools/customize-tools) |
+| `list-collection-users` | List one page of users with shared access to a collection. | [Tool](/guides/tools/customize-tools) |
+| `list-collections` | List one page of workspace collections, or immediate subcollections of a specified parent. | [Tool](/guides/tools/customize-tools) |
+| `list-integration-asset-unmatched-users` | List one page of unmatched external user permissions on an integration asset, optionally filtered by a name or email substring. | [Tool](/guides/tools/customize-tools) |
+| `list-integration-asset-users` | List one page of users with access to an integration asset, including reported entitlements and dynamic fields. | [Tool](/guides/tools/customize-tools) |
+| `list-integration-assets` | List one page of assets associated with an integration, optionally restricted to an application. | [Tool](/guides/tools/customize-tools) |
+| `list-integration-entitlements` | List the roles and permissions available for assignment in an integration. | [Tool](/guides/tools/customize-tools) |
+| `list-integration-unmatched-users` | List one page of unmatched external identities for an integration, optionally matching part of an email or name. | [Tool](/guides/tools/customize-tools) |
+| `list-integration-users` | List one page of an integration's users, assigned entitlements, and external dynamic fields. | [Tool](/guides/tools/customize-tools) |
+| `list-integrations` | List one page of integrations in the connected workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-secret-members` | List one page of users or teams with shared access to a secret, including their granted roles. | [Tool](/guides/tools/customize-tools) |
+| `list-secrets` | List one page of workspace secret metadata without retrieving secret content. | [Tool](/guides/tools/customize-tools) |
+| `list-team-accounts` | List one page of accounts owned by or shared with a team, including the team's role and sharing date. | [Tool](/guides/tools/customize-tools) |
+| `list-team-collections` | List one page of collections owned by or shared with a team. | [Tool](/guides/tools/customize-tools) |
+| `list-team-members` | List one page of a team's members with team roles and membership timestamps. | [Tool](/guides/tools/customize-tools) |
+| `list-team-secrets` | List one page of secret metadata owned by or shared with a team, without retrieving secret content. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List one page of self-managed and SCIM-managed teams in the connected workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-user-accounts` | List one page of account metadata owned by or shared with a user. | [Tool](/guides/tools/customize-tools) |
+| `list-user-collections` | List one page of collections owned by or shared with a user, including resource role and status. | [Tool](/guides/tools/customize-tools) |
+| `list-user-secrets` | List one page of secret metadata owned by or shared with a user, including status, expiry and identity-challenge requirements. | [Tool](/guides/tools/customize-tools) |
+| `list-user-teams` | List one page of teams a user belongs to, including the user's team role. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of workspace users, optionally filtering by full name or email and guest status. | [Tool](/guides/tools/customize-tools) |
+| `list-vaults` | List one page of workspace vault metadata, including encryption scheme and enabled state. | [Tool](/guides/tools/customize-tools) |
+| `remove-account-from-collection` | Remove an account's membership in a collection rather than delete the account. | [Tool](/guides/tools/customize-tools) |
+| `remove-integration-asset-unmatched-user` | Request revocation of an unmatched external user's access to one asset without cascading to the integration or other assets. | [Tool](/guides/tools/customize-tools) |
+| `remove-integration-asset-user` | Request revocation of a Cerby user's direct access to one integration asset. | [Tool](/guides/tools/customize-tools) |
+| `remove-integration-team` | Remove a team's integration access, removing its members from the external application. | [Tool](/guides/tools/customize-tools) |
+| `remove-integration-unmatched-user` | Revoke an unmatched external identity's integration permission. Cleanup of the same identity's asset-level permissions is best-effort. | [Tool](/guides/tools/customize-tools) |
+| `remove-integration-user` | Remove a Cerby user's direct integration access without deleting the workspace user. | [Tool](/guides/tools/customize-tools) |
+| `remove-member-from-team` | Remove one user's membership in a team without deleting the workspace user. | [Tool](/guides/tools/customize-tools) |
+| `remove-secret-from-collection` | Remove a secret's collection association without requesting deletion of the secret. | [Tool](/guides/tools/customize-tools) |
+| `remove-team-from-account` | Remove a team's access association with an account without deleting the account, team, or team members. Already-absent team membership is a successful removal outcome. | [Tool](/guides/tools/customize-tools) |
+| `remove-team-from-collection` | Remove a team's shared collection access without deleting the team or collection. | [Tool](/guides/tools/customize-tools) |
+| `remove-team-from-secret` | Remove a team's shared access association with a secret, without deleting the secret or team. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-account` | Remove a user's access association with an account without deleting either resource. A user who is already not a member is also treated as successfully removed; the requester cannot remove their own access. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-collection` | Remove a user's shared collection access without deleting the user or collection. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-secret` | Remove a user's shared access association with a secret, without deleting either resource. | [Tool](/guides/tools/customize-tools) |
+| `update-account` | Partially update account identity fields, metadata, application, MFA autofill, password visibility, or enabled/disabled status. Does not change the account password or MFA configuration itself. | [Tool](/guides/tools/customize-tools) |
+| `update-collection` | Change an existing collection's name without requesting changes to its contents or sharing. | [Tool](/guides/tools/customize-tools) |
+| `update-integration-asset-user-entitlements` | Request additions and removals of individual entitlements on an existing user's asset access without replacing unrelated entitlements. | [Tool](/guides/tools/customize-tools) |
+| `update-integration-user-entitlements` | Replace the external entitlement set assigned to a direct integration user, returning the created automation job. | [Tool](/guides/tools/customize-tools) |
+| `update-selected-integration-user-entitlements` | Add and/or remove selected integration user entitlements without replacing the rest of the user's permissions. | [Tool](/guides/tools/customize-tools) |
+| `update-team` | Update the name of an existing self-managed team. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially update a user's first name, last name, or workspace status. Identity-provider-managed names cannot be changed here. | [Tool](/guides/tools/customize-tools) |

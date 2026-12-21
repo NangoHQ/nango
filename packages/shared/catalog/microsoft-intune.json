@@ -116,7 +116,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-intune/syncs/sync-android-app-protection-policies/5defa2b09c827a588e352776a91ab0ba051b121590ce476511cb24eb7586e37b.cjs",
+                "ts": "templates-zero/microsoft-intune/syncs/sync-android-app-protection-policies/5defa2b09c827a588e352776a91ab0ba051b121590ce476511cb24eb7586e37b.ts"
+            }
         },
         {
             "type": "sync",
@@ -193,7 +197,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-intune/syncs/sync-detected-apps/de0b51e566f76433b10eb9ba9fe40e16ee4429750ddca0a79f83724898944cb9.cjs",
+                "ts": "templates-zero/microsoft-intune/syncs/sync-detected-apps/de0b51e566f76433b10eb9ba9fe40e16ee4429750ddca0a79f83724898944cb9.ts"
+            }
         },
         {
             "type": "sync",
@@ -248,7 +256,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-intune/syncs/sync-device-categories/bf05c524f750d04ca5e9bb504c1d177a4e63f5cd82d6a4a2ed4f5e7684b3867e.cjs",
+                "ts": "templates-zero/microsoft-intune/syncs/sync-device-categories/bf05c524f750d04ca5e9bb504c1d177a4e63f5cd82d6a4a2ed4f5e7684b3867e.ts"
+            }
         },
         {
             "type": "sync",
@@ -331,7 +343,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-intune/syncs/sync-device-compliance-policies/2d5ca68db036e0c7b53fd195af924ddfb64c8181c77c0f6bcfb86c845c275ecb.cjs",
+                "ts": "templates-zero/microsoft-intune/syncs/sync-device-compliance-policies/2d5ca68db036e0c7b53fd195af924ddfb64c8181c77c0f6bcfb86c845c275ecb.ts"
+            }
         },
         {
             "type": "sync",
@@ -414,7 +430,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-intune/syncs/sync-device-configurations/1ef7aa82a28ddc7e0a990bf793875127936e3b8c6e93e27315adcc1affdc5ce6.cjs",
+                "ts": "templates-zero/microsoft-intune/syncs/sync-device-configurations/1ef7aa82a28ddc7e0a990bf793875127936e3b8c6e93e27315adcc1affdc5ce6.ts"
+            }
         },
         {
             "type": "sync",
@@ -536,7 +556,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-intune/syncs/sync-ios-app-protection-policies/a1b2491c90012758f106f811463f3bb75f5d901d32225a0902772ca052db337b.cjs",
+                "ts": "templates-zero/microsoft-intune/syncs/sync-ios-app-protection-policies/a1b2491c90012758f106f811463f3bb75f5d901d32225a0902772ca052db337b.ts"
+            }
         },
         {
             "type": "sync",
@@ -653,7 +677,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-intune/syncs/sync-managed-app-registrations/d1945811b807aefc742a9823aa079606323dcbebd8007034df5e9f27e1abfba0.cjs",
+                "ts": "templates-zero/microsoft-intune/syncs/sync-managed-app-registrations/d1945811b807aefc742a9823aa079606323dcbebd8007034df5e9f27e1abfba0.ts"
+            }
         },
         {
             "type": "sync",
@@ -822,7 +850,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-intune/syncs/sync-managed-devices/dae5861efe5af67d0d6e2da4a06134482f5234ef61319a64157c4fa80704649a.cjs",
+                "ts": "templates-zero/microsoft-intune/syncs/sync-managed-devices/dae5861efe5af67d0d6e2da4a06134482f5234ef61319a64157c4fa80704649a.ts"
+            }
         },
         {
             "type": "sync",
@@ -891,7 +923,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-intune/syncs/sync-mobile-app-assignments/b86f326c86b298a839b93ade3592ca408815c2a436a397612cbf206b5bd230df.cjs",
+                "ts": "templates-zero/microsoft-intune/syncs/sync-mobile-app-assignments/b86f326c86b298a839b93ade3592ca408815c2a436a397612cbf206b5bd230df.ts"
+            }
         },
         {
             "type": "sync",
@@ -1013,7 +1049,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-intune/syncs/sync-mobile-apps/5888e435eed1735556a9c09302dfc564352b74bb65c30bd4c92441036f3dd823.cjs",
+                "ts": "templates-zero/microsoft-intune/syncs/sync-mobile-apps/5888e435eed1735556a9c09302dfc564352b74bb65c30bd4c92441036f3dd823.ts"
+            }
         },
         {
             "type": "sync",
@@ -1162,7 +1202,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-intune/syncs/sync-windows-autopilot-device-identities/22561237815022a7c61db5d041d7ae18a70c603da930bd5c284c6424d8793d06.cjs",
+                "ts": "templates-zero/microsoft-intune/syncs/sync-windows-autopilot-device-identities/22561237815022a7c61db5d041d7ae18a70c603da930bd5c284c6424d8793d06.ts"
+            }
         }
     ],
     "onEventScripts": {

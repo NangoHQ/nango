@@ -118,7 +118,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zorus/syncs/sync-active-unblock-requests/f75c75c4e9cc2421e7f2e4c0a81b26b0c9c83feb1ee341b4da6b920c2b344eb6.cjs",
+                "ts": "templates-zero/zorus/syncs/sync-active-unblock-requests/f75c75c4e9cc2421e7f2e4c0a81b26b0c9c83feb1ee341b4da6b920c2b344eb6.ts"
+            }
         },
         {
             "type": "sync",
@@ -247,7 +251,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zorus/syncs/sync-customers/c22a018352f1b9852ffdc24fe154e5229adda407ee327c5280b6ac86d25dac5d.cjs",
+                "ts": "templates-zero/zorus/syncs/sync-customers/c22a018352f1b9852ffdc24fe154e5229adda407ee327c5280b6ac86d25dac5d.ts"
+            }
         },
         {
             "type": "sync",
@@ -421,7 +429,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zorus/syncs/sync-endpoints/6ee3084ad3ee1de5b0d4495c77006521ec7f7f0e97a1245013e27d8f81991549.cjs",
+                "ts": "templates-zero/zorus/syncs/sync-endpoints/6ee3084ad3ee1de5b0d4495c77006521ec7f7f0e97a1245013e27d8f81991549.ts"
+            }
         },
         {
             "type": "sync",
@@ -498,7 +510,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zorus/syncs/sync-groups/21c307447274f8626862f6b70bda22de1d1cad7a2733db3e0dd6f8cb7ae09a55.cjs",
+                "ts": "templates-zero/zorus/syncs/sync-groups/21c307447274f8626862f6b70bda22de1d1cad7a2733db3e0dd6f8cb7ae09a55.ts"
+            }
         },
         {
             "type": "sync",
@@ -580,7 +596,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zorus/syncs/sync-policies/393fbb5e616569e818329442ac9955d241925d3a48b75816cd073a71bdc100f0.cjs",
+                "ts": "templates-zero/zorus/syncs/sync-policies/393fbb5e616569e818329442ac9955d241925d3a48b75816cd073a71bdc100f0.ts"
+            }
         }
     ],
     "onEventScripts": {

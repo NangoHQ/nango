@@ -7785,7 +7785,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-bigin/syncs/accounts/a4010897870c806b34247d9a1e6bfdc01cbd1920b580329b1bcbab6f4836a6f4.cjs",
+                "ts": "templates-zero/zoho-bigin/syncs/accounts/a4010897870c806b34247d9a1e6bfdc01cbd1920b580329b1bcbab6f4836a6f4.ts"
+            }
         },
         {
             "type": "sync",
@@ -8009,7 +8013,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-bigin/syncs/contacts/11b485880040dd112e90dcf5c03efbf155ac9ff445657e337d31e1d14ba3ac85.cjs",
+                "ts": "templates-zero/zoho-bigin/syncs/contacts/11b485880040dd112e90dcf5c03efbf155ac9ff445657e337d31e1d14ba3ac85.ts"
+            }
         },
         {
             "type": "sync",
@@ -8379,7 +8387,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-bigin/syncs/products/29a2edaf6d706e3323fa319a3f174782ff4aae8e61e86cd7ffdf26e7e352e0eb.cjs",
+                "ts": "templates-zero/zoho-bigin/syncs/products/29a2edaf6d706e3323fa319a3f174782ff4aae8e61e86cd7ffdf26e7e352e0eb.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -9,7 +9,11 @@ import { asyncWrapperWithEnvironment } from '../../../utils/asyncWrapper.js';
 import type { ConnectUISettings, PutConnectUISettings } from '@nangohq/types';
 
 const colorPaletteSchema = z.strictObject({
-    primary: z.string()
+    primary: z
+        .string()
+        .trim()
+        .optional()
+        .transform((value) => value || undefined)
 });
 
 const bodyValidation = z.strictObject({

@@ -1,3 +1,56 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-backbox-listings` | Sync Backbox listings. Make the merchant's listing-level Backbox observations available, including stock, prices, product condition and winning indicators. The source overview endpoint is being deprecated. | [Sync](/guides/syncs/sync-functions) |
+| `sync-buyback-listings` | Make BuyBack listings available with their product UUIDs, market prices, grade codes, seller SKUs and online markets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-buyback-order-messages` | Make BuyBack order conversation messages available with their order reference, text, author, creation instant and attachment links. | [Sync](/guides/syncs/sync-functions) |
+| `sync-buyback-orders` | Make the merchant's BuyBack orders available with lifecycle dates, device and customer information, return addresses, offer prices, reasons and shipping references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-care-folders` | Maintain seller care-folder summaries with claim and orderline references, lifecycle state, and activity instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-categories` | Make market category identities, names, hierarchy references and product attribute requirements available as category records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-deliveries` | Make BackShip delivery records available with tracking, shipping labels, invoiced amounts and pickup booking information. Requires a BackShip subscription. | [Sync](/guides/syncs/sync-functions) |
+| `sync-listings` | Maintain seller listing records with stock, pricing, publication code, warranty, grade and listing-level shipping options. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Maintain merchant order records and their orderline identities, financial amounts, shipment references and lifecycle states from the orders collection, which excludes new and unpaid orders. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-returns` | Make BackShip product-return shipments available with order references, tracking, labels and invoiced amounts. Requires a BackShip subscription. | [Sync](/guides/syncs/sync-functions) |
+| `batch-upsert-listings` | Submit up to 1000 seller-SKU-matched listings, including optional new-product attributes, as one asynchronous catalog ingestion task. | [Tool](/guides/tools/customize-tools) |
+| `cancel-orderline` | Cancel a paid orderline; Back Market states that cancellation refunds the customer for that orderline. | [Tool](/guides/tools/customize-tools) |
+| `create-buyback-counteroffer` | Submit a counteroffer on an owned BuyBack order with an exact price, eligible reason IDs, optional explanation and supporting files. Requires the owning refurbisher. | [Tool](/guides/tools/customize-tools) |
+| `create-care-folder-item-transfer` | Register shipment of an after-sales item back to the customer using carrier and tracking information. | [Tool](/guides/tools/customize-tools) |
+| `create-care-folder-problem` | Declare an after-sales problem on a supported care folder, including required evidence files. | [Tool](/guides/tools/customize-tools) |
+| `create-orderline-lifecycle-refund` | Refund an accepted or shipped orderline in full through its lifecycle transition, optionally recording a reason and a customer message for post-shipping refunds. | [Tool](/guides/tools/customize-tools) |
+| `create-orderline-refund` | Create a full refund for a paid or accepted orderline, or a specified partial/full amount for a shipped orderline. | [Tool](/guides/tools/customize-tools) |
+| `disable-buyback-listing` | Take an existing BuyBack listing offline in selected markets by setting their prices to zero, preserving listing identity and other market prices. | [Tool](/guides/tools/customize-tools) |
+| `get-buyback-listing` | Get a BuyBack listing's prices, grade, seller SKU and online markets by its public UUID. | [Tool](/guides/tools/customize-tools) |
+| `get-buyback-order` | Get a BuyBack order's lifecycle, device, customer, return address, offer prices, reasons and shipping references. | [Tool](/guides/tools/customize-tools) |
+| `get-care-folder` | Get a care folder's claims, conversation, customer details, return labels, and order references. | [Tool](/guides/tools/customize-tools) |
+| `get-delivery` | Get one BackShip delivery's tracking, label, invoicing and pickup details. Requires a BackShip subscription. | [Tool](/guides/tools/customize-tools) |
+| `get-listing` | Get one seller listing by known listing ID or SKU. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Get one order with customer addresses, payment and shipment information, and orderlines. | [Tool](/guides/tools/customize-tools) |
+| `get-product-return` | Get one BackShip product-return shipment's label, tracking and invoicing details. Requires a BackShip subscription. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get the current status and processing report of a product/listing ingestion task. | [Tool](/guides/tools/customize-tools) |
+| `list-backbox-competitors` | List the online listing-and-market competitors associated with a listing's Backbox, including winning status and pricing targets. | [Tool](/guides/tools/customize-tools) |
+| `list-backbox-listings` | Browse one page of the merchant's listing-level Backbox prices, stock, condition and winning indicators. This older overview endpoint is being deprecated. | [Tool](/guides/tools/customize-tools) |
+| `list-buyback-competitors` | Inspect the BuyBack Backbox competition for a listing, including market, current offer, winning state and target winning price. | [Tool](/guides/tools/customize-tools) |
+| `list-buyback-counteroffer-reasons` | List eligible counteroffer reasons grouped by category for a BuyBack order. Requires the owning refurbisher. | [Tool](/guides/tools/customize-tools) |
+| `list-buyback-listings` | Browse one page of BuyBack listings, optionally restricted to a product UUID, including market prices and online markets. | [Tool](/guides/tools/customize-tools) |
+| `list-buyback-order-messages` | Read one page of a BuyBack order's conversation, including author, text, creation time and attachment URLs. Requires the owning refurbisher. | [Tool](/guides/tools/customize-tools) |
+| `list-buyback-orders` | List one page of BuyBack orders using lifecycle filters, or select the refurbisher's orders pending a reply. | [Tool](/guides/tools/customize-tools) |
+| `list-buyback-suspension-reasons` | List the reasons a merchant can use to suspend BuyBack orders. | [Tool](/guides/tools/customize-tools) |
+| `list-care-folders` | Browse the seller's care folders, optionally restricted by lifecycle state or orderline. | [Tool](/guides/tools/customize-tools) |
+| `list-categories` | Get the market's complete category tree and product-attribute requirements as one provider response. | [Tool](/guides/tools/customize-tools) |
+| `list-deliveries` | List one page of BackShip deliveries with tracking, labels, pickup information and optional order, date and scan filters. Requires a BackShip subscription. | [Tool](/guides/tools/customize-tools) |
+| `list-listings` | Browse one page of seller listings with stock and publication filters. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | Browse one page of merchant orders and their orderlines for fulfillment; the documented collection excludes new and unpaid orders. | [Tool](/guides/tools/customize-tools) |
+| `list-product-returns` | List one page of BackShip product-return shipments with labels, tracking and optional order, date and scan filters. Requires a BackShip subscription. | [Tool](/guides/tools/customize-tools) |
+| `reply-care-folder` | Post a seller reply with optional files to an existing after-sales conversation. Posting to a closed folder reopens it. | [Tool](/guides/tools/customize-tools) |
+| `send-buyback-order-message` | Post a new message or reply in an existing BuyBack order's conversation, optionally attaching supporting photos. Requires the owning refurbisher. | [Tool](/guides/tools/customize-tools) |
+| `update-buyback-listing` | Update selected market prices on an existing BuyBack listing. Setting a market's price to zero takes the listing offline there; only prices can be updated. | [Tool](/guides/tools/customize-tools) |
+| `update-buyback-order-suspension` | Put a BuyBack order on hold using suspension-reason IDs. Requires the owning refurbisher. | [Tool](/guides/tools/customize-tools) |
+| `update-buyback-order-validation` | Validate an owned BuyBack order by setting its lifecycle state to VALIDATED. Requires the owning merchant. | [Tool](/guides/tools/customize-tools) |
+| `update-care-folder-note` | Create or replace the complete note on a care folder, or clear it with null. | [Tool](/guides/tools/customize-tools) |
+| `update-listing` | Immediately modify selected listing stock, price, comment, warranty and shipping-option fields without replacing omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-order-shipment` | Declare an order's single package shipped, applying shipment state and tracking details to all orderlines. | [Tool](/guides/tools/customize-tools) |
+| `update-orderline-acceptance` | Accept a paid orderline so it can be prepared for shipment; the order's aggregate state is managed by Back Market. | [Tool](/guides/tools/customize-tools) |
+| `update-orderline-identifiers` | Register an orderline's IMEI and/or product serial number. Registered values cannot subsequently be corrected. | [Tool](/guides/tools/customize-tools) |
+| `upload-order-invoice` | Upload the customer's invoice document for an order; an existing invoice may be replaced by the provider. | [Tool](/guides/tools/customize-tools) |
+| `upsert-listing` | Submit one seller-SKU-matched listing for asynchronous creation or update, optionally with product-creation attributes. | [Tool](/guides/tools/customize-tools) |

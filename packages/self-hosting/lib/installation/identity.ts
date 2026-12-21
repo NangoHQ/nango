@@ -7,6 +7,8 @@ import { mintInstallationToken } from './token.js';
 import type { License } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 
+export const managedVersion = (): string | null => envs.NANGO_MANAGED_VERSION || null;
+
 /** The license of this installation, checked against the key this build trusts. */
 export async function installationLicense(): Promise<Result<License>> {
     if (!envs.NANGO_LICENSE) {

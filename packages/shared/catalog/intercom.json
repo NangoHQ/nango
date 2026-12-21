@@ -4575,7 +4575,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/intercom/syncs/admins/7b3842e4de2192e6d1b84b5c302c6185bef53c223021026e778522f602f9fe5e.cjs",
+                "ts": "templates-zero/intercom/syncs/admins/7b3842e4de2192e6d1b84b5c302c6185bef53c223021026e778522f602f9fe5e.ts"
+            }
         },
         {
             "type": "sync",
@@ -4728,7 +4732,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/intercom/syncs/articles/306827852211626bd331ca172dead9cddda20386019d843e8b5d219c9cf65051.cjs",
+                "ts": "templates-zero/intercom/syncs/articles/306827852211626bd331ca172dead9cddda20386019d843e8b5d219c9cf65051.ts"
+            }
         },
         {
             "type": "sync",
@@ -4808,7 +4816,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/intercom/syncs/companies/b37501720d3054bf2fb95ad69c70a8c4d762cd4cc37d04886b7c67dd8142f9d8.cjs",
+                "ts": "templates-zero/intercom/syncs/companies/b37501720d3054bf2fb95ad69c70a8c4d762cd4cc37d04886b7c67dd8142f9d8.ts"
+            }
         },
         {
             "type": "sync",
@@ -4895,7 +4907,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/intercom/syncs/contacts/9607c0ea2b7a9cab42bd5c5d856e6e66910a15ca59a43e0b8aa9c0d24778d8ab.cjs",
+                "ts": "templates-zero/intercom/syncs/contacts/9607c0ea2b7a9cab42bd5c5d856e6e66910a15ca59a43e0b8aa9c0d24778d8ab.ts"
+            }
         },
         {
             "type": "sync",
@@ -4963,7 +4979,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/intercom/syncs/conversation-parts/55c79040dc42f4c0b754edf42b814b644764734ea2238aaa70f4e98495f03681.cjs",
+                "ts": "templates-zero/intercom/syncs/conversation-parts/55c79040dc42f4c0b754edf42b814b644764734ea2238aaa70f4e98495f03681.ts"
+            }
         },
         {
             "type": "sync",
@@ -5225,7 +5245,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/intercom/syncs/conversations/82ca9c9f036eafeb2f5431274cffb5c02275cee06a529c5222ab1bc99019260c.cjs",
+                "ts": "templates-zero/intercom/syncs/conversations/82ca9c9f036eafeb2f5431274cffb5c02275cee06a529c5222ab1bc99019260c.ts"
+            }
         },
         {
             "type": "sync",
@@ -5287,7 +5311,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/intercom/syncs/help-center-collections/9ecc1cba2765bf908845dc9c9b219193ae190679352d98df0cacb00c31a951ac.cjs",
+                "ts": "templates-zero/intercom/syncs/help-center-collections/9ecc1cba2765bf908845dc9c9b219193ae190679352d98df0cacb00c31a951ac.ts"
+            }
         },
         {
             "type": "sync",
@@ -5350,7 +5378,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/intercom/syncs/segments/4ca97b881d8ce4f8702829379865e4f38b79dbaf5a67af7ed49e2644d341c8df.cjs",
+                "ts": "templates-zero/intercom/syncs/segments/4ca97b881d8ce4f8702829379865e4f38b79dbaf5a67af7ed49e2644d341c8df.ts"
+            }
         },
         {
             "type": "sync",
@@ -5408,7 +5440,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/intercom/syncs/tags/988c899e46c8a8bf7e9a29a3be71a7812016a20b08e3450998a764b5be5d074b.cjs",
+                "ts": "templates-zero/intercom/syncs/tags/988c899e46c8a8bf7e9a29a3be71a7812016a20b08e3450998a764b5be5d074b.ts"
+            }
         }
     ],
     "onEventScripts": {

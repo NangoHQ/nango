@@ -1,3 +1,29 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-groups` | Miro user groups with their display names and member references. This dataset models user groups, not legacy SCIM teams. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Organization member records, including activity, license, roles, profile, enterprise attributes, and user group references. Guests are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `add-admin-role-to-user` | Assign a named organization administrative role, including a custom role, to a member. | [Tool](/guides/tools/customize-tools) |
+| `add-member-to-group` | Add one user to a Miro user group, including Miro's reactivation, licensing, and role-conversion effects. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-members-to-group` | Add up to 100 users to one Miro user group in one native request, with Miro's documented member-provisioning effects. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-members-from-group` | Remove up to 100 user group membership associations in one native request, without removing the users from teams or the organization. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a uniquely named Miro user group, optionally adding initial members with Miro's licensing and reactivation effects. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Provision a user in the organization and default team, with optional license, access roles, profile, and enterprise attributes. | [Tool](/guides/tools/customize-tools) |
+| `deactivate-user` | Deactivate an organization member without requesting deletion or board-ownership transfer. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Delete a Miro user group and its membership associations without deleting its member users. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Delete a member from the organization and trigger Miro's documented board-ownership transfer. This is not global account deletion. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get a Miro user group and its member references. | [Tool](/guides/tools/customize-tools) |
+| `get-resource-type` | Get the schema and extension metadata for a supported SCIM resource type. | [Tool](/guides/tools/customize-tools) |
+| `get-schema` | Get a supported SCIM schema and its recursive attribute definitions. | [Tool](/guides/tools/customize-tools) |
+| `get-service-provider-config` | Inspect supported SCIM operations, advertised limits, and authentication schemes. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get an organization member's profile, license, roles, group references, and enterprise attributes. Guests are not returned. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of Miro user groups, including member references, with optional filtering and sorting. | [Tool](/guides/tools/customize-tools) |
+| `list-resource-types` | List the SCIM resource types and their schemas supported by the connected service. | [Tool](/guides/tools/customize-tools) |
+| `list-schemas` | List supported user, group, and enterprise-user schema definitions. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of organization members, optionally filtered and sorted. Guests are excluded. | [Tool](/guides/tools/customize-tools) |
+| `reactivate-user` | Reactivate a deactivated organization member, subject to organization domain restrictions. | [Tool](/guides/tools/customize-tools) |
+| `remove-admin-role-from-user` | Remove a named administrative-role association from an organization member. | [Tool](/guides/tools/customize-tools) |
+| `remove-member-from-group` | Remove one user's association with a Miro user group without removing team or organization membership. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Partially update a user group's name or replace its complete membership set. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially modify an organization member's profile, login, license, primary role, or enterprise attributes. License downgrades and guest updates are not supported. | [Tool](/guides/tools/customize-tools) |

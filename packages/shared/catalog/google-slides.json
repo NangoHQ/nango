@@ -4741,7 +4741,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/google-slides/syncs/presentation-slides-by-id/5f5e7a785b38ed448b22c8d4ef97a87d9094945d63ac047e4eb481eb9b7b61d2.cjs",
+                "ts": "templates-zero/google-slides/syncs/presentation-slides-by-id/5f5e7a785b38ed448b22c8d4ef97a87d9094945d63ac047e4eb481eb9b7b61d2.ts"
+            }
         }
     ],
     "onEventScripts": {

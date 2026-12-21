@@ -1,3 +1,21 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-lead-lists` | Sync lead lists: maintain account lead-list metadata, including lifecycle status, selection criteria, credit costs, row-count dimensions and available export links. Records describe lead lists, not the websites in their exported files. | [Sync](/guides/syncs/sync-functions) |
+| `sync-suppression-lists` | Maintain account suppression-list metadata, including validation states, immutable snapshot sizes, domain counts and retirement information. Uploaded domain content is not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `batch-get-website-intelligence` | Look up technologies and optional traffic/spend signals for up to ten websites in one native request, returning per-website complete, pending or failed results. | [Tool](/guides/tools/customize-tools) |
+| `batch-list-subdomains` | Get one native discovery page for up to ten domains, preserving each domain's separate continuation. | [Tool](/guides/tools/customize-tools) |
+| `create-lead-list` | Start calculating a lead list using technology, geography, business, verification-age, and exclusion criteria. Return its ID without waiting for calculation or purchasing the result. | [Tool](/guides/tools/customize-tools) |
+| `create-suppression-list` | Create an immutable domain suppression list from domains or website URLs. Return the reusable ID after upload without waiting for asynchronous validation. | [Tool](/guides/tools/customize-tools) |
+| `delete-lead-list` | Delete an account lead list. No restore operation is available in this integration. | [Tool](/guides/tools/customize-tools) |
+| `finalize-lead-list` | Spend the specified credits to finalize a Ready lead list and obtain its export link when available. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-balance` | Get the current credit balance for the connected account. | [Tool](/guides/tools/customize-tools) |
+| `get-lead-list` | Get one lead list's status, criteria, estimated credits, counts, and available sample or export links. | [Tool](/guides/tools/customize-tools) |
+| `get-suppression-list` | Get a suppression list's validation state, lifecycle metadata, validated size and domain count. | [Tool](/guides/tools/customize-tools) |
+| `get-website-intelligence` | Get detected technologies and optional traffic/spend signals for one website, or return a pending crawl state without waiting for the crawl. | [Tool](/guides/tools/customize-tools) |
+| `list-lead-lists` | List the connected account's lead lists and their calculation or completion status. | [Tool](/guides/tools/customize-tools) |
+| `list-subdomains` | List one page of website-serving subdomains discovered for a domain. | [Tool](/guides/tools/customize-tools) |
+| `list-suppression-lists` | List one page of account suppression lists together with storage allocation and actionable capacity limits. | [Tool](/guides/tools/customize-tools) |
+| `retire-suppression-list` | Prevent a suppression ID from being used for new lead lists and schedule unreferenced snapshot data for deletion. | [Tool](/guides/tools/customize-tools) |
+| `verify-email-address` | Check an email address and return the provider's reachability assessment and individual verification signals. | [Tool](/guides/tools/customize-tools) |

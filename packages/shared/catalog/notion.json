@@ -5931,7 +5931,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/notion/syncs/content-metadata/d2a2103d8c458a04b03c939008809f0a070794102df413686661271bc5882ff3.cjs",
+                "ts": "templates-zero/notion/syncs/content-metadata/d2a2103d8c458a04b03c939008809f0a070794102df413686661271bc5882ff3.ts"
+            }
         },
         {
             "type": "sync",
@@ -6011,7 +6015,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/notion/syncs/data-source-entries/f27b8d7ccc1455b47b46601949f36c53cb8cf91cb224efabd92ccf5c1f83b2d2.cjs",
+                "ts": "templates-zero/notion/syncs/data-source-entries/f27b8d7ccc1455b47b46601949f36c53cb8cf91cb224efabd92ccf5c1f83b2d2.ts"
+            }
         },
         {
             "type": "sync",
@@ -6069,7 +6077,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/notion/syncs/data-source-templates/99a6b9e1649609101400b901e29d3d65e5fac567a106e32643131a1ff51967e2.cjs",
+                "ts": "templates-zero/notion/syncs/data-source-templates/99a6b9e1649609101400b901e29d3d65e5fac567a106e32643131a1ff51967e2.ts"
+            }
         },
         {
             "type": "sync",
@@ -6156,7 +6168,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/notion/syncs/data-sources/9d80b1b1af0dfae38942a9c3922bf4643c70f08320b63211b5d1d5c08a2b7d50.cjs",
+                "ts": "templates-zero/notion/syncs/data-sources/9d80b1b1af0dfae38942a9c3922bf4643c70f08320b63211b5d1d5c08a2b7d50.ts"
+            }
         },
         {
             "type": "sync",
@@ -6214,7 +6230,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/notion/syncs/users/286200f26a80c2f70a791106625d786813c22c381c384e49759be9b9b11cf000.cjs",
+                "ts": "templates-zero/notion/syncs/users/286200f26a80c2f70a791106625d786813c22c381c384e49759be9b9b11cf000.ts"
+            }
         }
     ],
     "onEventScripts": {

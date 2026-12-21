@@ -1,3 +1,88 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-assignments` | Make assignment properties, workflow states, schedules, issuing users and messages available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-documents` | Make document metadata, original XML, translation languages, taxonomy associations and custom attributes available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-forks` | Make document-structure fork identities, placement, depth and represented-document references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make group identities, descriptions, assignment/access roles and included member users available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-images` | Make image identities, ownership metadata, creation times, descriptions and provider download URLs available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-imports` | Make recent content import job records available with their initiating user, status and progress. This is not a complete historical import archive. | [Sync](/guides/syncs/sync-functions) |
+| `sync-productions` | Make recent publishing production records available, including progress, output locations and job times; not a complete historical archive. | [Sync](/guides/syncs/sync-functions) |
+| `sync-publish-settings` | Make saved publish setting records available with resource references, sharing flags and creation/modification times. | [Sync](/guides/syncs/sync-functions) |
+| `sync-taxonomies` | Make taxonomy records and their parent relationships available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-translation-exports` | Make recent translation export job records available with aggregate status, progress message and package location. | [Sync](/guides/syncs/sync-functions) |
+| `sync-translation-imports` | Make recent translation import job records available with aggregate state, progress message and package location. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make the Paligo user directory available with account names, display names, email addresses and user types. | [Sync](/guides/syncs/sync-functions) |
+| `sync-variable-sets` | Sync variable sets. Replicate Paligo variable-set identifiers and titles. The connection must use a Paligo administrator. | [Sync](/guides/syncs/sync-functions) |
+| `sync-variable-values` | Make variable-value content and its variable, variant, and set references available as replicated records using administrator authority. | [Sync](/guides/syncs/sync-functions) |
+| `sync-variable-variants` | Make variable variants and their parent-set references available as replicated records using an administrator-backed connection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-variables` | Make variable definitions, content categories, and parent-set references available as replicated records using an administrator-backed connection. | [Sync](/guides/syncs/sync-functions) |
+| `batch-export-translations` | Start one XLIFF translation export job for 2–20 documents and selected target languages. Returns aggregate job metadata, not per-document success. | [Tool](/guides/tools/customize-tools) |
+| `batch-import-translations` | Start one translation import job from an XLIFF file for 2–20 documents. Returns aggregate job metadata rather than individual document outcomes. | [Tool](/guides/tools/customize-tools) |
+| `cancel-production` | Prevent a pending production from starting or abort a running production. Completed, failed and already cancelled productions cannot be cancelled. | [Tool](/guides/tools/customize-tools) |
+| `create-assignment` | Create a contribution, review, translation, or translation-review assignment for a document and at least one user or group. | [Tool](/guides/tools/customize-tools) |
+| `create-document` | Create a document component or publication from XML, with an optional parent folder and custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `create-folder` | Create a folder inside a specified parent or root Documents. | [Tool](/guides/tools/customize-tools) |
+| `create-fork` | Create a representation of an existing document inside a parent fork or root document structure. | [Tool](/guides/tools/customize-tools) |
+| `create-production` | Start publishing using a saved publish setting and return the new production job without waiting for publication. | [Tool](/guides/tools/customize-tools) |
+| `create-taxonomy` | Create a taxonomy with a title and optional parent and color code. | [Tool](/guides/tools/customize-tools) |
+| `create-variable` | Create a text, XML, translation, or image variable in a variable set using administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `create-variable-set` | Create a named variable set using an administrator-backed connection. | [Tool](/guides/tools/customize-tools) |
+| `create-variable-variant` | Create a named variable variant in a variable set with administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `delete-assignment` | Delete an assignment. Recovery or restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-document` | Delete a document resource. The documentation does not establish whether it can be restored. | [Tool](/guides/tools/customize-tools) |
+| `delete-fork` | Delete a component representation from a document structure. Restoration and descendant handling are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-taxonomy` | Delete a taxonomy, optionally including its sub-taxonomies. Recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-variable` | Delete a variable definition with administrator authority. Recoverability and effects on associated values are undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-variable-set` | Delete an existing variable set with administrator authority. Recovery and effects on contained records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-variable-variant` | Delete a variable variant with administrator authority. Effects on values and recoverability are not documented. | [Tool](/guides/tools/customize-tools) |
+| `download-image` | Download the exact bytes of one selected image file, up to a local 10 MiB transfer bound. | [Tool](/guides/tools/customize-tools) |
+| `download-output` | Download the original archive generated by a completed production. | [Tool](/guides/tools/customize-tools) |
+| `export-translations` | Start a translation export for one document and selected target languages, returning the export job rather than waiting for the package. | [Tool](/guides/tools/customize-tools) |
+| `get-assignment` | Get the properties, schedule, workflow state and message of one assignment. | [Tool](/guides/tools/customize-tools) |
+| `get-document` | Get a document's properties and original XML content. | [Tool](/guides/tools/customize-tools) |
+| `get-fork` | Get a fork's structural properties and represented-document reference. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get a group's properties, assignment/access roles and member users. | [Tool](/guides/tools/customize-tools) |
+| `get-image` | Get image metadata and a provider download URL for an optional size and variant. | [Tool](/guides/tools/customize-tools) |
+| `get-import` | Get the status and progress of a content import job. | [Tool](/guides/tools/customize-tools) |
+| `get-production` | Get a publishing production's current state, progress, output location and log location. | [Tool](/guides/tools/customize-tools) |
+| `get-publish-setting` | Get the properties of a saved publish setting. | [Tool](/guides/tools/customize-tools) |
+| `get-taxonomy` | Get a taxonomy's title, color code and parent reference. | [Tool](/guides/tools/customize-tools) |
+| `get-translation-export` | Get a translation export job's current state and package location. | [Tool](/guides/tools/customize-tools) |
+| `get-translation-import` | Get a translation import job's current state, message and package location. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a Paligo user's account name, display name, email and user type. | [Tool](/guides/tools/customize-tools) |
+| `get-variable` | Get a variable's definition and parent set using an administrator-backed connection. | [Tool](/guides/tools/customize-tools) |
+| `get-variable-set` | Get one variable set's properties by ID using an administrator-backed connection. | [Tool](/guides/tools/customize-tools) |
+| `get-variable-value` | Get a variable value's content and variable, variant, and set references using administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `get-variable-variant` | Get one variable variant's title and parent set using administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `import-content` | Start importing an existing content archive into Paligo and return its job, without waiting for the import to finish. | [Tool](/guides/tools/customize-tools) |
+| `import-translations` | Start importing a PO or XLIFF translation file into one document, returning the translation import job without awaiting completion. | [Tool](/guides/tools/customize-tools) |
+| `list-assignments` | List one page of assignments, optionally filtered by workflow state, language, type, issuer, or assignee. | [Tool](/guides/tools/customize-tools) |
+| `list-documents` | List one page of document metadata in a folder, with optional name, ownership, checkout and time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-folders` | List one page of folders within a parent folder, defaulting to root Documents. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of groups and their included users, optionally limited to assignment or access groups. | [Tool](/guides/tools/customize-tools) |
+| `list-images` | List one page of image metadata in a folder, optionally filtered by name and selected size or variant. | [Tool](/guides/tools/customize-tools) |
+| `list-imports` | List one page of recent content import jobs, optionally restricted by initiating user and status. | [Tool](/guides/tools/customize-tools) |
+| `list-productions` | List one page of recent publishing production jobs. | [Tool](/guides/tools/customize-tools) |
+| `list-publish-settings` | List one page of saved publish settings, optionally filtered by format and resource. | [Tool](/guides/tools/customize-tools) |
+| `list-taxonomies` | List one page of taxonomies at the root level or under a selected parent, with optional title and color filters. | [Tool](/guides/tools/customize-tools) |
+| `list-translation-exports` | List one page of recent translation export jobs. | [Tool](/guides/tools/customize-tools) |
+| `list-translation-imports` | List one page of recent translation import jobs. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of Paligo users, optionally restricted by user type. | [Tool](/guides/tools/customize-tools) |
+| `list-variable-sets` | List one page of variable sets available through an administrator-backed connection. | [Tool](/guides/tools/customize-tools) |
+| `list-variable-values` | List one page of variable values, optionally filtered by set, variable, and variant, using administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `list-variable-variants` | List one page of variable variants, optionally within a variable set, using an administrator-backed connection. | [Tool](/guides/tools/customize-tools) |
+| `list-variables` | List one page of variable definitions, optionally within a variable set, using administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `search-documents` | Find documents using beta value, language, XML-element or date comparisons, returning one page of matching document records. | [Tool](/guides/tools/customize-tools) |
+| `search-forks` | Find publication-structure forks using Paligo's beta comparison search, returning one page of matching fork records. | [Tool](/guides/tools/customize-tools) |
+| `search-taxonomies` | Find taxonomies using Paligo's beta comparison search, returning one page of matching records. | [Tool](/guides/tools/customize-tools) |
+| `update-assignment` | Partially update an assignment's assignees, document, language, status, message or schedule. | [Tool](/guides/tools/customize-tools) |
+| `update-document` | Partially update document XML, name, release state, taxonomy associations or custom attributes, optionally forcing checkout. | [Tool](/guides/tools/customize-tools) |
+| `update-image` | Update an existing image file or its supplied variant, size and PDF-trimming options using a single multipart request. | [Tool](/guides/tools/customize-tools) |
+| `update-taxonomy` | Partially modify a taxonomy's title, color or parent while preserving omitted properties. | [Tool](/guides/tools/customize-tools) |
+| `update-variable` | Partially update a variable's title, type, or parent variable set using administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `update-variable-set` | Update the title of an existing variable set using administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `update-variable-value` | Replace an existing variable value's content with text/XML, an image reference, or a complete translation array using administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `update-variable-variant` | Replace a variable variant's title using administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `upload-image` | Upload a new image file, with optional variant, rendition size, PDF trimming and parent folder, up to 10 MiB. | [Tool](/guides/tools/customize-tools) |

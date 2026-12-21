@@ -1,0 +1,50 @@
+---
+title: 'Mux - How do I link my account?'
+sidebarTitle: 'Mux'
+---
+
+## Overview
+
+To authenticate with Mux, you need an access token, made of:
+
+1. **Token ID** - Entered as the **Access Token ID**.
+2. **Secret Key** - Entered as the **Access Token secret**.
+
+This guide will show you how to create one in the Mux dashboard.
+
+### Prerequisites
+
+- A Mux account. You can [sign up](https://dashboard.mux.com/signup) for free.
+- The admin role on your Mux organization: only admins can open the access token settings.
+
+### Step 1: Create an access token
+
+1. Log in to the [Mux dashboard](https://dashboard.mux.com) and select the environment you want to connect in the switcher at the top. Access tokens are scoped to an environment: a development token cannot be used in requests to production.
+2. Open **Settings** -> [Access Tokens](https://dashboard.mux.com/settings/access-tokens) and click **Create token**.
+
+<img src="/api-integrations/mux/access_tokens_page.png" alt="Access Tokens page in the Mux dashboard settings with the Create token button"/>
+
+3. Enter a **Name** (for example, `nango`) and keep **Priority** set to **High**.
+4. Under **Permissions**, select **Mux Video**. **Read** is always included; add **Write** if you create or modify resources, and select **Mux Robots**, **Mux Data** or **System** if your integration uses them.
+5. Click **Save**.
+
+<img src="/api-integrations/mux/create_access_token_dialog.png" alt="Create access token dialog in Mux with a name, High priority and the Mux Video permission selected"/>
+
+### Step 2: Copy the Token ID and Secret Key
+
+In the **Save token** dialog, copy the **Token ID** and the **Secret Key**, then click **Done**.
+
+<Tip>Mux only stores a hash of the secret and cannot show it again. Store the Secret Key before you close the dialog.</Tip>
+
+<img src="/api-integrations/mux/save_token.png" alt="Save token dialog in Mux showing the Token ID and Secret Key fields with copy buttons"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Mux.
+2. Enter the **Token ID** in the **Access Token ID** field.
+3. Enter the **Secret Key** in the **Access Token secret** field.
+4. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/mux/form.png" alt="Mux connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Mux.

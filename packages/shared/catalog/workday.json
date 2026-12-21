@@ -839,7 +839,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/workday/syncs/employees/fa83ec7cbe25e4b2512886e1be187a413ec257c7addc27077beb976e7c4b6a56.cjs",
+                "ts": "templates-zero/workday/syncs/employees/fa83ec7cbe25e4b2512886e1be187a413ec257c7addc27077beb976e7c4b6a56.ts"
+            }
         },
         {
             "type": "sync",
@@ -905,7 +909,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/workday/syncs/groups/343cb5b93b3454ba6be181d24d4cbbd0598a7b59ea8b6be139a49bc5bd616988.cjs",
+                "ts": "templates-zero/workday/syncs/groups/343cb5b93b3454ba6be181d24d4cbbd0598a7b59ea8b6be139a49bc5bd616988.ts"
+            }
         },
         {
             "type": "sync",
@@ -976,7 +984,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/workday/syncs/job-profiles/c249fee283a0416e995dc1cdff5d535145989750e035598d91d9cdd58bb008d7.cjs",
+                "ts": "templates-zero/workday/syncs/job-profiles/c249fee283a0416e995dc1cdff5d535145989750e035598d91d9cdd58bb008d7.ts"
+            }
         },
         {
             "type": "sync",
@@ -1037,7 +1049,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/workday/syncs/locations/df74a794d366975342b327b554ed658a0904ccc2377d825402060a5f73bc05cf.cjs",
+                "ts": "templates-zero/workday/syncs/locations/df74a794d366975342b327b554ed658a0904ccc2377d825402060a5f73bc05cf.ts"
+            }
         },
         {
             "type": "sync",
@@ -1102,7 +1118,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/workday/syncs/organizations/3347fabf579071fe2e78070d3e0c586f8c81458f6b72a744c1eaf08085fc74ef.cjs",
+                "ts": "templates-zero/workday/syncs/organizations/3347fabf579071fe2e78070d3e0c586f8c81458f6b72a744c1eaf08085fc74ef.ts"
+            }
         },
         {
             "type": "sync",
@@ -1213,7 +1233,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/workday/syncs/positions/12b31de57d1b2b465cbd58d223238e47f45e886c237db2cded600116e861e18d.cjs",
+                "ts": "templates-zero/workday/syncs/positions/12b31de57d1b2b465cbd58d223238e47f45e886c237db2cded600116e861e18d.ts"
+            }
         },
         {
             "type": "sync",
@@ -1322,7 +1346,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/workday/syncs/workers/b1ddc0bedddab6a7f1f52e0ae09f7304e541e75f11a8ff55c552367fb685b573.cjs",
+                "ts": "templates-zero/workday/syncs/workers/b1ddc0bedddab6a7f1f52e0ae09f7304e541e75f11a8ff55c552367fb685b573.ts"
+            }
         }
     ],
     "onEventScripts": {

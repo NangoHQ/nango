@@ -11139,7 +11139,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/gorgias/syncs/custom-fields/7b02fe8d311ae008d693a307b0aa5fac2b260f75a72a04b8b841a3f78a4ff13c.cjs",
+                "ts": "templates-zero/gorgias/syncs/custom-fields/7b02fe8d311ae008d693a307b0aa5fac2b260f75a72a04b8b841a3f78a4ff13c.ts"
+            }
         },
         {
             "type": "sync",
@@ -11226,7 +11230,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/gorgias/syncs/customers/ad1837209af184da8876cfd7a4471f686f353d430a1aaee2f53ade22889452a5.cjs",
+                "ts": "templates-zero/gorgias/syncs/customers/ad1837209af184da8876cfd7a4471f686f353d430a1aaee2f53ade22889452a5.ts"
+            }
         },
         {
             "type": "sync",
@@ -11301,7 +11309,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/gorgias/syncs/events/c400cf7e72117d91532c33edecf0404bcf7ad47f891e47c0450773f0130da05c.cjs",
+                "ts": "templates-zero/gorgias/syncs/events/c400cf7e72117d91532c33edecf0404bcf7ad47f891e47c0450773f0130da05c.ts"
+            }
         },
         {
             "type": "sync",
@@ -11450,7 +11462,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/gorgias/syncs/integrations/85f8c9ea1b1e4cef7904cd3ad9eadecae1d8e98b25cd4879da598f3be9d8471d.cjs",
+                "ts": "templates-zero/gorgias/syncs/integrations/85f8c9ea1b1e4cef7904cd3ad9eadecae1d8e98b25cd4879da598f3be9d8471d.ts"
+            }
         },
         {
             "type": "sync",
@@ -11569,7 +11585,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/gorgias/syncs/macros/bce545281dc2a9c348abd93d496faf8f8bdd26db3614a881906efa3146f0d5aa.cjs",
+                "ts": "templates-zero/gorgias/syncs/macros/bce545281dc2a9c348abd93d496faf8f8bdd26db3614a881906efa3146f0d5aa.ts"
+            }
         },
         {
             "type": "sync",
@@ -11657,7 +11677,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/gorgias/syncs/rules/eec2ccf94ba165db758f57d41f98532f256b1e3ca1d4bfd05b51ae552ffc55c6.cjs",
+                "ts": "templates-zero/gorgias/syncs/rules/eec2ccf94ba165db758f57d41f98532f256b1e3ca1d4bfd05b51ae552ffc55c6.ts"
+            }
         },
         {
             "type": "sync",
@@ -11745,7 +11769,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/gorgias/syncs/satisfaction-surveys/113c7f237d1f19476d62ba6aa78f2f867dc068dde63dd8213017b49e5dd19b12.cjs",
+                "ts": "templates-zero/gorgias/syncs/satisfaction-surveys/113c7f237d1f19476d62ba6aa78f2f867dc068dde63dd8213017b49e5dd19b12.ts"
+            }
         },
         {
             "type": "sync",
@@ -11822,7 +11850,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/gorgias/syncs/tags/5ffa4393233a673b95cb3af156880ec306fb40b663067c6e4c2b4fa0af4ee36e.cjs",
+                "ts": "templates-zero/gorgias/syncs/tags/5ffa4393233a673b95cb3af156880ec306fb40b663067c6e4c2b4fa0af4ee36e.ts"
+            }
         },
         {
             "type": "sync",
@@ -11922,7 +11954,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/gorgias/syncs/teams/d1d0ab7c378da85d2289bdad5cdf82eb02acd9b9d30859b3596c0e3d502323ad.cjs",
+                "ts": "templates-zero/gorgias/syncs/teams/d1d0ab7c378da85d2289bdad5cdf82eb02acd9b9d30859b3596c0e3d502323ad.ts"
+            }
         },
         {
             "type": "sync",
@@ -12111,7 +12147,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/gorgias/syncs/ticket-messages/5197acedeba3e166500618c537e12a15e6762806b0ba64345edad10677521936.cjs",
+                "ts": "templates-zero/gorgias/syncs/ticket-messages/5197acedeba3e166500618c537e12a15e6762806b0ba64345edad10677521936.ts"
+            }
         },
         {
             "type": "sync",
@@ -12373,7 +12413,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/gorgias/syncs/tickets/271a4000f1388ca994dd809e794a3c07b10f86cfc19ff63c2772c91de43a908c.cjs",
+                "ts": "templates-zero/gorgias/syncs/tickets/271a4000f1388ca994dd809e794a3c07b10f86cfc19ff63c2772c91de43a908c.ts"
+            }
         },
         {
             "type": "sync",
@@ -12505,7 +12549,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/gorgias/syncs/users/1c69e60b37cfe88694087c100c69d61ceb93232cfec7d41e72b7ba4e84bbefe8.cjs",
+                "ts": "templates-zero/gorgias/syncs/users/1c69e60b37cfe88694087c100c69d61ceb93232cfec7d41e72b7ba4e84bbefe8.ts"
+            }
         },
         {
             "type": "sync",
@@ -12691,7 +12739,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/gorgias/syncs/views/22accba1320b16e007d1ad563bcbac7bf015c1f3dac0a54f394914e99587a140.cjs",
+                "ts": "templates-zero/gorgias/syncs/views/22accba1320b16e007d1ad563bcbac7bf015c1f3dac0a54f394914e99587a140.ts"
+            }
         }
     ],
     "onEventScripts": {

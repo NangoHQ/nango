@@ -249,7 +249,7 @@ src/
     ui/                    all components (flat, shadcn convention)
       button.tsx           exports Button and IconButton
       button.stories.tsx   co-located story, titled "Design System/Components/…"
-      spinner.tsx          internal — used by Button for loading state
+      spinner.tsx          loading indicator, also used by Button for its loading state
       …                    add new components here
   lib/
     cn.ts                  cn() helper: twMerge + clsx

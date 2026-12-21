@@ -31,7 +31,9 @@ export const telemetryUploadHeaderSchema = z.object({
     installation_id: z.uuid().toLowerCase(),
     metric: z.string().min(1).max(255),
     from: z.iso.datetime({ precision: 3 }),
-    to: z.iso.datetime({ precision: 3 })
+    to: z.iso.datetime({ precision: 3 }),
+    // Null on an image the managed release did not stamp, missing on installations released before it was sent.
+    managed_version: z.string().min(1).max(255).nullish()
 });
 
 export const telemetryUploadRowSchema = z.object({
@@ -70,7 +72,9 @@ function canonicalAttributes(attributes: TelemetryUploadRow['attributes']): stri
     return JSON.stringify(attributes, Object.keys(attributes).sort());
 }
 
-export async function readUpload(body: Buffer): Promise<Result<{ installationId: string; rows: InstallationMetricRow[] }, UploadError>> {
+export async function readUpload(
+    body: Buffer
+): Promise<Result<{ installationId: string; managedVersion: string | null; rows: InstallationMetricRow[] }, UploadError>> {
     let text: string;
     try {
         text = utf8.decode(await inflate(body, { maxOutputLength: TELEMETRY_UPLOAD_MAX_UNCOMPRESSED_BYTES }));
@@ -125,5 +129,5 @@ export async function readUpload(body: Buffer): Promise<Result<{ installationId:
         }
         rows.push({ ts, metric: row.data.metric, attributes, value: row.data.value });
     }
-    return Ok({ installationId: header.data.installation_id, rows });
+    return Ok({ installationId: header.data.installation_id, managedVersion: header.data.managed_version ?? null, rows });
 }

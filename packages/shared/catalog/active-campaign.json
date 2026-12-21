@@ -7308,7 +7308,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/active-campaign/syncs/accounts/418c844cc76959d51ce6ae3f07f64f2903a719b6c01b3d4349b52765c8a9418d.cjs",
+                "ts": "templates-zero/active-campaign/syncs/accounts/418c844cc76959d51ce6ae3f07f64f2903a719b6c01b3d4349b52765c8a9418d.ts"
+            }
         },
         {
             "type": "sync",
@@ -7398,7 +7402,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/active-campaign/syncs/automations/3571687c3f404184a43ae4f2a9830b8f75190a13388baacc1a871ae4bbbdc747.cjs",
+                "ts": "templates-zero/active-campaign/syncs/automations/3571687c3f404184a43ae4f2a9830b8f75190a13388baacc1a871ae4bbbdc747.ts"
+            }
         },
         {
             "type": "sync",
@@ -7517,7 +7525,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/active-campaign/syncs/campaigns/d1714b7d1a26fcedbc6a8fcb9d59275895d9260c53be2383c9e269245520d7cd.cjs",
+                "ts": "templates-zero/active-campaign/syncs/campaigns/d1714b7d1a26fcedbc6a8fcb9d59275895d9260c53be2383c9e269245520d7cd.ts"
+            }
         },
         {
             "type": "sync",
@@ -7582,7 +7594,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/active-campaign/syncs/contacts/3c5fd0b89fb17fd5ab3889cb5e6d94f6f90f2a470e821aa66c55074d7593b6c0.cjs",
+                "ts": "templates-zero/active-campaign/syncs/contacts/3c5fd0b89fb17fd5ab3889cb5e6d94f6f90f2a470e821aa66c55074d7593b6c0.ts"
+            }
         },
         {
             "type": "sync",
@@ -7683,7 +7699,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/active-campaign/syncs/custom-fields/cc25ccde21fc2703fc883a0bb6ad6e8ba1b71fb0539284d44b30f0ec28a9678d.cjs",
+                "ts": "templates-zero/active-campaign/syncs/custom-fields/cc25ccde21fc2703fc883a0bb6ad6e8ba1b71fb0539284d44b30f0ec28a9678d.ts"
+            }
         },
         {
             "type": "sync",
@@ -7763,7 +7783,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/active-campaign/syncs/deal-groups/52575da77b82a9a53fedd14b26fb4c2c4219662021449dd524937528bbc26325.cjs",
+                "ts": "templates-zero/active-campaign/syncs/deal-groups/52575da77b82a9a53fedd14b26fb4c2c4219662021449dd524937528bbc26325.ts"
+            }
         },
         {
             "type": "sync",
@@ -7847,7 +7871,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/active-campaign/syncs/deal-stages/5385a82ec3b4e8a0866f5dd21b23c07be4390cb452868a765955faa748755dea.cjs",
+                "ts": "templates-zero/active-campaign/syncs/deal-stages/5385a82ec3b4e8a0866f5dd21b23c07be4390cb452868a765955faa748755dea.ts"
+            }
         },
         {
             "type": "sync",
@@ -7963,7 +7991,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/active-campaign/syncs/deals/99ca2cb9de14da1c84ac966ee21eb55849900b214afbbc7604f124747a651e54.cjs",
+                "ts": "templates-zero/active-campaign/syncs/deals/99ca2cb9de14da1c84ac966ee21eb55849900b214afbbc7604f124747a651e54.ts"
+            }
         },
         {
             "type": "sync",
@@ -8052,7 +8084,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/active-campaign/syncs/lists/98306a91a406937fdd9e92cb4b04c806bd98299d18548def175b36725159ad93.cjs",
+                "ts": "templates-zero/active-campaign/syncs/lists/98306a91a406937fdd9e92cb4b04c806bd98299d18548def175b36725159ad93.ts"
+            }
         },
         {
             "type": "sync",
@@ -8120,7 +8156,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/active-campaign/syncs/notes/73225ad678ada3238c2e2712f6bc1f62852c1ee0e3afd51e0214afe31197345f.cjs",
+                "ts": "templates-zero/active-campaign/syncs/notes/73225ad678ada3238c2e2712f6bc1f62852c1ee0e3afd51e0214afe31197345f.ts"
+            }
         },
         {
             "type": "sync",
@@ -8176,7 +8216,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/active-campaign/syncs/tags/3273204926cd44908973b264b0e943b5891eb5794db64f3c52b139ffad6bde09.cjs",
+                "ts": "templates-zero/active-campaign/syncs/tags/3273204926cd44908973b264b0e943b5891eb5794db64f3c52b139ffad6bde09.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -139,7 +139,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zigpoll/syncs/sync-accounts/66ccac595628914ac0147bbfbd05a653a21c522603ae88db2c9343c95651cf36.cjs",
+                "ts": "templates-zero/zigpoll/syncs/sync-accounts/66ccac595628914ac0147bbfbd05a653a21c522603ae88db2c9343c95651cf36.ts"
+            }
         },
         {
             "type": "sync",
@@ -207,7 +211,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zigpoll/syncs/sync-emails/8a3db111d47cbf393b78323c14ca5984415ad6cacf950195cfeb59f405d73886.cjs",
+                "ts": "templates-zero/zigpoll/syncs/sync-emails/8a3db111d47cbf393b78323c14ca5984415ad6cacf950195cfeb59f405d73886.ts"
+            }
         },
         {
             "type": "sync",
@@ -290,7 +298,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zigpoll/syncs/sync-insights/0748fd08037ff6e49c844a6e25e1295df2fe6afdb7cc7414ba1168696b5cb8db.cjs",
+                "ts": "templates-zero/zigpoll/syncs/sync-insights/0748fd08037ff6e49c844a6e25e1295df2fe6afdb7cc7414ba1168696b5cb8db.ts"
+            }
         },
         {
             "type": "sync",
@@ -429,7 +441,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zigpoll/syncs/sync-participants/333393899b948169bbb92329b52d6c1e867ec1989b8040d6446446de7a113831.cjs",
+                "ts": "templates-zero/zigpoll/syncs/sync-participants/333393899b948169bbb92329b52d6c1e867ec1989b8040d6446446de7a113831.ts"
+            }
         },
         {
             "type": "sync",
@@ -554,7 +570,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zigpoll/syncs/sync-poll-patterns/c588aa27b92c7d62ab6a19859bb65f2f9182c578e20fe2c17514fa5cc34063ff.cjs",
+                "ts": "templates-zero/zigpoll/syncs/sync-poll-patterns/c588aa27b92c7d62ab6a19859bb65f2f9182c578e20fe2c17514fa5cc34063ff.ts"
+            }
         },
         {
             "type": "sync",
@@ -686,7 +706,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zigpoll/syncs/sync-polls/e41e69517038a7f911c85e781ba58d3e1cfb303491b6633f9f4c5405668b6ccc.cjs",
+                "ts": "templates-zero/zigpoll/syncs/sync-polls/e41e69517038a7f911c85e781ba58d3e1cfb303491b6633f9f4c5405668b6ccc.ts"
+            }
         },
         {
             "type": "sync",
@@ -868,7 +892,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zigpoll/syncs/sync-responses/f0c097200eacfb8beb9bb01dea979e97dc9cff4f68977d0f3907e7307cefd9bf.cjs",
+                "ts": "templates-zero/zigpoll/syncs/sync-responses/f0c097200eacfb8beb9bb01dea979e97dc9cff4f68977d0f3907e7307cefd9bf.ts"
+            }
         },
         {
             "type": "sync",
@@ -1079,7 +1107,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zigpoll/syncs/sync-slides/674e9ef944e145c09db68150cd64dabc0dd27155efb49b6093c07e2ca1eca662.cjs",
+                "ts": "templates-zero/zigpoll/syncs/sync-slides/674e9ef944e145c09db68150cd64dabc0dd27155efb49b6093c07e2ca1eca662.ts"
+            }
         }
     ],
     "onEventScripts": {

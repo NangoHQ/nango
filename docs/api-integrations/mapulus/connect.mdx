@@ -1,0 +1,42 @@
+---
+title: 'Mapulus - How do I link my account?'
+sidebarTitle: 'Mapulus'
+---
+
+## Overview
+
+To authenticate with Mapulus, you need:
+
+1. **API Key** — an API key from your Mapulus account.
+
+This guide will show you how to create it.
+
+### Prerequisites
+
+- A Mapulus account. If you don't have one, [sign up](https://app.mapulus.com/users/sign_up). The free Exploration plan includes API access and needs no credit card.
+
+### Step 1: Create an API key
+
+1. Sign in to [Mapulus](https://app.mapulus.com/users/sign_in), click your profile icon at the top right, then select **API Keys**.
+
+<img src="/api-integrations/mapulus/profile_menu_api_keys.png" alt="Mapulus profile menu with the API Keys option"/>
+
+2. On the **API Keys** page, click **New API Key**.
+3. Enter a name for the key. Optionally set an expiry date, or leave it blank so the key never expires.
+4. Keep **Key Usage** set to **Server**, tick the **Read** permissions for the resources your integration needs (for example **Location** and **Map**), then click **Create**.
+
+<img src="/api-integrations/mapulus/create_api_key_form.png" alt="Mapulus new API key form with Server usage, Read permissions and the Create button"/>
+
+5. Click **Copy to Clipboard** to copy the key, which starts with `mapulus_acc_`. It is not shown again once you leave the page.
+
+<img src="/api-integrations/mapulus/api_key_created.png" alt="Mapulus API key created page with the Copy to Clipboard button"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Mapulus.
+2. Enter your API key in the **API Key** field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/mapulus/form.png" alt="Mapulus Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Mapulus.

@@ -14,6 +14,7 @@ import { migrate as migrateClickhouse } from '../../../clickhouse/migrate.js';
 import { migrate } from '../../../db/migrate.js';
 import { seedInstallation } from '../../../seeders/installation.seeder.js';
 import { createCloudServer } from '../../../server.js';
+import { requireInstallation } from '../../../services/installation.service.js';
 import { TELEMETRY_UPLOAD_MAX_BODY_BYTES } from '../../../uploads/constants.js';
 import { route } from './postUploads.js';
 
@@ -50,10 +51,10 @@ const row = (overrides: Record<string, unknown> = {}) => ({
     ...overrides
 });
 
-const upload = (installationId: string, rows: Record<string, unknown>[]) =>
+const upload = (installationId: string, rows: Record<string, unknown>[], header: Record<string, unknown> = {}) =>
     gzipSync(
         Buffer.from(
-            [{ kind: 'header', installation_id: installationId, metric, from: `${yesterday}T00:00:00.000Z`, to: `${today}T00:00:00.000Z` }, ...rows]
+            [{ kind: 'header', installation_id: installationId, metric, from: `${yesterday}T00:00:00.000Z`, to: `${today}T00:00:00.000Z`, ...header }, ...rows]
                 .map((line) => JSON.stringify(line))
                 .join('\n')
         )
@@ -73,14 +74,16 @@ async function post(
 
 const send = async (privateKeyPem: string, body: Buffer) => post(body, { token: await mintInstallationToken(privateKeyPem, { body }) });
 
-async function stored(installationId: string): Promise<{ ts: string; metric: string; attributes: string; value: number }[]> {
+async function storedIn(db: string, installationId: string): Promise<{ ts: string; metric: string; attributes: string; value: number }[]> {
     const res = await admin.query({
         query: `SELECT ts, metric, attributes, value FROM {db:Identifier}.metrics FINAL WHERE installation_id = {id:UUID} ORDER BY metric, ts, attributes`,
         format: 'JSONEachRow',
-        query_params: { db: database, id: installationId }
+        query_params: { db, id: installationId }
     });
     return res.json();
 }
+
+const stored = (installationId: string) => storedIn(database, installationId);
 
 const listen = async (server: Express): Promise<Server> => {
     const listening = server.listen(0);
@@ -147,6 +150,23 @@ describe('POST /v1/telemetry/uploads', () => {
         ]);
         expect(span.addTags).toHaveBeenCalledExactlyOnceWith({ 'nango.installationId': uuid, 'nango.upload.rows': 2 });
         expect(span.setTag).not.toHaveBeenCalledWith('error', expect.anything());
+    });
+
+    it('keeps the last managed version the installation sent', async () => {
+        const { uuid, privateKeyPem } = await installation('managed-version');
+        const recorded = async () => (await requireInstallation(db, { uuid })).unwrap().managed_version;
+
+        expect(await recorded()).toBeNull();
+
+        expect((await send(privateKeyPem, upload(uuid, [row()], { managed_version: '1.7.4' }))).status).toBe(200);
+        expect(await recorded()).toBe('1.7.4');
+
+        expect((await send(privateKeyPem, upload(uuid, [row()]))).status).toBe(200);
+        expect((await send(privateKeyPem, upload(uuid, [row()], { managed_version: null }))).status).toBe(200);
+        expect(await recorded()).toBe('1.7.4');
+
+        expect((await send(privateKeyPem, upload(uuid, [row()], { managed_version: '1.8.0' }))).status).toBe(200);
+        expect(await recorded()).toBe('1.8.0');
     });
 
     it('a replayed upload leaves one copy of each row', async () => {
@@ -296,6 +316,79 @@ describe('POST /v1/telemetry/uploads', () => {
             await new Promise((resolve) => broken.close(resolve));
             await nowhere.close();
         }
+    });
+
+    describe('with a mirror', () => {
+        const mirrorDatabase = 'installations_upload_mirror_test';
+        const on = () => Promise.resolve(true);
+        let mirror: ClickHouseClient;
+        let mirrored: Server;
+
+        beforeAll(async () => {
+            const clickhouseUrl = process.env['CLICKHOUSE_URL']!;
+            await admin.command({ query: `DROP DATABASE IF EXISTS ${mirrorDatabase}` });
+            (await migrateClickhouse({ clickhouseUrl, database: mirrorDatabase })).unwrap();
+            mirror = installationsClickhouseClient(clickhouseUrl, { database: mirrorDatabase });
+            mirrored = await listen(createCloudServer({ db, clickhouse, mirror: { client: mirror, enabled: on } }));
+        });
+
+        afterAll(async () => {
+            await new Promise((resolve) => mirrored.close(resolve));
+            await mirror.close();
+            await admin.command({ query: `DROP DATABASE IF EXISTS ${mirrorDatabase}` });
+        });
+
+        it('stores the rows on both sides', async () => {
+            const { uuid, privateKeyPem } = await installation('mirrored');
+            const body = upload(uuid, [row({ value: 3 }), row({ ts: `${yesterday}T00:01:00.000Z`, value: 5 })]);
+
+            const res = await post(body, { token: await mintInstallationToken(privateKeyPem, { body }), to: address(mirrored) });
+
+            expect(res).toEqual({ status: 200, json: { rows: 2 } });
+            expect((await stored(uuid)).map((r) => r.value)).toEqual([3, 5]);
+            await vi.waitFor(async () => expect((await storedIn(mirrorDatabase, uuid)).map((r) => r.value)).toEqual([3, 5]));
+        });
+
+        it('stores the rows on the primary alone while the switch is off', async () => {
+            const { uuid, privateKeyPem } = await installation('mirror-off');
+            const off = await listen(createCloudServer({ db, clickhouse, mirror: { client: mirror, enabled: () => Promise.resolve(false) } }));
+            const insert = vi.spyOn(mirror, 'insert');
+            try {
+                const body = upload(uuid, [row()]);
+
+                const res = await post(body, { token: await mintInstallationToken(privateKeyPem, { body }), to: address(off) });
+                await new Promise(setImmediate);
+
+                expect(res).toEqual({ status: 200, json: { rows: 1 } });
+                expect(await stored(uuid)).toHaveLength(1);
+                expect(insert).not.toHaveBeenCalled();
+                expect(await storedIn(mirrorDatabase, uuid)).toEqual([]);
+            } finally {
+                insert.mockRestore();
+                await new Promise((resolve) => off.close(resolve));
+            }
+        });
+
+        it('answers 200 when only the mirror cannot store', async () => {
+            const { uuid, privateKeyPem } = await installation('mirror-down');
+            const nowhere = installationsClickhouseClient(process.env['CLICKHOUSE_URL']!, { database: 'installations_upload_mirror_test_nowhere' });
+            const broken = await listen(createCloudServer({ db, clickhouse, mirror: { client: nowhere, enabled: on } }));
+            const insert = vi.spyOn(nowhere, 'insert');
+            try {
+                const body = upload(uuid, [row()]);
+
+                const res = await post(body, { token: await mintInstallationToken(privateKeyPem, { body }), to: address(broken) });
+
+                expect(res).toEqual({ status: 200, json: { rows: 1 } });
+                expect(await stored(uuid)).toHaveLength(1);
+                await vi.waitFor(() => expect(insert).toHaveBeenCalledOnce());
+                await expect(insert.mock.results[0]!.value).rejects.toThrow();
+                expect(await storedIn(mirrorDatabase, uuid)).toEqual([]);
+            } finally {
+                await new Promise((resolve) => broken.close(resolve));
+                await nowhere.close();
+            }
+        });
     });
 
     it('is not served on the installation side', async () => {

@@ -1,0 +1,45 @@
+---
+title: 'Kraken.io - How do I link my account?'
+sidebarTitle: 'Kraken.io'
+---
+
+## Overview
+
+To authenticate with Kraken.io, you need a set of API credentials, made of two parts:
+
+1. **API Key** - The key of your credential set.
+2. **API Secret** - The secret of the same credential set.
+
+This guide will show you how to create a set of API credentials in Kraken.io.
+
+### Prerequisites
+
+- A Kraken.io account. You can [sign up](https://kraken.io/signup) for free, no credit card required.
+
+### Step 1: Create a set of API credentials
+
+1. Log in to [Kraken.io](https://kraken.io/account) and click **API Dashboard** in the left sidebar.
+2. Click **+ Add New API Keys**.
+
+<img src="/api-integrations/kraken-io/api_credentials_add_new.png" alt="Your API Credentials page in Kraken.io with the Add New API Keys button"/>
+
+3. Enter a unique label for the new credential set (for example, `nango`) and click **Generate**.
+
+<img src="/api-integrations/kraken-io/name_and_generate_keys.png" alt="Label field for a new set of API credentials in Kraken.io with the Generate button"/>
+
+### Step 2: Copy your API key and API secret
+
+In the new credential set, copy the **API Key** and the **API Secret**.
+
+<img src="/api-integrations/kraken-io/api_key_created.png" alt="New set of API credentials in Kraken.io showing its API Key and API Secret"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Kraken.io.
+2. Enter the **API Key** in the **API Key** field.
+3. Enter the **API Secret** in the **API Secret** field.
+4. Submit the form. Nango checks the credentials with Kraken.io and rejects a wrong API Key or API Secret.
+
+<img src="/api-integrations/kraken-io/form.png" alt="Kraken.io connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Kraken.io.

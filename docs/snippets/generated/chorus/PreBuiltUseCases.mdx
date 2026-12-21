@@ -1,3 +1,81 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-conversations` | Make Chorus conversation records available with identity, lifecycle, ownership, account links, recording transcript, and existing analysis. | [Sync](/guides/syncs/sync-functions) |
+| `sync-email-threads` | Make privacy and deletion-audit records available for email threads referenced by stored Chorus emails. | [Sync](/guides/syncs/sync-functions) |
+| `sync-emails` | Make stored Chorus email content and thread relationships available as normalized email records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-engagement-filters` | Make the customer's engagement-filter configurations available as records with names, categories, field types, and provider-defined values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-moments` | Make a replicated dataset of shared moments available, with notes, subjects, conversation references, sharing controls, and sharing timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-playlists` | Make a replicated dataset of visible playlist metadata available, including hierarchy, ownership, privacy, size, and modification timestamps. Search criteria and moment content are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sales-qualification-analyses` | Make previously extracted recording-level sales qualification recommendations and meeting notes available as replicated analysis records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sales-qualification-configurations` | Make tenant sales qualification framework activation, field ordering, CRM mappings, and write-back modes available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scorecards` | Make scorecard evaluations, scored people, reviewers, initiatives, question scores, and comments available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Make Chorus team membership, hierarchy, manager, language, and related settings available as replicated team records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make the Chorus user directory available as user records with identity, contact information, and available organizational references. | [Sync](/guides/syncs/sync-functions) |
+| `authenticate-signed-request` | Exchange an existing HMAC signed-request artifact for the Chorus authentication response URL. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-conversations` | Request deletion of up to 50 conversations, optionally including associated recording playlist moments. The result acknowledges the batch without fabricating per-conversation success. | [Tool](/guides/tools/customize-tools) |
+| `batch-import-conversations` | Submit up to 50 externally sourced conversation records for import and return the provider's processing tasks. | [Tool](/guides/tools/customize-tools) |
+| `connect-email-service-account` | Initiate customer-level Google Email or Office365 Email service-account connection. | [Tool](/guides/tools/customize-tools) |
+| `create-engagement-filter` | Create a customer engagement-filter configuration with its name, category, field type, and optional provider-defined value text. | [Tool](/guides/tools/customize-tools) |
+| `create-moment` | Create a shareable excerpt of a recorded conversation, with optional text, password protection, and expiration. | [Tool](/guides/tools/customize-tools) |
+| `create-playlist` | Create a named playlist, optionally under a parent playlist and with descriptive text. | [Tool](/guides/tools/customize-tools) |
+| `create-playlist-moment` | Create a recording excerpt in an existing playlist. | [Tool](/guides/tools/customize-tools) |
+| `create-report-export` | Schedule a report CSV export and return its task immediately. Chorus emails the connected user a download link valid for seven days. | [Tool](/guides/tools/customize-tools) |
+| `create-sales-qualification-analysis` | Extract sales qualification recommendations and meeting notes from a recording and its related opportunity context. | [Tool](/guides/tools/customize-tools) |
+| `create-scorecards-export` | Schedule a customer scorecards CSV export and return its task without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `create-smart-playlist` | Create a search-driven playlist with team, user, account, stage, and tracker/search criteria. | [Tool](/guides/tools/customize-tools) |
+| `create-video-conference` | Create a Chorus video conference for a selected conferencing provider. | [Tool](/guides/tools/customize-tools) |
+| `delete-conversation` | Request deletion of a conversation, optionally deleting its associated playlist moments when it is a recording. Completion and reversibility are not guaranteed by the response. | [Tool](/guides/tools/customize-tools) |
+| `delete-current-session` | Invalidate the Chorus session associated with this connection, if present. | [Tool](/guides/tools/customize-tools) |
+| `delete-email-thread` | Delete all stored emails in a Chorus thread and return its deletion state. Restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-engagement-filter` | Permanently delete one customer engagement-filter configuration. | [Tool](/guides/tools/customize-tools) |
+| `delete-moment` | Delete a shared moment by its identifier. Recovery and effects on its underlying recording are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-playlist` | Delete a playlist, optionally including all descendant playlists. Without recursive deletion, Chorus rejects playlists that have children. | [Tool](/guides/tools/customize-tools) |
+| `delete-video-conference` | Delete an identified Chorus video conference. Recovery and any effect on external calendars or recordings are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an existing customer webhook registration identified by its exact destination URL. | [Tool](/guides/tools/customize-tools) |
+| `deregister-mobile-device` | Remove a mobile device token from the current user's Chorus push notification delivery service. | [Tool](/guides/tools/customize-tools) |
+| `disconnect-conversation` | Disconnect a live Chorus call. The exact effect on recording and other meeting participants should not be assumed beyond the provider's disconnect action. | [Tool](/guides/tools/customize-tools) |
+| `download-conversation-media` | Get a direct recording download link and available file metadata. Chorus selects video when available and otherwise audio. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation` | Get a conversation's details, recording transcript, summary, participants, and related account identifiers without requesting regeneration. | [Tool](/guides/tools/customize-tools) |
+| `get-current-session` | Get status and associated identity of the connection's current Chorus session. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the profile, organizational references, access states, and preferences of the connected user. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user-settings` | Get the connected user's mobile push preferences for comments and mentions. | [Tool](/guides/tools/customize-tools) |
+| `get-email` | Get a stored email's body, subject, sender, thread reference, and associated ownership and account information. | [Tool](/guides/tools/customize-tools) |
+| `get-email-thread` | Get an email thread's privacy and deletion state, including available deletion audit information. | [Tool](/guides/tools/customize-tools) |
+| `get-engagement-filter` | Get one engagement-filter configuration by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-live-conversation` | Look up a live conversation, optionally using a Chorus call ID for an in-progress cloud-notetaker recording. | [Tool](/guides/tools/customize-tools) |
+| `get-playlist` | Get the metadata, hierarchy, ownership, and size of one playlist by ID. This does not retrieve playlist moments or smart-search criteria. | [Tool](/guides/tools/customize-tools) |
+| `get-sales-qualification-analysis` | Retrieve a previously extracted sales qualification analysis and meeting notes by recording ID. | [Tool](/guides/tools/customize-tools) |
+| `get-sales-qualification-values` | Get current CRM values for an opportunity's active sales qualification framework fields. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Get a specific team's members, manager, hierarchy, language, and related settings. | [Tool](/guides/tools/customize-tools) |
+| `get-team-access-control-list` | Get cross-team visibility rules for calls and meetings, including whether managers can see their own team's data. Settings access may require elevated authority. | [Tool](/guides/tools/customize-tools) |
+| `import-conversation` | Import an external activity, email, form, or recording representation as a Chorus conversation and return its processing tasks. | [Tool](/guides/tools/customize-tools) |
+| `join-conversation` | Request that Chorus join a live call using ordinary invitation text. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | List one page of Chorus conversations, including meeting, dialer, email, and content engagements, with optional selection criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-emails` | List one page of stored emails with optional subject, sender, participant, thread, ID, and sent-time criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-engagement-filters` | List the customer's engagement-filter configurations, optionally selecting by name, category, or field type. | [Tool](/guides/tools/customize-tools) |
+| `list-moments` | List shared moments in a specified sharing-time range, including their content, sharing controls, participants, and business context. | [Tool](/guides/tools/customize-tools) |
+| `list-playlists` | List one page of visible playlists, optionally filtered by conversation, name, hierarchy, subscription, or playlist category. | [Tool](/guides/tools/customize-tools) |
+| `list-sales-qualification-configurations` | List the tenant's sales qualification framework configurations and CRM mappings. | [Tool](/guides/tools/customize-tools) |
+| `list-scorecards` | List one page of scorecards, optionally filtered by scored users, reviewers, initiative, and submission time. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List teams with membership, hierarchy, manager, and language settings. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List the Chorus user directory in the single collection returned by the provider. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List webhook registrations configured for the connected customer without creating or renewing notification subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `regenerate-conversation` | Request regeneration of a conversation from the latest information, optionally skipping summary generation. | [Tool](/guides/tools/customize-tools) |
+| `replace-engagement-filters` | Replace the customer engagement-filter collection using the provider's native replacement operation and a filter category. Existing configuration may be removed. | [Tool](/guides/tools/customize-tools) |
+| `reset-default-saved-search` | Reset the connected user's custom default search or view for a selected view category. | [Tool](/guides/tools/customize-tools) |
+| `submit-pagerduty-event` | Submit an existing PagerDuty webhook event to Chorus's incoming CI event receiver. This is event ingestion, not webhook registration. | [Tool](/guides/tools/customize-tools) |
+| `update-crm-fields-from-meeting` | Write selected CRM field changes using a meeting's context, optionally targeting a specified opportunity and CRM object type. | [Tool](/guides/tools/customize-tools) |
+| `update-current-user-settings` | Replace the connected user's comment and mention mobile push preferences with the supplied choices. | [Tool](/guides/tools/customize-tools) |
+| `update-default-saved-search` | Make an existing saved search the connected user's default view. | [Tool](/guides/tools/customize-tools) |
+| `update-engagement-filter` | Partially modify one engagement filter, preserving omitted fields and explicitly controlling nullable or empty values. | [Tool](/guides/tools/customize-tools) |
+| `update-moment` | Modify an existing shareable moment's excerpt and sharing settings without changing its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-playlist` | Partially modify an ordinary playlist's name, description, parent, or owner while preserving other writable metadata. | [Tool](/guides/tools/customize-tools) |
+| `update-playlist-moment` | Partially modify a playlist moment's description or destination playlist while preserving the moment identity. | [Tool](/guides/tools/customize-tools) |
+| `update-sales-qualification-configuration` | Replace a sales qualification framework's activation state and complete field configuration, including CRM mappings and write-back modes. Configuration authority may be required. | [Tool](/guides/tools/customize-tools) |
+| `update-smart-playlist` | Replace a smart playlist's executable search while optionally changing its name, description, parent, or owner. Omitted metadata is preserved. | [Tool](/guides/tools/customize-tools) |
+| `update-video-conference` | Update a video conference's start instant and duration, optionally replacing or clearing its subject. | [Tool](/guides/tools/customize-tools) |
+| `upload-conversation` | Upload recording bytes with an owner and optional meeting or CRM associations. Supported recording formats include MP3, MP4, WAV, WebM, and the other formats accepted by Chorus. | [Tool](/guides/tools/customize-tools) |
+| `validate-meeting-recording` | Check whether an unsaved upcoming meeting is recordable and would be joined automatically by Chorus. | [Tool](/guides/tools/customize-tools) |
+| `verify-calendar-service-account` | Verify configured Google or Office365 calendar service-account access using at least two accessible email addresses. | [Tool](/guides/tools/customize-tools) |

@@ -1,0 +1,42 @@
+---
+title: 'How to register your own Lightspeed Restaurant (K-Series) OAuth app'
+sidebarTitle: 'Lightspeed Restaurant (K-Series) Setup'
+description: 'Register an API client with Lightspeed Restaurant (K-Series) and connect it to Nango'
+---
+
+This guide shows you how to register your own API client with Lightspeed Restaurant (K-Series) to obtain your OAuth credentials (client id & secret). These are required to let your users grant your app access to their Lightspeed Restaurant (K-Series) account.
+
+<Note>The Developer Portal is available only to approved Lightspeed partners, and Lightspeed reviews every request below.</Note>
+
+<Steps>
+  <Step id="create-account" title="Create a Developer Portal account">
+    1. Open the [Lightspeed Developer Portal](https://developer-portal.lsk-demo.app) and click **Register**. Enter your email, first name, last name and organization.
+    2. Verify your email with the link Lightspeed sends you, set a password and sign in.
+    3. On the **Home** page, click **Request Access**, then **Submit request**. Lightspeed reviews the request; you can request an API client only once your account is approved.
+  </Step>
+  <Step id="create-app" title="Request a new API client">
+    1. Click **Go to requests**, then **New Request**.
+    2. Choose **Create new API client** and fill in the form.
+  </Step>
+  <Step id="configure-oauth" title="Configure OAuth settings">
+    1. Enter `https://api.nango.dev/oauth/callback` (or your own [custom callback URL](/guides/auth/setup#custom-oauth-callback-url-optional)) as the **Redirect URI**.
+    2. Select `offline_access`, which Nango requests by default so it can refresh tokens, and the other [access scopes](https://api-portal.lsk.lightspeed.app/quick-start/authentication/access-scopes) your integration needs, such as `orders-api` or `financial-api`. Your users can only grant the scopes your API client is approved for.
+    3. Submit the request.
+  </Step>
+  <Step id="copy-credentials" title="Copy your client ID and client secret">
+    1. Once Lightspeed approves the request, you receive an email with a link to your credentials.
+    2. Open the link and copy the **Client ID** and **Client Secret**. They are displayed only once, so store them securely.
+
+    You'll need both when configuring your integration in Nango.
+  </Step>
+  <Step id="request-production-client" title="Request a production API client">
+    The Developer Portal above is Lightspeed's staging environment, and API clients only work on the server they were issued for. Nango's integration connects to Lightspeed's production environment, so repeat the steps above on the [production Developer Portal](https://developer-portal.lsk-prod.app) and use that client ID and client secret in Nango.
+  </Step>
+  <Step id="next" title="Next">
+    Follow the [_Quickstart_](/getting-started/quickstart).
+  </Step>
+</Steps>
+
+For more details on Lightspeed Restaurant (K-Series)'s OAuth implementation, see [Lightspeed's authorization overview](https://api-portal.lsk.lightspeed.app/quick-start/authentication/authorization-overview).
+
+---

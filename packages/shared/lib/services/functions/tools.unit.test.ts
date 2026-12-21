@@ -29,7 +29,7 @@ const args = {
 
 const fn = {
     config: { uuid: '22222222-2222-4222-8222-222222222222', name: args.name, enabled: true },
-    currentVersion: { source: 'repo', input_schema_ref: '#/definitions/Input' }
+    currentVersion: { source: 'repo', version: '9f86d081884c7d65', input_schema_ref: '#/definitions/Input' }
 } as CurrentFunctionConfig;
 
 const action = { sync_name: args.name, enabled: true, source: 'repo' } as DBSyncConfig;
@@ -50,6 +50,7 @@ describe('resolveTool', () => {
             kind: 'function',
             uuid: fn.config.uuid,
             source: 'repo',
+            version: '9f86d081884c7d65',
             inputSchemaRef: '#/definitions/Input'
         });
         expect(getAction).not.toHaveBeenCalled();
@@ -129,6 +130,7 @@ describe('resolveTool', () => {
             kind: 'function',
             uuid: definition.uuid,
             source: 'catalog',
+            version: definition.version,
             inputSchemaRef: definition.input_schema_ref
         });
     });

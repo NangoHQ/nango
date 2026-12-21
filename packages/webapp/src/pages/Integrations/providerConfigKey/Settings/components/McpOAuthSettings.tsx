@@ -1,5 +1,6 @@
-import { CopyButton, InputGroup, InputGroupAddon, InputGroupInput } from '@nangohq/design-system';
+import { InputGroup, InputGroupInput, SecretInput } from '@nangohq/design-system';
 
+import { CopyInput } from '@/components/patterns/CopyInput';
 import { EditableInput } from '@/components/patterns/EditableInput';
 import { ScopesInput } from '@/components/patterns/ScopesInput';
 import { usePatchIntegration } from '@/hooks/useIntegration';
@@ -7,7 +8,6 @@ import { useToast } from '@/hooks/useToast';
 import { validateNotEmpty } from '@/pages/Integrations/utils';
 import { useStore } from '@/store';
 import { APIError } from '@/utils/api';
-import { defaultCallback } from '@/utils/cloud';
 import { SettingsField } from './SettingsLayout';
 
 import type { ApiEnvironment, GetIntegration } from '@nangohq/types';
@@ -20,7 +20,7 @@ export const McpOAuthSettings: React.FC<{ data: GetIntegration['Success']['data'
     const { toast } = useToast();
     const { mutateAsync: patchIntegration } = usePatchIntegration(env, integration.unique_key);
 
-    const callbackUrl = environment.callback_url || defaultCallback();
+    const callbackUrl = environment.callback_url;
     const useUserCredentials = 'client_registration' in template && template.client_registration === 'static';
 
     const onSaveCredentials = async (field: { clientId?: string; clientSecret?: string }) => {
@@ -61,12 +61,7 @@ export const McpOAuthSettings: React.FC<{ data: GetIntegration['Success']['data'
     return (
         <div className="flex flex-col gap-6">
             <SettingsField label="Callback URL" htmlFor="callback_url">
-                <InputGroup>
-                    <InputGroupInput disabled value={callbackUrl} />
-                    <InputGroupAddon align="inline-end">
-                        <CopyButton value={callbackUrl} />
-                    </InputGroupAddon>
-                </InputGroup>
+                <CopyInput id="callback_url" value={callbackUrl} copyLabel="Copy callback URL" />
             </SettingsField>
 
             <SettingsField label="Client ID" htmlFor="client_id">
@@ -101,12 +96,7 @@ export const McpOAuthSettings: React.FC<{ data: GetIntegration['Success']['data'
                 </SettingsField>
             ) : integration.oauth_client_secret ? (
                 <SettingsField label="Client secret" htmlFor="client_secret">
-                    <InputGroup>
-                        <InputGroupInput disabled readOnly type="password" value={integration.oauth_client_secret} />
-                        <InputGroupAddon align="inline-end">
-                            <CopyButton value={integration.oauth_client_secret} />
-                        </InputGroupAddon>
-                    </InputGroup>
+                    <SecretInput id="client_secret" value={integration.oauth_client_secret} />
                 </SettingsField>
             ) : null}
 
