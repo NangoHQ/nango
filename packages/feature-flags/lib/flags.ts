@@ -102,6 +102,10 @@ export function buildFlags(client: FeatureFlagsClient) {
         allowUnauthorizedAirtableWebhook(accountUuid: string) {
             return client.isEnabled('allow-unauthorized-airtable-webhook', { targetingKey: accountUuid, accountUuid }, false);
         },
+        /** Whether this account can assign environment roles. Default `false`. */
+        hasEnvironmentRoles(accountUuid: string) {
+            return client.isEnabled('environment-roles', { targetingKey: accountUuid, accountUuid }, false);
+        },
         isAgentPlaygroundEnabled(accountUuid: string) {
             return client.isEnabled('agent-playground', { targetingKey: accountUuid, accountUuid }, false);
         },

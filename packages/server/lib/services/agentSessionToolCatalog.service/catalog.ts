@@ -39,8 +39,10 @@ export interface SessionTools {
     actions: Map<string, { integrationId: string; name: string }>;
 }
 
+type ToolCatalogSession = Pick<AgentSession, 'compiledToolset' | 'metaTools'>;
+
 /** Names are claimed in one pass so no tool can take a name an earlier one answers to, and the stable order keeps an offset cursor valid. */
-export function buildSessionTools(session: AgentSession): SessionTools {
+export function buildSessionTools(session: ToolCatalogSession): SessionTools {
     // Stored names were picked around every other name, so reserving them first leaves the rest unchanged.
     const taken = new Set<string>(storedSlugs(session.compiledToolset));
 
@@ -131,7 +133,7 @@ export function actionInputSchemaOf(input: AgentSessionToolInput): Tool['inputSc
  * Names the tools an integration gained after the session was created, around every name the session
  * already answers to, so a name an agent was already given keeps pointing at the same tool.
  */
-export function withAddedToolSlugs({ session, added }: { session: AgentSession; added: AgentSessionCompiledToolset }): AgentSessionCompiledToolset {
+export function withAddedToolSlugs({ session, added }: { session: ToolCatalogSession; added: AgentSessionCompiledToolset }): AgentSessionCompiledToolset {
     const { listed, callable } = buildSessionTools(session);
     const taken = new Set([...listed.map((tool) => tool.name), ...callable.keys()]);
 
@@ -140,9 +142,14 @@ export function withAddedToolSlugs({ session, added }: { session: AgentSession; 
             .sort(([a], [b]) => a.localeCompare(b))
             .map(([integrationId, integration]) => {
                 const existing = session.compiledToolset[integrationId];
-                const named = new Set([...(existing?.pinned ?? []), ...(existing?.searchable ?? [])].map((tool) => tool.name));
-                const withSlug = (tool: AgentSessionCompiledTool): AgentSessionCompiledTool =>
-                    named.has(tool.name) || tool.slug ? tool : { ...tool, slug: claimToolName(qualifiedToolName(integrationId, tool.name), taken) };
+                const named = new Map([...(existing?.pinned ?? []), ...(existing?.searchable ?? [])].map((tool) => [tool.name, tool.slug]));
+                const withSlug = (tool: AgentSessionCompiledTool): AgentSessionCompiledTool => {
+                    const previous = named.get(tool.name);
+                    if (previous) {
+                        return { ...tool, slug: previous };
+                    }
+                    return named.has(tool.name) || tool.slug ? tool : { ...tool, slug: claimToolName(qualifiedToolName(integrationId, tool.name), taken) };
+                };
 
                 return [integrationId, { ...integration, pinned: integration.pinned.map(withSlug), searchable: integration.searchable.map(withSlug) }];
             })

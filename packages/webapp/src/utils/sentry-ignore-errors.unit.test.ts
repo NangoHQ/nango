@@ -1,11 +1,11 @@
-import { inboundFiltersIntegration } from '@sentry/react';
+import { eventFiltersIntegration } from '@sentry/react';
 import { describe, expect, it } from 'vitest';
 
 import { sentryIgnoreErrors } from './sentry-ignore-errors.js';
 
 import type { Event } from '@sentry/react';
 
-const filter = inboundFiltersIntegration({ ignoreErrors: sentryIgnoreErrors });
+const filter = eventFiltersIntegration({ ignoreErrors: sentryIgnoreErrors });
 const client = { getOptions: () => ({}) } as unknown as Parameters<NonNullable<typeof filter.processEvent>>[2];
 
 function isDropped(type: string, value: string): boolean {
