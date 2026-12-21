@@ -7,7 +7,7 @@ import {
     startAuthorization,
     validateAuthorizationResponseIssuer
 } from '@modelcontextprotocol/client';
-import { OAuthClientInformationSchema, OAuthMetadataSchema } from '@modelcontextprotocol/core';
+import { OAuthMetadataSchema } from '@modelcontextprotocol/core';
 import simpleOauth2 from 'simple-oauth2';
 
 import db from '@nangohq/database';
@@ -1175,13 +1175,18 @@ class OAuthController {
                 ...(resource && { resource })
             });
 
+            // The client secret is kept out of oauth_client_info: it waits encrypted in the session, then the callback
+            // moves it to the encrypted credentials. A value passed in by the caller is dropped.
+            const { client_secret: clientSecret, ...publicClientInformation } = clientInformation;
+            const { mcp_oauth_client_secret: _callerClientSecret, ...sessionConnectionConfig } = session.connectionConfig;
             session.connectionConfig = {
-                ...session.connectionConfig,
+                ...sessionConnectionConfig,
                 oauth_metadata: JSON.stringify(metadata),
-                oauth_client_info: JSON.stringify(clientInformation),
+                oauth_client_info: JSON.stringify(publicClientInformation),
                 oauth_resource_url: resource?.href || '',
                 oauth_code_verifier: authResult.codeVerifier,
-                mcp_server_url: mcpServerUrl
+                mcp_server_url: mcpServerUrl,
+                ...(clientSecret && { mcp_oauth_client_secret: genericMcpClient.encryptMcpClientSecret(clientSecret) })
             };
 
             await oAuthSessionService.create(session);
@@ -2689,8 +2694,11 @@ class OAuthController {
         const codeVerifier = session.connectionConfig['oauth_code_verifier'];
         const mcpServerUrl = session.connectionConfig['mcp_server_url'];
 
+        // The registered client secret goes to the encrypted credentials, never to connection_config or logs
+        const { mcp_oauth_client_secret: encryptedClientSecret, ...connectionConfig } = session.connectionConfig;
+
         if (!metadataStr || !clientInfoStr || !codeVerifier || !mcpServerUrl) {
-            const error = WSErrBuilder.InvalidConnectionConfig('oauth_session_data', JSON.stringify(session.connectionConfig));
+            const error = WSErrBuilder.InvalidConnectionConfig('oauth_session_data', JSON.stringify(connectionConfig));
             void logCtx.error(error.message);
             await logCtx.failed();
             return publisher.notifyErr(res, channel, providerConfigKey, connectionId, error);
@@ -2720,7 +2728,8 @@ class OAuthController {
                 return publisher.notifyErr(res, channel, providerConfigKey, connectionId, error);
             }
 
-            const clientInformation = OAuthClientInformationSchema.parse(JSON.parse(clientInfoStr));
+            const clientSecret = encryptedClientSecret ? genericMcpClient.decryptMcpClientSecret(encryptedClientSecret) : undefined;
+            const clientInformation = genericMcpClient.parseMcpClientInformation(clientInfoStr, clientSecret);
             const resource = resourceUrl ? new URL(resourceUrl) : undefined;
 
             const redirectUri = await environmentService.getOauthCallbackUrl(session.environmentId);
@@ -2741,7 +2750,8 @@ class OAuthController {
                 access_token: tokens.access_token,
                 refresh_token: tokens.refresh_token || undefined,
                 expires_at: tokens.expires_in ? new Date(Date.now() + tokens.expires_in * 1000) : undefined,
-                raw: tokens
+                raw: tokens,
+                ...(clientSecret && { config_override: { client_secret: clientSecret } })
             };
 
             let connectSession: ConnectSessionAndEndUser | undefined;
@@ -2766,7 +2776,7 @@ class OAuthController {
                 connectionId,
                 providerConfigKey,
                 parsedRawCredentials,
-                connectionConfig: session.connectionConfig,
+                connectionConfig,
                 webhookUrlOverride: session.webhookUrlOverride,
                 environmentId: session.environmentId,
                 tags

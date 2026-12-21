@@ -2,9 +2,11 @@ import { discoverAuthorizationServerMetadata, discoverOAuthProtectedResourceMeta
 import { OAuthClientInformationSchema, OAuthMetadataSchema } from '@modelcontextprotocol/core';
 
 import { assertSafeMcpOAuthUrl, getMcpOAuthSafeUndiciDispatcher } from '../services/proxy/outbound-policy.js';
+import { getEncryptionManager } from '../utils/encryption.manager.js';
 import { NangoError } from '../utils/error.js';
 
 import type { ServiceResponse } from '../models/Generic.js';
+import type { EncryptionManager } from '../utils/encryption.manager.js';
 import type { FetchLike, OAuthClientInformation, OAuthMetadata, OAuthProtectedResourceMetadata, OAuthTokens } from '@modelcontextprotocol/client';
 import type { LogContext, LogContextStateless } from '@nangohq/logs';
 import type { DBConnectionDecrypted, OAuth2Credentials } from '@nangohq/types';
@@ -57,6 +59,37 @@ export function chooseMcpTokenEndpointAuthMethod(
         return 'client_secret_post';
     }
     return 'none';
+}
+
+/**
+ * Rebuilds the client information for token requests. A client secret from Dynamic Client
+ * Registration is stored in the encrypted credentials, not in oauth_client_info.
+ */
+export function parseMcpClientInformation(clientInfoStr: string, clientSecret: string | undefined): OAuthClientInformation {
+    return OAuthClientInformationSchema.parse({ ...JSON.parse(clientInfoStr), ...(clientSecret && { client_secret: clientSecret }) });
+}
+
+/**
+ * Encrypts a registered client secret so it can sit in the OAuth session until the callback.
+ * Left as is when encryption is off, like the connection credentials.
+ */
+export function encryptMcpClientSecret(secret: string, encryptionManager: EncryptionManager = getEncryptionManager()): string {
+    if (!encryptionManager.shouldEncrypt()) {
+        return secret;
+    }
+    const [encrypted, iv, tag] = encryptionManager.encryptSync(secret);
+    return [iv, tag, encrypted].join(':');
+}
+
+export function decryptMcpClientSecret(value: string, encryptionManager: EncryptionManager = getEncryptionManager()): string {
+    if (!encryptionManager.shouldEncrypt()) {
+        return value;
+    }
+    const [iv, tag, encrypted] = value.split(':');
+    if (!iv || !tag || !encrypted) {
+        throw new Error('Invalid encrypted MCP client secret');
+    }
+    return encryptionManager.decryptSync(encrypted, iv, tag);
 }
 
 /**
@@ -192,11 +225,13 @@ export async function refreshMcpGenericCredentials({
         };
     }
 
+    const currentCredentials = connection.credentials as OAuth2Credentials;
+
     let metadata: OAuthMetadata;
     let clientInformation: OAuthClientInformation;
     try {
         metadata = OAuthMetadataSchema.parse(JSON.parse(metadataStr));
-        clientInformation = OAuthClientInformationSchema.parse(JSON.parse(clientInfoStr));
+        clientInformation = parseMcpClientInformation(clientInfoStr, currentCredentials?.config_override?.client_secret);
     } catch (err) {
         void logCtx.error('Failed to parse/validate MCP_OAUTH2_GENERIC metadata', { error: String(err) });
         return {
@@ -227,7 +262,6 @@ export async function refreshMcpGenericCredentials({
     }
 
     // Validate current credentials
-    const currentCredentials = connection.credentials as OAuth2Credentials;
     if (!currentCredentials || !currentCredentials.refresh_token) {
         return {
             success: false,
@@ -273,7 +307,8 @@ export async function refreshMcpGenericCredentials({
         access_token: tokens.access_token,
         refresh_token: tokens.refresh_token || currentCredentials.refresh_token,
         expires_at: tokens.expires_in ? new Date(Date.now() + tokens.expires_in * 1000) : undefined,
-        raw: tokens
+        raw: tokens,
+        ...(currentCredentials.config_override && { config_override: currentCredentials.config_override })
     };
 
     return { success: true, error: null, response: refreshedCredentials };
