@@ -41,6 +41,7 @@ export async function signout({ expired = false }: { expired?: boolean } = {}) {
     const target = expired ? signinPathWithNext(window.location, { expired: true }) : '/signin';
 
     storage.clearSession();
+    clearPlainChatStorage();
     resetPlayground(); // playground selections belong to the session's account/env
     clearAgentPlaygroundChats();
     resetAnalytics();
@@ -56,6 +57,14 @@ export async function signout({ expired = false }: { expired?: boolean } = {}) {
 
     // force a full reload to ensure all state is cleared
     window.location.href = target;
+}
+
+// The Plain chat widget keeps its session token and the user's email and name under `plain:*` keys.
+function clearPlainChatStorage() {
+    const keys = Object.keys(localStorage).filter((key) => key.startsWith('plain:'));
+    for (const key of keys) {
+        localStorage.removeItem(key);
+    }
 }
 
 export function useSignout() {
