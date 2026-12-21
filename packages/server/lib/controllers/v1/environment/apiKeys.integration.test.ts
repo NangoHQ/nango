@@ -201,7 +201,7 @@ describe('API Keys endpoints', () => {
                     session
                 });
                 isSuccess(listRes.json);
-                return { status: patchRes.res.status, key: listRes.json.data.find((k) => k.id === keyId) };
+                return { status: patchRes.res.status, json: patchRes.json as { error?: { code: string } }, key: listRes.json.data.find((k) => k.id === keyId) };
             };
 
             const allowed = await patchAllowedIps({ has_api_key_ip_allowlist: true });
@@ -210,6 +210,7 @@ describe('API Keys endpoints', () => {
 
             const rejected = await patchAllowedIps({ has_api_key_ip_allowlist: false });
             expect(rejected.status).toBe(403);
+            expect(rejected.json.error?.code).toBe('feature_disabled');
             expect(rejected.key).toMatchObject({ scopes: ['environment:deploy'], allowed_ips: [] });
         });
 

@@ -43,37 +43,33 @@ export const patchApiKey = asyncWrapperWithEnvironment<PatchApiKey>(async (req, 
         return;
     }
 
-    if (parsed.data.display_name) {
-        const result = await customerKeyService.renameApiKey(db.knex, keyId, parsed.data.display_name, environment.id, account.id);
-        if (result.isErr()) {
-            if (result.error instanceof CustomerKeyError && result.error.code === 'duplicate_api_key') {
-                res.status(409).send({ error: { code: 'conflict', message: 'A key with this name already exists' } });
-            } else if (result.error instanceof CustomerKeyError && result.error.code === 'no_such_api_secret') {
-                res.status(404).send({ error: { code: 'not_found', message: 'API key not found' } });
-            } else {
-                report(result.error);
-                res.status(500).send({ error: { code: 'server_error', message: 'Failed to rename API key' } });
+    const { display_name: displayName, scopes, allowed_ips: allowedIps } = parsed.data;
+    try {
+        await db.knex.transaction(async (trx) => {
+            if (displayName) {
+                (await customerKeyService.renameApiKey(trx, keyId, displayName, environment.id, account.id)).unwrap();
             }
-            return;
-        }
-    }
-
-    if (parsed.data.scopes || parsed.data.allowed_ips) {
-        const result = await customerKeyService.updateApiKey(
-            db.knex,
-            keyId,
-            { scopes: parsed.data.scopes && renameDeprecatedScopes(parsed.data.scopes, account.id), allowed_ips: parsed.data.allowed_ips },
-            environment.id
-        );
-        if (result.isErr()) {
-            if (result.error instanceof CustomerKeyError && result.error.code === 'no_such_api_secret') {
-                res.status(404).send({ error: { code: 'not_found', message: 'API key not found' } });
-            } else {
-                report(result.error);
-                res.status(500).send({ error: { code: 'server_error', message: 'Failed to update API key' } });
+            if (scopes || allowedIps) {
+                (
+                    await customerKeyService.updateApiKey(
+                        trx,
+                        keyId,
+                        { scopes: scopes && renameDeprecatedScopes(scopes, account.id), allowed_ips: allowedIps },
+                        environment.id
+                    )
+                ).unwrap();
             }
-            return;
+        });
+    } catch (err) {
+        if (err instanceof CustomerKeyError && err.code === 'duplicate_api_key') {
+            res.status(409).send({ error: { code: 'conflict', message: 'A key with this name already exists' } });
+        } else if (err instanceof CustomerKeyError && err.code === 'no_such_api_secret') {
+            res.status(404).send({ error: { code: 'not_found', message: 'API key not found' } });
+        } else {
+            report(err);
+            res.status(500).send({ error: { code: 'server_error', message: 'Failed to update API key' } });
         }
+        return;
     }
 
     productTracking.track({ name: 'environments:environment_update', eventProperties: { section: 'api_keys' } });

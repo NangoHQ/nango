@@ -5,29 +5,40 @@ import { PermissionGate } from './PermissionGate';
 
 const UNAVAILABLE = "IP allowlists aren't available on your plan. Upgrade to restrict an API key to your IP addresses.";
 
-export function parseAllowedIps(value: string): string[] {
-    return value.split(/[\s,]+/).filter(Boolean);
+interface AllowedIps {
+    entries: string[];
+    changed: boolean;
+    error: string | null;
+    /** The plan lacks the feature and there is no saved list to remove. */
+    locked: boolean;
 }
 
-// The API does the real validation. This only catches obvious typos before the request.
-export function allowedIpsError(value: string): string | null {
-    return parseAllowedIps(value).every((entry) => /^[0-9a-f:.]+(\/\d{1,3})?$/i.test(entry)) ? null : 'Use IP addresses or CIDR ranges, separated by commas.';
-}
-
-export const AllowedIpsInput: React.FC<{ id: string; value: string; onChange: (value: string) => void; disabled?: boolean; hasSavedList?: boolean }> = ({
-    id,
-    value,
-    onChange,
-    disabled = false,
-    hasSavedList = false
-}) => {
+export function useAllowedIps(value: string, saved: string[] = []): AllowedIps {
     const { data: meta } = useMeta();
-    // A saved list stays editable so it can be removed after the account loses the feature.
-    const available = meta?.data.apiKeyIpAllowlist === 'enabled' || hasSavedList;
-    const error = allowedIpsError(value);
+    const available = meta?.data.apiKeyIpAllowlist === 'enabled';
+    const entries = value.split(/[\s,]+/).filter(Boolean);
+    const changed = entries.join(',') !== saved.join(',');
 
+    let error: string | null = null;
+    // The API does the real validation. This only catches obvious typos before the request.
+    if (!entries.every((entry) => /^[0-9a-f:.]+(\/\d{1,3})?$/i.test(entry))) {
+        error = 'Use IP addresses or CIDR ranges, separated by commas.';
+    } else if (!available && changed && entries.length > 0) {
+        error = "IP allowlists aren't available on your plan. Clear the field to remove the restriction.";
+    }
+
+    return { entries, changed, error, locked: !available && saved.length === 0 };
+}
+
+export const AllowedIpsInput: React.FC<{
+    id: string;
+    value: string;
+    onChange: (value: string) => void;
+    allowedIps: AllowedIps;
+    disabled?: boolean;
+}> = ({ id, value, onChange, allowedIps: { error, locked }, disabled = false }) => {
     return (
-        <PermissionGate condition={available} message={UNAVAILABLE} asChild>
+        <PermissionGate condition={!locked} message={UNAVAILABLE} asChild>
             {(allowed) => (
                 <div className="w-full">
                     <Field data-invalid={!!error}>

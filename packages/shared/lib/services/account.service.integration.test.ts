@@ -498,7 +498,7 @@ describe('Account service', () => {
         it('resolves a key from an address or a range in its allowlist', async () => {
             const apiKey = await createKey(['203.0.113.7', '10.0.0.0/8', '192.168.1.7/24', '2001:db8::/32']);
 
-            for (const ip of ['203.0.113.7', '10.1.2.3', '::ffff:10.1.2.3', '192.168.1.200', '2001:db8::1']) {
+            for (const ip of ['203.0.113.7', '10.1.2.3', '::ffff:10.1.2.3', '::FFFF:a01:203', '192.168.1.200', '2001:db8::1']) {
                 const context = await accountService.getAccountContextByApiKey({ secretKey: apiKey.secret, ip });
                 expect(context?.auth.apiKeyId, ip).toBe(apiKey.id);
             }
@@ -507,7 +507,7 @@ describe('Account service', () => {
         it('rejects a key from any other address without marking it as used', async () => {
             const apiKey = await createKey(['203.0.113.7', '10.0.0.0/8']);
 
-            for (const ip of ['203.0.113.8', '11.0.0.1', '2001:db8::1', 'not-an-ip', undefined]) {
+            for (const ip of ['203.0.113.8', '11.0.0.1', '2001:db8::1', 'fe80::1%eth0', 'not-an-ip', undefined]) {
                 expect(await accountService.getAccountContextByApiKey({ secretKey: apiKey.secret, ip }), String(ip)).toBeNull();
             }
             const row = await db.knex<DBCustomerKey>('customer_keys').select('last_used_at').where({ id: apiKey.id }).first();

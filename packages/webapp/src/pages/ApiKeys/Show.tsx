@@ -24,7 +24,7 @@ import {
     Input
 } from '@nangohq/design-system';
 
-import { allowedIpsError, AllowedIpsInput, parseAllowedIps } from '@/components/patterns/AllowedIpsInput';
+import { AllowedIpsInput, useAllowedIps } from '@/components/patterns/AllowedIpsInput';
 import { DestructiveActionModal } from '@/components/patterns/DestructiveActionModal';
 import { AlertButtonLink } from '@/components/ui/AlertButtonLink';
 import { EmptyCard } from '@/components/ui/EmptyCard';
@@ -64,7 +64,8 @@ function formatDate(value: string | null): string {
 const CreateAccountApiKeyDialog: React.FC = () => {
     const [open, setOpen] = useState(false);
     const [displayName, setDisplayName] = useState('');
-    const [allowedIps, setAllowedIps] = useState('');
+    const [allowedIpsValue, setAllowedIpsValue] = useState('');
+    const allowedIps = useAllowedIps(allowedIpsValue);
     const inputId = useId();
     const allowedIpsId = useId();
     const formId = useId();
@@ -75,7 +76,7 @@ const CreateAccountApiKeyDialog: React.FC = () => {
         setOpen(nextOpen);
         if (!nextOpen) {
             setDisplayName('');
-            setAllowedIps('');
+            setAllowedIpsValue('');
         }
     };
 
@@ -86,8 +87,7 @@ const CreateAccountApiKeyDialog: React.FC = () => {
         }
 
         try {
-            const ips = parseAllowedIps(allowedIps);
-            await createAccountApiKey({ display_name: name, ...(ips.length > 0 && { allowed_ips: ips }) });
+            await createAccountApiKey({ display_name: name, ...(allowedIps.changed && { allowed_ips: allowedIps.entries }) });
             track('auth:api_key_create', {});
             handleOpenChange(false);
             toast({ title: 'Account API key created', variant: 'success' });
@@ -133,7 +133,7 @@ const CreateAccountApiKeyDialog: React.FC = () => {
                         </Field>
                         <Field>
                             <FieldLabel htmlFor={allowedIpsId}>Allowed IP addresses</FieldLabel>
-                            <AllowedIpsInput id={allowedIpsId} value={allowedIps} onChange={setAllowedIps} />
+                            <AllowedIpsInput id={allowedIpsId} value={allowedIpsValue} onChange={setAllowedIpsValue} allowedIps={allowedIps} />
                             <p className="text-text-secondary text-body-small-regular">Leave empty to allow any address. This can&apos;t be changed later.</p>
                         </Field>
                     </form>
@@ -142,7 +142,7 @@ const CreateAccountApiKeyDialog: React.FC = () => {
                     <Button type="button" variant="outline" size="sm" onClick={() => handleOpenChange(false)}>
                         Cancel
                     </Button>
-                    <Button type="submit" form={formId} size="sm" loading={isPending} disabled={!displayName.trim() || !!allowedIpsError(allowedIps)}>
+                    <Button type="submit" form={formId} size="sm" loading={isPending} disabled={!displayName.trim() || !!allowedIps.error}>
                         Create Account API key
                     </Button>
                 </DialogFooter>

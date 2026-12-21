@@ -7,6 +7,7 @@ import { envs } from '../env.js';
 import { LogActionEnum } from '../models/Telemetry.js';
 import { getEncryptionManager } from '../utils/encryption.manager.js';
 import errorManager, { ErrorSourceEnum } from '../utils/error.manager.js';
+import { unmapIpv4 } from '../utils/ip.js';
 import { productTracking } from '../utils/productTracking.js';
 import environmentService from './environment.service.js';
 import { plansList } from './plans/definitions.js';
@@ -147,10 +148,9 @@ const ENVIRONMENT_COLUMNS = [
 
 type TaskTokenEnvironmentColumns = Pick<EnvironmentWithoutSecrets, (typeof ENVIRONMENT_COLUMNS)[number]>;
 
-// Node reports an IPv4 client on a dual-stack socket as `::ffff:1.2.3.4`, which Postgres does not match against an IPv4 range.
+// Postgres cannot cast an address with a zone, such as `fe80::1%eth0`.
 function allowlistIp(ip: string | undefined): string | null {
-    const unmapped = ip?.startsWith('::ffff:') ? ip.slice('::ffff:'.length) : ip;
-    return unmapped && isIP(unmapped) ? unmapped : null;
+    return ip && isIP(ip) && !ip.includes('%') ? unmapIpv4(ip) : null;
 }
 
 function planFromRow(plan: DBPlan): DBPlan {
