@@ -1,60 +1,95 @@
-import { Field, FieldError, Input } from '@nangohq/design-system';
+import { Plus, X } from 'lucide-react';
+
+import { Button, Field, FieldError, IconButton, Input } from '@nangohq/design-system';
 
 import { useMeta } from '@/hooks/useMeta';
 import { PermissionGate } from './PermissionGate';
 
 const UNAVAILABLE = "IP allowlists aren't available on your plan. Upgrade to restrict an API key to your IP addresses.";
 
+// The API does the real validation. This only catches obvious typos before the request.
+const looksLikeIpv4 = (entry: string) => /^[\d.]+(\/\d{1,2})?$/.test(entry);
+
 interface AllowedIps {
     entries: string[];
     changed: boolean;
     error: string | null;
-    /** The plan lacks the feature and there is no saved list to remove. */
-    locked: boolean;
+    available: boolean;
 }
 
-export function useAllowedIps(value: string, saved: string[] = []): AllowedIps {
+export function useAllowedIps(rows: string[], saved: string[] = []): AllowedIps {
     const { data: meta } = useMeta();
     const available = meta?.data.apiKeyIpAllowlist === 'enabled';
-    const entries = value.split(/[\s,]+/).filter(Boolean);
+    const entries = rows.map((row) => row.trim()).filter(Boolean);
     const changed = entries.join(',') !== saved.join(',');
 
     let error: string | null = null;
-    // The API does the real validation. This only catches obvious typos before the request.
-    if (!entries.every((entry) => /^[\d.]+(\/\d{1,2})?$/.test(entry))) {
-        error = 'Use IPv4 addresses or CIDR ranges, separated by commas.';
+    if (!entries.every(looksLikeIpv4)) {
+        error = 'Use an IPv4 address or CIDR range, such as 203.0.113.7 or 10.0.0.0/8.';
     } else if (!available && changed && entries.length > 0) {
-        error = "IP allowlists aren't available on your plan. Clear the field to remove the restriction.";
+        error = "IP allowlists aren't available on your plan. Remove every address to remove the restriction.";
     }
 
-    return { entries, changed, error, locked: !available && saved.length === 0 };
+    return { entries, changed, error, available };
 }
 
 export const AllowedIpsInput: React.FC<{
     id: string;
-    value: string;
-    onChange: (value: string) => void;
+    rows: string[];
+    onChange: (rows: string[]) => void;
     allowedIps: AllowedIps;
     disabled?: boolean;
-}> = ({ id, value, onChange, allowedIps: { error, locked }, disabled = false }) => {
+}> = ({ id, rows, onChange, allowedIps: { error, available }, disabled = false }) => {
     return (
-        <PermissionGate condition={!locked} message={UNAVAILABLE} asChild>
-            {(allowed) => (
-                <div className="w-full">
-                    <Field data-invalid={!!error}>
-                        <Input
-                            id={id}
-                            value={value}
-                            placeholder="e.g. 203.0.113.7, 10.0.0.0/8"
-                            onChange={(e) => onChange(e.target.value)}
+        <Field data-invalid={!!error}>
+            <div className="flex w-full flex-col gap-2">
+                {rows.map((row, index) => {
+                    const invalid = !!row.trim() && !looksLikeIpv4(row.trim());
+                    return (
+                        // Rows have no identity of their own and are only ever edited in place or removed.
+                        <div key={index} className="flex items-center gap-2">
+                            <div className="flex-1">
+                                <Input
+                                    id={index === 0 ? id : undefined}
+                                    value={row}
+                                    placeholder="e.g. 203.0.113.7 or 10.0.0.0/8"
+                                    onChange={(e) => onChange(rows.map((current, i) => (i === index ? e.target.value : current)))}
+                                    disabled={disabled}
+                                    aria-label="IP address or CIDR range"
+                                    aria-invalid={invalid}
+                                    autoComplete="off"
+                                />
+                            </div>
+                            <IconButton
+                                type="button"
+                                size="sm"
+                                variant="ghost"
+                                label="Remove IP address"
+                                disabled={disabled}
+                                onClick={() => onChange(rows.filter((_, i) => i !== index))}
+                            >
+                                <X />
+                            </IconButton>
+                        </div>
+                    );
+                })}
+                <PermissionGate condition={available} message={UNAVAILABLE}>
+                    {(allowed) => (
+                        <Button
+                            id={rows.length === 0 ? id : undefined}
+                            type="button"
+                            variant="outline"
+                            size="sm"
                             disabled={disabled || !allowed}
-                            aria-invalid={!!error}
-                            autoComplete="off"
-                        />
-                        {error && <FieldError>{error}</FieldError>}
-                    </Field>
-                </div>
-            )}
-        </PermissionGate>
+                            onClick={() => onChange([...rows, ''])}
+                        >
+                            <Plus />
+                            Add IP address
+                        </Button>
+                    )}
+                </PermissionGate>
+            </div>
+            {error && <FieldError>{error}</FieldError>}
+        </Field>
     );
 };

@@ -64,8 +64,8 @@ function formatDate(value: string | null): string {
 const CreateAccountApiKeyDialog: React.FC = () => {
     const [open, setOpen] = useState(false);
     const [displayName, setDisplayName] = useState('');
-    const [allowedIpsValue, setAllowedIpsValue] = useState('');
-    const allowedIps = useAllowedIps(allowedIpsValue);
+    const [allowedIpRows, setAllowedIpRows] = useState<string[]>([]);
+    const allowedIps = useAllowedIps(allowedIpRows);
     const inputId = useId();
     const allowedIpsId = useId();
     const formId = useId();
@@ -76,7 +76,7 @@ const CreateAccountApiKeyDialog: React.FC = () => {
         setOpen(nextOpen);
         if (!nextOpen) {
             setDisplayName('');
-            setAllowedIpsValue('');
+            setAllowedIpRows([]);
         }
     };
 
@@ -133,8 +133,10 @@ const CreateAccountApiKeyDialog: React.FC = () => {
                         </Field>
                         <Field>
                             <FieldLabel htmlFor={allowedIpsId}>Allowed IP addresses</FieldLabel>
-                            <AllowedIpsInput id={allowedIpsId} value={allowedIpsValue} onChange={setAllowedIpsValue} allowedIps={allowedIps} />
-                            <p className="text-text-secondary text-body-small-regular">Leave empty to allow any address. This can&apos;t be changed later.</p>
+                            <AllowedIpsInput id={allowedIpsId} rows={allowedIpRows} onChange={setAllowedIpRows} allowedIps={allowedIps} />
+                            <p className="text-text-secondary text-body-small-regular">
+                                With no addresses, the key can be used from anywhere. This can&apos;t be changed later.
+                            </p>
                         </Field>
                     </form>
                 </DialogBody>

@@ -187,9 +187,8 @@ const KeyPage: React.FC<KeyPageProps> = ({ apiKey, env, onBack, canReadSecret, c
     const savedScopes = renameLegacyScopes(apiKey.scopes);
     const [scopes, setScopes] = useState<string[]>(savedScopes);
     const [name, setName] = useState(apiKey.display_name);
-    const savedAllowedIps = apiKey.allowed_ips.join(', ');
-    const [allowedIpsValue, setAllowedIpsValue] = useState(savedAllowedIps);
-    const allowedIps = useAllowedIps(allowedIpsValue, apiKey.allowed_ips);
+    const [allowedIpRows, setAllowedIpRows] = useState(apiKey.allowed_ips);
+    const allowedIps = useAllowedIps(allowedIpRows, apiKey.allowed_ips);
     const [deleteOpen, setDeleteOpen] = useState(false);
     const { mutateAsync: updateApiKey, isPending } = useUpdateApiKey(env);
     const { mutateAsync: deleteApiKey } = useDeleteApiKey(env);
@@ -282,7 +281,7 @@ const KeyPage: React.FC<KeyPageProps> = ({ apiKey, env, onBack, canReadSecret, c
                 onDiscard={() => {
                     setName(apiKey.display_name);
                     setScopes(savedScopes);
-                    setAllowedIpsValue(savedAllowedIps);
+                    setAllowedIpRows(apiKey.allowed_ips);
                 }}
             >
                 <SettingsRow label="Name" htmlFor="key-name">
@@ -304,8 +303,8 @@ const KeyPage: React.FC<KeyPageProps> = ({ apiKey, env, onBack, canReadSecret, c
                     />
                 </SettingsRow>
                 <AccessFields scopes={scopes} onChange={setScopes} readOnly={!canEdit} showEmptyError />
-                <SettingsRow label="Allowed IP addresses" description="Leave empty to allow any address." htmlFor="key-allowed-ips">
-                    <AllowedIpsInput id="key-allowed-ips" value={allowedIpsValue} onChange={setAllowedIpsValue} allowedIps={allowedIps} disabled={!canEdit} />
+                <SettingsRow label="Allowed IP addresses" description="With no addresses, the key can be used from anywhere." htmlFor="key-allowed-ips">
+                    <AllowedIpsInput id="key-allowed-ips" rows={allowedIpRows} onChange={setAllowedIpRows} allowedIps={allowedIps} disabled={!canEdit} />
                 </SettingsRow>
             </SettingsCard>
         </div>
@@ -315,8 +314,8 @@ const KeyPage: React.FC<KeyPageProps> = ({ apiKey, env, onBack, canReadSecret, c
 const CreateKeyPage: React.FC<{ env: string; onBack: () => void; onCreated: (key: ApiKeyListItem) => void }> = ({ env, onBack, onCreated }) => {
     const [name, setName] = useState('');
     const [scopes, setScopes] = useState<string[]>([FULL_ACCESS]);
-    const [allowedIpsValue, setAllowedIpsValue] = useState('');
-    const allowedIps = useAllowedIps(allowedIpsValue);
+    const [allowedIpRows, setAllowedIpRows] = useState<string[]>([]);
+    const allowedIps = useAllowedIps(allowedIpRows);
     const [touched, setTouched] = useState(false);
     const { mutateAsync: createApiKey, isPending } = useCreateApiKey(env);
     const { toast } = useToast();
@@ -366,8 +365,8 @@ const CreateKeyPage: React.FC<{ env: string; onBack: () => void; onCreated: (key
                     </Field>
                 </SettingsRow>
                 <AccessFields scopes={scopes} onChange={setScopes} readOnly={false} showEmptyError={touched} />
-                <SettingsRow label="Allowed IP addresses" description="Leave empty to allow any address." htmlFor="key-allowed-ips">
-                    <AllowedIpsInput id="key-allowed-ips" value={allowedIpsValue} onChange={setAllowedIpsValue} allowedIps={allowedIps} />
+                <SettingsRow label="Allowed IP addresses" description="With no addresses, the key can be used from anywhere." htmlFor="key-allowed-ips">
+                    <AllowedIpsInput id="key-allowed-ips" rows={allowedIpRows} onChange={setAllowedIpRows} allowedIps={allowedIps} />
                 </SettingsRow>
             </SettingsCard>
         </div>

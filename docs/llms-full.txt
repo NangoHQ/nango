@@ -9633,7 +9633,7 @@ To rotate a key:
 
 If your backend calls Nango from fixed IP addresses, you can restrict an API key to them. A leaked key is then rejected when it is used from anywhere else.
 
-Under **Allowed IP addresses**, enter IPv4 addresses or CIDR ranges, such as `203.0.113.7` or `10.0.0.0/8`, separated by commas. A key can have up to 100 entries. IPv6 is not supported. Leave the field empty to allow any address.
+Under **Allowed IP addresses**, click **Add IP address** and enter an IPv4 address or CIDR range, such as `203.0.113.7` or `10.0.0.0/8`. A key can have up to 100 entries. IPv6 is not supported. A key with no entries can be used from any address.
 
 A request from another address gets the same `401` response as an invalid key.
 
