@@ -8,6 +8,7 @@ import { useUser } from '../../hooks/useUser';
 import PageEnvironmentUnauthorized from '../../pages/PageEnvironmentUnauthorized';
 import PageNotFound from '../../pages/PageNotFound';
 import { useStore } from '../../store';
+import { pickStartingEnvironment } from '../../utils/environments';
 import { isNonEnvPath, signinPathWithNext } from '../../utils/routes';
 
 export const PrivateRoute: React.FC = () => {
@@ -57,23 +58,22 @@ export const PrivateRoute: React.FC = () => {
         }
 
         const matchedEnv = meta.environments.find(({ name }) => name === currentEnv);
+        // Fallback: the last env used if accessible, else the first accessible one.
+        const fallbackEnv = (exclude?: string) =>
+            pickStartingEnvironment(
+                meta.environments.filter(({ name }) => name !== exclude),
+                (environment) => can('environment:settings:read', environment),
+                env
+            )?.name ?? meta.environments[0].name;
 
         // The store set does not match available envs
         if (!matchedEnv) {
-            if (currentEnv !== 'dev' && meta.environments.find(({ name }) => name === 'dev')) {
-                // If the specified env is not dev and it's available we set the store value so the back home button works
-                // because of self hosting we can't assume dev is always there
-                setEnv('dev');
-            } else {
-                // Otherwise we pick the first one available
-                setEnv(meta.environments[0].name);
-            }
+            setEnv(fallbackEnv());
 
             // Only show the not-found page for env-specific paths
             setNotFoundEnv(!nonEnvPath);
         } else if (!can('environment:settings:read', matchedEnv)) {
-            const fallback = meta.environments.find((environment) => environment.name !== currentEnv && can('environment:settings:read', environment));
-            setEnv(fallback ? fallback.name : meta.environments[0].name);
+            setEnv(fallbackEnv(currentEnv));
             // Only show the unauthorized page for env-specific paths
             setUnauthorizedEnv(!nonEnvPath);
             setNotFoundEnv(false);
