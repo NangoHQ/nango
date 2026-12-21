@@ -12,6 +12,7 @@ function key(overrides: Partial<ApiKeyListItem>): ApiKeyListItem {
         scopes: [],
         secret: 'secret',
         last_used_at: null,
+        expires_at: null,
         created_at: '2026-01-01',
         updated_at: '2026-01-01',
         ...overrides
@@ -57,5 +58,13 @@ describe('pickPromptApiKey', () => {
 
     it('never picks a key with narrower scopes, even the default one', () => {
         expect(pickPromptApiKey([key({ display_name: 'Default - Full access', scopes: ['environment:connections:read'] })])).toBeNull();
+    });
+
+    it('skips an expired key, even the default one', () => {
+        const picked = pickPromptApiKey([
+            key({ id: 1, display_name: 'Default - Full access', scopes: ['environment:*'], expires_at: '2020-01-01T00:00:00Z' }),
+            key({ id: 2, scopes: ['environment:*'] })
+        ]);
+        expect(picked?.id).toBe(2);
     });
 });

@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v0.72.10] - 2026-12-14
+
+### Added
+
+- *(clickhouse)* Mirror writes to a second cluster with CLICKHOUSE_MIRROR_URL (#8589) by @pfreixes
+- *(metrics)* Filter high-cardinality dimensions and allow environmentId (#8633) by @rossmcewan
+- *(scheduler)* Debounce keys for task creation (NAN-8111) (#8593) by @pfreixes
+- *(orchestrator)* Debounce keys on the immediate route and client (NAN-8111) (#8674) by @pfreixes
+- *(server)* Dedup key on tool calls (NAN-8111) (#8675) by @pfreixes
+- *(metering)* Export tool_calls as an Orb billing metric (#8728) by @ErickRDev
+- *(usage)* Track tool calls usage (#8730) by @ErickRDev
+- *(usage)* Track sync data transfers (#8735) by @ErickRDev
+- *(usage)* Track sync executions (#8737) by @ErickRDev
+- *(node-client)* Dedup key on callTool (NAN-8111) (#8676) by @pfreixes
+
+### Changed
+
+- *(integration-templates)* Automatic update from https://github.com/NangoHQ/integration-templates/commit/1f74e6027c72968de8780e86482503539bd4aa6a by Victor Lang'at by @github-actions[bot]
+- *(runner-sdk)* Reorganize sdk, factories and runtime code (#8719) by @TBonnin
+- *(env)* Drop BILLING_EVENTS_S3_WRITER_ROLE_ARN (#8741) by @pfreixes
+
 ## [v0.72.9] - 2026-12-14
 
 ### Added
@@ -9129,6 +9150,7 @@ All notable changes to this project will be documented in this file.
 - Update Zendesk Chat configuration file (#161) by @Frenchcooc
 - APIs using client_credentials as grant type (#165) by @Frenchcooc
 
+[v0.72.10]: https://github.com/NangoHQ/nango/compare/v0.72.9..v0.72.10
 [v0.72.9]: https://github.com/NangoHQ/nango/compare/v0.72.8..v0.72.9
 [v0.72.8]: https://github.com/NangoHQ/nango/compare/v0.72.7..v0.72.8
 [v0.72.7]: https://github.com/NangoHQ/nango/compare/v0.72.6..v0.72.7

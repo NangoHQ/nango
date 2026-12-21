@@ -3001,6 +3001,21 @@ amazon:
     auth_mode: OAUTH2
     authorization_url: https://www.amazon.com/ap/oa
     token_url: https://api.amazon.${connectionConfig.extension}/auth/o2/token
+    allowed_hosts:
+        - amazon.com
+        - amazon.ca
+        - amazon.com.mx
+        - amazon.com.br
+        - amazon.co.uk
+        - amazon.de
+        - amazon.fr
+        - amazon.it
+        - amazon.es
+        - amazon.nl
+        - amazon.in
+        - amazon.co.jp
+        - amazon.com.au
+        - amazon.cn
     authorization_params:
         response_type: code
     token_params:
@@ -3017,7 +3032,21 @@ amazon:
             title: Domain Extension
             description: The domain extension for your Amazon account
             example: com
-            pattern: '^[a-z.]+$'
+            enum:
+                - com
+                - ca
+                - com.mx
+                - com.br
+                - co.uk
+                - de
+                - fr
+                - it
+                - es
+                - nl
+                - in
+                - co.jp
+                - com.au
+                - cn
 
 amazon-selling-partner:
     display_name: Amazon Selling Partner
@@ -3506,6 +3535,37 @@ apaleo:
             after:
                 - 'retry-after'
     docs: https://nango.dev/docs/api-integrations/apaleo
+
+apaleo-cc:
+    display_name: Apaleo (Client Credentials)
+    categories:
+        - other
+    auth_mode: OAUTH2_CC
+    token_url: https://identity.apaleo.com/connect/token
+    token_request_auth_method: basic
+    token_params:
+        grant_type: client_credentials
+    proxy:
+        base_url: https://api.apaleo.com
+        retry:
+            after:
+                - 'retry-after'
+    docs: https://nango.dev/docs/api-integrations/apaleo-cc
+    docs_connect: https://nango.dev/docs/api-integrations/apaleo-cc/connect
+    credentials:
+        client_id:
+            type: string
+            title: Client ID
+            description: Your Apaleo custom app client ID.
+            pattern: '^[A-Za-z0-9]+(-[A-Za-z0-9]+)?-[A-Za-z0-9_]{3,30}$'
+            example: MXPL**********SYNC
+            doc_section: '#step-1-create-a-custom-app'
+        client_secret:
+            type: string
+            title: Client Secret
+            description: Your Apaleo custom app client secret.
+            secret: true
+            doc_section: '#step-1-create-a-custom-app'
 
 apiframe:
     display_name: Apiframe
@@ -4552,6 +4612,9 @@ atlassian-service-account-oauth2:
         connection_config:
             subdomain: ${connectionConfig.subdomain}
     post_connection_script: atlassianServicAccountPostConnection
+    webhook_routing_script: atlassianServiceAccountWebhookRouting
+    webhook_allowed_query_params:
+        - nangoConnectionId
     docs: https://nango.dev/docs/api-integrations/atlassian-service-account-oauth2
     docs_connect: https://nango.dev/docs/api-integrations/atlassian-service-account-oauth2/connect
     connection_config:
@@ -9167,6 +9230,37 @@ carta-mcp:
         headers:
             accept: application/json,text/event-stream
     docs: https://nango.dev/docs/api-integrations/carta-mcp
+
+cartesia:
+    display_name: Cartesia
+    categories:
+        - other
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.cartesia.ai
+        headers:
+            authorization: Bearer ${apiKey}
+            cartesia-version: ${connectionConfig.version} || 2026-08-14
+        verification:
+            method: GET
+            endpoints:
+                - /models
+    docs: https://nango.dev/docs/api-integrations/cartesia
+    docs_connect: https://nango.dev/docs/api-integrations/cartesia/connect
+    connection_config:
+        version:
+            type: string
+            title: ''
+            description: ''
+            automated: true
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Cartesia standard API key.
+            pattern: '^sk_car_[A-Za-z0-9]+$'
+            example: sk_car_Q7mP****************x3Kd
+            doc_section: '#step-1-create-an-api-key'
 
 castingwords:
     display_name: CastingWords
@@ -18163,6 +18257,30 @@ everhour:
             example: k3x9************************h5vd
             doc_section: '#step-1-copy-your-api-token'
 
+everlaw-mcp:
+    display_name: Everlaw (MCP)
+    categories:
+        - legal
+        - mcp
+    auth_mode: MCP_OAUTH2
+    client_registration: static
+    authorization_url: https://app.everlaw.com/oauth2/authorize
+    token_url: https://app.everlaw.com/oauth2/token
+    authorization_params:
+        response_type: code
+        resource: https://api.everlaw.com/v1/mcp
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    mcp_endpoint: /v1/mcp
+    proxy:
+        base_url: https://api.everlaw.com
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/everlaw-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/everlaw-mcp/how-to-register-your-own-everlaw-mcp-oauth-app
+
 eversign:
     display_name: Xodo Sign (eversign)
     categories:
@@ -18844,6 +18962,36 @@ faraday:
             pattern: '^[a-z0-9]+_[a-z0-9]+_[0-9a-f]{40}$'
             example: prod_fdysec_7c1e****************b94a
             doc_section: '#step-1-copy-your-api-key'
+
+faraday-mcp:
+    display_name: Faraday (MCP)
+    categories:
+        - mcp
+    auth_mode: MCP_OAUTH2
+    client_registration: dynamic
+    authorization_url: https://mcp.faraday.ai/authorize
+    token_url: https://mcp.faraday.ai/oauth/token
+    registration_url: https://mcp.faraday.ai/oauth/register
+    token_request_auth_method: none
+    authorization_params:
+        response_type: code
+        resource: https://mcp.faraday.ai/mcp
+    registration_params:
+        response_types:
+            - code
+        grant_types:
+            - authorization_code
+            - refresh_token
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    mcp_endpoint: /mcp
+    proxy:
+        base_url: https://mcp.faraday.ai
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/faraday-mcp
 
 fashn:
     display_name: FASHN
@@ -20731,6 +20879,32 @@ fortnox:
         base_url: https://api.fortnox.se/3
     docs: https://nango.dev/docs/api-integrations/fortnox
 
+frejun:
+    display_name: FreJun
+    categories:
+        - communication
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.frejun.ai
+        headers:
+            x-api-key: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/v1/voice/calls?limit=1
+        retry:
+            after:
+                - 'retry-after'
+    docs: https://nango.dev/docs/api-integrations/frejun
+    docs_connect: https://nango.dev/docs/api-integrations/frejun/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Teler test or live API key.
+            example: tr_test_7c2e****************a91f
+            doc_section: '#step-1-copy-your-api-key'
+
 freshbooks:
     display_name: FreshBooks
     categories:
@@ -21701,6 +21875,7 @@ goody:
 
 google-classroom:
     display_name: Google Classroom
+    nango_managed_app: true
     categories:
         - productivity
     alias: google
@@ -22882,6 +23057,20 @@ google-contacts:
     docs: https://nango.dev/docs/api-integrations/google-contacts
     setup_guide_url: https://nango.dev/docs/api-integrations/google-contacts/how-to-register-your-own-google-contacts-api-oauth-app
 
+google-contacts-mcp:
+    display_name: Google Contacts (MCP)
+    categories:
+        - crm
+        - mcp
+    alias: google
+    mcp_endpoint: /v1
+    proxy:
+        base_url: https://people.googleapis.com/mcp
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/google-contacts-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/google-contacts-mcp/how-to-register-your-own-google-contacts-mcp-api-oauth-app
+
 google-chat:
     display_name: Google Chat
     alias: google
@@ -22892,6 +23081,20 @@ google-chat:
     docs: https://nango.dev/docs/api-integrations/google-chat
     setup_guide_url: https://nango.dev/docs/api-integrations/google-chat/how-to-register-your-own-google-chat-api-oauth-app
 
+google-chat-mcp:
+    display_name: Google Chat (MCP)
+    categories:
+        - communication
+        - mcp
+    alias: google
+    mcp_endpoint: /v1
+    proxy:
+        base_url: https://chatmcp.googleapis.com/mcp
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/google-chat-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/google-chat-mcp/how-to-register-your-own-google-chat-mcp-api-oauth-app
+
 google-docs:
     display_name: Google Docs
     categories:
@@ -22901,6 +23104,20 @@ google-docs:
         base_url: https://docs.googleapis.com
     docs: https://nango.dev/docs/api-integrations/google-docs
     setup_guide_url: https://nango.dev/docs/api-integrations/google-docs/how-to-register-your-own-google-docs-api-oauth-app
+
+google-docs-mcp:
+    display_name: Google Docs (MCP)
+    categories:
+        - productivity
+        - mcp
+    alias: google
+    mcp_endpoint: /v1
+    proxy:
+        base_url: https://docsmcp.googleapis.com/mcp
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/google-docs-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/google-docs-mcp/how-to-register-your-own-google-docs-mcp-api-oauth-app
 
 google-mail:
     display_name: Gmail
@@ -22974,6 +23191,20 @@ google-sheet:
     docs: https://nango.dev/docs/api-integrations/google-sheet
     setup_guide_url: https://nango.dev/docs/api-integrations/google-sheet/how-to-register-your-own-google-sheet-api-oauth-app
 
+google-sheet-mcp:
+    display_name: Google Sheets (MCP)
+    categories:
+        - productivity
+        - mcp
+    alias: google
+    mcp_endpoint: /v1
+    proxy:
+        base_url: https://sheetsmcp.googleapis.com/mcp
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/google-sheet-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/google-sheet-mcp/how-to-register-your-own-google-sheet-mcp-api-oauth-app
+
 google-slides:
     display_name: Google Slides
     nango_managed_app: true
@@ -22984,6 +23215,20 @@ google-slides:
         base_url: https://slides.googleapis.com
     docs: https://nango.dev/docs/api-integrations/google-slides
     setup_guide_url: https://nango.dev/docs/api-integrations/google-slides/how-to-register-your-own-google-slides-api-oauth-app
+
+google-slides-mcp:
+    display_name: Google Slides (MCP)
+    categories:
+        - productivity
+        - mcp
+    alias: google
+    mcp_endpoint: /v1
+    proxy:
+        base_url: https://slidesmcp.googleapis.com/mcp
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/google-slides-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/google-slides-mcp/how-to-register-your-own-google-slides-mcp-api-oauth-app
 
 google-drive:
     display_name: Google Drive
@@ -22997,6 +23242,20 @@ google-drive:
     webhook_user_defined_secret: true
     docs: https://nango.dev/docs/api-integrations/google-drive
     setup_guide_url: https://nango.dev/docs/api-integrations/google-drive/how-to-register-your-own-google-drive-api-oauth-app
+
+google-drive-mcp:
+    display_name: Google Drive (MCP)
+    categories:
+        - storage
+        - mcp
+    alias: google
+    mcp_endpoint: /v1
+    proxy:
+        base_url: https://drivemcp.googleapis.com/mcp
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/google-drive-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/google-drive-mcp/how-to-register-your-own-google-drive-mcp-api-oauth-app
 
 google-forms:
     display_name: Google Forms
@@ -23028,6 +23287,20 @@ google-tasks:
         base_url: https://tasks.googleapis.com
     docs: https://nango.dev/docs/api-integrations/google-tasks
     setup_guide_url: https://nango.dev/docs/api-integrations/google-tasks/how-to-register-your-own-google-tasks-api-oauth-app
+
+google-tasks-mcp:
+    display_name: Google Tasks (MCP)
+    categories:
+        - productivity
+        - mcp
+    alias: google
+    mcp_endpoint: /v1
+    proxy:
+        base_url: https://tasksmcp.googleapis.com/mcp
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/google-tasks-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/google-tasks-mcp/how-to-register-your-own-google-tasks-mcp-api-oauth-app
 
 google-meet:
     display_name: Google Meet
@@ -28843,6 +29116,30 @@ linkup:
             example: lk_8fQ2***********************************9xTb
             doc_section: '#step-1-create-an-api-key'
 
+linkup-mcp:
+    display_name: Linkup (MCP)
+    categories:
+        - search
+        - mcp
+    auth_mode: API_KEY
+    mcp_endpoint: /mcp
+    proxy:
+        base_url: https://mcp.linkup.so
+        headers:
+            authorization: Bearer ${apiKey}
+            accept: application/json,text/event-stream
+    credentials_verification_script: linkupMcpCredentialsVerification
+    docs: https://nango.dev/docs/api-integrations/linkup-mcp
+    docs_connect: https://nango.dev/docs/api-integrations/linkup-mcp/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Linkup API key
+            pattern: '^lk_[A-Za-z0-9]+$'
+            example: lk_Q7mZ****************c2Wd
+            doc_section: '#step-1-create-an-api-key'
+
 livesession:
     display_name: LiveSession
     categories:
@@ -33839,6 +34136,32 @@ ocr-space:
             pattern: '^[A-Za-z0-9]+$'
             doc_section: '#step-1-get-your-api-key'
 
+octanner:
+    display_name: O.C. Tanner (Culture Cloud)
+    categories:
+        - hr
+    auth_mode: OAUTH2_CC
+    token_url: https://api.octanner.io/v1/oauth2/token
+    token_request_auth_method: basic
+    token_params:
+        grant_type: client_credentials
+    proxy:
+        base_url: https://api.octanner.io
+    docs: https://nango.dev/docs/api-integrations/octanner
+    docs_connect: https://nango.dev/docs/api-integrations/octanner/connect
+    credentials:
+        client_id:
+            type: string
+            title: Client Key
+            description: Your O.C. Tanner client key.
+            doc_section: '#step-1-get-your-client-key-and-secret'
+        client_secret:
+            type: string
+            title: Client Secret
+            description: Your O.C. Tanner client secret.
+            secret: true
+            doc_section: '#step-1-get-your-client-key-and-secret'
+
 octopus-deploy:
     display_name: Octopus Deploy
     categories:
@@ -36789,6 +37112,44 @@ privatus-analytics:
             pattern: '^pat_[A-Za-z0-9_-]+$'
             example: pat_Xq7m***********************************9vKd
             doc_section: '#step-1-create-an-api-token'
+
+procas:
+    display_name: PROCAS
+    categories:
+        - accounting
+    auth_mode: BASIC
+    proxy:
+        base_url: https://data.procas.com/ProcasData
+        connection_config:
+            companyCode: ${connectionConfig.companyCode}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/${connectionConfig.companyCode}
+    docs: https://nango.dev/docs/api-integrations/procas
+    docs_connect: https://nango.dev/docs/api-integrations/procas/connect
+    connection_config:
+        companyCode:
+            type: string
+            title: Company Code
+            description: Your PROCAS company code.
+            pattern: '^[A-Za-z0-9_-]+$'
+            example: SAMPLE
+            order: 1
+            doc_section: '#step-2-find-your-company-code'
+    credentials:
+        username:
+            type: string
+            title: Username
+            description: The username you use to log in to PROCAS.
+            doc_section: '#step-1-enable-api-access-for-your-user'
+        password:
+            type: string
+            title: Password
+            description: The password you use to log in to PROCAS.
+            secret: true
+            example: Pq7w********Zk4m
+            doc_section: '#step-1-enable-api-access-for-your-user'
 
 process-street:
     display_name: Process Street
@@ -42302,6 +42663,58 @@ servicetitan:
             order: 3
             doc_section: '#step-3-get-the-app-key'
 
+servicetitan-leads:
+    display_name: ServiceTitan Leads
+    categories:
+        - crm
+        - marketing
+    auth_mode: OAUTH2_CC
+    token_url: https://${connectionConfig.identityHost}/connect/token
+    allowed_hosts:
+        - servicetitan.com
+        - st.dev
+    token_params:
+        grant_type: client_credentials
+    proxy:
+        base_url: https://${connectionConfig.environment}
+    docs: https://nango.dev/docs/api-integrations/servicetitan-leads
+    docs_connect: https://nango.dev/docs/api-integrations/servicetitan-leads/connect
+    connection_config:
+        environment:
+            type: string
+            title: Environment
+            description: ServiceTitan Leads booking API host.
+            format: hostname
+            enum:
+                - leads-booking-api.servicetitan.com
+                - leads-booking-api-demo.st.dev
+            prefix: https://
+            order: 1
+            doc_section: '#step-2-select-your-environment'
+        identityHost:
+            type: string
+            title: Identity Host
+            description: ServiceTitan Leads token host matching the environment.
+            format: hostname
+            enum:
+                - leads-identity.servicetitan.com
+                - marketing-integrations-identity-demo.st.dev
+            prefix: https://
+            order: 2
+            doc_section: '#step-2-select-your-environment'
+    credentials:
+        client_id:
+            type: string
+            title: Client ID
+            description: Your ServiceTitan Leads client ID.
+            doc_section: '#step-1-get-your-client-credentials'
+        client_secret:
+            type: string
+            title: Client Secret
+            description: Your ServiceTitan Leads client secret.
+            secret: true
+            doc_section: '#step-1-get-your-client-credentials'
+
 setmore:
     display_name: Setmore
     categories:
@@ -44202,8 +44615,15 @@ snowflake-jwt:
             title: Private Key
             description: The private key associated with your Snowflake account for JWT authentication
             example: -----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA\n-----END PRIVATE KEY-----
-            pattern: '^-----BEGIN PRIVATE KEY-----\s*([A-Za-z0-9+/=\s]+)\s*-----END PRIVATE KEY-----$'
+            pattern: '^-----BEGIN (ENCRYPTED )?PRIVATE KEY-----\s*([A-Za-z0-9+/=\s]+)\s*-----END \1PRIVATE KEY-----\s*$'
             secret: true
+            doc_section: '#step-4-generating-your-private-key'
+        privateKeyPassphrase:
+            type: string
+            title: Private Key Passphrase
+            description: The passphrase for your private key. Only required if your private key is encrypted.
+            secret: true
+            optional: true
             doc_section: '#step-4-generating-your-private-key'
 
 spendesk:
@@ -49501,6 +49921,42 @@ vwo:
             example: 7fe29f36****************************************************80f9
             doc_section: '#step-1-generate-an-api-token'
 
+wandb:
+    display_name: Weights & Biases
+    categories:
+        - dev-tools
+        - analytics
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://${connectionConfig.hostname}
+        headers:
+            authorization: Basic ${base64(api:${apiKey})}
+        retry:
+            after:
+                - 'ratelimit-reset'
+            remaining: 'ratelimit-remaining'
+    credentials_verification_script: wandbCredentialsVerification
+    docs: https://nango.dev/docs/api-integrations/wandb
+    docs_connect: https://nango.dev/docs/api-integrations/wandb/connect
+    connection_config:
+        hostname:
+            type: string
+            title: W&B Host
+            description: Your W&B API host, e.g. api.forge.coreweave.com.
+            format: hostname
+            prefix: https://
+            example: api.forge.coreweave.com
+            doc_section: '#step-1-find-your-api-host'
+            order: 1
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: A W&B personal, organization or service account API key.
+            pattern: '^(?:wandb_v1_[A-Za-z0-9_]{40,}|(?:[A-Za-z0-9_]+-)?[A-Za-z0-9]{40})$'
+            example: wandb_v1_Qm7d****************Tx2K
+            doc_section: '#step-2-create-an-api-key'
+
 wappalyzer:
     display_name: Wappalyzer
     categories:
@@ -51743,7 +52199,7 @@ zoho-desk:
         - ticketing
     alias: zoho
     proxy:
-        base_url: https://desk.zoho.com/api
+        base_url: https://desk.zoho.${connectionConfig.extension}/api || https://desk.zoho.com/api
     docs: https://nango.dev/docs/api-integrations/zoho-desk
     docs_connect: https://nango.dev/docs/api-integrations/zoho-desk/connect
     connection_config:
@@ -51899,7 +52355,7 @@ zoho-people:
 
 zoho-recruit:
     display_name: Zoho Recruit
-    nango_managed_app: false
+    nango_managed_app: true
     alias: zoho
     categories:
         - ats

@@ -9,7 +9,10 @@ const labelMap: Record<UsageMetric, string> = {
     function_logs: 'Function logs',
     records: 'Sync records',
     webhook_forwards: 'Webhook forwarding',
-    data_transfer: 'Data transfer'
+    data_transfer: 'Data transfer',
+    tool_calls: 'Tool calls',
+    sync_duration_seconds: 'Sync compute',
+    sync_data_transfer: 'Sync data transfer'
 };
 
 export function getMetricLabel(metric: UsageMetric): string {
@@ -43,6 +46,9 @@ export function toApiBillingUsageMetrics(usageMetrics: BillingUsageMetrics): Api
         function_logs: toApiBillingUsageMetric(usageMetrics.function_logs, 'function_logs'),
         records: toApiBillingUsageMetric(usageMetrics.records, 'records'),
         webhook_forwards: toApiBillingUsageMetric(usageMetrics.webhook_forwards, 'webhook_forwards'),
-        data_transfer: toApiBillingUsageMetric(usageMetrics.data_transfer, 'data_transfer')
+        data_transfer: toApiBillingUsageMetric(usageMetrics.data_transfer, 'data_transfer'),
+        tool_calls: toApiBillingUsageMetric(usageMetrics.tool_calls, 'tool_calls'),
+        sync_duration_seconds: toApiBillingUsageMetric(usageMetrics.sync_duration_seconds, 'sync_duration_seconds'),
+        sync_data_transfer: toApiBillingUsageMetric(usageMetrics.sync_data_transfer, 'sync_data_transfer')
     };
 }
