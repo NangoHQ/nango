@@ -79,9 +79,12 @@ export function scrubEvent(event: ErrorEvent): ErrorEvent {
         const url = stringOrUndefined(event.request.url);
         const refererHeader = stringOrUndefined(event.request.headers?.['Referer']);
         const referer = refererHeader ? originOf(refererHeader) : undefined;
+        // The Sentry project's data scrubbing rules delete this after Sentry derives the browser and OS from it.
+        const userAgent = stringOrUndefined(event.request.headers?.['User-Agent']);
+        const headers = { ...(referer ? { Referer: referer } : {}), ...(userAgent ? { 'User-Agent': userAgent } : {}) };
         event.request = {
             ...(url ? { url: stripUrl(url) } : {}),
-            ...(referer ? { headers: { Referer: referer } } : {})
+            ...(Object.keys(headers).length > 0 ? { headers } : {})
         };
     }
 
@@ -121,8 +124,33 @@ export function scrubEvent(event: ErrorEvent): ErrorEvent {
     if (Object.keys(contexts).length > 0) {
         kept.contexts = contexts;
     }
+    if (typeof event.user?.id === 'string') {
+        kept.user = { id: event.user.id };
+    }
 
     return kept;
+}
+
+const VISIT_ID_KEY = 'nango_sentry_visit_id';
+
+function randomId(): string {
+    // crypto.randomUUID only exists in secure contexts, and Connect UI also runs outside them.
+    return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+export function visitId(): string {
+    try {
+        const stored = sessionStorage.getItem(VISIT_ID_KEY);
+        if (stored) {
+            return stored;
+        }
+        const id = randomId();
+        sessionStorage.setItem(VISIT_ID_KEY, id);
+        return id;
+    } catch {
+        // Browsers that block storage in a third-party iframe throw here.
+        return randomId();
+    }
 }
 
 // Chromium, Firefox and Safari's messages for a fetch that never got a response.
@@ -157,14 +185,20 @@ export function initSentry(options: Pick<BrowserOptions, 'dsn' | 'environment' |
         ...options,
         // BrowserSession sends a session envelope on every page load, errors or not.
         integrations: (defaults) => defaults.filter((integration) => integration.name !== 'BrowserSession'),
-        // Every category defaults to on, so each one this app could send is listed as off.
-        dataCollection: { userInfo: false, cookies: false, httpHeaders: false, httpBodies: [], urlQueryParams: false },
+        // Every category defaults to on, so each one this app could send is listed, off or narrowed.
+        dataCollection: { userInfo: false, cookies: false, httpHeaders: { allow: ['referer', 'user-agent'] }, httpBodies: [], urlQueryParams: false },
         // classifyFailure matches the browser's exact fetch error text, so the SDK must leave error.message alone.
         enhanceFetchErrorMessages: 'report-only',
         maxBreadcrumbs: 30,
         beforeBreadcrumb: filterBreadcrumb,
         beforeSend: scrubEvent
     });
+    Sentry.setTags({
+        secure_context: String(window.isSecureContext),
+        in_iframe: String(window.self !== window.top),
+        language: navigator.language
+    });
+    Sentry.setUser({ id: visitId() });
 }
 
 const dsn = import.meta.env.VITE_SENTRY_DSN;
