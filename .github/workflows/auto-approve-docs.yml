@@ -100,7 +100,9 @@ jobs:
               with:
                   github-token: ${{ steps.app-token.outputs.token }}
                   script: |
+                      // The same bot approves provider PRs too, so match this workflow's review message as well
                       const botLogin = 'nango-repository-pusher[bot]';
+                      const marker = 'Auto-approved: docs-only change.';
                       const params = {
                         owner: context.repo.owner,
                         repo: context.repo.repo,
@@ -108,7 +110,7 @@ jobs:
                       };
                       const reviews = await github.paginate(github.rest.pulls.listReviews, params);
                       for (const review of reviews) {
-                        if (review.state === 'APPROVED' && review.user?.login === botLogin) {
+                        if (review.state === 'APPROVED' && review.user?.login === botLogin && review.body?.includes(marker)) {
                           await github.rest.pulls.dismissReview({
                             ...params,
                             review_id: review.id,
