@@ -72,7 +72,7 @@ describe('Sentry reporting from the error screen', () => {
 
         const [event] = sentEvents();
         expect(sentEvents()).toHaveLength(1);
-        expect(event?.tags).toEqual({ failure: 'crash' });
+        expect(event?.tags).toMatchObject({ failure: 'crash' });
         expect(event?.request?.url).not.toMatch(/[?#]/);
         expect(event?.exception?.values?.[0]?.value).toBe('Render failed at https://customer.example.com/callback');
         const [navigation, probe] = event?.breadcrumbs ?? [];
@@ -81,7 +81,8 @@ describe('Sentry reporting from the error screen', () => {
         expect(navigation?.data?.['to']).not.toMatch(/[?#]/);
         expect(probe?.category).toBe('fetch');
         expect(probe?.data?.['url']).toBe('/sentry-probe');
-        expect(event?.user).toBeUndefined();
+        expect(event?.user).toEqual({ id: sessionStorage.getItem('nango_sentry_visit_id') });
+        expect(event?.user?.id).toMatch(/^[0-9a-f]{32}$/);
         expect(event?.sdk?.settings).toEqual({ infer_ip: 'never' });
         expect(event?.extra).toBeUndefined();
         expectNothingSecret();
@@ -93,7 +94,7 @@ describe('Sentry reporting from the error screen', () => {
 
         const [event] = sentEvents();
         expect(sentEvents()).toHaveLength(1);
-        expect(event?.tags).toEqual({ failure: 'api', status: '400', code: 'invalid_test_code' });
+        expect(event?.tags).toMatchObject({ failure: 'api', status: '400', code: 'invalid_test_code' });
         expect(event?.fingerprint).toEqual(['{{ default }}', '400', 'invalid_test_code']);
         expectNothingSecret();
     });
@@ -103,8 +104,21 @@ describe('Sentry reporting from the error screen', () => {
         await showFallback(error);
 
         expect(sentEvents()).toHaveLength(1);
-        expect(sentEvents()[0]?.tags).toEqual({ failure: 'network' });
+        expect(sentEvents()[0]?.tags).toMatchObject({ failure: 'network' });
         expectNothingSecret();
+    });
+
+    it('sends the user agent, the referrer origin and the environment tags', async () => {
+        await showFallback(new Error('boom'));
+
+        const [event] = sentEvents();
+        expect(event?.request?.headers?.['User-Agent']).toBe(navigator.userAgent);
+        expect(event?.request?.headers?.['Referer']).not.toMatch(/[?#]|\/\/[^/]+\//);
+        expect(event?.tags).toMatchObject({
+            secure_context: String(window.isSecureContext),
+            in_iframe: String(window.self !== window.top),
+            language: navigator.language
+        });
     });
 
     it('sends nothing for an expired session', async () => {
