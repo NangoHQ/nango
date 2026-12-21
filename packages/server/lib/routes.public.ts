@@ -111,6 +111,7 @@ import { postWebhook } from './controllers/webhook/environmentUuid/postWebhook.j
 import { envs } from './env.js';
 import { acceptLanguageMiddleware } from './middleware/accept-language.middleware.js';
 import authMiddleware from './middleware/access.middleware.js';
+import { rejectSuspendedAccount } from './middleware/account-suspension.middleware.js';
 import { agentSignupEnabled, agentSignupRateLimit } from './middleware/agentSignup.middleware.js';
 import {
     auditConnectionCreated,
@@ -162,18 +163,35 @@ import { isBinaryContentType } from './utils/utils.js';
 import type { RequestLocals } from './utils/express.js';
 import type { Request, RequestHandler } from 'express';
 
-const connectSessionAuth: RequestHandler[] = [authMiddleware.connectSessionAuth.bind(authMiddleware), rateLimiterMiddleware, egressMeterMiddleware];
-const agentSessionAuth: RequestHandler[] = [authMiddleware.agentSessionAuth.bind(authMiddleware), rateLimiterMiddleware, egressMeterMiddleware];
-const connectSessionAuthBody: RequestHandler[] = [authMiddleware.connectSessionAuthBody.bind(authMiddleware), rateLimiterMiddleware, egressMeterMiddleware];
+const connectSessionAuth: RequestHandler[] = [
+    authMiddleware.connectSessionAuth.bind(authMiddleware),
+    rateLimiterMiddleware,
+    rejectSuspendedAccount,
+    egressMeterMiddleware
+];
+const agentSessionAuth: RequestHandler[] = [
+    authMiddleware.agentSessionAuth.bind(authMiddleware),
+    rateLimiterMiddleware,
+    rejectSuspendedAccount,
+    egressMeterMiddleware
+];
+const connectSessionAuthBody: RequestHandler[] = [
+    authMiddleware.connectSessionAuthBody.bind(authMiddleware),
+    rateLimiterMiddleware,
+    rejectSuspendedAccount,
+    egressMeterMiddleware
+];
 const connectSessionOrApiAuth: RequestHandler[] = [
     authMiddleware.connectSessionOrSecretKeyAuth.bind(authMiddleware),
     rateLimiterMiddleware,
+    rejectSuspendedAccount,
     egressMeterMiddleware
 ];
 const connectSessionOrEnvAuth: RequestHandler[] = [...connectSessionOrApiAuth, resolveEnvironment];
 const connectSessionOrPublicAuth: RequestHandler[] = [
     authMiddleware.connectSessionOrPublicKeyAuth.bind(authMiddleware),
     rateLimiterMiddleware,
+    rejectSuspendedAccount,
     egressMeterMiddleware
 ];
 

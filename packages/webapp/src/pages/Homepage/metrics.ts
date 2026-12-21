@@ -38,7 +38,7 @@ export function getFeatures(env: string): MetricsFeature[] {
             unit: 'runs',
             requiresScripts: true,
             setup: {
-                description: 'Scheduled syncs that keep your records up to date.',
+                description: 'Keep a fresh copy of external API data on a schedule.',
                 label: 'Set up syncs',
                 href: 'https://nango.dev/docs/guides/syncs/overview',
                 external: true
@@ -53,8 +53,8 @@ export function getFeatures(env: string): MetricsFeature[] {
             unit: 'calls',
             requiresScripts: true,
             setup: {
-                description: 'Actions your agents and apps run through Nango.',
-                label: 'Set up actions',
+                description: 'Let your agents read and write data in external APIs.',
+                label: 'Set up tool calls',
                 href: 'https://nango.dev/docs/guides/tools/overview',
                 external: true
             }
@@ -68,7 +68,7 @@ export function getFeatures(env: string): MetricsFeature[] {
             unit: 'requests',
             requiresScripts: false,
             setup: {
-                description: 'Requests sent to external APIs through the Nango proxy.',
+                description: 'Call any external API with credentials added for you.',
                 label: 'Use the proxy',
                 href: 'https://nango.dev/docs/guides/auth/proxy-requests',
                 external: true
@@ -83,7 +83,7 @@ export function getFeatures(env: string): MetricsFeature[] {
             unit: 'webhooks',
             requiresScripts: true,
             setup: {
-                description: 'Webhooks received from external APIs.',
+                description: 'Turn webhooks from external APIs into data updates.',
                 label: 'Set up webhooks',
                 href: 'https://nango.dev/docs/guides/triggers/overview',
                 external: true
@@ -98,7 +98,7 @@ export function getFeatures(env: string): MetricsFeature[] {
             unit: 'forwards',
             requiresScripts: false,
             setup: {
-                description: 'Webhooks Nango forwards to your own endpoint.',
+                description: 'Pass webhooks from external APIs on to your app.',
                 label: 'Add a webhook URL',
                 href: `/${env}/environment-settings/webhooks`,
                 external: false
@@ -113,7 +113,7 @@ export function getFeatures(env: string): MetricsFeature[] {
             unit: 'attempts',
             requiresScripts: false,
             setup: {
-                description: 'New connections authorized by your users.',
+                description: 'Let your users connect their accounts through Connect.',
                 label: 'Set up Connect',
                 href: 'https://nango.dev/docs/guides/auth/setup',
                 external: true
