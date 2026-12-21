@@ -3652,7 +3652,7 @@ paths:
                                     maxItems: 100
                                     items:
                                         type: string
-                                    description: IPv4 or IPv6 addresses and CIDR ranges the key can be used from. Omit to allow any address.
+                                    description: IPv4 addresses and CIDR ranges the key can be used from. Omit to allow any address.
                                     example:
                                         - 203.0.113.7
                                         - 10.0.0.0/8
@@ -3818,7 +3818,7 @@ paths:
                                     maxItems: 100
                                     items:
                                         type: string
-                                    description: IPv4 or IPv6 addresses and CIDR ranges that replace the key's current allowlist. Pass an empty array to allow any address.
+                                    description: IPv4 addresses and CIDR ranges that replace the key's current allowlist. Pass an empty array to allow any address.
                                     example:
                                         - 203.0.113.7
                                         - 10.0.0.0/8

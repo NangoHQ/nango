@@ -300,19 +300,11 @@ describe('Public environment API key management', () => {
             ).toEqual([]);
         });
 
-        it('should reject an allowlist entry that is not an IP address or a CIDR range', async () => {
+        it('should reject an allowlist entry that is not an IPv4 address or CIDR range', async () => {
             const { account, env } = await seedAccount({ has_api_key_ip_allowlist: true });
             const accountKey = await createAccountKey(account.id, ['account:environments:api_keys:create']);
 
-            for (const entry of [
-                'example.com',
-                '10.0.0.0/33',
-                '10.0.0.1-10.0.0.9',
-                '::ffff:203.0.113.7',
-                '0:0:0:0:0:ffff:cb00:7107',
-                '::FFFF:cb00:7107/128',
-                ''
-            ]) {
+            for (const entry of ['example.com', '10.0.0.0/33', '10.0.0.1-10.0.0.9', '2001:db8::1', '2001:db8::/32', '::ffff:203.0.113.7', '']) {
                 const res = await api.fetch('/environments/:environmentUuid/api-keys', {
                     method: 'POST',
                     token: accountKey.secret,

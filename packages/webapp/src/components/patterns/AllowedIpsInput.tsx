@@ -21,8 +21,8 @@ export function useAllowedIps(value: string, saved: string[] = []): AllowedIps {
 
     let error: string | null = null;
     // The API does the real validation. This only catches obvious typos before the request.
-    if (!entries.every((entry) => /^[0-9a-f:.]+(\/\d{1,3})?$/i.test(entry))) {
-        error = 'Use IP addresses or CIDR ranges, separated by commas.';
+    if (!entries.every((entry) => /^[\d.]+(\/\d{1,2})?$/.test(entry))) {
+        error = 'Use IPv4 addresses or CIDR ranges, separated by commas.';
     } else if (!available && changed && entries.length > 0) {
         error = "IP allowlists aren't available on your plan. Clear the field to remove the restriction.";
     }

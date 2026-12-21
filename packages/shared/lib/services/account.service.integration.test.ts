@@ -496,9 +496,9 @@ describe('Account service', () => {
         }
 
         it('resolves a key from an address or a range in its allowlist', async () => {
-            const apiKey = await createKey(['203.0.113.7', '10.0.0.0/8', '192.168.1.7/24', '2001:db8::/32']);
+            const apiKey = await createKey(['203.0.113.7', '10.0.0.0/8', '192.168.1.7/24']);
 
-            for (const ip of ['203.0.113.7', '10.1.2.3', '::ffff:10.1.2.3', '::FFFF:a01:203', '192.168.1.200', '2001:db8::1']) {
+            for (const ip of ['203.0.113.7', '10.1.2.3', '::ffff:10.1.2.3', '::FFFF:a01:203', '192.168.1.200']) {
                 const context = await accountService.getAccountContextByApiKey({ secretKey: apiKey.secret, ip });
                 expect(context?.auth.apiKeyId, ip).toBe(apiKey.id);
             }
