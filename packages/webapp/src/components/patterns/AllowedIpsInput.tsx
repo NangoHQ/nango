@@ -64,7 +64,7 @@ export const AllowedIpsInput: React.FC<{
                                 type="button"
                                 size="sm"
                                 variant="ghost"
-                                label="Remove IP address"
+                                label={`Remove ${row.trim() || `IP address ${index + 1}`}`}
                                 disabled={disabled}
                                 onClick={() => onChange(rows.filter((_, i) => i !== index))}
                             >
