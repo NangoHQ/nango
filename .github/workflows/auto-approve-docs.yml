@@ -9,8 +9,8 @@ permissions:
     pull-requests: write
 jobs:
     auto-approve:
-        # Skip forks, whose pull_request runs get no secrets, and edits that leave the base branch unchanged
-        if: github.event.pull_request.head.repo.full_name == github.repository && (github.event.action != 'edited' || github.event.changes.base)
+        # Skip runs that get no secrets (forks, and events Dependabot triggers), and edits that leave the base branch unchanged
+        if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' && (github.event.action != 'edited' || github.event.changes.base)
         # At job level, so a skipped run (such as a title edit) doesn't cancel one in progress
         concurrency:
             group: auto-approve-docs-${{ github.event.pull_request.number }}
