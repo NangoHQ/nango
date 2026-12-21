@@ -19,6 +19,7 @@ import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useInfiniteScroll } from '@/hooks/useInfiniteScroll';
 import { useGetIntegrationFunction, useGetIntegrationFunctions, useGetIntegrationTemplates } from '@/hooks/useIntegrationFunctions';
 import { useMeta } from '@/hooks/useMeta';
+import { useQueryParamHref } from '@/hooks/useQueryParamHref';
 import { useSearchQueryState } from '@/hooks/useSearchQueryState';
 import { useStore } from '@/store';
 import { track } from '@/utils/analytics';
@@ -149,6 +150,7 @@ export const FunctionsTab: React.FC<FunctionsTabProps> = ({ integration, onFunct
     const [rawType, setType] = useQueryState('type', parseAsString.withDefault(''));
     // The open panel is the URL, so a reload or a shared link restores it. Old `/functions/:name` links redirect here.
     const [selectedFunctionName, setSelectedFunctionName] = useQueryState('function', parseAsString);
+    const queryParamHref = useQueryParamHref();
 
     // Unfiltered totals for the tabs, including templates that are not deployed yet. Search only narrows the active list.
     const toolsCount = useGetIntegrationFunctions({ env, providerConfigKey: integration.unique_key, type: 'tool', limit: 1 });
@@ -366,6 +368,7 @@ export const FunctionsTab: React.FC<FunctionsTabProps> = ({ integration, onFunct
                                     description={row.template.description}
                                     selected={row.template.name === selectedFunctionName}
                                     onSelect={() => onRowClick(row.template.name, false)}
+                                    href={queryParamHref({ type: typeFilter, function: row.template.name })}
                                 >
                                     <FunctionListCell>
                                         <FunctionSourceLabel source="template" />
@@ -386,6 +389,7 @@ export const FunctionsTab: React.FC<FunctionsTabProps> = ({ integration, onFunct
                                 selected={row.fn.name === selectedFunctionName}
                                 badges={row.fn.type === 'tool' && <ToolHintBadges tags={row.fn.meta.tags} />}
                                 onSelect={() => onRowClick(row.fn.name, row.fn.id !== null)}
+                                href={queryParamHref({ type: typeFilter, function: row.fn.name })}
                             >
                                 <FunctionListCell>
                                     <FunctionSourceLabel source={row.fn.source} />

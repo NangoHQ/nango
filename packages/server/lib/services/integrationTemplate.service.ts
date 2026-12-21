@@ -14,12 +14,20 @@ export type DeployIntegrationTemplateReason =
     | 'template_not_found'
     | 'ambiguous_template'
     | 'template_already_deployed'
+    | 'template_files_unavailable'
     | 'non_runnable_type'
     | 'failed_to_deploy';
 
 export type DeployIntegrationTemplateOutcome =
     | { ok: true; result: SyncDeploymentResult; type: 'action' | 'sync' }
     | { ok: false; reason: DeployIntegrationTemplateReason; cause?: Error };
+
+/** Errors of `deployTemplate` with a reason of their own; any other is `failed_to_deploy`. */
+const reasonByErrorType = new Map<string | undefined, DeployIntegrationTemplateReason>([
+    ['template_already_deployed', 'template_already_deployed'],
+    ['template_not_found', 'template_not_found'],
+    ['template_files_unavailable', 'template_files_unavailable']
+]);
 
 /**
  * Deploys a catalog template onto an integration: resolves the template from the catalog (keyed by the
@@ -82,7 +90,7 @@ export async function deployIntegrationTemplate({
         // deployTemplate returns a NangoError whose `type` carries the failure code; read it structurally
         // rather than via `instanceof` (the class identity differs across the dist/src boundary in tests).
         const errType = (resDeploy.error as { type?: string }).type;
-        const reason = errType === 'template_already_deployed' ? 'template_already_deployed' : 'failed_to_deploy';
+        const reason = reasonByErrorType.get(errType) ?? 'failed_to_deploy';
         return { ok: false, reason, cause: resDeploy.error };
     }
 

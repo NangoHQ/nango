@@ -9,13 +9,31 @@ import { connectionIdSchema, providerConfigKeySchema, scriptNameSchema } from '.
 import { executeAction } from '../../../../services/action.service.js';
 import { asyncWrapperWithEnvironment } from '../../../../utils/asyncWrapper.js';
 import { getOrchestrator } from '../../../../utils/utils.js';
-import { sendFunctionInvocationResult } from '../../../functions/invocation.js';
+import { sendDedupKeyAlreadyUsed, sendFunctionInvocationResult } from '../../../functions/invocation.js';
 
+import type { NangoError } from '@nangohq/shared';
 import type { PostToolCall } from '@nangohq/types';
 
 const paramsSchema = z.object({ connectionId: connectionIdSchema, name: scriptNameSchema }).strict();
-const headersSchema = z.object({ 'provider-config-key': providerConfigKeySchema.optional() });
+const DEDUP_KEY_TTL_MS = 24 * 60 * 60 * 1000;
+const headersSchema = z.object({
+    'provider-config-key': providerConfigKeySchema.optional(),
+    'nango-dedup-key': z
+        .string()
+        .min(1)
+        .max(255)
+        .regex(/^[\x20-\x7E]+$/, 'Must be printable ASCII')
+        .optional()
+});
 const bodySchema = z.object({ input: z.unknown().optional() }).strict();
+
+/** The `error` object a caller gets when the fallback action fails with this error. */
+function publicActionFailure(err: NangoError): Record<string, unknown> {
+    if (err.type === 'action_script_failure') {
+        return { code: 'function_failed', message: err.message, payload: err.payload };
+    }
+    return err.type === 'action_failure' ? { code: 'function_failed', message: err.message } : errorManager.nangoErrResponse(err).error;
+}
 
 export const postToolCall = asyncWrapperWithEnvironment<PostToolCall>(async (req, res) => {
     const emptyQuery = requireEmptyQuery(req);
@@ -43,6 +61,8 @@ export const postToolCall = asyncWrapperWithEnvironment<PostToolCall>(async (req
     const { account, environment } = res.locals;
     const { connectionId, name } = params.data;
     const providerConfigKey = headers.data['provider-config-key'];
+    const dedupKey = headers.data['nango-dedup-key'];
+    const debounce = dedupKey === undefined ? undefined : { key: dedupKey, ttlMs: DEDUP_KEY_TTL_MS };
 
     const connections = await connectionService.search(db.knex, {
         environmentId: environment.id,
@@ -100,6 +120,7 @@ export const postToolCall = asyncWrapperWithEnvironment<PostToolCall>(async (req
             input,
             request: { method: 'POST', path: req.path, headers: redactHeaders({ headers: getHeaders(req.headers) }), query: {} },
             invocationType: 'wait',
+            debounce,
             orchestrator: getOrchestrator()
         });
         sendFunctionInvocationResult({ res, result });
@@ -118,11 +139,14 @@ export const postToolCall = asyncWrapperWithEnvironment<PostToolCall>(async (req
             input,
             isAsync: false,
             retryMax: 0,
+            debounce,
             span
         });
         if (result.isOk()) {
             if ('data' in result.value) {
                 res.status(200).json(result.value.data);
+            } else if ('debounced' in result.value) {
+                sendDedupKeyAlreadyUsed({ res, debounced: result.value.debounced, publicFailure: publicActionFailure });
             } else {
                 res.status(500).send({ error: { code: 'server_error', message: 'Unexpected async action response' } });
             }
@@ -136,8 +160,11 @@ export const postToolCall = asyncWrapperWithEnvironment<PostToolCall>(async (req
                 res.status(403).send({ error: { code: 'function_disabled', message } });
             } else if (code === 'action_failed' && nangoError && nangoError.type !== 'action_script_failure' && nangoError.type !== 'action_failure') {
                 errorManager.errResFromNangoErr(res, nangoError);
-            } else if (code === 'action_failed' && nangoError?.type === 'action_script_failure') {
-                res.status(500).send({ error: { code: 'function_failed', message, payload: nangoError.payload } });
+            } else if (code === 'action_failed' && nangoError) {
+                if (nangoError.type === 'action_failure') {
+                    report(result.error);
+                }
+                res.status(500).send({ error: publicActionFailure(nangoError) });
             } else if (code === 'action_failed') {
                 report(result.error);
                 res.status(500).send({ error: { code: 'function_failed', message } });

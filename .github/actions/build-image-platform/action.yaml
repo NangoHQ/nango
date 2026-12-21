@@ -24,15 +24,16 @@ outputs:
 runs:
     using: 'composite'
     steps:
-        - name: Set up Docker Buildx
-          uses: docker/setup-buildx-action@v3
-
+        # Before Buildx, whose setup pulls moby/buildkit: Docker Hub rate-limits anonymous pulls per runner IP.
         - name: Log in to Docker Hub
           if: inputs.can-push == 'true'
           uses: docker/login-action@v3
           with:
               username: ${{ inputs.docker-username }}
               password: ${{ inputs.docker-password }}
+
+        - name: Set up Docker Buildx
+          uses: docker/setup-buildx-action@v3
 
         # Needed for buildx gha cache to work
         - name: Expose GitHub Runtime

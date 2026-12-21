@@ -21,6 +21,8 @@ export interface SchedulerConfig {
         // Concurrency stamped on tasks materialized from a recurring schedule.
         // PR B will move this onto the schedule row itself; until then it is a single global value.
         readonly recurringGroupMaxConcurrency: number;
+        // Must be shorter than the retention of terminated tasks, so that a debounce key never outlives its task.
+        readonly debounceKeyMaxTtlMs: number;
     };
 }
 
@@ -34,7 +36,8 @@ export const defaultSchedulerConfig: SchedulerConfig = {
     limits: {
         groupTaskCap: 10_000,
         expiringBatchSize: 1000,
-        recurringGroupMaxConcurrency: 500
+        recurringGroupMaxConcurrency: 500,
+        debounceKeyMaxTtlMs: 24 * 60 * 60 * 1000
     }
 };
 

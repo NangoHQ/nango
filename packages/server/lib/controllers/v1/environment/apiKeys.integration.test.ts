@@ -413,6 +413,29 @@ describe('API Keys endpoints', () => {
             }
         });
 
+        it('should mask secrets for an environment reader', async () => {
+            const { env, user } = await seeders.seedAccountEnvAndUser({ plan: { has_rbac: true } });
+            await db
+                .knex('_nango_users')
+                .where({ id: user.id })
+                .update({ role: null, environment_roles: JSON.stringify([{ role: 'environment_reader', environments: [env.id] }]) });
+
+            const session = await authenticateUser(api, user);
+            const res = await api.fetch('/api/v1/environment/api-keys', {
+                method: 'GET',
+                // @ts-expect-error query params are required
+                query: { env: env.name },
+                session
+            });
+
+            expect(res.res.status).toBe(200);
+            isSuccess(res.json);
+            expect(res.json.data.length).toBeGreaterThanOrEqual(1);
+            for (const key of res.json.data) {
+                expect(key.secret).toMatch(/^\*{4}.{4}$/);
+            }
+        });
+
         it('should deny production_support from updating scopes on prod', async () => {
             const { env, user } = await seeders.seedAccountEnvAndUser({ plan: { has_rbac: true } });
             await db.knex('_nango_environments').where({ id: env.id }).update({ is_production: true });

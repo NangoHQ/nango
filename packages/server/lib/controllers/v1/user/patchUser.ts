@@ -10,8 +10,7 @@ import type { DBUser, PatchUser } from '@nangohq/types';
 
 const validation = z
     .object({
-        name: z.string().min(3).max(255).optional(),
-        gettingStartedClosed: z.boolean().optional()
+        name: z.string().min(3).max(255).optional()
     })
     .strict();
 
@@ -33,16 +32,12 @@ export const patchUser = asyncWrapper<PatchUser, never>(async (req, res) => {
     const user = res.locals['user'] as DBUser; // type is slightly wrong because we are not in an endpoint with an ?env=
     const body: PatchUser['Body'] = val.data;
 
-    const update: Partial<DBUser> & Pick<DBUser, 'id'> = {
+    const update: Partial<Pick<DBUser, 'name'>> & Pick<DBUser, 'id'> = {
         id: user.id
     };
 
     if (body.name !== undefined) {
         update.name = body.name;
-    }
-
-    if (body.gettingStartedClosed !== undefined) {
-        update.getting_started_closed = body.gettingStartedClosed;
     }
 
     const updated = await userService.update(update);

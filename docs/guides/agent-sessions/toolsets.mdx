@@ -50,9 +50,13 @@ A pinned tool must be in the toolset, otherwise creation fails with `tool_not_in
 
 ## MCP server tools
 
-Integrations for MCP servers, such as [Notion (MCP)](/api-integrations/notion-mcp) or [Linear (MCP)](/api-integrations/linear-mcp), bring the server's own tools into the session. Include the integration in the toolset like any other and give the [tenant](/guides/agent-sessions/tenant) a connection to it.
+Integrations for MCP servers, such as [Notion (MCP)](/api-integrations/notion-mcp) or [Linear (MCP)](/api-integrations/linear-mcp), bring the server's own tools into the session. Include the integration in the toolset like any other and give the [tenant](/guides/agent-sessions/tenant) a connection to run its tools.
 
-When the session is created, Nango lists the tools of each connected MCP server in the toolset and adds them alongside its Nango tools. From then on they work like any other tool:
+When the session is created, Nango lists the tools of each connected MCP server in the toolset and adds them alongside its Nango tools.
+
+For integrations without a connection, Nango tries `tools/list` without credentials if the server has a fixed HTTPS URL. Some servers, including Google Calendar (MCP) and Gmail (MCP), may return a public list. When they do, you can search or pin those tools before the user connects. The session reports `connected: false` and `mcp_server: "available"`. Running a tool still requires a connection.
+
+MCP tools work like other session tools:
 
 - `nango_tool_search` finds them, with the input schema the server gave
 - Pinned, they are listed with that input schema and the server's annotations
@@ -70,11 +74,11 @@ When the session is created, Nango lists the tools of each connected MCP server 
 
 `allow`, `deny` and `pinned_tools` name a tool exactly as the server lists it. In the session, the tool gets a name like a Nango tool's, such as `notion-mcp__notion-search`. Agents call it by the name the tool list or `nango_tool_search` gives.
 
-The list is taken once, at creation. Tools the server adds or removes afterwards don't change the session, so create a new one to pick them up.
+Nango caches public discovery results, so new sessions may take time to reflect changes on the server. If the user connects during the session, Nango requests the list again with their credentials the next time the session is used. The authenticated list replaces the public one and can include different tools. Create a new session to pick up later changes.
 
 ### When a server can't be listed
 
-A server that fails or does not answer `tools/list` within 10 seconds does not fail session creation. The session is created without that server's tools, and the toolset summary says so with `mcp_server`:
+If a connected server fails to answer `tools/list` or times out, Nango creates the session without that server’s tools and reports `mcp_server: "unavailable"` in the toolset summary.
 
 ```json
 {
@@ -85,7 +89,9 @@ A server that fails or does not answer `tools/list` within 10 seconds does not f
 }
 ```
 
-`mcp_server` is only present for integrations with a connected MCP server.
+Public discovery requires a complete JSON response to a single request. If the request fails, times out, or returns an incomplete list, Nango omits `mcp_server` and waits for a connection to list the tools.
+
+If the user connects and authenticated discovery fails, Nango removes the public tools for the rest of the session. Create a new session to retry.
 
 ### Running MCP server tools
 

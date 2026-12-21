@@ -1,0 +1,50 @@
+---
+title: 'Resource Management by Smartsheet - How do I link my account?'
+sidebarTitle: 'Resource Management by Smartsheet'
+---
+
+## Overview
+
+To authenticate with Resource Management by Smartsheet, you need:
+
+1. **Region** — the Resource Management API host for your account's region.
+2. **API Token** — your organization's Resource Management API token.
+
+This guide shows you how to get them.
+
+### Prerequisites
+
+- A Resource Management by Smartsheet account on a **Pro**, **Enterprise** or **Business Resource Management** plan. On a **Trial** plan, contact [Smartsheet Support](https://help.smartsheet.com/contact) to request API access.
+- The **Resourcing Administrator** role in Resource Management.
+
+### Step 1: Choose your region
+
+Select the API host of the region your Resource Management account is in:
+
+| Region | Value to select |
+|--------|-----------------|
+| US | `api.rm.smartsheet.com` |
+| EU | `api.rm.smartsheet.eu` |
+| AU | `api.rm.smartsheet.au` |
+
+If you sign in at `rm.smartsheet.eu`, your account is in the EU region. If you sign in at `rm.smartsheet.com`, choose US unless your account is hosted in Australia.
+
+### Step 2: Copy your API token
+
+1. Sign in to Resource Management as a user with the **Resourcing Administrator** role.
+2. Select **Settings** in the top-right of the navigation bar.
+3. In the left menu, select **Developer API**.
+4. Copy your token from the token field under **Custom Integration**.
+
+<img src="/api-integrations/smartsheet-resource-management/developer_api.png" alt="Resource Management Settings with Developer API selected in the left menu and the API token field highlighted"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Resource Management by Smartsheet.
+2. Select your **Region** from Step 1.
+3. Paste the token from Step 2 into the **API Token** field.
+4. Click **Connect**. Nango checks the token with Resource Management and rejects it if it is wrong.
+
+<img src="/api-integrations/smartsheet-resource-management/form.png" alt="Nango Connect UI form with the Region and API Token fields for Resource Management by Smartsheet" style={{maxWidth: "450px" }}/>
+
+You are now connected to Resource Management by Smartsheet.
