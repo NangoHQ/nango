@@ -94,8 +94,8 @@ jobs:
                       ✅ Auto-approved: docs-only change.
 
             - name: Dismiss earlier auto-approval
-              # Also runs when the path check failed, leaving non_docs empty
-              if: ${{ !cancelled() && steps.app-token.outcome == 'success' && steps.filter.outputs.non_docs != 'false' }}
+              # Runs whenever the PR isn't docs-only now, including an empty diff or a failed path check
+              if: ${{ !cancelled() && steps.app-token.outcome == 'success' && (steps.filter.outputs.docs != 'true' || steps.filter.outputs.non_docs != 'false') }}
               uses: actions/github-script@v7
               with:
                   github-token: ${{ steps.app-token.outputs.token }}
