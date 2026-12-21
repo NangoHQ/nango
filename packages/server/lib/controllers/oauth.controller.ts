@@ -1128,9 +1128,10 @@ class OAuthController {
                           .filter(Boolean)
                           .join(scopeSeparator);
 
+            const tokenEndpointAuthMethod = genericMcpClient.chooseMcpTokenEndpointAuthMethod(metadata);
             const clientMetadata: OAuthClientMetadata = {
                 redirect_uris: [callbackUrl],
-                token_endpoint_auth_method: 'none',
+                token_endpoint_auth_method: tokenEndpointAuthMethod,
                 grant_types: ['authorization_code', 'refresh_token'],
                 response_types: ['code'],
                 client_name: config.custom?.['oauth_client_name'] || 'Nango Dynamic MCP Client',
@@ -1202,7 +1203,7 @@ class OAuthController {
         } catch (err) {
             const prettyError = stringifyError(err, { pretty: true });
 
-            void logCtx.error('Unknown error', { connectionConfig });
+            void logCtx.error('Unknown error', { error: prettyError, connectionConfig });
             await logCtx.failed();
 
             return publisher.notifyErr(res, channel, providerConfigKey, connectionId, WSErrBuilder.UnknownError(prettyError));

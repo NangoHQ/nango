@@ -39,6 +39,27 @@ export function chooseMcpClientIdMethod(
 }
 
 /**
+ * Picks the token endpoint auth method to request during Dynamic Client Registration.
+ * Stays a public client ('none') unless the authorization server advertises a list without it,
+ * in which case it asks for a confidential client (some servers, e.g. Gong, reject 'none').
+ */
+export function chooseMcpTokenEndpointAuthMethod(
+    metadata: Pick<OAuthMetadata, 'token_endpoint_auth_methods_supported'>
+): 'none' | 'client_secret_basic' | 'client_secret_post' {
+    const supported = metadata.token_endpoint_auth_methods_supported;
+    if (!supported || supported.length === 0 || supported.includes('none')) {
+        return 'none';
+    }
+    if (supported.includes('client_secret_basic')) {
+        return 'client_secret_basic';
+    }
+    if (supported.includes('client_secret_post')) {
+        return 'client_secret_post';
+    }
+    return 'none';
+}
+
+/**
  * Discovers OAuth scopes from server metadata, with preference for resource metadata scopes.
  * Used as a fallback only when the customer hasn't configured scopes explicitly -- a server's
  * advertised scopes_supported can include scopes this client isn't entitled to (e.g. admin-only
