@@ -5,13 +5,13 @@ import { customerKeyService, seeders } from '@nangohq/shared';
 
 import { isError, isSuccess, runServer, shouldBeProtected } from '../../utils/tests.js';
 
-import type { AccountApiKeyScope, ApiKeyScope, DBCustomerKey } from '@nangohq/types';
+import type { AccountApiKeyScope, ApiKeyScope, DBCustomerKey, DBPlan } from '@nangohq/types';
 
 let api: Awaited<ReturnType<typeof runServer>>;
 let keyIndex = 0;
 
-async function seedAccount() {
-    return await seeders.seedAccountEnvAndUser();
+async function seedAccount(plan?: Partial<DBPlan>) {
+    return await seeders.seedAccountEnvAndUser(plan ? { plan } : {});
 }
 
 async function createEnvironmentKey(accountId: number, environmentId: number, displayName: string, scopes?: ApiKeyScope[]): Promise<DBCustomerKey> {
@@ -121,6 +121,7 @@ describe('Public environment API key management', () => {
                         scopes: ['environment:*'],
                         last_used_at: null,
                         expires_at: expiresAt.toISOString(),
+                        allowed_ips: [],
                         created_at: apiKey.created_at.toISOString()
                     }
                 ]
@@ -255,9 +256,66 @@ describe('Public environment API key management', () => {
                 display_name: 'provisioned-ci',
                 scopes: ['environment:*'],
                 secret: expect.any(String),
+                allowed_ips: [],
                 created_at: expect.any(String)
             });
             expect(res.json.data.uuid).toBeUUID();
+        });
+
+        it('should create an environment API key with an IP allowlist when the plan has the feature', async () => {
+            const { account, env } = await seedAccount({ has_api_key_ip_allowlist: true });
+            const accountKey = await createAccountKey(account.id, ['account:environments:api_keys:create']);
+
+            const res = await api.fetch('/environments/:environmentUuid/api-keys', {
+                method: 'POST',
+                token: accountKey.secret,
+                params: { environmentUuid: env.uuid },
+                body: { display_name: 'restricted', allowed_ips: ['203.0.113.7', '10.0.0.0/8'] }
+            });
+
+            expect(res.res.status).toBe(200);
+            isSuccess(res.json);
+            expect(res.json.data.allowed_ips).toEqual(['203.0.113.7', '10.0.0.0/8']);
+            expect(await findEnvironmentKey(account.id, env.id, res.json.data.uuid)).toMatchObject({ allowed_ips: ['203.0.113.7', '10.0.0.0/8'] });
+        });
+
+        it('should reject an IP allowlist when the plan does not have the feature', async () => {
+            const { account, env } = await seedAccount();
+            const accountKey = await createAccountKey(account.id, ['account:environments:api_keys:create']);
+
+            const res = await api.fetch('/environments/:environmentUuid/api-keys', {
+                method: 'POST',
+                token: accountKey.secret,
+                params: { environmentUuid: env.uuid },
+                body: { display_name: 'restricted', allowed_ips: ['203.0.113.7'] }
+            });
+
+            expect(res.res.status).toBe(403);
+            isError(res.json);
+            expect(res.json.error.code).toBe('feature_disabled');
+            expect(
+                (
+                    await customerKeyService.search(db.knex, { type: 'environment', environmentId: env.id, accountId: account.id, displayName: 'restricted' })
+                ).unwrap()
+            ).toEqual([]);
+        });
+
+        it('should reject an allowlist entry that is not an IP address or a CIDR range', async () => {
+            const { account, env } = await seedAccount({ has_api_key_ip_allowlist: true });
+            const accountKey = await createAccountKey(account.id, ['account:environments:api_keys:create']);
+
+            for (const entry of ['example.com', '10.0.0.0/33', '10.0.0.1-10.0.0.9', '::ffff:203.0.113.7', '']) {
+                const res = await api.fetch('/environments/:environmentUuid/api-keys', {
+                    method: 'POST',
+                    token: accountKey.secret,
+                    params: { environmentUuid: env.uuid },
+                    body: { display_name: 'restricted', allowed_ips: [entry] }
+                });
+
+                expect(res.res.status, entry).toBe(400);
+                isError(res.json);
+                expect(res.json.error.code).toBe('invalid_body');
+            }
         });
 
         it('should not create a key for an environment from another account', async () => {
@@ -467,6 +525,7 @@ describe('Public environment API key management', () => {
                     secret: apiKey.secret,
                     last_used_at: null,
                     expires_at: expiresAt.toISOString(),
+                    allowed_ips: [],
                     created_at: apiKey.created_at.toISOString()
                 }
             });
@@ -579,6 +638,7 @@ describe('Public environment API key management', () => {
                     scopes: ['environment:deploy'],
                     last_used_at: null,
                     expires_at: null,
+                    allowed_ips: [],
                     created_at: key.created_at.toISOString()
                 }
             });
@@ -603,6 +663,69 @@ describe('Public environment API key management', () => {
             isSuccess(res.json);
             expect(res.json.data).toMatchObject({ display_name: 'rescoped', scopes: ['environment:deploy'] });
             expect(await findEnvironmentKey(account.id, env.id, key.uuid)).toMatchObject({ display_name: 'rescoped', scopes: ['environment:deploy'] });
+        });
+
+        it('should set and clear the IP allowlist and keep name and scopes', async () => {
+            const { account, env } = await seedAccount({ has_api_key_ip_allowlist: true });
+            const key = await createEnvironmentKey(account.id, env.id, 'restricted', ['environment:deploy']);
+            const accountKey = await createAccountKey(account.id, ['account:environments:api_keys:update']);
+
+            const set = await api.fetch('/environments/:environmentUuid/api-keys/:keyUuid', {
+                method: 'PATCH',
+                token: accountKey.secret,
+                params: { environmentUuid: env.uuid, keyUuid: key.uuid },
+                body: { allowed_ips: ['203.0.113.7'] }
+            });
+
+            expect(set.res.status).toBe(200);
+            isSuccess(set.json);
+            expect(set.json.data).toMatchObject({ display_name: 'restricted', scopes: ['environment:deploy'], allowed_ips: ['203.0.113.7'] });
+            expect(await findEnvironmentKey(account.id, env.id, key.uuid)).toMatchObject({ scopes: ['environment:deploy'], allowed_ips: ['203.0.113.7'] });
+
+            const cleared = await api.fetch('/environments/:environmentUuid/api-keys/:keyUuid', {
+                method: 'PATCH',
+                token: accountKey.secret,
+                params: { environmentUuid: env.uuid, keyUuid: key.uuid },
+                body: { allowed_ips: [] }
+            });
+
+            expect(cleared.res.status).toBe(200);
+            expect(await findEnvironmentKey(account.id, env.id, key.uuid)).toMatchObject({ scopes: ['environment:deploy'], allowed_ips: [] });
+        });
+
+        it('should reject setting an IP allowlist but allow clearing it when the plan does not have the feature', async () => {
+            const { account, env } = await seedAccount();
+            const key = (
+                await customerKeyService.createApiKey(db.knex, {
+                    accountId: account.id,
+                    environmentId: env.id,
+                    displayName: 'downgraded',
+                    allowedIps: ['203.0.113.7']
+                })
+            ).unwrap();
+            const accountKey = await createAccountKey(account.id, ['account:environments:api_keys:update']);
+
+            const set = await api.fetch('/environments/:environmentUuid/api-keys/:keyUuid', {
+                method: 'PATCH',
+                token: accountKey.secret,
+                params: { environmentUuid: env.uuid, keyUuid: key.uuid },
+                body: { allowed_ips: ['203.0.113.8'] }
+            });
+
+            expect(set.res.status).toBe(403);
+            isError(set.json);
+            expect(set.json.error.code).toBe('feature_disabled');
+            expect(await findEnvironmentKey(account.id, env.id, key.uuid)).toMatchObject({ allowed_ips: ['203.0.113.7'] });
+
+            const cleared = await api.fetch('/environments/:environmentUuid/api-keys/:keyUuid', {
+                method: 'PATCH',
+                token: accountKey.secret,
+                params: { environmentUuid: env.uuid, keyUuid: key.uuid },
+                body: { allowed_ips: [] }
+            });
+
+            expect(cleared.res.status).toBe(200);
+            expect(await findEnvironmentKey(account.id, env.id, key.uuid)).toMatchObject({ allowed_ips: [] });
         });
 
         it('should store the old name of environment:tools:call under the new name', async () => {

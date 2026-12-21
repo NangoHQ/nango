@@ -20,6 +20,7 @@ import {
     SecretInput
 } from '@nangohq/design-system';
 
+import { allowedIpsError, AllowedIpsInput, parseAllowedIps } from '@/components/patterns/AllowedIpsInput';
 import { CopyInput } from '@/components/patterns/CopyInput';
 import { DestructiveActionModal } from '@/components/patterns/DestructiveActionModal';
 import { PERMISSION_DENIED_REASON } from '@/components/patterns/PermissionGate';
@@ -186,6 +187,8 @@ const KeyPage: React.FC<KeyPageProps> = ({ apiKey, env, onBack, canReadSecret, c
     const savedScopes = renameLegacyScopes(apiKey.scopes);
     const [scopes, setScopes] = useState<string[]>(savedScopes);
     const [name, setName] = useState(apiKey.display_name);
+    const savedAllowedIps = apiKey.allowed_ips.join(', ');
+    const [allowedIps, setAllowedIps] = useState(savedAllowedIps);
     const [deleteOpen, setDeleteOpen] = useState(false);
     const { mutateAsync: updateApiKey, isPending } = useUpdateApiKey(env);
     const { mutateAsync: deleteApiKey } = useDeleteApiKey(env);
@@ -193,6 +196,7 @@ const KeyPage: React.FC<KeyPageProps> = ({ apiKey, env, onBack, canReadSecret, c
 
     const nameChanged = name.trim() !== apiKey.display_name;
     const scopesChanged = !sameScopes(scopes, savedScopes);
+    const allowedIpsChanged = parseAllowedIps(allowedIps).join(', ') !== savedAllowedIps;
     const nameError = name.trim() ? null : 'Give the key a name.';
 
     const onSave = async () => {
@@ -200,7 +204,8 @@ const KeyPage: React.FC<KeyPageProps> = ({ apiKey, env, onBack, canReadSecret, c
             await updateApiKey({
                 keyId: apiKey.id,
                 ...(nameChanged && { display_name: name.trim() }),
-                ...(scopesChanged && { scopes })
+                ...(scopesChanged && { scopes }),
+                ...(allowedIpsChanged && { allowed_ips: parseAllowedIps(allowedIps) })
             });
             toast({ title: 'API key updated', variant: 'success' });
         } catch (err) {
@@ -269,14 +274,15 @@ const KeyPage: React.FC<KeyPageProps> = ({ apiKey, env, onBack, canReadSecret, c
             <ExpiryAlert expiry={expiry} expiresAt={apiKey.expires_at} createKeyPath={canCreateKeys ? settingsPath(env, 'api-keys', 'new') : null} />
 
             <SettingsCard
-                dirty={nameChanged || scopesChanged}
-                invalid={!!nameError || scopes.length === 0}
+                dirty={nameChanged || scopesChanged || allowedIpsChanged}
+                invalid={!!nameError || scopes.length === 0 || !!allowedIpsError(allowedIps)}
                 saving={isPending}
                 canEdit={canEdit}
                 onSave={onSave}
                 onDiscard={() => {
                     setName(apiKey.display_name);
                     setScopes(savedScopes);
+                    setAllowedIps(savedAllowedIps);
                 }}
             >
                 <SettingsRow label="Name" htmlFor="key-name">
@@ -298,6 +304,15 @@ const KeyPage: React.FC<KeyPageProps> = ({ apiKey, env, onBack, canReadSecret, c
                     />
                 </SettingsRow>
                 <AccessFields scopes={scopes} onChange={setScopes} readOnly={!canEdit} showEmptyError />
+                <SettingsRow label="Allowed IP addresses" description="Leave empty to allow any address." htmlFor="key-allowed-ips">
+                    <AllowedIpsInput
+                        id="key-allowed-ips"
+                        value={allowedIps}
+                        onChange={setAllowedIps}
+                        disabled={!canEdit}
+                        hasSavedList={apiKey.allowed_ips.length > 0}
+                    />
+                </SettingsRow>
             </SettingsCard>
         </div>
     );
@@ -306,6 +321,7 @@ const KeyPage: React.FC<KeyPageProps> = ({ apiKey, env, onBack, canReadSecret, c
 const CreateKeyPage: React.FC<{ env: string; onBack: () => void; onCreated: (key: ApiKeyListItem) => void }> = ({ env, onBack, onCreated }) => {
     const [name, setName] = useState('');
     const [scopes, setScopes] = useState<string[]>([FULL_ACCESS]);
+    const [allowedIps, setAllowedIps] = useState('');
     const [touched, setTouched] = useState(false);
     const { mutateAsync: createApiKey, isPending } = useCreateApiKey(env);
     const { toast } = useToast();
@@ -314,9 +330,10 @@ const CreateKeyPage: React.FC<{ env: string; onBack: () => void; onCreated: (key
 
     const onCreate = async () => {
         setTouched(true);
-        if (!name.trim() || scopes.length === 0) return;
+        if (!name.trim() || scopes.length === 0 || allowedIpsError(allowedIps)) return;
         try {
-            const res = await createApiKey({ display_name: name.trim(), scopes });
+            const ips = parseAllowedIps(allowedIps);
+            const res = await createApiKey({ display_name: name.trim(), scopes, ...(ips.length > 0 && { allowed_ips: ips }) });
             onCreated(res.data);
         } catch (err) {
             toast({ title: apiErrorMessage(err, 'Failed to create API key'), variant: 'error' });
@@ -355,6 +372,9 @@ const CreateKeyPage: React.FC<{ env: string; onBack: () => void; onCreated: (key
                     </Field>
                 </SettingsRow>
                 <AccessFields scopes={scopes} onChange={setScopes} readOnly={false} showEmptyError={touched} />
+                <SettingsRow label="Allowed IP addresses" description="Leave empty to allow any address." htmlFor="key-allowed-ips">
+                    <AllowedIpsInput id="key-allowed-ips" value={allowedIps} onChange={setAllowedIps} />
+                </SettingsRow>
             </SettingsCard>
         </div>
     );

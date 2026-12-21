@@ -1,3 +1,5 @@
+import { isIP } from 'node:net';
+
 import db from '@nangohq/database';
 import { Err, FixedSizeMap, flagHasPlan, getLogger, isCloud, metrics, Ok, report, TTLFixedSizeMap } from '@nangohq/utils';
 
@@ -144,6 +146,12 @@ const ENVIRONMENT_COLUMNS = [
 ] as const satisfies readonly (keyof EnvironmentWithoutSecrets)[];
 
 type TaskTokenEnvironmentColumns = Pick<EnvironmentWithoutSecrets, (typeof ENVIRONMENT_COLUMNS)[number]>;
+
+// Node reports an IPv4 client on a dual-stack socket as `::ffff:1.2.3.4`, which Postgres does not match against an IPv4 range.
+function allowlistIp(ip: string | undefined): string | null {
+    const unmapped = ip?.startsWith('::ffff:') ? ip.slice('::ffff:'.length) : ip;
+    return unmapped && isIP(unmapped) ? unmapped : null;
+}
 
 function planFromRow(plan: DBPlan): DBPlan {
     return {
@@ -414,7 +422,7 @@ class AccountService {
         return result || null;
     }
 
-    async getAccountContextByApiKey(opts: { secretKey: string } | { internalSecretKey: string }): Promise<ApiKeyContext | null> {
+    async getAccountContextByApiKey(opts: { secretKey: string; ip?: string | undefined } | { internalSecretKey: string }): Promise<ApiKeyContext | null> {
         const key = 'secretKey' in opts ? opts.secretKey : opts.internalSecretKey;
 
         if (!isCloud) {
@@ -438,7 +446,7 @@ class AccountService {
             return result.value ? this.toApiKeyContext(result.value) : null;
         }
 
-        return this.getApiKeyContextByCustomerKey(opts.secretKey);
+        return this.getApiKeyContextByCustomerKey(opts.secretKey, opts.ip);
     }
 
     private toApiKeyContext(context: AuthenticatedAccountContext): ApiKeyContext {
@@ -790,7 +798,8 @@ class AccountService {
         return hashed.value;
     }
 
-    private async getApiKeyContextByCustomerKey(secretKey: string): Promise<ApiKeyContext | null> {
+    /** An API key with an IP allowlist resolves only when `ip` is in it, so a caller that passes no `ip` cannot use such a key. */
+    private async getApiKeyContextByCustomerKey(secretKey: string, ip?: string): Promise<ApiKeyContext | null> {
         const hash = await this.hashSecretWithCache(secretKey);
         const wouldHit = customerKeyShadowCache.wouldHit(hash);
 
@@ -811,11 +820,13 @@ class AccountService {
                 auth_api_key_id: number;
                 auth_api_key_uuid: string;
                 auth_display_name: string;
+                ip_allowed: boolean;
             }[];
         }>(
             `
                 WITH matched_customer_key AS (
-                    SELECT ck.id, ck.uuid, ck.account_id, ck.scopes, ck.display_name
+                    SELECT ck.id, ck.uuid, ck.account_id, ck.scopes, ck.display_name,
+                        COALESCE(cardinality(ck.allowed_ips) = 0 OR ?::inet <<= ANY(ck.allowed_ips::inet[]), false) AS ip_allowed
                     FROM customer_keys ck
                     WHERE ck.hashed = ?
                       AND ck.key_type = 'api'
@@ -830,6 +841,7 @@ class AccountService {
                     SET last_used_at = NOW()
                     FROM matched_customer_key mck
                     WHERE ck.id = mck.id
+                      AND mck.ip_allowed
                       AND (ck.last_used_at IS NULL OR ck.last_used_at < NOW() - INTERVAL '1 minute')
                     RETURNING ck.id
                 ),
@@ -859,7 +871,8 @@ class AccountService {
                     matched_with_environments.scopes AS auth_scopes,
                     matched_with_environments.id AS auth_api_key_id,
                     matched_with_environments.uuid AS auth_api_key_uuid,
-                    matched_with_environments.display_name AS auth_display_name
+                    matched_with_environments.display_name AS auth_display_name,
+                    matched_with_environments.ip_allowed
                 FROM matched_with_environments
                 JOIN _nango_accounts ON _nango_accounts.id = matched_with_environments.account_id
                 LEFT JOIN _nango_environments AS environment
@@ -874,7 +887,7 @@ class AccountService {
                 LEFT JOIN plans ON plans.account_id = _nango_accounts.id
                 LIMIT 1;
             `,
-            [hash]
+            [allowlistIp(ip), hash]
         );
         if (!row) {
             return null;
@@ -882,6 +895,12 @@ class AccountService {
 
         hashLocalCache.set(secretKey, hash);
         customerKeyShadowCache.populate(hash, wouldHit);
+
+        if (!row.ip_allowed) {
+            logger.info('API key used from an IP address outside its allowlist', { accountId: row.account.id, apiKeyUuid: row.auth_api_key_uuid, ip });
+            metrics.increment(metrics.Types.AUTH_API_KEY_IP_NOT_ALLOWED, 1, { accountId: row.account.id });
+            return null;
+        }
 
         const defaultSecret = row.default_secret ? getEncryptionManager().decryptAPISecret(row.default_secret) : null;
         const pendingKey = row.pending_secret ? getEncryptionManager().decryptAPISecret(row.pending_secret) : null;

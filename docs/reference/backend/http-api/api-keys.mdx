@@ -27,7 +27,8 @@ Each environment comes with a **Default - Full access** key that grants access t
 2. Click **Create API Key**
 3. Enter a display name (e.g., "CI Deploy Key", "Backend service")
 4. Choose **Full access** or **Custom** permissions — custom lets you pick individual scopes
-5. The key is created immediately and can be revealed and copied from the key list
+5. Optionally, list the [IP addresses](#ip-allowlist) the key can be used from
+6. The key is created immediately and can be revealed and copied from the key list
 
 ### Rotating an Environment API key
 
@@ -37,6 +38,22 @@ To rotate a key:
 2. Update your application to use the new key
 3. Monitor the **Last used** column on the old key to confirm it's no longer in use
 4. Delete the old key
+
+### IP allowlist
+
+If your backend calls Nango from fixed IP addresses, you can restrict an API key to them. A leaked key is then rejected when it is used from anywhere else.
+
+Under **Allowed IP addresses**, enter IPv4 or IPv6 addresses or CIDR ranges, such as `203.0.113.7` or `10.0.0.0/8`, separated by commas. A key can have up to 100 entries. Leave the field empty to allow any address.
+
+A request from another address gets the same `401` response as an invalid key.
+
+The allowlist applies to requests authenticated with the key itself. It does not apply to [Connect sessions](/reference/backend/http-api/connect/sessions/create) created with the key, which your users open from their own browsers.
+
+You can also set `allowed_ips` when you [create](/reference/backend/http-api/environments/create-api-key) or [update](/reference/backend/http-api/environments/update-api-key) a key through the API.
+
+<Info>
+    IP allowlists are available on [Growth and Enterprise plans](https://nango.dev/pricing), and with the Growth add-on.
+</Info>
 
 ### Using an Environment API key
 
@@ -273,6 +290,8 @@ Account API keys authenticate requests against account-level APIs. They do not g
 They always have full account access and can only be managed by account administrators.
 
 Manage Account API keys from [Account API keys](https://app.nango.dev/api-keys) in the Nango dashboard (also available from the profile menu).
+
+An Account API key can have an [IP allowlist](#ip-allowlist) too. Set it when you create the key; to change it, create a new key.
 
 ### Using an Account API key
 

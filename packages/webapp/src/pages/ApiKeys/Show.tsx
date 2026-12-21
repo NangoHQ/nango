@@ -24,6 +24,7 @@ import {
     Input
 } from '@nangohq/design-system';
 
+import { allowedIpsError, AllowedIpsInput, parseAllowedIps } from '@/components/patterns/AllowedIpsInput';
 import { DestructiveActionModal } from '@/components/patterns/DestructiveActionModal';
 import { AlertButtonLink } from '@/components/ui/AlertButtonLink';
 import { EmptyCard } from '@/components/ui/EmptyCard';
@@ -63,7 +64,9 @@ function formatDate(value: string | null): string {
 const CreateAccountApiKeyDialog: React.FC = () => {
     const [open, setOpen] = useState(false);
     const [displayName, setDisplayName] = useState('');
+    const [allowedIps, setAllowedIps] = useState('');
     const inputId = useId();
+    const allowedIpsId = useId();
     const formId = useId();
     const { mutateAsync: createAccountApiKey, isPending } = useCreateAccountApiKey();
     const { toast } = useToast();
@@ -72,6 +75,7 @@ const CreateAccountApiKeyDialog: React.FC = () => {
         setOpen(nextOpen);
         if (!nextOpen) {
             setDisplayName('');
+            setAllowedIps('');
         }
     };
 
@@ -82,7 +86,8 @@ const CreateAccountApiKeyDialog: React.FC = () => {
         }
 
         try {
-            await createAccountApiKey({ display_name: name });
+            const ips = parseAllowedIps(allowedIps);
+            await createAccountApiKey({ display_name: name, ...(ips.length > 0 && { allowed_ips: ips }) });
             track('auth:api_key_create', {});
             handleOpenChange(false);
             toast({ title: 'Account API key created', variant: 'success' });
@@ -126,13 +131,18 @@ const CreateAccountApiKeyDialog: React.FC = () => {
                                 autoFocus
                             />
                         </Field>
+                        <Field>
+                            <FieldLabel htmlFor={allowedIpsId}>Allowed IP addresses</FieldLabel>
+                            <AllowedIpsInput id={allowedIpsId} value={allowedIps} onChange={setAllowedIps} />
+                            <p className="text-text-secondary text-body-small-regular">Leave empty to allow any address. This can&apos;t be changed later.</p>
+                        </Field>
                     </form>
                 </DialogBody>
                 <DialogFooter>
                     <Button type="button" variant="outline" size="sm" onClick={() => handleOpenChange(false)}>
                         Cancel
                     </Button>
-                    <Button type="submit" form={formId} size="sm" loading={isPending} disabled={!displayName.trim()}>
+                    <Button type="submit" form={formId} size="sm" loading={isPending} disabled={!displayName.trim() || !!allowedIpsError(allowedIps)}>
                         Create Account API key
                     </Button>
                 </DialogFooter>
