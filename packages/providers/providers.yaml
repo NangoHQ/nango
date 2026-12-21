@@ -46210,6 +46210,8 @@ taplio:
             type: string
             title: API Key
             description: Your Taplio API key.
+            example: 019b2c4e-****-****-****-********8f1d
+            pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
             doc_section: '#step-1-copy-your-api-key'
 
 tavily:
