@@ -1,0 +1,51 @@
+---
+title: 'Kanban Tool - How do I link my account?'
+sidebarTitle: 'Kanban Tool'
+---
+
+## Overview
+
+To authenticate with Kanban Tool, you need:
+
+1. **Account subdomain** — the part of your Kanban Tool URL before `.kanbantool.com`.
+2. **API Token** — a personal API token from your Kanban Tool profile.
+
+This guide will show you where to find each of them.
+
+### Prerequisites
+
+- A Kanban Tool account. You can [sign up](https://kanbantool.com/signup/new) for a 14-day free trial, no credit card required.
+
+### Step 1: Find your subdomain
+
+Each Kanban Tool account has its own address. Your subdomain is the part of that URL before `.kanbantool.com`: for `https://acme.kanbantool.com`, enter `acme`.
+
+### Step 2: Generate your API token
+
+1. Log in to your Kanban Tool account at `https://<subdomain>.kanbantool.com`.
+2. Open your user menu in the top right and click **My profile**.
+
+<img src="/api-integrations/kanban-tool/open_my_profile.png" alt="Kanban Tool user menu with the My profile option" />
+
+3. On the **My profile** page, click **API access**.
+
+<img src="/api-integrations/kanban-tool/open_api_access.png" alt="Kanban Tool My profile page with the API access link" />
+
+4. Click **Enable API access** and re-enter your account password if asked.
+
+<img src="/api-integrations/kanban-tool/enable_api_access.png" alt="Kanban Tool API access page with the Enable API access button" />
+
+5. Copy the token shown under **Your API Token**. It is not shown again once you leave the page.
+
+<img src="/api-integrations/kanban-tool/api_token_created.png" alt="Kanban Tool API access page showing the generated API token" />
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Kanban Tool.
+2. In **Account subdomain**, enter your subdomain from Step 1 (for example, `acme`).
+3. In **API Token**, paste the token from Step 2.
+4. Submit the form. Nango checks the token with Kanban Tool before saving the connection.
+
+<img src="/api-integrations/kanban-tool/form.png" alt="Kanban Tool Connect UI form with the Account subdomain and API Token fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to Kanban Tool.

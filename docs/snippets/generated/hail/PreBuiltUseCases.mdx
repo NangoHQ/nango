@@ -1,3 +1,86 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-agents` | Make saved AI agent configuration available as records, including instructions, answering choices, and handover references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calls` | Make inbound and outbound call records available with progress, outcomes, timing, and recording state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make the combined organization-member and manual-contact directory available as contact records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-email-domains` | Make sender identities available as records with DNS requirements, saved verification, and inbound forwarding configuration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-emails` | Make organization email summaries available as replicated records, including addressing, delivery state, request and handoff times, and metadata. Message bodies and inbound artifacts remain available through Get email. | [Sync](/guides/syncs/sync-functions) |
+| `sync-events` | Make organization call, email, and SMS events available as replicated records with source references, event kinds, payloads, and occurrence times. | [Sync](/guides/syncs/sync-functions) |
+| `sync-forward-targets` | Make historical organization email-forwarding targets available as replicated records with their verification and stopped states. | [Sync](/guides/syncs/sync-functions) |
+| `sync-numbers` | Make organization-owned dedicated phone numbers available as replicated records with capabilities, provisioning state, agent routing, and purchase-verification subject. | [Sync](/guides/syncs/sync-functions) |
+| `sync-providers` | Make saved organization LLM, TTS, and STT provider configurations available as replicated records, excluding secret API keys. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sms-messages` | Make the organization's inbound and outbound SMS records available with message text, sender and recipient, agent association, delivery status, carrier identifiers and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sms-suppressions` | Make organization SMS suppression records available, including blocked recipients, channel, reason, source, and creation time. | [Sync](/guides/syncs/sync-functions) |
+| `sync-verifications` | Make the organization's carrier verification records available, including number-purchase and US SMS registration states, subject display names, review timestamps and pending confirmation actions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhook-deliveries` | Make recorded delivery attempts for the organization's existing webhook subscriptions available, including event identity, attempt state, receiver responses and schedule timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhook-subscriptions` | Make existing organization webhook subscription records available with destinations, event types, status and delivery health. Signing secrets are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `add-email-suppression` | Honor a Hail email opt-out link by using its signed token to suppress future outbound email to the linked address. | [Tool](/guides/tools/customize-tools) |
+| `cancel-verification` | Withdraw an unsubmitted verification, dismiss a rejected one, or cancel an approved US SMS registration. Cancelling approved SMS registration removes its carrier campaign and disables US-to-US texting from its numbers, subject to billing minimums. | [Tool](/guides/tools/customize-tools) |
+| `create-agent` | Create a saved AI agent with instructions, channel settings, recording policy, and optional live-call handover contacts. | [Tool](/guides/tools/customize-tools) |
+| `create-call` | Queue an outbound AI voice call using a saved agent, inline instructions, or a bring-your-own LLM endpoint. Returns promptly without waiting for the call to finish. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a manual directory contact with a name and at least one phone number or email address. | [Tool](/guides/tools/customize-tools) |
+| `create-email-domain` | Register a custom sending domain or create an immediately verified Hail-hosted sender identity. | [Tool](/guides/tools/customize-tools) |
+| `create-number` | Purchase a dedicated phone number from an unexpired quote, immediately starting its recurring monthly rental. | [Tool](/guides/tools/customize-tools) |
+| `create-verification` | Submit subject details and required original documents for carrier verification. Number-purpose applications verify a purchase offer; US SMS registration applications may charge a filing fee and proceed to carrier review. | [Tool](/guides/tools/customize-tools) |
+| `delete-agent` | Delete a saved agent and remove its inbound call answering routes; text routes return to webhooks-only handling. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Permanently and irreversibly delete a manual directory contact. | [Tool](/guides/tools/customize-tools) |
+| `delete-email-domain` | Permanently remove a sender identity. For custom domains this also deletes the SES identity and stops sending until re-registration and verification. | [Tool](/guides/tools/customize-tools) |
+| `delete-number` | Give up a dedicated number or dismiss a failed purchase order; monthly fees stop after the release month, while accrued charges remain owed. | [Tool](/guides/tools/customize-tools) |
+| `delete-provider` | Delete a saved voice-provider configuration; deleting the active row promotes its most recently updated sibling. | [Tool](/guides/tools/customize-tools) |
+| `delete-sms-suppression` | Remove a number's SMS suppression, re-allowing outbound SMS. This does not establish renewed consent. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook-subscription` | Permanently remove an existing webhook subscription and its delivery history, stopping further events to it. | [Tool](/guides/tools/customize-tools) |
+| `disable-webhook-subscription` | Pause delivery from an existing webhook subscription without deleting its configuration or history. | [Tool](/guides/tools/customize-tools) |
+| `enable-number-sms` | Enable or repair carrier SMS settings on an existing SMS-capable dedicated number. | [Tool](/guides/tools/customize-tools) |
+| `get-agent` | Get a saved agent's instructions, channel settings, recording choices, and resolved handover contacts. | [Tool](/guides/tools/customize-tools) |
+| `get-call` | Get a call's current progress, final outcome, timing, and recording availability. | [Tool](/guides/tools/customize-tools) |
+| `get-caller-identity` | Identify the connected organization, authentication kind and resolvable user identity, including an email address suitable for an operator Reply-To when present. | [Tool](/guides/tools/customize-tools) |
+| `get-email` | Get one organization email with its bodies, addressing, inbound authentication details, attachments, and latest event time. | [Tool](/guides/tools/customize-tools) |
+| `get-email-domain` | Get a sender identity's DNS requirements, verification state, hosted prefixes, and inbound forwarding configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-email-domain-dns` | Inspect public DNS for a registered sender identity, detect its DNS host, and return record observations and DMARC guidance without changing verification. | [Tool](/guides/tools/customize-tools) |
+| `get-email-domain-recommendation` | Check whether a prospective sending domain already receives mail and get a suggested domain that avoids disrupting existing inbound mail. | [Tool](/guides/tools/customize-tools) |
+| `get-email-stats` | Get email event totals, derived rates, and hourly or daily counts for a bounded time window. | [Tool](/guides/tools/customize-tools) |
+| `get-number` | Get one dedicated number's capabilities, provisioning state, routing, and purchase-verification subject. | [Tool](/guides/tools/customize-tools) |
+| `get-number-quotes` | Compare live organization-specific phone-number offers, prices, and verification readiness, and obtain expiring purchase quotes. | [Tool](/guides/tools/customize-tools) |
+| `get-provider-validation` | Probe active, saved, or supplied voice-provider credentials against the real external provider without saving them. | [Tool](/guides/tools/customize-tools) |
+| `get-service-health` | Check Hail API liveness without testing account access or individual communication providers. | [Tool](/guides/tools/customize-tools) |
+| `get-sms-message` | Get one SMS message and its current delivery status in the connected organization. | [Tool](/guides/tools/customize-tools) |
+| `get-sms-sender-id` | Get the organization's custom alphanumeric SMS sender ID and the platform fallback. | [Tool](/guides/tools/customize-tools) |
+| `get-verification` | Get one organization verification, refreshing submitted verification state from the carrier. | [Tool](/guides/tools/customize-tools) |
+| `get-verification-requirements` | Get the carrier's form requirements for number-purchase permission or US SMS registration, including fields, document choices and address needs. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-subscription` | Inspect one existing webhook subscription and its delivery health; the signing secret is not returned. | [Tool](/guides/tools/customize-tools) |
+| `list-agents` | List the organization's saved agents, newest first, including their task instructions and answering state. | [Tool](/guides/tools/customize-tools) |
+| `list-calls` | List one newest-first page of calls, optionally restricted by current status or destination. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of the combined organization-member and manual-contact directory, optionally finding substring matches. | [Tool](/guides/tools/customize-tools) |
+| `list-email-domains` | List one page of sender identities and the organization's current default From address. | [Tool](/guides/tools/customize-tools) |
+| `list-email-events` | List one chronological page of lifecycle events for an organization email. | [Tool](/guides/tools/customize-tools) |
+| `list-emails` | List one page of organization email summaries, newest first, optionally filtered by delivery status and direction. | [Tool](/guides/tools/customize-tools) |
+| `list-events` | List one chronological page of call, email, and SMS events, optionally narrowed to a resource and event kind. | [Tool](/guides/tools/customize-tools) |
+| `list-forward-targets` | List every email-forwarding address ever configured for the organization, including verification and stopped states. | [Tool](/guides/tools/customize-tools) |
+| `list-number-regions` | List US state and Canadian province codes accepted by phone-number quote searches. | [Tool](/guides/tools/customize-tools) |
+| `list-numbers` | List one page of organization-owned dedicated numbers, newest first, excluding shared outbound pool numbers and dismissed failed orders. | [Tool](/guides/tools/customize-tools) |
+| `list-providers` | List all saved organization voice-pipeline providers, configuration parameters, masked key indicators, and active selections. | [Tool](/guides/tools/customize-tools) |
+| `list-sms-messages` | List one page of the organization's inbound and outbound SMS messages, newest first, optionally filtered by delivery status and recipient. | [Tool](/guides/tools/customize-tools) |
+| `list-sms-suppressions` | List one page of numbers blocked from receiving outbound SMS, newest first, with suppression reason and source. | [Tool](/guides/tools/customize-tools) |
+| `list-verifications` | List the organization's carrier verifications, newest first, optionally limited to number-purchase or US SMS registration purpose. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-deliveries` | List one page of recorded delivery attempts for an existing webhook subscription, newest first. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-event-types` | List the public catalog of webhook event identifiers, display labels and channel groups. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-subscriptions` | Inspect one page of existing organization webhook subscriptions and their delivery health without creating or renewing any registration. | [Tool](/guides/tools/customize-tools) |
+| `remove-member-phone` | Clear a member's phone number without removing organization membership. Clearing another member's phone requires owner or admin authority. | [Tool](/guides/tools/customize-tools) |
+| `send-email` | Send an outbound email with plain text, HTML, attachments, and recipient-consent information. | [Tool](/guides/tools/customize-tools) |
+| `send-forward-target-confirmation` | Send a fresh confirmation email to a pending or stopped forwarding address. | [Tool](/guides/tools/customize-tools) |
+| `send-sms-message` | Send one outbound SMS with the caller's legally required recipient-consent attestation. Return the send result; later carrier delivery confirmation is separate. | [Tool](/guides/tools/customize-tools) |
+| `send-verification-confirmation` | Submit the carrier-texted code for a person's US SMS registration when its pending confirmation action is code. | [Tool](/guides/tools/customize-tools) |
+| `send-webhook-delivery-retry` | Reset one existing webhook delivery for retry of the same event payload at its subscription's configured destination. | [Tool](/guides/tools/customize-tools) |
+| `update-active-provider` | Switch a voice-pipeline layer to a previously saved provider without editing its key or parameters. | [Tool](/guides/tools/customize-tools) |
+| `update-agent` | Partially update a saved agent without changing the settings of calls already in progress. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially update a manual contact's name, phone, or email while retaining at least one contact method. | [Tool](/guides/tools/customize-tools) |
+| `update-email-domain` | Partially update hosted-address prefixes or a sender identity's inbound forwarding settings. New forwarding targets may receive confirmation emails. | [Tool](/guides/tools/customize-tools) |
+| `update-email-domain-verification` | Re-poll the sending provider and update a registered sender identity's saved verification state. | [Tool](/guides/tools/customize-tools) |
+| `update-member-phone` | Save or replace an organization member's phone number. Changing another member requires organization owner or admin authority. | [Tool](/guides/tools/customize-tools) |
+| `update-number-routing` | Partially change the voice or SMS agent answering a dedicated number, including detaching an agent. | [Tool](/guides/tools/customize-tools) |
+| `update-sms-sender-id` | Set or clear the organization's custom alphanumeric SMS sender ID on eligible routes. | [Tool](/guides/tools/customize-tools) |
+| `update-webhook-signing-secret` | Replace an existing subscription's signing secret, immediately invalidating the old secret, and return the new plaintext secret once. | [Tool](/guides/tools/customize-tools) |
+| `upload-email-attachment` | Upload exact file bytes and receive a reusable attachment ID for later email sends. | [Tool](/guides/tools/customize-tools) |
+| `upsert-provider` | Create or partially update a provider configuration matched by organization, layer, and provider name, and make it active for that layer. | [Tool](/guides/tools/customize-tools) |

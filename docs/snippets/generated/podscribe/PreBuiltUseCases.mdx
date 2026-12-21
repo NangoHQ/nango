@@ -1,3 +1,40 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-advertiser-members` | Make available advertiser-scoped team membership and invitation-information records for configured advertisers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-campaigns` | Make a configured collection of known campaigns available as replicated records, including campaign identity, advertiser/publisher, flight dates, delivery totals and visible site-performance totals. | [Sync](/guides/syncs/sync-functions) |
+| `sync-episodes` | Make available episode records for configured shows, including source GUIDs, upload times, download metrics and advertising placements. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shows` | Make available intelligence records for a configured set of shows identified by Apple Podcasts or YouTube identifiers, including audience and advertising metrics and social profiles. | [Sync](/guides/syncs/sync-functions) |
+| `add-advertiser-member` | Invite one user to an advertiser, optionally supplying tab-access and team-member selections. The caller must be allowed by the team's invitation permissions. | [Tool](/guides/tools/customize-tools) |
+| `archive-campaign` | Archive an existing campaign. This changes its lifecycle state; the operation is not documented as permanent deletion and no API restore operation is available. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-campaigns` | Create campaigns for up to 20 flights that share advertiser and campaign settings, using Podscribe's native multiple-flight request. Returns the provider's aggregate created-campaign list without inventing per-flight success. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-show-transunion-reports` | Request TransUnion audience attributes for multiple shows through one native multi-show report task. Requires Pro access. | [Tool](/guides/tools/customize-tools) |
+| `create-advertiser-ranking-report` | Request a report ranking advertisers by estimated advertising spend over the last 12 months. | [Tool](/guides/tools/customize-tools) |
+| `create-agent-run` | Start an existing active AI Chat agent with its named parameters and return the asynchronous run identity. Model costs count toward the organization's AI Chat spending limit. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign` | Create one campaign for an advertiser and a single flight, with delivery expectations, cost, creative associations, and optional billing configuration. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign-listener-report` | Request anonymized listener IDs and listen frequencies for a campaign's episodes, using prefix impressions from the last 90 days. | [Tool](/guides/tools/customize-tools) |
+| `create-episode-listener-report` | Request anonymized listener IDs and listen frequencies for one episode, optionally including one advertiser's impressions. | [Tool](/guides/tools/customize-tools) |
+| `create-episode-transcription` | Start transcription for an episode only when it has not started, returning its current transcription state without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `create-publisher-ranking-report` | Request a report ranking publishers by estimated monthly audio reach, including show counts, downloads and ad load. | [Tool](/guides/tools/customize-tools) |
+| `create-replacement-api-key` | Issue a new API key for the account owning the request credential, immediately revoking the authorizing key and every other active key on that account. | [Tool](/guides/tools/customize-tools) |
+| `create-report` | Request an asynchronous reporting file for advertiser spend, campaign delivery and attribution, conversions, radio, lag, custom dimensions, or publisher audience size. Returns a report task promptly, not a completed export. | [Tool](/guides/tools/customize-tools) |
+| `create-show` | Create a Podscribe show from an Apple Podcasts id or a YouTube channel or playlist URL. | [Tool](/guides/tools/customize-tools) |
+| `create-show-audience-size-report` | Request monthly prefix downloads, unique reach and episodes published for one show. | [Tool](/guides/tools/customize-tools) |
+| `create-show-listener-report` | Request anonymized listener IDs and listen frequencies for a show's episodes from prefix impressions in the last 90 days. | [Tool](/guides/tools/customize-tools) |
+| `create-show-ranking-report` | Request a ranked show report with audience, advertising and demographic information. | [Tool](/guides/tools/customize-tools) |
+| `create-show-transunion-report` | Request audience share and podcast population index by TransUnion attribute for one show. Requires Pro access. | [Tool](/guides/tools/customize-tools) |
+| `get-advertiser-overview` | Get an advertiser's spend summary, monthly spend, counts, and competing advertisers directly. Requires Pro with API access; the advertiser need not be linked to the account. | [Tool](/guides/tools/customize-tools) |
+| `get-agent-run` | Get an AI Chat run's current state, completed response text, generated file links, or failure explanation. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign` | Get one campaign by internal or external ID, including metadata, detected ads, flags, delivery metrics and visible site performance. Organization-scoped credentials only return campaigns inside their advertiser and publisher scope. | [Tool](/guides/tools/customize-tools) |
+| `get-episode-transcript` | Get an episode's current transcription status and its transcript as ordinary text or structured timed words, without starting transcription. | [Tool](/guides/tools/customize-tools) |
+| `get-file-processing-task` | Get the current state and available result-file URL for one report-processing task. | [Tool](/guides/tools/customize-tools) |
+| `get-integration-health` | Get current advertiser integration issues and optionally pixel activity, with an optional advertiser filter. | [Tool](/guides/tools/customize-tools) |
+| `get-show` | Get one show's identity, audience and advertising metrics, social presence, content risk and similar shows, optionally including net new reach against selected advertisers. | [Tool](/guides/tools/customize-tools) |
+| `list-advertiser-ads` | Return one page of individual ad occurrences for an advertiser and date range, including transcript, placement, source show and estimated performance. Requires Pro access with API access. | [Tool](/guides/tools/customize-tools) |
+| `list-advertiser-members` | List the team members and invitation information for one advertiser. | [Tool](/guides/tools/customize-tools) |
+| `list-incrementality-results` | Return direct incrementality results for an advertiser, action and period, grouped by channel, publisher or campaign, including test/control counts and confidence bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-show-episodes` | List one page of a show's episodes with download metrics, advertising placements and source references. | [Tool](/guides/tools/customize-tools) |
+| `search-episodes` | Find episodes matching text in titles, descriptions or transcripts, with optional time, show, media and advertising filters. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign` | Partially modify an existing active campaign's dates, costs, expected units, media configuration, tags and associations. Supplied collections replace their corresponding collections. | [Tool](/guides/tools/customize-tools) |
+| `upsert-advertiser` | Create an advertiser or return the existing advertiser matched by its name. Alternatively, resolve a show's Smart Promo advertiser using its Apple Podcasts identifier. | [Tool](/guides/tools/customize-tools) |

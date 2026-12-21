@@ -64,7 +64,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bliro/syncs/sync-automation-rules/e368bb3ecf17974f1517d648f01a7cd8b249a5c62a8adf443f1f1f6f3f6a619f.cjs",
+                "ts": "templates-zero/bliro/syncs/sync-automation-rules/e368bb3ecf17974f1517d648f01a7cd8b249a5c62a8adf443f1f1f6f3f6a619f.ts"
+            }
         },
         {
             "type": "sync",
@@ -185,7 +189,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bliro/syncs/sync-call-chats/7059b6669ef7e494b095b8b5673cc6e996b2900aa2cd29ca014de935c4e455af.cjs",
+                "ts": "templates-zero/bliro/syncs/sync-call-chats/7059b6669ef7e494b095b8b5673cc6e996b2900aa2cd29ca014de935c4e455af.ts"
+            }
         },
         {
             "type": "sync",
@@ -271,7 +279,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bliro/syncs/sync-calls/e1978e59dea02f0554900ff7fc59799a1ea1f96a9b4d798010e2a8e0fb46bda2.cjs",
+                "ts": "templates-zero/bliro/syncs/sync-calls/e1978e59dea02f0554900ff7fc59799a1ea1f96a9b4d798010e2a8e0fb46bda2.ts"
+            }
         },
         {
             "type": "sync",
@@ -371,7 +383,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bliro/syncs/sync-integration-connections/e11d512f8cbd6821e2087c947ea11553644fcc0c7f486057d8a31f7d7fc65860.cjs",
+                "ts": "templates-zero/bliro/syncs/sync-integration-connections/e11d512f8cbd6821e2087c947ea11553644fcc0c7f486057d8a31f7d7fc65860.ts"
+            }
         },
         {
             "type": "sync",
@@ -452,7 +468,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bliro/syncs/sync-license-pools/ad4853c08fa78fead17a5486d8df5faa45227363b6e42cef1efa1e4aab236caf.cjs",
+                "ts": "templates-zero/bliro/syncs/sync-license-pools/ad4853c08fa78fead17a5486d8df5faa45227363b6e42cef1efa1e4aab236caf.ts"
+            }
         },
         {
             "type": "sync",
@@ -593,7 +613,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bliro/syncs/sync-marketplace-templates/5bb221260994dfc704346143eea3c8411533a4da80dc6d626c26f873f093ac29.cjs",
+                "ts": "templates-zero/bliro/syncs/sync-marketplace-templates/5bb221260994dfc704346143eea3c8411533a4da80dc6d626c26f873f093ac29.ts"
+            }
         },
         {
             "type": "sync",
@@ -724,7 +748,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bliro/syncs/sync-organization-members/5453e90599c91424924b63ad642866a2cf75077a4660e0b56dc1f5df9d6608af.cjs",
+                "ts": "templates-zero/bliro/syncs/sync-organization-members/5453e90599c91424924b63ad642866a2cf75077a4660e0b56dc1f5df9d6608af.ts"
+            }
         },
         {
             "type": "sync",
@@ -809,7 +837,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bliro/syncs/sync-organization-template-relations/58b186ca479e3dfeac0367049b053c8a0f240062e282a58ad8631707253428da.cjs",
+                "ts": "templates-zero/bliro/syncs/sync-organization-template-relations/58b186ca479e3dfeac0367049b053c8a0f240062e282a58ad8631707253428da.ts"
+            }
         },
         {
             "type": "sync",
@@ -950,7 +982,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bliro/syncs/sync-organization-templates/c42ec2324e0d1ff6cd7553d82fcd9018ab87c04d82ea202ef2732b0192c77462.cjs",
+                "ts": "templates-zero/bliro/syncs/sync-organization-templates/c42ec2324e0d1ff6cd7553d82fcd9018ab87c04d82ea202ef2732b0192c77462.ts"
+            }
         },
         {
             "type": "sync",
@@ -1035,7 +1071,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bliro/syncs/sync-template-relations/33fa142efd6b31bd34db4193b75382db953e62fe6e69f98353257f15f32abe4f.cjs",
+                "ts": "templates-zero/bliro/syncs/sync-template-relations/33fa142efd6b31bd34db4193b75382db953e62fe6e69f98353257f15f32abe4f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1130,7 +1170,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bliro/syncs/sync-template-sections/b649fdcd480c6310a412cf2f24aac5f8c4ffccd16195571735e12354e5f94578.cjs",
+                "ts": "templates-zero/bliro/syncs/sync-template-sections/b649fdcd480c6310a412cf2f24aac5f8c4ffccd16195571735e12354e5f94578.ts"
+            }
         },
         {
             "type": "sync",
@@ -1233,7 +1277,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bliro/syncs/sync-transcript-chunks/f815e0de809dd5370aabf14893192e9a5943d4b512e00c57f4a7bb07d489cae5.cjs",
+                "ts": "templates-zero/bliro/syncs/sync-transcript-chunks/f815e0de809dd5370aabf14893192e9a5943d4b512e00c57f4a7bb07d489cae5.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1,7 +1,6 @@
 import type { AuditTrailDataPlaneScope } from '../audit-trail/event.js';
 import type { Timestamps } from '../db.js';
-
-type FunctionRuntime = 'runner' | 'lambda';
+import type { FunctionRuntime } from '../runner/runtime.js';
 
 export interface DBPlan extends Timestamps {
     id: number;
@@ -31,6 +30,8 @@ export interface DBPlan extends Timestamps {
     orb_future_plan: string | null;
     orb_future_plan_at: Date | null;
     orb_subscribed_at: Date | null;
+    /** Null until an Orb webhook or a Billing page load reports it, so it can lag a version change Orb made. */
+    orb_plan_version: number | null;
     has_growth_features: boolean;
     growth_features_starts_at: Date | null;
     growth_features_ends_at: Date | null;

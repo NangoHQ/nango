@@ -11,7 +11,12 @@ noMotionStyle.textContent = '*, *::before, *::after { transition: none !importan
 document.head.appendChild(noMotionStyle);
 
 // vitest-browser-react auto-unmounts the rendered tree between tests, and renderApp resets the
-// store on each render — so here we only need to undo any theme class a test left behind.
+// store on each render — so here we only need to undo any theme a test left behind.
 afterEach(() => {
-    document.documentElement.classList.remove('dark');
+    const root = document.documentElement;
+    delete root.dataset['theme'];
+    delete root.dataset['customerPrimary'];
+    delete root.dataset['customerFocusRing'];
+    root.style.removeProperty('--customer-primary');
+    root.style.removeProperty('--customer-on-primary');
 });

@@ -275,7 +275,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/keeper-scim/syncs/users/2f0f9c004d02e12bfd444a37c97eb2970183bd23d1a086d75ac60a8c860889a8.cjs",
+                "ts": "templates-zero/keeper-scim/syncs/users/2f0f9c004d02e12bfd444a37c97eb2970183bd23d1a086d75ac60a8c860889a8.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -7242,7 +7242,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/squareup/syncs/catalog-objects/32b3595958b78026cf968cf4f6489e64be80fdfc5cb419c82fecad43cc109057.cjs",
+                "ts": "templates-zero/squareup/syncs/catalog-objects/32b3595958b78026cf968cf4f6489e64be80fdfc5cb419c82fecad43cc109057.ts"
+            }
         },
         {
             "type": "sync",
@@ -7438,7 +7442,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/squareup/syncs/customers/1cd2f9edca7f590fb80a966017ffd0440651f9fdb60df7a5bc8f369c039236a6.cjs",
+                "ts": "templates-zero/squareup/syncs/customers/1cd2f9edca7f590fb80a966017ffd0440651f9fdb60df7a5bc8f369c039236a6.ts"
+            }
         },
         {
             "type": "sync",
@@ -7480,7 +7488,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/squareup/syncs/invoices/e814f6f23a8ce67fcb8fd819fed5725853f79a5e10ec70bdea89dad76c6dceba.cjs",
+                "ts": "templates-zero/squareup/syncs/invoices/e814f6f23a8ce67fcb8fd819fed5725853f79a5e10ec70bdea89dad76c6dceba.ts"
+            }
         },
         {
             "type": "sync",
@@ -7624,7 +7636,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/squareup/syncs/locations/a205fd2b26e39368f7abaff205abc1a3d302c28a140396124ceb260a7ac782d5.cjs",
+                "ts": "templates-zero/squareup/syncs/locations/a205fd2b26e39368f7abaff205abc1a3d302c28a140396124ceb260a7ac782d5.ts"
+            }
         },
         {
             "type": "sync",
@@ -7673,7 +7689,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/squareup/syncs/orders/29c494077223da2384b5c4f5caacdcd2b8df5f91b3dacdffcf1b5bd3abf2b374.cjs",
+                "ts": "templates-zero/squareup/syncs/orders/29c494077223da2384b5c4f5caacdcd2b8df5f91b3dacdffcf1b5bd3abf2b374.ts"
+            }
         },
         {
             "type": "sync",
@@ -7813,7 +7833,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/squareup/syncs/payments/cb2d72c3c327951a50e8a6a0dacbccb98fd747c3379979c1edec913927f44e06.cjs",
+                "ts": "templates-zero/squareup/syncs/payments/cb2d72c3c327951a50e8a6a0dacbccb98fd747c3379979c1edec913927f44e06.ts"
+            }
         },
         {
             "type": "sync",
@@ -7914,7 +7938,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/squareup/syncs/refunds/dfcbb42d822cd61825264d1063fd9b4bd9961f8bcf47012f223e638de70c9e76.cjs",
+                "ts": "templates-zero/squareup/syncs/refunds/dfcbb42d822cd61825264d1063fd9b4bd9961f8bcf47012f223e638de70c9e76.ts"
+            }
         },
         {
             "type": "sync",
@@ -8032,7 +8060,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/squareup/syncs/subscriptions/269786f9f6ab7b2d89d4dbd27e0ce2fd2aa53b27b3d68084563d585563fe9754.cjs",
+                "ts": "templates-zero/squareup/syncs/subscriptions/269786f9f6ab7b2d89d4dbd27e0ce2fd2aa53b27b3d68084563d585563fe9754.ts"
+            }
         },
         {
             "type": "sync",
@@ -8104,7 +8136,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/squareup/syncs/team-members/b5d036b86da37535c732a81711b5041c208abc563c5f096038c0804cbbc8f561.cjs",
+                "ts": "templates-zero/squareup/syncs/team-members/b5d036b86da37535c732a81711b5041c208abc563c5f096038c0804cbbc8f561.ts"
+            }
         }
     ],
     "onEventScripts": {

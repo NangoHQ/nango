@@ -1,3 +1,135 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-attributes` | Make global attribute definitions, or local definitions for a configured group, available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-client-users` | Make account-user records for one configured client available, with client-scoped identity and available profile and active-state fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-clients` | Make managed client account identities and available account profile fields accessible as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-forms` | Make legacy subscription-form metadata available as records containing the form ID and available name, title, and recipient-group association. CleverReach deprecates the forms API in favor of flows. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-attributes` | Make local receiver-attribute definitions available across the account's groups. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-filters` | Make saved group audience-filter definitions available, including their names and normalized rules. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-receivers` | Make group-scoped receiver profiles available across receiver lists, including attributes, lifecycle instants and tags when available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make receiver group identity, name, notes and administrative settings available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-mailing-categories` | Make mailing categories and their names available as a replicated reference dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-mailing-templates` | Make user and agency mailing templates available as a replicated dataset with explicit library provenance. | [Sync](/guides/syncs/sync-functions) |
+| `sync-mailings` | Make mailing authoring metadata and available HTML/plain-text bodies available as a replicated mailing dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-my-content-items` | Make My content source configurations available as a replicated dataset, excluding stored passwords and external source content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-receiver-events` | Make event-history records available for a configured receiver, optionally limited to a group context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-receiver-order-items` | Make the recorded purchase-item dataset available for a configured receiver, globally or in a selected group. | [Sync](/guides/syncs/sync-functions) |
+| `sync-receivers` | Make account-wide receiver profiles available as records, including global attributes and currently assigned tags. Group-specific lifecycle and attribute values are not presented as account-wide values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-supertags` | Make the account's supertag/source entries and available counts accessible as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Make account tags and their origin-specific counts available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `add-email-to-blacklist` | Add an email address to the account blacklist with an optional comment. | [Tool](/guides/tools/customize-tools) |
+| `add-email-to-group-blacklist` | Add one email address to a receiver group's blocklist. | [Tool](/guides/tools/customize-tools) |
+| `add-tags-to-receiver` | Add tags to one receiver, optionally using group context to allow THEA automation. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-emails-to-blacklist` | Add up to 100 addresses and optional comments to the account blacklist in a native batch request. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-receivers` | Create up to 100 receivers in a group, with attributes, tags and optional lifecycle dates. Omitting all lifecycle dates creates active receivers according to CleverReach's documented default. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-group-receivers` | Request deletion of up to 100 selected receivers from a group using CleverReach's native multiple-receiver operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-receivers` | Submit up to 100 account-wide receiver deletions in one native request. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-receiver-email-validations` | Check up to 1000 email candidates against CleverReach's blacklist and, optionally, group active state, returning a usable result for each submitted candidate. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-receivers-from-group` | Remove up to 100 receivers from one group in one native request, without intentionally targeting unrelated memberships. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-receivers` | Partially update up to 100 existing receivers matched by email, with optional numeric attribute adjustments and tag membership changes. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-receivers` | Create or partially update up to 100 receivers matched by email in a group, optionally adjusting numeric attributes and tag membership. | [Tool](/guides/tools/customize-tools) |
+| `copy-receiver` | Copy a receiver to a new email address and assign the copy to a target group, optionally overwriting an existing receiver at that email. | [Tool](/guides/tools/customize-tools) |
+| `create-attribute` | Create a global or group-local recipient attribute definition. | [Tool](/guides/tools/customize-tools) |
+| `create-form-from-template` | Create a legacy subscription form for a recipient group using a chosen template. The default template accepts a name and title; this API is deprecated in favor of flows. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a receiver group with its name, receiver notes and protection settings. | [Tool](/guides/tools/customize-tools) |
+| `create-group-filter` | Create a saved audience filter (segment) from structured receiver-field rules. | [Tool](/guides/tools/customize-tools) |
+| `create-group-receiver` | Create a receiver in a group with profile values and an explicit immediate or pending activation choice. | [Tool](/guides/tools/customize-tools) |
+| `create-mailing` | Create a mailing with sender, content, audience, tags, and tracking/editor settings. This authors a mailing; it does not send it. | [Tool](/guides/tools/customize-tools) |
+| `create-mailing-template` | Create a reusable mailing template from ordinary HTML source. | [Tool](/guides/tools/customize-tools) |
+| `create-my-content-item` | Create a My content source configuration with a name, URL, and optional type, cross-origin flag, icon, and password. | [Tool](/guides/tools/customize-tools) |
+| `create-receiver-event` | Create a log/event entry for an existing receiver, optionally associated with a group or mailing. | [Tool](/guides/tools/customize-tools) |
+| `create-receiver-order-item` | Record one purchased product/order item for a receiver, including optional conversion attribution. | [Tool](/guides/tools/customize-tools) |
+| `delete-attribute` | Delete an attribute definition. Recovery and effects on stored recipient values are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-form` | Delete a legacy subscription form by ID. No recovery operation is documented, and the legacy forms API is deprecated. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Delete a receiver group. Recovery and the disposition of receiver data outside the group are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-group-filter` | Delete a saved audience filter from a group without requesting deletion of its receivers. | [Tool](/guides/tools/customize-tools) |
+| `delete-group-receiver` | Delete a receiver through its group-scoped identity. Recovery and effects on memberships in other groups are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-mailing-category` | Delete a mailing category. Recovery and effects on existing category associations are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-my-content-item` | Delete a My content source configuration. Restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-receiver` | Delete a receiver from the account rather than merely removing one group membership. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-receiver-order-item` | Delete one recorded order item from a receiver's purchase history. No restore behavior is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-report` | Delete a report. All links contained in the report, including unsubscribe links, stop working; recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `disable-connection-token` | Revoke the OAuth token used by the current connection. Subsequent API calls with that token will no longer work. | [Tool](/guides/tools/customize-tools) |
+| `disable-group-receiver` | Set a receiver to inactive in an identified group without deleting the receiver. | [Tool](/guides/tools/customize-tools) |
+| `enable-group-receiver` | Set one receiver's status to active in a specified group. | [Tool](/guides/tools/customize-tools) |
+| `get-attribute` | Get one recipient attribute definition by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-attribute-limits` | Get the attribute-definition limits applied to the connected account. | [Tool](/guides/tools/customize-tools) |
+| `get-blacklist-entry` | Get information for one email address on the account blacklist. | [Tool](/guides/tools/customize-tools) |
+| `get-client` | Get one client account by its opaque identifier or provider client domain. | [Tool](/guides/tools/customize-tools) |
+| `get-client-contingent` | Get the client's reported remaining email contingent. Flat-rate accounts report zero, so zero alone does not mean sending is exhausted. | [Tool](/guides/tools/customize-tools) |
+| `get-client-invoice-address` | Get the current active invoice address for one client account. | [Tool](/guides/tools/customize-tools) |
+| `get-client-limits` | Get the account limits reported for one client. | [Tool](/guides/tools/customize-tools) |
+| `get-client-next-invoice-date` | Get the next client invoice timestamp as a normalized UTC instant, when one is scheduled. | [Tool](/guides/tools/customize-tools) |
+| `get-client-plan` | Get the subscription or plan information reported for one client account. | [Tool](/guides/tools/customize-tools) |
+| `get-client-receiver-counts` | Get total and active receiver counts for one client account. | [Tool](/guides/tools/customize-tools) |
+| `get-connection-token-ttl` | Get the lifetime value reported by CleverReach for the connection's current token. The provider does not document its units or special values. | [Tool](/guides/tools/customize-tools) |
+| `get-connection-token-validation` | Ask CleverReach to validate the connection's current token and return its validation details. | [Tool](/guides/tools/customize-tools) |
+| `get-current-client` | Get the current client information reported for the connected CleverReach credential. | [Tool](/guides/tools/customize-tools) |
+| `get-form` | Get a legacy subscription form by its ID. The legacy forms API is deprecated in favor of flows. | [Tool](/guides/tools/customize-tools) |
+| `get-form-embed-code` | Get embeddable code for a legacy subscription form, with choices for the badge, embedding mode, JavaScript, and CSS. The forms API is deprecated. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get a receiver group's identity, name, notes, and administrative settings. | [Tool](/guides/tools/customize-tools) |
+| `get-group-advanced-statistics` | Get the provider's extended statistics for a receiver group. | [Tool](/guides/tools/customize-tools) |
+| `get-group-filter` | Get a saved group filter's name, rule combination and audience rules. | [Tool](/guides/tools/customize-tools) |
+| `get-group-filter-statistics` | Get a saved filter's audience count and provider-named statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-group-statistics` | Get the provider's current statistics for one receiver group. | [Tool](/guides/tools/customize-tools) |
+| `get-mailing` | Retrieve a mailing by its known identifier, including available body content and authoring metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-mailing-category` | Retrieve one mailing category by its known identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-my-content-item` | Retrieve one My content source configuration without exposing its stored password. | [Tool](/guides/tools/customize-tools) |
+| `get-random-mailing-receiver` | Get a randomly selected receiver for a mailing to help inspect preview personalization. | [Tool](/guides/tools/customize-tools) |
+| `get-receiver` | Look up a receiver by ID or email, optionally including information specific to one group. | [Tool](/guides/tools/customize-tools) |
+| `get-receiver-count-by-tag` | Count receivers with a tag, optionally excluding other tags, limiting the count to active receivers, or restricting it to a group. | [Tool](/guides/tools/customize-tools) |
+| `get-receiver-count-by-tag-set` | Count receivers matching a set of tags, optionally within a group. The provisional matching contract requires all supplied tags. | [Tool](/guides/tools/customize-tools) |
+| `get-receiver-email-validation` | Check whether one email passes CleverReach's blacklist check and, when a group is selected, its active-state check. This is not syntax-only or deliverability validation. | [Tool](/guides/tools/customize-tools) |
+| `get-report-statistics` | Get a selected statistics breakdown for a report or split-test version, including daily, link, country, client, quality, and conversion views. | [Tool](/guides/tools/customize-tools) |
+| `list-assigned-tags` | List the account's already assigned tag strings, optionally limited to an origin. | [Tool](/guides/tools/customize-tools) |
+| `list-attributes` | List global attribute definitions or definitions local to one group. | [Tool](/guides/tools/customize-tools) |
+| `list-blacklist-entries` | List all email addresses on the account blacklist. | [Tool](/guides/tools/customize-tools) |
+| `list-bounced-receivers` | Browse one page of receivers that have a bounce date. | [Tool](/guides/tools/customize-tools) |
+| `list-bounces` | List one page of account bounce records with category, message, source context, occurrence count, and available update and expiry instants. | [Tool](/guides/tools/customize-tools) |
+| `list-client-users` | List the users reported for one client account. | [Tool](/guides/tools/customize-tools) |
+| `list-clients` | List one page of clients managed by the connected account, normalizing the single-client object form into a collection. | [Tool](/guides/tools/customize-tools) |
+| `list-forms` | List legacy subscription forms in the connected account. CleverReach deprecates this forms API in favor of flows. | [Tool](/guides/tools/customize-tools) |
+| `list-group-blacklist-entries` | List all email addresses on a receiver group's blocklist. | [Tool](/guides/tools/customize-tools) |
+| `list-group-filters` | List the saved audience filters (segments) in a receiver group. | [Tool](/guides/tools/customize-tools) |
+| `list-group-forms` | List the legacy forms attached to a receiver group. CleverReach deprecates this resource in favor of flow endpoints. | [Tool](/guides/tools/customize-tools) |
+| `list-group-receivers` | List one page of receiver profiles in a group, optionally restricted to a saved filter, status, IDs or email addresses. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List the account's receiver groups (receiver lists). | [Tool](/guides/tools/customize-tools) |
+| `list-mailing-categories` | List the mailing categories, called channels in the API, available in the connected account. | [Tool](/guides/tools/customize-tools) |
+| `list-mailing-links` | List the links associated with one mailing. | [Tool](/guides/tools/customize-tools) |
+| `list-mailing-order-items` | List conversion order items attributed to a mailing. | [Tool](/guides/tools/customize-tools) |
+| `list-mailing-templates` | List either the connected user's mailing templates or the agency templates available to the account. | [Tool](/guides/tools/customize-tools) |
+| `list-mailings` | List one page of mailings, optionally filtered by lifecycle state, category, and a state-specific time interval. | [Tool](/guides/tools/customize-tools) |
+| `list-my-content-items` | List the connected account's My content source configurations. | [Tool](/guides/tools/customize-tools) |
+| `list-receiver-attributes` | Read the attribute values of one receiver, optionally in a group context. | [Tool](/guides/tools/customize-tools) |
+| `list-receiver-events` | Read the event history returned for one receiver, optionally in one group context. | [Tool](/guides/tools/customize-tools) |
+| `list-receiver-groups` | List the groups a receiver belongs to, optionally restricted to active or inactive memberships. | [Tool](/guides/tools/customize-tools) |
+| `list-receiver-order-items` | List order-item records recorded for one receiver, globally or in a selected group. | [Tool](/guides/tools/customize-tools) |
+| `list-receiver-tags` | List currently assigned tags for one receiver, optionally filtered by origin. | [Tool](/guides/tools/customize-tools) |
+| `list-receivers` | Browse one page of receivers across all available groups or a selected set of groups. | [Tool](/guides/tools/customize-tools) |
+| `list-report-receivers` | List one page of receivers associated with a report engagement state, optionally including events, orders, and tags. | [Tool](/guides/tools/customize-tools) |
+| `list-reports` | List one page of mailing reports, optionally restricted by group, channel, and date range. Split-test reports retain their nested versions. | [Tool](/guides/tools/customize-tools) |
+| `list-supertags` | List the account's supertags, optionally scoped to a group and including counts for each tag/source. | [Tool](/guides/tools/customize-tools) |
+| `remove-all-receivers-from-group` | Remove all email addresses from a receiver group while retaining the group itself. No recovery is promised. | [Tool](/guides/tools/customize-tools) |
+| `remove-email-from-blacklist` | Remove an address's account blacklist membership without deleting the recipient. | [Tool](/guides/tools/customize-tools) |
+| `remove-email-from-group-blacklist` | Remove one email address from a group's blocklist without claiming to activate the receiver or change other blocklists. | [Tool](/guides/tools/customize-tools) |
+| `remove-receiver-from-group` | Remove a receiver from one group using group-scoped receiver removal rather than an account-wide deletion. | [Tool](/guides/tools/customize-tools) |
+| `remove-receiver-tags-by-origin` | Remove tags of one origin from ALL receivers in the account using CleverReach's experimental origin-removal feature. | [Tool](/guides/tools/customize-tools) |
+| `remove-tags-from-receiver` | Remove selected tag assignments, or all tags of a specified origin, from one receiver. | [Tool](/guides/tools/customize-tools) |
+| `search-blacklisted-emails` | Filter up to 1,000 candidate email addresses to return those not blacklisted, or invert the result to return blacklisted addresses. | [Tool](/guides/tools/customize-tools) |
+| `search-receivers` | Find one page of receivers matching structured runtime conditions, without creating a saved segment. | [Tool](/guides/tools/customize-tools) |
+| `send-form-email` | Send one legacy form's subscription-activation or unsubscription-deactivation email to one recipient, including the originating request's double-opt-in context. The forms API is deprecated. | [Tool](/guides/tools/customize-tools) |
+| `send-mailing-preview` | Send a preview of an existing mailing to specified users of the connected CleverReach client. | [Tool](/guides/tools/customize-tools) |
+| `update-attribute` | Partially modify an existing attribute definition's type, scope, description, or preview value. | [Tool](/guides/tools/customize-tools) |
+| `update-blacklist-entry` | Replace the comment on an existing account blacklist entry without changing its address or membership. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Partially update a receiver group's name, notes, backup setting, or deletion lock. | [Tool](/guides/tools/customize-tools) |
+| `update-group-receiver` | Partially update a receiver's profile and lifecycle timestamps in a group without changing its email address. | [Tool](/guides/tools/customize-tools) |
+| `update-group-receiver-attribute` | Replace the value of one identified attribute for a receiver in a group. | [Tool](/guides/tools/customize-tools) |
+| `update-group-receiver-order-item` | Replace an order item's editable purchase details, using explicit replacement defaults for omitted values. | [Tool](/guides/tools/customize-tools) |
+| `update-mailing` | Partially modify an existing mailing's authoring fields, audience, and tracking/editor settings without sending it. | [Tool](/guides/tools/customize-tools) |
+| `update-my-content-item` | Partially modify a My content source configuration, preserving fields not supplied. | [Tool](/guides/tools/customize-tools) |
+| `update-receiver-attribute` | Replace the value of one attribute on one receiver without modifying other attributes. | [Tool](/guides/tools/customize-tools) |
+| `update-receiver-email` | Change one receiver's email, optionally overwriting an existing receiver at the destination email. | [Tool](/guides/tools/customize-tools) |
+| `update-receiver-order-item` | Modify selected fields of an existing receiver order item while retaining omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `upsert-receiver` | Create or partially update one receiver matched by email in a group, with optional numeric and tag membership changes. | [Tool](/guides/tools/customize-tools) |

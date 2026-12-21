@@ -1,5 +1,9 @@
-import type { ApiEndpoint } from '../api.js';
+import type { ApiEndpoint, ApiError } from '../api.js';
+import type { ProxyErrorCode } from './api.js';
 
+/**
+ * Errors from the external API keep the external API's status and body.
+ */
 export type AllPublicProxy = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
     Method: 'GET';
@@ -20,4 +24,5 @@ export type AllPublicProxy = ApiEndpoint<{
         'nango-is-dry-run'?: string | undefined;
     };
     Success: any;
+    Error: ApiError<'unknown_provider_config' | 'connection_refresh_backoff' | 'unsupported_content_type' | ProxyErrorCode>;
 }>;

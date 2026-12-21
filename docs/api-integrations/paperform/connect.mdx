@@ -1,0 +1,54 @@
+---
+title: 'Paperform - How do I link my account?'
+sidebarTitle: 'Paperform'
+---
+
+## Overview
+
+To authenticate with Paperform, you need:
+
+1. **Region** — the Paperform API host for your account's data region.
+2. **Access Token** — a Paperform access token.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A Paperform account on a plan with API access. Standard API access is available on Pro, Business and Enterprise plans, along with legacy Agency plans. Each paid plan comes with a 7-day free trial.
+
+### Step 1: Find your region
+
+Enterprise customers using one of Paperform's secondary regions select that region's API host. Everyone else selects `api.paperform.co`:
+
+| Region | Value to select |
+|--------|-----------------|
+| Default | `api.paperform.co` |
+| AU (Enterprise) | `api.au.paperform.co` |
+| EU (Enterprise) | `api.eu.paperform.co` |
+
+See [Paperform API](https://paperform.com/help/articles/paperform-api/) for details.
+
+### Step 2: Create an access token
+
+1. Sign in to Paperform and open [Account settings → Access tokens](https://paperform.co/account/developer).
+2. Click **Create token**.
+
+<img src="/api-integrations/paperform/access_tokens_page.png" alt="Paperform Access tokens page with the Create token button"/>
+
+3. Enter a name for the token, then click **Create token**.
+
+<img src="/api-integrations/paperform/create_token_dialog.png" alt="Create token dialog in Paperform with the token name field"/>
+
+4. Click **Copy** to copy the token, then click **Done**. The token is only shown once.
+
+<img src="/api-integrations/paperform/token_created.png" alt="Paperform dialog showing the new token with the Copy button"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Paperform.
+2. Select your **Region** and enter your access token in the **Access Token** field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/paperform/form.png" alt="Paperform connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Paperform.

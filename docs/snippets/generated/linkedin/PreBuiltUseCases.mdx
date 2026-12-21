@@ -1,20 +1,25 @@
-### messages
-
-| Function name | Description | Type |
-| - | - | - |
-| `messages` | This sync captures all LinkedIn messages for a Linkedin member for archiving purposes | [Sync](/guides/syncs/sync-functions) |
-
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `post` | Create a linkedin post with an optional video | [Tool](/guides/tools/customize-tools) |
-| `create-comment` | Create a comment on a LinkedIn post or comment thread. | [Tool](/guides/tools/customize-tools) |
-| `create-like` | Like a LinkedIn post or comment as a person or organization. | [Tool](/guides/tools/customize-tools) |
+| `create-like` | Like a post or comment as a member or organization. | [Tool](/guides/tools/customize-tools) |
 | `create-post` | Publish an organic LinkedIn post for a member or organization. | [Tool](/guides/tools/customize-tools) |
-| `delete-comment` | Delete a LinkedIn comment by target URN and comment ID. | [Tool](/guides/tools/customize-tools) |
-| `delete-like` | Remove a LinkedIn like from a post or comment. | [Tool](/guides/tools/customize-tools) |
-| `delete-post` | Delete a LinkedIn post by post URN | [Tool](/guides/tools/customize-tools) |
-| `get-current-member-profile` | Retrieve the authenticated member profile. | [Tool](/guides/tools/customize-tools) |
-| `list-post-likes` | List reactions on a LinkedIn post or comment thread. Returns all reaction types (LIKE, PRAISE, EMPATHY, APPRECIATION, etc.). | [Tool](/guides/tools/customize-tools) |
-| `update-post` | Update editable fields on a LinkedIn post. | [Tool](/guides/tools/customize-tools) |
+| `delete-like` | Remove a like from a post or comment. | [Tool](/guides/tools/customize-tools) |
+| `delete-post` | Delete a post by its share or ugcPost URN. | [Tool](/guides/tools/customize-tools) |
+| `get-current-member-profile` | Retrieve the authenticated member's basic profile (name, headline, profile picture). | [Tool](/guides/tools/customize-tools) |
+| `list-post-likes` | List the likes/reactions on a post or comment. | [Tool](/guides/tools/customize-tools) |
+| `update-post` | Partially update a post's editable fields (commentary, call-to-action, lifecycle state). | [Tool](/guides/tools/customize-tools) |
+| `get-member-connections-size` | Get the authenticated member's 1st-degree connection count. | [Tool](/guides/tools/customize-tools) |
+| `get-member-post-analytics` | Retrieve engagement analytics for the member's own posts, either a single post or aggregated across all of them. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-network-size` | Get an organization's total follower count (its "network size"). | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Retrieve full administrative details for an organization the member manages. | [Tool](/guides/tools/customize-tools) |
+| `get-post` | Retrieve a single post by its share or ugcPost URN. | [Tool](/guides/tools/customize-tools) |
+| `get-social-action-summary` | Get the like and comment counts for a post or comment. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-acls` | List the organizations (company pages) the authenticated member has an administrative role on. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations-by-ids` | Batch look up public organization profiles by ID — works for ANY organization, not just ones the member administers. | [Tool](/guides/tools/customize-tools) |
+| `list-post-comments` | List the first-level comments on a post (or nested replies on a comment). | [Tool](/guides/tools/customize-tools) |
+| `list-posts-by-author` | List posts authored by a specific LinkedIn member or organization. | [Tool](/guides/tools/customize-tools) |
+| `organization-post-comments` | Sync comments on the organic posts synced by the organization-posts sync. | [Sync](/guides/syncs/sync-functions) |
+| `organization-post-likes` | Sync likes and reactions on the organic posts synced by the organization-posts sync. | [Sync](/guides/syncs/sync-functions) |
+| `organization-posts` | Sync the organic posts authored by the LinkedIn organizations this connection has access to. | [Sync](/guides/syncs/sync-functions) |
+| `organizations` | Sync the LinkedIn organizations (company pages) the authenticated member administers. | [Sync](/guides/syncs/sync-functions) |

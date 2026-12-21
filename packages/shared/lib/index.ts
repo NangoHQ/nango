@@ -30,6 +30,7 @@ export * from './services/connections/credentials/refresh.js';
 export * from './services/sandbox-api-key.js';
 export * from './services/agentSessionResults.js';
 export * from './services/functions/index.js';
+export type { CallerDebounce, DebouncedExecution } from './clients/orchestrator.js';
 export * from './services/on-event-scripts.service.js';
 export * from './services/sync/sync.service.js';
 export * from './services/sync/job.service.js';
@@ -43,7 +44,7 @@ export type { CreateEnvironmentSettings, UpdateEnvironmentSettings } from './ser
 export type { RunSyncCommandErrorCode, RunSyncCommandResult } from './services/sync/manager.service.js';
 export * from './services/tags.service.js';
 export * from './services/tags/schema.js';
-export * as gettingStartedService from './services/getting-started.service.js';
+export * as agentSignupService from './services/agent-signup.service.js';
 export { MFAError, recordMFALoginRefused, recordMFAVerifyFailure, recordMFAVerifySuccess } from './services/mfa.service.js';
 export { CustomerKeyError, MAX_API_KEYS_PER_ACCOUNT } from './services/customerKey.service.js';
 export type { ApiKeyRef, CustomerKeySearch } from './services/customerKey.service.js';
@@ -80,7 +81,7 @@ export {
     isTemplatesZeroPath
 } from './services/catalog/actions.js';
 export { generateCatalogFunctionUuid, isCatalogFunctionUuid } from './services/catalog/uuid.js';
-export { catalogStore, startCatalogFlagRefresh, stopCatalogFlagRefresh } from './services/catalog/store.js';
+export { catalogStore, loadCatalog } from './services/catalog/store.js';
 export type { CatalogCounts } from './services/catalog/store.js';
 export type { CatalogEntry, CatalogFunctionDefinition, CatalogTool } from './services/catalog/actions.js';
 export { findCatalogFunctions } from './services/catalog/functions.js';

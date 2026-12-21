@@ -1,3 +1,24 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-groups` | Make available the SCIM org groups or teams selected by the connection, including names and returned user or subgroup membership. | [Sync](/guides/syncs/sync-functions) |
+| `sync-schemas` | Make available Lucid SCIM schema definitions and their attribute constraints for provisioning validation and discovery. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make available Lucid's non-deactivated SCIM users, including identity, administrative roles, enterprise profile, and group or team associations. Lucid excludes deactivated users from this source collection. | [Sync](/guides/syncs/sync-functions) |
+| `add-member-to-group` | Add one user to an org group or team, or one subgroup to an org group, without replacing existing memberships. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a SCIM org group or team, as selected by the connection. In team mode Lucid can restore a matching archived, closed team instead of creating a new one. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Provision a Lucid user with email addresses and optional personal, administrative role, and enterprise profile attributes. | [Tool](/guides/tools/customize-tools) |
+| `delete-group-or-archive-team` | Delete an org group, or archive a team, according to the connection's token mode. An org group may need to have all members removed first. | [Tool](/guides/tools/customize-tools) |
+| `delete-user-permanently` | Hard-delete a user from the Lucid account. Account owners and default document owners may not be deleted; deactivation is the provider-recommended alternative. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get one SCIM org group or team, including returned user and subgroup membership, using the connection-selected resource mode. | [Tool](/guides/tools/customize-tools) |
+| `get-schema` | Get one Lucid SCIM resource schema with typed attribute definitions and constraints. | [Tool](/guides/tools/customize-tools) |
+| `get-service-provider-config` | Get Lucid's SCIM feature capabilities, filtering limits, documentation links and advertised authentication schemes. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Look up one non-deactivated user by Lucid ID using the user collection's equality filter. This does not provide access to deactivated users. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | Return one page of SCIM groups: org groups or teams, as selected by the connection's bearer token. Optionally match an exact, case-sensitive display name. | [Tool](/guides/tools/customize-tools) |
+| `list-schemas` | List Lucid's SCIM resource schemas and their typed attribute definitions in the provider's single response. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | Return one page of users visible through SCIM, optionally matching an equality filter. Deactivated users are excluded by Lucid, including from reported totals. | [Tool](/guides/tools/customize-tools) |
+| `remove-member-from-group` | Remove one user or subgroup association from a connection-selected org group or team without deleting the member resource or replacing other memberships. | [Tool](/guides/tools/customize-tools) |
+| `replace-group` | Replace the writable name and membership of one connection-selected org group or team while retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `replace-user` | Replace the writable SCIM user profile with a supplied complete profile. Unlike a partial update, omitted optional writable attributes are intended to be cleared or reset under Lucid's replacement semantics. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Partially modify a connection-selected org group or team name, or replace its membership. Omitted fields remain unchanged. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially modify a user's identity, personal and enterprise profile, administrative roles, or ability to authenticate. Omitted attributes remain unchanged; active:false deactivates the user without hard deletion. | [Tool](/guides/tools/customize-tools) |

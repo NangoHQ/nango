@@ -435,7 +435,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/recharge/syncs/customers/663b817bb3a8a489f4e021a274e98b37b515b4539fb3b204f52e68d504c46a2a.cjs",
+                "ts": "templates-zero/recharge/syncs/customers/663b817bb3a8a489f4e021a274e98b37b515b4539fb3b204f52e68d504c46a2a.ts"
+            }
         }
     ],
     "onEventScripts": {

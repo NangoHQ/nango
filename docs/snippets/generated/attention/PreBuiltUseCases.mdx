@@ -1,3 +1,120 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-actions` | Make visible Proactive actions across available lifecycle states, including draft content and supporting reasoning, available as records. Suppressed actions are not available; user-scoped keys expose only their owner's actions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-api-key-metadata` | A replicated inventory of the current user's API-key metadata for credential auditing, excluding secret credential values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calendar-events` | A replicated collection of one selected user's calendar events, including meeting links, participants, and auto-join decisions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-chats` | A replicated collection of accessible imported chat and email-type chat records, with participants and readable transcript entries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversations` | A replicated collection of accessible conversation metadata, labels, CRM associations, and confirmed intelligence. Private rows, when available to the connection, expose only restricted metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-email-templates` | A replicated collection of accessible email templates retaining their scope, reusable content, and ownership references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-emails` | A replicated collection of email metadata, recipient lists, and previews available through Attention; full message bodies are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-field-configuration-items` | Replicate prompt definitions, scoring settings, and dependencies from organization field configurations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-field-configurations` | Replicate organization field configurations with applicability and team assignments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-general-insight-history` | Replicate a user's insight history content, result summaries, source identifiers, and supporting conversation evidence. | [Sync](/guides/syncs/sync-functions) |
+| `sync-integration-workflows` | Replicate organization integration workflow identities and flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-knowledge-base-sources` | Replicate source metadata, available text, and indexing state for the organization. | [Sync](/guides/syncs/sync-functions) |
+| `sync-labels` | Replicate organization label categories, choices, explanations, and applicability flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-library-folders` | Replicate folder identities, hierarchy, visibility and available metadata in a selected user's organization or personal library. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-roles` | Make organization role identifiers, names, and role categories available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-recorder-meetings` | Make organization calendar meetings and recording outcomes, including per-participant statuses and consent outcomes, available as records. Requires an organization-level API key. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scim-groups` | Make identity-provider group profiles and their reported member references available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scim-users` | Make SCIM identity profiles, activation state, contacts, role references, and reported group assignments available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scorecard-items` | Make numeric scoring criteria belonging to visible scorecards available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scorecards` | Make visible scorecard templates, their assignment, activation and evaluation settings available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-super-agent-messages` | Make messages in provider-visible Super Agent sessions available as individual records linked to their sessions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-super-agent-sessions` | Make the connected user's provider-visible Super Agent session records available, including titles and lifecycle states. The provider collection may be a bounded window rather than a complete archive. | [Sync](/guides/syncs/sync-functions) |
+| `sync-team-members` | Make team-user memberships and associated roster profile fields available as replicated relationship records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Make team identities, hierarchy references, integration details and meeting settings available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `add-scim-group-member` | Add one user association to a SCIM group without replacing the group's other members. | [Tool](/guides/tools/customize-tools) |
+| `archive-conversation` | Mark a conversation no longer active without describing the action as permanent deletion. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-conversation-analysis` | Analyze an explicit set of conversations or a deal's conversation context, optionally returning timestamped excerpts and a combined summary. | [Tool](/guides/tools/customize-tools) |
+| `create-api-key` | Issue a new user-level or organization-level API credential. | [Tool](/guides/tools/customize-tools) |
+| `create-conversation-crm-workflow-run` | Start enabled native CRM integration workflows for a conversation and return their run references without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `create-deck` | Generate a presentation from an Attention context, with optional slide guidance, and share it with chosen email addresses. | [Tool](/guides/tools/customize-tools) |
+| `create-field-configuration` | Create an organization-owned group of analysis fields with team applicability and optional criteria. | [Tool](/guides/tools/customize-tools) |
+| `create-field-configuration-item` | Create one analysis prompt and return its generated team assignment identities. | [Tool](/guides/tools/customize-tools) |
+| `create-knowledge-base-source` | Create an inline text source and trigger indexing. | [Tool](/guides/tools/customize-tools) |
+| `create-label` | Create a conversation classification label category with optional AI-flow settings. | [Tool](/guides/tools/customize-tools) |
+| `create-organization-user` | Create an organization user with a role, one or more teams, and a listener or recording seat. Requires authority to provision users. | [Tool](/guides/tools/customize-tools) |
+| `create-scim-group` | Provision an identity-provider group with a display name and optional initial members. | [Tool](/guides/tools/customize-tools) |
+| `create-scim-user` | Provision a SCIM identity with activation state, contacts, initial groups, and an optional custom role. Requires provisioning authority. | [Tool](/guides/tools/customize-tools) |
+| `create-scorecard` | Create an initially empty scorecard template in the organization. Requires an organization-scoped, admin-equivalent API key. | [Tool](/guides/tools/customize-tools) |
+| `create-scorecard-item` | Create a numeric scoring criterion within a scorecard. Requires an organization-scoped API key. | [Tool](/guides/tools/customize-tools) |
+| `create-scorecard-result` | Record an evaluation summary and item results for a conversation or chat. | [Tool](/guides/tools/customize-tools) |
+| `create-snippet` | Capture a conversation video range as a snippet, with optional transcript reference, notes and library placement. | [Tool](/guides/tools/customize-tools) |
+| `create-team` | Create a team with default permissions and settings, optionally beneath an existing team. | [Tool](/guides/tools/customize-tools) |
+| `delete-api-key` | Delete an API credential that is no longer needed. Treat the credential as unusable afterward; restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-field-configuration` | Hard-delete a configuration with cascading cleanup of its assignment rows. | [Tool](/guides/tools/customize-tools) |
+| `delete-field-configuration-item` | Hard-delete a prompt and every assignment referencing it. | [Tool](/guides/tools/customize-tools) |
+| `delete-knowledge-base-source` | Delete a source, its indexed chunks, and associated stored objects. | [Tool](/guides/tools/customize-tools) |
+| `delete-label` | Permanently delete a label category without rewriting name-based criteria references. | [Tool](/guides/tools/customize-tools) |
+| `delete-organization-user` | Permanently delete a user from the organization, remove all their team associations, and revoke access. This cannot be undone and requires appropriate administration authority. | [Tool](/guides/tools/customize-tools) |
+| `delete-scorecard-item` | Delete a scoring criterion and let Attention compact sibling positions. Requires an organization-scoped API key; no restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-super-agent-session` | Delete a Super Agent session and all its messages. Requires a user-level API key; no recovery operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `disable-scim-user` | Set a SCIM identity's active state to false without requesting permanent user deletion. Requires provisioning authority. | [Tool](/guides/tools/customize-tools) |
+| `enable-scim-user` | Set an existing SCIM identity's active state to true. This requests reactivation, not restoration of a permanently deleted organization user. | [Tool](/guides/tools/customize-tools) |
+| `get-connection-report` | Retrieve organization-wide calendar and email connection status for every reported user, with the provider's summary counts. | [Tool](/guides/tools/customize-tools) |
+| `get-contextual-analysis` | Ask a question about a conversation or deal and receive an analysis with the conversation IDs used. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation-media-download-url` | Generate a presigned URL for downloading a conversation's original media using an organization-level credential. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation-upload-url` | Obtain a signed storage upload URL and the corresponding download URL for preparing a conversation import. | [Tool](/guides/tools/customize-tools) |
+| `get-field-configuration` | Get one organization-owned field configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-field-configuration-item` | Get one analysis prompt definition within its parent configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-knowledge-base-source` | Get a source's full available text and indexing state. | [Tool](/guides/tools/customize-tools) |
+| `get-knowledge-base-source-upload-url` | Create an upload source and obtain a presigned destination for caller-controlled file transfer. | [Tool](/guides/tools/customize-tools) |
+| `get-label` | Get one organization label category and its classification settings. | [Tool](/guides/tools/customize-tools) |
+| `get-library-folder` | Get metadata for a selected library folder or root in a user's library context. | [Tool](/guides/tools/customize-tools) |
+| `get-scim-group` | Get an identity-provider group's profile and reported members by its SCIM ID. | [Tool](/guides/tools/customize-tools) |
+| `get-scim-service-provider-config` | Inspect Attention's reported SCIM capabilities and authentication-scheme descriptions for provisioning integrations. | [Tool](/guides/tools/customize-tools) |
+| `get-scim-user` | Get one SCIM identity profile and its account, contact, group, and role information. | [Tool](/guides/tools/customize-tools) |
+| `get-scorecard` | Retrieve one scorecard template visible in the connection's organization. | [Tool](/guides/tools/customize-tools) |
+| `get-scorecard-item` | Retrieve one scoring criterion and its numeric evaluation configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-scorecards-summary` | Retrieve score totals, per-interaction metrics and supporting evidence for a template over a chosen time interval and selected teams or users. | [Tool](/guides/tools/customize-tools) |
+| `get-super-agent-session-history` | Retrieve a session's title, lifecycle state and messages. Requires a user-level API key. | [Tool](/guides/tools/customize-tools) |
+| `get-usage-report` | Retrieve per-user Attention feature-usage counts over an inclusive calendar-date interval, optionally filtered by users and teams. | [Tool](/guides/tools/customize-tools) |
+| `import-conversation` | Create a conversation from an audio/video URL and optional timed transcript, participants, and CRM context. Return the new identifier while processing continues. | [Tool](/guides/tools/customize-tools) |
+| `list-actions` | List one page of Proactive next-best actions with drafts, reasoning, evidence, and lifecycle information. | [Tool](/guides/tools/customize-tools) |
+| `list-api-keys` | List the current user's API keys, including their credentials and ownership metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-events` | Read one page of a user's calendar events, including meeting participation and auto-join decisions. | [Tool](/guides/tools/customize-tools) |
+| `list-chats` | Read one filtered page of imported chat or email-type chat records and their transcripts. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-workflow-logs` | Read one page of workflow execution logs filtered by conversation, time range, and success. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | Read one filtered page of conversation summaries, including optional restricted private-record metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-email-templates` | List available email templates with their scope information, optionally filtered by user, owner, team, or organization. | [Tool](/guides/tools/customize-tools) |
+| `list-emails` | Read one filtered page of email metadata, recipients, and body previews. | [Tool](/guides/tools/customize-tools) |
+| `list-field-configuration-items` | Browse one page of prompt definitions in a configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-field-configurations` | Browse one page of the organization's field configurations. | [Tool](/guides/tools/customize-tools) |
+| `list-general-insight-history` | Read one page of a user's general insight history, including analysis results and conversation evidence. | [Tool](/guides/tools/customize-tools) |
+| `list-integration-workflows` | List organization integration workflows and configuration flags. | [Tool](/guides/tools/customize-tools) |
+| `list-knowledge-base-sources` | List source metadata and indexing states without content. | [Tool](/guides/tools/customize-tools) |
+| `list-labels` | Browse one page of organization label categories. | [Tool](/guides/tools/customize-tools) |
+| `list-library-folders` | List one level of library folders at root or under a known parent in a user's library context. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-roles` | List the roles available for assigning organization users. | [Tool](/guides/tools/customize-tools) |
+| `list-recorder-meetings` | List one page of deduplicated calendar meetings with meeting-level and participant-level recording outcomes. Requires an organization-level API key. | [Tool](/guides/tools/customize-tools) |
+| `list-scim-groups` | List one page of identity-provider groups and their member references. | [Tool](/guides/tools/customize-tools) |
+| `list-scim-users` | List one page of SCIM identity profiles, optionally matching an identity-provider filter expression. | [Tool](/guides/tools/customize-tools) |
+| `list-scorecard-items` | List one position-ordered page of criteria within a scorecard. | [Tool](/guides/tools/customize-tools) |
+| `list-scorecards` | List one page of scorecard templates visible to the connected user or organization. | [Tool](/guides/tools/customize-tools) |
+| `list-super-agent-sessions` | List a bounded provider result of the connected user's Super Agent sessions, optionally filtered by title. Requires a user-level API key. | [Tool](/guides/tools/customize-tools) |
+| `list-team-members` | List a team's member identities, user profiles and assigned roles in one provider response. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List the provider's complete team response, including hierarchy and team settings. | [Tool](/guides/tools/customize-tools) |
+| `remove-conversation-opportunity` | Remove the current opportunity association from a conversation without deleting either resource. | [Tool](/guides/tools/customize-tools) |
+| `remove-scim-group-member` | Remove one user association from a SCIM group without deleting the user or replacing other memberships. | [Tool](/guides/tools/customize-tools) |
+| `search-crm-records` | Execute a bounded read query in the connected CRM's native query language and return its first result page. | [Tool](/guides/tools/customize-tools) |
+| `send-super-agent-message` | Send a message to Super Agent, continuing an existing session or creating a new one. Return the response if immediately available, or a session ID for checking later; requires a user-level API key. | [Tool](/guides/tools/customize-tools) |
+| `update-action-status` | Dismiss a pending Proactive action owned by the caller. An action already outside pending is an idempotent no-op. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation` | Partially update a conversation's title and/or replace its complete label map. Label updates can trigger workflows and refresh CRM intelligence. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation-crm-intelligence` | Persist reviewed conversation intelligence, update CRM fields, and trigger the CRM export workflow. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation-linked-crm-records` | Replace the complete set of external CRM records linked to a conversation. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation-opportunity` | Link or replace the opportunity associated with a conversation, optionally skipping CRM intelligence recalculation. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation-privacy` | Change a conversation between public and private visibility. | [Tool](/guides/tools/customize-tools) |
+| `update-field-configuration` | Partially update a configuration's name, team applicability, or criteria. | [Tool](/guides/tools/customize-tools) |
+| `update-field-configuration-item` | Partially update a prompt definition while preserving its identity and category. | [Tool](/guides/tools/customize-tools) |
+| `update-knowledge-base-source` | Partially update source title/content; content changes trigger re-indexing. | [Tool](/guides/tools/customize-tools) |
+| `update-knowledge-base-source-upload` | Validate uploaded bytes and trigger indexing; invalid files and source records are deleted. | [Tool](/guides/tools/customize-tools) |
+| `update-label` | Partially update a label; renaming cascades to criteria referencing its old name. | [Tool](/guides/tools/customize-tools) |
+| `update-organization-user` | Partially modify a user's name, bot, password, seat, role, deals setting, or team assignments. Requires user-administration authority. | [Tool](/guides/tools/customize-tools) |
+| `update-scim-group` | Modify a SCIM group's display name or replace its complete member list while preserving unspecified managed fields. | [Tool](/guides/tools/customize-tools) |
+| `update-scim-user` | Partially modify a SCIM identity's login, names, contact lists, groups, password, or custom role while preserving omitted profile fields. | [Tool](/guides/tools/customize-tools) |
+| `update-scorecard-item` | Partially modify a criterion's title, weight, position, prompt or numeric configuration. Requires an organization-scoped API key. | [Tool](/guides/tools/customize-tools) |
+| `update-team` | Partially modify a team's name or assign it to another parent team. | [Tool](/guides/tools/customize-tools) |
+| `upsert-team-opportunity` | Create or update a team's opportunity record matched by its external CRM opportunity ID. | [Tool](/guides/tools/customize-tools) |

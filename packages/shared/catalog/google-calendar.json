@@ -6790,7 +6790,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-calendar/syncs/calendar-events/d6d32d56ed70f590e1e8354a05b09049a7cd79720a5416e4375aa4674700ba6a.cjs",
+                "ts": "templates-zero/google-calendar/syncs/calendar-events/d6d32d56ed70f590e1e8354a05b09049a7cd79720a5416e4375aa4674700ba6a.ts"
+            }
         },
         {
             "type": "sync",
@@ -6944,7 +6948,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-calendar/syncs/calendar-list/c2ec97d7f3dc39ccd5f56dd948fcdff89e71cb55e12af2560142667e3007b2a6.cjs",
+                "ts": "templates-zero/google-calendar/syncs/calendar-list/c2ec97d7f3dc39ccd5f56dd948fcdff89e71cb55e12af2560142667e3007b2a6.ts"
+            }
         },
         {
             "type": "sync",
@@ -6997,7 +7005,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-calendar/syncs/settings/8a3e9f305d8cfe22ce2b0ea5a1f3a210292e1ae22c93a3b9b61d20e5c26bf5fb.cjs",
+                "ts": "templates-zero/google-calendar/syncs/settings/8a3e9f305d8cfe22ce2b0ea5a1f3a210292e1ae22c93a3b9b61d20e5c26bf5fb.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1,7 +1,7 @@
 ---
 title: 'Quickstart'
 sidebarTitle: '🚀 Quickstart'
-description: 'Give your AI agent access to 1,500+ APIs, including Gmail, Slack, and Notion'
+description: 'Give your AI agent access to 1,800+ APIs, including Gmail, Slack, and Notion'
 ---
 
 This quickstart adds Nango [agent sessions](/guides/agent-sessions) to your own agent. Your agent gets one MCP server with tools for every API you enable, and asks your users to connect their accounts when it needs them.
@@ -26,19 +26,25 @@ This quickstart adds Nango [agent sessions](/guides/agent-sessions) to your own 
   </Step>
 
   <Step id="enable-integrations" title="Enable the APIs your agent needs">
-    Pick the APIs your agent can use, for example Gmail, Google Calendar, Slack, or Notion. Nango-managed OAuth apps let you test right away, without registering an app with each provider.
+    Pick the APIs your agent can use, for example Gmail, Google Calendar, Slack, or Notion, from the [API catalog](https://nango.dev/api-integrations). APIs with a Nango-managed OAuth app work right away, without registering an app with each provider.
 
     <Accordion title="For agents">
       Ask the user which APIs their agent needs. Suggest `google-mail` (Gmail), `google-calendar`, `slack`, `notion`, and `github` (GitHub User OAuth) if they are unsure.
 
-      Look up each provider. `search` matches slugs only, so Gmail is found with `google`, not `gmail`:
+      Look up each API with [`GET /catalog`](/reference/backend/http-api/catalog/list-providers). `search` matches slugs and display names, so `gmail` finds Gmail:
 
       ```bash
-      curl 'https://api.nango.dev/providers?search=google' \
+      curl 'https://api.nango.dev/catalog?search=gmail' \
         --header 'Authorization: Bearer <NANGO-API-KEY>'
       ```
 
-      Each result has a `name` (the provider slug) and an `auth_mode`, which decides how to create the integration below.
+      Each result has what you need for the next calls:
+
+      - `name`: the provider slug, and the integration ID to use. If several results match, pick by `display_name` and `auth_mode`.
+      - `setup.type`: which credentials to create the integration with, below.
+      - `function_counts.tool`: how many catalog tools the agent gets, with nothing to deploy.
+
+      To browse every API without a key, filter `https://nango.dev/api-integrations.md`.
 
       List the integrations that already exist, and reuse them:
 
@@ -47,9 +53,9 @@ This quickstart adds Nango [agent sessions](/guides/agent-sessions) to your own 
         --header 'Authorization: Bearer <NANGO-API-KEY>'
       ```
 
-      Create each missing integration, with the provider slug as the integration ID.
+      Create each missing integration with [`POST /integrations`](/reference/backend/http-api/integration/create), using the slug as both `provider` and `unique_key`.
 
-      **`auth_mode` is `OAUTH2`, `OAUTH1`, or `APP`:** use a Nango-managed OAuth app, so the user doesn't need to register one with the provider:
+      **`setup.type` is `nango-managed-app`:** use the Nango-managed OAuth app:
 
       ```bash
       curl --request POST \
@@ -63,9 +69,7 @@ This quickstart adds Nango [agent sessions](/guides/agent-sessions) to your own 
         }'
       ```
 
-      If it fails because there is no Nango-managed app for this provider, tell the user. They need to [register their own OAuth app](/guides/auth/overview).
-
-      **Any other `auth_mode`**, such as `API_KEY` or `BASIC`: create it with [`POST /integrations`](/reference/backend/http-api/integration/create). No developer app is needed, and users enter their own credentials when they connect:
+      **`setup.type` is `none`:** omit `credentials`. No developer app is needed, and users enter their own credentials when they connect:
 
       ```bash
       curl --request POST \
@@ -78,12 +82,7 @@ This quickstart adds Nango [agent sessions](/guides/agent-sessions) to your own 
         }'
       ```
 
-      Check the integration has tools. Nango catalog tools are available out of the box, with nothing to deploy:
-
-      ```bash
-      curl 'https://api.nango.dev/integrations/google-mail/functions?type=tool' \
-        --header 'Authorization: Bearer <NANGO-API-KEY>'
-      ```
+      **`setup.type` is `required`:** the user must register their own OAuth app or fill in integration settings first. Don't create it here. Tell the user, share the result's `setup_guide_url` (or `docs` if it's empty), and continue with the other APIs.
     </Accordion>
   </Step>
 

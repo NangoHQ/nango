@@ -1,3 +1,112 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-campaigns` | Make campaign identifiers and names for a configured email list available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-content-blocks` | Make account content library blocks available with their original HTML, plain text, folder, type, and editability metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-content-folders` | Make account content folder identities, names, list ownership, and parent relationships available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversation-message-links` | Make tracked links and provider click counts for a configured conversation message available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversation-messages` | Make message definitions for a configured list and conversation available, including original bodies, sender settings, audience references, and tracking choices. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversations` | Make a configured list's conversation definitions and lifecycle metadata available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-event-groups` | Named event groups belonging to a selected list. | [Sync](/guides/syncs/sync-functions) |
+| `sync-events` | Event definitions for a selected list, including status and group association. | [Sync](/guides/syncs/sync-functions) |
+| `sync-folders` | The connected account's folders, with their identifiers and names. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ip-pools` | Available account IP pools with their provider descriptions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-list-imports` | Import history metadata for a selected list, including file names and provider import dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lists` | The account's mailing lists and their sending, bounce, subscription, and analytics settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-message-links` | Make links and their reported click counts for a configured message available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-messages` | Make a list's sent and scheduled message summaries available as replicated records, including test messages. | [Sync](/guides/syncs/sync-functions) |
+| `sync-profile-field-groups` | Make available the profile field group metadata for a selected mailing list, including each group's name and ordinal position. | [Sync](/guides/syncs/sync-functions) |
+| `sync-profile-fields` | Make profile-field definitions for a configured list and profile field group available as replicated records, without contact values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-saved-audiences` | Make a list's saved-audience identifiers, names, and modification instants available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-saved-messages` | Make reusable saved-message content, sender details, tracking settings, and metadata on a list available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-split-test-messages` | Make available the split-test message metadata for a selected mailing list, including group names, sending states, and recipient percentages. | [Sync](/guides/syncs/sync-functions) |
+| `sync-split-tests` | Make available split-test metadata for a selected mailing list, including test timing, status, criteria, and winner metric. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transactional-message-activity` | Make available recipient-level transactional message activity for a selected mailing list, including send timing, engagement indicators, order totals, and resend keys. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transactional-messages` | Make available the reusable transactional message definitions for a selected mailing list, including subjects and campaign references. | [Sync](/guides/syncs/sync-functions) |
+| `batch-import-contact-profile-fields` | Start beta list imports to update profile fields for up to 100 contacts. The result acknowledges submission, not completed per-contact updates. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign` | Create a named campaign on an email list; this does not send a message. | [Tool](/guides/tools/customize-tools) |
+| `create-content-block` | Create a saved or dynamic content library block from ordinary HTML and plain text. | [Tool](/guides/tools/customize-tools) |
+| `create-event` | Create an event on a list, optionally associated with an event group. | [Tool](/guides/tools/customize-tools) |
+| `create-event-group` | Create a named event group on a list. | [Tool](/guides/tools/customize-tools) |
+| `create-folder` | Create a named folder in the account. | [Tool](/guides/tools/customize-tools) |
+| `create-list` | Create a mailing list with explicit bounce handling and optional sending, analytics, and subscription settings. | [Tool](/guides/tools/customize-tools) |
+| `create-profile-field` | Create a profile-field definition in an existing list and profile field group. | [Tool](/guides/tools/customize-tools) |
+| `create-profile-field-group` | Create a profile field group with a chosen name and ordinal position in a mailing list. | [Tool](/guides/tools/customize-tools) |
+| `create-saved-message` | Create reusable email content and metadata on a list without sending it. | [Tool](/guides/tools/customize-tools) |
+| `delete-campaign` | Delete a campaign from an email list. Recovery and effects on associated records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-event-group` | Delete an event group from a list. Recovery and effects on associated events are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-list` | Delete a mailing list. The documentation does not establish recoverability or cascade effects on contacts and related resources. | [Tool](/guides/tools/customize-tools) |
+| `delete-profile-field` | Delete a profile-field definition from its list and group. No recovery operation is provided by this tool. | [Tool](/guides/tools/customize-tools) |
+| `delete-profile-field-group` | Delete an existing profile field group from a mailing list. Recovery and effects on contained profile fields are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-profile-field-values` | Submit background clearing of a profile field's values for all subscribed contacts while retaining the field definition. Returns an import-file identifier for status tracking, not completion. | [Tool](/guides/tools/customize-tools) |
+| `forward-transactional-message` | Send a selected prior transactional message to a different, explicitly specified email address. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign` | Get one campaign on an email list. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a list contact by email address or Listrak email key, optionally including selected profile fields. | [Tool](/guides/tools/customize-tools) |
+| `get-content-block` | Get one content library block with its text, HTML, classification, folder, and modification metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation` | Get one conversation's name, campaign association, lifecycle status, and expiration metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation-message` | Get one conversation message's bodies, sender and reply settings, audience reference, and tracking configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation-message-link` | Get one tracked conversation message link and its click count. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation-message-summary` | Get provider aggregate engagement and revenue metrics for one conversation message. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation-summary` | Get provider aggregate delivery, engagement, conversion, and revenue metrics for an entire conversation. | [Tool](/guides/tools/customize-tools) |
+| `get-event` | Get one event definition by its list and event identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-event-group` | Get a particular event group on a list. | [Tool](/guides/tools/customize-tools) |
+| `get-folder` | Get an account folder by identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-list` | Get a mailing list and its administrative settings. | [Tool](/guides/tools/customize-tools) |
+| `get-list-import` | Get an import's file identity and provider import date. | [Tool](/guides/tools/customize-tools) |
+| `get-list-import-status` | Get the current provider status and start/end instants of a list import. | [Tool](/guides/tools/customize-tools) |
+| `get-list-import-summary` | Get aggregate contact processing counts reported for a list import. | [Tool](/guides/tools/customize-tools) |
+| `get-message` | Get a message's content, sender details, audience context, tracking settings, and state. | [Tool](/guides/tools/customize-tools) |
+| `get-message-link` | Get the URL, description, and click count of one message link. | [Tool](/guides/tools/customize-tools) |
+| `get-message-status` | Inspect the current send status, type, send count, and start/end instants for a message. | [Tool](/guides/tools/customize-tools) |
+| `get-message-summary` | Get aggregate engagement, conversion, and revenue metrics for a message. | [Tool](/guides/tools/customize-tools) |
+| `get-profile-field` | Read one profile-field definition by its list, group, and field identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-profile-field-group` | Get the name and display position of one profile field group in a mailing list. | [Tool](/guides/tools/customize-tools) |
+| `get-saved-message` | Read a saved message's content, sender settings, tracking settings, and metadata without sending it. | [Tool](/guides/tools/customize-tools) |
+| `get-split-test` | Get one split test's timing, status, criteria, test type, and winner metric. | [Tool](/guides/tools/customize-tools) |
+| `get-transactional-message` | Get the configured subject, name, and campaign references of a transactional message definition. | [Tool](/guides/tools/customize-tools) |
+| `import-contact-profile-fields` | Start a beta list import of profile field values for one contact; completion is asynchronous. | [Tool](/guides/tools/customize-tools) |
+| `import-list-contacts` | Create and start an asynchronous contact import from delimited text, with explicit subscription and segmentation behavior. Returns the import ID without waiting for processing. | [Tool](/guides/tools/customize-tools) |
+| `list-campaigns` | List the campaigns associated with an email list. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of contacts on a list, filtered by subscription state, external ID, and subscription or unsubscription dates. | [Tool](/guides/tools/customize-tools) |
+| `list-content-blocks` | List the account's content library blocks, including HTML, plain text, folder, and read-only status. | [Tool](/guides/tools/customize-tools) |
+| `list-content-folders` | List content library folders, preserving company-level scope and root hierarchy markers. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-message-activity` | List one page of contact-level activity associated with a conversation message, optionally filtered by activity type and date range. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-message-link-clickers` | List one page of contacts reported as clicking a specific conversation message link, optionally bounded by click date. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-message-links` | List one page of tracked links and click counts for a conversation message. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-messages` | List one page of messages for a conversation, optionally including messages from previous conversation versions. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | List a list's automated email conversations and their campaign, status, and expiration metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-event-groups` | List event groups belonging to one list. | [Tool](/guides/tools/customize-tools) |
+| `list-events` | List the event definitions associated with one list. | [Tool](/guides/tools/customize-tools) |
+| `list-folders` | List the folders in the connected account. | [Tool](/guides/tools/customize-tools) |
+| `list-ip-pools` | List available account IP pools and their descriptions. | [Tool](/guides/tools/customize-tools) |
+| `list-list-import-contacts` | Browse one page of contacts and their provider-reported outcomes for an import. | [Tool](/guides/tools/customize-tools) |
+| `list-list-imports` | Browse one page of imports for a list, optionally filtered by import date. | [Tool](/guides/tools/customize-tools) |
+| `list-lists` | List mailing lists and their sending, bounce, subscription, and analytics settings. | [Tool](/guides/tools/customize-tools) |
+| `list-message-activity` | Read one page of contact-level engagement for a message, optionally filtered by email, activity type, and dates. | [Tool](/guides/tools/customize-tools) |
+| `list-message-link-clickers` | Browse one page of contacts and click dates for a particular message link. | [Tool](/guides/tools/customize-tools) |
+| `list-message-links` | Browse one page of links and click counts for a message. | [Tool](/guides/tools/customize-tools) |
+| `list-messages` | Browse one page of sent or scheduled messages on a list, optionally restricted by date and test-message inclusion. | [Tool](/guides/tools/customize-tools) |
+| `list-profile-field-groups` | List the profile field groups belonging to a mailing list, including their display positions. | [Tool](/guides/tools/customize-tools) |
+| `list-profile-fields` | List profile-field definitions in a list's profile field group. | [Tool](/guides/tools/customize-tools) |
+| `list-saved-audiences` | Discover saved audiences available for recipient filtering on a list. | [Tool](/guides/tools/customize-tools) |
+| `list-saved-messages` | List saved-message summaries belonging to a list. | [Tool](/guides/tools/customize-tools) |
+| `list-split-test-messages` | List the message groups and remainder-message metadata belonging to one split test. | [Tool](/guides/tools/customize-tools) |
+| `list-split-tests` | List one page of split tests for a mailing list, optionally restricted by a date range. | [Tool](/guides/tools/customize-tools) |
+| `list-transactional-message-activity` | List one page of recipient send and engagement activity for a transactional message, optionally filtered by recipient, activity type, or date range. | [Tool](/guides/tools/customize-tools) |
+| `list-transactional-messages` | List the previously created transactional message definitions available in a mailing list. | [Tool](/guides/tools/customize-tools) |
+| `move-content-block` | Move an existing content library block into another content folder without creating a copy. | [Tool](/guides/tools/customize-tools) |
+| `send-message` | Submit a new list email for sending or scheduling, with optional saved-audience or profile-field recipient filtering and test/review sends. | [Tool](/guides/tools/customize-tools) |
+| `send-saved-message` | Submit a previously stored saved message for sending or scheduling, including optional test and review behavior. | [Tool](/guides/tools/customize-tools) |
+| `send-transactional-message` | Send a previously created transactional message to one email address, with optional profile field values. | [Tool](/guides/tools/customize-tools) |
+| `send-transactional-message-again` | Resend a previously sent transactional message to its original recipient using its resend key. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign` | Rename an existing campaign without changing its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-content-block` | Modify a content block's name, HTML, text, or folder while preserving omitted editable values. Live dynamic content is not editable. | [Tool](/guides/tools/customize-tools) |
+| `update-event` | Modify an event's name, status, or group association while preserving omitted settings. | [Tool](/guides/tools/customize-tools) |
+| `update-event-group` | Rename an existing event group without changing its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-folder` | Rename an existing folder without changing its identifier. | [Tool](/guides/tools/customize-tools) |
+| `update-list` | Partially modify a list's name, folder or IP pool association, sending defaults, bounce policy, subscription controls, and analytics settings. | [Tool](/guides/tools/customize-tools) |
+| `update-profile-field` | Replace a profile field's name, type, maximum length, and ordinal position while retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-profile-field-group` | Replace a profile field group's editable name and ordinal position while retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-saved-message` | Replace the editable content and metadata of a saved message without sending it. | [Tool](/guides/tools/customize-tools) |
+| `upsert-contact` | Create or update a contact matched by email address within a list, including profile values and explicit subscription and automation choices. | [Tool](/guides/tools/customize-tools) |

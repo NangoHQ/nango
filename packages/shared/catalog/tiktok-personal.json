@@ -1103,7 +1103,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/tiktok-personal/syncs/user-profile/1110b7a806e87c1defca877cf9833f9f8a5734137e5013fa760ad55b0cc87d72.cjs",
+                "ts": "templates-zero/tiktok-personal/syncs/user-profile/1110b7a806e87c1defca877cf9833f9f8a5734137e5013fa760ad55b0cc87d72.ts"
+            }
         },
         {
             "type": "sync",
@@ -1189,7 +1193,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/tiktok-personal/syncs/videos/969d5d3067db0c32d7040133d3b6c16097bb391bd669a56bc17014b945fe734d.cjs",
+                "ts": "templates-zero/tiktok-personal/syncs/videos/969d5d3067db0c32d7040133d3b6c16097bb391bd669a56bc17014b945fe734d.ts"
+            }
         }
     ],
     "onEventScripts": {

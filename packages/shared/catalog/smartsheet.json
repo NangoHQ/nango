@@ -227,7 +227,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/smartsheet/syncs/users/71ee82e6f3dde676025e3f95011ff634c63226f0434b84881e73c1f03e6f910d.cjs",
+                "ts": "templates-zero/smartsheet/syncs/users/71ee82e6f3dde676025e3f95011ff634c63226f0434b84881e73c1f03e6f910d.ts"
+            }
         }
     ],
     "onEventScripts": {

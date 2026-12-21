@@ -1,3 +1,70 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-custom-emojis` | Make available the custom emoji catalog visible to the connected Google Workspace user, including canonical IDs, emoji names, unique keys, and temporary image URLs when returned. | [Sync](/guides/syncs/sync-functions) |
+| `sync-memberships` | Make visible human, app, and group membership records for the caller's joined spaces available, subject to authentication-specific visibility. | [Sync](/guides/syncs/sync-functions) |
+| `sync-message-pins` | Make pinned-message associations in the user's joined spaces available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-message-reactions` | A replicated collection of reactions for configured messages, including reacting-user identifiers and Unicode or custom emoji references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-messages` | Make message records in the caller's joined spaces available, including text, rich cards, attachments, and returned lifecycle metadata. System messages are excluded; app-authorized records are public messages only. | [Sync](/guides/syncs/sync-functions) |
+| `sync-section-items` | The connected user's space-to-section organization records, including each item's section-qualified identifier and space reference. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sections` | The connected user's custom and system conversation sections, including display names and ordering values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-space-events` | A dataset of message, membership, reaction, and space activity events for selected spaces. Event payloads represent the latest resource version and can include batch groups or empty unavailable resources. | [Sync](/guides/syncs/sync-functions) |
+| `sync-spaces` | Make the caller's joined spaces available as replicated metadata records. DMs and group chats are available only after their first message. | [Sync](/guides/syncs/sync-functions) |
+| `add-app-to-space` | Add the calling Chat app to an existing space using user authorization. | [Tool](/guides/tools/customize-tools) |
+| `add-member-to-space` | Add or invite one human user or Google Group to an existing space. | [Tool](/guides/tools/customize-tools) |
+| `create-message-pin` | Pin one existing message in its space. | [Tool](/guides/tools/customize-tools) |
+| `create-message-reaction` | Create the connected user's emoji reaction on a message. | [Tool](/guides/tools/customize-tools) |
+| `create-section` | Create a custom conversation section for the connected user. | [Tool](/guides/tools/customize-tools) |
+| `create-space` | Create a named collaboration or announcement space for the connected user or app. | [Tool](/guides/tools/customize-tools) |
+| `create-space-with-members` | Create a named space, group chat, or direct message with initial members. An existing direct message is returned instead of duplicated. | [Tool](/guides/tools/customize-tools) |
+| `delete-custom-emoji` | Delete a custom emoji. Users normally can delete only emojis they created; administrator-assigned emoji managers can delete any custom emoji in the organization. | [Tool](/guides/tools/customize-tools) |
+| `delete-message` | Delete one message, optionally including its threaded replies when using user authentication. | [Tool](/guides/tools/customize-tools) |
+| `delete-message-pin` | Remove one message pin without deleting its message. | [Tool](/guides/tools/customize-tools) |
+| `delete-message-reaction` | Delete an accessible reaction from a message without changing the message content. | [Tool](/guides/tools/customize-tools) |
+| `delete-section` | Delete a custom section, moving its items to Chat's default sections without deleting the spaces or conversations. | [Tool](/guides/tools/customize-tools) |
+| `delete-space` | Delete a named space and its child resources, including messages and memberships. | [Tool](/guides/tools/customize-tools) |
+| `download-media` | Download exact Chat attachment media bytes by their opaque resource name, returning base64 content and a media type when available. This interactive tool supports files up to 10 MiB. | [Tool](/guides/tools/customize-tools) |
+| `forward-message` | Forward an existing message into another conversation using Google's forward quote metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-emoji` | Get details and a temporary image URL for a custom emoji by resource ID or colon-delimited emoji-name alias. | [Tool](/guides/tools/customize-tools) |
+| `get-direct-message-space` | Get the existing direct message space between the connected caller and a specified user. | [Tool](/guides/tools/customize-tools) |
+| `get-membership` | Get the role, state, and visible member details of one space membership. | [Tool](/guides/tools/customize-tools) |
+| `get-message` | Get a known message's text, rich content, references, and lifecycle metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-space` | Get one space's metadata and available settings. | [Tool](/guides/tools/customize-tools) |
+| `get-space-event` | Get a known space event and its latest resource payload, preserving any batch grouping. | [Tool](/guides/tools/customize-tools) |
+| `get-space-notification-settings` | Get the connected user's notification and mute preferences for a space. | [Tool](/guides/tools/customize-tools) |
+| `get-space-read-state` | Get the connected user's last-read position in a space's top-level conversation. | [Tool](/guides/tools/customize-tools) |
+| `get-thread-read-state` | Get the connected user's last-read position within a message thread. | [Tool](/guides/tools/customize-tools) |
+| `get-user-availability` | Get the connected user's current availability, custom status and do-not-disturb expiration. This cannot read another user's presence. | [Tool](/guides/tools/customize-tools) |
+| `import-membership` | Import one historical human membership into an import-mode space, including join and optional leave time. | [Tool](/guides/tools/customize-tools) |
+| `import-message` | Import one historical text message into an import-mode space with its original creation instant. | [Tool](/guides/tools/customize-tools) |
+| `import-space` | Create a hidden import-mode space or group chat with its historical creation time preserved. This starts one space's migration, not a full export/import job. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-emojis` | List one unordered page of custom emojis visible to the connected Google Workspace user, optionally restricted by whether the user created them. | [Tool](/guides/tools/customize-tools) |
+| `list-memberships` | List one unordered page of a space's memberships using the connection's authority. | [Tool](/guides/tools/customize-tools) |
+| `list-message-pins` | List one page of pinned-message associations in a space. | [Tool](/guides/tools/customize-tools) |
+| `list-message-reactions` | List one page of reactions on a message, optionally restricted to users or emojis. | [Tool](/guides/tools/customize-tools) |
+| `list-messages` | List one page of messages in a joined space, optionally by creation interval or thread, including deleted metadata when requested. | [Tool](/guides/tools/customize-tools) |
+| `list-section-items` | List one page of spaces grouped in a section, or locate a particular space across the connected user's sections. | [Tool](/guides/tools/customize-tools) |
+| `list-sections` | List one page of the connected user's custom and system conversation sections. | [Tool](/guides/tools/customize-tools) |
+| `list-space-events` | List one chronological page of selected activity events in a space. Payloads contain the latest resource versions, not immutable historical snapshots. | [Tool](/guides/tools/customize-tools) |
+| `list-spaces` | List one page of spaces that the connected caller belongs to. | [Tool](/guides/tools/customize-tools) |
+| `move-section` | Place a personal conversation section at the start, end, or a one-based position in the user's section list. | [Tool](/guides/tools/customize-tools) |
+| `move-section-item` | Move a grouped space from one personal section to another without moving or deleting the space itself. | [Tool](/guides/tools/customize-tools) |
+| `remove-app-from-space` | Remove the calling Chat app from a space using user authorization. | [Tool](/guides/tools/customize-tools) |
+| `remove-member-from-space` | Remove one human or Google Group membership from a space without deleting the space or its messages. | [Tool](/guides/tools/customize-tools) |
+| `reply-message` | Reply with text in the existing thread of a known message, optionally quoting that message. | [Tool](/guides/tools/customize-tools) |
+| `search-group-chats` | Find group chats whose joined human participants match the caller and specified users, subject to Google's blocked-user fallback. | [Tool](/guides/tools/customize-tools) |
+| `search-messages` | Search one page of accessible Google Chat messages by keywords and supported message criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-spaces` | Find matching spaces by name or Google Chat search criteria, using the connection's normal or administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `send-message` | Send a new text or rich message to a space as the connected user or app. | [Tool](/guides/tools/customize-tools) |
+| `update-membership` | Change one membership's role using the connection's normal, app, import, or administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `update-message` | Partially update an existing message's text or app-authored rich content, attachments, or remove its quote. | [Tool](/guides/tools/customize-tools) |
+| `update-section` | Change the display name of a connected user's custom section without changing its contents or ordering. | [Tool](/guides/tools/customize-tools) |
+| `update-space` | Partially update a space's name, description, guidelines, history, access audience, permissions, or convert a group chat into a named space. | [Tool](/guides/tools/customize-tools) |
+| `update-space-import-status` | Finish one space's import and make the space visible to users. | [Tool](/guides/tools/customize-tools) |
+| `update-space-notification-settings` | Partially update the connected user's mute or notification preferences for a space. | [Tool](/guides/tools/customize-tools) |
+| `update-space-read-state` | Set the connected user's top-level last-read position in a space, allowing the space to appear read or unread without changing thread reply positions. | [Tool](/guides/tools/customize-tools) |
+| `update-user-availability-state` | Change the connected user's presence to active, away, or do-not-disturb, optionally expiring active or do-not-disturb after a duration or at an instant. | [Tool](/guides/tools/customize-tools) |
+| `update-user-custom-status` | Replace or clear the connected user's custom status without changing their active, away or do-not-disturb state. | [Tool](/guides/tools/customize-tools) |
+| `upload-attachment` | Upload exact file bytes into a Chat space and return the attachment reference needed to attach them to a message. This tool accepts files up to 10 MiB and does not itself send a message. | [Tool](/guides/tools/customize-tools) |
+| `upsert-message` | Create or update message text using a client-assigned message ID scoped to one space. | [Tool](/guides/tools/customize-tools) |

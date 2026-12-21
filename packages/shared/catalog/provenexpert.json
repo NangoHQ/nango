@@ -79,7 +79,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/provenexpert/syncs/sync-invitation-links/feef8642b5188fcc51d16c3774b7d39153573b4afb0c29d44b6311007ba090fd.cjs",
+                "ts": "templates-zero/provenexpert/syncs/sync-invitation-links/feef8642b5188fcc51d16c3774b7d39153573b4afb0c29d44b6311007ba090fd.ts"
+            }
         },
         {
             "type": "sync",
@@ -154,7 +158,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/provenexpert/syncs/sync-profiles/a3dfca30a7fa4e9ee85f4160ad80ee9eb4429050a005b1cc1fcc99e89568feb9.cjs",
+                "ts": "templates-zero/provenexpert/syncs/sync-profiles/a3dfca30a7fa4e9ee85f4160ad80ee9eb4429050a005b1cc1fcc99e89568feb9.ts"
+            }
         },
         {
             "type": "sync",
@@ -302,7 +310,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/provenexpert/syncs/sync-ratings/f7769f7975c169e791d829da8683f62a430cd78bd69dd33070a3553c080a3943.cjs",
+                "ts": "templates-zero/provenexpert/syncs/sync-ratings/f7769f7975c169e791d829da8683f62a430cd78bd69dd33070a3553c080a3943.ts"
+            }
         },
         {
             "type": "sync",
@@ -358,7 +370,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/provenexpert/syncs/sync-subprofile-rating-summaries/174e8ef4172ab47c6071bf3c7604ca9266d167f9681d82176c5eedd67b65184b.cjs",
+                "ts": "templates-zero/provenexpert/syncs/sync-subprofile-rating-summaries/174e8ef4172ab47c6071bf3c7604ca9266d167f9681d82176c5eedd67b65184b.ts"
+            }
         },
         {
             "type": "sync",
@@ -438,7 +454,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/provenexpert/syncs/sync-surveys/3d6a03dcbfbdba7dab4632c366ac196efdac02aa57ebbdadc26cd3f86e4d3d0b.cjs",
+                "ts": "templates-zero/provenexpert/syncs/sync-surveys/3d6a03dcbfbdba7dab4632c366ac196efdac02aa57ebbdadc26cd3f86e4d3d0b.ts"
+            }
         }
     ],
     "onEventScripts": {

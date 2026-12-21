@@ -20,7 +20,10 @@ import { validateSchedule, validateTask } from './validate.js';
 import type { PostImmediate } from '../routes/v1/postImmediate.js';
 import type {
     ClientError,
+    ExecuteActionAsyncProps,
     ExecuteActionProps,
+    ExecuteActionReturn,
+    ExecuteAndWaitReturn,
     ExecuteAsyncReturn,
     ExecuteFunctionBatchProps,
     ExecuteFunctionProps,
@@ -38,6 +41,7 @@ import type {
     VoidReturn
 } from './types.js';
 import type { MintSigner } from '@nangohq/internal-auth';
+import type { TaskDebounceOptions } from '@nangohq/scheduler';
 import type { Endpoint } from '@nangohq/types';
 import type { Result, RetryConfig, Route } from '@nangohq/utils';
 import type { JsonValue } from 'type-fest';
@@ -148,11 +152,16 @@ export class OrchestratorClient {
                 });
             }
 
-            const { rateLimitKey, ...errorProps } = props;
+            const { rateLimitKey, debounce, ...errorProps } = props;
             return Err({
                 name: res.error.code,
                 message: res.error.message || `Error scheduling immediate task`,
-                payload: { ...errorProps, ...(rateLimitKey ? { rateLimitKey } : {}), response: res.error.payload as any }
+                payload: {
+                    ...errorProps,
+                    ...(rateLimitKey ? { rateLimitKey } : {}),
+                    ...(debounce ? { debounce: { ...debounce } } : {}),
+                    response: res.error.payload as any
+                }
             });
         } else {
             return Ok(res);
@@ -299,7 +308,7 @@ export class OrchestratorClient {
         }
     }
 
-    private async immediateAndWait(props: ExecuteProps): Promise<ExecuteReturn> {
+    private async immediateAndWait(props: ExecuteProps & { debounce?: TaskDebounceOptions | undefined }): Promise<ExecuteAndWaitReturn> {
         const scheduleProps = {
             retry: { count: 0, max: 0 },
             timeoutSettingsInSecs: { createdToStarted: 30, startedToCompleted: 30, heartbeat: 60 },
@@ -309,7 +318,7 @@ export class OrchestratorClient {
         if (res.isErr()) {
             return Err(res.error);
         }
-        const taskId = res.value.taskId;
+        const { taskId, debounced } = res.value;
         const retryUntil = Date.now() + (scheduleProps.timeoutSettingsInSecs.createdToStarted + scheduleProps.timeoutSettingsInSecs.startedToCompleted) * 1000;
         const getOutput = await this.routeFetch(getOutputRoute, {
             retryConfig: {
@@ -324,7 +333,8 @@ export class OrchestratorClient {
             return Err({
                 name: getOutput.error.code,
                 message: getOutput.error.message || `Error fetching task '${taskId}' output`,
-                payload: { response: getOutput.error.payload as any }
+                payload: { response: getOutput.error.payload as any },
+                debounced
             });
         } else {
             switch (getOutput.state) {
@@ -333,33 +343,40 @@ export class OrchestratorClient {
                     return Err({
                         name: 'task_in_progress_error',
                         message: `Task ${taskId} is in progress`,
-                        payload: getOutput.output
+                        payload: getOutput.output,
+                        debounced
                     });
                 case 'SUCCEEDED':
-                    return Ok(getOutput.output);
+                    return Ok({ output: getOutput.output, debounced, completedAt: getOutput.lastStateTransitionAt });
                 case 'FAILED':
                     return Err({
                         name: 'task_failed_error',
                         message: `Task ${taskId} failed`,
-                        payload: getOutput.output
+                        payload: getOutput.output,
+                        debounced,
+                        completedAt: getOutput.lastStateTransitionAt
                     });
                 case 'EXPIRED':
                     return Err({
                         name: 'task_expired_error',
                         message: `Task ${taskId} expired`,
-                        payload: getOutput.output
+                        payload: getOutput.output,
+                        debounced,
+                        completedAt: getOutput.lastStateTransitionAt
                     });
                 case 'CANCELLED':
                     return Err({
                         name: 'task_cancelled_error',
                         message: `Task ${taskId} cancelled`,
-                        payload: getOutput.output
+                        payload: getOutput.output,
+                        debounced,
+                        completedAt: getOutput.lastStateTransitionAt
                     });
             }
         }
     }
 
-    public async executeAction(props: ExecuteActionProps): Promise<ExecuteReturn> {
+    public async executeAction(props: ExecuteActionProps): Promise<ExecuteActionReturn> {
         const { args, ...rest } = props;
         const schedulingProps = {
             ...rest,
@@ -376,7 +393,7 @@ export class OrchestratorClient {
         return this.immediateAndWait(schedulingProps);
     }
 
-    public async executeActionAsync(props: ExecuteActionProps): Promise<ExecuteAsyncReturn> {
+    public async executeActionAsync(props: ExecuteActionAsyncProps): Promise<ExecuteAsyncReturn> {
         const { args, ...rest } = props;
         const schedulingProps: ImmediateProps = {
             ...rest,
@@ -409,10 +426,10 @@ export class OrchestratorClient {
         if (res.isErr()) {
             return Err(res.error);
         }
-        return Ok({ kind: 'completed', output: res.value });
+        return Ok({ kind: 'completed', ...res.value });
     }
 
-    private buildFunctionSchedulingProps(props: ExecuteFunctionProps): ImmediateProps {
+    private buildFunctionSchedulingProps(props: ExecuteFunctionProps | ExecuteFunctionBatchProps): ImmediateProps {
         const { args, ...rest } = props;
         return {
             ...rest,

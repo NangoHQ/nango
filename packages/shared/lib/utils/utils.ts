@@ -734,7 +734,10 @@ function parseDecodedUrl(url: string): URL | null {
     }
 }
 
-export function formatPem(pem: string, type: 'CERTIFICATE' | 'PRIVATE KEY' | 'PUBLIC KEY' | 'RSA PRIVATE KEY' | 'EC PRIVATE KEY'): string {
+export function formatPem(
+    pem: string,
+    type: 'CERTIFICATE' | 'PRIVATE KEY' | 'ENCRYPTED PRIVATE KEY' | 'PUBLIC KEY' | 'RSA PRIVATE KEY' | 'EC PRIVATE KEY'
+): string {
     if (!pem || typeof pem !== 'string') {
         throw new Error('Invalid PEM input: must be a non-empty string');
     }
@@ -761,6 +764,25 @@ export function formatPem(pem: string, type: 'CERTIFICATE' | 'PRIVATE KEY' | 'PU
     }
 
     return `-----BEGIN ${type}-----\n${chunked.join('\n')}\n-----END ${type}-----\n`;
+}
+
+export function decryptPrivateKey(privateKeyPEM: string, passphrase: string): string {
+    if (!/-----BEGIN ENCRYPTED PRIVATE KEY-----/.test(privateKeyPEM.replace(/\\n/g, '\n'))) {
+        return privateKeyPEM;
+    }
+
+    const key = formatPem(privateKeyPEM, 'ENCRYPTED PRIVATE KEY');
+
+    try {
+        const keyObj = createPrivateKey({
+            key,
+            format: 'pem',
+            passphrase
+        });
+        return keyObj.export({ type: 'pkcs8', format: 'pem' }).toString();
+    } catch (err) {
+        throw new Error('Failed to decrypt the private key, check that the passphrase is correct', { cause: err });
+    }
 }
 
 function getFingerprint(privateKeyPEM: string): string {

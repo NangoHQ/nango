@@ -12,20 +12,49 @@ function statusFilter(key: QueryKey): unknown {
     return key[operationsListKey('').length];
 }
 
-function withStatus(data: OperationsPages, operation: OperationRow): OperationsPages | null {
+function withStatus(data: OperationsPages, operations: OperationRow[]): OperationsPages | null {
+    const byId = new Map(operations.map((operation) => [operation.id, operation]));
     let changed = false;
     const pages = data.pages.map((page) => {
-        const index = page.data.findIndex((row) => row.id === operation.id);
-        const row = page.data[index];
-        if (!row || (row.state === operation.state && row.endedAt === operation.endedAt)) {
+        let rows: OperationRow[] | null = null;
+        for (const [index, row] of page.data.entries()) {
+            const operation = byId.get(row.id);
+            if (!operation || (row.state === operation.state && row.endedAt === operation.endedAt)) {
+                continue;
+            }
+            rows ??= [...page.data];
+            rows[index] = { ...row, state: operation.state, startedAt: operation.startedAt, endedAt: operation.endedAt };
+        }
+        if (!rows) {
             return page;
         }
         changed = true;
-        const rows = [...page.data];
-        rows[index] = { ...row, state: operation.state, startedAt: operation.startedAt, endedAt: operation.endedAt };
         return { ...page, data: rows };
     });
     return changed ? { ...data, pages } : null;
+}
+
+// Unlike syncOperationIntoLists, never invalidate: a scrolled list would reload every page and shift the rows in view.
+export function syncOperationsIntoList(queryClient: QueryClient, key: QueryKey, operations: OperationRow[]) {
+    const data = queryClient.getQueryData<OperationsPages>(key);
+    const updated = data && withStatus(data, operations);
+    if (updated) {
+        queryClient.setQueryData(key, updated);
+    }
+}
+
+export function unfinished(operations: OperationRow[]): OperationRow[] {
+    return operations.filter((operation) => operation.state === 'waiting' || operation.state === 'running');
+}
+
+// Compares by time, because the newest loaded row can drop out of the head when it stops matching the status filter.
+export function countNewer(head: OperationRow[], loaded: OperationRow[]): number {
+    const newest = loaded[0];
+    if (!newest) {
+        return 0;
+    }
+    const loadedIds = new Set(loaded.map((operation) => operation.id));
+    return head.filter((operation) => !loadedIds.has(operation.id) && operation.createdAt >= newest.createdAt).length;
 }
 
 export function findListedOperation(queryClient: QueryClient, env: string, operationId: string): OperationRow | undefined {
@@ -43,7 +72,7 @@ export function syncOperationIntoLists(queryClient: QueryClient, env: string, op
         if (!data) {
             continue;
         }
-        const updated = withStatus(data, operation);
+        const updated = withStatus(data, [operation]);
         if (!updated) {
             continue;
         }

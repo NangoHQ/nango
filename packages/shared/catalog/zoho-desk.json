@@ -2593,7 +2593,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-desk/syncs/accounts/370cc3a0cecd3b57efd7a1639e9af6dca67d9934899140c7a82532a5d52b02b7.cjs",
+                "ts": "templates-zero/zoho-desk/syncs/accounts/370cc3a0cecd3b57efd7a1639e9af6dca67d9934899140c7a82532a5d52b02b7.ts"
+            }
         },
         {
             "type": "sync",
@@ -2675,7 +2679,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-desk/syncs/agents/6175ac812e2752b16fe95a637badbcd211ef388c1235c00b1dee35233846abdf.cjs",
+                "ts": "templates-zero/zoho-desk/syncs/agents/6175ac812e2752b16fe95a637badbcd211ef388c1235c00b1dee35233846abdf.ts"
+            }
         },
         {
             "type": "sync",
@@ -2772,7 +2780,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-desk/syncs/articles/2b4c4e445795e4c5d6f99e8bd9dfc65119156457420fa9bf9b95ce3693ce4104.cjs",
+                "ts": "templates-zero/zoho-desk/syncs/articles/2b4c4e445795e4c5d6f99e8bd9dfc65119156457420fa9bf9b95ce3693ce4104.ts"
+            }
         },
         {
             "type": "sync",
@@ -2929,7 +2941,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-desk/syncs/contacts/729bd37e533ff2fa912638ad2df5f3c1802fe149f5b2f0e4a50c8b754df09e66.cjs",
+                "ts": "templates-zero/zoho-desk/syncs/contacts/729bd37e533ff2fa912638ad2df5f3c1802fe149f5b2f0e4a50c8b754df09e66.ts"
+            }
         },
         {
             "type": "sync",
@@ -3012,7 +3028,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-desk/syncs/departments/12598a28ac9bebefd6dfab0f6eb2471dc9fe9ab9e2c64b50b99af77e8bab1a5d.cjs",
+                "ts": "templates-zero/zoho-desk/syncs/departments/12598a28ac9bebefd6dfab0f6eb2471dc9fe9ab9e2c64b50b99af77e8bab1a5d.ts"
+            }
         },
         {
             "type": "sync",
@@ -3124,7 +3144,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-desk/syncs/tickets/d452733ab58c04b99dc6d0fb1d809c1ff78cc59bd2bd7b6de10558aa244f3d74.cjs",
+                "ts": "templates-zero/zoho-desk/syncs/tickets/d452733ab58c04b99dc6d0fb1d809c1ff78cc59bd2bd7b6de10558aa244f3d74.ts"
+            }
         }
     ],
     "onEventScripts": {

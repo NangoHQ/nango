@@ -4473,7 +4473,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/discord/syncs/channels/35a0aea9534f9ca39f02f07e4827164086135d336a30ed79449df32e8c0fec38.cjs",
+                "ts": "templates-zero/discord/syncs/channels/35a0aea9534f9ca39f02f07e4827164086135d336a30ed79449df32e8c0fec38.ts"
+            }
         },
         {
             "type": "sync",
@@ -4571,7 +4575,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/discord/syncs/guild-members/3fdcad7f85e4ec5ed219bd5bb580fce4f2b63441a9d8941b2774f44cb4b7647b.cjs",
+                "ts": "templates-zero/discord/syncs/guild-members/3fdcad7f85e4ec5ed219bd5bb580fce4f2b63441a9d8941b2774f44cb4b7647b.ts"
+            }
         },
         {
             "type": "sync",
@@ -4643,7 +4651,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/discord/syncs/guilds/6c3afd8463546241a2d89e02a23820f9d75f9412da0819e88b4cbb3acd29fb18.cjs",
+                "ts": "templates-zero/discord/syncs/guilds/6c3afd8463546241a2d89e02a23820f9d75f9412da0819e88b4cbb3acd29fb18.ts"
+            }
         },
         {
             "type": "sync",
@@ -4733,7 +4745,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/discord/syncs/messages/6bda70938d46fb93e4bd113060f6782cd43d67f1687a9f5e2e5dd1d6e648c3cb.cjs",
+                "ts": "templates-zero/discord/syncs/messages/6bda70938d46fb93e4bd113060f6782cd43d67f1687a9f5e2e5dd1d6e648c3cb.ts"
+            }
         },
         {
             "type": "sync",
@@ -4849,7 +4865,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/discord/syncs/roles/17e41dc118a5984dbda96f2bf12d1ee22b7e44013b8a8615a716a7f491002abf.cjs",
+                "ts": "templates-zero/discord/syncs/roles/17e41dc118a5984dbda96f2bf12d1ee22b7e44013b8a8615a716a7f491002abf.ts"
+            }
         },
         {
             "type": "sync",
@@ -4949,7 +4969,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/discord/syncs/webhooks/3a4d4aeb4fdbcced66e15121bc7b985620ce13748d4245d9d409b358c44345f7.cjs",
+                "ts": "templates-zero/discord/syncs/webhooks/3a4d4aeb4fdbcced66e15121bc7b985620ce13748d4245d9d409b358c44345f7.ts"
+            }
         }
     ],
     "onEventScripts": {

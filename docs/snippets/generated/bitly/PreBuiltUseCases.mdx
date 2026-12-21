@@ -1,3 +1,132 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-bitlinks` | Make a group's Bitlink inventory available as records containing identity, destinations, metadata, lifecycle state, and associated resource IDs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-campaigns` | Make campaigns available as replicated records, including ownership, description, creator, timestamps, and provider references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-channels` | Make channel metadata available as replicated records, including group ownership, name, timestamps, and references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-domains` | Provide custom-domain records for organizations where the connected user is an administrator, including pending verification, group assignments, redirect settings and SSL diagnostics. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make the connection's accessible group records available with organization membership, role, active state, branded short domains, and creation and modification instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organizations` | Make token-permitted organization records available, including plan tier, current user's role, branded domains, and configured authentication requirements. | [Sync](/guides/syncs/sync-functions) |
+| `sync-qr-codes` | Make a group's QR-code inventory available with destinations, tags, lifecycle state and conditional routing metadata. Includes archived and unarchived inventory; full rendering settings remain available through Get QR code. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-blocks` | Make draft content-block inventory for active sites in a selected group available as records, retaining block identity, site/container relationships and visibility flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sites` | Make the active site inventory for a selected Bitly group available as records with site identity, display content, address and ownership. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make the authenticated Bitly user's profile available as a user dataset containing only that connected user's record, not an organization-wide directory. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make an organization's existing webhook configuration and provider-reported status metadata available as records, excluding client secrets. This dataset does not set up notification subscriptions. | [Sync](/guides/syncs/sync-functions) |
+| `add-bitlink-to-channel` | Associate one existing Bitlink with a channel and campaign while preserving other channel memberships. | [Tool](/guides/tools/customize-tools) |
+| `add-bitlink-to-qr-code` | Associate a standalone QR code with its underlying Bitly short link and return the resulting Bitlink identity. | [Tool](/guides/tools/customize-tools) |
+| `add-custom-domain-to-organization` | Add a domain the user already owns to an organization and queue DNS verification. Requires an organization administrator. | [Tool](/guides/tools/customize-tools) |
+| `add-image-to-site` | Attach a previously uploaded image to a Site for a specified image use, optionally with a crop. | [Tool](/guides/tools/customize-tools) |
+| `archive-bitlink` | Set a Bitlink's archive state to archived without deleting its identity. | [Tool](/guides/tools/customize-tools) |
+| `archive-qr-code` | Hide a QR code from the UI by marking it archived, without deleting its identity or content. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-bitlinks-to-channel` | Add up to 100 existing Bitlinks to one channel under one campaign, preserving existing channel memberships. | [Tool](/guides/tools/customize-tools) |
+| `batch-archive-bitlinks` | Archive up to 100 Bitlinks in a single group using Bitly's native batch operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-archive-qr-codes` | Archive up to 100 QR codes in one group, hiding them from the UI without deleting them. Pages QR codes are unsupported. | [Tool](/guides/tools/customize-tools) |
+| `batch-export-bitlink-engagements` | Export engagement CSV for up to 200 explicit links or one filter-selected group match set. Bitly caps each metrics export at 200 rows and reports truncation. | [Tool](/guides/tools/customize-tools) |
+| `batch-restore-bitlinks` | Clear archive state for up to 100 Bitlinks in one group. This restores archived links, not deleted links. | [Tool](/guides/tools/customize-tools) |
+| `batch-restore-qr-codes` | Unarchive up to 100 QR codes in one group to make them visible again. Does not recover deleted codes; Pages QR codes are unsupported. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-bitlink-tags` | Add and remove tags on up to 100 Bitlinks in one group without replacing unrelated tags. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-qr-code-tags` | Add and remove tag memberships on up to 100 QR codes in one group without replacing other tags. Pages QR codes are unsupported. | [Tool](/guides/tools/customize-tools) |
+| `copy-site` | Create a new site by copying an existing site's content and appearance while preserving the source site. | [Tool](/guides/tools/customize-tools) |
+| `create-bitlink` | Shorten a destination URL in a chosen group and domain, optionally setting a keyword, title, tags, app deeplinks, expiration, and dynamic routing. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign` | Create a campaign in a Bitly group, optionally associating existing channels. | [Tool](/guides/tools/customize-tools) |
+| `create-channel` | Create a channel in a Bitly group, optionally with initial campaign-specific Bitlink memberships. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-bitlink` | Create a custom-domain keyword pointing to an existing Bitlink on the same domain. | [Tool](/guides/tools/customize-tools) |
+| `create-domain-registration` | Register a domain included in an organization's plan and initiate Bitly DNS configuration. Requires an organization administrator and accepted registrar agreement keys. | [Tool](/guides/tools/customize-tools) |
+| `create-qr-code` | Create a saved QR code for a URL, Bitlink or site, optionally adding title, tags, GS1 metadata, expiration and routing rules. | [Tool](/guides/tools/customize-tools) |
+| `create-site` | Create an empty Bitly Site for a group with default appearance settings and a chosen domain and keyword. | [Tool](/guides/tools/customize-tools) |
+| `create-site-block` | Create a link, social, YouTube video, image, digital business card or text block on a site, optionally nested in an existing container. | [Tool](/guides/tools/customize-tools) |
+| `create-site-container` | Create a carousel or grid container for content on a Bitly Site. | [Tool](/guides/tools/customize-tools) |
+| `create-static-qr-code-image` | Generate an SVG or PNG QR image from ordinary content without saving a QR-code resource. Requires the account-enabled static generation feature. | [Tool](/guides/tools/customize-tools) |
+| `delete-bitlink` | Delete an unedited hash Bitlink and return the identities Bitly reports as deleted. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-qr-code` | Delete an eligible QR code and its associated link when applicable. Redirected codes and custom-link codes are not eligible. | [Tool](/guides/tools/customize-tools) |
+| `delete-site` | Delete an existing Bitly Site. Treat the deletion as irreversible through these tools; no site restoration operation is provided. | [Tool](/guides/tools/customize-tools) |
+| `delete-site-block` | Delete a site block without deleting its associated link. Deleting a grid or carousel also deletes the blocks it contains. | [Tool](/guides/tools/customize-tools) |
+| `delete-site-draft` | Discard a Site's in-progress draft. | [Tool](/guides/tools/customize-tools) |
+| `delete-site-redirect` | Delete one redirect configured for a Site by its domain and keyword. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an existing webhook registration. This removes the notification registration, not the underlying Bitlinks or previously delivered event data; no restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `download-qr-code-image` | Download a saved QR code's SVG or PNG image as a directly embeddable data URL. | [Tool](/guides/tools/customize-tools) |
+| `export-bitlink-engagements` | Export a known link's engagement report as CSV for an explicit time window within a group. | [Tool](/guides/tools/customize-tools) |
+| `export-group-bitlinks` | Export a bounded CSV roster of links in a group, optionally including engagement metrics. Returns at most 1000 metadata rows or 200 rows with metrics. | [Tool](/guides/tools/customize-tools) |
+| `export-group-qr-codes` | Export a group's QR code roster as CSV, capped at 1000 metadata rows or 200 rows when metrics are included. | [Tool](/guides/tools/customize-tools) |
+| `get-bitlink` | Retrieve a Bitlink's destination, metadata, associated resources, app deeplinks, and conditional routing. | [Tool](/guides/tools/customize-tools) |
+| `get-bitlink-click-summary` | Retrieve a single click total for a Bitlink over a selected reporting window or all available history. | [Tool](/guides/tools/customize-tools) |
+| `get-bitlink-clicks` | Retrieve click counts for a Bitlink in time buckets over one requested reporting window. | [Tool](/guides/tools/customize-tools) |
+| `get-bitlink-destinations` | Resolve a Bitlink to its default destination and all reported dynamically routed destination URLs without following redirects. | [Tool](/guides/tools/customize-tools) |
+| `get-bitlink-engagement-summary` | Retrieve a Bitlink's reported engagement total and click, scan, and button-click components for a window or all available history. | [Tool](/guides/tools/customize-tools) |
+| `get-bitlink-engagements` | Retrieve time-bucketed engagement totals and their click, scan, and Link-in-bio button-click components. | [Tool](/guides/tools/customize-tools) |
+| `get-bitlink-traffic-breakdown` | Retrieve one selected traffic breakdown for a Bitlink: AI agent, city, country, device, referrer name, referrer, referring domain, or referrers grouped by domain. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign` | Retrieve a campaign by its ID. | [Tool](/guides/tools/customize-tools) |
+| `get-channel` | Retrieve one channel's metadata by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Retrieve the profile, email verification information, and security-state flags of the authenticated Bitly user. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-bitlink` | Retrieve a custom Bitlink's current target and historical destination associations. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-bitlink-clicks` | Retrieve date-bucketed click counts for a custom Bitlink across its historical destinations over a selected time window. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-bitlink-clicks-by-destination` | Compare click counts for a custom Bitlink's historical destinations over a selected time window. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-domain` | Get a known custom domain's verification, group assignments, redirect settings and SSL state. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-domain-dns` | Retrieve current and required DNS records for a custom domain and whether its DNS configuration is valid for Bitly. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-domain-eligibility` | Check whether an owned domain can be added to an organization without creating a custom-domain record. Requires an organization administrator. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get a group's identity, organization, role, active state, and assigned branded short domains. | [Tool](/guides/tools/customize-tools) |
+| `get-group-agentic-traffic` | Get the group's total AI-agent and assistant traffic over the last 90 days. | [Tool](/guides/tools/customize-tools) |
+| `get-group-bitlink-click-metrics` | Get dedicated link-click metrics for all links in a group, over time or by city, country, device, or referrer. | [Tool](/guides/tools/customize-tools) |
+| `get-group-click-metrics` | Get a group click report over time or by city, country, or device using Bitly's general group metrics. | [Tool](/guides/tools/customize-tools) |
+| `get-group-click-referrer-metrics` | Get group link click counts grouped by referrer or referring network for a chosen time window. | [Tool](/guides/tools/customize-tools) |
+| `get-group-engagement-metrics` | Get engagement metrics over time for all links in a group. | [Tool](/guides/tools/customize-tools) |
+| `get-group-feature-usage` | Get current consumable feature usage for a group, optionally restricted to feature names. | [Tool](/guides/tools/customize-tools) |
+| `get-group-historical-usage` | Get historical feature consumption for a group over a calendar-date range, grouped by day, week, or month. | [Tool](/guides/tools/customize-tools) |
+| `get-group-preferences` | Get the preferred short domain for a group. | [Tool](/guides/tools/customize-tools) |
+| `get-group-qr-code-scan-metrics` | Get QR code scan counts for a group over time or by city or country. | [Tool](/guides/tools/customize-tools) |
+| `get-group-shorten-counts` | Get the number of links shortened in a group over a chosen time window. | [Tool](/guides/tools/customize-tools) |
+| `get-oauth-app` | Retrieve an OAuth application's public configuration by client ID. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Get one organization's plan, membership role and configured authentication requirements. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-plan-limits` | Inspect an organization's plan limits and current provider-reported counts. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-shorten-counts` | Get organization-wide shortening counts over a chosen time window. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-shorten-counts-by-group` | Compare shortening counts across an organization's groups for the current month. | [Tool](/guides/tools/customize-tools) |
+| `get-qr-code-scan-metrics` | Get a QR code's scan timeline, total, or browser, city, country or device-OS breakdown for a chosen time window. | [Tool](/guides/tools/customize-tools) |
+| `get-site` | Get a site's identity, display content, lifecycle information, address redirects and appearance settings. | [Tool](/guides/tools/customize-tools) |
+| `get-site-block` | Get one draft block by its site and block identifiers, with typed content, crop geometry, styling and rendering-state flags. | [Tool](/guides/tools/customize-tools) |
+| `get-site-metrics-overview` | Get total button clicks and page views for selected Bitly Sites over a reporting window. | [Tool](/guides/tools/customize-tools) |
+| `get-site-traffic-breakdown` | Get aggregate site views or button clicks broken down by city, country, device, or, for views, referrer. | [Tool](/guides/tools/customize-tools) |
+| `get-site-traffic-over-time` | Get time-bucketed site views, button clicks, or digital business card downloads across selected sites. | [Tool](/guides/tools/customize-tools) |
+| `get-site-views-by-city` | Get one site's city view counts, including views without a city and views grouped into other cities. | [Tool](/guides/tools/customize-tools) |
+| `get-site-views-summary` | Get a Site's total view count for a reporting window. | [Tool](/guides/tools/customize-tools) |
+| `get-site-youtube-video-metadata` | Validate a YouTube video for a site and get the video title, embed address and thumbnail needed for a video block, without creating the block. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Retrieve configuration and status metadata for one existing webhook, excluding its client secret. | [Tool](/guides/tools/customize-tools) |
+| `list-bitlinks` | Return one page of a group's Bitlinks, optionally filtering by search text, destination, creation time, associations, and link features. | [Tool](/guides/tools/customize-tools) |
+| `list-campaigns` | List campaigns available to the authenticated user, optionally restricted to a group. | [Tool](/guides/tools/customize-tools) |
+| `list-channels` | List channels available to the user, optionally filtered by group and campaign. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-domains` | List custom-domain setup, verification, group assignments and security settings for organizations where the caller is an administrator. | [Tool](/guides/tools/customize-tools) |
+| `list-domain-registration-agreements` | List the registrar agreements a user must accept before registering a domain through Bitly. | [Tool](/guides/tools/customize-tools) |
+| `list-group-tags` | List up to 1,000 tags currently used by Bitlinks or QR codes in a group. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List the groups available to the connection, optionally within an organization. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List the authenticated user's organizations and their plan, role, and configured authentication requirements. | [Tool](/guides/tools/customize-tools) |
+| `list-platform-limits` | Inspect platform limits and counts available to the connected account's organization, optionally restricted to an API path. | [Tool](/guides/tools/customize-tools) |
+| `list-qr-codes` | List one page of a group's QR codes in reverse chronological order, with content, lifecycle, tag and destination filters. | [Tool](/guides/tools/customize-tools) |
+| `list-shortening-custom-domains` | List verified custom domains the connected user can shorten links with across their organizations and groups. | [Tool](/guides/tools/customize-tools) |
+| `list-site-blocks` | List a site's draft blocks, including hidden, scheduled and sample placeholders, in provider container and sort order. | [Tool](/guides/tools/customize-tools) |
+| `list-site-link-performance` | Return one page of click counts for active and inactive links associated with a Site. | [Tool](/guides/tools/customize-tools) |
+| `list-site-templates` | List Bitly Site templates and their category, availability and display metadata, optionally using a category preference. | [Tool](/guides/tools/customize-tools) |
+| `list-site-view-metrics` | Return one bounded result of Site view counts, grouped by time bucket, country, device type, or referrer. | [Tool](/guides/tools/customize-tools) |
+| `list-sites` | List one page of active Bitly Sites owned by a group. | [Tool](/guides/tools/customize-tools) |
+| `list-top-bitlinks-and-qr-codes` | Retrieve a group's Bitlinks and decoupled QR codes ranked together by engagement count over a reporting window. | [Tool](/guides/tools/customize-tools) |
+| `list-top-group-bitlinks` | List a group's top-performing links ranked by link clicks or engagements for a selected reporting window. | [Tool](/guides/tools/customize-tools) |
+| `list-top-group-qr-codes` | List top QR scan performers for a group, preserving link-based identities for coupled QR codes and independent QR identities in decoupled mode. | [Tool](/guides/tools/customize-tools) |
+| `list-top-site-buttons` | List the provider's top-performing site buttons by clicks, joined with button metadata and accompanied by site view counts. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List an organization's existing webhook registrations and their configuration and status metadata without exposing client secrets or creating notification subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `move-custom-bitlink` | Move an existing custom-domain keyword to another Bitlink on the same domain, changing its redirect target. | [Tool](/guides/tools/customize-tools) |
+| `restore-bitlink` | Restore an archived Bitlink by clearing its archive state. This does not restore a deleted Bitlink. | [Tool](/guides/tools/customize-tools) |
+| `restore-qr-code` | Unarchive a QR code to make it visible in the UI again. This does not recover deleted codes. | [Tool](/guides/tools/customize-tools) |
+| `search-available-domains` | Find domains Bitly can register for an organization and inspect the status of the exact name queried. | [Tool](/guides/tools/customize-tools) |
+| `send-webhook-test` | Ask Bitly to send a ping event to test an existing webhook configuration and return its reported metadata. This does not create or renew a notification registration or establish recipient delivery. | [Tool](/guides/tools/customize-tools) |
+| `update-bitlink` | Partially change a Bitlink's destination, title, tags, expiration, app deeplinks, or complete dynamic-routing rule set. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign` | Modify campaign details and optionally replace its associated channel selection. | [Tool](/guides/tools/customize-tools) |
+| `update-channel` | Modify a channel's name or group and optionally replace its entire campaign-specific Bitlink membership. | [Tool](/guides/tools/customize-tools) |
+| `update-current-user` | Change the authenticated user's display name or default group without replacing their other profile information. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-domain` | Partially update redirect and security settings on a verified custom domain. Requires an organization administrator. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Partially update a group's name, organization assignment, or assigned branded short domains. This administrative operation requires authority over the affected group and organization. | [Tool](/guides/tools/customize-tools) |
+| `update-group-preferences` | Change a group's preferred short domain without replacing its other group details. | [Tool](/guides/tools/customize-tools) |
+| `update-published-site` | Replace a production Site with its current draft changes. | [Tool](/guides/tools/customize-tools) |
+| `update-qr-code-destination` | Change the destination URL of a standalone QR code without replacing its QR identity. | [Tool](/guides/tools/customize-tools) |
+| `update-site` | Partially update a site's address, display name, description or initial QR code attachment. Changing the address also creates a redirect from the previous address. | [Tool](/guides/tools/customize-tools) |
+| `update-site-appearance` | Partially modify a site's appearance, preserving unspecified styling values. | [Tool](/guides/tools/customize-tools) |
+| `update-site-block` | Partially update a site's existing block content, styling, activation, pinning, schedule or parent container without changing its type. | [Tool](/guides/tools/customize-tools) |
+| `update-site-from-template` | Apply a template's appearance and provider-selected sample-content behavior to a Site. | [Tool](/guides/tools/customize-tools) |

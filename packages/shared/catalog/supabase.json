@@ -2677,7 +2677,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/supabase/syncs/auth-users/47f6192b78554783580ffcedaad871478f650b80eea5921c7fe99a7966d2b1d0.cjs",
+                "ts": "templates-zero/supabase/syncs/auth-users/47f6192b78554783580ffcedaad871478f650b80eea5921c7fe99a7966d2b1d0.ts"
+            }
         },
         {
             "type": "sync",
@@ -2766,7 +2770,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/supabase/syncs/storage-buckets/b93642a3e48e926cc775ac3fdc54f2800ce2636ff01993c7a33e797b9b6ef132.cjs",
+                "ts": "templates-zero/supabase/syncs/storage-buckets/b93642a3e48e926cc775ac3fdc54f2800ce2636ff01993c7a33e797b9b6ef132.ts"
+            }
         },
         {
             "type": "sync",
@@ -2836,7 +2844,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/supabase/syncs/storage-objects/6b41062a52877d5203ba988b2765e889ae4befcf692f28359532ea1a84b91cb9.cjs",
+                "ts": "templates-zero/supabase/syncs/storage-objects/6b41062a52877d5203ba988b2765e889ae4befcf692f28359532ea1a84b91cb9.ts"
+            }
         },
         {
             "type": "sync",
@@ -2925,7 +2937,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/supabase/syncs/table-rows/b914a13a1748c8b68069ff0027e26b2d1b1b343f46b77b66b835d679a00a8d30.cjs",
+                "ts": "templates-zero/supabase/syncs/table-rows/b914a13a1748c8b68069ff0027e26b2d1b1b343f46b77b66b835d679a00a8d30.ts"
+            }
         }
     ],
     "onEventScripts": {

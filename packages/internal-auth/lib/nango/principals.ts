@@ -29,6 +29,7 @@ export interface TaskCapabilityResource {
     environmentId: number;
     connectionId: number;
     syncId?: string | undefined;
+    sessionId?: string | undefined;
 }
 
 export interface InternalServiceAuth {

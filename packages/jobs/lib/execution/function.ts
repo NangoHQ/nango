@@ -62,6 +62,9 @@ export async function startFunction(task: TaskFunction): Promise<Result<void>> {
         if (!accountContext) {
             throw new Error('Account and environment not found');
         }
+        if (accountContext.account.suspended_at) {
+            return Err(new Error('Account is suspended'));
+        }
         account = accountContext.account;
         environment = accountContext.environment;
         const plan = accountContext.plan;
@@ -172,7 +175,7 @@ export async function startFunction(task: TaskFunction): Promise<Result<void>> {
             ...(fn.kind === 'inline' && {
                 execMode: 'transform' as const,
                 lifecycle: { interruptAfterMs: inlineFunctionTimeoutMs, killAfterMs: inlineFunctionTimeoutMs },
-                agentSessionResult: { sessionId: fn.agentSessionId, recordId: fn.resultRecordId }
+                agentSession: { id: fn.agentSessionId, input: { recordId: fn.resultRecordId } }
             }),
             host: getApiUrl(),
             team: {

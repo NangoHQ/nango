@@ -1,3 +1,102 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-binders` | Replicate binder identity, configured fields, and ordered hierarchical contents visible in the connected Vault. | [Sync](/guides/syncs/sync-functions) |
+| `sync-document-attachments` | Replicate metadata of document attachments visible across the connected Vault, without file content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-document-deletions` | Make retained document and document-version deletion events available as records, including version changes and whole-document deletions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-document-types` | Replicate top-level document type identity and configurable metadata, including fields and creation choices. | [Sync](/guides/syncs/sync-functions) |
+| `sync-document-versions` | Replicate visible document-version identities and configured metadata across the connected Vault. | [Sync](/guides/syncs/sync-functions) |
+| `sync-documents` | Document metadata visible to the connected user, including configured fields and version, rendition and attachment references; excludes source-file bytes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Groups other than Auto Managed groups, including manual and implied membership, security profiles, delegation settings, and audit metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-object-record-attachments` | Attachment metadata for configured Vault object records, including parent identity and integer version references, without file bytes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-object-record-deletions` | Make retained deletion events for selected Vault objects available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-object-records` | Complete configured values and applicable manual sharing roles for records of one selected Vault object. | [Sync](/guides/syncs/sync-functions) |
+| `sync-objects` | Configured Vault object definitions with attachment capability, field definitions, security settings, relationships, and localized metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Domain-level user profiles and access references for users assigned to the connected Vault, including system-owned users. This dataset is not a user__sys object-record dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workflow-tasks` | Workflow tasks available to the authenticated user, with task state, record/workflow references, instructions, ownership, and scheduling instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workflows` | Workflow instances available to the authenticated participant, including current, completed, and cancelled instances. | [Sync](/guides/syncs/sync-functions) |
+| `accept-workflow-task` | Accept an available single-record workflow task on behalf of the authenticated user. | [Tool](/guides/tools/customize-tools) |
+| `add-document-role-members` | Assign users and groups to one sharing role on one document. | [Tool](/guides/tools/customize-tools) |
+| `add-members-to-group` | Add users to a group's manual membership without replacing existing manual or implied members. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-vault` | Add an existing cross-domain or VeevaID identity to the connected domain and one Vault. This provisions access rather than creating a new external identity. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-users-to-vault` | Assign up to 100 existing cross-domain or VeevaID users to a Vault using native bulk provisioning. | [Tool](/guides/tools/customize-tools) |
+| `batch-complete-user-tasks` | Mark up to 500 User Task records of one configured object complete and return ordered individual outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-object-records` | Create up to 500 records of one Vault object and return ordered individual outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-users` | Create up to 100 new domain users in one native batch, with optional Vault memberships and application licenses. Results preserve input order and include individual failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-object-records` | Delete up to 500 records of one object by IDs or a shared unique field, returning ordered outcomes. Does not perform hierarchical cascade deletion. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-object-records` | Partially update up to 500 records of one Vault object, by record ID or a shared unique matching field. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-object-records` | Create or partially update up to 500 records in one object using one explicit unique matching field. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-users` | Create or update up to 100 users in one native request, matching all rows by exact user ID or login name. | [Tool](/guides/tools/customize-tools) |
+| `cancel-workflow-task` | Cancel one open task in a single-record or multi-record workflow. This cancels the work item, not the whole workflow instance. | [Tool](/guides/tools/customize-tools) |
+| `check-out-document` | Check out a document for editing by the authenticated user. This reserves the latest document through Vault's checkout behavior. | [Tool](/guides/tools/customize-tools) |
+| `complete-user-task` | Mark a User Task object record complete. This is distinct from completing a workflow task. | [Tool](/guides/tools/customize-tools) |
+| `complete-workflow-task` | Complete an open single-record workflow task for the authenticated user with configured verdict, reason, capacity, and any required task-specific controls. eSignature-required actions are unsupported. | [Tool](/guides/tools/customize-tools) |
+| `copy-object-record` | Create a shallow copy of one object record, with optional field overrides. Does not perform hierarchical deep copy. | [Tool](/guides/tools/customize-tools) |
+| `create-binder` | Create a binder, optionally using a configured binder template. | [Tool](/guides/tools/customize-tools) |
+| `create-document-relationship` | Create a custom relationship from a document version to a target document, optionally binding a target version or using Document Migration Mode. | [Tool](/guides/tools/customize-tools) |
+| `create-document-version` | Create a new draft version from current source content, uploaded source content, or a placeholder's first source file. | [Tool](/guides/tools/customize-tools) |
+| `create-document-workflow` | Start one workflow containing one to 100 documents or document versions, with configured fields and participants. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a user-managed group with optional manual membership, security-profile-derived membership, and delegation settings. | [Tool](/guides/tools/customize-tools) |
+| `create-multi-record-workflow` | Start one multi-record workflow over up to 100 object records, supplying participants and configured field prompts. | [Tool](/guides/tools/customize-tools) |
+| `create-object-record` | Create one record of a Vault object, including supported user__sys or User Task records, with optional migration overrides. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a new domain user, optionally assigning Vault memberships and application licenses. Requires administrative authority; this legacy user API is particularly useful for domain-only provisioning. | [Tool](/guides/tools/customize-tools) |
+| `delete-document` | Delete a document and all of its versions, source files, and viewable renditions. Recovery is not established by this API. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Delete a user-defined group. System-managed groups cannot be deleted; this does not delete its users. | [Tool](/guides/tools/customize-tools) |
+| `delete-object-record` | Delete one object record by ID or a unique field, subject to configured deletion rules. Does not delete user__sys records or perform hierarchical cascade deletion. | [Tool](/guides/tools/customize-tools) |
+| `download-document-attachment` | Download exact bytes of the latest version of a document attachment, up to 16 MiB. | [Tool](/guides/tools/customize-tools) |
+| `download-document-file` | Download the exact latest source bytes of one document without checking it out. Interactive downloads are limited to 10 MiB. | [Tool](/guides/tools/customize-tools) |
+| `download-document-rendition` | Download rendition bytes from the latest or latest steady-state document version, up to 16 MiB. | [Tool](/guides/tools/customize-tools) |
+| `download-document-version` | Download exact source bytes of a specified document version, up to 16 MiB. | [Tool](/guides/tools/customize-tools) |
+| `download-object-record-attachment` | Download the exact latest bytes of an object record attachment, up to 10 MiB per interactive call. | [Tool](/guides/tools/customize-tools) |
+| `enable-user-in-domain` | Re-enable a domain user's account. Only Domain Admins may perform this action; it does not reactivate the user's individual Vault memberships. | [Tool](/guides/tools/customize-tools) |
+| `get-binder` | Get binder fields, version references, and ordered hierarchical contents. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Retrieve the currently authenticated Vault user's profile, including the delegating user's identifier when present. This does not renew the session. | [Tool](/guides/tools/customize-tools) |
+| `get-document` | Get a document's configured metadata and its version, rendition, and attachment references. | [Tool](/guides/tools/customize-tools) |
+| `get-document-type` | Get document type metadata, including fields, subtypes, templates, rendition types and lifecycle choices. | [Tool](/guides/tools/customize-tools) |
+| `get-document-version` | Get configured fields and file references for a specific document version. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get one group's membership, security profiles, settings, and audit metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-object` | Get metadata for a Vault object, including attachment enablement and configured field definitions for record editing. | [Tool](/guides/tools/customize-tools) |
+| `get-object-record` | Get all configured values of one Vault object record and its applicable manually assigned sharing roles. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve one user's domain-level profile and access references by known user ID. | [Tool](/guides/tools/customize-tools) |
+| `get-workflow` | Retrieve the details of one workflow instance by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-workflow-task` | Retrieve one workflow task's state, instructions, ownership, and scheduling information. | [Tool](/guides/tools/customize-tools) |
+| `initiate-document-user-action` | Initiate an API-supported action on a document version, including state changes or legacy workflow starts. | [Tool](/guides/tools/customize-tools) |
+| `initiate-object-record-action` | Initiate an API-supported object or lifecycle user action on one object record, including workflow, state-change, and Clinical milestone-template actions. | [Tool](/guides/tools/customize-tools) |
+| `list-binders` | List one page of binder identifiers and names in the connected Vault. | [Tool](/guides/tools/customize-tools) |
+| `list-document-attachments` | List attachment metadata and available attachment versions for a document. | [Tool](/guides/tools/customize-tools) |
+| `list-document-deletions` | List one page of retained document and document-version deletion events from the past 30 days. | [Tool](/guides/tools/customize-tools) |
+| `list-document-relationships` | List outgoing relationships from a specific document version, subject to Vault relationship visibility rules. | [Tool](/guides/tools/customize-tools) |
+| `list-document-renditions` | List configured rendition types and indicate which have downloadable content. | [Tool](/guides/tools/customize-tools) |
+| `list-document-roles` | List a document's roles, assigned principals, eligible principals, and defaults. | [Tool](/guides/tools/customize-tools) |
+| `list-document-types` | List all configured top-level document types. | [Tool](/guides/tools/customize-tools) |
+| `list-document-user-actions` | List API-supported user actions visible on a document version and whether the current user can execute each. | [Tool](/guides/tools/customize-tools) |
+| `list-document-versions` | List available versions of one document. | [Tool](/guides/tools/customize-tools) |
+| `list-document-workflows` | List document workflow definitions visible or initiable through the API. | [Tool](/guides/tools/customize-tools) |
+| `list-documents` | List one page of document summaries from the latest versions visible to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List all groups returned by Vault's group collection, excluding Auto Managed groups, with optional implied membership. | [Tool](/guides/tools/customize-tools) |
+| `list-multi-record-workflows` | List API-initiable multi-record workflow definitions visible to the authenticated user, not running workflow instances. | [Tool](/guides/tools/customize-tools) |
+| `list-object-record-actions` | List API-initiable actions visible on one record and identify which the current user may execute. | [Tool](/guides/tools/customize-tools) |
+| `list-object-record-attachments` | List attachment metadata and version references on one object record. | [Tool](/guides/tools/customize-tools) |
+| `list-object-record-deletions` | List one page of object record deletions available within Vault's last-30-days retention window. | [Tool](/guides/tools/customize-tools) |
+| `list-object-records` | List one page of IDs and names for a configured Vault object. | [Tool](/guides/tools/customize-tools) |
+| `list-objects` | List configured standard, custom, and system Vault object definitions, optionally including translated labels. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of domain-user summaries assigned to the current Vault or an administrator-selected set of Vaults. | [Tool](/guides/tools/customize-tools) |
+| `list-workflow-tasks` | List one page of workflow tasks for an object record or assignee, optionally filtering by task status. | [Tool](/guides/tools/customize-tools) |
+| `list-workflows` | List one page of current, cancelled, and completed workflow instances for an object record or workflow participant. | [Tool](/guides/tools/customize-tools) |
+| `reassign-workflow-task` | Reassign an open single-record workflow task to another user. Vault notifies both the previous and new task owners. | [Tool](/guides/tools/customize-tools) |
+| `reclassify-document` | Change the type and lifecycle of the latest document version, or classify an unclassified document. Reclassification may add or remove fields. | [Tool](/guides/tools/customize-tools) |
+| `remove-document-role-member` | Remove one user or group assignment from a document role without deleting the principal or document. | [Tool](/guides/tools/customize-tools) |
+| `remove-members-from-group` | Remove selected manually assigned users from a group without replacing its remaining membership. | [Tool](/guides/tools/customize-tools) |
+| `search-vault-data` | Retrieve one page of matching documents, object records, or query metadata using VQL, with typed values and field descriptions. | [Tool](/guides/tools/customize-tools) |
+| `update-document` | Partially update editable fields on a document's latest version, including clearing values. Supports privileged migration and trigger bypass. | [Tool](/guides/tools/customize-tools) |
+| `update-document-version` | Partially update editable fields on one document version, with optional Document Migration Mode and trigger bypass. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Partially update group settings and optionally replace its manual members or security profiles. | [Tool](/guides/tools/customize-tools) |
+| `update-object-record` | Partially update a single object record by ID or a unique field, including supported user object and standard manual role values. | [Tool](/guides/tools/customize-tools) |
+| `update-object-record-sharing-roles` | Replace selected user/group assignments on standard manually assigned record roles for objects with Dynamic Security. Custom roles are not supported by this operation. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially update a user's editable profile, Domain Admin role, or application licensing. Domain Admin role changes require a Domain Admin; Vault-level updates require administrative authority in that Vault. | [Tool](/guides/tools/customize-tools) |
+| `upload-document-attachment` | Upload a file as a document attachment, potentially creating a new version of an existing attachment. | [Tool](/guides/tools/customize-tools) |
+| `upload-document-version` | Upload a new source version of an already checked-out document and check it in. | [Tool](/guides/tools/customize-tools) |
+| `upload-object-record-attachment` | Upload attachment bytes to one object record; a matching filename creates a new version, while identical MD5 content is not added. Interactive files are limited to 10 MiB. | [Tool](/guides/tools/customize-tools) |
+| `upsert-object-record` | Create or partially update one object record by an explicit unique field within one Vault object. | [Tool](/guides/tools/customize-tools) |
+| `upsert-user` | Create or update one domain user by exact Vault user ID or login name. Updates apply only supplied profile fields; creation requires a complete profile. | [Tool](/guides/tools/customize-tools) |

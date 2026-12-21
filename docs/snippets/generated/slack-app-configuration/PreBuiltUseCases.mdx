@@ -1,3 +1,18 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-app-manifests` | Make the current configuration manifests of explicitly selected Slack apps available as structured records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-function-permissions` | Make distribution policies and reported access entities for explicitly selected custom functions available as records. | [Sync](/guides/syncs/sync-functions) |
+| `add-user-to-function` | Grant one user access to a custom function already using named-entity distribution permissions. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-users-to-function` | Grant up to 100 users access to one custom function already using named-entity distribution permissions. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-users-from-function` | Revoke up to 100 users' explicit access grants from one custom function using named-entity distribution permissions. | [Tool](/guides/tools/customize-tools) |
+| `create-app` | Create a Slack app from a structured app manifest and obtain its credentials and authorization URL. | [Tool](/guides/tools/customize-tools) |
+| `delete-app-permanently` | Permanently delete an app created through app manifests. | [Tool](/guides/tools/customize-tools) |
+| `get-app-manifest` | Retrieve an existing app's configuration as a reusable structured manifest. | [Tool](/guides/tools/customize-tools) |
+| `list-function-permissions` | Read a custom function's distribution access type and the users, workspaces, or organizations Slack reports as having access. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-function` | Revoke one user's explicit access to a custom function using named-entity distribution permissions. | [Tool](/guides/tools/customize-tools) |
+| `update-app` | Replace an app's configuration with a complete manifest containing both changed and unchanged fields. | [Tool](/guides/tools/customize-tools) |
+| `update-function-permissions` | Replace a custom function's distribution access type and, for named-entity access, its user, workspace, and organization allowlists. | [Tool](/guides/tools/customize-tools) |
+| `update-managed-app-permissions` | Request who may interact with a managed app before installation. Already-installed apps retain their current permissions. | [Tool](/guides/tools/customize-tools) |
+| `validate-app-manifest` | Check a structured app manifest and return actionable validation issues without creating or updating an app. | [Tool](/guides/tools/customize-tools) |

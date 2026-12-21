@@ -1,3 +1,82 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-accounts` | Make account records available with their user, organization, email, and assigned role references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-attribute-groups` | Make attribute group metadata available, including code names, display labels, organization references, and creation and update instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-attributes` | Make custom attribute definitions available with their type, entity collection, rendering and fallback configuration, and parent group metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make contacts available with their names, contact channels, organization references, and assigned custom attribute values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversation-form-submissions` | Make submissions referenced by accessible conversations available as replicated records, not an organization-wide submission catalog. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversation-forms` | Make forms referenced by accessible conversations available as replicated records, not a catalog of unused forms. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversation-sparks` | Make Spark summaries associated with accessible conversations available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversations` | Make conversation lifecycle, associations, schedule, notes, provenance and links available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-documents` | Make file and snapshot metadata associated with accessible conversations and projects available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-entity-attributes` | Make conversation, contact and project attribute value instances available with definition/group references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-guided-instructions` | Make guided instruction sets, visibility flags and ordered entry metadata available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-project-recordings` | Make recording metadata for a configured project available with processing state, source context, tags and existing access links. | [Sync](/guides/syncs/sync-functions) |
+| `sync-project-sparks` | Make a configured project's Spark runs available as records with state, template, creation instant and public report link. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make projects available as records with lifecycle, integration identifiers, location, access links and tag/contact references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-spark-templates` | Make installed Spark template catalog records available with identity, description, category, platform requirements and actionable task references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Make organization tag records available with identifiers, display names and display colors. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make the connected organization's existing webhook configurations available as records, including their destinations, event selections, application associations, and enabled states. This dataset does not create notification registrations. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-conversation-upload-urls` | Create upload URLs for up to 20 conversation files, preserving actual per-file failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-project-upload-urls` | Create upload URLs for 1–20 files of one category in a new project conversation; no bytes are transferred. | [Tool](/guides/tools/customize-tools) |
+| `create-attribute` | Create a custom attribute definition for contacts, conversations, or projects within an attribute group. | [Tool](/guides/tools/customize-tools) |
+| `create-attribute-group` | Create a named collection for custom attribute definitions. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact using an email address or phone, optionally assigning custom attribute values by definition ID or group and attribute names. | [Tool](/guides/tools/customize-tools) |
+| `create-conversation` | Create a live, scheduled, recording, photo, or upload conversation, optionally associating contacts, projects, attributes, and invitations. | [Tool](/guides/tools/customize-tools) |
+| `create-conversation-spark` | Validate task inputs and queue a conversation Spark, optionally enabling a public report URL. | [Tool](/guides/tools/customize-tools) |
+| `create-conversation-upload-url` | Create a temporary upload URL for one conversation PDF, image or video; no bytes are transferred. | [Tool](/guides/tools/customize-tools) |
+| `create-entity-attribute` | Create an attribute value instance on a conversation, contact or project using a definition ID or group/name pair. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a project with tags, contacts, initial status, location, integration identifier and attribute values. | [Tool](/guides/tools/customize-tools) |
+| `create-project-spark` | Queue a Spark run on a project, returning acceptance without waiting for media or report completion. | [Tool](/guides/tools/customize-tools) |
+| `create-project-upload-url` | Create one presigned file upload URL and a new project conversation; does not transfer bytes. | [Tool](/guides/tools/customize-tools) |
+| `create-spark-template-input-validation` | Validate task answers and required platform connections without running a Spark; return an input-carrying token. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create an organization tag with a name and optional color. | [Tool](/guides/tools/customize-tools) |
+| `delete-attribute` | Delete one custom attribute definition. Recovery and effects on assigned entity values are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-attribute-group` | Delete one attribute group. Recovery and effects on contained definitions are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a contact and return the contact representation reported by LiveSwitch. Recoverability and effects on related records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-entity-attribute` | Delete an attribute value instance without deleting its definition or holding entity. | [Tool](/guides/tools/customize-tools) |
+| `delete-spark` | Delete a Spark run and clean up queued schedules and Scribe analyses. No API restore behavior is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Remove one existing webhook registration. This removes notification configuration, not the underlying contacts, conversations, or other business records. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhooks-by-app` | Remove all webhook registrations associated with one application in the connected organization using the provider's application-wide unsubscribe operation. Underlying business records and the application itself are not deleted. | [Tool](/guides/tools/customize-tools) |
+| `enable-spark-sharing` | Enable unauthenticated read-only report access and return its stable URL. API revocation is currently unavailable. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get an account using its associated user ID, not its account ID. | [Tool](/guides/tools/customize-tools) |
+| `get-attribute` | Get one custom attribute definition, its value type, rendering configuration, and parent group metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-attribute-group` | Get one attribute group by its ID or unique code name. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a contact and its assigned custom attribute values using its ID or the phone text stored when it was created. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation` | Get a conversation's lifecycle, associations, notes, tags, attributes, provenance and review links. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the connected user's identity and organization. | [Tool](/guides/tools/customize-tools) |
+| `get-document` | Get document metadata, File/Snapshot classification, access state and content/thumbnail URLs. | [Tool](/guides/tools/customize-tools) |
+| `get-entity-attribute` | Get one attribute value instance and its entity, definition and group references. | [Tool](/guides/tools/customize-tools) |
+| `get-form` | Get form content, field definitions, options, validation metadata, style and version. | [Tool](/guides/tools/customize-tools) |
+| `get-form-submission` | Get submitted answers with form, contact, conversation and field references. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-settings` | Get the connected organization's SMS, recording, country-code and test-account settings. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Get project fields, access links, tags, contact details and attribute values. | [Tool](/guides/tools/customize-tools) |
+| `get-recording` | Get recording status, source context, tags and existing access links, not file bytes. | [Tool](/guides/tools/customize-tools) |
+| `get-spark` | Get a Spark run's current state, template, creation instant and existing public report link. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect an existing webhook's destination, event selection, application association, and enabled state without changing delivery configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List one page of accounts, including user, organization, and role references. | [Tool](/guides/tools/customize-tools) |
+| `list-attribute-groups` | List attribute groups globally in pages, or retrieve the legacy app-scoped collection. | [Tool](/guides/tools/customize-tools) |
+| `list-attributes` | List custom attribute definitions in one global page, optionally filtered by group, or in the legacy app-scoped collection. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of contact summaries. Assigned custom attribute values are available through Get contact. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-sparks` | List all Spark runs for a conversation, newest first. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | List one page of conversations, newest first by default, with optional custom filtering and ordering. | [Tool](/guides/tools/customize-tools) |
+| `list-documents` | List documents in one conversation or project, optionally restricted to files or snapshots. | [Tool](/guides/tools/customize-tools) |
+| `list-entity-attributes` | List one page of value instances across a category or for one entity, with optional definition-name filters. | [Tool](/guides/tools/customize-tools) |
+| `list-guided-instructions` | List one page of guided instruction sets, optionally filtered by conversation workflow. | [Tool](/guides/tools/customize-tools) |
+| `list-project-sparks` | List a project's Spark runs, newest creation first. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List one page of projects with status, external-ID, contact and optional advanced expression filters. | [Tool](/guides/tools/customize-tools) |
+| `list-recordings` | List recordings for exactly one project or one conversation, including processing state, tags and existing access links. | [Tool](/guides/tools/customize-tools) |
+| `list-spark-template-input-options` | Look up valid answers for one selection input, from a fixed list or connected platform. | [Tool](/guides/tools/customize-tools) |
+| `list-spark-templates` | List one page of templates with actionable tasks, answer definitions, lookup dependencies and platform requirements. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List one page of tags with optional custom filter and ordering expressions. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Browse one page of webhook configurations for the connected organization, optionally restricted to a particular application. | [Tool](/guides/tools/customize-tools) |
+| `update-attribute` | Replace an attribute definition's editable label, UI order, format, and default configuration. Its name, group, data type, and entity collection are not changed. | [Tool](/guides/tools/customize-tools) |
+| `update-attribute-group` | Replace an attribute group's editable name and display label while retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially update a contact's names, email, and phone while retaining its identity. Assigned custom values are not modified. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation` | Partially update title, notes, tag set, contact, project or assigned user without changing workflow or schedule. | [Tool](/guides/tools/customize-tools) |
+| `update-entity-attribute` | Partially modify only an existing attribute instance's value and display title. | [Tool](/guides/tools/customize-tools) |
+| `update-organization-sms-settings` | Enable or disable SMS for the entire connected organization; organization configuration authority is required. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Partially update a project; supplied tag names and contact identifiers replace their entire association collections. | [Tool](/guides/tools/customize-tools) |
+| `update-tag` | Partially update a shared tag's name or display color. | [Tool](/guides/tools/customize-tools) |

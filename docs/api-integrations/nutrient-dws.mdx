@@ -1,0 +1,77 @@
+---
+title: 'Nutrient Document Web Services API'
+sidebarTitle: 'Nutrient DWS'
+description: 'Integrate your application with the Nutrient Document Web Services API'
+---
+
+## 🚀 Quickstart
+
+Connect to Nutrient Document Web Services (DWS) with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _Nutrient Document Web Services API_.
+    </Step>
+    <Step id="authorize-nutrient-dws" title="Authorize Nutrient DWS">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your Nutrient DWS API key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-nutrient-dws-api" title="Call the Nutrient DWS API">
+    Let's make your first request to the Nutrient DWS API to get your account information. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/account/info" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/account/info',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Nutrient DWS integration guides
+
+- [How do I link my account?](/api-integrations/nutrient-dws/connect)  
+Create an API key to connect your Nutrient DWS account.
+
+Official docs: [Nutrient DWS API reference](https://www.nutrient.io/api/reference/public/)
+
+## 🧩 Pre-built syncs & tools for Nutrient Document Web Services API
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/nutrient-dws/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---

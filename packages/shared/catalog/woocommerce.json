@@ -10421,7 +10421,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/woocommerce/syncs/coupons/1dec22ecfec0e8a3eb333bd09a3d83521b8526057875cb67d46e97613ff9dcc8.cjs",
+                "ts": "templates-zero/woocommerce/syncs/coupons/1dec22ecfec0e8a3eb333bd09a3d83521b8526057875cb67d46e97613ff9dcc8.ts"
+            }
         },
         {
             "type": "sync",
@@ -10585,7 +10589,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/woocommerce/syncs/customers/65691147b44319f8fe3855a88dd359d81e64c9750866881477e434e74f219bf1.cjs",
+                "ts": "templates-zero/woocommerce/syncs/customers/65691147b44319f8fe3855a88dd359d81e64c9750866881477e434e74f219bf1.ts"
+            }
         },
         {
             "type": "sync",
@@ -10822,7 +10830,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/woocommerce/syncs/orders/12929af45a8688ea615c63c9779f8cac40795d25f790728512adf8d5ede88766.cjs",
+                "ts": "templates-zero/woocommerce/syncs/orders/12929af45a8688ea615c63c9779f8cac40795d25f790728512adf8d5ede88766.ts"
+            }
         },
         {
             "type": "sync",
@@ -10916,7 +10928,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/woocommerce/syncs/product-categories/7667e712c0cd34312f91987154aaa8e0d7df04d2252276c0ad81a447d645fa68.cjs",
+                "ts": "templates-zero/woocommerce/syncs/product-categories/7667e712c0cd34312f91987154aaa8e0d7df04d2252276c0ad81a447d645fa68.ts"
+            }
         },
         {
             "type": "sync",
@@ -10988,7 +11004,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/woocommerce/syncs/product-reviews/fbc86960eaf7b73a239280d423578e3690838e4caae7dd2e5e1a52044ff78b68.cjs",
+                "ts": "templates-zero/woocommerce/syncs/product-reviews/fbc86960eaf7b73a239280d423578e3690838e4caae7dd2e5e1a52044ff78b68.ts"
+            }
         },
         {
             "type": "sync",
@@ -11042,7 +11062,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/woocommerce/syncs/product-tags/2a20396cc498fa4475a4e864d1fa757b655e91cf7462ec4eb3837dd91a56fd21.cjs",
+                "ts": "templates-zero/woocommerce/syncs/product-tags/2a20396cc498fa4475a4e864d1fa757b655e91cf7462ec4eb3837dd91a56fd21.ts"
+            }
         },
         {
             "type": "sync",
@@ -11198,7 +11222,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/woocommerce/syncs/product-variations/8f7854f879d3da74d71097fb567c021615dd0a984930d15d9a56ac8815e6f322.cjs",
+                "ts": "templates-zero/woocommerce/syncs/product-variations/8f7854f879d3da74d71097fb567c021615dd0a984930d15d9a56ac8815e6f322.ts"
+            }
         },
         {
             "type": "sync",
@@ -11268,7 +11296,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/woocommerce/syncs/refunds/f65cbfe2e2f7ed8f719b098a849b3bb8abde8d9dfc40ed2f1a7332ec07772e93.cjs",
+                "ts": "templates-zero/woocommerce/syncs/refunds/f65cbfe2e2f7ed8f719b098a849b3bb8abde8d9dfc40ed2f1a7332ec07772e93.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1,3 +1,108 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-analytics-exports` | Make registered analytics export entries available as a dataset, including active and inactive registrations and their schedules. | [Sync](/guides/syncs/sync-functions) |
+| `sync-audience-members` | Make tenant audience-to-user memberships available as a dataset, including available member directory attributes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-audiences` | Make tenant audience records available as a dataset, including their classification, category and parent references, timestamps, and member counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-carousel-items` | A replicated collection of entries in a configured home, global, or site carousel, retaining entry identity, presentation metadata and referenced item summaries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-content` | A replicated dataset of accessible site pages, albums and events, with HTML bodies, author/category associations and lifecycle metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-feed-comments` | Make feed comments available with parent relationships, structured content, authors and moderation state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-feed-reactions` | Make feed reaction records available with reacting users, entity relationships, named reaction types and creation instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-feeds` | Make posts and questions available as feed records with body, author references, activity timestamps and engagement counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-files` | Make file and folder metadata available with storage references, owner information and timestamps; file bytes are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-page-categories` | A replicated collection of page categories for a configured site, including category identity, hierarchy, and available content counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-recognitions` | Make recognition records available with award, giver, recipients, message HTML, attachments and creation time. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-categories` | Make site category identifiers, names, and access levels available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-memberships` | Make site-user associations, roles, state, and audit attribution available as replicated membership records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sites` | Make site metadata, activity, access, category, counts, and audience associations available as replicated site records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-task-assignments` | Make assignment records for tasks created by configured users available with progress, embedded comments, and attachments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-task-fields` | Make account-configured task field definitions and option values available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make tasks created by configured users available as replicated task records, including custom values, attachments, and assignees. | [Sync](/guides/syncs/sync-functions) |
+| `sync-topics` | A replicated collection of accessible content topics and their display names. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-attributes` | Make tenant profile attribute definitions available, including standard/custom external names, logical types and capability flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-expertises` | Make active users' expertise and per-expertise endorsement counts available as replicated user expertise records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make tenant user profiles, organization references, contact information, lifecycle dates, and custom values available as replicated directory records. | [Sync](/guides/syncs/sync-functions) |
+| `add-feed-reaction` | Add a named reaction to a feed on behalf of a user. | [Tool](/guides/tools/customize-tools) |
+| `add-file-to-site` | Associate an existing intranet or external-provider file with a site and optional directory. This does not upload bytes. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-site` | Associate one user with a site as a member or follower. | [Tool](/guides/tools/customize-tools) |
+| `approve-content` | Approve an existing site's content on behalf of an authorized user. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-files-to-site` | Associate up to 25 existing files with one site and optional directory using the native multiple-file operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-analytics-export-refresh-requests` | Queue full-history output on the next scheduled run for selected active analytics exports or all currently active exports. | [Tool](/guides/tools/customize-tools) |
+| `create-album` | Create an album with existing media in a site, as a draft or for immediate or scheduled publication. | [Tool](/guides/tools/customize-tools) |
+| `create-analytics-export-refresh-request` | Queue one active analytics export entity to include full history on its next scheduled CSV export. Returns acknowledgement, not the completed export. | [Tool](/guides/tools/customize-tools) |
+| `create-content-author-change-request` | Submit one existing change file for asynchronous reassignment of content authors. Returns a request record, not completed per-content outcomes. | [Tool](/guides/tools/customize-tools) |
+| `create-content-author-report-request` | Request asynchronous generation of a content-author CSV report for provider-selected content and return its tracking identifier. | [Tool](/guides/tools/customize-tools) |
+| `create-event` | Create a site event with its timezone, attendance settings and content, as a draft or for immediate or scheduled publication. | [Tool](/guides/tools/customize-tools) |
+| `create-feed` | Create a post or question on behalf of a user, with public, site, content or supported audience visibility and optional file attachments. | [Tool](/guides/tools/customize-tools) |
+| `create-feed-comment` | Create a comment responding to a feed on behalf of a user, with optional existing file attachments. | [Tool](/guides/tools/customize-tools) |
+| `create-file-author-change-request` | Submit one existing change file for asynchronous reassignment of file authors. Returns request acceptance and current operation state, not completed item outcomes. | [Tool](/guides/tools/customize-tools) |
+| `create-page` | Create a news or knowledge page in a site as a draft, for immediate publication, or for scheduled publication. | [Tool](/guides/tools/customize-tools) |
+| `create-page-category` | Create a named page category, optionally under an existing parent, within a site. | [Tool](/guides/tools/customize-tools) |
+| `create-site` | Create a site with explicit access, content features, ownership attribution, and optional audience-based access configuration. | [Tool](/guides/tools/customize-tools) |
+| `create-site-category` | Create a site category with its access level and attributed creator. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a task and assign it to one or more users, with calendar dates, optional existing attachments, and custom field values. | [Tool](/guides/tools/customize-tools) |
+| `delete-audience` | Delete one audience from the connected tenant. Recovery and effects on references to the audience are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-content` | Delete one page, album, or event from its site. The documentation does not establish permanence or a restoration mechanism. | [Tool](/guides/tools/customize-tools) |
+| `delete-feed` | Delete a feed on behalf of a user. The documentation does not establish recovery or cascading effects. | [Tool](/guides/tools/customize-tools) |
+| `delete-feed-comment` | Delete a comment from a feed on behalf of a user, without deleting the feed itself. | [Tool](/guides/tools/customize-tools) |
+| `delete-page-category` | Delete a page category from its site. Recovery and the treatment of nested categories or categorized content are provider-defined. | [Tool](/guides/tools/customize-tools) |
+| `delete-site-category` | Delete a site category by ID. Recovery and effects on associated sites are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-task` | Soft-delete an existing task and attribute the deletion to a user. No restore operation is exposed. | [Tool](/guides/tools/customize-tools) |
+| `disable-analytics-exports` | Deactivate every recurring analytics export for the connected organization without requesting deletion of existing CSV files. | [Tool](/guides/tools/customize-tools) |
+| `get-account-configuration` | Get the connected tenant's account configuration, including legal links, languages, governance, translation, AI, analytics, directory, expertise, and email settings. | [Tool](/guides/tools/customize-tools) |
+| `get-audience` | Get one audience by its identifier, including its rule when the provider returns one. | [Tool](/guides/tools/customize-tools) |
+| `get-author-operation-status` | Get the current state, progress, failure reason or completed report link for a content/file author change or author-report operation. | [Tool](/guides/tools/customize-tools) |
+| `get-content` | Get a known content item's body, identity, lifecycle and publication metadata through the provider's content-ID filter. | [Tool](/guides/tools/customize-tools) |
+| `get-feed` | Get a post or question by its feed identifier, including its body, author, lifecycle and access capabilities. | [Tool](/guides/tools/customize-tools) |
+| `get-file` | Get metadata and access URLs for a known file or folder record. | [Tool](/guides/tools/customize-tools) |
+| `get-file-upload-url` | Reserve a file identifier and obtain its presigned upload URL. This does not transfer bytes or associate the file with a site or feed. | [Tool](/guides/tools/customize-tools) |
+| `get-site` | Get a known site's core metadata, including inactive sites. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get one task with its overall completion, assignee progress, attachments, custom values, and account field labels. | [Tool](/guides/tools/customize-tools) |
+| `get-task-field` | Get one configured task field by its UUID or internal key. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a tenant user's directory profile and custom values by user ID. | [Tool](/guides/tools/customize-tools) |
+| `get-user-attribute` | Get a profile attribute definition by its exact external name. | [Tool](/guides/tools/customize-tools) |
+| `list-analytics-exports` | List the connected tenant's registered analytics export entries, optionally including inactive entries. | [Tool](/guides/tools/customize-tools) |
+| `list-audience-members` | List one page of members of an audience, optionally filtering by name and returning available user details. | [Tool](/guides/tools/customize-tools) |
+| `list-audiences` | List one page of tenant audiences, optionally filtering by name, category, or parent audience. | [Tool](/guides/tools/customize-tools) |
+| `list-carousel-items` | List the home, global, or site carousel and its ordered content, external and social campaign items. | [Tool](/guides/tools/customize-tools) |
+| `list-content` | List one page of pages, albums and events using site, lifecycle, category, topic, author and publication filters. | [Tool](/guides/tools/customize-tools) |
+| `list-feed-comments` | List one page of comments on a feed, including editor content when HTML is unavailable. | [Tool](/guides/tools/customize-tools) |
+| `list-feed-reactions` | List one page of reactions to a feed, optionally filtered by reacting user and type, with optional provider statistics. | [Tool](/guides/tools/customize-tools) |
+| `list-feeds` | List one page of posts or questions in the home, site, or content feed, including candidate questions for duplicate marking. | [Tool](/guides/tools/customize-tools) |
+| `list-files` | Browse one page of file and folder records across sites or within a site, content item or directory. | [Tool](/guides/tools/customize-tools) |
+| `list-page-categories` | List one page of a site's page categories, optionally searching by name and including nested category trees and their content. | [Tool](/guides/tools/customize-tools) |
+| `list-recognitions` | List one page of recognition awards, newest first, with giver, recipients, message and attachments and optional award, date, location and department filters. | [Tool](/guides/tools/customize-tools) |
+| `list-site-categories` | List one page of site categories, optionally filtering by name or modification time. | [Tool](/guides/tools/customize-tools) |
+| `list-site-memberships` | List one page of site-user associations, their roles, state, and audit metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-sites` | List one page of sites with access, category, activity, audience configuration, and available counts. | [Tool](/guides/tools/customize-tools) |
+| `list-task-assignments` | List one page of a task's assignments with progress, comments, and attachment metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-task-field-types` | List supported task field types with labels, helper text, and icon identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-task-fields` | List one page of task field definitions, including standard/custom status, visibility, requirements, and allowed options. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List one page of tasks created by specified users, including assignees, attachments, custom values, and field labels. | [Tool](/guides/tools/customize-tools) |
+| `list-topics` | List one page of content topics for selecting topic associations or filtering content. | [Tool](/guides/tools/customize-tools) |
+| `list-user-attribute-allowed-values` | List one page of configured allowed options for a picklist, multi-select or enum-style profile attribute. | [Tool](/guides/tools/customize-tools) |
+| `list-user-attribute-values` | List one page of distinct values observed in profiles for a filterable standard or custom attribute. | [Tool](/guides/tools/customize-tools) |
+| `list-user-attributes` | List the tenant's standard and custom profile attribute definitions, optionally filtered by external name or filterability. | [Tool](/guides/tools/customize-tools) |
+| `list-user-expertises` | List one page of active users with their expertise and endorsement counts, optionally matching user names. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of tenant users with directory, organization, contact, lifecycle, and custom-field data. | [Tool](/guides/tools/customize-tools) |
+| `publish-content` | Request publication of one existing page, album, or event in its site. | [Tool](/guides/tools/customize-tools) |
+| `reject-content` | Reject a site's content with an explanatory comment attributed to an authorized user. | [Tool](/guides/tools/customize-tools) |
+| `remove-feed-reaction` | Remove a specified user's selected reaction association from a feed. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-site` | Remove one user's site association and site permissions without deleting the user or site. | [Tool](/guides/tools/customize-tools) |
+| `search-files` | Find one page of files and folders matching a search term, optionally narrowed to a site, content item, directory or author. | [Tool](/guides/tools/customize-tools) |
+| `test-integration-authorization` | Check whether the connected application can successfully call Simpplr's B2B integration test endpoint. | [Tool](/guides/tools/customize-tools) |
+| `unpublish-content` | Request removal of publication from one existing page, album, or event without requesting resource deletion. | [Tool](/guides/tools/customize-tools) |
+| `update-album` | Partially edit an album's content, media, audience, and publishing settings in its current, draft, or approval workflow. | [Tool](/guides/tools/customize-tools) |
+| `update-analytics-export-configuration` | Replace the organization's complete recurring analytics CSV export configuration, selecting entities and export frequency. Previously active entities omitted from a selected set are deactivated. | [Tool](/guides/tools/customize-tools) |
+| `update-event` | Partially edit a site's event, including event timing, RSVP, organizers and publishing settings, in the selected editing workflow. | [Tool](/guides/tools/customize-tools) |
+| `update-feed` | Replace a feed's editable body, title and attachment selection while retaining its current site context. | [Tool](/guides/tools/customize-tools) |
+| `update-feed-comment` | Replace a comment's HTML body and complete attachment selection on behalf of a user. | [Tool](/guides/tools/customize-tools) |
+| `update-page` | Partially edit an existing page, its draft, or its approval-workflow version, including content, audience, translation, and publishing settings. | [Tool](/guides/tools/customize-tools) |
+| `update-page-category` | Replace an existing page category's name without changing its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-site` | Replace a site's required core settings and optionally modify its audience associations and feature controls. | [Tool](/guides/tools/customize-tools) |
+| `update-site-category` | Replace a site category's name and access level, attributing the change to a user. | [Tool](/guides/tools/customize-tools) |
+| `update-site-membership` | Change one user's site role, including ownership or management permissions. | [Tool](/guides/tools/customize-tools) |
+| `update-site-status` | Activate or deactivate an existing site without changing its content settings. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially update a task's editable fields, assignments, attachment references, or custom values without changing its creator. | [Tool](/guides/tools/customize-tools) |
+| `validate-content` | Validate an existing content item on behalf of a specified user. | [Tool](/guides/tools/customize-tools) |

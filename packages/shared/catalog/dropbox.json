@@ -3540,7 +3540,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/dropbox/syncs/files/9bb7c243a5fc80648472a19f330cd6f825d9ecd098113684c4d572aca0e6cc7d.cjs",
+                "ts": "templates-zero/dropbox/syncs/files/9bb7c243a5fc80648472a19f330cd6f825d9ecd098113684c4d572aca0e6cc7d.ts"
+            }
         },
         {
             "type": "sync",
@@ -3616,7 +3620,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/dropbox/syncs/folders/4bf8c579195e28db9242c62a136092a661e2272743772c78c03eb1e1d81e2ac9.cjs",
+                "ts": "templates-zero/dropbox/syncs/folders/4bf8c579195e28db9242c62a136092a661e2272743772c78c03eb1e1d81e2ac9.ts"
+            }
         },
         {
             "type": "sync",
@@ -3688,7 +3696,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/dropbox/syncs/shared-folders/798cc416de4029a7a23fc649cb88777dbb4f345c82f5f8fb43825e4d2151ec3a.cjs",
+                "ts": "templates-zero/dropbox/syncs/shared-folders/798cc416de4029a7a23fc649cb88777dbb4f345c82f5f8fb43825e4d2151ec3a.ts"
+            }
         },
         {
             "type": "sync",
@@ -3766,7 +3778,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/dropbox/syncs/shared-links/0314e158768ed29047ba1e6499211a4d695f48a5154fa6607fa63d1f84e736be.cjs",
+                "ts": "templates-zero/dropbox/syncs/shared-links/0314e158768ed29047ba1e6499211a4d695f48a5154fa6607fa63d1f84e736be.ts"
+            }
         }
     ],
     "onEventScripts": {

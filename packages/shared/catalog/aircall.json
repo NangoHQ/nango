@@ -3771,7 +3771,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aircall/syncs/calls/0d6db7e60a18f0219f269494c274e1a8f5b869d743d6fc8f2db13490f5ff05ed.cjs",
+                "ts": "templates-zero/aircall/syncs/calls/0d6db7e60a18f0219f269494c274e1a8f5b869d743d6fc8f2db13490f5ff05ed.ts"
+            }
         },
         {
             "type": "sync",
@@ -3892,7 +3896,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aircall/syncs/contacts/228f70d5941c3e7ddbdfc2b2e8cf0aa2ff6e7cb305f2298bb6817080315f3958.cjs",
+                "ts": "templates-zero/aircall/syncs/contacts/228f70d5941c3e7ddbdfc2b2e8cf0aa2ff6e7cb305f2298bb6817080315f3958.ts"
+            }
         },
         {
             "type": "sync",
@@ -4031,7 +4039,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aircall/syncs/numbers/228106b26e2437e812f89d8a194ae681ff0f5d0642872204c7ec1c0fa15324fe.cjs",
+                "ts": "templates-zero/aircall/syncs/numbers/228106b26e2437e812f89d8a194ae681ff0f5d0642872204c7ec1c0fa15324fe.ts"
+            }
         },
         {
             "type": "sync",
@@ -4082,7 +4094,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aircall/syncs/tags/7ab07e163525818e740c4420b25614e46d2d222d33c6ac5848b2c58054b5b4a0.cjs",
+                "ts": "templates-zero/aircall/syncs/tags/7ab07e163525818e740c4420b25614e46d2d222d33c6ac5848b2c58054b5b4a0.ts"
+            }
         },
         {
             "type": "sync",
@@ -4175,7 +4191,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aircall/syncs/teams/1d97448c51f23121d0dfc0dd21b02dfedc2e4909648631fb2679e898cc09da64.cjs",
+                "ts": "templates-zero/aircall/syncs/teams/1d97448c51f23121d0dfc0dd21b02dfedc2e4909648631fb2679e898cc09da64.ts"
+            }
         },
         {
             "type": "sync",
@@ -4257,7 +4277,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aircall/syncs/users/890ff48af6f73bb7edb277009a0d29000607b7e65e0760f9503bfba1a9e2111c.cjs",
+                "ts": "templates-zero/aircall/syncs/users/890ff48af6f73bb7edb277009a0d29000607b7e65e0760f9503bfba1a9e2111c.ts"
+            }
         },
         {
             "type": "sync",
@@ -4330,7 +4354,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aircall/syncs/webhooks/5e3685267fef49bad46bc5fd881f6edd1cc9312c994020ee09b274805bff16a4.cjs",
+                "ts": "templates-zero/aircall/syncs/webhooks/5e3685267fef49bad46bc5fd881f6edd1cc9312c994020ee09b274805bff16a4.ts"
+            }
         }
     ],
     "onEventScripts": {

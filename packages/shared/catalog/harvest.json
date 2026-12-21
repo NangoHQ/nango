@@ -256,7 +256,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/harvest/syncs/users/c50ad2a686406037fda52b26c1956af87825bb6a011f100ecdffc6374d3a7b21.cjs",
+                "ts": "templates-zero/harvest/syncs/users/c50ad2a686406037fda52b26c1956af87825bb6a011f100ecdffc6374d3a7b21.ts"
+            }
         }
     ],
     "onEventScripts": {

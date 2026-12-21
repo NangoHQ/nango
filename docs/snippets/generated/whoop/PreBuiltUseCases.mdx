@@ -1,3 +1,22 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-body-measurements` | Make the connected user's body measurements available as a connection-scoped singleton record. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cycles` | Make the connected user's physiological cycles, evaluation state, strain, energy, heart rate and steps available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-recoveries` | Make the connected user's cycle recoveries available with readiness, calibration state and available health measurements. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sleeps` | Make the connected user's sleep activities and naps available with stage durations, sleep need and available evaluations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-profile` | Make the connected user's basic profile available as a singleton record keyed by WHOOP user ID. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workouts` | Make the connected user's workouts available with sport, strain, energy, heart rate, zone durations and available distance and altitude measurements. | [Sync](/guides/syncs/sync-functions) |
+| `get-activity-id-mapping` | Look up the current activity UUID corresponding to a legacy WHOOP activity ID. | [Tool](/guides/tools/customize-tools) |
+| `get-body-measurements` | Get the connected user's height, weight and WHOOP-calculated maximum heart rate. | [Tool](/guides/tools/customize-tools) |
+| `get-cycle` | Get a physiological cycle and its available strain, energy and heart-rate measurements. | [Tool](/guides/tools/customize-tools) |
+| `get-recovery` | Get the recovery associated with a physiological cycle and its available readiness and health measurements. | [Tool](/guides/tools/customize-tools) |
+| `get-sleep` | Get a sleep activity by its sleep ID, or retrieve the sleep associated with a known physiological cycle. | [Tool](/guides/tools/customize-tools) |
+| `get-user-profile` | Get the connected user's basic WHOOP profile, including name and email. | [Tool](/guides/tools/customize-tools) |
+| `get-workout` | Get a workout with its sport, interval and available strain, energy, distance, altitude and heart-rate-zone measurements. | [Tool](/guides/tools/customize-tools) |
+| `list-cycles` | List one page of the connected user's physiological cycles, newest start first, optionally restricted by time. | [Tool](/guides/tools/customize-tools) |
+| `list-recoveries` | List one page of the connected user's recoveries, newest related sleep first, with optional time bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-sleeps` | List one page of the connected user's sleep activities, including naps, with available sleep evaluations. | [Tool](/guides/tools/customize-tools) |
+| `list-workouts` | List one page of the connected user's workouts, newest start first, with optional time bounds and available evaluations. | [Tool](/guides/tools/customize-tools) |
+| `revoke-user-access` | Revoke the connected user's WHOOP access token and stop this OAuth client's configured webhooks for that user. | [Tool](/guides/tools/customize-tools) |

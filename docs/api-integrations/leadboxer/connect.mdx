@@ -1,0 +1,41 @@
+---
+title: 'LeadBoxer - How do I link my account?'
+sidebarTitle: 'LeadBoxer'
+---
+
+## Overview
+
+To authenticate with LeadBoxer, you need:
+
+1. **API Key** - A LeadBoxer API key that lets Nango call the LeadBoxer API on behalf of your account.
+
+This guide will show you how to get one.
+
+### Prerequisites
+
+- A LeadBoxer account. You can [sign up for free](https://signup.leadboxer.com).
+
+### Step 1: Create an API key
+
+1. Log in to the [LeadBoxer app](https://app.leadboxer.com) and go to [**Integrations** -> **Data** -> **API Key**](https://app.leadboxer.com/integrations-connectors/data/api-key).
+2. Click **Create Key**. Only account admins can create keys; other users can copy an existing key with the copy icon next to it instead.
+
+<img src="/api-integrations/leadboxer/api_keys_page.png" alt="API keys page in LeadBoxer with the Create Key button"/>
+
+3. Enter a **Key name** (for example, `nango`) and click **Create Key**.
+
+<img src="/api-integrations/leadboxer/create_key_dialog.png" alt="Create an API key dialog in LeadBoxer with a key name entered"/>
+
+4. Click **Copy** to copy your new API key, then click **Done**.
+
+<img src="/api-integrations/leadboxer/api_key_created.png" alt="New API key dialog in LeadBoxer with the Copy button"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with LeadBoxer.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/leadboxer/form.png" alt="LeadBoxer connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to LeadBoxer.

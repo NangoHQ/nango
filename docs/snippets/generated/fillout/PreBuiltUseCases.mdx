@@ -1,3 +1,14 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-forms` | Make accessible form definitions available as records, including questions, calculations, URL parameters, scheduling and payment fields, and quiz configuration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-submissions` | Make a selected form's submissions available as records, including answers and available calculated, payment, scheduling, quiz and login data. Configuration selects finished or unfinished submissions and whether preview responses are included. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-submissions` | Create up to ten submissions for the same form in one native request, with optional recorded specialty and timestamp data for each submission. | [Tool](/guides/tools/customize-tools) |
+| `create-submission` | Create one form submission from question answers and optional recorded URL, login, payment, scheduling and timestamp data. | [Tool](/guides/tools/customize-tools) |
+| `delete-submission` | Delete one submission from its form. The API does not document a restore operation or guarantee recoverability. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Remove an existing Fillout webhook registration so it no longer remains registered to receive submission notifications. | [Tool](/guides/tools/customize-tools) |
+| `get-form` | Get a form's name, questions, calculations, URL parameters, scheduling and payment fields, and quiz configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-submission` | Get one submission's answers and available calculations, payment, scheduling, quiz and login details, optionally with an edit link. | [Tool](/guides/tools/customize-tools) |
+| `list-forms` | List the forms accessible to the connection, including their public identifiers and names. | [Tool](/guides/tools/customize-tools) |
+| `list-submissions` | List one page of a form's submissions, optionally filtered by submission time, completion status, preview inclusion, and contained text. | [Tool](/guides/tools/customize-tools) |

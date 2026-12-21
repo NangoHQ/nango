@@ -4927,7 +4927,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/customer-payment-journals/768993cde972a3ff367f9ebd6d9f462a8debfd1a855b541ec241fa90f93864b2.cjs",
+                "ts": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/customer-payment-journals/768993cde972a3ff367f9ebd6d9f462a8debfd1a855b541ec241fa90f93864b2.ts"
+            }
         },
         {
             "type": "sync",
@@ -5018,7 +5022,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/customers/183647529606b88c85650d2d4df7a28e4ee494260baf3950305117696f06b08d.cjs",
+                "ts": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/customers/183647529606b88c85650d2d4df7a28e4ee494260baf3950305117696f06b08d.ts"
+            }
         },
         {
             "type": "sync",
@@ -5085,7 +5093,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/free-text-invoices/e04d1bc7d3bc231c85fb276b7450d78d028e7f6a55e57512b78cc5e4fbf68158.cjs",
+                "ts": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/free-text-invoices/e04d1bc7d3bc231c85fb276b7450d78d028e7f6a55e57512b78cc5e4fbf68158.ts"
+            }
         },
         {
             "type": "sync",
@@ -5155,7 +5167,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/ledger-journals/e3f285ecaa00b4846a705c9982ab72da055c5bdde4b25672a41e3bcb69ed9e17.cjs",
+                "ts": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/ledger-journals/e3f285ecaa00b4846a705c9982ab72da055c5bdde4b25672a41e3bcb69ed9e17.ts"
+            }
         },
         {
             "type": "sync",
@@ -5268,7 +5284,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/legal-entities/bffb83c73c67dd21bb878699fdd67de551ed7a29886ea8a737303f8e1131d8b1.cjs",
+                "ts": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/legal-entities/bffb83c73c67dd21bb878699fdd67de551ed7a29886ea8a737303f8e1131d8b1.ts"
+            }
         },
         {
             "type": "sync",
@@ -5408,7 +5428,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/main-accounts/83b88649bf72321902ad5871b8e524bce9be5b6fb4bccc4e94a660fa66a8e0a7.cjs",
+                "ts": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/main-accounts/83b88649bf72321902ad5871b8e524bce9be5b6fb4bccc4e94a660fa66a8e0a7.ts"
+            }
         },
         {
             "type": "sync",
@@ -5506,7 +5530,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/purchase-order-lines/4a7729746a39b6d08e0067978c79234079bda049cdc20420894e3a00df1401b8.cjs",
+                "ts": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/purchase-order-lines/4a7729746a39b6d08e0067978c79234079bda049cdc20420894e3a00df1401b8.ts"
+            }
         },
         {
             "type": "sync",
@@ -5657,7 +5685,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/purchase-orders/e367509804834f50280bced6a8f333a144032e4d9f40bcbf339c448f6d11c047.cjs",
+                "ts": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/purchase-orders/e367509804834f50280bced6a8f333a144032e4d9f40bcbf339c448f6d11c047.ts"
+            }
         },
         {
             "type": "sync",
@@ -5721,7 +5753,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/released-products/8557e948af8643661edcfebebaf5b74826194e1b6dc7e3ff246f64207cdd340a.cjs",
+                "ts": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/released-products/8557e948af8643661edcfebebaf5b74826194e1b6dc7e3ff246f64207cdd340a.ts"
+            }
         },
         {
             "type": "sync",
@@ -5831,7 +5867,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/sales-order-lines/09cc036c2275d11d3bdc5b174022975a6a5fc8a39141d695c15692ea27d6cdfd.cjs",
+                "ts": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/sales-order-lines/09cc036c2275d11d3bdc5b174022975a6a5fc8a39141d695c15692ea27d6cdfd.ts"
+            }
         },
         {
             "type": "sync",
@@ -5898,7 +5938,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/sales-orders/87bad10f7dbbc1b84f4b8953298f77bb1785e650e0f9536ac2c7ce7afa3c854b.cjs",
+                "ts": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/sales-orders/87bad10f7dbbc1b84f4b8953298f77bb1785e650e0f9536ac2c7ce7afa3c854b.ts"
+            }
         },
         {
             "type": "sync",
@@ -5986,7 +6030,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/sales-quotations/c0fb2893cb590e797c68c746c6afaa26b4576f38b7087806d4749e11d8b53470.cjs",
+                "ts": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/sales-quotations/c0fb2893cb590e797c68c746c6afaa26b4576f38b7087806d4749e11d8b53470.ts"
+            }
         },
         {
             "type": "sync",
@@ -6059,7 +6107,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/vendor-payment-journals/c50d892dcc117ec0e15e34a1a6c2dbe1a6886e60192188e2d83a45c2d604a115.cjs",
+                "ts": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/vendor-payment-journals/c50d892dcc117ec0e15e34a1a6c2dbe1a6886e60192188e2d83a45c2d604a115.ts"
+            }
         },
         {
             "type": "sync",
@@ -6135,7 +6187,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/vendors/59cad6308c53377733df88dc16af8b78add5ba23b9664eca805fb43b67bd8e70.cjs",
+                "ts": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/vendors/59cad6308c53377733df88dc16af8b78add5ba23b9664eca805fb43b67bd8e70.ts"
+            }
         },
         {
             "type": "sync",
@@ -6190,7 +6246,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/warehouses/f510a3fec4f1bd1b3505d06932642d49b50a022cb2e696ca05ca3e6bbb42a9fd.cjs",
+                "ts": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/warehouses/f510a3fec4f1bd1b3505d06932642d49b50a022cb2e696ca05ca3e6bbb42a9fd.ts"
+            }
         },
         {
             "type": "sync",
@@ -6367,7 +6427,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/workers/131223f6920b331b8e37945deab9da100d10ea4f01b08b818b7bbcd39a1935b7.cjs",
+                "ts": "templates-zero/microsoft-dynamics-365-finance-and-operations-cc/syncs/workers/131223f6920b331b8e37945deab9da100d10ea4f01b08b818b7bbcd39a1935b7.ts"
+            }
         }
     ],
     "onEventScripts": {

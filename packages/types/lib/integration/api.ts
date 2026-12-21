@@ -12,6 +12,7 @@ export type ApiPublicIntegration = Merge<
     ApiTimestamps
 > & {
     logo: string;
+    auth_mode: AuthModeType;
 } & ApiPublicIntegrationInclude;
 export interface ApiPublicIntegrationInclude {
     webhook_url?: string | null;

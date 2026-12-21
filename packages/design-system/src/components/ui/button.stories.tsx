@@ -12,7 +12,7 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const VARIANTS = ['primary', 'secondary', 'outline', 'outline-filled', 'ghost', 'danger-ghost', 'danger'] as const;
+const VARIANTS = ['primary', 'secondary', 'outline', 'outline-filled', 'outline-filled-selected', 'ghost', 'danger-ghost', 'danger'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 
 type Variant = (typeof VARIANTS)[number];

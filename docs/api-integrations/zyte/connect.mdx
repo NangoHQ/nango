@@ -1,0 +1,41 @@
+---
+title: 'Zyte API - How do I link my account?'
+sidebarTitle: 'Zyte API'
+---
+
+## Overview
+
+To authenticate with Zyte API, you need:
+
+1. **Zyte API key** — a key from the **API Access** page of your Zyte dashboard.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A Zyte account. On [sign up](https://app.zyte.com/account/signup/zyteapi), you receive $5 free credit for your first billing month.
+
+### Step 1: Create your Zyte API key
+
+1. Log in to your Zyte dashboard at [app.zyte.com](https://app.zyte.com).
+2. In the left sidebar, open the **Zyte API** dropdown and click **API Access**.
+
+<img src="/api-integrations/zyte/zyte_api_menu_api_access.png" alt="Zyte dashboard sidebar with the Zyte API dropdown open and API Access highlighted" />
+
+3. Click **Create new API key**, enter a name for the key (for example, `nango`) and click **Create**.
+
+<img src="/api-integrations/zyte/create_api_key_dialog.png" alt="Zyte Create new API Key dialog with a name entered and the Create button" />
+
+4. Click **Copy** to copy the new Zyte API key. Zyte shows it only once, so store it securely or click **Download .TXT**. You can also copy an existing key from the **API key** column of the **API Access** table.
+
+<img src="/api-integrations/zyte/api_key_created.png" alt="Zyte dialog confirming the new API key was created, with the Copy and Download .TXT buttons" />
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Zyte API.
+2. In **Zyte API key**, paste the key from Step 1. Zyte API takes no password, so there is no password field.
+3. Submit the form. Nango checks that Zyte accepts the key before saving the connection.
+
+<img src="/api-integrations/zyte/form.png" alt="Zyte API Connect UI form with the Zyte API key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Zyte API.

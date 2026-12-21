@@ -1,3 +1,69 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-comments` | Visible conversation comments with text, authors, mentions, attached-file metadata and associated task context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contact-books` | Accessible contact books with ownership, sharing and import status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contact-groups` | Contact groups and contact organizations from accessible contact books, retaining their kind and containing book. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversations` | Visible conversation metadata, current identities, routing, user mailbox state and activity. | [Sync](/guides/syncs/sync-functions) |
+| `sync-drafts` | Visible draft message summaries, recipients, author references and attachment metadata associated with conversations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-messages` | Visible non-draft messages with body content, addressing, timestamps, conversation references and attachment links, subject to Missive redaction. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organizations` | Make organizations the connected user belongs to available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-posts` | Visible integration posts in conversations, retaining plain text, Markdown, notification display content and heterogeneous attachment blocks. | [Sync](/guides/syncs/sync-functions) |
+| `sync-responses` | Make reusable responses available with HTML content, recipients, ownership, sharing and attachment references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shared-labels` | Make accessible shared labels available with hierarchy, organization, visibility and conversation-sharing rules. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make accessible tasks and tasked conversations available with lifecycle, assignment, parent and due/activity instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Make accessible teams available with organization, membership, routing policies and local weekly business hours. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make users in the connected user's organizations available as directory records. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-contacts` | Create up to 20 contacts in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-responses` | Create up to 20 reusable responses in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-shared-labels` | Create up to 20 shared labels in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-teams` | Create up to 20 teams in one native request with membership and administration settings. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-responses` | Delete up to 20 reusable responses in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-messages` | Get full content and attachment links for up to 20 known message IDs in a native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-contacts` | Partially update up to 20 contacts in a native request; supplied info and membership arrays replace existing collections. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-conversations` | Partially update up to 20 conversations in one native request without creating posts. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-responses` | Partially update up to 20 reusable responses in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-shared-labels` | Partially update up to 20 shared labels, including administrative visibility and sharing settings. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-teams` | Partially update up to 20 teams in one native request, requiring admin/owner authority. | [Tool](/guides/tools/customize-tools) |
+| `create-analytics-report` | Request generation of an analytics report for an organization and reporting period. Productive or Business is required; filtering requires Business. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact in a book with profile fields, typed information and group memberships. | [Tool](/guides/tools/customize-tools) |
+| `create-draft` | Compose a draft in a new or existing conversation, optionally scheduling future sending or conditional follow-up. | [Tool](/guides/tools/customize-tools) |
+| `create-incoming-message` | Create an incoming message in a configured custom channel, optionally associating it with an existing conversation. This does not send an email to recipients. | [Tool](/guides/tools/customize-tools) |
+| `create-post` | Create a visible post in a new or existing conversation, optionally changing closure, team, inbox placement, assignments, labels, access and presentation. | [Tool](/guides/tools/customize-tools) |
+| `create-response` | Create one personal or organization reusable response, with preset recipients, files and inline images. Does not send a message. | [Tool](/guides/tools/customize-tools) |
+| `create-shared-label` | Create a shared label with optional parent, color, visibility and automatic conversation sharing. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a standalone task, task an existing conversation, or create a conversation subtask with assignments and optional due instant. | [Tool](/guides/tools/customize-tools) |
+| `create-team` | Create a team with membership, routing settings and optional business hours. Requires organization admin or owner authority. | [Tool](/guides/tools/customize-tools) |
+| `delete-draft` | Remove a draft entry from its conversation; no recovery guarantee is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-post` | Delete one post from its conversation. Shared conversations require organization admin/owner authority. | [Tool](/guides/tools/customize-tools) |
+| `delete-response` | Delete one reusable response, subject to organization restrictions and external-template immutability. | [Tool](/guides/tools/customize-tools) |
+| `get-analytics-report` | Retrieve JSON analytics data for a previously requested report. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a contact's profile, contact information and group memberships by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation` | Get a conversation by ID, resolving a merged old ID to the current conversation. | [Tool](/guides/tools/customize-tools) |
+| `get-message` | Get a message's body, addressing headers, attachment links and containing conversation ID. | [Tool](/guides/tools/customize-tools) |
+| `get-response` | Get one reusable response's content, recipients, attachments, ownership and sharing. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get one task or tasked conversation with full assignee and team details. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-books` | List one page of contact books accessible to the connected user, including sharing and import status. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-groups` | List one page of groups or contact organizations within a contact book. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of contacts in a book, optionally matching text or modified after an instant. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-comments` | List one newest-first page of internal comments, mentions and attached-file metadata in a conversation. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-drafts` | List one newest-first page of draft message summaries in a conversation. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-messages` | List one newest-first page of non-draft message summaries and attachments in a conversation. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-posts` | List one newest-first page of integration posts and their formatted blocks or files. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | List one activity-ordered page of visible conversations in selected mailboxes, labels or teams, optionally filtered by contact. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List one page of organizations the connected user belongs to. | [Tool](/guides/tools/customize-tools) |
+| `list-responses` | List one page of reusable responses with content, recipients, ownership, sharing, and attachments. | [Tool](/guides/tools/customize-tools) |
+| `list-shared-labels` | List one page of accessible shared labels with hierarchy, visibility and automatic conversation-sharing settings. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List one page of accessible tasks and tasked conversations with assignment, lifecycle, parent and due-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List one page of accessible teams with membership, routing policies and local business hours. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of users in the connected user's organizations. | [Tool](/guides/tools/customize-tools) |
+| `merge-conversations` | Combine a source conversation's messages, comments and entries into another conversation, optionally replacing its subject. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-conversation` | Immediately send a contextual reply in an existing conversation, deriving email threading subject and headers from its latest message. | [Tool](/guides/tools/customize-tools) |
+| `search-messages` | Find up to the latest ten messages matching an email Message-ID header. | [Tool](/guides/tools/customize-tools) |
+| `send-message` | Immediately send a new outgoing message using an accessible Missive email alias or supported messaging account. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially update a contact. Supplied information and membership arrays replace those entire collections. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation` | Partially update a conversation's subject, color, assignment, labels, access or team routing without creating a post; optionally close or reopen it. | [Tool](/guides/tools/customize-tools) |
+| `update-response` | Partially update one reusable response. Supplying attachments replaces its complete attachment collection; external-integration templates are immutable. | [Tool](/guides/tools/customize-tools) |
+| `update-shared-label` | Partially update a shared label. Sharing and visibility changes require admin/owner authority; basic users may edit name, color and parent. | [Tool](/guides/tools/customize-tools) |
+| `update-team` | Partially update team membership, local business hours and routing settings. Requires admin/owner authority. | [Tool](/guides/tools/customize-tools) |

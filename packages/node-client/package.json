@@ -1,6 +1,6 @@
 {
     "name": "@nangohq/node",
-    "version": "0.72.6",
+    "version": "0.72.10",
     "description": "Nango's Node client.",
     "type": "module",
     "main": "dist/index.js",
@@ -27,8 +27,8 @@
     },
     "license": "Elastic-2.0",
     "dependencies": {
-        "@nangohq/types": "0.72.6",
-        "axios": "1.20.0"
+        "@nangohq/types": "0.72.10",
+        "axios": "1.22.0"
     },
     "engines": {
         "node": ">=20.0"

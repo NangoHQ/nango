@@ -1,3 +1,79 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-api-apps` | Replicated inventory of accessible API apps, including ownership, allowed domains, and approval state. OAuth secrets are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `sync-bulk-send-jobs` | Replicated summaries of accessible bulk send jobs, preserving queued request totals and creator ownership. | [Sync](/guides/syncs/sync-functions) |
+| `sync-fax-lines` | Make the connected account's fax lines available as records, including associated account identities, access-relevant status, and account-level fax usage. Optional configuration selects another authorized account or includes team members' lines. | [Sync](/guides/syncs/sync-functions) |
+| `sync-faxes` | Replicated fax records with metadata, document references, and recipient transmission states; binary document content is not included. | [Sync](/guides/syncs/sync-functions) |
+| `sync-signature-requests` | A replicated collection of accessible signature requests with titles, application metadata, expiration, and per-signer progress. Includes sent and received requests rather than CC-only requests. | [Sync](/guides/syncs/sync-functions) |
+| `sync-team-members` | Make available active account memberships and roles for the connected account's team and accessible subteams. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Make available the connected account's team and accessible subteams as team identity and hierarchy records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-templates` | Make accessible reusable templates available with their identity, default message, access flags, signer roles, CC roles, metadata, and document field names. | [Sync](/guides/syncs/sync-functions) |
+| `add-team-member` | Invite a user to the current or specified team. A user without a Dropbox Sign account may have one created. | [Tool](/guides/tools/customize-tools) |
+| `add-template-user` | Give a team account access to a template, with control over the sharing notification email. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-fax-line` | Grant an existing user access to a fax line, identifying the user by account ID or email address. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-embedded-signature-requests-with-templates` | Queue up to 250 single-role template-based requests for embedded iframe signing in one native job. Requires Standard plan or higher. | [Tool](/guides/tools/customize-tools) |
+| `batch-send-signature-requests-with-templates` | Queue up to 250 template-based hosted signature requests in one native bulk-send job. Requires Standard plan or higher and single-role templates. | [Tool](/guides/tools/customize-tools) |
+| `cancel-signature-request` | Queue irreversible cancellation of an incomplete request so signers can no longer sign once cancellation completes. Must be the sender or own the sending API app. | [Tool](/guides/tools/customize-tools) |
+| `copy-template-with-files` | Create another template by overlaying an existing template's fields onto new documents, leaving the original intact. Consumes template quota and may prepare asynchronously. | [Tool](/guides/tools/customize-tools) |
+| `create-account` | Create a Dropbox Sign account for an email address, optionally with OAuth app authorization. | [Tool](/guides/tools/customize-tools) |
+| `create-api-app` | Create an API app with embedded-signing domains, optional OAuth configuration, and branding. Event callback registration is not exposed. | [Tool](/guides/tools/customize-tools) |
+| `create-embedded-signature-request` | Create a request for signing inside an embedded iframe, using document URLs or ordered templates. | [Tool](/guides/tools/customize-tools) |
+| `create-embedded-template-draft` | Create a draft template and return an expiring editor link for a person to finish its setup in an embedded workflow. | [Tool](/guides/tools/customize-tools) |
+| `create-embedded-unclaimed-draft` | Create a document-based draft to be claimed in an embedded iframe, with a designated requester and controls over editor and eventual sending behavior. | [Tool](/guides/tools/customize-tools) |
+| `create-embedded-unclaimed-draft-with-templates` | Create a claimable embedded draft from ordered reusable templates, assigning signer and CC roles and merge values, with optional appended documents. | [Tool](/guides/tools/customize-tools) |
+| `create-fax-line` | Purchase a new fax line in a selected country and area code, optionally assigning it to a specified account. This changes the fax subscription and may incur charges. | [Tool](/guides/tools/customize-tools) |
+| `create-oauth-credentials` | Exchange a user-authorized callback code for OAuth credentials for the connection's configured application. This specialized backend authorization task returns sensitive credentials; it does not replace or renew the current connection. | [Tool](/guides/tools/customize-tools) |
+| `create-reports` | Request generation of one or more report types for an inclusive calendar-date range. The provider emails a CSV download link for each requested type when ready; this tool returns the request acknowledgment, not generated CSV files. | [Tool](/guides/tools/customize-tools) |
+| `create-team` | Create a new team and make the connected account a member. The account must not already belong to a team. | [Tool](/guides/tools/customize-tools) |
+| `create-template` | Submit creation of a reusable template with signer roles and positioned fields. The returned ID acknowledges creation submission; document processing may still be pending. | [Tool](/guides/tools/customize-tools) |
+| `create-unclaimed-draft` | Create a claimable document or signature-request draft and return its single-claim URL for use on Dropbox Sign. | [Tool](/guides/tools/customize-tools) |
+| `create-unclaimed-draft-for-resend` | Create a new embedded signature-request draft from an existing embedded request so a person can edit it before sending again. This does not immediately resend to recipients. | [Tool](/guides/tools/customize-tools) |
+| `delete-api-app` | Delete an API app owned by the connected account. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-fax` | Delete a fax from the system. This is not a recall of a document already delivered to a recipient. | [Tool](/guides/tools/customize-tools) |
+| `delete-fax-line` | Delete the specified fax line from the subscription. The provider does not document restoration or recovery of the same number. | [Tool](/guides/tools/customize-tools) |
+| `delete-team` | Delete the connected account's team, which must have no other members. No restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-template` | Completely delete a template from the account. No restore mechanism is documented. | [Tool](/guides/tools/customize-tools) |
+| `download-fax-files` | Download the exact binary document response associated with a fax. | [Tool](/guides/tools/customize-tools) |
+| `download-signature-request-files` | Download the current documents for a signature request as a merged PDF or ZIP of individual documents, preserving exact file bytes. | [Tool](/guides/tools/customize-tools) |
+| `download-template-files` | Obtain current template documents as a merged PDF or ZIP content, a PDF data URI, or an expiring PDF link. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Look up an account by ID or email and return its settings, membership, usage, and quotas. | [Tool](/guides/tools/customize-tools) |
+| `get-account-existence` | Check whether a Dropbox Sign account exists for an email address. This does not verify ownership of the mailbox. | [Tool](/guides/tools/customize-tools) |
+| `get-api-app` | Get an API app's domains, owner, approval state, OAuth configuration, and signer-page appearance. | [Tool](/guides/tools/customize-tools) |
+| `get-bulk-send-job` | Get an accessible bulk send job's identity, creation time, queued request count, and ownership flag. | [Tool](/guides/tools/customize-tools) |
+| `get-current-team` | Get the connected account's team, its members, and outstanding invitations. | [Tool](/guides/tools/customize-tools) |
+| `get-detected-document-fields` | Analyze a PDF for form annotations or Dropbox Sign text tags and return detected field geometry, groups, and diagnostic information. | [Tool](/guides/tools/customize-tools) |
+| `get-embedded-sign-url` | Get an expiring embedded signing URL for a particular signer's signature identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-embedded-template-edit-url` | Prepare an expiring embedded editor URL for an embedded-created template, optionally changing its CC and merge-field configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-fax` | Get fax metadata, document references, and recipient transmission states. | [Tool](/guides/tools/customize-tools) |
+| `get-fax-line` | Get a fax line's number, associated accounts, and creation and update times. | [Tool](/guides/tools/customize-tools) |
+| `get-signature-request` | Get a signature request's documents, recipients, signing progress, merge fields, and submitted form data. | [Tool](/guides/tools/customize-tools) |
+| `get-signature-request-download-link` | Get an expiring link to the request's current merged PDF, choosing browser download or inline viewing. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Get a team's identifier, name, parent, and membership and subteam counts. | [Tool](/guides/tools/customize-tools) |
+| `get-template` | Get a template's reusable signing roles, field definitions, document layout, access accounts, and usability flags. | [Tool](/guides/tools/customize-tools) |
+| `list-api-apps` | List one page of accessible API apps, including teammate apps visible through team roles. | [Tool](/guides/tools/customize-tools) |
+| `list-available-fax-line-area-codes` | List available area codes for a new fax line in a country, optionally narrowed by state, province, or city. | [Tool](/guides/tools/customize-tools) |
+| `list-bulk-send-job-signature-requests` | List one page of signature request status records belonging to a known bulk send job. | [Tool](/guides/tools/customize-tools) |
+| `list-bulk-send-jobs` | List one page of accessible bulk send job summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-fax-lines` | List one page of fax lines for the connected account or a selected account, optionally including team members' lines. | [Tool](/guides/tools/customize-tools) |
+| `list-faxes` | List one page of faxes with titles, sender information, and transmission status summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-signature-requests` | List one page of accessible signature requests, optionally filtered by search terms and scoped to a team member or all team members. Includes sent and received requests, not requests only CCed to the account. | [Tool](/guides/tools/customize-tools) |
+| `list-subteams` | Return one page of immediate subteams belonging to a parent team. | [Tool](/guides/tools/customize-tools) |
+| `list-team-members` | Return one page of a team's member accounts and roles. | [Tool](/guides/tools/customize-tools) |
+| `list-templates` | Return one page of accessible templates, optionally filtered by account and provider search expression. | [Tool](/guides/tools/customize-tools) |
+| `move-team-member` | Remove a member from the current team and request their placement in a new team, optionally assigning a destination role and Enterprise ownership-transfer recipient. | [Tool](/guides/tools/customize-tools) |
+| `remove-signature-request-access` | Irreversibly remove the connected account's access to a fully executed signature request, without removing other parties' access. | [Tool](/guides/tools/customize-tools) |
+| `remove-team-member` | Remove an account or expire its invitation to the current team. Enterprise accounts can request transfer of its documents, templates, and API apps to another team member. | [Tool](/guides/tools/customize-tools) |
+| `remove-template-user` | Remove one account's access to a template without deleting the template or account. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-fax-line` | Revoke an identified user's access to a fax line without deleting the line or the user's account. | [Tool](/guides/tools/customize-tools) |
+| `send-fax` | Submit documents as a new fax to one phone number or email recipient, optionally including cover-page information. | [Tool](/guides/tools/customize-tools) |
+| `send-held-signature-request` | Release a signature request held after an unclaimed draft was claimed and prepared, initiating requests to all signers. | [Tool](/guides/tools/customize-tools) |
+| `send-signature-request` | Create and send a hosted signature request using documents or existing templates, with recipients, prefilled fields and signing controls. | [Tool](/guides/tools/customize-tools) |
+| `send-signature-request-reminder` | Send an email reminding a specific hosted-request signer to sign, subject to the provider's one-hour reminder restriction. | [Tool](/guides/tools/customize-tools) |
+| `update-account` | Change the locale of an account without changing its callback URL or other settings. | [Tool](/guides/tools/customize-tools) |
+| `update-api-app` | Partially update an owned API app's domains, OAuth configuration, embedded signing options, logo, or branding, without changing its event callback. | [Tool](/guides/tools/customize-tools) |
+| `update-signature-request-documents` | Submit replacement documents or templates and a complete signer configuration for an existing request. Hosted revisions resend the request; embedded revisions prepare it for iframe signing. Revisions consume signature-request quota. | [Tool](/guides/tools/customize-tools) |
+| `update-signature-request-expiration` | Change the unsigned-signature expiration instant without requesting a signer-name or email change. | [Tool](/guides/tools/customize-tools) |
+| `update-signature-request-signer` | Partially correct a signer's name and/or email on an existing signature request. Changing email generates a new signature ID. Requests with an appended signature page cannot be corrected this way. | [Tool](/guides/tools/customize-tools) |
+| `update-team` | Update the current team's name without changing membership. | [Tool](/guides/tools/customize-tools) |

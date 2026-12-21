@@ -1,0 +1,56 @@
+---
+title: 'Zephyr - How do I link my account?'
+sidebarTitle: 'Zephyr'
+---
+
+## Overview
+
+To authenticate with Zephyr, you need:
+
+1. **Region** - The Zephyr API host for your data residency region.
+2. **API Access Token** - A Zephyr API access token created in Jira.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A Jira Cloud site with the Zephyr app installed. You can start a free trial from the [Atlassian Marketplace](https://marketplace.atlassian.com/apps/1213259/zephyr-test-management-and-automation-for-jira?tab=overview).
+
+### Step 1: Find your region
+
+The Zephyr API has one host per data residency region:
+
+- US: `api.zephyrscale.smartbear.com`
+- EU (eu-west-1): `eu.api.zephyrscale.smartbear.com`
+- AU (ap-southeast-1): `au.api.zephyrscale.smartbear.com`
+- DE (eu-central-1): `de.api.zephyrscale.smartbear.com`
+
+Select the host for the region where your Zephyr data is stored. If you don't know it, ask your Jira site administrator. See the [Zephyr Cloud API](https://support.smartbear.com/zephyr-scale-cloud/api-docs/) reference for the list of hosts.
+
+### Step 2: Create an API access token
+
+1. In Jira, click the **Settings** (gear) icon in the top bar and select **General settings** under **Personal Jira settings**.
+
+<img src="/api-integrations/zephyr/jira_settings_menu.png" alt="Jira Settings menu with General settings under Personal Jira settings highlighted"/>
+
+2. In the **Personal settings** sidebar, under **Apps**, select **Zephyr API Access Tokens**.
+
+<img src="/api-integrations/zephyr/zephyr_api_tokens_nav.png" alt="Jira Personal settings sidebar with Zephyr API Access Tokens under Apps"/>
+
+3. Click **Create access token**.
+
+<img src="/api-integrations/zephyr/create_access_token.png" alt="Zephyr API Access Tokens page with the Create access token button"/>
+
+4. In the pop-up, click **Copy** to copy the access token. It is shown only once, so store it right away.
+
+<img src="/api-integrations/zephyr/access_token_created.png" alt="Access token successfully created pop-up in Jira with the Copy button"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Zephyr.
+2. Select your **Region** and enter your **API Access Token** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/zephyr/form.png" alt="Zephyr connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Zephyr.

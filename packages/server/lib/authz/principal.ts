@@ -9,7 +9,10 @@ function rbacApplies(locals: { plan?: { has_rbac: boolean } | null }): boolean {
     if (!flags.hasAuthRoles) {
         return false;
     }
-    return !flagHasPlan || Boolean(locals.plan?.has_rbac);
+    if (!flagHasPlan) {
+        return flags.hasPaidFeaturesWithoutPlan;
+    }
+    return Boolean(locals.plan?.has_rbac);
 }
 
 /**

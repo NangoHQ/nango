@@ -41,6 +41,7 @@ export const listApiKeys = asyncWrapperWithEnvironment<ListApiKeys>(async (req, 
             scopes: (key.scopes ?? []) as ApiKeyScope[],
             secret,
             last_used_at: key.last_used_at ? key.last_used_at.toISOString() : null,
+            expires_at: key.expires_at ? key.expires_at.toISOString() : null,
             created_at: key.created_at.toISOString(),
             updated_at: key.updated_at.toISOString()
         };

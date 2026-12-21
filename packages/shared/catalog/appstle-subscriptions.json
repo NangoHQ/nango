@@ -113,7 +113,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/appstle-subscriptions/syncs/sync-activity-logs/2d0550044b8e38d4faa4e83ac2c594efc97f2ed23a4e22d016a8f45e76a2c79a.cjs",
+                "ts": "templates-zero/appstle-subscriptions/syncs/sync-activity-logs/2d0550044b8e38d4faa4e83ac2c594efc97f2ed23a4e22d016a8f45e76a2c79a.ts"
+            }
         },
         {
             "type": "sync",
@@ -253,7 +257,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/appstle-subscriptions/syncs/sync-billing-attempts/09e1191c3fed6e6e6264aa775855f00734fe4c6954e9e964a9062c8db960f707.cjs",
+                "ts": "templates-zero/appstle-subscriptions/syncs/sync-billing-attempts/09e1191c3fed6e6e6264aa775855f00734fe4c6954e9e964a9062c8db960f707.ts"
+            }
         },
         {
             "type": "sync",
@@ -435,7 +443,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/appstle-subscriptions/syncs/sync-customer-retention-activities/02e8bdc321d7981f877340d52e60b6ce5da2b12d271014944aba7b4164201082.cjs",
+                "ts": "templates-zero/appstle-subscriptions/syncs/sync-customer-retention-activities/02e8bdc321d7981f877340d52e60b6ce5da2b12d271014944aba7b4164201082.ts"
+            }
         },
         {
             "type": "sync",
@@ -536,7 +548,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/appstle-subscriptions/syncs/sync-customers/c60030c9d6136e4a9f05deb37b66f079752b6b9fc64b000d2c3c903ebd52e2f5.cjs",
+                "ts": "templates-zero/appstle-subscriptions/syncs/sync-customers/c60030c9d6136e4a9f05deb37b66f079752b6b9fc64b000d2c3c903ebd52e2f5.ts"
+            }
         },
         {
             "type": "sync",
@@ -759,7 +775,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/appstle-subscriptions/syncs/sync-product-swaps/03f345d585cdf761d18f75111565e9100303e645baf7415a6b91822b43ba1b37.cjs",
+                "ts": "templates-zero/appstle-subscriptions/syncs/sync-product-swaps/03f345d585cdf761d18f75111565e9100303e645baf7415a6b91822b43ba1b37.ts"
+            }
         },
         {
             "type": "sync",
@@ -809,7 +829,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/appstle-subscriptions/syncs/sync-quick-checkout-links/b5640cbaada0619ea29200a386eb8d1b8b0230e3a166981b744b9ef293321e83.cjs",
+                "ts": "templates-zero/appstle-subscriptions/syncs/sync-quick-checkout-links/b5640cbaada0619ea29200a386eb8d1b8b0230e3a166981b744b9ef293321e83.ts"
+            }
         },
         {
             "type": "sync",
@@ -892,7 +916,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/appstle-subscriptions/syncs/sync-selling-plans/59aecec665406ee4f9ba99475eeadcf1266f06495b9fa9940007ef8d200db7c7.cjs",
+                "ts": "templates-zero/appstle-subscriptions/syncs/sync-selling-plans/59aecec665406ee4f9ba99475eeadcf1266f06495b9fa9940007ef8d200db7c7.ts"
+            }
         },
         {
             "type": "sync",
@@ -959,7 +987,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/appstle-subscriptions/syncs/sync-subscription-groups/5afd923e6c5ec3b7259ffd75a96307b5385a1b943262290d1d2aef379dd9616c.cjs",
+                "ts": "templates-zero/appstle-subscriptions/syncs/sync-subscription-groups/5afd923e6c5ec3b7259ffd75a96307b5385a1b943262290d1d2aef379dd9616c.ts"
+            }
         },
         {
             "type": "sync",
@@ -1044,7 +1076,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/appstle-subscriptions/syncs/sync-subscription-order-one-time-products/868c25d54c90136543ad4114b35e9544cc0e43796e46fa080448d753cd5b8376.cjs",
+                "ts": "templates-zero/appstle-subscriptions/syncs/sync-subscription-order-one-time-products/868c25d54c90136543ad4114b35e9544cc0e43796e46fa080448d753cd5b8376.ts"
+            }
         },
         {
             "type": "sync",
@@ -1317,7 +1353,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/appstle-subscriptions/syncs/sync-subscriptions/e772ee72a2b907ddd3df632da1e1a70072c42d1b00b870e3ada1e7ec73e20402.cjs",
+                "ts": "templates-zero/appstle-subscriptions/syncs/sync-subscriptions/e772ee72a2b907ddd3df632da1e1a70072c42d1b00b870e3ada1e7ec73e20402.ts"
+            }
         }
     ],
     "onEventScripts": {

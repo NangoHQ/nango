@@ -140,7 +140,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/payfit/syncs/sync-absences/c0066223e5123204de831332db5612e723b8a96acf4fc0ce583b8a74ec70944e.cjs",
+                "ts": "templates-zero/payfit/syncs/sync-absences/c0066223e5123204de831332db5612e723b8a96acf4fc0ce583b8a74ec70944e.ts"
+            }
         },
         {
             "type": "sync",
@@ -229,7 +233,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/payfit/syncs/sync-auto-enrolment-documents/4e790f6354f22f3def463ad79d120e9cc97fbe5aece485196e030a111f67b4a9.cjs",
+                "ts": "templates-zero/payfit/syncs/sync-auto-enrolment-documents/4e790f6354f22f3def463ad79d120e9cc97fbe5aece485196e030a111f67b4a9.ts"
+            }
         },
         {
             "type": "sync",
@@ -575,7 +583,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/payfit/syncs/sync-collaborators/e62f3edc998de5ee6effa3397364507a596182a974d9fd3bd520d7c242b349a3.cjs",
+                "ts": "templates-zero/payfit/syncs/sync-collaborators/e62f3edc998de5ee6effa3397364507a596182a974d9fd3bd520d7c242b349a3.ts"
+            }
         },
         {
             "type": "sync",
@@ -672,7 +684,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/payfit/syncs/sync-companies/243773ffd5a3511eee5e5143e0777ba5804eaea2a5ef169a22d7d43c5da51595.cjs",
+                "ts": "templates-zero/payfit/syncs/sync-companies/243773ffd5a3511eee5e5143e0777ba5804eaea2a5ef169a22d7d43c5da51595.ts"
+            }
         },
         {
             "type": "sync",
@@ -785,7 +801,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/payfit/syncs/sync-contract-worked-time/cb7638f72ce5b06bf2cda6766c69e7ca45693bc04db5a7c780d732f487081e74.cjs",
+                "ts": "templates-zero/payfit/syncs/sync-contract-worked-time/cb7638f72ce5b06bf2cda6766c69e7ca45693bc04db5a7c780d732f487081e74.ts"
+            }
         },
         {
             "type": "sync",
@@ -1017,7 +1037,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/payfit/syncs/sync-contracts/b6961e71b443e72849904b6e2423eaf4feb78e61709c97aa3660f026192ff8f0.cjs",
+                "ts": "templates-zero/payfit/syncs/sync-contracts/b6961e71b443e72849904b6e2423eaf4feb78e61709c97aa3660f026192ff8f0.ts"
+            }
         },
         {
             "type": "sync",
@@ -1164,7 +1188,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/payfit/syncs/sync-health-insurance-contracts/378ce596fb5423ba3158e97c5ce9adf3aa4f89cbdd699bf134fbc44002c01436.cjs",
+                "ts": "templates-zero/payfit/syncs/sync-health-insurance-contracts/378ce596fb5423ba3158e97c5ce9adf3aa4f89cbdd699bf134fbc44002c01436.ts"
+            }
         },
         {
             "type": "sync",
@@ -1263,7 +1291,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/payfit/syncs/sync-income-tax-documents/a5f6a3c266305e50e0997647e40855753349bd579291e4a7b44acec3a5bfe29a.cjs",
+                "ts": "templates-zero/payfit/syncs/sync-income-tax-documents/a5f6a3c266305e50e0997647e40855753349bd579291e4a7b44acec3a5bfe29a.ts"
+            }
         },
         {
             "type": "sync",
@@ -1353,7 +1385,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/payfit/syncs/sync-payslips/ab420c3ab65b510587cfd1521ee0dbd3872f01efef669ac46322971cf87d5ac0.cjs",
+                "ts": "templates-zero/payfit/syncs/sync-payslips/ab420c3ab65b510587cfd1521ee0dbd3872f01efef669ac46322971cf87d5ac0.ts"
+            }
         },
         {
             "type": "sync",
@@ -1485,7 +1521,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/payfit/syncs/sync-provident-fund-contracts/c746a31b99b913addf3a89d31f5139fe6134d60428b10366a889ab2483641ac0.cjs",
+                "ts": "templates-zero/payfit/syncs/sync-provident-fund-contracts/c746a31b99b913addf3a89d31f5139fe6134d60428b10366a889ab2483641ac0.ts"
+            }
         }
     ],
     "onEventScripts": {

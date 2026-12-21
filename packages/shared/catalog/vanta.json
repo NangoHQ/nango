@@ -56,7 +56,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-active-users/d0c7778c6683693cc924e714654e81ed957642c0ab58b5a4b93a1f5068360a06.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-active-users/d0c7778c6683693cc924e714654e81ed957642c0ab58b5a4b93a1f5068360a06.ts"
+            }
         },
         {
             "type": "sync",
@@ -161,7 +165,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-background-checks/145980297ab999ed717b3be9c0ee0eae5de5780e19d7920b22bf6278b7c50eac.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-background-checks/145980297ab999ed717b3be9c0ee0eae5de5780e19d7920b22bf6278b7c50eac.ts"
+            }
         },
         {
             "type": "sync",
@@ -388,7 +396,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-controls/f312548a851988ab5146144d9bc4e5a8892962e4a7aa1e1151feaff41c8b5d70.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-controls/f312548a851988ab5146144d9bc4e5a8892962e4a7aa1e1151feaff41c8b5d70.ts"
+            }
         },
         {
             "type": "sync",
@@ -460,7 +472,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-custom-resources/e82dc44df6b8629832f3ddb376bac586294bc5e07c9ddcca1d09a1120857c74d.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-custom-resources/e82dc44df6b8629832f3ddb376bac586294bc5e07c9ddcca1d09a1120857c74d.ts"
+            }
         },
         {
             "type": "sync",
@@ -671,7 +687,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-documents/3f58ee71fac92344a8a87e88fc5bc6ecdf9fcd7dd1f599ead7ca183a1753433c.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-documents/3f58ee71fac92344a8a87e88fc5bc6ecdf9fcd7dd1f599ead7ca183a1753433c.ts"
+            }
         },
         {
             "type": "sync",
@@ -809,7 +829,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-frameworks/40629db48dc44f4378e1970ee407b7f88cf3ed3e336d1062c08d54495e9dc369.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-frameworks/40629db48dc44f4378e1970ee407b7f88cf3ed3e336d1062c08d54495e9dc369.ts"
+            }
         },
         {
             "type": "sync",
@@ -914,7 +938,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-groups/89ad5714813f2f3869a9a6548366cc26c255591a9d8362d1a615fc58752b0f71.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-groups/89ad5714813f2f3869a9a6548366cc26c255591a9d8362d1a615fc58752b0f71.ts"
+            }
         },
         {
             "type": "sync",
@@ -1150,7 +1178,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-integration-resources/f7211bdaa1367ad97b3549e08da90337622e7fdc22cf41be16fb189ad8596395.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-integration-resources/f7211bdaa1367ad97b3549e08da90337622e7fdc22cf41be16fb189ad8596395.ts"
+            }
         },
         {
             "type": "sync",
@@ -1237,7 +1269,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-integrations/a4e9f6a951547bcc059937a60de2a51915dba12333558922206a251791d59d7a.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-integrations/a4e9f6a951547bcc059937a60de2a51915dba12333558922206a251791d59d7a.ts"
+            }
         },
         {
             "type": "sync",
@@ -1595,7 +1631,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-issues/1e6d292e340fb39978887069ddb1c7dac78dce713a26a523a156726e899e6b9e.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-issues/1e6d292e340fb39978887069ddb1c7dac78dce713a26a523a156726e899e6b9e.ts"
+            }
         },
         {
             "type": "sync",
@@ -1959,7 +1999,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-macos-user-computers/5d48f9087b5b3cf065b5988947be2afa403b792b936c32d7fb08c74f30020122.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-macos-user-computers/5d48f9087b5b3cf065b5988947be2afa403b792b936c32d7fb08c74f30020122.ts"
+            }
         },
         {
             "type": "sync",
@@ -2146,7 +2190,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-monitored-computers/10534735953526e1b05009a78d27c0091b018c85cbb94203bac6923c4e93282f.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-monitored-computers/10534735953526e1b05009a78d27c0091b018c85cbb94203bac6923c4e93282f.ts"
+            }
         },
         {
             "type": "sync",
@@ -2276,7 +2324,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-package-vulnerabilities/da78f231d4ab454ba521ab588fe358f34fa5f64a1270b27e1703f2e4fee2639a.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-package-vulnerabilities/da78f231d4ab454ba521ab588fe358f34fa5f64a1270b27e1703f2e4fee2639a.ts"
+            }
         },
         {
             "type": "sync",
@@ -2724,7 +2776,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-people/f5b39f39b2f0d61313cff2accfebd2d6b6705de135150792829d31e376126d41.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-people/f5b39f39b2f0d61313cff2accfebd2d6b6705de135150792829d31e376126d41.ts"
+            }
         },
         {
             "type": "sync",
@@ -2865,7 +2921,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-policies/20eb95c6dcfd0a10d8abcfb2b05d900489cfdbc3d2244edefabc6eb062f35041.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-policies/20eb95c6dcfd0a10d8abcfb2b05d900489cfdbc3d2244edefabc6eb062f35041.ts"
+            }
         },
         {
             "type": "sync",
@@ -3209,7 +3269,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-risk-scenarios/7443f86e8f5503a70e226da68cf7513cbda924df2b48a2b3c812f88069d49777.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-risk-scenarios/7443f86e8f5503a70e226da68cf7513cbda924df2b48a2b3c812f88069d49777.ts"
+            }
         },
         {
             "type": "sync",
@@ -3301,7 +3365,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-test-entities/e25651f21b23d03ee8fb6eca66266f097550ea88f547ffe16eabf43e8263fea2.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-test-entities/e25651f21b23d03ee8fb6eca66266f097550ea88f547ffe16eabf43e8263fea2.ts"
+            }
         },
         {
             "type": "sync",
@@ -3543,7 +3611,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-tests/456e31d239eb177bec078915db3cde4c7ee554a9e07ad359cbe676f4d12f2cf5.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-tests/456e31d239eb177bec078915db3cde4c7ee554a9e07ad359cbe676f4d12f2cf5.ts"
+            }
         },
         {
             "type": "sync",
@@ -3664,7 +3736,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-trust-center-access-requests/e8a0d52f461432e379e5e507fc8af0c88467c650481ca183256adfc25cde85c8.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-trust-center-access-requests/e8a0d52f461432e379e5e507fc8af0c88467c650481ca183256adfc25cde85c8.ts"
+            }
         },
         {
             "type": "sync",
@@ -4013,7 +4089,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-trust-center-viewers/62eaf5bd66130ab43e537a77290c3118d13bdc70ef89972e9b843b9eb6eed9b4.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-trust-center-viewers/62eaf5bd66130ab43e537a77290c3118d13bdc70ef89972e9b843b9eb6eed9b4.ts"
+            }
         },
         {
             "type": "sync",
@@ -4234,7 +4314,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-user-accounts/ba73157edd5a5cc80ff8381915f7c856eaaaf068914d8af591fb6dabd646e9b0.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-user-accounts/ba73157edd5a5cc80ff8381915f7c856eaaaf068914d8af591fb6dabd646e9b0.ts"
+            }
         },
         {
             "type": "sync",
@@ -4379,7 +4463,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-user-security-training-statuses/f399cf51cf394f316101a57a6a5b88a24bd73864512092a623a19e616cade614.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-user-security-training-statuses/f399cf51cf394f316101a57a6a5b88a24bd73864512092a623a19e616cade614.ts"
+            }
         },
         {
             "type": "sync",
@@ -4490,7 +4578,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-vendor-findings/4ea2a118b3213b53e7244d95d7505b0f041f0d49b44fa76d76080b37308c3a3b.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-vendor-findings/4ea2a118b3213b53e7244d95d7505b0f041f0d49b44fa76d76080b37308c3a3b.ts"
+            }
         },
         {
             "type": "sync",
@@ -5002,7 +5094,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-vendors/21c378523b6ace45ece381608fed254a6f926a1f5f0c0b0a8fd704639f18b893.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-vendors/21c378523b6ace45ece381608fed254a6f926a1f5f0c0b0a8fd704639f18b893.ts"
+            }
         },
         {
             "type": "sync",
@@ -5256,7 +5352,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-vulnerabilities/96449d193266572de1a64d5e6f2cf7448263e5798c994bf12bf33a108a295885.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-vulnerabilities/96449d193266572de1a64d5e6f2cf7448263e5798c994bf12bf33a108a295885.ts"
+            }
         },
         {
             "type": "sync",
@@ -5354,7 +5454,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-vulnerability-remediations/86531cf10804b747956fb8224dc1042f7403a4bd13aa437991dfc50f67f0f5d9.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-vulnerability-remediations/86531cf10804b747956fb8224dc1042f7403a4bd13aa437991dfc50f67f0f5d9.ts"
+            }
         },
         {
             "type": "sync",
@@ -5635,7 +5739,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-vulnerable-assets/7cefe7b21e272008adaadb157cf29973153d7877f9cbcf09bb8b3403b364f31d.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-vulnerable-assets/7cefe7b21e272008adaadb157cf29973153d7877f9cbcf09bb8b3403b364f31d.ts"
+            }
         },
         {
             "type": "sync",
@@ -6116,7 +6224,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/vanta/syncs/sync-windows-user-computers/c7116eb6b231d6086d8c46311b167620e635419a76325e0c42e4035b2cd082c8.cjs",
+                "ts": "templates-zero/vanta/syncs/sync-windows-user-computers/c7116eb6b231d6086d8c46311b167620e635419a76325e0c42e4035b2cd082c8.ts"
+            }
         }
     ],
     "onEventScripts": {

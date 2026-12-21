@@ -1,0 +1,40 @@
+---
+title: 'Zep - How do I link my account?'
+sidebarTitle: 'Zep'
+---
+
+## Overview
+
+To authenticate with Zep, you need:
+
+1. **API Key** — a Zep project API key.
+
+This guide will show you how to create it.
+
+### Prerequisites
+
+- A [Zep](https://app.getzep.com/) account. You can start on the free plan, which includes 10,000 credits a month (limits apply). See [Zep pricing](https://www.getzep.com/pricing).
+
+### Step 1: Create a project API key
+
+API keys belong to a Zep project, and a project can have several keys.
+
+1. Sign in to the [Zep dashboard](https://app.getzep.com/). If you don't have a project yet, create one; the **New API Key** dialog then opens on its own.
+2. Otherwise, open your project's **Project** settings page and click **Add Key** in the **API Keys** section.
+3. Enter a **Key Name**. If a **Role** choice is shown (Enterprise), keep `default_allow`, which gives the key full data access. Click **Create**.
+
+<img src="/api-integrations/zep/create_api_key_dialog.png" alt="Zep New API Key dialog with a key name entered, the default_allow role selected and the Create button highlighted"/>
+
+4. Copy the key (it starts with `z_`) with the copy button, then click **Done**. The key is shown only once.
+
+<img src="/api-integrations/zep/api_key_created.png" alt="Zep New API Key dialog warning that the key is displayed only once, with the copy button highlighted"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Zep.
+2. Paste the key you copied in Step 1 into the **API Key** field.
+3. Submit the form. Nango checks the key with Zep before saving the connection.
+
+<img src="/api-integrations/zep/form.png" alt="Zep Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Zep.

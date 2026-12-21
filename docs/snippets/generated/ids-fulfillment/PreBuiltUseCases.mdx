@@ -1,3 +1,32 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-inventory-receipt-confirmations` | Make IDS-exposed inventory receipt confirmations available as records keyed by tally confirmation ID, with receipt references and received item quantities. | [Sync](/guides/syncs/sync-functions) |
+| `sync-items` | Expose WMS item definitions for the connected storer, keyed by SKU, with normalized classification flags and processing status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-order-statuses` | Expose warehouse order status records with customer and PO references and distinct creation and status instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shipment-confirmations` | Expose IDS shipment confirmations, warehouse splits, line quantities, and package tracking as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-stock-adjustments` | Expose current stock-adjustment records for a configured IDS warehouse and customer, keyed by adjustment UUID. | [Sync](/guides/syncs/sync-functions) |
+| `sync-storer-inventory` | Expose current storer inventory grouped by SKU, retaining lot and warehouse balances and their separate status buckets. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-inventory-receipts` | Submit up to 25 inventory receipt requests together using the native receipt collection. | [Tool](/guides/tools/customize-tools) |
+| `batch-process-items` | Submit up to 25 create, partial-update, or delete item-master transactions in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-request-shipments` | Submit up to 25 orders together for warehouse fulfillment. | [Tool](/guides/tools/customize-tools) |
+| `batch-reset-shipment-confirmations` | Attempt to make confirmations for up to 25 named orders available for redelivery. | [Tool](/guides/tools/customize-tools) |
+| `create-inventory-receipt` | Submit one inventory receipt request to IDS. | [Tool](/guides/tools/customize-tools) |
+| `create-item` | Submit a new item definition to the WMS item master. | [Tool](/guides/tools/customize-tools) |
+| `delete-item` | Submit a delete transaction for one WMS item. Recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
+| `get-item` | Retrieve one WMS item definition by SKU. | [Tool](/guides/tools/customize-tools) |
+| `get-stock-adjustment` | Retrieve one stock adjustment by its UUID. | [Tool](/guides/tools/customize-tools) |
+| `list-inventory-receipt-confirmations` | Read receipt confirmations without marking them as sent, optionally looking up all confirmations for one customer reference. | [Tool](/guides/tools/customize-tools) |
+| `list-items` | Read one page of WMS item definitions, optionally filtering by SKU, text, submission status, or creation window. | [Tool](/guides/tools/customize-tools) |
+| `list-order-statuses` | Read one page of warehouse order statuses, optionally selecting order codes, statuses, or a creation window. | [Tool](/guides/tools/customize-tools) |
+| `list-shipment-confirmations` | Inspect shipment confirmations without marking them sent, or retrieve all confirmations for one customer order reference. | [Tool](/guides/tools/customize-tools) |
+| `list-stock-adjustments` | Read current stock adjustments for a warehouse and customer without marking them sent. | [Tool](/guides/tools/customize-tools) |
+| `list-storer-inventory` | Read one page of storer inventory, including lot-level available, held, damaged, and committed quantities. | [Tool](/guides/tools/customize-tools) |
+| `pull-inventory-receipt-confirmations` | Retrieve a page of pending receipt confirmations through the delivery feed, potentially marking them as sent. | [Tool](/guides/tools/customize-tools) |
+| `pull-shipment-confirmations` | Retrieve one pending shipment-confirmation page and mark the returned confirmations as sent. | [Tool](/guides/tools/customize-tools) |
+| `pull-stock-adjustments` | Retrieve current stock adjustments and mark the returned records as sent. | [Tool](/guides/tools/customize-tools) |
+| `request-shipment` | Submit an order to IDS for fulfillment and shipment. | [Tool](/guides/tools/customize-tools) |
+| `reset-shipment-confirmations` | Make shipment confirmations for one order available to pull or send again within a search window. | [Tool](/guides/tools/customize-tools) |
+| `update-item` | Change selected item-master fields while preserving fields not supplied. | [Tool](/guides/tools/customize-tools) |
+| `update-item-lot-status` | Change the WMS status of one item lot without changing its quantity. | [Tool](/guides/tools/customize-tools) |

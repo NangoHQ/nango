@@ -1,3 +1,104 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-annual-earnings` | Make Tax Center annual earnings available for selected completed tax years of an eligible US-based seller. | [Sync](/guides/syncs/sync-functions) |
+| `sync-audience-emails` | Make the seller's audience emails available with content, audience targeting, publication state, dates and available counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-categories` | Make the product category taxonomy available as records with category paths and parent relationships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-media` | Make account media-library records available with hosted URLs, upload timestamps, and file metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-offer-codes` | Make the store's non-deleted offer codes available, including scheduled and expired discounts and their redemption limits. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payouts` | Make issued payout summaries available with stable payout IDs, exact amounts, processor destinations, and processing states. Upcoming null-ID estimates are not records in this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-custom-fields` | Make checkout custom fields available for a configured set of products, preserving the product context and provider field metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-reviews` | Make publicly shown written and approved-video reviews for one seller-owned product available as records, including seller replies. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-subscribers` | Make active subscribers for one seller-owned product available as records with user, purchase, billing-interval and lifecycle information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | Make account product catalog records available with pricing, publication state, custom HTML, file metadata, and rich-content pages. Scope-dependent sales analytics are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sales` | Make the seller's successful sales available as records with buyer/product identity, financial amounts, refund and access state, and subscription references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tax-forms` | Make available tax-form metadata for an eligible US seller available as records, keyed by tax year and form type. PDF content is retrieved separately. | [Sync](/guides/syncs/sync-functions) |
+| `sync-variant-categories` | Make the seller's product variant category records available with their owning product references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-variants` | Make the seller's product variant choices available with their category references, price differences, descriptions, and purchase caps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workflow-emails` | Make active workflow email steps available with parent workflow references, HTML content, delays, publication state, and delivery statistics. Requires edit_emails or account scope. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workflows` | Make active workflow configuration records available, including publication state, targeting restrictions, and references to targeted products and variants. Requires edit_emails or account scope. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-audience-email-schedule` | Cancel pending publication of a scheduled audience email and return it to draft. | [Tool](/guides/tools/customize-tools) |
+| `cancel-file-upload` | Request cancellation of one multipart upload and report whether the session is still being cancelled or is already gone. | [Tool](/guides/tools/customize-tools) |
+| `create-audience-email` | Create a draft audience email from a subject and HTML body without sending it. | [Tool](/guides/tools/customize-tools) |
+| `create-file-upload` | Start a direct multipart file upload and return the upload session and signed part destinations. This does not transfer or attach the file. | [Tool](/guides/tools/customize-tools) |
+| `create-offer-code` | Create a fixed-amount or percentage offer code for a product or the whole store, optionally with an automatic-sale schedule. | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create a product with pricing, content, category, and refund-policy choices, publishing by default or explicitly saving a draft. | [Tool](/guides/tools/customize-tools) |
+| `create-product-cover` | Create a product cover from a public image, video, YouTube, or Vimeo URL and return the product's covers in display order. | [Tool](/guides/tools/customize-tools) |
+| `create-product-custom-field` | Create a named checkout custom field for a product and choose whether a value is required. | [Tool](/guides/tools/customize-tools) |
+| `create-sale-refund` | Issue a full refund or a specified partial refund in the sale's listed currency. | [Tool](/guides/tools/customize-tools) |
+| `create-variant` | Create a variant choice in a product category with a price difference and optional purchase limit. | [Tool](/guides/tools/customize-tools) |
+| `create-variant-category` | Create a new named variant category on a product. | [Tool](/guides/tools/customize-tools) |
+| `create-workflow-email` | Create an email step in a workflow, inheriting its publication state. Published workflows may schedule this step for eligible prior recipients. | [Tool](/guides/tools/customize-tools) |
+| `delete-audience-email` | Delete one audience email. This is not a recall of email already delivered. | [Tool](/guides/tools/customize-tools) |
+| `delete-media` | Remove a file from the account media library and queue deletion of its hosted copy. | [Tool](/guides/tools/customize-tools) |
+| `delete-offer-code` | Permanently delete a product's offer code. | [Tool](/guides/tools/customize-tools) |
+| `delete-product` | Permanently delete a product. | [Tool](/guides/tools/customize-tools) |
+| `delete-product-cover` | Delete one product cover and return the remaining covers and current main cover. | [Tool](/guides/tools/customize-tools) |
+| `delete-product-custom-field` | Permanently delete a product checkout custom field identified by its exact name. | [Tool](/guides/tools/customize-tools) |
+| `delete-product-thumbnail` | Remove the thumbnail currently assigned to a product without deleting the product. | [Tool](/guides/tools/customize-tools) |
+| `delete-resource-subscription` | Stop an existing webhook subscription by removing its registration. | [Tool](/guides/tools/customize-tools) |
+| `delete-variant-category-permanently` | Permanently delete one variant category from a product. This is not an archive and has no documented restore operation. | [Tool](/guides/tools/customize-tools) |
+| `delete-variant-permanently` | Permanently delete one variant choice from a product category. | [Tool](/guides/tools/customize-tools) |
+| `disable-license` | Disable a product license identified by product ID and its current key. | [Tool](/guides/tools/customize-tools) |
+| `disable-product` | Disable publication of an existing product without permanently deleting it. | [Tool](/guides/tools/customize-tools) |
+| `download-tax-form` | Download the original PDF bytes for one tax year and form type. | [Tool](/guides/tools/customize-tools) |
+| `enable-license` | Enable a product license identified by product ID and its current key. | [Tool](/guides/tools/customize-tools) |
+| `enable-product` | Enable publication of an existing product, including a draft saved when initial publishing was blocked. | [Tool](/guides/tools/customize-tools) |
+| `get-annual-earnings` | Get a tax-year earnings breakdown matching Tax Center totals for a US-based seller with Tax Center enabled. Fully refunded sales are excluded. | [Tool](/guides/tools/customize-tools) |
+| `get-audience-email` | Get one audience email's content, audience, publication state and available counts. | [Tool](/guides/tools/customize-tools) |
+| `get-license-verification` | Verify a product license and return usage and purchase entitlement context. Verification increments the uses count by default, with an explicit option to check without incrementing. | [Tool](/guides/tools/customize-tools) |
+| `get-offer-code` | Retrieve an offer code by ID, optionally through its product association. | [Tool](/guides/tools/customize-tools) |
+| `get-payout` | Retrieve an issued payout, optionally including sale IDs and balance-affecting transaction details. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Retrieve product details, including downloadable files, custom HTML, and structured rich-content pages. | [Tool](/guides/tools/customize-tools) |
+| `get-product-html-preview` | Sanitize custom product landing-page HTML and inspect the result and sanitizer report without saving. | [Tool](/guides/tools/customize-tools) |
+| `get-product-subscriber` | Retrieve details and lifecycle state for a known subscriber to the connected seller's product. | [Tool](/guides/tools/customize-tools) |
+| `get-profile-html` | Retrieve stored profile HTML and a rendered starting point for editing the current storefront. | [Tool](/guides/tools/customize-tools) |
+| `get-profile-html-preview` | Sanitize proposed profile HTML and inspect the result without saving or publishing it. | [Tool](/guides/tools/customize-tools) |
+| `get-public-product` | Retrieve the public display information for a product without accessing private seller or buyer data. | [Tool](/guides/tools/customize-tools) |
+| `get-public-profile` | Retrieve a creator's public profile and up to 100 products visible in its product sections, without private seller information. | [Tool](/guides/tools/customize-tools) |
+| `get-refund-policy` | Retrieve the connected seller's account-level refund policy and whether it is currently shown to buyers. | [Tool](/guides/tools/customize-tools) |
+| `get-sale` | Retrieve a known sale's buyer, product, accounting and access details. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve the connected seller's user information, with email only when available to the connection. | [Tool](/guides/tools/customize-tools) |
+| `get-variant` | Get one product variant's name, description, price difference, and purchase limit. | [Tool](/guides/tools/customize-tools) |
+| `get-variant-category` | Get a variant category by its product and category IDs. | [Tool](/guides/tools/customize-tools) |
+| `get-workflow` | Get an active workflow with audience targeting, ordered email steps, and delivery statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-workflow-email` | Get one active workflow email step and its delivery statistics by its workflow and email IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-audience-emails` | List one page of audience emails, optionally restricted to draft, scheduled or published emails. | [Tool](/guides/tools/customize-tools) |
+| `list-categories` | List the complete product taxonomy, including category paths usable when creating or updating products. | [Tool](/guides/tools/customize-tools) |
+| `list-media` | List account media-library images newest first, with hosted URLs and file metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-offer-codes` | List non-deleted store offer codes, including scheduled and expired codes, or the existing codes associated with one product. | [Tool](/guides/tools/customize-tools) |
+| `list-payouts` | List one page of payouts with optional date boundaries and upcoming-payout inclusion. | [Tool](/guides/tools/customize-tools) |
+| `list-product-custom-fields` | List all checkout custom fields for one product. | [Tool](/guides/tools/customize-tools) |
+| `list-product-reviews` | List one page of publicly shown written or approved-video reviews on a connected seller's product, newest first. | [Tool](/guides/tools/customize-tools) |
+| `list-product-subscribers` | List one page of active subscribers for a seller-owned product, optionally filtered by email. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | Browse one page of the authenticated account's products, including publication state, pricing, and catalog metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-resource-subscriptions` | Inspect active webhook subscriptions for one resource event without registering or renewing notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `list-sales` | List one page of the connected seller's successful sales, optionally narrowed by dates, product, or customer identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-tax-forms` | List generated 1099-K and 1099-MISC forms for a US seller with the tax center enabled, optionally for one year. | [Tool](/guides/tools/customize-tools) |
+| `list-upcoming-payouts` | Retrieve up to two upcoming payouts, optionally including their sale IDs and reconciliation transactions. | [Tool](/guides/tools/customize-tools) |
+| `list-variant-categories` | List the variant categories belonging to a product. | [Tool](/guides/tools/customize-tools) |
+| `list-variants` | List the variant choices in a product's variant category, including price differences and purchase limits. | [Tool](/guides/tools/customize-tools) |
+| `list-workflow-emails` | List an active workflow's email steps with delivery statistics, ordered by delay. | [Tool](/guides/tools/customize-tools) |
+| `list-workflows` | List the seller's active workflows in newest-first order, including publication state and audience targeting. | [Tool](/guides/tools/customize-tools) |
+| `remove-sale-access` | Remove the buyer's library/download access to an eligible sale without refunding it or deleting the sale record. | [Tool](/guides/tools/customize-tools) |
+| `restore-sale-access` | Restore the buyer's previously revoked library/download access to a sale. | [Tool](/guides/tools/customize-tools) |
+| `send-audience-email` | Publish an existing draft audience email and send it to its configured audience. | [Tool](/guides/tools/customize-tools) |
+| `send-audience-email-preview` | Send a preview of an existing audience email to the seller's email address. | [Tool](/guides/tools/customize-tools) |
+| `send-new-audience-email` | Create and immediately publish a new audience email, sending it to the selected Gumroad audience. | [Tool](/guides/tools/customize-tools) |
+| `send-sale-receipt` | Ask Gumroad to resend the existing purchase receipt to the sale's customer email. | [Tool](/guides/tools/customize-tools) |
+| `update-audience-email-schedule` | Schedule a draft audience email, or replace the publication time of an already-scheduled email, using the seller's local timezone. | [Tool](/guides/tools/customize-tools) |
+| `update-file-upload` | Finalize one direct multipart file upload from its uploaded part ETags and return the canonical file URL for attachment to a product. | [Tool](/guides/tools/customize-tools) |
+| `update-license-key` | Replace a product license key, invalidating the old key, and return the new key. | [Tool](/guides/tools/customize-tools) |
+| `update-license-uses` | Decrement a product license's uses count once and return the current count and license identity. | [Tool](/guides/tools/customize-tools) |
+| `update-offer-code` | Partially update an existing offer code's limits, automatic application, sale label, or validity schedule. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Partially update a product's catalog, pricing, presentation, refund policy, content, or custom HTML. Supplied file, tag, cover-order, and rich-content collections replace their prior values. | [Tool](/guides/tools/customize-tools) |
+| `update-product-custom-field` | Change whether a named product checkout custom field is required. | [Tool](/guides/tools/customize-tools) |
+| `update-product-thumbnail` | Set or replace a product's thumbnail from a public image URL or an existing signed upload ID. | [Tool](/guides/tools/customize-tools) |
+| `update-profile-html` | Replace the profile's custom HTML landing page with sanitized HTML, or clear it to restore the default storefront. | [Tool](/guides/tools/customize-tools) |
+| `update-refund-policy` | Change the account-level refund window and optionally its fine print, when the account policy is in effect. | [Tool](/guides/tools/customize-tools) |
+| `update-sale-shipping-status` | Mark a sale as shipped, optionally attaching a tracking URL. | [Tool](/guides/tools/customize-tools) |
+| `update-variant` | Partially update a variant's name, price difference, or purchase cap while retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-variant-category` | Rename a product's existing variant category without replacing its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-workflow-email` | Partially update a workflow email's subject, HTML body, or delay without changing workflow publication state. Delay changes can reschedule recipients. | [Tool](/guides/tools/customize-tools) |
+| `upload-media` | Store an image in the account media library and obtain its Gumroad-hosted URL for use on public pages. | [Tool](/guides/tools/customize-tools) |

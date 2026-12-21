@@ -386,7 +386,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/greenhouse-basic/syncs/applications/ecffd9d10267f042199cd9e1179d1a092cd7a884a720677978565a790d63a9bb.cjs",
+                "ts": "templates-zero/greenhouse-basic/syncs/applications/ecffd9d10267f042199cd9e1179d1a092cd7a884a720677978565a790d63a9bb.ts"
+            }
         },
         {
             "type": "sync",
@@ -628,7 +632,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/greenhouse-basic/syncs/candidates/1649d380bd368f3ae72c2a34e83805a6c4f2644a3daa2b14d8656f241936d486.cjs",
+                "ts": "templates-zero/greenhouse-basic/syncs/candidates/1649d380bd368f3ae72c2a34e83805a6c4f2644a3daa2b14d8656f241936d486.ts"
+            }
         },
         {
             "type": "sync",
@@ -798,7 +806,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/greenhouse-basic/syncs/jobs/ffd6423190dfca9fcd6b37b504f9a7fad097a4db35aa0ca235e0f3cea0ba8612.cjs",
+                "ts": "templates-zero/greenhouse-basic/syncs/jobs/ffd6423190dfca9fcd6b37b504f9a7fad097a4db35aa0ca235e0f3cea0ba8612.ts"
+            }
         }
     ],
     "onEventScripts": {

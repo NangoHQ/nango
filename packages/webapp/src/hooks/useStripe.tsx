@@ -38,14 +38,3 @@ export async function apiPostStripeCollectPayment(env: string) {
         json: (await res.json()) as PostStripeCollectPayment['Reply']
     };
 }
-
-export async function apiDeleteStripePayment(env: string, paymentId: string) {
-    const res = await apiFetch(`/api/v1/stripe/payment_methods?env=${env}&payment_id=${paymentId}`, {
-        method: 'DELETE'
-    });
-
-    return {
-        res,
-        json: (await res.json()) as PostStripeCollectPayment['Reply']
-    };
-}

@@ -55,6 +55,7 @@ export const getPublicEnvironmentApiKeys = asyncWrapper<GetPublicApiKeys>(async 
             display_name: key.display_name,
             scopes: (key.scopes ?? []) as ApiKeyScope[],
             last_used_at: key.last_used_at?.toISOString() ?? null,
+            expires_at: key.expires_at?.toISOString() ?? null,
             created_at: key.created_at.toISOString()
         }))
     });

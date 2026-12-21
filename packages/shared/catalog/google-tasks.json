@@ -2822,7 +2822,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/google-tasks/syncs/task-lists/69c08d4879b0beb070407c8b96d61b82dc9adf7ce3eb6c4aeb6f950a6f5cf84f.cjs",
+                "ts": "templates-zero/google-tasks/syncs/task-lists/69c08d4879b0beb070407c8b96d61b82dc9adf7ce3eb6c4aeb6f950a6f5cf84f.ts"
+            }
         },
         {
             "type": "sync",
@@ -2987,7 +2991,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-tasks/syncs/tasks/ae89f0f6780af028a20ccecae00026d39c85a693766bc38d9f150bce21922477.cjs",
+                "ts": "templates-zero/google-tasks/syncs/tasks/ae89f0f6780af028a20ccecae00026d39c85a693766bc38d9f150bce21922477.ts"
+            }
         }
     ],
     "onEventScripts": {

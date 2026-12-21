@@ -1,0 +1,82 @@
+---
+title: 'World News API'
+sidebarTitle: 'World News API'
+description: 'Integrate your application with the World News API'
+---
+
+## 🚀 Quickstart
+
+Connect to World News API with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _World News API_.
+    </Step>
+    <Step id="authorize-world-news-api" title="Authorize World News API">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your World News API key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-world-news-api-api" title="Call the World News API">
+    Let's make your first request to the World News API: search for news sources named BBC. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/search-news-sources?name=bbc" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/search-news-sources',
+            params: { name: 'bbc' },
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 World News API integration guides
+
+- [How do I link my account?](/api-integrations/world-news-api/connect)  
+Copy the API key from your World News API console to connect your account.
+
+Official docs: [World News API documentation](https://worldnewsapi.com/docs/)
+
+## 🧩 Pre-built syncs & tools for World News API
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/world-news-api/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- Nango sends the key in the `x-api-key` header on every call. Calls that need it another way can read it from the connection's credentials (`credentials.apiKey`) and send it as the `api-key` query parameter on the request themselves. See [Authentication](https://worldnewsapi.com/docs/authentication/).
+
+---

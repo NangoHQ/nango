@@ -1,0 +1,51 @@
+---
+title: 'KoboToolbox - How do I link my account?'
+sidebarTitle: 'KoboToolbox'
+---
+
+## Overview
+
+To authenticate with KoboToolbox, you need:
+
+1. **Server Hostname** - The host of the KoboToolbox server where you created your account.
+2. **API Key** - Your personal KoboToolbox API key.
+
+This guide will show you how to find them.
+
+### Prerequisites
+
+- A KoboToolbox account. New accounts get the free Community Plan; you can [sign up](https://www.kobotoolbox.org/sign-up/) for one.
+
+### Step 1: Find your server hostname
+
+Your server hostname is the host of the KoboToolbox address you sign in to, without `https://`:
+
+- Global server: `kf.kobotoolbox.org`
+- European Union server: `eu.kobotoolbox.org`
+- Private server: the host your organization uses, which is unique to it.
+
+Projects and data are not shared between the Global and European Union servers, so use the server where you created your account.
+
+### Step 2: Copy your API key
+
+1. Sign in to your KoboToolbox server, click your profile icon in the top right corner and select **Account Settings**.
+
+<img src="/api-integrations/kobotoolbox/open_account_settings.png" alt="Account Settings button in the KoboToolbox profile menu"/>
+
+2. Open the **Security** tab. Your API key is hidden by default: in the **API Key** row, click **Display** to reveal it.
+
+<img src="/api-integrations/kobotoolbox/display_api_key.png" alt="Display button in the API Key row of the KoboToolbox Security tab"/>
+
+3. Copy the API key shown in the field.
+
+<img src="/api-integrations/kobotoolbox/api_key_displayed.png" alt="API key field revealed on the KoboToolbox Security tab"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with KoboToolbox.
+2. Enter your **Server Hostname** and **API Key** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/kobotoolbox/form.png" alt="KoboToolbox connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to KoboToolbox.
