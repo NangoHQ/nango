@@ -1,14 +1,20 @@
 name: Auto-Approve Docs PRs
 on:
     pull_request:
-        types: [opened, synchronize, reopened]
-        paths:
-            - 'docs/**'
+        # No paths filter: the workflow must also run when a push adds non-docs files, to withdraw its approval.
+        # edited covers a change of base branch, which changes the PR's files without a push.
+        types: [opened, synchronize, reopened, edited]
 permissions:
     contents: read
     pull-requests: write
 jobs:
     auto-approve:
+        # Skip forks, whose pull_request runs get no secrets, and edits that leave the base branch unchanged
+        if: github.event.pull_request.head.repo.full_name == github.repository && (github.event.action != 'edited' || github.event.changes.base)
+        # At job level, so a skipped run (such as a title edit) doesn't cancel one in progress
+        concurrency:
+            group: auto-approve-docs-${{ github.event.pull_request.number }}
+            cancel-in-progress: true
         runs-on: ubuntu-latest
         steps:
             - name: Check if trusted author
@@ -56,23 +62,23 @@ jobs:
                       return false;
                   result-encoding: string
 
-            - name: Checkout
-              if: steps.trust_check.outputs.result == 'true'
-              uses: actions/checkout@v4
-
+            # On pull_request events paths-filter lists the PR's files through the API, so no checkout is needed.
+            # This step, the token and the dismissal run whatever the trust check gives, so a withdrawal never depends on it.
             - name: Check changed paths
-              if: steps.trust_check.outputs.result == 'true'
+              if: ${{ !cancelled() }}
               uses: dorny/paths-filter@v4
               id: filter
               with:
                   predicate-quantifier: 'every'
                   filters: |
+                      docs:
+                          - 'docs/**'
                       non_docs:
                           - '**'
                           - '!docs/**'
 
             - name: Generate GitHub App token
-              if: steps.trust_check.outputs.result == 'true'
+              if: ${{ !cancelled() }}
               id: app-token
               uses: actions/create-github-app-token@v1
               with:
@@ -80,9 +86,34 @@ jobs:
                   private-key: ${{ secrets.GH_APP_PUSHER_PRIVATE_KEY }}
 
             - name: Approve PR
-              if: steps.trust_check.outputs.result == 'true' && steps.filter.outputs.non_docs == 'false'
+              if: steps.trust_check.outputs.result == 'true' && steps.filter.outputs.docs == 'true' && steps.filter.outputs.non_docs == 'false'
               uses: hmarr/auto-approve-action@v4
               with:
                   github-token: ${{ steps.app-token.outputs.token }}
                   review-message: |
                       ✅ Auto-approved: docs-only change.
+
+            - name: Dismiss earlier auto-approval
+              # Also runs when the path check failed, leaving non_docs empty
+              if: ${{ !cancelled() && steps.app-token.outcome == 'success' && steps.filter.outputs.non_docs != 'false' }}
+              uses: actions/github-script@v7
+              with:
+                  github-token: ${{ steps.app-token.outputs.token }}
+                  script: |
+                      const botLogin = 'nango-repository-pusher[bot]';
+                      const params = {
+                        owner: context.repo.owner,
+                        repo: context.repo.repo,
+                        pull_number: context.payload.pull_request.number,
+                      };
+                      const reviews = await github.paginate(github.rest.pulls.listReviews, params);
+                      for (const review of reviews) {
+                        if (review.state === 'APPROVED' && review.user?.login === botLogin) {
+                          await github.rest.pulls.dismissReview({
+                            ...params,
+                            review_id: review.id,
+                            message: 'The PR now changes files outside docs/, so the docs-only auto-approval was withdrawn.',
+                          });
+                          console.log(`Dismissed review ${review.id} by ${review.user.login}`);
+                        }
+                      }
