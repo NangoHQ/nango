@@ -17501,6 +17501,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `supabase-mcp` | Supabase (MCP) | API_KEY | [docs](https://nango.dev/docs/api-integrations/supabase-mcp.md) | [connect](https://nango.dev/docs/api-integrations/supabase-mcp/connect.md) |  | dev-tools, mcp |
 | `supabase-mcp-oauth` | Supabase (MCP OAuth) | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/supabase-mcp-oauth.md) | [connect](https://nango.dev/docs/api-integrations/supabase-mcp-oauth/connect.md) |  | dev-tools, mcp |
 | `supabase-oauth` | Supabase (OAuth) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/supabase-oauth.md) |  | [setup](https://nango.dev/docs/api-integrations/supabase-oauth/how-to-register-your-own-supabase-oauth-app.md) | dev-tools, storage |
+| `supabird` | SupaBird | API_KEY | [docs](https://nango.dev/docs/api-integrations/supabird.md) | [connect](https://nango.dev/docs/api-integrations/supabird/connect.md) |  | social, marketing |
 | `supadata` | Supadata | API_KEY | [docs](https://nango.dev/docs/api-integrations/supadata.md) | [connect](https://nango.dev/docs/api-integrations/supadata/connect.md) |  | dev-tools |
 | `superfiliate` | Superfiliate | BASIC | [docs](https://nango.dev/docs/api-integrations/superfiliate.md) | [connect](https://nango.dev/docs/api-integrations/superfiliate/connect.md) |  | e-commerce, marketing |
 | `superhuman-mcp` | Superhuman (MCP) | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/superhuman-mcp.md) |  |  | communication, productivity, mcp |
