@@ -26,13 +26,13 @@ describe('PATCH /api/v1/flows/:id/enable', () => {
             method: 'POST',
             query: { env: 'dev' },
             token: apiKey.secret,
-            body: { providerConfigKey: 'airtable-enable', scriptName: 'tables', type: 'sync' }
+            body: { providerConfigKey: 'airtable-enable', scriptName: 'sync-table-schemas', type: 'sync' }
         });
 
         isSuccess(deployRes.json);
         expect(deployRes.res.status).toBe(201);
 
-        const sync = await getSyncConfigRaw({ environmentId: env.id, config_id: integration.id!, name: 'tables', isAction: false });
+        const sync = await getSyncConfigRaw({ environmentId: env.id, config_id: integration.id!, name: 'sync-table-schemas', isAction: false });
         expect(sync).not.toBeNull();
 
         await db.knex.from('_nango_sync_configs').where({ id: sync!.id }).update({ enabled: false });
@@ -42,7 +42,7 @@ describe('PATCH /api/v1/flows/:id/enable', () => {
             params: { id: sync!.id },
             query: { env: 'dev' },
             token: apiKey.secret,
-            body: { provider: 'airtable', providerConfigKey: 'airtable-enable', scriptName: 'tables', type: 'sync' }
+            body: { provider: 'airtable', providerConfigKey: 'airtable-enable', scriptName: 'sync-table-schemas', type: 'sync' }
         });
 
         isSuccess(res.json);
