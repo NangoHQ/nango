@@ -366,7 +366,7 @@ describe('functions public API', () => {
             const res = await api.fetch('/functions/deployments', {
                 method: 'POST',
                 token: apiKey.secret,
-                body: { type: 'template', integration_id: 'airtable', template: 'sync-bases' }
+                body: { type: 'template', integration_id: 'airtable', template: 'bases' }
             });
 
             expect(res.res.status).toBe(202);
