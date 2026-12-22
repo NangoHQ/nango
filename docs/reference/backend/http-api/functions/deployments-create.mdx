@@ -8,3 +8,5 @@ openapi: 'POST /functions/deployments'
 </Info>
 
 Deploys a function to an existing integration: either submitted TypeScript source code (`type: function`) or a template from the provider catalog (`type: template`).
+
+With `type: function`, new free accounts get a `403` with the code `custom_code_not_enabled` until [custom functions are enabled](/guides/platform/functions/functions-guide#custom-function-access).
