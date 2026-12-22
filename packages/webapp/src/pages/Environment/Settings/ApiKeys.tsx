@@ -20,7 +20,7 @@ import {
     SecretInput
 } from '@nangohq/design-system';
 
-import { AllowedIpsInput, useAllowedIps } from '@/components/patterns/AllowedIpsInput';
+import { AllowedIpsInput, allowedIpsLabel, useAllowedIps } from '@/components/patterns/AllowedIpsInput';
 import { CopyInput } from '@/components/patterns/CopyInput';
 import { DestructiveActionModal } from '@/components/patterns/DestructiveActionModal';
 import { PERMISSION_DENIED_REASON } from '@/components/patterns/PermissionGate';
@@ -539,6 +539,7 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
                             <ListHead>Name</ListHead>
                             <ListHead>API key</ListHead>
                             <ListHead>Access</ListHead>
+                            <ListHead>Allowed from</ListHead>
                             <ListHead>Created</ListHead>
                             <ListHead>Last used</ListHead>
                             <ListHead>
@@ -568,6 +569,9 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
                                     </ListCell>
                                     <ListCell>
                                         <span className="type-text-regular-xs text-text-secondary">{accessLabel(renameLegacyScopes(key.scopes))}</span>
+                                    </ListCell>
+                                    <ListCell title={key.allowed_ips.join(', ')}>
+                                        <span className="type-text-regular-xs text-text-secondary">{allowedIpsLabel(key.allowed_ips)}</span>
                                     </ListCell>
                                     <ListCell title={formatFullDate(key.created_at)}>
                                         <span className="type-code-regular-xs text-text-secondary">{formatShortDate(key.created_at)}</span>

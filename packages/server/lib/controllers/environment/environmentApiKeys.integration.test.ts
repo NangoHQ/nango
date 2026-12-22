@@ -313,8 +313,12 @@ describe('Public environment API key management', () => {
                 });
 
                 expect(res.res.status, entry).toBe(400);
-                isError(res.json);
-                expect(res.json.error.code).toBe('invalid_body');
+                expect(res.json, entry).toStrictEqual({
+                    error: {
+                        code: 'invalid_body',
+                        errors: [{ code: 'invalid_union', message: 'Must be an IPv4 address or an IPv4 CIDR range', path: ['allowed_ips', '0'] }]
+                    }
+                });
             }
         });
 

@@ -1,4 +1,5 @@
 import { Plus, X } from 'lucide-react';
+import * as z from 'zod';
 
 import { Button, Field, FieldError, IconButton, Input } from '@nangohq/design-system';
 
@@ -7,8 +8,14 @@ import { PermissionGate } from './PermissionGate';
 
 const UNAVAILABLE = "IP allowlists aren't available on your plan. Upgrade to restrict an API key to your IP addresses.";
 
-// The API does the real validation. This only catches obvious typos before the request.
-const looksLikeIpv4 = (entry: string) => /^[\d.]+(\/\d{1,2})?$/.test(entry);
+const MAX_ENTRIES = 100;
+const entrySchema = z.union([z.ipv4(), z.cidrv4()]);
+const isValidEntry = (entry: string) => entrySchema.safeParse(entry).success;
+
+export function allowedIpsLabel(allowedIps: string[]): string {
+    if (allowedIps.length === 0) return 'Anywhere';
+    return allowedIps.length === 1 ? '1 IP address' : `${allowedIps.length} IP addresses`;
+}
 
 interface AllowedIps {
     entries: string[];
@@ -24,8 +31,10 @@ export function useAllowedIps(rows: string[], saved: string[] = []): AllowedIps 
     const changed = entries.join(',') !== saved.join(',');
 
     let error: string | null = null;
-    if (!entries.every(looksLikeIpv4)) {
+    if (!entries.every(isValidEntry)) {
         error = 'Use an IPv4 address or CIDR range, such as 203.0.113.7 or 10.0.0.0/8.';
+    } else if (entries.length > MAX_ENTRIES) {
+        error = `A key can have up to ${MAX_ENTRIES} addresses.`;
     } else if (!available && changed && entries.length > 0) {
         error = "IP allowlists aren't available on your plan. Remove every address to remove the restriction.";
     }
@@ -44,7 +53,7 @@ export const AllowedIpsInput: React.FC<{
         <Field data-invalid={!!error}>
             <div className="flex w-full flex-col gap-2">
                 {rows.map((row, index) => {
-                    const invalid = !!row.trim() && !looksLikeIpv4(row.trim());
+                    const invalid = !!row.trim() && !isValidEntry(row.trim());
                     return (
                         // Rows have no identity of their own and are only ever edited in place or removed.
                         <div key={index} className="flex items-center gap-2">
@@ -73,21 +82,23 @@ export const AllowedIpsInput: React.FC<{
                         </div>
                     );
                 })}
-                <PermissionGate condition={available} message={UNAVAILABLE}>
-                    {(allowed) => (
-                        <Button
-                            id={rows.length === 0 ? id : undefined}
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            disabled={disabled || !allowed}
-                            onClick={() => onChange([...rows, ''])}
-                        >
-                            <Plus />
-                            Add IP address
-                        </Button>
-                    )}
-                </PermissionGate>
+                <div>
+                    <PermissionGate condition={available} message={UNAVAILABLE}>
+                        {(allowed) => (
+                            <Button
+                                id={rows.length === 0 ? id : undefined}
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                disabled={disabled || !allowed}
+                                onClick={() => onChange([...rows, ''])}
+                            >
+                                <Plus />
+                                Add IP address
+                            </Button>
+                        )}
+                    </PermissionGate>
+                </div>
             </div>
             {error && <FieldError>{error}</FieldError>}
         </Field>

@@ -24,7 +24,7 @@ import {
     Input
 } from '@nangohq/design-system';
 
-import { AllowedIpsInput, useAllowedIps } from '@/components/patterns/AllowedIpsInput';
+import { AllowedIpsInput, allowedIpsLabel, useAllowedIps } from '@/components/patterns/AllowedIpsInput';
 import { DestructiveActionModal } from '@/components/patterns/DestructiveActionModal';
 import { AlertButtonLink } from '@/components/ui/AlertButtonLink';
 import { EmptyCard } from '@/components/ui/EmptyCard';
@@ -114,6 +114,7 @@ const CreateAccountApiKeyDialog: React.FC = () => {
                 <DialogBody>
                     <form
                         id={formId}
+                        className="flex flex-col gap-4"
                         onSubmit={(event) => {
                             event.preventDefault();
                             void handleCreate();
@@ -284,6 +285,7 @@ export const AccountApiKeysShow: React.FC = () => {
                             <TableRow>
                                 <TableHead>Name</TableHead>
                                 <TableHead>Access</TableHead>
+                                <TableHead>Allowed from</TableHead>
                                 <TableHead>Created</TableHead>
                                 <TableHead>Last used</TableHead>
                                 <TableHead>Action</TableHead>
@@ -297,6 +299,11 @@ export const AccountApiKeysShow: React.FC = () => {
                                     </TableCell>
                                     <TableCell>
                                         <span className="text-body-small-regular text-text-secondary">Account-level APIs</span>
+                                    </TableCell>
+                                    <TableCell>
+                                        <span className="text-body-small-regular text-text-secondary" title={apiKey.allowed_ips.join(', ')}>
+                                            {allowedIpsLabel(apiKey.allowed_ips)}
+                                        </span>
                                     </TableCell>
                                     <TableCell>
                                         <span className="text-text-secondary">{formatDate(apiKey.created_at)}</span>

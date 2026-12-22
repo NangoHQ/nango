@@ -4,7 +4,7 @@ import { flagHasPlan, flags } from '@nangohq/utils';
 
 import type { ApiKeyIpAllowlistAvailability, DBPlan } from '@nangohq/types';
 
-export const apiKeyAllowedIpsSchema = z.array(z.union([z.ipv4(), z.cidrv4()])).max(100);
+export const apiKeyAllowedIpsSchema = z.array(z.union([z.ipv4(), z.cidrv4()], { error: 'Must be an IPv4 address or an IPv4 CIDR range' })).max(100);
 
 export const apiKeyAllowedIpsDisabledError = { code: 'feature_disabled', message: 'IP allowlists for API keys are not available on this plan' } as const;
 
