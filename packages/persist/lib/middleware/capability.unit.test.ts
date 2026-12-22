@@ -104,7 +104,7 @@ describe('persist task capability', () => {
 
     it('every route is authenticated, and a matching task token is not rejected as unauthorized', async () => {
         const routes = registeredRoutes();
-        expect(routes).toHaveLength(22);
+        expect(routes).toHaveLength(23);
 
         const syncId = '11111111-1111-4111-8111-111111111111';
         const otherSyncId = '22222222-2222-4222-8222-222222222222';
@@ -226,6 +226,32 @@ describe('persist task capability', () => {
             expect(await accepted.json()).not.toMatchObject({ error: { code: 'unauthorized' } });
         }
         expect(secretLookup).not.toHaveBeenCalled();
+    });
+
+    it('storing a session result needs a token bound to that session or the environment secret, with no fallback for a token without a session claim', async () => {
+        const path = `${url}/environment/9/connection/1/agent-session-result/session-b?recordId=r&toolName=t`;
+
+        const unbound = await token(['persist:agent-session-result']);
+        const rejected = await fetch(path, { method: 'POST', headers: { Authorization: `Bearer ${unbound}` } });
+        expect(rejected.status).toBe(401);
+        expect(await rejected.json()).toMatchObject({ error: { code: 'unauthorized' } });
+
+        const bound = await token(['persist:agent-session-result'], { ...resource, sessionId: 'session-b' });
+        const accepted = await fetch(path, { method: 'POST', headers: { Authorization: `Bearer ${bound}` } });
+        if (accepted.status === 401) {
+            expect(await accepted.json()).not.toMatchObject({ error: { code: 'unauthorized' } });
+        }
+        expect(secretLookup).not.toHaveBeenCalled();
+
+        const secret = await fetch(path, { method: 'POST', headers: { Authorization: 'Bearer secret-key' } });
+        if (secret.status === 401) {
+            expect(await secret.json()).not.toMatchObject({ error: { code: 'unauthorized' } });
+        }
+        expect(secretLookup).toHaveBeenCalledWith('secret-key');
+
+        const wrongSecret = await fetch(path, { method: 'POST', headers: { Authorization: 'Bearer wrong-secret' } });
+        expect(wrongSecret.status).toBe(401);
+        expect(await wrongSecret.json()).toMatchObject({ error: { code: 'unauthorized' } });
     });
 
     it('T7: a token with only persist:log gets a 401 on a records route', async () => {
