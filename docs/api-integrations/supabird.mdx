@@ -1,0 +1,90 @@
+---
+title: 'SupaBird'
+sidebarTitle: 'SupaBird'
+description: 'Integrate your application with the SupaBird API'
+---
+
+## 🚀 Quickstart
+
+Connect to SupaBird with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to [Integrations](https://app.nango.dev/dev/integrations) -> _Configure New Integration_ -> _SupaBird_.
+    </Step>
+    <Step id="authorize-supabird" title="Authorize SupaBird">
+    Go to [Connections](https://app.nango.dev/dev/connections) -> _Add Test Connection_ -> _Authorize_, then enter your SupaBird API key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-supabird-api" title="Call the SupaBird API">
+    Let's make your first request to the SupaBird API to fetch the connected account. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), [integration ID](https://app.nango.dev/dev/integrations), and [connection ID](https://app.nango.dev/dev/connections):
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/v1/me" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/v1/me',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+
+    </Tabs>
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the [Logs](https://app.nango.dev/dev/logs) tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+
+        To obtain your own credentials, follow the setup guide linked below.
+    </Step>
+</Steps>
+
+## 📚 SupaBird Integration Guides
+
+Nango-maintained guides for common use cases.
+
+- [How do I link my SupaBird account?](/api-integrations/supabird/connect)  
+  Learn how to create a SupaBird API key and connect it to Nango
+
+Official docs: [SupaBird API documentation](https://api.supabird.io/v1/docs)
+
+## API gotchas
+
+- The API needs a SupaBird Pro plan or a trial. Without one, every call returns `402 plan_required`.
+- An account with several social sets (brands) must pass `social_set` when posting. List them with `GET /v1/social-sets`.
+- `POST /v1/posts` publishes or schedules on real social accounts. To save without publishing, use `POST /v1/drafts`.
+- Calls that take longer than about 20 seconds answer `202` with a `job_id`. Poll `GET /v1/jobs/{id}` for the result.
+- Rate limits are 60 requests per minute and 20 writes per minute. A `429` response includes a `Retry-After` header.
+- Lists are cursor paginated, newest first. The maximum `limit` differs between endpoints.
+
+## 🧩 Pre-built syncs & tools for SupaBird
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/supabird/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---

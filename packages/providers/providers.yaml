@@ -45616,6 +45616,32 @@ supabase-oauth:
     docs: https://nango.dev/docs/api-integrations/supabase-oauth
     setup_guide_url: https://nango.dev/docs/api-integrations/supabase-oauth/how-to-register-your-own-supabase-oauth-app
 
+supabird:
+    display_name: SupaBird
+    categories:
+        - social
+        - marketing
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.supabird.io
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/me
+    docs: https://nango.dev/docs/api-integrations/supabird
+    docs_connect: https://nango.dev/docs/api-integrations/supabird/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: The API key of your SupaBird account
+            secret: true
+            pattern: '^sb_live_[A-Za-z0-9_-]+$'
+            example: sb_live_****************************************
+            doc_section: '#step-1-create-your-supabird-api-key'
+
 superfiliate:
     display_name: Superfiliate
     categories:
