@@ -19,7 +19,7 @@
     },
     "license": "SEE LICENSE IN LICENSE FILE IN GIT REPOSITORY",
     "dependencies": {
-        "@ai-sdk/openai": "4.0.81",
+        "@ai-sdk/openai": "4.0.143",
         "@aws-sdk/client-sqs": "3.1175.0",
         "@modelcontextprotocol/client": "2.4.0",
         "@modelcontextprotocol/core": "2.4.0",
@@ -53,7 +53,7 @@
         "@nangohq/webhooks": "file:../webhooks",
         "@posthog/mcp": "0.23.0",
         "@workos-inc/node": "6.2.0",
-        "ai": "7.0.122",
+        "ai": "7.1.17",
         "axios": "1.22.0",
         "body-parser": "2.4.0",
         "connect-session-knex": "4.0.0",
@@ -114,6 +114,7 @@
         "nodemon": "3.1.10",
         "type-fest": "4.41.0",
         "typescript": "5.8.3",
+        "undici": "6.29.2",
         "vitest": "4.1.12"
     }
 }
