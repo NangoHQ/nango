@@ -53,7 +53,7 @@ export const Signin: React.FC = () => {
             return "Your organization's SSO is not linked to a Nango account yet. Please contact Nango support.";
         }
         if (error === 'email_domain_not_allowed') {
-            return "Signup isn't open to this email address. Use your work email, or ask a team administrator to invite you.";
+            return "We can't create an account with this email address. Try a different one, such as your work email, or contact support if you think this is a mistake.";
         }
         if (error === 'session_expired') {
             return 'Your session has expired. Please sign in again.';

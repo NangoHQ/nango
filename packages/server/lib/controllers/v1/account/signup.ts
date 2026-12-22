@@ -19,7 +19,8 @@ import { signupAdvertisingFromRequest } from '../../../utils/signupAdvertising.j
 
 import type { DBTeam, PostSignup, UserRole } from '@nangohq/types';
 
-export const emailDomainNotAllowedMessage = "Signup isn't open to this email address. Use your work email, or ask a team administrator to invite you.";
+export const emailDomainNotAllowedMessage =
+    "We can't create an account with this email address. Try a different one, such as your work email, or contact support if you think this is a mistake.";
 
 export const passwordSchema = z
     .string()
