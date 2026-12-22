@@ -11604,6 +11604,708 @@
         },
         {
             "type": "tool",
+            "name": "list-coverage",
+            "integrationId": "aws-inspector2",
+            "description": "Browse one page of resource scan coverage, with typed selection criteria for AWS and external-cloud resources.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_aws_inspector2_listcoverage",
+            "output_schema_ref": "#/definitions/FunctionOutput_aws_inspector2_listcoverage",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_aws_inspector2_listcoverage": {
+                        "type": "object",
+                        "properties": {
+                            "limit": {
+                                "description": "Maximum coverage rows in one page.",
+                                "default": 100,
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 200
+                            },
+                            "cursor": {
+                                "description": "Opaque continuation for unchanged filters/account/Region.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "tagFilters": {
+                                "description": "Tag criteria, using the provider's EQUALS comparison.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "field": {
+                                            "type": "string",
+                                            "enum": [
+                                                "ec2InstanceTags",
+                                                "lambdaFunctionTags",
+                                                "cloudVmInstanceTags",
+                                                "cloudServerlessFunctionTags"
+                                            ],
+                                            "description": "Resource tag family to filter."
+                                        },
+                                        "key": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "Tag key compared with EQUALS."
+                                        },
+                                        "value": {
+                                            "description": "Optional tag value; omitted is passed without a value, preserving provider semantics.",
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    },
+                                    "required": [
+                                        "field",
+                                        "key"
+                                    ],
+                                    "additionalProperties": false
+                                }
+                            },
+                            "dateFilters": {
+                                "description": "Instant ranges; no rounding or timezone guessing.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "field": {
+                                            "type": "string",
+                                            "enum": [
+                                                "imagePulledAt",
+                                                "lastScannedAt",
+                                                "ecrImageLastInUseAt"
+                                            ],
+                                            "description": "Coverage instant attribute to constrain."
+                                        },
+                                        "startAt": {
+                                            "description": "Inclusive lower instant with explicit UTC/offset; omitted leaves lower bound open.",
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "(Z|[+-][0-9]{2}:[0-9]{2})$"
+                                        },
+                                        "endAt": {
+                                            "description": "Inclusive upper instant with explicit UTC/offset; omitted leaves upper bound open.",
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "(Z|[+-][0-9]{2}:[0-9]{2})$"
+                                        }
+                                    },
+                                    "required": [
+                                        "field"
+                                    ],
+                                    "additionalProperties": false,
+                                    "anyOf": [
+                                        {
+                                            "required": [
+                                                "startAt"
+                                            ],
+                                            "properties": {
+                                                "startAt": true
+                                            }
+                                        },
+                                        {
+                                            "required": [
+                                                "endAt"
+                                            ],
+                                            "properties": {
+                                                "endAt": true
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "stringFilters": {
+                                "description": "String criteria grouped by field internally; omitted means no such criteria.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "field": {
+                                            "type": "string",
+                                            "enum": [
+                                                "scanMode",
+                                                "scanType",
+                                                "accountId",
+                                                "resourceId",
+                                                "ecrImageTags",
+                                                "resourceType",
+                                                "cloudProvider",
+                                                "scanStatusCode",
+                                                "scanStatusReason",
+                                                "ecrRepositoryName",
+                                                "cloudProviderOrgId",
+                                                "lambdaFunctionName",
+                                                "cloudProviderRegion",
+                                                "lastScannedCommitId",
+                                                "lambdaFunctionRuntime",
+                                                "cloudProviderAccountId",
+                                                "cloudContainerImageTags",
+                                                "codeRepositoryProjectName",
+                                                "cloudContainerRegistryName",
+                                                "codeRepositoryProviderType",
+                                                "cloudServerlessFunctionName",
+                                                "cloudContainerRepositoryName",
+                                                "cloudServerlessFunctionRuntime",
+                                                "codeRepositoryProviderTypeVisibility"
+                                            ],
+                                            "description": "Coverage attribute to compare, preserving provider domain names."
+                                        },
+                                        "value": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 1024,
+                                            "description": "Opaque attribute value, project name, tag, ID, or state to compare."
+                                        },
+                                        "comparison": {
+                                            "type": "string",
+                                            "enum": [
+                                                "EQUALS",
+                                                "NOT_EQUALS"
+                                            ],
+                                            "description": "Exact equality or inequality operator."
+                                        }
+                                    },
+                                    "required": [
+                                        "field",
+                                        "value",
+                                        "comparison"
+                                    ],
+                                    "additionalProperties": false
+                                }
+                            },
+                            "imageUseCountFilters": {
+                                "description": "Inclusive ecrImageInUseCount ranges.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "minimum": {
+                                            "description": "Inclusive lower image-in-use count.",
+                                            "type": "integer"
+                                        },
+                                        "maximum": {
+                                            "description": "Inclusive upper image-in-use count.",
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "anyOf": [
+                                        {
+                                            "required": [
+                                                "minimum"
+                                            ],
+                                            "properties": {
+                                                "minimum": true
+                                            }
+                                        },
+                                        {
+                                            "required": [
+                                                "maximum"
+                                            ],
+                                            "properties": {
+                                                "maximum": true
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Page size, continuation, and selection criteria for Inspector scan coverage."
+                    },
+                    "FunctionOutput_aws_inspector2_listcoverage": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "tags": {
+                                            "description": "VM/EC2 or function resource tags when available.",
+                                            "type": "object",
+                                            "propertyNames": {
+                                                "type": "string"
+                                            },
+                                            "additionalProperties": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "status": {
+                                            "description": "Scan status code, when returned.",
+                                            "type": "string"
+                                        },
+                                        "runtime": {
+                                            "description": "Serverless/Lambda runtime when available.",
+                                            "type": "string"
+                                        },
+                                        "platform": {
+                                            "description": "VM/EC2 platform when available.",
+                                            "type": "string"
+                                        },
+                                        "provider": {
+                                            "description": "Cloud provider when returned.",
+                                            "type": "string"
+                                        },
+                                        "scanMode": {
+                                            "description": "Instance scanning method when returned.",
+                                            "type": "string"
+                                        },
+                                        "scanType": {
+                                            "type": "string",
+                                            "description": "Inspector scan type; one resource can have multiple coverage rows."
+                                        },
+                                        "accountId": {
+                                            "type": "string",
+                                            "description": "AWS account owning the coverage record."
+                                        },
+                                        "imageTags": {
+                                            "description": "Container image tags when available.",
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "repository": {
+                                            "description": "Code repository context when returned.",
+                                            "type": "object",
+                                            "properties": {
+                                                "visibility": {
+                                                    "description": "Repository provider visibility setting.",
+                                                    "type": "string"
+                                                },
+                                                "projectName": {
+                                                    "description": "Repository project name as ordinary text.",
+                                                    "type": "string"
+                                                },
+                                                "providerType": {
+                                                    "description": "Repository host provider type.",
+                                                    "type": "string"
+                                                },
+                                                "integrationId": {
+                                                    "description": "Repository integration ARN.",
+                                                    "type": "string"
+                                                },
+                                                "lastScannedCommitId": {
+                                                    "description": "Commit identifier last scanned.",
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": false
+                                        },
+                                        "resourceId": {
+                                            "type": "string",
+                                            "description": "Opaque covered resource identifier, possibly an Inspector project ID."
+                                        },
+                                        "resourceName": {
+                                            "description": "Repository/registry or function name extracted from the matching resource metadata branch, when available.",
+                                            "type": "string"
+                                        },
+                                        "resourceType": {
+                                            "type": "string",
+                                            "description": "Covered resource domain type."
+                                        },
+                                        "statusReason": {
+                                            "description": "Scan status reason, when returned.",
+                                            "type": "string"
+                                        },
+                                        "imagePulledAt": {
+                                            "description": "Image last pull instant normalized to UTC, when available.",
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        },
+                                        "lastScannedAt": {
+                                            "description": "Last vulnerability check instant in UTC, when returned.",
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        },
+                                        "providerOrgId": {
+                                            "description": "Opaque cloud organization identifier.",
+                                            "type": "string"
+                                        },
+                                        "providerRegion": {
+                                            "description": "Cloud region identifier.",
+                                            "type": "string"
+                                        },
+                                        "imageInUseCount": {
+                                            "description": "Reported container image in-use count, when available.",
+                                            "type": "integer"
+                                        },
+                                        "imageLastInUseAt": {
+                                            "description": "Image last-in-use instant in UTC, when available.",
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        },
+                                        "providerAccountId": {
+                                            "description": "Opaque external cloud account identifier.",
+                                            "type": "string"
+                                        },
+                                        "providerPartition": {
+                                            "description": "Cloud partition identifier.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "scanType",
+                                        "accountId",
+                                        "resourceId",
+                                        "resourceType"
+                                    ],
+                                    "additionalProperties": false
+                                },
+                                "description": "One provider page of resource/scan-type coverage rows."
+                            },
+                            "nextCursor": {
+                                "description": "Opaque continuation; omitted when exhausted.",
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Inspector scan coverage page and its continuation."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use to inspect covered resource/scan-type rows and discover repository project identifiers. Limit 1–200, default 100. Continue with nextCursor as cursor using unchanged filters and account/Region. Use `list-coverage-statistics` for aggregate counts instead of counting one page."
+            },
+            "filePath": "./aws-inspector2/tools/list-coverage.ts",
+            "version": "f9fed804fd6c6501e1b302ec387af79528e4c8642dd79df209c2c212881c9dfb",
+            "location": {
+                "js": "templates-zero/aws-inspector2/tools/list-coverage/f9fed804fd6c6501e1b302ec387af79528e4c8642dd79df209c2c212881c9dfb.cjs",
+                "ts": "templates-zero/aws-inspector2/tools/list-coverage/f9fed804fd6c6501e1b302ec387af79528e4c8642dd79df209c2c212881c9dfb.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-coverage-statistics",
+            "integrationId": "aws-inspector2",
+            "description": "Get one page of grouped coverage counts and the provider's total for all groups, optionally narrowed by coverage criteria.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_aws_inspector2_listcoveragestatistics",
+            "output_schema_ref": "#/definitions/FunctionOutput_aws_inspector2_listcoveragestatistics",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_aws_inspector2_listcoveragestatistics": {
+                        "type": "object",
+                        "properties": {
+                            "cursor": {
+                                "description": "Opaque continuation for unchanged grouping and filters.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "groupBy": {
+                                "type": "string",
+                                "enum": [
+                                    "SCAN_STATUS_CODE",
+                                    "SCAN_STATUS_REASON",
+                                    "ACCOUNT_ID",
+                                    "RESOURCE_TYPE",
+                                    "ECR_REPOSITORY_NAME",
+                                    "PROVIDER",
+                                    "PROVIDER_ACCOUNT_ID",
+                                    "PROVIDER_REGION",
+                                    "PROVIDER_ORG_ID"
+                                ],
+                                "description": "Coverage attribute used to group counts."
+                            },
+                            "tagFilters": {
+                                "description": "Optional tag criteria.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "key": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "Tag key compared with EQUALS."
+                                        },
+                                        "field": {
+                                            "type": "string",
+                                            "enum": [
+                                                "ec2InstanceTags",
+                                                "lambdaFunctionTags",
+                                                "cloudVmInstanceTags",
+                                                "cloudServerlessFunctionTags"
+                                            ],
+                                            "description": "Tag family to constrain."
+                                        },
+                                        "value": {
+                                            "description": "Optional tag value; omission is passed through.",
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    },
+                                    "required": [
+                                        "key",
+                                        "field"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Tag key and optional value to match within one tag family."
+                                }
+                            },
+                            "dateFilters": {
+                                "description": "Optional instant ranges with open omitted bounds.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "endAt": {
+                                            "description": "Inclusive upper instant with explicit UTC/offset.",
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "(Z|[+-][0-9]{2}:[0-9]{2})$"
+                                        },
+                                        "field": {
+                                            "type": "string",
+                                            "enum": [
+                                                "imagePulledAt",
+                                                "lastScannedAt",
+                                                "ecrImageLastInUseAt"
+                                            ],
+                                            "description": "Instant attribute to constrain."
+                                        },
+                                        "startAt": {
+                                            "description": "Inclusive lower instant with explicit UTC/offset.",
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "(Z|[+-][0-9]{2}:[0-9]{2})$"
+                                        }
+                                    },
+                                    "required": [
+                                        "field"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Range on one coverage instant attribute.",
+                                    "anyOf": [
+                                        {
+                                            "required": [
+                                                "startAt"
+                                            ],
+                                            "properties": {
+                                                "startAt": true
+                                            }
+                                        },
+                                        {
+                                            "required": [
+                                                "endAt"
+                                            ],
+                                            "properties": {
+                                                "endAt": true
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "stringFilters": {
+                                "description": "Optional string coverage criteria.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "field": {
+                                            "type": "string",
+                                            "enum": [
+                                                "scanMode",
+                                                "scanType",
+                                                "accountId",
+                                                "resourceId",
+                                                "ecrImageTags",
+                                                "resourceType",
+                                                "cloudProvider",
+                                                "scanStatusCode",
+                                                "scanStatusReason",
+                                                "ecrRepositoryName",
+                                                "cloudProviderOrgId",
+                                                "lambdaFunctionName",
+                                                "cloudProviderRegion",
+                                                "lastScannedCommitId",
+                                                "lambdaFunctionRuntime",
+                                                "cloudProviderAccountId",
+                                                "cloudContainerImageTags",
+                                                "codeRepositoryProjectName",
+                                                "cloudContainerRegistryName",
+                                                "codeRepositoryProviderType",
+                                                "cloudServerlessFunctionName",
+                                                "cloudContainerRepositoryName",
+                                                "cloudServerlessFunctionRuntime",
+                                                "codeRepositoryProviderTypeVisibility"
+                                            ],
+                                            "description": "Coverage string attribute to constrain."
+                                        },
+                                        "value": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 1024,
+                                            "description": "Value to compare without ID or state reinterpretation."
+                                        },
+                                        "comparison": {
+                                            "type": "string",
+                                            "enum": [
+                                                "EQUALS",
+                                                "NOT_EQUALS"
+                                            ],
+                                            "description": "Exact string comparison operator."
+                                        }
+                                    },
+                                    "required": [
+                                        "field",
+                                        "value",
+                                        "comparison"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Exact comparison on one coverage string attribute."
+                                }
+                            },
+                            "imageUseCountFilters": {
+                                "description": "Optional ecrImageInUseCount ranges.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "maximum": {
+                                            "description": "Inclusive upper image-in-use count.",
+                                            "type": "integer"
+                                        },
+                                        "minimum": {
+                                            "description": "Inclusive lower image-in-use count.",
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Range on the image-in-use count.",
+                                    "anyOf": [
+                                        {
+                                            "required": [
+                                                "minimum"
+                                            ],
+                                            "properties": {
+                                                "minimum": true
+                                            }
+                                        },
+                                        {
+                                            "required": [
+                                                "maximum"
+                                            ],
+                                            "properties": {
+                                                "maximum": true
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        "required": [
+                            "groupBy"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Grouping, continuation, and optional filters for coverage statistics."
+                    },
+                    "FunctionOutput_aws_inspector2_listcoveragestatistics": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "count": {
+                                            "description": "Provider-reported resource count for this group, if returned.",
+                                            "type": "integer"
+                                        },
+                                        "groupKey": {
+                                            "description": "Opaque provider group key; not reinterpreted as a group value or renamed dimension.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Provider-reported coverage statistics for one group."
+                                },
+                                "description": "One provider page of countsByGroup, preserving provider order."
+                            },
+                            "nextCursor": {
+                                "description": "Opaque continuation; omitted when exhausted.",
+                                "type": "string"
+                            },
+                            "totalCount": {
+                                "description": "Provider totalCounts: total number for all groups, not this page's length; omitted if unavailable.",
+                                "type": "integer"
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "One page of grouped coverage counts and the provider total across all groups."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use for aggregate coverage, not individual rows; use `list-coverage` for resource details. Choose groupBy explicitly. Each call returns one provider page; there is no caller page-size setting. Continue nextCursor as cursor with identical grouping/filters and account/Region. Do not sum page totals."
+            },
+            "filePath": "./aws-inspector2/tools/list-coverage-statistics.ts",
+            "version": "1de04e8db28ca5b71a1f8e3a7de1f782649db38413ad8177e2769099918d47ce",
+            "location": {
+                "js": "templates-zero/aws-inspector2/tools/list-coverage-statistics/1de04e8db28ca5b71a1f8e3a7de1f782649db38413ad8177e2769099918d47ce.cjs",
+                "ts": "templates-zero/aws-inspector2/tools/list-coverage-statistics/1de04e8db28ca5b71a1f8e3a7de1f782649db38413ad8177e2769099918d47ce.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "list-delegated-administrators",
             "integrationId": "aws-inspector2",
             "description": "List one page of organization delegated administrator accounts and their administrative enablement states.",

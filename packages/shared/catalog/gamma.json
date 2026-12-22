@@ -54,6 +54,414 @@
         },
         {
             "type": "sync",
+            "description": "Make comment-thread records with nested replies available for explicitly selected gammas, retaining author, target, resolution and archived-state information.",
+            "auto_start": false,
+            "endpoints": [],
+            "input": "SyncMetadata_gamma_syncgammacomments",
+            "name": "sync-gamma-comments",
+            "output": [
+                "GammaComments"
+            ],
+            "runs": "every hour",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "GammaComments",
+                "SyncMetadata_gamma_syncgammacomments"
+            ],
+            "version": "1.0.0",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "GammaComments": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Root-comment thread ID."
+                            },
+                            "gammaId": {
+                                "type": "string",
+                                "description": "Gamma reference defining this thread's parent in the configured dataset."
+                            },
+                            "cardId": {
+                                "description": "Attached card ID or null for page-level comments.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "targetText": {
+                                "description": "Quoted target text or null.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "targetHtml": {
+                                "description": "Quoted target HTML or null; not sanitized.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "author": {
+                                "type": "object",
+                                "properties": {
+                                    "id": {
+                                        "type": "string",
+                                        "description": "Author user ID."
+                                    },
+                                    "name": {
+                                        "description": "Display name or null when unset.",
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "id",
+                                    "name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Root-comment author metadata."
+                            },
+                            "contentText": {
+                                "type": "string",
+                                "description": "Plain text, mentions and emoji with paragraph newlines."
+                            },
+                            "status": {
+                                "type": "string",
+                                "enum": [
+                                    "open",
+                                    "closed"
+                                ],
+                                "description": "Thread resolution state, independent of archive state."
+                            },
+                            "archived": {
+                                "type": "boolean",
+                                "description": "Whether root comment is archived/deleted."
+                            },
+                            "mentionedUserIds": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                },
+                                "description": "User IDs mentioned in root comment."
+                            },
+                            "replies": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string",
+                                            "description": "Reply ID."
+                                        },
+                                        "author": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string",
+                                                    "description": "Author user ID."
+                                                },
+                                                "name": {
+                                                    "description": "Display name or null when unset.",
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "name"
+                                            ],
+                                            "additionalProperties": false,
+                                            "description": "Reply author metadata."
+                                        },
+                                        "contentText": {
+                                            "type": "string",
+                                            "description": "Reply plain text including mentions, emoji and paragraph newlines."
+                                        },
+                                        "mentionedUserIds": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string"
+                                            },
+                                            "description": "User IDs mentioned in reply."
+                                        },
+                                        "archived": {
+                                            "type": "boolean",
+                                            "description": "Whether reply is archived/deleted."
+                                        },
+                                        "createdAt": {
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                            "description": "Reply creation instant in UTC."
+                                        },
+                                        "updatedAt": {
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                            "description": "Reply last modification instant in UTC."
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "author",
+                                        "contentText",
+                                        "mentionedUserIds",
+                                        "archived",
+                                        "createdAt",
+                                        "updatedAt"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "A nested reply with its own author and archive state."
+                                },
+                                "description": "Nested replies retaining their own authors and archive state."
+                            },
+                            "createdAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                "description": "Root creation instant in UTC."
+                            },
+                            "updatedAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                "description": "Root last-modified instant in UTC; not inferred from replies."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "gammaId",
+                            "cardId",
+                            "targetText",
+                            "targetHtml",
+                            "author",
+                            "contentText",
+                            "status",
+                            "archived",
+                            "mentionedUserIds",
+                            "replies",
+                            "createdAt",
+                            "updatedAt"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A Gamma root-comment thread with nested replies, target, resolution and archive state."
+                    },
+                    "SyncMetadata_gamma_syncgammacomments": {
+                        "type": "object",
+                        "properties": {
+                            "gammaIds": {
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "uniqueItems": true,
+                                "description": "Gamma IDs whose comment-thread records belong in the dataset; comment-level access is required."
+                            }
+                        },
+                        "required": [
+                            "gammaIds"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Explicit Gamma selection defining comment-thread dataset membership."
+                    }
+                }
+            },
+            "features": [
+                "checkpoints"
+            ],
+            "location": {
+                "js": "templates-zero/gamma/syncs/sync-gamma-comments/cc4d7b8e96f4d36f3887659bcb32572ecaa9097211324e98a98e8c91324fb18e.cjs",
+                "ts": "templates-zero/gamma/syncs/sync-gamma-comments/cc4d7b8e96f4d36f3887659bcb32572ecaa9097211324e98a98e8c91324fb18e.ts"
+            }
+        },
+        {
+            "type": "sync",
+            "description": "Make metadata for explicitly selected accessible gammas available, including canonical IDs, titles, preview links, authors, themes and archive state.",
+            "auto_start": false,
+            "endpoints": [],
+            "input": "SyncMetadata_gamma_syncgammas",
+            "name": "sync-gammas",
+            "output": [
+                "Gammas"
+            ],
+            "runs": "every hour",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "Gammas",
+                "SyncMetadata_gamma_syncgammas"
+            ],
+            "version": "1.0.0",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "Gammas": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Canonical gamma file ID."
+                            },
+                            "title": {
+                                "type": "string",
+                                "description": "Gamma title as ordinary text."
+                            },
+                            "type": {
+                                "type": "string",
+                                "enum": [
+                                    "regular",
+                                    "template"
+                                ],
+                                "description": "Regular gamma or marked template."
+                            },
+                            "url": {
+                                "type": "string",
+                                "description": "Canonical gamma viewing URL."
+                            },
+                            "thumbnailUrl": {
+                                "description": "Signed screenshot URL with approximately seven-day lifetime, null if unavailable; not permanent content.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "description": {
+                                "description": "Preview text or null if unavailable.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "author": {
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "name": {
+                                                "type": "string",
+                                                "description": "Author display name."
+                                            },
+                                            "avatarUrl": {
+                                                "description": "Avatar URL or null.",
+                                                "type": [
+                                                    "string",
+                                                    "null"
+                                                ]
+                                            }
+                                        },
+                                        "required": [
+                                            "name",
+                                            "avatarUrl"
+                                        ],
+                                        "additionalProperties": false
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Author metadata or null when unavailable."
+                            },
+                            "createdAt": {
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Creation instant in UTC, null if unknown."
+                            },
+                            "updatedAt": {
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Modification instant in UTC, null if unknown."
+                            },
+                            "themeId": {
+                                "description": "Applied theme ID or null if none.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "archived": {
+                                "type": "boolean",
+                                "description": "Whether gamma is archived."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "title",
+                            "type",
+                            "url",
+                            "thumbnailUrl",
+                            "description",
+                            "author",
+                            "createdAt",
+                            "updatedAt",
+                            "themeId",
+                            "archived"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Metadata for an explicitly selected accessible gamma, keyed by its canonical file ID."
+                    },
+                    "SyncMetadata_gamma_syncgammas": {
+                        "type": "object",
+                        "properties": {
+                            "gammaIds": {
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 128,
+                                    "pattern": "^[A-Za-z0-9_-]+$",
+                                    "description": "Gamma file ID or doc ID, used without interpreting its contents."
+                                },
+                                "uniqueItems": true,
+                                "description": "Explicit file or doc IDs whose metadata belongs in this dataset; not an exhaustive workspace inventory."
+                            }
+                        },
+                        "required": [
+                            "gammaIds"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Explicit gamma selection defining membership in the synced dataset."
+                    }
+                }
+            },
+            "features": [
+                "checkpoints"
+            ],
+            "location": {
+                "js": "templates-zero/gamma/syncs/sync-gammas/cf0cc099fef0cf89d0c59e613cd6ac3f18e24530bcd99e32bc448f8b2402e490.cjs",
+                "ts": "templates-zero/gamma/syncs/sync-gammas/cf0cc099fef0cf89d0c59e613cd6ac3f18e24530bcd99e32bc448f8b2402e490.ts"
+            }
+        },
+        {
+            "type": "sync",
             "description": "Make available a replicated catalog of standard and custom themes visible to the connected workspace, including names, category, and color and tone keywords for theme selection.",
             "auto_start": true,
             "endpoints": [],
@@ -132,6 +540,168 @@
         "validate-connection": []
     },
     "functions": [
+        {
+            "type": "tool",
+            "name": "archive-gamma",
+            "integrationId": "gamma",
+            "description": "Remove a gamma from the active workspace without deleting it or spending credits. Requires edit permission in the connected workspace.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_gamma_archivegamma",
+            "output_schema_ref": "#/definitions/FunctionOutput_gamma_archivegamma",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_gamma_archivegamma": {
+                        "type": "object",
+                        "properties": {
+                            "gammaId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Canonical gamma file ID, not a page ID or web URL slug."
+                            }
+                        },
+                        "required": [
+                            "gammaId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The existing gamma to archive in the connected workspace."
+                    },
+                    "FunctionOutput_gamma_archivegamma": {
+                        "type": "object",
+                        "properties": {
+                            "gammaId": {
+                                "type": "string",
+                                "description": "Archived gamma file ID."
+                            },
+                            "archived": {
+                                "const": true,
+                                "description": "Provider confirmation that the gamma is archived."
+                            }
+                        },
+                        "required": [
+                            "gammaId",
+                            "archived"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The gamma identity and confirmed archived state."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "true",
+                "instructions": "Use the canonical file ID from `get-gamma`, `search-gammas` or completed `get-generation`; a web URL slug is not accepted. This archives without deleting. Use `delete-gamma` only for administrator deletion. Repeating archive on an already archived gamma succeeds. No restore operation is exposed here."
+            },
+            "filePath": "./gamma/tools/archive-gamma.ts",
+            "version": "53061241f08ca0a9546b8b150d62ffc3fd7c0c1402b9a056aa5b801ba3913cfc",
+            "location": {
+                "js": "templates-zero/gamma/tools/archive-gamma/53061241f08ca0a9546b8b150d62ffc3fd7c0c1402b9a056aa5b801ba3913cfc.cjs",
+                "ts": "templates-zero/gamma/tools/archive-gamma/53061241f08ca0a9546b8b150d62ffc3fd7c0c1402b9a056aa5b801ba3913cfc.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "archive-media-item",
+            "integrationId": "gamma",
+            "description": "Remove a media-library item created by the connected user from the workspace library without deleting its underlying file or breaking existing URLs.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_gamma_archivemediaitem",
+            "output_schema_ref": "#/definitions/FunctionOutput_gamma_archivemediaitem",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_gamma_archivemediaitem": {
+                        "type": "object",
+                        "properties": {
+                            "savedMediaId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Workspace media-library item ID from image.savedMediaId, not an image generation ID."
+                            }
+                        },
+                        "required": [
+                            "savedMediaId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The workspace media-library item to archive."
+                    },
+                    "FunctionOutput_gamma_archivemediaitem": {
+                        "type": "object",
+                        "properties": {
+                            "archived": {
+                                "const": true,
+                                "description": "Provider confirmation that the item is archived."
+                            },
+                            "savedMediaId": {
+                                "type": "string",
+                                "description": "Archived library item ID."
+                            }
+                        },
+                        "required": [
+                            "archived",
+                            "savedMediaId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Confirmed archive of the requested media-library item."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "true",
+                "instructions": "Use image.savedMediaId from completed `get-image-generation`, not the image job ID. This removes the item from the library but existing URLs continue to work. Repeating it succeeds. It applies to items you created; use `archive-gamma` for a whole document instead. No media restore tool is available here."
+            },
+            "filePath": "./gamma/tools/archive-media-item.ts",
+            "version": "dfc85e60fda9d1f1d9d762ef6b3873f99615051426b42c0dd3b3da5bb2be0bdf",
+            "location": {
+                "js": "templates-zero/gamma/tools/archive-media-item/dfc85e60fda9d1f1d9d762ef6b3873f99615051426b42c0dd3b3da5bb2be0bdf.cjs",
+                "ts": "templates-zero/gamma/tools/archive-media-item/dfc85e60fda9d1f1d9d762ef6b3873f99615051426b42c0dd3b3da5bb2be0bdf.ts"
+            }
+        },
         {
             "type": "tool",
             "name": "create-agent-generation",
@@ -1303,6 +1873,442 @@
         },
         {
             "type": "tool",
+            "name": "delete-gamma",
+            "integrationId": "gamma",
+            "description": "Delete a gamma as a workspace administrator, automatically archiving it first if necessary and making it immediately inaccessible and unaddressable through the API.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_gamma_deletegamma",
+            "output_schema_ref": "#/definitions/FunctionOutput_gamma_deletegamma",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_gamma_deletegamma": {
+                        "type": "object",
+                        "properties": {
+                            "gammaId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Canonical file ID of the gamma to delete in the connected workspace."
+                            }
+                        },
+                        "required": [
+                            "gammaId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The gamma to delete from the connected workspace."
+                    },
+                    "FunctionOutput_gamma_deletegamma": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "type": "string",
+                                "const": "deleted",
+                                "description": "Provider confirmation of deletion."
+                            },
+                            "gammaId": {
+                                "type": "string",
+                                "description": "Deleted gamma file ID."
+                            },
+                            "message": {
+                                "type": "string",
+                                "description": "Provider's customer-facing deletion confirmation."
+                            }
+                        },
+                        "required": [
+                            "status",
+                            "gammaId",
+                            "message"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The provider confirmation that the gamma is deleted and no longer accessible through the API."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "false",
+                "instructions": "Requires workspace administrator authority. Obtain the canonical file ID from `get-gamma` or `search-gammas`. Use `archive-gamma` instead to remove from active work without deletion. Deletion removes the gamma from workspace views and API access immediately; no API undo is available. Do not repeat an uncertain deletion blindly."
+            },
+            "filePath": "./gamma/tools/delete-gamma.ts",
+            "version": "7856ed83d842ce305859a8e972cb900bff659fe9fc25ed88add4953ea2520d04",
+            "location": {
+                "js": "templates-zero/gamma/tools/delete-gamma/7856ed83d842ce305859a8e972cb900bff659fe9fc25ed88add4953ea2520d04.cjs",
+                "ts": "templates-zero/gamma/tools/delete-gamma/7856ed83d842ce305859a8e972cb900bff659fe9fc25ed88add4953ea2520d04.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-gamma",
+            "integrationId": "gamma",
+            "description": "Get title, URL, author, theme, lifecycle state and preview metadata for a gamma by file or doc ID.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_gamma_getgamma",
+            "output_schema_ref": "#/definitions/FunctionOutput_gamma_getgamma",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_gamma_getgamma": {
+                        "type": "object",
+                        "properties": {
+                            "gammaId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 128,
+                                "pattern": "^[A-Za-z0-9_-]+$",
+                                "description": "Gamma file ID or doc ID from a gamma.app/docs URL, not the full URL."
+                            }
+                        },
+                        "required": [
+                            "gammaId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The file or doc ID of the gamma whose metadata to retrieve."
+                    },
+                    "FunctionOutput_gamma_getgamma": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Canonical gamma file ID, including when lookup used a doc ID."
+                            },
+                            "url": {
+                                "type": "string",
+                                "description": "Canonical viewing URL."
+                            },
+                            "type": {
+                                "type": "string",
+                                "enum": [
+                                    "regular",
+                                    "template"
+                                ],
+                                "description": "Regular gamma or marked template."
+                            },
+                            "title": {
+                                "type": "string",
+                                "description": "Gamma title as ordinary text."
+                            },
+                            "author": {
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "name": {
+                                                "type": "string",
+                                                "description": "Author display name."
+                                            },
+                                            "avatarUrl": {
+                                                "description": "Author avatar URL or null if absent.",
+                                                "type": [
+                                                    "string",
+                                                    "null"
+                                                ]
+                                            }
+                                        },
+                                        "required": [
+                                            "name",
+                                            "avatarUrl"
+                                        ],
+                                        "additionalProperties": false
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Author metadata or null when unavailable."
+                            },
+                            "themeId": {
+                                "description": "Applied theme ID, or null when none is set.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "archived": {
+                                "type": "boolean",
+                                "description": "Whether the gamma is archived."
+                            },
+                            "createdAt": {
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Creation instant normalized to UTC, or null if unavailable."
+                            },
+                            "updatedAt": {
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Last content modification instant normalized to UTC, or null if unavailable."
+                            },
+                            "description": {
+                                "description": "Preview text; null when unavailable.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "thumbnailUrl": {
+                                "description": "Signed screenshot URL, usually expiring after about seven days; null if unavailable.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "url",
+                            "type",
+                            "title",
+                            "author",
+                            "themeId",
+                            "archived",
+                            "createdAt",
+                            "updatedAt",
+                            "description",
+                            "thumbnailUrl"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Canonical gamma metadata and preview links, without body content."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use a known file ID or doc ID for metadata and link previews. Use `search-gammas` to find IDs and `get-generation` for job progress. The returned id is the canonical file ID needed by `archive-gamma` and `delete-gamma`. Thumbnail links usually expire after about seven days; call again rather than storing them permanently."
+            },
+            "filePath": "./gamma/tools/get-gamma.ts",
+            "version": "6c50aba606ed14f271b08babd2c65acaef656b43c177571018cccb586d1e5227",
+            "location": {
+                "js": "templates-zero/gamma/tools/get-gamma/6c50aba606ed14f271b08babd2c65acaef656b43c177571018cccb586d1e5227.cjs",
+                "ts": "templates-zero/gamma/tools/get-gamma/6c50aba606ed14f271b08babd2c65acaef656b43c177571018cccb586d1e5227.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-gamma-analytics",
+            "integrationId": "gamma",
+            "description": "Get overall gamma engagement and the 30-day daily unique-viewer breakdown. Requires Pro or higher and at least edit permission.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_gamma_getgammaanalytics",
+            "output_schema_ref": "#/definitions/FunctionOutput_gamma_getgammaanalytics",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_gamma_getgammaanalytics": {
+                        "type": "object",
+                        "properties": {
+                            "gammaId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Gamma file ID or page/doc ID."
+                            }
+                        },
+                        "required": [
+                            "gammaId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Identify the gamma whose engagement analytics to retrieve."
+                    },
+                    "FunctionOutput_gamma_getgammaanalytics": {
+                        "type": "object",
+                        "properties": {
+                            "scope": {
+                                "type": "string",
+                                "enum": [
+                                    "all",
+                                    "self"
+                                ],
+                                "description": "all covers every viewer with manage permission; self covers only the connected user's activity."
+                            },
+                            "gammaId": {
+                                "type": "string",
+                                "description": "Canonical gamma file ID."
+                            },
+                            "cardCount": {
+                                "type": "number",
+                                "description": "Number of cards in the gamma."
+                            },
+                            "dailyViews": {
+                                "type": "object",
+                                "properties": {
+                                    "days": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "date": {
+                                                    "type": "string",
+                                                    "format": "date",
+                                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                                                    "description": "Calendar date in the breakdown timezone, YYYY-MM-DD."
+                                                },
+                                                "uniqueViewers": {
+                                                    "type": "number",
+                                                    "description": "Unique viewers on that calendar day; not additive into an overall unique count."
+                                                }
+                                            },
+                                            "required": [
+                                                "date",
+                                                "uniqueViewers"
+                                            ],
+                                            "additionalProperties": false,
+                                            "description": "Unique-viewer activity for one provider-local calendar day."
+                                        },
+                                        "description": "Daily rows in provider order."
+                                    },
+                                    "dayCount": {
+                                        "type": "number",
+                                        "description": "Number of days represented in the rolling window."
+                                    },
+                                    "timezone": {
+                                        "type": "string",
+                                        "description": "IANA timezone defining daily boundaries; preserved, not converted to UTC."
+                                    }
+                                },
+                                "required": [
+                                    "days",
+                                    "dayCount",
+                                    "timezone"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Rolling 30-day unique-viewer breakdown using provider-local calendar boundaries."
+                            },
+                            "totalViews": {
+                                "type": "number",
+                                "description": "View events, including repeat opens by the same viewer."
+                            },
+                            "lastOpenedAt": {
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Most recent view instant in UTC, null if never viewed."
+                            },
+                            "uniqueEditors": {
+                                "type": "number",
+                                "description": "Unique editors within returned scope."
+                            },
+                            "uniqueViewers": {
+                                "type": "number",
+                                "description": "Unique viewers including authenticated and anonymous viewers, within returned scope."
+                            }
+                        },
+                        "required": [
+                            "scope",
+                            "gammaId",
+                            "cardCount",
+                            "dailyViews",
+                            "totalViews",
+                            "lastOpenedAt",
+                            "uniqueEditors",
+                            "uniqueViewers"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Gamma engagement metrics with explicit permission scope and provider-local daily boundaries."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use a file or doc ID from `get-gamma`. Manage permission returns all-viewer metrics; edit-only permission returns only your own activity. Always inspect scope before interpreting counts. Data updates about hourly, not in real time. Use `list-gamma-card-analytics` for card reach/time and `list-gamma-viewer-analytics` for viewer rows."
+            },
+            "filePath": "./gamma/tools/get-gamma-analytics.ts",
+            "version": "a1e43d734719844977a4777d10b3fdb8e3724eed3eab8e3a06dffe4b5e7552a3",
+            "location": {
+                "js": "templates-zero/gamma/tools/get-gamma-analytics/a1e43d734719844977a4777d10b3fdb8e3724eed3eab8e3a06dffe4b5e7552a3.cjs",
+                "ts": "templates-zero/gamma/tools/get-gamma-analytics/a1e43d734719844977a4777d10b3fdb8e3724eed3eab8e3a06dffe4b5e7552a3.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "get-gamma-edit",
             "integrationId": "gamma",
             "description": "Read one edit job's current state, target page, applied-change summary, failure details and available credit accounting.",
@@ -1593,6 +2599,179 @@
             "location": {
                 "js": "templates-zero/gamma/tools/get-gamma-export/f3ecf3038659623aa2c91a3d8add8f0797e1873d83e6fda55517a4d123ece616.cjs",
                 "ts": "templates-zero/gamma/tools/get-gamma-export/f3ecf3038659623aa2c91a3d8add8f0797e1873d83e6fda55517a4d123ece616.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-gamma-viewer-analytics",
+            "integrationId": "gamma",
+            "description": "Get one authenticated viewer's engagement and relative time spent on every card, including unviewed cards. Requires Pro or higher and edit permission; another viewer's data requires manage permission.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_gamma_getgammavieweranalytics",
+            "output_schema_ref": "#/definitions/FunctionOutput_gamma_getgammavieweranalytics",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_gamma_getgammavieweranalytics": {
+                        "type": "object",
+                        "properties": {
+                            "gammaId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Gamma file ID or page/doc ID."
+                            },
+                            "viewerId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Authenticated viewer's user ID, returned as viewerId by list-gamma-viewer-analytics; not an anonymous ID."
+                            }
+                        },
+                        "required": [
+                            "gammaId",
+                            "viewerId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Gamma and authenticated viewer whose engagement to retrieve."
+                    },
+                    "FunctionOutput_gamma_getgammavieweranalytics": {
+                        "type": "object",
+                        "properties": {
+                            "gammaId": {
+                                "type": "string",
+                                "description": "Canonical gamma file ID."
+                            },
+                            "viewerId": {
+                                "type": "string",
+                                "description": "Authenticated viewer user ID."
+                            },
+                            "scope": {
+                                "type": "string",
+                                "enum": [
+                                    "all",
+                                    "self"
+                                ],
+                                "description": "all permits addressing any authenticated viewer; self permits only the connected user."
+                            },
+                            "displayName": {
+                                "description": "Viewer display name or null.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "email": {
+                                "description": "Viewer email or null.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "lastOpenedAt": {
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Most recent view instant in UTC or null if unknown."
+                            },
+                            "cardsViewed": {
+                                "type": "number",
+                                "description": "Number of currently existing cards this viewer has viewed."
+                            },
+                            "cardCount": {
+                                "type": "number",
+                                "description": "Total current cards, denominator for cardsViewed."
+                            },
+                            "perCardTimeSpent": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "cardId": {
+                                            "type": "string",
+                                            "description": "Card identifier within gamma."
+                                        },
+                                        "cardName": {
+                                            "description": "Card title or null if none discernible.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "cardPosition": {
+                                            "type": "number",
+                                            "description": "One-indexed position."
+                                        },
+                                        "viewTimePercent": {
+                                            "type": "number",
+                                            "description": "Share of this viewer's total gamma view time on this card, 0–100; approximately sums to 100 over seen cards, zero for unseen cards."
+                                        }
+                                    },
+                                    "required": [
+                                        "cardId",
+                                        "cardName",
+                                        "cardPosition",
+                                        "viewTimePercent"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "One current card and its share of this viewer’s total view time."
+                                },
+                                "description": "Every card in position order, including zero-time unviewed cards."
+                            }
+                        },
+                        "required": [
+                            "gammaId",
+                            "viewerId",
+                            "scope",
+                            "displayName",
+                            "email",
+                            "lastOpenedAt",
+                            "cardsViewed",
+                            "cardCount",
+                            "perCardTimeSpent"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Authenticated viewer engagement, permission scope, and relative time spent on every current card."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Obtain an authenticated viewer's viewerId with `list-gamma-viewer-analytics`; anonymous IDs cannot be addressed. Use the same gamma ID. Manage permission is required for other viewers; edit-only can read yourself. This returns all card rows ordered by position. Percentages describe this viewer's time distribution, not viewer reach or absolute seconds. Metrics update about hourly."
+            },
+            "filePath": "./gamma/tools/get-gamma-viewer-analytics.ts",
+            "version": "caba0f19c0e2e70a0bec7fcf982bf643158f5f9937aa54f7753057d0d00b057d",
+            "location": {
+                "js": "templates-zero/gamma/tools/get-gamma-viewer-analytics/caba0f19c0e2e70a0bec7fcf982bf643158f5f9937aa54f7753057d0d00b057d.cjs",
+                "ts": "templates-zero/gamma/tools/get-gamma-viewer-analytics/caba0f19c0e2e70a0bec7fcf982bf643158f5f9937aa54f7753057d0d00b057d.ts"
             }
         },
         {
@@ -1900,6 +3079,200 @@
         },
         {
             "type": "tool",
+            "name": "get-image-generation",
+            "integrationId": "gamma",
+            "description": "Get an image job's state and, when ready, its native-format image URL, dimensions, media-library ID, warnings and credit accounting.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_gamma_getimagegeneration",
+            "output_schema_ref": "#/definitions/FunctionOutput_gamma_getimagegeneration",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_gamma_getimagegeneration": {
+                        "type": "object",
+                        "properties": {
+                            "imageGenerationId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Image job ID returned by create-image-generation."
+                            }
+                        },
+                        "required": [
+                            "imageGenerationId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Identify the image generation job to check once."
+                    },
+                    "FunctionOutput_gamma_getimagegeneration": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Image generation job ID."
+                            },
+                            "error": {
+                                "description": "Job failure details when failed.",
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "description": "Provider's explanation."
+                                    },
+                                    "statusCode": {
+                                        "type": "number",
+                                        "description": "Indicative job failure HTTP-style status."
+                                    }
+                                },
+                                "required": [
+                                    "message",
+                                    "statusCode"
+                                ],
+                                "additionalProperties": false
+                            },
+                            "image": {
+                                "description": "Generated image when completed.",
+                                "type": "object",
+                                "properties": {
+                                    "url": {
+                                        "type": "string",
+                                        "description": "CDN URL for the generated image."
+                                    },
+                                    "width": {
+                                        "type": "number",
+                                        "description": "Image width in pixels."
+                                    },
+                                    "format": {
+                                        "type": "string",
+                                        "description": "Native output format, commonly png or webp; not converted."
+                                    },
+                                    "height": {
+                                        "type": "number",
+                                        "description": "Image height in pixels."
+                                    },
+                                    "mimeType": {
+                                        "type": "string",
+                                        "description": "Native image MIME type."
+                                    },
+                                    "savedMediaId": {
+                                        "description": "Workspace media-library ID when available, usable by archive-media-item.",
+                                        "type": "string"
+                                    },
+                                    "transparency": {
+                                        "type": "boolean",
+                                        "description": "Whether the image has an alpha channel."
+                                    },
+                                    "aspectRatioUsed": {
+                                        "type": "string",
+                                        "description": "Provider-reported generated aspect ratio, preserved as text."
+                                    }
+                                },
+                                "required": [
+                                    "url",
+                                    "width",
+                                    "format",
+                                    "height",
+                                    "mimeType",
+                                    "transparency",
+                                    "aspectRatioUsed"
+                                ],
+                                "additionalProperties": false
+                            },
+                            "status": {
+                                "type": "string",
+                                "enum": [
+                                    "pending",
+                                    "completed",
+                                    "failed"
+                                ],
+                                "description": "Current generation state."
+                            },
+                            "credits": {
+                                "description": "Reported credit accounting when supplied.",
+                                "type": "object",
+                                "properties": {
+                                    "deducted": {
+                                        "type": "number",
+                                        "description": "Credits consumed by this operation."
+                                    },
+                                    "remaining": {
+                                        "type": "number",
+                                        "description": "Reported remaining workspace credits."
+                                    }
+                                },
+                                "required": [
+                                    "deducted",
+                                    "remaining"
+                                ],
+                                "additionalProperties": false
+                            },
+                            "warnings": {
+                                "description": "Provider interpretation warnings when supplied.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "code": {
+                                            "type": "string",
+                                            "description": "Machine-readable warning code."
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Human-readable warning text."
+                                        }
+                                    },
+                                    "required": [
+                                        "code",
+                                        "message"
+                                    ],
+                                    "additionalProperties": false
+                                }
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "status"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Current image job state and available native image, failure, warning and credit details."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use imageGenerationId from `create-image-generation`. This checks once; if pending, check again after about five seconds. Completed output is model-native, commonly PNG or WebP, not a forced conversion. Use image.savedMediaId with `archive-media-item` to remove it from the media library without deleting the file."
+            },
+            "filePath": "./gamma/tools/get-image-generation.ts",
+            "version": "75f2d9d58538b0ee54a11dcb8ef4a43038c936c6ab8a10f972a68393ad9db139",
+            "location": {
+                "js": "templates-zero/gamma/tools/get-image-generation/75f2d9d58538b0ee54a11dcb8ef4a43038c936c6ab8a10f972a68393ad9db139.cjs",
+                "ts": "templates-zero/gamma/tools/get-image-generation/75f2d9d58538b0ee54a11dcb8ef4a43038c936c6ab8a10f972a68393ad9db139.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "list-folders",
             "integrationId": "gamma",
             "description": "List one page of folders the connected user belongs to in the workspace, optionally filtering by name.",
@@ -2002,6 +3375,427 @@
             "location": {
                 "js": "templates-zero/gamma/tools/list-folders/2e01e0701000cd7f45f9ea13064c1f75863bba5a350f1ee5cd331a43605e13a4.cjs",
                 "ts": "templates-zero/gamma/tools/list-folders/2e01e0701000cd7f45f9ea13064c1f75863bba5a350f1ee5cd331a43605e13a4.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-gamma-card-analytics",
+            "integrationId": "gamma",
+            "description": "List engagement time and viewer reach for every card of one gamma, including cards with no activity. Requires Pro or higher and at least edit permission.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_gamma_listgammacardanalytics",
+            "output_schema_ref": "#/definitions/FunctionOutput_gamma_listgammacardanalytics",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_gamma_listgammacardanalytics": {
+                        "type": "object",
+                        "properties": {
+                            "gammaId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Gamma file ID or page/doc ID."
+                            }
+                        },
+                        "required": [
+                            "gammaId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Identify the gamma whose card analytics to retrieve."
+                    },
+                    "FunctionOutput_gamma_listgammacardanalytics": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "cardId": {
+                                            "type": "string",
+                                            "description": "Card identifier within the gamma."
+                                        },
+                                        "cardName": {
+                                            "description": "Card title or null if no discernible title.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "cardPosition": {
+                                            "type": "number",
+                                            "description": "One-indexed card position."
+                                        },
+                                        "viewersPercent": {
+                                            "type": "number",
+                                            "description": "Percentage of unique viewers in scope who viewed this card, 0–100, not a fraction."
+                                        },
+                                        "viewTimeSeconds": {
+                                            "type": "number",
+                                            "description": "Total view time in seconds within returned scope; retain fractional seconds."
+                                        }
+                                    },
+                                    "required": [
+                                        "cardId",
+                                        "cardName",
+                                        "cardPosition",
+                                        "viewersPercent",
+                                        "viewTimeSeconds"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Engagement statistics for one card within the returned scope."
+                                },
+                                "description": "Every card, ordered by 1-indexed position, including zero-activity cards."
+                            },
+                            "scope": {
+                                "type": "string",
+                                "enum": [
+                                    "all",
+                                    "self"
+                                ],
+                                "description": "All-viewer data with manage permission, otherwise connected-user activity only."
+                            },
+                            "gammaId": {
+                                "type": "string",
+                                "description": "Canonical gamma file ID."
+                            },
+                            "cardCount": {
+                                "type": "number",
+                                "description": "Number of cards in the gamma."
+                            },
+                            "uniqueEditors": {
+                                "type": "number",
+                                "description": "Gamma unique editors within returned scope."
+                            },
+                            "uniqueViewers": {
+                                "type": "number",
+                                "description": "Gamma unique viewers within returned scope."
+                            }
+                        },
+                        "required": [
+                            "items",
+                            "scope",
+                            "gammaId",
+                            "cardCount",
+                            "uniqueEditors",
+                            "uniqueViewers"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Complete card analytics for one gamma with permission-derived scope."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use a gamma file or doc ID from `get-gamma`. Inspect scope: manage permission covers all viewers, edit-only covers yourself. This is one complete provider response for the gamma, ordered by card position, with no continuation. Use `get-gamma-viewer-analytics` for one authenticated viewer's relative time distribution. Metrics update about hourly."
+            },
+            "filePath": "./gamma/tools/list-gamma-card-analytics.ts",
+            "version": "221197c0506617297217fe174959e8655113b419d5632ab0545a6e28604e4fe7",
+            "location": {
+                "js": "templates-zero/gamma/tools/list-gamma-card-analytics/221197c0506617297217fe174959e8655113b419d5632ab0545a6e28604e4fe7.cjs",
+                "ts": "templates-zero/gamma/tools/list-gamma-card-analytics/221197c0506617297217fe174959e8655113b419d5632ab0545a6e28604e4fe7.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-gamma-comments",
+            "integrationId": "gamma",
+            "description": "List one page of comment threads and their replies for a gamma, optionally including archived threads/replies or filtering by thread activity time.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_gamma_listgammacomments",
+            "output_schema_ref": "#/definitions/FunctionOutput_gamma_listgammacomments",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_gamma_listgammacomments": {
+                        "type": "object",
+                        "properties": {
+                            "limit": {
+                                "description": "Maximum threads in this page, default 20.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 50
+                            },
+                            "cursor": {
+                                "description": "Opaque continuation for the same gamma, updatedSince and includeArchived filters.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "gammaId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Gamma whose comment threads are requested."
+                            },
+                            "updatedSince": {
+                                "description": "Only threads with activity, including replies, after this explicit-offset instant.",
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            "includeArchived": {
+                                "description": "Include archived/deleted comments and replies, default false.",
+                                "type": "boolean"
+                            }
+                        },
+                        "required": [
+                            "gammaId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Gamma comment page and optional activity and archive filters."
+                    },
+                    "FunctionOutput_gamma_listgammacomments": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string",
+                                            "description": "Thread's root comment ID."
+                                        },
+                                        "author": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string",
+                                                    "description": "Author user ID."
+                                                },
+                                                "name": {
+                                                    "description": "Author display name, null if unset.",
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "name"
+                                            ],
+                                            "additionalProperties": false,
+                                            "description": "Root-comment author metadata."
+                                        },
+                                        "cardId": {
+                                            "description": "Attached card ID, null for page-level comments.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "enum": [
+                                                "open",
+                                                "closed"
+                                            ],
+                                            "description": "Thread resolution state, independent of archived."
+                                        },
+                                        "replies": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string",
+                                                        "description": "Reply identifier."
+                                                    },
+                                                    "author": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "string",
+                                                                "description": "Author user ID."
+                                                            },
+                                                            "name": {
+                                                                "description": "Author display name, null if unset.",
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "name"
+                                                        ],
+                                                        "additionalProperties": false,
+                                                        "description": "Reply author metadata."
+                                                    },
+                                                    "archived": {
+                                                        "type": "boolean",
+                                                        "description": "Whether reply is archived/deleted."
+                                                    },
+                                                    "createdAt": {
+                                                        "type": "string",
+                                                        "format": "date-time",
+                                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                                        "description": "Reply creation instant in UTC."
+                                                    },
+                                                    "updatedAt": {
+                                                        "type": "string",
+                                                        "format": "date-time",
+                                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                                        "description": "Reply last modification instant in UTC."
+                                                    },
+                                                    "contentText": {
+                                                        "type": "string",
+                                                        "description": "Plain text with mentions, emoji and newline-separated paragraphs."
+                                                    },
+                                                    "mentionedUserIds": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "string",
+                                                            "description": "Mentioned user ID."
+                                                        },
+                                                        "description": "IDs of users mentioned in this reply."
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "author",
+                                                    "archived",
+                                                    "createdAt",
+                                                    "updatedAt",
+                                                    "contentText",
+                                                    "mentionedUserIds"
+                                                ],
+                                                "additionalProperties": false,
+                                                "description": "A reply nested within its comment thread."
+                                            },
+                                            "description": "Thread replies, preserving provider order and archived flags."
+                                        },
+                                        "archived": {
+                                            "type": "boolean",
+                                            "description": "Whether root comment is archived/deleted."
+                                        },
+                                        "createdAt": {
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                            "description": "Root-comment creation instant in UTC."
+                                        },
+                                        "updatedAt": {
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                            "description": "Root-comment modification instant in UTC, not an inferred latest-reply time."
+                                        },
+                                        "targetHtml": {
+                                            "description": "Quoted target HTML or null; not sanitized by this tool.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "targetText": {
+                                            "description": "Quoted target snippet as plain text or null.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "contentText": {
+                                            "type": "string",
+                                            "description": "Plain text with mentions, emoji and newline-separated paragraphs."
+                                        },
+                                        "mentionedUserIds": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string",
+                                                "description": "Mentioned user ID."
+                                            },
+                                            "description": "User IDs mentioned in the root comment."
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "author",
+                                        "cardId",
+                                        "status",
+                                        "replies",
+                                        "archived",
+                                        "createdAt",
+                                        "updatedAt",
+                                        "targetHtml",
+                                        "targetText",
+                                        "contentText",
+                                        "mentionedUserIds"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "A root comment and its ordered replies."
+                                },
+                                "description": "Comment threads with nested replies in the provider's page order."
+                            },
+                            "nextCursor": {
+                                "description": "Opaque continuation, omitted at exhaustion.",
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "One page of comment threads and an optional continuation."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use a gamma ID from `get-gamma` or `search-gammas`; comment-level access is required. This returns threads with replies, not individual reply pages. Pass nextCursor as cursor with the same gamma and filters. limit is 1–50, default 20. updatedSince includes threads with new replies after the instant; includeArchived also exposes deleted/archived items."
+            },
+            "filePath": "./gamma/tools/list-gamma-comments.ts",
+            "version": "f4f9eb2d03394ebabc54dbefcc53b5efa28f69a5ed5743251fb7a13eb12c2ab7",
+            "location": {
+                "js": "templates-zero/gamma/tools/list-gamma-comments/f4f9eb2d03394ebabc54dbefcc53b5efa28f69a5ed5743251fb7a13eb12c2ab7.cjs",
+                "ts": "templates-zero/gamma/tools/list-gamma-comments/f4f9eb2d03394ebabc54dbefcc53b5efa28f69a5ed5743251fb7a13eb12c2ab7.ts"
             }
         },
         {
@@ -2164,6 +3958,143 @@
             "location": {
                 "js": "templates-zero/gamma/tools/list-gamma-viewer-analytics/14d229322f07552638db002f36a053f04346d365ed8b259f3347937f27cbf6b3.cjs",
                 "ts": "templates-zero/gamma/tools/list-gamma-viewer-analytics/14d229322f07552638db002f36a053f04346d365ed8b259f3347937f27cbf6b3.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-gammas",
+            "integrationId": "gamma",
+            "description": "List a bounded set of accessible gammas for a creator, newest-updated first; defaults to gammas created by the connected user.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_gamma_listgammas",
+            "output_schema_ref": "#/definitions/FunctionOutput_gamma_listgammas",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_gamma_listgammas": {
+                        "type": "object",
+                        "properties": {
+                            "limit": {
+                                "description": "Maximum recent records to return, default 25.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 25
+                            },
+                            "createdBy": {
+                                "description": "Creator selector: me, email or user ID; default me.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "includeArchived": {
+                                "description": "Include archived records; default false.",
+                                "type": "boolean"
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Select a creator and a bounded number of recent gammas."
+                    },
+                    "FunctionOutput_gamma_listgammas": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string",
+                                            "description": "Gamma identifier."
+                                        },
+                                        "url": {
+                                            "type": "string",
+                                            "description": "Viewing URL."
+                                        },
+                                        "title": {
+                                            "description": "Title or null if untitled.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "archived": {
+                                            "type": "boolean",
+                                            "description": "Whether the gamma is archived."
+                                        },
+                                        "updatedAt": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Modification instant in UTC or null if unknown."
+                                        },
+                                        "creatorName": {
+                                            "description": "Creator display name or null if unavailable.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "url",
+                                        "title",
+                                        "archived",
+                                        "updatedAt",
+                                        "creatorName"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "A recent gamma accessible to the connection."
+                                },
+                                "description": "Newest-updated matching gammas, capped at limit, not exhaustive."
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A bounded recent listing with no next page."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use for recent gammas by a known creator, defaulting to yourself. Use `search-gammas` for text search or arbitrary time filters, and `get-gamma` for full metadata. This is a maximum-25 recent listing, not complete workspace enumeration, and there is no next page."
+            },
+            "filePath": "./gamma/tools/list-gammas.ts",
+            "version": "2f30c9dcd9a5e948de5ebe8c7620c13edb1ef6eeb6e230cc0e23244a69b7c59f",
+            "location": {
+                "js": "templates-zero/gamma/tools/list-gammas/2f30c9dcd9a5e948de5ebe8c7620c13edb1ef6eeb6e230cc0e23244a69b7c59f.cjs",
+                "ts": "templates-zero/gamma/tools/list-gammas/2f30c9dcd9a5e948de5ebe8c7620c13edb1ef6eeb6e230cc0e23244a69b7c59f.ts"
             }
         },
         {

@@ -2,100 +2,41 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `add-ticket-tags` | Add one or more existing tags to a ticket (additive, does not remove existing tags). | [Tool](/guides/tools/customize-tools) |
-| `bulk-update-custom-fields` | Bulk update custom field definitions. | [Tool](/guides/tools/customize-tools) |
-| `cancel-job` | Cancel a pending/running bulk-operation job | [Tool](/guides/tools/customize-tools) |
-| `create-custom-field` | Create a custom field definition for tickets or customers. | [Tool](/guides/tools/customize-tools) |
-| `create-customer` | Create a customer with one or more contact channels. | [Tool](/guides/tools/customize-tools) |
-| `create-macro` | Create a macro with one or more actions (e.g. setResponseText). | [Tool](/guides/tools/customize-tools) |
-| `create-rule` | Create an automation rule with JavaScript-like condition/action code. | [Tool](/guides/tools/customize-tools) |
-| `create-satisfaction-survey` | Create a satisfaction survey record for a ticket and customer. | [Tool](/guides/tools/customize-tools) |
-| `create-tag` | Create a tag. | [Tool](/guides/tools/customize-tools) |
-| `create-team` | Create a team. | [Tool](/guides/tools/customize-tools) |
-| `create-ticket-message` | Add a new message to an existing ticket. | [Tool](/guides/tools/customize-tools) |
-| `create-ticket` | Create a ticket, finding or creating the customer by email/phone and choosing the phone vs. email message channel based on account settings. | [Tool](/guides/tools/customize-tools) |
-| `create-user` | Create a new user with a role in Gorgias. Defaults to agent if a role is not provided. | [Tool](/guides/tools/customize-tools) |
-| `create-view` | Create a view (saved filter) for tickets or customers. | [Tool](/guides/tools/customize-tools) |
-| `delete-customer-custom-field-value` | Clear a single custom field value on a customer. | [Tool](/guides/tools/customize-tools) |
-| `delete-customer` | Delete a customer. | [Tool](/guides/tools/customize-tools) |
-| `delete-macro` | Delete a macro | [Tool](/guides/tools/customize-tools) |
-| `delete-rule` | Delete a rule. | [Tool](/guides/tools/customize-tools) |
-| `delete-tag` | Delete a tag. | [Tool](/guides/tools/customize-tools) |
-| `delete-tags` | Delete multiple tags in one call. | [Tool](/guides/tools/customize-tools) |
-| `delete-team` | Delete a team | [Tool](/guides/tools/customize-tools) |
-| `delete-ticket-custom-field-value` | Clear a single custom field value on a ticket | [Tool](/guides/tools/customize-tools) |
-| `delete-ticket-message` | Delete a message from a ticket. | [Tool](/guides/tools/customize-tools) |
-| `delete-ticket` | Delete a ticket. | [Tool](/guides/tools/customize-tools) |
-| `delete-user` | Delete a user in Gorgias. | [Tool](/guides/tools/customize-tools) |
-| `delete-view` | Delete a view. | [Tool](/guides/tools/customize-tools) |
-| `get-account` | Get details about the current Gorgias account. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-field` | Retrieve a single custom field definition. | [Tool](/guides/tools/customize-tools) |
-| `get-customer` | Retrieve a single customer, including their contact channels. | [Tool](/guides/tools/customize-tools) |
-| `get-event` | Retrieve a single event. | [Tool](/guides/tools/customize-tools) |
-| `get-integration` | Retrieve a single integration's configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-job` | Retrieve a single job's status/progress. | [Tool](/guides/tools/customize-tools) |
-| `get-macro` | Retrieve a single macro. | [Tool](/guides/tools/customize-tools) |
-| `get-rule` | Retrieve a single automation rule, including its code and parsed AST. | [Tool](/guides/tools/customize-tools) |
-| `get-satisfaction-survey` | Retrieve a single satisfaction survey. | [Tool](/guides/tools/customize-tools) |
-| `get-stats-overview` | Retrieve a named statistic over a date range. | [Tool](/guides/tools/customize-tools) |
-| `get-tag` | Retrieve a single tag. | [Tool](/guides/tools/customize-tools) |
-| `get-team` | Retrieve a single team. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket-message` | Retrieve a single message on a ticket. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket` | Retrieve a single ticket, including its full messages array. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Retrieve a single user. | [Tool](/guides/tools/customize-tools) |
-| `get-view` | Retrieve a single view. | [Tool](/guides/tools/customize-tools) |
-| `list-account-settings` | List account-level settings (business hours, ticket assignment, satisfaction survey config, access/SSO, auto-merge, auto-split, default integration, etc.). | [Tool](/guides/tools/customize-tools) |
-| `list-custom-fields` | List custom field definitions for tickets or customers. | [Tool](/guides/tools/customize-tools) |
-| `list-customer-custom-field-values` | List all custom field values set on a customer. | [Tool](/guides/tools/customize-tools) |
-| `list-customers` | List customers, optionally filtered by email, name, external ID, language, timezone, view, or channel. | [Tool](/guides/tools/customize-tools) |
-| `list-events` | List account audit-trail events, filterable by object type/ID, event types, user, and creation-date range. | [Tool](/guides/tools/customize-tools) |
-| `list-integrations` | List configured integrations (email senders, HTTP integrations, apps, etc.) on the account. | [Tool](/guides/tools/customize-tools) |
-| `list-jobs` | List bulk-operation jobs (e.g., bulk delete/export), filterable by status and type. | [Tool](/guides/tools/customize-tools) |
-| `list-macros` | List macros (canned response templates), optionally searched, filtered by tags/language/archived state, or ranked by relevance to a ticket/message. | [Tool](/guides/tools/customize-tools) |
-| `list-rules` | List automation rules, optionally searched. | [Tool](/guides/tools/customize-tools) |
-| `list-satisfaction-surveys` | List satisfaction surveys, optionally filtered by ticket. | [Tool](/guides/tools/customize-tools) |
-| `list-tags` | List tags, optionally searched or ordered by usage. | [Tool](/guides/tools/customize-tools) |
-| `list-teams` | List teams. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-custom-field-values` | List all custom field values set on a ticket. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-messages` | List messages on a specific ticket | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-tags` | List tags currently applied to a ticket. | [Tool](/guides/tools/customize-tools) |
-| `list-tickets` | List tickets, optionally filtered by customer, view, rule, or specific IDs. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List users (agents/admins/bots), optionally filtered by role, email, or search term. | [Tool](/guides/tools/customize-tools) |
-| `list-view-items` | List the tickets or customers matching a view's saved filter. | [Tool](/guides/tools/customize-tools) |
-| `list-views` | List views (saved ticket/customer filter definitions), optionally filtered to system or user-created views. | [Tool](/guides/tools/customize-tools) |
-| `merge-customers` | Merge one customer into another, deleting the source customer. | [Tool](/guides/tools/customize-tools) |
-| `merge-tags` | Merge one or more source tags into a destination tag. | [Tool](/guides/tools/customize-tools) |
-| `remove-ticket-tags` | Remove one or more tags from a ticket. | [Tool](/guides/tools/customize-tools) |
-| `search` | Search across agents, customers, customer channels/profiles, integrations, teams, or tags by a text query. | [Tool](/guides/tools/customize-tools) |
-| `set-customer-data` | Set arbitrary structured JSON data on a customer data field. | [Tool](/guides/tools/customize-tools) |
-| `set-ticket-tags` | Replace a ticket's full tag list with the given set of existing tags. | [Tool](/guides/tools/customize-tools) |
-| `unarchive-macros` | Unarchive up to 30 macros in one call. | [Tool](/guides/tools/customize-tools) |
-| `update-custom-field` | Update a custom field definition, or deactivate it. | [Tool](/guides/tools/customize-tools) |
-| `update-customer-custom-field-value` | Set a single custom field value on a customer. | [Tool](/guides/tools/customize-tools) |
-| `update-customer-custom-field-values` | Set multiple custom field values on a customer in one call. | [Tool](/guides/tools/customize-tools) |
-| `update-customer` | Update a customer's fields (name, email, channels, language, timezone, external ID). | [Tool](/guides/tools/customize-tools) |
-| `update-macro` | Update a macro's name, actions, tags, or language. | [Tool](/guides/tools/customize-tools) |
-| `update-rule-priorities` | Reorder the execution priority of multiple rules in one call. | [Tool](/guides/tools/customize-tools) |
-| `update-rule` | Update a rule's name, code, or description. | [Tool](/guides/tools/customize-tools) |
-| `update-satisfaction-survey` | Update a satisfaction survey (e.g. record a customer's score). | [Tool](/guides/tools/customize-tools) |
-| `update-tag` | Rename a tag or change its decoration or description. | [Tool](/guides/tools/customize-tools) |
-| `update-team` | Update a team's name or description. | [Tool](/guides/tools/customize-tools) |
-| `update-ticket-custom-field-value` | Set a single custom field value on a ticket. | [Tool](/guides/tools/customize-tools) |
-| `update-ticket-custom-field-values` | Set multiple custom field values on a ticket in one call. | [Tool](/guides/tools/customize-tools) |
-| `update-ticket-message` | Update a message's fields (e.g. body_text/body_html). | [Tool](/guides/tools/customize-tools) |
-| `update-ticket` | Update a ticket's fields (subject, status, priority, assignee, tags, channel, custom fields, etc.). | [Tool](/guides/tools/customize-tools) |
-| `update-user` | Update a user's fields (name, email, role, bio, etc.). | [Tool](/guides/tools/customize-tools) |
-| `update-view` | Update a view's fields. | [Tool](/guides/tools/customize-tools) |
-| `custom-fields` | Sync custom field definitions for both tickets and customers | [Sync](/guides/syncs/sync-functions) |
-| `customers` | Sync customers and their contact channels. | [Sync](/guides/syncs/sync-functions) |
-| `events` | Sync the account's audit-trail events (ticket/customer/user/tag/rule/etc. lifecycle events). | [Sync](/guides/syncs/sync-functions) |
-| `integrations` | Sync configured integrations (email senders, HTTP integrations, apps, etc.) | [Sync](/guides/syncs/sync-functions) |
-| `macros` | Sync macros (canned response templates). | [Sync](/guides/syncs/sync-functions) |
-| `rules` | Sync automation rules. | [Sync](/guides/syncs/sync-functions) |
-| `satisfaction-surveys` | Sync satisfaction surveys. | [Sync](/guides/syncs/sync-functions) |
-| `tags` | Sync tags. | [Sync](/guides/syncs/sync-functions) |
-| `teams` | Sync teams. | [Sync](/guides/syncs/sync-functions) |
-| `ticket-messages` | Sync messages across all tickets. | [Sync](/guides/syncs/sync-functions) |
-| `tickets` | Sync tickets with their full messages. | [Sync](/guides/syncs/sync-functions) |
-| `users` | Sync users (agents/admins/bots). | [Sync](/guides/syncs/sync-functions) |
-| `views` | Sync views (saved ticket/customer filter definitions), including built-in system views. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customer-field-values` | One record per customer containing that customer's custom-field values, labels, and value types across the helpdesk. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customers` | Customer profiles across the connected helpdesk, including identity references and profile preferences. | [Sync](/guides/syncs/sync-functions) |
+| `sync-integrations` | Integration identity and lifecycle metadata across the helpdesk, including native, HTTP, and app integrations; excludes secret-bearing configuration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-messages` | Messages across the connected helpdesk, including ticket and integration references, message content, visibility, attachment metadata, and distinct message lifecycle instants. | [Sync](/guides/syncs/sync-functions) |
+| `archive-macro` | Move one saved macro to its archived state when it is not blocked by rule usage. | [Tool](/guides/tools/customize-tools) |
+| `batch-archive-macros` | Archive up to 30 macros and return the provider's individual lifecycle outcomes and rule-usage blockers. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-customers` | Submit up to 30 customer profiles for deletion in one native batch request. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-tags` | Request deletion of up to 100 tags in one native operation, deactivating views that use them. | [Tool](/guides/tools/customize-tools) |
+| `batch-restore-macros` | Restore up to 30 archived macros and return the individual unarchive outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-custom-fields` | Apply partial display, requirement, lifecycle, and configuration changes to up to 30 custom fields in one native batch request. | [Tool](/guides/tools/customize-tools) |
+| `create-customer` | Create a customer profile and its contact channels, including an enabled custom-chat channel. | [Tool](/guides/tools/customize-tools) |
+| `create-widget` | Create a widget that renders integration or customer external data in a ticket or customer context. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer` | Delete a customer profile from the connected helpdesk. No recovery mechanism is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer-field-value` | Remove one customer's stored custom-field value without deleting the customer or field definition. | [Tool](/guides/tools/customize-tools) |
+| `delete-macro` | Delete a saved macro. No restoration mechanism is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-rule` | Delete an automation rule from the connected helpdesk. | [Tool](/guides/tools/customize-tools) |
+| `delete-tag` | Delete a tag and deactivate views that use it. Tags used in macros or rules cannot be deleted. | [Tool](/guides/tools/customize-tools) |
+| `delete-ticket-field-value` | Remove a user-managed custom field value from one ticket without deleting the field definition. | [Tool](/guides/tools/customize-tools) |
+| `delete-view` | Delete a saved ticket view configuration. | [Tool](/guides/tools/customize-tools) |
+| `delete-voice-call-recording` | Delete a voice call recording by its recording ID. | [Tool](/guides/tools/customize-tools) |
+| `delete-widget` | Delete an integration-data display widget from the helpdesk. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get metadata, lifecycle status, and account-wide settings for the connected helpdesk. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-field` | Get one ticket or customer custom-field definition and its input configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-event` | Get a tracked helpdesk event, its related object, triggering user, correlation context, and event-specific data. | [Tool](/guides/tools/customize-tools) |
+| `get-integration` | Get an integration's identity and lifecycle metadata, optionally including matching Shopify or review-provider integrations. | [Tool](/guides/tools/customize-tools) |
+| `get-metric-card` | Get a metric's definition, formula, computation rules, related metrics, and reporting API mapping. | [Tool](/guides/tools/customize-tools) |
+| `get-tag` | Get a tag's case-sensitive name, styling, ticket usage, and lifecycle dates. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Get a team's description, member identities, appearance, and configured default email integration. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a helpdesk user's profile, role, activity state, and associated metadata; omission selects the connected user. | [Tool](/guides/tools/customize-tools) |
+| `get-voice-call-event` | Get one voice call event with its type, call, related identities, creation instant, and event data. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-field-values` | Get all custom-field values for one customer, with field labels and value types. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | List one page of customers, optionally filtering by identity, contact channel, profile preferences, or view. | [Tool](/guides/tools/customize-tools) |
+| `list-integrations` | List one page of connected integrations, optionally restricted by integration type or email purpose. | [Tool](/guides/tools/customize-tools) |
+| `list-messages` | List one page of messages across the helpdesk or within a ticket, including directly usable text, HTML, attachment links, and channel metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-ticket-field-values` | List all custom field values on a ticket with the available field definitions and predictions. | [Tool](/guides/tools/customize-tools) |
+| `restore-macro` | Restore one archived macro to its unarchived state without creating a new macro. | [Tool](/guides/tools/customize-tools) |
+| `send-metric-card-feedback` | Record feedback about an unclear, incorrect, or incomplete metric definition. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-field` | Partially modify a custom field's configuration or display properties without intentionally changing omitted properties. | [Tool](/guides/tools/customize-tools) |

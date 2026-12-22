@@ -2,32 +2,59 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `check-in` | Record an attendance check-in for an employee. | [Tool](/guides/tools/customize-tools) |
-| `check-out` | Record an attendance check-out for an employee. | [Tool](/guides/tools/customize-tools) |
-| `create-employee` | Create an employee record | [Tool](/guides/tools/customize-tools) |
-| `create-form-record` | Create a record in any form | [Tool](/guides/tools/customize-tools) |
-| `create-holiday` | Create a holiday entry. | [Tool](/guides/tools/customize-tools) |
-| `create-leave-request` | Submit a leave request for an employee | [Tool](/guides/tools/customize-tools) |
-| `get-attendance-report` | Get attendance report for all employees over a date window | [Tool](/guides/tools/customize-tools) |
-| `get-employee-attendance` | Get attendance entries for a specific employee on a given day or date range | [Tool](/guides/tools/customize-tools) |
-| `get-employee` | Retrieve a single employee by record ID. | [Tool](/guides/tools/customize-tools) |
-| `get-form-record` | Retrieve a single record from any form by record ID. | [Tool](/guides/tools/customize-tools) |
-| `get-holidays` | List configured holidays within a date range | [Tool](/guides/tools/customize-tools) |
-| `get-leave-types` | List all leave type definitions. | [Tool](/guides/tools/customize-tools) |
-| `list-departments` | List all departments | [Tool](/guides/tools/customize-tools) |
-| `list-designations` | List all designations (job titles). | [Tool](/guides/tools/customize-tools) |
-| `list-employees` | List employees with pagination. | [Tool](/guides/tools/customize-tools) |
-| `list-form-records` | List records for any form by its link name. | [Tool](/guides/tools/customize-tools) |
-| `list-forms` | List all form definitions in the organisation. | [Tool](/guides/tools/customize-tools) |
-| `list-leave-records` | List leave records within a date window. | [Tool](/guides/tools/customize-tools) |
-| `update-employee` | Update an employee record | [Tool](/guides/tools/customize-tools) |
-| `update-form-record` | Update a record in any form. | [Tool](/guides/tools/customize-tools) |
-| `attendance` | Sync attendance records | [Sync](/guides/syncs/sync-functions) |
-| `departments` | Sync all departments | [Sync](/guides/syncs/sync-functions) |
-| `designations` | Sync all designations (job titles) | [Sync](/guides/syncs/sync-functions) |
-| `employees` | Sync all employees | [Sync](/guides/syncs/sync-functions) |
-| `form-records` | Sync records for a configurable set of forms | [Sync](/guides/syncs/sync-functions) |
-| `forms` | Sync Zoho People form definitions | [Sync](/guides/syncs/sync-functions) |
-| `holidays` | Sync configured holidays. | [Sync](/guides/syncs/sync-functions) |
-| `leave-records` | Sync leave records. | [Sync](/guides/syncs/sync-functions) |
-| `leave-types` | Sync leave type definitions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-attendance-entries` | Make identifiable attendance entries available with employee references, local punches, origin dates, and specialized attendance associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-clients` | Make time-tracker clients available with contact, address, billing, and external-reference data. | [Sync](/guides/syncs/sync-functions) |
+| `sync-divisions` | A replicated collection of organization divisions, codes, descriptions and parent references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-form-records` | Make a configured form's records and tabular details available while preserving its extensible field-label model. | [Sync](/guides/syncs/sync-functions) |
+| `sync-jobs` | Make time-tracker jobs available with lifecycle, calendar dates, owner/client/project references, user counts, billing information, and durations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-leave-requests` | A replicated collection of accessible leave requests in a configured calendar-date range, including employee references, leave types, daily allocations and approval states. | [Sync](/guides/syncs/sync-functions) |
+| `sync-leave-types` | A replicated catalog of configured leave types with display names, textual categories, quantity units and color codes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | A replicated collection of accessible time-tracker projects, including client, owner, project head, managers, cost, lifecycle state and available counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shift-mappings` | Make employee shift assignments and their shift details available as records for a configured calendar-date range. Requires connection metadata organizationDateFormat. Scopes: ZOHOPEOPLE.attendance.READ or ZOHOPEOPLE.attendance.ALL. The reference does not define pagination continuation; only the documented response can be read, without deletion reconciliation. | [Sync](/guides/syncs/sync-functions) |
+| `sync-wfh-requests` | Make work-from-home requests visible to the connection available as records for configured calendar-date coverage, including employee references, descriptions and approval-status codes. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-leave-request` | Submit cancellation of a leave request, optionally recording a cancellation reason. Cancellation is distinct from deleting its record. | [Tool](/guides/tools/customize-tools) |
+| `create-attendance-entry` | Submit one historical attendance entry using the native attendance-creation operation. | [Tool](/guides/tools/customize-tools) |
+| `create-attendance-punch-in` | Record an attendance punch-in for the connected employee at the provider's current time. | [Tool](/guides/tools/customize-tools) |
+| `create-attendance-punch-out` | Record an attendance punch-out for the connected employee at the provider's current time. | [Tool](/guides/tools/customize-tools) |
+| `create-compensatory-off-request` | Create an employee's compensatory-off request for a worked day or duration in hours. | [Tool](/guides/tools/customize-tools) |
+| `create-employee` | Create an employee with an invitation, or create a non-login employee profile. Direct active-user creation with an initial password is intentionally excluded. | [Tool](/guides/tools/customize-tools) |
+| `create-form-record` | Create a record in a selected form, optionally as a draft, using structured form-field values and tabular rows. | [Tool](/guides/tools/customize-tools) |
+| `create-leave-grant-request` | Submit a leave grant request for an employee, leave type, effective date, and amount in that leave type's days or hours. | [Tool](/guides/tools/customize-tools) |
+| `create-leave-request` | Create an employee leave request using a record ID, email address, or employee code, with optional daily allocations and an approver. | [Tool](/guides/tools/customize-tools) |
+| `create-salary` | Create an employee's initial salary record with its CTC, effective calendar date, currency and optional package and component breakdown. | [Tool](/guides/tools/customize-tools) |
+| `create-wfh-request` | Submit a work-from-home request for the connected employee or a specified employee, with an optional configured reason, chosen approver and supporting document. Success means the request was accepted, not approved. | [Tool](/guides/tools/customize-tools) |
+| `delete-attendance-entry` | Delete one attendance entry. The documentation does not establish a recovery mechanism. | [Tool](/guides/tools/customize-tools) |
+| `delete-leave-request` | Delete a leave request record. The documentation does not establish recoverability. | [Tool](/guides/tools/customize-tools) |
+| `get-attendance-entry` | Get one attendance entry, including punches and attendance associations. | [Tool](/guides/tools/customize-tools) |
+| `get-client` | Get a time-tracker client with contact, billing, address, and deletion-permission details. | [Tool](/guides/tools/customize-tools) |
+| `get-division` | Get one organization division and its parent division reference. | [Tool](/guides/tools/customize-tools) |
+| `get-form-record` | Get one form record with either flat field organization or the provider's section organization. | [Tool](/guides/tools/customize-tools) |
+| `get-job` | Get a time-tracker job including assignees, department associations, project context, and logged durations. | [Tool](/guides/tools/customize-tools) |
+| `get-leave-request` | Get a leave request with its employee, leave type, daily allocations, approval status and recorded local audit times. | [Tool](/guides/tools/customize-tools) |
+| `get-leave-type` | Get a leave type's policy details, including allowed fractions, quantities, eligibility rules and provider configuration codes. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Get the organization's company value, contact information, address, timezone and display formats. Requires an Administrator. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Get a time-tracker project, its people and client, optionally including departments and job/user counts. | [Tool](/guides/tools/customize-tools) |
+| `get-unit` | Get an organization unit by its record identifier. | [Tool](/guides/tools/customize-tools) |
+| `list-attendance-entries` | List one provider page of attendance entries for an employee and date range or recent modification window. | [Tool](/guides/tools/customize-tools) |
+| `list-clients` | List one page of time-tracker clients, optionally filtering their names. | [Tool](/guides/tools/customize-tools) |
+| `list-compensatory-off-requests` | List one filtered page of compensatory-off requests with approval, availability, and credited or availed amounts. | [Tool](/guides/tools/customize-tools) |
+| `list-divisions` | List one page of organization divisions, optionally restricted to mapped or unmapped records. | [Tool](/guides/tools/customize-tools) |
+| `list-entities` | List one page of organization structure entities, optionally restricted to mapped or unmapped records. | [Tool](/guides/tools/customize-tools) |
+| `list-form-records` | List one page of records from a form, including tabular sections and optional employee-key or modification filters. | [Tool](/guides/tools/customize-tools) |
+| `list-form-view-records` | List one page of a form view's projected records, optionally filtering by employee key or modification time. | [Tool](/guides/tools/customize-tools) |
+| `list-forms` | List the account's available forms with link names, default views, visibility, and permission codes. | [Tool](/guides/tools/customize-tools) |
+| `list-jobs` | List one page of time-tracker jobs with assignee, owner, client, project, status, and name filters. | [Tool](/guides/tools/customize-tools) |
+| `list-leave-grant-requests` | List one page of leave-grant requests filtered by dates, employee population, leave type, or approval state. | [Tool](/guides/tools/customize-tools) |
+| `list-leave-requests` | List one page of leave requests for a date range, optionally filtered by employees, organizational membership, leave type, approval status, and reporting relationship. | [Tool](/guides/tools/customize-tools) |
+| `list-leave-types` | List one page of configured leave types with their names, categories, units and color codes. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List one page of time-tracker projects with optional user, client, status, head, manager and project-name filters. | [Tool](/guides/tools/customize-tools) |
+| `list-related-form-records` | List one page of form records linked to a parent record through a selected or primary lookup field. | [Tool](/guides/tools/customize-tools) |
+| `list-salaries` | List one provider page of salary records for the connected user's team or all accessible employees. | [Tool](/guides/tools/customize-tools) |
+| `list-shift-mappings` | List shift assignments covering a date range, optionally for one employee, with employee and shift details. | [Tool](/guides/tools/customize-tools) |
+| `list-shift-schedules` | List the daily shifts scheduled for one employee in a calendar-date range. | [Tool](/guides/tools/customize-tools) |
+| `list-units` | List one page of organization units, optionally limited to mapped or unmapped records. | [Tool](/guides/tools/customize-tools) |
+| `list-wfh-requests` | List one page of work-from-home requests within a calendar month, with employee, team, approval-status and organizational filters. | [Tool](/guides/tools/customize-tools) |
+| `update-attendance-entry` | Partially correct an attendance entry's local punch times or notes. | [Tool](/guides/tools/customize-tools) |
+| `update-employee` | Modify non-secret fields of an employee form record and optionally add, update or delete rows in its tabular sections. | [Tool](/guides/tools/customize-tools) |
+| `update-leave-request` | Edit an existing leave request by supplying its employee, leave type, date interval and unit, and optional daily allocations, reason and approver. | [Tool](/guides/tools/customize-tools) |
+| `update-salary` | Submit a salary revision for an employee with a new CTC, effective date, reason, currency and optional package and component breakdown. | [Tool](/guides/tools/customize-tools) |

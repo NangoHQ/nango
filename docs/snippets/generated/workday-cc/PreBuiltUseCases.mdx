@@ -2,20 +2,57 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `execute-wql-query` | Execute a Workday Query Language (WQL) query and return structured tabular results | [Tool](/guides/tools/customize-tools) |
-| `get-custom-object-definition` | Get a single custom object definition by id. | [Tool](/guides/tools/customize-tools) |
-| `get-job-requisition` | Get a single job requisition by id. | [Tool](/guides/tools/customize-tools) |
-| `get-organization` | Get a single organization by id | [Tool](/guides/tools/customize-tools) |
-| `get-supervisory-organization` | Get a single supervisory organization by id. | [Tool](/guides/tools/customize-tools) |
-| `get-time-off-detail` | Get a single time-off entry's details. | [Tool](/guides/tools/customize-tools) |
-| `get-worker-compensation` | Get a worker's compensation details (base pay, compensation plans, etc.). | [Tool](/guides/tools/customize-tools) |
-| `get-worker` | Get a single worker's record by id. | [Tool](/guides/tools/customize-tools) |
-| `list-job-requisitions` | List open/filled job requisitions. | [Tool](/guides/tools/customize-tools) |
-| `list-organizations` | List organizations (cost centers, companies, regions, etc.). | [Tool](/guides/tools/customize-tools) |
-| `list-supervisory-organizations` | List supervisory organizations (Workday management-hierarchy org units) | [Tool](/guides/tools/customize-tools) |
-| `list-worker-absence-balances` | List a worker's current absence/PTO plan balances | [Tool](/guides/tools/customize-tools) |
-| `list-worker-time-off` | List a worker's time-off/absence entries. | [Tool](/guides/tools/customize-tools) |
-| `list-workers` | List worker (employee/contingent worker) records. | [Tool](/guides/tools/customize-tools) |
-| `submit-time-off-request` | Submit a new time-off request for a worker | [Tool](/guides/tools/customize-tools) |
-| `organizations` | Sync organizations (cost centers, companies, regions, supervisory orgs, etc.) | [Sync](/guides/syncs/sync-functions) |
-| `workers` | Sync worker (employee/contingent worker) records | [Sync](/guides/syncs/sync-functions) |
+| `sync-absence-balances` | Make visible absence plan and leave balances across workers available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-postings` | Make accessible job postings, published content, and posting classifications available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-profiles` | Make accessible job profiles available as replicated reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-leaves-of-absence` | Make visible leaves of absence across workers available as a replicated dataset, distinct from time off entries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-supervisory-organizations` | Make the visible supervisory organization directory, manager references, and worker collection links available as records. Reports: Organization domain View access is required. | [Sync](/guides/syncs/sync-functions) |
+| `sync-time-off-entries` | Make visible time off entry details across workers available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-worker-history-items` | A dataset of staffing-history items across workers visible to the connected user, including worker identity, business-process status, calendar dates, initiator and subject when available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-worker-organizations` | Primary-position organization assignments across visible workers, retaining each worker, organization, and organization type relationship. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workers` | A dataset of workers visible to the connection, with their available current staffing and work-contact information. | [Sync](/guides/syncs/sync-functions) |
+| `approve-event-step` | Approve an in-progress business process event step awaiting the connection user's action. | [Tool](/guides/tools/customize-tools) |
+| `create-anytime-feedback-event` | Create an anytime feedback event about a worker with an explicit author and ordinary feedback text. | [Tool](/guides/tools/customize-tools) |
+| `create-business-title-change` | Create a proposed business title change for a worker through Workday's business process; creation does not guarantee approval. | [Tool](/guides/tools/customize-tools) |
+| `create-case` | Create a Help case for a worker using a case type and ordinary text. | [Tool](/guides/tools/customize-tools) |
+| `create-expense-report` | Create an expense report header for a specified worker and company, without submitting it. | [Tool](/guides/tools/customize-tools) |
+| `create-expense-report-line` | Create one expense line on an existing report without submitting it. | [Tool](/guides/tools/customize-tools) |
+| `create-job-change` | Initiate a worker's job change with a reason and target supervisory organization, optionally specifying the complete proposed organization set. | [Tool](/guides/tools/customize-tools) |
+| `create-prospect` | Create a recruiting prospect from their name, name-format country, and optional email. | [Tool](/guides/tools/customize-tools) |
+| `create-worker-time-block` | Create one worker time block as a dated hours entry or a start/end interval. Requires worker time-entry authority. | [Tool](/guides/tools/customize-tools) |
+| `execute-wql-query` | Execute a read-only Workday Query Language query and return one page of structured result rows. | [Tool](/guides/tools/customize-tools) |
+| `get-case` | Retrieve a known Help case's issue details and current status. | [Tool](/guides/tools/customize-tools) |
+| `get-event-step` | Get a business process event step and its event context by identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-expense-report` | Get an expense report header and line details included by Workday. | [Tool](/guides/tools/customize-tools) |
+| `get-job-posting` | Retrieve a known job posting and its published content. | [Tool](/guides/tools/customize-tools) |
+| `get-job-profile` | Retrieve one job profile by its Workday ID. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Retrieve an organization using its ID and required organization type. | [Tool](/guides/tools/customize-tools) |
+| `get-person` | Retrieve a person's identity and display information by person ID. | [Tool](/guides/tools/customize-tools) |
+| `get-prospect` | Retrieve a recruiting prospect profile by identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-supervisory-organization` | Retrieve a supervisory organization's directory details and manager reference. | [Tool](/guides/tools/customize-tools) |
+| `get-worker` | Get a worker's visible profile or time-off balance summary by worker ID, including the current user's worker. | [Tool](/guides/tools/customize-tools) |
+| `list-awaiting-event-steps` | List one page of business process event steps awaiting action from the connection's processing user. | [Tool](/guides/tools/customize-tools) |
+| `list-case-types` | List one page of Help case types available to a specified worker. | [Tool](/guides/tools/customize-tools) |
+| `list-current-worker-inbox-tasks` | List one page of My Tasks for the user who authorized the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-direct-reports` | List one page of workers reporting directly to a specified worker, with summary, profile or time-off-balance information. | [Tool](/guides/tools/customize-tools) |
+| `list-eligible-absence-types` | List absence types a specified worker is eligible to use. | [Tool](/guides/tools/customize-tools) |
+| `list-expense-reports` | List one page of expense reports visible to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-interviews` | List one page of interviews visible to the connected Workday user. | [Tool](/guides/tools/customize-tools) |
+| `list-job-change-reasons` | List one page of tenant-defined job change reasons visible to the connected user, including applicability flags. | [Tool](/guides/tools/customize-tools) |
+| `list-job-postings` | List one page of accessible job postings and their published content. | [Tool](/guides/tools/customize-tools) |
+| `list-job-profiles` | List one page of accessible job profiles. | [Tool](/guides/tools/customize-tools) |
+| `list-learning-records` | List one page of learning records for a learner, content item, or both, with optional lifecycle, completion, expiration, and update filters. | [Tool](/guides/tools/customize-tools) |
+| `list-leaves-of-absence` | List leaves of absence for a specified worker, separately from time off entries. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List one page of organizations of a required organization type, limited to the current user's access. | [Tool](/guides/tools/customize-tools) |
+| `list-people` | List one page of people visible to the connection's Workday user. | [Tool](/guides/tools/customize-tools) |
+| `list-supervisory-organization-workers` | Browse visible worker directory records belonging to a supervisory organization. | [Tool](/guides/tools/customize-tools) |
+| `list-supervisory-organizations` | Browse supervisory organizations visible to the Workday user, including manager references and directory links. | [Tool](/guides/tools/customize-tools) |
+| `list-time-off-entries` | List a worker's time off entry details. | [Tool](/guides/tools/customize-tools) |
+| `list-worker-goals` | List one page of goals visible for a worker. | [Tool](/guides/tools/customize-tools) |
+| `list-worker-history-items` | Return one page of staffing-history items visible to the connected user for a specified worker. | [Tool](/guides/tools/customize-tools) |
+| `list-worker-organizations` | List one page of organization assignments for a worker's primary position. | [Tool](/guides/tools/customize-tools) |
+| `list-worker-time-blocks` | List one page of visible worker time-block summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-worker-time-off-plans` | List one page of time off balances by plan for a worker. | [Tool](/guides/tools/customize-tools) |
+| `list-wql-data-sources` | List one page of accessible WQL data sources with aliases, indexing information, descriptions, and primary business objects. | [Tool](/guides/tools/customize-tools) |
+| `request-time-off` | Create a worker time off request and initiate its Workday business process. Submission does not establish approval. | [Tool](/guides/tools/customize-tools) |
+| `submit-job-change` | Persist staged Change Job edits and submit the event to its Workday business process. Submission starts processing, not final approval. | [Tool](/guides/tools/customize-tools) |

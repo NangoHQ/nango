@@ -1,16 +1,23 @@
-### Analytics KPIs
+### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `get-kpis-overview` | Fetches aggregated Tracify KPI overview data for a date range. | [Tool](/guides/tools/customize-tools) |
-| `get-kpis-channels` | Lists Tracify channel KPI data for a date range. | [Tool](/guides/tools/customize-tools) |
-| `get-kpis-channel` | Fetches KPI data for one Tracify channel. | [Tool](/guides/tools/customize-tools) |
-| `get-kpis-channel-breakdown` | Fetches a paginated KPI breakdown for one Tracify channel. | [Tool](/guides/tools/customize-tools) |
-| `get-kpis-channel-export` | Gets the status or result of a Tracify KPI export job. | [Tool](/guides/tools/customize-tools) |
-| `get-kpis-nvr-channel` | Fetches new-versus-returning customer KPI data for one channel. | [Tool](/guides/tools/customize-tools) |
-| `get-kpis-nvr` | Fetches new-versus-returning customer KPI data across channels. | [Tool](/guides/tools/customize-tools) |
-| `get-kpis-discount-codes` | Fetches KPI data grouped by Tracify discount code. | [Tool](/guides/tools/customize-tools) |
-| `kpis-channels` | Keeps the last 30 days of Tracify channel KPI data fresh. | [Sync](/guides/syncs/sync-functions) |
-| `kpis-discount-codes` | Keeps the last 30 days of Tracify discount-code KPI data fresh. | [Sync](/guides/syncs/sync-functions) |
-| `kpis-nvr` | Keeps the last seven days of Tracify new-versus-returning KPI data fresh. | [Sync](/guides/syncs/sync-functions) |
-| `kpis-overview` | Keeps the last 30 days of aggregated Tracify KPI overview data fresh. | [Sync](/guides/syncs/sync-functions) |
+| `sync-aggregated-attributions` | Make granular attribution records and available conversion values available for a configured site, attribution preset, and calendar analysis range. | [Sync](/guides/syncs/sync-functions) |
+| `sync-granular-kpis` | Sync granular KPIs: Make the finest configured channel KPI rows available for selected sites, an attribution preset and a calendar analysis range, including customer segment, dimensions and exact metric values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-kpi-metrics` | Make an organisation's built-in and custom-event KPI metric catalog available, preserving activity and custom-event definitions. | [Sync](/guides/syncs/sync-functions) |
+| `create-channel-kpi-export-job` | Create an asynchronous export job for a channel and one or more breakdown dimensions. Multiple dimensions produce separate files bundled in a ZIP, not one cross-dimensional report. | [Tool](/guides/tools/customize-tools) |
+| `create-event-export-job` | Create an asynchronous event export job for a date or timestamp range with optional event, customer-status, payment, conversion and search filters. Returns job metadata without waiting for the file. | [Tool](/guides/tools/customize-tools) |
+| `get-channel-kpi-export-job` | Get a channel KPI export job's current state, message, available row/size information and file or ZIP download URL. | [Tool](/guides/tools/customize-tools) |
+| `get-channel-kpis` | Get aggregate and optional daily, weekly or monthly KPI measurements for one configured channel. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-journey-overview` | Get mean, percentile and distribution summaries of touchpoints to purchase and time to conversion for new, returning and total customers. | [Tool](/guides/tools/customize-tools) |
+| `get-event-export-job` | Get an event export job's current state, message, available row/size estimates and download URL. | [Tool](/guides/tools/customize-tools) |
+| `get-journey-channel-roles` | Get initiator, holder and closer counts by channel and customer segment for completed journeys in a calendar date range. | [Tool](/guides/tools/customize-tools) |
+| `get-kpi-overview` | Get overall KPIs and optional daily, weekly or monthly measurements for selected sites and an attribution preset, retaining fixed, new, returning and total groups. | [Tool](/guides/tools/customize-tools) |
+| `list-aggregated-attributions` | List one page of granular attribution records and available conversion values for a site, preset, and calendar analysis range. | [Tool](/guides/tools/customize-tools) |
+| `list-channel-kpi-breakdowns` | List one page of KPI reports for a channel broken down by a chosen dimension, optionally including a comparison date range. | [Tool](/guides/tools/customize-tools) |
+| `list-channel-kpis` | List KPI reports for configured channels, optionally restricted to selected channels, retaining overall metrics and optional period measurements. | [Tool](/guides/tools/customize-tools) |
+| `list-conversion-paths` | List one page of channel- or campaign-level conversion paths, including overall and per-path measurements for new, returning and total customers. | [Tool](/guides/tools/customize-tools) |
+| `list-discount-code-kpis` | List one page of discount-code usage reports, with overall metrics, optional period detail, grouped filtering and sorting. | [Tool](/guides/tools/customize-tools) |
+| `list-granular-kpis` | List one provider page of the finest configured KPI breakdown, as flat date, channel and customer-segment rows, optionally for one channel. | [Tool](/guides/tools/customize-tools) |
+| `list-kpi-metrics` | List built-in and custom-event metric identifiers an organisation can request, including active status and custom-event definitions. | [Tool](/guides/tools/customize-tools) |
+| `list-order-journey-touchpoints` | List one page of touchpoints in the customer journeys associated with a site's order, retaining their timestamps, journey indexes and conversion context. | [Tool](/guides/tools/customize-tools) |

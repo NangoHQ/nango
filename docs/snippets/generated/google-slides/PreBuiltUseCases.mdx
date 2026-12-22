@@ -2,31 +2,53 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-image` | Insert an image onto a slide from a public image URL. | [Tool](/guides/tools/customize-tools) |
-| `create-presentation` | Create a new, blank Google Slides presentation with a title. | [Tool](/guides/tools/customize-tools) |
-| `create-shape` | Insert a new shape (rectangle, ellipse, arrow, etc) onto a slide. | [Tool](/guides/tools/customize-tools) |
-| `create-slide-with-content` | Create a new slide with a title/body layout and fill its title and body placeholders in one call, discovering the generated placeholder object IDs automatically. | [Tool](/guides/tools/customize-tools) |
-| `create-slide` | Insert a new slide into a presentation, optionally from a predefined layout. | [Tool](/guides/tools/customize-tools) |
-| `create-table` | Insert a new table with a given row and column count onto a slide. | [Tool](/guides/tools/customize-tools) |
-| `create-text-box` | Insert a new, empty text box onto a slide, ready to receive text. | [Tool](/guides/tools/customize-tools) |
-| `delete-slide` | Permanently delete a slide from a presentation. | [Tool](/guides/tools/customize-tools) |
-| `delete-table-column` | Delete the table column containing a reference cell. | [Tool](/guides/tools/customize-tools) |
-| `delete-table-row` | Delete the table row containing a reference cell. | [Tool](/guides/tools/customize-tools) |
-| `delete-text` | Delete a range of text from a shape or table cell. | [Tool](/guides/tools/customize-tools) |
-| `duplicate-slide` | Create a copy of an existing slide, inserted immediately after the original. | [Tool](/guides/tools/customize-tools) |
-| `find-and-replace-with-report` | Replace all occurrences of text across a presentation (or specific slides) and report the replacement count with independent before/after counts. | [Tool](/guides/tools/customize-tools) |
-| `get-presentation` | Fetch a presentation's full structure - every slide, page element, and metadata - in one call. The full response can be several MB for large decks; pass a fields mask to limit it. | [Tool](/guides/tools/customize-tools) |
-| `get-slide-full-content` | Get one slide merged with every page element's type and extracted text, as one readable summary. | [Tool](/guides/tools/customize-tools) |
-| `get-slide-thumbnail` | Get a short-lived signed URL to a rendered image of a slide. | [Tool](/guides/tools/customize-tools) |
-| `get-slide` | Fetch a single slide (or other page type) by its object ID. | [Tool](/guides/tools/customize-tools) |
-| `group-objects` | Combine two or more page elements on a slide into a single group. | [Tool](/guides/tools/customize-tools) |
-| `insert-table-columns` | Insert one or more columns to the left or right of a reference cell in a table. | [Tool](/guides/tools/customize-tools) |
-| `insert-table-rows` | Insert one or more rows above or below a reference cell in a table. | [Tool](/guides/tools/customize-tools) |
-| `insert-text` | Insert text into a shape or table cell at a given index. | [Tool](/guides/tools/customize-tools) |
-| `move-slide` | Move one or more slides to a new position in a Google Slides presentation. | [Tool](/guides/tools/customize-tools) |
-| `replace-all-text` | Find and replace all matches of a string (optionally as a regex) across a presentation or specific slides. | [Tool](/guides/tools/customize-tools) |
-| `update-page-element-transform` | Resize, move, or rotate a page element (shape, image, table, or group) on a slide. | [Tool](/guides/tools/customize-tools) |
-| `update-shape-properties` | Update a shape's background fill, outline, or content alignment. | [Tool](/guides/tools/customize-tools) |
-| `update-slide-properties` | Update slide-level settings such as skipping a slide during playback. | [Tool](/guides/tools/customize-tools) |
-| `update-text-style` | Apply character formatting (bold, italic, color, font, and more) to a range of text in a presentation. | [Tool](/guides/tools/customize-tools) |
-| `presentation-slides-by-id` | Sync full slide/object structure and content for presentation IDs supplied in connection metadata | [Sync](/guides/syncs/sync-functions) |
+| `sync-pages` | Make slides, layouts, masters, and notes pages from explicitly configured presentations available as individual rich page records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-presentations` | Make current metadata and structured content of explicitly configured presentations available as presentation records. | [Sync](/guides/syncs/sync-functions) |
+| `add-paragraph-bullets` | Apply a bullet or numbering preset to selected paragraphs in a shape or table cell. | [Tool](/guides/tools/customize-tools) |
+| `batch-replace-text` | Apply up to 25 ordered text substitutions to one presentation in one native batch. | [Tool](/guides/tools/customize-tools) |
+| `copy-page-element` | Duplicate one visual page element within its presentation while retaining the original. | [Tool](/guides/tools/customize-tools) |
+| `copy-slide` | Duplicate a slide and its content within the same presentation, preserving the original. | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Create a plain-text comment thread anchored to a presentation page or element, optionally assigning it. | [Tool](/guides/tools/customize-tools) |
+| `create-page-element` | Create a shape, image, line, table, or video on a presentation page. | [Tool](/guides/tools/customize-tools) |
+| `create-presentation` | Create a blank presentation with a title and an optional caller-selected identifier. | [Tool](/guides/tools/customize-tools) |
+| `create-sheets-chart` | Embed an existing Google Sheets chart as a linked chart or an unlinked image on a presentation page. | [Tool](/guides/tools/customize-tools) |
+| `create-slide` | Create one slide at a chosen position using a predefined or existing layout. | [Tool](/guides/tools/customize-tools) |
+| `delete-comment` | Delete a presentation comment thread rather than merely resolving it. | [Tool](/guides/tools/customize-tools) |
+| `delete-comment-reply` | Delete one reply post while retaining its parent comment thread. | [Tool](/guides/tools/customize-tools) |
+| `delete-page` | Delete an editable page and the content it owns from a presentation. | [Tool](/guides/tools/customize-tools) |
+| `delete-page-element` | Delete a visual page element and its owned content, with Google's documented group and placeholder cascades. | [Tool](/guides/tools/customize-tools) |
+| `delete-table-column` | Delete the column span covered by a reference table cell, including its content. | [Tool](/guides/tools/customize-tools) |
+| `delete-table-row` | Delete the row span covered by a reference table cell, including its content. | [Tool](/guides/tools/customize-tools) |
+| `delete-text` | Delete all text or a selected range from a shape or table cell while retaining the element. | [Tool](/guides/tools/customize-tools) |
+| `get-comment` | Get one visible comment thread and its posts by its known identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-page` | Get a slide, layout, master, or notes page with its structured elements and optional comments. | [Tool](/guides/tools/customize-tools) |
+| `get-page-thumbnail` | Get a temporary PNG preview URL for the latest version of a presentation page. | [Tool](/guides/tools/customize-tools) |
+| `get-presentation` | Get current presentation metadata, revision, and page identities without returning every page's rich content. | [Tool](/guides/tools/customize-tools) |
+| `group-page-elements` | Create a group from eligible ungrouped elements on one page. | [Tool](/guides/tools/customize-tools) |
+| `insert-table-columns` | Insert up to 20 columns to the left or right of a reference table cell. | [Tool](/guides/tools/customize-tools) |
+| `insert-table-rows` | Insert up to 20 rows above or below a reference table cell. | [Tool](/guides/tools/customize-tools) |
+| `insert-text` | Insert ordinary Unicode text into a shape, table cell, or speaker-notes shape. | [Tool](/guides/tools/customize-tools) |
+| `list-comments` | List the comment threads exposed by a presentation's current comment view. | [Tool](/guides/tools/customize-tools) |
+| `list-pages` | List slide, layout, master, and notes page references belonging to one presentation. | [Tool](/guides/tools/customize-tools) |
+| `merge-table-cells` | Merge a rectangular table range, concatenating cell text into the upper-left head cell. | [Tool](/guides/tools/customize-tools) |
+| `move-slides` | Move an ordered selection of slides to a position in the same presentation. | [Tool](/guides/tools/customize-tools) |
+| `refresh-sheets-chart` | Refresh a linked chart element from its current Google Sheets source. | [Tool](/guides/tools/customize-tools) |
+| `remove-paragraph-bullets` | Remove bullet or numbering associations from selected paragraphs while retaining their text. | [Tool](/guides/tools/customize-tools) |
+| `reopen-comment` | Reopen a resolved comment thread by adding its native lifecycle-action post. | [Tool](/guides/tools/customize-tools) |
+| `replace-image` | Replace an existing image's content from a URL using inside fitting or center cropping. | [Tool](/guides/tools/customize-tools) |
+| `replace-shapes-with-image` | Replace text-matching shapes with an image throughout a presentation or selected pages. | [Tool](/guides/tools/customize-tools) |
+| `replace-shapes-with-sheets-chart` | Replace text-matching placeholder shapes with an existing Sheets chart, linked or as an image. | [Tool](/guides/tools/customize-tools) |
+| `replace-text` | Replace matching text in a presentation or selected pages and return the occurrence count. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-comment` | Post a plain-text reply in an existing presentation comment thread, optionally changing its assignee. | [Tool](/guides/tools/customize-tools) |
+| `reroute-line` | Reconnect an eligible connector line at the closest connection sites on its two connected elements. | [Tool](/guides/tools/customize-tools) |
+| `resolve-comment` | Resolve an existing comment thread by adding its native lifecycle-action post. | [Tool](/guides/tools/customize-tools) |
+| `ungroup-page-elements` | Remove top-level groups on one page while preserving their children's visual sizes and positions. | [Tool](/guides/tools/customize-tools) |
+| `unmerge-table-cells` | Split merged cells in a rectangular table range into individual cells. | [Tool](/guides/tools/customize-tools) |
+| `update-comment-post` | Replace the plain-text content of an existing comment head post or reply without requesting a lifecycle change. | [Tool](/guides/tools/customize-tools) |
+| `update-page-element` | Partially update one element's writable visual properties, affine transform, line category, or accessibility text. | [Tool](/guides/tools/customize-tools) |
+| `update-page-elements-z-order` | Bring selected page elements forward or backward in their page's stacking order. | [Tool](/guides/tools/customize-tools) |
+| `update-page-properties` | Partially update or reset a page background or a master's theme color scheme. | [Tool](/guides/tools/customize-tools) |
+| `update-paragraph-style` | Partially update or reset paragraph alignment, spacing, indentation, direction, and related writable formatting. | [Tool](/guides/tools/customize-tools) |
+| `update-slide` | Update whether a slide is skipped in presentation mode without changing its identity or content. | [Tool](/guides/tools/customize-tools) |
+| `update-table-style` | Partially update cell appearance, borders, row minimum heights, or column widths in one table. | [Tool](/guides/tools/customize-tools) |
+| `update-text-style` | Partially update or reset character formatting in a shape or table cell. | [Tool](/guides/tools/customize-tools) |

@@ -1,12 +1,25 @@
-### Users
-
-| Function name | Description | Type |
-| - | - | - |
-| `users` | Fetches the list of users from Keeper | [Sync](/guides/syncs/sync-functions) |
-
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-user` | Creates a user in Keeper | [Tool](/guides/tools/customize-tools) |
-| `delete-user` | Deletes a user in Keeper | [Tool](/guides/tools/customize-tools) |
+| `sync-groups` | Replicate SCIM groups visible in the connection's node, including returned member references. Groups normally represent teams and may include configured prefix-mapped roles. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Replicate the node's SCIM users with returned profile, access state, emails, and group references. | [Sync](/guides/syncs/sync-functions) |
+| `add-group-member` | Request assignment of one same-node user to a team or configured prefix-mapped role. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-group-members` | Request assignment of up to 100 same-node users to one team or mapped-role group using a native members-array PATCH. | [Tool](/guides/tools/customize-tools) |
+| `batch-apply-provisioning-changes` | Submit up to 50 typed user, group, access-state and membership changes in one native SCIM bulk request, with honest per-change outcomes when available. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-group-members` | Remove up to 100 selected users' associations with one team or mapped-role group without deleting users or the group. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a node SCIM group: normally a Keeper team, or a role when the name matches the configured Role Mapping Prefix. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Provision or link a user in the node, optionally requesting group assignments. New users receive an invitation; team assignment may await approval. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Delete a Keeper team represented by a SCIM group from the node. This is not deletion of its users or a membership-only removal. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Retrieve a node SCIM group, normally a Keeper team or a configured prefix-mapped role. | [Tool](/guides/tools/customize-tools) |
+| `get-resource-type` | Retrieve the SCIM User or Group resource-type definition and its declared endpoint, schema and extensions. | [Tool](/guides/tools/customize-tools) |
+| `get-service-provider-config` | Retrieve advertised SCIM feature support, bulk limits, and authentication metadata for the node. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a user and the profile, access state, and group references returned for that user in the connection's node. | [Tool](/guides/tools/customize-tools) |
+| `get-user-schema` | Retrieve the core SCIM User schema and its recursive attribute definitions. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | Return one page of node SCIM groups with optional member references. | [Tool](/guides/tools/customize-tools) |
+| `list-schemas` | Retrieve available SCIM schema definitions and their recursive attribute metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | Return one page of node users, optionally restricted by a SCIM filter. | [Tool](/guides/tools/customize-tools) |
+| `lock-user` | Lock a node user by making the account inactive without deleting its identity or vault data. | [Tool](/guides/tools/customize-tools) |
+| `remove-group-member` | Remove a user's association with a team or mapped-role group without deleting either resource. | [Tool](/guides/tools/customize-tools) |
+| `unlock-user` | Unlock a node user by making the account active without recreating its identity or modifying assignments. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially modify a user's profile and email attributes while preserving omitted attributes. | [Tool](/guides/tools/customize-tools) |

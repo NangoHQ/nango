@@ -1,3 +1,186 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-alerts` | A replicated dataset of alert configurations and balance-alert state for one customer or subscription. Subscription-scoped records include associated plan alerts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-backfills` | Make historical usage backfills available as records with lifecycle state, affected timeframe, customer scope, ingestion count, and replacement settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-billing-entities` | A replicated collection of the account's billing entities, with legal identity, lifecycle, tax registrations, invoice overrides, and payment gateway connections. | [Sync](/guides/syncs/sync-functions) |
+| `sync-coupons` | Make coupon configurations, redemption counts, limits, and archival states available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-credit-notes` | Make Orb credit notes available as replicated records, including invoice and customer references, voiding time, credited lines, discounts, taxes, service-period instants, and PDF URLs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customer-balance-transactions` | Make customer monetary balance adjustments and invoice applications available as replicated immutable audit records with customer, invoice and credit note references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customer-credit-blocks` | Make a selected customer's prepaid credit blocks in one currency or custom pricing unit available as records, including expired and depleted blocks exposed by Orb. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customer-credit-ledger-entries` | Make a selected customer's prepaid credit audit entries in one currency or pricing unit available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customer-credit-top-ups` | Make a selected customer's active automatic credit top-up rules and invoice settings available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customer-payment-gateway-connections` | Make customer-to-payment-gateway mappings available as replicated records, including billing entity routing and external customer references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customers` | Make Orb customer identities, contact information, billing state, addresses and hierarchy references available as replicated customer records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-dimensional-price-group-prices` | Make prices belonging to dimensional price groups available as records, including archived prices but excluding subscription overrides. | [Sync](/guides/syncs/sync-functions) |
+| `sync-dimensional-price-groups` | Make dimensional price groups available as records, including their ordered dimensions, metric reference, alias, metadata, and active price count. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Make invoice billing records available as a replicated dataset with lifecycle, exact monetary totals, customer associations and charge-line reconciliation values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-items` | Make sellable item records available as a replicated dataset with names, metadata, archive state and external invoicing and tax mappings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-license-types` | Make account license-type configuration available as records containing names and billing grouping keys. | [Sync](/guides/syncs/sync-functions) |
+| `sync-licenses` | Make license records for a configured Orb subscription available, including their license types, external identifiers, states and resolved license windows. | [Sync](/guides/syncs/sync-functions) |
+| `sync-metrics` | Make account billable metric definitions available, including SQL, lifecycle state, item relationships, metadata and parameter definitions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-migration-subscriptions` | Make subscription-level outcomes for a configured migration available, including customer references, scheduling state and failure reasons. | [Sync](/guides/syncs/sync-functions) |
+| `sync-migrations` | Make account plan-version migration job records available with overall state, destination version and resolved timing. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payment-gateway-connections` | Make account payment gateway connection records available with provider accounts, billing entities and entity-specific default flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-plans` | Make the Orb plan catalog available as records containing identity, lifecycle, version, billing settings, and structured prices, adjustments and phases. | [Sync](/guides/syncs/sync-functions) |
+| `sync-prices` | Make reusable add-on price definitions available as a replicated catalog, including calculation models, metadata, and billing attributes. This dataset is not a catalog of all plan-embedded prices. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscription-changes` | Make subscription change identity, affected subscription, lifecycle, expiry, and application/cancellation instants available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscriptions` | Make billing subscription identity, customer/plan references, lifecycle, billing start and stop instants, and metadata available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `add-customer-credits` | Add prepaid credits to a customer's ledger, optionally creating a purchase invoice and restricting the new block to selected items. | [Tool](/guides/tools/customize-tools) |
+| `add-customer-to-payment-gateway-connection` | Associate an existing customer with an existing payment gateway connection and optionally make it the customer's default for that connection's billing entity. | [Tool](/guides/tools/customize-tools) |
+| `add-subscription-coupon` | Redeem a coupon on an existing billing subscription immediately, at term end, or at a specified instant. | [Tool](/guides/tools/customize-tools) |
+| `archive-billing-entity` | Archive a non-default billing entity by Orb ID or external alias while preserving its identity and already-issued invoices. Requires an admin API key. | [Tool](/guides/tools/customize-tools) |
+| `archive-coupon` | Archive a coupon to prevent future redemptions and allow its redemption code to be reused. | [Tool](/guides/tools/customize-tools) |
+| `archive-event` | Stop an event from contributing to billing calculations while retaining it for audit. Already-invoiced billing periods cannot be corrected through this operation. | [Tool](/guides/tools/customize-tools) |
+| `archive-item` | Archive a sellable item and cascade archival to every associated price still active. | [Tool](/guides/tools/customize-tools) |
+| `archive-metric` | Archive a metric so it is excluded from active metric lists and cannot be selected for new dashboard plans, without stopping existing billing. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-dimensional-price-group-prices` | Create up to 100 unit or tiered prices in one dimensional price group, sharing item, currency, cadence, model, and tier boundaries. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-price-evaluations` | Compare up to 100 saved or hypothetical prices over the same ingested usage time range, with independent grouping and filtering for each price. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-price-evaluations-with-preview-events` | Estimate up to 100 saved or hypothetical prices using up to 500 supplied preview events instead of actual ingested usage. Preview events are not submitted as billable usage. | [Tool](/guides/tools/customize-tools) |
+| `batch-import-events` | Submit up to 100 usage events, optionally associated with a historical backfill, using stable event IDs for provider deduplication. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-adjustment-intervals` | Add and edit a bounded set of adjustment intervals on one subscription in one native mutation. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-price-intervals` | Apply a bounded set of price interval additions and edits to one subscription in one native mutation, including replacing billing coverage by ending one interval and starting another. | [Tool](/guides/tools/customize-tools) |
+| `cancel-backfill` | Undo a backfill's effects, or prevent its usage changes if it has not closed. Returns the backfill without waiting for asynchronous reversion. | [Tool](/guides/tools/customize-tools) |
+| `cancel-invoice` | Void an issued invoice, undo its customer-balance application and apply related credit-block and top-up effects. | [Tool](/guides/tools/customize-tools) |
+| `cancel-migration` | Request cancellation of a plan-version migration and return its resulting job state. | [Tool](/guides/tools/customize-tools) |
+| `cancel-subscription` | End a billing subscription immediately, at term end, or at a requested instant. | [Tool](/guides/tools/customize-tools) |
+| `cancel-subscription-change` | Cancel a reviewable pending subscription change so it can no longer be applied and another change can be prepared. | [Tool](/guides/tools/customize-tools) |
+| `create-adjustment-interval` | Add a discount, minimum or maximum adjustment to a subscription for a specified time period, using a reusable adjustment or a new definition. | [Tool](/guides/tools/customize-tools) |
+| `create-backfill` | Create a historical usage backfill that adds or replaces events within a time range, optionally restricted to one customer and a deprecation filter. | [Tool](/guides/tools/customize-tools) |
+| `create-billing-entity` | Create a legal entity the account invoices from, including its legal address, tax registrations, and invoice memo override. Requires an admin API key. | [Tool](/guides/tools/customize-tools) |
+| `create-coupon` | Create a reusable fixed-amount or percentage coupon with a redemption code and optional duration and redemption limits. | [Tool](/guides/tools/customize-tools) |
+| `create-credit-block-deduction-reversal` | Record an amendment that reverses a specified amount of deduction from a selected credit block. | [Tool](/guides/tools/customize-tools) |
+| `create-credit-note` | Create one credit note against invoice line items, specifying credit amounts, a reason, and optional memo and service periods. | [Tool](/guides/tools/customize-tools) |
+| `create-customer` | Create a billing customer with contact information, an optional external alias, and billing, payment, tax, hierarchy, and accounting settings. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-alert` | Create a credit-balance alert for a customer identified by an Orb ID or external alias. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-balance-transaction` | Create an immutable increment or decrement of a customer's monetary balance, affecting amounts applied to subsequent invoices. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-portal-session` | Mint a short-lived authenticated billing portal URL for a customer, with explicit duration and concurrent-session control. | [Tool](/guides/tools/customize-tools) |
+| `create-dimensional-price-group` | Create a group that partitions a billable metric by ordered dimensions. | [Tool](/guides/tools/customize-tools) |
+| `create-dimensional-price-group-price` | Create one unit or tiered price for a dimensional partition in a group. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice` | Create a one-off invoice with unit-priced lines, billing entity, discount, payment terms and collection settings. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice-line-item` | Create a one-off fixed-fee line on a draft invoice, optionally finding or creating its associated sellable item by name. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice-payment` | Attempt collection of an issued invoice using default customer payment method or an agent-granted shared payment token. | [Tool](/guides/tools/customize-tools) |
+| `create-item` | Create a sellable item with name and optional custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `create-license` | Create a user license on a subscription with customer-local calendar dates for its license window. | [Tool](/guides/tools/customize-tools) |
+| `create-license-type` | Create a license type with a display name and a grouping key that determines metric aggregation for billing. | [Tool](/guides/tools/customize-tools) |
+| `create-metric` | Create a billable metric from ordinary SQL text, associated with an Orb item, either active or draft. | [Tool](/guides/tools/customize-tools) |
+| `create-migration` | Submit an asynchronous migration moving selected subscriptions of a plan to a published plan version. Returns the migration job, not completed subscription changes. | [Tool](/guides/tools/customize-tools) |
+| `create-plan` | Create a plan with its prices, adjustments, optional phases and invoice defaults. | [Tool](/guides/tools/customize-tools) |
+| `create-plan-alert` | Create a plan-version usage, cost, or rated-spend alert that propagates to subscriptions associated with that plan. | [Tool](/guides/tools/customize-tools) |
+| `create-plan-version` | Create a numbered version of an existing plan with price and adjustment additions, removals and replacements, optionally making it default. | [Tool](/guides/tools/customize-tools) |
+| `create-plan-version-from-draft` | Publish a plan's saved draft as its next numbered version, optionally making that version the default. | [Tool](/guides/tools/customize-tools) |
+| `create-price` | Create a reusable add-on price independent of a plan. Creating a price alone does not attach it to a subscription. | [Tool](/guides/tools/customize-tools) |
+| `create-price-interval` | Attach a saved or newly defined price to a subscription for a billing interval. Past or immediate starts can generate or modify invoices, including immediate in-advance fixed fees. | [Tool](/guides/tools/customize-tools) |
+| `create-subscription` | Subscribe a customer to a plan, with billing, trial, usage attribution, and invoice settings. Optionally create a pending change for review rather than applying the purchase. | [Tool](/guides/tools/customize-tools) |
+| `create-subscription-alert` | Create usage, cost, or rated-spend monitoring for one subscription, including grouped cost thresholds and silenced groups. | [Tool](/guides/tools/customize-tools) |
+| `delete-alert` | Soft-delete a customer- or subscription-scoped alert so it stops firing and disappears from reads, while Orb retains its internal audit record. | [Tool](/guides/tools/customize-tools) |
+| `delete-credit-block` | Delete a credit block, reverse its usage in the ledger, and adjust associated purchasing invoices according to their state. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer` | Irreversibly soft-delete a customer and its subscriptions and invoices when the customer has no issued invoices. Return when Orb accepts the deletion, not after related resources finish propagating. | [Tool](/guides/tools/customize-tools) |
+| `delete-invoice-line-item` | Delete a one-off line from a draft invoice; subscription-generated lines cannot be deleted this way. | [Tool](/guides/tools/customize-tools) |
+| `delete-plan-version-draft` | Discard a plan's unpublished next-version draft. Prices and adjustments created by that draft remain in the Pricebook. | [Tool](/guides/tools/customize-tools) |
+| `disable-alert` | Disable a customer or subscription alert, or disable a plan alert globally or for one subscription. | [Tool](/guides/tools/customize-tools) |
+| `disable-customer-credit-top-up` | Deactivate an automatic credit top-up and void invoices associated with its pending credit blocks. | [Tool](/guides/tools/customize-tools) |
+| `disable-license` | End an existing license using a customer-local deactivation date or Orb's end-of-today default. | [Tool](/guides/tools/customize-tools) |
+| `enable-alert` | Enable a customer or subscription alert, or enable a plan alert globally or for one subscription. | [Tool](/guides/tools/customize-tools) |
+| `enable-metric` | Publish a draft metric to active, irreversibly ending its draft SQL-editing phase. | [Tool](/guides/tools/customize-tools) |
+| `get-alert` | Get an alert's threshold configuration, scope, and current enabled state by its Orb identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-api-availability` | Test access to Orb's API using the connected API key without changing resources. | [Tool](/guides/tools/customize-tools) |
+| `get-backfill` | Get a historical usage backfill and its current reflection or reversion status. | [Tool](/guides/tools/customize-tools) |
+| `get-billing-entity` | Get a billing entity's legal, tax, invoice, lifecycle, and payment-connection settings by its Orb ID or external alias. | [Tool](/guides/tools/customize-tools) |
+| `get-coupon` | Get the configuration, redemption counts, limits, and archival state of one coupon. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-block` | Get a prepaid credit block, including its balance, lifecycle, eligibility, metadata, and funding attribution. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-note` | Retrieve one credit note by its Orb identifier, including credited lines, financial adjustments, tax, service periods, and PDF URL. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Look up a customer using either its Orb ID or your external customer alias, including a deletion-in-progress marker. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-costs` | Get a customer's day-by-day cost snapshot and per-price contributions for the current billing period or a specified timeframe, using an Orb ID or external alias. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-credit-balance` | Get available and pending prepaid credit balances and the next expiration for one customer and pricing unit. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-payment-gateway-connection` | Get a single customer's mapping to a known payment gateway connection by either customer identity type. | [Tool](/guides/tools/customize-tools) |
+| `get-dimensional-price-group` | Get a dimensional price group using its Orb ID or its user-assigned external alias. | [Tool](/guides/tools/customize-tools) |
+| `get-event` | Look up one unamended usage event by its original ingestion ID within a usage-time range. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Get a known invoice's billing totals, charge lines, issuance eligibility, payment attempts and document links. | [Tool](/guides/tools/customize-tools) |
+| `get-item` | Get a sellable item's attributes, archive state and external mappings by Orb ID. | [Tool](/guides/tools/customize-tools) |
+| `get-license` | Get a license by its Orb ID or by an external license identifier scoped to a subscription and license type. | [Tool](/guides/tools/customize-tools) |
+| `get-license-type` | Get the name and billing grouping key of a known license type. | [Tool](/guides/tools/customize-tools) |
+| `get-metric` | Get a billable metric's SQL, lifecycle state, associated item identifier and metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-migration` | Get a plan-version migration job's current overall state and timing. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-gateway-connection` | Get a known payment gateway connection's provider account, billing entity and default status. | [Tool](/guides/tools/customize-tools) |
+| `get-plan` | Get a plan's identity, billing settings, phases, prices, and adjustments by Orb ID or external alias. | [Tool](/guides/tools/customize-tools) |
+| `get-plan-version` | Get the phases, prices and adjustments present on a particular version of a plan. | [Tool](/guides/tools/customize-tools) |
+| `get-plan-version-draft` | Get a plan's unpublished next-version draft with its changes applied to the latest published version. | [Tool](/guides/tools/customize-tools) |
+| `get-price` | Get a price by its Orb identifier or external price alias, including its calculation configuration and billing attributes. | [Tool](/guides/tools/customize-tools) |
+| `get-price-evaluation` | Calculate one saved or hypothetical price over ingested usage for a time range, optionally scoped to a customer and grouped or filtered by computed properties. This does not create a charge. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription` | Get one billing subscription's lifecycle, invoice settings, billing periods, trial, price intervals, and fixed-fee schedule. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription-change` | Inspect a subscription change's lifecycle, expiry, effective timing, and expected subscription and financial resource references. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription-costs` | Get a subscription's day-by-day priced usage and per-price cost contributions for a billing period or custom timeframe. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription-usage` | Get usage quantities by billable metric and time window, optionally grouped by an event property or filtered by dimensions. | [Tool](/guides/tools/customize-tools) |
+| `get-upcoming-invoice` | Get a subscription's current-period upcoming invoice and charge projection. | [Tool](/guides/tools/customize-tools) |
+| `import-event` | Submit one usage event with a stable deduplication ID, optionally into a historical backfill. | [Tool](/guides/tools/customize-tools) |
+| `list-alerts` | List one page of alerts for a customer or subscription, newest first. Subscription results also include associated plan-level alerts. | [Tool](/guides/tools/customize-tools) |
+| `list-backfills` | List one newest-first page of backfills, optionally filtered by customer and lifecycle status. | [Tool](/guides/tools/customize-tools) |
+| `list-billing-entities` | List one page of the account's billing entities, including the default entity, newest first. | [Tool](/guides/tools/customize-tools) |
+| `list-coupon-subscriptions` | List one page of subscriptions that redeemed a coupon, including customer, plan, lifecycle, and redemption context. | [Tool](/guides/tools/customize-tools) |
+| `list-coupons` | List one page of coupons, optionally including archived coupons or matching a redemption code. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-block-invoices` | List the purchasing invoices that funded a credit block, including allocation subscription invoices. This uses an experimental Orb capability. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-notes` | List one page of credit notes, newest created first, optionally filtered by billing entities and creation-time bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-balance-transactions` | Read one page of a customer's monetary balance audit trail, newest first, with optional operation-time bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-credit-blocks` | List one page of a customer's credit blocks in a currency or custom pricing unit, optionally including expired and depleted blocks. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-credit-ledger-entries` | List one page of credit balance audit entries for a customer, optionally filtered by unit, entry type, status, amount, and creation interval. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-credit-top-ups` | List one page of a customer's active automatic credit top-up rules. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-payment-gateway-connections` | List a customer's payment gateway mappings, optionally filtered by billing entity or gateway connection, using either identity type. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | Browse one page of customers, newest first, optionally bounded by creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-dimensional-price-group-prices` | List one page of a group's prices, optionally including archived prices, excluding subscription overrides. | [Tool](/guides/tools/customize-tools) |
+| `list-dimensional-price-groups` | List one page of dimensional price groups, optionally restricted to a billable metric. | [Tool](/guides/tools/customize-tools) |
+| `list-event-volumes` | List one page of hourly usage-event counts, aggregated by event occurrence timestamps rather than arrival times. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List one page of invoices with filters and a choice of compact summaries or charge details. | [Tool](/guides/tools/customize-tools) |
+| `list-items` | List one page of sellable items and their external invoicing and tax mappings. | [Tool](/guides/tools/customize-tools) |
+| `list-license-types` | List one page of account license types in ascending creation-time order. | [Tool](/guides/tools/customize-tools) |
+| `list-license-usage` | List one page of license usage and allocated, consumed, and remaining credits for one license or all licenses of a type on a subscription. | [Tool](/guides/tools/customize-tools) |
+| `list-licenses` | List one page of licenses belonging to a subscription, optionally filtered by type, external identifier, or status. | [Tool](/guides/tools/customize-tools) |
+| `list-metrics` | List one page of billable metrics, optionally filtered by lifecycle state and creation-time bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-migration-subscriptions` | List one page of subscriptions selected by a migration with scheduling state, effective instants and failure reasons. | [Tool](/guides/tools/customize-tools) |
+| `list-migrations` | List one page of plan-version migration jobs, newest first, optionally for one plan. | [Tool](/guides/tools/customize-tools) |
+| `list-payment-gateway-connections` | List one page of account payment gateway connections and the billing entities they collect for, newest first. | [Tool](/guides/tools/customize-tools) |
+| `list-plans` | List one page of plans, newest first, optionally restricted by lifecycle status and creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-prices` | List one page of reusable add-on prices. This collection does not include every price embedded in every plan. | [Tool](/guides/tools/customize-tools) |
+| `list-subscription-changes` | Return one page of subscription change references for a customer, optionally filtered by lifecycle status. | [Tool](/guides/tools/customize-tools) |
+| `list-subscription-schedule` | Return one page of the initial, past, and future plans associated with a billing subscription and their effective intervals. | [Tool](/guides/tools/customize-tools) |
+| `list-subscription-summaries` | Return one lightweight page of subscription identity, lifecycle, metadata, and customer/plan references, newest-created first. | [Tool](/guides/tools/customize-tools) |
+| `list-subscriptions` | Return one page of billing subscriptions, newest-created first, optionally filtered by customer, plan, billing entity, status, and creation time. | [Tool](/guides/tools/customize-tools) |
+| `remove-credit-block-credits` | Void a specified amount of credits from one customer's credit block with an optional refund reason. | [Tool](/guides/tools/customize-tools) |
+| `remove-customer-credits` | Deduct a positive number of units from a customer's prepaid credit ledger using Orb's block-selection rules. | [Tool](/guides/tools/customize-tools) |
+| `remove-customer-from-payment-gateway-connection` | Remove a customer's payment gateway mapping and return the removed association, without deleting the gateway or the customer. | [Tool](/guides/tools/customize-tools) |
+| `remove-subscription-cancellation` | Remove a future cancellation from an active billing subscription and turn auto-renew back on. This is lossy and can change invoices. | [Tool](/guides/tools/customize-tools) |
+| `remove-subscription-plan-changes` | Remove all upcoming plan changes from one subscription. This is lossy and leaves any scheduled subscription cancellation in place. | [Tool](/guides/tools/customize-tools) |
+| `remove-subscription-price-quantity-updates` | Clear scheduled quantity updates for one fixed-fee price on a billing subscription. | [Tool](/guides/tools/customize-tools) |
+| `restore-billing-entity` | Restore an archived billing entity to active using its Orb ID or external alias. Requires an admin API key. | [Tool](/guides/tools/customize-tools) |
+| `restore-metric` | Restore an archived metric to active so it can be selected for new plans again. | [Tool](/guides/tools/customize-tools) |
+| `search-events` | Find usage events by up to 500 case-sensitive event IDs within a time range. Orb's search only supports events that have not been amended. | [Tool](/guides/tools/customize-tools) |
+| `update-alert` | Replace an alert's thresholds and optionally its price filters or subscription-group threshold overrides, preserving omitted optional settings. | [Tool](/guides/tools/customize-tools) |
+| `update-backfill-closure` | Stop accepting backfill events and start applying its usage changes throughout Orb. Returns the backfill without waiting for reflection. | [Tool](/guides/tools/customize-tools) |
+| `update-billing-entity` | Partially modify a billing entity's legal details, tax registrations, invoice overrides, or full payment gateway connection set. Requires an admin API key. | [Tool](/guides/tools/customize-tools) |
+| `update-credit-block-expiry` | Change when all or part of an existing credit block expires by recording an expiration-change ledger entry. | [Tool](/guides/tools/customize-tools) |
+| `update-credit-block-metadata` | Partially modify a credit block's metadata without changing its balance or other financial fields. | [Tool](/guides/tools/customize-tools) |
+| `update-customer` | Partially change customer contact information, billing controls, tax, hierarchy, payment, reporting, or accounting settings using an Orb ID or external alias. | [Tool](/guides/tools/customize-tools) |
+| `update-customer-payment-gateway-connection` | Change a customer's external provider ID on a payment gateway mapping or make that mapping the default for its billing entity. | [Tool](/guides/tools/customize-tools) |
+| `update-customer-payment-methods` | Refresh Orb's stored payment methods for one customer from Stripe before a possible charge, using an Orb customer ID or external alias. | [Tool](/guides/tools/customize-tools) |
+| `update-dimensional-price-group` | Partially modify a group's metadata or external alias using its Orb ID or current external alias. | [Tool](/guides/tools/customize-tools) |
+| `update-event` | Replace the effective contents of one usage event while retaining its original ID and audit history. Its timestamp and customer association must remain unchanged. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice` | Partially update invoice metadata, draft payment terms, due date, one-off invoice date and automatic collection. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice-issuance` | Request manual issuance of an eligible draft, potentially emailing the customer, collecting funds and creating external billing records. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice-payment-status` | Record an externally received payment and mark an issued or synced invoice paid without initiating collection. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice-pdf` | Request regeneration of an existing finalized invoice PDF while Orb archives the original. | [Tool](/guides/tools/customize-tools) |
+| `update-item` | Partially update name or metadata and optionally replace complete external invoicing and tax mappings. | [Tool](/guides/tools/customize-tools) |
+| `update-metric` | Partially update a metric's display information, item association, metadata or eligible draft SQL without replacing omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-plan` | Partially update a plan's name, external alias, description, metadata, or default billing entity. | [Tool](/guides/tools/customize-tools) |
+| `update-plan-default-version` | Make an existing published version the default version for a plan. | [Tool](/guides/tools/customize-tools) |
+| `update-plan-version-draft` | Create or completely replace a plan's unpublished draft change-set relative to its latest published version. The last write wins. | [Tool](/guides/tools/customize-tools) |
+| `update-price-interval` | Partially modify one subscription price interval's billing dates, attribution, filtering or fixed-fee quantity schedule. Changes can affect existing invoices. | [Tool](/guides/tools/customize-tools) |
+| `update-price-metadata` | Partially update or clear metadata on a price identified by Orb ID or external alias. Calculation rules and billing settings are not modified. | [Tool](/guides/tools/customize-tools) |
+| `update-receipt-pdf` | Request regeneration of an existing receipt PDF for a paid invoice, retaining the original in Orb's archive. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription` | Partially modify a subscription's metadata and invoice collection, issuance, due-date, memo, and threshold settings. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-from-change` | Apply a pending subscription change, optionally crediting previously collected funds and marking payable pending invoices paid. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-phase` | Manually trigger a subscription's phase transition on a customer-local calendar date. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-plan` | Change a subscription's plan now, at term end, or at a requested instant, optionally staging the change for review. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-price-quantity` | Set a fixed-fee quantity immediately, on the next draft invoice, or on a customer-local effective date. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-trial` | Set a subscription trial's end instant or end it immediately, with control over shifting subsequent price and adjustment intervals. | [Tool](/guides/tools/customize-tools) |
+| `upsert-customer-credit-top-up` | Create an automatic balance-threshold top-up or replace the existing top-up for the same customer and currency/custom unit. | [Tool](/guides/tools/customize-tools) |

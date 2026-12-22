@@ -2,49 +2,38 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `add-attendee` | Fetch an event, append an attendee, and patch the attendee list | [Tool](/guides/tools/customize-tools) |
-| `clear-calendar` | Clear the primary calendar by deleting all events. | [Tool](/guides/tools/customize-tools) |
-| `create-acl-rule` | Create an access control rule | [Tool](/guides/tools/customize-tools) |
-| `create-all-day-event` | Create an all-day calendar event using start and end dates | [Tool](/guides/tools/customize-tools) |
-| `create-calendar` | Create a new secondary Google Calendar with the specified title. | [Tool](/guides/tools/customize-tools) |
-| `create-event` | Create a calendar event | [Tool](/guides/tools/customize-tools) |
-| `create-recurring-event` | Create a recurring event with supplied start, end, and RRULE values | [Tool](/guides/tools/customize-tools) |
-| `delete-acl-rule` | Delete an access control rule | [Tool](/guides/tools/customize-tools) |
-| `delete-calendar` | Delete a calendar | [Tool](/guides/tools/customize-tools) |
-| `delete-event` | Delete a calendar event | [Tool](/guides/tools/customize-tools) |
-| `find-free-slots` | Query free/busy data and return gaps meeting a minimum duration. | [Tool](/guides/tools/customize-tools) |
-| `get-acl-rule` | Get an access control rule by ID | [Tool](/guides/tools/customize-tools) |
-| `get-calendar-list-entry` | Retrieve a calendar list entry with access role and colors | [Tool](/guides/tools/customize-tools) |
-| `get-calendar` | Get a calendar by ID | [Tool](/guides/tools/customize-tools) |
-| `get-colors` | Return available calendar and event color definitions | [Tool](/guides/tools/customize-tools) |
-| `get-event` | Get an event by ID | [Tool](/guides/tools/customize-tools) |
-| `get-setting` | Retrieve a single Google Calendar user setting by ID | [Tool](/guides/tools/customize-tools) |
-| `import-event` | Import an event as a private copy using an iCalendar UID. | [Tool](/guides/tools/customize-tools) |
-| `insert-calendar-to-list` | Add an existing calendar to the user's list with optional colors | [Tool](/guides/tools/customize-tools) |
-| `list-acl-rules` | List ACL rules for a calendar with pagination support | [Tool](/guides/tools/customize-tools) |
-| `list-calendar-list` | List calendars in the user's calendar list | [Tool](/guides/tools/customize-tools) |
-| `list-event-instances` | List instances of a recurring event | [Tool](/guides/tools/customize-tools) |
-| `list-events` | List events on a calendar | [Tool](/guides/tools/customize-tools) |
-| `list-settings` | List calendar settings | [Tool](/guides/tools/customize-tools) |
-| `list-upcoming-events` | List upcoming events from now, ordered by start time | [Tool](/guides/tools/customize-tools) |
-| `move-event` | Move an event to another calendar, changing its organizer. | [Tool](/guides/tools/customize-tools) |
-| `patch-event` | Partially update only provided event fields like time, location, or description | [Tool](/guides/tools/customize-tools) |
-| `query-free-busy` | Return free/busy blocks for one or more calendars in a time range | [Tool](/guides/tools/customize-tools) |
-| `quick-add-event` | Create an event from a text string | [Tool](/guides/tools/customize-tools) |
-| `remove-attendee` | Remove an attendee from a Google Calendar event by email | [Tool](/guides/tools/customize-tools) |
-| `remove-calendar-from-list` | Remove a calendar from the user's calendar list | [Tool](/guides/tools/customize-tools) |
-| `search-events` | Search a calendar's events by text query and optional time bounds | [Tool](/guides/tools/customize-tools) |
-| `settings` | Fetch all user settings across pages from Google Calendar | [Tool](/guides/tools/customize-tools) |
-| `stop-channel` | Stop push notifications for a channel | [Tool](/guides/tools/customize-tools) |
-| `update-acl-rule` | Update an access control rule | [Tool](/guides/tools/customize-tools) |
-| `update-attendee-response` | Fetch an event and update one attendee's response status | [Tool](/guides/tools/customize-tools) |
-| `update-calendar-list-entry` | Update a calendar list entry's settings | [Tool](/guides/tools/customize-tools) |
-| `update-calendar` | Update a calendar's metadata | [Tool](/guides/tools/customize-tools) |
-| `update-event` | Update a calendar event | [Tool](/guides/tools/customize-tools) |
-| `watch-calendar-list` | Subscribe to changes in the calendar list | [Tool](/guides/tools/customize-tools) |
-| `watch-events` | Subscribe to event changes on a calendar | [Tool](/guides/tools/customize-tools) |
-| `watch-settings` | Subscribe to changes in calendar settings | [Tool](/guides/tools/customize-tools) |
-| `whoami` | Return the current user's Google account ID and email | [Tool](/guides/tools/customize-tools) |
-| `calendar-events` | Incrementally sync full Google Calendar event objects | [Sync](/guides/syncs/sync-functions) |
-| `calendar-list` | Full sync of the user's calendar list, including access role, colors, primary/selected flags, and deleted status. | [Sync](/guides/syncs/sync-functions) |
-| `settings` | Sync calendar settings | [Sync](/guides/syncs/sync-functions) |
+| `sync-calendar-access-rules` | Sharing rules for one configured calendar, including each audience and role. An owner role represents sharing management, not data ownership. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calendar-list-entries` | The connected user's calendar-list membership, effective roles, display preferences, default reminders, built-in email preferences, and available shared metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calendars` | Shared metadata for accessible calendars represented on the connected user's calendar list, including named time zones, data owners, event labels, conference choices, and resource-calendar settings when available. Personal preferences are a separate calendar-list-entry dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-events` | Make event records from one configured calendar available as a dataset, preserving identity, lifecycle, scheduling, recurrence, visible content and participant information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-settings` | Sync user settings | [Sync](/guides/syncs/sync-functions) |
+| `add-calendar-to-list` | Add an existing accessible calendar to the connected user's personal list, optionally setting its display and reminder preferences. Does not create or share the calendar. | [Tool](/guides/tools/customize-tools) |
+| `create-calendar` | Create a secondary calendar owned by the connected user, with optional metadata, event-label definitions, and conference choices. | [Tool](/guides/tools/customize-tools) |
+| `create-calendar-access-rule` | Create a sharing rule for a user, group, domain, or the public. The owner role grants sharing management, not data ownership. | [Tool](/guides/tools/customize-tools) |
+| `create-event` | Create a timed, all-day, or recurring event, optionally inviting guests, requesting Google Meet, or specifying a birthday, focus-time, out-of-office, or working-location event. | [Tool](/guides/tools/customize-tools) |
+| `create-event-from-text` | Create an event using Google's interpretation of a simple natural-language event description. | [Tool](/guides/tools/customize-tools) |
+| `delete-calendar` | Delete a secondary calendar, not just its personal list membership. This is destructive calendar-content loss; no recovery is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-calendar-access-rule` | Delete a sharing rule and the access it grants without deleting the calendar or events. No rule-restore operation is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-event` | Delete an event, recurring series, or selected occurrence, with a choice of guest cancellation notifications. | [Tool](/guides/tools/customize-tools) |
+| `delete-primary-calendar-events` | Delete all events associated with a primary calendar while retaining the calendar. No undo is promised. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar` | Read shared calendar metadata, including time zone, data owner, event labels, conferencing properties, and resource-calendar settings when available. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar-access-rule` | Read one calendar sharing rule by its calendar-scoped identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar-list-entry` | Read one calendar's membership and personal preferences on the connected user's list, with available shared metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-color-definitions` | Get the global calendar and event color palettes, keyed by opaque color IDs, with the palette modification time when available. | [Tool](/guides/tools/customize-tools) |
+| `get-event` | Get one event, including its available scheduling, recurrence, guest, reminder, conference and specialized-event information. | [Tool](/guides/tools/customize-tools) |
+| `get-free-busy` | Get busy intervals for up to 50 calendar or group selectors in one native query, retaining group expansion and per-resource errors. | [Tool](/guides/tools/customize-tools) |
+| `get-user-setting` | Get one Google Calendar preference for the connected user by its setting ID. | [Tool](/guides/tools/customize-tools) |
+| `import-event` | Import an existing external default event as a private calendar copy, preserving its iCalendar UID, schedule, recurrence and optional organizer and guests. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-access-rules` | Return one page of a calendar's sharing rules, optionally including deleted rules represented by role none. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-list-entries` | Return one page of calendars on the connected user's list, including effective roles, personal preferences, and available shared metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-event-instances` | List one page of occurrences of a recurring event, optionally bounded by time or the original recurrence start. | [Tool](/guides/tools/customize-tools) |
+| `list-events` | List one page of events on a calendar, optionally filtered by text, iCalendar UID, time interval, event type, modification time, or custom properties. | [Tool](/guides/tools/customize-tools) |
+| `list-user-settings` | List one page of Google Calendar preferences for the connected user. | [Tool](/guides/tools/customize-tools) |
+| `move-event` | Move a default event to another calendar, changing its organizer to that destination calendar. | [Tool](/guides/tools/customize-tools) |
+| `remove-calendar-from-list` | Remove a calendar from the connected user's personal list without deleting the calendar or its events. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-event-invitation` | Accept, tentatively accept, or decline the invitation for the containing calendar's participant without replacing other guests. | [Tool](/guides/tools/customize-tools) |
+| `restore-event` | Restore a retained cancelled event or cancelled recurring occurrence to an active lifecycle state when Google retains sufficient event data and permits restoration. | [Tool](/guides/tools/customize-tools) |
+| `update-calendar` | Partially modify shared calendar metadata and supported conference or resource-calendar settings, or replace the calendar's event-label definitions. | [Tool](/guides/tools/customize-tools) |
+| `update-calendar-access-rule` | Change an existing sharing rule's role without changing its audience. May reduce or remove access and send sharing-change notifications. | [Tool](/guides/tools/customize-tools) |
+| `update-calendar-list-entry` | Partially modify personal calendar-list preferences including visibility, colors, title override, reminders, and built-in email notifications. | [Tool](/guides/tools/customize-tools) |
+| `update-event` | Partially modify an event, recurring series, or occurrence, preserving omitted writable fields and supporting scheduling, guests, reminders, appearance and specialized-event settings. | [Tool](/guides/tools/customize-tools) |

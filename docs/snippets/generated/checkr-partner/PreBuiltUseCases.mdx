@@ -2,8 +2,61 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `background-check-parameters` | Fetch the parameters required to trigger a background check | [Tool](/guides/tools/customize-tools) |
-| `background-check-services` | Fetch the possible services that Checkr offers for a background check | [Tool](/guides/tools/customize-tools) |
-| `create-candidate` | Create a candidate | [Tool](/guides/tools/customize-tools) |
-| `trigger-background-check` | Trigger a background check | [Tool](/guides/tools/customize-tools) |
-| `background-checks` | Fetch all the background checks | [Sync](/guides/syncs/sync-functions) |
+| `sync-adverse-actions` | Make adverse-action lifecycle, scheduling, and delivery summaries available for reports associated with candidates discoverable in Checkr's US candidate collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-assessments` | Make report-level assessment histories available for reports associated with Checkr's US candidate collection, with one record per report and its assessments nested inside. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidates` | Make candidates discoverable in Checkr's US candidate collection available as replicated identity, contact, metadata, and report-reference records. Non-US work-location candidates are excluded by the source collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-continuous-checks` | Make continuous criminal and MVR enrollment records available for candidates discoverable in Checkr's US candidate collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invitations` | Make invitation records from Checkr's US-work-location collection available. Non-US invitations are excluded by that source collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-nodes` | Make account hierarchy nodes available with parent relationships and directly or indirectly visible package slugs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-packages` | Make packages available with pricing, application links, and screening composition. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reports` | Make report summaries and related screening identifiers available for candidates in Checkr's candidate collection. Candidates with non-US work locations are excluded by that collection, so this is not an inventory of every international report. | [Sync](/guides/syncs/sync-functions) |
+| `sync-screening-summaries` | Make screening lifecycle summaries available for reports associated with Checkr's US-work-location candidate collection. Covers the screening resources listed in this definition where report associations exist; detailed findings remain available through their individual Get tools. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscriptions` | Make recurring background-check subscription records and their calendar schedules available. | [Sync](/guides/syncs/sync-functions) |
+| `add-tag-to-report` | Attach one tag name without replacing the report's other tags. | [Tool](/guides/tools/customize-tools) |
+| `cancel-adverse-action` | Cancel an adverse-action process without deleting its report or recalling notices already sent. | [Tool](/guides/tools/customize-tools) |
+| `cancel-continuous-check` | Cancel a candidate's continuous screening enrollment without deleting the candidate or historical reports. | [Tool](/guides/tools/customize-tools) |
+| `cancel-invitation` | Cancel an existing invitation and return its resulting lifecycle record. | [Tool](/guides/tools/customize-tools) |
+| `cancel-pending-report-screenings` | Complete a report early by canceling its pending or suspended screenings. | [Tool](/guides/tools/customize-tools) |
+| `cancel-subscription` | Cancel a recurring background-check subscription to stop future scheduled recurrence. | [Tool](/guides/tools/customize-tools) |
+| `create-adverse-action` | Initiate an adverse-action process for selected report findings, including candidate notice channels and optional post-notice scheduling. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate` | Create a candidate without ordering a report. Supports invitation-first workflows that collect sensitive screening information through Checkr. | [Tool](/guides/tools/customize-tools) |
+| `create-continuous-check` | Enroll a candidate in continuous criminal or MVR screening, including hierarchy and work-jurisdiction choices. | [Tool](/guides/tools/customize-tools) |
+| `create-invitation` | Create an invitation for an existing candidate to complete a selected background-check package. | [Tool](/guides/tools/customize-tools) |
+| `create-report` | Order a background report for a candidate using a supported package and previously uploaded consent documents. | [Tool](/guides/tools/customize-tools) |
+| `create-subscription` | Schedule recurring background reports for a candidate using a package and calendar recurrence. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get the connected customer's account details, screening authorization, and compliance settings. | [Tool](/guides/tools/customize-tools) |
+| `get-adverse-action` | Get an adverse action's lifecycle, notices, selected findings, and delivery state. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate` | Get a candidate's identity, contact details, and report references, including candidates outside the US. | [Tool](/guides/tools/customize-tools) |
+| `get-county-criminal-search` | Get a county criminal screening's status, court records, charges, estimates, and separately filtered findings. | [Tool](/guides/tools/customize-tools) |
+| `get-document` | Get a candidate or report document's metadata and a fresh 15-minute download URL. | [Tool](/guides/tools/customize-tools) |
+| `get-education-verification` | Get an education verification with school histories, vendor-verified degrees, events, and cancellation details. | [Tool](/guides/tools/customize-tools) |
+| `get-employment-verification` | Get an employment verification with per-history vendor findings, employer details, questions, events, and cancellations. | [Tool](/guides/tools/customize-tools) |
+| `get-federal-criminal-search` | Get a non-reportable federal criminal pointer screening, case findings, and optional district references. | [Tool](/guides/tools/customize-tools) |
+| `get-global-watchlist-search` | Retrieve a global watchlist screening with its lifecycle, assessment, matched records, and charges. | [Tool](/guides/tools/customize-tools) |
+| `get-invitation` | Retrieve an invitation by ID, including non-US invitations and optionally deleted invitations. | [Tool](/guides/tools/customize-tools) |
+| `get-motor-vehicle-report` | Retrieve a domestic MVR with per-license details, driving findings, rules, and commercial-driver information. | [Tool](/guides/tools/customize-tools) |
+| `get-national-criminal-search` | Retrieve a national criminal screening with lifecycle and case findings. Modern searches are non-reportable and normally have a null result. | [Tool](/guides/tools/customize-tools) |
+| `get-package` | Retrieve a package's price, application URL, and screening composition. | [Tool](/guides/tools/customize-tools) |
+| `get-professional-license-verification` | Retrieve a license screening's lifecycle, certification inputs, verification criteria, issuer data, and document links. | [Tool](/guides/tools/customize-tools) |
+| `get-report` | Retrieve report lifecycle, outcome, adjudication, completion estimate, and related resource identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-report-eta` | Retrieve a report's predicted completion calendar date and the instant the prediction was generated. | [Tool](/guides/tools/customize-tools) |
+| `get-sex-offender-registry-search` | Retrieve a sex offender registry search's status, outcome and registry records. | [Tool](/guides/tools/customize-tools) |
+| `get-ssn-trace` | Retrieve a redacted SSN trace, issuance information and identity mismatch indicators. | [Tool](/guides/tools/customize-tools) |
+| `get-state-criminal-search` | Retrieve a state criminal search with cases, charges and records filtered by the account's adjudication configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-adverse-actions` | List one page of adverse actions associated with a report, optionally matching a context. | [Tool](/guides/tools/customize-tools) |
+| `list-adverse-items` | List a report's adverse items and available Assess results for selecting the basis of an adverse action. | [Tool](/guides/tools/customize-tools) |
+| `list-assessments` | List a report's assessments, ruleset versions, and rule-level assessed objects. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-documents` | List candidate-provided document metadata and temporary download links, optionally filtered by classification. | [Tool](/guides/tools/customize-tools) |
+| `list-candidates` | List one page of candidates with US work locations, optionally filtered by identity, customer metadata, or report activity. | [Tool](/guides/tools/customize-tools) |
+| `list-continuous-checks` | List a candidate's continuous criminal and MVR screening enrollments. | [Tool](/guides/tools/customize-tools) |
+| `list-geos` | Browse one page of account Geos, optionally matching name and state. | [Tool](/guides/tools/customize-tools) |
+| `list-invitations` | Browse one page of invitations with optional candidate and status filters. Non-US work-location invitations are excluded by Checkr. | [Tool](/guides/tools/customize-tools) |
+| `list-nodes` | List one page of hierarchy nodes with visible package slugs. | [Tool](/guides/tools/customize-tools) |
+| `list-packages` | List one page of screening packages with pricing, application links, and screening composition. | [Tool](/guides/tools/customize-tools) |
+| `list-report-tags` | List tag names attached to a report as directly usable strings. | [Tool](/guides/tools/customize-tools) |
+| `list-subscriptions` | List one page of recurring background-check subscriptions, optionally filtered by candidate, creation instant or active state. | [Tool](/guides/tools/customize-tools) |
+| `list-verifications` | List one page of document-upload verification requests associated with a report. | [Tool](/guides/tools/customize-tools) |
+| `remove-tag-from-report` | Detach one tag without deleting the report or replacing its remaining tags. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate` | Partially modify a candidate's ordinary identity and contact details, Geo associations, or metadata, subject to report-related restrictions. | [Tool](/guides/tools/customize-tools) |
+| `update-report` | Change a report's package or mark its adjudication engaged. | [Tool](/guides/tools/customize-tools) |
+| `upload-candidate-document` | Upload an original image or PDF as a candidate-provided document. Uploading consent does not attach it to a report. | [Tool](/guides/tools/customize-tools) |

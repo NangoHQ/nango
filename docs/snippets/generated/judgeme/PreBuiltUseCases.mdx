@@ -1,3 +1,35 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-reviews` | Make the connected shop's product and shop reviews available as structured records, including moderation, reviewer profiles and image variants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shops` | Make the connected shop's basic Judge.me information available as a shop record, including its plan, owner, email, and platform when returned. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make existing webhook registrations available as audit records, including event keys, destinations, and consecutive delivery-failure counts. This dataset does not set up notification delivery. | [Sync](/guides/syncs/sync-functions) |
+| `create-checkout-comment` | Create a product checkout comment in the Checkout Comments app. | [Tool](/guides/tools/customize-tools) |
+| `create-review` | Submit a product or shop web review for background creation. Acceptance does not establish creation or publication, especially when the shop disables web reviews. | [Tool](/guides/tools/customize-tools) |
+| `create-reviewer-data-request` | Submit a reviewer data request for a customer email and specified external order IDs. The result acknowledges submission, not export completion or delivery. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Remove an existing webhook registration selected by its exact event key and destination URL. This removes notification routing, not shop or review content. | [Tool](/guides/tools/customize-tools) |
+| `get-all-reviews-page-widget` | Get one rendered page of the storefront widget showcasing product or shop reviews. | [Tool](/guides/tools/customize-tools) |
+| `get-featured-reviews-carousel` | Get storefront carousel markup for reviews featured by the connected shop. | [Tool](/guides/tools/customize-tools) |
+| `get-floating-reviews-tab` | Get one rendered page of the floating reviews tab for product or shop reviews. | [Tool](/guides/tools/customize-tools) |
+| `get-product-checkout-comments-widget` | Get rendered checkout-comment markup for a product in the Checkout Comments app. | [Tool](/guides/tools/customize-tools) |
+| `get-product-preview-badge` | Get a product's storefront preview badge displaying average stars and review count. | [Tool](/guides/tools/customize-tools) |
+| `get-product-review-widget` | Get one rendered page of a product's full storefront review widget. | [Tool](/guides/tools/customize-tools) |
+| `get-review` | Get one review by Judge.me internal ID, including reviewer, moderation and media information. | [Tool](/guides/tools/customize-tools) |
+| `get-review-count` | Get the shop's review count, optionally filtered by Judge.me product ID, reviewer ID and star rating. | [Tool](/guides/tools/customize-tools) |
+| `get-review-statistics` | Get widget-level review count and average rating for all product and shop reviews, or shop reviews only. | [Tool](/guides/tools/customize-tools) |
+| `get-reviewer` | Get a reviewer profile by Judge.me internal ID, external customer ID, or email. | [Tool](/guides/tools/customize-tools) |
+| `get-settings` | Get structured Judge.me store setting values, optionally selecting setting keys. | [Tool](/guides/tools/customize-tools) |
+| `get-shop` | Get the connected shop's Judge.me plan, owner, contact email, and e-commerce platform when available. | [Tool](/guides/tools/customize-tools) |
+| `get-verified-reviews-badge` | Get the storefront badge displaying the number of verified published reviews. At least 20 verified reviews are required. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect one existing webhook registration by its Judge.me identifier, including its event, destination, and delivery-failure count when returned. | [Tool](/guides/tools/customize-tools) |
+| `get-widget-bootstrap-html` | Get Miracle HTML that displays essential widget elements before widget JavaScript and CSS load. | [Tool](/guides/tools/customize-tools) |
+| `get-widget-settings` | Get the connected shop's widget customization HTML, including script and style tags used for rendering. | [Tool](/guides/tools/customize-tools) |
+| `list-reviews` | List one page of the connected shop's product and shop reviews, optionally filtered by product, reviewer and stars. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect existing webhook registrations for the connected shop, including their event keys, destinations, and consecutive delivery-failure counts. | [Tool](/guides/tools/customize-tools) |
+| `remove-shop` | Uninstall the connected shop from Judge.me. This is installation removal, not a promise to permanently erase its shop or review data. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-review` | Create a public reply on a review's storefront widget, optionally emailing its reviewer. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-review-privately` | Create a private review reply with an email subject and body, optionally sending it to the reviewer. | [Tool](/guides/tools/customize-tools) |
+| `update-reviewer` | Partially modify an existing reviewer profile by its Judge.me internal ID. | [Tool](/guides/tools/customize-tools) |
+| `update-shop` | Partially update the connected shop's owner name or contact email. This does not change its plan or installation. | [Tool](/guides/tools/customize-tools) |
+| `upsert-reviewer` | Create a reviewer when no match exists, or update the reviewer matching an email or external customer ID in the connected shop. | [Tool](/guides/tools/customize-tools) |

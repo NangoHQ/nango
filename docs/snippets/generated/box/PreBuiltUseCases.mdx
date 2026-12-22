@@ -1,46 +1,64 @@
-### Files
-
-| Function name | Description | Type |
-| - | - | - |
-| `files` | Sync the metadata of specified files or folder paths from Box. A file or folder ID can be provided. | [Sync](/guides/syncs/sync-functions) |
-
-### Users
-
-| Function name | Description | Type |
-| - | - | - |
-| `users` | Fetches a list of users from Box. Requires an enterprise account. | [Sync](/guides/syncs/sync-functions) |
-
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `copy-file` | Copy a file to a different folder in Box. | [Tool](/guides/tools/customize-tools) |
-| `copy-folder` | Copy a folder and its contents to a different location in Box. | [Tool](/guides/tools/customize-tools) |
-| `create-collaboration` | Create a collaboration in Box | [Tool](/guides/tools/customize-tools) |
-| `create-comment` | Create a comment in Box. | [Tool](/guides/tools/customize-tools) |
-| `create-folder` | Create a folder in Box | [Tool](/guides/tools/customize-tools) |
-| `create-user` | Creates a user in Box. Requires an enterprise account. | [Tool](/guides/tools/customize-tools) |
-| `delete-collaboration` | Delete or archive a collaboration in Box | [Tool](/guides/tools/customize-tools) |
-| `delete-comment` | Delete or archive a comment in Box | [Tool](/guides/tools/customize-tools) |
-| `delete-user` | Deletes a user in Box. Requires an enterprise account. | [Tool](/guides/tools/customize-tools) |
-| `delete-file` | Delete or archive a file in Box | [Tool](/guides/tools/customize-tools) |
-| `delete-folder` | Delete or archive a folder in Box | [Tool](/guides/tools/customize-tools) |
-| `download-file` | Download file content from Box | [Tool](/guides/tools/customize-tools) |
-| `folder-content` | Fetches the top-level content (files and folders) of a folder given its ID. If no folder ID is provided, it fetches content from the root folder. | [Tool](/guides/tools/customize-tools) |
-| `get-collaboration` | Retrieve a single collaboration from Box. | [Tool](/guides/tools/customize-tools) |
-| `get-comment` | Retrieve a single comment from Box | [Tool](/guides/tools/customize-tools) |
-| `get-file` | Retrieve a single file from Box | [Tool](/guides/tools/customize-tools) |
-| `get-folder` | Retrieve a single folder from Box. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Retrieve a single user from Box | [Tool](/guides/tools/customize-tools) |
-| `list-collaborations` | List collaborations from Box. Retrieves pending collaboration invites for this user. | [Tool](/guides/tools/customize-tools) |
-| `list-comments` | List comments for a file | [Tool](/guides/tools/customize-tools) |
-| `list-files` | List files from Box. | [Tool](/guides/tools/customize-tools) |
-| `list-folders` | List folders from Box | [Tool](/guides/tools/customize-tools) |
-| `search` | Search for files, folders, and other content in Box | [Tool](/guides/tools/customize-tools) |
-| `update-collaboration` | Update a collaboration in Box | [Tool](/guides/tools/customize-tools) |
-| `update-comment` | Update a comment in Box | [Tool](/guides/tools/customize-tools) |
-| `update-file` | Update a file in Box. This can be used to rename or move a file. | [Tool](/guides/tools/customize-tools) |
-| `update-folder` | Update a folder in Box. | [Tool](/guides/tools/customize-tools) |
-| `update-user` | Update a user in Box | [Tool](/guides/tools/customize-tools) |
-| `collaborations` | Sync collaborations from Box | [Sync](/guides/syncs/sync-functions) |
-| `folders` | Sync folders from Box | [Sync](/guides/syncs/sync-functions) |
+| `sync-collaborations` | Make grants on selected files, folders, and groups, and optionally the connected user's pending invitations, available as collaboration records. Group inspection requires administrator authority. | [Sync](/guides/syncs/sync-functions) |
+| `sync-comments` | Make comments and replies on selected files available as records with display text, mention identities, authors, and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-events` | Make connected-user activity events available as records, with event-specific source information preserved. | [Sync](/guides/syncs/sync-functions) |
+| `sync-files` | Make visible file metadata and parent relationships available, excluding content bytes and generated preview credentials. | [Sync](/guides/syncs/sync-functions) |
+| `sync-folders` | Make visible folder metadata and parent relationships available without embedded child collections or discontinued desktop settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-memberships` | Make associations for selected visible groups available with membership identity, user/group labels, roles and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make enterprise groups, directory references, visibility settings and connected-user permissions available as records. Requires enterprise admin authority. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sign-requests` | Make available owned and shared Sign request identities, lifecycle, recipient decisions and signing artifact references visible to the connection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Tasks on explicitly selected files, including instructions, deadlines, requested actions, and completion settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make managed and app users in the connected enterprise available as directory records with identity, profile, lifecycle, storage, and administrative access fields. Requires application and user authority to look up users across the enterprise. | [Sync](/guides/syncs/sync-functions) |
+| `add-user-to-group` | With admin-level authority, add a user as group member or administrator. | [Tool](/guides/tools/customize-tools) |
+| `ask-ai-question` | Ask an AI question using one to 25 files or the indexed contents of one Hub, optionally with dialogue history and citations. | [Tool](/guides/tools/customize-tools) |
+| `copy-file` | Create a separate file copy in a destination folder, optionally from a selected version. | [Tool](/guides/tools/customize-tools) |
+| `create-collaboration` | Grant a user or group a role on a file or folder, inviting the user when necessary. | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Post a comment on a file, optionally mentioning Box users through structured content. | [Tool](/guides/tools/customize-tools) |
+| `create-file-metadata-instance` | Apply a metadata template to a file with initial typed field values. | [Tool](/guides/tools/customize-tools) |
+| `create-folder` | Create an empty folder, optionally enabling email uploads. | [Tool](/guides/tools/customize-tools) |
+| `create-sign-request` | Create a Sign request from existing files or a Sign template, sending it to recipients or leaving it for document preparation. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create an unassigned review or completion task on a file, with optional instructions and deadline. | [Tool](/guides/tools/customize-tools) |
+| `create-task-assignment` | Assign an existing file task to one Box user by ID or email. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a managed enterprise user or app user with profile, quota, and administrative settings. Requires appropriate application and user administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `delete-collaboration` | Delete an access-grant relationship without deleting the shared item. | [Tool](/guides/tools/customize-tools) |
+| `delete-empty-folder` | Delete an empty folder without recursively removing descendants; trash/permanent disposition is controlled by Box configuration. | [Tool](/guides/tools/customize-tools) |
+| `delete-file` | Delete a file to trash or permanently according to enterprise settings. | [Tool](/guides/tools/customize-tools) |
+| `download-file` | Download up to 1 MiB of exact file bytes, optionally from a specified file version or an unpassworded shared link. | [Tool](/guides/tools/customize-tools) |
+| `extract-ai-metadata-structured` | Extract metadata as structured key-value data using explicit fields or a metadata template, with optional references, taxonomy sources and confidence scores. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the identity, profile and storage entitlement of the user who authorized this connection. | [Tool](/guides/tools/customize-tools) |
+| `get-file` | Get file metadata without downloading content. | [Tool](/guides/tools/customize-tools) |
+| `get-file-by-shared-link` | Resolve a Box shared-file URL into file identity and usable file details without requiring a file ID. | [Tool](/guides/tools/customize-tools) |
+| `get-folder` | Get folder metadata and collaboration controls without an incomplete embedded child collection. | [Tool](/guides/tools/customize-tools) |
+| `get-sign-request` | Get a Sign request's lifecycle, recipient decisions, signing links and output file references. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a known user's profile, storage and administrative settings. External collaborators may return restricted fields as null. | [Tool](/guides/tools/customize-tools) |
+| `list-collaborations` | Browse one page of file, folder, or group collaborations, or the connected user's pending invitations. | [Tool](/guides/tools/customize-tools) |
+| `list-events` | Read one chunk of activity events for the connected Box user. | [Tool](/guides/tools/customize-tools) |
+| `list-file-comments` | Browse one page of a file's comments and replies, with readable text and structured mentions. | [Tool](/guides/tools/customize-tools) |
+| `list-file-metadata-instances` | List the metadata template instances attached to a file, preserving structured field values and optional hydrated taxonomy information. | [Tool](/guides/tools/customize-tools) |
+| `list-file-versions` | List one page of a file's past version metadata. Version tracking requires a premium Box account. | [Tool](/guides/tools/customize-tools) |
+| `list-folder-items` | Browse one page of immediate files, folders and web links. | [Tool](/guides/tools/customize-tools) |
+| `list-group-memberships` | List one page of a group's user associations and roles. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of enterprise groups, optionally restricted by a group-name prefix. | [Tool](/guides/tools/customize-tools) |
+| `list-metadata-templates` | List one page of metadata template definitions for the connected enterprise or Box's global scope. | [Tool](/guides/tools/customize-tools) |
+| `list-recent-items` | List one page of the connected user's recently accessed files, folders and web links with their most recent interaction, within Box's last-90-days or up-to-1,000-item view. | [Tool](/guides/tools/customize-tools) |
+| `list-sign-requests` | Browse one page of owned Sign requests or requests shared with the connected user, optionally filtering shared requests by sender. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List all file-centric tasks on one file. | [Tool](/guides/tools/customize-tools) |
+| `list-trashed-items` | Browse one page of visible trashed files, folders, and web links, optionally with provider-supported sorting. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of enterprise users, optionally filtered by name or login prefix, app-user external identity, or user type. Requires enterprise user-lookup authority. | [Tool](/guides/tools/customize-tools) |
+| `move-file` | Relocate a file while preserving its identity and content. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-comment` | Post a reply in an existing comment's context, optionally mentioning users. | [Tool](/guides/tools/customize-tools) |
+| `restore-file` | Restore a file from trash, optionally renaming it and specifying a fallback folder if its original parent no longer exists. | [Tool](/guides/tools/customize-tools) |
+| `search-content` | Search one page of files, folders, and web links using text or a metadata filter, with content, ownership, lifecycle, time, and size filters. | [Tool](/guides/tools/customize-tools) |
+| `search-content-by-metadata` | Search one page of files and folders using one metadata template, a parameterized expression, and optional metadata sorting. | [Tool](/guides/tools/customize-tools) |
+| `update-collaboration` | Partially change a collaboration's non-owner role, expiry instant, or folder-path visibility. | [Tool](/guides/tools/customize-tools) |
+| `update-file` | Partially update file metadata, collections, download audience, sharing or retention expiration without replacing content. | [Tool](/guides/tools/customize-tools) |
+| `update-file-metadata-instance` | Atomically apply ordered field changes, tests, moves or copies within one existing file metadata instance. | [Tool](/guides/tools/customize-tools) |
+| `update-folder` | Partially update folder metadata, collections, email uploads and collaboration controls without moving its tree. | [Tool](/guides/tools/customize-tools) |
+| `update-folder-shared-link` | Create, modify or remove folder sharing by URL and its recipient email-verification policy without taking a password or verification code. | [Tool](/guides/tools/customize-tools) |
+| `update-task-assignment` | Change an assignee's response or message, including completing a task or approving or rejecting a review. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially modify a managed or app user's profile, quota, access state and administrative settings. Requires appropriate application and user administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `upload-file` | Upload a new file of up to 10 MiB into a Box folder, optionally preserving original content timestamps. | [Tool](/guides/tools/customize-tools) |
+| `upload-file-version` | Replace an existing file's content with a new version of up to 10 MiB, optionally renaming the file and applying an entity-tag precondition. | [Tool](/guides/tools/customize-tools) |

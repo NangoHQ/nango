@@ -1,15 +1,64 @@
-### Users
-
-| Function name | Description | Type |
-| - | - | - |
-| `users` | Fetches a list of users from Metabase, including active and inactive users. | [Sync](/guides/syncs/sync-functions) |
-
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-user` | Creates a user in Metabase. | [Tool](/guides/tools/customize-tools) |
-| `disable-user` | Disables a user in Metabase by id. | [Tool](/guides/tools/customize-tools) |
-| `enable-user` | Enables a disabled user. | [Tool](/guides/tools/customize-tools) |
-| `fetch-user` | Fetches details of a specific user by ID. | [Tool](/guides/tools/customize-tools) |
-| `update-user` | Updates an existing, active user in Metabase. | [Tool](/guides/tools/customize-tools) |
+| `sync-alerts` | Replicate visible alert definitions and their monitored question references, archive state, creator and trigger condition. Administrator connections have instance-wide visibility. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cards` | Make readable saved questions, models, and metrics available as records with saved definitions and placement. | [Sync](/guides/syncs/sync-functions) |
+| `sync-collections` | Make readable collection records available with identity, hierarchy location, lifecycle, namespace, ownership, and access indicators where supplied. | [Sync](/guides/syncs/sync-functions) |
+| `sync-dashboard-subscriptions` | Sync dashboard subscription summaries visible to the connection, preserving archived state and omission of restricted metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-dashboards` | Make accessible dashboard records available with collection membership, lifecycle state, filters, tabs, and card placement summaries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-database-fields` | A replicated catalog of visible database field identities, names, parent references and available type metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-databases` | A replicated catalog of visible physical databases, excluding connection secrets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-segments` | Make reusable segment records available with their table association, archival state, and structured filter definition when supplied. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tables` | Make accessible Metabase table catalog records available as a replicated dataset, including names, database associations, documentation, and additional administrative metadata. Records contain metadata, not source rows. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-recipients` | Make active recipient users visible to the connection available as records. This is a visibility-scoped dataset, not an unrestricted user directory. | [Sync](/guides/syncs/sync-functions) |
+| `add-card-to-dashboard` | Create a placement for an existing saved card while preserving the dashboard's existing layout and saved-card identity. | [Tool](/guides/tools/customize-tools) |
+| `archive-card` | Archive a saved card while retaining its identity and saved definition. | [Tool](/guides/tools/customize-tools) |
+| `archive-collection` | Archive an existing collection using Metabase's collection lifecycle behavior. | [Tool](/guides/tools/customize-tools) |
+| `archive-dashboard` | Soft-delete a dashboard by archiving it, retaining its identity for restoration. | [Tool](/guides/tools/customize-tools) |
+| `copy-card` | Duplicate a saved card with Metabase's default Copy of name, preserving the original. | [Tool](/guides/tools/customize-tools) |
+| `copy-dashboard` | Create a separate dashboard from an existing dashboard, optionally requesting copies of its underlying saved cards. | [Tool](/guides/tools/customize-tools) |
+| `create-card` | Create a saved question, model, or metric with a query and visualization. | [Tool](/guides/tools/customize-tools) |
+| `create-collection` | Create a collection, optionally nested in another collection, in a selected namespace, or designated official. | [Tool](/guides/tools/customize-tools) |
+| `create-dashboard` | Create a named dashboard in a collection, optionally with initial filter definitions. | [Tool](/guides/tools/customize-tools) |
+| `get-card` | Get one saved card's query, visualization, parameters, placement, and administrative settings without running it. | [Tool](/guides/tools/customize-tools) |
+| `get-card-query-results` | Run a saved card's ordinary or pivot query, or retrieve an ordinary stored-result snapshot, returning structured columns and rows. | [Tool](/guides/tools/customize-tools) |
+| `get-collection` | Get one collection's standard details, including the virtual root when selected. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Inspect the current Metabase identity, its profile, collection and tenant references, attributes and permission flags. | [Tool](/guides/tools/customize-tools) |
+| `get-dashboard` | Get a dashboard with its filters, tabs, card placements, and presentation settings. | [Tool](/guides/tools/customize-tools) |
+| `get-dashboard-card-query-results` | Run a saved-card query in its dashboard placement context using standard or pivot execution and optional filter values. | [Tool](/guides/tools/customize-tools) |
+| `get-database` | Get a database's identity and non-secret configuration, subject to the connection's access. | [Tool](/guides/tools/customize-tools) |
+| `get-database-metadata` | Get a database's tables, fields and saved field values, with optional hidden, inactive and editing-access filters. | [Tool](/guides/tools/customize-tools) |
+| `get-native-query` | Get the database-native form of an analytical MBQL query without executing it for result rows. | [Tool](/guides/tools/customize-tools) |
+| `get-query-metadata` | Get source metadata needed to build or inspect an analytical MBQL query, optionally including sensitive fields. | [Tool](/guides/tools/customize-tools) |
+| `get-query-results` | Execute a bounded ad-hoc analytical query without using the result cache and return columns and positional rows. | [Tool](/guides/tools/customize-tools) |
+| `get-table` | Get a table's Metabase catalog metadata, optionally requesting the editable data-model view. | [Tool](/guides/tools/customize-tools) |
+| `get-table-data` | Get a bounded view of the data Metabase returns for one table, as ordered columns and row values, without promising a full export. | [Tool](/guides/tools/customize-tools) |
+| `get-table-query-metadata` | Get a table's database reference, fields, foreign-key targets, and stored field values for query construction or authorized metadata editing. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a personal user's profile, subject to self, superuser or Group Manager authority. API-key users and the internal user are excluded. | [Tool](/guides/tools/customize-tools) |
+| `list-alerts` | List alerts the connected principal created or receives, or all alerts for an administrator. Administrators may filter by creator. | [Tool](/guides/tools/customize-tools) |
+| `list-card-dashboards` | List the dashboards in which one saved card appears. | [Tool](/guides/tools/customize-tools) |
+| `list-cards` | List visible saved questions, models, and metrics using Metabase's card filters. | [Tool](/guides/tools/customize-tools) |
+| `list-collection-items` | List one page of collection contents or the effective virtual-root view, with lifecycle, type, name/editor, pinning, and specialized visibility filters. | [Tool](/guides/tools/customize-tools) |
+| `list-collections` | List readable collections with lifecycle, personal-ownership, and namespace filters and write-access indicators. | [Tool](/guides/tools/customize-tools) |
+| `list-dashboard-parameter-values` | List possible values for one dashboard filter, optionally constrained by other filter values. | [Tool](/guides/tools/customize-tools) |
+| `list-dashboard-subscriptions` | Inspect existing dashboard subscriptions visible to the connection, optionally including those received by its identity. | [Tool](/guides/tools/customize-tools) |
+| `list-dashboards` | List accessible dashboard summaries, optionally matching text, collection, and archived state. | [Tool](/guides/tools/customize-tools) |
+| `list-databases` | List databases visible to the connection, optionally including schema names and filtering by database capabilities or editing access. | [Tool](/guides/tools/customize-tools) |
+| `list-field-values` | List distinct cached or remapped field values and their optional readable labels. Metabase may create eligible FieldValues while serving this request. | [Tool](/guides/tools/customize-tools) |
+| `list-native-query-snippets` | List accessible reusable native query snippets in active or archived state. | [Tool](/guides/tools/customize-tools) |
+| `list-revisions` | List the revision history of a question, dashboard, document, measure, segment, or transform. | [Tool](/guides/tools/customize-tools) |
+| `list-segments` | List reusable Metabase segments and their table associations and definitions when returned. | [Tool](/guides/tools/customize-tools) |
+| `list-tables` | List accessible table catalog metadata with discovery, ownership, data-layer, and permission filters. | [Tool](/guides/tools/customize-tools) |
+| `move-card` | Move one saved card into a collection, into a dashboard, or outside collections while preserving its identity. | [Tool](/guides/tools/customize-tools) |
+| `remove-card-from-dashboard` | Remove one dashboard-card placement without intentionally deleting the underlying saved card or its other placements. | [Tool](/guides/tools/customize-tools) |
+| `restore-card` | Unarchive a saved card, retaining its identifier. | [Tool](/guides/tools/customize-tools) |
+| `restore-dashboard` | Restore an archived dashboard to active use without changing its identity; cannot recover a hard-deleted dashboard. | [Tool](/guides/tools/customize-tools) |
+| `search-content` | Find Metabase items by text, resource kind, ownership, collection, and supported content filters, including semantic-search administration options. | [Tool](/guides/tools/customize-tools) |
+| `send-metabot-message` | Send a natural-language turn to Metabot and return its assembled answer and structured artifacts. | [Tool](/guides/tools/customize-tools) |
+| `sync-database-schema` | Request a manual refresh of schema metadata for a database without waiting for background work to finish. | [Tool](/guides/tools/customize-tools) |
+| `update-card` | Partially edit a card's saved definition, parameters, visualization, preview, or embedding settings. | [Tool](/guides/tools/customize-tools) |
+| `update-collection` | Partially modify a collection's name, description, or official designation without changing its placement or lifecycle. | [Tool](/guides/tools/customize-tools) |
+| `update-dashboard` | Partially update dashboard metadata, filters, tabs, cache policy, presentation, and embedding configuration. Some settings require administrative authority. | [Tool](/guides/tools/customize-tools) |
+| `update-dashboard-card` | Partially change one placement's layout, tab, series, inline filters, mappings, or visualization overrides while retaining other placements. | [Tool](/guides/tools/customize-tools) |
+| `update-field` | Partially modify a field's documentation, classification, visibility, value behavior and presentation metadata. | [Tool](/guides/tools/customize-tools) |

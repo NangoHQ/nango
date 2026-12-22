@@ -2,19 +2,46 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-withdrawal-recipient` | Save a bank account a connected user can withdraw funds to. | [Tool](/guides/tools/customize-tools) |
-| `delete-withdrawal-recipient` | Soft-remove a saved bank destination. | [Tool](/guides/tools/customize-tools) |
-| `get-attachment-status` | Poll a connected user's card attachment status. | [Tool](/guides/tools/customize-tools) |
-| `get-kyc-status` | Get a connected user's current identity verification status. | [Tool](/guides/tools/customize-tools) |
-| `introspect-credential` | Check which organization and mode (sandbox/live) the current platform token acts as. | [Tool](/guides/tools/customize-tools) |
-| `list-withdrawal-recipients` | List a connected user's saved, active withdrawal bank destinations. | [Tool](/guides/tools/customize-tools) |
-| `list-withdrawals` | List a connected user's most recent withdrawals across every rail. | [Tool](/guides/tools/customize-tools) |
-| `record-consent` | Record that a connected user authorized your platform to act on their behalf. | [Tool](/guides/tools/customize-tools) |
-| `refresh-connection` | Exchange a connected user's refresh token for a new access/refresh token pair before the access token expires. | [Tool](/guides/tools/customize-tools) |
-| `simulate-kyc-outcome` | Test-mode only: force a connected user's identity verification to a chosen terminal outcome instantly. | [Tool](/guides/tools/customize-tools) |
-| `start-card-attachment` | Start attaching a connected user's own existing Visa/Mastercard so their agent's purchases charge it directly (no KYC, no balance funding required). | [Tool](/guides/tools/customize-tools) |
-| `start-connect` | Send a one-time code to a user by email or phone to begin connecting them to your platform. | [Tool](/guides/tools/customize-tools) |
-| `start-phone-verification` | Send a connected user a one-time code to their phone, required before wallet funding. | [Tool](/guides/tools/customize-tools) |
-| `submit-kyc-information` | Submit the extra identity fields Agentcard requests after document upload. | [Tool](/guides/tools/customize-tools) |
-| `verify-connect` | Verify the one-time code and complete connecting the user, returning their connection token pair. | [Tool](/guides/tools/customize-tools) |
-| `verify-phone-code` | Verify the one-time phone code, unlocking wallet funding for 60 days. | [Tool](/guides/tools/customize-tools) |
+| `sync-cards` | Make the company's issued-card inventory available, including lifecycle states, allowances, funding references, and spending controls, without numbers or CVCs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-company-wallet-recoveries` | Make company-wallet recoveries available as records containing lifecycle state, user, exact monetary amount, timestamps, transaction hash, and rejection reason. | [Sync](/guides/syncs/sync-functions) |
+| `sync-company-wallet-transfers` | Make company-wallet card-funding transfers available with lifecycle, collection readiness, exact movement amounts, and user/card references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-merchants` | Make the company's direct merchants and catalog stores available with purchase-support evidence, market coverage, and wallet information, without shopper-specific account-link state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transactions` | Make the company's card charges and Vault checkout attempts available as transaction records, including current state, exact amounts, and payment-source references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-balances` | The current own-balance record of one configured connected user, including spendable dollar balance and availability state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-spend-limits` | This company's limit configuration for one connected user's balance, including shared rolling spending counters and effective wallet-provider enforcement state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vault-presets` | Make the company's saved spending presets, current rule summaries, versions, and stored-card attachments available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vaulted-cards` | A connected user's stored-card display fields and app-payment permissions, without full payment credentials. | [Sync](/guides/syncs/sync-functions) |
+| `sync-wallet-transfers` | Wallet transfer records visible in a configured user's recent sent-and-received window. The source exposes the 20 most recent transfers, not a complete historical archive. | [Sync](/guides/syncs/sync-functions) |
+| `close-card` | Close an issued card for good so it cannot take further charges. This does not refund a purchase or delete its history. | [Tool](/guides/tools/customize-tools) |
+| `create-card` | Issue a single-use or multi-use virtual card to a connected user, optionally with spending controls. Return promptly if funding remains in progress. | [Tool](/guides/tools/customize-tools) |
+| `create-connection-consent` | Record that a connected user authorized the platform to act on their behalf, including the accepted terms version when supplied. | [Tool](/guides/tools/customize-tools) |
+| `create-funding-session` | Create a single-use Apple Pay or Google Pay link for funding a connected user's balance. Sandbox credits test money immediately. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a person your company has verified, without a connect code, and return their reusable user ID. | [Tool](/guides/tools/customize-tools) |
+| `create-vault-session` | Create a single-use hosted link for a new or connected user to enroll, add a card, or select the card the app should use. | [Tool](/guides/tools/customize-tools) |
+| `get-card` | Read an issued card's lifecycle state, remaining allowance, funding references, and spending controls without its number or CVC. | [Tool](/guides/tools/customize-tools) |
+| `get-card-credentials` | Read the live number, expiry, and CVC for an issued card at the payment form. Each read is audited. | [Tool](/guides/tools/customize-tools) |
+| `get-checkout-authorization` | Read approval, execution, processor replay data, settlement evidence, and reported outcome for one checkout authorization. Neither approval nor settlement alone proves an order exists. | [Tool](/guides/tools/customize-tools) |
+| `get-company-wallet` | Read the company wallet balance, committed funds, available funds, and funding configuration in the connection's sandbox or production mode. | [Tool](/guides/tools/customize-tools) |
+| `get-funding-session` | Read a funding session's payment state and hosted checkout details. | [Tool](/guides/tools/customize-tools) |
+| `get-identity-verification` | Read a connected user's current verification state and the information, documents, or hosted action still needed. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Read an order's last-known state, placed line items, shipping address, package tracking, and merchant-of-record information for a shopper. | [Tool](/guides/tools/customize-tools) |
+| `get-purchase-conversation` | Read a shopper's purchase conversation, current carts, existing orders, approval context, and whether a turn is still running. | [Tool](/guides/tools/customize-tools) |
+| `get-transaction` | Get one card charge or Vault checkout attempt belonging to the company in the connection's credential mode. | [Tool](/guides/tools/customize-tools) |
+| `get-user-balance` | Read what a connected user can spend from their own balance. | [Tool](/guides/tools/customize-tools) |
+| `get-vault-preset` | Read one company-scoped saved spending preset, its rule summary, and its attachments. | [Tool](/guides/tools/customize-tools) |
+| `get-vault-session` | Read a Vault session's enrollment progress, linked user, selected card, and app-payment readiness. | [Tool](/guides/tools/customize-tools) |
+| `list-cards` | List one page of the company's issued cards, newest first, optionally restricted to a user or lifecycle state. Card numbers and CVCs are not returned. | [Tool](/guides/tools/customize-tools) |
+| `list-company-wallet-recoveries` | List one newest-first page of company-wallet recoveries, optionally by user and recovery status. | [Tool](/guides/tools/customize-tools) |
+| `list-company-wallet-transfers` | List one newest-first page of company-money transfers onto cards, including collection readiness and movement amounts. | [Tool](/guides/tools/customize-tools) |
+| `list-merchants` | List one page of direct merchants or catalog stores, optionally looking up a store by name, domain, or page URL and including shopper-specific link status. | [Tool](/guides/tools/customize-tools) |
+| `list-transactions` | List one newest-first page of company card charges and Vault checkout attempts, optionally filtered by status, card, user, or creation interval. | [Tool](/guides/tools/customize-tools) |
+| `list-vault-presets` | List the company's saved spending presets, their rule summaries, and stored-card attachments. | [Tool](/guides/tools/customize-tools) |
+| `list-vaulted-cards` | List a connected user's stored-card display details and the app's permission to pay with each card, never full payment credentials. | [Tool](/guides/tools/customize-tools) |
+| `pause-card` | Block new charges on a multi-use card while retaining its balance. | [Tool](/guides/tools/customize-tools) |
+| `resume-card` | Allow a paused card to take charges again, retaining its identity and remaining allowance. | [Tool](/guides/tools/customize-tools) |
+| `send-vault-link` | Create a connected user's add-card session and have Agentcard send its link by phone or email, or return a link for a dedicated branded Vault. | [Tool](/guides/tools/customize-tools) |
+| `send-wallet-phone-code` | Ask Agentcard to send the phone-verification code required before a user funds their balance. | [Tool](/guides/tools/customize-tools) |
+| `top-up-card` | Raise a company-funded multi-use card's allowance using the company balance, without applying the same top-up twice. | [Tool](/guides/tools/customize-tools) |
+| `update-card` | Partially change a multi-use card's total allowance, spending controls, or both. Company-funded allowance increases use a top-up instead. | [Tool](/guides/tools/customize-tools) |
+| `update-identity-information` | Submit requested personal details to an existing verification and return the next step. National identification numbers are collected through the hosted verification page instead of tool inputs. | [Tool](/guides/tools/customize-tools) |
+| `upsert-vault-preset` | Create a named spending preset or replace all its rules while preserving existing attachments and accumulated cap usage. | [Tool](/guides/tools/customize-tools) |

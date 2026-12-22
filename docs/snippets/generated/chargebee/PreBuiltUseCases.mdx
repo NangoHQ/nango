@@ -2,45 +2,63 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `cancel-subscription` | Cancel a subscription (Product Catalog 2.0). | [Tool](/guides/tools/customize-tools) |
-| `create-credit-note` | Create a credit note against an invoice. | [Tool](/guides/tools/customize-tools) |
-| `create-customer` | Create a new customer. | [Tool](/guides/tools/customize-tools) |
-| `create-item-family` | Create an item family (Product Catalog 2.0). | [Tool](/guides/tools/customize-tools) |
-| `create-item-price` | Create an item price (Product Catalog 2.0). | [Tool](/guides/tools/customize-tools) |
-| `create-item` | Create a catalog item (Product Catalog 2.0). | [Tool](/guides/tools/customize-tools) |
-| `create-subscription` | Create a subscription for a customer (Product Catalog 2.0). | [Tool](/guides/tools/customize-tools) |
-| `delete-customer` | Delete (soft-delete/archive) a customer. Customer must have no active subscriptions. | [Tool](/guides/tools/customize-tools) |
-| `get-credit-note` | Retrieve a single credit note by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-customer` | Retrieve a single customer by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-invoice` | Retrieve a single invoice by ID | [Tool](/guides/tools/customize-tools) |
-| `get-item-family` | Retrieve a single item family by ID (Product Catalog 2.0). | [Tool](/guides/tools/customize-tools) |
-| `get-item-price` | Retrieve a single item price by ID (Product Catalog 2.0). | [Tool](/guides/tools/customize-tools) |
-| `get-item` | Retrieve a single catalog item by ID (Product Catalog 2.0). | [Tool](/guides/tools/customize-tools) |
-| `get-subscription` | Retrieve a single subscription by ID. | [Tool](/guides/tools/customize-tools) |
-| `list-coupon-sets` | List coupon sets (Product Catalog 2.0). | [Tool](/guides/tools/customize-tools) |
-| `list-coupons` | List coupons (Product Catalog 1.0 accounts only). | [Tool](/guides/tools/customize-tools) |
-| `list-credit-notes` | List credit notes with optional filters | [Tool](/guides/tools/customize-tools) |
-| `list-customers` | List customers with optional filters. | [Tool](/guides/tools/customize-tools) |
-| `list-events` | List webhook events with optional filters. | [Tool](/guides/tools/customize-tools) |
-| `list-invoices` | List invoices with optional filters. | [Tool](/guides/tools/customize-tools) |
-| `list-item-families` | List item families (Product Catalog 2.0). | [Tool](/guides/tools/customize-tools) |
-| `list-item-prices` | List item prices (Product Catalog 2.0). | [Tool](/guides/tools/customize-tools) |
-| `list-items` | List catalog items (Product Catalog 2.0). | [Tool](/guides/tools/customize-tools) |
-| `list-payment-sources` | List payment sources for a customer. | [Tool](/guides/tools/customize-tools) |
-| `list-subscriptions` | List subscriptions with optional filters. | [Tool](/guides/tools/customize-tools) |
-| `list-transactions` | List transactions with optional filters. | [Tool](/guides/tools/customize-tools) |
-| `update-customer` | Update a customer. | [Tool](/guides/tools/customize-tools) |
-| `update-item-price` | Update an item price (Product Catalog 2.0). | [Tool](/guides/tools/customize-tools) |
-| `update-item` | Update a catalog item (Product Catalog 2.0). | [Tool](/guides/tools/customize-tools) |
-| `update-subscription` | Update an active subscription (Product Catalog 2.0) | [Tool](/guides/tools/customize-tools) |
-| `void-credit-note` | Void a credit note. | [Tool](/guides/tools/customize-tools) |
-| `coupon-sets` | Sync coupon sets as a full refresh (Product Catalog 2.0). PC2 replacement for legacy /coupons. | [Sync](/guides/syncs/sync-functions) |
-| `credit-notes` | Sync credit notes incrementally using updated_at filter. | [Sync](/guides/syncs/sync-functions) |
-| `customers` | Sync customers incrementally using updated_at timestamp filter. | [Sync](/guides/syncs/sync-functions) |
-| `events` | Sync events incrementally using occurred_at + event ID cursor. | [Sync](/guides/syncs/sync-functions) |
-| `invoices` | Sync invoices incrementally using updated_at timestamp filter. | [Sync](/guides/syncs/sync-functions) |
-| `item-families` | Sync item families as a full refresh (Product Catalog 2.0). Dataset is small and static. | [Sync](/guides/syncs/sync-functions) |
-| `item-prices` | Sync item prices incrementally using updated_at filter (Product Catalog 2.0). | [Sync](/guides/syncs/sync-functions) |
-| `items` | Sync catalog items incrementally using updated_at filter (Product Catalog 2.0). | [Sync](/guides/syncs/sync-functions) |
-| `subscriptions` | Sync subscriptions incrementally using updated_at timestamp filter. | [Sync](/guides/syncs/sync-functions) |
-| `transactions` | Sync transactions incrementally using updated_at timestamp filter. | [Sync](/guides/syncs/sync-functions) |
+| `sync-coupons` | Replicated coupon identities, lifecycle states, discount terms, and validity instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-credit-notes` | Replicated credit-note identities, accounting states, customer/invoice references, and balances. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customers` | Replicated customer identity, collection policy, taxability, entity ownership, and account timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Invoice summary records with ownership, lifecycle, exact balances, document time, and provider update time. | [Sync](/guides/syncs/sync-functions) |
+| `sync-item-prices` | Catalog price points with exact amounts, currencies, billing periods, tier schedules, ownership, and lifecycle. | [Sync](/guides/syncs/sync-functions) |
+| `sync-items` | Catalog item identities, family references, availability, usage configuration, and bundle membership as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payment-sources` | Saved payment source identities, customer ownership, gateway references, validity, and masked method summaries. Full card numbers, bank account numbers, and vault secrets are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `sync-quotes` | Quote commercial records with customer and billing references, lifecycle state, validity, first-line-group amounts, distinct contract values, and priced lines. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscriptions` | Replicated subscription records with ownership, lifecycle, billing boundaries, currency and item-price quantities. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transactions` | Replicated payment, refund, authorization and reversal transaction records with exact amounts and ownership. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-subscription` | Cancel a subscription immediately or at a selected boundary or instant, with explicit treatment of credits, receivables, unbilled charges and contract termination. | [Tool](/guides/tools/customize-tools) |
+| `create-checkout-for-new-subscription` | Create a hosted checkout resource where a customer can complete a new subscription purchase without exposing payment details to the tool. | [Tool](/guides/tools/customize-tools) |
+| `create-checkout-for-subscription-update` | Create a hosted page through which a customer can change an existing subscription's components. | [Tool](/guides/tools/customize-tools) |
+| `create-coupon` | Create a percentage, fixed-amount, or free-quantity coupon for invoice-wide or specified-item discounts. | [Tool](/guides/tools/customize-tools) |
+| `create-credit-note` | Issue an adjustment, refundable, or store credit note against an invoice, or a standalone refundable credit for a customer. | [Tool](/guides/tools/customize-tools) |
+| `create-customer` | Create a customer account with contact, collection, taxability, and initial billing-address details, without collecting payment credentials. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice-for-charges` | Create an invoice for catalog charge prices and ad hoc one-time charges, optionally collecting payment or creating a pending invoice. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice-refund` | Refund eligible online payments or online refundable-credit allocations applied to an invoice and return the refund transaction references. | [Tool](/guides/tools/customize-tools) |
+| `create-offline-invoice-payment-record` | Record money received outside Chargebee, or a failed offline payment attempt, against an eligible invoice without charging a gateway. | [Tool](/guides/tools/customize-tools) |
+| `create-online-invoice-payment` | Attempt online collection for an eligible invoice using a stored payment source or supported authorization transaction. | [Tool](/guides/tools/customize-tools) |
+| `create-payment-source-management-page` | Create a hosted page where an existing customer can add or update payment sources without sending card or bank details through the tool. | [Tool](/guides/tools/customize-tools) |
+| `create-subscription` | Create an item-based subscription for an existing customer with item quantities, trial, coupon, invoicing, and stored payment-source choices. | [Tool](/guides/tools/customize-tools) |
+| `create-transaction-refund` | Refund all or part of the unused amount of a successful online payment. | [Tool](/guides/tools/customize-tools) |
+| `create-unbilled-charge` | Create a subscription charge from a catalog item price or an ad hoc amount without immediately invoicing it. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer` | Schedule permanent deletion of a customer and its subscriptions, invoices, credit notes, and payment sources. | [Tool](/guides/tools/customize-tools) |
+| `get-coupon` | Get a coupon's discount, validity, duration, and item applicability. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-note` | Get a credit note's accounting state, balances, invoice allocations, and refund references. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-note-pdf` | Get a secure, expiring URL for the credit-note PDF. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Get a customer's identity, collection policy, tax profile, billing address, and payment-source references. | [Tool](/guides/tools/customize-tools) |
+| `get-hosted-page` | Get a hosted page's URL, lifecycle state, expiration, and completed checkout resource references. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Get an invoice's balances, payment references, and available line items, with continuation for Enterprise-scale Invoicing. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice-pdf` | Get an expiring secure URL for the original invoice PDF. | [Tool](/guides/tools/customize-tools) |
+| `get-item` | Get a catalog item, its family, availability, allowed extras, and bundle composition. | [Tool](/guides/tools/customize-tools) |
+| `get-item-price` | Get a catalog price point with exact monetary values, billing period, lifecycle, and tier schedule. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-source` | Retrieve a saved payment source's identity, gateway references, verification state, cardholder and safe method details. | [Tool](/guides/tools/customize-tools) |
+| `get-quote` | Retrieve a quote's commercial state, validity, billing operation, first-group and contract totals, and priced lines. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription` | Get a subscription's lifecycle, billing boundaries, configuration and current item prices. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription-update-estimate` | Preview an existing subscription change, including proration, item/coupon replacement choices, invoices, credits, and unbilled charges, without applying it. | [Tool](/guides/tools/customize-tools) |
+| `get-transaction` | Get a transaction's payment state, exact amounts, gateway diagnostics and related invoice/refund references. | [Tool](/guides/tools/customize-tools) |
+| `import-usage-event` | Ingest one schemaless usage event into Advanced Usage-Based Billing using a subscription reference, occurrence instant and deduplication identifier. | [Tool](/guides/tools/customize-tools) |
+| `list-coupons` | List one page of promotional coupons with optional status and item-price applicability filters. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-notes` | List one page of credit notes by customer, reference invoice, type, or accounting state. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | List one page of customer accounts, optionally matching email or company. | [Tool](/guides/tools/customize-tools) |
+| `list-entitlements` | List one page of catalog feature grants by feature or entitled item/item-price entity. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List one page of invoice summaries filtered by customer, subscription, lifecycle, or update time. | [Tool](/guides/tools/customize-tools) |
+| `list-item-prices` | List one page of catalog price points filtered by item, family, currency, type, lifecycle, and billing period. | [Tool](/guides/tools/customize-tools) |
+| `list-items` | List one page of catalog items with family, type, lifecycle, and availability filters. | [Tool](/guides/tools/customize-tools) |
+| `list-payment-sources` | Browse one page of saved payment sources with ownership, gateway, validity, and masked method summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-quotes` | Browse one page of quotes with customer, lifecycle, validity, and first-line-group totals. | [Tool](/guides/tools/customize-tools) |
+| `list-subscriptions` | List one page of subscriptions, optionally filtered by customer, plan item price, lifecycle state, and update time. | [Tool](/guides/tools/customize-tools) |
+| `list-transactions` | List one page of payment, refund, authorization and reversal transactions with optional ownership, state and occurrence-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-unbilled-charges` | List one page of unbilled charges, optionally for a customer or subscription and with deleted or voided selection. | [Tool](/guides/tools/customize-tools) |
+| `restore-cancelled-subscription` | Reactivate a cancelled subscription, optionally with a trial, backdated effective time, advance invoicing and a new contract term. | [Tool](/guides/tools/customize-tools) |
+| `restore-paused-subscription` | Resume a paused subscription now or on a chosen date, optionally invoicing new charges and scheduling overdue payment collection. | [Tool](/guides/tools/customize-tools) |
+| `update-credit-note-to-void` | Invalidate an incorrectly issued credit note while preserving its audit record; adjustment credits reopen the associated invoice balance. | [Tool](/guides/tools/customize-tools) |
+| `update-customer` | Partially update customer contact information, collection settings, taxability, and invoicing preferences. | [Tool](/guides/tools/customize-tools) |
+| `update-customer-billing-info` | Partially update customer billing, tax registration, and e-invoicing identifiers while preserving omitted billing values. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice-to-void` | Void an eligible unpaid invoice while retaining its original identity and audit trail. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription` | Partially update current subscription items, coupons and billing settings immediately, or backdate eligible item changes. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-to-paused` | Pause an active or non-renewing subscription immediately, at term end, at a selected instant or for a number of billing cycles. | [Tool](/guides/tools/customize-tools) |

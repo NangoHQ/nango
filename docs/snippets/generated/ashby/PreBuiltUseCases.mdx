@@ -2,34 +2,307 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `change-application-source` | Update an application source. | [Tool](/guides/tools/customize-tools) |
-| `change-application-stage` | Move an application to another interview stage. | [Tool](/guides/tools/customize-tools) |
-| `create-application` | Create an application in Ashby. | [Tool](/guides/tools/customize-tools) |
-| `create-candidate` | Create a candidate in Ashby. | [Tool](/guides/tools/customize-tools) |
-| `create-note` | Create a candidate note in Ashby. | [Tool](/guides/tools/customize-tools) |
-| `get-application` | Retrieve a single application from Ashby. | [Tool](/guides/tools/customize-tools) |
-| `get-candidate` | Retrieve a single candidate from Ashby. | [Tool](/guides/tools/customize-tools) |
-| `get-department` | Retrieve a single department from Ashby. | [Tool](/guides/tools/customize-tools) |
-| `get-interview` | Retrieve a single interview from Ashby. | [Tool](/guides/tools/customize-tools) |
-| `get-job-posting` | Retrieve a single job posting from Ashby. | [Tool](/guides/tools/customize-tools) |
-| `get-job` | Retrieve a single job from Ashby. | [Tool](/guides/tools/customize-tools) |
-| `get-source` | Retrieve a single source from Ashby | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Retrieve a single user from Ashby. | [Tool](/guides/tools/customize-tools) |
-| `list-applications` | List applications from Ashby. | [Tool](/guides/tools/customize-tools) |
-| `list-candidates` | List candidates from Ashby. | [Tool](/guides/tools/customize-tools) |
-| `list-departments` | List departments from Ashby. | [Tool](/guides/tools/customize-tools) |
-| `list-interviews` | List interviews from Ashby. | [Tool](/guides/tools/customize-tools) |
-| `list-job-postings` | List job postings from Ashby | [Tool](/guides/tools/customize-tools) |
-| `list-jobs` | List jobs from Ashby. | [Tool](/guides/tools/customize-tools) |
-| `list-sources` | List sources from Ashby. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List users from Ashby. | [Tool](/guides/tools/customize-tools) |
-| `update-application` | Update an application in Ashby. | [Tool](/guides/tools/customize-tools) |
-| `update-candidate` | Update a candidate in Ashby. | [Tool](/guides/tools/customize-tools) |
-| `applications` | Sync applications from Ashby. | [Sync](/guides/syncs/sync-functions) |
-| `candidates` | Sync candidates from Ashby | [Sync](/guides/syncs/sync-functions) |
-| `departments` | Sync departments from Ashby | [Sync](/guides/syncs/sync-functions) |
-| `interviews` | Sync interviews from Ashby. | [Sync](/guides/syncs/sync-functions) |
-| `job-postings` | Sync job postings from Ashby. | [Sync](/guides/syncs/sync-functions) |
-| `jobs` | Sync jobs from Ashby | [Sync](/guides/syncs/sync-functions) |
-| `sources` | Sync sources from Ashby. | [Sync](/guides/syncs/sync-functions) |
-| `users` | Sync users from Ashby | [Sync](/guides/syncs/sync-functions) |
+| `sync-application-criteria-evaluations` | Make existing AI Application Review evaluations available with parent application, criterion version, status, outcome, score, reasoning, and completion instant. Requires AI Application Review enabled. | [Sync](/guides/syncs/sync-functions) |
+| `sync-application-feedback` | Make application feedback and scorecards available with application and interviewer context and readable typed answers, preserving both plain and HTML representations of rich content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-application-feedback-requests` | Make noncancelled unscheduled feedback requests available with application, interviewer, interview, form, request time and submitted-feedback state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-application-history` | Make application stage-history events available with their parent applications, stage order, actor, entry and exit instants, and allowed edit actions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-applications` | Make application identities, candidate and job context, current placement, lifecycle, attribution, hiring-team assignments, and custom values available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-approvals` | Make organization approvals available with entity references, lifecycle, ordered steps, approver decisions, and lifecycle instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-archive-reasons` | Make archive-reason definitions available with display text, category and archived-definition state, including historical archived definitions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-audit-log-entries` | Sync audit log entries. Requires Audit Logs closed-beta access and the auditLogsRead API permission. Includes confidential objects without filtering; request identifiers and IP addresses are null on entries older than 30 days. | [Sync](/guides/syncs/sync-functions) |
+| `sync-brands` | Make the organization's brands available as records with display names and hosted jobs page slugs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calendars` | Make calendars available for interview scheduling on one configured job available as records. Availability is relative to the connection's acting identity and does not guarantee later scheduling access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidate-tags` | Make reusable candidate tag definitions and their archive states available as replicated records, including archived definitions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidates` | Make candidate profiles, contact details, privacy states, attribution, applications, tags, and attachment metadata available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-close-reasons` | Make job and opening close reason records available, including archived state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-communication-templates` | Make active organization and API-user personal communication template metadata available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-fields` | Make custom field definitions available with resource types, privacy and archive state, reference identifiers, and selectable options. | [Sync](/guides/syncs/sync-functions) |
+| `sync-departments` | Make department and team records available with hierarchy, candidate-facing names, archive state, and partner metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-email-senders` | Email sender addresses available to the API service user for any purpose, retaining their availability category and display name. | [Sync](/guides/syncs/sync-functions) |
+| `sync-email-sync-blocked-addresses` | Candidate email-sync blocklist entries with their saved addresses and original addition times. | [Sync](/guides/syncs/sync-functions) |
+| `sync-esignature-document-templates` | Make active Recruiting e-signature document template metadata available for organizations using e-signature outside offers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-esignature-providers` | Make the organization's selectable Recruiting e-signature provider choices and available-default flags available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-esignature-request-templates` | Active document e-signature invitation templates in the organization, with their IDs, titles, and template type. | [Sync](/guides/syncs/sync-functions) |
+| `sync-feedback-form-definitions` | Shared, interview-local, and activity-local feedback form definitions, including archived definitions, ordered field layouts, answer privacy, and available edit and visibility metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-hiring-team-roles` | Organization hiring-team role IDs and current titles as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-interview-events` | Scheduled interview events across organization interview schedules, including event times, assigned interviewers, feedback state, meeting links and metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-interview-plans` | Published interview plans visible to the connection, including archived plans but excluding drafts. Job-specific plan availability follows job access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-interview-schedules` | Interview schedule lifecycle records with application, stage, scheduling-user and event references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-interview-stage-groups` | Organization interview stage group definitions, categories and configured order. | [Sync](/guides/syncs/sync-functions) |
+| `sync-interview-stages` | Stages belonging to visible published interview plans, including plan position and stage-group association. | [Sync](/guides/syncs/sync-functions) |
+| `sync-interviewer-pauses` | Make active and scheduled global interviewer pauses available with user identity, interval, reason, and creation time. Expired history and pool-specific pauses are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-interviewer-pools` | Interviewer-pool configuration, including archived pools, training paths and archived training stages. | [Sync](/guides/syncs/sync-functions) |
+| `sync-interviewer-settings` | Make users' effective daily and weekly interview limits available, including organization defaults when no user override applies. | [Sync](/guides/syncs/sync-functions) |
+| `sync-interviews` | Shared and job-local interview and Take-home exercise definitions, including archived definitions, instructions, available exercise content, and feedback settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-boards` | Make enabled job boards available as records with titles and internal/external classification. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-interview-plan-activities` | Make activity summaries available for one configured job and its assigned interview plan, including stage references and activity kinds. Requires the jobsRead API permission. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-interview-plans` | Make each job's current default interview-plan view available with ordered stages, all activity types, and scheduling interview definitions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-postings` | Make draft, published, listed and unlisted posting summaries available for one board context, including parent-job references, links and source dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-templates` | Make active and inactive job templates available with location/team references, interview-plan references and source timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-jobs` | Make recruiting jobs available as records with lifecycle state, confidentiality, organizational references, hiring-team assignments, custom fields, and source timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-locations` | Make locations and location hierarchies available as records, including archive state, parent relationships, postal addresses, and workplace classification. | [Sync](/guides/syncs/sync-functions) |
+| `sync-offers` | Make offers and their latest versions available as records, including workflow state, candidate decisions, compensation, custom fields, and file references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-openings` | Make opening lifecycle records, current headcount planning fields, associations, hiring team, and visible custom values available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make sourcing project metadata, descriptions, archive status, confidentiality and visible custom values available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-referrals` | Make visible referral submissions, application/candidate/job links, referrers and historical form answers available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sequence-templates` | Visible reusable sourcing templates, including archived templates, with titles, unsubscribe settings and ordered cadence metadata. Message content is unavailable. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sequences` | Visible started and ended sourcing enrollments with candidate/application references, lifecycle state and ordered stage cadence. Drafts and started message content are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-source-tracking-links` | Source tracking-link catalog including disabled links, attribution codes, complete candidate-facing URLs and source references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sources` | Recruiting source catalog, including archived sources and associated source-type metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-survey-form-definitions` | Survey form catalog with categories, archive state, ordered sections, answer paths, choices and beta visibility expressions when available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-survey-requests` | CandidateExperience and Questionnaire survey requests with candidate/application/form references and completion URLs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-survey-submissions` | CandidateExperience, Questionnaire and HiringManagerExperience submissions with structured answers, submission instants and historical form snapshots when available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-take-home-assignments` | Visible candidate take-home assignments with lifecycle instants, candidate/application references, submissions, file references, reviewer feedback state and exercise settings when available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make enabled and deactivated organization user records available, including roles, manager references, and custom fields when returned. | [Sync](/guides/syncs/sync-functions) |
+| `add-attachment-to-communication-template` | Associate an already uploaded attachment file with a reusable email template. | [Tool](/guides/tools/customize-tools) |
+| `add-candidate-to-project` | Add an existing candidate to an existing project without moving the candidate out of other projects. | [Tool](/guides/tools/customize-tools) |
+| `add-interview-to-job-activity` | Append a shared Interview or a newly created job-local Interview to a Schedule Interview activity. | [Tool](/guides/tools/customize-tools) |
+| `add-job-to-opening` | Associate an existing job with an existing headcount opening. | [Tool](/guides/tools/customize-tools) |
+| `add-location-to-opening` | Associate an existing location with a headcount opening. | [Tool](/guides/tools/customize-tools) |
+| `add-member-to-hiring-team` | Assign an Ashby user a hiring-team role on one application, job or opening. | [Tool](/guides/tools/customize-tools) |
+| `add-tag-to-candidate` | Associate an existing candidate tag with an existing candidate. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-interviewer-pool` | Add an existing Ashby user to a pool as fully qualified or at a specified training stage. | [Tool](/guides/tools/customize-tools) |
+| `archive-candidate-tag` | Archive a reusable candidate tag definition, rather than removing it from just one candidate. | [Tool](/guides/tools/customize-tools) |
+| `archive-communication-template` | Hide a reusable email template from available templates without deleting its content. | [Tool](/guides/tools/customize-tools) |
+| `archive-department` | Archive a department or team without representing the action as permanent deletion. | [Tool](/guides/tools/customize-tools) |
+| `archive-feedback-form-definition` | Archive a feedback form for new interview selection while preserving existing use and submitted feedback. | [Tool](/guides/tools/customize-tools) |
+| `archive-interviewer-pool` | Archive a pool rather than permanently deleting it. Archived pools can be restored. | [Tool](/guides/tools/customize-tools) |
+| `archive-job-interview-stage` | Hide one eligible interview stage from a job-owned default plan while preserving its history and activities. | [Tool](/guides/tools/customize-tools) |
+| `archive-location` | Archive a location or location hierarchy rather than permanently deleting it. | [Tool](/guides/tools/customize-tools) |
+| `archive-opening` | Mark an opening archived without deleting its identity. | [Tool](/guides/tools/customize-tools) |
+| `archive-project` | Archive a sourcing project while preserving candidates, memberships, history, and project content. | [Tool](/guides/tools/customize-tools) |
+| `batch-cancel-interview-events` | Cancel up to 20 events on one same-key-owned schedule, with control over deletion of submitted feedback. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-email-sync-blocked-addresses` | Create candidate email-sync blocklist entries for 1–100 addresses, returning existing entries for addresses already blocked. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-interview-events` | Create up to 20 timed events on one schedule created by the same API key, using Ashby's native event array. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-email-sync-blocked-addresses` | Delete 1–100 candidate email-sync blocklist entries by exact saved address. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-custom-field-values` | Set or clear up to 20 custom field values on one application, candidate, job, or opening through the native multiple-field operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-interview-events` | Replace timing, interview definitions and assignments for up to 20 identified events on one same-key-owned schedule. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-job-activity-interviewer-slots` | Append, replace selection rules or remove interviewer slots for one planned interview in a single validated edit. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-job-activity-reviewer-slots` | Append reviewer slots, replace their selection rules or remove them from a Take-home activity with one validated edit. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-job-interview-stages` | Apply 1–50 ordered create, update, move, or archive edits atomically to a job's own default interview plan. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-job-posting-custom-field-values` | Replace or clear up to 50 distinct custom fields on one posting in a single validated native batch. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-project-custom-field-values` | Replace or clear up to 50 distinct custom field values on one active or archived project in a native batch. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-user-custom-field-values` | Replace or clear up to 50 custom-field values on one user using Ashby's native multiple-field request rather than concurrent single-field writes. | [Tool](/guides/tools/customize-tools) |
+| `cancel-interview-event` | Cancel one event on a same-key-owned schedule, optionally allowing deletion of its submitted feedback. | [Tool](/guides/tools/customize-tools) |
+| `cancel-interview-schedule` | Cancel an entire interview schedule and choose whether Ashby may reschedule it. | [Tool](/guides/tools/customize-tools) |
+| `cancel-sequence` | Cancel a running sourcing enrollment for the provider's supported booked-meeting reason. | [Tool](/guides/tools/customize-tools) |
+| `create-application` | Consider an existing candidate for a job, with optional attribution, initial placement, creation time, and imported stage history. | [Tool](/guides/tools/customize-tools) |
+| `create-application-feedback` | Submit feedback for an application, or replace an interviewer's existing submission when the interview event and credited interviewer are supplied. | [Tool](/guides/tools/customize-tools) |
+| `create-application-feedback-request` | Request one interviewer's feedback on an application by creating an unscheduled interview event. | [Tool](/guides/tools/customize-tools) |
+| `create-application-form-submission` | Submit a candidate's completed job-posting application form with typed answers, optional tags and UTM attribution, returning its receipt and blocking outcome. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate` | Create a candidate with name, contact information, location, source, attribution, social profiles, and optional historical creation time. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate-note` | Create a plain-text or HTML note on a candidate, optionally private and optionally notifying existing subscribers. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate-tag` | Create a reusable candidate tag, or return the existing definition when Ashby already has the supplied title. | [Tool](/guides/tools/customize-tools) |
+| `create-communication-template` | Create an organization or API-user personal reusable email template with optional HTML, subject, and default recipients. | [Tool](/guides/tools/customize-tools) |
+| `create-communication-template-file-upload-handle` | Prepare a direct-storage upload for a reusable email-template attachment or inline image, without transferring bytes. | [Tool](/guides/tools/customize-tools) |
+| `create-completed-assessment` | Record an already completed partner assessment on a candidate, with its result, completion time and display metadata. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-field` | Create a custom field definition for a supported resource type, including select choices and optional visibility configuration. | [Tool](/guides/tools/customize-tools) |
+| `create-department` | Create a department or team, optionally beneath an existing department. | [Tool](/guides/tools/customize-tools) |
+| `create-email-sync-blocked-address` | Create an entry in the candidate email-sync blocklist, or return its existing entry. | [Tool](/guides/tools/customize-tools) |
+| `create-feedback-form-definition` | Create a shared feedback form by copying the organization's default form or a specified existing form. | [Tool](/guides/tools/customize-tools) |
+| `create-file-upload-handle` | Prepare a direct-storage upload for a candidate resume, candidate file, application-form file, or inline application-feedback image. This does not transfer or attach bytes. | [Tool](/guides/tools/customize-tools) |
+| `create-interview-event` | Create one timed event on a schedule created by the same API key. | [Tool](/guides/tools/customize-tools) |
+| `create-interview-feedback-form` | Create a feedback form local to one interview or eligible Take-home exercise and select it for that definition, copying an existing form without changing the source. | [Tool](/guides/tools/customize-tools) |
+| `create-interview-schedule` | Create a scheduled interview for an application with up to 20 explicitly timed events and existing Ashby interviewers. | [Tool](/guides/tools/customize-tools) |
+| `create-interviewer-pause` | Create a pause that prevents a user being scheduled for interviews, immediately or at a specified instant, with an optional end and reason. Only one active or scheduled pause may exist per user. | [Tool](/guides/tools/customize-tools) |
+| `create-interviewer-pool` | Create an interviewer pool and explicitly choose whether training is required. | [Tool](/guides/tools/customize-tools) |
+| `create-job` | Create a recruiting job using an active template, an existing interview plan, or a new job-specific interview plan. | [Tool](/guides/tools/customize-tools) |
+| `create-job-approval-request` | Create a job approval instance and submit it to configured approvers, returning the process rather than waiting for a decision. | [Tool](/guides/tools/customize-tools) |
+| `create-job-interview-plan-activity` | Create a Schedule Interview, Take-home, Send Email or E-signature Document activity on an active stage of a job's current default plan. | [Tool](/guides/tools/customize-tools) |
+| `create-job-interview-stage` | Create one Active stage on a job's own default interview plan. | [Tool](/guides/tools/customize-tools) |
+| `create-job-posting` | Create a posting for a job on its brand's external board, as a draft by default or published when eligible. | [Tool](/guides/tools/customize-tools) |
+| `create-location` | Create an actual location or a location hierarchy, with optional parent, address, candidate-facing name, and partner metadata. | [Tool](/guides/tools/customize-tools) |
+| `create-offer` | Submit a prepared offer form to create an offer or a subsequent version within an in-progress offer process. | [Tool](/guides/tools/customize-tools) |
+| `create-offer-approval-request` | Start approvals for an offer version waiting for approval initiation and send the request to its configured approvers. | [Tool](/guides/tools/customize-tools) |
+| `create-offer-process` | Start an offer workflow for a candidate's application and return the process identity for preparing an offer version. | [Tool](/guides/tools/customize-tools) |
+| `create-offer-version-form` | Create an offer-version form instance within an offer process and return its fields for completion. | [Tool](/guides/tools/customize-tools) |
+| `create-opening` | Create a headcount opening with planning fields and initial job and location associations. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create an active sourcing project with an optional plain-text or HTML description, confidentiality, and initial custom values. | [Tool](/guides/tools/customize-tools) |
+| `create-referral` | Submit a referral using the organization's referral form, crediting an existing user and optionally retaining a historical referral creation instant. | [Tool](/guides/tools/customize-tools) |
+| `create-report-build` | Request a report build or check an existing build without waiting for the full build to finish. | [Tool](/guides/tools/customize-tools) |
+| `create-sequence` | Create a candidate's sourcing sequence enrollment from a reusable template, as a draft or with an immediate start attempt. | [Tool](/guides/tools/customize-tools) |
+| `create-survey-request` | Create a candidate/application survey request and return its completion URL. This does not email the candidate. | [Tool](/guides/tools/customize-tools) |
+| `create-survey-submission` | Record collected structured survey answers for a candidate and application. | [Tool](/guides/tools/customize-tools) |
+| `create-take-home-image-upload-handle` | Prepare a short-lived direct-storage image upload for Take-home exercise content without transferring bytes. | [Tool](/guides/tools/customize-tools) |
+| `delete-application` | Delete an application by identifier. This is not lifecycle archival; recovery and cascading effects are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-email-sync-blocked-address` | Delete one saved candidate email-sync blocklist entry by exact address. This removes the block, not the candidate or email content. | [Tool](/guides/tools/customize-tools) |
+| `delete-interviewer-pause` | Delete an active or scheduled interviewer pause, removing that pause's scheduling restriction without deleting the user or changing interview limits. | [Tool](/guides/tools/customize-tools) |
+| `delete-referral` | Delete a referral submission while retaining its application, optionally clearing attribution that still belongs to the referral. | [Tool](/guides/tools/customize-tools) |
+| `delete-sequence-draft` | Permanently discard an owned, not-started sourcing enrollment without deleting its reusable template. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an existing webhook setting, removing that notification registration without deleting recruiting records. | [Tool](/guides/tools/customize-tools) |
+| `disable-job-posting-publication` | Return a published posting to Draft without deleting its identity or editable content. | [Tool](/guides/tools/customize-tools) |
+| `disable-webhook` | Disable an existing webhook setting while retaining its identity and configuration. This can only stop delivery, not activate, renew, redirect, or register notifications. | [Tool](/guides/tools/customize-tools) |
+| `enable-job-posting-publication` | Publish an eligible draft posting without creating a new posting identity. | [Tool](/guides/tools/customize-tools) |
+| `enable-sequence` | Validate and start an owned sourcing sequence draft, returning actionable blocking diagnostics. | [Tool](/guides/tools/customize-tools) |
+| `export-candidate-to-hris` | Trigger the configured HRIS “Add Candidate Data” flow for an application and return its external candidate mapping. This beta operation supports re-pushes. | [Tool](/guides/tools/customize-tools) |
+| `get-api-key` | Get the connected API key's title, granted permissions, default API version, and creation time, without exposing its secret. | [Tool](/guides/tools/customize-tools) |
+| `get-application` | Get application identity, candidate and job context, placement, lifecycle, attribution, hiring team, and custom values by application ID or submitted-form receipt. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate` | Get a candidate's identity, contact information, relationships, privacy state, and attachment metadata by candidate ID or external mapping ID. | [Tool](/guides/tools/customize-tools) |
+| `get-communication-template` | Get a reusable email template's saved content, ownership, defaults, lifecycle state, and attachments, including archived templates. | [Tool](/guides/tools/customize-tools) |
+| `get-communication-template-file-url` | Get a download URL and current category for an existing reusable email-template attachment handle. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-field` | Get a custom field definition by ID or its exact beta reference identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-department` | Get one department or team, including hierarchy, candidate-facing name, archive state, and partner metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-feedback-form-definition` | Get a feedback form's lifecycle, ordered sections and fields, answer privacy, edit capabilities, and available visibility conditions. | [Tool](/guides/tools/customize-tools) |
+| `get-file-url` | Get a download URL and current category for a candidate-related public API file handle, including resumes, offer documents, signature files, and Take-home submissions. | [Tool](/guides/tools/customize-tools) |
+| `get-interview` | Get settings for one shared or job-local interview or Take-home exercise, including instructions and feedback configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-interview-briefing` | Get an event's candidate and interview context, interviewer feedback status, and the feedback form ID used for that event. | [Tool](/guides/tools/customize-tools) |
+| `get-interview-schedule` | Get a schedule's current lifecycle state and scheduled events, including cancelled schedules. | [Tool](/guides/tools/customize-tools) |
+| `get-interview-stage` | Get a stage's title, type, plan position and stage-group association. | [Tool](/guides/tools/customize-tools) |
+| `get-interviewer-pool` | Get an interviewer pool's archive state, training configuration, qualified members and trainee progress when returned by Ashby. | [Tool](/guides/tools/customize-tools) |
+| `get-interviewer-settings` | Get a user's effective daily and weekly interview limits, including organization defaults when the user has no override. | [Tool](/guides/tools/customize-tools) |
+| `get-job` | Get a recruiting job's state, hiring team, resource relationships, and configured compensation. | [Tool](/guides/tools/customize-tools) |
+| `get-job-interview-plan` | Get a job's default interview plan with ordered stages, activities, and scheduling interview definitions. | [Tool](/guides/tools/customize-tools) |
+| `get-job-interview-plan-activity` | Read an activity and its saved settings, including supported and unavailable configuration states. | [Tool](/guides/tools/customize-tools) |
+| `get-job-posting` | Read a draft or published posting's editable body, assembled content, board memberships, application configuration, custom fields and compensation. | [Tool](/guides/tools/customize-tools) |
+| `get-location` | Get a location or location hierarchy, including its postal address, parent, archive state, and workplace classification. | [Tool](/guides/tools/customize-tools) |
+| `get-notetaker-transcript` | Get AI Notetaker transcript metadata, participants, and a five-minute signed URL for the original transcript JSON. Requires the AI Notetaker add-on. | [Tool](/guides/tools/customize-tools) |
+| `get-offer` | Get an offer's lifecycle states, versions, compensation, custom fields, document references, and form metadata. Optional expansions expose signed and unsigned packet documents. | [Tool](/guides/tools/customize-tools) |
+| `get-opening` | Get an opening's lifecycle, current planning version, associations, hiring team, and visible custom field values. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Get a sourcing project's identity, descriptions, lifecycle and visible custom field entries. | [Tool](/guides/tools/customize-tools) |
+| `get-referral-form` | Get the organization's default referral form and submission field definitions. Ashby creates a default form if none exists. | [Tool](/guides/tools/customize-tools) |
+| `get-report` | Retrieve configured report results synchronously as a short-lived download URL, with inline data for the provider's aggregate fallback. | [Tool](/guides/tools/customize-tools) |
+| `get-sequence` | Get a visible sourcing enrollment, including editable email content when it has not started. | [Tool](/guides/tools/customize-tools) |
+| `get-sequence-template` | Get visible reusable sourcing template metadata and cadence, including an archived template. Message subjects and bodies are not available. | [Tool](/guides/tools/customize-tools) |
+| `get-survey-form-definition` | Get a survey's ordered sections, answer field paths, choices and conditional validation metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-take-home-assignment` | Get a candidate's visible take-home assignment, submission metadata, reviewer feedback status and assigned exercise settings. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get an organization user's identity, access role, enabled state, manager reference, and any custom fields returned by Ashby. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect an existing webhook's identity, enabled state, destination, and event type without registering or renewing notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `import-candidate-email-message` | Attach an existing external email message to a candidate's history. This records a message; it does not send email. | [Tool](/guides/tools/customize-tools) |
+| `list-api-versions` | List available API versions and their public lifecycle status. | [Tool](/guides/tools/customize-tools) |
+| `list-application-criteria-evaluations` | List one page of existing AI criteria evaluations for an application, retaining criterion details, outcomes, scores, reasoning and skipped states. | [Tool](/guides/tools/customize-tools) |
+| `list-application-feedback` | List one page of application feedback and interview scorecards with readable field metadata, typed answers, submitter and credited-user references. | [Tool](/guides/tools/customize-tools) |
+| `list-application-feedback-requests` | List one page of unscheduled feedback requests for an application, including interviewer, form, completion state and submitted-feedback reference. | [Tool](/guides/tools/customize-tools) |
+| `list-application-history` | List one page of stage-history events for an application, including ordering, times, actor, and allowed edits. | [Tool](/guides/tools/customize-tools) |
+| `list-applications` | List one page of applications, optionally filtered by job, lifecycle, and inclusive creation-time bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-approvals` | List one page of approvals with steps and decisions, optionally filtering by entity and selecting the approvals that governed an exact offer version. | [Tool](/guides/tools/customize-tools) |
+| `list-archive-reasons` | List application archive-reason definitions, optionally including archived definitions for historical interpretation. | [Tool](/guides/tools/customize-tools) |
+| `list-audit-log-entries` | Read one newest-first page of organization audit activity, with date, actor, target, category and channel filters. Requires closed-beta Audit Logs access and includes confidential objects without confidentiality filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-brands` | Read one page of organization brands, including their display names and hosted jobs page slugs. | [Tool](/guides/tools/customize-tools) |
+| `list-calendars` | Read one page of calendars available to the connection's acting identity for interview scheduling on an accessible job. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-client-info` | Read one page of a candidate's client interaction records, including IP address, user agent, and related entity references. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-fraud-checks` | Read one page of fraud checks and their explanatory signals for a candidate. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-notes` | Read one page of a candidate's notes, newest first, including author references and plain-text content. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-projects` | Read one page of projects to which a candidate belongs, with descriptions and project lifecycle metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-recent-email-messages` | Read one page of recent candidate email messages from a newest-first snapshot of at most 200 matching messages, retaining truncation and source metadata. This feature is in beta. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-tags` | Browse one page of reusable candidate tag definitions, optionally including archived tags. | [Tool](/guides/tools/customize-tools) |
+| `list-candidates` | Browse one page of candidate profiles, optionally within an inclusive candidate creation-time interval. | [Tool](/guides/tools/customize-tools) |
+| `list-close-reasons` | List the reasons available for closing jobs or openings. | [Tool](/guides/tools/customize-tools) |
+| `list-communication-template-tokens` | List one page of tokens available to a reusable email template, with directly insertable subject and HTML markup. | [Tool](/guides/tools/customize-tools) |
+| `list-communication-templates` | List active communication template metadata for organization and personal templates. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-fields` | List one page of custom field definitions, including selectable options and optional archived definitions. | [Tool](/guides/tools/customize-tools) |
+| `list-departments` | List one page of departments and teams with their hierarchy and partner metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-email-senders` | List the email sender addresses available to the API service user or a specified acting user, optionally restricted to sequence-compatible addresses. | [Tool](/guides/tools/customize-tools) |
+| `list-email-sync-blocked-addresses` | List one page of saved candidate email-sync blocklist entries, oldest first. | [Tool](/guides/tools/customize-tools) |
+| `list-esignature-document-templates` | List one page of active Recruiting document templates available for e-signature outside offers. | [Tool](/guides/tools/customize-tools) |
+| `list-esignature-providers` | List the selectable e-signature providers for Recruiting e-signature document activities and identify any available default. | [Tool](/guides/tools/customize-tools) |
+| `list-esignature-request-templates` | List one page of active document e-signature request templates available for interview-plan activities. | [Tool](/guides/tools/customize-tools) |
+| `list-feedback-form-definitions` | List one page of feedback form summaries, optionally restricting to reusable shared forms or including archived forms. | [Tool](/guides/tools/customize-tools) |
+| `list-hiring-team-roles` | List the organization's hiring-team role IDs and titles. | [Tool](/guides/tools/customize-tools) |
+| `list-interview-events` | List one page of scheduled interview events for a known interview schedule, with timing, interviewers, links and metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-interview-plans` | List one page of published interview plans visible to the connection, optionally including archived plans. Drafts are excluded. | [Tool](/guides/tools/customize-tools) |
+| `list-interview-schedules` | List one page of schedules, optionally filtered by application, interview stage and creation cutoff. | [Tool](/guides/tools/customize-tools) |
+| `list-interview-stage-groups` | List all organization interview stage groups in configured order. | [Tool](/guides/tools/customize-tools) |
+| `list-interview-stages` | List all interview stages for one interview plan in their configured order. | [Tool](/guides/tools/customize-tools) |
+| `list-interviewer-pauses` | List a user's active and scheduled interviewer pauses that apply to all interviews. Pool-specific pauses and expired history are not included. | [Tool](/guides/tools/customize-tools) |
+| `list-interviewer-pools` | List one page of interviewer pools with archive state and training-path configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-interviews` | List one page of interview and Take-home exercise definitions with instructions and feedback settings. | [Tool](/guides/tools/customize-tools) |
+| `list-job-activity-email-senders` | List sender addresses available for email activities on a particular job's interview plan. | [Tool](/guides/tools/customize-tools) |
+| `list-job-boards` | List enabled job boards with their titles and internal/external classification. | [Tool](/guides/tools/customize-tools) |
+| `list-job-interview-plan-activities` | Browse one page of activities in an interview plan assigned to a job, optionally restricted to a stage, including archived stages. | [Tool](/guides/tools/customize-tools) |
+| `list-job-postings` | List postings on one job board, optionally including drafts and filtering by exact location or department name. | [Tool](/guides/tools/customize-tools) |
+| `list-job-templates` | Browse one page of active and inactive job templates with location, team and interview-plan references. | [Tool](/guides/tools/customize-tools) |
+| `list-jobs` | Browse one page of recruiting jobs, optionally filtered by lifecycle state and creation, opening, or closing instants. | [Tool](/guides/tools/customize-tools) |
+| `list-locations` | List one page of locations, optionally including archived locations and location hierarchies. | [Tool](/guides/tools/customize-tools) |
+| `list-offers` | List one page of offers and their latest versions, optionally filtered by application, creation time, workflow state, candidate decision, or imported approval state. | [Tool](/guides/tools/customize-tools) |
+| `list-openings` | Browse one page of opening lifecycle and planning summaries, optionally created after an instant. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | Browse one page of sourcing project metadata, optionally created after an instant. | [Tool](/guides/tools/customize-tools) |
+| `list-referrals` | Browse one page of visible referral submissions, their application links, referrers and historical form answers. | [Tool](/guides/tools/customize-tools) |
+| `list-sequence-templates` | List one page of visible reusable sourcing templates and their ordered cadence metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-sequences` | List one page of visible started and ended sourcing enrollments, optionally for one candidate. Drafts are excluded. | [Tool](/guides/tools/customize-tools) |
+| `list-source-tracking-links` | List one page of candidate-facing source tracking URLs, optionally for one source and including disabled links. | [Tool](/guides/tools/customize-tools) |
+| `list-sources` | List recruiting sources and their source-type metadata, optionally including archived sources. | [Tool](/guides/tools/customize-tools) |
+| `list-survey-form-definitions` | List one page of survey definitions with ordered answer metadata and optionally beta visibility expressions. | [Tool](/guides/tools/customize-tools) |
+| `list-survey-requests` | List one page of CandidateExperience or Questionnaire requests with optional candidate, application and inclusive creation-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-survey-submissions` | List one page of supported survey submissions with structured answers and historical form metadata when available. | [Tool](/guides/tools/customize-tools) |
+| `list-take-home-assignments` | List one page of visible candidate take-home assignments with submissions, reviewer feedback status and assigned exercise settings. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of organization users, optionally including deactivated users. | [Tool](/guides/tools/customize-tools) |
+| `move-application` | Transfer an application to a different job, interview plan, and stage, with control over starting target-stage automatic activities. | [Tool](/guides/tools/customize-tools) |
+| `move-application-stage` | Move an application to an interview stage, including archival with a reason and optional candidate email, or restoration to a usable stage. | [Tool](/guides/tools/customize-tools) |
+| `move-department` | Move a department or team beneath another department or to the top level, retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `move-job-interview-stage` | Reorder one Active stage within a job-owned default plan before the job has ever had applications. | [Tool](/guides/tools/customize-tools) |
+| `move-location` | Move a location component beneath a selected location hierarchy without creating a copy. | [Tool](/guides/tools/customize-tools) |
+| `remove-attachment-from-communication-template` | Remove an attachment association from a reusable email template while preserving the underlying file and Document Library entry. | [Tool](/guides/tools/customize-tools) |
+| `remove-candidate-from-project` | Remove one candidate-project association without deleting the candidate or project. | [Tool](/guides/tools/customize-tools) |
+| `remove-interview-from-job-activity` | Remove one planned interview entry while leaving its Schedule Interview activity and shared library Interview available. | [Tool](/guides/tools/customize-tools) |
+| `remove-job-from-opening` | Remove one job association from an opening without deleting either resource. | [Tool](/guides/tools/customize-tools) |
+| `remove-job-interview-plan-activity` | Remove one supported activity from an active stage in the job's current default interview plan. | [Tool](/guides/tools/customize-tools) |
+| `remove-location-from-opening` | Remove a location association while retaining the opening and location. | [Tool](/guides/tools/customize-tools) |
+| `remove-member-from-hiring-team` | Unassign one hiring-team role from an Ashby user on an application, job or opening. | [Tool](/guides/tools/customize-tools) |
+| `remove-tag-from-candidate` | Remove one tag association from a candidate while preserving the reusable tag definition. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-interviewer-pool` | Remove an existing user's association with an interviewer pool without deleting the user or pool. | [Tool](/guides/tools/customize-tools) |
+| `restore-communication-template` | Restore an archived reusable email template while preserving its identity, content, settings, and attachments. | [Tool](/guides/tools/customize-tools) |
+| `restore-department` | Restore an archived department or team to active use. | [Tool](/guides/tools/customize-tools) |
+| `restore-feedback-form-definition` | Restore an archived feedback form so it can be selected for interviews again. | [Tool](/guides/tools/customize-tools) |
+| `restore-interviewer-pool` | Restore an archived interviewer pool to use. | [Tool](/guides/tools/customize-tools) |
+| `restore-location` | Restore an archived location or location hierarchy. | [Tool](/guides/tools/customize-tools) |
+| `restore-opening` | Unarchive an opening, retaining its existing identity. | [Tool](/guides/tools/customize-tools) |
+| `restore-project` | Return an archived sourcing project to active status while preserving its data and candidate memberships. | [Tool](/guides/tools/customize-tools) |
+| `search-candidate-suggestions` | Find lightweight candidate suggestions by name and/or email for typeahead and candidate selection. | [Tool](/guides/tools/customize-tools) |
+| `search-candidates` | Find candidates by email and/or name, returning up to 100 matching profile summaries and an explicit indication when more matched. | [Tool](/guides/tools/customize-tools) |
+| `search-jobs` | Find a bounded set of jobs by title or custom requisition-ID substring. | [Tool](/guides/tools/customize-tools) |
+| `search-openings` | Find openings using their human-readable identifier. | [Tool](/guides/tools/customize-tools) |
+| `search-projects` | Find a small set of sourcing projects by title, returning at most 100 provider matches. | [Tool](/guides/tools/customize-tools) |
+| `search-users` | Find organization users by email address, optionally including deactivated users. | [Tool](/guides/tools/customize-tools) |
+| `update-application` | Partially update an application's source, credited user, or creation instant, with control over update notifications. | [Tool](/guides/tools/customize-tools) |
+| `update-application-history` | Replace the desired stage-history array to correct permitted timestamps, add supported new events, or delete permitted events by leaving them out. | [Tool](/guides/tools/customize-tools) |
+| `update-application-source` | Replace or clear the source attributed to an application. | [Tool](/guides/tools/customize-tools) |
+| `update-assessment` | Report progress, a partner profile link and additional display data for an assessment already started through an assessment integration. | [Tool](/guides/tools/customize-tools) |
+| `update-assessment-cancellation` | Record that an assessment was cancelled, with its cancellation reason and event time. This does not stop execution at the assessment partner. | [Tool](/guides/tools/customize-tools) |
+| `update-assessment-completion` | Report a final result and partner profile link to mark an existing assessment complete in Ashby. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate` | Partially modify a candidate's profile, source, attribution, contact information, and social links, with explicit replacement and clearing semantics. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate-anonymization` | Apply Ashby's privacy operation to anonymize a candidate's personally identifiable information. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate-fraud-status` | Set a candidate's manual fraud-review status to fraudulent, not fraudulent, or unsure. | [Tool](/guides/tools/customize-tools) |
+| `update-communication-template` | Partially update a reusable email template's title, subject, HTML body, or default recipients for future emails. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-field-reference-identifier` | Assign, change, or clear a custom field's beta reference identifier using its expected current identifier to prevent concurrent overwrites. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-field-selectable-values` | Replace the intended selectable option set by adding new values, updating supplied labels and archive flags, and archiving existing options omitted from the request. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-field-value` | Set or clear one custom field on an application, candidate, job, or opening. | [Tool](/guides/tools/customize-tools) |
+| `update-department` | Partially update a department or team's names or partner metadata while retaining omitted properties. | [Tool](/guides/tools/customize-tools) |
+| `update-feedback-form-definition` | Update a feedback form's title without replacing its sections, fields, identity or submitted feedback. | [Tool](/guides/tools/customize-tools) |
+| `update-feedback-form-definition-layout` | Apply up to 100 ordered section and field edits to one feedback form, including answer privacy and selectable options. | [Tool](/guides/tools/customize-tools) |
+| `update-feedback-form-definition-sharing` | Make an interview-local or activity-local feedback form reusable for any interview without copying it. | [Tool](/guides/tools/customize-tools) |
+| `update-interview` | Partially update interview titles, interviewer instructions, feedback settings, or eligible job-specific Take-home exercise content. | [Tool](/guides/tools/customize-tools) |
+| `update-interview-event` | Replace timing, interview definition and interviewer assignment of one event on a same-key-owned schedule. | [Tool](/guides/tools/customize-tools) |
+| `update-interview-sharing` | Make an active job-specific Interview definition reusable across jobs while preserving its identity, references and feedback configuration. | [Tool](/guides/tools/customize-tools) |
+| `update-interviewer-pool` | Partially update an existing pool's title or training requirement without changing its archive state or membership. | [Tool](/guides/tools/customize-tools) |
+| `update-interviewer-settings` | Partially update a user's daily or weekly interview-limit overrides, or unset an override with null. Unsetting an override is not a guarantee that no organization limit applies. | [Tool](/guides/tools/customize-tools) |
+| `update-job` | Partially update a recruiting job's title, team, location, employment type, requisition identifier, or default interview plan. | [Tool](/guides/tools/customize-tools) |
+| `update-job-activity-email` | Partially update a Send Email activity's saved template, sender and future automatic sending. | [Tool](/guides/tools/customize-tools) |
+| `update-job-activity-esignature` | Partially update an E-signature Document activity's saved document, invitation, provider and future automatic sending. | [Tool](/guides/tools/customize-tools) |
+| `update-job-activity-interview` | Change a planned interview's duration or content Interview selection, including making a job-local copy of its current shared Interview. | [Tool](/guides/tools/customize-tools) |
+| `update-job-activity-interview-order` | Replace the display order of every planned interview in a Schedule Interview activity without changing interview settings or timing rules. | [Tool](/guides/tools/customize-tools) |
+| `update-job-activity-scheduling` | Partially update a Schedule Interview activity's title, candidate communications, availability overrides and future stage-entry activation. | [Tool](/guides/tools/customize-tools) |
+| `update-job-activity-take-home` | Select, create or copy a take-home exercise and partially update its saved invitation and automatic sending. | [Tool](/guides/tools/customize-tools) |
+| `update-job-compensation` | Replace all compensation tiers on one job, or clear them with an empty array. | [Tool](/guides/tools/customize-tools) |
+| `update-job-compensation-settings` | Partially update job-level compensation display overrides or reset individual overrides to brand inheritance. | [Tool](/guides/tools/customize-tools) |
+| `update-job-confidentiality` | Make a job confidential or non-confidential before it has application activity, returning the saved setting. | [Tool](/guides/tools/customize-tools) |
+| `update-job-interview-stage` | Partially update one interview stage's title or stage-group association while preserving its identity and activities. | [Tool](/guides/tools/customize-tools) |
+| `update-job-posting` | Partially update a posting's body and configuration, replacing secondary locations or hosted-board associations when supplied. | [Tool](/guides/tools/customize-tools) |
+| `update-job-posting-compensation` | Replace a posting's compensation tiers or reset compensation to inherit from its parent job. | [Tool](/guides/tools/customize-tools) |
+| `update-job-posting-compensation-settings` | Partially update posting compensation display overrides or restore individual values to parent-job inheritance. | [Tool](/guides/tools/customize-tools) |
+| `update-job-posting-custom-field-value` | Replace or clear one posting custom-field value while preserving unrelated fields and posting properties. | [Tool](/guides/tools/customize-tools) |
+| `update-job-status` | Change a job to Draft, Open, Closed, or Archived, optionally recording a close reason when closing. | [Tool](/guides/tools/customize-tools) |
+| `update-location` | Modify selected location details: internal name, candidate-facing name, postal address, or workplace type. Unspecified properties are unchanged. | [Tool](/guides/tools/customize-tools) |
+| `update-offer` | Modify selected offer form fields, creating a new offer version and retriggering necessary approval steps. | [Tool](/guides/tools/customize-tools) |
+| `update-offer-acceptance-status` | Record an offer as accepted, declined, or cancelled. Ashby derives the offer workflow state from the selected acceptance status. | [Tool](/guides/tools/customize-tools) |
+| `update-offer-approval` | Administratively approve an entire offer approval process, or approve its current step as a specified eligible approver. | [Tool](/guides/tools/customize-tools) |
+| `update-offer-approval-step-rejection` | Reject the current offer approval step as an eligible approver, rejecting the approval process and cancelling the offer. This does not record a candidate decline. | [Tool](/guides/tools/customize-tools) |
+| `update-offer-decision-time` | Correct the recorded instant when an offer was accepted or declined without requesting a new acceptance status. | [Tool](/guides/tools/customize-tools) |
+| `update-opening` | Partially modify opening planning fields without changing associations, archive status, or lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `update-opening-status` | Change an opening to Draft, Approved, Open, or Closed with an optional closing reason. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Partially modify a project's title or description, including archived projects, while preserving other properties. | [Tool](/guides/tools/customize-tools) |
+| `update-project-custom-field-value` | Replace or clear one custom field on an active or archived project while preserving unrelated fields. | [Tool](/guides/tools/customize-tools) |
+| `update-sequence-stage` | Replace the supplied subject or HTML body of one email stage in an owned, unstarted sourcing enrollment, without changing its reusable template. | [Tool](/guides/tools/customize-tools) |
+| `update-user-custom-field-value` | Replace or clear one custom-field value on a user, selecting the field by its definition ID or beta organization-assigned reference. | [Tool](/guides/tools/customize-tools) |
+| `upload-candidate-file` | Transfer one file's exact bytes and attach the file to a candidate. | [Tool](/guides/tools/customize-tools) |
+| `upload-candidate-resume` | Transfer exact resume file bytes and designate the resume on an existing candidate. | [Tool](/guides/tools/customize-tools) |
+| `upsert-offer-approval-definition` | Create or replace the approval definition for an API-managed offer entity, optionally submitting the request immediately. An empty step list skips approval and advances the entity. | [Tool](/guides/tools/customize-tools) |

@@ -1,70 +1,197 @@
-### Files
-
-| Function name | Description | Type |
-| - | - | - |
-| `list-files` | Lists all the files of a Github repo given a specific branch | [Sync](/guides/syncs/sync-functions) |
-
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `add-issue-comment` | Create a new comment on an issue or pull request discussion thread | [Tool](/guides/tools/customize-tools) |
-| `create-branch` | Create a branch ref from an existing commit SHA | [Tool](/guides/tools/customize-tools) |
-| `create-issue` | Open a new GitHub issue in a repository. | [Tool](/guides/tools/customize-tools) |
-| `create-label` | Create a repository label with name, color, and description | [Tool](/guides/tools/customize-tools) |
-| `create-or-update-file` | Create a new file or update existing repository contents in a branch. | [Tool](/guides/tools/customize-tools) |
-| `create-pull-request` | Open a pull request from one branch into another. | [Tool](/guides/tools/customize-tools) |
-| `create-release` | Publish a Git tag release for a repository. | [Tool](/guides/tools/customize-tools) |
-| `create-review-request` | Request reviewers or teams on an open pull request | [Tool](/guides/tools/customize-tools) |
-| `create-tag-object` | Create an annotated Git tag object for a commit or object SHA. | [Tool](/guides/tools/customize-tools) |
-| `delete-file` | Delete a file from a repository branch. | [Tool](/guides/tools/customize-tools) |
-| `delete-label` | Delete a repository label by name | [Tool](/guides/tools/customize-tools) |
-| `delete-release` | Delete a release by release ID. | [Tool](/guides/tools/customize-tools) |
-| `get-branch` | Retrieve branch metadata and protection status. | [Tool](/guides/tools/customize-tools) |
-| `get-commit` | Retrieve a commit with changed files and stats | [Tool](/guides/tools/customize-tools) |
-| `get-file-contents` | Retrieve a file or directory entry from repository contents. | [Tool](/guides/tools/customize-tools) |
-| `get-issue` | Fetch a single issue or pull request issue record by number. | [Tool](/guides/tools/customize-tools) |
-| `get-job-logs-download-url` | Get the API endpoint URL for a workflow job log download. Due to Nango proxy limitations with 302 redirects, this returns the API endpoint rather than the actual download URL. | [Tool](/guides/tools/customize-tools) |
-| `get-label` | Retrieve a single repository label by name. | [Tool](/guides/tools/customize-tools) |
-| `get-pull-request` | Fetch a single pull request by number. | [Tool](/guides/tools/customize-tools) |
-| `get-release` | Retrieve a single release by release ID. | [Tool](/guides/tools/customize-tools) |
-| `get-repository` | Retrieve repository metadata, visibility, default branch, and owner info. | [Tool](/guides/tools/customize-tools) |
-| `get-review` | Retrieve a pull request review by review ID. | [Tool](/guides/tools/customize-tools) |
-| `get-tag-ref` | Retrieve a tag ref or branch-style Git reference | [Tool](/guides/tools/customize-tools) |
-| `get-workflow-run` | Retrieve a workflow run with status and conclusion details. | [Tool](/guides/tools/customize-tools) |
-| `get-workflow` | Retrieve metadata for a GitHub Actions workflow. | [Tool](/guides/tools/customize-tools) |
-| `list-branches` | List branches for a repository with optional pagination and protected filtering. | [Tool](/guides/tools/customize-tools) |
-| `list-commits` | List commits for a repository or branch with common filters | [Tool](/guides/tools/customize-tools) |
-| `list-issue-comments` | List comments attached to an issue or pull request thread | [Tool](/guides/tools/customize-tools) |
-| `list-issues` | List repository issues with state, assignee, label, and pagination filters. | [Tool](/guides/tools/customize-tools) |
-| `list-labels` | List repository labels with pagination | [Tool](/guides/tools/customize-tools) |
-| `list-pull-request-files` | List files changed by a pull request | [Tool](/guides/tools/customize-tools) |
-| `list-pull-request-reviews` | List reviews submitted on a pull request | [Tool](/guides/tools/customize-tools) |
-| `list-pull-requests` | List pull requests for a repository with state and branch filters | [Tool](/guides/tools/customize-tools) |
-| `list-release-assets` | List assets uploaded to a repository release. | [Tool](/guides/tools/customize-tools) |
-| `list-releases` | List published and draft releases for a repository. | [Tool](/guides/tools/customize-tools) |
-| `list-workflow-jobs` | List jobs in a workflow run attempt | [Tool](/guides/tools/customize-tools) |
-| `list-workflow-runs` | List workflow runs for a repository or a specific workflow | [Tool](/guides/tools/customize-tools) |
-| `list-workflows` | List GitHub Actions workflows configured in a repository. | [Tool](/guides/tools/customize-tools) |
-| `merge-pull-request` | Merge an open pull request using the selected merge method. | [Tool](/guides/tools/customize-tools) |
-| `rerun-workflow-run` | Rerun a completed or failed workflow run. | [Tool](/guides/tools/customize-tools) |
-| `search-code` | Search file contents across indexed GitHub repositories using code-search qualifiers. | [Tool](/guides/tools/customize-tools) |
-| `search-commits` | Search commits across indexed repositories by message, author, or metadata qualifiers. | [Tool](/guides/tools/customize-tools) |
-| `search-issues-and-pull-requests` | Search issues and pull requests across indexed repositories using GitHub's issue-search qualifiers. | [Tool](/guides/tools/customize-tools) |
-| `search-labels` | Search for labels within a specific repository by name or description. | [Tool](/guides/tools/customize-tools) |
-| `search-repositories` | Search public and accessible repositories using GitHub's repository-search qualifiers. | [Tool](/guides/tools/customize-tools) |
-| `search-topics` | Search GitHub topics (the tagging/categorization objects behind repository topic pages). | [Tool](/guides/tools/customize-tools) |
-| `search-users` | Search GitHub user and organization accounts using user-search qualifiers. | [Tool](/guides/tools/customize-tools) |
-| `submit-pull-request-review` | Create a pull request review with approval, comment, or change request. | [Tool](/guides/tools/customize-tools) |
-| `trigger-workflow-dispatch` | Trigger a GitHub Actions workflow_dispatch run for a workflow file or ID | [Tool](/guides/tools/customize-tools) |
-| `update-issue` | Edit an issue's title, body, state, assignees, labels, or milestone. | [Tool](/guides/tools/customize-tools) |
-| `update-label` | Update a repository label's name, color, or description. | [Tool](/guides/tools/customize-tools) |
-| `update-pull-request` | Edit a pull request's title, body, base branch, or state. | [Tool](/guides/tools/customize-tools) |
-| `update-release` | Edit release metadata such as name, notes, or draft state. | [Tool](/guides/tools/customize-tools) |
-| `commits` | Sync commits for repositories and branches in scope | [Sync](/guides/syncs/sync-functions) |
-| `issues` | Sync issues for one or more GitHub repositories with incremental updates based on issue activity | [Sync](/guides/syncs/sync-functions) |
-| `pull-requests` | Sync pull requests for one or more GitHub repositories, including status, branches, and merge state. | [Sync](/guides/syncs/sync-functions) |
-| `releases` | Sync releases for one or more GitHub repositories. | [Sync](/guides/syncs/sync-functions) |
-| `repositories` | Sync repositories visible to the authenticated GitHub user or installation. | [Sync](/guides/syncs/sync-functions) |
-| `repository-files` | Sync file metadata for a specific repository branch using the Git trees API recursively | [Sync](/guides/syncs/sync-functions) |
-| `workflow-runs` | Sync GitHub Actions workflow runs for one or more repositories. | [Sync](/guides/syncs/sync-functions) |
+| `sync-check-runs` | Check runs belonging to commits in the configured repository's default-branch history, with publisher, commit, progress, result and report text. | [Sync](/guides/syncs/sync-functions) |
+| `sync-code-scanning-alerts` | Repository code scanning alert records with rule identity, triage, dismissal information and the most recent source diagnostic. | [Sync](/guides/syncs/sync-functions) |
+| `sync-commit-comments` | Make a repository's commit comments available with original Markdown, authors, anchors and lifecycle timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-commit-statuses` | Make historical status events available for commits in a configured repository's default-branch history, retaining repeated events per service context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-commits` | Make commit metadata, Git identities, parentage and signature verification available for a repository's default-branch history. | [Sync](/guides/syncs/sync-functions) |
+| `sync-deployment-statuses` | Retained status records for deployments throughout a configured repository. Previous status records are retained by GitHub for 90 days. | [Sync](/guides/syncs/sync-functions) |
+| `sync-gists` | Gist metadata and available file metadata for all gists owned by the connected user, including public and secret gists. This dataset contains no file text. | [Sync](/guides/syncs/sync-functions) |
+| `sync-issue-events` | Issue and pull request activity events for a configured repository, with actor, conversation context, occurrence instant and event-specific structured details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-issues` | Shared issue records visible to the connected user across repositories, including pull requests distinguished by kind, Markdown content, lifecycle, assignment and labels. | [Sync](/guides/syncs/sync-functions) |
+| `sync-my-organization-memberships` | Make the connected user's organization memberships available as records with state, role, and direct or enterprise-team indirect access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organizations` | Profiles of organizations available to the connected user’s authorization, with visible profile information and lifecycle instants. Full profile visibility requires organization-owner authority. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pull-request-review-comments` | Repository-scoped dataset of diff review comments with Markdown, authors, reply relationships and diff anchors. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pull-request-review-requests` | Repository-scoped dataset of outstanding user and team review-request associations across its pull requests. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pull-request-reviews` | Reviews across all visible pull requests of a configured repository, including summary, decision, reviewer and reviewed commit. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pull-requests` | Replicate a selected repository's pull requests, including original descriptions, lifecycle states, branch references and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-repository-labels` | Make the label definitions of a configured repository available as records, including colors, descriptions, and archive information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-starred-repositories` | Repository bookmarks of the connected user, retaining repository identity, descriptive fields and available star creation times. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sub-issues` | Direct parent-child issue relationships throughout a configured repository's parent issues, including child identity, repository coordinates, lifecycle state and Markdown content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workflow-jobs` | Workflow job execution records across all workflow runs of a configured repository, including execution state, runner context, and step outcomes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workflow-runs` | A configured repository's workflow-run execution records, including workflow identity, state, conclusion, commit context, current attempt, and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workflows` | Workflow metadata, file paths, lifecycle states, timestamps, and reference URLs for a configured repository. | [Sync](/guides/syncs/sync-functions) |
+| `add-issue-assignee` | Request addition of one assignee to an issue or pull request without replacing other assignees, returning actual membership. | [Tool](/guides/tools/customize-tools) |
+| `add-label-to-issue` | Attach one existing repository label to an issue or pull request while retaining its other labels. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-issue-assignees` | Request removal of up to 10 assignees from one issue or pull request and return actual remaining membership. | [Tool](/guides/tools/customize-tools) |
+| `compare-commits` | Compare base and head commits or references, including forks in the same repository network, as a commit page or exact diff/patch text. | [Tool](/guides/tools/customize-tools) |
+| `create-commit-comment` | Create a Markdown comment on a commit, optionally anchored to a file diff position. This triggers GitHub notifications. | [Tool](/guides/tools/customize-tools) |
+| `create-commit-status` | Publish a new service-context status event for a commit SHA. Requires repository push access. | [Tool](/guides/tools/customize-tools) |
+| `create-deployment` | Request deployment of a branch, tag or commit, optionally merging the default branch first. Return either the created request or GitHub's merge-only outcome. | [Tool](/guides/tools/customize-tools) |
+| `create-deployment-status` | Append a deployment progress report, optionally changing its environment and automatically inactivating eligible prior deployments. | [Tool](/guides/tools/customize-tools) |
+| `create-gist` | Create a public or secret gist containing named text files. | [Tool](/guides/tools/customize-tools) |
+| `create-git-blob` | Create a Git blob from ordinary text or exact binary bytes without changing a tree, commit, file path or branch. | [Tool](/guides/tools/customize-tools) |
+| `create-git-commit` | Create a Git commit object referencing an existing tree and ordered parents, optionally with explicit identities and a detached PGP signature. Does not move a branch. | [Tool](/guides/tools/customize-tools) |
+| `create-git-reference` | Create a named Git reference pointing at an existing object in a repository that already has a branch. | [Tool](/guides/tools/customize-tools) |
+| `create-git-tree` | Create a new Git tree from structured entries and an optional base tree without committing it or changing a branch. | [Tool](/guides/tools/customize-tools) |
+| `create-issue` | Create an issue with Markdown content, assignment, labels, milestone, type, optional parent and custom field values. GitHub triggers notifications. | [Tool](/guides/tools/customize-tools) |
+| `create-issue-comment` | Create a Markdown conversation comment on an issue or pull request as the connected user. GitHub triggers notifications. | [Tool](/guides/tools/customize-tools) |
+| `create-milestone` | Create a repository milestone with a title, description, lifecycle state, and optional due instant. | [Tool](/guides/tools/customize-tools) |
+| `create-pull-request` | Open a pull request, optionally as a draft or by converting an existing issue and retaining discussion. | [Tool](/guides/tools/customize-tools) |
+| `create-pull-request-review` | Create a pending or immediately submitted review with a Markdown summary and optional inline comments. | [Tool](/guides/tools/customize-tools) |
+| `create-release` | Create a draft or published release, optionally generating notes and creating a linked discussion. | [Tool](/guides/tools/customize-tools) |
+| `create-repository` | Create a repository owned by the connected user, with initialization, feature and merge-policy settings. | [Tool](/guides/tools/customize-tools) |
+| `create-repository-file` | Create a new file with a commit on a repository branch, accepting ordinary text or exact binary bytes. | [Tool](/guides/tools/customize-tools) |
+| `create-repository-from-template` | Create a repository from a template's default branch or all branches, under a specified user or organization. | [Tool](/guides/tools/customize-tools) |
+| `create-repository-label` | Create a repository label definition without attaching it to an issue. | [Tool](/guides/tools/customize-tools) |
+| `delete-commit-comment` | Delete a commit comment and its anchor association. No restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-deployment` | Delete a deployment record subject to GitHub's inactive-deployment restrictions. | [Tool](/guides/tools/customize-tools) |
+| `delete-gist` | Delete an owned gist as a whole, including its files. | [Tool](/guides/tools/customize-tools) |
+| `delete-git-reference` | Delete a Git reference name such as a branch or tag without explicitly deleting its target Git object. | [Tool](/guides/tools/customize-tools) |
+| `delete-issue-comment` | Delete one issue or pull request conversation comment. No restoration is provided by this tool. | [Tool](/guides/tools/customize-tools) |
+| `delete-milestone` | Remove a repository milestone by its repository-local number. No restoration is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-pull-request-review-comment` | Delete one pull request diff review comment; this tool provides no restore operation. | [Tool](/guides/tools/customize-tools) |
+| `delete-release` | Delete a release from a repository. This does not request deletion of its Git tag or promise restoration. | [Tool](/guides/tools/customize-tools) |
+| `delete-release-asset` | Delete asset metadata and downloadable file from a release; no restore offered. | [Tool](/guides/tools/customize-tools) |
+| `delete-repository` | Delete a repository using administrative access. Recoverability is not promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-repository-file` | Delete a file from a repository branch with a commit guarded by its current blob SHA. Does not purge Git history. | [Tool](/guides/tools/customize-tools) |
+| `delete-repository-label` | Delete a repository label definition rather than detaching it from only one issue. | [Tool](/guides/tools/customize-tools) |
+| `delete-repository-webhook` | Delete an existing repository webhook registration, stopping future notifications through it. | [Tool](/guides/tools/customize-tools) |
+| `disable-workflow` | Disable a workflow by setting its lifecycle state to disabled_manually. | [Tool](/guides/tools/customize-tools) |
+| `dismiss-pull-request-review` | Dismiss a submitted review with a reason while retaining its record. | [Tool](/guides/tools/customize-tools) |
+| `download-release-asset` | Download a release asset's exact bytes, up to a local 1 MiB transfer limit. | [Tool](/guides/tools/customize-tools) |
+| `enable-workflow` | Enable a workflow by setting its lifecycle state to active. | [Tool](/guides/tools/customize-tools) |
+| `follow-user` | Follow a GitHub account as the connected user. | [Tool](/guides/tools/customize-tools) |
+| `generate-release-notes` | Generate a suggested title and Markdown release notes without saving a release. | [Tool](/guides/tools/customize-tools) |
+| `get-artifact` | Get one Actions artifact's metadata and workflow provenance without downloading archive bytes. | [Tool](/guides/tools/customize-tools) |
+| `get-authenticated-user` | Get the connected user's profile and private account statistics available to the connection. | [Tool](/guides/tools/customize-tools) |
+| `get-branch` | Get a repository branch's current tip, protection summary, and browser link. | [Tool](/guides/tools/customize-tools) |
+| `get-branch-protection` | Inspect a branch's classic protection settings, checks, review requirements, and actor allowances. | [Tool](/guides/tools/customize-tools) |
+| `get-check-run` | Read a check run's commit context, progress, conclusion, report and timing. | [Tool](/guides/tools/customize-tools) |
+| `get-code-scanning-alert` | Read an alert's rule, scanner, triage and dismissal information, and latest finding location. | [Tool](/guides/tools/customize-tools) |
+| `get-combined-commit-status` | Read GitHub's aggregate commit status and one page of latest service-context statuses. | [Tool](/guides/tools/customize-tools) |
+| `get-commit` | Resolve a commit reference and retrieve metadata with one changed-file page, or exact diff, patch or object-ID text. | [Tool](/guides/tools/customize-tools) |
+| `get-deployment` | Get one repository deployment request by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-environment-public-key` | Get the nonsecret public encryption key and its identifier for an environment. | [Tool](/guides/tools/customize-tools) |
+| `get-git-blob` | Get a Git blob as decoded UTF-8 text or exact base64 bytes, with a 250,000-byte inline content maximum. | [Tool](/guides/tools/customize-tools) |
+| `get-git-commit` | Get a Git commit object's tree, parent SHAs, identities, message and signature verification, without file diffs. | [Tool](/guides/tools/customize-tools) |
+| `get-git-tree` | Get entries of a Git tree by SHA or ref, optionally recursively, with explicit provider and local truncation indicators. | [Tool](/guides/tools/customize-tools) |
+| `get-issue` | Get an issue or pull request's shared issue record by repository and issue number. | [Tool](/guides/tools/customize-tools) |
+| `get-milestone` | Get a milestone by its repository-local number. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Get an organization's profile and visible administrative settings. Full details require an organization owner. | [Tool](/guides/tools/customize-tools) |
+| `get-pull-request-merge-status` | Check whether GitHub reports a known accessible pull request as merged. | [Tool](/guides/tools/customize-tools) |
+| `get-pull-request-review` | Get a review's summary, state, reviewer and reviewed commit. | [Tool](/guides/tools/customize-tools) |
+| `get-rate-limit-status` | Get the connected requester's rate-limit overview by resource category with UTC reset instants. | [Tool](/guides/tools/customize-tools) |
+| `get-release` | Get a release by ID, published tag, or GitHub's latest published full-release selection, including asset metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-repository-assignee-eligibility` | Get GitHub's eligibility result for assigning a user to issues in a repository. | [Tool](/guides/tools/customize-tools) |
+| `get-repository-collaborator-permission` | Get a user's highest effective repository role and legacy base permission across all grant sources. | [Tool](/guides/tools/customize-tools) |
+| `get-repository-file` | Get file metadata and ordinary UTF-8 text or exact binary content at a repository path. Larger files return a fresh download link instead of inline bytes. | [Tool](/guides/tools/customize-tools) |
+| `get-repository-readme` | Get the preferred README or a selected directory's README at a branch, tag or commit, as source text or rendered HTML. | [Tool](/guides/tools/customize-tools) |
+| `get-repository-webhook` | Inspect an existing repository webhook's event subscriptions, non-secret configuration and latest delivery response summary. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get an account's public profile by current username or durable account ID. | [Tool](/guides/tools/customize-tools) |
+| `get-workflow` | Get one workflow's metadata and lifecycle state by workflow ID or filename. | [Tool](/guides/tools/customize-tools) |
+| `get-workflow-job` | Get a workflow job's execution state, step outcomes, and runner context. | [Tool](/guides/tools/customize-tools) |
+| `get-workflow-run` | Get the execution state, result, commit context, and current attempt of a workflow run. | [Tool](/guides/tools/customize-tools) |
+| `list-artifacts` | List one page of Actions artifact metadata in a repository, optionally limited to a workflow run and exact artifact name. | [Tool](/guides/tools/customize-tools) |
+| `list-authenticated-user-organizations` | List one page of organizations that the connected user's authorization allows them to operate on. | [Tool](/guides/tools/customize-tools) |
+| `list-available-issue-assignees` | List one page of candidate users assignable to issues and pull requests in a repository, not current issue membership. | [Tool](/guides/tools/customize-tools) |
+| `list-branches` | List one page of repository branches, optionally restricted to protected or unprotected branches. | [Tool](/guides/tools/customize-tools) |
+| `list-check-runs` | Return one page of check runs for a Git reference or a check suite. | [Tool](/guides/tools/customize-tools) |
+| `list-code-scanning-alerts` | Read one page of repository code scanning alerts with triage state, rule, scanner and latest diagnostic. | [Tool](/guides/tools/customize-tools) |
+| `list-commit-comments` | List one page of repository commit comments, optionally restricted to a commit. | [Tool](/guides/tools/customize-tools) |
+| `list-commit-statuses` | List one page of a commit reference's status history, newest first, retaining repeated events for the same context. | [Tool](/guides/tools/customize-tools) |
+| `list-commits` | List one page of repository commit history with reference, file, identity and time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-dependabot-alerts` | List one page of repository Dependabot alerts with dependency, vulnerability, advisory and lifecycle details and optional triage filters. | [Tool](/guides/tools/customize-tools) |
+| `list-deployment-statuses` | List one page of retained status reports for a deployment. | [Tool](/guides/tools/customize-tools) |
+| `list-deployments` | List one page of repository deployment requests, optionally filtered by ref, SHA, task and environment. | [Tool](/guides/tools/customize-tools) |
+| `list-followed-users` | List one page of accounts followed by the connected user or a specified user. | [Tool](/guides/tools/customize-tools) |
+| `list-followers` | List one page of accounts following the connected user or a specified GitHub user, subject to private-profile visibility. | [Tool](/guides/tools/customize-tools) |
+| `list-gists` | List one page of the connected user's gists, starred gists, global public gists, or a specified user's public gists. | [Tool](/guides/tools/customize-tools) |
+| `list-issue-comments` | List one page of conversation comments across a repository or on one issue or pull request. Inline review comments are excluded. | [Tool](/guides/tools/customize-tools) |
+| `list-issue-dependencies` | List one page of issues that block an issue or are blocked by it. | [Tool](/guides/tools/customize-tools) |
+| `list-issue-events` | List one page of issue and pull request activity events for a repository or a selected conversation. | [Tool](/guides/tools/customize-tools) |
+| `list-issue-labels` | List one page of labels attached to an issue or pull request. | [Tool](/guides/tools/customize-tools) |
+| `list-milestones` | List one page of repository milestones, filtered by lifecycle state and ordered by due instant or completeness. | [Tool](/guides/tools/customize-tools) |
+| `list-my-organization-memberships` | List one page of the connected user's active or pending organization memberships, including direct and enterprise-team indirect access. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-members` | List one page of visible organization members, with role and two-factor security filters. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-repositories` | List one page of organization repositories visible to the connection, with type and ordering choices. | [Tool](/guides/tools/customize-tools) |
+| `list-public-events` | List one page of global, repository-network, organization, user-authored, or user-received public activity. This is delayed recent activity, not an audit log. | [Tool](/guides/tools/customize-tools) |
+| `list-pull-request-commits` | List one page of commit summaries within GitHub's 250-commit pull request ceiling. | [Tool](/guides/tools/customize-tools) |
+| `list-pull-request-files` | List one page of changed files and available diff patches within GitHub's 3,000-file ceiling. | [Tool](/guides/tools/customize-tools) |
+| `list-pull-request-review-comments` | List one page of diff review comments on one pull request or across a repository, with sorting and an updated-after filter. | [Tool](/guides/tools/customize-tools) |
+| `list-pull-request-review-requests` | List all users and teams currently requested to review a pull request, excluding reviewers who have submitted their review. | [Tool](/guides/tools/customize-tools) |
+| `list-pull-request-reviews` | List one chronological page of reviews on a pull request. | [Tool](/guides/tools/customize-tools) |
+| `list-pull-requests` | List one page of pull requests in a repository with lifecycle, branch and ordering filters. | [Tool](/guides/tools/customize-tools) |
+| `list-pull-requests-for-commit` | List one page of pull requests associated with a commit or branch under GitHub's default-branch introduction semantics. | [Tool](/guides/tools/customize-tools) |
+| `list-release-assets` | List one page of asset metadata for a release. | [Tool](/guides/tools/customize-tools) |
+| `list-releases` | List one page of releases visible to the connection in a repository. Unassociated Git tags are not releases; drafts require push access. | [Tool](/guides/tools/customize-tools) |
+| `list-repository-collaborators` | List a page of repository collaborators, including inherited access, base permission flags and highest roles. | [Tool](/guides/tools/customize-tools) |
+| `list-repository-contributors` | List a page of contributors ordered by descending commit count, optionally including anonymous authors. Results can be several hours old. | [Tool](/guides/tools/customize-tools) |
+| `list-repository-directory` | List immediate repository directory entries at a branch, tag or commit. The endpoint is not paginated and has a 1,000-entry ceiling. | [Tool](/guides/tools/customize-tools) |
+| `list-repository-forks` | List one page of forks of a source repository, with repository identity, clone locations, activity and popularity metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-repository-invitations` | List one page of open collaboration invitations for a repository. Requires repository administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `list-repository-issues` | List one page of repository issues and pull requests with lifecycle, assignment, label, milestone, type and custom field filters. | [Tool](/guides/tools/customize-tools) |
+| `list-repository-labels` | List one page of label definitions in a repository, including archive information. | [Tool](/guides/tools/customize-tools) |
+| `list-repository-languages` | List detected languages and the bytes of code written in each language for a repository. | [Tool](/guides/tools/customize-tools) |
+| `list-repository-secret-scanning-alerts` | List a page of repository secret-scanning alerts for security triage, excluding literal secrets. Requires repository or owning-organization administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `list-repository-tags` | List one page of repository tags, their target commits and source archive links. | [Tool](/guides/tools/customize-tools) |
+| `list-repository-teams` | List one page of visible teams with access to a repository and their permissions. | [Tool](/guides/tools/customize-tools) |
+| `list-repository-webhook-deliveries` | List one page of attempts for an existing repository webhook, optionally filtered by HTTP outcome. | [Tool](/guides/tools/customize-tools) |
+| `list-repository-webhooks` | Inspect one page of existing repository webhooks, event subscriptions, non-secret delivery configuration and latest response summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-stargazers` | List one page of repository stargazers and available star creation times. The connected user must be a repository administrator or collaborator. | [Tool](/guides/tools/customize-tools) |
+| `list-starred-repositories` | List one page of repositories starred by the connected user or a specified user, with available star creation times. | [Tool](/guides/tools/customize-tools) |
+| `list-sub-issues` | List one page of a parent's sub-issues with child identity, repository coordinates, title, lifecycle state and Markdown content. | [Tool](/guides/tools/customize-tools) |
+| `list-user-issues` | List one page of visible issues and pull requests by the connected user's participation, optionally restricted to an organization. | [Tool](/guides/tools/customize-tools) |
+| `list-user-organizations` | List one page of public organization memberships for a named GitHub user. | [Tool](/guides/tools/customize-tools) |
+| `list-user-project-items` | List one page of user project items, optionally filtered with a project query and projected to selected fields. | [Tool](/guides/tools/customize-tools) |
+| `list-user-repositories` | List one page of public repositories for a specified GitHub user. | [Tool](/guides/tools/customize-tools) |
+| `list-user-repository-invitations` | List one page of open repository invitations addressed to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-user-teams` | List one page of teams to which the connected user belongs across organizations. | [Tool](/guides/tools/customize-tools) |
+| `list-workflow-jobs` | List one page of workflow jobs from the latest execution, all executions, or one numbered attempt of a run. | [Tool](/guides/tools/customize-tools) |
+| `list-workflow-runs` | List one page of workflow runs in a repository, optionally narrowed to one workflow and execution criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-workflows` | List one page of a repository's workflow metadata, file paths, and lifecycle states. | [Tool](/guides/tools/customize-tools) |
+| `merge-branch` | Merge a source branch or commit into a base branch and distinguish a resulting merge from an already-merged result. | [Tool](/guides/tools/customize-tools) |
+| `merge-pull-request` | Merge a pull request synchronously using merge, squash or rebase, optionally guarded by expected head SHA. | [Tool](/guides/tools/customize-tools) |
+| `ping-repository-webhook` | Trigger a diagnostic ping event to an existing repository webhook destination without creating or renewing a subscription. | [Tool](/guides/tools/customize-tools) |
+| `remove-gist-star` | Remove the connected user's gist star, leaving gist content intact. | [Tool](/guides/tools/customize-tools) |
+| `remove-issue-assignee` | Request removal of one assignee from an issue or pull request while preserving other assignees. | [Tool](/guides/tools/customize-tools) |
+| `remove-issue-dependency` | Remove one blocked-by relationship without deleting either issue. | [Tool](/guides/tools/customize-tools) |
+| `remove-label-from-issue` | Remove one label from an issue or pull request and return the remaining labels. | [Tool](/guides/tools/customize-tools) |
+| `remove-pull-request-review-request` | Remove one outstanding user or team review request without deleting submitted reviews. | [Tool](/guides/tools/customize-tools) |
+| `remove-repository-collaborator` | Remove a direct collaborator association and initiate related GitHub permission, invitation, assignment and fork cleanup. | [Tool](/guides/tools/customize-tools) |
+| `rename-branch` | Request a new name for an existing branch, including a default branch when the connected user has administrator or owner authority. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-pull-request-review-comment` | Post a Markdown reply in a diff discussion, resolving a reply identifier to its top-level review comment when needed. | [Tool](/guides/tools/customize-tools) |
+| `rerun-workflow-run` | Request another execution attempt of an existing workflow run, optionally enabling debug logging. | [Tool](/guides/tools/customize-tools) |
+| `search-code` | Find matching files on repository default branches, with available matching text fragments. | [Tool](/guides/tools/customize-tools) |
+| `search-commits` | Find commits on repository default branches using GitHub search terms and qualifiers. | [Tool](/guides/tools/customize-tools) |
+| `search-issues-and-pull-requests` | Find issues and pull requests with lexical, semantic or hybrid GitHub search, returning one page. | [Tool](/guides/tools/customize-tools) |
+| `search-repositories` | Find GitHub repositories using keywords and qualifiers, returning a page of directly usable repository summaries. | [Tool](/guides/tools/customize-tools) |
+| `search-users` | Find publicly visible GitHub users with search keywords and qualifiers; private users and Enterprise Managed Users are not included. | [Tool](/guides/tools/customize-tools) |
+| `send-repository-dispatch-event` | Send a repository_dispatch event to trigger an already-configured GitHub Actions workflow or GitHub App webhook. | [Tool](/guides/tools/customize-tools) |
+| `send-workflow-dispatch-event` | Manually trigger a dispatch-enabled workflow on a branch or tag with its configured inputs, returning the new run reference. | [Tool](/guides/tools/customize-tools) |
+| `star-gist` | Star a gist for the connected user without changing its content. | [Tool](/guides/tools/customize-tools) |
+| `star-repository` | Bookmark a repository for the connected user without changing watch subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `submit-pull-request-review` | Publish an existing pending review as approval, changes requested or a comment. | [Tool](/guides/tools/customize-tools) |
+| `unfollow-user` | Remove the connected user's following relationship to an account without deleting either account. | [Tool](/guides/tools/customize-tools) |
+| `unstar-repository` | Remove the connected user's repository bookmark without deleting repository content or changing watch settings. | [Tool](/guides/tools/customize-tools) |
+| `update-branch-protection` | Configure classic protection on an existing branch, creating protection if necessary. Requires repository administrator or owner authority. | [Tool](/guides/tools/customize-tools) |
+| `update-commit-comment` | Replace the Markdown contents of a commit comment without moving its anchor. | [Tool](/guides/tools/customize-tools) |
+| `update-fork-branch-from-upstream` | Bring a fork branch up to date using GitHub's upstream merge operation. | [Tool](/guides/tools/customize-tools) |
+| `update-gist` | Partially update a gist's description and replace, rename or delete selected files. | [Tool](/guides/tools/customize-tools) |
+| `update-git-reference` | Point an existing Git reference at a new SHA, enforcing fast-forward safety unless explicitly forced. | [Tool](/guides/tools/customize-tools) |
+| `update-issue` | Partially edit an issue's content, lifecycle, assignments, labels, milestone, type or custom field values, including duplicate closure and field suggestions for human review. | [Tool](/guides/tools/customize-tools) |
+| `update-issue-comment` | Replace the Markdown content of one issue or pull request conversation comment. | [Tool](/guides/tools/customize-tools) |
+| `update-issue-labels` | Replace the complete set of labels attached to one issue or pull request. | [Tool](/guides/tools/customize-tools) |
+| `update-milestone` | Partially modify milestone text, lifecycle state, or due instant, including closing or reopening it. | [Tool](/guides/tools/customize-tools) |
+| `update-pull-request` | Partially modify title, description, state, base branch or maintainer modification setting. | [Tool](/guides/tools/customize-tools) |
+| `update-pull-request-branch` | Request merging current base-branch HEAD into the pull request's source branch. | [Tool](/guides/tools/customize-tools) |
+| `update-pull-request-review-comment` | Replace an existing diff review comment's Markdown body without relocating its anchor. | [Tool](/guides/tools/customize-tools) |
+| `update-release` | Partially edit a release, including publishing or returning it to draft state, latest selection and discussion creation. | [Tool](/guides/tools/customize-tools) |
+| `update-repository` | Partially update repository identity, visibility, feature settings, merge policy and security-analysis features. | [Tool](/guides/tools/customize-tools) |
+| `update-repository-file` | Replace the complete contents of an existing repository file with a commit, guarded by its current blob SHA. | [Tool](/guides/tools/customize-tools) |
+| `update-repository-label` | Partially modify a label's name, color, or description while retaining omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-repository-topics` | Replace the repository's entire topic set. An empty array clears all topics. | [Tool](/guides/tools/customize-tools) |
+| `upload-release-asset` | Upload a new binary file to a release, up to 1 MiB decoded per call. | [Tool](/guides/tools/customize-tools) |
+| `upsert-repository-file` | Create a repository file when its exact path is absent, or replace it when present, with one commit and an optimistic read-before-write guard. | [Tool](/guides/tools/customize-tools) |

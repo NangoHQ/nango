@@ -2,40 +2,13 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `add-to-live` | Add Fireflies bot to a live meeting by URL. | [Tool](/guides/tools/customize-tools) |
-| `continue-askfred-thread` | Continue an existing AskFred conversation thread. | [Tool](/guides/tools/customize-tools) |
-| `create-askfred-thread` | Start a new AskFred AI conversation thread | [Tool](/guides/tools/customize-tools) |
-| `create-bite` | Create a soundbite clip from a transcript segment | [Tool](/guides/tools/customize-tools) |
-| `create-live-action-item` | Create a live action item during an active meeting. | [Tool](/guides/tools/customize-tools) |
-| `create-live-soundbite` | Create a soundbite/clip during an active live meeting | [Tool](/guides/tools/customize-tools) |
-| `delete-askfred-thread` | Delete an AskFred conversation thread and all its messages. | [Tool](/guides/tools/customize-tools) |
-| `delete-transcript` | Permanently delete a transcript by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-analytics` | Get conversation analytics for a date range. | [Tool](/guides/tools/customize-tools) |
-| `get-askfred-thread` | Retrieve an AskFred conversation thread with all messages. | [Tool](/guides/tools/customize-tools) |
-| `get-bite` | Retrieve a specific bite/soundbite by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-channel` | Retrieve a specific channel by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-transcript` | Retrieve a single transcript by ID including sentences, summary, speakers, and metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Retrieve a specific user by ID. | [Tool](/guides/tools/customize-tools) |
-| `list-active-meetings` | List currently active/live meetings | [Tool](/guides/tools/customize-tools) |
-| `list-askfred-threads` | List AskFred AI conversation threads, optionally filtered by transcript. | [Tool](/guides/tools/customize-tools) |
-| `list-bites` | List soundbite clips with optional filters. | [Tool](/guides/tools/customize-tools) |
-| `list-channels` | List all channels in the workspace. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List all contacts in the workspace. | [Tool](/guides/tools/customize-tools) |
-| `list-transcripts` | List transcripts with optional filters. | [Tool](/guides/tools/customize-tools) |
-| `list-user-groups` | List user groups, optionally filtered to mine. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List all users in the workspace. | [Tool](/guides/tools/customize-tools) |
-| `revoke-shared-meeting-access` | Revoke a previously shared meeting access. | [Tool](/guides/tools/customize-tools) |
-| `share-meeting` | Share a meeting transcript via email with optional expiry | [Tool](/guides/tools/customize-tools) |
-| `update-meeting-channel` | Assign transcripts to a channel | [Tool](/guides/tools/customize-tools) |
-| `update-meeting-privacy` | Update the privacy setting of a meeting transcript. | [Tool](/guides/tools/customize-tools) |
-| `update-meeting-state` | Pause or resume a live meeting recording. | [Tool](/guides/tools/customize-tools) |
-| `update-meeting-title` | Update the title of a meeting transcript. | [Tool](/guides/tools/customize-tools) |
-| `upload-audio` | Submit an audio file URL for transcription. | [Tool](/guides/tools/customize-tools) |
-| `analytics` | Sync conversation analytics for rolling date windows | [Sync](/guides/syncs/sync-functions) |
-| `bites` | Full-refresh sync of soundbite clips. | [Sync](/guides/syncs/sync-functions) |
-| `channels` | Full-refresh sync of workspace channels | [Sync](/guides/syncs/sync-functions) |
-| `contacts` | Full-refresh sync of contacts derived from meeting participants. | [Sync](/guides/syncs/sync-functions) |
-| `transcript-sentences` | Full-refresh sync of all transcript sentences, fetched per transcript. | [Sync](/guides/syncs/sync-functions) |
-| `transcripts` | Incrementally sync transcript metadata and structured notes using fromDate checkpoint | [Sync](/guides/syncs/sync-functions) |
-| `user-groups` | Full-refresh sync of user groups. | [Sync](/guides/syncs/sync-functions) |
-| `users` | Full-refresh sync of workspace users. | [Sync](/guides/syncs/sync-functions) |
+| `add-bot-to-live-meeting` | Request that the Fireflies bot join an ongoing meeting for transcription. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-user-group` | Add an existing teammate to a user group. Requires a team administrator on a Business plan or higher. | [Tool](/guides/tools/customize-tools) |
+| `continue-askfred-thread` | Append a follow-up question to an existing AskFred conversation using its previous context and return the generated message. | [Tool](/guides/tools/customize-tools) |
+| `create-askfred-thread` | Start a new AskFred conversation with a question about one transcript or a filtered set of meetings, returning the generated message and its processing status. | [Tool](/guides/tools/customize-tools) |
+| `create-bite` | Create an audio or video bite from a time range in a completed meeting, optionally choosing its name, summary and visibility. | [Tool](/guides/tools/customize-tools) |
+| `create-live-action-item` | Ask Fred to create an action item during a live meeting from a natural-language prompt. Requires the meeting organizer or a team administrator and available AI credits. | [Tool](/guides/tools/customize-tools) |
+| `create-live-soundbite` | Ask Fred to create a soundbite during a live meeting from a natural-language prompt. Requires organizer or team-admin authority and AI credits. | [Tool](/guides/tools/customize-tools) |
+| `delete-askfred-thread` | Permanently delete an AskFred conversation and all of its associated messages, returning the deleted thread's metadata. | [Tool](/guides/tools/customize-tools) |
+| `delete-transcript` | Apply Fireflies' transcript deletion rules: delete the meeting for everyone when the caller qualifies, or remove it only from the caller's account for other co-owners. The mutation response does not identify which effect occurred. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-user-group` | Remove a teammate's membership in a user group without deleting the teammate or group. Requires a team administrator on Business or higher. | [Tool](/guides/tools/customize-tools) |
