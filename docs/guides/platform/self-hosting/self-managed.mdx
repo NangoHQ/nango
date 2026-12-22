@@ -323,19 +323,6 @@ That is the dashboard URL — `NANGO_PUBLIC_SERVER_URL` — which is the same ho
 Treat the token as a secret, and remove it once it has been used. It is not consumed by the first signup and it does not expire, so for as long as it is set, anyone holding that URL can create another administrator. Unset `NANGO_ADMIN_INVITE_TOKEN` and restart the server once your first administrator exists; set it again only if you ever need to bootstrap another one.
 </Warning>
 
-### Limiting signup by email domain
-
-To let your own people sign up without an invitation while keeping everyone else out, leave `AUTH_ALLOW_SIGNUP` on and list your domains in `AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS`:
-
-```bash
-AUTH_ALLOW_SIGNUP=true
-AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS=example.com,example.org
-```
-
-Only an email on one of these domains can create a team, with a password or with Google or GitHub. A domain matches exactly, so `example.com` doesn't let in `eu.example.com`; list each one you need. Invited users can still join from any address. Password signups have to verify their email address before they can sign in, so typing an address on your domain isn't enough to get in.
-
-It takes plain domains such as `example.com`, without `@`, `*.` or a scheme. Write an internationalized domain in its ASCII form (`xn--…`), as it appears in signup emails. The server refuses to start if it holds anything else, so a typo can't quietly open signup to everyone.
-
 ### Email
 
 Nango sends transactional email for signup verification, password resets, team invitations, and spend alerts. Set `EMAIL_PROVIDER` to choose a provider, then set that provider's variables:
