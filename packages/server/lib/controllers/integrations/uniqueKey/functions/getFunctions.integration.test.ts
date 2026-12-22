@@ -20,9 +20,12 @@ function deployedOnly<T extends { source: string }>(fns: T[]): T[] {
     return fns.filter((fn) => fn.source !== 'tools-catalog');
 }
 
-function githubCatalogToolsNotDeployed(deployedNames: Iterable<string> = []): number {
+/** A provider whose catalog still publishes legacy actions, and no native tools. */
+const legacyCatalogProvider = 'anthropic';
+
+function catalogActionsNotDeployed(deployedNames: Iterable<string> = []): number {
     const deployed = new Set(deployedNames);
-    return listCatalogTools('github').filter((tool) => !deployed.has(tool.name)).length;
+    return listCatalogTools(legacyCatalogProvider).filter((tool) => !deployed.has(tool.name)).length;
 }
 
 describe(`GET ${route}`, () => {
@@ -79,8 +82,8 @@ describe(`GET ${route}`, () => {
 
     it('should list functions for the environment derived from the key', async () => {
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-        const integration = await seeders.createConfigSeed(env, 'github', 'github');
-        const connection = await seeders.createConnectionSeed({ env, provider: 'github' });
+        const integration = await seeders.createConfigSeed(env, legacyCatalogProvider, legacyCatalogProvider);
+        const connection = await seeders.createConnectionSeed({ env, provider: legacyCatalogProvider });
 
         await seeders.createSyncSeeds({
             connectionId: connection.id,
@@ -97,13 +100,15 @@ describe(`GET ${route}`, () => {
             type: 'action'
         });
 
-        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { uniqueKey: 'github' }, query: { limit: 100 } });
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { uniqueKey: legacyCatalogProvider }, query: { limit: 100 } });
 
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
-        expect(res.json.pagination).toStrictEqual({ total: githubCatalogToolsNotDeployed(['my-action']) + 2, page: 0, limit: 100 });
+        expect(res.json.pagination).toStrictEqual({ total: catalogActionsNotDeployed(['my-action']) + 2, page: 0, limit: 100 });
         expect(res.json.data).toEqual(
-            expect.arrayContaining([expect.objectContaining({ name: 'create-issue', type: 'action', source: 'tools-catalog', id: null, last_deployed: null })])
+            expect.arrayContaining([
+                expect.objectContaining({ name: 'create-message', type: 'action', source: 'tools-catalog', id: null, last_deployed: null })
+            ])
         );
         expect(deployedOnly(res.json.data).map((f) => ({ name: f.name, type: f.type }))).toStrictEqual([
             { name: 'my-action', type: 'action' },

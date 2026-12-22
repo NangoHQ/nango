@@ -74,20 +74,20 @@ describe(`POST ${endpoint}`, () => {
             method: 'POST',
             query: { env: 'dev' },
             token: apiKey.secret,
-            body: { providerConfigKey: 'airtable', scriptName: 'tables', type: 'sync' }
+            body: { providerConfigKey: 'airtable', scriptName: 'sync-table-schemas', type: 'sync' }
         });
 
         isSuccess(res.json);
         expect(res.json).toStrictEqual<typeof res.json>({ data: { id: expect.any(Number) } });
 
-        const template = flowService.getFlowByIntegrationAndName({ provider: 'airtable', type: 'sync', scriptName: 'tables' });
+        const template = flowService.getFlowByIntegrationAndName({ provider: 'airtable', type: 'sync', scriptName: 'sync-table-schemas' });
         if (!template) {
-            throw new Error('Expected Airtable tables template to exist');
+            throw new Error('Expected Airtable sync-table-schemas template to exist');
         }
 
-        const sync = await getSyncConfigRaw({ environmentId: env.id, config_id: integration.id!, name: 'tables', isAction: false });
+        const sync = await getSyncConfigRaw({ environmentId: env.id, config_id: integration.id!, name: 'sync-table-schemas', isAction: false });
         expect(sync).toMatchObject({
-            sync_name: 'tables',
+            sync_name: 'sync-table-schemas',
             type: 'sync',
             models: template.returns,
             active: true,
@@ -120,8 +120,8 @@ describe(`POST ${endpoint}`, () => {
         });
 
         // Copies the versioned files from the sync's catalog entry.
-        const location = catalogStore.getEntry('airtable')?.syncs.find((sync) => sync.name === 'tables')?.location;
-        expect(location?.js).toMatch(/^templates-zero\/airtable\/syncs\/tables\/[0-9a-f]{64}\.cjs$/);
+        const location = catalogStore.getEntry('airtable')?.syncs.find((sync) => sync.name === 'sync-table-schemas')?.location;
+        expect(location?.js).toMatch(/^templates-zero\/airtable\/syncs\/sync-table-schemas\/[0-9a-f]{64}\.cjs$/);
         expect(copy.mock.calls.map(([args]) => args.sourcePath)).toStrictEqual([location?.js, location?.ts]);
     });
 
@@ -133,10 +133,10 @@ describe(`POST ${endpoint}`, () => {
             method: 'POST',
             query: { env: 'dev' },
             token: apiKey.secret,
-            body: { providerConfigKey: 'airtable', scriptName: 'tables', type: 'sync' }
+            body: { providerConfigKey: 'airtable', scriptName: 'sync-table-schemas', type: 'sync' }
         });
 
-        const location = catalogStore.getEntry('airtable')?.syncs.find((sync) => sync.name === 'tables')?.location;
+        const location = catalogStore.getEntry('airtable')?.syncs.find((sync) => sync.name === 'sync-table-schemas')?.location;
         expect(res.res.status).toBe(503);
         expect(res.json).toStrictEqual({
             error: {
@@ -155,11 +155,11 @@ describe(`POST ${endpoint}`, () => {
             method: 'POST',
             query: { env: 'dev' },
             token: apiKey.secret,
-            body: { providerConfigKey: 'airtable-pat', scriptName: 'tables', type: 'sync' }
+            body: { providerConfigKey: 'airtable-pat', scriptName: 'sync-table-schemas', type: 'sync' }
         });
 
         isSuccess(res.json);
-        const location = catalogStore.getEntry('airtable')?.syncs.find((sync) => sync.name === 'tables')?.location;
+        const location = catalogStore.getEntry('airtable')?.syncs.find((sync) => sync.name === 'sync-table-schemas')?.location;
         expect(copy.mock.calls.map(([args]) => args.sourcePath)).toStrictEqual([location?.js, location?.ts]);
     });
 });

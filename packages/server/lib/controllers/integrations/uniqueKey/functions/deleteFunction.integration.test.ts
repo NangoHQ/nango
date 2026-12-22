@@ -225,12 +225,12 @@ describe(`DELETE ${route}`, () => {
     it('should reject a tools-catalog tool', async () => {
         vi.spyOn(getFlags(), 'hasCatalogTools').mockResolvedValue(true);
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-        await seeders.createConfigSeed(env, 'github', 'github');
+        await seeders.createConfigSeed(env, 'anthropic', 'anthropic');
 
         const res = await api.fetch(route, {
             method: 'DELETE',
             token: apiKey.secret,
-            params: { uniqueKey: 'github', name: 'create-issue' },
+            params: { uniqueKey: 'anthropic', name: 'create-message' },
             query: { type: 'tool' }
         });
 

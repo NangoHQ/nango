@@ -80,8 +80,11 @@ function catalogTool() {
     return definition;
 }
 
+/** A provider whose catalog still publishes legacy actions. */
+const legacyCatalogProvider = 'anthropic';
+
 function catalogAction() {
-    const definition = listCatalogEntries('github').find((entry) => entry.type === 'action');
+    const definition = listCatalogEntries(legacyCatalogProvider).find((entry) => entry.type === 'action');
     if (!definition) {
         throw new Error('Expected a catalog action fixture');
     }
@@ -235,8 +238,8 @@ describe('listFunctions with catalog entries', () => {
     });
 
     it('orders catalog and deployed actions by name', async () => {
-        const { environment, integration } = await seedIntegration();
-        const catalog = listCatalogEntries('github').filter((entry) => entry.type === 'action');
+        const { environment, integration } = await seedIntegration(legacyCatalogProvider);
+        const catalog = listCatalogEntries(legacyCatalogProvider).filter((entry) => entry.type === 'action');
         expect(catalog.length).toBeGreaterThan(0);
         const prefix = randomUUID().slice(0, 8);
         const names = ['create', 'update'].map((suffix) => `test-${prefix}-${suffix}`);
@@ -289,9 +292,9 @@ describe('listFunctions with catalog entries', () => {
     });
 
     it('shadows catalog actions with deployed actions', async () => {
-        const { environment, integration } = await seedIntegration();
+        const { environment, integration } = await seedIntegration(legacyCatalogProvider);
         const definition = catalogAction();
-        const catalog = listCatalogEntries('github').filter((entry) => entry.type === 'action');
+        const catalog = listCatalogEntries(legacyCatalogProvider).filter((entry) => entry.type === 'action');
         await insertSyncConfig({ environmentId: environment.id, integration, name: definition.name, type: 'action' });
 
         const page = (
@@ -401,14 +404,14 @@ describe('listFunctions with catalog entries', () => {
     });
 
     it('attaches catalog action schemas', async () => {
-        const { environment } = await seedIntegration();
-        const catalog = listCatalogEntries('github').filter((entry) => entry.type === 'action');
+        const { environment } = await seedIntegration(legacyCatalogProvider);
+        const catalog = listCatalogEntries(legacyCatalogProvider).filter((entry) => entry.type === 'action');
         expect(catalog.length).toBeGreaterThan(0);
 
         const result = (
             await listFunctions({
                 environmentId: environment.id,
-                providerConfigKey: 'github',
+                providerConfigKey: legacyCatalogProvider,
                 type: 'action',
                 search: undefined,
                 limit: catalog.length,
@@ -426,9 +429,9 @@ describe('listFunctions with catalog entries', () => {
     });
 
     it('merges deployed and catalog actions', async () => {
-        const { environment, integration } = await seedIntegration();
+        const { environment, integration } = await seedIntegration(legacyCatalogProvider);
         const definition = catalogAction();
-        const names = listCatalogEntries('github')
+        const names = listCatalogEntries(legacyCatalogProvider)
             .filter((entry) => entry.type === 'action')
             .map(({ name }) => name)
             .sort();
@@ -436,17 +439,17 @@ describe('listFunctions with catalog entries', () => {
 
         const result = (await listActions({ environmentId: environment.id, providerConfigKey: integration.unique_key })).unwrap();
 
-        expect(result.provider).toBe('github');
+        expect(result.provider).toBe(legacyCatalogProvider);
         expect(result.actions.map(({ name, source, enabled }) => ({ name, source, enabled }))).toEqual(
             names.map((name) => ({ name, source: name === definition.name ? 'repo' : 'tools-catalog', enabled: true }))
         );
     });
 
     it('lists every action without capping the count', async () => {
-        const { environment, integration } = await seedIntegration();
+        const { environment, integration } = await seedIntegration(legacyCatalogProvider);
         const prefix = randomUUID().slice(0, 8);
         const names = Array.from({ length: 250 }, (_, i) => `test-${prefix}-${String(i).padStart(3, '0')}`);
-        const catalogNames = listCatalogEntries('github')
+        const catalogNames = listCatalogEntries(legacyCatalogProvider)
             .filter((entry) => entry.type === 'action')
             .map(({ name }) => name);
         await Promise.all(names.map((name) => insertSyncConfig({ environmentId: environment.id, integration, name, type: 'action' })));
@@ -463,12 +466,12 @@ describe('getFunction with catalog actions', () => {
     });
 
     it.each(['action', 'tool'] as const)('returns a catalog action when no deployed row exists with type=%s', async (type) => {
-        const { environment } = await seedIntegration();
+        const { environment } = await seedIntegration(legacyCatalogProvider);
         const definition = catalogAction();
 
         const result = await getFunction({
             environmentId: environment.id,
-            providerConfigKey: 'github',
+            providerConfigKey: legacyCatalogProvider,
             name: definition.name,
             type
         });
@@ -488,13 +491,13 @@ describe('getFunction with catalog actions', () => {
     });
 
     it.each(['action', 'tool'] as const)('returns the deployed row when the same catalog name exists with type=%s', async (type) => {
-        const { environment, integration } = await seedIntegration();
+        const { environment, integration } = await seedIntegration(legacyCatalogProvider);
         const definition = catalogAction();
         await insertSyncConfig({ environmentId: environment.id, integration, name: definition.name, type: 'action' });
 
         const result = await getFunction({
             environmentId: environment.id,
-            providerConfigKey: 'github',
+            providerConfigKey: legacyCatalogProvider,
             name: definition.name,
             type
         });
@@ -513,12 +516,12 @@ describe('getFunction with catalog actions', () => {
 
     it.each(['action', 'tool'] as const)('does not return a catalog action when tools-catalog is off with type=%s', async (type) => {
         mockHasCatalogTools.mockResolvedValue(false);
-        const { environment } = await seedIntegration();
+        const { environment } = await seedIntegration(legacyCatalogProvider);
         const definition = catalogAction();
 
         const result = await getFunction({
             environmentId: environment.id,
-            providerConfigKey: 'github',
+            providerConfigKey: legacyCatalogProvider,
             name: definition.name,
             type
         });
