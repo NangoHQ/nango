@@ -4,6 +4,48 @@ sidebarTitle: "Changelog"
 description: "Important developer & product updates, including deprecations & breaking changes."
 ---
 
+<Update label="IP allowlists for API keys" description="December 22, 2026">
+  You can now restrict Nango API keys to the IP addresses of your backend. A key is rejected when it is used from anywhere else with a 401-invalid key error, protecting you from API key leaks.
+
+  - Add IPv4 addresses or CIDR ranges under **Allowed IP addresses** when you create or edit an [Environment API key](/reference/backend/http-api/api-keys#environment-api-keys) in **Environment Settings**, or an [Account API key](/reference/backend/http-api/api-keys#account-api-keys).
+  - Set `allowed_ips` when you create or update an Environment API key through the API.
+  - A key with no entries keeps working from any address.
+
+  This does not apply to [Connect sessions](/guides/auth/setup#generate-session-token), which your users open from their own browsers.
+
+  Available on Growth and Enterprise plans. See [IP allowlist](/reference/backend/http-api/api-keys#ip-allowlist).
+
+  ![Allowed IP addresses field on the New API key form](/images/changelog/api-key-ip-allowlist.png)
+</Update>
+---
+
+<Update label="13,000 new agent tools" description="December 22, 2026">
+  Over 13,000 new agent tools and 2,000 sync templates landed in the [Catalog](https://app.nango.dev/dev/catalog) this week. The Catalog now has 37,000+ tools and syncs.
+
+  ![Catalog showing 1,819 APIs and 37,323 tools](/images/changelog/catalog-37k-tools.png)
+</Update>
+---
+
+<Update label="Discover MCP server tools before the user connects" description="December 18, 2026">
+  When an [agent session](/guides/agent-sessions) toolset includes an MCP server integration that has no connection yet, agent sessions now ask the server for its public tool list. If the server answers, as Google Calendar (MCP) and Gmail (MCP) do, your agent can search and pin those tools right away, and the toolset summary reports the integration with `connected: false` and `mcp_server: "available"`.
+
+  Running a tool still requires a connection. Once the user connects, the authenticated list replaces the public one. See [MCP server tools](/guides/agent-sessions/toolsets#mcp-server-tools).
+</Update>
+---
+
+<Update label="Connection MCP removal on January 15, 2027" description="December 17, 2026">
+  Connection MCP server was deprecated on December 14, 2026, as [announced in October](/updates/changelog#connection-mcp-deprecation). Accounts still using it keep access until January 15, 2027, when it is disabled for everyone.
+
+  Move your agents to [agent sessions](/guides/agent-sessions) with the [migration guide](/guides/platform/migrations/migrate-from-connection-mcp).
+</Update>
+---
+
+<Update label="Small improvements" description="December 17, 2026">
+  - **Jira webhooks for Atlassian service accounts:** Nango can now receive and verify Jira admin webhooks on `atlassian-service-account-oauth2` connections. Each connection gets its own webhook URL and secret. See [webhooks](/api-integrations/atlassian-service-account-oauth2/webhooks).
+  - **Encrypted private keys for Snowflake JWT:** `snowflake-jwt` connections accept passphrase-protected private keys. Enter the passphrase in the new **Private Key Passphrase** field. See [Snowflake (JWT)](/api-integrations/snowflake-jwt/connect).
+</Update>
+---
+
 <Update label="New Metrics page" description="December 16, 2026">
   The Metrics page has been redesigned to show only the features you use. Each one gets a card with a daily chart of the last 14 days, broken down by status. You can now:
   - Click a card to open its detail page
