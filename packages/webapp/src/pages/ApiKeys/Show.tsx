@@ -24,7 +24,7 @@ import {
     Input
 } from '@nangohq/design-system';
 
-import { AllowedIpsInput, allowedIpsLabel, useAllowedIps, useApiKeyIpAllowlistAvailable } from '@/components/patterns/AllowedIpsInput';
+import { AllowedIpsInput, allowedIpsLabel, useAllowedIps, useApiKeyIpAllowlistAvailability } from '@/components/patterns/AllowedIpsInput';
 import { DestructiveActionModal } from '@/components/patterns/DestructiveActionModal';
 import { AlertButtonLink } from '@/components/ui/AlertButtonLink';
 import { EmptyCard } from '@/components/ui/EmptyCard';
@@ -190,7 +190,7 @@ export const AccountApiKeysShow: React.FC = () => {
     const canListAccountKeys = can('account:api_keys:list');
     const canDeleteAccountKeys = can('account:api_keys:delete');
     const { data, isLoading, isError, refetch } = useAccountApiKeys(Boolean(user) && canListAccountKeys);
-    const ipAllowlistAvailable = useApiKeyIpAllowlistAvailable();
+    const ipAllowlistAvailability = useApiKeyIpAllowlistAvailability();
     const { mutateAsync: deleteAccountApiKey, isPending: isDeleting } = useDeleteAccountApiKey();
     const { toast } = useToast();
 
@@ -304,9 +304,9 @@ export const AccountApiKeysShow: React.FC = () => {
                                     <TableCell>
                                         <span
                                             className="text-body-small-regular text-text-secondary"
-                                            title={allowedIpsLabel(apiKey.allowed_ips, ipAllowlistAvailable).title}
+                                            title={allowedIpsLabel(apiKey.allowed_ips, ipAllowlistAvailability).title}
                                         >
-                                            {allowedIpsLabel(apiKey.allowed_ips, ipAllowlistAvailable).label}
+                                            {allowedIpsLabel(apiKey.allowed_ips, ipAllowlistAvailability).label}
                                         </span>
                                     </TableCell>
                                     <TableCell>

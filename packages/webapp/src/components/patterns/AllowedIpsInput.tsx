@@ -6,6 +6,8 @@ import { Button, Field, FieldDescription, FieldError, IconButton, Input } from '
 import { useMeta } from '@/hooks/useMeta';
 import { PermissionGate } from './PermissionGate';
 
+import type { ApiKeyIpAllowlistAvailability } from '@nangohq/types';
+
 const UNAVAILABLE = "IP allowlists aren't available on your plan. Upgrade to restrict an API key to your IP addresses.";
 
 const MAX_ENTRIES = 100;
@@ -14,15 +16,15 @@ const isValidEntry = (entry: string) => entrySchema.safeParse(entry).success;
 
 const NOT_APPLIED = "These addresses aren't applied on your plan, so the key can be used from anywhere.";
 
-export function useApiKeyIpAllowlistAvailable(): boolean {
+export function useApiKeyIpAllowlistAvailability(): ApiKeyIpAllowlistAvailability | undefined {
     const { data: meta } = useMeta();
-    return meta?.data.apiKeyIpAllowlist === 'enabled';
+    return meta?.data.apiKeyIpAllowlist;
 }
 
-export function allowedIpsLabel(allowedIps: string[], available: boolean): { label: string; title: string } {
+export function allowedIpsLabel(allowedIps: string[], availability: ApiKeyIpAllowlistAvailability | undefined): { label: string; title: string } {
     if (allowedIps.length === 0) return { label: 'Anywhere', title: '' };
     const addresses = allowedIps.join(', ');
-    if (!available) return { label: 'Anywhere (allowlist not applied)', title: `${NOT_APPLIED} ${addresses}` };
+    if (availability === 'not_available') return { label: 'Anywhere (allowlist not applied)', title: `${NOT_APPLIED} ${addresses}` };
     return { label: allowedIps.length === 1 ? '1 IP address' : `${allowedIps.length} IP addresses`, title: addresses };
 }
 
@@ -31,10 +33,12 @@ interface AllowedIps {
     changed: boolean;
     error: string | null;
     available: boolean;
+    notApplied: boolean;
 }
 
 export function useAllowedIps(rows: string[], saved: string[] = []): AllowedIps {
-    const available = useApiKeyIpAllowlistAvailable();
+    const availability = useApiKeyIpAllowlistAvailability();
+    const available = availability === 'enabled';
     const entries = rows.map((row) => row.trim()).filter(Boolean);
     const changed = entries.join(',') !== saved.join(',');
 
@@ -47,7 +51,7 @@ export function useAllowedIps(rows: string[], saved: string[] = []): AllowedIps 
         error = "IP allowlists aren't available on your plan. You can only remove addresses.";
     }
 
-    return { entries, changed, error, available };
+    return { entries, changed, error, available, notApplied: availability === 'not_available' && entries.length > 0 };
 }
 
 export const AllowedIpsInput: React.FC<{
@@ -56,7 +60,7 @@ export const AllowedIpsInput: React.FC<{
     onChange: (rows: string[]) => void;
     allowedIps: AllowedIps;
     disabled?: boolean;
-}> = ({ id, rows, onChange, allowedIps: { entries, error, available }, disabled = false }) => {
+}> = ({ id, rows, onChange, allowedIps: { error, available, notApplied }, disabled = false }) => {
     return (
         <Field data-invalid={!!error}>
             <div className="flex w-full flex-col gap-2">
@@ -108,7 +112,7 @@ export const AllowedIpsInput: React.FC<{
                     </PermissionGate>
                 </div>
             </div>
-            {!available && !error && entries.length > 0 && <FieldDescription>{NOT_APPLIED}</FieldDescription>}
+            {notApplied && !error && <FieldDescription>{NOT_APPLIED}</FieldDescription>}
             {error && <FieldError>{error}</FieldError>}
         </Field>
     );

@@ -20,7 +20,7 @@ import {
     SecretInput
 } from '@nangohq/design-system';
 
-import { AllowedIpsInput, allowedIpsLabel, useAllowedIps, useApiKeyIpAllowlistAvailable } from '@/components/patterns/AllowedIpsInput';
+import { AllowedIpsInput, allowedIpsLabel, useAllowedIps, useApiKeyIpAllowlistAvailability } from '@/components/patterns/AllowedIpsInput';
 import { CopyInput } from '@/components/patterns/CopyInput';
 import { DestructiveActionModal } from '@/components/patterns/DestructiveActionModal';
 import { PERMISSION_DENIED_REASON } from '@/components/patterns/PermissionGate';
@@ -432,7 +432,7 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
     const env = useStore((state) => state.env);
     const navigate = useNavigate();
     const { data, isLoading } = useApiKeys(env);
-    const ipAllowlistAvailable = useApiKeyIpAllowlistAvailable();
+    const ipAllowlistAvailability = useApiKeyIpAllowlistAvailability();
     const { data: envData } = useEnvironment(env);
     const [createdKey, setCreatedKey] = useState<ApiKeyListItem | null>(null);
 
@@ -571,9 +571,9 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
                                     <ListCell>
                                         <span className="type-text-regular-xs text-text-secondary">{accessLabel(renameLegacyScopes(key.scopes))}</span>
                                     </ListCell>
-                                    <ListCell title={allowedIpsLabel(key.allowed_ips, ipAllowlistAvailable).title}>
+                                    <ListCell title={allowedIpsLabel(key.allowed_ips, ipAllowlistAvailability).title}>
                                         <span className="type-text-regular-xs text-text-secondary">
-                                            {allowedIpsLabel(key.allowed_ips, ipAllowlistAvailable).label}
+                                            {allowedIpsLabel(key.allowed_ips, ipAllowlistAvailability).label}
                                         </span>
                                     </ListCell>
                                     <ListCell title={formatFullDate(key.created_at)}>
