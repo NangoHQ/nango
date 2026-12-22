@@ -33,6 +33,7 @@ export const freePlan: PlanDefinition = {
         can_override_docs_connect_url: false,
         can_customize_connect_ui_theme: false,
         can_disable_connect_ui_watermark: false,
+        can_use_custom_code: false,
         has_overdue_invoices_banner: true,
         sync_function_runtime: 'lambda',
         action_function_runtime: 'lambda',
@@ -79,6 +80,7 @@ export const starterV1Plan: PlanDefinition = {
         can_override_docs_connect_url: false,
         can_customize_connect_ui_theme: false,
         can_disable_connect_ui_watermark: false,
+        can_use_custom_code: true,
         has_overdue_invoices_banner: true,
         lambda_tenant_isolation: true
     }
@@ -121,6 +123,7 @@ export const growthV1Plan: PlanDefinition = {
         can_override_docs_connect_url: true,
         can_customize_connect_ui_theme: true,
         can_disable_connect_ui_watermark: true,
+        can_use_custom_code: true,
         has_overdue_invoices_banner: true,
         lambda_tenant_isolation: true
     }
@@ -212,6 +215,7 @@ export const enterprisePlan: PlanDefinition = {
         can_override_docs_connect_url: true,
         can_customize_connect_ui_theme: true,
         can_disable_connect_ui_watermark: true,
+        can_use_custom_code: true,
         has_overdue_invoices_banner: false,
         lambda_tenant_isolation: true
     }
@@ -293,6 +297,7 @@ export const starterLegacyPlan: PlanDefinition = {
         can_override_docs_connect_url: false,
         can_customize_connect_ui_theme: false,
         can_disable_connect_ui_watermark: false,
+        can_use_custom_code: true,
         has_overdue_invoices_banner: true,
         lambda_tenant_isolation: true
     }
@@ -333,6 +338,7 @@ export const scaleLegacyPlan: PlanDefinition = {
         can_override_docs_connect_url: false,
         can_customize_connect_ui_theme: false,
         can_disable_connect_ui_watermark: false,
+        can_use_custom_code: true,
         has_overdue_invoices_banner: true,
         lambda_tenant_isolation: true
     }
@@ -374,6 +380,7 @@ export const growthLegacyPlan: PlanDefinition = {
         can_override_docs_connect_url: false,
         can_customize_connect_ui_theme: true,
         can_disable_connect_ui_watermark: true,
+        can_use_custom_code: true,
         has_overdue_invoices_banner: true,
         lambda_tenant_isolation: true
     }

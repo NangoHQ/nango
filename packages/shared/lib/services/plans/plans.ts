@@ -315,7 +315,8 @@ export function mergeFlags({ currentPlan, newPlanDefinition }: { currentPlan: DB
 function mergePlanFlags({ currentPlan, newPlanDefinition }: { currentPlan: DBPlan; newPlanDefinition: PlanDefinition }): PlanDefinition['flags'] {
     // Downgrades always use new plan defaults and reset any overrides
     if (isPotentialDowngrade({ from: currentPlan.name, to: newPlanDefinition.code })) {
-        return newPlanDefinition.flags;
+        // Except custom code: its deployed functions keep running on the lower plan, so the account must still be able to update them.
+        return { ...newPlanDefinition.flags, can_use_custom_code: currentPlan.can_use_custom_code || Boolean(newPlanDefinition.flags.can_use_custom_code) };
     }
 
     const overrides: Partial<PlanDefinition['flags']> = {};
@@ -367,6 +368,7 @@ function mergePlanFlags({ currentPlan, newPlanDefinition }: { currentPlan: DBPla
             case 'can_disable_connect_ui_watermark':
             case 'can_override_docs_connect_url':
             case 'can_customize_connect_ui_theme':
+            case 'can_use_custom_code':
             case 'export_runner_telemetry': {
                 overrides[key] = currentPlan[key] ? true : newPlanDefinition.flags[key];
                 break;
