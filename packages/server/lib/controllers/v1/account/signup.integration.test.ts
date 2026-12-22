@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import db from '@nangohq/database';
-import { inviteEmail, productTracking, seeders, userService } from '@nangohq/shared';
+import { getPlan, inviteEmail, productTracking, seeders, userService } from '@nangohq/shared';
 import { nanoid } from '@nangohq/utils';
 
 import { envs } from '../../../env.js';
@@ -90,6 +90,17 @@ describe('POST /api/v1/account/signup', () => {
         const user = await userService.getUserByEmail(email);
         await vi.waitFor(() => expect(identifyAccountGroup).toHaveBeenCalledWith(user!.account_id, { is_internal: isInternal }));
         identifyAccountGroup.mockRestore();
+    });
+
+    it('creates accounts without custom code access', async () => {
+        const email = `${nanoid()}@example.com`;
+
+        const res = await api.fetch(route, { method: 'POST', body: { email, name: 'Foobar', password: 'aZ1-foobar!!' } });
+        expect(res.res.status).toBe(200);
+
+        const user = await userService.getUserByEmail(email);
+        const plan = (await getPlan(db.knex, { accountId: user!.account_id })).unwrap();
+        expect(plan).toMatchObject({ name: 'free', can_use_custom_code: false });
     });
 
     it('tracks a new account and user', async () => {
