@@ -8160,6 +8160,24 @@ NANGO_DASHBOARD_USERNAME=<PICK-A-USERNAME>
 NANGO_DASHBOARD_PASSWORD=<PICK-A-PASSWORD>
 ```
 
+#### Client IP behind a load balancer
+
+Nango uses the client's IP address for rate limits on unauthenticated requests and for audit logs. It reads the address from the `X-Forwarded-For` header, counting from the end, so it needs to know how many addresses your load balancers and reverse proxies add. Set the number on the server:
+
+```bash
+NANGO_SERVER_TRUSTED_PROXY_COUNT=1
+```
+
+| Setup | Value |
+| --- | --- |
+| One proxy that adds the client's address, such as an AWS Application Load Balancer | `1` (default) |
+| A Google Cloud external Application Load Balancer, which adds the client's address and its own | `2` |
+| No proxy in front of the server | `0` |
+
+<Warning>
+  Don't set a number higher than the addresses your proxies add. Clients could then choose the IP address Nango records.
+</Warning>
+
 #### Internal mTLS
 
 If you terminate mutual TLS between Nango services at a load balancer or service mesh, Nango can present a client certificate on its service-to-service calls (server to orchestrator, jobs to orchestrator, jobs to runner, runner to jobs, runner to persist, runner to server).
