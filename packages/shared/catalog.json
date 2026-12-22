@@ -4117,12 +4117,12 @@
         },
         "slack": {
             "file": "catalog/slack.json",
-            "sha256": "e38b648a1be1aba8e902ca69b28fb8a407a32507ca59e91e44908694ef27f83f",
+            "sha256": "de18a7bf74dba3eb3b5916016cd94eac86a3db21d72942c0bcca464e91c71147",
             "counts": {
                 "actions": 0,
                 "syncs": 15,
-                "functions": 79,
-                "tools": 79
+                "functions": 81,
+                "tools": 81
             }
         },
         "slack-app-configuration": {

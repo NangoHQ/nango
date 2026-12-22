@@ -11338,6 +11338,342 @@
         },
         {
             "type": "tool",
+            "name": "search-files",
+            "integrationId": "slack",
+            "description": "Search file metadata visible to the connected user through Slack's legacy query search, one page per call.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_slack_searchfiles",
+            "output_schema_ref": "#/definitions/FunctionOutput_slack_searchfiles",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_slack_searchfiles": {
+                        "type": "object",
+                        "properties": {
+                            "limit": {
+                                "default": 20,
+                                "description": "Maximum file matches in this page.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 100
+                            },
+                            "query": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Slack file search expression as ordinary text."
+                            },
+                            "cursor": {
+                                "description": "Opaque next-page token for unchanged search options.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "sortBy": {
+                                "default": "score",
+                                "description": "Relevance or timestamp ordering.",
+                                "type": "string",
+                                "enum": [
+                                    "score",
+                                    "timestamp"
+                                ]
+                            },
+                            "workspaceId": {
+                                "description": "Workspace context for an organization connection; required in that context, ignored for workspace connections.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "sortDirection": {
+                                "default": "desc",
+                                "description": "Sort direction.",
+                                "type": "string",
+                                "enum": [
+                                    "asc",
+                                    "desc"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "query"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Slack file query and optional page, workspace, and ordering controls."
+                    },
+                    "FunctionOutput_slack_searchfiles": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "description": "Native file ID.",
+                                            "type": "string"
+                                        },
+                                        "name": {
+                                            "description": "Filename as returned by Slack.",
+                                            "type": "string"
+                                        },
+                                        "title": {
+                                            "description": "Displayed file title.",
+                                            "type": "string"
+                                        },
+                                        "userId": {
+                                            "description": "File creator user ID.",
+                                            "type": "string"
+                                        },
+                                        "fileType": {
+                                            "description": "Slack file type code.",
+                                            "type": "string"
+                                        },
+                                        "mimeType": {
+                                            "description": "File MIME type.",
+                                            "type": "string"
+                                        },
+                                        "createdAt": {
+                                            "description": "File creation instant normalized to UTC.",
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        },
+                                        "permalink": {
+                                            "description": "Slack browser link to the file.",
+                                            "type": "string"
+                                        },
+                                        "sizeBytes": {
+                                            "description": "Exact file size in bytes as a decimal string.",
+                                            "type": "string",
+                                            "pattern": "^[0-9]+$"
+                                        },
+                                        "privateUrl": {
+                                            "description": "Private file URL requiring Slack authorization; not a public download link.",
+                                            "type": "string"
+                                        },
+                                        "privateDownloadUrl": {
+                                            "description": "Private download URL when supplied; requires authorization.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "File metadata visible to the connected user, without file contents."
+                                },
+                                "description": "One page of matching file metadata."
+                            },
+                            "nextCursor": {
+                                "description": "Opaque next-page token, omitted at provider end or the 100-page legacy ceiling.",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "One page of Slack file metadata and an optional continuation token."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use Slack query syntax. Search is affected by the connected user's Slack UI filters. Pass nextCursor back with identical query, workspace, limit and ordering. File links do not make private files public. This legacy tool is not for use in an RTS integration; it does not download file bytes.",
+                "required_scopes": {
+                    "all": [
+                        "search:read"
+                    ]
+                }
+            },
+            "filePath": "./slack/tools/search-files.ts",
+            "version": "7b17201067dfa70a867fb85d4bc56d790414ee400ea179c153cf682a8e78dd52",
+            "location": {
+                "js": "templates-zero/slack/tools/search-files/7b17201067dfa70a867fb85d4bc56d790414ee400ea179c153cf682a8e78dd52.cjs",
+                "ts": "templates-zero/slack/tools/search-files/7b17201067dfa70a867fb85d4bc56d790414ee400ea179c153cf682a8e78dd52.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "search-messages",
+            "integrationId": "slack",
+            "description": "Search messages visible to the connected user using Slack's legacy query search, returning one page of matches.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_slack_searchmessages",
+            "output_schema_ref": "#/definitions/FunctionOutput_slack_searchmessages",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_slack_searchmessages": {
+                        "type": "object",
+                        "properties": {
+                            "limit": {
+                                "description": "Maximum matches in this page.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 100
+                            },
+                            "query": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Slack search expression, sent as ordinary Unicode text."
+                            },
+                            "cursor": {
+                                "description": "Opaque continuation for exactly the same query and options; omit initially.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "sortBy": {
+                                "description": "Rank by relevance or message timestamp.",
+                                "type": "string",
+                                "enum": [
+                                    "score",
+                                    "timestamp"
+                                ]
+                            },
+                            "workspaceId": {
+                                "description": "Workspace to search for an organization-level connection; required for that connection context and ignored for workspace connections.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "sortDirection": {
+                                "description": "Ascending or descending sort order.",
+                                "type": "string",
+                                "enum": [
+                                    "asc",
+                                    "desc"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "query"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A legacy Slack message search and optional continuation, workspace and sorting options."
+                    },
+                    "FunctionOutput_slack_searchmessages": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "text": {
+                                            "description": "Message text with Slack formatting preserved, without search highlight markers.",
+                                            "type": "string"
+                                        },
+                                        "type": {
+                                            "description": "Slack match/message type.",
+                                            "type": "string"
+                                        },
+                                        "userId": {
+                                            "description": "Author user ID; can be an empty string for non-user messages.",
+                                            "type": "string"
+                                        },
+                                        "username": {
+                                            "description": "Search-provided author display name.",
+                                            "type": "string"
+                                        },
+                                        "channelId": {
+                                            "description": "Channel containing the message.",
+                                            "type": "string"
+                                        },
+                                        "messageTs": {
+                                            "description": "Opaque Slack message identifier, retained exactly rather than converted to a number.",
+                                            "type": "string"
+                                        },
+                                        "permalink": {
+                                            "description": "Browser link to the message.",
+                                            "type": "string"
+                                        },
+                                        "channelName": {
+                                            "description": "Channel name at search time.",
+                                            "type": "string"
+                                        },
+                                        "workspaceId": {
+                                            "description": "Workspace containing the match.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "A matching message with available search-provided details."
+                                },
+                                "description": "One page of matching messages in provider order."
+                            },
+                            "nextCursor": {
+                                "description": "Opaque next page token, omitted at the documented page end or the 100-page legacy ceiling.",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "One page of Slack message matches and an optional scoped continuation."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use Slack query syntax, including channel/user/date modifiers when needed. Results reflect the user's Slack UI search filters and may collapse nearby matches. Pass nextCursor back with the same query, workspace, limit and sort. This is legacy search; do not use it in an RTS integration, whose guidelines prohibit legacy search endpoints.",
+                "required_scopes": {
+                    "all": [
+                        "search:read"
+                    ]
+                }
+            },
+            "filePath": "./slack/tools/search-messages.ts",
+            "version": "16886aa126e4d60fcd58b71ab9e2dfc6937bb3b8e24a0b5a7bac4dc8f2ae6db3",
+            "location": {
+                "js": "templates-zero/slack/tools/search-messages/16886aa126e4d60fcd58b71ab9e2dfc6937bb3b8e24a0b5a7bac4dc8f2ae6db3.cjs",
+                "ts": "templates-zero/slack/tools/search-messages/16886aa126e4d60fcd58b71ab9e2dfc6937bb3b8e24a0b5a7bac4dc8f2ae6db3.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "send-ephemeral-message",
             "integrationId": "slack",
             "description": "Send temporary channel-context text or blocks visible only to one specified user.",
