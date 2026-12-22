@@ -12,7 +12,7 @@ export default mergeConfig(
         // which kills whichever test file is importing at that moment. Not fixable by a
         // plugin/Vite version bump: this is the maintainer-endorsed workaround for a known,
         // by-design scanner gap (https://github.com/vitejs/vite/issues/19343).
-        optimizeDeps: { include: ['react/jsx-runtime'] },
+        optimizeDeps: { include: ['react/jsx-runtime', 'react-dom/client'] },
         test: {
             include: ['src/**/*.test.tsx'],
             setupFiles: ['./src/test/setup.ts'],

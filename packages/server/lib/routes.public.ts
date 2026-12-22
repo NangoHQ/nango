@@ -33,6 +33,8 @@ import { postCliTelemetry } from './controllers/cli/postTelemetry.js';
 import { getClientMetadata } from './controllers/clientMetadata/environmentUuid/getClientMetadata.js';
 import configController from './controllers/config.controller.js';
 import { deleteConnectSession } from './controllers/connect/deleteSession.js';
+// GET /providers/:provider shares the GET /connect/providers/:provider handler.
+import { getConnectProvider, getConnectProvider as getPublicProvider } from './controllers/connect/getProvider.js';
 import { getConnectSession } from './controllers/connect/getSession.js';
 import { postConnectSessionsReconnect } from './controllers/connect/postReconnect.js';
 import { postConnectSessions } from './controllers/connect/postSessions.js';
@@ -87,7 +89,6 @@ import { getPublicIntegration } from './controllers/integrations/uniqueKey/getIn
 import { patchPublicIntegration } from './controllers/integrations/uniqueKey/patchIntegration.js';
 import { getConnectionToolsMcp, postConnectionToolsMcp, requireConnectionMcp } from './controllers/mcp/connectionTools.js';
 import oauthController from './controllers/oauth.controller.js';
-import { getPublicProvider } from './controllers/providers/getProvider.js';
 import { getPublicProviders } from './controllers/providers/getProviders.js';
 import { getPublicProviderTemplateCode } from './controllers/providers/provider/templates/getCode.js';
 import { getPublicProviderTemplates } from './controllers/providers/provider/templates/getTemplates.js';
@@ -110,6 +111,7 @@ import { postWebhook } from './controllers/webhook/environmentUuid/postWebhook.j
 import { envs } from './env.js';
 import { acceptLanguageMiddleware } from './middleware/accept-language.middleware.js';
 import authMiddleware from './middleware/access.middleware.js';
+import { rejectSuspendedAccount } from './middleware/account-suspension.middleware.js';
 import { agentSignupEnabled, agentSignupRateLimit } from './middleware/agentSignup.middleware.js';
 import {
     auditConnectionCreated,
@@ -161,18 +163,35 @@ import { isBinaryContentType } from './utils/utils.js';
 import type { RequestLocals } from './utils/express.js';
 import type { Request, RequestHandler } from 'express';
 
-const connectSessionAuth: RequestHandler[] = [authMiddleware.connectSessionAuth.bind(authMiddleware), rateLimiterMiddleware, egressMeterMiddleware];
-const agentSessionAuth: RequestHandler[] = [authMiddleware.agentSessionAuth.bind(authMiddleware), rateLimiterMiddleware, egressMeterMiddleware];
-const connectSessionAuthBody: RequestHandler[] = [authMiddleware.connectSessionAuthBody.bind(authMiddleware), rateLimiterMiddleware, egressMeterMiddleware];
+const connectSessionAuth: RequestHandler[] = [
+    authMiddleware.connectSessionAuth.bind(authMiddleware),
+    rateLimiterMiddleware,
+    rejectSuspendedAccount,
+    egressMeterMiddleware
+];
+const agentSessionAuth: RequestHandler[] = [
+    authMiddleware.agentSessionAuth.bind(authMiddleware),
+    rateLimiterMiddleware,
+    rejectSuspendedAccount,
+    egressMeterMiddleware
+];
+const connectSessionAuthBody: RequestHandler[] = [
+    authMiddleware.connectSessionAuthBody.bind(authMiddleware),
+    rateLimiterMiddleware,
+    rejectSuspendedAccount,
+    egressMeterMiddleware
+];
 const connectSessionOrApiAuth: RequestHandler[] = [
     authMiddleware.connectSessionOrSecretKeyAuth.bind(authMiddleware),
     rateLimiterMiddleware,
+    rejectSuspendedAccount,
     egressMeterMiddleware
 ];
 const connectSessionOrEnvAuth: RequestHandler[] = [...connectSessionOrApiAuth, resolveEnvironment];
 const connectSessionOrPublicAuth: RequestHandler[] = [
     authMiddleware.connectSessionOrPublicKeyAuth.bind(authMiddleware),
     rateLimiterMiddleware,
+    rejectSuspendedAccount,
     egressMeterMiddleware
 ];
 
@@ -592,6 +611,7 @@ publicAPI.route('/connect/sessions').post(envAuth, can('environment:connect_sess
 publicAPI.route('/connect/sessions/reconnect').post(envAuth, can('environment:connect_sessions:write'), postConnectSessionsReconnect);
 publicAPI.route('/connect/session').get(connectSessionAuth, getConnectSession);
 publicAPI.route('/connect/session').delete(connectSessionAuth, deleteConnectSession);
+publicAPI.route('/connect/providers/:provider').get(connectSessionAuth, acceptLanguageMiddleware, getConnectProvider);
 publicAPI.route('/connect/telemetry').post(connectSessionAuthBody, postConnectTelemetry);
 
 // Agent sessions

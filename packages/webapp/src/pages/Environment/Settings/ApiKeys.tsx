@@ -53,7 +53,7 @@ function formatShortDate(dateStr: string): string {
 }
 
 const ListHead: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-    <TableHead className="h-7 px-3 type-label-xs font-normal uppercase text-text-muted">{children}</TableHead>
+    <TableHead className="h-7 px-3 type-label-caps text-text-muted">{children}</TableHead>
 );
 
 const ListCell: React.FC<{ title?: string; rowLinkLabel?: string; children: React.ReactNode }> = ({ title, rowLinkLabel, children }) => (

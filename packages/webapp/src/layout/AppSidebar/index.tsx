@@ -92,7 +92,7 @@ export const AppSidebar: React.FC = () => {
                 <SidebarMenu>
                     {items.map((item) => (
                         <SidebarMenuItem key={item.title}>
-                            <SidebarMenuButton asChild isActive={isActive(item.url, item.exact)}>
+                            <SidebarMenuButton asChild isActive={isActive(item.url, item.exact) || (item.title === 'Metrics' && isActive(`/${env}/metrics`))}>
                                 <Link to={item.url}>
                                     <item.icon />
                                     <span>{item.title}</span>

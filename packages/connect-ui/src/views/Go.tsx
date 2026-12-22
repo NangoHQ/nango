@@ -246,7 +246,7 @@ export const Go: React.FC = () => {
 
     if (!provider || !integration) {
         // typescript pleasing or if we enter the URL directly
-        return <Navigate to="/" />;
+        return <Navigate search to="/" />;
     }
 
     if (result) {

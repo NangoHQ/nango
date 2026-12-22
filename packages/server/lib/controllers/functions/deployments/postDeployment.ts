@@ -127,6 +127,7 @@ function sendDeployTemplateError(res: DeploymentResponse, error: DeployTemplateS
             }
             res.status(500).send({ error: { code: 'server_error', message: error.message } });
             return;
+        case 'template_files_unavailable':
         case 'template_deployment_failed':
             if (error.cause) {
                 report(error.cause);
