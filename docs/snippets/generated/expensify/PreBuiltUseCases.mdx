@@ -1,13 +1,33 @@
-### Users
-
-| Function name | Description | Type |
-| - | - | - |
-| `users` | Fetches a list of users from Expensify. | [Sync](/guides/syncs/sync-functions) |
-
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-user` | Create a user in the account | [Tool](/guides/tools/customize-tools) |
-| `disable-user` | Disables a user in Expensify | [Tool](/guides/tools/customize-tools) |
-| `list-policies` | Action to fetch a list of policies with some relevant information about them | [Tool](/guides/tools/customize-tools) |
+| `sync-domain-cards` | Replicate card assignments and import diagnostics for a configured domain. | [Sync](/guides/syncs/sync-functions) |
+| `sync-expenses` | Make expenses on accessible reports available as replicated records, keeping original, modified, and report-currency values distinct. | [Sync](/guides/syncs/sync-functions) |
+| `sync-policies` | Make the connection account's accessible policy summaries available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reports` | Make accessible expense-report summaries available as replicated records, preserving provider status distinctions and exact cent totals. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-expenses` | Create up to 50 expenses in one employee account using the native transaction-list job. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-policies` | Retrieve selected detail sections for up to 50 known policies in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-mark-reports-reimbursed` | Record approved reports as reimbursed using up to 100 explicit IDs or a bounded date selection; no funds are transferred. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-policy-members` | Remove up to 50 employee-policy memberships through a native advanced-employee feed. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-policies` | Apply the same category or report-field changes to up to 20 policies in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-tag-approvers` | Assign or clear approvers for up to 100 existing single-level tags on one policy. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-policy-members` | Provision or update up to 50 employees with policy memberships, approval routing, domain groups, and role defaults using the advanced employee updater. | [Tool](/guides/tools/customize-tools) |
+| `create-expense` | Create one expense for an employee, optionally attached to a report and assigned tax, category, and tag values. | [Tool](/guides/tools/customize-tools) |
+| `create-expense-rule` | Create an expense rule assigning a tag and/or default billable behavior to an employee on a policy. | [Tool](/guides/tools/customize-tools) |
+| `create-policy` | Create a named policy on the team or corporate plan. | [Tool](/guides/tools/customize-tools) |
+| `create-report` | Create a report with transactions in a specified employee account and policy. Requires enabled domain functionality and domain/policy administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `download-generated-file` | Download the exact bytes of a report-export or reconciliation file, up to 1,400,000 bytes. | [Tool](/guides/tools/customize-tools) |
+| `export-card-transactions` | Generate a reconciliation file containing all or unreported card expenses for a domain and optional card feed. | [Tool](/guides/tools/customize-tools) |
+| `export-reports` | Start a customizable report export and obtain its generated filename. Optionally label exported reports and email links when the export finishes. | [Tool](/guides/tools/customize-tools) |
+| `get-policy` | Get policy categories, report fields, tags, tax definitions, and employee memberships for one known policy. | [Tool](/guides/tools/customize-tools) |
+| `get-report` | Retrieve a known report as structured data through an internally formatted export and download. | [Tool](/guides/tools/customize-tools) |
+| `list-domain-cards` | List cards assigned at a domain level, including masked numbers and import diagnostics. | [Tool](/guides/tools/customize-tools) |
+| `list-policies` | List accessible policy summaries, optionally restricted to administrator memberships or another authorized user. | [Tool](/guides/tools/customize-tools) |
+| `list-reports` | Retrieve one bounded, date-filtered collection of report summaries using an internal JSON export. | [Tool](/guides/tools/customize-tools) |
+| `mark-report-reimbursed` | Record an already approved report as reimbursed, optionally naming its external payment source. This does not initiate a payment. | [Tool](/guides/tools/customize-tools) |
+| `remove-policy-member` | Remove an employee from one policy using the advanced employee updater's termination flag, without claiming account deletion. | [Tool](/guides/tools/customize-tools) |
+| `update-expense-rule` | Modify the supplied action keys on one existing policy-member expense rule. | [Tool](/guides/tools/customize-tools) |
+| `update-policy` | Update categories, report fields, and independent or dependent tag structures on one policy, with explicit merge or replacement semantics. | [Tool](/guides/tools/customize-tools) |
+| `update-tag-approver` | Assign or clear the approver for one existing single-level policy tag. | [Tool](/guides/tools/customize-tools) |
+| `upsert-policy-member` | Provision or update an employee on a policy using a stable external employee ID, with optional approval routing, additional memberships, and domain-group assignment. | [Tool](/guides/tools/customize-tools) |

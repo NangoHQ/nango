@@ -2,64 +2,59 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `clone-scenario` | Duplicate a scenario into the same or a different team. | [Tool](/guides/tools/customize-tools) |
-| `create-data-store-record` | Create a new record in a data store. | [Tool](/guides/tools/customize-tools) |
-| `create-data-store` | Create a new data store | [Tool](/guides/tools/customize-tools) |
-| `create-data-structure` | Create a new data structure (schema) that data stores or scenarios can use. | [Tool](/guides/tools/customize-tools) |
-| `create-hook` | Create a new custom webhook. | [Tool](/guides/tools/customize-tools) |
-| `create-scenario` | Create a new scenario from a blueprint. | [Tool](/guides/tools/customize-tools) |
-| `create-team` | Create a new team within an organization. | [Tool](/guides/tools/customize-tools) |
-| `delete-data-store-records` | Delete one or more records from a data store. | [Tool](/guides/tools/customize-tools) |
-| `delete-data-store` | Delete one or more data stores from a team. | [Tool](/guides/tools/customize-tools) |
-| `delete-hook` | Delete a webhook. | [Tool](/guides/tools/customize-tools) |
-| `delete-incomplete-executions` | Delete one or more incomplete executions for a scenario. | [Tool](/guides/tools/customize-tools) |
-| `delete-scenario` | Delete a scenario. | [Tool](/guides/tools/customize-tools) |
-| `disable-hook` | Disable a hook so it stops accepting incoming data. | [Tool](/guides/tools/customize-tools) |
-| `enable-hook` | Enable a disabled hook to start accepting incoming data | [Tool](/guides/tools/customize-tools) |
-| `get-connection` | Retrieve details of a single connection | [Tool](/guides/tools/customize-tools) |
-| `get-data-store` | Retrieve details of a single data store. | [Tool](/guides/tools/customize-tools) |
-| `get-data-structure` | Retrieve details of a single data structure. | [Tool](/guides/tools/customize-tools) |
-| `get-hook-incoming` | Retrieve the full payload of a single queued webhook item. | [Tool](/guides/tools/customize-tools) |
-| `get-hook` | Retrieve details of a single hook. | [Tool](/guides/tools/customize-tools) |
-| `get-organization` | Retrieve details of a single organization. | [Tool](/guides/tools/customize-tools) |
-| `get-scenario-blueprint` | Retrieve the current blueprint (flow definition) of a scenario. | [Tool](/guides/tools/customize-tools) |
-| `get-scenario-execution` | Retrieve the status and result of a single scenario execution. | [Tool](/guides/tools/customize-tools) |
-| `get-scenario-log` | Retrieve a single execution log entry for a scenario. | [Tool](/guides/tools/customize-tools) |
-| `get-scenario-usage` | Retrieve operations and data-transfer usage for a scenario. | [Tool](/guides/tools/customize-tools) |
-| `get-scenario` | Retrieve all properties of a single scenario. | [Tool](/guides/tools/customize-tools) |
-| `get-team` | Retrieve details of a single team. | [Tool](/guides/tools/customize-tools) |
-| `learn-start-hook` | Put a hook into learning mode to auto-detect the payload structure of the next request. | [Tool](/guides/tools/customize-tools) |
-| `learn-stop-hook` | Stop payload structure detection for a hook. | [Tool](/guides/tools/customize-tools) |
-| `list-connections` | List connections for a team. | [Tool](/guides/tools/customize-tools) |
-| `list-data-store-records` | List records stored in a data store. | [Tool](/guides/tools/customize-tools) |
-| `list-data-stores` | List data stores for a team. | [Tool](/guides/tools/customize-tools) |
-| `list-data-structures` | List data structures (schemas) for a team. | [Tool](/guides/tools/customize-tools) |
-| `list-hook-incomings` | List queued webhook payloads waiting for processing by a scenario. | [Tool](/guides/tools/customize-tools) |
-| `list-hooks` | List webhooks/mailhooks for a team. | [Tool](/guides/tools/customize-tools) |
-| `list-incomplete-executions` | List incomplete/failed executions (DLQ) for a scenario. | [Tool](/guides/tools/customize-tools) |
-| `list-organizations` | List organizations the API token's user is a member of. | [Tool](/guides/tools/customize-tools) |
-| `list-scenario-logs` | List execution and edit history log entries for a scenario. | [Tool](/guides/tools/customize-tools) |
-| `list-scenario-module-logs` | List operation logs for a single module within a scenario. | [Tool](/guides/tools/customize-tools) |
-| `list-scenarios` | List scenarios for a team or organization. | [Tool](/guides/tools/customize-tools) |
-| `list-teams` | List teams within an organization. | [Tool](/guides/tools/customize-tools) |
-| `ping-hook` | Check whether a hook is active and inspect its learned data structure. | [Tool](/guides/tools/customize-tools) |
-| `run-scenario` | Manually execute an active scenario. | [Tool](/guides/tools/customize-tools) |
-| `start-scenario` | Activate (turn on) a scenario so it can run on its schedule or trigger. | [Tool](/guides/tools/customize-tools) |
-| `stop-scenario` | Deactivate (turn off) a running scenario. | [Tool](/guides/tools/customize-tools) |
-| `test-connection` | Verify that a connection's saved credentials are still valid. | [Tool](/guides/tools/customize-tools) |
-| `update-connection-name` | Rename a connection. | [Tool](/guides/tools/customize-tools) |
-| `update-data-store-record` | Update a single record in a data store. | [Tool](/guides/tools/customize-tools) |
-| `update-data-store` | Update a data store's name, structure, or size limit. | [Tool](/guides/tools/customize-tools) |
-| `update-data-structure` | Update a data structure's name or field spec. | [Tool](/guides/tools/customize-tools) |
-| `update-hook` | Rename a hook. | [Tool](/guides/tools/customize-tools) |
-| `update-scenario` | Update a scenario's name, blueprint, or scheduling. | [Tool](/guides/tools/customize-tools) |
-| `update-team` | Update a team's name or operations limit. | [Tool](/guides/tools/customize-tools) |
-| `connections` | Sync connections for a team. | [Sync](/guides/syncs/sync-functions) |
-| `data-store-records` | Sync records inside each data store for a team. | [Sync](/guides/syncs/sync-functions) |
-| `data-stores` | Sync data store metadata (not records) for a team. | [Sync](/guides/syncs/sync-functions) |
-| `hooks` | Sync webhooks/mailhooks for a team | [Sync](/guides/syncs/sync-functions) |
-| `incomplete-executions` | Sync incomplete/failed executions (dead-letter queue) for each scenario in a team. | [Sync](/guides/syncs/sync-functions) |
-| `organizations` | Sync organizations the API token's user belongs to. | [Sync](/guides/syncs/sync-functions) |
-| `scenario-executions` | Sync execution history (run logs) for each scenario in a team | [Sync](/guides/syncs/sync-functions) |
-| `scenarios` | Sync scenarios for a team | [Sync](/guides/syncs/sync-functions) |
-| `teams` | Sync teams across accessible organizations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-connections` | Make available the app connections across all accessible teams and the caller's private spaces in a configured organization, with ownership, visibility, scope summaries, and scenario and hook dependencies. | [Sync](/guides/syncs/sync-functions) |
+| `sync-hook-logs` | Webhook execution-log summaries for the webhooks of a configured team. | [Sync](/guides/syncs/sync-functions) |
+| `sync-hooks` | Make available existing hooks across all accessible teams and caller private spaces in a configured organization, including scenario assignments, registration connections, and queue summaries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-incomplete-executions` | Stored incomplete-execution summaries for all accessible scenarios in a configured organization. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-usage` | Daily usage rows available from Make's past-30-day organization usage series for organizations accessible to the token user. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organizations` | Organizations available to the API token's user, including names, zones, timezone references, and returned team memberships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scenario-logs` | Make available execution and scenario-history log records for the accessible scenarios in one organization, preserving execution, parked-state and event detail distinctions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scenario-usage` | Daily usage rows available from Make's past-30-day series for all accessible scenarios in a configured organization. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scenarios` | Make available scenario identities, folder membership, lifecycle states and edit instants for one organization's accessible scenario collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Make available an organization's accessible teams and optional personal spaces, with their names, categories and configured usage limits. | [Sync](/guides/syncs/sync-functions) |
+| `create-scenario` | Create an automation scenario in a team from a blueprint and scheduling definition, optionally declaring input/output interfaces and template provenance. | [Tool](/guides/tools/customize-tools) |
+| `delete-data-store-record` | Delete one record by key from a Make data store, leaving the store and other records intact. | [Tool](/guides/tools/customize-tools) |
+| `delete-incomplete-execution` | Delete one stored incomplete execution from a scenario, removing its saved recovery data. | [Tool](/guides/tools/customize-tools) |
+| `delete-scenario` | Move one scenario to trash, stopping it first if active. Make allows recovery within 30 days. | [Tool](/guides/tools/customize-tools) |
+| `disable-scenario` | Deactivate a scenario and stop it if it is running. | [Tool](/guides/tools/customize-tools) |
+| `enable-scenario` | Activate a scenario. Make also runs it immediately if it is scheduled at regular intervals. | [Tool](/guides/tools/customize-tools) |
+| `get-connection` | Get a Make app connection's configuration metadata, scope details, and access information without exposing saved credentials. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the user profile associated with the API token, optionally including organization-specific team membership and personal-space information. | [Tool](/guides/tools/customize-tools) |
+| `get-hook` | Inspect an existing Make webhook or mailhook, including configuration, queue capacity, and scenario assignment. | [Tool](/guides/tools/customize-tools) |
+| `get-hook-log` | Get a known hook execution log, including available request and response details. | [Tool](/guides/tools/customize-tools) |
+| `get-hook-queue-item` | Inspect a known item waiting in a hook's processing queue. | [Tool](/guides/tools/customize-tools) |
+| `get-hook-queue-stats` | Get the queued item count, queue capacity, and enabled state for an existing hook. | [Tool](/guides/tools/customize-tools) |
+| `get-incomplete-execution` | Get one stored incomplete execution's identity, original execution, size, and resolution flags. | [Tool](/guides/tools/customize-tools) |
+| `get-incomplete-execution-blueprint` | Get the saved scenario blueprint associated with an incomplete execution. | [Tool](/guides/tools/customize-tools) |
+| `get-incomplete-execution-bundles` | Get the stored data bundles that caused an incomplete execution. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Get an organization's settings, teams, plan, and quotas. | [Tool](/guides/tools/customize-tools) |
+| `get-public-template-blueprint` | Get an approved public template's workflow blueprint and associated controller and scheduling data. | [Tool](/guides/tools/customize-tools) |
+| `get-scenario` | Get a scenario's identity, organization within a team and folder, lifecycle state, and descriptive properties. The blueprint is retrieved separately. | [Tool](/guides/tools/customize-tools) |
+| `get-scenario-blueprint` | Get a live, draft or historical scenario blueprint, its scheduling definition, and the scenario's current save version. | [Tool](/guides/tools/customize-tools) |
+| `get-scenario-execution` | Get a scenario execution's current status, outputs, error, and interruption details. | [Tool](/guides/tools/customize-tools) |
+| `get-scenario-execution-log` | Get one scenario execution log's status, usage, author, and interruption context. | [Tool](/guides/tools/customize-tools) |
+| `get-scenario-interface` | Get the scenario's declared input and output specification. | [Tool](/guides/tools/customize-tools) |
+| `get-scenario-trigger` | Get the trigger included in a scenario, including its type, address, and queue capacity. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Get a team's identity, organization, configured usage limits and active-scenario/app counts. | [Tool](/guides/tools/customize-tools) |
+| `list-connections` | List a team's Make app connections, including access restrictions, dependencies, and optional scope-check results. | [Tool](/guides/tools/customize-tools) |
+| `list-hook-logs` | List one page of a webhook's execution logs, optionally within a time interval. | [Tool](/guides/tools/customize-tools) |
+| `list-hook-queue-items` | List one page of payloads waiting for processing by a webhook. | [Tool](/guides/tools/customize-tools) |
+| `list-hooks` | List existing team hooks, their scenario assignments, connection links, authentication-key references, and queue status. | [Tool](/guides/tools/customize-tools) |
+| `list-incomplete-execution-logs` | List one page of attempts to resolve a stored incomplete execution. | [Tool](/guides/tools/customize-tools) |
+| `list-incomplete-executions` | List a scenario's stored incomplete executions using Make's server-side filters. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-usage` | List daily centicredits, operations, and data-transfer usage across an organization for the past 30 days. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List one page of organizations in which the API token's user has membership. | [Tool](/guides/tools/customize-tools) |
+| `list-public-templates` | Browse one page of approved public automation templates, optionally filtering by name or apps. | [Tool](/guides/tools/customize-tools) |
+| `list-scenario-blueprint-versions` | List retained blueprint-version metadata for a scenario, limited to versions no older than 60 days. | [Tool](/guides/tools/customize-tools) |
+| `list-scenario-logs` | Browse one page of execution and history logs for a scenario, with time, execution-state and usage filters. | [Tool](/guides/tools/customize-tools) |
+| `list-scenario-module-logs` | List one page of operation logs for a module within a scenario. | [Tool](/guides/tools/customize-tools) |
+| `list-scenario-usage` | List a scenario's daily centicredits, operations, and data-transfer usage for the past 30 days. | [Tool](/guides/tools/customize-tools) |
+| `list-scenarios` | Browse one page of a team's or organization's scenarios, including optional name, state, folder, label, and history-recovery filters. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | Browse one page of teams in an organization, optionally including the caller's private spaces. | [Tool](/guides/tools/customize-tools) |
+| `replay-scenario-execution` | Queue a replay of one execution using the active scenario's latest definition and the original execution's data. | [Tool](/guides/tools/customize-tools) |
+| `retry-incomplete-execution` | Request a retry using an incomplete execution's saved blueprint. | [Tool](/guides/tools/customize-tools) |
+| `run-scenario` | Start an active scenario with optional input values, returning its execution ID immediately or waiting up to Make's 40-second responsive window. | [Tool](/guides/tools/customize-tools) |
+| `update-incomplete-execution` | Partially update an incomplete execution's saved blueprint or failing module identifier without executing it. | [Tool](/guides/tools/customize-tools) |
+| `update-scenario` | Partially update a scenario's name, folder membership, blueprint or scheduling, optionally rejecting concurrent saves. | [Tool](/guides/tools/customize-tools) |
+| `update-scenario-inputs` | Replace a scenario's complete input specification, or disable inputs with an empty array. | [Tool](/guides/tools/customize-tools) |
+| `verify-connection` | Ask Make to check whether an app connection's saved credentials are still valid. | [Tool](/guides/tools/customize-tools) |

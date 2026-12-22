@@ -1,12 +1,18 @@
-### Users
-
-| Function name | Description | Type |
-| - | - | - |
-| `users` | Fetches a list of users from AWS IAM | [Sync](/guides/syncs/sync-functions) |
-
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-user` | Creates a user in AWS IAM. | [Tool](/guides/tools/customize-tools) |
-| `delete-user` | Delete an existing user in AWS IAM. When you delete a user, you must delete the items attached to the user manually, or the deletion fails. | [Tool](/guides/tools/customize-tools) |
+| `sync-delegation-requests` | Make an explicitly configured set of delegation requests available as records containing lifecycle, ownership, permission policy, and key timestamps. This dataset does not discover other requests or initiate permission checks. | [Sync](/guides/syncs/sync-functions) |
+| `sync-instance-profile-tags` | Make tags for an explicitly configured set of IAM instance profiles available as individual records, preserving their profile association and values. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-workload-identity-provider-outbound-signer-rotation` | Cancel a pending X.509 outbound-signer rotation by selecting the authority that is currently signing, leaving that authority in service. | [Tool](/guides/tools/customize-tools) |
+| `check-delegation-request-permissions` | Start an asynchronous check of whether the connected principal covers the permissions requested by a delegation request, returning the immediately available approximate result. | [Tool](/guides/tools/customize-tools) |
+| `get-delegation-request` | Get a delegation request's ownership, lifecycle, requested permissions, and latest permission-check information without starting a new check. | [Tool](/guides/tools/customize-tools) |
+| `list-instance-profile-tags` | List one page of key-sorted tags attached to a known IAM instance profile. | [Tool](/guides/tools/customize-tools) |
+| `rotate-workload-identity-provider-outbound-signer` | Request an X.509 signer rotation within an existing key-algorithm slot, or re-time a pending rotation by specifying its incoming certificate authority. Acknowledgment does not wait for activation. | [Tool](/guides/tools/customize-tools) |
+| `update-saml-provider` | Partially update a SAML provider's metadata, assertion-encryption policy, trusted-context mapping, Identity Center association, or remove a private key by its nonsecret key ID. | [Tool](/guides/tools/customize-tools) |
+| `update-server-certificate` | Change the name, path, or both of an existing IAM server certificate without uploading replacement certificate material. | [Tool](/guides/tools/customize-tools) |
+| `update-service-specific-credential` | Assign a documented status to an IAM user's existing service-specific credential without reading or changing its secret. | [Tool](/guides/tools/customize-tools) |
+| `update-signing-certificate` | Change the status of an existing X.509 signing certificate associated with an IAM user or the principal identified by the connection's access key. | [Tool](/guides/tools/customize-tools) |
+| `update-ssh-public-key` | Change an IAM user's CodeCommit SSH public-key status without replacing or deleting the key. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Change an existing IAM user's name, path, or both without replacing the user. | [Tool](/guides/tools/customize-tools) |
+| `upload-signing-certificate` | Upload an X.509 public signing certificate and associate it with an IAM user or the access-key principal. The newly uploaded certificate defaults to Active. | [Tool](/guides/tools/customize-tools) |

@@ -248,6 +248,70 @@
         },
         {
             "type": "sync",
+            "description": "Make folder identities, names and included child-folder metadata available as replicated records.",
+            "auto_start": true,
+            "endpoints": [],
+            "input": null,
+            "name": "sync-folders",
+            "output": [
+                "Folders"
+            ],
+            "runs": "every day",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "Folders"
+            ],
+            "version": "1.0.0",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "Folders": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Opaque folder ID."
+                            },
+                            "name": {
+                                "description": "Folder name.",
+                                "type": "string"
+                            },
+                            "type": {
+                                "description": "Provider resource type.",
+                                "type": "string"
+                            },
+                            "uuid": {
+                                "description": "Provider folder UUID.",
+                                "type": "string"
+                            },
+                            "children": {
+                                "description": "Included child-folder metadata; omitted when unavailable, [] when supplied empty.",
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#"
+                                }
+                            }
+                        },
+                        "required": [
+                            "id"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A Paligo folder and its included child folders."
+                    }
+                }
+            },
+            "features": [
+                "checkpoints"
+            ],
+            "location": {
+                "js": "templates-zero/paligo/syncs/sync-folders/8dddb3f7d1d036080151b49d694f0eae7f9c6d60e0e90a16bb1a2bdea0852715.cjs",
+                "ts": "templates-zero/paligo/syncs/sync-folders/8dddb3f7d1d036080151b49d694f0eae7f9c6d60e0e90a16bb1a2bdea0852715.ts"
+            }
+        },
+        {
+            "type": "sync",
             "description": "Make document-structure fork identities, placement, depth and represented-document references available as replicated records.",
             "auto_start": true,
             "endpoints": [],
@@ -3847,6 +3911,102 @@
             "location": {
                 "js": "templates-zero/paligo/tools/get-document/074f76c5558ddb38a9f95502a894b120f80eb05272b1d86a56b90121e6316305.cjs",
                 "ts": "templates-zero/paligo/tools/get-document/074f76c5558ddb38a9f95502a894b120f80eb05272b1d86a56b90121e6316305.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-folder",
+            "integrationId": "paligo",
+            "description": "Get a folder's properties and included child folders.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_paligo_getfolder",
+            "output_schema_ref": "#/definitions/FunctionOutput_paligo_getfolder",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_paligo_getfolder": {
+                        "type": "object",
+                        "properties": {
+                            "folderId": {
+                                "type": "string",
+                                "pattern": "^[0-9]+$",
+                                "description": "Opaque folder ID to retrieve."
+                            }
+                        },
+                        "required": [
+                            "folderId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Identifies the Paligo folder to retrieve."
+                    },
+                    "FunctionOutput_paligo_getfolder": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Opaque folder ID."
+                            },
+                            "name": {
+                                "description": "Folder name.",
+                                "type": "string"
+                            },
+                            "type": {
+                                "description": "Provider resource type.",
+                                "type": "string"
+                            },
+                            "uuid": {
+                                "description": "Provider UUID.",
+                                "type": "string"
+                            },
+                            "children": {
+                                "description": "Child folders included by Paligo; omitted if not provided and [] if supplied empty.",
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#"
+                                }
+                            }
+                        },
+                        "required": [
+                            "id"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A Paligo folder and the child folders included in its response.",
+                        "$id": "urn:nango:paligo:get-folder:folder"
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use a folder ID from `list-folders`. Use `list-folders` for paged browsing rather than treating embedded children as a guaranteed complete tree."
+            },
+            "filePath": "./paligo/tools/get-folder.ts",
+            "version": "11a9fe24fda84bac6fe893ad536a505860bb7e070c6f2ba087c22c6b085959d2",
+            "location": {
+                "js": "templates-zero/paligo/tools/get-folder/11a9fe24fda84bac6fe893ad536a505860bb7e070c6f2ba087c22c6b085959d2.cjs",
+                "ts": "templates-zero/paligo/tools/get-folder/11a9fe24fda84bac6fe893ad536a505860bb7e070c6f2ba087c22c6b085959d2.ts"
             }
         },
         {

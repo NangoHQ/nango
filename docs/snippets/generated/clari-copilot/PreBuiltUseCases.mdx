@@ -2,4 +2,29 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `calls` | Fetches a list of calls from your account. For the first sync, it will go back to the past one year | [Sync](/guides/syncs/sync-functions) |
+| `sync-calls` | Replicate call identity, schedule/start time, lifecycle, associated users, CRM references, and review links. Detailed intelligence remains available through get-call. | [Sync](/guides/syncs/sync-functions) |
+| `sync-keyword-topics` | Replicate the exact keyword-topic name vocabulary with fixed-length name-derived record identities. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scorecard-templates` | Replicate scorecard templates, customer ownership, and question definitions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scorecards` | Replicate call scorecards, remarks, references, aggregate scores, and question-level scoring data. | [Sync](/guides/syncs/sync-functions) |
+| `sync-topics` | Replicate keyword and custom topic definitions, team references, trackers, descriptions, and custom-topic status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Replicate current Copilot users, roles, recording-enabled flags, and manager references. | [Sync](/guides/syncs/sync-functions) |
+| `create-account` | Create a company account in Copilot from source CRM information. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a source CRM contact or lead in Copilot. | [Tool](/guides/tools/customize-tools) |
+| `create-deal` | Create a CRM deal in Copilot with ownership, account association, and optional supplied histories. | [Tool](/guides/tools/customize-tools) |
+| `delete-account` | Delete a company account by source CRM ID and return its last snapshot. Recovery and cascading effects are unspecified. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a contact or lead by source CRM ID and return its last snapshot. Recoverability is unspecified. | [Tool](/guides/tools/customize-tools) |
+| `delete-deal` | Delete a deal by source CRM ID and return its last snapshot. Recovery and linked-record effects are unspecified. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Retrieve a company account by its source CRM identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-call` | Retrieve one call's transcript, summaries, CRM context, analytics, and optional temporary media links. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Retrieve a contact or lead by source CRM identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-deal` | Retrieve a deal and its supplied CRM histories by source CRM identifier. | [Tool](/guides/tools/customize-tools) |
+| `import-call` | Submit an existing audio or video recording to Copilot with participants and an optional external transcript. Optionally overwrite a call with the same source ID. | [Tool](/guides/tools/customize-tools) |
+| `list-calls` | Browse one page of call metadata with participant, lifecycle, topic, time, duration, and source filters. | [Tool](/guides/tools/customize-tools) |
+| `list-keyword-topics` | List the unique keyword topic names configured in Copilot. | [Tool](/guides/tools/customize-tools) |
+| `list-scorecard-templates` | List scorecard templates and their question definitions. | [Tool](/guides/tools/customize-tools) |
+| `list-scorecards` | Browse one page of call scorecards with time, representative, and scorer filters. | [Tool](/guides/tools/customize-tools) |
+| `list-topics` | List detailed keyword and custom topic definitions, optionally filtered by modification time. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List current Copilot users, roles, recording-enabled flags, and manager references. | [Tool](/guides/tools/customize-tools) |
+| `update-account` | Modify selected company account fields while retaining omitted known fields. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Modify selected contact or lead fields while retaining omitted known data. | [Tool](/guides/tools/customize-tools) |
+| `update-deal` | Modify selected deal fields while retaining omitted known data and replacing explicitly supplied histories. | [Tool](/guides/tools/customize-tools) |

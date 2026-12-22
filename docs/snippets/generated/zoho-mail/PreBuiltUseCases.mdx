@@ -2,44 +2,56 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `archive-message` | Archive a Zoho Mail message. | [Tool](/guides/tools/customize-tools) |
-| `create-draft` | Save an email as a draft in Zoho Mail. | [Tool](/guides/tools/customize-tools) |
-| `create-folder` | Create a folder in Zoho Mail | [Tool](/guides/tools/customize-tools) |
-| `create-label` | Create a label in Zoho Mail | [Tool](/guides/tools/customize-tools) |
-| `create-signature` | Add an email signature in Zoho Mail. | [Tool](/guides/tools/customize-tools) |
-| `create-task` | Create a personal task in Zoho Mail. | [Tool](/guides/tools/customize-tools) |
-| `delete-folder` | Delete a folder and all its contents in Zoho Mail. | [Tool](/guides/tools/customize-tools) |
-| `delete-label` | Delete a label in Zoho Mail. | [Tool](/guides/tools/customize-tools) |
-| `delete-message` | Delete a message in Zoho Mail. Pass expunge=true to permanently delete; otherwise moves to Trash. | [Tool](/guides/tools/customize-tools) |
-| `delete-signature` | Delete an email signature in Zoho Mail. | [Tool](/guides/tools/customize-tools) |
-| `delete-task` | Delete a personal task in Zoho Mail | [Tool](/guides/tools/customize-tools) |
-| `flag-message` | Flag or unflag a Zoho Mail message. | [Tool](/guides/tools/customize-tools) |
-| `forward-email` | Forward an email in Zoho Mail | [Tool](/guides/tools/customize-tools) |
-| `get-account` | Retrieve a single account from Zoho Mail | [Tool](/guides/tools/customize-tools) |
-| `get-folder` | Retrieve a single folder from Zoho Mail. | [Tool](/guides/tools/customize-tools) |
-| `get-label` | Retrieve a single label from Zoho Mail. | [Tool](/guides/tools/customize-tools) |
-| `get-message-content` | Retrieve the full body content of a Zoho Mail message. | [Tool](/guides/tools/customize-tools) |
-| `get-message` | Retrieve a single message's details from Zoho Mail. | [Tool](/guides/tools/customize-tools) |
-| `get-signature` | Retrieve all email signatures for the authenticated Zoho Mail account. | [Tool](/guides/tools/customize-tools) |
-| `get-task` | Retrieve a single personal task from Zoho Mail. | [Tool](/guides/tools/customize-tools) |
-| `list-accounts` | List all accounts for the authenticated user in Zoho Mail. | [Tool](/guides/tools/customize-tools) |
-| `list-folders` | List all folders for an account in Zoho Mail | [Tool](/guides/tools/customize-tools) |
-| `list-labels` | List all labels for an account in Zoho Mail. | [Tool](/guides/tools/customize-tools) |
-| `list-messages` | List messages in a folder in Zoho Mail. | [Tool](/guides/tools/customize-tools) |
-| `list-tasks` | List all personal tasks in Zoho Mail. | [Tool](/guides/tools/customize-tools) |
-| `mark-message-read` | Mark a Zoho Mail message as read | [Tool](/guides/tools/customize-tools) |
-| `mark-message-unread` | Mark a Zoho Mail message as unread. | [Tool](/guides/tools/customize-tools) |
-| `move-message` | Move a Zoho Mail message to another folder. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-email` | Reply or reply-all to an email in Zoho Mail | [Tool](/guides/tools/customize-tools) |
-| `search-messages` | Search emails in Zoho Mail by keyword. | [Tool](/guides/tools/customize-tools) |
-| `send-email` | Send an email through Zoho Mail | [Tool](/guides/tools/customize-tools) |
-| `update-folder` | Update (rename or move) a folder in Zoho Mail | [Tool](/guides/tools/customize-tools) |
-| `update-label` | Update a label's name or color in Zoho Mail. | [Tool](/guides/tools/customize-tools) |
-| `update-signature` | Update an email signature in Zoho Mail. | [Tool](/guides/tools/customize-tools) |
-| `update-task` | Update a personal task in Zoho Mail. | [Tool](/guides/tools/customize-tools) |
-| `upload-attachment` | Upload a file attachment to Zoho Mail for use in a subsequent send-email call. | [Tool](/guides/tools/customize-tools) |
-| `accounts` | Sync all accounts for the authenticated user from Zoho Mail. | [Sync](/guides/syncs/sync-functions) |
-| `folders` | Sync all folders for each account from Zoho Mail | [Sync](/guides/syncs/sync-functions) |
-| `labels` | Sync all labels for each account from Zoho Mail | [Sync](/guides/syncs/sync-functions) |
-| `messages` | Sync messages from Zoho Mail with incremental support by receivedTime | [Sync](/guides/syncs/sync-functions) |
-| `tasks` | Sync personal tasks from Zoho Mail. | [Sync](/guides/syncs/sync-functions) |
+| `sync-accounts` | Mail accounts associated with the connected user, including native and external accounts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-emails` | Email summaries across all mailbox accounts of the connected user, including sent and archived mail. | [Sync](/guides/syncs/sync-functions) |
+| `sync-folders` | Folders belonging to all mail accounts associated with the connected user, including system folder metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | A replicated dataset of an organization's email groups, including aliases, members, administrative settings and posting restrictions. Requires organization group-reading authority. | [Sync](/guides/syncs/sync-functions) |
+| `sync-labels` | A dataset of labels across all mail accounts available through the connected user's account collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-users` | Make the users and mailbox administration state of a configured organization available as records. Requires an organization administrator connection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-personal-notes` | Make the connected user's personal notes available as records containing content, book associations, color, favorite state and modification time. | [Sync](/guides/syncs/sync-functions) |
+| `sync-personal-tasks` | Make the connected user's personal tasks available as records with core content, assignment, project, calendar due date, reminder and modification metadata. | [Sync](/guides/syncs/sync-functions) |
+| `add-labels-to-email` | Associate existing labels with one email without moving it. | [Tool](/guides/tools/customize-tools) |
+| `add-labels-to-thread` | Add one or more label associations to one thread without replacing its other labels. | [Tool](/guides/tools/customize-tools) |
+| `archive-email` | Change one email to the archived state without deleting its content. | [Tool](/guides/tools/customize-tools) |
+| `archive-thread` | Archive emails belonging to one conversation. | [Tool](/guides/tools/customize-tools) |
+| `create-email-draft` | Save composed email as a draft or reusable template without sending it. | [Tool](/guides/tools/customize-tools) |
+| `create-folder` | Create a named folder at the account root or under a selected parent folder. | [Tool](/guides/tools/customize-tools) |
+| `create-label` | Create a label in a mail account, optionally choosing its color. | [Tool](/guides/tools/customize-tools) |
+| `create-personal-note` | Create a personal note with content, an optional title, palette color, book and tags. | [Tool](/guides/tools/customize-tools) |
+| `create-personal-task` | Create a personal task or a subtask, optionally with assignment, a due date, reminders, recurrence and an email association. | [Tool](/guides/tools/customize-tools) |
+| `delete-email` | Move one email to Trash, or permanently delete it when explicitly requested. | [Tool](/guides/tools/customize-tools) |
+| `delete-folder` | Delete a selected folder from a mail account. | [Tool](/guides/tools/customize-tools) |
+| `delete-label` | Delete a label and remove it from all associated messages without deleting those messages. | [Tool](/guides/tools/customize-tools) |
+| `delete-personal-task` | Delete a personal task, moving it out of normal use; deleted tasks can be restored when available in trash. | [Tool](/guides/tools/customize-tools) |
+| `download-email-attachment` | Download one email attachment up to 1 MiB as base64 file content. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Retrieve one mail account's identity, enabled state, protocol access, and forwarding configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-email` | Get an email's metadata and body without fetching attachments. | [Tool](/guides/tools/customize-tools) |
+| `get-folder` | Get one folder's identity, hierarchy path and IMAP visibility. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-user` | Get an organization user's identity, mailbox state, email aliases, and access settings using their user ID or email address. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `get-personal-note` | Retrieve the content and details of one personal note. | [Tool](/guides/tools/customize-tools) |
+| `get-personal-task` | Retrieve one personal task, its assignment, dates, reminder and core details. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List the mail accounts associated with the connected user, including external accounts. | [Tool](/guides/tools/customize-tools) |
+| `list-email-attachments` | List an email's attachments and inline images with identifiers and sizes. | [Tool](/guides/tools/customize-tools) |
+| `list-emails` | List one page of emails in an account, optionally restricted by folder, labels, flags, thread, or message characteristics. | [Tool](/guides/tools/customize-tools) |
+| `list-folders` | List all folders in a mail account, including system folders and hierarchy paths. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List organization email groups with membership and administrative details in one provider response. Requires organization group-reading authority. | [Tool](/guides/tools/customize-tools) |
+| `list-labels` | List all labels in one mail account as a single unpaginated collection. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-users` | Return one page of organization users and their mailbox administration details. Requires organization administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `list-personal-notes` | Return one page of the connected user's personal notes, including their content and book associations. | [Tool](/guides/tools/customize-tools) |
+| `list-personal-tasks` | Return one page of the connected user's personal tasks. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | Return one page of tasks assigned to or created by the connected user. | [Tool](/guides/tools/customize-tools) |
+| `move-email` | Move an email from its current folder to another folder in the same account. | [Tool](/guides/tools/customize-tools) |
+| `move-thread` | Move an entire email thread to a destination folder, optionally restricted to an existing source folder. | [Tool](/guides/tools/customize-tools) |
+| `remove-labels-from-email` | Remove specified label associations, or all label associations, from one email. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-email` | Send an immediate or scheduled reply in the context of an existing email. | [Tool](/guides/tools/customize-tools) |
+| `search-emails` | Find one page of emails matching Zoho Mail search syntax. | [Tool](/guides/tools/customize-tools) |
+| `send-email` | Send a new email immediately or schedule it, optionally attaching uploaded files. | [Tool](/guides/tools/customize-tools) |
+| `update-email` | Partially update an email's read state and/or flag. | [Tool](/guides/tools/customize-tools) |
+| `update-email-spam-status` | Mark an email as spam or not spam using Zoho's classification actions. | [Tool](/guides/tools/customize-tools) |
+| `update-folder-name` | Replace the display name of an existing mail folder. | [Tool](/guides/tools/customize-tools) |
+| `update-label` | Partially update an account label's display name or color without replacing its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-personal-note` | Replace a personal note's content and optionally modify its title, color, book and tags. | [Tool](/guides/tools/customize-tools) |
+| `update-personal-task` | Partially update a personal task's title, description, completion state, priority, assignment, project, due date, reminder or recurrence. | [Tool](/guides/tools/customize-tools) |
+| `update-thread-flag` | Set or remove the flag on one thread, optionally within a source folder or archived-thread selection. | [Tool](/guides/tools/customize-tools) |
+| `update-thread-read-status` | Mark one thread read or unread within an optional folder or archive selection. | [Tool](/guides/tools/customize-tools) |
+| `upload-email-attachment` | Upload one file for later use by an email send request. | [Tool](/guides/tools/customize-tools) |

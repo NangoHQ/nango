@@ -1,43 +1,213 @@
-### Credit Notes
-
-| Function name | Description | Type |
-| - | - | - |
-| `credit-notes` | Fetches all credit notes in Netsuite | [Sync](/guides/syncs/sync-functions) |
-
-### Customers
-
-| Function name | Description | Type |
-| - | - | - |
-| `customers` | Fetches all customers in Netsuite | [Sync](/guides/syncs/sync-functions) |
-
-### Invoices
-
-| Function name | Description | Type |
-| - | - | - |
-| `invoices` | Fetches all invoices in Netsuite | [Sync](/guides/syncs/sync-functions) |
-
-### Payments
-
-| Function name | Description | Type |
-| - | - | - |
-| `payments` | Fetches all payments received from customers in Netsuite | [Sync](/guides/syncs/sync-functions) |
-
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `bill-create` | Creates a vendor bill in Netsuite. | [Tool](/guides/tools/customize-tools) |
-| `bill-update` | Updates an existing vendor bill in Netsuite. | [Tool](/guides/tools/customize-tools) |
-| `credit-note-create` | Creates a credit note in Netsuite | [Tool](/guides/tools/customize-tools) |
-| `credit-note-update` | Updates a credit note in Netsuite | [Tool](/guides/tools/customize-tools) |
-| `customer-create` | Creates a customer in Netsuite | [Tool](/guides/tools/customize-tools) |
-| `customer-update` | Updates a customer in Netsuite | [Tool](/guides/tools/customize-tools) |
-| `fetch-fields` | Fetches all fields in Netsuite | [Tool](/guides/tools/customize-tools) |
-| `invoice-create` | Creates an invoice in Netsuite | [Tool](/guides/tools/customize-tools) |
-| `invoice-update` | Updates an invoice in Netsuite | [Tool](/guides/tools/customize-tools) |
-| `payment-create` | Creates a payment in Netsuite | [Tool](/guides/tools/customize-tools) |
-| `payment-update` | Updates a payment in Netsuite | [Tool](/guides/tools/customize-tools) |
-| `purchase-order-create` | Creates a purchase order in Netsuite | [Tool](/guides/tools/customize-tools) |
-| `purchase-order-update` | Updates an existing purchase order in Netsuite. | [Tool](/guides/tools/customize-tools) |
-| `general-ledger` | Fetches all JournalEntries in Netsuite | [Sync](/guides/syncs/sync-functions) |
-| `locations` | Fetches all locations in Netsuite | [Sync](/guides/syncs/sync-functions) |
+| `sync-customer-payments` | Replicated customer-payment accounting summaries with customer/currency references, payment and application totals, posting date, and provider status. Records do not establish bank settlement. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employees` | Make employee directory records available with internal and external identity, contact details, organizational references, and employment dates. Visibility follows the connected role and Employee REST feature prerequisites. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Make invoice accounting headers available as replicated records, including customer, dates, balances, and modification times. | [Sync](/guides/syncs/sync-functions) |
+| `sync-item-fulfillments` | Make fulfillment shipping headers available as replicated records with source context, stage, and picked/packed/shipped dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-item-receipts` | Make receiving transaction headers available as replicated item receipt records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-journal-entries` | Make journal entry headers available as records, including identity, transaction dates and numbers, approval flag, memo, exchange rate, and reversal date. | [Sync](/guides/syncs/sync-functions) |
+| `sync-purchase-orders` | Make purchase order identities, vendor references, principal financial fields, lifecycle status, and item lines available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sales-orders` | Make sales order identities, customer references, principal financial fields, lifecycle status, and item lines available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sales-tax-items` | Make sales tax item identities, names, rates, applicability and date validity available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-serialized-assembly-items` | Make serialized assembly item identities, names, principal inventory flags, purchase price and VSOE defaults available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-serialized-inventory-items` | Make serialized inventory item identities, active states, and accounting references available as a dataset. Requires Serialized Inventory. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subsidiaries` | Make subsidiary legal identity, hierarchy, currency, and contact information available as a dataset. Requires OneWorld or Subsidiaries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-terms` | Make payment-term due-date, discount, and installment indicators available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vendor-bills` | Make vendor-bill payable headers, dates, totals, statuses, and payment holds available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vendor-payments` | Make vendor payment headers available as records, including payee, funding account, amounts, posting date, and lifecycle references. Bill and credit application lines are available on demand through Get vendor payment. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vendors` | Make vendor identities, contacts, active states, and default purchasing references available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `batch-delete-inventory-items` | Submit deletion of up to 100 inventory-item records as a native asynchronous batch. The result establishes job acceptance, not completed deletions. | [Tool](/guides/tools/customize-tools) |
+| `create-assembly-item` | Create an assembly item definition with its accounting references and optional component list. This does not build inventory. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign-response` | Record an entity's response to a marketing campaign event, with optional response date, local time, and note. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign-subscription` | Create a marketing subscription category shown in the Campaign Subscription Center. This is a business marketing-consent category, not a webhook or API notification subscription. | [Tool](/guides/tools/customize-tools) |
+| `create-cash-sale-from-sales-order` | Create a cash sale linked to a sales order using provider-sourced eligible content and stored payment configuration. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-category` | Create a category for organizing contacts, optionally restricted to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `create-credit-memo-from-invoice` | Create a credit memo using an existing invoice as the source. | [Tool](/guides/tools/customize-tools) |
+| `create-customer` | Create a company or individual customer with basic communication and accounting references. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-category` | Create a category value that customer records can reference. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-payment` | Record a customer payment and optionally apply it to specified receivables. This contract records an externally received payment and does not collect card or bank credentials. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-payment-from-invoice` | Record a customer payment against a source invoice without collecting card or bank credentials. | [Tool](/guides/tools/customize-tools) |
+| `create-description-item` | Create a reusable description-only item for sales forms. | [Tool](/guides/tools/customize-tools) |
+| `create-employee` | Create an employee directory record without supplying passwords or bank details. | [Tool](/guides/tools/customize-tools) |
+| `create-fulfillment-request-from-sales-order` | Create a fulfillment request linked to a sales order using NetSuite's eligible target defaults. | [Tool](/guides/tools/customize-tools) |
+| `create-inventory-item` | Create an inventory catalog item with its ledger accounts and optional purchase information. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice` | Create a customer invoice with item lines. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice-from-customer` | Create an invoice initialized from a customer's defaults and supplied line items. The customer is retained. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice-from-estimate` | Create an invoice using the context and lines of an existing estimate, with optional invoice date and memo overrides. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice-from-job` | Create an invoice using eligible billable data sourced from an existing job. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice-from-sales-order` | Create an invoice linked to a sales order using NetSuite's eligible billing defaults. | [Tool](/guides/tools/customize-tools) |
+| `create-item-fulfillment-from-sales-order` | Create an item fulfillment linked to a sales order, optionally selecting specific target lines and quantities. | [Tool](/guides/tools/customize-tools) |
+| `create-item-receipt-from-purchase-order` | Create an item receipt linked to a purchase order, optionally receiving selected quantities. | [Tool](/guides/tools/customize-tools) |
+| `create-item-receipt-from-return-authorization` | Create an item receipt linked to a return authorization, optionally receiving selected returned quantities. | [Tool](/guides/tools/customize-tools) |
+| `create-item-receipt-from-transfer-order` | Receive selected transfer-order lines by creating a linked item receipt. | [Tool](/guides/tools/customize-tools) |
+| `create-job` | Create a NetSuite job, also called a project, for a customer. | [Tool](/guides/tools/customize-tools) |
+| `create-job-status` | Create an administrative job-status choice and its project billing/recalculation settings. | [Tool](/guides/tools/customize-tools) |
+| `create-job-type` | Create a shared job/project type, optionally under an existing parent type. | [Tool](/guides/tools/customize-tools) |
+| `create-journal-entry` | Create a journal entry from accounting lines and optional header and reversal settings. Explicit approval can post the entry immediately. | [Tool](/guides/tools/customize-tools) |
+| `create-location` | Create a named location with subsidiary associations, parent location, and inventory or store-pickup settings. | [Tool](/guides/tools/customize-tools) |
+| `create-markup-item` | Create a markup item with a fixed-amount or percentage rate and posting configuration. | [Tool](/guides/tools/customize-tools) |
+| `create-non-inventory-purchase-item` | Create an item purchased by the organization but not stocked or resold, such as office supplies. | [Tool](/guides/tools/customize-tools) |
+| `create-non-inventory-sale-item` | Create a sale-only non-inventory item with descriptions, income account, and subsidiary sharing settings. | [Tool](/guides/tools/customize-tools) |
+| `create-note-type` | Create an administrative note type with a name, description, and optional inactive state. | [Tool](/guides/tools/customize-tools) |
+| `create-other-name` | Create an Other Names entity for a company or individual, with contact information and an optional category. | [Tool](/guides/tools/customize-tools) |
+| `create-other-name-category` | Create an administrative category used to classify Other Names entities. | [Tool](/guides/tools/customize-tools) |
+| `create-purchase-order` | Create a purchase order for a vendor with item lines. | [Tool](/guides/tools/customize-tools) |
+| `create-purchase-order-from-purchase-requisition` | Create a purchase order linked to an existing purchase requisition using provider-sourced target content. | [Tool](/guides/tools/customize-tools) |
+| `create-purchase-order-from-vendor` | Create a purchase order initialized from a vendor, with explicit purchased item lines. | [Tool](/guides/tools/customize-tools) |
+| `create-return-authorization-from-invoice` | Create a return authorization using the invoice's eligible source data. | [Tool](/guides/tools/customize-tools) |
+| `create-return-authorization-from-sales-order` | Create a return authorization linked to a sales order using provider-sourced target content. | [Tool](/guides/tools/customize-tools) |
+| `create-sales-order` | Create a sales order for a customer with item lines, without taking payment credentials. | [Tool](/guides/tools/customize-tools) |
+| `create-serialized-inventory-item` | Create a serialized inventory catalog item with its accounting references. | [Tool](/guides/tools/customize-tools) |
+| `create-service-purchase-item` | Create a service item for services purchased by the business and not billed to customers. | [Tool](/guides/tools/customize-tools) |
+| `create-service-resale-item` | Create a service item for services purchased and subsequently billed to customers. | [Tool](/guides/tools/customize-tools) |
+| `create-service-sale-item` | Create an item for services the business performs and bills to customers. | [Tool](/guides/tools/customize-tools) |
+| `create-tax-type` | Create a SuiteTax tax type and optionally configure its posting behavior. | [Tool](/guides/tools/customize-tools) |
+| `create-units-type` | Create a measurement units type with a base unit and conversion units. | [Tool](/guides/tools/customize-tools) |
+| `create-vendor` | Create a company vendor with contact and subsidiary information. | [Tool](/guides/tools/customize-tools) |
+| `create-vendor-bill` | Record a vendor payable with expense lines. | [Tool](/guides/tools/customize-tools) |
+| `create-vendor-bill-from-purchase-order` | Create a linked vendor bill using a purchase order's eligible billing defaults. | [Tool](/guides/tools/customize-tools) |
+| `create-vendor-return-authorization-from-purchase-order` | Create a vendor return authorization linked to a purchase order using NetSuite's default target content. | [Tool](/guides/tools/customize-tools) |
+| `delete-assembly-item` | Delete an assembly item definition by internal ID. This is deletion, not inactivation. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer` | Delete a customer record by internal ID rather than marking it inactive. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer-payment` | Delete a customer payment accounting record by internal ID. This is not a processor refund or a void operation. | [Tool](/guides/tools/customize-tools) |
+| `delete-description-item` | Remove a description-item record, rather than merely marking it inactive. | [Tool](/guides/tools/customize-tools) |
+| `delete-discount-item` | Remove a discount-item record rather than inactivating it. | [Tool](/guides/tools/customize-tools) |
+| `delete-download-item` | Remove a download-item catalog record, not a file from the File Cabinet. | [Tool](/guides/tools/customize-tools) |
+| `delete-employee` | Remove an employee record rather than marking it inactive. | [Tool](/guides/tools/customize-tools) |
+| `delete-inventory-item` | Remove a single inventory-item catalog record rather than marking it inactive. | [Tool](/guides/tools/customize-tools) |
+| `delete-invoice` | Delete an invoice record, subject to NetSuite accounting and dependency rules. | [Tool](/guides/tools/customize-tools) |
+| `delete-item-fulfillment` | Remove an item fulfillment record subject to NetSuite inventory and accounting rules. | [Tool](/guides/tools/customize-tools) |
+| `delete-item-group` | Delete an item group record, subject to NetSuite reference restrictions. | [Tool](/guides/tools/customize-tools) |
+| `delete-item-receipt` | Remove an item receipt subject to NetSuite inventory and accounting restrictions. | [Tool](/guides/tools/customize-tools) |
+| `delete-journal-entry` | Delete one journal entry record, subject to accounting and dependency restrictions. This is deletion, not voiding or reversal; no restore is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-markup-item` | Delete one markup item record, rather than merely inactivating it. Restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-payment-item` | Delete a payment item definition, rather than inactivating it. No restoration is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-purchase-order` | Delete a purchase order record, subject to NetSuite transaction dependencies. | [Tool](/guides/tools/customize-tools) |
+| `delete-sales-order` | Delete a sales order subject to NetSuite transaction dependencies. | [Tool](/guides/tools/customize-tools) |
+| `delete-sales-tax-item` | Delete a sales tax item record subject to NetSuite usage and dependency restrictions. | [Tool](/guides/tools/customize-tools) |
+| `delete-subtotal-item` | Delete one subtotal item definition from the account. | [Tool](/guides/tools/customize-tools) |
+| `delete-vendor-payment` | Delete a vendor payment record by internal ID when NetSuite's accounting and record-state rules permit it. This is deletion, not voiding, unapplying, or cancelling a bank transfer. | [Tool](/guides/tools/customize-tools) |
+| `get-assembly-item` | Get an assembly item's identity, display information, and accounting references by internal ID. | [Tool](/guides/tools/customize-tools) |
+| `get-assembly-item-form` | Preview an assembly item's sourced create or edit defaults without saving, including available default line identities. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-response-form` | Preview sourced defaults for a new campaign response without recording it. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-subscription-form` | Preview defaults for a marketing subscription category without creating it or changing subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-category-form` | Preview name, privacy, and inactive defaults for a new contact category without creating it. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-memo-form-from-invoice` | Preview credit-memo defaults sourced from an invoice without creating the credit memo. | [Tool](/guides/tools/customize-tools) |
+| `get-currency` | Get a configured currency, including ISO code, symbol, precision, and default exchange rate. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Get a customer's identity, contact information, and primary accounting references by internal ID. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-category-form` | Preview name and inactive defaults for a new customer category without creating it. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-form` | Preview a customer's create or edit defaults without saving, with the default lines present in the form response. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-payment` | Get a customer payment's amount, date, customer, accounting references, and application totals by internal ID. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-payment-form` | Preview customer-payment defaults and included receivable application rows without saving a financial transaction. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-payment-form-from-invoice` | Preview customer-payment defaults sourced from an invoice without recording or processing a payment. | [Tool](/guides/tools/customize-tools) |
+| `get-department` | Get a department's identity, name, hierarchy parent, inactive state, and subsidiary-inheritance setting. | [Tool](/guides/tools/customize-tools) |
+| `get-description-item` | Retrieve a description item and its sales-form text and organizational references. | [Tool](/guides/tools/customize-tools) |
+| `get-description-item-form` | Inspect default description-item fields without creating an item. | [Tool](/guides/tools/customize-tools) |
+| `get-discount-item` | Retrieve a discount item's identity, description, accounting references, and tax/posting settings. | [Tool](/guides/tools/customize-tools) |
+| `get-download-item` | Retrieve the catalog record for a downloadable item, not the downloadable file's bytes. | [Tool](/guides/tools/customize-tools) |
+| `get-employee` | Read an employee's directory information, organizational references, and employment dates. | [Tool](/guides/tools/customize-tools) |
+| `get-employee-form` | Inspect prepopulated directory values for a new employee or an existing employee's edit form without saving. | [Tool](/guides/tools/customize-tools) |
+| `get-inventory-item-form` | Inspect selected inventory-item creation defaults without saving a catalog item. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Get an invoice's customer, dates, balances, and item lines. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice-form` | Preview default invoice values for a new invoice, an invoice edit, or billing a job, optionally including one page of valid choices for a reference field. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice-form-from-customer` | Preview an invoice initialized from a customer's defaults without saving the invoice or modifying the customer. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice-form-from-estimate` | Preview selected invoice defaults populated from an estimate without creating the invoice. | [Tool](/guides/tools/customize-tools) |
+| `get-item-fulfillment` | Get saved fulfillment identity, shipping status, dates, and source-order context. | [Tool](/guides/tools/customize-tools) |
+| `get-item-fulfillment-form` | Preview an item fulfillment edit and optionally include one page of valid reference-field choices. | [Tool](/guides/tools/customize-tools) |
+| `get-item-group` | Get an item group's names, description, printing settings, and member items. | [Tool](/guides/tools/customize-tools) |
+| `get-item-group-form` | Preview item-group edit defaults and optionally one page of valid reference choices. | [Tool](/guides/tools/customize-tools) |
+| `get-item-receipt` | Get an item receipt's saved receiving date, source, entity, and accounting header context. | [Tool](/guides/tools/customize-tools) |
+| `get-item-receipt-form` | Preview receipt edit values and optionally one page of valid reference choices. | [Tool](/guides/tools/customize-tools) |
+| `get-job-form` | Preview defaults for a new job/project and optionally include one page of valid reference choices. | [Tool](/guides/tools/customize-tools) |
+| `get-job-status` | Get a shared job-status configuration and its project billing/recalculation flags. | [Tool](/guides/tools/customize-tools) |
+| `get-job-status-form` | Preview default configuration for a new shared job status without creating it. | [Tool](/guides/tools/customize-tools) |
+| `get-job-type-form` | Preview a new job type's defaults and optionally one page of valid parent job types. | [Tool](/guides/tools/customize-tools) |
+| `get-journal-entry` | Get a journal entry's header, approval state, and expanded accounting lines. | [Tool](/guides/tools/customize-tools) |
+| `get-journal-entry-form` | Inspect prepopulated journal entry defaults or an edit form and, optionally, one page of eligible values for one field in that form's context, without submitting a record. | [Tool](/guides/tools/customize-tools) |
+| `get-location-form` | Inspect unsaved location defaults and optionally one page of eligible values for a selected field. | [Tool](/guides/tools/customize-tools) |
+| `get-markup-item-form` | Inspect unsaved markup item defaults and optionally one page of eligible reference values. | [Tool](/guides/tools/customize-tools) |
+| `get-non-inventory-purchase-item` | Get a purchase-only non-inventory item's identity, descriptions, purchase price, expense account, and availability settings. | [Tool](/guides/tools/customize-tools) |
+| `get-non-inventory-purchase-item-form` | Inspect unsaved purchase-only non-inventory item defaults and optionally one page of eligible values for one reference field. | [Tool](/guides/tools/customize-tools) |
+| `get-non-inventory-sale-item` | Get a sale-only non-inventory item's identity, descriptions, income account, and fulfillment and availability settings. | [Tool](/guides/tools/customize-tools) |
+| `get-non-inventory-sale-item-form` | Inspect unsaved sale-only non-inventory item defaults and optionally one page of eligible reference values. | [Tool](/guides/tools/customize-tools) |
+| `get-note-type-form` | Inspect the prepopulated unsaved note type form without creating a classification. | [Tool](/guides/tools/customize-tools) |
+| `get-other-charge-purchase-item` | Get a purchase-only other-charge item's identity, purchase configuration, and manufacturing/overhead settings. | [Tool](/guides/tools/customize-tools) |
+| `get-other-name-category-form` | Inspect the prepopulated unsaved Other Names category form without creating a category. | [Tool](/guides/tools/customize-tools) |
+| `get-other-name-form` | Inspect unsaved Other Names entity defaults and optionally one page of eligible reference values. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-item` | Get a payment item's identity, deposit configuration, classification references, and availability flags. This reads an item definition, not payment-card or bank data. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-item-form` | Inspect an existing payment item's edit form and optionally one page of eligible reference values without saving changes. | [Tool](/guides/tools/customize-tools) |
+| `get-payroll-item` | Get a payroll item definition including its type, accounts, rate settings, and annual-limit configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-purchase-order` | Get a purchase order's principal fields and item lines by internal ID. | [Tool](/guides/tools/customize-tools) |
+| `get-record-create-form` | Get unsaved record defaults, including prefilled receipt or purchase-order defaults from a source record. | [Tool](/guides/tools/customize-tools) |
+| `get-record-edit-form` | Get an unsaved edit form for a serialized inventory item, vendor, or vendor bill. | [Tool](/guides/tools/customize-tools) |
+| `get-return-authorization-form-from-invoice` | Preview return-authorization defaults sourced from an invoice without saving the authorization. | [Tool](/guides/tools/customize-tools) |
+| `get-sales-order` | Get a sales order's principal fields and item lines by internal ID. | [Tool](/guides/tools/customize-tools) |
+| `get-sales-tax-item` | Get a sales tax item's name, rate, applicability and effective dates by internal ID. | [Tool](/guides/tools/customize-tools) |
+| `get-serialized-assembly-item` | Get the identity and principal inventory/revenue settings of a serialized assembly item. | [Tool](/guides/tools/customize-tools) |
+| `get-serialized-inventory-item` | Get identification and accounting information for a serialized inventory item. | [Tool](/guides/tools/customize-tools) |
+| `get-subsidiary` | Get a subsidiary's legal identity, parent, currency, and contact information. | [Tool](/guides/tools/customize-tools) |
+| `get-term` | Get a payment term's standard or date-driven due-date and discount rules. | [Tool](/guides/tools/customize-tools) |
+| `get-transaction-form` | Get an unsaved, provider-populated transaction form for creating or editing orders or creating a transaction from a supported source. | [Tool](/guides/tools/customize-tools) |
+| `get-vendor` | Get a vendor's identity, contact details, active state, and default payment references. | [Tool](/guides/tools/customize-tools) |
+| `get-vendor-bill` | Get a vendor bill's payable identity, dates, totals, status, and payment hold. | [Tool](/guides/tools/customize-tools) |
+| `get-vendor-payment` | Retrieve a vendor payment's financial header, lifecycle references, and bill and credit application lines. | [Tool](/guides/tools/customize-tools) |
+| `get-vendor-payment-form` | Preview selected proposed header changes and NetSuite-sourced application lines for an existing vendor payment without saving the payment. | [Tool](/guides/tools/customize-tools) |
+| `list-assembly-item-options` | List one page of role- and context-dependent choices for one assembly-item select field, on a new or existing item. | [Tool](/guides/tools/customize-tools) |
+| `list-campaign-response-options` | List one page of role- and event-dependent choices for a new campaign response field. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-options` | List one page of selectable values for a customer field under the connected role and optional sourcing context. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-payment-options` | List one page of valid choices for a customer-payment select field, considering customer, currency, and existing-payment context. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-payments` | List one page of customer-payment identities, optionally restricted by external ID. | [Tool](/guides/tools/customize-tools) |
+| `list-description-item-options` | List one page of role-dependent valid choices for a description-item reference field. | [Tool](/guides/tools/customize-tools) |
+| `list-employee-options` | List one page of valid role-dependent reference choices for a new or existing employee. | [Tool](/guides/tools/customize-tools) |
+| `list-employees` | Browse one page of employee references, optionally matching email, external ID, or inactive status. | [Tool](/guides/tools/customize-tools) |
+| `list-inventory-item-options` | List one page of valid role-dependent ledger-account, subsidiary, or form choices for inventory-item creation. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List one page of invoice references, optionally filtered by record criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-item-fulfillments` | List one optionally filtered page of item fulfillment references. | [Tool](/guides/tools/customize-tools) |
+| `list-item-receipts` | List one optionally filtered page of item receipt references. | [Tool](/guides/tools/customize-tools) |
+| `list-journal-entries` | List one page of journal entry references, optionally filtered by entry number, external ID, or approval state. | [Tool](/guides/tools/customize-tools) |
+| `list-order-options` | List one page of role-appropriate select choices for one purchase or sales order header field, using proposed sourcing context. | [Tool](/guides/tools/customize-tools) |
+| `list-purchase-orders` | List one page of purchase order references, optionally matching record collection criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-record-options` | List one page of valid choices for a field on a new or existing supported record. | [Tool](/guides/tools/customize-tools) |
+| `list-records` | List one page of accessible record references for a specified NetSuite record type, without filtering criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-sales-orders` | List one page of sales order references, optionally filtered by record collection criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-serialized-inventory-items` | List one page of serialized inventory item identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-subsidiaries` | List one page of subsidiary identifiers visible to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-terms` | List one page of payment-term identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-vendor-bills` | List one page of vendor-bill identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-vendor-payment-options` | List one page of role- and context-dependent reference values for a field on an existing vendor payment, without saving changes. | [Tool](/guides/tools/customize-tools) |
+| `list-vendor-payments` | List one page of vendor payment references, optionally restricted by NetSuite record-filter criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-vendors` | List one page of vendor identifiers. | [Tool](/guides/tools/customize-tools) |
+| `update-assembly-item` | Partially update an assembly item's name, accounting references, or inactive state. | [Tool](/guides/tools/customize-tools) |
+| `update-customer` | Partially modify a customer's contact details, category, notes, or inactive state by internal ID. | [Tool](/guides/tools/customize-tools) |
+| `update-customer-payment` | Partially update a recorded customer payment, including applying, changing, or unapplying selected receivable amounts. | [Tool](/guides/tools/customize-tools) |
+| `update-employee` | Partially modify an employee's directory information, organizational assignments, and employment status. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice` | Partially update invoice header fields without replacing item lines. | [Tool](/guides/tools/customize-tools) |
+| `update-item-fulfillment` | Partially update fulfillment memo, external identifier, transaction date, or shipping stage. | [Tool](/guides/tools/customize-tools) |
+| `update-item-group` | Partially update item-group naming, description, and presentation settings. | [Tool](/guides/tools/customize-tools) |
+| `update-item-receipt` | Partially update a receipt's memo, external ID, reference number, or receiving date. | [Tool](/guides/tools/customize-tools) |
+| `update-journal-entry` | Partially modify journal entry header and reversal settings without replacing accounting lines. | [Tool](/guides/tools/customize-tools) |
+| `update-journal-entry-approval` | Set a journal entry's approval flag, which can post it immediately. | [Tool](/guides/tools/customize-tools) |
+| `update-payment-item` | Partially modify a payment item definition, including naming, deposit configuration, classifications, and availability. | [Tool](/guides/tools/customize-tools) |
+| `update-purchase-order` | Partially update purchase order header fields and existing item lines without replacing the sublist. | [Tool](/guides/tools/customize-tools) |
+| `update-sales-order` | Partially update a sales order's headers and existing item lines. | [Tool](/guides/tools/customize-tools) |
+| `update-serialized-inventory-item` | Partially modify a serialized inventory item's name, display name, or active state. | [Tool](/guides/tools/customize-tools) |
+| `update-vendor` | Partially update a vendor's company/contact details, notes, payment term, or active state. | [Tool](/guides/tools/customize-tools) |
+| `update-vendor-bill` | Partially update a vendor bill's memo, reference, due date, term, or payment hold. | [Tool](/guides/tools/customize-tools) |
+| `update-vendor-payment` | Partially update a vendor payment's editable header and selected bill or credit application lines. Account permissions, accounting periods, and payment state determine which changes NetSuite permits. | [Tool](/guides/tools/customize-tools) |
+| `upsert-account` | Create or partially update a general ledger account, matching its external ID within this NetSuite account. | [Tool](/guides/tools/customize-tools) |
+| `upsert-bin` | Create or partially update a warehouse bin using its external ID as the matching key. | [Tool](/guides/tools/customize-tools) |
+| `upsert-campaign` | Create or partially update a marketing campaign by external ID, including title, dates, and financial estimates. | [Tool](/guides/tools/customize-tools) |
+| `upsert-contact` | Create or partially update a contact using an external ID, with identity, communication details, and optional company association. | [Tool](/guides/tools/customize-tools) |
+| `upsert-customer` | Create or partially update a company customer using its source-system external ID. | [Tool](/guides/tools/customize-tools) |
+| `upsert-deposit` | Create or update a bank-deposit transaction by external identifier, with explicit non-payment deposit lines. | [Tool](/guides/tools/customize-tools) |
+| `upsert-inventory-item` | Create or partially update an inventory catalog item matched by its external integration identifier. | [Tool](/guides/tools/customize-tools) |
+| `upsert-job-type` | Create or partially update a job type matched by its external identifier within this account. | [Tool](/guides/tools/customize-tools) |
+| `upsert-phone-call` | Create or partially update a phone call record matched by its external identifier, with optional local calendar scheduling. | [Tool](/guides/tools/customize-tools) |
+| `upsert-revenue-recognition-field-mapping` | Create or update an administrative revenue recognition field mapping by external ID. | [Tool](/guides/tools/customize-tools) |
+| `upsert-subsidiary` | Create or update a subsidiary matched by its external integration identifier, where the account supports subsidiary writes. | [Tool](/guides/tools/customize-tools) |
+| `upsert-support-case-type` | Create or update a support case classification using an external identifier. | [Tool](/guides/tools/customize-tools) |
+| `upsert-task` | Create or update a task by external ID, including assignee, dates, progress, privacy, and optional email notification. | [Tool](/guides/tools/customize-tools) |
+| `upsert-tax-type` | Create or update a SuiteTax tax type matched by external ID. | [Tool](/guides/tools/customize-tools) |
+| `upsert-units-type` | Create or update the identity and active state of a units type by external ID. | [Tool](/guides/tools/customize-tools) |

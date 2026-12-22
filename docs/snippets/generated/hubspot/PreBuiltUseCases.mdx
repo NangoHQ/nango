@@ -1,107 +1,205 @@
-### Companies
-
-| Function name | Description | Type |
-| - | - | - |
-| `companies` | Sync companies from HubSpot CRM | [Sync](/guides/syncs/sync-functions) |
-
-### Contacts
-
-| Function name | Description | Type |
-| - | - | - |
-| `contacts` | Sync contacts | [Sync](/guides/syncs/sync-functions) |
-
-### Deals
-
-| Function name | Description | Type |
-| - | - | - |
-| `deals` | Sync deals with amount, close date, stage, owner, description, and associated companies and contacts | [Sync](/guides/syncs/sync-functions) |
-
-### Marketing Emails
-
-| Function name | Description | Type |
-| - | - | - |
-| `marketing-emails` | Sync marketing emails from HubSpot | [Sync](/guides/syncs/sync-functions) |
-
-### Owners
-
-| Function name | Description | Type |
-| - | - | - |
-| `owners` | Sync HubSpot owners with names, email, user IDs, and archive status | [Sync](/guides/syncs/sync-functions) |
-
-### Products
-
-| Function name | Description | Type |
-| - | - | - |
-| `products` | Sync product records with pricing, SKU, quantity, and billing details | [Sync](/guides/syncs/sync-functions) |
-
-### Tasks
-
-| Function name | Description | Type |
-| - | - | - |
-| `tasks` | Sync tasks with type, title, priority, assignee, due date, notes, and related contacts, companies, and deals | [Sync](/guides/syncs/sync-functions) |
-
-### Tickets
-
-| Function name | Description | Type |
-| - | - | - |
-| `service-tickets` | Sync service tickets with subject, content, owner, pipeline, stage, category, and priority | [Sync](/guides/syncs/sync-functions) |
-
-### Users
-
-| Function name | Description | Type |
-| - | - | - |
-| `users` | Sync provisioned users with role IDs, primary team, and admin status | [Sync](/guides/syncs/sync-functions) |
-
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `batch-create-companies` | Create multiple companies at once | [Tool](/guides/tools/customize-tools) |
-| `batch-update-companies` | Update multiple companies at once | [Tool](/guides/tools/customize-tools) |
-| `change-user-role` | Update a HubSpot user's role and team assignments | [Tool](/guides/tools/customize-tools) |
-| `clone-marketing-email` | Clone an existing marketing email | [Tool](/guides/tools/customize-tools) |
-| `create-association` | Associate two records together | [Tool](/guides/tools/customize-tools) |
-| `create-company` | Create a company record | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create a contact record | [Tool](/guides/tools/customize-tools) |
-| `create-deal` | Create a deal record in HubSpot | [Tool](/guides/tools/customize-tools) |
-| `create-marketing-email` | Create a marketing email in HubSpot | [Tool](/guides/tools/customize-tools) |
-| `create-note` | Create a HubSpot note with body, timestamp, owner, optional attachments, and an explicit association to a contact, company, deal, or ticket. | [Tool](/guides/tools/customize-tools) |
-| `create-property` | Create a custom CRM property for a specified HubSpot object type | [Tool](/guides/tools/customize-tools) |
-| `create-task` | Create a HubSpot task with type, title, priority, assignee, due date, notes, and optional associations to contacts, companies, or deals | [Tool](/guides/tools/customize-tools) |
-| `create-ticket` | Create a support ticket in HubSpot CRM | [Tool](/guides/tools/customize-tools) |
-| `create-user` | Provision a HubSpot user with email, role, and team assignments | [Tool](/guides/tools/customize-tools) |
-| `delete-a-workflow` | Delete an automation workflow | [Tool](/guides/tools/customize-tools) |
-| `delete-company` | Delete a company record | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Delete a contact record | [Tool](/guides/tools/customize-tools) |
-| `delete-deal` | Delete a deal record | [Tool](/guides/tools/customize-tools) |
-| `delete-marketing-email` | Delete a marketing email | [Tool](/guides/tools/customize-tools) |
-| `delete-task` | Delete a HubSpot task by record ID | [Tool](/guides/tools/customize-tools) |
-| `delete-ticket` | Delete a support ticket | [Tool](/guides/tools/customize-tools) |
-| `delete-user` | Delete a HubSpot provisioned user by ID | [Tool](/guides/tools/customize-tools) |
-| `fetch-account-information` | Retrieve portal account details, currency settings, timezone, and hosting region | [Tool](/guides/tools/customize-tools) |
-| `fetch-custom-objects` | Retrieve HubSpot custom object schemas for enterprise accounts | [Tool](/guides/tools/customize-tools) |
-| `fetch-pipelines` | List pipelines and stages for an object type, defaulting to deals | [Tool](/guides/tools/customize-tools) |
-| `fetch-properties` | List CRM property metadata for a specified HubSpot object type | [Tool](/guides/tools/customize-tools) |
-| `fetch-roles` | List available user roles for a HubSpot enterprise account | [Tool](/guides/tools/customize-tools) |
-| `get-company` | Get a company by ID | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Get a contact by ID | [Tool](/guides/tools/customize-tools) |
-| `get-deal` | Get a deal by ID | [Tool](/guides/tools/customize-tools) |
-| `get-marketing-email` | Get a marketing email by ID | [Tool](/guides/tools/customize-tools) |
-| `get-owner` | Get an owner by ID | [Tool](/guides/tools/customize-tools) |
-| `get-ticket` | Get a ticket by ID | [Tool](/guides/tools/customize-tools) |
-| `list-companies` | List company records | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List contact records | [Tool](/guides/tools/customize-tools) |
-| `list-deals` | List deal records from HubSpot CRM | [Tool](/guides/tools/customize-tools) |
-| `list-forms` | List forms | [Tool](/guides/tools/customize-tools) |
-| `list-marketing-emails` | List marketing emails | [Tool](/guides/tools/customize-tools) |
-| `list-tickets` | List support tickets | [Tool](/guides/tools/customize-tools) |
-| `search-companies` | Search companies by criteria | [Tool](/guides/tools/customize-tools) |
-| `search-deals` | Search deals by criteria | [Tool](/guides/tools/customize-tools) |
-| `search-tickets` | Search tickets by criteria | [Tool](/guides/tools/customize-tools) |
-| `update-company` | Update a company record | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Update a contact record | [Tool](/guides/tools/customize-tools) |
-| `update-deal` | Update a deal record in HubSpot CRM | [Tool](/guides/tools/customize-tools) |
-| `update-marketing-email` | Update a marketing email | [Tool](/guides/tools/customize-tools) |
-| `update-task` | Update a HubSpot task's fields, owner, due date, and associations | [Tool](/guides/tools/customize-tools) |
-| `update-ticket` | Update a support ticket | [Tool](/guides/tools/customize-tools) |
-| `whoami` | Retrieve the current authenticated HubSpot user's ID and email | [Tool](/guides/tools/customize-tools) |
+| `sync-account-users` | Make provisioned account users and their roles, team assignments, seats, and administrator status available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-appointments` | Make appointment records and their account-defined property values available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-association-labels` | Make directional association label definitions available for a configured set of CRM object-type pairs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-associations` | Make relationships and applied labels available for configured source records and directional CRM object types. | [Sync](/guides/syncs/sync-functions) |
+| `sync-channels` | Make conversation channel identifiers and display names available as replicated reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Make company identities, selected business properties and lifecycle timestamps available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make contact records available with their account-scoped identity, selected ordinary properties, lifecycle status and record timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-object-schemas` | Replicate custom-object schema identities, labels, record requirements and field/association definitions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-deals` | Make deal records available with their identity, selected non-sensitive CRM properties, lifecycle state, and creation and modification instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-email-campaigns` | Make email analytics campaigns available with their identity, application, subject, recipient counts, and sending counters. | [Sync](/guides/syncs/sync-functions) |
+| `sync-email-events` | Make email lifecycle and engagement events available with composite identity, event time, campaign and recipient context, and event-specific analytics. | [Sync](/guides/syncs/sync-functions) |
+| `sync-imports` | Import records visible to this app, including lifecycle state and provider row-outcome counters. | [Sync](/guides/syncs/sync-functions) |
+| `sync-line-items` | Line-item CRM records with their returned properties, identity, timestamps, and archive state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-list-memberships` | CRM list-to-record memberships with addition instants and each list's object type. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lists` | CRM list metadata, including identity, object type, processing state, version, and available creation and update instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-marketing-emails` | Make marketing email identities, subjects, publication states and available lifecycle timestamps available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-marketing-event-participations` | Participation breakdown records for configured HubSpot marketing events, with contact identity, attendance state, and occurrence and duration information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-owners` | Make HubSpot owner identities, user references, team memberships and archive state available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pipelines` | Make pipeline configuration and nested stages available for a configured CRM object type. | [Sync](/guides/syncs/sync-functions) |
+| `sync-properties` | Make the property definitions of a configured CRM object type available as replicated schema records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-property-groups` | Make the property groups of a configured CRM object type available as replicated schema records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-quotes` | Replicate CRM quotes with their identity, lifecycle flags, current properties and creation/update instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Replicate CRM tasks with title, notes, ownership, lifecycle, due/reminder instants and source audit times. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tickets` | Make ticket identities, standard support fields, current non-sensitive properties, timestamps, and archive state available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-website-page-drafts` | Make website-page draft metadata and template-defined draft content available as a separate replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-website-pages` | Make website-page metadata, publication state, timestamps, and template-defined content available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `approve-legacy-quote` | Set a configured legacy quote to approved, which also publishes it publicly. | [Tool](/guides/tools/customize-tools) |
+| `archive-call` | Move a CRM call record to HubSpot's recycling bin rather than permanently erasing it. | [Tool](/guides/tools/customize-tools) |
+| `archive-company` | Move a company to HubSpot's recycling bin. It can be restored within HubSpot within 90 days. | [Tool](/guides/tools/customize-tools) |
+| `archive-contact` | Move one contact to HubSpot's recycling bin. Archived contacts can be restored within HubSpot for 90 days. | [Tool](/guides/tools/customize-tools) |
+| `archive-crm-email` | Move a logged CRM email engagement to the recycling bin, removing it from active CRM use without deleting an external email. | [Tool](/guides/tools/customize-tools) |
+| `archive-deal` | Move one deal to HubSpot's recycling bin; this is not permanent deletion. | [Tool](/guides/tools/customize-tools) |
+| `archive-line-item` | Move a line item to the recycling bin rather than permanently deleting it. | [Tool](/guides/tools/customize-tools) |
+| `archive-meeting` | Move a CRM meeting engagement to HubSpot's recycling bin, rather than permanently deleting it or canceling a calendar booking. | [Tool](/guides/tools/customize-tools) |
+| `archive-note` | Move a note to HubSpot's recycling bin. The note can later be restored from the record timeline in HubSpot. | [Tool](/guides/tools/customize-tools) |
+| `archive-product` | Move one product to HubSpot's recycling bin, removing it from active catalog use rather than permanently deleting it. | [Tool](/guides/tools/customize-tools) |
+| `archive-property` | Move one property definition to HubSpot's recycling bin. | [Tool](/guides/tools/customize-tools) |
+| `archive-property-group` | Move one property group to HubSpot's recycling bin. | [Tool](/guides/tools/customize-tools) |
+| `archive-quote` | Move a quote to HubSpot's recycling bin rather than permanently deleting it. | [Tool](/guides/tools/customize-tools) |
+| `archive-task` | Move a CRM task to the recycling bin; HubSpot can restore deleted tasks from a record timeline. | [Tool](/guides/tools/customize-tools) |
+| `archive-ticket` | Move a ticket out of active use into HubSpot's recycling bin. | [Tool](/guides/tools/customize-tools) |
+| `batch-archive-companies` | Archive up to 100 companies by record ID, moving them to HubSpot's recycling bin with a 90-day restoration window. | [Tool](/guides/tools/customize-tools) |
+| `batch-archive-contacts` | Archive up to 100 contacts in one native batch request, moving them out of active use with a 90-day restoration window in HubSpot. | [Tool](/guides/tools/customize-tools) |
+| `batch-archive-crm-emails` | Archive up to 100 logged CRM email engagements in one native batch request. | [Tool](/guides/tools/customize-tools) |
+| `batch-archive-deals` | Move up to 100 deals to the recycling bin in one native batch request. | [Tool](/guides/tools/customize-tools) |
+| `batch-archive-line-items` | Move up to 100 line items to the recycling bin in one native batch request. | [Tool](/guides/tools/customize-tools) |
+| `batch-archive-products` | Archive up to 50 catalog products in one native batch request. | [Tool](/guides/tools/customize-tools) |
+| `batch-archive-properties` | Archive up to 50 property definitions for one CRM object type. | [Tool](/guides/tools/customize-tools) |
+| `batch-archive-quotes` | Move up to 50 quotes to the recycling bin using HubSpot's native batch action. | [Tool](/guides/tools/customize-tools) |
+| `batch-archive-tickets` | Move up to 50 tickets to the recycling bin with one native batch request. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-companies` | Submit up to 100 new companies with properties and initial associations, returning records and provider-reported batch errors. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-deals` | Create up to 100 deals in one native request and return provider-reported records, processing status, and errors. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-line-items` | Create up to 100 line items through the native batch endpoint and return records plus reported batch errors. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-products` | Create up to 50 products through HubSpot's native batch operation and return the reported records and failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-properties` | Create up to 50 custom property definitions for one CRM object type in one native batch. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-tickets` | Create up to 50 tickets, including initial associations, using the native batch API. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-associations` | Read one association page per source record for up to 100 source records of one object type. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-companies` | Read up to 100 companies by record IDs or values of one unique property, optionally including historical values. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-contacts` | Retrieve up to 100 known contacts by record IDs, email addresses or values of one custom unique property, with selected current and historical values. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-deals` | Read up to 100 known deals by internal ID or a shared custom unique property, including selected properties and histories. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-line-items` | Read up to 100 line items using record IDs or values of one unique property. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-list-id-mappings` | Translate up to 100 legacy list IDs to current list IDs and identify unmapped legacy IDs. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-lists` | Get up to 100 known CRM lists in one native multiple-ID request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-products` | Read up to 50 products by internal IDs or a shared unique property. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-properties` | Get up to 50 named property definitions for one object type. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-quotes` | Retrieve up to 50 quotes by CRM IDs or values of one unique property, including selected history and archived records. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-record-list-memberships` | Read list memberships for up to 100 CRM records in one native batch, preserving provider partial errors and status. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-tickets` | Read up to 50 known tickets by record ID or a shared unique property, optionally with property histories. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-associations` | Create or replace labeled relationships for up to 100 record pairs sharing one directional object-type pair. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-companies` | Submit partial changes for up to 100 companies, targeting each by record ID or unique property. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-contacts` | Partially update ordinary properties on up to 100 contacts in a native batch, identified individually by record ID or unique property. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-crm-emails` | Partially update up to 100 logged CRM email engagements using a native batch request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-deals` | Partially modify up to 100 deals in one native batch using internal IDs or per-item unique property selectors. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-line-items` | Partially update properties on up to 100 line items through the native batch operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-products` | Partially update up to 50 products using the native batch operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-quotes` | Partially modify up to 50 quotes by internal IDs or per-item unique property values. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-tickets` | Partially update properties on up to 50 tickets in one native batch request. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-contacts` | Create or update up to 100 contacts using explicit email or custom unique-property match keys in the connected account. | [Tool](/guides/tools/customize-tools) |
+| `cancel-import` | Request cancellation of an active CRM import without promising reversal of already processed rows. | [Tool](/guides/tools/customize-tools) |
+| `copy-marketing-email` | Create another marketing email with the source email's properties and a distinct ID, optionally changing its name and language. | [Tool](/guides/tools/customize-tools) |
+| `create-company` | Create a company with CRM property values and optional relationships to existing records. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create one contact with ordinary CRM property values and optional associations to existing records or activities. | [Tool](/guides/tools/customize-tools) |
+| `create-crm-email` | Log an email activity on CRM records, optionally associating it with existing records. This does not send an email. | [Tool](/guides/tools/customize-tools) |
+| `create-deal` | Create a deal with its sales stage, additional properties, and optional relationships to existing records. | [Tool](/guides/tools/customize-tools) |
+| `create-default-association` | Create the default unlabeled relationship between two existing CRM records. | [Tool](/guides/tools/customize-tools) |
+| `create-line-item` | Create a standalone or product-based line item, optionally associated with its parent CRM object. | [Tool](/guides/tools/customize-tools) |
+| `create-list` | Create a manual, dynamic, or snapshot CRM list, with optional filter criteria and edit-access settings. | [Tool](/guides/tools/customize-tools) |
+| `create-marketing-email` | Create a new marketing email draft with content, sender, and marketing subscription settings; this does not publish or send it. | [Tool](/guides/tools/customize-tools) |
+| `create-meeting` | Log a CRM meeting engagement with its owner, time, notes, outcome, and optional record associations. This is not a calendar scheduling or invitation tool. | [Tool](/guides/tools/customize-tools) |
+| `create-note` | Create a timeline note, optionally assigning its creator, attaching existing files, and associating it with CRM records. | [Tool](/guides/tools/customize-tools) |
+| `create-pipeline-stage` | Create one stage within an existing pipeline, subject to object-specific stage limits and settings. | [Tool](/guides/tools/customize-tools) |
+| `create-property` | Create a custom CRM property definition, including enumerated, unique-key, or calculated properties. | [Tool](/guides/tools/customize-tools) |
+| `create-property-group` | Create a group for organizing related properties within one CRM object schema. | [Tool](/guides/tools/customize-tools) |
+| `create-quote` | Create a Revenue Hub or legacy sales quote with its initial properties and associations. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a CRM task with a due instant, optional assignee, notes and related records. | [Tool](/guides/tools/customize-tools) |
+| `create-ticket` | Create a support ticket with a subject, pipeline stage, additional properties, and optional associations. | [Tool](/guides/tools/customize-tools) |
+| `delete-marketing-email` | Delete an existing marketing email asset by ID. The documentation does not establish whether recovery is available. | [Tool](/guides/tools/customize-tools) |
+| `delete-pipeline-stage` | Delete one stage from a pipeline, validating references by default. | [Tool](/guides/tools/customize-tools) |
+| `get-blog-tag` | Retrieve one blog tag and its language/translation metadata by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a company by record ID or a known unique-property value, optionally including selected values, history and associations. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a contact by its record ID, email or another unique property, optionally including history and associated record references. | [Tool](/guides/tools/customize-tools) |
+| `get-crm-user` | Read a user CRM record, including typed working hours and account-scoped user properties. | [Tool](/guides/tools/customize-tools) |
+| `get-deal` | Get a deal by record ID or a unique property value, including selected properties, property history, and associated record IDs. | [Tool](/guides/tools/customize-tools) |
+| `get-email-subscription-preferences` | Retrieve a contact's current email subscription statuses, optionally scoped to a business unit. | [Tool](/guides/tools/customize-tools) |
+| `get-import` | Get the current state and outcome summary of an import visible to this app. | [Tool](/guides/tools/customize-tools) |
+| `get-line-item` | Read a line item by ID or unique property, optionally including histories and associated record IDs. | [Tool](/guides/tools/customize-tools) |
+| `get-list` | Get a CRM list by its ILS list ID, or by its exact name and CRM object type. | [Tool](/guides/tools/customize-tools) |
+| `get-list-id-mapping` | Translate one legacy list ID to its current list ID, reporting when no mapping exists. | [Tool](/guides/tools/customize-tools) |
+| `get-marketing-email` | Get a marketing email's content, sender, recipient selections, lifecycle state, and optional performance data. | [Tool](/guides/tools/customize-tools) |
+| `get-marketing-email-draft` | Retrieve the editable draft version of a marketing email, falling back to its published version when no draft exists. | [Tool](/guides/tools/customize-tools) |
+| `get-marketing-email-revision` | Get a specific marketing email revision's author, update instant, historical email state, and content configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-marketing-email-statistics` | Get aggregate and campaign-level performance for marketing emails sent in a selected time span, including their IDs. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Look up an order by record ID or a unique property, including selected properties, value history and associated record references. | [Tool](/guides/tools/customize-tools) |
+| `get-owner` | Retrieve one owner by owner ID or associated user ID. | [Tool](/guides/tools/customize-tools) |
+| `get-pipeline` | Retrieve one pipeline's configuration and stages. | [Tool](/guides/tools/customize-tools) |
+| `get-pipeline-stage` | Retrieve a specific pipeline stage's label, position, settings and write policy. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Get a product by record ID or a unique property value, optionally with property history. | [Tool](/guides/tools/customize-tools) |
+| `get-property` | Get one property definition, including its options and whether it may be modified. | [Tool](/guides/tools/customize-tools) |
+| `get-quote` | Retrieve one quote by its CRM ID with selected properties, history and association references. | [Tool](/guides/tools/customize-tools) |
+| `get-ticket` | Read a ticket by record ID or a unique ticket property value. | [Tool](/guides/tools/customize-tools) |
+| `get-website-page` | Read a website page's metadata and template-defined content by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-website-page-draft` | Read the draft content and metadata of a website page without publishing it. | [Tool](/guides/tools/customize-tools) |
+| `import-records` | Start a CRM file import, including multi-object associations or marketing-event participation, and return its initial state without waiting for processing. | [Tool](/guides/tools/customize-tools) |
+| `list-account-users` | Browse one page of provisioned account users, their permission sets, teams, seats, and administrator status. | [Tool](/guides/tools/customize-tools) |
+| `list-appointments` | List one page of active or archived appointment records with selected property values. | [Tool](/guides/tools/customize-tools) |
+| `list-association-labels` | List all directional association label definitions between two CRM object types, including unlabeled association types. | [Tool](/guides/tools/customize-tools) |
+| `list-associations` | List one provider page of a record's associated target records, including their association labels. | [Tool](/guides/tools/customize-tools) |
+| `list-channels` | List one page of available conversation channels and their names. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | List one page of active or archived companies with selected values, property history and associated record references. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | Browse one page of active or archived contacts, with selected properties, property history and associated record references. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-threads` | Browse one page of conversation threads filtered by inbox, contact, ticket, status, archive state and latest-message instant. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-object-schemas` | Retrieve the connected account's custom object definitions and their property/association metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-deals` | Read one page of active or recycled deals with selected properties, histories, and embedded associations. | [Tool](/guides/tools/customize-tools) |
+| `list-email-campaigns` | List one page of email analytics campaigns ordered by most recent activity, with application identity and activity time. | [Tool](/guides/tools/customize-tools) |
+| `list-email-events` | Read one page of email lifecycle and recipient-engagement events with optional campaign, application, recipient, type, and time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-import-errors` | Read one page of import errors with optional detailed messages and source-row data. | [Tool](/guides/tools/customize-tools) |
+| `list-imports` | Browse one page of CRM imports visible to this app, with states and outcome counters. | [Tool](/guides/tools/customize-tools) |
+| `list-landing-page-revisions` | Browse one page of a landing page's previous versions, including the recorded page snapshot and editing user. | [Tool](/guides/tools/customize-tools) |
+| `list-line-items` | Browse one page of active or archived line items with selected current properties. | [Tool](/guides/tools/customize-tools) |
+| `list-list-memberships` | List one page of a CRM list's record memberships ordered by when records joined. | [Tool](/guides/tools/customize-tools) |
+| `list-lists` | Retrieve the CRM lists returned by the account's unpaginated list lookup, optionally restricted to known IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-marketing-email-revisions` | List one page of a marketing email's revision history with author, update time, email state, and editable content structure. | [Tool](/guides/tools/customize-tools) |
+| `list-marketing-email-statistic-intervals` | Get one page of marketing email performance aggregates grouped into time intervals. | [Tool](/guides/tools/customize-tools) |
+| `list-marketing-emails` | Browse one page of marketing emails, optionally filtering by lifecycle dates, campaign and publication state and including performance statistics. | [Tool](/guides/tools/customize-tools) |
+| `list-marketing-event-participations` | Read one page of a marketing event's participation breakdown, optionally restricted to a contact or attendance state. | [Tool](/guides/tools/customize-tools) |
+| `list-meetings` | List one page of CRM meeting engagements, optionally selecting additional properties, associations, and property history. | [Tool](/guides/tools/customize-tools) |
+| `list-owners` | Return one page of HubSpot owners, optionally filtering by email or archived state. | [Tool](/guides/tools/customize-tools) |
+| `list-pipeline-audits` | List the provider-returned configuration change history for one pipeline. | [Tool](/guides/tools/customize-tools) |
+| `list-pipeline-stage-audits` | List the provider-returned change history for one pipeline stage. | [Tool](/guides/tools/customize-tools) |
+| `list-pipeline-stages` | List stage configuration for one pipeline. | [Tool](/guides/tools/customize-tools) |
+| `list-pipelines` | List pipelines and their stages for one CRM object type. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | List one page of active or archived catalog products. | [Tool](/guides/tools/customize-tools) |
+| `list-properties` | List property definitions for one CRM object type, including custom field names, types, options, and modification restrictions. | [Tool](/guides/tools/customize-tools) |
+| `list-property-groups` | List all property groups for one CRM object type. | [Tool](/guides/tools/customize-tools) |
+| `list-quotes` | Browse one page of active or archived quotes, with selected properties, history and association references. | [Tool](/guides/tools/customize-tools) |
+| `list-record-list-memberships` | List the CRM lists a specified record belongs to, with first and latest addition times. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | Browse one page of CRM tasks, including normalized due/reminder instants and optional property history/associations. | [Tool](/guides/tools/customize-tools) |
+| `list-tickets` | Browse one page of active or archived tickets, including selected properties, property history, and association references. | [Tool](/guides/tools/customize-tools) |
+| `list-website-pages` | Browse one page of website-page metadata with archive, creation-time, modification-time, and ordering filters. | [Tool](/guides/tools/customize-tools) |
+| `merge-companies` | Consolidate two companies into the chosen primary record, combining activities, associations and most property values according to HubSpot's merge rules. | [Tool](/guides/tools/customize-tools) |
+| `merge-contacts` | Consolidate two contact records into one, combining activities, associations and most property values according to HubSpot's merge rules. | [Tool](/guides/tools/customize-tools) |
+| `merge-deals` | Consolidate two deals into the selected primary record's merged result, combining activities, associations, and most property values. | [Tool](/guides/tools/customize-tools) |
+| `merge-tickets` | Consolidate two tickets, their activities, associations, and most property values into one remaining ticket. | [Tool](/guides/tools/customize-tools) |
+| `pin-activity-to-ticket` | Replace the ticket's pinned activity with one already associated with that ticket. | [Tool](/guides/tools/customize-tools) |
+| `publish-legacy-quote` | Publish a configured legacy quote without an approval requirement, making it publicly accessible. | [Tool](/guides/tools/customize-tools) |
+| `publish-website-page-draft` | Apply a website page's current draft changes to its live version. | [Tool](/guides/tools/customize-tools) |
+| `reject-legacy-quote` | Mark a legacy quote rejected so it must be edited before approval is requested again. | [Tool](/guides/tools/customize-tools) |
+| `remove-association` | Remove every association between two CRM records without deleting either record. | [Tool](/guides/tools/customize-tools) |
+| `restore-legacy-quote-draft` | Return a legacy quote to DRAFT so it can be edited in HubSpot. | [Tool](/guides/tools/customize-tools) |
+| `restore-marketing-email-draft` | Discard the current buffer draft changes by replacing the draft with a copy of the live marketing email. | [Tool](/guides/tools/customize-tools) |
+| `restore-marketing-email-revision` | Restore a previous marketing email revision as a new current version, preserving the email's identity. | [Tool](/guides/tools/customize-tools) |
+| `restore-marketing-email-revision-to-draft` | Replace a marketing email's buffer draft with a historical revision in DRAFT state. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Search active companies by text, property conditions or standard-object associations, returning one page of matching records. | [Tool](/guides/tools/customize-tools) |
+| `search-contacts` | Find one page of active contacts by text, property or association criteria, with optional property selection and sorting. | [Tool](/guides/tools/customize-tools) |
+| `search-crm-records` | Find one page of records or engagements of a chosen CRM object type, including custom object records, using text, property filters and sorting. | [Tool](/guides/tools/customize-tools) |
+| `search-deals` | Find active deals using free text and grouped property filters, with one sort rule and one result page. | [Tool](/guides/tools/customize-tools) |
+| `search-line-items` | Find active line items using text, property filters, and one sorting rule. | [Tool](/guides/tools/customize-tools) |
+| `search-lists` | Find one page of CRM lists by words in their names, CRM object type, processing type, or known IDs. | [Tool](/guides/tools/customize-tools) |
+| `search-products` | Find one page of active products matching text and grouped property filters. | [Tool](/guides/tools/customize-tools) |
+| `search-quotes` | Find a page of quotes by free text, structured property conditions and sorting. | [Tool](/guides/tools/customize-tools) |
+| `search-tickets` | Find active tickets using full-text search, property filters, association criteria, and one sorting rule. | [Tool](/guides/tools/customize-tools) |
+| `submit-legacy-quote-for-approval` | Move a legacy quote into its pending-approval lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `unpin-activity-from-ticket` | Clear a ticket's pinned activity without deleting the activity or its association. | [Tool](/guides/tools/customize-tools) |
+| `update-association` | Create or replace the labeled relationship between two CRM records with the specified complete set of labels. | [Tool](/guides/tools/customize-tools) |
+| `update-company` | Partially update company properties by record ID or unique-property value, including documented empty-string clearing. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially update ordinary properties on a contact identified by record ID, email or another unique property, including clearing supplied properties. | [Tool](/guides/tools/customize-tools) |
+| `update-crm-email` | Partially change a logged email engagement's content and CRM properties without sending mail. | [Tool](/guides/tools/customize-tools) |
+| `update-deal` | Partially modify a deal's non-sensitive properties by record ID or unique property value, including clearing values. | [Tool](/guides/tools/customize-tools) |
+| `update-email-subscription-status` | Set a contact's status for one email subscription type with optional legal basis. | [Tool](/guides/tools/customize-tools) |
+| `update-landing-page` | Partially edit a landing page's content metadata, HTML, organization, and display settings. | [Tool](/guides/tools/customize-tools) |
+| `update-line-item` | Partially update line-item properties, including clearing values with empty strings. | [Tool](/guides/tools/customize-tools) |
+| `update-list-filters` | Replace a dynamic CRM list's entire filter definition and optionally enroll matching objects in workflows. | [Tool](/guides/tools/customize-tools) |
+| `update-marketing-email` | Partially change editable marketing email metadata, sender, recipients, content and publication configuration without invoking publication. | [Tool](/guides/tools/customize-tools) |
+| `update-pipeline` | Partially modify pipeline details, including archive state, or deliberately replace its label, display order and complete stage configuration. | [Tool](/guides/tools/customize-tools) |
+| `update-pipeline-stage` | Partially modify a stage or replace its full mutable details while retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Partially update a product by record ID or a unique property value. | [Tool](/guides/tools/customize-tools) |
+| `update-property-group` | Partially update a property group's visible label or display order without changing its internal identity. | [Tool](/guides/tools/customize-tools) |
+| `update-quote` | Partially modify a quote by record ID or a unique property value, including clearing selected properties. | [Tool](/guides/tools/customize-tools) |
+| `update-ticket` | Partially modify a ticket's properties, including its support stage, owner, priority, or custom fields. | [Tool](/guides/tools/customize-tools) |
+| `upsert-contact` | Create or partially update one contact by a configured custom unique property, using the native upsert operation. | [Tool](/guides/tools/customize-tools) |
+| `upsert-marketing-email-draft` | Partially modify the buffer draft for one marketing email, creating it from the live email when none exists. | [Tool](/guides/tools/customize-tools) |

@@ -2,64 +2,63 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `activate-template-version` | Mark a template version as the active one used when sending. | [Tool](/guides/tools/customize-tools) |
-| `add-contacts-to-list` | Add existing contacts to a list. | [Tool](/guides/tools/customize-tools) |
-| `add-global-suppressions` | Add email addresses to the global suppression (unsubscribe) list | [Tool](/guides/tools/customize-tools) |
-| `add-group-suppressions` | Unsubscribe email addresses from a specific group. | [Tool](/guides/tools/customize-tools) |
-| `create-custom-field` | Create a custom contact field definition. | [Tool](/guides/tools/customize-tools) |
-| `create-dynamic-template` | Create a dynamic template. | [Tool](/guides/tools/customize-tools) |
-| `create-list` | Create a contact list. | [Tool](/guides/tools/customize-tools) |
-| `create-segment` | Create a segment from a SQL query over contacts. | [Tool](/guides/tools/customize-tools) |
-| `create-sender-identity` | Create a sender identity (triggers a verification email). | [Tool](/guides/tools/customize-tools) |
-| `create-suppression-group` | Create an unsubscribe group. | [Tool](/guides/tools/customize-tools) |
-| `create-template-version` | Create a new version of a dynamic template. | [Tool](/guides/tools/customize-tools) |
-| `delete-blocks` | Clear block suppressions for one or more addresses, or all of them. | [Tool](/guides/tools/customize-tools) |
-| `delete-bounces` | Clear bounce suppressions for one or more addresses, or all of them. | [Tool](/guides/tools/customize-tools) |
-| `delete-contacts` | Delete contacts by id. | [Tool](/guides/tools/customize-tools) |
-| `delete-custom-field` | Delete a custom contact field definition. | [Tool](/guides/tools/customize-tools) |
-| `delete-dynamic-template` | Delete a dynamic template and all of its versions. | [Tool](/guides/tools/customize-tools) |
-| `delete-global-suppression` | Remove a single email address from the global suppression list. | [Tool](/guides/tools/customize-tools) |
-| `delete-group-suppression` | Remove a single email address's unsubscribe from a specific group. | [Tool](/guides/tools/customize-tools) |
-| `delete-invalid-emails` | Clear invalid-email suppressions for one or more addresses, or all of them. | [Tool](/guides/tools/customize-tools) |
-| `delete-list` | Delete a contact list. | [Tool](/guides/tools/customize-tools) |
-| `delete-segment` | Delete a segment. | [Tool](/guides/tools/customize-tools) |
-| `delete-sender-identity` | Delete a sender identity. | [Tool](/guides/tools/customize-tools) |
-| `delete-spam-reports` | Clear spam-report suppressions for one or more addresses, or all of them. | [Tool](/guides/tools/customize-tools) |
-| `delete-suppression-group` | Delete an unsubscribe group. | [Tool](/guides/tools/customize-tools) |
-| `delete-template-version` | Delete a template version. | [Tool](/guides/tools/customize-tools) |
-| `get-contacts-count` | Get total and billable contact counts. | [Tool](/guides/tools/customize-tools) |
-| `get-dynamic-template` | Get a single dynamic template and all of its versions. | [Tool](/guides/tools/customize-tools) |
-| `get-list` | Get a single contact list by id. | [Tool](/guides/tools/customize-tools) |
-| `get-segment` | Get a single segment by id, including a contact sample. | [Tool](/guides/tools/customize-tools) |
-| `get-stats` | Get email statistics. | [Tool](/guides/tools/customize-tools) |
-| `list-blocks` | List blocked email addresses. | [Tool](/guides/tools/customize-tools) |
-| `list-bounces` | List bounced email addresses. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List marketing contacts (small, capped result set). | [Tool](/guides/tools/customize-tools) |
-| `list-custom-fields` | List custom contact field definitions. | [Tool](/guides/tools/customize-tools) |
-| `list-dynamic-templates` | List dynamic templates. | [Tool](/guides/tools/customize-tools) |
-| `list-global-suppressions` | List globally unsubscribed email addresses. | [Tool](/guides/tools/customize-tools) |
-| `list-group-suppressions` | List the email addresses unsubscribed from a specific group. | [Tool](/guides/tools/customize-tools) |
-| `list-invalid-emails` | List invalid email addresses. | [Tool](/guides/tools/customize-tools) |
-| `list-lists` | List contact lists. | [Tool](/guides/tools/customize-tools) |
-| `list-segments` | List segments (Segmentation v2). | [Tool](/guides/tools/customize-tools) |
-| `list-sender-identities` | List verified sender identities. | [Tool](/guides/tools/customize-tools) |
-| `list-spam-reports` | List email addresses that reported spam. | [Tool](/guides/tools/customize-tools) |
-| `list-suppression-groups` | List unsubscribe groups. | [Tool](/guides/tools/customize-tools) |
-| `remove-contacts-from-list` | Remove contacts from a list. | [Tool](/guides/tools/customize-tools) |
-| `resend-sender-verification` | Resend the verification email for a sender identity. | [Tool](/guides/tools/customize-tools) |
-| `search-contacts` | Search marketing contacts with a SQL-like query. | [Tool](/guides/tools/customize-tools) |
-| `send-mail` | Send an email. | [Tool](/guides/tools/customize-tools) |
-| `update-dynamic-template` | Rename a dynamic template. | [Tool](/guides/tools/customize-tools) |
-| `update-segment` | Update a segment's name or query. | [Tool](/guides/tools/customize-tools) |
-| `update-sender-identity` | Update a sender identity's details. | [Tool](/guides/tools/customize-tools) |
-| `update-suppression-group` | Update an unsubscribe group's name or description. | [Tool](/guides/tools/customize-tools) |
-| `update-template-version` | Update a template version's content. | [Tool](/guides/tools/customize-tools) |
-| `upsert-contacts` | Create or update marketing contacts, optionally adding them to lists. | [Tool](/guides/tools/customize-tools) |
-| `bounces` | Sync bounced email events. | [Sync](/guides/syncs/sync-functions) |
-| `contacts` | Sync a sample of contacts. SendGrid does not offer a paginated or full-export-capable contacts listing endpoint usable here, so this sync only reflects the small recent-contacts sample the API returns and never deletes previously synced records. | [Sync](/guides/syncs/sync-functions) |
-| `global-suppressions` | Sync globally unsubscribed email addresses. | [Sync](/guides/syncs/sync-functions) |
-| `lists` | Sync lists. | [Sync](/guides/syncs/sync-functions) |
-| `segments` | Sync segments. | [Sync](/guides/syncs/sync-functions) |
-| `sender-identities` | Sync verified sender identities. | [Sync](/guides/syncs/sync-functions) |
-| `stats` | Sync daily email statistics. | [Sync](/guides/syncs/sync-functions) |
-| `templates` | Sync dynamic templates and their versions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-blocks` | Connected-account blocked-recipient rows with creation instants and diagnostics. | [Sync](/guides/syncs/sync-functions) |
+| `sync-bounces` | Connected-account bounce rows with creation instants and SMTP diagnostics. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contact-lists` | Make contact-list identities, names, and current contact counts available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-email-activity` | Available message activity summaries matching a configured query, bounded by source search coverage rather than complete account history. Regional EU subusers have no service data. | [Sync](/guides/syncs/sync-functions) |
+| `sync-global-email-statistics` | Daily connection-account email metrics retaining each date's full returned metric-entry array. | [Sync](/guides/syncs/sync-functions) |
+| `sync-global-suppressions` | Connected-account global suppression memberships and their creation instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-segments` | Make segment definitions, parent-list constraints, contact counts and validation state available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-single-send-statistics` | Cross-campaign summary metric rows retaining campaign, aggregation and A/B dimensions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-single-sends` | Campaign summaries with lifecycle, categories, timing and A/B state for the connection account. | [Sync](/guides/syncs/sync-functions) |
+| `sync-spam-reports` | Connection-account complaints with recipient, sending IP and complaint instant. | [Sync](/guides/syncs/sync-functions) |
+| `add-email-to-global-suppressions` | Add one recipient address to global suppressions. | [Tool](/guides/tools/customize-tools) |
+| `add-email-to-suppression-group` | Suppress one address in a group; a deleted or missing group instead causes global suppression. | [Tool](/guides/tools/customize-tools) |
+| `cancel-single-send-schedule` | Cancel scheduled sending while retaining the campaign. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-list` | Create a named contact list. | [Tool](/guides/tools/customize-tools) |
+| `create-segment` | Create a uniquely named SQL contact segment, optionally restricted to one parent list. | [Tool](/guides/tools/customize-tools) |
+| `create-single-send` | Create an unscheduled campaign draft with optional content and audience. | [Tool](/guides/tools/customize-tools) |
+| `delete-block` | Remove one address from blocks without deleting its contact or sending mail. | [Tool](/guides/tools/customize-tools) |
+| `delete-bounce` | Remove one recipient from the bounce list, not its contact. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Queue deletion of one Marketing Campaigns contact by ID. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact-list` | Delete a list, optionally also requesting asynchronous deletion of its contacts. No restoration is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-global-suppression` | Remove one address's global suppression, potentially allowing future email again. | [Tool](/guides/tools/customize-tools) |
+| `delete-segment` | Delete a segment definition by its identifier. No restoration is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-single-send` | Permanently delete one campaign; it cannot be recovered. | [Tool](/guides/tools/customize-tools) |
+| `get-bounce` | Get all bounce entries returned for one recipient. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a Marketing Campaigns contact's full profile, identifiers, memberships and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-by-email` | Find one contact by exact primary or alternate email. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-list` | Get a contact list and optionally a sample of up to 50 recent contacts. | [Tool](/guides/tools/customize-tools) |
+| `get-email-activity` | Get message metadata and activity event history by message ID. | [Tool](/guides/tools/customize-tools) |
+| `get-email-validation` | Assess an email and return its verdict, score, granular checks and any suggested correction. | [Tool](/guides/tools/customize-tools) |
+| `get-global-suppression` | Check whether one address is globally suppressed. | [Tool](/guides/tools/customize-tools) |
+| `get-segment` | Get a SQL segment's definition, validation state, counts, refresh information, and optional contact preview. | [Tool](/guides/tools/customize-tools) |
+| `get-single-send` | Get campaign content, recipient selection, lifecycle and warnings. | [Tool](/guides/tools/customize-tools) |
+| `get-single-send-statistics` | Read one page of a campaign's metrics with calendar range, timezone and A/B grouping controls. | [Tool](/guides/tools/customize-tools) |
+| `get-transactional-template` | Get a template and saved content/state of returned versions. | [Tool](/guides/tools/customize-tools) |
+| `list-blocks` | List one page of blocked-recipient entries. | [Tool](/guides/tools/customize-tools) |
+| `list-bounces` | List one page of bounce entries with optional creation and address filters. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-lists` | Return one page of contact lists and their current contact counts. | [Tool](/guides/tools/customize-tools) |
+| `list-email-suppression-groups` | List groups returned for an email, retaining the explicit suppression flag. | [Tool](/guides/tools/customize-tools) |
+| `list-global-email-statistics` | Read one page of global email metrics for a calendar range grouped by day, week or month. | [Tool](/guides/tools/customize-tools) |
+| `list-global-suppressions` | List one page of globally suppressed addresses with optional creation and address filters. | [Tool](/guides/tools/customize-tools) |
+| `list-invalid-emails` | List a page of invalid-email entries with optional creation and exact-address filters. | [Tool](/guides/tools/customize-tools) |
+| `list-segments` | Return one provider page of segment summaries, optionally selected by IDs or parent-list criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-sender-identities` | Return one page of verified and unverified Single Sender identities. | [Tool](/guides/tools/customize-tools) |
+| `list-single-send-statistics` | Read one page of cross-campaign summary metrics, optionally restricted to campaign IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-single-sends` | Browse one page of Single Send campaign summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-spam-reports` | List one filtered complaint page for the connection or delegated account. | [Tool](/guides/tools/customize-tools) |
+| `list-suppression-group-emails` | List suppressed addresses returned for a known group. | [Tool](/guides/tools/customize-tools) |
+| `list-suppression-groups` | List the target account's unsubscribe categories, with suppression counts when available. | [Tool](/guides/tools/customize-tools) |
+| `list-transactional-templates` | Browse one page of transactional-template summaries and embedded version metadata. | [Tool](/guides/tools/customize-tools) |
+| `remove-contact-from-list` | Request removal of one list membership without deleting the contact. | [Tool](/guides/tools/customize-tools) |
+| `remove-email-from-suppression-group` | Remove one recipient's group suppression association. | [Tool](/guides/tools/customize-tools) |
+| `search-contacts` | Find contacts with SGQL, returning the first 50 matches and total match count. | [Tool](/guides/tools/customize-tools) |
+| `search-email-activity` | Find message activity summaries using ordinary Email Activity query text. | [Tool](/guides/tools/customize-tools) |
+| `send-email` | Submit one email envelope with visible To/Cc and private Bcc recipients for immediate or scheduled sending. Success means acceptance, not delivery. | [Tool](/guides/tools/customize-tools) |
+| `send-single-send` | Trigger immediate campaign sending to its configured audience. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-list` | Change a contact list's name without changing its contacts. | [Tool](/guides/tools/customize-tools) |
+| `update-segment` | Partially update a segment name or SQL query while retaining its parent-list constraint. | [Tool](/guides/tools/customize-tools) |
+| `update-single-send` | Partially change draft configuration without sending or scheduling. | [Tool](/guides/tools/customize-tools) |
+| `update-single-send-schedule` | Activate or replace a future send time for saved campaign content and audience. | [Tool](/guides/tools/customize-tools) |
+| `upsert-contact` | Queue creation or partial update of one contact by business identifiers, optionally adding list memberships. | [Tool](/guides/tools/customize-tools) |

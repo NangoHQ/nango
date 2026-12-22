@@ -3497,6 +3497,815 @@
         },
         {
             "type": "tool",
+            "name": "batch-add-members-to-list",
+            "integrationId": "leadfeeder",
+            "description": "Schedule an asynchronous job to add up to 100 explicit members, or up to 100,000 companies selected by criteria, to one list. Returns a job handle, not a promise that the memberships have already changed.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_leadfeeder_batchaddmemberstolist",
+            "output_schema_ref": "#/definitions/FunctionOutput_leadfeeder_batchaddmemberstolist",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_leadfeeder_batchaddmemberstolist": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "description": "Explicit references to add; every type must match the target list. Mutually exclusive with companySelection.",
+                                "minItems": 1,
+                                "maxItems": 100,
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "Opaque company or contact ID."
+                                        },
+                                        "type": {
+                                            "type": "string",
+                                            "enum": [
+                                                "company",
+                                                "contact"
+                                            ],
+                                            "description": "Entity kind, matching the list's scope."
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "type"
+                                    ],
+                                    "additionalProperties": false
+                                }
+                            },
+                            "listId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque scope-prefixed list ID. Company selections require a company list."
+                            },
+                            "accountId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Account containing the target list."
+                            },
+                            "companySelection": {
+                                "description": "Companies to select at execution time; mutually exclusive with items.",
+                                "type": "object",
+                                "properties": {
+                                    "filters": {
+                                        "type": "object",
+                                        "properties": {
+                                            "items": {
+                                                "minItems": 1,
+                                                "type": "array",
+                                                "items": {
+                                                    "anyOf": [
+                                                        {
+                                                            "$ref": "urn:nango:leadfeeder:batch-add-members-to-list:group"
+                                                        },
+                                                        {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "field": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "countryCode",
+                                                                        "regionCode",
+                                                                        "city",
+                                                                        "postalCode",
+                                                                        "geo",
+                                                                        "employeeCount",
+                                                                        "employeeRange",
+                                                                        "foundedYear",
+                                                                        "revenue",
+                                                                        "role",
+                                                                        "name",
+                                                                        "urls",
+                                                                        "keywords",
+                                                                        "industries",
+                                                                        "icpIds",
+                                                                        "lookalikes",
+                                                                        "hasIpAddresses",
+                                                                        "hasEmail",
+                                                                        "hasPhone",
+                                                                        "hasUrl",
+                                                                        "hasFacebook",
+                                                                        "hasInstagram",
+                                                                        "hasLinkedin",
+                                                                        "hasPinterest",
+                                                                        "hasTwitter",
+                                                                        "hasXing",
+                                                                        "hasYoutube",
+                                                                        "crmConnectionStatus",
+                                                                        "crmOpportunityStatus",
+                                                                        "tags",
+                                                                        "lists",
+                                                                        "contactDepartments",
+                                                                        "contactHierarchyLevel",
+                                                                        "contactPosition",
+                                                                        "contactCountryCode",
+                                                                        "contactBuyerPersonaIds"
+                                                                    ],
+                                                                    "description": "Company attribute or related-contact criterion. Revenue is annual integer EUR; employeeCount is exact headcount; foundedYear is a calendar year. Use reference tools for geography and industry codes."
+                                                                },
+                                                                "value": {
+                                                                    "anyOf": [
+                                                                        {
+                                                                            "type": "string",
+                                                                            "minLength": 1
+                                                                        },
+                                                                        {
+                                                                            "type": "boolean"
+                                                                        },
+                                                                        {
+                                                                            "minItems": 1,
+                                                                            "type": "array",
+                                                                            "items": {
+                                                                                "type": [
+                                                                                    "string",
+                                                                                    "null"
+                                                                                ]
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "type": "object",
+                                                                            "properties": {
+                                                                                "gte": {
+                                                                                    "description": "Inclusive lower bound; integer for headcount, EUR revenue, or year; string for postal codes.",
+                                                                                    "anyOf": [
+                                                                                        {
+                                                                                            "type": "integer",
+                                                                                            "minimum": -9007199254740991,
+                                                                                            "maximum": 9007199254740991
+                                                                                        },
+                                                                                        {
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    ]
+                                                                                },
+                                                                                "lte": {
+                                                                                    "description": "Inclusive upper bound in the same units and type as the lower bound.",
+                                                                                    "anyOf": [
+                                                                                        {
+                                                                                            "type": "integer",
+                                                                                            "minimum": -9007199254740991,
+                                                                                            "maximum": 9007199254740991
+                                                                                        },
+                                                                                        {
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    ]
+                                                                                }
+                                                                            },
+                                                                            "additionalProperties": false,
+                                                                            "minProperties": 1
+                                                                        },
+                                                                        {
+                                                                            "type": "object",
+                                                                            "properties": {
+                                                                                "latitude": {
+                                                                                    "type": "number",
+                                                                                    "minimum": -90,
+                                                                                    "maximum": 90,
+                                                                                    "description": "Center latitude in degrees."
+                                                                                },
+                                                                                "longitude": {
+                                                                                    "type": "number",
+                                                                                    "minimum": -180,
+                                                                                    "maximum": 180,
+                                                                                    "description": "Center longitude in degrees."
+                                                                                },
+                                                                                "distanceKm": {
+                                                                                    "type": "number",
+                                                                                    "minimum": 0.01,
+                                                                                    "description": "Radius in kilometers."
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "latitude",
+                                                                                "longitude",
+                                                                                "distanceKm"
+                                                                            ],
+                                                                            "additionalProperties": false
+                                                                        },
+                                                                        {
+                                                                            "type": "object",
+                                                                            "properties": {
+                                                                                "codes": {
+                                                                                    "minItems": 1,
+                                                                                    "type": "array",
+                                                                                    "items": {
+                                                                                        "type": "string"
+                                                                                    },
+                                                                                    "description": "Industry codes; matches descendants as well as the supplied codes."
+                                                                                },
+                                                                                "classification": {
+                                                                                    "type": "string",
+                                                                                    "enum": [
+                                                                                        "wz",
+                                                                                        "nace",
+                                                                                        "internal"
+                                                                                    ],
+                                                                                    "description": "Industry code system."
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "codes",
+                                                                                "classification"
+                                                                            ],
+                                                                            "additionalProperties": false
+                                                                        },
+                                                                        {
+                                                                            "type": "object",
+                                                                            "properties": {
+                                                                                "mode": {
+                                                                                    "description": "Similarity breadth; defaults to balanced.",
+                                                                                    "type": "string",
+                                                                                    "enum": [
+                                                                                        "precise",
+                                                                                        "balanced",
+                                                                                        "broad"
+                                                                                    ]
+                                                                                },
+                                                                                "field": {
+                                                                                    "type": "string",
+                                                                                    "enum": [
+                                                                                        "urls",
+                                                                                        "lists",
+                                                                                        "crmOpportunityStatus"
+                                                                                    ],
+                                                                                    "description": "Seed source: domains, company list IDs, or won/open/lost statuses."
+                                                                                },
+                                                                                "values": {
+                                                                                    "minItems": 1,
+                                                                                    "type": "array",
+                                                                                    "items": {
+                                                                                        "type": "string"
+                                                                                    },
+                                                                                    "description": "Seed values; provider considers up to 10,000 seed companies and excludes the seeds from matches."
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "field",
+                                                                                "values"
+                                                                            ],
+                                                                            "additionalProperties": false
+                                                                        },
+                                                                        {
+                                                                            "type": "object",
+                                                                            "properties": {
+                                                                                "listIds": {
+                                                                                    "minItems": 1,
+                                                                                    "type": "array",
+                                                                                    "items": {
+                                                                                        "type": "string"
+                                                                                    },
+                                                                                    "description": "Scope-prefixed company list IDs to match."
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "listIds"
+                                                                            ],
+                                                                            "additionalProperties": false
+                                                                        }
+                                                                    ],
+                                                                    "description": "Typed comparison value. Country/region/role/tag/ICP/contact fields use string arrays; employeeRange also accepts null buckets. City, postalCode, keywords and contactPosition use arrays for in, strings for prefix/text. Name uses a string. Bounds apply to numeric ranges or lexicographic postal codes. Geo, industries, lookalikes, and lists use their named object shapes."
+                                                                },
+                                                                "operator": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "in",
+                                                                        "beginsWith",
+                                                                        "inRange",
+                                                                        "within",
+                                                                        "contains",
+                                                                        "exactlyMatches",
+                                                                        "endsWith",
+                                                                        "is"
+                                                                    ],
+                                                                    "description": "Comparison: in for lists, inRange for bounds, within for geo, is for booleans; text operators depend on field."
+                                                                },
+                                                                "includeCorporateGroup": {
+                                                                    "description": "Expand matching companies to their corporate group for tags, lists, crmConnectionStatus, or crmOpportunityStatus only.",
+                                                                    "type": "boolean"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "field",
+                                                                "value",
+                                                                "operator"
+                                                            ],
+                                                            "additionalProperties": false
+                                                        }
+                                                    ]
+                                                },
+                                                "description": "Conditions or nested groups."
+                                            },
+                                            "negated": {
+                                                "description": "Negate this group's combined match; supported for nested groups only.",
+                                                "type": "boolean"
+                                            },
+                                            "operator": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "and",
+                                                    "or"
+                                                ],
+                                                "description": "How to combine children."
+                                            }
+                                        },
+                                        "required": [
+                                            "items",
+                                            "operator"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Recursive company selection criteria.",
+                                        "$id": "urn:nango:leadfeeder:batch-add-members-to-list:group"
+                                    },
+                                    "sortFields": {
+                                        "description": "Ordered sort keys; omitted uses provider ordering.",
+                                        "uniqueItems": true,
+                                        "minItems": 1,
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "enum": [
+                                                "relevance",
+                                                "name",
+                                                "employeeCount",
+                                                "revenue",
+                                                "foundedYear"
+                                            ]
+                                        }
+                                    },
+                                    "sortDirection": {
+                                        "description": "Direction for all sort fields; ascending by default.",
+                                        "type": "string",
+                                        "enum": [
+                                            "asc",
+                                            "desc"
+                                        ]
+                                    },
+                                    "maximumCompanies": {
+                                        "description": "Maximum matches in sort order before exclusions. Omit for all matches up to 100,000.",
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 100000
+                                    },
+                                    "excludedCompanyIds": {
+                                        "description": "Company IDs removed after the selection maximum is applied; empty excludes none.",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "filters"
+                                ],
+                                "additionalProperties": false
+                            }
+                        },
+                        "required": [
+                            "listId",
+                            "accountId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Target list and exactly one source of members for the add job.",
+                        "oneOf": [
+                            {
+                                "required": [
+                                    "items"
+                                ],
+                                "properties": {
+                                    "items": true
+                                }
+                            },
+                            {
+                                "required": [
+                                    "companySelection"
+                                ],
+                                "properties": {
+                                    "companySelection": true
+                                }
+                            }
+                        ]
+                    },
+                    "FunctionOutput_leadfeeder_batchaddmemberstolist": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Job ID to pass to get-list-membership-job."
+                            },
+                            "action": {
+                                "type": "string",
+                                "const": "add",
+                                "description": "Membership operation scheduled by this job."
+                            },
+                            "listId": {
+                                "type": "string",
+                                "description": "Scope-prefixed target list ID."
+                            },
+                            "status": {
+                                "type": "string",
+                                "enum": [
+                                    "running",
+                                    "completed",
+                                    "failed"
+                                ],
+                                "description": "Job state at acceptance, not a member-delivery guarantee."
+                            },
+                            "createdAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                "description": "Job creation instant in UTC RFC 3339 preserving fractional precision."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "action",
+                            "listId",
+                            "status",
+                            "createdAt"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Handle for the accepted list membership job."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "false",
+                "idempotent_hint": "false",
+                "instructions": "Get the target list ID and scope from `list-lists`. Supply either 1–100 explicit references matching its scope or a company selection for a company list. The selection maximum is 100,000 and is evaluated when the job runs. Use `get-list-membership-job` with action add to check the returned job ID. Use `add-member-to-list` for one reference. Do not resubmit a running job.",
+                "required_scopes": {
+                    "all": [
+                        "lists:write"
+                    ]
+                }
+            },
+            "filePath": "./leadfeeder/tools/batch-add-members-to-list.ts",
+            "version": "ec435ee39db00826b282ff7367ba284b9365875c0f14cbbeba88a2f97a89b13e",
+            "location": {
+                "js": "templates-zero/leadfeeder/tools/batch-add-members-to-list/ec435ee39db00826b282ff7367ba284b9365875c0f14cbbeba88a2f97a89b13e.cjs",
+                "ts": "templates-zero/leadfeeder/tools/batch-add-members-to-list/ec435ee39db00826b282ff7367ba284b9365875c0f14cbbeba88a2f97a89b13e.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "batch-add-tags-to-companies",
+            "integrationId": "leadfeeder",
+            "description": "Submit an asynchronous job adding every selected tag to every selected company. Select at most 100 explicit companies or at most 100,000 search matches; the result is a job, not completed assignments.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_leadfeeder_batchaddtagstocompanies",
+            "output_schema_ref": "#/definitions/FunctionOutput_leadfeeder_batchaddtagstocompanies",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_leadfeeder_batchaddtagstocompanies": {
+                        "type": "object",
+                        "properties": {
+                            "tagIds": {
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "ID of an existing Leadfeeder tag."
+                                },
+                                "uniqueItems": true,
+                                "description": "Existing tags to add to every selected company."
+                            },
+                            "accountId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Account in which company tag associations change."
+                            },
+                            "selection": {
+                                "description": "Company search evaluated when the job runs, not a snapshot at submission.",
+                                "type": "object",
+                                "properties": {
+                                    "filter": {
+                                        "$ref": "urn:nango:leadfeeder:batch-add-tags-to-companies:group",
+                                        "description": "Recursive company criteria; these are company-search fields, not custom-feed conditions.",
+                                        "allOf": [
+                                            {
+                                                "$ref": "urn:nango:leadfeeder:batch-add-tags-to-companies:group"
+                                            }
+                                        ]
+                                    },
+                                    "sortFields": {
+                                        "uniqueItems": true,
+                                        "description": "Ordered company attributes; omission uses provider ordering.",
+                                        "minItems": 1,
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "enum": [
+                                                "relevance",
+                                                "name",
+                                                "employee_count",
+                                                "revenue",
+                                                "founded_year"
+                                            ],
+                                            "description": "Company attribute to sort by."
+                                        }
+                                    },
+                                    "sortDirection": {
+                                        "default": "asc",
+                                        "description": "Direction for supplied sort fields; default ascending.",
+                                        "type": "string",
+                                        "enum": [
+                                            "asc",
+                                            "desc"
+                                        ]
+                                    },
+                                    "maximumCompanies": {
+                                        "default": 100000,
+                                        "description": "Maximum matching companies selected in sort order before exclusions; default 100000.",
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 100000
+                                    },
+                                    "excludedCompanyIds": {
+                                        "description": "IDs excluded after the selection bound; omission excludes none.",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "description": "ID of a company to exclude from the bounded search results."
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "filter"
+                                ],
+                                "additionalProperties": false
+                            },
+                            "companyIds": {
+                                "uniqueItems": true,
+                                "description": "Explicit company IDs, maximum 100; mutually exclusive with selection.",
+                                "minItems": 1,
+                                "maxItems": 100,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Leadfeeder company ID."
+                                }
+                            }
+                        },
+                        "required": [
+                            "tagIds",
+                            "accountId"
+                        ],
+                        "additionalProperties": false,
+                        "definitions": {
+                            "group": {
+                                "$schema": "http://json-schema.org/draft-07/schema#",
+                                "type": "object",
+                                "properties": {
+                                    "items": {
+                                        "minItems": 1,
+                                        "type": "array",
+                                        "items": {
+                                            "oneOf": [
+                                                {
+                                                    "$ref": "urn:nango:leadfeeder:batch-add-tags-to-companies:group"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "field": {
+                                                            "type": "string",
+                                                            "minLength": 1,
+                                                            "description": "Documented company-search attribute, such as country_code, name, revenue, tags, or contact_position."
+                                                        },
+                                                        "value": {
+                                                            "description": "Typed criterion: string, boolean, string array, numeric range {gte,lte}, geo {latitude,longitude,distance in km}, or the field's documented structured value. Revenue bounds are integer EUR; years are calendar years."
+                                                        },
+                                                        "operator": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "in",
+                                                                "begins_with",
+                                                                "contains",
+                                                                "exactly_matches",
+                                                                "ends_with",
+                                                                "in_range",
+                                                                "within",
+                                                                "is"
+                                                            ],
+                                                            "description": "Field-specific company comparison; unsupported combinations are rejected."
+                                                        },
+                                                        "includeCorporateGroup": {
+                                                            "description": "For tags, lists and CRM criteria, also match corporate-group peers; omitted means false.",
+                                                            "type": "boolean"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "field",
+                                                        "value",
+                                                        "operator"
+                                                    ],
+                                                    "additionalProperties": false
+                                                }
+                                            ],
+                                            "description": "One company filter condition or nested logical group."
+                                        },
+                                        "description": "Conditions or nested logical groups."
+                                    },
+                                    "negated": {
+                                        "default": false,
+                                        "description": "Negate this group's combined match; default false.",
+                                        "type": "boolean"
+                                    },
+                                    "operator": {
+                                        "type": "string",
+                                        "enum": [
+                                            "and",
+                                            "or"
+                                        ],
+                                        "description": "How child criteria are combined."
+                                    }
+                                },
+                                "required": [
+                                    "items",
+                                    "operator"
+                                ],
+                                "additionalProperties": false,
+                                "$id": "urn:nango:leadfeeder:batch-add-tags-to-companies:group",
+                                "description": "Recursive company criteria; these are company-search fields, not custom-feed conditions."
+                            }
+                        },
+                        "oneOf": [
+                            {
+                                "required": [
+                                    "companyIds"
+                                ],
+                                "properties": {
+                                    "companyIds": true
+                                }
+                            },
+                            {
+                                "required": [
+                                    "selection"
+                                ],
+                                "properties": {
+                                    "selection": true
+                                }
+                            }
+                        ],
+                        "description": "Tags and exactly one company selection for an asynchronous Leadfeeder job."
+                    },
+                    "FunctionOutput_leadfeeder_batchaddtagstocompanies": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Job ID for get-add-tags-job."
+                            },
+                            "errors": {
+                                "description": "Job-level provider errors when failed; no company correlation is available.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "code": {
+                                            "type": "string",
+                                            "description": "Provider's opaque machine-readable job error code."
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Provider explanation; correct the reported selection, tag, or permission problem before resubmitting."
+                                        }
+                                    },
+                                    "required": [
+                                        "code",
+                                        "message"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "An error reported for the job."
+                                }
+                            },
+                            "status": {
+                                "type": "string",
+                                "enum": [
+                                    "running",
+                                    "completed",
+                                    "failed"
+                                ],
+                                "description": "Submission-time state, not proof of individual company changes."
+                            },
+                            "summary": {
+                                "description": "Best-effort aggregate company counts, present only when completed.",
+                                "type": "object",
+                                "properties": {
+                                    "added": {
+                                        "description": "Companies to which tags were added, if reported.",
+                                        "type": "integer"
+                                    },
+                                    "failedCount": {
+                                        "description": "Companies whose changes could not be applied, if reported.",
+                                        "type": "integer"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            "createdAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                "description": "Job creation instant in UTC Z."
+                            },
+                            "completedAt": {
+                                "description": "Finish instant in UTC Z, null while unfinished; omitted if absent upstream.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "status",
+                            "createdAt"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The submitted tag job and any reported job-level status or counts."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "false",
+                "idempotent_hint": "false",
+                "instructions": "Get tag IDs from `list-tags` and company IDs from `search-companies` or `list-visitor-companies`. Choose explicit IDs or a search selection, never both. This submits work and returns promptly; use `get-add-tags-job` until status is completed or failed. Counts are best-effort, not per-company receipts. Use `add-tags-to-company` for one company.",
+                "required_scopes": {
+                    "all": [
+                        "companies:write"
+                    ]
+                }
+            },
+            "filePath": "./leadfeeder/tools/batch-add-tags-to-companies.ts",
+            "version": "3f5f193b8099fffd15f5bffe7ef743d04f4728c59daa411201a143ad1790ae5b",
+            "location": {
+                "js": "templates-zero/leadfeeder/tools/batch-add-tags-to-companies/3f5f193b8099fffd15f5bffe7ef743d04f4728c59daa411201a143ad1790ae5b.cjs",
+                "ts": "templates-zero/leadfeeder/tools/batch-add-tags-to-companies/3f5f193b8099fffd15f5bffe7ef743d04f4728c59daa411201a143ad1790ae5b.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "batch-add-tags-to-company",
             "integrationId": "leadfeeder",
             "description": "Associate up to 100 existing tags with one company in one native request.",
@@ -5788,6 +6597,332 @@
             "location": {
                 "js": "templates-zero/leadfeeder/tools/batch-remove-members-from-list/92156ebc7d287a58a963c1888f003a34027abf022eef8f069905fdaea527ae0d.cjs",
                 "ts": "templates-zero/leadfeeder/tools/batch-remove-members-from-list/92156ebc7d287a58a963c1888f003a34027abf022eef8f069905fdaea527ae0d.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "batch-remove-tags-from-companies",
+            "integrationId": "leadfeeder",
+            "description": "Submit a job removing selected tag associations from up to 100 explicit companies or up to 100,000 query-selected companies, without deleting tag definitions.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_leadfeeder_batchremovetagsfromcompanies",
+            "output_schema_ref": "#/definitions/FunctionOutput_leadfeeder_batchremovetagsfromcompanies",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_leadfeeder_batchremovetagsfromcompanies": {
+                        "type": "object",
+                        "properties": {
+                            "tagIds": {
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Existing tag ID."
+                                },
+                                "uniqueItems": true,
+                                "description": "Existing tag IDs to remove from every selected company."
+                            },
+                            "accountId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Account containing the associations."
+                            },
+                            "selection": {
+                                "description": "Company criteria evaluated when the job runs.",
+                                "type": "object",
+                                "properties": {
+                                    "filter": {
+                                        "type": "object",
+                                        "properties": {
+                                            "items": {
+                                                "minItems": 1,
+                                                "type": "array",
+                                                "items": {
+                                                    "oneOf": [
+                                                        {
+                                                            "$ref": "urn:nango:leadfeeder:batch-remove-tags-from-companies:group"
+                                                        },
+                                                        {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "field": {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "description": "Documented company-search attribute, such as country_code, tags, revenue, or name."
+                                                                },
+                                                                "operator": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "in",
+                                                                        "begins_with",
+                                                                        "contains",
+                                                                        "exactly_matches",
+                                                                        "ends_with",
+                                                                        "in_range",
+                                                                        "within",
+                                                                        "is"
+                                                                    ],
+                                                                    "description": "Comparison supported for the selected company field."
+                                                                },
+                                                                "value": {
+                                                                    "description": "Typed field value: text, boolean, array, range {gte,lte}, geo {latitude,longitude,distance in km}, or documented structured value. Revenue is integer EUR; founded-year bounds are calendar years."
+                                                                },
+                                                                "includeCorporateGroup": {
+                                                                    "description": "For tags, lists and CRM criteria, include corporate-group peers; omission is false.",
+                                                                    "type": "boolean"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "field",
+                                                                "operator",
+                                                                "value"
+                                                            ],
+                                                            "additionalProperties": false,
+                                                            "description": "One company-search condition."
+                                                        }
+                                                    ]
+                                                },
+                                                "description": "Conditions or nested groups."
+                                            },
+                                            "negated": {
+                                                "default": false,
+                                                "description": "Negate the group result; default false.",
+                                                "type": "boolean"
+                                            },
+                                            "operator": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "and",
+                                                    "or"
+                                                ],
+                                                "description": "Logical combination of children."
+                                            }
+                                        },
+                                        "required": [
+                                            "items",
+                                            "operator"
+                                        ],
+                                        "additionalProperties": false,
+                                        "$id": "urn:nango:leadfeeder:batch-remove-tags-from-companies:group",
+                                        "description": "Recursive company-search criteria, not custom-feed filters."
+                                    },
+                                    "sortFields": {
+                                        "uniqueItems": true,
+                                        "description": "Ordered sort attributes; omitted uses provider ordering.",
+                                        "minItems": 1,
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "enum": [
+                                                "relevance",
+                                                "name",
+                                                "employee_count",
+                                                "revenue",
+                                                "founded_year"
+                                            ],
+                                            "description": "Company attribute to sort by."
+                                        }
+                                    },
+                                    "sortDirection": {
+                                        "default": "asc",
+                                        "description": "Direction for supplied sortFields; default ascending.",
+                                        "type": "string",
+                                        "enum": [
+                                            "asc",
+                                            "desc"
+                                        ]
+                                    },
+                                    "maximumCompanies": {
+                                        "default": 100000,
+                                        "description": "Match bound before exclusions; default 100000.",
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 100000
+                                    },
+                                    "excludedCompanyIds": {
+                                        "description": "Company IDs excluded after applying the bound; omitted means none.",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "description": "Company ID to exclude."
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "filter"
+                                ],
+                                "additionalProperties": false
+                            },
+                            "companyIds": {
+                                "uniqueItems": true,
+                                "description": "Explicit company IDs, maximum 100; excludes use of selection.",
+                                "minItems": 1,
+                                "maxItems": 100,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Explicit company ID."
+                                }
+                            }
+                        },
+                        "required": [
+                            "tagIds",
+                            "accountId"
+                        ],
+                        "additionalProperties": false,
+                        "definitions": {},
+                        "oneOf": [
+                            {
+                                "properties": {
+                                    "companyIds": {
+                                        "description": "Explicit company IDs, maximum 100; excludes use of selection."
+                                    }
+                                },
+                                "required": [
+                                    "companyIds"
+                                ]
+                            },
+                            {
+                                "properties": {
+                                    "selection": {
+                                        "description": "Company criteria evaluated when the job runs."
+                                    }
+                                },
+                                "required": [
+                                    "selection"
+                                ]
+                            }
+                        ],
+                        "description": "Tags to remove and the explicit IDs or search criteria selecting the companies."
+                    },
+                    "FunctionOutput_leadfeeder_batchremovetagsfromcompanies": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Job ID for get-remove-tags-job."
+                            },
+                            "errors": {
+                                "description": "Job-level errors when failed; not per-company outcomes.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "code": {
+                                            "type": "string",
+                                            "description": "Opaque provider error code."
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Provider explanation; resolve the named selection, permission, or tag problem before resubmitting."
+                                        }
+                                    },
+                                    "required": [
+                                        "code",
+                                        "message"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Error reported for the job."
+                                }
+                            },
+                            "status": {
+                                "type": "string",
+                                "enum": [
+                                    "running",
+                                    "completed",
+                                    "failed"
+                                ],
+                                "description": "Submission-time job state."
+                            },
+                            "summary": {
+                                "description": "Best-effort aggregate counts only when completed.",
+                                "type": "object",
+                                "properties": {
+                                    "removed": {
+                                        "description": "Companies whose tags were removed, if reported.",
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                    },
+                                    "failedCount": {
+                                        "description": "Companies whose changes failed, if reported.",
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            "createdAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                "description": "Job creation instant in UTC Z."
+                            },
+                            "completedAt": {
+                                "description": "Finish instant in UTC Z, null while unfinished; omitted if not returned.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "status",
+                            "createdAt"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Submission-time state of the asynchronous tag removal job."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "false",
+                "instructions": "Get tag IDs from `list-tags` and company IDs from `search-companies` or `list-visitor-companies`. Select explicit IDs or search criteria, not both. This returns a job promptly; use `get-remove-tags-job` to inspect completion and best-effort counts. Use `remove-tags-from-company` for one company and `delete-tag` only to destroy the definition.",
+                "required_scopes": {
+                    "all": [
+                        "companies:write"
+                    ]
+                }
+            },
+            "filePath": "./leadfeeder/tools/batch-remove-tags-from-companies.ts",
+            "version": "39300c29f8ee11b5869a3c53b65eba249b6df6fc6786c5cc55f1053356878307",
+            "location": {
+                "js": "templates-zero/leadfeeder/tools/batch-remove-tags-from-companies/39300c29f8ee11b5869a3c53b65eba249b6df6fc6786c5cc55f1053356878307.cjs",
+                "ts": "templates-zero/leadfeeder/tools/batch-remove-tags-from-companies/39300c29f8ee11b5869a3c53b65eba249b6df6fc6786c5cc55f1053356878307.ts"
             }
         },
         {

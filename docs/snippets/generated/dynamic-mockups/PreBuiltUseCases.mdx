@@ -2,19 +2,23 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-collection` | Create a new collection to group mockups for bulk/collection-based rendering. | [Tool](/guides/tools/customize-tools) |
-| `delete-psd` | Delete a previously-uploaded PSD file, optionally cascading to delete any mockup(s) that were created from it. | [Tool](/guides/tools/customize-tools) |
-| `get-mock-anything-product` | Get full details (including available decoration locations) for one POD product, for use with create-mock-anything's product.decorations. | [Tool](/guides/tools/customize-tools) |
-| `get-mock-anything-status` | Poll the status of an async MockAnything AI mockup-creation task. | [Tool](/guides/tools/customize-tools) |
-| `get-mockup` | Get a single mockup template by uuid. | [Tool](/guides/tools/customize-tools) |
-| `get-motion-mockup-status` | Poll the status of an async MotionMockups video-generation request. | [Tool](/guides/tools/customize-tools) |
-| `list-catalogs` | List catalogs (top-level containers that scope mockups/collections; every workspace has at least a Default catalog). | [Tool](/guides/tools/customize-tools) |
-| `list-collections` | List collections (named groupings of mockups, e.g. for bulk/collection rendering) in this account. | [Tool](/guides/tools/customize-tools) |
-| `list-mock-anything-styles` | List available AI generation styles for MockAnything, optionally filtered by model. | [Tool](/guides/tools/customize-tools) |
-| `list-mockups` | List mockup templates (both classic PSD-based and MockAnything AI-generated) in this account. | [Tool](/guides/tools/customize-tools) |
-| `list-motion-mockup-models` | List available image-to-video AI models with their supported durations, aspect ratios, and credit costs. | [Tool](/guides/tools/customize-tools) |
-| `search-mock-anything-products` | Search the built-in print-on-demand (POD) product catalog usable with MockAnything AI generation. | [Tool](/guides/tools/customize-tools) |
-| `upload-psd` | Upload a Photoshop (.psd) file by URL, optionally creating a usable mockup template from it in the same call. | [Tool](/guides/tools/customize-tools) |
-| `catalogs` | Sync catalogs (top-level containers scoping mockups/collections) in this account. | [Sync](/guides/syncs/sync-functions) |
-| `collections` | Sync collections (named groupings of mockups) in this account. | [Sync](/guides/syncs/sync-functions) |
-| `mockups` | Sync mockup templates (both classic PSD-based and MockAnything AI-generated) in this account. | [Sync](/guides/syncs/sync-functions) |
+| `sync-catalogs` | Make account catalog identities, names, types and creation instants available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-collections` | Make template collections across accessible catalogs available with mockup counts and creation and modification instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-mockups` | Make renderable My Templates mockups across accessible catalogs available with artwork slots, text layers and placement presets. | [Sync](/guides/syncs/sync-functions) |
+| `batch-render-mockups` | Render up to 10 explicit mockup customizations in one native batch and return actual item outcomes and summary counts. | [Tool](/guides/tools/customize-tools) |
+| `batch-render-mockups-in-collection` | Render a configured collection of at most 10 templates using its shared artwork and color mapping inputs. | [Tool](/guides/tools/customize-tools) |
+| `create-ai-mockup` | Start a renderable MockAnything template from a prompt, public image URL or private image file, with optional product grounding and organization. | [Tool](/guides/tools/customize-tools) |
+| `create-embroidery-effect` | Generate an embroidery-effect image from a public image URL or exact supplied image bytes. | [Tool](/guides/tools/customize-tools) |
+| `create-motion-mockup` | Queue video generation from an image URL and return a request ID and reserved credits without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `export-print-files` | Generate production print-file URLs for named smart objects in one mockup, with artwork, text and DPI choices. | [Tool](/guides/tools/customize-tools) |
+| `get-ai-mockup-task` | Get a creation task's state and, on success, its image and renderable template slots. | [Tool](/guides/tools/customize-tools) |
+| `get-motion-mockup-request` | Get a video request's current state, queue position and completed permanent video URL. | [Tool](/guides/tools/customize-tools) |
+| `get-pod-product` | Get a POD product's colors, exact size labels, decoration positions, enabled sources and claimed versus candidate decoration methods. | [Tool](/guides/tools/customize-tools) |
+| `list-ai-mockup-styles` | List AI visual styles, optionally restricted to a compatible generation model. | [Tool](/guides/tools/customize-tools) |
+| `list-catalogs` | List catalogs available to the connection's account. | [Tool](/guides/tools/customize-tools) |
+| `list-collections` | List template collections in a selected catalog, the default catalog, or all catalogs. | [Tool](/guides/tools/customize-tools) |
+| `list-mockups` | List My Templates mockups with artwork slots, text layers and print-area presets needed for rendering. | [Tool](/guides/tools/customize-tools) |
+| `list-motion-mockup-models` | List video models, allowed durations, aspect ratios, credit prices, estimates and defaults. | [Tool](/guides/tools/customize-tools) |
+| `render-mockup` | Render a template with artwork, colors, text and optional physical decoration finishes, returning an image URL. | [Tool](/guides/tools/customize-tools) |
+| `search-pod-products` | Find print-on-demand products by name for AI mockup grounding. | [Tool](/guides/tools/customize-tools) |
+| `upload-psd` | Upload a PSD from a reachable URL and optionally create a mockup template associated with catalogs and collections. | [Tool](/guides/tools/customize-tools) |

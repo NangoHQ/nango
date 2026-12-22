@@ -1,284 +1,202 @@
 {
     "providerConfigKey": "keeper-scim",
-    "actions": [
+    "actions": [],
+    "syncs": [
         {
-            "type": "action",
-            "description": "Creates a user in Keeper",
-            "endpoint": null,
-            "input": "ActionInput_keeper_scim_createuser",
-            "name": "create-user",
+            "type": "sync",
+            "description": "Replicate SCIM groups visible in the connection's node, including returned member references. Groups normally represent teams and may include configured prefix-mapped roles.",
+            "auto_start": true,
+            "endpoints": [],
+            "input": null,
+            "name": "sync-groups",
             "output": [
-                "ActionOutput_keeper_scim_createuser"
+                "Groups"
             ],
+            "runs": "every hour",
             "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
             "usedModels": [
-                "ActionInput_keeper_scim_createuser",
-                "ActionOutput_keeper_scim_createuser"
+                "Groups"
             ],
-            "version": "1.0.1",
+            "version": "1.0.0",
+            "webhookSubscriptions": [],
             "json_schema": {
                 "definitions": {
-                    "ActionInput_keeper_scim_createuser": {
+                    "Groups": {
                         "type": "object",
                         "properties": {
-                            "firstName": {
-                                "type": "string"
+                            "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Stable opaque group identifier in this connection, normally a Team UID."
                             },
-                            "lastName": {
-                                "type": "string"
-                            },
-                            "email": {
-                                "type": "string"
-                            },
-                            "active": {
-                                "type": "boolean"
+                            "members": {
+                                "description": "Returned member references; omission is distinct from an empty membership list and does not establish approval.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "userId": {
+                                            "description": "Referenced user's opaque identifier.",
+                                            "type": "string"
+                                        },
+                                        "displayName": {
+                                            "description": "Returned member label.",
+                                            "type": "string"
+                                        },
+                                        "referenceUrl": {
+                                            "description": "Returned member reference URL.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "A returned SCIM member reference."
+                                }
                             },
                             "externalId": {
+                                "description": "Returned identity-provider identifier, if present.",
                                 "type": "string"
                             },
-                            "phoneNumbers": {
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "type": {
-                                            "anyOf": [
-                                                {
-                                                    "type": "string",
-                                                    "const": "work"
-                                                },
-                                                {
-                                                    "type": "string",
-                                                    "const": "mobile"
-                                                },
-                                                {
-                                                    "type": "string",
-                                                    "const": "other"
-                                                }
-                                            ]
-                                        },
-                                        "value": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "required": [
-                                        "type",
-                                        "value"
-                                    ],
-                                    "additionalProperties": false
-                                }
-                            },
-                            "photos": {
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "type": {
-                                            "anyOf": [
-                                                {
-                                                    "type": "string",
-                                                    "const": "photo"
-                                                },
-                                                {
-                                                    "type": "string",
-                                                    "const": "thumbnail"
-                                                }
-                                            ]
-                                        },
-                                        "value": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "required": [
-                                        "type",
-                                        "value"
-                                    ],
-                                    "additionalProperties": false
-                                }
-                            },
-                            "addresses": {
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "type": {
-                                            "type": "string",
-                                            "const": "work"
-                                        },
-                                        "streetAddress": {
-                                            "type": "string"
-                                        },
-                                        "locality": {
-                                            "type": "string"
-                                        },
-                                        "region": {
-                                            "type": "string"
-                                        },
-                                        "postalCode": {
-                                            "type": "string"
-                                        },
-                                        "country": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "required": [
-                                        "type"
-                                    ],
-                                    "additionalProperties": false
-                                }
-                            },
-                            "title": {
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "firstName",
-                            "lastName",
-                            "email",
-                            "phoneNumbers",
-                            "photos",
-                            "addresses"
-                        ],
-                        "additionalProperties": false
-                    },
-                    "ActionOutput_keeper_scim_createuser": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string"
-                            },
-                            "email": {
-                                "type": "string"
-                            },
-                            "firstName": {
-                                "type": "string"
-                            },
-                            "lastName": {
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "id",
-                            "email",
-                            "firstName",
-                            "lastName"
-                        ],
-                        "additionalProperties": false
-                    }
-                }
-            },
-            "features": []
-        },
-        {
-            "type": "action",
-            "description": "Deletes a user in Keeper",
-            "endpoint": null,
-            "input": "ActionInput_keeper_scim_deleteuser",
-            "name": "delete-user",
-            "output": [
-                "ActionOutput_keeper_scim_deleteuser"
-            ],
-            "scopes": [],
-            "usedModels": [
-                "ActionInput_keeper_scim_deleteuser",
-                "ActionOutput_keeper_scim_deleteuser"
-            ],
-            "version": "1.0.1",
-            "json_schema": {
-                "definitions": {
-                    "ActionInput_keeper_scim_deleteuser": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
+                            "displayName": {
+                                "description": "Returned group name; any role prefix is preserved.",
                                 "type": "string"
                             }
                         },
                         "required": [
                             "id"
                         ],
-                        "additionalProperties": false
-                    },
-                    "ActionOutput_keeper_scim_deleteuser": {
-                        "type": "object",
-                        "properties": {
-                            "success": {
-                                "type": "boolean"
-                            }
-                        },
-                        "required": [
-                            "success"
-                        ],
-                        "additionalProperties": false
+                        "additionalProperties": false,
+                        "description": "A SCIM group visible in the connection's node, including returned member references."
                     }
                 }
             },
-            "features": []
-        }
-    ],
-    "syncs": [
+            "features": [
+                "checkpoints"
+            ],
+            "location": {
+                "js": "templates-zero/keeper-scim/syncs/sync-groups/a00480ea80300dc4d2c80240e9df58887dd50cf7941c76eca1296cab5fb19004.cjs",
+                "ts": "templates-zero/keeper-scim/syncs/sync-groups/a00480ea80300dc4d2c80240e9df58887dd50cf7941c76eca1296cab5fb19004.ts"
+            }
+        },
         {
             "type": "sync",
-            "description": "Fetches the list of users from Keeper",
+            "description": "Replicate the node's SCIM users with returned profile, access state, emails, and group references.",
             "auto_start": true,
-            "endpoints": [
-                {
-                    "method": "GET",
-                    "path": "/users",
-                    "group": "Users"
-                }
-            ],
-            "input": "SyncMetadata_keeper_scim_users",
-            "name": "users",
+            "endpoints": [],
+            "input": null,
+            "name": "sync-users",
             "output": [
-                "User"
+                "Users"
             ],
-            "runs": "every day",
+            "runs": "every hour",
             "scopes": [],
             "sync_type": "full",
             "track_deletes": false,
             "usedModels": [
-                "User",
-                "SyncMetadata_keeper_scim_users"
+                "Users"
             ],
-            "version": "1.1.0",
+            "version": "1.0.0",
             "webhookSubscriptions": [],
             "json_schema": {
                 "definitions": {
-                    "User": {
+                    "Users": {
                         "type": "object",
                         "properties": {
                             "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Stable opaque Keeper user identifier in this connection."
+                            },
+                            "active": {
+                                "description": "True means unlocked and false locked; not invitation acceptance.",
+                                "type": "boolean"
+                            },
+                            "emails": {
+                                "description": "Returned email entries; omission differs from an empty array.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "type": {
+                                            "description": "Provider email category.",
+                                            "type": "string"
+                                        },
+                                        "value": {
+                                            "description": "Email address.",
+                                            "type": "string"
+                                        },
+                                        "primary": {
+                                            "description": "Primary-address indicator.",
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Returned email entry."
+                                }
+                            },
+                            "groups": {
+                                "description": "Returned group references; assignment approval is not inferred.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "type": {
+                                            "description": "Provider membership category.",
+                                            "type": "string"
+                                        },
+                                        "groupId": {
+                                            "description": "Referenced group's opaque identifier.",
+                                            "type": "string"
+                                        },
+                                        "displayName": {
+                                            "description": "Returned group label.",
+                                            "type": "string"
+                                        },
+                                        "referenceUrl": {
+                                            "description": "Returned reference URL.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Returned group reference."
+                                }
+                            },
+                            "userName": {
+                                "description": "Returned Keeper username or identity email.",
                                 "type": "string"
                             },
-                            "email": {
+                            "givenName": {
+                                "description": "Returned profile given name.",
                                 "type": "string"
                             },
-                            "firstName": {
+                            "externalId": {
+                                "description": "Returned external identity identifier; empty text is retained.",
                                 "type": "string"
                             },
-                            "lastName": {
+                            "familyName": {
+                                "description": "Returned profile family name.",
+                                "type": "string"
+                            },
+                            "displayName": {
+                                "description": "Returned profile display name.",
                                 "type": "string"
                             }
                         },
                         "required": [
-                            "id",
-                            "email",
-                            "firstName",
-                            "lastName"
+                            "id"
                         ],
-                        "additionalProperties": false
-                    },
-                    "SyncMetadata_keeper_scim_users": {
-                        "type": "object",
-                        "properties": {},
-                        "additionalProperties": false
+                        "additionalProperties": false,
+                        "description": "The node's SCIM user with returned profile, access state, emails, and group references."
                     }
                 }
             },
-            "features": [],
+            "features": [
+                "checkpoints"
+            ],
             "location": {
-                "js": "templates-zero/keeper-scim/syncs/users/2f0f9c004d02e12bfd444a37c97eb2970183bd23d1a086d75ac60a8c860889a8.cjs",
-                "ts": "templates-zero/keeper-scim/syncs/users/2f0f9c004d02e12bfd444a37c97eb2970183bd23d1a086d75ac60a8c860889a8.ts"
+                "js": "templates-zero/keeper-scim/syncs/sync-users/ceb99f79cd451e02b1d467a9951dbc10a3d8fb6d504221edc23c03067e5df5c7.cjs",
+                "ts": "templates-zero/keeper-scim/syncs/sync-users/ceb99f79cd451e02b1d467a9951dbc10a3d8fb6d504221edc23c03067e5df5c7.ts"
             }
         }
     ],
@@ -287,6 +205,2525 @@
         "pre-connection-deletion": [],
         "validate-connection": []
     },
-    "functions": [],
+    "functions": [
+        {
+            "type": "tool",
+            "name": "add-group-member",
+            "integrationId": "keeper-scim",
+            "description": "Request assignment of one same-node user to a team or configured prefix-mapped role.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_keeper_scim_addgroupmember",
+            "output_schema_ref": "#/definitions/FunctionOutput_keeper_scim_addgroupmember",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_keeper_scim_addgroupmember": {
+                        "type": "object",
+                        "properties": {
+                            "userId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque same-node user identifier to assign."
+                            },
+                            "groupId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque same-node team or mapped-role group identifier."
+                            }
+                        },
+                        "required": [
+                            "userId",
+                            "groupId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "One same-node user and the team or mapped role to assign."
+                    },
+                    "FunctionOutput_keeper_scim_addgroupmember": {
+                        "type": "object",
+                        "properties": {
+                            "userId": {
+                                "type": "string",
+                                "description": "User whose assignment was requested."
+                            },
+                            "groupId": {
+                                "type": "string",
+                                "description": "Target group identifier."
+                            },
+                            "acknowledged": {
+                                "type": "boolean",
+                                "const": true,
+                                "description": "Provider acknowledged the request, not final assignment approval."
+                            }
+                        },
+                        "required": [
+                            "userId",
+                            "groupId",
+                            "acknowledged"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Acknowledgment of the assignment request, not confirmation of effective access."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "false",
+                "idempotent_hint": "false",
+                "instructions": "Get IDs from `list-users` and `list-groups`. Both resources must belong to this connection's node. Team assignment can remain pending until external approval; success is not effective-access confirmation. Use `batch-add-group-members` for several users in the same group, and `remove-group-member` to remove an assignment."
+            },
+            "filePath": "./keeper-scim/tools/add-group-member.ts",
+            "version": "d33636b2275273adc3b4373692286aeb090483cb4fe45a89ef3090db662175c1",
+            "location": {
+                "js": "templates-zero/keeper-scim/tools/add-group-member/d33636b2275273adc3b4373692286aeb090483cb4fe45a89ef3090db662175c1.cjs",
+                "ts": "templates-zero/keeper-scim/tools/add-group-member/d33636b2275273adc3b4373692286aeb090483cb4fe45a89ef3090db662175c1.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "batch-add-group-members",
+            "integrationId": "keeper-scim",
+            "description": "Request assignment of up to 100 same-node users to one team or mapped-role group using a native members-array PATCH.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_keeper_scim_batchaddgroupmembers",
+            "output_schema_ref": "#/definitions/FunctionOutput_keeper_scim_batchaddgroupmembers",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_keeper_scim_batchaddgroupmembers": {
+                        "type": "object",
+                        "properties": {
+                            "groupId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Same-node team or mapped-role group identifier."
+                            },
+                            "userIds": {
+                                "minItems": 1,
+                                "maxItems": 100,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Same-node user identifier."
+                                },
+                                "uniqueItems": true,
+                                "description": "Up to 100 distinct same-node user identifiers whose assignments are requested."
+                            }
+                        },
+                        "required": [
+                            "groupId",
+                            "userIds"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Request assignment of distinct same-node users to one group."
+                    },
+                    "FunctionOutput_keeper_scim_batchaddgroupmembers": {
+                        "type": "object",
+                        "properties": {
+                            "groupId": {
+                                "type": "string",
+                                "description": "Target group identifier."
+                            },
+                            "acknowledged": {
+                                "type": "boolean",
+                                "const": true,
+                                "description": "Keeper acknowledged the aggregate request; does not establish individual outcomes or final approval."
+                            }
+                        },
+                        "required": [
+                            "groupId",
+                            "acknowledged"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Aggregate acknowledgement of the group assignment request."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "false",
+                "idempotent_hint": "false",
+                "instructions": "Use IDs from `list-users` and `list-groups`. Maximum 100 users per call, all in the node. Use `add-group-member` for one user. Assignment may remain pending approval. The result is an aggregate acknowledgement, not per-user outcomes or a guarantee of atomicity; inspect state before replaying an ambiguous request."
+            },
+            "filePath": "./keeper-scim/tools/batch-add-group-members.ts",
+            "version": "c46fc924536ce6b2c0d04146dd3b48b7feb54805a1ca148ef7a52f44da7a7539",
+            "location": {
+                "js": "templates-zero/keeper-scim/tools/batch-add-group-members/c46fc924536ce6b2c0d04146dd3b48b7feb54805a1ca148ef7a52f44da7a7539.cjs",
+                "ts": "templates-zero/keeper-scim/tools/batch-add-group-members/c46fc924536ce6b2c0d04146dd3b48b7feb54805a1ca148ef7a52f44da7a7539.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "batch-apply-provisioning-changes",
+            "integrationId": "keeper-scim",
+            "description": "Submit up to 50 typed user, group, access-state and membership changes in one native SCIM bulk request, with honest per-change outcomes when available.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_keeper_scim_batchapplyprovisioningchanges",
+            "output_schema_ref": "#/definitions/FunctionOutput_keeper_scim_batchapplyprovisioningchanges",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_keeper_scim_batchapplyprovisioningchanges": {
+                        "type": "object",
+                        "properties": {
+                            "changes": {
+                                "minItems": 1,
+                                "maxItems": 50,
+                                "type": "array",
+                                "items": {
+                                    "anyOf": [
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "key": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "description": "Unique caller correlation key, not a resource reference."
+                                                },
+                                                "action": {
+                                                    "type": "string",
+                                                    "const": "createUser",
+                                                    "description": "Provision or link a user; profile.userName is required by semantic validation."
+                                                },
+                                                "profile": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "userName": {
+                                                            "description": "Keeper identity email; mandatory for createUser.",
+                                                            "type": "string",
+                                                            "format": "email",
+                                                            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                                                        },
+                                                        "givenName": {
+                                                            "description": "Given name; omission preserves it on update.",
+                                                            "type": "string",
+                                                            "minLength": 1
+                                                        },
+                                                        "externalId": {
+                                                            "description": "External identity identifier; omission preserves it on update.",
+                                                            "type": "string",
+                                                            "minLength": 1
+                                                        },
+                                                        "familyName": {
+                                                            "description": "Family name; omission preserves it on update.",
+                                                            "type": "string",
+                                                            "minLength": 1
+                                                        },
+                                                        "displayName": {
+                                                            "description": "Display name; omission preserves it on update.",
+                                                            "type": "string",
+                                                            "minLength": 1
+                                                        }
+                                                    },
+                                                    "additionalProperties": false,
+                                                    "minProperties": 1,
+                                                    "description": "New user's profile; username must be present."
+                                                }
+                                            },
+                                            "required": [
+                                                "key",
+                                                "action",
+                                                "profile"
+                                            ],
+                                            "additionalProperties": false,
+                                            "description": "Provision or link a user."
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "key": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "description": "Unique caller correlation key."
+                                                },
+                                                "action": {
+                                                    "type": "string",
+                                                    "const": "updateUser",
+                                                    "description": "Partially replace supplied nonempty profile values; no email-list or clearing support in this batch contract."
+                                                },
+                                                "userId": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "description": "Existing same-node user identifier."
+                                                },
+                                                "profile": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "userName": {
+                                                            "description": "Keeper identity email; mandatory for createUser.",
+                                                            "type": "string",
+                                                            "format": "email",
+                                                            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                                                        },
+                                                        "givenName": {
+                                                            "description": "Given name; omission preserves it on update.",
+                                                            "type": "string",
+                                                            "minLength": 1
+                                                        },
+                                                        "externalId": {
+                                                            "description": "External identity identifier; omission preserves it on update.",
+                                                            "type": "string",
+                                                            "minLength": 1
+                                                        },
+                                                        "familyName": {
+                                                            "description": "Family name; omission preserves it on update.",
+                                                            "type": "string",
+                                                            "minLength": 1
+                                                        },
+                                                        "displayName": {
+                                                            "description": "Display name; omission preserves it on update.",
+                                                            "type": "string",
+                                                            "minLength": 1
+                                                        }
+                                                    },
+                                                    "additionalProperties": false,
+                                                    "minProperties": 1,
+                                                    "description": "Only profile fields to modify; omitted fields remain unchanged."
+                                                }
+                                            },
+                                            "required": [
+                                                "key",
+                                                "action",
+                                                "userId",
+                                                "profile"
+                                            ],
+                                            "additionalProperties": false,
+                                            "description": "Update supplied user profile values."
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "key": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "description": "Unique caller correlation key."
+                                                },
+                                                "action": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "lockUser",
+                                                        "unlockUser"
+                                                    ],
+                                                    "description": "Make the existing user inactive or active, respectively."
+                                                },
+                                                "userId": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "description": "Existing same-node user identifier."
+                                                }
+                                            },
+                                            "required": [
+                                                "key",
+                                                "action",
+                                                "userId"
+                                            ],
+                                            "additionalProperties": false,
+                                            "description": "Change user access state."
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "key": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "description": "Unique caller correlation key."
+                                                },
+                                                "action": {
+                                                    "type": "string",
+                                                    "const": "createGroup",
+                                                    "description": "Create a team, or a role if its name matches the configured prefix."
+                                                },
+                                                "externalId": {
+                                                    "description": "Optional external group identifier; empty text is explicit.",
+                                                    "type": "string"
+                                                },
+                                                "displayName": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "description": "Desired group name, preserving any configured role prefix."
+                                                }
+                                            },
+                                            "required": [
+                                                "key",
+                                                "action",
+                                                "displayName"
+                                            ],
+                                            "additionalProperties": false,
+                                            "description": "Create a team or mapped role."
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "key": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "description": "Unique caller correlation key."
+                                                },
+                                                "action": {
+                                                    "type": "string",
+                                                    "const": "deleteGroup",
+                                                    "description": "Delete an existing team, not a user or only a membership; mapped-role deletion is not promised."
+                                                },
+                                                "groupId": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "description": "Existing same-node team identifier."
+                                                }
+                                            },
+                                            "required": [
+                                                "key",
+                                                "action",
+                                                "groupId"
+                                            ],
+                                            "additionalProperties": false,
+                                            "description": "Delete an existing team."
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "key": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "description": "Unique caller correlation key."
+                                                },
+                                                "action": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "addGroupMember",
+                                                        "removeGroupMember"
+                                                    ],
+                                                    "description": "Request one same-node team or mapped-role association addition or removal."
+                                                },
+                                                "userId": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "description": "Existing same-node user identifier."
+                                                },
+                                                "groupId": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "description": "Existing same-node group identifier."
+                                                }
+                                            },
+                                            "required": [
+                                                "key",
+                                                "action",
+                                                "userId",
+                                                "groupId"
+                                            ],
+                                            "additionalProperties": false,
+                                            "description": "Add or remove one existing group association."
+                                        }
+                                    ]
+                                },
+                                "description": "Up to 50 typed changes; keys must be unique and resources must already exist for reference-based actions."
+                            }
+                        },
+                        "required": [
+                            "changes"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Independent typed provisioning changes for one Keeper node."
+                    },
+                    "FunctionOutput_keeper_scim_batchapplyprovisioningchanges": {
+                        "type": "object",
+                        "properties": {
+                            "outcomes": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "key": {
+                                            "type": "string",
+                                            "description": "Original caller correlation key."
+                                        },
+                                        "error": {
+                                            "description": "Only a provider-correlated item failure; omitted for succeeded or unknown outcomes.",
+                                            "type": "object",
+                                            "properties": {
+                                                "code": {
+                                                    "type": "string",
+                                                    "description": "Item failure category: user_not_found, group_not_found, email_conflict, licensed_seats_exceeded, domain_not_reserved, invalid_user_reference, membership_conflict, group_name_conflict, permission_denied, or provider_rejected."
+                                                },
+                                                "message": {
+                                                    "type": "string",
+                                                    "description": "Actionable provider failure detail with credentials removed."
+                                                }
+                                            },
+                                            "required": [
+                                                "code",
+                                                "message"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "enum": [
+                                                "succeeded",
+                                                "failed",
+                                                "unknown"
+                                            ],
+                                            "description": "Correlated provider outcome, or unknown when no reliable per-change result exists."
+                                        },
+                                        "resourceId": {
+                                            "description": "Provider-established affected resource identifier when available; omitted for unresolved creates.",
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    },
+                                    "required": [
+                                        "key",
+                                        "status"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Provider-established result or uncertainty for one submitted change."
+                                },
+                                "description": "One entry per submitted change in input order; only provider-established correlated results are classified as succeeded or failed."
+                            }
+                        },
+                        "required": [
+                            "outcomes"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Correlated provisioning outcomes without atomicity, ordering, delivery or approval guarantees."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "false",
+                "instructions": "Use for multiple or mixed changes; use individual tools for one task. Maximum 50 changes, also subject to current `get-service-provider-config` limits. Obtain existing IDs from `list-users` and `list-groups`; this contract does not reference resources created inside the same batch. Processing is not promised atomic or ordered. Unknown outcomes require inspection before retrying, especially creates. Assignments may remain pending approval."
+            },
+            "filePath": "./keeper-scim/tools/batch-apply-provisioning-changes.ts",
+            "version": "449b7514b8e766025381894daa3010cf3c94959422c20c59c6dd990530c37ca3",
+            "location": {
+                "js": "templates-zero/keeper-scim/tools/batch-apply-provisioning-changes/449b7514b8e766025381894daa3010cf3c94959422c20c59c6dd990530c37ca3.cjs",
+                "ts": "templates-zero/keeper-scim/tools/batch-apply-provisioning-changes/449b7514b8e766025381894daa3010cf3c94959422c20c59c6dd990530c37ca3.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "batch-remove-group-members",
+            "integrationId": "keeper-scim",
+            "description": "Remove up to 100 selected users' associations with one team or mapped-role group without deleting users or the group.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_keeper_scim_batchremovegroupmembers",
+            "output_schema_ref": "#/definitions/FunctionOutput_keeper_scim_batchremovegroupmembers",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_keeper_scim_batchremovegroupmembers": {
+                        "type": "object",
+                        "properties": {
+                            "groupId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Same-node group whose selected associations are removed."
+                            },
+                            "userIds": {
+                                "minItems": 1,
+                                "maxItems": 100,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Same-node user identifier."
+                                },
+                                "uniqueItems": true,
+                                "description": "Up to 100 distinct same-node user identifiers to remove from the group."
+                            }
+                        },
+                        "required": [
+                            "groupId",
+                            "userIds"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Selected user associations to remove from one group."
+                    },
+                    "FunctionOutput_keeper_scim_batchremovegroupmembers": {
+                        "type": "object",
+                        "properties": {
+                            "groupId": {
+                                "type": "string",
+                                "description": "Target group identifier."
+                            },
+                            "acknowledged": {
+                                "type": "boolean",
+                                "const": true,
+                                "description": "Aggregate provider acknowledgement, not individual removal outcomes."
+                            }
+                        },
+                        "required": [
+                            "groupId",
+                            "acknowledged"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Aggregate acknowledgement of the group membership removal request."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "false",
+                "instructions": "Use same-node IDs from `list-users` and `list-groups`. Maximum 100 distinct users per call. This may remove group-derived access. Use `remove-group-member` for one user. The aggregate acknowledgement is not a per-user result or atomicity guarantee; inspect state before retrying after failure."
+            },
+            "filePath": "./keeper-scim/tools/batch-remove-group-members.ts",
+            "version": "901e6e347cbfd799c590f6cdb1f36513b022ebf9db8079a23052d749d51661a7",
+            "location": {
+                "js": "templates-zero/keeper-scim/tools/batch-remove-group-members/901e6e347cbfd799c590f6cdb1f36513b022ebf9db8079a23052d749d51661a7.cjs",
+                "ts": "templates-zero/keeper-scim/tools/batch-remove-group-members/901e6e347cbfd799c590f6cdb1f36513b022ebf9db8079a23052d749d51661a7.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "create-group",
+            "integrationId": "keeper-scim",
+            "description": "Create a node SCIM group: normally a Keeper team, or a role when the name matches the configured Role Mapping Prefix.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_keeper_scim_creategroup",
+            "output_schema_ref": "#/definitions/FunctionOutput_keeper_scim_creategroup",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_keeper_scim_creategroup": {
+                        "type": "object",
+                        "properties": {
+                            "externalId": {
+                                "description": "Optional identity-provider identifier; empty text is sent explicitly and omission leaves it unspecified.",
+                                "type": "string"
+                            },
+                            "displayName": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Desired group name; matching the configured Role Mapping Prefix creates a role rather than a team."
+                            }
+                        },
+                        "required": [
+                            "displayName"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Name and optional identity-provider identifier for the new node SCIM group."
+                    },
+                    "FunctionOutput_keeper_scim_creategroup": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "description": "Created group's provider-established identifier when returned in body or Location.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "acknowledged": {
+                                "type": "boolean",
+                                "const": true,
+                                "description": "Keeper acknowledged creation; team approval is not established."
+                            }
+                        },
+                        "required": [
+                            "acknowledged"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Creation acknowledgement and the provider-established group identifier, when available."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "false",
+                "idempotent_hint": "false",
+                "instructions": "Choose the name with awareness of the node's Role Mapping Prefix: a matching name creates a role rather than a team. New teams can require approval outside SCIM. Duplicate names may be allowed, so do not use name as an ID or blindly replay creation. Use `list-groups` to inspect an ambiguous result."
+            },
+            "filePath": "./keeper-scim/tools/create-group.ts",
+            "version": "9e0c8d8ceafc29d79c8e2449baace4e23c4312230b2cb1d7d45302bf85cfbf95",
+            "location": {
+                "js": "templates-zero/keeper-scim/tools/create-group/9e0c8d8ceafc29d79c8e2449baace4e23c4312230b2cb1d7d45302bf85cfbf95.cjs",
+                "ts": "templates-zero/keeper-scim/tools/create-group/9e0c8d8ceafc29d79c8e2449baace4e23c4312230b2cb1d7d45302bf85cfbf95.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "create-user",
+            "integrationId": "keeper-scim",
+            "description": "Provision or link a user in the node, optionally requesting group assignments. New users receive an invitation; team assignment may await approval.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_keeper_scim_createuser",
+            "output_schema_ref": "#/definitions/FunctionOutput_keeper_scim_createuser",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_keeper_scim_createuser": {
+                        "type": "object",
+                        "properties": {
+                            "emails": {
+                                "description": "Optional additional email entries; omission defaults to the username email and [] supplies no separate entries.",
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "format": "email",
+                                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                                    "description": "An additional email address."
+                                }
+                            },
+                            "groupIds": {
+                                "description": "Optional same-node team or mapped-role identifiers to request on provisioning; omission or [] requests none.",
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "A same-node team or mapped-role identifier."
+                                },
+                                "uniqueItems": true
+                            },
+                            "userName": {
+                                "type": "string",
+                                "format": "email",
+                                "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                                "description": "Keeper identity email address; used as the username."
+                            },
+                            "givenName": {
+                                "description": "Optional profile given name.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "externalId": {
+                                "description": "Optional identifier from the identity provider; empty text remains explicit.",
+                                "type": "string"
+                            },
+                            "familyName": {
+                                "description": "Optional profile family name.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "displayName": {
+                                "description": "Optional display name as ordinary text.",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "required": [
+                            "userName"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Identity email, optional profile information, and requested group assignments for provisioning."
+                    },
+                    "FunctionOutput_keeper_scim_createuser": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "description": "Provider-established user identifier, when included in the response or Location header.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "acknowledged": {
+                                "type": "boolean",
+                                "const": true,
+                                "description": "Keeper acknowledged provisioning or linking, not invitation delivery, acceptance, or approval."
+                            }
+                        },
+                        "required": [
+                            "acknowledged"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Provisioning acknowledgement with a provider-established user identifier when available."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "false",
+                "idempotent_hint": "false",
+                "instructions": "Supply the identity email and optional profile information. Obtain group IDs from `list-groups`. The email domain must be reserved to the tenant and a licensed seat must be available. A same-node existing user may be linked rather than duplicated. Success does not mean invitation acceptance or approved membership. Do not blindly repeat an ambiguous creation; inspect `list-users` first."
+            },
+            "filePath": "./keeper-scim/tools/create-user.ts",
+            "version": "1ec258fa8b6e4243084a97a39a07bb695b99dca221b9d659d9448a094e599e18",
+            "location": {
+                "js": "templates-zero/keeper-scim/tools/create-user/1ec258fa8b6e4243084a97a39a07bb695b99dca221b9d659d9448a094e599e18.cjs",
+                "ts": "templates-zero/keeper-scim/tools/create-user/1ec258fa8b6e4243084a97a39a07bb695b99dca221b9d659d9448a094e599e18.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "delete-group",
+            "integrationId": "keeper-scim",
+            "description": "Delete a Keeper team represented by a SCIM group from the node. This is not deletion of its users or a membership-only removal.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_keeper_scim_deletegroup",
+            "output_schema_ref": "#/definitions/FunctionOutput_keeper_scim_deletegroup",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_keeper_scim_deletegroup": {
+                        "type": "object",
+                        "properties": {
+                            "groupId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque identifier of the same-node Keeper team to delete; mapped-role deletion is not supported by this contract."
+                            }
+                        },
+                        "required": [
+                            "groupId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The same-node Keeper team to delete."
+                    },
+                    "FunctionOutput_keeper_scim_deletegroup": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Identifier of the targeted team."
+                            },
+                            "acknowledged": {
+                                "type": "boolean",
+                                "const": true,
+                                "description": "Keeper acknowledged deletion; no statement about restoration is implied."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "acknowledged"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Acknowledgement of the targeted Keeper team deletion."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "false",
+                "instructions": "Get the team ID from `list-groups` and verify it with `get-group`. This deletes the team rather than just removing a member; use `remove-group-member` for that task. No restoration operation is exposed and reversibility is undocumented. Role deletion through this endpoint is not promised."
+            },
+            "filePath": "./keeper-scim/tools/delete-group.ts",
+            "version": "2f87d60c61c71317d4cb2cae86b380094f21a6c38635019e5f77c07ce9fd1d37",
+            "location": {
+                "js": "templates-zero/keeper-scim/tools/delete-group/2f87d60c61c71317d4cb2cae86b380094f21a6c38635019e5f77c07ce9fd1d37.cjs",
+                "ts": "templates-zero/keeper-scim/tools/delete-group/2f87d60c61c71317d4cb2cae86b380094f21a6c38635019e5f77c07ce9fd1d37.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-group",
+            "integrationId": "keeper-scim",
+            "description": "Retrieve a node SCIM group, normally a Keeper team or a configured prefix-mapped role.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_keeper_scim_getgroup",
+            "output_schema_ref": "#/definitions/FunctionOutput_keeper_scim_getgroup",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_keeper_scim_getgroup": {
+                        "type": "object",
+                        "properties": {
+                            "groupId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque group identifier from this node, normally a Keeper Team UID."
+                            },
+                            "includeMembers": {
+                                "description": "Whether to request member references; defaults to true.",
+                                "type": "boolean"
+                            }
+                        },
+                        "required": [
+                            "groupId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Identify one node SCIM group and choose whether to include member references."
+                    },
+                    "FunctionOutput_keeper_scim_getgroup": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque group identifier."
+                            },
+                            "members": {
+                                "description": "Returned member references; omitted if excluded or not returned, distinct from [].",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "userId": {
+                                            "description": "Referenced user's opaque identifier.",
+                                            "type": "string"
+                                        },
+                                        "displayName": {
+                                            "description": "Member label when returned.",
+                                            "type": "string"
+                                        },
+                                        "referenceUrl": {
+                                            "description": "Provider's member reference URL when returned.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "One returned SCIM member reference without expanded user details."
+                                }
+                            },
+                            "externalId": {
+                                "description": "Returned external identity identifier, if present.",
+                                "type": "string"
+                            },
+                            "displayName": {
+                                "description": "Returned group name, including a configured role prefix if returned.",
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The requested node SCIM group with available metadata and optional member references."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use an ID from `list-groups`. Set includeMembers false when only group metadata is needed, especially for large teams. Use `add-group-member` and `remove-group-member` for assignments. Returned membership does not independently establish approval."
+            },
+            "filePath": "./keeper-scim/tools/get-group.ts",
+            "version": "6b5f54b0c9d2c6096e30025f7054720a5e0d82163036a6da3c245e21085458dc",
+            "location": {
+                "js": "templates-zero/keeper-scim/tools/get-group/6b5f54b0c9d2c6096e30025f7054720a5e0d82163036a6da3c245e21085458dc.cjs",
+                "ts": "templates-zero/keeper-scim/tools/get-group/6b5f54b0c9d2c6096e30025f7054720a5e0d82163036a6da3c245e21085458dc.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-resource-type",
+            "integrationId": "keeper-scim",
+            "description": "Retrieve the SCIM User or Group resource-type definition and its declared endpoint, schema and extensions.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_keeper_scim_getresourcetype",
+            "output_schema_ref": "#/definitions/FunctionOutput_keeper_scim_getresourcetype",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_keeper_scim_getresourcetype": {
+                        "type": "object",
+                        "properties": {
+                            "resourceType": {
+                                "type": "string",
+                                "enum": [
+                                    "user",
+                                    "group"
+                                ],
+                                "description": "Resource concept whose SCIM definition to read."
+                            }
+                        },
+                        "required": [
+                            "resourceType"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Select the SCIM resource-type definition to retrieve."
+                    },
+                    "FunctionOutput_keeper_scim_getresourcetype": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "description": "Provider's resource-type identifier, if returned.",
+                                "type": "string"
+                            },
+                            "name": {
+                                "description": "Resource-type name.",
+                                "type": "string"
+                            },
+                            "schema": {
+                                "description": "Core schema URN.",
+                                "type": "string"
+                            },
+                            "endpoint": {
+                                "description": "Advertised resource endpoint path; retained without fetching it.",
+                                "type": "string"
+                            },
+                            "description": {
+                                "description": "Provider's human-readable definition.",
+                                "type": "string"
+                            },
+                            "schemaExtensions": {
+                                "description": "Declared schema extensions, if returned.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "schema": {
+                                            "description": "Extension schema URN.",
+                                            "type": "string"
+                                        },
+                                        "required": {
+                                            "description": "Whether the extension is declared required.",
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "An advertised extension schema declaration."
+                                }
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Advertised SCIM resource-type metadata, with unavailable optional values omitted."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this for SCIM discovery, not directory records. Select user or group. Use `get-user-schema` or `list-schemas` for attribute definitions, and `get-service-provider-config` for feature limits. This does not fetch extension URLs or change configuration."
+            },
+            "filePath": "./keeper-scim/tools/get-resource-type.ts",
+            "version": "5c38534cc3caac50c5346ed9b2077bdd9c435091be21cda2bd9bb1a6851ae4dd",
+            "location": {
+                "js": "templates-zero/keeper-scim/tools/get-resource-type/5c38534cc3caac50c5346ed9b2077bdd9c435091be21cda2bd9bb1a6851ae4dd.cjs",
+                "ts": "templates-zero/keeper-scim/tools/get-resource-type/5c38534cc3caac50c5346ed9b2077bdd9c435091be21cda2bd9bb1a6851ae4dd.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-service-provider-config",
+            "integrationId": "keeper-scim",
+            "description": "Retrieve advertised SCIM feature support, bulk limits, and authentication metadata for the node.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_keeper_scim_getserviceproviderconfig",
+            "output_schema_ref": "#/definitions/FunctionOutput_keeper_scim_getserviceproviderconfig",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_keeper_scim_getserviceproviderconfig": {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": false,
+                        "description": "No inputs; reads configuration for the connected Keeper node."
+                    },
+                    "FunctionOutput_keeper_scim_getserviceproviderconfig": {
+                        "type": "object",
+                        "properties": {
+                            "bulk": {
+                                "description": "Advertised native bulk support and limits.",
+                                "type": "object",
+                                "properties": {
+                                    "supported": {
+                                        "description": "Whether bulk is advertised as supported.",
+                                        "type": "boolean"
+                                    },
+                                    "maxOperations": {
+                                        "description": "Maximum operations per bulk request, when advertised.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                    },
+                                    "maxPayloadBytes": {
+                                        "description": "Maximum serialized request bytes, provisionally interpreting maxPayloadSize as bytes.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            "etag": {
+                                "description": "Advertised entity-tag support.",
+                                "type": "object",
+                                "properties": {
+                                    "supported": {
+                                        "description": "Advertised support flag; omission means not declared.",
+                                        "type": "boolean"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            "sort": {
+                                "description": "Advertised sorting support.",
+                                "type": "object",
+                                "properties": {
+                                    "supported": {
+                                        "description": "Advertised support flag; omission means not declared.",
+                                        "type": "boolean"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            "patch": {
+                                "description": "Advertised PATCH support.",
+                                "type": "object",
+                                "properties": {
+                                    "supported": {
+                                        "description": "Advertised support flag; omission means not declared.",
+                                        "type": "boolean"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            "filter": {
+                                "description": "Advertised filter support and result bound.",
+                                "type": "object",
+                                "properties": {
+                                    "supported": {
+                                        "description": "Whether filtering is advertised as supported.",
+                                        "type": "boolean"
+                                    },
+                                    "maxResults": {
+                                        "description": "Advertised filter result limit, not a count of records.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            "changePassword": {
+                                "description": "Advertised password-change feature; this tool never accepts passwords.",
+                                "type": "object",
+                                "properties": {
+                                    "supported": {
+                                        "description": "Advertised support flag; omission means not declared.",
+                                        "type": "boolean"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            "documentationUrl": {
+                                "description": "Advertised documentation URL, if any.",
+                                "type": "string"
+                            },
+                            "authenticationSchemes": {
+                                "description": "Advertised authentication descriptions, never credentials.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "name": {
+                                            "description": "Human-readable mechanism name.",
+                                            "type": "string"
+                                        },
+                                        "type": {
+                                            "description": "Authentication mechanism type.",
+                                            "type": "string"
+                                        },
+                                        "primary": {
+                                            "description": "Whether this is the primary advertised mechanism.",
+                                            "type": "boolean"
+                                        },
+                                        "description": {
+                                            "description": "Provider explanation of the mechanism.",
+                                            "type": "string"
+                                        },
+                                        "documentationUrl": {
+                                            "description": "Mechanism documentation URL, if supplied.",
+                                            "type": "string"
+                                        },
+                                        "specificationUrl": {
+                                            "description": "Mechanism specification URL, if supplied.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "An advertised authentication mechanism, without credentials."
+                                }
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "SCIM capabilities, bulk limits, and authentication metadata advertised by the connected node."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this to plan `batch-apply-provisioning-changes` or diagnose SCIM capabilities. For attribute metadata use `list-schemas`; for resource endpoints use `get-resource-type`. Reading configuration does not enable a capability or grant authority to invoke it. Missing capability flags mean unknown, not false."
+            },
+            "filePath": "./keeper-scim/tools/get-service-provider-config.ts",
+            "version": "0915e9331b186bc34555be324e003cac8b043aa5057f19925866bf0712b8428a",
+            "location": {
+                "js": "templates-zero/keeper-scim/tools/get-service-provider-config/0915e9331b186bc34555be324e003cac8b043aa5057f19925866bf0712b8428a.cjs",
+                "ts": "templates-zero/keeper-scim/tools/get-service-provider-config/0915e9331b186bc34555be324e003cac8b043aa5057f19925866bf0712b8428a.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-user",
+            "integrationId": "keeper-scim",
+            "description": "Retrieve a user and the profile, access state, and group references returned for that user in the connection's node.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_keeper_scim_getuser",
+            "output_schema_ref": "#/definitions/FunctionOutput_keeper_scim_getuser",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_keeper_scim_getuser": {
+                        "type": "object",
+                        "properties": {
+                            "userId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque identifier of a user in the connection's node."
+                            }
+                        },
+                        "required": [
+                            "userId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Identify the user to retrieve in the connected node."
+                    },
+                    "FunctionOutput_keeper_scim_getuser": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque Keeper user identifier."
+                            },
+                            "active": {
+                                "description": "True means unlocked and false means locked; omitted if not returned.",
+                                "type": "boolean"
+                            },
+                            "emails": {
+                                "description": "Returned email entries; omitted is distinct from an empty list.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "type": {
+                                            "description": "Provider's email category, if returned.",
+                                            "type": "string"
+                                        },
+                                        "value": {
+                                            "description": "Email address as returned.",
+                                            "type": "string"
+                                        },
+                                        "primary": {
+                                            "description": "Whether the address is marked primary.",
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "An email entry returned for the user."
+                                }
+                            },
+                            "groups": {
+                                "description": "Returned group references, not a guarantee of approved effective membership.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "type": {
+                                            "description": "Provider's membership category, if returned.",
+                                            "type": "string"
+                                        },
+                                        "groupId": {
+                                            "description": "Opaque referenced group identifier.",
+                                            "type": "string"
+                                        },
+                                        "displayName": {
+                                            "description": "Referenced group label, if returned.",
+                                            "type": "string"
+                                        },
+                                        "referenceUrl": {
+                                            "description": "Provider's reference URL, if returned; not automatically fetched.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "A group reference returned for the user."
+                                }
+                            },
+                            "userName": {
+                                "description": "Keeper username, normally the identity email address.",
+                                "type": "string"
+                            },
+                            "givenName": {
+                                "description": "Given name from the profile, when returned.",
+                                "type": "string"
+                            },
+                            "externalId": {
+                                "description": "Identity-provider identifier, when returned; an empty string is preserved.",
+                                "type": "string"
+                            },
+                            "familyName": {
+                                "description": "Family name from the profile, when returned.",
+                                "type": "string"
+                            },
+                            "displayName": {
+                                "description": "User's display name, when returned.",
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The user profile, access state, and group references, without SCIM protocol metadata."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use a user ID from `list-users`. Use `list-users` to browse the directory, and `lock-user` or `unlock-user` to change access. Returned group references do not establish that pending assignments have been approved."
+            },
+            "filePath": "./keeper-scim/tools/get-user.ts",
+            "version": "5243641d59d7fb4d66676c615b728d76931ba797935d6c0eeffe626beb55fb46",
+            "location": {
+                "js": "templates-zero/keeper-scim/tools/get-user/5243641d59d7fb4d66676c615b728d76931ba797935d6c0eeffe626beb55fb46.cjs",
+                "ts": "templates-zero/keeper-scim/tools/get-user/5243641d59d7fb4d66676c615b728d76931ba797935d6c0eeffe626beb55fb46.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-user-schema",
+            "integrationId": "keeper-scim",
+            "description": "Retrieve the core SCIM User schema and its recursive attribute definitions.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_keeper_scim_getuserschema",
+            "output_schema_ref": "#/definitions/FunctionOutput_keeper_scim_getuserschema",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_keeper_scim_getuserschema": {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": false,
+                        "description": "No input is needed to retrieve the core SCIM User schema."
+                    },
+                    "FunctionOutput_keeper_scim_getuserschema": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "description": "Returned schema identifier, normally the core User URN.",
+                                "type": "string"
+                            },
+                            "name": {
+                                "description": "Returned schema name.",
+                                "type": "string"
+                            },
+                            "attributes": {
+                                "description": "Returned structured attribute definitions.",
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/definitions/__schema0"
+                                }
+                            },
+                            "description": {
+                                "description": "Provider's schema description.",
+                                "type": "string"
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "The core SCIM User schema and its recursive attribute definitions.",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "description": "SCIM attribute name.",
+                                        "type": "string"
+                                    },
+                                    "type": {
+                                        "description": "Declared SCIM data type, retained as an open string.",
+                                        "type": "string"
+                                    },
+                                    "required": {
+                                        "description": "Whether the attribute is mandatory.",
+                                        "type": "boolean"
+                                    },
+                                    "returned": {
+                                        "description": "Declared return behavior.",
+                                        "type": "string"
+                                    },
+                                    "caseExact": {
+                                        "description": "Whether comparisons are case-sensitive.",
+                                        "type": "boolean"
+                                    },
+                                    "mutability": {
+                                        "description": "Declared writeability behavior.",
+                                        "type": "string"
+                                    },
+                                    "uniqueness": {
+                                        "description": "Declared uniqueness scope.",
+                                        "type": "string"
+                                    },
+                                    "description": {
+                                        "description": "Provider explanation of the attribute.",
+                                        "type": "string"
+                                    },
+                                    "multiValued": {
+                                        "description": "Whether multiple values are accepted.",
+                                        "type": "boolean"
+                                    },
+                                    "subAttributes": {
+                                        "description": "Nested complex-attribute definitions.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema0"
+                                        }
+                                    },
+                                    "referenceTypes": {
+                                        "description": "Declared allowed reference types.",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "canonicalValues": {
+                                        "description": "Declared conventional values; [] remains explicit.",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    }
+                                },
+                                "additionalProperties": false,
+                                "description": "A SCIM attribute definition, including recursive complex-attribute definitions."
+                            }
+                        }
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this to inspect User attributes without retrieving directory users. Use `list-schemas` for all available definitions or `get-resource-type` for the User endpoint and extension declarations. This only reads schema metadata."
+            },
+            "filePath": "./keeper-scim/tools/get-user-schema.ts",
+            "version": "28dd2abf2ae4880553cd1448e7806942144dba926fa59d40c22848e00768ecb1",
+            "location": {
+                "js": "templates-zero/keeper-scim/tools/get-user-schema/28dd2abf2ae4880553cd1448e7806942144dba926fa59d40c22848e00768ecb1.cjs",
+                "ts": "templates-zero/keeper-scim/tools/get-user-schema/28dd2abf2ae4880553cd1448e7806942144dba926fa59d40c22848e00768ecb1.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-groups",
+            "integrationId": "keeper-scim",
+            "description": "Return one page of node SCIM groups with optional member references.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_keeper_scim_listgroups",
+            "output_schema_ref": "#/definitions/FunctionOutput_keeper_scim_listgroups",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_keeper_scim_listgroups": {
+                        "type": "object",
+                        "properties": {
+                            "limit": {
+                                "description": "Requested groups per page; defaults to 100.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 200
+                            },
+                            "cursor": {
+                                "description": "Opaque continuation scoped to this connection, limit and includeMembers choice.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "includeMembers": {
+                                "description": "Whether to request member references; false by default.",
+                                "type": "boolean"
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Browse one page of groups in the connected SCIM node."
+                    },
+                    "FunctionOutput_keeper_scim_listgroups": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "Opaque group identifier, normally a Keeper Team UID."
+                                        },
+                                        "members": {
+                                            "description": "Member references when requested and returned; omission is not an empty membership list.",
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "userId": {
+                                                        "description": "Referenced user's opaque identifier.",
+                                                        "type": "string"
+                                                    },
+                                                    "displayName": {
+                                                        "description": "Returned member label.",
+                                                        "type": "string"
+                                                    },
+                                                    "referenceUrl": {
+                                                        "description": "Returned member reference URL.",
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "additionalProperties": false,
+                                                "description": "One returned member reference, without user expansion."
+                                            }
+                                        },
+                                        "externalId": {
+                                            "description": "External identity identifier, if returned.",
+                                            "type": "string"
+                                        },
+                                        "displayName": {
+                                            "description": "Returned group name.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "id"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "One group in the connected SCIM node."
+                                },
+                                "description": "Groups in one provider page and provider order."
+                            },
+                            "nextCursor": {
+                                "description": "Continuation token; omitted at a provider-established end or empty page.",
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "One bounded group page with an optional continuation."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this to find IDs for group and membership tools. Default limit is 100, range 1–200. Members are excluded by default to keep directory browsing small; use `get-group` for one group's members. Pass nextCursor as cursor with the same limit and includeMembers choice."
+            },
+            "filePath": "./keeper-scim/tools/list-groups.ts",
+            "version": "133eef15e99131f4e450434ed8ed27b3d272c9231415d3a1983c3ebe9af24a39",
+            "location": {
+                "js": "templates-zero/keeper-scim/tools/list-groups/133eef15e99131f4e450434ed8ed27b3d272c9231415d3a1983c3ebe9af24a39.cjs",
+                "ts": "templates-zero/keeper-scim/tools/list-groups/133eef15e99131f4e450434ed8ed27b3d272c9231415d3a1983c3ebe9af24a39.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-schemas",
+            "integrationId": "keeper-scim",
+            "description": "Retrieve available SCIM schema definitions and their recursive attribute metadata.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_keeper_scim_listschemas",
+            "output_schema_ref": "#/definitions/FunctionOutput_keeper_scim_listschemas",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_keeper_scim_listschemas": {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": false,
+                        "description": "No caller configuration is required for schema discovery."
+                    },
+                    "FunctionOutput_keeper_scim_listschemas": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "description": "Schema identifier, normally a URN.",
+                                            "type": "string"
+                                        },
+                                        "name": {
+                                            "description": "Provider schema name.",
+                                            "type": "string"
+                                        },
+                                        "attributes": {
+                                            "description": "Structured attribute definitions, when returned.",
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/definitions/__schema0"
+                                            }
+                                        },
+                                        "description": {
+                                            "description": "Provider schema explanation.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "A SCIM schema definition."
+                                },
+                                "description": "Schema definitions from the single discovery response."
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Available SCIM schema definitions and their recursive attribute metadata.",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "description": "SCIM attribute name.",
+                                        "type": "string"
+                                    },
+                                    "type": {
+                                        "description": "Declared SCIM data type, preserved as an open string.",
+                                        "type": "string"
+                                    },
+                                    "required": {
+                                        "description": "Whether the attribute is mandatory.",
+                                        "type": "boolean"
+                                    },
+                                    "returned": {
+                                        "description": "Declared return behavior.",
+                                        "type": "string"
+                                    },
+                                    "caseExact": {
+                                        "description": "Whether comparison is declared case-sensitive.",
+                                        "type": "boolean"
+                                    },
+                                    "mutability": {
+                                        "description": "Declared writeability behavior.",
+                                        "type": "string"
+                                    },
+                                    "uniqueness": {
+                                        "description": "Declared uniqueness scope.",
+                                        "type": "string"
+                                    },
+                                    "description": {
+                                        "description": "Provider's human-readable attribute explanation.",
+                                        "type": "string"
+                                    },
+                                    "multiValued": {
+                                        "description": "Whether the attribute accepts multiple values.",
+                                        "type": "boolean"
+                                    },
+                                    "subAttributes": {
+                                        "description": "Nested definitions for a complex attribute, when supplied.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema0"
+                                        }
+                                    },
+                                    "referenceTypes": {
+                                        "description": "Declared reference resource or URI types.",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "canonicalValues": {
+                                        "description": "Declared conventional values; explicit [] is preserved.",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    }
+                                },
+                                "additionalProperties": false,
+                                "description": "Recursive SCIM attribute metadata."
+                            }
+                        }
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this for schema discovery and diagnostics, not user or group records. Use `get-user-schema` for the core User definition only. This endpoint has no documented page controls; one response is one discovery page. No schema URLs are followed and no configuration is modified."
+            },
+            "filePath": "./keeper-scim/tools/list-schemas.ts",
+            "version": "ab7b58ecce066be86b3ebdcd1de526eec373ea8e1fc05bd8ce24b4259db99bae",
+            "location": {
+                "js": "templates-zero/keeper-scim/tools/list-schemas/ab7b58ecce066be86b3ebdcd1de526eec373ea8e1fc05bd8ce24b4259db99bae.cjs",
+                "ts": "templates-zero/keeper-scim/tools/list-schemas/ab7b58ecce066be86b3ebdcd1de526eec373ea8e1fc05bd8ce24b4259db99bae.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-users",
+            "integrationId": "keeper-scim",
+            "description": "Return one page of node users, optionally restricted by a SCIM filter.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_keeper_scim_listusers",
+            "output_schema_ref": "#/definitions/FunctionOutput_keeper_scim_listusers",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_keeper_scim_listusers": {
+                        "type": "object",
+                        "properties": {
+                            "limit": {
+                                "description": "Requested users per page; defaults to 100 and the provider may return fewer.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 200
+                            },
+                            "cursor": {
+                                "description": "Opaque continuation from this tool, scoped to this connection, filter and limit.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "filter": {
+                                "description": "Unencoded SCIM filter expression, for example id eq \"456\"; omitted lists all visible users.",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Options for browsing one page of node users."
+                    },
+                    "FunctionOutput_keeper_scim_listusers": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "Opaque user identifier usable with get-user."
+                                        },
+                                        "active": {
+                                            "description": "Returned access flag: true unlocked, false locked.",
+                                            "type": "boolean"
+                                        },
+                                        "emails": {
+                                            "description": "Returned email entries, when supplied.",
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "type": {
+                                                        "description": "Returned email category.",
+                                                        "type": "string"
+                                                    },
+                                                    "value": {
+                                                        "description": "Returned email address.",
+                                                        "type": "string"
+                                                    },
+                                                    "primary": {
+                                                        "description": "Returned primary-address flag.",
+                                                        "type": "boolean"
+                                                    }
+                                                },
+                                                "additionalProperties": false,
+                                                "description": "A returned email entry."
+                                            }
+                                        },
+                                        "groups": {
+                                            "description": "Returned group references, not proof of approval.",
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "type": {
+                                                        "description": "Returned membership category.",
+                                                        "type": "string"
+                                                    },
+                                                    "groupId": {
+                                                        "description": "Referenced group identifier.",
+                                                        "type": "string"
+                                                    },
+                                                    "displayName": {
+                                                        "description": "Returned group label.",
+                                                        "type": "string"
+                                                    },
+                                                    "referenceUrl": {
+                                                        "description": "Returned group reference URL.",
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "additionalProperties": false,
+                                                "description": "A returned group reference."
+                                            }
+                                        },
+                                        "userName": {
+                                            "description": "Returned Keeper username or identity email.",
+                                            "type": "string"
+                                        },
+                                        "givenName": {
+                                            "description": "Returned profile given name.",
+                                            "type": "string"
+                                        },
+                                        "externalId": {
+                                            "description": "Returned identity-provider identifier; empty text is preserved.",
+                                            "type": "string"
+                                        },
+                                        "familyName": {
+                                            "description": "Returned profile family name.",
+                                            "type": "string"
+                                        },
+                                        "displayName": {
+                                            "description": "Returned display name.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "id"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "A node user returned by Keeper."
+                                },
+                                "description": "User records in this single provider page, in provider order."
+                            },
+                            "nextCursor": {
+                                "description": "Continuation for another page; omitted when the response establishes the end or an empty page is reached.",
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "One page of node users and an optional continuation."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this to browse users or find IDs for `get-user` and user access tools. Pass nextCursor back as cursor with the same filter and limit. The default page size is 100; allowed sizes are 1–200. Filters are optional SCIM expressions; support beyond the documented id equality example is provider dependent."
+            },
+            "filePath": "./keeper-scim/tools/list-users.ts",
+            "version": "308439c7fc70864f34368e151e819e187362880ccc1b7703060ec21770b68af6",
+            "location": {
+                "js": "templates-zero/keeper-scim/tools/list-users/308439c7fc70864f34368e151e819e187362880ccc1b7703060ec21770b68af6.cjs",
+                "ts": "templates-zero/keeper-scim/tools/list-users/308439c7fc70864f34368e151e819e187362880ccc1b7703060ec21770b68af6.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "lock-user",
+            "integrationId": "keeper-scim",
+            "description": "Lock a node user by making the account inactive without deleting its identity or vault data.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_keeper_scim_lockuser",
+            "output_schema_ref": "#/definitions/FunctionOutput_keeper_scim_lockuser",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_keeper_scim_lockuser": {
+                        "type": "object",
+                        "properties": {
+                            "userId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque identifier of the same-node user to lock."
+                            }
+                        },
+                        "required": [
+                            "userId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Identify the user in the connected node whose access should be locked."
+                    },
+                    "FunctionOutput_keeper_scim_lockuser": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Targeted user identifier."
+                            },
+                            "acknowledged": {
+                                "type": "boolean",
+                                "const": true,
+                                "description": "Keeper acknowledged the lock request, not an independent verification of all sessions."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "acknowledged"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Acknowledgment of the lock request for the targeted user."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "false",
+                "instructions": "Use a user ID from `list-users`. This locks access rather than permanently deleting the account; use `unlock-user` to reverse it. The tool does not remove team assignments. Inspect `get-user` before repeating an ambiguous write."
+            },
+            "filePath": "./keeper-scim/tools/lock-user.ts",
+            "version": "503c9e2ac5913e8ce6aa6fe3028f61059f347134c64951f84b308f3e64c0faa3",
+            "location": {
+                "js": "templates-zero/keeper-scim/tools/lock-user/503c9e2ac5913e8ce6aa6fe3028f61059f347134c64951f84b308f3e64c0faa3.cjs",
+                "ts": "templates-zero/keeper-scim/tools/lock-user/503c9e2ac5913e8ce6aa6fe3028f61059f347134c64951f84b308f3e64c0faa3.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "remove-group-member",
+            "integrationId": "keeper-scim",
+            "description": "Remove a user's association with a team or mapped-role group without deleting either resource.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_keeper_scim_removegroupmember",
+            "output_schema_ref": "#/definitions/FunctionOutput_keeper_scim_removegroupmember",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_keeper_scim_removegroupmember": {
+                        "type": "object",
+                        "properties": {
+                            "userId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Same-node user identifier to remove from the group."
+                            },
+                            "groupId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Same-node group identifier whose association is removed."
+                            }
+                        },
+                        "required": [
+                            "userId",
+                            "groupId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The same-node group and user whose association should be removed."
+                    },
+                    "FunctionOutput_keeper_scim_removegroupmember": {
+                        "type": "object",
+                        "properties": {
+                            "userId": {
+                                "type": "string",
+                                "description": "Target user identifier."
+                            },
+                            "groupId": {
+                                "type": "string",
+                                "description": "Target group identifier."
+                            },
+                            "acknowledged": {
+                                "type": "boolean",
+                                "const": true,
+                                "description": "Keeper acknowledged association removal."
+                            }
+                        },
+                        "required": [
+                            "userId",
+                            "groupId",
+                            "acknowledged"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Acknowledgment of association removal for the requested group and user."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "false",
+                "instructions": "Obtain IDs from `list-groups` and `list-users`; both must be in this node. This removes an association and may revoke group-derived access, not delete the user or group. Use `batch-remove-group-members` for several users and `delete-group` only to delete the team itself."
+            },
+            "filePath": "./keeper-scim/tools/remove-group-member.ts",
+            "version": "dbfce064f51baa0c01846e226416123904c1ef5a3a425f324c96878217d58fb2",
+            "location": {
+                "js": "templates-zero/keeper-scim/tools/remove-group-member/dbfce064f51baa0c01846e226416123904c1ef5a3a425f324c96878217d58fb2.cjs",
+                "ts": "templates-zero/keeper-scim/tools/remove-group-member/dbfce064f51baa0c01846e226416123904c1ef5a3a425f324c96878217d58fb2.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "unlock-user",
+            "integrationId": "keeper-scim",
+            "description": "Unlock a node user by making the account active without recreating its identity or modifying assignments.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_keeper_scim_unlockuser",
+            "output_schema_ref": "#/definitions/FunctionOutput_keeper_scim_unlockuser",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_keeper_scim_unlockuser": {
+                        "type": "object",
+                        "properties": {
+                            "userId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque identifier of the same-node user to unlock."
+                            }
+                        },
+                        "required": [
+                            "userId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Identify the existing node user whose account should be made active."
+                    },
+                    "FunctionOutput_keeper_scim_unlockuser": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Targeted user identifier."
+                            },
+                            "acknowledged": {
+                                "type": "boolean",
+                                "const": true,
+                                "description": "Keeper acknowledged the unlock request; other access policies still apply."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "acknowledged"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Acknowledgment of the unlock request, not a guarantee of session access."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "false",
+                "instructions": "Use a user ID from `list-users`. This restores the account's active flag; it does not approve pending assignments or guarantee session access under other policies. Use `lock-user` to disable the account again."
+            },
+            "filePath": "./keeper-scim/tools/unlock-user.ts",
+            "version": "6630cff99bc244c9c4bc5de32bff76ba6bf24d1bc202063169799b20352f0e72",
+            "location": {
+                "js": "templates-zero/keeper-scim/tools/unlock-user/6630cff99bc244c9c4bc5de32bff76ba6bf24d1bc202063169799b20352f0e72.cjs",
+                "ts": "templates-zero/keeper-scim/tools/unlock-user/6630cff99bc244c9c4bc5de32bff76ba6bf24d1bc202063169799b20352f0e72.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "update-user",
+            "integrationId": "keeper-scim",
+            "description": "Partially modify a user's profile and email attributes while preserving omitted attributes.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_keeper_scim_updateuser",
+            "output_schema_ref": "#/definitions/FunctionOutput_keeper_scim_updateuser",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_keeper_scim_updateuser": {
+                        "type": "object",
+                        "properties": {
+                            "userId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque same-node user identifier."
+                            },
+                            "changes": {
+                                "type": "object",
+                                "properties": {
+                                    "emails": {
+                                        "description": "Replacement complete email list, when supplied.",
+                                        "minItems": 1,
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "value": {
+                                                    "type": "string",
+                                                    "format": "email",
+                                                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                                                    "description": "Email address in the replacement list."
+                                                },
+                                                "primary": {
+                                                    "description": "Whether this address is primary; omission leaves it unspecified.",
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "required": [
+                                                "value"
+                                            ],
+                                            "additionalProperties": false,
+                                            "description": "An email address in the replacement complete email list."
+                                        }
+                                    },
+                                    "userName": {
+                                        "description": "Replacement Keeper identity email.",
+                                        "type": "string",
+                                        "format": "email",
+                                        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                                    },
+                                    "givenName": {
+                                        "description": "Replacement given name.",
+                                        "type": "string",
+                                        "minLength": 1
+                                    },
+                                    "externalId": {
+                                        "description": "Replacement external identity-provider identifier.",
+                                        "type": "string",
+                                        "minLength": 1
+                                    },
+                                    "familyName": {
+                                        "description": "Replacement family name.",
+                                        "type": "string",
+                                        "minLength": 1
+                                    },
+                                    "displayName": {
+                                        "description": "Replacement display name.",
+                                        "type": "string",
+                                        "minLength": 1
+                                    }
+                                },
+                                "additionalProperties": false,
+                                "minProperties": 1,
+                                "description": "Partial modifications; omitted attributes remain unchanged. No null-based or empty-value clearing is offered."
+                            }
+                        },
+                        "required": [
+                            "userId",
+                            "changes"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Identify a user and supply only profile and email attributes to change."
+                    },
+                    "FunctionOutput_keeper_scim_updateuser": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Identifier of the user whose update was acknowledged."
+                            },
+                            "acknowledged": {
+                                "type": "boolean",
+                                "const": true,
+                                "description": "Keeper acknowledged the modification; no approval or delivery claim."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "acknowledged"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Acknowledgement of the requested user modification."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "false",
+                "instructions": "Get a user ID from `list-users`. Supply only the fields to change; null and empty replacement values are not supported. Use `lock-user` or `unlock-user` for account access and membership tools for assignments. Email updates may require a read/merge/write and are not concurrency-safe; avoid simultaneous edits to that user."
+            },
+            "filePath": "./keeper-scim/tools/update-user.ts",
+            "version": "544be981549837d3310aec94e444328e37e951d016ee41788979efcb3585201b",
+            "location": {
+                "js": "templates-zero/keeper-scim/tools/update-user/544be981549837d3310aec94e444328e37e951d016ee41788979efcb3585201b.cjs",
+                "ts": "templates-zero/keeper-scim/tools/update-user/544be981549837d3310aec94e444328e37e951d016ee41788979efcb3585201b.ts"
+            }
+        }
+    ],
     "sdkVersion": "0.72.6"
 }

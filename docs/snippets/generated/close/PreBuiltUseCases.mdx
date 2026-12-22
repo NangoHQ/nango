@@ -2,41 +2,42 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-contact` | Create a contact under a lead. | [Tool](/guides/tools/customize-tools) |
-| `create-lead` | Create a Close lead. | [Tool](/guides/tools/customize-tools) |
-| `create-note-activity` | Create a note activity on a lead. | [Tool](/guides/tools/customize-tools) |
-| `create-opportunity` | Create an opportunity | [Tool](/guides/tools/customize-tools) |
-| `create-task` | Create a Close task | [Tool](/guides/tools/customize-tools) |
-| `create-webhook` | Create a new webhook subscription. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Delete a contact | [Tool](/guides/tools/customize-tools) |
-| `delete-lead` | Delete a Close lead. | [Tool](/guides/tools/customize-tools) |
-| `delete-note-activity` | Delete a note activity. | [Tool](/guides/tools/customize-tools) |
-| `delete-opportunity` | Delete an opportunity | [Tool](/guides/tools/customize-tools) |
-| `delete-task` | Delete a Close task. | [Tool](/guides/tools/customize-tools) |
-| `delete-webhook` | Delete a webhook subscription. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Retrieve a single contact by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-lead` | Retrieve a single Close lead by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-me` | Retrieve the authenticated user's full profile including memberships, permissions, and organization. | [Tool](/guides/tools/customize-tools) |
-| `get-opportunity` | Retrieve a single opportunity by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-task` | Retrieve a single task by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Retrieve a single user by ID. | [Tool](/guides/tools/customize-tools) |
-| `list-activities` | List all activity types across leads (notes, calls, emails, SMS, created events). | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List contacts, optionally filtered by lead. | [Tool](/guides/tools/customize-tools) |
-| `list-leads` | List Close leads with optional search query and pagination | [Tool](/guides/tools/customize-tools) |
-| `list-opportunities` | List opportunities with optional filters. | [Tool](/guides/tools/customize-tools) |
-| `list-tasks` | List tasks with optional filters. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List all users in the organization. | [Tool](/guides/tools/customize-tools) |
-| `list-webhooks` | List all configured webhooks for the organization. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Update a contact | [Tool](/guides/tools/customize-tools) |
-| `update-lead` | Update a Close lead. | [Tool](/guides/tools/customize-tools) |
-| `update-note-activity` | Update an existing note activity. | [Tool](/guides/tools/customize-tools) |
-| `update-opportunity` | Update an opportunity. | [Tool](/guides/tools/customize-tools) |
-| `update-task` | Update a Close task | [Tool](/guides/tools/customize-tools) |
-| `activities` | Incrementally sync all activity types using date_updated checkpoints. | [Sync](/guides/syncs/sync-functions) |
-| `contacts` | Incrementally sync Close contacts using date_updated checkpoints. | [Sync](/guides/syncs/sync-functions) |
-| `leads` | Incrementally sync Close leads using date_updated checkpoints. | [Sync](/guides/syncs/sync-functions) |
-| `opportunities` | Incrementally sync Close opportunities using date_updated checkpoints. | [Sync](/guides/syncs/sync-functions) |
-| `pipelines` | Full-refresh sync of sales pipelines and their opportunity statuses. | [Sync](/guides/syncs/sync-functions) |
-| `sequences` | Full-refresh sync of email sequences. | [Sync](/guides/syncs/sync-functions) |
-| `tasks` | Incrementally sync Close tasks using date_updated checkpoints. | [Sync](/guides/syncs/sync-functions) |
-| `users` | Full-refresh sync of organization users. | [Sync](/guides/syncs/sync-functions) |
+| `sync-activities` | Mixed Close activity timeline records with common identity, resource associations, separate creation/occurrence instants and type-specific ordinary text content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Contact identities, parent lead associations, labeled communication addresses, custom values, timezone and creation/modification instants for the connected organization. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-activity-types` | Organization custom activity type definitions and their custom field metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-object-types` | Custom object type definitions with separate owned-field and back-reference metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-leads` | Core accessible lead records with identity, status, website, addresses, contact references, custom values and modification instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notes` | Accessible note activities with plain/rich content, associations, pin state, mentions, attachment metadata and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-opportunities` | Accessible opportunity records with parent/owner associations, status, exact valuations, actual/expected close date, notes, custom values and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make accessible Close tasks of all types available as records, including task identity, assignment, schedule or inbox arrival time, content, completion state, and related object references. | [Sync](/guides/syncs/sync-functions) |
+| `batch-update-tasks` | Apply one shared set of changes to up to 100 selected tasks using Close's native batch update, returning an aggregate updated count and available failure reasons. | [Tool](/guides/tools/customize-tools) |
+| `create-call` | Log a call that happened outside Close, with optional recording, voicemail, outcome and playbook. Does not place a telephone call. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact on an existing lead, or let Close create a lead named after the contact. | [Tool](/guides/tools/customize-tools) |
+| `create-email` | Record an email received, sent or failed outside Close without initiating a send. | [Tool](/guides/tools/customize-tools) |
+| `create-lead` | Create a lead with status, addresses, custom values and optional initial contacts. | [Tool](/guides/tools/customize-tools) |
+| `create-opportunity` | Create an opportunity with owner, valuation, status, expected/actual close date, notes, attachments and custom values. | [Tool](/guides/tools/customize-tools) |
+| `create-sms` | Record an SMS already received or sent outside Close, optionally creating an inbox notification for a received message. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a lead task or an outgoing-call task, including scheduling, assignment, priority, optional voice agent, and supported historical import choices. | [Tool](/guides/tools/customize-tools) |
+| `delete-call` | Delete a completed/non-active call activity, including Close-hosted recording and voicemail files and its meeting association when applicable. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a contact and remove it from its lead. Close also deletes its workflow subscriptions shortly afterward. | [Tool](/guides/tools/customize-tools) |
+| `delete-lead` | Irreversibly delete a lead and all its related contacts, opportunities, activities, tasks and custom objects. | [Tool](/guides/tools/customize-tools) |
+| `delete-opportunity` | Irreversibly delete an opportunity and its status-change activities; attachment deletion follows in the background. | [Tool](/guides/tools/customize-tools) |
+| `delete-task` | Delete a task rather than completing it. The documentation does not promise recovery or define permanent-deletion semantics. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a contact's identity, labeled communication details, custom values and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `get-lead` | Get a lead's core identity, status, addresses, contact references and custom values. | [Tool](/guides/tools/customize-tools) |
+| `get-opportunity` | Get an opportunity's ownership, status, exact valuation, close date, notes, attachments and custom values. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get a task's identity, content summary, assignment, schedule, completion state, and related record references. | [Tool](/guides/tools/customize-tools) |
+| `list-activities` | Browse a mixed activity timeline with optional lead, activity ID, type, contact, user and time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | Browse one page of contacts, optionally on a particular lead, newest created first. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-activity-types` | List all organization custom activity type definitions and their custom field metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-object-types` | List all custom object type definitions, including owned field metadata and separate back-reference field metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-leads` | Browse a page of accessible leads, most recently updated first. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | Browse a page of note activities with plain and rich content, pin state, mentions and attachment metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-opportunities` | Browse one page of accessible opportunities with lead, owner, status, close-date, value-period and stalled-state filters. | [Tool](/guides/tools/customize-tools) |
+| `list-opportunity-groups` | Get a page of opportunities grouped by owner or close-date period, with provider aggregates over all matching opportunities. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List one page of tasks and inbox items, with assignment, lead, type, completion, view, and date filters. | [Tool](/guides/tools/customize-tools) |
+| `move-task` | Move an eligible call or message task to a different lead, also moving its related call or message. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially update contact details and custom values. Communication lists supplied in the request replace their existing lists; the parent lead cannot change. | [Tool](/guides/tools/customize-tools) |
+| `update-lead` | Partially update a lead's identity, status, addresses and custom values without changing its contacts. | [Tool](/guides/tools/customize-tools) |
+| `update-opportunity` | Partially update an opportunity's status, valuation, owner, close date, notes, attachments and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially change a task's schedule, assignment, completion, and supported type-specific properties, including priority, contact, voice agent, and closure resolution. | [Tool](/guides/tools/customize-tools) |

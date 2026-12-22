@@ -2,37 +2,149 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `add-event-attachment` | Attach a small file (under 3 MB) to an Outlook event. | [Tool](/guides/tools/customize-tools) |
-| `add-message-attachment` | Attach a file to a draft message. Note: 3 MB simple upload limit applies. | [Tool](/guides/tools/customize-tools) |
-| `cancel-event` | Cancel a meeting and send the cancellation notice to attendees | [Tool](/guides/tools/customize-tools) |
-| `copy-message` | Copy a message to another mail folder. | [Tool](/guides/tools/customize-tools) |
-| `create-calendar` | Create a secondary calendar in the mailbox. | [Tool](/guides/tools/customize-tools) |
-| `create-draft-message` | Create a draft email message | [Tool](/guides/tools/customize-tools) |
-| `create-event` | Create an event on a calendar. | [Tool](/guides/tools/customize-tools) |
-| `create-mail-folder` | Create a child mail folder in Outlook. | [Tool](/guides/tools/customize-tools) |
-| `delete-calendar` | Delete a secondary calendar. | [Tool](/guides/tools/customize-tools) |
-| `delete-event` | Delete an event from a calendar. | [Tool](/guides/tools/customize-tools) |
-| `delete-message` | Delete a message from the mailbox | [Tool](/guides/tools/customize-tools) |
-| `download-message-attachment` | Download the content of a file attachment on a message. | [Tool](/guides/tools/customize-tools) |
-| `get-calendar` | Retrieve a calendar by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-event` | Retrieve an event by ID from the user's calendar | [Tool](/guides/tools/customize-tools) |
-| `get-message` | Retrieve a message by ID. | [Tool](/guides/tools/customize-tools) |
-| `list-calendar-events` | List events from a calendar or date window. | [Tool](/guides/tools/customize-tools) |
-| `list-calendars` | List calendars in the mailbox. | [Tool](/guides/tools/customize-tools) |
-| `list-event-attachments` | List attachments on an event. | [Tool](/guides/tools/customize-tools) |
-| `list-mail-folder-children` | List child folders under a mail folder | [Tool](/guides/tools/customize-tools) |
-| `list-mail-folders` | List top-level mail folders from the mailbox | [Tool](/guides/tools/customize-tools) |
-| `list-message-attachments` | List attachments on a message. | [Tool](/guides/tools/customize-tools) |
-| `list-messages` | List messages from a mail folder. | [Tool](/guides/tools/customize-tools) |
-| `move-message` | Move a message to another mail folder. | [Tool](/guides/tools/customize-tools) |
-| `reply-all-to-message` | Reply to all recipients on a message | [Tool](/guides/tools/customize-tools) |
-| `reply-to-message` | Reply to a message sender. | [Tool](/guides/tools/customize-tools) |
-| `send-draft-message` | Send an existing draft message. | [Tool](/guides/tools/customize-tools) |
-| `send-mail` | Send a new email message immediately | [Tool](/guides/tools/customize-tools) |
-| `update-calendar` | Update calendar properties. | [Tool](/guides/tools/customize-tools) |
-| `update-event` | Update event details in Outlook calendar. | [Tool](/guides/tools/customize-tools) |
-| `update-message` | Update a draft or mutable message fields. | [Tool](/guides/tools/customize-tools) |
-| `calendars` | Sync mailbox calendars and basic calendar metadata | [Sync](/guides/syncs/sync-functions) |
-| `events` | Sync events in a bounded calendar view with delta tokens. | [Sync](/guides/syncs/sync-functions) |
-| `mail-folders` | Sync the mail folder hierarchy | [Sync](/guides/syncs/sync-functions) |
-| `messages` | Sync folder-scoped messages with delta tokens | [Sync](/guides/syncs/sync-functions) |
+| `sync-messages-in-folder` | Make message summaries from a configured mailbox folder available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `batch-get-mail-tips` | Get one selected type of MailTips for up to 20 recipient addresses in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-schedules` | Get free/busy intervals and working hours for up to 20 users, distribution lists or resources in one native availability request. | [Tool](/guides/tools/customize-tools) |
+| `cancel-calendar-event` | Cancel an organizer-owned meeting or occurrence, send a cancellation message and move it to Deleted Items. | [Tool](/guides/tools/customize-tools) |
+| `cancel-event` | As the meeting organizer, cancel an event or one recurring occurrence, send a cancellation message, and move the event to Deleted Items. | [Tool](/guides/tools/customize-tools) |
+| `copy-child-folder-message` | Create another copy of a message in a destination folder in the same mailbox, preserving the source. | [Tool](/guides/tools/customize-tools) |
+| `copy-child-mail-folder` | Copy a child mail folder and its contents into another mail folder in the same mailbox. | [Tool](/guides/tools/customize-tools) |
+| `copy-mail-folder` | Copy a mail folder and its contents into another folder in the same mailbox, leaving the source in place. | [Tool](/guides/tools/customize-tools) |
+| `copy-message` | Create a copy of a message in another folder of the same mailbox while retaining the original. | [Tool](/guides/tools/customize-tools) |
+| `copy-message-in-folder` | Copy a message to another folder in the same mailbox while keeping the source. | [Tool](/guides/tools/customize-tools) |
+| `create-calendar` | Create a named calendar in an accessible user's mailbox. | [Tool](/guides/tools/customize-tools) |
+| `create-calendar-event` | Create an appointment or meeting with local schedules, attendees, optional recurrence and online meeting settings. | [Tool](/guides/tools/customize-tools) |
+| `create-calendar-event-attachment-upload-session` | Create an event file-attachment upload session and return the provider's upload endpoint and expiration for a caller-managed sequential byte-range transfer. | [Tool](/guides/tools/customize-tools) |
+| `create-calendar-event-extension` | Create a named open extension containing application-defined properties on an event. | [Tool](/guides/tools/customize-tools) |
+| `create-calendar-group` | Create a named calendar group in a mailbox. | [Tool](/guides/tools/customize-tools) |
+| `create-calendar-in-group` | Create a new named calendar inside an existing calendar group. | [Tool](/guides/tools/customize-tools) |
+| `create-calendar-permission` | Create a sharing or delegation permission for an email recipient on a primary or identified calendar. Calendar-sharing authority is required. | [Tool](/guides/tools/customize-tools) |
+| `create-child-folder-message-draft` | Create an unsent message draft in a selected child mail folder. | [Tool](/guides/tools/customize-tools) |
+| `create-child-folder-message-extension` | Create a named open extension containing application metadata on a child-folder message. | [Tool](/guides/tools/customize-tools) |
+| `create-child-folder-message-reply-all-draft` | Create an unsent reply-all draft in the context of an existing child-folder message. | [Tool](/guides/tools/customize-tools) |
+| `create-event-attachment-upload-session` | Create a temporary upload session for a 3–150 MB event file attachment and return its upload endpoint and expiration. This does not upload or attach file bytes. | [Tool](/guides/tools/customize-tools) |
+| `create-event-extension` | Create named application-owned open-extension data on an existing event. | [Tool](/guides/tools/customize-tools) |
+| `create-forward-draft` | Create an unsent forward draft retaining the source message's forwarding context. | [Tool](/guides/tools/customize-tools) |
+| `create-inference-classification-override` | Establish an explicit focused or other classification for a sender's messages in a mailbox. | [Tool](/guides/tools/customize-tools) |
+| `create-mail-folder` | Create a visible or hidden mail folder at the mailbox root or beneath a chosen parent. | [Tool](/guides/tools/customize-tools) |
+| `create-master-category` | Create a named category definition in a user's mailbox master category list. | [Tool](/guides/tools/customize-tools) |
+| `create-message-attachment-upload-session` | Create a resumable upload session for a large message file attachment; return its upload URL and transfer metadata without uploading file content. | [Tool](/guides/tools/customize-tools) |
+| `create-message-draft` | Create an unsent message draft with Unicode text or HTML and selected recipients. | [Tool](/guides/tools/customize-tools) |
+| `create-message-draft-in-folder` | Create an unsent message in a chosen mailbox folder with ordinary text or HTML and explicitly selected recipients. | [Tool](/guides/tools/customize-tools) |
+| `create-message-extension` | Create a named open extension containing non-secret application metadata on a message. | [Tool](/guides/tools/customize-tools) |
+| `create-message-forward-draft` | Create an unsent forward draft retaining the source message's forwarding context. | [Tool](/guides/tools/customize-tools) |
+| `create-message-reply-draft` | Create an unsent reply to a message's reply target, or a reply-all draft addressed to its participants. | [Tool](/guides/tools/customize-tools) |
+| `create-primary-calendar-event` | Create an appointment or meeting in a user's primary calendar, including attendees, recurrence, reminders, and optional online meeting settings. | [Tool](/guides/tools/customize-tools) |
+| `create-reply-all-draft` | Create an unsent draft replying to the sender and recipients of an existing message, with optional reply content. | [Tool](/guides/tools/customize-tools) |
+| `create-reply-draft` | Create an unsent reply draft for a message, addressed either to its reply target or to all reply participants. | [Tool](/guides/tools/customize-tools) |
+| `delete-calendar` | Delete an identified calendar from a mailbox rather than removing a recipient's access. Recovery is not promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-calendar-event` | Delete one calendar event or recurring occurrence from its calendar. This is ordinary deletion, not a permanent-delete action. | [Tool](/guides/tools/customize-tools) |
+| `delete-calendar-event-attachment` | Remove an attachment from an existing event without deleting the event. | [Tool](/guides/tools/customize-tools) |
+| `delete-calendar-event-extension` | Delete an event open extension and all its custom data without deleting the event. | [Tool](/guides/tools/customize-tools) |
+| `delete-calendar-group` | Delete a calendar group from a mailbox. This tool provides no undo. | [Tool](/guides/tools/customize-tools) |
+| `delete-calendar-permanently` | Permanently delete a calendar folder and its contained events from the mailbox, subject to provider retention rules. | [Tool](/guides/tools/customize-tools) |
+| `delete-calendar-permission` | Remove a removable sharing recipient or delegate without deleting the calendar or events. | [Tool](/guides/tools/customize-tools) |
+| `delete-child-folder-message` | Delete a message through the provider's ordinary message deletion operation. | [Tool](/guides/tools/customize-tools) |
+| `delete-child-folder-message-attachment` | Delete an attachment from a message without deleting the message itself. | [Tool](/guides/tools/customize-tools) |
+| `delete-child-folder-message-extension` | Delete one custom extension and its metadata from a child-folder message, leaving the message intact. | [Tool](/guides/tools/customize-tools) |
+| `delete-child-mail-folder-permanently` | Permanently delete a child mail folder through Outlook's permanent-delete action. Treat the folder and contents as unrecoverable through these tools. | [Tool](/guides/tools/customize-tools) |
+| `delete-event` | Delete an event from the specified mailbox calendar. A series-master ID targets the recurring series; an occurrence ID targets that occurrence. | [Tool](/guides/tools/customize-tools) |
+| `delete-event-attachment` | Delete one attachment from an event without deleting the event or other attachments. | [Tool](/guides/tools/customize-tools) |
+| `delete-event-extension` | Delete an entire custom extension and its application-defined properties from an event, leaving the event itself intact. | [Tool](/guides/tools/customize-tools) |
+| `delete-inference-classification-override` | Remove a sender's explicit classification override without deleting messages. | [Tool](/guides/tools/customize-tools) |
+| `delete-mail-folder` | Delete a mail folder using ordinary folder deletion, potentially affecting contained mail and descendant folders. Permanent erasure and recovery are not promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-master-category` | Delete a category definition from a mailbox master list. This tool provides no undo and does not promise to remove category names already stored on items. | [Tool](/guides/tools/customize-tools) |
+| `delete-message` | Delete one message using the mailbox's message-deletion behavior. | [Tool](/guides/tools/customize-tools) |
+| `delete-message-attachment` | Delete one attachment from a message without deleting the message. | [Tool](/guides/tools/customize-tools) |
+| `delete-message-extension` | Delete one message open extension and its custom application properties without deleting the message. | [Tool](/guides/tools/customize-tools) |
+| `delete-message-in-folder` | Delete a message addressed through its current mail folder. Recovery depends on the mailbox and the message's current lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `delete-message-permanently` | Invoke Outlook's permanent-deletion action for one message, rather than an ordinary move to Deleted Items. This tool offers no undo. | [Tool](/guides/tools/customize-tools) |
+| `dismiss-calendar-event-reminder` | Dismiss a reminder that has been triggered for a calendar event. | [Tool](/guides/tools/customize-tools) |
+| `dismiss-event-reminder` | Dismiss a reminder that has already been triggered for an event in a user's calendar. | [Tool](/guides/tools/customize-tools) |
+| `download-calendar-event-attachment` | Download the exact bytes of a file attachment no larger than 1,000,000 bytes. | [Tool](/guides/tools/customize-tools) |
+| `download-child-folder-message` | Download the original media bytes of a child-folder message, up to 1,000,000 bytes. | [Tool](/guides/tools/customize-tools) |
+| `download-event-attachment` | Download the exact bytes of a file attachment up to 1 MiB from an event. Item and reference attachments are not converted into files. | [Tool](/guides/tools/customize-tools) |
+| `download-message` | Download a message's exact original media bytes, up to 1 MiB, as base64. | [Tool](/guides/tools/customize-tools) |
+| `download-message-attachment` | Download a file attachment of at most 1 MiB as exact base64 bytes. | [Tool](/guides/tools/customize-tools) |
+| `find-meeting-times` | Suggest meeting times and optional locations using organizer and attendee availability and caller constraints, without creating a meeting. | [Tool](/guides/tools/customize-tools) |
+| `forward-calendar-event` | Forward an existing meeting request to new recipients with an optional comment. | [Tool](/guides/tools/customize-tools) |
+| `forward-message` | Forward an existing message to selected recipients and save the forward in Sent Items. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar` | Get a user's primary calendar or an identified calendar, including ownership and access capabilities. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar-event` | Get an appointment, meeting, recurring series master or individual occurrence by its event ID. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar-event-attachment` | Get one event attachment's metadata without downloading its file content. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar-event-calendar` | Get the containing calendar's identity, display settings, owner and access capabilities through an event. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar-event-extension` | Get one event open extension and its custom application metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar-group` | Get one calendar group's display name, class and version. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar-permission` | Get one sharing or delegation permission, including identity, current role, allowed roles and removability. | [Tool](/guides/tools/customize-tools) |
+| `get-child-folder-message` | Read a message's content, recipients, state and identifiers from a child mail folder. | [Tool](/guides/tools/customize-tools) |
+| `get-child-folder-message-attachment` | Get metadata for one message attachment by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-event` | Get an event, occurrence, or recurring-series master by its mailbox-scoped ID. | [Tool](/guides/tools/customize-tools) |
+| `get-event-attachment` | Get metadata for a known event attachment without downloading its content. | [Tool](/guides/tools/customize-tools) |
+| `get-event-calendar` | Get the calendar that contains a known event, including its owner and access capabilities. | [Tool](/guides/tools/customize-tools) |
+| `get-event-extension` | Get one event's named open extension and its custom data. | [Tool](/guides/tools/customize-tools) |
+| `get-inference-classification` | Read a mailbox's relevance-classification resource and any sender overrides embedded in its response. | [Tool](/guides/tools/customize-tools) |
+| `get-mail-folder` | Get the attributes, visibility and item counts of a known mail folder, optionally constrained to an immediate parent. | [Tool](/guides/tools/customize-tools) |
+| `get-mail-tips` | Get one selected type of MailTips for one recipient, as available to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `get-mailbox-settings` | Read mailbox locale, time zone, display formats, working hours, automatic replies, archive folder, purpose, and delegate meeting-message routing. | [Tool](/guides/tools/customize-tools) |
+| `get-master-category` | Get a mailbox master category by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-message` | Get one message's content, participants, headers, and lifecycle metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-message-attachment` | Get one message attachment's filename, byte size, MIME type, inline state and modification instant. | [Tool](/guides/tools/customize-tools) |
+| `get-message-count` | Get the provider's mailbox message count, optionally restricted by search or property filtering. | [Tool](/guides/tools/customize-tools) |
+| `get-message-extension` | Read a known message open extension as structured application metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-message-in-folder` | Read one message's content, participants, lifecycle state, and timestamps from a known folder. | [Tool](/guides/tools/customize-tools) |
+| `get-schedule` | Get free/busy intervals and working hours for one user, distribution list or resource over a specified time period. | [Tool](/guides/tools/customize-tools) |
+| `list-allowed-calendar-sharing-roles` | List one page of sharing-role choices allowed for a prospective calendar recipient. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-event-attachments` | List one page of an event's attachment metadata without downloading file content. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-event-instances` | List one page of a recurring series' occurrences and modified exceptions in a time range, excluding canceled occurrences. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-events` | List one page of a calendar's event records, including recurring series masters rather than expanding a dated agenda. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-groups` | List one page of a mailbox's calendar groups. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-permissions` | List one page of calendar sharing and delegation permissions, retaining recipient identity, roles and removal constraints. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-view-events` | List one page of events in a calendar time range, including recurring occurrences and exceptions. | [Tool](/guides/tools/customize-tools) |
+| `list-calendars` | List one page of a user's calendars, with names, owners, and access capabilities. | [Tool](/guides/tools/customize-tools) |
+| `list-calendars-in-group` | List one page of calendar metadata and capabilities within a calendar group. | [Tool](/guides/tools/customize-tools) |
+| `list-child-folder-message-attachments` | List one page of attachment metadata for a message in a child folder, including inline attachments. | [Tool](/guides/tools/customize-tools) |
+| `list-child-folder-messages` | List one page of message summaries from an immediate child mail folder, optionally finding messages by a search phrase. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-folders` | List one page of a mailbox's contact folders or the immediate children of a selected contact folder. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of personal contacts in a mailbox's contacts collection, optionally matching an exact display name. | [Tool](/guides/tools/customize-tools) |
+| `list-event-attachments` | List one page of attachment metadata for an event, including file, item, and reference attachments. | [Tool](/guides/tools/customize-tools) |
+| `list-event-instances` | List one page of occurrences and modified exceptions of a recurring event within a time range, excluding canceled occurrences. | [Tool](/guides/tools/customize-tools) |
+| `list-inference-classification-overrides` | Browse one page of sender classification overrides, optionally narrowed by sender address or classification. | [Tool](/guides/tools/customize-tools) |
+| `list-mail-folders` | List one page of top-level mail folders or the immediate children of a specified mail folder. | [Tool](/guides/tools/customize-tools) |
+| `list-master-categories` | List one page of category definitions in a user's mailbox. | [Tool](/guides/tools/customize-tools) |
+| `list-message-attachments` | List one page of attachment metadata, including inline attachments, without downloading content. | [Tool](/guides/tools/customize-tools) |
+| `list-message-changes` | Read one page of added, updated or removed messages in a mailbox folder, with caller-held continuation and later-change tokens. | [Tool](/guides/tools/customize-tools) |
+| `list-message-rules` | List one page of Inbox rule identities, names, order, enabled state, and editability. | [Tool](/guides/tools/customize-tools) |
+| `list-messages` | List one page of message summaries in a mailbox, optionally matching search phrases or property filters. | [Tool](/guides/tools/customize-tools) |
+| `list-messages-in-folder` | Browse one page of message summaries in a mailbox folder, optionally restricted by read or draft state. | [Tool](/guides/tools/customize-tools) |
+| `list-primary-calendar-events` | List one page of events stored in a user's primary calendar, without promising expansion of recurring series into occurrences. | [Tool](/guides/tools/customize-tools) |
+| `list-reminders` | List one page of a user's calendar reminders in a specified time interval. | [Tool](/guides/tools/customize-tools) |
+| `move-child-mail-folder` | Relocate a child mail folder and its contents to another mail folder in the same mailbox. | [Tool](/guides/tools/customize-tools) |
+| `move-mail-folder` | Relocate a mail folder and its contents under another folder in the same mailbox. | [Tool](/guides/tools/customize-tools) |
+| `move-message` | Move a message to another folder in the same mailbox, creating a destination copy and removing the original. | [Tool](/guides/tools/customize-tools) |
+| `move-message-from-child-folder` | Move a message from a child mail folder to another folder in the same mailbox, returning the destination message identity. | [Tool](/guides/tools/customize-tools) |
+| `reply-message` | Send a contextual reply to a message's reply target or to all applicable original participants. | [Tool](/guides/tools/customize-tools) |
+| `search-contacts` | Find one page of personal contacts matching an ordinary search phrase in a selected mailbox. | [Tool](/guides/tools/customize-tools) |
+| `search-messages-in-folder` | Find one page of message summaries matching a search phrase within a mailbox folder. | [Tool](/guides/tools/customize-tools) |
+| `send-mail` | Submit a new email for sending from a user's mailbox, with text or HTML content and optional small file attachments. | [Tool](/guides/tools/customize-tools) |
+| `send-message` | Submit a new email from a user's mailbox with text or HTML content and optional small file attachments. | [Tool](/guides/tools/customize-tools) |
+| `send-message-draft` | Send an existing new-message, reply, reply-all or forward draft and save it in Sent Items. | [Tool](/guides/tools/customize-tools) |
+| `snooze-calendar-event-reminder` | Postpone an event reminder until a specified instant. | [Tool](/guides/tools/customize-tools) |
+| `snooze-event-reminder` | Postpone an event reminder until an explicitly chosen instant. | [Tool](/guides/tools/customize-tools) |
+| `update-calendar` | Partially change a primary or identified calendar's display name or palette color, without replacing events or sharing recipients. | [Tool](/guides/tools/customize-tools) |
+| `update-calendar-event` | Partially modify an event's schedule, attendees, description and meeting settings without replacing omitted event properties. | [Tool](/guides/tools/customize-tools) |
+| `update-calendar-event-extension` | Partially update the custom properties of an existing event open extension. | [Tool](/guides/tools/customize-tools) |
+| `update-calendar-event-response-to-declined` | Decline a meeting invitation, optionally notify its organizer and suggest another meeting time when proposals are allowed. | [Tool](/guides/tools/customize-tools) |
+| `update-calendar-group` | Rename an existing calendar group without replacing its calendars. | [Tool](/guides/tools/customize-tools) |
+| `update-calendar-permission` | Change an existing recipient's sharing or delegation role while preserving permission and recipient identity. Sharing-management authority is required. | [Tool](/guides/tools/customize-tools) |
+| `update-child-folder-message` | Partially modify a message's read state, importance, categories, classification or follow-up flag, and revise content or addressing when it is a draft. | [Tool](/guides/tools/customize-tools) |
+| `update-event` | Partially modify an existing event's content, schedule, meeting options, attendees, location, recurrence, or reminders. Meeting edits may notify attendees. | [Tool](/guides/tools/customize-tools) |
+| `update-inference-classification-override` | Partially modify an existing override's classification or sender information. | [Tool](/guides/tools/customize-tools) |
+| `update-mail-folder` | Change a mail folder's display name without moving it or replacing its contents. | [Tool](/guides/tools/customize-tools) |
+| `update-master-category` | Change the color of a mailbox master category without changing its name. | [Tool](/guides/tools/customize-tools) |
+| `update-message` | Partially modify message state or editable draft content without replacing the whole message. | [Tool](/guides/tools/customize-tools) |
+| `update-message-extension` | Partially modify non-secret application properties of an existing message open extension. | [Tool](/guides/tools/customize-tools) |
+| `update-message-in-folder` | Partially update message state and, for drafts, message content and recipients. | [Tool](/guides/tools/customize-tools) |
+| `upload-calendar-event-attachment` | Attach a small file to an existing calendar event, optionally as inline content. | [Tool](/guides/tools/customize-tools) |
+| `upload-child-folder-message-attachment` | Attach a small file to a draft message in a child folder. | [Tool](/guides/tools/customize-tools) |
+| `upload-event-attachment` | Upload a file as a new event attachment using the direct small-file attachment operation. | [Tool](/guides/tools/customize-tools) |
+| `upload-message-attachment` | Attach a file of at most 1 MiB to an editable message, optionally as inline content. | [Tool](/guides/tools/customize-tools) |

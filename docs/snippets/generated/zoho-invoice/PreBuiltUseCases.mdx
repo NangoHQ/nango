@@ -2,61 +2,96 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `activate-project` | Mark a project as active. | [Tool](/guides/tools/customize-tools) |
-| `create-contact-person` | Add a new contact person to an existing contact. | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create a new customer or vendor contact. To set an email, pass a contact_persons array - a flat email field is silently ignored. | [Tool](/guides/tools/customize-tools) |
-| `create-credit-note` | Create a new credit note for a customer. Line items do not require a catalog item_id. | [Tool](/guides/tools/customize-tools) |
-| `create-customer-payment` | Record a customer payment, optionally applying it against one or more specific invoices. | [Tool](/guides/tools/customize-tools) |
-| `create-estimate` | Create a new estimate (quote) for a customer. Line items do not require a catalog item_id - ad-hoc line items (name/rate/quantity only) work. | [Tool](/guides/tools/customize-tools) |
-| `create-expense` | Record a new expense. | [Tool](/guides/tools/customize-tools) |
-| `create-invoice` | Create a new invoice for a customer. Line items do not require a catalog item_id. | [Tool](/guides/tools/customize-tools) |
-| `create-project` | Create a new project for a customer. | [Tool](/guides/tools/customize-tools) |
-| `deactivate-project` | Mark a project as inactive. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact-person` | Delete a contact person. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Delete a contact. | [Tool](/guides/tools/customize-tools) |
-| `delete-credit-note` | Delete a credit note. | [Tool](/guides/tools/customize-tools) |
-| `delete-customer-payment` | Delete a customer payment, reversing any invoice balance it had reduced. | [Tool](/guides/tools/customize-tools) |
-| `delete-estimate` | Delete an estimate. | [Tool](/guides/tools/customize-tools) |
-| `delete-expense` | Delete an expense | [Tool](/guides/tools/customize-tools) |
-| `delete-invoice` | Delete an invoice in Zoho Invoice. | [Tool](/guides/tools/customize-tools) |
-| `delete-project` | Delete a project. | [Tool](/guides/tools/customize-tools) |
-| `find-or-create-invoice-for-customer` | Create an invoice for a customer identified by name, automatically creating the contact first if one does not already exist by that exact name. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Get a single contact by ID, including its contact persons, addresses, and outstanding balance summary. | [Tool](/guides/tools/customize-tools) |
-| `get-credit-note` | Retrieve a single credit note by ID from Zoho Invoice. | [Tool](/guides/tools/customize-tools) |
-| `get-customer-billing-status` | Get a consolidated view of a customer's full billing status: all invoices with balances, all payments received, all credit notes, and total outstanding/unused-credit amounts. | [Tool](/guides/tools/customize-tools) |
-| `get-customer-payment` | Retrieve a single customer payment by ID from Zoho Invoice. | [Tool](/guides/tools/customize-tools) |
-| `get-estimate` | Get a single estimate by ID, including line items and current status. | [Tool](/guides/tools/customize-tools) |
-| `get-expense` | Get a single expense by ID, including its account (expense category) ID. | [Tool](/guides/tools/customize-tools) |
-| `get-invoice` | Get a single invoice by ID, including line items, status, total, and current balance. | [Tool](/guides/tools/customize-tools) |
-| `get-project` | Get a single Zoho Invoice project by ID. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-persons` | List contact persons across the organization, optionally filtered to a single contact. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List customer and vendor contacts in a Zoho Invoice organization with optional filters and pagination. | [Tool](/guides/tools/customize-tools) |
-| `list-credit-notes` | List credit notes, with optional customer and last_modified_time filters. | [Tool](/guides/tools/customize-tools) |
-| `list-customer-payments` | List customer payments, with optional customer and last_modified_time filters. | [Tool](/guides/tools/customize-tools) |
-| `list-estimates` | List estimates (quotes) with optional customer/status and incremental last_modified_time filters. | [Tool](/guides/tools/customize-tools) |
-| `list-expenses` | List expenses, with optional customer and last-modified filters. | [Tool](/guides/tools/customize-tools) |
-| `list-invoices` | List invoices, with optional customer, status and date filters and incremental last_modified_time filtering. | [Tool](/guides/tools/customize-tools) |
-| `list-projects` | List projects, with incremental last_modified_time filtering. | [Tool](/guides/tools/customize-tools) |
-| `list-recurring-invoices` | List recurring invoice profiles. | [Tool](/guides/tools/customize-tools) |
-| `list-retainer-invoices` | List retainer invoices from Zoho Invoice. | [Tool](/guides/tools/customize-tools) |
-| `mark-estimate-as-accepted` | Mark an estimate as accepted. | [Tool](/guides/tools/customize-tools) |
-| `mark-estimate-as-declined` | Mark an estimate as declined. | [Tool](/guides/tools/customize-tools) |
-| `mark-estimate-as-sent` | Transition an estimate's status to Sent. | [Tool](/guides/tools/customize-tools) |
-| `mark-invoice-as-sent` | Mark an invoice as sent. | [Tool](/guides/tools/customize-tools) |
-| `record-payment-and-apply-to-invoices` | Record a customer payment and apply it across one or more specific invoices, first validating that each target invoice is actually open/unpaid. | [Tool](/guides/tools/customize-tools) |
-| `update-contact-person` | Update an existing contact person's details. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Update an existing contact (name, type, contact persons, and addresses). | [Tool](/guides/tools/customize-tools) |
-| `update-credit-note` | Update an existing credit note's customer, line items, or other fields. | [Tool](/guides/tools/customize-tools) |
-| `update-customer-payment` | Update an existing customer payment's details (amount, mode, description, etc.). | [Tool](/guides/tools/customize-tools) |
-| `update-estimate` | Update an existing estimate in Zoho Invoice. | [Tool](/guides/tools/customize-tools) |
-| `update-expense` | Update an existing expense in Zoho Invoice. | [Tool](/guides/tools/customize-tools) |
-| `update-invoice` | Update an existing invoice, including its customer, line items, or other fields. | [Tool](/guides/tools/customize-tools) |
-| `update-project` | Update an existing project in Zoho Invoice. | [Tool](/guides/tools/customize-tools) |
-| `void-invoice` | Void an invoice. | [Tool](/guides/tools/customize-tools) |
-| `contacts` | Sync all customer and vendor contacts from Zoho Invoice, incrementally by last modified time. | [Sync](/guides/syncs/sync-functions) |
-| `credit-notes` | Sync all credit notes from Zoho Invoice, incrementally by last_modified_time. | [Sync](/guides/syncs/sync-functions) |
-| `customer-payments` | Sync customer payments from Zoho Invoice, incrementally by last_modified_time. | [Sync](/guides/syncs/sync-functions) |
-| `estimates` | Sync all estimates (quotes) from Zoho Invoice, incrementally by last_modified_time. | [Sync](/guides/syncs/sync-functions) |
-| `expenses` | Sync expenses from Zoho Invoice incrementally by last modified time. | [Sync](/guides/syncs/sync-functions) |
-| `invoices` | Sync all invoices from Zoho Invoice, incrementally by last modified time. | [Sync](/guides/syncs/sync-functions) |
-| `projects` | Sync projects from Zoho Invoice incrementally by last modified time. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Replicate contact identities, names, communication details, statuses, currencies, balances and modification instants for one organization. | [Sync](/guides/syncs/sync-functions) |
+| `sync-credit-notes` | Make organization credit note summaries available as replicated records, including customer references, status, issue date, currency, total and unapplied balance. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customer-payments` | Make all customer payments in the selected organization available with payment financial details and invoice allocations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-estimates` | Make an organization's estimates available as records with customer, lifecycle, dates, currency, totals, references, and client-view information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-expenses` | Make an organization's expense summaries available with dates, amounts, currencies, billing status, customer references, mileage metadata, custom fields, and modification times. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | A replicated collection of invoices in a configured organization, including customer, accounting totals, line items, lifecycle and reminder state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-items` | Make the selected organization's active and inactive catalog items available as records, including full item classification and custom-field details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make an organization's projects available as records with customer, lifecycle, billing, financial, and duration summaries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-recurring-invoices` | Make an organization's recurring invoice profiles available as a replicated dataset, including customer, schedule dates, invoice line summaries, addresses, gateway associations, and custom values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-time-entries` | Make an organization's logged time entries available as records, including project/task/worker references, work dates, durations and billing state. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-credit-note-applications` | Apply specified credit amounts from one credit note to up to 50 invoices in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-invoice-credit-applications` | Apply amounts from up to 50 credit notes and excess customer payments to one invoice in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-export-estimates` | Export up to 25 selected estimates into one PDF, optionally using the provider's print-ready export. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a customer contact with payment settings, default addresses, representative people, and optional tax treatment. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-address` | Create an additional address belonging to a contact, without replacing its default billing or shipping address. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-person` | Create a person associated with an existing contact, with optional communication details and portal access. | [Tool](/guides/tools/customize-tools) |
+| `create-credit-note` | Create a customer credit note with line items, optionally linked to an invoice and configured for regional tax requirements. | [Tool](/guides/tools/customize-tools) |
+| `create-credit-note-comment` | Create a comment on an existing credit note. | [Tool](/guides/tools/customize-tools) |
+| `create-credit-note-refund` | Record a specified refund against a credit note using a chosen refund method. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-payment` | Create a customer payment record and allocate amounts to its invoices. | [Tool](/guides/tools/customize-tools) |
+| `create-estimate` | Create a customer estimate with line items, pricing, tax treatment, and optional custom fields. Optionally email it to the customer's selected contact persons. | [Tool](/guides/tools/customize-tools) |
+| `create-expense` | Record a billable or non-billable expense, including optional itemization, mileage, jurisdictional taxes, custom fields, and a receipt. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice` | Create a customer invoice with line items, payment terms, tax references, and optional email sending. | [Tool](/guides/tools/customize-tools) |
+| `create-item` | Create a catalog item with price, product and regional tax classifications, and optional custom-field values. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a customer project with billing, optional budgeting, initial tasks, and assigned users. | [Tool](/guides/tools/customize-tools) |
+| `create-recurring-invoice` | Create a recurring invoice profile for a customer, with its schedule, invoice lines, recipients, and applicable tax and payment settings. | [Tool](/guides/tools/customize-tools) |
+| `create-time-entry` | Record time worked by a user on a project task, using either a duration or local start and end times. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact-address` | Delete one additional address from a contact. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-credit-note-refund` | Delete a recorded credit note refund transaction. This does not promise to reverse an external payment. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer-payment` | Delete an existing customer payment record. This is not a refund instruction, and no recovery operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-invoice` | Delete an existing invoice that has no payment or credit note applied. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `disable-recurring-expense` | Stop an active recurring expense profile without deleting the profile. | [Tool](/guides/tools/customize-tools) |
+| `disable-recurring-invoice` | Stop an active recurring invoice profile while retaining the profile. | [Tool](/guides/tools/customize-tools) |
+| `download-credit-note` | Download the rendered PDF or HTML credit note, preserving the original document bytes. | [Tool](/guides/tools/customize-tools) |
+| `download-invoice` | Download the provider-rendered invoice as PDF or HTML, up to 1 MiB of original bytes. | [Tool](/guides/tools/customize-tools) |
+| `download-invoice-attachment` | Download the separately attached invoice file or its thumbnail, up to 1 MiB. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a contact's identity, payment settings, addresses, tax summary and contact people. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-note` | Get one credit note with its customer, line items, totals, addresses, and invoice references. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-payment` | Get a customer payment with its customer, currency, invoice allocations, custom fields, and refund amount. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-payment-refund` | Get one refund record belonging to an existing customer payment. | [Tool](/guides/tools/customize-tools) |
+| `get-estimate` | Get an estimate's customer, lifecycle, pricing, line items, addresses, and custom-field values. | [Tool](/guides/tools/customize-tools) |
+| `get-expense` | Get the financial, tax, customer, project, mileage, and receipt metadata of one expense. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Get an invoice's accounting details, lines, addresses, custom fields, and reminder settings. | [Tool](/guides/tools/customize-tools) |
+| `get-item` | Get one catalog item's details, tax classifications, and custom-field values. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Get a project's billing configuration, financial summaries, durations, and tasks. | [Tool](/guides/tools/customize-tools) |
+| `get-recurring-invoice` | Get a recurring invoice profile's customer, schedule dates, invoice lines, addresses, tax settings, gateways, and child-invoice financial totals. | [Tool](/guides/tools/customize-tools) |
+| `list-client-reviews` | List one page of client reviews, optionally restricted to a contact. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-activities` | List one page of a contact's recent activities and comments, including transaction references. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-addresses` | List a contact's billing, shipping and additional addresses. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-persons` | List one page of people associated with a contact in a Zoho Invoice organization. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of contacts, optionally finding contacts by name, notes, email, company, or CRM identity. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-note-applications` | List invoices to which a credit note has been applied, including application IDs and credited amounts. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-note-refunds` | List one page of credit note refunds across an organization or for one credit note. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-notes` | List one page of credit notes in an organization, optionally filtered by customer, status, date, item, or matching text. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-payment-refunds` | Return one page of refunds pertaining to an existing customer payment. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-payments` | Return one page of customer payments, with optional text, amount, date, mode, and field-specific matching filters. | [Tool](/guides/tools/customize-tools) |
+| `list-employees` | Browse one page of employees available for expense reimbursement. | [Tool](/guides/tools/customize-tools) |
+| `list-estimate-comments` | List the complete comments and system history returned for one estimate. | [Tool](/guides/tools/customize-tools) |
+| `list-estimates` | List one page of an organization's estimate summaries, optionally restricted to a CRM deal. | [Tool](/guides/tools/customize-tools) |
+| `list-expense-history` | List the history and comments returned for one expense, preserving human-readable date and time labels. | [Tool](/guides/tools/customize-tools) |
+| `list-expenses` | Browse or find one page of expenses using text, dates, amounts, status, and account or customer filters. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-comments` | List an invoice's comments and system history entries. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-payments` | List the payments recorded against one invoice, including the invoice-specific payment identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-templates` | List all available invoice PDF templates in an organization. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List one page of invoices, optionally narrowed by customer, status, invoice details, or free text. | [Tool](/guides/tools/customize-tools) |
+| `list-items` | Browse one page of catalog items, with optional name, description, rate, tax, and status filters. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List the organizations available to the connected user, including identifiers, base currency, account status, and subscription information. | [Tool](/guides/tools/customize-tools) |
+| `list-project-tasks` | Browse one page of tasks belonging to a project, including customer context and logged/billed duration summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List one page of projects in an organization, optionally filtered by customer and active status. | [Tool](/guides/tools/customize-tools) |
+| `list-recurring-expense-expenses` | List one page of child expenses created from a recurring expense profile. | [Tool](/guides/tools/customize-tools) |
+| `list-recurring-expenses` | Browse one page of recurring expense profiles with optional name, status, customer, account, amount, and schedule filters. | [Tool](/guides/tools/customize-tools) |
+| `list-recurring-invoices` | Browse one page of recurring invoice profiles, optionally filtered by lifecycle state or text. | [Tool](/guides/tools/customize-tools) |
+| `list-taxes` | List one page of an organization's simple and compound taxes, including rate and editability flags. | [Tool](/guides/tools/customize-tools) |
+| `list-time-entries` | Return one page of organization time entries, optionally narrowed by project, worker, date or billing state. | [Tool](/guides/tools/customize-tools) |
+| `send-credit-note` | Email an existing credit note to explicit recipients with a subject and message. | [Tool](/guides/tools/customize-tools) |
+| `send-estimate` | Email an existing estimate to customer-default or explicitly selected recipients, optionally customizing content and attaching files. | [Tool](/guides/tools/customize-tools) |
+| `send-invoice` | Email an existing invoice to specified recipients, with optional custom content, customer statement, and attachments. | [Tool](/guides/tools/customize-tools) |
+| `send-invoice-payment-reminder` | Email a payment reminder for an open or overdue invoice to specified recipients. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially modify a contact's name, company, notes, website, payment terms or currency without replacing its contact people. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-person` | Modify selected contact-person details while preserving omitted fields, with an optional explicit portal-access change. | [Tool](/guides/tools/customize-tools) |
+| `update-credit-note-address` | Partially update the billing or shipping address on one credit note only, without changing the customer's saved address. | [Tool](/guides/tools/customize-tools) |
+| `update-credit-note-refund` | Partially update the details of an existing credit note refund transaction. | [Tool](/guides/tools/customize-tools) |
+| `update-credit-note-status-to-void` | Mark a credit note invalid while retaining its identity; a voided note can be reopened. | [Tool](/guides/tools/customize-tools) |
+| `update-customer-payment` | Partially update a customer payment, optionally replacing its invoice allocation list while preserving omitted payment fields. | [Tool](/guides/tools/customize-tools) |
+| `update-estimate` | Partially modify an estimate's customer, dates, content, pricing, or complete line-item collection while preserving omitted editable values. | [Tool](/guides/tools/customize-tools) |
+| `update-estimate-status-to-declined` | Record that the customer has rejected a sent estimate. | [Tool](/guides/tools/customize-tools) |
+| `update-estimate-template` | Change the PDF template associated with an existing estimate without editing the template definition. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice` | Modify an invoice's header fields and optionally replace its complete line-item collection. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice-attachment-preference` | Choose whether the invoice's attached file is included when the invoice is emailed. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice-status-to-sent` | Mark a draft invoice as sent without sending a new email or postal delivery. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice-status-to-void` | Void an invoice and unassociate its payments and credits, leaving them under customer credits. | [Tool](/guides/tools/customize-tools) |
+| `update-item` | Partially modify an existing catalog item's price, descriptive fields, tax classifications, or selected custom-field values. | [Tool](/guides/tools/customize-tools) |
+| `update-recurring-expense` | Partially modify a recurring expense profile while retaining omitted settings. | [Tool](/guides/tools/customize-tools) |

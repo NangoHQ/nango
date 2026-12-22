@@ -1,76 +1,100 @@
-### Channels
-
-| Function name | Description | Type |
-| - | - | - |
-| `channels` | Sync conversations allowed by granted scopes - public/private channels, DMs, and group DMs | [Sync](/guides/syncs/sync-functions) |
-
-### Messages
-
-| Function name | Description | Type |
-| - | - | - |
-| `messages-received` | Sync messages, thread replies, and reactions for conversations the bot can access; fully backfill new channels, then resync the last 10 days using channelsLastSyncDate metadata. | [Sync](/guides/syncs/sync-functions) |
-
-### Users
-
-| Function name | Description | Type |
-| - | - | - |
-| `users` | Sync all workspace users including deactivated accounts with email and profile fields | [Sync](/guides/syncs/sync-functions) |
-
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `add-reaction` | Add an emoji reaction to a specific Slack message | [Tool](/guides/tools/customize-tools) |
-| `archive-channel` | Archive a Slack channel | [Tool](/guides/tools/customize-tools) |
-| `create-channel` | Create a new public or private Slack channel by name; does not create DMs or other conversation types. | [Tool](/guides/tools/customize-tools) |
-| `create-reminder` | Create a reminder for a user | [Tool](/guides/tools/customize-tools) |
-| `delete-message` | Delete a message from a channel | [Tool](/guides/tools/customize-tools) |
-| `delete-scheduled-message` | Cancel a scheduled message | [Tool](/guides/tools/customize-tools) |
-| `search-messages` | Search for messages matching a query | [Tool](/guides/tools/customize-tools) |
-| `lookup-user-by-email` | Look up a user by email address | [Tool](/guides/tools/customize-tools) |
-| `get-channel-info` | Retrieve conversation details including topic, purpose, and membership state | [Tool](/guides/tools/customize-tools) |
-| `get-conversation-history` | Fetch paginated message history for a conversation within optional time bounds | [Tool](/guides/tools/customize-tools) |
-| `get-dnd-info` | Get a user's Do Not Disturb status and next scheduled DND window | [Tool](/guides/tools/customize-tools) |
-| `get-message-permalink` | Get a permanent URL for a message | [Tool](/guides/tools/customize-tools) |
-| `get-reactions` | Retrieve all reactions attached to a specific message | [Tool](/guides/tools/customize-tools) |
-| `get-team-info` | Retrieve workspace details such as name, domain, and icon | [Tool](/guides/tools/customize-tools) |
-| `get-thread-replies` | Fetch paginated thread replies and parent message for a conversation thread | [Tool](/guides/tools/customize-tools) |
-| `get-upload-url` | Generate an external upload URL and file ID for Slack uploads | [Tool](/guides/tools/customize-tools) |
-| `get-user-info` | Retrieve a user's account details, including profile and avatar fields | [Tool](/guides/tools/customize-tools) |
-| `get-user-presence` | Check if a user is online or away | [Tool](/guides/tools/customize-tools) |
-| `get-user-profile` | Retrieve a user's detailed profile, status, and custom fields | [Tool](/guides/tools/customize-tools) |
-| `invite-to-channel` | Invite users to a Slack channel | [Tool](/guides/tools/customize-tools) |
-| `join-channel` | Join a public or private channel and return its conversation details | [Tool](/guides/tools/customize-tools) |
-| `leave-channel` | Leave a channel | [Tool](/guides/tools/customize-tools) |
-| `get-channel-members` | List members in a Slack channel | [Tool](/guides/tools/customize-tools) |
-| `list-channels` | List Slack conversations with optional type filters and cursor pagination. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-emoji` | List workspace custom emoji mappings, including alias-based emoji entries | [Tool](/guides/tools/customize-tools) |
-| `list-files` | List files shared in the workspace | [Tool](/guides/tools/customize-tools) |
-| `list-pins` | List all items pinned in a specific channel | [Tool](/guides/tools/customize-tools) |
-| `list-scheduled-messages` | List pending scheduled messages | [Tool](/guides/tools/customize-tools) |
-| `list-user-group-members` | List member user IDs for a specific Slack user group | [Tool](/guides/tools/customize-tools) |
-| `list-user-groups` | List workspace user groups with optional disabled and membership counts | [Tool](/guides/tools/customize-tools) |
-| `list-user-reactions` | List items the user reacted to with cursor-based pagination | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List all users in the workspace | [Tool](/guides/tools/customize-tools) |
-| `mark-as-read` | Move a conversation's read cursor to a specific message timestamp | [Tool](/guides/tools/customize-tools) |
-| `open-dm` | Open a direct or multi-person DM for specified users | [Tool](/guides/tools/customize-tools) |
-| `pin-message` | Pin a specific message in a channel | [Tool](/guides/tools/customize-tools) |
-| `post-message` | Post a message to a channel, DM, or thread | [Tool](/guides/tools/customize-tools) |
-| `remove-reaction` | Remove an emoji reaction from a specific message | [Tool](/guides/tools/customize-tools) |
-| `remove-from-channel` | Remove a user from a channel | [Tool](/guides/tools/customize-tools) |
-| `rename-channel` | Rename a Slack channel | [Tool](/guides/tools/customize-tools) |
-| `schedule-message` | Schedule a Slack message to a channel or thread, subject to Slack's 120-day scheduling limit. | [Tool](/guides/tools/customize-tools) |
-| `search-files` | Search workspace files with pagination | [Tool](/guides/tools/customize-tools) |
-| `send-ephemeral-message` | Send a message visible only to one user in a channel | [Tool](/guides/tools/customize-tools) |
-| `send-message` | Send a message to a channel | [Tool](/guides/tools/customize-tools) |
-| `set-channel-purpose` | Update a channel's purpose text for a conversation | [Tool](/guides/tools/customize-tools) |
-| `set-channel-topic` | Set the topic of a channel | [Tool](/guides/tools/customize-tools) |
-| `set-status` | Set a user's status | [Tool](/guides/tools/customize-tools) |
-| `set-user-presence` | Set a user's presence to online or away | [Tool](/guides/tools/customize-tools) |
-| `start-stream` | Post a new message and open it for incremental streamed updates (e.g. an AI response typed in over time). Confirmed live: only works in DM/IM channels - public and private channels return channel_type_not_supported. | [Tool](/guides/tools/customize-tools) |
-| `append-stream` | Append another chunk of content to a message previously opened with start-stream. | [Tool](/guides/tools/customize-tools) |
-| `stop-stream` | Finalize a streamed message, optionally attaching closing blocks/metadata and setting its session status. | [Tool](/guides/tools/customize-tools) |
-| `unarchive-channel` | Restore an archived conversation so members can use it again | [Tool](/guides/tools/customize-tools) |
-| `unpin-message` | Remove a pinned message from a channel | [Tool](/guides/tools/customize-tools) |
-| `update-message` | Edit an existing message in a Slack channel | [Tool](/guides/tools/customize-tools) |
-| `conversations` | Sync Slack conversations including channel members | [Sync](/guides/syncs/sync-functions) |
+| `sync-approved-workspaces` | Workspaces the organization-wide Slack app is approved to access, with workspace names and available icon links. | [Sync](/guides/syncs/sync-functions) |
+| `sync-bookmarks` | Bookmark links and folders for selected Slack conversations, preserving hierarchy, rank, attribution and metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversation-members` | Replicated user-to-conversation memberships for a configured set of conversations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversation-messages` | Replicated messages and message events, including accessible thread replies, for configured conversations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversations` | Replicated accessible Slack conversations, including channel identity, privacy, lifecycle, topic, description and workspace context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-do-not-disturb-statuses` | Replicated Do Not Disturb status for a configured set of users in one workspace. | [Sync](/guides/syncs/sync-functions) |
+| `sync-emoji` | Replicated custom emoji and alias definitions from the connected workspace. | [Sync](/guides/syncs/sync-functions) |
+| `sync-files` | Make visible Slack file metadata available as records, including sparse records for files hidden by workspace limits. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pins` | Make pin associations in configured Slack conversations available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reacted-items` | Make the distinct Slack items reacted to by the connected user available as records, retaining the reaction aggregates Slack returns. | [Sync](/guides/syncs/sync-functions) |
+| `sync-remote-files` | Make visible remote-file registrations available as records, without transferring their externally hosted content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scheduled-messages` | Make pending messages scheduled through the API with the connection's current Slack token available as records. UI-created schedules are not included. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-groups` | Workspace user groups, including enabled and disabled lifecycle state, channel preferences, and member user IDs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Workspace directory users, including invited and deactivated members, supplied default profile fields, role flags, and optional authorized email addresses. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspace-profiles` | Replicated workspace profile definitions as one record per explicitly selected workspace, retaining fields, sections and editing restrictions. | [Sync](/guides/syncs/sync-functions) |
+| `add-call-participant` | Register a participant in Slack's representation of an external call. This does not dial or join the actual call. | [Tool](/guides/tools/customize-tools) |
+| `add-pin` | Pin an existing message to its conversation without changing message content. | [Tool](/guides/tools/customize-tools) |
+| `add-reaction-to-message` | Add an emoji reaction to a Slack message as the connected user. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-conversation` | Invite one existing Slack user to a public or private channel. | [Tool](/guides/tools/customize-tools) |
+| `archive-conversation` | Archive a channel conversation without deleting its history. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-call-participants` | Register up to 20 participants in Slack's representation of one external call, without dialing or joining it. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-users-to-conversation` | Invite up to 1,000 existing Slack users to one channel with honest aggregate and reported per-user failure information. | [Tool](/guides/tools/customize-tools) |
+| `batch-complete-file-uploads` | Finalize up to 10 previously transferred files in one native Slack completion request, with optional common sharing destinations. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-do-not-disturb-statuses` | Get Do Not Disturb status for 2–50 specified users in one workspace. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-canvas-access` | Set one access level for up to 20 users or 20 regular channels on a previously shared canvas. | [Tool](/guides/tools/customize-tools) |
+| `broadcast-message-reply` | Make an existing authored thread reply visible to everyone in its Slack conversation without updating its content. | [Tool](/guides/tools/customize-tools) |
+| `cancel-scheduled-message` | Remove a pending scheduled message from the queue before its final 60-second posting window. | [Tool](/guides/tools/customize-tools) |
+| `close-direct-message` | Close a one-to-one or multi-person DM for the connected user without deleting its messages. | [Tool](/guides/tools/customize-tools) |
+| `complete-file-upload` | Finalize one file already transferred to Slack's direct upload service, optionally sharing it into conversations. | [Tool](/guides/tools/customize-tools) |
+| `create-bookmark` | Create a link bookmark in a channel, optionally inside an existing bookmark folder. | [Tool](/guides/tools/customize-tools) |
+| `create-bookmark-folder` | Create a channel bookmark folder, which also adds a channel tab. | [Tool](/guides/tools/customize-tools) |
+| `create-call` | Register an existing third-party call with Slack so it can be represented by a Slack Call object; this does not host or dial the call. | [Tool](/guides/tools/customize-tools) |
+| `create-canvas` | Create a canvas owned by the acting user, optionally with a title, markdown content, and a channel tab. | [Tool](/guides/tools/customize-tools) |
+| `create-conversation` | Create a public or private channel conversation. | [Tool](/guides/tools/customize-tools) |
+| `create-conversation-canvas` | Create the canvas associated with a channel, optionally with a title and Markdown content. | [Tool](/guides/tools/customize-tools) |
+| `delete-canvas-permanently` | Permanently delete a canvas from the team; it cannot be recovered. | [Tool](/guides/tools/customize-tools) |
+| `delete-file` | Delete a file from the Slack workspace, including a file redacted by workspace limits. No recovery operation is provided by this tool. | [Tool](/guides/tools/customize-tools) |
+| `delete-message` | Delete a message the connected user is permitted to delete in Slack. No restore operation is provided. | [Tool](/guides/tools/customize-tools) |
+| `end-call` | Mark a registered third-party Call ended in Slack, optionally recording its duration in seconds. | [Tool](/guides/tools/customize-tools) |
+| `get-bot` | Get a workspace-scoped bot's name, application/user references, deletion state and icon links. | [Tool](/guides/tools/customize-tools) |
+| `get-call` | Get Slack's metadata and participant references for a known registered third-party call. | [Tool](/guides/tools/customize-tools) |
+| `get-canvas-content` | Get the complete readable content of a known canvas as markdown or HTML. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation` | Get details, locale, membership count and channel canvas reference for one conversation. | [Tool](/guides/tools/customize-tools) |
+| `get-current-identity` | Get the user, workspace and optional Enterprise identity represented by the current Slack connection. | [Tool](/guides/tools/customize-tools) |
+| `get-do-not-disturb-status` | Get the current user's or another user's Do Not Disturb status, including self-only snooze details when available. | [Tool](/guides/tools/customize-tools) |
+| `get-file` | Get metadata, access links, and visible sharing information for one Slack file. | [Tool](/guides/tools/customize-tools) |
+| `get-message` | Get one history message by its exact conversation-scoped Slack message identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-message-permalink` | Get a Slack browser permalink for an existing message, including a thread reply. | [Tool](/guides/tools/customize-tools) |
+| `get-reactions` | Get emoji reaction counts and available reacting-user IDs for one message, file, or legacy file comment. | [Tool](/guides/tools/customize-tools) |
+| `get-remote-file` | Get one registered remote file by its Slack ID or external-system ID. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a workspace user's identity, account flags, and supplied default profile information by user ID. | [Tool](/guides/tools/customize-tools) |
+| `get-user-by-email` | Look up one active workspace user by their registered email address. | [Tool](/guides/tools/customize-tools) |
+| `get-user-presence` | Get active/away presence for a user, with calculation details when querying the connected user. | [Tool](/guides/tools/customize-tools) |
+| `get-user-profile` | Retrieve a user's detailed profile, custom fields, custom status, and available profile image URLs. | [Tool](/guides/tools/customize-tools) |
+| `get-workspace` | Get the connected or specified workspace's identity, domain, icon and optional advisory Slackbot availability. | [Tool](/guides/tools/customize-tools) |
+| `get-workspace-profile` | Get the workspace's custom profile field definitions and returned profile sections, optionally filtered by visibility. | [Tool](/guides/tools/customize-tools) |
+| `join-conversation` | Join an accessible public channel as the connected user. | [Tool](/guides/tools/customize-tools) |
+| `leave-conversation` | Remove the connected user's membership from a channel conversation. | [Tool](/guides/tools/customize-tools) |
+| `list-approved-workspaces` | List one page of workspaces an organization-wide app has been approved to access. | [Tool](/guides/tools/customize-tools) |
+| `list-bookmarks` | List a channel's bookmarks in one unpaginated response, optionally including folder records. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-members` | List one page of member user IDs for a conversation. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-messages` | Read one page of a conversation's history, including messages and message-like events, optionally within a time range. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | List one page of accessible public channels, private channels, direct messages, or group direct messages. | [Tool](/guides/tools/customize-tools) |
+| `list-emoji` | List workspace custom emoji and aliases, optionally including Slack's standard Unicode emoji categories. | [Tool](/guides/tools/customize-tools) |
+| `list-file-comments` | List one oldest-first page of legacy comments on a Slack file. | [Tool](/guides/tools/customize-tools) |
+| `list-files` | List one page of visible workspace files, filtered by conversation, creator, creation time, or file category. | [Tool](/guides/tools/customize-tools) |
+| `list-pins` | List pinned messages and legacy pinned file items in one Slack conversation. | [Tool](/guides/tools/customize-tools) |
+| `list-reacted-items` | List one page of Slack items on which a user has reacted, preserving provider duplicates and reaction aggregates. | [Tool](/guides/tools/customize-tools) |
+| `list-remote-files` | List one page of remote-file registrations visible to the Slack connection. | [Tool](/guides/tools/customize-tools) |
+| `list-scheduled-messages` | List one page of pending API-scheduled messages created with the same Slack token, optionally filtered by channel and delivery-time range. | [Tool](/guides/tools/customize-tools) |
+| `list-thread-messages` | Read one page of a message thread, including its parent when Slack returns it. | [Tool](/guides/tools/customize-tools) |
+| `list-user-conversations` | List one page of conversations accessible through the connected user's membership, optionally narrowed to another user's membership and conversation types. | [Tool](/guides/tools/customize-tools) |
+| `list-user-groups` | List workspace user groups, optionally including disabled groups and memberships. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of workspace users, including invited and deactivated users. | [Tool](/guides/tools/customize-tools) |
+| `open-direct-message` | Open or resume a one-to-one or multi-person direct message, or look up an existing one without creating it. | [Tool](/guides/tools/customize-tools) |
+| `prepare-file-upload` | Reserve a Slack file ID and upload URL for a client that will transfer file bytes directly. | [Tool](/guides/tools/customize-tools) |
+| `remove-pin` | Remove a message pin or a legacy file or file-comment pin from a conversation without deleting its content. | [Tool](/guides/tools/customize-tools) |
+| `remove-reaction` | Remove the connected user's emoji reaction from a message, file, or legacy file comment. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-conversation` | Remove another user's channel membership without deleting their messages or account. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-message` | Post a reply under a known parent Slack message, optionally broadcasting the reply to the conversation. | [Tool](/guides/tools/customize-tools) |
+| `restore-conversation` | Restore an archived channel conversation and add the connected user to it. | [Tool](/guides/tools/customize-tools) |
+| `schedule-message` | Schedule a channel or DM message, optionally as a thread reply, for delivery within 120 days. | [Tool](/guides/tools/customize-tools) |
+| `search-canvas-sections` | Find section IDs in a known canvas by contained text, section types, or both. | [Tool](/guides/tools/customize-tools) |
+| `search-files` | Search file metadata visible to the connected user through Slack's legacy query search, one page per call. | [Tool](/guides/tools/customize-tools) |
+| `search-messages` | Search messages visible to the connected user using Slack's legacy query search, returning one page of matches. | [Tool](/guides/tools/customize-tools) |
+| `send-ephemeral-message` | Send temporary channel-context text or blocks visible only to one specified user. | [Tool](/guides/tools/customize-tools) |
+| `send-me-message` | Post a Slack me/action message from the calling user into a conversation. | [Tool](/guides/tools/customize-tools) |
+| `send-message` | Send a new message to a Slack channel or direct-message conversation using ordinary text, markdown, or structured message content. | [Tool](/guides/tools/customize-tools) |
+| `share-remote-file` | Share one existing remote-file registration into up to 10 Slack conversations. | [Tool](/guides/tools/customize-tools) |
+| `test-api` | Check basic Slack Web API availability or request a known artificial error response for caller diagnostics. | [Tool](/guides/tools/customize-tools) |
+| `update-call` | Partially update a registered call's title, client join URL or native-application join URL. | [Tool](/guides/tools/customize-tools) |
+| `update-canvas-access` | Set a user's or regular channel's access level to a previously shared canvas, including transferring ownership to a same-team user. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation` | Partially update a channel conversation's name, topic or description while leaving omitted fields untouched. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation-read-position` | Set the connected user's read position in a conversation to a specified message. | [Tool](/guides/tools/customize-tools) |
+| `update-message` | Update content of a message authored by the connected user, with explicit block-removal and formatting semantics. | [Tool](/guides/tools/customize-tools) |
+| `update-user-presence` | Change the connected user's manual presence to away or automatic presence detection. This cannot force active presence. | [Tool](/guides/tools/customize-tools) |

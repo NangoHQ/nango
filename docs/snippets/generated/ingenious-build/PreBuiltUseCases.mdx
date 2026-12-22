@@ -2,69 +2,63 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `archive-employee` | Archive an employee (soft-retire, reversible). | [Tool](/guides/tools/customize-tools) |
-| `create-budget-cost-code-category` | Create a cost code category within a budget | [Tool](/guides/tools/customize-tools) |
-| `create-budget-cost-code` | Create a cost code within a budget cost code category. | [Tool](/guides/tools/customize-tools) |
-| `create-budget` | Create a new budget for a project. | [Tool](/guides/tools/customize-tools) |
-| `create-building` | Register a new building/address in the workspace. | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create (or find, if matching an existing company by name) a contact and its associated company in one call | [Tool](/guides/tools/customize-tools) |
-| `create-contract` | Create a new contract for a project. | [Tool](/guides/tools/customize-tools) |
-| `create-contracted-invoice` | Create a new AP invoice against a contract | [Tool](/guides/tools/customize-tools) |
-| `create-daily-log` | Create a new daily log for a project. | [Tool](/guides/tools/customize-tools) |
-| `create-employee` | Create a new employee record. | [Tool](/guides/tools/customize-tools) |
-| `create-file` | Create a file record by providing a URL for the platform to download from. | [Tool](/guides/tools/customize-tools) |
-| `create-project` | Create a new project | [Tool](/guides/tools/customize-tools) |
-| `create-punch-item` | Create a new punch item on a project. | [Tool](/guides/tools/customize-tools) |
-| `create-rfi-solution` | Add a proposed solution/answer to an RFI. | [Tool](/guides/tools/customize-tools) |
-| `create-rfi` | Create a new RFI on a project. | [Tool](/guides/tools/customize-tools) |
-| `create-submittal-package` | Create a new submittal package for a project. | [Tool](/guides/tools/customize-tools) |
-| `create-submittal-type` | Create a new submittal type for a project. | [Tool](/guides/tools/customize-tools) |
-| `create-submittal` | Create a new submittal within a package. | [Tool](/guides/tools/customize-tools) |
-| `delete-budget-cost-code` | Delete a budget cost code | [Tool](/guides/tools/customize-tools) |
-| `get-budget` | Get a single budget by id, including its cost code items, categories, and phases. | [Tool](/guides/tools/customize-tools) |
-| `get-building` | Get a single building by id. | [Tool](/guides/tools/customize-tools) |
-| `get-company` | Get a single company by id. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Get a single contact by id. | [Tool](/guides/tools/customize-tools) |
-| `get-contract` | Get a single contract by id. | [Tool](/guides/tools/customize-tools) |
-| `get-contracted-invoice` | Get a single contracted invoice by id. | [Tool](/guides/tools/customize-tools) |
-| `get-daily-log` | Get a single daily log by id. | [Tool](/guides/tools/customize-tools) |
-| `get-employee` | Get a single employee by id. | [Tool](/guides/tools/customize-tools) |
-| `get-project` | Get a single project by id | [Tool](/guides/tools/customize-tools) |
-| `get-punch-item` | Get a single punch item by id. | [Tool](/guides/tools/customize-tools) |
-| `get-rfi` | Get a single RFI by id. | [Tool](/guides/tools/customize-tools) |
-| `get-submittal` | Get a single submittal by id. | [Tool](/guides/tools/customize-tools) |
-| `list-account-types` | List the workspace's account types (permission role templates assigned to employees, e.g. Administrator, Standard). | [Tool](/guides/tools/customize-tools) |
-| `list-budgets` | List budgets across projects in this workspace. | [Tool](/guides/tools/customize-tools) |
-| `list-buildings` | List buildings/addresses registered in this workspace. | [Tool](/guides/tools/customize-tools) |
-| `list-companies` | List companies (vendors, subcontractors, clients, etc) in this workspace. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List contacts in this workspace | [Tool](/guides/tools/customize-tools) |
-| `list-contracted-invoices` | List AP invoices tied to contracts. | [Tool](/guides/tools/customize-tools) |
-| `list-contracts` | List contracts | [Tool](/guides/tools/customize-tools) |
-| `list-daily-logs` | List daily field logs for a project. | [Tool](/guides/tools/customize-tools) |
-| `list-deleted-resources` | List resources that have been deleted, optionally filtered by resource type and deletion date range. | [Tool](/guides/tools/customize-tools) |
-| `list-employees` | List employees (internal workspace users) in this workspace. | [Tool](/guides/tools/customize-tools) |
-| `list-projects` | List construction/real-estate projects in this workspace. | [Tool](/guides/tools/customize-tools) |
-| `list-punch-items` | List punch-list items (deficiency/completion tracking items) for a project. | [Tool](/guides/tools/customize-tools) |
-| `list-rfis` | List Requests for Information (RFIs) across projects. | [Tool](/guides/tools/customize-tools) |
-| `list-submittal-packages` | List submittal packages (groupings of related submittals) for a project. | [Tool](/guides/tools/customize-tools) |
-| `list-submittal-types` | List submittal types configured for a project | [Tool](/guides/tools/customize-tools) |
-| `list-submittals` | List submittals for a project. | [Tool](/guides/tools/customize-tools) |
-| `list-tasks` | List schedule tasks for a project. | [Tool](/guides/tools/customize-tools) |
-| `unarchive-employee` | Restore a previously archived employee. | [Tool](/guides/tools/customize-tools) |
-| `update-budget-cost-code` | Update an existing budget cost code. | [Tool](/guides/tools/customize-tools) |
-| `update-company` | Update fields on an existing company | [Tool](/guides/tools/customize-tools) |
-| `update-contracted-invoice` | Update fields on an existing contracted invoice. | [Tool](/guides/tools/customize-tools) |
-| `update-employee` | Update fields on an existing employee. | [Tool](/guides/tools/customize-tools) |
-| `update-project` | Update fields on an existing project. | [Tool](/guides/tools/customize-tools) |
-| `budgets` | Sync budgets across projects in this workspace. | [Sync](/guides/syncs/sync-functions) |
-| `buildings` | Sync buildings/addresses registered in this workspace. | [Sync](/guides/syncs/sync-functions) |
-| `companies` | Sync companies (this API's equivalent of vendors/subcontractors/clients) in this workspace. | [Sync](/guides/syncs/sync-functions) |
-| `contacts` | Sync contacts (individual people) across companies in this workspace. | [Sync](/guides/syncs/sync-functions) |
-| `contracted_invoices` | Sync AP invoices tied to contracts | [Sync](/guides/syncs/sync-functions) |
-| `contracts` | Sync contracts across projects | [Sync](/guides/syncs/sync-functions) |
-| `daily_logs` | Sync daily field logs across projects. | [Sync](/guides/syncs/sync-functions) |
-| `employees` | Sync employee (internal user) records in this workspace. | [Sync](/guides/syncs/sync-functions) |
-| `projects` | Sync construction/real-estate projects in this workspace. | [Sync](/guides/syncs/sync-functions) |
-| `punch_items` | Sync punch-list items (deficiency/completion tracking) across projects. | [Sync](/guides/syncs/sync-functions) |
-| `rfis` | Sync Requests for Information (RFIs) across projects. | [Sync](/guides/syncs/sync-functions) |
-| `submittals` | Sync submittals across projects | [Sync](/guides/syncs/sync-functions) |
+| `sync-budgets` | Workspace project budgets with lifecycle flags, structural relationships, financial items, line tasks, and totals when available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Replicated company directory with addresses, communication details, tags, archive states, external IDs, and office location references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contract-changes` | Contract-change records with project and contract references, lifecycle state, exact financial values, received instants and nested WBS scope. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contracted-invoices` | Contracted invoices with project and party references, exact financial totals, lifecycle states, billing dates, supporting documents and complete nested WBS. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contracts` | Project-scoped contracts with parties, holder/billing model, financial totals, retention, dates, approval states, sites and nested WBS. | [Sync](/guides/syncs/sync-functions) |
+| `sync-direct-costs` | Direct-cost records with exact amounts, calendar dates, workflow states, assignments, expense metadata, and supporting document identifiers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Replicated projects with lifecycle, classification, financial and schedule health, contacts, custom attributes, and estimated schedule instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-punch-items` | Replicated punch items with content, lifecycle, assignments, due instants, document references and solution IDs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-rfis` | Make RFI questions available with workflow states, assignments, calendar dates, document and solution references, and audit information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-submittals` | Make submittal records available with project, package and type references, workflow participants, document references and dates. | [Sync](/guides/syncs/sync-functions) |
+| `create-budget-change` | Create a budget reallocation or capital adjustment using exact amounts or valuation lines, with optional attached documents and workflow status. | [Tool](/guides/tools/customize-tools) |
+| `create-contract` | Create a draft or executed contract with exact WBS amounts, retention rules and distinct agreement and execution-approval attachments. | [Tool](/guides/tools/customize-tools) |
+| `create-contract-change` | Create a draft or executed change order or amendment against a contract, including financial scope and schedule impact. | [Tool](/guides/tools/customize-tools) |
+| `create-contracted-invoice` | Create a contracted invoice with nested WBS amounts, billing dates, retention, supporting documents and an initial lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `create-contracted-invoice-payment` | Record payment information against a contracted invoice without initiating a financial transfer. | [Tool](/guides/tools/customize-tools) |
+| `create-daily-log` | Create a project daily log with work entries, delays, waste, safety, equipment, visitors, notes, and weather observations. | [Tool](/guides/tools/customize-tools) |
+| `create-direct-cost` | Create a direct cost assigned to an employee, project, and budget code with an exact decimal amount and optional expense details. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a project with classification, currency, client, scope, tags, and anticipated dates. External-pending placeholders may omit name and currency. | [Tool](/guides/tools/customize-tools) |
+| `create-punch-item` | Create a punch item with its due instant, lifecycle state, originator, assignments and optional document or site references. | [Tool](/guides/tools/customize-tools) |
+| `create-rfi` | Create an RFI in a supported initial workflow state, including historical submission and solution context or creation already archived. | [Tool](/guides/tools/customize-tools) |
+| `create-rfi-solution` | Create a solution for an existing RFI, choosing whether it is official and recording cost and schedule impacts. | [Tool](/guides/tools/customize-tools) |
+| `create-submittal` | Create a project submittal with its initial workflow state, participants, document references and review schedule. | [Tool](/guides/tools/customize-tools) |
+| `get-budget` | Get a budget's project relationships, structural phases, categories, items, valuation tasks, and optional financial totals. | [Tool](/guides/tools/customize-tools) |
+| `get-budget-change` | Get one budget change with workflow state, before/after source and target balances, and valuation lines. | [Tool](/guides/tools/customize-tools) |
+| `get-budget-cost-code` | Get one budget cost code with original value, references, lock and approval state, and expense detail when supplied. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Retrieve one company with directory details, address, tags, lifecycle state, and office location references. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Retrieve one contact with names, company membership, communication details, notes, and lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `get-contract` | Get a contract's financial value, parties, billing and approval states, dates, retention and full WBS. | [Tool](/guides/tools/customize-tools) |
+| `get-contract-change` | Get a contract change with its financial value, lifecycle state, received instant and three-level WBS scope. | [Tool](/guides/tools/customize-tools) |
+| `get-contracted-invoice` | Get a contracted invoice's parties, financial totals, lifecycle state, dates, documents and nested WBS. | [Tool](/guides/tools/customize-tools) |
+| `get-daily-log` | Get a daily log and its reporting sections by identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-direct-cost` | Get one direct cost with exact amount, workflow state, assignments, expense details, and supporting document identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-employee` | Get an employee's profile, lifecycle state, organizational associations, project roles and typed custom attributes by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Get one project's business details, classifications, contact assignments, custom attributes and schedule estimates. | [Tool](/guides/tools/customize-tools) |
+| `get-punch-item` | Get one punch item's title, lifecycle state, due instant, assignments, documents and solution references. | [Tool](/guides/tools/customize-tools) |
+| `get-rfi` | Get an RFI's question, workflow state, assignments, calendar dates, solution references, and audit information. | [Tool](/guides/tools/customize-tools) |
+| `get-submittal` | Get a submittal's workflow, participants, package and type references, attached documents and dates. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get a task's workflow, priority, calendar dates, participants, references, tags and lifecycle timestamps. | [Tool](/guides/tools/customize-tools) |
+| `list-budget-changes` | List one page of detailed changes for a budget and update interval, including source/target adjustments and valuation lines. | [Tool](/guides/tools/customize-tools) |
+| `list-budget-cost-codes` | List one page of budget cost codes with financial values, classification references, lock state, and approval state. | [Tool](/guides/tools/customize-tools) |
+| `list-budgets` | List one page of workspace project budgets, including their structure, budget items, and optional financial totals. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | Browse a page of the company directory with optional account type, external ID, archive, system membership, and update filters. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | Browse one page of contacts, optionally restricted to a company or update interval. | [Tool](/guides/tools/customize-tools) |
+| `list-contract-changes` | Browse one page of contract changes with project, category, status and update-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-contracted-invoices` | Browse one page of contracted invoices and their WBS, filtered by project, lifecycle state or update time. | [Tool](/guides/tools/customize-tools) |
+| `list-contracts` | Browse one page of contract summaries across accessible projects or within a selected project. | [Tool](/guides/tools/customize-tools) |
+| `list-daily-logs` | List one page of daily-log summaries, filtered by project, workflow state, reporter, contractor, reporting day, or update time. | [Tool](/guides/tools/customize-tools) |
+| `list-direct-costs` | List one page of direct costs with exact amounts, workflow states, assignments, expense details, and document identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-employees` | List one page of employee profiles, lifecycle state, organizational associations, project roles, and custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List one page of projects with optional business filters, archive selection, contacts, schedule estimates, and custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `list-punch-items` | List one page of punch items with project, lifecycle, assignment, location, drawing and date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-punch-lists` | List one page of punch list containers, optionally filtered by project, lifecycle state and update interval. | [Tool](/guides/tools/customize-tools) |
+| `list-rfi-solutions` | List one page of RFI solutions, optionally restricted to an RFI, project, or update interval. | [Tool](/guides/tools/customize-tools) |
+| `list-rfis` | Browse one page of RFIs with project, text, workflow, assignment, due-date and update-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-submittals` | Browse one page of submittals with optional project, package, type, workflow, participant, text and update-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | Browse one page of tasks with project, workflow, due-date and update-time filters. | [Tool](/guides/tools/customize-tools) |
+| `update-contracted-invoice` | Modify selected contracted-invoice metadata and optionally replace its entire WBS tree or supporting-document associations. | [Tool](/guides/tools/customize-tools) |
+| `update-direct-cost` | Partially modify a draft direct cost while preserving omitted details. Does not automatically return a non-draft cost to draft. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Partially update a project's name, classification, assignments, custom code, or lifecycle state, including archived and cancelled states. | [Tool](/guides/tools/customize-tools) |
+| `update-punch-item-status` | Change only a punch item's lifecycle state, including its archived state. | [Tool](/guides/tools/customize-tools) |

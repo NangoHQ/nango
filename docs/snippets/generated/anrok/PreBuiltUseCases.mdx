@@ -2,7 +2,40 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-ephemeral-transaction` | Creates an ephemeral transaction in Anrok. | [Tool](/guides/tools/customize-tools) |
-| `create-or-update-transaction` | Creates or updates a transaction in Anrok. | [Tool](/guides/tools/customize-tools) |
-| `negate-transaction` | Creates a negation in Anrok. | [Tool](/guides/tools/customize-tools) |
-| `void-transaction` | Voids a transaction in Anrok. | [Tool](/guides/tools/customize-tools) |
+| `sync-customer-certificates` | Make exemption certificate metadata, lifecycle states, effective dates, and jurisdiction coverage available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customers` | Make seller-account customers available with their billing-compatible identifiers, display names, and optional email addresses. | [Sync](/guides/syncs/sync-functions) |
+| `sync-filing-transactions` | Make filing membership records available with transaction and filing currencies and conversion rates. Requires premium filing API access; rates may change before finalization. | [Sync](/guides/syncs/sync-functions) |
+| `sync-filings` | Make tax filing periods, jurisdiction-scoped identities, and filing-state flags available as records. Requires premium filing API access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-mappings` | Make billing-to-Anrok product associations for a selected integration available as mapping records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-tax-categories` | Make enabled standard and seller-defined product tax categories available as typed category records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | Make regular products and integration-default product and shipping classifications available with their assigned tax categories. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transactions` | Make saved normal and void transaction records available with accounting context, billing provenance, product classification and exact jurisdiction tax details. The seller account must have premium transaction-listing access. | [Sync](/guides/syncs/sync-functions) |
+| `add-product-mapping` | Associate a billing product ID with an existing Anrok product in one integration without replacing an existing association. | [Tool](/guides/tools/customize-tools) |
+| `archive-customer-certificate` | Archive and invalidate a customer exemption certificate. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-transactions-from-filing` | Remove 1–100 transaction associations from one filing and return the provider's individual outcomes. Does not delete transactions. | [Tool](/guides/tools/customize-tools) |
+| `batch-validate-tax-ids` | Validate up to 20 customer tax identifiers sharing one address and return the provider's jurisdiction-level results. | [Tool](/guides/tools/customize-tools) |
+| `calculate-transaction-tax` | Calculate invoice sales tax without saving a transaction or including it in returns or sales-threshold monitoring. | [Tool](/guides/tools/customize-tools) |
+| `create-customer` | Create a customer using the seller-wide identifier used by billing transactions and exemption certificates. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-certificate` | Create an exemption certificate from an existing image, effective date, and US jurisdiction coverage. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-certificate-request` | Create a customer certificate-upload request and optionally email it to the customer contact. Requires the premium exemption certificate portal. | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create a product with a caller-assigned external ID and an available product tax category. | [Tool](/guides/tools/customize-tools) |
+| `create-transaction-negation` | Create a separate transaction that exactly offsets an existing transaction's sale prices and taxes. This is an accounting offset, not a payment refund. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Retrieve a customer by its seller-wide customer identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-certificate` | Retrieve certificate metadata, lifecycle status, effective dates, and jurisdiction coverage. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Retrieve a regular product by its external product identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-transaction` | Retrieve the latest saved transaction by its seller-wide ID, including its version, lifecycle state and available invoice and tax details. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-certificates` | Browse one page of exemption certificates, optionally restricted by customer and status. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | Browse one page of customers in ascending customer ID order. | [Tool](/guides/tools/customize-tools) |
+| `list-filing-transaction-ids` | List one page of transaction identifiers included in a filing, ordered by accounting date. Requires premium access. | [Tool](/guides/tools/customize-tools) |
+| `list-filing-transactions-with-conversion-rates` | List one page of filing transaction identifiers with their transaction-to-filing currency conversion rates. Requires premium access. | [Tool](/guides/tools/customize-tools) |
+| `list-filings` | Browse one page of tax filings, optionally filtered by jurisdiction and inclusive filing-period end dates. Requires premium filing API access. | [Tool](/guides/tools/customize-tools) |
+| `list-product-mappings` | List all billing-to-Anrok product mappings for one integration. | [Tool](/guides/tools/customize-tools) |
+| `list-product-tax-categories` | List all enabled standard and seller-defined custom product tax categories available for product creation. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | Browse one page of regular products and optionally integration-default product and shipping classifications. | [Tool](/guides/tools/customize-tools) |
+| `list-transactions` | List one page of saved normal and void transactions, optionally filtered by modification time or filing association. The seller needs premium transaction-listing access. | [Tool](/guides/tools/customize-tools) |
+| `remove-transaction-from-filing` | Remove one transaction's association with a filing without deleting the transaction. | [Tool](/guides/tools/customize-tools) |
+| `resolve-address` | Normalize a customer address and identify its taxable jurisdictions. | [Tool](/guides/tools/customize-tools) |
+| `upsert-product-mapping` | Create or replace the mapping for one billing source product ID within an integration. | [Tool](/guides/tools/customize-tools) |
+| `upsert-transaction` | Calculate and save an invoice as a transaction, creating or revising the transaction with the supplied seller-wide ID. Saved transactions affect tax returns and sales-threshold monitoring. | [Tool](/guides/tools/customize-tools) |
+| `validate-tax-id` | Validate one customer tax identifier in the applicable jurisdictions determined by the customer's address. | [Tool](/guides/tools/customize-tools) |
+| `void-transaction` | Mark a saved transaction void so it is excluded from returns and sales totals. Its identity remains retrievable; this is not deletion or a payment refund. | [Tool](/guides/tools/customize-tools) |

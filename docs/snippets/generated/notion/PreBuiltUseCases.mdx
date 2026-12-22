@@ -2,52 +2,67 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `append-block-children` | Append new child blocks to an existing block or page. | [Tool](/guides/tools/customize-tools) |
-| `append-bulleted-list` | Adds bulleted list items to a page. | [Tool](/guides/tools/customize-tools) |
-| `append-callout-block` | Adds a callout block with icon to a page. | [Tool](/guides/tools/customize-tools) |
-| `append-code-block` | Adds a code block with syntax highlighting to a page. | [Tool](/guides/tools/customize-tools) |
-| `append-divider` | Adds a horizontal divider to a page. | [Tool](/guides/tools/customize-tools) |
-| `append-heading-block` | Adds a heading block to a page. | [Tool](/guides/tools/customize-tools) |
-| `append-todo-block` | Adds a to-do/checkbox item to a page. | [Tool](/guides/tools/customize-tools) |
-| `archive-page` | Archive a page so it is removed from active workspace views. | [Tool](/guides/tools/customize-tools) |
-| `create-comment` | Create a comment on a page, block, or discussion thread | [Tool](/guides/tools/customize-tools) |
-| `create-database` | Creates a new database as subpage with defined properties schema. | [Tool](/guides/tools/customize-tools) |
-| `create-data-source` | Create a Notion data source in its supported parent container. | [Tool](/guides/tools/customize-tools) |
-| `create-page` | Create a new Notion page with properties and optional children. | [Tool](/guides/tools/customize-tools) |
-| `delete-block` | Delete or archive a block by ID. | [Tool](/guides/tools/customize-tools) |
-| `duplicate-page` | Duplicate a Notion page and its content | [Tool](/guides/tools/customize-tools) |
-| `get-bot-user` | Retrieve the bot user associated with the current integration token. | [Tool](/guides/tools/customize-tools) |
-| `get-page-as-markdown` | Retrieve a page in the current markdown export format if available. | [Tool](/guides/tools/customize-tools) |
-| `get-page-property-item` | Retrieve a single property item value from a page. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Retrieve a Notion user or bot by user ID | [Tool](/guides/tools/customize-tools) |
-| `list-block-children` | List child blocks for a page or block with pagination. | [Tool](/guides/tools/customize-tools) |
-| `list-comments` | List comments for a page or discussion thread. | [Tool](/guides/tools/customize-tools) |
-| `list-data-source-templates` | List templates available for a data source. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List Notion users and bots available to the integration. | [Tool](/guides/tools/customize-tools) |
-| `query-database-filtered` | Retrieves pages from database matching filter conditions. | [Tool](/guides/tools/customize-tools) |
-| `query-database-sorted` | Retrieves pages from database in sorted order. | [Tool](/guides/tools/customize-tools) |
-| `query-database` | Retrieves filtered and sorted pages from a database with pagination. | [Tool](/guides/tools/customize-tools) |
-| `move-page` | Move a Notion page to a new parent location (under another page or into a database). | [Tool](/guides/tools/customize-tools) |
-| `query-data-source` | Query entries in a Notion data source using filters and sorts. | [Tool](/guides/tools/customize-tools) |
-| `restore-page` | Restore a page from trash so it returns to active workspace views. | [Tool](/guides/tools/customize-tools) |
-| `retrieve-block` | Retrieve a single block by block ID. | [Tool](/guides/tools/customize-tools) |
-| `retrieve-block-children` | Gets paginated list of child blocks within a block or page. | [Tool](/guides/tools/customize-tools) |
-| `retrieve-comment` | Retrieve a Notion comment by comment ID | [Tool](/guides/tools/customize-tools) |
-| `retrieve-data-source` | Retrieve a Notion data source definition and schema. | [Tool](/guides/tools/customize-tools) |
-| `retrieve-database` | Gets database schema and column structure. | [Tool](/guides/tools/customize-tools) |
-| `retrieve-page-property` | Gets a specific property value from a page with pagination support. | [Tool](/guides/tools/customize-tools) |
-| `retrieve-page` | Retrieve a Notion page and its property values. | [Tool](/guides/tools/customize-tools) |
-| `retrieve-user` | Gets a single user by their ID. | [Tool](/guides/tools/customize-tools) |
-| `search-databases` | Searches only databases shared with the integration. | [Tool](/guides/tools/customize-tools) |
-| `search-pages` | Searches only pages shared with the integration. | [Tool](/guides/tools/customize-tools) |
-| `search` | Search pages, data sources, and other searchable Notion objects. | [Tool](/guides/tools/customize-tools) |
-| `update-block` | Update a block's supported fields or rich text content. | [Tool](/guides/tools/customize-tools) |
-| `update-data-source` | Update a Notion data source's title, description, or schema properties. | [Tool](/guides/tools/customize-tools) |
-| `update-database` | Modifies database title, description, or properties schema. | [Tool](/guides/tools/customize-tools) |
-| `update-page-markdown` | Update page content using markdown commands. Supports targeted edits, full replacement, insertion, and range replacement. | [Tool](/guides/tools/customize-tools) |
-| `update-page` | Update page properties and other mutable page fields. | [Tool](/guides/tools/customize-tools) |
-| `content-metadata` | Sync page and data source metadata for broad Notion content discovery. | [Sync](/guides/syncs/sync-functions) |
-| `data-source-entries` | Sync page entries from a Notion data source with properties and timestamps | [Sync](/guides/syncs/sync-functions) |
-| `data-source-templates` | Sync templates available for a Notion data source | [Sync](/guides/syncs/sync-functions) |
-| `data-sources` | Sync Notion data source definitions and schema metadata. | [Sync](/guides/syncs/sync-functions) |
-| `users` | Sync Notion users and bots visible to the integration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-comments` | Provider-visible comments associated with selected pages or blocks, including discussion references, text, structured rich text, author identity, and available attachments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-emojis` | Custom emoji identifiers, names, and image URLs available in the connected workspace. | [Sync](/guides/syncs/sync-functions) |
+| `sync-data-sources` | Metadata and column definitions for explicitly selected data sources. | [Sync](/guides/syncs/sync-functions) |
+| `sync-file-uploads` | Accessible file upload metadata, lifecycle states, multipart counts and provider-reported URL import outcomes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pages` | Make discoverable, accessible Notion pages available as metadata records, retaining structured returned property values and their provider completeness indicators. This dataset is not a guaranteed inventory of every workspace page. | [Sync](/guides/syncs/sync-functions) |
+| `sync-skills-plugins` | Available skills plugin summaries with their opaque content versions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make workspace users visible to the connection available as person and bot profile records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-views` | Make accessible view definitions available as records with parent relationships and visible filter, sorting, presentation and dashboard configuration. | [Sync](/guides/syncs/sync-functions) |
+| `create-comment` | Start a new comment discussion on a page or block using inline Markdown, with optional uploaded attachments and author display choice. | [Tool](/guides/tools/customize-tools) |
+| `create-data-source` | Create a data source and its column definitions inside an existing database. | [Tool](/guides/tools/customize-tools) |
+| `create-database` | Create a database under a page or at workspace level, optionally with a canonical typed schema or initial columns. | [Tool](/guides/tools/customize-tools) |
+| `create-file-upload` | Stage a single-part or multipart file upload, or start importing a file from a public HTTPS URL. | [Tool](/guides/tools/customize-tools) |
+| `create-page` | Create a page under a page, database, data source, or workspace with a title, typed properties, optional Markdown, appearance, or a template. | [Tool](/guides/tools/customize-tools) |
+| `create-view` | Create a data-source view in a database, a dashboard widget view, or a new linked database block on a page. | [Tool](/guides/tools/customize-tools) |
+| `create-view-query` | Execute a view's configured query, create a cached result handle and return its first page of object references. | [Tool](/guides/tools/customize-tools) |
+| `delete-block` | Delete a block through Notion's trash lifecycle without claiming permanent erasure. | [Tool](/guides/tools/customize-tools) |
+| `delete-comment` | Delete one comment without promising recovery or permanent-erasure semantics that the reference does not establish. | [Tool](/guides/tools/customize-tools) |
+| `delete-page` | Put a page into Notion trash without claiming permanent deletion. | [Tool](/guides/tools/customize-tools) |
+| `delete-page-content` | Erase an existing page's body without deleting its identity or changing property values. | [Tool](/guides/tools/customize-tools) |
+| `delete-view` | Delete a view or dashboard widget view without representing it as source-page deletion. | [Tool](/guides/tools/customize-tools) |
+| `delete-view-query` | Delete a cached view-query handle without deleting the view or its source pages. | [Tool](/guides/tools/customize-tools) |
+| `get-async-task` | Get a background task's current status, operation-specific result, or terminal provider error without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `get-block` | Get one block's structured subtype content and metadata without expanding its child blocks. | [Tool](/guides/tools/customize-tools) |
+| `get-comment` | Get one comment's content, author, discussion context, and available attachment links. | [Tool](/guides/tools/customize-tools) |
+| `get-current-bot-user` | Identify the connection's token bot and inspect its available owner and workspace information. | [Tool](/guides/tools/customize-tools) |
+| `get-data-source` | Get one data source's identity, metadata, and column definitions. | [Tool](/guides/tools/customize-tools) |
+| `get-database` | Get database metadata, display settings and contained data source references. | [Tool](/guides/tools/customize-tools) |
+| `get-file-upload` | Inspect a staged upload or URL import, including status, expiry, part counts and import error details. | [Tool](/guides/tools/customize-tools) |
+| `get-page` | Get a page's identity, metadata, and available property values without retrieving its body. | [Tool](/guides/tools/customize-tools) |
+| `get-page-markdown` | Read a page or unloaded block as Notion-flavored Markdown, preserving partial-content indicators. | [Tool](/guides/tools/customize-tools) |
+| `get-page-property` | Get one page property's scalar value or one page of its collection values, retaining rollup computation state. | [Tool](/guides/tools/customize-tools) |
+| `get-plugin-directory` | Get a temporary download URL and content version for a plugin directory archive. | [Tool](/guides/tools/customize-tools) |
+| `get-skill-directory` | Get a temporary download URL and content version for a known skill page's directory. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a person or bot profile by its Notion user ID. | [Tool](/guides/tools/customize-tools) |
+| `get-view` | Get a view's identity, relationships and available presentation/filter configuration, retaining restricted reference responses. | [Tool](/guides/tools/customize-tools) |
+| `list-block-children` | List one page of a page or block's direct child blocks in provider order. | [Tool](/guides/tools/customize-tools) |
+| `list-comments` | List one page of comments associated with a page or block, preserving discussion context and incomplete-result warnings. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-emojis` | List one page of custom emoji identifiers, names, and image URLs. | [Tool](/guides/tools/customize-tools) |
+| `list-data-source-items` | List one page of row pages or nested data sources, optionally filtered and sorted. | [Tool](/guides/tools/customize-tools) |
+| `list-data-source-templates` | List one page of templates available in a data source. | [Tool](/guides/tools/customize-tools) |
+| `list-data-sources` | List the data source references returned for one known database. | [Tool](/guides/tools/customize-tools) |
+| `list-file-uploads` | List one page of file upload metadata, optionally filtered by lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `list-skills-plugins` | Browse one page of available skills plugins and their content versions. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of workspace users visible to the connection, including available person and bot profile information. | [Tool](/guides/tools/customize-tools) |
+| `list-view-query-results` | Read one page of page references from a cached view query before it expires. | [Tool](/guides/tools/customize-tools) |
+| `list-views` | List one page of accessible view IDs, optionally scoped to a database or data source, retaining incomplete-result information. | [Tool](/guides/tools/customize-tools) |
+| `move-data-source` | Move a data source to a different database without creating a copy. | [Tool](/guides/tools/customize-tools) |
+| `move-database` | Move a database under another page or directly into the workspace without copying it. | [Tool](/guides/tools/customize-tools) |
+| `move-page` | Move an existing page under another page or into a data source, preserving its identity. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-comment` | Post a new comment in an existing discussion thread rather than starting another discussion. | [Tool](/guides/tools/customize-tools) |
+| `restore-block` | Request restoration of a trashed block using its existing identity. | [Tool](/guides/tools/customize-tools) |
+| `restore-page` | Request restoration from trash or from the archived state, preserving the distinction between those states. | [Tool](/guides/tools/customize-tools) |
+| `search-pages-and-data-sources` | Find one page of accessible page and data-source title matches, with optional type and trash filters. | [Tool](/guides/tools/customize-tools) |
+| `update-block` | Partially modify a block's text, media, table, layout, or reference properties without replacing its child collection or changing its type. | [Tool](/guides/tools/customize-tools) |
+| `update-comment` | Replace an existing comment's text using inline Markdown without changing its discussion or attachments. | [Tool](/guides/tools/customize-tools) |
+| `update-data-source` | Partially modify a data source's title, icon, and column schema, including renaming or removing columns. | [Tool](/guides/tools/customize-tools) |
+| `update-data-source-trash-status` | Move a data source to trash or restore it from trash, without requesting permanent deletion. | [Tool](/guides/tools/customize-tools) |
+| `update-database` | Partially update a database's title, description, appearance, display settings, UI lock or trash state. | [Tool](/guides/tools/customize-tools) |
+| `update-page` | Partially update page properties, icon, cover, and UI lock without replacing body content or changing its parent. | [Tool](/guides/tools/customize-tools) |
+| `update-page-from-template` | Apply a data-source template to an existing page, optionally replacing its existing body. | [Tool](/guides/tools/customize-tools) |
+| `update-page-markdown` | Edit page content with native exact replacements or replace the whole body, returning updated Markdown and content warnings. | [Tool](/guides/tools/customize-tools) |
+| `update-view` | Partially modify a view's name, property sorting, domain filter, presentation settings and pinned quick filters. | [Tool](/guides/tools/customize-tools) |
+| `upload-file` | Upload one file of at most 5 MiB and return its file upload identifier for attachment. | [Tool](/guides/tools/customize-tools) |
+| `upload-file-part` | Send exact bytes to a staged upload, optionally identifying one multipart part. | [Tool](/guides/tools/customize-tools) |

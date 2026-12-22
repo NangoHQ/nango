@@ -2,29 +2,41 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-form-webhook` | Create a new webhook on a form. | [Tool](/guides/tools/customize-tools) |
-| `create-form` | Create a new form. | [Tool](/guides/tools/customize-tools) |
-| `create-project` | Create a new project. | [Tool](/guides/tools/customize-tools) |
-| `delete-form-webhook` | Delete a form webhook. | [Tool](/guides/tools/customize-tools) |
-| `delete-form` | Delete a form. | [Tool](/guides/tools/customize-tools) |
-| `delete-project` | Delete a project. | [Tool](/guides/tools/customize-tools) |
-| `delete-submission` | Permanently delete a submission. | [Tool](/guides/tools/customize-tools) |
-| `get-form-webhook` | Get a single form webhook by id. | [Tool](/guides/tools/customize-tools) |
-| `get-form` | Get a single form by id. | [Tool](/guides/tools/customize-tools) |
-| `get-project` | Get a single project by id. | [Tool](/guides/tools/customize-tools) |
-| `get-submission` | Get a single submission by id. | [Tool](/guides/tools/customize-tools) |
-| `list-domains` | List custom domains configured on this account for branded form/redirect URLs. | [Tool](/guides/tools/customize-tools) |
-| `list-form-views` | List Form Views configured on this account. | [Tool](/guides/tools/customize-tools) |
-| `list-form-webhooks` | List webhooks configured across forms in this account. | [Tool](/guides/tools/customize-tools) |
-| `list-forms` | List forms in this account. | [Tool](/guides/tools/customize-tools) |
-| `list-projects` | List projects in this account. | [Tool](/guides/tools/customize-tools) |
-| `list-submissions` | List submissions for a form | [Tool](/guides/tools/customize-tools) |
-| `refire-submission-webhooks` | Re-trigger the configured form webhooks for a single submission (useful for retrying a failed delivery). | [Tool](/guides/tools/customize-tools) |
-| `update-form-webhook` | Update an existing form webhook. | [Tool](/guides/tools/customize-tools) |
-| `update-form` | Update fields on an existing form. | [Tool](/guides/tools/customize-tools) |
-| `update-project` | Update a project's name. | [Tool](/guides/tools/customize-tools) |
-| `update-submission` | Mark a submission as read, spam, and/or trash. | [Tool](/guides/tools/customize-tools) |
-| `form_webhooks` | Sync webhooks configured across forms in this account. | [Sync](/guides/syncs/sync-functions) |
-| `forms` | Sync forms across all projects in this account. | [Sync](/guides/syncs/sync-functions) |
-| `projects` | Sync projects in this account. | [Sync](/guides/syncs/sync-functions) |
-| `submissions` | Sync submissions across all forms in this account | [Sync](/guides/syncs/sync-functions) |
+| `sync-domains` | Make accessible domain identities and names available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-form-views` | Make hosted form-view identities, relationships, status, embed/schema source and schedule source values available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-form-webhooks` | Make existing webhook destinations, enabled state and delivery-failure counters available for configuration auditing. | [Sync](/guides/syncs/sync-functions) |
+| `sync-forms` | Make form identities, project/domain/template relationships, submission counts and principal operational settings available as inventory records. Private verification secrets and template/presentation source are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `sync-mail-templates` | Make accessible projects' reusable mail templates available as records containing metadata and latest submitted or approved HTML source. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make accessible project identities, names and available creation/modification instants available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-submissions` | Make connection-visible submissions available as records, including submitted data, independent classification flags, form references, attachment metadata and available processing logs. | [Sync](/guides/syncs/sync-functions) |
+| `add-tag-to-submission` | Add one exact-name tag without replacing existing submission tags, reusing a tag on the form or creating it when needed. | [Tool](/guides/tools/customize-tools) |
+| `batch-send-submission-webhooks` | Re-fire existing webhooks for 1–20 submissions with Basin's native batch request and return its aggregate outcome. | [Tool](/guides/tools/customize-tools) |
+| `create-form` | Create a named form in an existing project, with an optional timezone. Further processing and presentation settings can be changed with Update form. | [Tool](/guides/tools/customize-tools) |
+| `create-mail-template` | Create a project's reusable mail template using ordinary HTML source text. Creation neither sends an email nor establishes approval. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a new project with a caller-supplied name. | [Tool](/guides/tools/customize-tools) |
+| `delete-form` | Delete an existing form. Recovery and effects on its submissions, hosted views and registrations are undocumented, so treat deletion as potentially unrecoverable. | [Tool](/guides/tools/customize-tools) |
+| `delete-form-webhook` | Remove an existing external form-webhook registration without deleting its form. | [Tool](/guides/tools/customize-tools) |
+| `delete-mail-template` | Delete an existing reusable mail template. Recovery and effects on forms referencing it are undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-project` | Delete an existing project. Recovery and effects on associated forms and templates are undocumented, so treat this as potentially unrecoverable. | [Tool](/guides/tools/customize-tools) |
+| `delete-submission` | Destroy a submission rather than setting its trash flag. This integration provides no recovery operation for destroyed submissions. | [Tool](/guides/tools/customize-tools) |
+| `get-form` | Get a form's identity, relationships, counts and safe processing, email and presentation configuration. Verification secrets are excluded. | [Tool](/guides/tools/customize-tools) |
+| `get-form-view` | Get a hosted form view's embed code, schema source, presentation settings, schedule source values and relationships. | [Tool](/guides/tools/customize-tools) |
+| `get-form-webhook` | Get an existing registration's destination, configuration and reported delivery-failure state. | [Tool](/guides/tools/customize-tools) |
+| `get-mail-template` | Get a reusable mail template's latest submitted HTML, metadata and available concurrency version. Returned source is not a guaranteed delivered rendering. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Get an accessible project's identity and name. | [Tool](/guides/tools/customize-tools) |
+| `get-submission` | Get a submission's submitted fields, classification, form reference, attachment metadata, and available processing log. | [Tool](/guides/tools/customize-tools) |
+| `list-domains` | List one page of accessible domain identities and names, optionally filtered by a query. | [Tool](/guides/tools/customize-tools) |
+| `list-form-views` | List one page of hosted form-view summaries, optionally matching a view or form identity. | [Tool](/guides/tools/customize-tools) |
+| `list-form-webhooks` | Inspect one page of existing form-webhook registrations and their reported failure state without establishing a subscription. | [Tool](/guides/tools/customize-tools) |
+| `list-forms` | List one page of accessible form summaries with optional native matching. | [Tool](/guides/tools/customize-tools) |
+| `list-mail-templates` | List one page of a project's reusable mail-template summaries. Retrieve HTML separately with Get mail template. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List one page of accessible projects, optionally matching an ID or name. | [Tool](/guides/tools/customize-tools) |
+| `list-submissions` | List one response page of submissions, optionally filtered by form, category, text query, and calendar date range. | [Tool](/guides/tools/customize-tools) |
+| `move-submission-to-trash` | Mark an existing submission as trashed while retaining its identity and submitted content. | [Tool](/guides/tools/customize-tools) |
+| `remove-tag-from-submission` | Remove one exact-name tag association while retaining the tag on its form and on other submissions. | [Tool](/guides/tools/customize-tools) |
+| `restore-submission` | Clear an existing submission's trash flag without recreating it or changing its independent spam/read flags. | [Tool](/guides/tools/customize-tools) |
+| `send-submission-webhooks` | Re-fire the existing webhooks for one submission, potentially repeating downstream notifications and changes. | [Tool](/guides/tools/customize-tools) |
+| `update-form` | Partially modify a form's safe processing, email, project/domain/template relationships and presentation settings without replacing its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-mail-template` | Partially modify a reusable mail template's name or HTML, optionally rejecting a stale version. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Rename an existing project while retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-submission` | Partially update submission data, recorded descriptive metadata, and independent read/spam flags. | [Tool](/guides/tools/customize-tools) |
